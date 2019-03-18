@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=15.09.15;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW19.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -37,6 +37,7 @@
       CreditTransferRegister.SetFileContent(DataExch);
     END;
 
+    [External]
     PROCEDURE SetExportFlagOnGenJnlLine@1(VAR GenJnlLine@1000 : Record 81);
     VAR
       GenJnlLine2@1001 : Record 81;
@@ -50,6 +51,7 @@
             GenJnlLine2."Account Type"::Customer:
               SetExportFlagOnAppliedCustLedgerEntry(GenJnlLine2);
           END;
+          GenJnlLine2.VALIDATE("Check Exported",TRUE);
           GenJnlLine2.VALIDATE("Exported to Payment File",TRUE);
           GenJnlLine2.MODIFY(TRUE);
         UNTIL GenJnlLine2.NEXT = 0;

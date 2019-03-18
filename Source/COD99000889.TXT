@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=23.11.17;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00.00.19421;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -32,11 +32,13 @@
       CaptionText@1007 : Text[80];
       HasGotCompanyInfo@1008 : Boolean;
 
+    [External]
     PROCEDURE GetCaption@7() : Text[80];
     BEGIN
       EXIT(CaptionText);
     END;
 
+    [External]
     PROCEDURE SetSalesHeader@24(VAR OrderPromisingLine@1001 : Record 99000880;VAR SalesHeader@1000 : Record 36);
     BEGIN
       CaptionText := Text000;
@@ -57,6 +59,7 @@
         UNTIL SalesLine.NEXT = 0;
     END;
 
+    [External]
     PROCEDURE SetServHeader@8(VAR OrderPromisingLine@1001 : Record 99000880;VAR ServHeader@1000 : Record 5900);
     BEGIN
       CaptionText := Text002;
@@ -74,6 +77,7 @@
         UNTIL ServLine.NEXT = 0;
     END;
 
+    [External]
     PROCEDURE SetJob@2(VAR OrderPromisingLine@1001 : Record 99000880;VAR Job@1000 : Record 167);
     BEGIN
       CaptionText := Text003;
@@ -149,6 +153,7 @@
           CompanyInfo."Check-Avail. Time Bucket",CompanyInfo."Check-Avail. Period Calc."));
     END;
 
+    [Internal]
     PROCEDURE CalcCapableToPromise@3(VAR OrderPromisingLine@1003 : Record 99000880;VAR OrderPromisingID@1000 : Code[20]);
     VAR
       SalesLine@1005 : Record 37;
@@ -240,12 +245,15 @@
             END;
             MODIFY;
             CreateReservations(OrderPromisingLine);
+
+            OnAfterCaseCalcCapableToPromise(OrderPromisingLine,CompanyInfo,OrderPromisingID,LastValidLine);
           UNTIL NEXT = 0;
 
         CapableToPromise.ReassignRefOrderNos(OrderPromisingID);
       END;
     END;
 
+    [External]
     PROCEDURE CalcAvailableToPromise@4(VAR OrderPromisingLine@1000 : Record 99000880);
     BEGIN
       GetCompanyInfo;
@@ -291,7 +299,8 @@
       END;
     END;
 
-    PROCEDURE UpdateSource@5(VAR OrderPromisingLine@1000 : Record 99000880) : Boolean;
+    [External]
+    PROCEDURE UpdateSource@5(VAR OrderPromisingLine@1000 : Record 99000880);
     BEGIN
       IF OrderPromisingLine.FIND('-') THEN
         REPEAT
@@ -375,6 +384,7 @@
             JobPlanningLine.MODIFY;
           END;
       END;
+      OnAfterUpdateSourceLine(OrderPromisingLine2);
     END;
 
     LOCAL PROCEDURE GetCompanyInfo@11();
@@ -430,6 +440,8 @@
           END;
       END;
 
+      OnCreateReservationsAfterFirstCASE(OrderPromisingLine,NeededQty,NeededQtyBase);
+
       ReqLine.SETCURRENTKEY("Order Promising ID","Order Promising Line ID","Order Promising Line No.");
       ReqLine.SETRANGE("Order Promising ID",OrderPromisingLine."Source ID");
       ReqLine.SETRANGE("Order Promising Line ID",OrderPromisingLine."Source Line No.");
@@ -470,6 +482,7 @@
               END;
             END;
         END;
+        OnCreateReservationsAfterSecondCASE(OrderPromisingLine,ReqLine,ReservQty,ReservQtyBase);
       END;
     END;
 
@@ -477,6 +490,26 @@
     BEGIN
       Item.GET(JobPlanningLine."No.");
       EXIT(Item.Type = Item.Type::Inventory);
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterCaseCalcCapableToPromise@17(VAR OrderPromisingLine@1000 : Record 99000880;VAR CompanyInfo@1001 : Record 79;VAR OrderPromisingID@1002 : Code[20];VAR LastValidLine@1003 : Integer);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterUpdateSourceLine@16(VAR OrderPromisingLine2@1000 : Record 99000880);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnCreateReservationsAfterFirstCASE@18(VAR OrderPromisingLine@1000 : Record 99000880;VAR NeededQty@1001 : Decimal;VAR NeededQtyBase@1002 : Decimal);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnCreateReservationsAfterSecondCASE@19(VAR OrderPromisingLine@1000 : Record 99000880;VAR ReqLine@1001 : Record 246;VAR ReservQty@1002 : Decimal;VAR ReservQtyBase@1003 : Decimal);
+    BEGIN
     END;
 
     BEGIN

@@ -2,30 +2,32 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=27.10.17;
+    Date=21.12.17;
     Time=12:00:00;
-    Version List=NAVW110.00.00.18976,FN9.02,NOT;
+    Version List=NAVW111.00.00.19846;
   }
   PROPERTIES
   {
-    Permissions=TableData 472=rimd;
+    Permissions=TableData 472=rimd,
+                TableData 474=rim;
     DataCaptionFields=Object Type to Run,Object ID to Run,Object Caption to Run;
     OnInsert=BEGIN
                IF ISNULLGUID(ID) THEN
                  ID := CREATEGUID;
-               "Last Ready State" := CURRENTDATETIME;
-               "User Language ID" := GLOBALLANGUAGE;
-               "User ID" := USERID;
+               SetDefaultValues;
              END;
 
     OnModify=BEGIN
+               IF AreRunParametersChanged THEN
+                 Reschedule;
                SetDefaultValues;
+               "On Hold Due to Inactivity" := FALSE;
              END;
 
     OnDelete=BEGIN
                IF Status = Status::"In Process" THEN
                  ERROR(CannotDeleteEntryErr,Status);
-               CancelTask("System Task ID");
+               CancelTask;
              END;
 
     CaptionML=[DEU=Aufgabenwarteschlangenposten;
@@ -230,7 +232,7 @@
                                                                 IF "Starting Time" = 0T THEN
                                                                   "Reference Starting Time" := 0DT
                                                                 ELSE
-                                                                  "Reference Starting Time" := CREATEDATETIME(010100D,"Starting Time");
+                                                                  "Reference Starting Time" := CREATEDATETIME(DMY2DATE(1,1,2000),"Starting Time");
                                                               END;
 
                                                    CaptionML=[DEU=Startzeit;
@@ -248,7 +250,7 @@
                                                    CaptionML=[DEU=Referenzstartzeit;
                                                               ENU=Reference Starting Time];
                                                    Editable=No }
-    { 30  ;   ;Description         ;Text50        ;CaptionML=[DEU=Beschreibung;
+    { 30  ;   ;Description         ;Text250       ;CaptionML=[DEU=Beschreibung;
                                                               ENU=Description] }
     { 31  ;   ;Run in User Session ;Boolean       ;CaptionML=[DEU=In Benutzersession ausführen;
                                                               ENU=Run in User Session];
@@ -321,51 +323,11 @@
                                                    CalcFormula=Exist("Scheduled Task" WHERE (ID=FIELD(System Task ID)));
                                                    CaptionML=[DEU=Terminiert;
                                                               ENU=Scheduled] }
-    { 5079300;;Error Notification  ;Code10        ;TableRelation="Notification Use Setup".Code WHERE (Type of Use=CONST(Job Queue));
-                                                   CaptionML=[DEU=Fehlerbenachrichtigung;
-                                                              ENU=Error Notification];
-                                                   Description=FN NOT }
-    { 5079301;;Success Notification;Code10        ;TableRelation="Notification Use Setup".Code WHERE (Type of Use=CONST(Job Queue));
-                                                   CaptionML=[DEU=Erfolgsmeldung;
-                                                              ENU=Success Notification];
-                                                   Description=FN NOT }
-    { 5079302;;Next Start Calculation;DateFormula ;OnValidate=VAR
-                                                                EmptyDF_L@5079200 : DateFormula;
-                                                              BEGIN
-                                                                // Fashion NOT...
-                                                                IF "Next Start Calculation" <> EmptyDF_L THEN BEGIN
-                                                                  "Run on Mondays"    := FALSE;
-                                                                  "Run on Tuesdays"   := FALSE;
-                                                                  "Run on Wednesdays" := FALSE;
-                                                                  "Run on Thursdays"  := FALSE;
-                                                                  "Run on Fridays"    := FALSE;
-                                                                  "Run on Saturdays"  := FALSE;
-                                                                  "Run on Sundays"    := FALSE;
-                                                                  VALIDATE("No. of Minutes between Runs",0);
-                                                                  "Recurring Job"     := TRUE;
-                                                                END;
-                                                                // ...Fashion NOT
-                                                              END;
-
-                                                   CaptionML=[DEU=Startdatumsformel (ausgehend vom 1. des lfd. Monats);
-                                                              ENU=Next Start Calculation];
-                                                   Description=FN }
-    { 5079303;;No. of Seconds between Runs;Integer;OnValidate=BEGIN
-                                                                // Fashion...
-                                                                IF "No. of Seconds between Runs" <> 0 THEN
-                                                                  TESTFIELD("No. of Minutes between Runs",0);
-
-                                                                SetRecurringField;
-                                                                // ...Fashion
-                                                              END;
-
-                                                   CaptionML=[DEU=Anzahl der Sekunden zwischen Ausführungen;
-                                                              ENU=No. of Seconds between Runs];
-                                                   Description=FN }
-    { 5079304;;Delete Date Formular Job Q. L.;DateFormula;
-                                                   CaptionML=[DEU=Datumsformel Löschen alter Aufgabenwarteschlangen-Protokolleintrag;
-                                                              ENU=Delete Date Formular Job Queue Log Entry];
-                                                   Description=FN BEDAV SF 16.03.16 }
+    { 50  ;   ;Manual Recurrence   ;Boolean       ;CaptionML=[DEU=Manuelle Wiederholung;
+                                                              ENU=Manual Recurrence] }
+    { 51  ;   ;On Hold Due to Inactivity;Boolean  ;CaptionML=[DEU=Warten aufgrund von Inaktivität;
+                                                              ENU=On Hold Due to Inactivity];
+                                                   Editable=No }
   }
   KEYS
   {
@@ -380,13 +342,36 @@
     VAR
       NoErrMsg@1000 : TextConst 'DEU=Keine Fehlermeldung vorhanden.;ENU=There is no error message.';
       CannotDeleteEntryErr@1001 : TextConst '@@@=%1 is a status value, such as Success or Error.;DEU=Posten mit dem Status %1 können nicht gelöscht werden.;ENU=You cannot delete an entry that has status %1.';
+      DeletedEntryErr@1008 : TextConst 'DEU=Der Aufgabenwarteschlangenposten wurde gelöscht.;ENU=The job queue entry has been deleted.';
       ScheduledForPostingMsg@1002 : TextConst '@@@="%1=a date, %2 = a user.";DEU=Geplant für Buchung am %1 durch %2.;ENU=Scheduled for posting on %1 by %2.';
       NoRecordErr@1003 : TextConst 'DEU=Dem Aufgabenwarteschlangenposten ist kein Datensatz zugeordnet.;ENU=No record is associated with the job queue entry.';
       RequestPagesOptionsDeletedMsg@1004 : TextConst 'DEU=Sie haben die Berichtsparameter gelöscht. Aktivieren Sie das Kontrollkästchen für das Feld, um die Berichtsanfrageseite erneut anzuzeigen.;ENU=You have cleared the report parameters. Select the check box in the field to show the report request page again.';
       ExpiresBeforeStartErr@1005 : TextConst '@@@="%1 = Expiration Date, %2=Start date";DEU=%1 muss später als %2 sein.;ENU=%1 must be later than %2.';
       UserSessionJobsCannotBeRecurringErr@1006 : TextConst 'DEU=Sie können keine wiederkehrenden Aufgabenwarteschlangenposten für Benutzersitzungen einrichten.;ENU=You cannot set up recurring user session job queue entries.';
       NoPrintOnSaaSMsg@1007 : TextConst 'DEU=Sie können in diesem Onlineprodukt keinen Drucker auswählen. Speichern Sie das Dokument daher als PDF oder in einem anderen Format, und drucken Sie es später aus.\\Die Ausgabeart wurde auf PDF festgelegt.;ENU=You cannot select a printer from this online product. Instead, save as PDF, or another format, which you can print later.\\The output type has been set to PDF.';
+      LastJobQueueLogEntryNo@1009 : Integer;
 
+    [External]
+    PROCEDURE DoesExistLocked@38() : Boolean;
+    BEGIN
+      LOCKTABLE;
+      EXIT(GET(ID));
+    END;
+
+    [External]
+    PROCEDURE RefreshLocked@37();
+    BEGIN
+      LOCKTABLE;
+      GET(ID);
+    END;
+
+    [External]
+    PROCEDURE IsExpired@43(AtDateTime@1000 : DateTime) : Boolean;
+    BEGIN
+      EXIT((AtDateTime <> 0DT) AND ("Expiration Date/Time" <> 0DT) AND ("Expiration Date/Time" < AtDateTime));
+    END;
+
+    [External]
     PROCEDURE GetErrorMessage@1() : Text;
     VAR
       TextMgt@1000 : Codeunit 41;
@@ -394,6 +379,7 @@
       EXIT(TextMgt.GetRecordErrorMessage("Error Message","Error Message 2","Error Message 3","Error Message 4"));
     END;
 
+    [External]
     PROCEDURE SetErrorMessage@2(ErrorText@1000 : Text);
     VAR
       TextMgt@1001 : Codeunit 41;
@@ -401,6 +387,7 @@
       TextMgt.SetRecordErrorMessage("Error Message","Error Message 2","Error Message 3","Error Message 4",ErrorText);
     END;
 
+    [External]
     PROCEDURE ShowErrorMessage@8();
     VAR
       e@1000 : Text;
@@ -411,56 +398,183 @@
       MESSAGE('%1',e);
     END;
 
+    [External]
     PROCEDURE SetError@7(ErrorText@1000 : Text);
     BEGIN
-      LOCKTABLE;
-      GET(ID);
+      RefreshLocked;
       SetErrorMessage(ErrorText);
       ClearServiceValues;
       SetStatusValue(Status::Error);
+    END;
+
+    [Internal]
+    PROCEDURE SetResult@39(IsSuccess@1000 : Boolean;IsInactive@1001 : Boolean);
+    BEGIN
+      IF (Status = Status::"On Hold") OR "Manual Recurrence" THEN
+        EXIT;
+      IF IsSuccess THEN BEGIN
+        IF "Recurring Job" AND IsInactive THEN BEGIN
+          Status := Status::"On Hold";
+          "On Hold Due to Inactivity" := TRUE;
+        END ELSE
+          Status := Status::Finished
+      END ELSE BEGIN
+        Status := Status::Error;
+        SetErrorMessage(GETLASTERRORTEXT);
+      END;
       MODIFY;
     END;
 
+    [External]
+    PROCEDURE SetResultDeletedEntry@46();
+    BEGIN
+      Status := Status::Error;
+      SetErrorMessage(DeletedEntryErr);
+      MODIFY;
+    END;
+
+    [External]
+    PROCEDURE FinalizeRun@44();
+    BEGIN
+      CASE Status OF
+        Status::Finished:
+          CleanupAfterExecution;
+        Status::Error:
+          HandleExecutionError;
+      END;
+
+      IF (Status = Status::Finished) OR ("Maximum No. of Attempts to Run" = "No. of Attempts to Run") THEN
+        UpdateDocumentSentHistory;
+    END;
+
+    PROCEDURE GetLastLogEntryNo@52() : Integer;
+    BEGIN
+      EXIT(LastJobQueueLogEntryNo);
+    END;
+
+    [External]
+    PROCEDURE InsertLogEntry@45(VAR JobQueueLogEntry@1000 : Record 474);
+    BEGIN
+      JobQueueLogEntry."Entry No." := 0;
+      JobQueueLogEntry.INIT;
+      JobQueueLogEntry.ID := ID;
+      JobQueueLogEntry."User ID" := "User ID";
+      JobQueueLogEntry."Start Date/Time" := "User Session Started";
+      JobQueueLogEntry."Object Type to Run" := "Object Type to Run";
+      JobQueueLogEntry."Object ID to Run" := "Object ID to Run";
+      JobQueueLogEntry.Description := Description;
+      JobQueueLogEntry.Status := JobQueueLogEntry.Status::"In Process";
+      JobQueueLogEntry."Processed by User ID" := USERID;
+      JobQueueLogEntry."Job Queue Category Code" := "Job Queue Category Code";
+      JobQueueLogEntry.INSERT(TRUE);
+      LastJobQueueLogEntryNo := JobQueueLogEntry."Entry No.";
+    END;
+
+    [External]
+    PROCEDURE FinalizeLogEntry@51(JobQueueLogEntry@1000 : Record 474);
+    BEGIN
+      IF Status = Status::Error THEN BEGIN
+        JobQueueLogEntry.Status := JobQueueLogEntry.Status::Error;
+        JobQueueLogEntry.SetErrorMessage(GetErrorMessage);
+      END ELSE
+        JobQueueLogEntry.Status := JobQueueLogEntry.Status::Success;
+      JobQueueLogEntry."End Date/Time" := CURRENTDATETIME;
+      JobQueueLogEntry.MODIFY(TRUE);
+    END;
+
+    [External]
     PROCEDURE SetStatus@3(NewStatus@1000 : Option);
     BEGIN
       IF NewStatus = Status THEN
         EXIT;
-      LOCKTABLE;
-      GET(ID);
+      RefreshLocked;
       ClearServiceValues;
       SetStatusValue(NewStatus);
     END;
 
+    [External]
     PROCEDURE Cancel@4();
     BEGIN
-      LOCKTABLE;
-      IF GET(ID) THEN BEGIN
-        CancelTask("System Task ID");
-        DELETE(TRUE);
+      IF DoesExistLocked THEN
+        DeleteTask;
+    END;
+
+    [External]
+    PROCEDURE DeleteTask@42();
+    BEGIN
+      Status := Status::Finished;
+      DELETE(TRUE);
+    END;
+
+    [External]
+    PROCEDURE DeleteTasks@48();
+    BEGIN
+      IF FINDSET THEN
+        REPEAT
+          DeleteTask;
+        UNTIL NEXT = 0;
+    END;
+
+    [External]
+    PROCEDURE Restart@5();
+    BEGIN
+      RefreshLocked;
+      ClearServiceValues;
+      Status := Status::"On Hold";
+      SetStatusValue(Status::Ready);
+    END;
+
+    LOCAL PROCEDURE EnqueueTask@40();
+    BEGIN
+      CODEUNIT.RUN(CODEUNIT::"Job Queue - Enqueue",Rec);
+    END;
+
+    [External]
+    PROCEDURE CancelTask@32();
+    VAR
+      ScheduledTask@1000 : Record 2000000175;
+    BEGIN
+      IF NOT ISNULLGUID("System Task ID") THEN BEGIN
+        IF ScheduledTask.GET("System Task ID") THEN
+          TASKSCHEDULER.CANCELTASK("System Task ID");
+        CLEAR("System Task ID");
       END;
     END;
 
-    PROCEDURE Restart@5();
+    [External]
+    PROCEDURE ScheduleTask@36() : GUID;
+    VAR
+      NullGUID@1001 : GUID;
     BEGIN
-      SetStatus(Status::"On Hold");
-      SetStatus(Status::Ready);
+      CLEAR(NullGUID);
+      IF HasSheduledTask THEN
+        EXIT(NullGUID);
+
+      EXIT(
+        TASKSCHEDULER.CREATETASK(
+          CODEUNIT::"Job Queue Dispatcher",
+          CODEUNIT::"Job Queue Error Handler",
+          TRUE,COMPANYNAME,"Earliest Start Date/Time",RECORDID));
     END;
 
-    LOCAL PROCEDURE CancelTask@32(TaskID@1000 : GUID);
+    LOCAL PROCEDURE HasSheduledTask@55() : Boolean;
+    VAR
+      ScheduledTask@1000 : Record 2000000175;
     BEGIN
-      IF NOT ISNULLGUID(TaskID) THEN
-        IF TASKSCHEDULER.TASKEXISTS(TaskID) THEN
-          TASKSCHEDULER.CANCELTASK(TaskID);
+      ScheduledTask.SETRANGE(Record,RECORDID);
+      EXIT(NOT ScheduledTask.ISEMPTY);
     END;
 
     LOCAL PROCEDURE Reschedule@31();
     BEGIN
-      CancelTask("System Task ID");
-      "User ID" := USERID;
-      IF Status = Status::Ready THEN
-        CODEUNIT.RUN(CODEUNIT::"Job Queue - Enqueue",Rec);
+      CancelTask;
+      IF Status = Status::Ready THEN BEGIN
+        SetDefaultValues;
+        EnqueueTask;
+      END;
     END;
 
+    [External]
     PROCEDURE ReuseExistingJobFromID@34(JobID@1000 : GUID;ExecutionDateTime@1002 : DateTime) : Boolean;
     BEGIN
       IF GET(JobID) THEN BEGIN
@@ -474,6 +588,7 @@
       EXIT(FALSE);
     END;
 
+    [External]
     PROCEDURE ReuseExistingJobFromCatagory@35(JobQueueCatagoryCode@1001 : Code[10];ExecutionDateTime@1002 : DateTime) : Boolean;
     BEGIN
       SETRANGE("Job Queue Category Code",JobQueueCatagoryCode);
@@ -483,16 +598,21 @@
       EXIT(FALSE);
     END;
 
+    LOCAL PROCEDURE AreRunParametersChanged@41() : Boolean;
+    BEGIN
+      EXIT(
+        ("User ID" = '') OR
+        ("Object Type to Run" <> xRec."Object Type to Run") OR
+        ("Object ID to Run" <> xRec."Object ID to Run") OR
+        ("Parameter String" <> xRec."Parameter String"));
+    END;
+
     LOCAL PROCEDURE SetDefaultValues@6();
     BEGIN
-      IF ("User ID" = '') OR ("Object Type to Run" <> xRec."Object Type to Run") OR ("Object ID to Run" <> xRec."Object ID to Run") OR
-         ("Parameter String" <> xRec."Parameter String")
-      THEN
-        Reschedule;
-
-      IF "Last Ready State" = 0DT THEN
-        "Last Ready State" := CURRENTDATETIME;
+      "Last Ready State" := CURRENTDATETIME;
       "User Language ID" := GLOBALLANGUAGE;
+      "User ID" := USERID;
+      "No. of Attempts to Run" := 0;
     END;
 
     LOCAL PROCEDURE ClearServiceValues@9();
@@ -502,7 +622,7 @@
       "User Session ID" := 0;
     END;
 
-    PROCEDURE CleanupAfterExecution@11();
+    LOCAL PROCEDURE CleanupAfterExecution@11();
     VAR
       JobQueueDispatcher@1000 : Codeunit 448;
     BEGIN
@@ -512,31 +632,25 @@
       IF "Recurring Job" THEN BEGIN
         ClearServiceValues;
         "Earliest Start Date/Time" := JobQueueDispatcher.CalcNextRunTimeForRecurringJob(Rec,CURRENTDATETIME);
-        IF Status <> Status::"On Hold" THEN BEGIN
-          Status := Status::Ready;
-          CODEUNIT.RUN(CODEUNIT::"Job Queue - Enqueue",Rec);
-        END;
-        MODIFY;
+        EnqueueTask;
       END ELSE
         DELETE;
     END;
 
-    PROCEDURE HandleExecutionError@12();
-    VAR
-      JobQueueSendNotification@1000 : Codeunit 454;
+    LOCAL PROCEDURE HandleExecutionError@12();
     BEGIN
-      "No. of Attempts to Run" += 1;
       IF "Maximum No. of Attempts to Run" > "No. of Attempts to Run" THEN BEGIN
+        "No. of Attempts to Run" += 1;
         "Earliest Start Date/Time" := CURRENTDATETIME + 1000 * "Rerun Delay (sec.)";
-        CODEUNIT.RUN(CODEUNIT::"Job Queue - Enqueue",Rec);
+        EnqueueTask;
       END ELSE BEGIN
         SetStatusValue(Status::Error);
-        MODIFY;
         COMMIT;
-        IF JobQueueSendNotification.RUN(Rec) THEN;
+        IF CODEUNIT.RUN(CODEUNIT::"Job Queue - Send Notification",Rec) THEN;
       END;
     END;
 
+    [External]
     PROCEDURE GetTimeout@10() : Integer;
     BEGIN
       IF "Timeout (sec.)" > 0 THEN
@@ -558,21 +672,28 @@
     VAR
       JobQueueDispatcher@1001 : Codeunit 448;
     BEGIN
-      IF (Status <> Status::Ready) AND (NewStatus = Status::Ready) THEN BEGIN
-        "Last Ready State" := CURRENTDATETIME;
-        "Earliest Start Date/Time" := JobQueueDispatcher.CalcInitialRunTime(Rec,CURRENTDATETIME);
-        "User ID" := USERID;
-        "No. of Attempts to Run" := 0;
-        CODEUNIT.RUN(CODEUNIT::"Job Queue - Enqueue",Rec);
-      END;
-      IF (Status IN [Status::Ready,Status::"In Process"]) AND (NewStatus = Status::"On Hold") THEN BEGIN
-        CancelTask("System Task ID");
-        CLEAR("System Task ID");
+      IF NewStatus = Status THEN
+        EXIT;
+      CASE NewStatus OF
+        Status::Ready:
+          BEGIN
+            SetDefaultValues;
+            IF "On Hold Due to Inactivity" THEN
+              "Earliest Start Date/Time" :=
+                JobQueueDispatcher.CalcNextRunTimeForRecurringJob(Rec,CURRENTDATETIME)
+            ELSE
+              "Earliest Start Date/Time" := JobQueueDispatcher.CalcInitialRunTime(Rec,CURRENTDATETIME);
+            EnqueueTask;
+          END;
+        Status::"On Hold":
+          CancelTask;
       END;
       Status := NewStatus;
+      "On Hold Due to Inactivity" := FALSE;
       MODIFY;
     END;
 
+    [External]
     PROCEDURE ShowStatusMsg@15(JQID@1000 : GUID);
     VAR
       JobQueueEntry@1001 : Record 472;
@@ -588,6 +709,7 @@
         END;
     END;
 
+    [External]
     PROCEDURE LookupRecordToProcess@16();
     VAR
       RecRef@1002 : RecordRef;
@@ -603,6 +725,7 @@
       PAGE.RUN(0,RecVariant);
     END;
 
+    [External]
     PROCEDURE LookupObjectID@19(VAR NewObjectID@1000 : Integer) : Boolean;
     VAR
       AllObjWithCaption@1002 : Record 2000000058;
@@ -643,13 +766,11 @@
 
     LOCAL PROCEDURE CheckStartAndExpirationDateTime@24();
     BEGIN
-      IF ("Expiration Date/Time" <> 0DT) AND
-         ("Earliest Start Date/Time" <> 0DT) AND
-         ("Earliest Start Date/Time" >= "Expiration Date/Time")
-      THEN
+      IF IsExpired("Earliest Start Date/Time") THEN
         ERROR(ExpiresBeforeStartErr,FIELDCAPTION("Expiration Date/Time"),FIELDCAPTION("Earliest Start Date/Time"));
     END;
 
+    [External]
     PROCEDURE GetReportParameters@17() : Text;
     VAR
       InStr@1000 : InStream;
@@ -667,6 +788,7 @@
       EXIT(Params);
     END;
 
+    [Internal]
     PROCEDURE SetReportParameters@20(Params@1002 : Text);
     VAR
       OutStr@1001 : OutStream;
@@ -684,6 +806,7 @@
       MODIFY;
     END;
 
+    [Internal]
     PROCEDURE RunReportRequestPage@18();
     VAR
       Params@1000 : Text;
@@ -699,23 +822,30 @@
         SetReportParameters(Params);
     END;
 
-    PROCEDURE ScheduleJobQueueEntry@21(CodeunitID@1000 : Integer;RecordIDToProcess@1001 : RecordID);
+    [External]
+    PROCEDURE ScheduleJobQueueEntry@54(CodeunitID@1001 : Integer;RecordIDToProcess@1000 : RecordID);
+    BEGIN
+      ScheduleJobQueueEntryWithParameters(CodeunitID,RecordIDToProcess,'');
+    END;
+
+    [External]
+    PROCEDURE ScheduleJobQueueEntryWithParameters@21(CodeunitID@1000 : Integer;RecordIDToProcess@1001 : RecordID;JobParameter@1002 : Text[250]);
     BEGIN
       INIT;
-      ID := CREATEGUID;
       "Earliest Start Date/Time" := CREATEDATETIME(TODAY,TIME);
       "Object Type to Run" := "Object Type to Run"::Codeunit;
       "Object ID to Run" := CodeunitID;
       "Record ID to Process" := RecordIDToProcess;
       "Run in User Session" := FALSE;
       Priority := 1000;
-      CODEUNIT.RUN(CODEUNIT::"Job Queue - Enqueue",Rec);
+      "Parameter String" := JobParameter;
+      EnqueueTask;
     END;
 
+    [External]
     PROCEDURE ScheduleJobQueueEntryForLater@33(CodeunitID@1000 : Integer;StartDateTime@1001 : DateTime;JobQueueCategoryCode@1002 : Code[10];JobParameter@1003 : Text);
     BEGIN
       INIT;
-      ID := CREATEGUID;
       "Earliest Start Date/Time" := StartDateTime;
       "Object Type to Run" := "Object Type to Run"::Codeunit;
       "Object ID to Run" := CodeunitID;
@@ -725,9 +855,10 @@
       "Maximum No. of Attempts to Run" := 3;
       "Rerun Delay (sec.)" := 60;
       "Parameter String" := COPYSTR(JobParameter,1,MAXSTRLEN("Parameter String"));
-      CODEUNIT.RUN(CODEUNIT::"Job Queue - Enqueue",Rec);
+      EnqueueTask;
     END;
 
+    [External]
     PROCEDURE GetStartingDateTime@27(Date@1000 : DateTime) : DateTime;
     BEGIN
       IF "Reference Starting Time" = 0DT THEN
@@ -735,6 +866,7 @@
       EXIT(CREATEDATETIME(DT2DATE(Date),DT2TIME("Reference Starting Time")));
     END;
 
+    [External]
     PROCEDURE GetEndingDateTime@30(Date@1000 : DateTime) : DateTime;
     BEGIN
       IF "Reference Starting Time" = 0DT THEN
@@ -748,6 +880,7 @@
       EXIT(CREATEDATETIME(DT2DATE(Date) + 1,"Ending Time"));
     END;
 
+    [External]
     PROCEDURE ScheduleRecurrentJobQueueEntry@25(ObjType@1001 : Option;ObjID@1002 : Integer;RecId@1000 : RecordID);
     BEGIN
       RESET;
@@ -758,26 +891,34 @@
       LOCKTABLE;
 
       IF NOT FINDFIRST THEN BEGIN
-        CLEAR(Rec);
-        "Earliest Start Date/Time" := CREATEDATETIME(TODAY,TIME);
+        InitRecurringJob(5);
         "Object Type to Run" := ObjType;
         "Object ID to Run" := ObjID;
         "Record ID to Process" := RecId;
-        "Recurring Job" := TRUE;
-        "Run on Mondays" := TRUE;
-        "Run on Tuesdays" := TRUE;
-        "Run on Wednesdays" := TRUE;
-        "Run on Thursdays" := TRUE;
-        "Run on Fridays" := TRUE;
-        "Run on Saturdays" := TRUE;
-        "Run on Sundays" := TRUE;
         "Starting Time" := 080000T;
         "Maximum No. of Attempts to Run" := 3;
-        "No. of Minutes between Runs" := 5;
-        CODEUNIT.RUN(CODEUNIT::"Job Queue - Enqueue",Rec);
+        EnqueueTask;
       END;
     END;
 
+    [External]
+    PROCEDURE InitRecurringJob@47(NoofMinutesbetweenRuns@1000 : Integer);
+    BEGIN
+      INIT;
+      CLEAR(ID); // "Job Queue - Enqueue" is to define new ID
+      "Recurring Job" := TRUE;
+      "Run on Mondays" := TRUE;
+      "Run on Tuesdays" := TRUE;
+      "Run on Wednesdays" := TRUE;
+      "Run on Thursdays" := TRUE;
+      "Run on Fridays" := TRUE;
+      "Run on Saturdays" := TRUE;
+      "Run on Sundays" := TRUE;
+      "No. of Minutes between Runs" := NoofMinutesbetweenRuns;
+      "Earliest Start Date/Time" := CURRENTDATETIME;
+    END;
+
+    [External]
     PROCEDURE FindJobQueueEntry@23(ObjType@1002 : Option;ObjID@1001 : Integer) : Boolean;
     BEGIN
       RESET;
@@ -786,65 +927,19 @@
       EXIT(FINDFIRST);
     END;
 
-    PROCEDURE "#####Fashion#####"@5079201();
-    BEGIN
-    END;
-
-    PROCEDURE RunJobQueueManually_FN@5079200(VAR JobQueueEntry_PT@5079200 : Record 472);
+    [Internal]
+    PROCEDURE GetDefaultDescription@28() : Text[250];
     VAR
-      AllObjWithCaption@5079204 : Record 2000000058;
-      WinAccControl@5079203 : Record 2000000053;
-      JobQueueStartCodeunit_LC@5079201 : Codeunit 449;
-      HasPermission@5079202 : Boolean;
-      Text001_L@5079205 : TextConst 'DEU=Aufgabenwarteschlangenposten ausgeführt.;ENU=Job Queue Entry started.';
-    BEGIN
-      // Fashion FN FL 24.04.15...
-      // Kopie der Fkt. aus C449 "Job Queue Start Codeunit", OnRun Trigger
-      // Auskommentierung nachfolgend... :
-
-      WITH JobQueueEntry_PT DO BEGIN
-      //!!  IF NOT "Run in User Session" THEN BEGIN
-      //!!    HasPermission := WinAccControl.ISEMPTY;
-      //!!    IF NOT HasPermission THEN
-      //!!      HasPermission := HasWinPermission("User ID","Object Type to Run","Object ID to Run");
-      //!!    IF NOT HasPermission THEN BEGIN
-      //!!      IF AllObjWithCaption.GET("Object Type to Run","Object ID to Run") THEN;
-      //!!      ERROR(Text001,"User ID","Object Type to Run","Object ID to Run",AllObjWithCaption."Object Caption");
-      //!!    END;
-      //!!  END;
-
-        CASE "Object Type to Run" OF
-          "Object Type to Run"::Codeunit:
-            CODEUNIT.RUN("Object ID to Run",JobQueueEntry_PT);
-          "Object Type to Run"::Report:
-            // Fashion FN TB 13.07.16 ...
-            JobQueueStartCodeunit_LC.RunReportManually("Object ID to Run",JobQueueEntry_PT);
-            //statt: REPORT.RUN("Object ID to Run",FALSE);
-            // ... Fashion FN TB 13.07.16
-        END;
-      END;
-
-      // Commit any remaining transactions from the target codeunit\report. This is necessary due
-      // to buffered record insertion which may not have surfaced errors in CODEUNIT.RUN above.
-      COMMIT;
-
-
-      MESSAGE(Text001_L);
-      // ...Fashion FN FL 24.04.15
-    END;
-
-    PROCEDURE GetDefaultDescription@28() : Text[50];
-    VAR
-      DefaultDescription@1004 : Text[50];
+      DefaultDescription@1004 : Text[250];
     BEGIN
       CALCFIELDS("Object Caption to Run");
-      DefaultDescription := COPYSTR("Object Caption to Run",1,50);
+      DefaultDescription := COPYSTR("Object Caption to Run",1,MAXSTRLEN(DefaultDescription));
       IF "Object Type to Run" <> "Object Type to Run"::Report THEN
         EXIT(DefaultDescription);
       EXIT(GetDefaultDescriptionFromReportRequestPage(DefaultDescription));
     END;
 
-    LOCAL PROCEDURE GetDefaultDescriptionFromReportRequestPage@29(DefaultDescription@1004 : Text[50]) : Text[50];
+    LOCAL PROCEDURE GetDefaultDescriptionFromReportRequestPage@29(DefaultDescription@1004 : Text[250]) : Text[250];
     VAR
       AccScheduleName@1005 : Record 84;
       XMLDOMManagement@1003 : Codeunit 6224;
@@ -873,6 +968,7 @@
       EXIT(AccScheduleName.Description);
     END;
 
+    [External]
     PROCEDURE IsToReportInbox@22() : Boolean;
     BEGIN
       EXIT(
@@ -881,14 +977,43 @@
                                   "Report Output Type"::Excel]));
     END;
 
+    LOCAL PROCEDURE UpdateDocumentSentHistory@58();
+    VAR
+      O365DocumentSentHistory@1001 : Record 2158;
     BEGIN
-    {
-      Fashion NOT (Benachrichtigung)
+      IF ("Object Type to Run" = "Object Type to Run"::Codeunit) AND ("Object ID to Run" = CODEUNIT::"Document-Mailing") THEN
+        IF (Status = Status::Error) OR (Status = Status::Finished) THEN BEGIN
+          O365DocumentSentHistory.SETRANGE("Job Queue Entry ID",ID);
+          IF NOT O365DocumentSentHistory.FINDFIRST THEN
+            EXIT;
 
-      BEDAV FL 24.04.15 RunJobQueueManually
-      BEDAV SF 16.03.16 new field 5079304 -->Alte Daten löschen
-      BEDAV TB 13.07.16 #703 Anpassung Aufruf von Reports in RunJobQueueManually
-    }
+          IF Status = Status::Error THEN
+            O365DocumentSentHistory.SetStatusAsFailed
+          ELSE
+            O365DocumentSentHistory.SetStatusAsSuccessfullyFinished;
+        END;
+    END;
+
+    [External]
+    PROCEDURE FilterInactiveOnHoldEntries@53();
+    BEGIN
+      RESET;
+      SETRANGE(Status,Status::"On Hold");
+      SETRANGE("On Hold Due to Inactivity",TRUE);
+    END;
+
+    [External]
+    PROCEDURE DoesJobNeedToBeRun@49() Result : Boolean;
+    BEGIN
+      OnFindingIfJobNeedsToBeRun(Result);
+    END;
+
+    [Integration(TRUE)]
+    LOCAL PROCEDURE OnFindingIfJobNeedsToBeRun@50(VAR Result@1000 : Boolean);
+    BEGIN
+    END;
+
+    BEGIN
     END.
   }
 }

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.08.17;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00.00.18197,FN6.02;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -986,13 +986,8 @@
     { 29  ;   ;Vendor No.          ;Code20        ;TableRelation=Vendor;
                                                    CaptionML=[DEU=Kreditorennr.;
                                                               ENU=Vendor No.] }
-    { 30  ;   ;Vendor Item No.     ;Text35        ;OnValidate=BEGIN
-                                                                "Vendor Item No." := UPPERCASE("Vendor Item No.");   // Fashion
-                                                              END;
-
-                                                   CaptionML=[DEU=Kred.-Artikelnr.;
-                                                              ENU=Vendor Item No.];
-                                                   Description=FN Text20 -> Text35 }
+    { 30  ;   ;Vendor Item No.     ;Text20        ;CaptionML=[DEU=Kred.-Artikelnr.;
+                                                              ENU=Vendor Item No.] }
     { 31  ;   ;Fault Reason Code   ;Code10        ;TableRelation="Fault Reason Code";
                                                    OnValidate=VAR
                                                                 FaultReasonCode@1000 : Record 5917;
@@ -1410,6 +1405,7 @@
       Text059@1102601002 : TextConst 'DEU=Die Standardgarantiedauer ist negativ. Die Garantie kann nicht aktiviert werden.;ENU=Default warranty duration is negative. The warranty cannot be activated.';
       Text060@1015 : TextConst 'DEU=Sie haben unter Umständen eine Dimension geändert.\\Möchten Sie die Zeilen aktualisieren?;ENU=You may have changed a dimension.\\Do you want to update the lines?';
 
+    [External]
     PROCEDURE SetUpNewLine@7();
     BEGIN
       IF ServHeader.GET("Document Type","Document No.") THEN BEGIN
@@ -1420,6 +1416,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE SetServHeader@8(VAR NewServHeader@1000 : Record 5900);
     BEGIN
       ServHeader := NewServHeader;
@@ -1431,6 +1428,7 @@
         ServHeader.GET("Document Type","Document No.");
     END;
 
+    [External]
     PROCEDURE CheckWarranty@3(Date@1000 : Date);
     VAR
       WarrantyLabor@1001 : Boolean;
@@ -1521,6 +1519,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE CalculateResponseDateTime@1(OrderDate@1000 : Date;OrderTime@1001 : Time);
     VAR
       CalChange@1007 : Record 7602;
@@ -1827,6 +1826,7 @@
         ServHeader3.MODIFY;
     END;
 
+    [External]
     PROCEDURE AssistEditSerialNo@10();
     VAR
       ItemLedgEntry@1000 : Record 32;
@@ -1854,6 +1854,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE SetHideDialogBox@4(DialogBoxVar@1000 : Boolean);
     BEGIN
       HideDialogBox := DialogBoxVar;
@@ -1873,6 +1874,7 @@
       EXIT(TRUE);
     END;
 
+    [External]
     PROCEDURE ShowComments@11(Type@1000 : 'General,Fault,Resolution,Accessory,Internal,Service Item Loaner');
     BEGIN
       ServHeader.GET("Document Type","Document No.");
@@ -2004,6 +2006,7 @@
       EXIT(ServMgtSetup."Default Response Time (Hours)");
     END;
 
+    [External]
     PROCEDURE UpdateResponseTimeHours@15();
     BEGIN
       IF NOT SkipResponseTimeHrsUpdate THEN BEGIN
@@ -2018,6 +2021,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE UpdateServiceOrderChangeLog@16(VAR OldServItemLine@1000 : Record 5901);
     BEGIN
       IF "Response Date" <> OldServItemLine."Response Date" THEN
@@ -2030,6 +2034,7 @@
         ServLogMgt.ServHeaderRepairStatusChange(Rec,OldServItemLine);
     END;
 
+    [External]
     PROCEDURE CreateDim@26(Type1@1007 : Integer;No1@1005 : Code[20];Type2@1004 : Integer;No2@1003 : Code[20];Type3@1009 : Integer;No3@1002 : Code[20]);
     VAR
       SourceCodeSetup@1006 : Record 242;
@@ -2054,10 +2059,9 @@
       "Shortcut Dimension 2 Code" := '';
 
       "Dimension Set ID" :=
-        DimMgt.GetDefaultDimID(
-          TableID,No,SourceCodeSetup."Service Management",
-          "Shortcut Dimension 1 Code","Shortcut Dimension 2 Code",
-          ServHeader."Dimension Set ID",DATABASE::"Service Header");
+        DimMgt.GetRecDefaultDimID(
+          Rec,CurrFieldNo,TableID,No,SourceCodeSetup."Service Management",
+          "Shortcut Dimension 1 Code","Shortcut Dimension 2 Code",ServHeader."Dimension Set ID",DATABASE::"Service Header");
       DimMgt.UpdateGlobalDimFromDimSetID("Dimension Set ID","Shortcut Dimension 1 Code","Shortcut Dimension 2 Code");
     END;
 
@@ -2066,6 +2070,7 @@
       DimMgt.ValidateShortcutDimValues(FieldNumber,ShortcutDimCode,"Dimension Set ID");
     END;
 
+    [External]
     PROCEDURE ShowDimensions@25();
     VAR
       OldDimSetID@1000 : Integer;
@@ -2092,6 +2097,7 @@
       EXIT(ServLine.FIND('-'));
     END;
 
+    [External]
     PROCEDURE UpdateAllLineDim@41(NewParentDimSetID@1000 : Integer;OldParentDimSetID@1001 : Integer);
     VAR
       NewDimSetID@1002 : Integer;
@@ -2119,6 +2125,7 @@
         UNTIL ServLine.NEXT = 0;
     END;
 
+    [External]
     PROCEDURE SetServItemInfo@17(ServItem@1000 : Record 5940);
     BEGIN
       "Item No." := ServItem."Item No.";

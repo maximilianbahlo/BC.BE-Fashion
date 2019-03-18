@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -13,19 +13,23 @@
     SaveValues=Yes;
     LinksAllowed=No;
     PageType=CardPart;
-    OnInit=BEGIN
+    OnInit=VAR
+             AccountingPeriod@1000 : Record 50;
+           BEGIN
              PeriodVisible := TRUE;
              NoOfColumns := 2;
 
-             IF CURRENTCLIENTTYPE = CLIENTTYPE::Phone THEN BEGIN
+             IF (ClientTypeManagement.GetCurrentClientType = CLIENTTYPE::Phone) OR AccountingPeriod.ISEMPTY THEN BEGIN
                NoOfColumns := 1;
                PeriodVisible := FALSE;
              END;
            END;
 
     OnOpenPage=BEGIN
-                 TrialBalanceMgt.LoadData(Descriptions,Values,PeriodCaptionTxt,NoOfColumns);
-                 SetStyles;
+                 IF TryLoadTrialBalanceData THEN
+                   SetStyles
+                 ELSE
+                   IsError := TRUE;
                END;
 
     ActionList=ACTIONS
@@ -39,6 +43,7 @@
                       ToolTipML=[DEU=Zeigt die Informationen auf Grundlage der Vorperiode an. Wenn Sie das Feld "Anzeigen nach" auf "Tag" festlegen, wird der Datumsfilter auf den Vortag geändert.;
                                  ENU=Show the information based on the previous period. If you set the View by field to Day, the date filter changes to the day before.];
                       ApplicationArea=#Basic,#Suite;
+                      Visible=NOT IsError;
                       Image=PreviousRecord;
                       OnAction=BEGIN
                                  TrialBalanceMgt.PreviousPeriod(Descriptions,Values,PeriodCaptionTxt,NoOfColumns);
@@ -54,11 +59,23 @@
                       ToolTipML=[DEU=Zeigen Sie die Informationen auf Grundlage der Folgeperiode an. Wenn Sie das Feld "Anzeigen nach" auf "Tag" festlegen, wird der Datumsfilter auf den Vortag geändert.;
                                  ENU=Show the information based on the next period. If you set the View by field to Day, the date filter changes to the day before.];
                       ApplicationArea=#Basic,#Suite;
+                      Visible=NOT IsError;
                       Image=NextRecord;
                       OnAction=BEGIN
                                  TrialBalanceMgt.NextPeriod(Descriptions,Values,PeriodCaptionTxt,NoOfColumns);
                                  SetStyles;
                                  CurrPage.UPDATE;
+                               END;
+                                }
+      { 1       ;1   ;Action    ;
+                      Name=Setup;
+                      ApplicationArea=#Basic,#Suite;
+                      Image=Setup;
+                      OnAction=VAR
+                                 TrialBalanceSetup@1000 : Page 1394;
+                               BEGIN
+                                 IF TrialBalanceSetup.RUNMODAL <> ACTION::Cancel THEN
+                                   CurrPage.UPDATE;
                                END;
                                 }
       { 47      ;1   ;Action    ;
@@ -86,12 +103,24 @@
     { 46  ;0   ;Container ;
                 ContainerType=ContentArea }
 
+    { 234 ;1   ;Group     ;
+                GroupType=GridLayout }
+
+    { 3   ;2   ;Group     ;
+                Visible=IsError;
+                GroupType=Group }
+
+    { 2   ;3   ;Field     ;
+                ApplicationArea=#All;
+                SourceExpr=GETLASTERRORTEXT }
+
     { 45  ;1   ;Group     ;
                 Editable=FALSE;
                 GroupType=GridLayout;
                 Layout=Columns }
 
     { 44  ;2   ;Group     ;
+                Visible=NOT IsError;
                 GroupType=Group }
 
     { 43  ;3   ;Field     ;
@@ -163,6 +192,7 @@
                 ShowCaption=No }
 
     { 33  ;2   ;Group     ;
+                Visible=NOT IsError;
                 GroupType=Group }
 
     { 32  ;3   ;Field     ;
@@ -284,7 +314,7 @@
                 ShowCaption=No }
 
     { 22  ;2   ;Group     ;
-                Visible=PeriodVisible;
+                Visible=PeriodVisible AND (NOT IsError);
                 GroupType=Group }
 
     { 21  ;3   ;Field     ;
@@ -410,6 +440,7 @@
   {
     VAR
       TrialBalanceMgt@1014 : Codeunit 1318;
+      ClientTypeManagement@1015 : Codeunit 4;
       Descriptions@1013 : ARRAY [9] OF Text[80];
       Values@1012 : ARRAY [9,2] OF Decimal;
       PeriodCaptionTxt@1011 : ARRAY [2] OF Text;
@@ -424,6 +455,7 @@
       InstructionMsg@1002 : TextConst '@@@="%1=message about the number of periods displayed, if not running on phone client";DEU=Dieses Diagramm bietet eine schnelle Übersicht über die finanzielle Leistung Ihres Unternehmens%1. Das Diagramm ist eine vereinfachte Version des Diagramms für die Fiburohbilanz. Die Abbildung "Umsätze, gesamt" entspricht der Summe in Ihrem Kontenplan.;ENU=This chart provides a quick overview of the financial performance of your company%1. The chart is a simplified version of the G/L Trial Balance chart. The Total Revenue figure corresponds to the total in your chart of accounts.';
       PeriodsMsg@1001 : TextConst 'DEU=, angezeigt in zwei Perioden;ENU=, displayed in two periods';
       NoOfColumns@1005 : Integer;
+      IsError@1008 : Boolean;
 
     LOCAL PROCEDURE SetStyles@5();
     BEGIN
@@ -448,6 +480,12 @@
     LOCAL PROCEDURE GetCaptionForDrillDownTooltip@1(Description@1000 : Text;DatePeriod@1001 : Text) : Text;
     BEGIN
       EXIT('3,' + STRSUBSTNO('%1 (%2)',Description,DatePeriod));
+    END;
+
+    [TryFunction]
+    LOCAL PROCEDURE TryLoadTrialBalanceData@11();
+    BEGIN
+      TrialBalanceMgt.LoadData(Descriptions,Values,PeriodCaptionTxt,NoOfColumns);
     END;
 
     BEGIN

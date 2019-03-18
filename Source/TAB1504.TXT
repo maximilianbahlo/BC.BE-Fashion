@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=15.09.15;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW19.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -108,6 +108,7 @@
       ActiveInstancesWillBeArchivedQst@1000 : TextConst 'DEU=Möchten Sie wirklich alle Workflowschritt-Instanzen im Workflow archivieren?;ENU=Are you sure you want to archive all workflow step instances in the workflow?';
       NothingToArchiveMsg@1001 : TextConst 'DEU=Es sind keine Objekte zum Archivieren vorhanden.;ENU=There is nothing to archive.';
 
+    [External]
     PROCEDURE MoveForward@5(Variant@1003 : Variant);
     VAR
       NextWorkflowStepInstance@1000 : Record 1504;
@@ -134,6 +135,7 @@
         SetTableRelationValues(RecRef);
     END;
 
+    [External]
     PROCEDURE TableRelationValuesExist@3(RecRef@1000 : RecordRef) : Boolean;
     VAR
       WorkflowTableRelationValue@1001 : Record 1506;
@@ -143,6 +145,7 @@
       EXIT(NOT WorkflowTableRelationValue.ISEMPTY);
     END;
 
+    [External]
     PROCEDURE SetTableRelationValues@6(RecRef@1000 : RecordRef);
     VAR
       WorkflowTableRelation@1002 : Record 1505;
@@ -162,6 +165,7 @@
         UNTIL WorkflowTableRelation.NEXT = 0;
     END;
 
+    [External]
     PROCEDURE MatchesRecordValues@7(RecRef@1003 : RecordRef) : Boolean;
     VAR
       WorkflowTableRelationValue@1002 : Record 1506;
@@ -189,6 +193,7 @@
       EXIT(FALSE);
     END;
 
+    [External]
     PROCEDURE ArchiveActiveInstances@1(Workflow@1000 : Record 1501);
     VAR
       WorkflowStepInstanceArchive@1001 : Record 1530;
@@ -206,6 +211,7 @@
         END;
     END;
 
+    [External]
     PROCEDURE ToString@2() : Text;
     BEGIN
       EXIT(STRSUBSTNO('%1,%2,%3,%4,%5,%6',
@@ -220,6 +226,7 @@
       WorkflowRule.DELETEALL;
     END;
 
+    [External]
     PROCEDURE FindWorkflowRules@19(VAR WorkflowRule@1000 : Record 1524) : Boolean;
     BEGIN
       WorkflowRule.SETRANGE("Workflow Code","Workflow Code");
@@ -228,6 +235,7 @@
       EXIT(NOT WorkflowRule.ISEMPTY);
     END;
 
+    [External]
     PROCEDURE BuildTempWorkflowTree@8(WorkflowInstanceId@1000 : GUID);
     VAR
       NewStepId@1004 : Integer;

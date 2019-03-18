@@ -2,13 +2,21 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.15;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW19.00,FN6.02,EDI;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
     DataCaptionFields=Code,Description;
+    OnInsert=BEGIN
+               SetLastDateTimeModified;
+             END;
+
+    OnModify=BEGIN
+               SetLastDateTimeModified;
+             END;
+
     OnDelete=BEGIN
                UnitOfMeasureTranslation.SETRANGE(Code,Code);
                UnitOfMeasureTranslation.DELETEALL;
@@ -32,30 +40,18 @@
                                                               ENU=Description] }
     { 3   ;   ;International Standard Code;Code10 ;CaptionML=[DEU=Internationaler Standardcode;
                                                               ENU=International Standard Code] }
-    { 5079440;;EDI Unit of Measure Code;Text3     ;OnValidate=VAR
-                                                                UnitOfMeasure_LT@5079200 : Record 204;
-                                                                Text001_L@5079201 : TextConst 'DEU=%1 %2 wird bereits für %3 %4 verwendet.;ENU=%1 %2 is already in use for %3 %4.';
-                                                              BEGIN
-                                                                // Fashion...
-                                                                IF "EDI Unit of Measure Code" <> '' THEN BEGIN
-                                                                  UnitOfMeasure_LT.RESET;
-                                                                  UnitOfMeasure_LT.SETFILTER(Code,'<>%1',Code);
-                                                                  UnitOfMeasure_LT.SETRANGE("EDI Unit of Measure Code","EDI Unit of Measure Code");
-                                                                  IF UnitOfMeasure_LT.FINDFIRST THEN
-                                                                    ERROR(Text001_L,FIELDCAPTION("EDI Unit of Measure Code"),"EDI Unit of Measure Code",TABLECAPTION,UnitOfMeasure_LT.Code);
-                                                                END;
-                                                                // ...Fashion
-                                                              END;
-
-                                                   CaptionML=[DEU=EDI Einheitencode;
-                                                              ENU=EDI Unit of Measure Code];
-                                                   Description=FN EDI }
+    { 4   ;   ;Symbol              ;Text10        ;CaptionML=[DEU=Symbol;
+                                                              ENU=Symbol] }
+    { 5   ;   ;Last Modified Date Time;DateTime   ;CaptionML=[DEU=Datum/Uhrzeit der letzten Änderung;
+                                                              ENU=Last Modified Date Time];
+                                                   Editable=No }
+    { 8000;   ;Id                  ;GUID          ;CaptionML=[DEU=ID;
+                                                              ENU=Id] }
   }
   KEYS
   {
     {    ;Code                                    ;Clustered=Yes }
     {    ;Description                              }
-    {    ;EDI Unit of Measure Code                ;MaintainSIFTIndex=No }
   }
   FIELDGROUPS
   {
@@ -76,10 +72,36 @@
         Item.MODIFYALL("Base Unit of Measure",Code,TRUE);
     END;
 
+    PROCEDURE GetDescriptionInCurrentLanguage@2() : Text[10];
+    VAR
+      Language@1000 : Record 8;
+      UnitOfMeasureTranslation@1001 : Record 5402;
     BEGIN
-    {
-      Fashion Keys:  EDI Unit of Measure Code
-    }
+      IF UnitOfMeasureTranslation.GET(Code,Language.GetUserLanguage) THEN
+        EXIT(UnitOfMeasureTranslation.Description);
+      EXIT(Description);
+    END;
+
+    PROCEDURE CreateListInCurrentLangauage@3(VAR TempUnitOfMeasure@1000 : TEMPORARY Record 204);
+    VAR
+      UnitOfMeasure@1001 : Record 204;
+    BEGIN
+      IF UnitOfMeasure.FINDSET THEN
+        REPEAT
+          TempUnitOfMeasure := UnitOfMeasure;
+          TempUnitOfMeasure.Description := UnitOfMeasure.GetDescriptionInCurrentLanguage;
+          TempUnitOfMeasure.INSERT;
+        UNTIL UnitOfMeasure.NEXT = 0;
+    END;
+
+    LOCAL PROCEDURE SetLastDateTimeModified@4();
+    VAR
+      DateFilterCalc@1000 : Codeunit 358;
+    BEGIN
+      "Last Modified Date Time" := DateFilterCalc.ConvertToUtcDateTime(CURRENTDATETIME);
+    END;
+
+    BEGIN
     END.
   }
 }

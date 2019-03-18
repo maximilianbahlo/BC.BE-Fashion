@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=27.10.17;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00.00.18976;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -108,6 +108,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE Initialize@2(NewFromDate@1001 : Date;NewToDate@1000 : Date;NewMPS@1003 : Boolean;NewMRP@1002 : Boolean;NewRespectPlanningParm@1004 : Boolean);
     BEGIN
       FromDate := NewFromDate;
@@ -120,6 +121,7 @@
       CheckPreconditions;
     END;
 
+    [External]
     PROCEDURE Finalize@3();
     VAR
       ReservMgt@1000 : Codeunit 99000845;
@@ -170,6 +172,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE SetTemplAndWorksheet@6(TemplateName@1000 : Code[10];WorksheetName@1001 : Code[10];NetChange2@1002 : Boolean);
     BEGIN
       CurrTemplateName := TemplateName;
@@ -250,6 +253,7 @@
       EXIT(MRP);
     END;
 
+    [External]
     PROCEDURE SetParm@59(Forecast@1000 : Code[10];ExclBefore@1001 : Date;VAR Item2@1002 : Record 27);
     BEGIN
       UseForecast := Forecast;
@@ -257,16 +261,19 @@
       Item.COPY(Item2);
     END;
 
+    [External]
     PROCEDURE SetResiliencyOn@64();
     BEGIN
       InvtProfileOffsetting.SetResiliencyOn;
     END;
 
+    [External]
     PROCEDURE GetResiliencyError@62(VAR PlanningErrorLogEntry@1000 : Record 5430) : Boolean;
     BEGIN
       EXIT(InvtProfileOffsetting.GetResiliencyError(PlanningErrorLogEntry));
     END;
 
+    [External]
     PROCEDURE ClearInvtProfileOffsetting@10();
     BEGIN
       CLEAR(InvtProfileOffsetting);

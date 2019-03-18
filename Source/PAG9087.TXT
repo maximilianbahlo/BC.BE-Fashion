@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=26.09.17;
+    Date=21.12.17;
     Time=12:00:00;
-    Version List=NAVW110.00.00.18609;
+    Version List=NAVW111.00.00.19846;
   }
   PROPERTIES
   {
@@ -107,6 +107,7 @@
                            ENU=Reserved Receipt];
                 ToolTipML=[DEU=Gibt an, wie viele Einheiten des Artikels in der Verkaufszeile auf eingehenden Belegen reserviert sind.;
                            ENU=Specifies how many units of the item on the sales line are reserved on incoming receipts.];
+                ApplicationArea=#Advanced;
                 DecimalPlaces=0:5;
                 SourceExpr=SalesInfoPaneMgt.CalcReservedRequirements(Rec) }
 
@@ -116,6 +117,7 @@
                            ENU=Gross Requirements];
                 ToolTipML=[DEU=Gibt für den Artikel in der Verkaufszeile den abhängigen Bedarf plus unabhängigen Bedarf an. Der abhängige Bedarf stammt aus Fertigungsauftragskomponenten aller Status, Montageauftragskomponenten und Planzeilen. Der unabhängige Bedarf stammt aus Verkaufsaufträgen, Umlagerungsaufträgen, Serviceaufträgen, Projektaufgaben und Absatzplanung.;
                            ENU=Specifies, for the item on the sales line, dependent demand plus independent demand. Dependent demand comes production order components of all statuses, assembly order components, and planning lines. Independent demand comes from sales orders, transfer orders, service orders, job tasks, and production forecasts.];
+                ApplicationArea=#Advanced;
                 DecimalPlaces=0:5;
                 SourceExpr=SalesInfoPaneMgt.CalcGrossRequirements(Rec) }
 
@@ -125,6 +127,7 @@
                            ENU=Reserved Requirements];
                 ToolTipML=[DEU=Gibt für den Artikel in der Verkaufszeile an, wie viele Einheiten in Bedarfsdatensätzen reserviert sind.;
                            ENU=Specifies, for the item on the sales line, how many are reserved on demand records.];
+                ApplicationArea=#Advanced;
                 DecimalPlaces=0:5;
                 SourceExpr=SalesInfoPaneMgt.CalcReservedDemand(Rec) }
 
@@ -174,8 +177,8 @@
                 DrillDown=Yes;
                 CaptionML=[DEU=VK-Preise;
                            ENU=Sales Prices];
-                ToolTipML=[DEU=Legt fest, wie viele Sonderpreise Sie für die Verkaufszeile gewähren. Wählen Sie den Wert, um die speziellen Verkaufspreise anzuzeigen.;
-                           ENU=Specifies how many special prices you grant for the sales line. Choose the value to see the special sales prices.];
+                ToolTipML=[DEU=Gibt spezielle Verkaufspreise an, die Sie gewähren, wenn bestimmte Bedingungen erfüllt sind, wie etwa Debitor, Menge oder Enddatum. Die Preisvereinbarungen können für individuelle Debitoren, für eine Gruppe von Debitoren, für alle Debitoren oder für eine Kampagne gelten.;
+                           ENU=Specifies special sales prices that you grant when certain conditions are met, such as customer, quantity, or ending date. The price agreements can be for individual customers, for a group of customers, for all customers or for a campaign.];
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr=SalesInfoPaneMgt.CalcNoOfSalesPrices(Rec);
                 OnDrillDown=BEGIN

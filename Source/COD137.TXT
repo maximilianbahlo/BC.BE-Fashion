@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -57,35 +57,43 @@
       END;
     END;
 
+    [External]
     PROCEDURE EnqueueIncomingDoc@1(VAR IncomingDocument@1000 : Record 130);
-    VAR
-      JobQueueEntry@1002 : Record 472;
     BEGIN
       WITH IncomingDocument DO BEGIN
         IF NOT ("Job Queue Status" IN ["Job Queue Status"::" ","Job Queue Status"::Error]) THEN
           ERROR(WrongJobQueueStatusErr,"Entry No.");
         IF Status = Status::New THEN
           CODEUNIT.RUN(CODEUNIT::"Release Incoming Document",IncomingDocument);
+
         "Job Queue Status" := "Job Queue Status"::Scheduled;
-        "Job Queue Entry ID" := CREATEGUID;
+        "Job Queue Entry ID" := EnqueueJobEntry(IncomingDocument);
         MODIFY;
-        JobQueueEntry.ID := "Job Queue Entry ID";
-        JobQueueEntry."Object Type to Run" := JobQueueEntry."Object Type to Run"::Codeunit;
-        JobQueueEntry."Object ID to Run" := CODEUNIT::"OCR Inc. Doc. via Job Queue";
-        JobQueueEntry."Record ID to Process" := RECORDID;
-        JobQueueEntry."Job Queue Category Code" := '';
-        // Set Timeout to prevent the Job Queue from hanging (eg. as a result of a printer dialog).
-        JobQueueEntry."Maximum No. of Attempts to Run" := 10;
-        JobQueueEntry."Rerun Delay (sec.)" := 5;
-        JobQueueEntry.Priority := 1000;
-        JobQueueEntry.Description :=
-          COPYSTR(STRSUBSTNO(OCRSendReceiveDescriptionTxt,"Entry No."),1,MAXSTRLEN(JobQueueEntry.Description));
-        JobQueueEntry."Notify On Success" := TRUE;
-        CODEUNIT.RUN(CODEUNIT::"Job Queue - Enqueue",JobQueueEntry);
         MESSAGE(IncomingDocumentScheduledMsg,"Entry No.");
       END;
     END;
 
+    LOCAL PROCEDURE EnqueueJobEntry@3(IncomingDocument@1001 : Record 130) : GUID;
+    VAR
+      JobQueueEntry@1000 : Record 472;
+    BEGIN
+      WITH JobQueueEntry DO BEGIN
+        "Object Type to Run" := "Object Type to Run"::Codeunit;
+        "Object ID to Run" := CODEUNIT::"OCR Inc. Doc. via Job Queue";
+        "Record ID to Process" := IncomingDocument.RECORDID;
+        // Set Timeout to prevent the Job Queue from hanging (eg. as a result of a printer dialog).
+        "Maximum No. of Attempts to Run" := 10;
+        "Rerun Delay (sec.)" := 5;
+        Priority := 1000;
+        Description :=
+          COPYSTR(STRSUBSTNO(OCRSendReceiveDescriptionTxt,IncomingDocument."Entry No."),1,MAXSTRLEN(Description));
+        "Notify On Success" := TRUE;
+        CODEUNIT.RUN(CODEUNIT::"Job Queue - Enqueue",JobQueueEntry);
+        EXIT(ID);
+      END;
+    END;
+
+    [External]
     PROCEDURE CancelQueueEntry@2(VAR IncomingDocument@1000 : Record 130);
     VAR
       JobQueueEntry@1002 : Record 472;

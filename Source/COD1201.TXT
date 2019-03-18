@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -81,6 +81,7 @@
       UNTIL DataExchFieldGroupByLineNo.NEXT = 0;
     END;
 
+    [External]
     PROCEDURE ProcessAllLinesColumnMapping@8(DataExch@1001 : Record 1220;RecRef@1003 : RecordRef);
     VAR
       DataExchLineDef@1000 : Record 1227;
@@ -113,7 +114,7 @@
       CASE FORMAT(FieldRef.TYPE) OF
         'Text',
         'Code':
-          SetAndMergeTextCodeField(TransformedValue,FieldRef);
+          SetAndMergeTextCodeField(TransformedValue,FieldRef,DataExchFieldMapping."Overwrite Value");
         'Date':
           SetDateDecimalField(TransformedValue,DataExchField,FieldRef,DataExchColumnDef);
         'Decimal':
@@ -144,14 +145,14 @@
       END;
     END;
 
-    LOCAL PROCEDURE SetAndMergeTextCodeField@10(Value@1000 : Text;VAR FieldRef@1001 : FieldRef);
+    LOCAL PROCEDURE SetAndMergeTextCodeField@10(Value@1000 : Text;VAR FieldRef@1001 : FieldRef;OverwriteValue@1003 : Boolean);
     VAR
       CurrentLength@1002 : Integer;
     BEGIN
       CurrentLength := STRLEN(FORMAT(FieldRef.VALUE));
-      IF FieldRef.LENGTH = CurrentLength THEN
+      IF (FieldRef.LENGTH = CurrentLength) AND NOT OverwriteValue THEN
         EXIT;
-      IF CurrentLength = 0 THEN
+      IF (CurrentLength = 0) OR OverwriteValue THEN
         FieldRef.VALUE := COPYSTR(Value,1,FieldRef.LENGTH)
       ELSE
         FieldRef.VALUE := STRSUBSTNO('%1 %2',FORMAT(FieldRef.VALUE),COPYSTR(Value,1,FieldRef.LENGTH - CurrentLength - 1));

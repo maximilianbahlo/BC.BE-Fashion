@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=23.11.17;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00.00.19421;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -33,6 +33,7 @@
       Status1MonthOverdueTxt@1015 : TextConst 'DEU=1 Monat überfällig;ENU=1 month overdue';
       Status1QuarterOverdueTxt@1016 : TextConst 'DEU=1 Quartal überfällig;ENU=1 quarter overdue';
 
+    [Internal]
     PROCEDURE UpdateDataPerCustomer@7(VAR BusChartBuf@1000 : Record 485;CustomerNo@1007 : Code[20];VAR TempEntryNoAmountBuf@1002 : TEMPORARY Record 386);
     VAR
       PeriodIndex@1006 : Integer;
@@ -58,6 +59,7 @@
       END;
     END;
 
+    [Internal]
     PROCEDURE UpdateDataPerGroup@15(VAR BusChartBuf@1000 : Record 485;VAR TempEntryNoAmountBuf@1002 : TEMPORARY Record 386);
     VAR
       CustPostingGroup@1005 : Record 92;
@@ -80,7 +82,7 @@
             AddMeasure(CustPostingGroup.Code,GroupIndex,"Data Type"::Decimal,"Chart Type"::StackedColumn);
 
             TempEntryNoAmountBuf.RESET;
-            TempEntryNoAmountBuf.SETFILTER("Business Unit Code",CustPostingGroup.Code);
+            TempEntryNoAmountBuf.SETRANGE("Business Unit Code",CustPostingGroup.Code);
             IF TempEntryNoAmountBuf.FINDSET THEN
               REPEAT
                 PeriodIndex := TempEntryNoAmountBuf."Entry No.";
@@ -94,7 +96,7 @@
       END;
     END;
 
-    LOCAL PROCEDURE CalculateAgedAccReceivable@1(CustomerNo@1000 : Code[20];CustomerGroupCode@1009 : Code[10];StartDate@1001 : Date;PeriodLength@1002 : Text[1];NoOfPeriods@1003 : Integer;VAR TempEntryNoAmountBuffer@1004 : TEMPORARY Record 386);
+    LOCAL PROCEDURE CalculateAgedAccReceivable@1(CustomerNo@1000 : Code[20];CustomerGroupCode@1009 : Code[20];StartDate@1001 : Date;PeriodLength@1002 : Text[1];NoOfPeriods@1003 : Integer;VAR TempEntryNoAmountBuffer@1004 : TEMPORARY Record 386);
     VAR
       CustLedgEntryRemainAmt@1006 : Query 21;
       RemainingAmountLCY@1008 : Decimal;
@@ -132,6 +134,7 @@
         UNTIL CustPostingGroup.NEXT = 0;
     END;
 
+    [External]
     PROCEDURE DateFilterByAge@14(Index@1000 : Integer;VAR StartDate@1007 : Date;PeriodLength@1006 : Text[1];NoOfPeriods@1005 : Integer;VAR EndDate@1002 : Date) : Text;
     BEGIN
       IF Index = 0 THEN // First period - Not due remaining amounts
@@ -146,7 +149,8 @@
       EXIT(STRSUBSTNO('%1..%2',StartDate,EndDate));
     END;
 
-    PROCEDURE InsertAmountBuffer@3(Index@1000 : Integer;BussUnitCode@1005 : Code[10];AmountLCY@1001 : Decimal;StartDate@1003 : Date;EndDate@1004 : Date;VAR TempEntryNoAmountBuffer@1002 : TEMPORARY Record 386);
+    [External]
+    PROCEDURE InsertAmountBuffer@3(Index@1000 : Integer;BussUnitCode@1005 : Code[20];AmountLCY@1001 : Decimal;StartDate@1003 : Date;EndDate@1004 : Date;VAR TempEntryNoAmountBuffer@1002 : TEMPORARY Record 386);
     BEGIN
       WITH TempEntryNoAmountBuffer DO BEGIN
         INIT;
@@ -159,6 +163,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE InitParameters@13(BusChartBuf@1000 : Record 485;VAR PeriodLength@1001 : Text[1];VAR NoOfPeriods@1002 : Integer;VAR TempEntryNoAmountBuf@1004 : TEMPORARY Record 386);
     BEGIN
       TempEntryNoAmountBuf.DELETEALL;
@@ -204,6 +209,7 @@
       EXIT(NoOfPeriods);
     END;
 
+    [External]
     PROCEDURE FormatColumnName@6(Index@1000 : Integer;PeriodLength@1001 : Text[1];NoOfColumns@1003 : Integer;Period@1004 : Option) : Text;
     VAR
       BusChartBuf@1005 : Record 485;
@@ -223,10 +229,11 @@
       EXIT(STRSUBSTNO('%1%2',Index,DELCHR(FORMAT(PeriodDateFormula),'=','1')));
     END;
 
+    [External]
     PROCEDURE DrillDown@18(VAR BusChartBuf@1000 : Record 485;CustomerNo@1001 : Code[20];VAR TempEntryNoAmountBuf@1003 : TEMPORARY Record 386);
     VAR
       MeasureName@1002 : Text;
-      CustomerGroupCode@1005 : Code[10];
+      CustomerGroupCode@1005 : Code[20];
     BEGIN
       WITH TempEntryNoAmountBuf DO BEGIN
         IF CustomerNo <> '' THEN
@@ -240,11 +247,13 @@
       END;
     END;
 
+    [External]
     PROCEDURE DrillDownByGroup@35(VAR BusChartBuf@1000 : Record 485;VAR TempEntryNoAmountBuf@1003 : TEMPORARY Record 386);
     BEGIN
       DrillDown(BusChartBuf,'',TempEntryNoAmountBuf);
     END;
 
+    [External]
     PROCEDURE DrillDownCustLedgEntries@2(CustomerNo@1000 : Code[20];CustomerGroupCode@1003 : Code[20];StartDate@1001 : Date;EndDate@1002 : Date);
     VAR
       CustLedgEntry@1004 : Record 21;
@@ -258,12 +267,13 @@
         CustLedgEntry.SETRANGE("Due Date",StartDate,EndDate);
       CustLedgEntry.SETRANGE(Open,TRUE);
       IF CustomerGroupCode <> '' THEN
-        CustLedgEntry.SETFILTER("Customer Posting Group",CustomerGroupCode);
+        CustLedgEntry.SETRANGE("Customer Posting Group",CustomerGroupCode);
       IF CustLedgEntry.ISEMPTY THEN
         EXIT;
       PAGE.RUN(PAGE::"Customer Ledger Entries",CustLedgEntry);
     END;
 
+    [External]
     PROCEDURE Description@10(PerCustomer@1000 : Boolean) : Text;
     BEGIN
       IF PerCustomer THEN
@@ -271,6 +281,7 @@
       EXIT(ChartDescriptionMsg);
     END;
 
+    [External]
     PROCEDURE UpdateStatusText@11(BusChartBuf@1000 : Record 485) : Text;
     VAR
       OfficeMgt@1001 : Codeunit 1630;
@@ -308,6 +319,7 @@
       EXIT(StatusText);
     END;
 
+    [External]
     PROCEDURE SaveSettings@8(BusChartBuf@1001 : Record 485);
     VAR
       BusChartUserSetup@1000 : Record 487;
@@ -316,6 +328,7 @@
       BusChartUserSetup.SaveSetupCU(BusChartUserSetup,CODEUNIT::"Aged Acc. Receivable");
     END;
 
+    [External]
     PROCEDURE InvoicePaymentDaysAverage@4(CustomerNo@1000 : Code[20]) : Decimal;
     BEGIN
       EXIT(ROUND(CalcInvPmtDaysAverage(CustomerNo),1));
@@ -328,7 +341,7 @@
       PaymentDays@1004 : Integer;
       InvoiceCount@1003 : Integer;
     BEGIN
-      CustLedgEntry.SETCURRENTKEY("Document Type","Customer No.",Open);
+      CustLedgEntry.SETCURRENTKEY("Document Type","Customer No.");
       IF CustomerNo <> '' THEN
         CustLedgEntry.SETRANGE("Customer No.",CustomerNo);
       CustLedgEntry.SETRANGE("Document Type",CustLedgEntry."Document Type"::Invoice);
@@ -352,6 +365,7 @@
       EXIT(PaymentDays / InvoiceCount);
     END;
 
+    [External]
     PROCEDURE RoundAmount@5(Amount@1000 : Decimal) : Decimal;
     BEGIN
       IF NOT GLSetupLoaded THEN BEGIN
@@ -362,11 +376,13 @@
       EXIT(ROUND(Amount,GeneralLedgerSetup."Amount Rounding Precision"));
     END;
 
+    [External]
     PROCEDURE OverDueText@16() : Text;
     BEGIN
       EXIT(OverdueTxt);
     END;
 
+    [External]
     PROCEDURE AmountText@17() : Text;
     BEGIN
       EXIT(AmountTxt);

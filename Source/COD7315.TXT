@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -19,6 +19,7 @@
       Text001@1000 : TextConst 'DEU=Der Status der internen Kommissionierungsanforderung kann nicht zurückgesetzt werden, da Lagervorschlagszeilen vorhanden sind, die zuvor bearbeitet oder gelöscht werden müssen.;ENU=You cannot reopen the whse. internal pick because warehouse worksheet lines exist that must first be handled or deleted.';
       Text002@1002 : TextConst 'DEU=Der Status der internen Kommissionierungsanforderung kann nicht zurückgesetzt werden, da Lageraktivitätszeilen vorhanden sind, die zuvor bearbeitet oder gelöscht werden müssen.;ENU=You cannot reopen the whse. internal pick because warehouse activity lines exist that must first be handled or deleted.';
 
+    [External]
     PROCEDURE Release@1(VAR WhsePickHeader@1000 : Record 7333);
     VAR
       Location@1004 : Record 14;
@@ -64,6 +65,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE Reopen@2(WhsePickHeader@1000 : Record 7333);
     VAR
       WhsePickRqst@1001 : Record 7325;

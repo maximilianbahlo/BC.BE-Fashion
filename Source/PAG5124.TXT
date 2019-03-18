@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=26.09.17;
+    Date=21.12.17;
     Time=12:00:00;
-    Version List=NAVW110.00.00.18609;
+    Version List=NAVW111.00.00.19846;
   }
   PROPERTIES
   {
@@ -24,9 +24,19 @@
              Started := TRUE;
            END;
 
-    OnOpenPage=BEGIN
+    OnOpenPage=VAR
+                 CRMIntegrationManagement@1000 : Codeunit 5330;
+               BEGIN
                  OppNo := "No.";
+                 CRMIntegrationEnabled := CRMIntegrationManagement.IsCRMIntegrationEnabled;
                END;
+
+    OnAfterGetRecord=VAR
+                       CRMCouplingManagement@1000 : Codeunit 5331;
+                     BEGIN
+                       IF CRMIntegrationEnabled THEN
+                         CRMIsCoupledToRecord := CRMCouplingManagement.IsRecordCoupledToCRM(RECORDID);
+                     END;
 
     OnNewRecord=BEGIN
                   "Creation Date" := WORKDATE;
@@ -34,16 +44,21 @@
                     SetSegmentFromFilter;
                   IF "Contact No." = '' THEN
                     SetContactFromFilter;
+                  IF "Campaign No." = '' THEN
+                    SetCampaignFromFilter;
                   SetDefaultSalesCycle;
                 END;
 
     OnQueryClosePage=BEGIN
-                       IF ("No." <> OppNo) AND (Status = Status::"Not Started") THEN
-                         StartActivateFirstStage;
+                       IF GET("No.") THEN
+                         IF ("No." <> OppNo) AND (Status = Status::"Not Started") THEN
+                           StartActivateFirstStage;
                      END;
 
     OnAfterGetCurrRecord=BEGIN
                            UpdateEditable;
+                           OppInProgress := Status = Status::"In Progress";
+                           OppNo := "No.";
                          END;
 
     ActionList=ACTIONS
@@ -91,8 +106,11 @@
                       Image=PostponedInteractions;
                       PromotedCategory=Process }
       { 34      ;2   ;Action    ;
-                      CaptionML=[DEU=Aufga&ben;
-                                 ENU=T&o-dos];
+                      CaptionML=[DEU=A&ufgaben;
+                                 ENU=T&asks];
+                      ToolTipML=[DEU=Zeigt alle Marketingaufgaben an, die die Verkaufschance betreffen.;
+                                 ENU=View all marketing tasks that involve the opportunity.];
+                      ApplicationArea=#RelationshipMgmt;
                       RunObject=Page 5096;
                       RunPageView=SORTING(Opportunity No.);
                       RunPageLink=Opportunity No.=FIELD(No.),
@@ -101,8 +119,9 @@
       { 37      ;2   ;Action    ;
                       CaptionML=[DEU=Be&merkungen;
                                  ENU=Co&mments];
-                      ToolTipML=[DEU=Zeigt Bemerkungen an oder fügt diese hinzu.;
-                                 ENU=View or add comments.];
+                      ToolTipML=[DEU=Zeigen Sie Bemerkungen an, oder fügen Sie sie dem Datensatz hinzu.;
+                                 ENU=View or add comments for the record.];
+                      ApplicationArea=#RelationshipMgmt;
                       RunObject=Page 5072;
                       RunPageLink=Table Name=CONST(Opportunity),
                                   No.=FIELD(No.);
@@ -126,6 +145,103 @@
                                    PAGE.RUN(PAGE::"Sales Quote",SalesHeader)
                                  ELSE
                                    ERROR(Text002,"Sales Document No.");
+                               END;
+                                }
+      { 24      ;1   ;ActionGroup;
+                      Name=ActionGroupCRM;
+                      CaptionML=[DEU=Dynamics 365 for Sales;
+                                 ENU=Dynamics 365 for Sales];
+                      Visible=CRMIntegrationEnabled }
+      { 23      ;2   ;Action    ;
+                      Name=CRMGotoOpportunity;
+                      CaptionML=[DEU=Verkaufschance;
+                                 ENU=Opportunity];
+                      ToolTipML=[DEU=Öffnet die gekoppelte Dynamics 365 for Sales-Verkaufschance.;
+                                 ENU=Open the coupled Dynamics 365 for Sales opportunity.];
+                      ApplicationArea=#Suite;
+                      Image=CoupledContactPerson;
+                      OnAction=VAR
+                                 CRMIntegrationManagement@1000 : Codeunit 5330;
+                               BEGIN
+                                 CRMIntegrationManagement.ShowCRMEntityFromRecordID(RECORDID);
+                               END;
+                                }
+      { 21      ;2   ;Action    ;
+                      Name=CRMSynchronizeNow;
+                      AccessByPermission=TableData 5331=IM;
+                      CaptionML=[DEU=Synchronisieren;
+                                 ENU=Synchronize];
+                      ToolTipML=[DEU=Sendet aktualisierte Daten an Dynamics 365 for Sales, oder ruft diese ab.;
+                                 ENU=Send or get updated data to or from Dynamics 365 for Sales.];
+                      ApplicationArea=#Suite;
+                      Image=Refresh;
+                      OnAction=VAR
+                                 Opportunity@1000 : Record 5092;
+                                 CRMIntegrationManagement@1001 : Codeunit 5330;
+                                 OpportunityRecordRef@1002 : RecordRef;
+                               BEGIN
+                                 CurrPage.SETSELECTIONFILTER(Opportunity);
+                                 Opportunity.NEXT;
+
+                                 IF Opportunity.COUNT = 1 THEN
+                                   CRMIntegrationManagement.UpdateOneNow(Opportunity.RECORDID)
+                                 ELSE BEGIN
+                                   OpportunityRecordRef.GETTABLE(Opportunity);
+                                   CRMIntegrationManagement.UpdateMultipleNow(OpportunityRecordRef);
+                                 END
+                               END;
+                                }
+      { 19      ;2   ;ActionGroup;
+                      Name=Coupling;
+                      CaptionML=[@@@=Coupling is a noun;
+                                 DEU=Kopplung;
+                                 ENU=Coupling];
+                      ToolTipML=[DEU=Erstellt, ändert oder löscht eine Kopplung zwischen dem Microsoft Dynamics NAV-Datensatz und einem Dynamics 365 for Sales-Datensatz.;
+                                 ENU=Create, change, or delete a coupling between the Microsoft Dynamics NAV record and a Dynamics 365 for Sales record.];
+                      Image=LinkAccount }
+      { 17      ;3   ;Action    ;
+                      Name=ManageCRMCoupling;
+                      AccessByPermission=TableData 5331=IM;
+                      CaptionML=[DEU=Kopplung einrichten;
+                                 ENU=Set Up Coupling];
+                      ToolTipML=[DEU=Erstellt oder ändert die Kopplung mit einer Dynamics 365 for Sales-Verkaufschance.;
+                                 ENU=Create or modify the coupling to a Dynamics 365 for Sales opportunity.];
+                      ApplicationArea=#Suite;
+                      Image=LinkAccount;
+                      OnAction=VAR
+                                 CRMIntegrationManagement@1000 : Codeunit 5330;
+                               BEGIN
+                                 CRMIntegrationManagement.DefineCoupling(RECORDID);
+                               END;
+                                }
+      { 15      ;3   ;Action    ;
+                      Name=DeleteCRMCoupling;
+                      AccessByPermission=TableData 5331=IM;
+                      CaptionML=[DEU=Kopplung löschen;
+                                 ENU=Delete Coupling];
+                      ToolTipML=[DEU=Löscht die Kopplung mit einer Dynamics 365 for Sales-Verkaufschance.;
+                                 ENU=Delete the coupling to a Dynamics 365 for Sales opportunity.];
+                      ApplicationArea=#Suite;
+                      Enabled=CRMIsCoupledToRecord;
+                      Image=UnLinkAccount;
+                      OnAction=VAR
+                                 CRMCouplingManagement@1000 : Codeunit 5331;
+                               BEGIN
+                                 CRMCouplingManagement.RemoveCoupling(RECORDID);
+                               END;
+                                }
+      { 13      ;2   ;Action    ;
+                      Name=ShowLog;
+                      CaptionML=[DEU=Synchronisierungsprotokoll;
+                                 ENU=Synchronization Log];
+                      ToolTipML=[DEU=Zeigt die Integrationssynchronisierungsaufträge für die Verkaufschancentabelle an.;
+                                 ENU=View integration synchronization jobs for the opportunity table.];
+                      ApplicationArea=#Suite;
+                      Image=Log;
+                      OnAction=VAR
+                                 CRMIntegrationManagement@1000 : Codeunit 5330;
+                               BEGIN
+                                 CRMIntegrationManagement.ShowLog(RECORDID);
                                END;
                                 }
       { 1900000004;0 ;ActionContainer;
@@ -186,6 +302,7 @@
                                  ENU=Assign a sales quote to an opportunity.];
                       ApplicationArea=#RelationshipMgmt;
                       Promoted=Yes;
+                      Enabled=OppInProgress;
                       PromotedIsBig=Yes;
                       Image=Allocate;
                       PromotedCategory=Process;
@@ -196,8 +313,8 @@
       { 48      ;2   ;Action    ;
                       CaptionML=[DEU=Details drucken;
                                  ENU=Print Details];
-                      ToolTipML=[DEU=Zeigt Informationen zu den Verkaufsstufen, Aufgaben und geplanten Aufgaben für eine Verkaufschance.;
-                                 ENU=View information about your sales stages, to-dos, and planned to-dos for an opportunity.];
+                      ToolTipML=[DEU=Zeigt Informationen zu den Verkaufsstufen, Aktivitäten und geplanten Aufgaben für eine Verkaufschance.;
+                                 ENU=View information about your sales stages, activities and planned tasks for an opportunity.];
                       ApplicationArea=#RelationshipMgmt;
                       Image=Print;
                       OnAction=VAR
@@ -235,8 +352,8 @@
                            ENU=General] }
 
     { 2   ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt die Nummer der Verkaufschance an.;
-                           ENU=Specifies the number of the opportunity.];
+                ToolTipML=[DEU=Gibt die Nummer des beteiligten Postens oder Datensatz entsprechend der festgelegten Nummernserie an.;
+                           ENU=Specifies the number of the involved entry or record, according to the specified number series.];
                 ApplicationArea=#All;
                 SourceExpr="No.";
                 Importance=Additional }
@@ -278,12 +395,14 @@
     { 10  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Code des für die Verkaufschance verantwortlichen Verkäufers an.;
                            ENU=Specifies the code of the salesperson that is responsible for the opportunity.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Salesperson Code";
                 Editable=SalespersonCodeEditable }
 
     { 40  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Art des Verkaufsbelegs an (Angebot, Auftrag, gebuchte Rechnung). Die Kombination aus Verkaufsbelegnr. und Verkaufsbelegart gibt an, welcher Verkaufsbeleg der Verkaufschance zugewiesen ist.;
                            ENU=Specifies the type of the sales document (Quote, Order, Posted Invoice). The combination of Sales Document No. and Sales Document Type specifies which sales document is assigned to the opportunity.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Sales Document Type";
                 ValuesAllowed=[" ";Quote;Order];
                 Importance=Additional;
@@ -292,6 +411,7 @@
     { 30  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Nummer des Verkaufsbelegs an, der für diese Verkaufschance erstellt wurde.;
                            ENU=Specifies the number of the sales document that has been created for this opportunity.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Sales Document No.";
                 Importance=Additional;
                 Editable=SalesDocumentNoEditable }
@@ -299,6 +419,7 @@
     { 12  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Nummer der Kampagne an, mit der diese Verkaufschance verknüpft ist.;
                            ENU=Specifies the number of the campaign to which this opportunity is linked.];
+                ApplicationArea=#RelationshipMgmt;
                 SourceExpr="Campaign No.";
                 Importance=Additional;
                 Editable=CampaignNoEditable }
@@ -395,6 +516,9 @@
       PriorityEditable@19032936 : Boolean INDATASET;
       ContactNoEditable@19030566 : Boolean INDATASET;
       Started@1002 : Boolean;
+      OppInProgress@1004 : Boolean;
+      CRMIntegrationEnabled@1005 : Boolean;
+      CRMIsCoupledToRecord@1006 : Boolean;
 
     LOCAL PROCEDURE UpdateEditable@1();
     BEGIN

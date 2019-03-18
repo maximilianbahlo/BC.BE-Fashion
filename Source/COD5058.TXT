@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -17,6 +17,7 @@
     VAR
       RMSetup@1000 : Record 5079;
 
+    [External]
     PROCEDURE OnInsert@3(VAR BankAcc@1000 : Record 270);
     BEGIN
       RMSetup.GET;
@@ -26,14 +27,15 @@
       InsertNewContact(BankAcc,TRUE);
     END;
 
+    [External]
     PROCEDURE OnModify@1(VAR BankAcc@1000 : Record 270);
     VAR
       Cont@1005 : Record 5050;
       OldCont@1004 : Record 5050;
       ContBusRel@1006 : Record 5054;
       ContNo@1003 : Code[20];
-      NoSeries@1002 : Code[10];
-      SalespersonCode@1001 : Code[10];
+      NoSeries@1002 : Code[20];
+      SalespersonCode@1001 : Code[20];
     BEGIN
       WITH ContBusRel DO BEGIN
         SETCURRENTKEY("Link to Table","No.");
@@ -56,8 +58,11 @@
       Cont.VALIDATE(Name);
       Cont.OnModify(OldCont);
       Cont.MODIFY(TRUE);
+
+      BankAcc.GET(BankAcc."No.");
     END;
 
+    [External]
     PROCEDURE OnDelete@2(VAR BankAcc@1000 : Record 270);
     VAR
       ContBusRel@1001 : Record 5054;
@@ -70,6 +75,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE InsertNewContact@4(VAR BankAcc@1000 : Record 270;LocalCall@1001 : Boolean);
     VAR
       Cont@1003 : Record 5050;

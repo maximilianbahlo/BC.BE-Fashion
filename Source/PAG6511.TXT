@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -36,43 +36,51 @@
     { 2   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt eine Seriennummer an, wenn es für den gebuchten Artikel eine derartige Nummer gibt.;
                            ENU=Specifies a serial number if the posted item carries such a number.];
+                ApplicationArea=#ItemTracking;
                 SourceExpr="Serial No." }
 
     { 6   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt eine Chargennummer an, wenn es für den gebuchten Artikel eine derartige Nummer gibt.;
                            ENU=Specifies a lot number if the posted item carries such a number.];
+                ApplicationArea=#ItemTracking;
                 SourceExpr="Lot No." }
 
     { 10  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Anzahl der Einheiten des Artikels im Artikelposten an.;
                            ENU=Specifies the number of units of the item in the item entry.];
+                ApplicationArea=#ItemTracking;
                 SourceExpr=Quantity }
 
     { 4   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt für diesen Artikelposten die Menge an, die geliefert, aber noch nicht zurückgesendet wurde.;
                            ENU=Specifies the quantity for this item ledger entry that was shipped and has not yet been returned.];
+                ApplicationArea=#ItemTracking;
                 SourceExpr="Shipped Qty. Not Returned";
                 Visible=FALSE }
 
     { 12  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt letzte Garantiedatum für den Artikel in der Zeile an.;
                            ENU=Specifies the last day of warranty for the item on the line.];
+                ApplicationArea=#ItemTracking;
                 SourceExpr="Warranty Date" }
 
     { 14  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt das letzte Datum an, an dem der Artikel in der Zeile verwendet werden kann.;
                            ENU=Specifies the last date that the item on the line can be used.];
+                ApplicationArea=#ItemTracking;
                 SourceExpr="Expiration Date" }
 
     { 1900000007;0;Container;
                 ContainerType=FactBoxArea }
 
     { 1900383207;1;Part   ;
+                ApplicationArea=#ItemTracking;
                 Visible=FALSE;
                 PartType=System;
                 SystemPartID=RecordLinks }
 
     { 1905767507;1;Part   ;
+                ApplicationArea=#ItemTracking;
                 Visible=FALSE;
                 PartType=System;
                 SystemPartID=Notes }

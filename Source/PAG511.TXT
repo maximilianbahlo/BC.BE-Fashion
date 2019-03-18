@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -217,6 +217,7 @@
       CurrencyCode2Editable@19059068 : Boolean INDATASET;
       RefCurrencyCode2Editable@19002206 : Boolean INDATASET;
 
+    [External]
     PROCEDURE SetParameter@2(NewCurrencyCode@1000 : Code[10];NewFactor@1001 : Decimal;Date@1002 : Date);
     BEGIN
       CurrencyCode3 := NewCurrencyCode;
@@ -226,6 +227,7 @@
       FAUsed := FALSE;
     END;
 
+    [External]
     PROCEDURE GetParameter@1() : Decimal;
     BEGIN
       IF UseExchRate OR NOT FAUsed THEN
@@ -234,6 +236,7 @@
       EXIT(0);
     END;
 
+    [External]
     PROCEDURE SetParameterFA@3(NewFactor@1000 : Decimal;CurrencyCode@1001 : Code[10];Date@1002 : Date);
     BEGIN
       IF NewFactor = 0 THEN BEGIN
@@ -251,11 +254,13 @@
       Date3 := Date;
     END;
 
+    [External]
     PROCEDURE SetCaption@4(DataCaption@1000 : Text[50]);
     BEGIN
       DynamicDataCaption := DataCaption;
     END;
 
+    [External]
     PROCEDURE InitForm@5();
     BEGIN
       WITH CurrExchRate DO BEGIN

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -18,12 +18,9 @@
     RefreshOnActivate=Yes;
     ShowFilter=No;
     OnInit=VAR
-             AzureADUserManagement@1000 : Codeunit 9010;
              PermissionManager@1001 : Codeunit 9002;
            BEGIN
              SoftwareAsAService := PermissionManager.SoftwareAsAService;
-             IF SoftwareAsAService THEN
-               AzureADUserManagement.CreateNewUsersFromAzureAD;
            END;
 
     ActionList=ACTIONS

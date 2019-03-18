@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=23.11.17;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00.00.19421,NAVDACH10.00.00.19421,FN7.04;
+    Version List=NAVW111.00,NAVDACH11.00;
   }
   PROPERTIES
   {
@@ -47,12 +47,13 @@
       Item@1150001 : Record 27;
       Text11500@1150003 : TextConst 'DEU=Artikel %1 kann nicht geliefert werden, weil der Bestand an Lagerort "%2", Lagerplatz "%3", Variante "%4" nur %5 beträgt.;ENU=Item %1 cannot be shipped because inventory at location "%2", bin "%3", variant "%4" is only %5.';
 
+    [External]
     PROCEDURE RunCheck@1(VAR ItemJnlLine@1000 : Record 83);
     VAR
       InvtPeriod@1004 : Record 5814;
       WorkCenter@1005 : Record 99000754;
       Item@1001 : Record 27;
-      GenJnlPostPreview@1102 : Codeunit 19;
+      GenJnlPostPreview@1140000 : Codeunit 19;
       TableID@1003 : ARRAY [10] OF Integer;
       No@1002 : ARRAY [10] OF Code[20];
     BEGIN
@@ -63,10 +64,6 @@
         END ELSE
           IF NOT OnlyStopTime THEN
             TESTFIELD("Item No.");
-        // Fashion...
-        IF ("Value Entry Type" <> "Value Entry Type"::Revaluation) THEN  // Revaluation = Neubewertung (des EK)
-          CODEUNIT.RUN(CODEUNIT::"Fashion Check Mgt.",ItemJnlLine);
-        // ...Fashion
 
         IF Item.GET("Item No.") THEN
           Item.TESTFIELD("Base Unit of Measure");
@@ -135,15 +132,8 @@
             IF ("Quantity (Base)" = 0) AND ("Invoiced Qty. (Base)" = 0) THEN
               ERROR(Text007);
           END;
-
-          // Fashion BEDAV CZ 27.04.16 Kein Testfield, wenn EK-Lieferung für geb. Inventurauftrag bei Konsignationsware gebucht werden soll  ...
-          // statt: TESTFIELD("Qty. (Calculated)",0);
-          // statt: TESTFIELD("Qty. (Phys. Inventory)",0);
-          IF NOT "Cr. Phys. Invt. for Con. Item" THEN BEGIN
-            TESTFIELD("Qty. (Calculated)",0);
-            TESTFIELD("Qty. (Phys. Inventory)",0);
-          END;
-          // ... Fashion BEDAV CZ 27.04.16
+          TESTFIELD("Qty. (Calculated)",0);
+          TESTFIELD("Qty. (Phys. Inventory)",0);
         END ELSE
           CheckPhysInventory(ItemJnlLine);
 
@@ -225,6 +215,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE SetCalledFromInvtPutawayPick@47(NewCalledFromInvtPutawayPick@1000 : Boolean);
     BEGIN
       CalledFromInvtPutawayPick := NewCalledFromInvtPutawayPick;
@@ -257,8 +248,7 @@
             IF ItemJnlLine."Applies-to Entry" = 0 THEN BEGIN
               ReservEngineMgt.InitFilterAndSortingLookupFor(ReservationEntry,FALSE);
               ItemJnlLineReserve.FilterReservFor(ReservationEntry,ItemJnlLine);
-              ReservationEntry.SETRANGE("Serial No."); // Ignore Serial No
-              ReservationEntry.SETRANGE("Lot No."); // Ignore Lot No
+              ReservationEntry.ClearTrackingFilter;
               IF ReservationEntry.FINDSET THEN
                 REPEAT
                   IF ReservationEntry."Appl.-to Item Entry" = 0 THEN
@@ -356,6 +346,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE SetCalledFromAdjustment@49(NewCalledFromAdjustment@1000 : Boolean);
     BEGIN
       CalledFromAdjustment := NewCalledFromAdjustment;
@@ -418,27 +409,13 @@
         IF NOT IsValueEntryForDeletedItem AND NOT Correction AND NOT CalledFromAdjustment THEN BEGIN
           IF NOT DimMgt.CheckDimIDComb("Dimension Set ID") THEN
             ERROR(DimCombBlockedErr,"Journal Template Name","Journal Batch Name","Line No.",DimMgt.GetDimCombErr);
-          IF "Item Charge No." = '' THEN BEGIN
-            TableID[1] := DATABASE::Item;
-            No[1] := "Item No.";
-          END ELSE BEGIN
-            TableID[1] := DATABASE::"Item Charge";
-            No[1] := "Item Charge No.";
-          END;
+
+          TableID[1] := DATABASE::Item;
+          No[1] := "Item No.";
           TableID[2] := DATABASE::"Salesperson/Purchaser";
           No[2] := "Salespers./Purch. Code";
           TableID[3] := DATABASE::"Work Center";
           No[3] := "Work Center No.";
-          // Fashion...
-          // DIM vom Lagerort
-          TableID[4] := DATABASE::Location;
-          No[4] := "Location Code";
-
-          IF "Entry Type" = "Entry Type"::Transfer THEN BEGIN
-            TableID[5] := DATABASE::Location;
-            No[5] := "New Location Code";
-          END;
-          // ...Fashion
           IF NOT DimMgt.CheckDimValuePosting(TableID,No,"Dimension Set ID") THEN BEGIN
             IF "Line No." <> 0 THEN
               ERROR(DimCausedErr,"Journal Template Name","Journal Batch Name","Line No.",DimMgt.GetDimValuePostingErr);
@@ -489,6 +466,7 @@
     END;
 
     [Integration]
+    [External]
     LOCAL PROCEDURE OnAfterCheckItemJnlLine@6(VAR ItemJnlLine@1000 : Record 83);
     BEGIN
     END;
@@ -539,10 +517,6 @@
     END;
 
     BEGIN
-    {
-      Fashion
-      BEDAV CZ 27.04.16 Kein Testfield, wenn EK-Lieferung für geb. Inventurauftrag bei Konsignationsware gebucht werden soll
-    }
     END.
   }
 }

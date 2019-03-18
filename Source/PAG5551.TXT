@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=28.04.17;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00.00.16585;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -121,7 +121,7 @@
 
     { 97  ;2   ;Field     ;
                 ApplicationArea=#FixedAssets;
-                SourceExpr=MediaRepositoryStandard.Image;
+                SourceExpr=MediaResourcesStandard."Media Reference";
                 Editable=FALSE;
                 ShowCaption=No }
 
@@ -132,7 +132,7 @@
 
     { 99  ;2   ;Field     ;
                 ApplicationArea=#FixedAssets;
-                SourceExpr=MediaRepositoryDone.Image;
+                SourceExpr=MediaResourcesDone."Media Reference";
                 Editable=FALSE;
                 ShowCaption=No }
 
@@ -193,9 +193,6 @@
                              ValidateCurrentStep(Step);
                            END;
                             }
-
-    { 5483220;3;Field     ;
-                SourceExpr=Quantity }
 
     { 16  ;3   ;Field     ;
                 Name=AcquisitionDate;
@@ -272,8 +269,6 @@
                 Name=ExternalDocNo;
                 CaptionML=[DEU=Externe Belegnummer;
                            ENU=External Document No.];
-                ToolTipML=[DEU=Gibt die Nummer an, die der Kreditor im eigenen System verwendet, um auf das Dokument zu verweisen, in dem die Anlage verkauft wurde.;
-                           ENU=Specifies the number that the vendor uses in their own system to refer to the document on which the fixed asset was sold.];
                 ApplicationArea=#FixedAssets;
                 SourceExpr="External Document No.";
                 OnValidate=BEGIN
@@ -322,8 +317,6 @@
     { 4   ;3   ;Field     ;
                 CaptionML=[DEU=Öffnen Sie nach dem Fertigstellen das Anlagen-Fibu Buch.-Blatt.;
                            ENU=Upon Finish, open the FA G/L journal.];
-                ToolTipML=[DEU=Gibt an, wenn Sie 'Fertig stellen' wählen, wird das Fenster 'Anlagen-Fibu Buch.-Blatt' geöffnet und zeigt die resultierenden Buch.-Blattzeilen, die Sie bearbeiten und manuell buchen können.;
-                           ENU=Specifies that when you choose Finish, the Fixed Asset G/L Journal window opens showing the resulting journal lines, which you can edit and post manually.];
                 ApplicationArea=#FixedAssets;
                 SourceExpr=OpenFAGLJournal;
                 Enabled=EnableOpenFAGLJournal }
@@ -357,8 +350,11 @@
     VAR
       MediaRepositoryStandard@1040 : Record 9400;
       MediaRepositoryDone@1041 : Record 9400;
+      MediaResourcesStandard@1006 : Record 2000000182;
+      MediaResourcesDone@1004 : Record 2000000182;
       TempBalancingGenJournalLine@1002 : TEMPORARY Record 81;
       FixedAssetAcquisitionWizard@1005 : Codeunit 5550;
+      ClientTypeManagement@1077 : Codeunit 4;
       Step@1015 : 'Intro,FA Details,Register Details,Done,Already In Journal';
       TopBannerVisible@1042 : Boolean;
       AcquisitionOptions@1000 : 'G/L Account,Vendor,Bank Account';
@@ -387,10 +383,13 @@
 
     LOCAL PROCEDURE LoadTopBanners@40();
     BEGIN
-      IF MediaRepositoryStandard.GET('AssistedSetup-NoText-400px.png',FORMAT(CURRENTCLIENTTYPE)) AND
-         MediaRepositoryDone.GET('AssistedSetupDone-NoText-400px.png',FORMAT(CURRENTCLIENTTYPE))
+      IF MediaRepositoryStandard.GET('AssistedSetup-NoText-400px.png',FORMAT(ClientTypeManagement.GetCurrentClientType)) AND
+         MediaRepositoryDone.GET('AssistedSetupDone-NoText-400px.png',FORMAT(ClientTypeManagement.GetCurrentClientType))
       THEN
-        TopBannerVisible := MediaRepositoryDone.Image.HASVALUE;
+        IF MediaResourcesStandard.GET(MediaRepositoryStandard."Media Resources Ref") AND
+           MediaResourcesDone.GET(MediaRepositoryDone."Media Resources Ref")
+        THEN
+          TopBannerVisible := MediaResourcesDone."Media Reference".HASVALUE;
     END;
 
     LOCAL PROCEDURE ValidateCurrentStep@7(CurrentStep@1000 : Option);
@@ -437,15 +436,6 @@
     END;
 
     BEGIN
-    {
-      -----------------------------------------------------
-      (c) gbedv, OPplus, All rights reserved
-
-      No.  Date       changed
-      -----------------------------------------------------
-      FA   01.01.17   Fixed Asset
-      -----------------------------------------------------
-    }
     END.
   }
 }

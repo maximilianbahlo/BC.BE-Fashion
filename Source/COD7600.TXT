@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=04.08.17;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00.00.17972;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -33,6 +33,7 @@
       OldAdditionalSourceCode@1052 : Code[20];
       OldCalendarCode@1053 : Code[10];
 
+    [External]
     PROCEDURE ShowCustomizedCalendar@1(ForSourcetype@1000 : 'Company,Customer,Vendor,Location,Shipping Agent,Service';ForSourceCode@1001 : Code[20];ForAdditionalSourceCode@1003 : Code[20];ForBaseCalendarCode@1002 : Code[10]);
     VAR
       TempCustomizedCalEntry@1004 : TEMPORARY Record 7603;
@@ -81,6 +82,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE CheckDateStatus@5(CalendarCode@1000 : Code[10];TargetDate@1001 : Date;VAR Description@1002 : Text[50]) : Boolean;
     BEGIN
       BaseCalChange.RESET;
@@ -110,6 +112,7 @@
       Description := '';
     END;
 
+    [External]
     PROCEDURE CheckCustomizedDateStatus@2(SourceType@1003 : 'Company,Customer,Vendor,Location,Shipping Agent,Service';SourceCode@1004 : Code[20];AdditionalSourceCode@1005 : Code[20];CalendarCode@1002 : Code[10];TargetDate@1001 : Date;VAR Description@1000 : Text[50]) : Boolean;
     BEGIN
       CombineChanges(SourceType,SourceCode,AdditionalSourceCode,CalendarCode);
@@ -197,6 +200,7 @@
       OldCalendarCode := CalendarCode;
     END;
 
+    [External]
     PROCEDURE CreateWhereUsedEntries@3(BaseCalendarCode@1000 : Code[10]);
     VAR
       WhereUsedBaseCalendar@1001 : Record 7604;
@@ -291,6 +295,7 @@
       COMMIT;
     END;
 
+    [External]
     PROCEDURE CustomizedChangesExist@8(SourceType@1003 : 'Company,Customer,Vendor,Location,Shipping Agent,Service';SourceCode@1002 : Code[20];AdditionalSourceCode@1001 : Code[20];BaseCalendarCode@1000 : Code[10]) : Boolean;
     BEGIN
       CustCalChange.RESET;
@@ -302,6 +307,7 @@
         EXIT(TRUE);
     END;
 
+    [External]
     PROCEDURE CustomizedCalendarExistText@9(SourceType@1004 : 'Company,Customer,Vendor,Location,Shipping Agent,Service';SourceCode@1003 : Code[20];AdditionalSourceCode@1002 : Code[20];BaseCalendarCode@1001 : Code[10]) : Text[10];
     BEGIN
       IF CustomizedChangesExist(SourceType,SourceCode,AdditionalSourceCode,BaseCalendarCode) THEN
@@ -309,6 +315,7 @@
       EXIT(Text002);
     END;
 
+    [External]
     PROCEDURE CalcDateBOC@6(OrgDateExpression@1000 : Text[30];OrgDate@1001 : Date;FirstSourceType@1002 : 'Company,Customer,Vendor,Location,Shipping Agent,Service';FirstSourceCode@1003 : Code[20];FirstAddCode@1006 : Code[20];SecondSourceType@1007 : 'Company,Customer,Vendor,Location,Shipping Agent,Service';SecondSourceCode@1008 : Code[20];SecondAddCode@1009 : Code[20];CheckBothCalendars@1016 : Boolean) : Date;
     VAR
       FirstCalCode@1010 : Code[10];
@@ -410,6 +417,7 @@
       EXIT(NewDate);
     END;
 
+    [External]
     PROCEDURE CalcDateBOC2@11(OrgDateExpression@1000 : Text[30];OrgDate@1001 : Date;FirstSourceType@1002 : 'Company,Customer,Vendor,Location,Shipping Agent,Service';FirstSourceCode@1003 : Code[20];FirstAddCode@1006 : Code[20];SecondSourceType@1007 : 'Company,Customer,Vendor,Location,Shipping Agent,Service';SecondSourceCode@1008 : Code[20];SecondAddCode@1009 : Code[20];CheckBothCalendars@1016 : Boolean) : Date;
     VAR
       NewOrgDateExpression@1021 : Text[30];
@@ -432,12 +440,14 @@
       EXIT(NewDateFormulaExpr);
     END;
 
+    [External]
     PROCEDURE CheckDateFormulaPositive@12(CurrentDateFormula@1000 : DateFormula);
     BEGIN
       IF CALCDATE(CurrentDateFormula) < TODAY THEN
         ERROR(Text003,CurrentDateFormula);
     END;
 
+    [External]
     PROCEDURE CalcTimeDelta@13(EndingTime@1001 : Time;StartingTime@1000 : Time) Result : Integer;
     BEGIN
       Result := EndingTime - StartingTime;
@@ -445,6 +455,7 @@
         Result += 1000;
     END;
 
+    [External]
     PROCEDURE CalcTimeSubtract@14(Time@1000 : Time;Value@1001 : Integer) Result : Time;
     BEGIN
       Result := Time - Value;

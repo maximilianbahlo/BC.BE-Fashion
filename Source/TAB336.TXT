@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -360,6 +360,7 @@
       SkipSerialNoQtyValidation@1202 : Boolean;
       RemainingQtyErr@1007 : TextConst 'DEU=%1 in Artikelposten %2 ist zu gering, um %3 abzudecken.;ENU=The %1 in item ledger entry %2 is too low to cover %3.';
 
+    [External]
     PROCEDURE InitQtyToShip@15();
     BEGIN
       "Qty. to Handle (Base)" := "Quantity (Base)" - "Quantity Handled (Base)";
@@ -368,14 +369,17 @@
       InitQtyToInvoice;
     END;
 
+    [External]
     PROCEDURE InitQtyToInvoice@13();
     BEGIN
       "Qty. to Invoice (Base)" := "Quantity Handled (Base)" + "Qty. to Handle (Base)" - "Quantity Invoiced (Base)";
       "Qty. to Invoice" := CalcQty("Qty. to Invoice (Base)");
     END;
 
+    [External]
     PROCEDURE InitFromAsmHeader@28(VAR AsmHeader@1000 : Record 900);
     BEGIN
+      INIT;
       SetItemData(
         AsmHeader."Item No.",AsmHeader.Description,AsmHeader."Location Code",AsmHeader."Variant Code",AsmHeader."Bin Code",
         AsmHeader."Qty. per Unit of Measure");
@@ -386,8 +390,10 @@
         AsmHeader."Assembled Quantity (Base)",AsmHeader."Assembled Quantity (Base)");
     END;
 
+    [External]
     PROCEDURE InitFromAsmLine@30(VAR AsmLine@1000 : Record 901);
     BEGIN
+      INIT;
       SetItemData(
         AsmLine."No.",AsmLine.Description,AsmLine."Location Code",AsmLine."Variant Code",AsmLine."Bin Code",
         AsmLine."Qty. per Unit of Measure");
@@ -399,8 +405,10 @@
         AsmLine."Consumed Quantity (Base)",AsmLine."Consumed Quantity (Base)");
     END;
 
+    [External]
     PROCEDURE InitFromItemJnlLine@3(ItemJnlLine@1000 : Record 83);
     BEGIN
+      INIT;
       SetItemData(
         ItemJnlLine."Item No.",ItemJnlLine.Description,ItemJnlLine."Location Code",ItemJnlLine."Variant Code",
         ItemJnlLine."Bin Code",ItemJnlLine."Qty. per Unit of Measure");
@@ -412,8 +420,10 @@
         ItemJnlLine."Quantity (Base)",0,0);
     END;
 
+    [External]
     PROCEDURE InitFromJobJnlLine@27(VAR JobJnlLine@1000 : Record 210);
     BEGIN
+      INIT;
       SetItemData(
         JobJnlLine."No.",JobJnlLine.Description,JobJnlLine."Location Code",JobJnlLine."Variant Code",JobJnlLine."Bin Code",
         JobJnlLine."Qty. per Unit of Measure");
@@ -425,8 +435,10 @@
         JobJnlLine."Quantity (Base)",0,0);
     END;
 
+    [External]
     PROCEDURE InitFromPurchLine@19(PurchLine@1001 : Record 39);
     BEGIN
+      INIT;
       SetItemData(
         PurchLine."No.",PurchLine.Description,PurchLine."Location Code",PurchLine."Variant Code",PurchLine."Bin Code",
         PurchLine."Qty. per Unit of Measure");
@@ -444,8 +456,10 @@
           PurchLine."Qty. Invoiced (Base)");
     END;
 
+    [External]
     PROCEDURE InitFromProdOrderLine@23(VAR ProdOrderLine@1001 : Record 5406);
     BEGIN
+      INIT;
       SetItemData(
         ProdOrderLine."Item No.",ProdOrderLine.Description,ProdOrderLine."Location Code",ProdOrderLine."Variant Code",'',
         ProdOrderLine."Qty. per Unit of Measure");
@@ -457,8 +471,10 @@
         ProdOrderLine."Finished Qty. (Base)");
     END;
 
+    [External]
     PROCEDURE InitFromProdOrderComp@24(VAR ProdOrderComp@1000 : Record 5407);
     BEGIN
+      INIT;
       SetItemData(
         ProdOrderComp."Item No.",ProdOrderComp.Description,ProdOrderComp."Location Code",ProdOrderComp."Variant Code",
         ProdOrderComp."Bin Code",ProdOrderComp."Qty. per Unit of Measure");
@@ -472,10 +488,12 @@
         ProdOrderComp."Expected Qty. (Base)" - ProdOrderComp."Remaining Qty. (Base)");
     END;
 
+    [External]
     PROCEDURE InitFromProdPlanningComp@25(VAR PlanningComponent@1001 : Record 99000829);
     VAR
       NetQuantity@1000 : Decimal;
     BEGIN
+      INIT;
       SetItemData(
         PlanningComponent."Item No.",PlanningComponent.Description,PlanningComponent."Location Code",
         PlanningComponent."Variant Code",'',PlanningComponent."Qty. per Unit of Measure");
@@ -487,8 +505,10 @@
         PlanningComponent."Net Quantity (Base)",0,0);
     END;
 
+    [External]
     PROCEDURE InitFromReqLine@20(ReqLine@1001 : Record 246);
     BEGIN
+      INIT;
       SetItemData(
         ReqLine."No.",ReqLine.Description,ReqLine."Location Code",ReqLine."Variant Code",'',ReqLine."Qty. per Unit of Measure");
       SetSource(
@@ -497,8 +517,10 @@
         ReqLine."Quantity (Base)",ReqLine.Quantity,ReqLine."Quantity (Base)",ReqLine.Quantity,ReqLine."Quantity (Base)",0,0);
     END;
 
+    [External]
     PROCEDURE InitFromSalesLine@17(SalesLine@1000 : Record 37);
     BEGIN
+      INIT;
       SetItemData(
         SalesLine."No.",SalesLine.Description,SalesLine."Location Code",SalesLine."Variant Code",SalesLine."Bin Code",
         SalesLine."Qty. per Unit of Measure");
@@ -515,8 +537,10 @@
           SalesLine."Qty. to Invoice (Base)",SalesLine."Qty. Shipped (Base)",SalesLine."Qty. Invoiced (Base)");
     END;
 
+    [External]
     PROCEDURE InitFromServLine@26(VAR ServiceLine@1001 : Record 5902;Consume@1000 : Boolean);
     BEGIN
+      INIT;
       SetItemData(
         ServiceLine."No.",ServiceLine.Description,ServiceLine."Location Code",ServiceLine."Variant Code",ServiceLine."Bin Code",
         ServiceLine."Qty. per Unit of Measure");
@@ -545,11 +569,13 @@
       END;
     END;
 
+    [External]
     PROCEDURE InitFromTransLine@22(VAR TransLine@1000 : Record 5741;VAR AvalabilityDate@1002 : Date;Direction@1003 : 'Outbound,Inbound');
     BEGIN
       CASE Direction OF
         Direction::Outbound:
           BEGIN
+            INIT;
             SetItemData(
               TransLine."Item No.",TransLine.Description,TransLine."Transfer-from Code",TransLine."Variant Code",
               TransLine."Transfer-from Bin Code",TransLine."Qty. per Unit of Measure");
@@ -563,6 +589,7 @@
           END;
         Direction::Inbound:
           BEGIN
+            INIT;
             SetItemData(
               TransLine."Item No.",TransLine.Description,TransLine."Transfer-to Code",TransLine."Variant Code",
               TransLine."Transfer-To Bin Code",TransLine."Qty. per Unit of Measure");
@@ -589,6 +616,7 @@
         ERROR(Text003,FIELDCAPTION("Qty. to Invoice (Base)"),FIELDCAPTION("Serial No."));
     END;
 
+    [External]
     PROCEDURE CalcQty@14(BaseQty@1000 : Decimal) : Decimal;
     BEGIN
       IF "Qty. per Unit of Measure" = 0 THEN
@@ -596,6 +624,42 @@
       EXIT(ROUND(BaseQty / "Qty. per Unit of Measure",0.00001));
     END;
 
+    [External]
+    PROCEDURE CopySpecification@131(VAR TempTrackingSpecification@1000 : TEMPORARY Record 336);
+    BEGIN
+      RESET;
+      IF TempTrackingSpecification.FINDSET THEN BEGIN
+        REPEAT
+          Rec := TempTrackingSpecification;
+          IF INSERT THEN;
+        UNTIL TempTrackingSpecification.NEXT = 0;
+        TempTrackingSpecification.DELETEALL;
+      END;
+    END;
+
+    [External]
+    PROCEDURE InsertSpecification@135();
+    VAR
+      TrackingSpecification@1000 : Record 336;
+    BEGIN
+      RESET;
+      IF FINDSET THEN BEGIN
+        REPEAT
+          TrackingSpecification := Rec;
+          TrackingSpecification."Buffer Status" := 0;
+          TrackingSpecification.InitQtyToShip;
+          TrackingSpecification.Correction := FALSE;
+          TrackingSpecification."Quantity actual Handled (Base)" := 0;
+          IF "Buffer Status" = "Buffer Status"::MODIFY THEN
+            TrackingSpecification.MODIFY
+          ELSE
+            TrackingSpecification.INSERT;
+        UNTIL NEXT = 0;
+        DELETEALL;
+      END;
+    END;
+
+    [External]
     PROCEDURE InitTrackingSpecification@117(FromType@1010 : Integer;FromSubtype@1009 : Integer;FromID@1008 : Code[20];FromBatchName@1007 : Code[10];FromProdOrderLine@1006 : Integer;FromRefNo@1005 : Integer;FromVariantCode@1004 : Code[10];FromLocationCode@1003 : Code[10];FromSerialNo@1002 : Code[20];FromLotNo@1001 : Code[20];FromQtyPerUOM@1000 : Decimal);
     BEGIN
       SetSource(FromType,FromSubtype,FromID,FromRefNo,FromBatchName,FromProdOrderLine);
@@ -606,6 +670,15 @@
       "Qty. per Unit of Measure" := FromQtyPerUOM;
     END;
 
+    [External]
+    PROCEDURE InitTrackingSpecification2@43(FromType@1010 : Integer;FromSubtype@1009 : Integer;FromID@1008 : Code[20];FromBatchName@1007 : Code[10];FromProdOrderLine@1006 : Integer;FromRefNo@1005 : Integer;FromVariantCode@1004 : Code[10];FromLocationCode@1003 : Code[10];FromQtyPerUOM@1000 : Decimal);
+    BEGIN
+      InitTrackingSpecification(
+        FromType,FromSubtype,FromID,FromBatchName,FromProdOrderLine,FromRefNo,
+        FromVariantCode,FromLocationCode,'','',FromQtyPerUOM);
+    END;
+
+    [External]
     PROCEDURE InitExpirationDate@2();
     VAR
       ItemTrackingMgt@1001 : Codeunit 6500;
@@ -630,11 +703,13 @@
       END;
     END;
 
+    [External]
     PROCEDURE IsReclass@4() : Boolean;
     BEGIN
       EXIT(("Source Type" = DATABASE::"Item Journal Line") AND ("Source Subtype" = 4));
     END;
 
+    [External]
     PROCEDURE TestFieldError@5(FieldCaptionText@1000 : Text[80];CurrFieldValue@1001 : Decimal;CompareValue@1002 : Decimal);
     BEGIN
       IF CurrFieldValue = CompareValue THEN
@@ -646,9 +721,9 @@
         ABS(CurrFieldValue),ABS(CompareValue));
     END;
 
-    LOCAL PROCEDURE SetItemData@29(ItemNo@1000 : Code[20];ItemDescription@1001 : Text[50];LocationCode@1002 : Code[10];VariantCode@1003 : Code[10];BinCode@1005 : Code[20];QtyPerUoM@1004 : Decimal);
+    [External]
+    PROCEDURE SetItemData@29(ItemNo@1000 : Code[20];ItemDescription@1001 : Text[50];LocationCode@1002 : Code[10];VariantCode@1003 : Code[10];BinCode@1005 : Code[20];QtyPerUoM@1004 : Decimal);
     BEGIN
-      INIT;
       "Item No." := ItemNo;
       Description := ItemDescription;
       "Location Code" := LocationCode;
@@ -668,6 +743,18 @@
       "Quantity Invoiced (Base)" := QtyInvoicedBase;
     END;
 
+    [External]
+    PROCEDURE ClearSourceFilter@36();
+    BEGIN
+      SETRANGE("Source Type");
+      SETRANGE("Source Subtype");
+      SETRANGE("Source ID");
+      SETRANGE("Source Ref. No.");
+      SETRANGE("Source Batch Name");
+      SETRANGE("Source Prod. Order Line");
+    END;
+
+    [External]
     PROCEDURE SetSource@21(SourceType@1000 : Integer;SourceSubtype@1001 : Integer;SourceID@1002 : Code[20];SourceRefNo@1003 : Integer;SourceBatchName@1004 : Code[10];SourceProdOrderLine@1005 : Integer);
     BEGIN
       "Source Type" := SourceType;
@@ -678,6 +765,7 @@
       "Source Prod. Order Line" := SourceProdOrderLine;
     END;
 
+    [External]
     PROCEDURE SetSourceFromPurchLine@8(PurchLine@1000 : Record 39);
     BEGIN
       "Source Type" := DATABASE::"Purchase Line";
@@ -688,6 +776,7 @@
       "Source Ref. No." := PurchLine."Line No.";
     END;
 
+    [External]
     PROCEDURE SetSourceFromSalesLine@18(SalesLine@1000 : Record 37);
     BEGIN
       "Source Type" := DATABASE::"Sales Line";
@@ -698,11 +787,102 @@
       "Source Ref. No." := SalesLine."Line No.";
     END;
 
+    [External]
+    PROCEDURE SetSourceFilter@31(SourceType@1011 : Integer;SourceSubtype@1010 : Integer;SourceID@1009 : Code[20];SourceRefNo@1008 : Integer;SourceKey@1000 : Boolean);
+    BEGIN
+      IF SourceKey THEN
+        SETCURRENTKEY(
+          "Source ID","Source Type","Source Subtype","Source Batch Name",
+          "Source Prod. Order Line","Source Ref. No.");
+      SETRANGE("Source Type",SourceType);
+      IF SourceSubtype >= 0 THEN
+        SETRANGE("Source Subtype",SourceSubtype);
+      SETRANGE("Source ID",SourceID);
+      IF SourceRefNo >= 0 THEN
+        SETRANGE("Source Ref. No.",SourceRefNo);
+    END;
+
+    [External]
+    PROCEDURE SetSourceFilter2@33(SourceBatchName@1007 : Code[10];SourceProdOrderLine@1006 : Integer);
+    BEGIN
+      SETRANGE("Source Batch Name",SourceBatchName);
+      SETRANGE("Source Prod. Order Line",SourceProdOrderLine);
+    END;
+
+    [External]
+    PROCEDURE ClearTracking@40();
+    BEGIN
+      "Serial No." := '';
+      "Lot No." := '';
+      "Warranty Date" := 0D;
+      "Expiration Date" := 0D;
+    END;
+
+    [External]
+    PROCEDURE ClearTrackingFilter@35();
+    BEGIN
+      SETRANGE("Serial No.");
+      SETRANGE("Lot No.");
+    END;
+
+    [External]
+    PROCEDURE SetTracking@37(SerialNo@1001 : Code[20];LotNo@1000 : Code[20];WarrantyDate@1002 : Date;ExpirationDate@1003 : Date);
+    BEGIN
+      "Serial No." := SerialNo;
+      "Lot No." := LotNo;
+      "Warranty Date" := WarrantyDate;
+      "Expiration Date" := ExpirationDate;
+    END;
+
+    [External]
+    PROCEDURE CopyTrackingFromItemLedgEntry@41(ItemLedgerEntry@1000 : Record 32);
+    BEGIN
+      "Serial No." := ItemLedgerEntry."Serial No.";
+      "Lot No." := ItemLedgerEntry."Lot No.";
+    END;
+
+    [External]
+    PROCEDURE SetTrackingFilter@34(SerialNo@1000 : Code[20];LotNo@1001 : Code[20]);
+    BEGIN
+      SETRANGE("Serial No.",SerialNo);
+      SETRANGE("Lot No.",LotNo);
+    END;
+
+    [External]
+    PROCEDURE SetTrackingFilterBlank@42();
+    BEGIN
+      SETRANGE("Serial No.",'');
+      SETRANGE("Lot No.",'');
+    END;
+
+    [External]
+    PROCEDURE SetTrackingFilterFromEntrySummary@44(EntrySummary@1000 : Record 338);
+    BEGIN
+      SETRANGE("Serial No.",EntrySummary."Serial No.");
+      SETRANGE("Lot No.",EntrySummary."Lot No.");
+    END;
+
+    [External]
+    PROCEDURE SetTrackingFilterFromReservEntry@38(ReservEntry@1000 : Record 337);
+    BEGIN
+      SETRANGE("Serial No.",ReservEntry."Serial No.");
+      SETRANGE("Lot No.",ReservEntry."Lot No.");
+    END;
+
+    [External]
+    PROCEDURE SetTrackingFilterFromSpec@39(TrackingSpecification@1000 : Record 336);
+    BEGIN
+      SETRANGE("Serial No.",TrackingSpecification."Serial No.");
+      SETRANGE("Lot No.",TrackingSpecification."Lot No.");
+    END;
+
+    [External]
     PROCEDURE SetSkipSerialNoQtyValidation@7(NewVal@1000 : Boolean);
     BEGIN
       SkipSerialNoQtyValidation := NewVal;
     END;
 
+    [External]
     PROCEDURE CheckItemTrackingQuantity@6(TableNo@1000 : Integer;DocumentType@1001 : Option;DocumentNo@1002 : Code[20];LineNo@1003 : Integer;QtyToHandleBase@1009 : Decimal;QtyToInvoiceBase@1010 : Decimal;Handle@1004 : Boolean;Invoice@1006 : Boolean);
     VAR
       ReservationEntry@1005 : Record 337;
@@ -713,11 +893,7 @@
         Invoice := FALSE;
       IF NOT (Handle OR Invoice) THEN
         EXIT;
-      ReservationEntry.SETCURRENTKEY("Source ID","Source Ref. No.","Source Type","Source Subtype");
-      ReservationEntry.SETRANGE("Source Type",TableNo);
-      ReservationEntry.SETRANGE("Source Subtype",DocumentType);
-      ReservationEntry.SETRANGE("Source ID",DocumentNo);
-      ReservationEntry.SETRANGE("Source Ref. No.",LineNo);
+      ReservationEntry.SetSourceFilter(TableNo,DocumentType,DocumentNo,LineNo,TRUE);
       ReservationEntry.SETFILTER("Item Tracking",'%1|%2',
         ReservationEntry."Item Tracking"::"Lot and Serial No.",
         ReservationEntry."Item Tracking"::"Serial No.");
@@ -809,6 +985,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE TrackingExists@11() : Boolean;
     BEGIN
       EXIT(("Serial No." <> '') OR ("Lot No." <> ''));

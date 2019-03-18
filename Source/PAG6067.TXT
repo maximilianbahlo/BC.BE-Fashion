@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=21.12.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00.00.19846;
   }
   PROPERTIES
   {
@@ -37,6 +37,9 @@
                       Name=ShowMatrix;
                       CaptionML=[DEU=&Matrix anzeigen;
                                  ENU=&Show Matrix];
+                      ToolTipML=[DEU=Zeigt die Datenübersicht entsprechend den ausgewählten Filtern und Optionen an.;
+                                 ENU=View the data overview according to the selected filters and options.];
+                      ApplicationArea=#Service;
                       Promoted=Yes;
                       PromotedIsBig=Yes;
                       Image=ShowMatrix;
@@ -55,30 +58,32 @@
                                  MatrixForm.RUNMODAL;
                                END;
                                 }
-      { 1112    ;1   ;Action    ;
-                      CaptionML=[DEU=Nächster Satz;
-                                 ENU=Next Set];
-                      ToolTipML=[DEU=Wechselt zum nächsten Datensatz.;
-                                 ENU=Go to the next set of data.];
-                      Promoted=Yes;
-                      PromotedIsBig=Yes;
-                      Image=NextSet;
-                      PromotedCategory=Process;
-                      OnAction=BEGIN
-                                 MATRIX_GenerateColumnCaptions(SetWanted::Next);
-                               END;
-                                }
       { 1110    ;1   ;Action    ;
                       CaptionML=[DEU=Vorheriger Satz;
                                  ENU=Previous Set];
                       ToolTipML=[DEU=Wechselt zum vorherigen Datensatz.;
                                  ENU=Go to the previous set of data.];
+                      ApplicationArea=#Service;
                       Promoted=Yes;
                       PromotedIsBig=Yes;
                       Image=PreviousSet;
                       PromotedCategory=Process;
                       OnAction=BEGIN
                                  MATRIX_GenerateColumnCaptions(SetWanted::Previous);
+                               END;
+                                }
+      { 1112    ;1   ;Action    ;
+                      CaptionML=[DEU=Nächster Satz;
+                                 ENU=Next Set];
+                      ToolTipML=[DEU=Wechselt zum nächsten Datensatz.;
+                                 ENU=Go to the next set of data.];
+                      ApplicationArea=#Service;
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=NextSet;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 MATRIX_GenerateColumnCaptions(SetWanted::Next);
                                END;
                                 }
     }
@@ -95,6 +100,9 @@
     { 15  ;2   ;Field     ;
                 CaptionML=[DEU=Periodenanfang;
                            ENU=Period Start];
+                ToolTipML=[DEU=Gibt das Startdatum des Zeitraums an, den Sie anzeigen möchten.;
+                           ENU=Specifies the starting date of the period that you want to view.];
+                ApplicationArea=#Service;
                 SourceExpr=PeriodStart;
                 OnValidate=BEGIN
                              MATRIX_GenerateColumnCaptions(SetWanted::Initial);
@@ -108,6 +116,9 @@
     { 1   ;2   ;Field     ;
                 CaptionML=[DEU=Debitorennr. Filter;
                            ENU=Customer No. Filter];
+                ToolTipML=[DEU=Gibt an, welche Debitoren im Fenster berücksichtigt werden sollen, in dem Sie Filter setzen.;
+                           ENU=Specifies which customers are included in the window by setting filters.];
+                ApplicationArea=#Service;
                 SourceExpr=CustomerNo;
                 OnValidate=BEGIN
                              IF NOT Cust.GET(CustomerNo) THEN
@@ -128,6 +139,9 @@
     { 2   ;2   ;Field     ;
                 CaptionML=[DEU=Lief. an Codefilter;
                            ENU=Ship-to Code Filter];
+                ToolTipML=[DEU=Gibt an, welche Debitoren im Fenster angezeigt werden, indem Sie in den Feldern "Lief. an" Filter setzen. Wenn Sie keine Filter setzen, werden im Fenster Informationen zu allen Debitoren angezeigt.;
+                           ENU=Specifies which customers are included in the view by setting filters in Ship-to fields. If you do not set any filters, the window will include information about all customers.];
+                ApplicationArea=#Service;
                 SourceExpr=ShipToCodeFilter;
                 OnValidate=BEGIN
                              MATRIX_GenerateColumnCaptions(SetWanted::Initial);
@@ -155,6 +169,7 @@
                            ENU=Specifies by which period amounts are displayed.];
                 OptionCaptionML=[DEU=Tag,Woche,Monat,Quartal,Jahr;
                                  ENU=Day,Week,Month,Quarter,Year];
+                ApplicationArea=#Service;
                 SourceExpr=PeriodType }
 
     { 1108;2   ;Field     ;
@@ -164,11 +179,15 @@
                            ENU=Specifies how amounts are displayed. Net Change: The net change in the balance for the selected period. Balance at Date: The balance as of the last day in the selected period.];
                 OptionCaptionML=[DEU=Bewegung,Saldo bis Datum;
                                  ENU=Net Change,Balance at Date];
+                ApplicationArea=#Service;
                 SourceExpr=AmountType }
 
     { 1109;2   ;Field     ;
                 CaptionML=[DEU=Spaltensatz;
                            ENU=Column Set];
+                ToolTipML=[DEU=Gibt den Bereich der im Matrixfenster angezeigten Werte an (z. B. die Gesamtperiode). Wählen Sie zum Ändern des Feldinhalts "Nächster Satz" oder "Vorheriger Satz".;
+                           ENU=Specifies the range of values that are displayed in the matrix window, for example, the total period. To change the contents of the field, choose Next Set or Previous Set.];
+                ApplicationArea=#Service;
                 SourceExpr=MATRIX_CaptionRange;
                 Editable=FALSE }
 
@@ -180,9 +199,9 @@
       Cust@1023 : Record 18;
       MatrixRecords@1099 : ARRAY [32] OF Record 222;
       MatrixRecord@1019 : Record 222;
-      MATRIX_CaptionSet@1100 : ARRAY [32] OF Text[1024];
-      MATRIX_CaptionRange@1101 : Text[1024];
-      PKFirstRecInCurrSet@1105 : Text[1024];
+      MATRIX_CaptionSet@1100 : ARRAY [32] OF Text[80];
+      MATRIX_CaptionRange@1101 : Text;
+      PKFirstRecInCurrSet@1105 : Text;
       MATRIX_CurrentNoOfColumns@1106 : Integer;
       AmountType@1004 : 'Net Change,Balance at Date';
       PeriodType@1005 : 'Day,Week,Month,Quarter,Year';

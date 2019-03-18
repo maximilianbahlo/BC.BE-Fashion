@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -12,13 +12,22 @@
                ENU=Workflow];
     SourceTable=Table1501;
     PageType=Document;
-    OnOpenPage=BEGIN
+    PromotedActionCategoriesML=[DEU=Neu,Verarbeiten,Bericht,Anzeigen,Flow;
+                                ENU=New,Process,Report,Flow];
+    OnOpenPage=VAR
+                 ApplicationAreaSetup@1000 : Record 9178;
+               BEGIN
                  IsNotTemplate := NOT Template;
                  InstancesExist := FALSE;
                  ArchiveExists := FALSE;
 
-                 IF OpenView THEN
+                 IF OpenView OR ApplicationAreaSetup.IsBasicOnlyEnabled THEN
                    CurrPage.EDITABLE := FALSE;
+
+                 // Load webhook subscription link when page opens
+                 WorkflowWebhookSubscription.SETRANGE(Enabled,TRUE);
+                 WorkflowWebhookSubscription.SETRANGE("WF Definition Id",Code);
+                 HasWebhookClientLink := WorkflowWebhookSubscription.FINDFIRST;
                END;
 
     OnClosePage=VAR
@@ -100,6 +109,28 @@
                                  FileManagement.BLOBExport(TempBlob,'*.xml',TRUE);
                                END;
                                 }
+      { 9       ;1   ;ActionGroup;
+                      CaptionML=[DEU=Flow;
+                                 ENU=Flow] }
+      { 14      ;2   ;Action    ;
+                      Name=WebhookClientLink;
+                      CaptionML=[DEU=Anzeigen;
+                                 ENU=View];
+                      ToolTipML=[DEU=Workflow-Definition anzeigen;
+                                 ENU=View Flow Definition];
+                      ApplicationArea=#Basic,#Suite;
+                      Promoted=Yes;
+                      Visible=HasWebhookClientLink;
+                      PromotedIsBig=Yes;
+                      Image=Flow;
+                      PromotedCategory=Category4;
+                      OnAction=VAR
+                                 WorkflowMgt@1000 : Codeunit 1501;
+                               BEGIN
+                                 IF NOT WorkflowWebhookSubscription.ISEMPTY THEN
+                                   HYPERLINK(WorkflowMgt.GetWebhookClientLink(WorkflowWebhookSubscription."Client Id",WorkflowWebhookSubscription."Client Type"));
+                               END;
+                                }
       { 12      ;    ;ActionContainer;
                       ActionContainerType=RelatedInformation }
       { 13      ;1   ;Action    ;
@@ -135,7 +166,6 @@
                       PromotedIsBig=Yes;
                       Image=ListPage;
                       PromotedCategory=Process;
-                      RunPageMode=View;
                       OnAction=VAR
                                  ArchivedWFStepInstances@1000 : Page 1530;
                                BEGIN
@@ -153,7 +183,7 @@
     { 4   ;1   ;Field     ;
                 ToolTipML=[DEU=Gibt den Workflow an.;
                            ENU=Specifies the workflow.];
-                ApplicationArea=#Suite;
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr=Code;
                 Editable=IsNotTemplate;
                 OnValidate=BEGIN
@@ -169,21 +199,21 @@
     { 5   ;1   ;Field     ;
                 ToolTipML=[DEU=Gibt den Workflow an.;
                            ENU=Specifies the workflow.];
-                ApplicationArea=#Suite;
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr=Description;
                 Editable=IsNotTemplate }
 
     { 16  ;1   ;Field     ;
                 ToolTipML=[DEU=Gibt die Kategorie an, zu der der Workflow gehört.;
                            ENU=Specifies the category that the workflow belongs to.];
-                ApplicationArea=#Suite;
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr=Category;
                 Editable=IsNotTemplate }
 
     { 2   ;1   ;Field     ;
                 ToolTipML=[DEU=Gibt an, dass der Workflow gestartet wird, wenn das Ereignis im ersten Einstiegspunkt-Workflowschritt eintritt.;
                            ENU=Specifies that the workflow will start when the event in the first entry-point workflow step occurs.];
-                ApplicationArea=#Suite;
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr=Enabled;
                 Enabled=IsNotTemplate;
                 Editable=IsNotTemplate;
@@ -196,7 +226,7 @@
                 Name=WorkflowSubpage;
                 CaptionML=[DEU=Workflowschritte;
                            ENU=Workflow Steps];
-                ApplicationArea=#Suite;
+                ApplicationArea=#Basic,#Suite;
                 SubPageLink=Workflow Code=FIELD(Code);
                 PagePartID=Page1502;
                 PartType=Page;
@@ -230,17 +260,21 @@
   CODE
   {
     VAR
+      WorkflowWebhookSubscription@1007 : Record 469;
       IsNotTemplate@1000 : Boolean;
       InstancesExist@1001 : Boolean;
       ArchiveExists@1002 : Boolean;
       OpenNew@1003 : Boolean;
       OpenView@1004 : Boolean;
+      HasWebhookClientLink@1006 : Boolean;
 
+    [External]
     PROCEDURE SetOpenNew@1(NewOpenNew@1000 : Boolean);
     BEGIN
       OpenNew := NewOpenNew
     END;
 
+    [External]
     PROCEDURE SetOpenView@2(NewOpenView@1000 : Boolean);
     BEGIN
       OpenView := NewOpenView

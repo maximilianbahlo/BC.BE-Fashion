@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=21.12.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00.00.19846;
   }
   PROPERTIES
   {
@@ -24,8 +24,8 @@
 
     { 14  ;1   ;Field     ;
                 Name=No.;
-                ToolTipML=[DEU=Gibt die Nummer des Artikels an.;
-                           ENU=Specifies the number of the item.];
+                ToolTipML=[DEU=Gibt die Nummer des beteiligten Postens oder Datensatz entsprechend der festgelegten Nummernserie an.;
+                           ENU=Specifies the number of the involved entry or record, according to the specified number series.];
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr="No.";
                 Editable=FALSE }
@@ -125,6 +125,7 @@
                 Name=SubsituteExists;
                 ToolTipML=[DEU=Gibt an, dass ein Ersatzartikel für diesen Artikel vorhanden ist.;
                            ENU=Specifies that a substitute exists for this item.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Substitutes Exist";
                 Editable=FALSE }
 
@@ -152,41 +153,49 @@
       CurrentReservedQty@1002 : Decimal;
       EarliestAvailDate@1000 : Date;
 
+    [External]
     PROCEDURE SetUnitOfMeasureCode@2(Value@1000 : Code[20]);
     BEGIN
       UnitOfMeasureCode := Value;
     END;
 
+    [External]
     PROCEDURE SetGrossReq@5(Value@1000 : Decimal);
     BEGIN
       GrossReq := Value;
     END;
 
+    [External]
     PROCEDURE SetReservedRcpt@6(Value@1000 : Decimal);
     BEGIN
       ReservedRcpt := Value;
     END;
 
+    [External]
     PROCEDURE SetReservedReq@7(Value@1000 : Decimal);
     BEGIN
       ReservedReq := Value;
     END;
 
+    [External]
     PROCEDURE SetSchedRcpt@8(Value@1000 : Decimal);
     BEGIN
       SchedRcpt := Value;
     END;
 
+    [External]
     PROCEDURE SetCurrentQuantity@9(Value@1000 : Decimal);
     BEGIN
       CurrentQuantity := Value;
     END;
 
+    [External]
     PROCEDURE SetCurrentReservedQty@10(Value@1000 : Decimal);
     BEGIN
       CurrentReservedQty := Value;
     END;
 
+    [External]
     PROCEDURE SetEarliestAvailDate@12(Value@1000 : Date);
     BEGIN
       EarliestAvailDate := Value;

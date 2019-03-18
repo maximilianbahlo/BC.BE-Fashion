@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -165,20 +165,29 @@
                   Name=StartingDate;
                   CaptionML=[DEU=Startdatum;
                              ENU=Starting Date];
+                  ToolTipML=[DEU=Gibt das erste Datum an, das in der Datumskomprimierung enthalten sein soll. Die Komprimierung wirkt sich auf alle Lagerplatzposten ab diesem Datum bis zum Enddatum aus.;
+                             ENU=Specifies the first date to be included in the date compression. The compression will affect all warehouse entries from this date to the Ending Date.];
+                  ApplicationArea=#Warehouse;
                   SourceExpr=EntrdDateComprReg."Starting Date" }
 
       { 2   ;2   ;Field     ;
                   Name=EndingDate;
                   CaptionML=[DEU=Enddatum;
                              ENU=Ending Date];
+                  ToolTipML=[DEU=Gibt das letzte Datum an, das in der Datumskomprimierung enthalten sein soll. Alle Lagerplatzposten vom Startdatum bis zu diesem Datum werden von der Komprimierung erfasst.;
+                             ENU=Specifies the last date to be included in the date compression. The compression will affect all warehouse entries from the Starting Date to this date.];
+                  ApplicationArea=#Warehouse;
                   SourceExpr=EntrdDateComprReg."Ending Date" }
 
       { 3   ;2   ;Field     ;
                   Name=PeriodLength;
                   CaptionML=[DEU=Periodenlänge;
                              ENU=Period Length];
+                  ToolTipML=[DEU=Gibt die Länge der Periode an, innerhalb der Posten zusammengefasst werden. Wählen Sie das Feld, um die Optionen anzuzeigen.;
+                             ENU=Specifies the length of the period whose entries will be combined. Choose the field to see the options.];
                   OptionCaptionML=[DEU=Tag,Woche,Monat,Quartal,Jahr,Periode;
                                    ENU=Day,Week,Month,Quarter,Year,Period];
+                  ApplicationArea=#Warehouse;
                   SourceExpr=EntrdDateComprReg."Period Length" }
 
       { 1907651001;2;Group  ;
@@ -189,12 +198,18 @@
                   Name=SerialNo;
                   CaptionML=[DEU=Seriennr.;
                              ENU=Serial No.];
+                  ToolTipML=[DEU=Gibt an, ob die Seriennummer in der Komprimierung beibehalten werden soll.;
+                             ENU=Specifies if you want to retain the serial number in the compression.];
+                  ApplicationArea=#ItemTracking;
                   SourceExpr=Retain[1] }
 
       { 5   ;3   ;Field     ;
                   Name=LotNo;
                   CaptionML=[DEU=Chargennr.;
                              ENU=Lot No.];
+                  ToolTipML=[DEU=Gibt an, ob die Chargennummer in der Komprimierung beibehalten werden soll.;
+                             ENU=Specifies if you want to retain the lot number in the compression.];
+                  ApplicationArea=#ItemTracking;
                   SourceExpr=Retain[2] }
 
     }
@@ -451,6 +466,7 @@
       WhseEntry.INSERT;
     END;
 
+    [External]
     PROCEDURE InitializeReport@11(EntrdDateComprReg2@1000 : Record 87;SerialNo@1001 : Boolean;LotNo@1002 : Boolean);
     BEGIN
       EntrdDateComprReg.COPY(EntrdDateComprReg2);
@@ -462,6 +478,7 @@
       Retain[2] := LotNo;
     END;
 
+    [External]
     PROCEDURE SetHideDialog@10(NewHideDialog@1000 : Boolean);
     BEGIN
       HideDialog := NewHideDialog;

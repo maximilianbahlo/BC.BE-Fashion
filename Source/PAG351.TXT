@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -44,11 +44,17 @@
     { 2   ;2   ;Field     ;
                 CaptionML=[DEU=Periodenanfang;
                            ENU=Period Start];
+                ToolTipML=[DEU=Gibt das Startdatum des Zeitraums an, den Sie anzeigen möchten.;
+                           ENU=Specifies the starting date of the period that you want to view.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Period Start" }
 
     { 6   ;2   ;Field     ;
                 CaptionML=[DEU=Periodenname;
                            ENU=Period Name];
+                ToolTipML=[DEU=Gibt den Namen des Zeitraums an, den Sie anzeigen möchten.;
+                           ENU=Specifies the name of the period that you want to view.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Period Name" }
 
     { 4   ;2   ;Field     ;
@@ -56,6 +62,9 @@
                 DrillDown=Yes;
                 CaptionML=[DEU=Fälliger Saldo (MW);
                            ENU=Balance Due (LCY)];
+                ToolTipML=[DEU=Gibt den fälligen Saldo in der Landeswährung an.;
+                           ENU=Specifies the balance due, in local currency.];
+                ApplicationArea=#Advanced;
                 SourceExpr=Cust."Balance Due (LCY)";
                 AutoFormatType=1;
                 OnDrillDown=BEGIN
@@ -67,6 +76,9 @@
                 DrillDown=Yes;
                 CaptionML=[DEU=Verkauf (MW);
                            ENU=Sales (LCY)];
+                ToolTipML=[DEU=Gibt die Verkäufe für den Debitor in der Landeswährung an.;
+                           ENU=Specifies the sales related to the customer, in local currency.];
+                ApplicationArea=#Advanced;
                 SourceExpr=Cust."Sales (LCY)";
                 AutoFormatType=1;
                 OnDrillDown=BEGIN
@@ -78,6 +90,9 @@
                 DrillDown=Yes;
                 CaptionML=[DEU=DB (MW);
                            ENU=Profit (LCY)];
+                ToolTipML=[DEU=Gibt den Deckungsbeitrag für den Debitor in der Landeswährung an.;
+                           ENU=Specifies the profit related to the customer, in local currency.];
+                ApplicationArea=#Advanced;
                 SourceExpr=Cust."Profit (LCY)";
                 AutoFormatType=1;
                 OnDrillDown=BEGIN
@@ -95,6 +110,7 @@
       PeriodType@1003 : 'Day,Week,Month,Quarter,Year,Accounting Period';
       AmountType@1004 : 'Net Change,Balance at Date';
 
+    [External]
     PROCEDURE Set@1(VAR NewCust@1000 : Record 18;NewPeriodType@1001 : Integer;NewAmountType@1002 : 'Net Change,Balance at Date');
     BEGIN
       Cust.COPY(NewCust);

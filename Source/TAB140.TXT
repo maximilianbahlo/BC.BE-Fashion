@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=15.09.15;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW19.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -68,11 +68,13 @@
     VAR
       NoPartnerAgreementErr@1001 : TextConst 'DEU=Der Partner hat den Vertrag nicht bereitgestellt.;ENU=The partner has not provided the agreement.';
 
+    [External]
     PROCEDURE ShowEULA@1();
     BEGIN
       ERROR(NoPartnerAgreementErr)
     END;
 
+    [External]
     PROCEDURE GetActive@2() : Boolean;
     BEGIN
       EXIT(("Effective Date" <> 0D) AND ("Effective Date" <= TODAY))

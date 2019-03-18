@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -51,20 +51,29 @@
     { 14  ;2   ;Field     ;
                 CaptionML=[DEU=Aktuelle Herkunftsart;
                            ENU=Current Source Type];
+                ToolTipML=[DEU=Gibt den Herkunftstyp für den Kalenderposten an.;
+                           ENU=Specifies the source type for the calendar entry.];
                 OptionCaptionML=[DEU=Mandant,Debitor,Kreditor,Lagerort,Zusteller;
                                  ENU=Company,Customer,Vendor,Location,Shipping Agent];
+                ApplicationArea=#Advanced;
                 SourceExpr=CurrentSourceType;
                 Visible=FALSE }
 
     { 16  ;2   ;Field     ;
                 CaptionML=[DEU=Aktueller Herkunftscode;
                            ENU=Current Source Code];
+                ToolTipML=[DEU=Gibt den Herkunftscode für den Kalenderposten an.;
+                           ENU=Specifies the source code for the calendar entry.];
+                ApplicationArea=#Advanced;
                 SourceExpr=CurrentSourceCode;
                 Visible=FALSE }
 
     { 10  ;2   ;Field     ;
                 CaptionML=[DEU=Aktueller zusätzlicher Herkunftscode;
                            ENU=Current Additional Source Code];
+                ToolTipML=[DEU=Gibt den Kalendereintrag an.;
+                           ENU=Specifies the calendar entry.];
+                ApplicationArea=#Advanced;
                 SourceExpr=CurrentAdditionalSourceCode;
                 Visible=FALSE }
 
@@ -72,6 +81,9 @@
                 Name=CurrentCalendarCode;
                 CaptionML=[DEU=Aktueller Kalendercode;
                            ENU=Current Calendar Code];
+                ToolTipML=[DEU=Gibt den Kalendercode an.;
+                           ENU=Specifies the calendar code.];
+                ApplicationArea=#Advanced;
                 SourceExpr=CurrentCalendarCode;
                 Visible=FALSE;
                 Editable=FALSE }
@@ -79,18 +91,27 @@
     { 2   ;2   ;Field     ;
                 CaptionML=[DEU=Datum;
                            ENU=Date];
+                ToolTipML=[DEU=Gibt das Datum an.;
+                           ENU=Specifies the date.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Period Start";
                 Editable=FALSE }
 
     { 12  ;2   ;Field     ;
                 CaptionML=[DEU=Tag;
                            ENU=Day];
+                ToolTipML=[DEU=Gibt den Tag der Woche an.;
+                           ENU=Specifies the day of the week.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Period Name";
                 Editable=FALSE }
 
     { 20  ;2   ;Field     ;
                 CaptionML=[DEU=Kalenderwoche;
                            ENU=Week No.];
+                ToolTipML=[DEU=Gibt die Wochennummer für die Kalendereinträge an.;
+                           ENU=Specifies the week number for the calendar entries.];
+                ApplicationArea=#Advanced;
                 SourceExpr=WeekNo;
                 Visible=FALSE;
                 Editable=FALSE }
@@ -100,6 +121,7 @@
                            ENU=Nonworking];
                 ToolTipML=[DEU=Gibt den Datumsposten als freien Tag an. Sie können auch das Häkchen entfernen, um den Status auf "Arbeitstag" zurückzusetzen.;
                            ENU=Specifies the date entry as a nonworking day. You can also remove the check mark to return the status to working day.];
+                ApplicationArea=#Advanced;
                 SourceExpr=Nonworking;
                 Editable=TRUE;
                 OnValidate=BEGIN
@@ -111,6 +133,9 @@
                 Name=Description;
                 CaptionML=[DEU=Beschreibung;
                            ENU=Description];
+                ToolTipML=[DEU=Zeigt die Beschreibung des Postens an, der ausgeglichen werden soll.;
+                           ENU=Specifies the description of the entry to be applied.];
+                ApplicationArea=#Advanced;
                 SourceExpr=Description;
                 OnValidate=BEGIN
                              UpdateBaseCalendarChanges;
@@ -133,6 +158,7 @@
       Nonworking@1001 : Boolean;
       WeekNo@1012 : Integer;
 
+    [External]
     PROCEDURE SetCalendarCode@1(SourceType@1001 : 'Company,Customer,Vendor,Location,Shipping Agent';SourceCode@1002 : Code[20];AdditionalSourceCode@1003 : Code[20];CalendarCode@1000 : Code[10]);
     BEGIN
       CurrentSourceType := SourceType;

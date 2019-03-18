@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -26,6 +26,7 @@
       OnlyGenerateStructure@1007 : Boolean;
       UnsupportedInputTypeErr@1005 : TextConst 'DEU=Die angegebene Variablenart wird nicht unterstützt.;ENU=The supplied variable type is not supported.';
 
+    [Internal]
     PROCEDURE InitializeXMLBufferFrom@15(VAR XMLBuffer@1002 : Record 1235;StreamOrServerFile@1001 : Variant);
     BEGIN
       OnlyGenerateStructure := FALSE;
@@ -35,6 +36,7 @@
       ParseXML(XMLBuffer);
     END;
 
+    [Internal]
     PROCEDURE InitializeXMLBufferFromText@9(VAR XMLBuffer@1002 : Record 1235;XmlText@1001 : Text);
     BEGIN
       InitializeXMLReaderSettings;
@@ -43,6 +45,7 @@
       ParseXML(XMLBuffer);
     END;
 
+    [Internal]
     PROCEDURE GenerateStructureFromPath@1(VAR XMLBuffer@1002 : Record 1235;Path@1000 : Text);
     BEGIN
       OnlyGenerateStructure := TRUE;
@@ -54,6 +57,7 @@
         GetJsonStructure.GenerateStructure(Path,XMLBuffer);
     END;
 
+    [Internal]
     PROCEDURE GenerateStructure@3(VAR XMLBuffer@1002 : Record 1235;OutStream@1000 : OutStream);
     BEGIN
       InitializeXMLReaderSettings;
@@ -251,6 +255,7 @@
       XMLBuffer.MODIFY;
     END;
 
+    [External]
     PROCEDURE InsertAttribute@22(VAR XMLBuffer@1000 : Record 1235;ParentXMLBuffer@1005 : Record 1235;NodeNumber@1001 : Integer;NodeDepth@1004 : Integer;AttributeName@1007 : Text[250];AttributeValue@1008 : Text[250]);
     BEGIN
       WITH XMLBuffer DO BEGIN
@@ -272,6 +277,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE InsertElement@21(VAR XMLBuffer@1010 : Record 1235;ParentXMLBuffer@1009 : Record 1235;ElementNumber@1003 : Integer;ElementDepth@1006 : Integer;ElementNameAndNamespace@1008 : Text[250];ElementValue@1007 : Text[250]);
     VAR
       ElementName@1000 : Text[250];

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -25,18 +25,21 @@
                 GroupType=Repeater }
 
     { 2   ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt die Nummer des Fertigungsauftrags an, für den diese Bemerkung eingegeben wurde.;
-                           ENU=Specifies the number of the production order that this comment is entered for.];
+                ToolTipML=[DEU=Gibt die Nummer des zugehörigen Fertigungsauftrags an.;
+                           ENU=Specifies the number of the related production order.];
+                ApplicationArea=#Manufacturing;
                 SourceExpr="Prod. Order No." }
 
     { 4   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt ein Datum an.;
                            ENU=Specifies a date.];
+                ApplicationArea=#Manufacturing;
                 SourceExpr=Date }
 
     { 6   ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt den Text der Bemerkung an.;
-                           ENU=Specifies the comment text.];
+                ToolTipML=[DEU=Gibt die Bemerkung an.;
+                           ENU=Specifies the comment.];
+                ApplicationArea=#Manufacturing;
                 SourceExpr=Comment }
 
   }

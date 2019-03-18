@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=04.08.17;
+    Date=21.12.17;
     Time=12:00:00;
-    Version List=NAVW110.00.00.17972,FN8.02;
+    Version List=NAVW111.00.00.19846;
   }
   PROPERTIES
   {
@@ -119,12 +119,6 @@
                                                                         VALIDATE(Quantity);
                                                                         VALIDATE("Quantity to Consume",
                                                                           MinValue(MaxQtyToConsume,CalcQuantity("Quantity per",AssemblyHeader."Quantity to Assemble")));
-
-                                                                        // Fashion...
-                                                                        "Item No. 2" := Item."No. 2";
-                                                                        GetEAN(Rec);
-                                                                        // ...Fashion
-
                                                                       END;
                                                                     Type::Resource:
                                                                       BEGIN
@@ -174,20 +168,6 @@
                                                                 GetDefaultBin;
                                                                 "Unit Cost" := GetUnitCost;
                                                                 "Cost Amount" := CalcCostAmount(Quantity,"Unit Cost");
-
-                                                                // Fashion...
-                                                                CASE Type OF
-                                                                  Type :: Item:
-                                                                    BEGIN
-                                                                      VerifyFashionAttributes_FN(Rec,FIELDNO("Variant Code"));
-                                                                      GetEAN(Rec);
-                                                                    END;
-                                                                END;
-
-                                                                IF "Unit Cost" = 0 THEN BEGIN
-                                                                    "Unit Cost":= GetUnitPrice_FN(Rec);
-                                                                END;
-                                                                // ...Fashion
                                                               END;
 
                                                    CaptionML=[DEU=Variantencode;
@@ -233,12 +213,6 @@
 
                                                                 "Unit Cost" := GetUnitCost;
                                                                 "Cost Amount" := CalcCostAmount(Quantity,"Unit Cost");
-
-                                                                // Fashion...
-                                                                IF "Unit Cost" = 0 THEN BEGIN
-                                                                    "Unit Cost":= GetUnitPrice_FN(Rec);
-                                                                END;
-                                                                // ...Fashion
                                                               END;
 
                                                    CaptionML=[DEU=Lagerortcode;
@@ -477,10 +451,10 @@
                                                               ENU=Qty. per Unit of Measure];
                                                    DecimalPlaces=0:5;
                                                    Editable=No }
-    { 62  ;   ;Inventory Posting Group;Code10     ;TableRelation="Inventory Posting Group";
+    { 62  ;   ;Inventory Posting Group;Code20     ;TableRelation="Inventory Posting Group";
                                                    CaptionML=[DEU=Lagerbuchungsgruppe;
                                                               ENU=Inventory Posting Group] }
-    { 63  ;   ;Gen. Prod. Posting Group;Code10    ;TableRelation="Gen. Product Posting Group";
+    { 63  ;   ;Gen. Prod. Posting Group;Code20    ;TableRelation="Gen. Product Posting Group";
                                                    OnValidate=BEGIN
                                                                 TestStatusOpen;
                                                               END;
@@ -596,100 +570,6 @@
                                                               ENU=Qty. Picked (Base)];
                                                    DecimalPlaces=0:5;
                                                    Editable=No }
-    { 5079200;;Colour              ;Code35        ;TableRelation="Colours Assigned"."Colour Code" WHERE (Item No.=FIELD(No.));
-                                                   OnValidate=BEGIN
-                                                                VerifyFashionAttributes_FN(Rec,FIELDNO(Colour));  // Fashion
-                                                              END;
-
-                                                   CaptionML=[DEU=Farbe;
-                                                              ENU=Colour];
-                                                   Description=FN BEDAV USC 15.10.15 Code10 => Code35 }
-    { 5079201;;Colour Description  ;Text50        ;FieldClass=FlowField;
-                                                   CalcFormula=Lookup("Colours Assigned"."Colour Description" WHERE (Item No.=FIELD(No.),
-                                                                                                                     Colour Code=FIELD(Colour)));
-                                                   CaptionML=[DEU=Farbbeschreibung;
-                                                              ENU=Colour Description];
-                                                   Description=FN BEDAV USC 15.10.15 Text30 => Text50;
-                                                   Editable=No }
-    { 5079202;;Size Run            ;Code10        ;TableRelation="Size Runs Assigned"."Size Run" WHERE (Item No.=FIELD(No.));
-                                                   OnValidate=BEGIN
-                                                                VerifyFashionAttributes_FN(Rec,FIELDNO("Size Run"));  // Fashion
-                                                              END;
-
-                                                   CaptionML=[DEU=Größengang;
-                                                              ENU=Size Run];
-                                                   Description=FN }
-    { 5079203;;Size                ;Code10        ;TableRelation="Sizes Assigned".Size WHERE (Size Run=FIELD(Size Run));
-                                                   OnValidate=BEGIN
-                                                                VerifyFashionAttributes_FN(Rec,FIELDNO(Size));  // Fashion
-                                                              END;
-
-                                                   CaptionML=[DEU=Größe;
-                                                              ENU=Size];
-                                                   Description=FN }
-    { 5079204;;EAN-Code            ;Code20        ;TableRelation=EAN.Code WHERE (Item No.=FIELD(No.),
-                                                                                 Colour Code=FIELD(Colour),
-                                                                                 Size Run=FIELD(Size Run),
-                                                                                 Size=FIELD(Size));
-                                                   OnValidate=VAR
-                                                                EAN_LT@5079203 : Record 5079220;
-                                                                AssemblyLine_LT@5079204 : Record 901;
-                                                                FashionCheckMgt_LC@5079205 : Codeunit 5079310;
-                                                              BEGIN
-                                                                // Fashion...
-                                                                TESTFIELD(Type,Type::Item);
-                                                                IF ("EAN-Code" <> '') AND ("EAN-Code" <> xRec."EAN-Code") THEN BEGIN
-                                                                  FashionCheckMgt_LC.CheckEANCode("EAN-Code",TRUE);
-                                                                  EAN_LT.GET("EAN-Code");
-                                                                  CASE EAN_LT."EAN Type" OF
-                                                                    EAN_LT."EAN Type"::"Item Variant" : BEGIN
-                                                                      AssemblyLine_LT := Rec;
-                                                                      VALIDATE("No.",EAN_LT."Item No.");
-                                                                      VALIDATE("Variant Code",EAN_LT."Variant Code");
-                                                                      "EAN-Code" := AssemblyLine_LT."EAN-Code";
-                                                                    END;
-                                                                  END;
-                                                                END;
-                                                                // ...Fashion
-                                                              END;
-
-                                                   ValidateTableRelation=No;
-                                                   CaptionML=[DEU=EAN-Code;
-                                                              ENU=EAN-Code];
-                                                   Description=FN }
-    { 5079205;;Item No. 2          ;Code20        ;OnValidate=VAR
-                                                                Item_LT@5079200 : Record 27;
-                                                                Text001_L@5079201 : TextConst 'DEU=Die Nr.2 ist nicht eindeutig.;ENU=No. 2 is not unique.';
-                                                              BEGIN
-                                                                // Fashion...
-                                                                IF "Item No. 2" <> '' THEN BEGIN
-                                                                  Item_LT.RESET;
-                                                                  Item_LT.SETCURRENTKEY("No. 2");
-                                                                  Item_LT.SETRANGE("No. 2","Item No. 2");
-                                                                  IF Item_LT.FIND('-') AND (Item_LT.NEXT = 0) THEN BEGIN
-                                                                    VALIDATE("No.",Item_LT."No.");
-                                                                  END ELSE
-                                                                    ERROR(Text001_L);
-                                                                END;
-                                                                // ...Fashion
-                                                              END;
-
-                                                   OnLookup=VAR
-                                                              Item_LT@5079200 : Record 27;
-                                                            BEGIN
-                                                              // Fashion...
-                                                              Item_LT.RESET;
-                                                              IF ("No." <> '')  THEN
-                                                                Item_LT.GET("No.");
-                                                              IF PAGE.RUNMODAL(0,Item_LT) = ACTION::LookupOK THEN BEGIN
-                                                                VALIDATE("Item No. 2",Item_LT."No. 2");
-                                                              END;
-                                                              // ...Fashion
-                                                            END;
-
-                                                   CaptionML=[DEU=Artikelnr. 2;
-                                                              ENU=No. 2];
-                                                   Description=FN }
   }
   KEYS
   {
@@ -727,12 +607,14 @@
       Text049@1019 : TextConst 'DEU=''%1'' darf höchstens auf ''%2'' festgelegt werden, da ''%3'' auf ''%4'' festgelegt ist.;ENU=%1 cannot be later than %2 because the %3 is set to %4.';
       Text050@1020 : TextConst 'DEU=Das Fälligkeitsdatum %1 liegt vor dem Arbeitsdatum %2.;ENU=Due Date %1 is before work date %2.';
 
+    [External]
     PROCEDURE InitRemainingQty@51();
     BEGIN
       "Remaining Quantity" := MaxValue(Quantity - "Consumed Quantity",0);
       "Remaining Quantity (Base)" := MaxValue("Quantity (Base)" - "Consumed Quantity (Base)",0);
     END;
 
+    [External]
     PROCEDURE InitQtyToConsume@53();
     BEGIN
       GetHeader;
@@ -744,6 +626,7 @@
           CalcBaseQty(CalcQuantity("Quantity per",AssemblyHeader."Quantity to Assemble (Base)")));
     END;
 
+    [External]
     PROCEDURE MaxQtyToConsume@7() : Decimal;
     BEGIN
       EXIT("Remaining Quantity");
@@ -799,6 +682,7 @@
       EXIT(ROUND(UnitAmount,GLSetup."Unit-Amount Rounding Precision"));
     END;
 
+    [External]
     PROCEDURE ShowReservation@8();
     VAR
       Reservation@1000 : Page 498;
@@ -812,6 +696,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE ShowReservationEntries@21(Modal@1000 : Boolean);
     VAR
       ReservEntry@1001 : Record 337;
@@ -828,6 +713,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE UpdateAvailWarning@42() : Boolean;
     VAR
       ItemCheckAvail@1000 : Codeunit 311;
@@ -864,6 +750,7 @@
           ItemCheckAvail.RaiseUpdateInterruptedError;
     END;
 
+    [Internal]
     PROCEDURE ShowAvailabilityWarning@43();
     VAR
       ItemCheckAvail@1000 : Codeunit 311;
@@ -895,6 +782,7 @@
       EXIT(UOMMgt.CalcQtyFromBase(QtyBase,"Qty. per Unit of Measure"));
     END;
 
+    [External]
     PROCEDURE IsInbound@97() : Boolean;
     BEGIN
       IF "Document Type" IN ["Document Type"::Order,"Document Type"::Quote,"Document Type"::"Blanket Order"] THEN
@@ -903,6 +791,7 @@
       EXIT(FALSE);
     END;
 
+    [External]
     PROCEDURE OpenItemTrackingLines@6500();
     VAR
       AssemblyLineReserve@1000 : Codeunit 926;
@@ -940,6 +829,7 @@
           Location.GET(LocationCode);
     END;
 
+    [External]
     PROCEDURE AutoReserve@148();
     VAR
       ReservMgt@1002 : Codeunit 99000845;
@@ -966,6 +856,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE ReservationStatus@58() : Integer;
     VAR
       Status@1000 : ' ,Partial,Complete';
@@ -986,6 +877,7 @@
       EXIT(Status::Complete);
     END;
 
+    [External]
     PROCEDURE SetTestReservationDateConflict@155(NewTestReservationDateConflict@1000 : Boolean);
     BEGIN
       TestReservationDateConflict := NewTestReservationDateConflict;
@@ -997,6 +889,7 @@
         AssemblyHeader.GET("Document Type","Document No.");
     END;
 
+    [External]
     PROCEDURE ShowDimensions@25();
     VAR
       DimMgt@1000 : Codeunit 408;
@@ -1007,6 +900,7 @@
           "Shortcut Dimension 1 Code","Shortcut Dimension 2 Code");
     END;
 
+    [External]
     PROCEDURE CreateDim@26(Type1@1000 : Integer;No1@1001 : Code[20];HeaderDimensionSetID@1009 : Integer);
     VAR
       SourceCodeSetup@1006 : Record 242;
@@ -1018,21 +912,21 @@
     BEGIN
       IF SkipVerificationsThatChangeDatabase THEN
         EXIT;
-      SourceCodeSetup.GET;
 
+      SourceCodeSetup.GET;
       TableID[1] := Type1;
       No[1] := No1;
+      OnAfterCreateDimTableIDs(Rec,CurrFieldNo,TableID,No);
 
       "Shortcut Dimension 1 Code" := '';
       "Shortcut Dimension 2 Code" := '';
-
       AssemblySetup.GET;
       CASE AssemblySetup."Copy Component Dimensions from" OF
         AssemblySetup."Copy Component Dimensions from"::"Order Header":
           BEGIN
             DimensionSetIDArr[1] :=
-              DimMgt.GetDefaultDimID(
-                TableID,No,SourceCodeSetup.Assembly,
+              DimMgt.GetRecDefaultDimID(
+                Rec,CurrFieldNo,TableID,No,SourceCodeSetup.Assembly,
                 "Shortcut Dimension 1 Code","Shortcut Dimension 2 Code",
                 0,0);
             DimensionSetIDArr[2] := HeaderDimensionSetID;
@@ -1040,8 +934,8 @@
         AssemblySetup."Copy Component Dimensions from"::"Item/Resource Card":
           BEGIN
             DimensionSetIDArr[2] :=
-              DimMgt.GetDefaultDimID(
-                TableID,No,SourceCodeSetup.Assembly,
+              DimMgt.GetRecDefaultDimID(
+                Rec,CurrFieldNo,TableID,No,SourceCodeSetup.Assembly,
                 "Shortcut Dimension 1 Code","Shortcut Dimension 2 Code",
                 0,0);
             DimensionSetIDArr[1] := HeaderDimensionSetID;
@@ -1052,6 +946,7 @@
         DimMgt.GetCombinedDimensionSetID(DimensionSetIDArr,"Shortcut Dimension 1 Code","Shortcut Dimension 2 Code");
     END;
 
+    [External]
     PROCEDURE UpdateDim@10(NewHeaderSetID@1002 : Integer;OldHeaderSetID@1000 : Integer);
     VAR
       DimMgt@1003 : Codeunit 408;
@@ -1067,11 +962,13 @@
       DimMgt.ValidateShortcutDimValues(FieldNumber,ShortcutDimCode,"Dimension Set ID");
     END;
 
+    [Internal]
     PROCEDURE ShowItemSub@30();
     BEGIN
       ItemSubstMgt.ItemAssemblySubstGet(Rec);
     END;
 
+    [External]
     PROCEDURE ShowAssemblyList@39();
     VAR
       BomComponent@1001 : Record 90;
@@ -1081,6 +978,7 @@
       PAGE.RUN(PAGE::"Assembly BOM",BomComponent);
     END;
 
+    [Internal]
     PROCEDURE ExplodeAssemblyList@9();
     VAR
       AssemblyLineManagement@1000 : Codeunit 905;
@@ -1088,6 +986,7 @@
       AssemblyLineManagement.ExplodeAsmList(Rec);
     END;
 
+    [External]
     PROCEDURE CalcQuantityPer@15(Qty@1000 : Decimal) : Decimal;
     BEGIN
       GetHeader;
@@ -1099,6 +998,7 @@
       EXIT(Qty / AssemblyHeader.Quantity);
     END;
 
+    [External]
     PROCEDURE CalcQuantityFromBOM@20(LineType@1004 : Option;QtyPer@1000 : Decimal;HeaderQty@1001 : Decimal;HeaderQtyPerUOM@1003 : Decimal;LineResourceUsageType@1002 : Option) : Decimal;
     BEGIN
       IF FixedUsage2(LineType,LineResourceUsageType) THEN
@@ -1112,6 +1012,7 @@
       EXIT(CalcQuantityFromBOM(Type,LineQtyPer,HeaderQty,1,"Resource Usage Type"));
     END;
 
+    [External]
     PROCEDURE FilterLinesWithItemToPlan@33(VAR Item@1000 : Record 27;DocumentType@1002 : Option);
     BEGIN
       RESET;
@@ -1127,12 +1028,14 @@
       SETFILTER("Remaining Quantity (Base)",'<>0');
     END;
 
+    [External]
     PROCEDURE FindLinesWithItemToPlan@32(VAR Item@1000 : Record 27;DocumentType@1002 : Option) : Boolean;
     BEGIN
       FilterLinesWithItemToPlan(Item,DocumentType);
       EXIT(FIND('-'));
     END;
 
+    [External]
     PROCEDURE LinesWithItemToPlanExist@31(VAR Item@1000 : Record 27;DocumentType@1002 : Option) : Boolean;
     BEGIN
       FilterLinesWithItemToPlan(Item,DocumentType);
@@ -1187,6 +1090,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE SetItemFilter@45(VAR Item@1000 : Record 27);
     BEGIN
       IF Type = Type::Item THEN BEGIN
@@ -1255,6 +1159,7 @@
       EXIT(Inventory + ScheduledReceipt - GrossRequirement);
     END;
 
+    [External]
     PROCEDURE CalcAvailToAssemble@47(AssemblyHeader@1012 : Record 900;VAR Item@1008 : Record 27;VAR GrossRequirement@1007 : Decimal;VAR ScheduledReceipt@1005 : Decimal;VAR ExpectedInventory@1002 : Decimal;VAR AvailableInventory@1013 : Decimal;VAR EarliestDate@1000 : Date;VAR AbleToAssemble@1010 : Decimal);
     VAR
       UOMMgt@1001 : Codeunit 5402;
@@ -1303,6 +1208,7 @@
       Qty := UOMMgt.RoundQty(Qty);
     END;
 
+    [External]
     PROCEDURE FixedUsage@40() : Boolean;
     BEGIN
       EXIT(FixedUsage2(Type,"Resource Usage Type"));
@@ -1326,6 +1232,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE SignedXX@52(Value@1000 : Decimal) : Decimal;
     BEGIN
       CASE "Document Type" OF
@@ -1336,6 +1243,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE RowID1@48() : Text[250];
     VAR
       ItemTrackingMgt@1000 : Codeunit 6500;
@@ -1366,6 +1274,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE GetDefaultBin@50();
     BEGIN
       TESTFIELD(Type,Type::Item);
@@ -1379,6 +1288,7 @@
       VALIDATE("Bin Code",FindBin);
     END;
 
+    [External]
     PROCEDURE FindBin@12() NewBinCode : Code[20];
     VAR
       Location@1001 : Record 14;
@@ -1404,11 +1314,13 @@
         AssemblyHeader.TESTFIELD(Status,AssemblyHeader.Status::Open);
     END;
 
+    [External]
     PROCEDURE SuspendStatusCheck@56(Suspend@1000 : Boolean);
     BEGIN
       StatusCheckSuspended := Suspend;
     END;
 
+    [External]
     PROCEDURE CompletelyPicked@67() : Boolean;
     VAR
       Location@1000 : Record 14;
@@ -1420,28 +1332,33 @@
       EXIT("Qty. Picked (Base)" - "Consumed Quantity (Base)" >= "Quantity to Consume (Base)");
     END;
 
+    [External]
     PROCEDURE CalcQtyToPick@60() : Decimal;
     BEGIN
       CALCFIELDS("Pick Qty.");
       EXIT("Remaining Quantity" - (CalcQtyPickedNotConsumed + "Pick Qty."));
     END;
 
+    [External]
     PROCEDURE CalcQtyToPickBase@62() : Decimal;
     BEGIN
       CALCFIELDS("Pick Qty. (Base)");
       EXIT("Remaining Quantity (Base)" - (CalcQtyPickedNotConsumedBase + "Pick Qty. (Base)"));
     END;
 
+    [External]
     PROCEDURE CalcQtyPickedNotConsumed@14() : Decimal;
     BEGIN
       EXIT("Qty. Picked" - "Consumed Quantity");
     END;
 
+    [External]
     PROCEDURE CalcQtyPickedNotConsumedBase@5() : Decimal;
     BEGIN
       EXIT("Qty. Picked (Base)" - "Consumed Quantity (Base)");
     END;
 
+    [External]
     PROCEDURE ItemExists@65(ItemNo@1000 : Code[20]) : Boolean;
     VAR
       Item2@1001 : Record 27;
@@ -1454,6 +1371,7 @@
       EXIT(TRUE);
     END;
 
+    [External]
     PROCEDURE ShowTracking@66();
     VAR
       OrderTracking@1000 : Page 99000822;
@@ -1471,9 +1389,11 @@
         (AssemblyLine."No." = "No.") AND
         (AssemblyLine."Location Code" = "Location Code") AND
         (AssemblyLine."Variant Code" = "Variant Code") AND
-        (AssemblyLine."Bin Code" = "Bin Code"));
+        (AssemblyLine."Bin Code" = "Bin Code") AND
+        (AssemblyLine."Due Date" <= "Due Date"));
     END;
 
+    [External]
     PROCEDURE VerifyReservationQuantity@63(VAR NewAsmLine@1002 : Record 901;VAR OldAsmLine@1001 : Record 901);
     BEGIN
       IF SkipVerificationsThatChangeDatabase THEN
@@ -1481,6 +1401,7 @@
       AssemblyLineReserve.VerifyQuantity(NewAsmLine,OldAsmLine);
     END;
 
+    [External]
     PROCEDURE VerifyReservationChange@64(VAR NewAsmLine@1001 : Record 901;VAR OldAsmLine@1000 : Record 901);
     BEGIN
       IF SkipVerificationsThatChangeDatabase THEN
@@ -1488,6 +1409,7 @@
       AssemblyLineReserve.VerifyChange(NewAsmLine,OldAsmLine);
     END;
 
+    [External]
     PROCEDURE VerifyReservationDateConflict@71(NewAsmLine@1001 : Record 901);
     VAR
       ReservationCheckDateConfl@1000 : Codeunit 99000815;
@@ -1497,11 +1419,13 @@
       ReservationCheckDateConfl.AssemblyLineCheck(NewAsmLine,(CurrFieldNo <> 0) OR TestReservationDateConflict);
     END;
 
+    [External]
     PROCEDURE SetSkipVerificationsThatChangeDatabase@69(State@1000 : Boolean);
     BEGIN
       SkipVerificationsThatChangeDatabase := State;
     END;
 
+    [Internal]
     PROCEDURE ValidateDueDate@72(AsmHeader@1000 : Record 900;NewDueDate@1001 : Date;ShowDueDateBeforeWorkDateMsg@1003 : Boolean);
     VAR
       MaxDate@1002 : Date;
@@ -1523,6 +1447,7 @@
         MESSAGE(Text050,"Due Date",WORKDATE);
     END;
 
+    [Internal]
     PROCEDURE ValidateLeadTimeOffset@74(AsmHeader@1001 : Record 900;NewLeadTimeOffset@1000 : DateFormula;ShowDueDateBeforeWorkDateMsg@1003 : Boolean);
     VAR
       ZeroDF@1002 : DateFormula;
@@ -1540,129 +1465,21 @@
       EXIT(HeaderStartingDate - (CALCDATE("Lead-Time Offset",WORKDATE) - WORKDATE));
     END;
 
-    PROCEDURE "###Fashion###"@5079200();
+    [External]
+    PROCEDURE TestItemFields@6(ItemNo@1000 : Code[20];VariantCode@1001 : Code[10];LocationCode@1002 : Code[10]);
+    BEGIN
+      TESTFIELD(Type,Type::Item);
+      TESTFIELD("No.",ItemNo);
+      TESTFIELD("Variant Code",VariantCode);
+      TESTFIELD("Location Code",LocationCode);
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterCreateDimTableIDs@138(VAR AssemblyLine@1000 : Record 901;FieldNo@1001 : Integer;TableID@1003 : ARRAY [10] OF Integer;No@1002 : ARRAY [10] OF Code[20]);
     BEGIN
     END;
 
-    PROCEDURE VerifyFashionAttributes_FN@5079201(VAR AssemblyLine_PT@5079200 : Record 901;CalledByFieldNo_P@5079201 : Integer);
-    VAR
-      ItemVariant_LT@5079203 : Record 5401;
-      ColoursAssigned_LT@5079204 : Record 5079216;
     BEGIN
-      // Fashion...
-      CASE TRUE OF
-        CalledByFieldNo_P IN [AssemblyLine_PT.FIELDNO("Variant Code")] :BEGIN
-          IF AssemblyLine_PT."Variant Code" <> '' THEN BEGIN
-            ItemVariant_LT.GET(AssemblyLine_PT."No.",AssemblyLine_PT."Variant Code");
-            AssemblyLine_PT."Size Run" := ItemVariant_LT."Size Run";
-            AssemblyLine_PT.Size := ItemVariant_LT.Size;
-            AssemblyLine_PT.Colour := ItemVariant_LT.Colour;
-            AssemblyLine_PT.VALIDATE("Size Run");
-            AssemblyLine_PT.VALIDATE(Size);
-            AssemblyLine_PT.VALIDATE(Colour);
-          END ELSE BEGIN
-            AssemblyLine_PT.VALIDATE("Size Run",'');
-            AssemblyLine_PT.VALIDATE(Size,'');
-            AssemblyLine_PT.VALIDATE(Colour,'');
-          END;
-        END;
-        (CalledByFieldNo_P = AssemblyLine_PT.FIELDNO("Size Run")) OR
-        (CalledByFieldNo_P = AssemblyLine_PT.FIELDNO(Size)) OR
-        (CalledByFieldNo_P = AssemblyLine_PT.FIELDNO(Colour)) : BEGIN
-          IF (AssemblyLine_PT."Size Run" <> '') AND (AssemblyLine_PT.Size <> '') AND (AssemblyLine_PT.Colour <> '') THEN BEGIN
-            GetItemVariant_FN(ItemVariant_LT,
-                              AssemblyLine_PT."No.",
-                              AssemblyLine_PT."Size Run",
-                              AssemblyLine_PT.Size,
-                              AssemblyLine_PT.Colour,
-                              TRUE);
-
-            IF ItemVariant_LT.Code <> AssemblyLine_PT."Variant Code" THEN
-              AssemblyLine_PT.VALIDATE("Variant Code",ItemVariant_LT.Code);
-          END ELSE
-            IF AssemblyLine_PT."Variant Code" <> '' THEN
-              AssemblyLine_PT.VALIDATE("Variant Code",'');
-        END;
-      END;
-      // ...Fashion
-    END;
-
-    PROCEDURE GetItemVariant_FN@5079202(VAR ItemVariant_PT@5079204 : Record 5401;ItemNo_P@5079200 : Code[20];SizeRunCode_P@5079201 : Code[10];SizeCode_P@5079203 : Code[10];ColourCode_P@5079202 : Code[35];ThrowError_P@5079205 : Boolean) : Boolean;
-    VAR
-      Text001_L@5079206 : TextConst 'DEU=Es sind mehrere Varianten für %1 %2, %3 %4, %5 %6, %7 %8 vorhanden.;ENU=There are multiple variants for %1 %2, %3 %4, %5 %6, %7 %8.';
-    BEGIN
-      // Fashion...
-      // BEDAV USC 15.10.15 ColourCode_P Code10 => Code35
-      ItemVariant_PT.RESET;
-      ItemVariant_PT.SETCURRENTKEY("Item No.","Size Run",Size,Colour);
-      ItemVariant_PT.SETRANGE("Item No.",ItemNo_P);
-      ItemVariant_PT.SETRANGE("Size Run",SizeRunCode_P);
-      ItemVariant_PT.SETRANGE(Size,SizeCode_P);
-      ItemVariant_PT.SETRANGE(Colour,ColourCode_P);
-      IF ThrowError_P THEN BEGIN
-        ItemVariant_PT.FINDFIRST;
-        IF ItemVariant_PT.NEXT <> 0 THEN
-          ERROR(Text001_L,ItemVariant_PT.FIELDCAPTION("Item No."),ItemVariant_PT."Item No.",
-            ItemVariant_PT.FIELDCAPTION("Size Run"),ItemVariant_PT."Size Run",
-            ItemVariant_PT.FIELDCAPTION(Size),ItemVariant_PT.Size,
-            ItemVariant_PT.FIELDCAPTION(Colour),ItemVariant_PT.Colour);
-      END ELSE BEGIN
-        IF ItemVariant_PT.FINDFIRST AND (ItemVariant_PT.NEXT = 0) THEN
-          EXIT(TRUE)
-        ELSE
-          EXIT(FALSE);
-      END;
-      // ...Fashion
-    END;
-
-    PROCEDURE GetUnitPrice_FN@5079204(AssemblyLine_PT@5079200 : Record 901) : Decimal;
-    VAR
-      PurchPriceCalcMgt_LC@5079201 : Codeunit 7010;
-      PurchaseLine_LTT@5079202 : TEMPORARY Record 39;
-      Item_LT@5079203 : Record 27;
-      ItemVariant_LT@5079204 : Record 5401;
-    BEGIN
-      // Fashion...
-      CLEAR(PurchPriceCalcMgt_LC);
-      Item_LT.GET(AssemblyLine_PT."No.");
-      ItemVariant_LT.GET(AssemblyLine_PT."No.",AssemblyLine_PT."Variant Code");
-      PurchPriceCalcMgt_LC.GetPurchPrice_FN(PurchaseLine_LTT,
-                                            Item_LT."Vendor No.",
-                                            Item_LT."No.",
-                                            ItemVariant_LT,
-                                            '',
-                                            WORKDATE,
-                                            Item_LT."Base Unit of Measure",
-                                            '');
-
-      EXIT(PurchaseLine_LTT."Direct Unit Cost");
-      // ...Fashion
-    END;
-
-    PROCEDURE GetEAN@5079203(VAR AssemblyLine_PT@5079200 : Record 901);
-    VAR
-      EAN_LT@5079201 : Record 5079220;
-    BEGIN
-      // Fashion...
-      IF (AssemblyLine_PT."Variant Code" = '') OR (AssemblyLine_PT.Type <> AssemblyLine_PT.Type::Item) THEN
-        EXIT;
-
-      EAN_LT.RESET;
-      EAN_LT.SETCURRENTKEY("Item No.","Variant Code");
-      EAN_LT.SETRANGE("Item No.",AssemblyLine_PT."No.");
-      EAN_LT.SETRANGE("Variant Code",AssemblyLine_PT."Variant Code");
-      IF EAN_LT.FIND('-') AND (EAN_LT.NEXT = 0) THEN
-        "EAN-Code" := EAN_LT.Code
-      // ...Fashion
-    END;
-
-    BEGIN
-    {
-      Fashion
-
-      BEDAV SF 20.03.15 new fields 5079200..5079205, new fkt VerifyFashionAttributes_FN, GetItemVariant_FN, GetUnitPrice_FN
-      BEDAV USC 15.10.15 Anpassungen an neues Farbdatenmodell
-    }
     END.
   }
 }

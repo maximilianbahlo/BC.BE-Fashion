@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -120,6 +120,8 @@
             UNTIL ProdOrderLine.NEXT = 0;
 
             ItemJnlLineReserve.DeleteLine(Rec);
+
+            OnBeforeDeleteItemJnlLine(Rec);
             DELETE;
           END;
 
@@ -163,7 +165,19 @@
         ItemJnlLine."Dimension Set ID",ItemJnlLine."Shortcut Dimension 1 Code",ItemJnlLine."Shortcut Dimension 2 Code");
       ItemJnlLine.INSERT;
 
+      OnAfterInsertItemJnlLine(ItemJnlLine);
+
       LastItemJnlLine := ItemJnlLine;
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterInsertItemJnlLine@1001(VAR ItemJournalLine@1000 : Record 83);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeDeleteItemJnlLine@1002(VAR ItemJournalLine@1000 : Record 83);
+    BEGIN
     END;
 
     BEGIN

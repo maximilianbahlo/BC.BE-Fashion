@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -60,6 +60,7 @@
   CODE
   {
 
+    [External]
     PROCEDURE AddActualCost@1(NewType@1000 : Option;NewVarianceType@1003 : Option;NewActualCost@1001 : Decimal;NewActualCostACY@1002 : Decimal);
     BEGIN
       IF NOT HasNewCost(NewActualCost,NewActualCostACY) THEN BEGIN
@@ -77,6 +78,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE AddExpectedCost@2(NewType@1000 : Option;NewVarianceType@1003 : Option;NewExpectedCost@1001 : Decimal;NewExpectedCostACY@1002 : Decimal);
     BEGIN
       IF NOT HasNewCost(NewExpectedCost,NewExpectedCostACY) THEN BEGIN
@@ -94,12 +96,14 @@
       END;
     END;
 
+    [External]
     PROCEDURE RoundActualCost@77(ShareOfTotalCost@1003 : Decimal;AmtRndgPrec@1001 : Decimal;AmtRndgPrecACY@1002 : Decimal);
     BEGIN
       "Actual Cost" := ROUND("Actual Cost" * ShareOfTotalCost,AmtRndgPrec);
       "Actual Cost (ACY)" := ROUND("Actual Cost (ACY)" * ShareOfTotalCost,AmtRndgPrecACY);
     END;
 
+    [External]
     PROCEDURE ExcludeEntryFromAvgCostCalc@69(ValueEntry@1001 : Record 5802);
     BEGIN
       "Remaining Quantity" := "Remaining Quantity" - ValueEntry."Item Ledger Entry Quantity";
@@ -108,6 +112,7 @@
         "Actual Cost (ACY)" - ValueEntry."Cost Amount (Actual) (ACY)" - ValueEntry."Cost Amount (Expected) (ACY)";
     END;
 
+    [External]
     PROCEDURE ExcludeBufFromAvgCostCalc@6(InvtAdjmtBuffer@1001 : Record 5895);
     BEGIN
       "Remaining Quantity" := "Remaining Quantity" - InvtAdjmtBuffer."Item Ledger Entry Quantity";
@@ -116,6 +121,7 @@
         "Actual Cost (ACY)" - InvtAdjmtBuffer."Cost Amount (Actual) (ACY)" - InvtAdjmtBuffer."Cost Amount (Expected) (ACY)";
     END;
 
+    [External]
     PROCEDURE Retrieve@72(NewType@1001 : Option;NewVarianceType@1000 : Option) : Boolean;
     BEGIN
       RESET;
@@ -133,6 +139,7 @@
       EXIT((NewCost <> 0) OR (NewCostACY <> 0));
     END;
 
+    [External]
     PROCEDURE DeductOutbndValueEntryFromBuf@8(OutbndValueEntry@1000 : Record 5802;CostElementBuf@1001 : Record 5820;IsAvgCostCalcTypeItem@1002 : Boolean);
     BEGIN
       IF "Remaining Quantity" + OutbndValueEntry."Valued Quantity" <= 0 THEN
@@ -148,6 +155,7 @@
       "Actual Cost (ACY)" += CostElementBuf."Actual Cost (ACY)";
     END;
 
+    [External]
     PROCEDURE UpdateAvgCostBuffer@4(CostElementBuf@1000 : Record 5820;LastValidEntryNo@1001 : Integer);
     BEGIN
       "Actual Cost" := CostElementBuf."Actual Cost";
@@ -156,6 +164,7 @@
       "Remaining Quantity" := CostElementBuf."Remaining Quantity";
     END;
 
+    [External]
     PROCEDURE UpdateCostElementBuffer@5(AvgCostBuf@1000 : Record 5820);
     BEGIN
       "Remaining Quantity" := AvgCostBuf."Remaining Quantity";

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -75,6 +75,7 @@
                                  ENU=I&nsurance Registers];
                       ToolTipML=[DEU=Zeigen Sie gebuchte Versicherungsposten an.;
                                  ENU=View posted insurance entries.];
+                      ApplicationArea=#Advanced;
                       RunObject=Page 5656;
                       RunPageView=SORTING(Source Code);
                       RunPageLink=Source Code=FIELD(Code);
@@ -82,6 +83,9 @@
       { 7300    ;2   ;Action    ;
                       CaptionML=[DEU=Logistikjournale;
                                  ENU=Warehouse Registers];
+                      ToolTipML=[DEU=Zeigt alle Lagerplatzposten pro Registrierungsdatum an.;
+                                 ENU=View all warehouse entries per registration date.];
+                      ApplicationArea=#Warehouse;
                       RunObject=Page 7325;
                       RunPageView=SORTING(Source Code);
                       RunPageLink=Source Code=FIELD(Code);

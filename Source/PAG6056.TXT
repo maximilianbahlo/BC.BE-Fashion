@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=21.12.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00.00.19846;
   }
   PROPERTIES
   {
@@ -32,14 +32,17 @@
                                  ENU=Dimensions];
                       ToolTipML=[DEU=Anzeigen oder Bearbeiten von Dimensionen, wie etwa eines Bereichs, eines Projekts oder einer Abteilung, die Sie Verkaufs- oder Einkaufsbelegen zuweisen können, um die Kosten zu verteilen und den Transaktionsverlauf zu analysieren.;
                                  ENU=View or edit dimensions, such as area, project, or department, that you can assign to sales and purchase documents to distribute costs and analyze transaction history.];
+                      ApplicationArea=#Dimensions;
                       RunObject=Page 540;
                       RunPageLink=Table ID=CONST(5968),
                                   No.=FIELD(No.);
                       Image=Dimensions }
-      { 19      ;2   ;Separator  }
       { 20      ;2   ;Action    ;
                       CaptionML=[DEU=Servicera&batte;
                                  ENU=Service Dis&counts];
+                      ToolTipML=[DEU=Die Rabatte anzeigen, die für Ersatzteile in bestimmten Serviceartikelgruppen, für Arbeiten von Ressourcen in bestimmten Ressourcengruppen und für bestimmte Servicekosten gewährt werden.;
+                                 ENU=View or edit the discounts that you grant for the contract on spare parts in particular service item groups, the discounts on resource hours for resources in particular resource groups, and the discounts on particular service costs.];
+                      ApplicationArea=#Service;
                       RunObject=Page 6058;
                       RunPageLink=Contract Type=CONST(Template),
                                   Contract No.=FIELD(No.);
@@ -55,28 +58,33 @@
                 GroupType=Repeater }
 
     { 2   ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt die Nummer der Servicevertragsvorlage an.;
-                           ENU=Specifies the number of the service contract template.];
+                ToolTipML=[DEU=Gibt die Nummer des beteiligten Postens oder Datensatz entsprechend der festgelegten Nummernserie an.;
+                           ENU=Specifies the number of the involved entry or record, according to the specified number series.];
+                ApplicationArea=#Service;
                 SourceExpr="No." }
 
     { 4   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt eine Beschreibung des Servicevertrags an.;
                            ENU=Specifies a description of the service contract.];
+                ApplicationArea=#Service;
                 SourceExpr=Description }
 
     { 14  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt an, dass dieser Servicevertrag vorausbezahlt wurde.;
                            ENU=Specifies that this service contract is prepaid.];
+                ApplicationArea=#Service;
                 SourceExpr=Prepaid }
 
     { 10  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Code an, der mit der Servicevertragskontengruppe verknüpft ist.;
                            ENU=Specifies the code associated with the service contract account group.];
+                ApplicationArea=#Service;
                 SourceExpr="Serv. Contract Acc. Gr. Code" }
 
     { 8   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt das Fakturierungsintervall für den Servicevertrag an.;
                            ENU=Specifies the invoice period for the service contract.];
+                ApplicationArea=#Service;
                 SourceExpr="Invoice Period" }
 
     { 1900000007;0;Container;

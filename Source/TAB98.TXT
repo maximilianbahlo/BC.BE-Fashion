@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00,NAVDACH10.00;
+    Version List=NAVW111.00,NAVDACH11.00;
   }
   PROPERTIES
   {
@@ -137,7 +137,7 @@
                                                    OptionCaptionML=[DEU=Vor,Nach Firmennamen,Zuletzt;
                                                                     ENU=First,After Company Name,Last];
                                                    OptionString=First,After Company Name,Last }
-    { 63  ;   ;Bank Account Nos.   ;Code10        ;TableRelation="No. Series";
+    { 63  ;   ;Bank Account Nos.   ;Code20        ;TableRelation="No. Series";
                                                    AccessByPermission=TableData 270=R;
                                                    CaptionML=[DEU=Bankkontonummern;
                                                               ENU=Bank Account Nos.] }
@@ -200,6 +200,9 @@
                                                               BEGIN
                                                                 IF "Local Currency Symbol" = '' THEN
                                                                   "Local Currency Symbol" := Currency.ResolveCurrencySymbol("LCY Code");
+
+                                                                IF "Local Currency Description" = '' THEN
+                                                                  "Local Currency Description" := COPYSTR(Currency.ResolveCurrencyDescription("LCY Code"),1,MAXSTRLEN("Local Currency Description"));
                                                               END;
 
                                                    CaptionML=[DEU=Mandantenwährungscode;
@@ -433,13 +436,24 @@
     { 160 ;   ;Payroll Trans. Import Format;Code20;TableRelation="Data Exch. Def" WHERE (Type=CONST(Payroll Import));
                                                    CaptionML=[DEU=Format Lohntransaktionsimport;
                                                               ENU=Payroll Trans. Import Format] }
-    { 161 ;   ;VAT Reg. No. Validation URL;Text250;CaptionML=[DEU=USt-IdNr. Überprüfungs-URL;
+    { 161 ;   ;VAT Reg. No. Validation URL;Text250;OnValidate=BEGIN
+                                                                ERROR(ObsoleteErr);
+                                                              END;
+
+                                                   CaptionML=[DEU=USt-IdNr. Überprüfungs-URL;
                                                               ENU=VAT Reg. No. Validation URL] }
     { 162 ;   ;Local Currency Symbol;Text10       ;CaptionML=[DEU=Symbol der Landeswährung;
                                                               ENU=Local Currency Symbol] }
+    { 163 ;   ;Local Currency Description;Text60  ;CaptionML=[DEU=Währungsbeschreibung;
+                                                              ENU=Local Currency Description] }
+    { 164 ;   ;Show Amounts        ;Option        ;CaptionML=[DEU=Beträge anzeigen;
+                                                              ENU=Show Amounts];
+                                                   OptionCaptionML=[DEU=Nur Betrag,Nur Soll/Haben,Alle Beträge;
+                                                                    ENU=Amount Only,Debit/Credit Only,All Amounts];
+                                                   OptionString=Amount Only,Debit/Credit Only,All Amounts }
     { 11003;  ;Currency Code For EURO;Code10      ;CaptionML=[DEU=Währungscode für Euro;
                                                               ENU=Currency Code For EURO] }
-    { 11011;  ;Sales VAT Advance Notif. Nos.;Code10;
+    { 11011;  ;Sales VAT Advance Notif. Nos.;Code20;
                                                    TableRelation="No. Series";
                                                    CaptionML=[DEU=USt.-Voranmeldungsnummern;
                                                               ENU=Sales VAT Advance Notif. Nos.] }
@@ -482,7 +496,9 @@
       ErrorMessage@1036 : Boolean;
       DependentFieldActivatedErr@1009 : TextConst 'DEU=Sie können %1 nicht ändern, da %2 bereits ausgewählt ist.;ENU=You cannot change %1 because %2 is selected.';
       Text025@1016 : TextConst 'DEU=Das Feld ''%1'' darf nicht auf ''%2'' festgelegt werden, wenn das Feld ''%3'' in der Tabelle ''%4'' auf ''%5'' festgelegt ist, da dies einen Deadlock zur Folge haben kann.;ENU=The field %1 should not be set to %2 if field %3 in %4 table is set to %5 because deadlocks can occur.';
+      ObsoleteErr@1617 : TextConst 'DEU=Dieses Feld ist veraltet. Es wurde durch Tabelle 248 "USt-IdNr.-Dienstkonfiguration" ersetzt.;ENU=This field is obsolete, it has been replaced by Table 248 VAT Reg. No. Srv Config.';
 
+    [External]
     PROCEDURE CheckDecimalPlacesFormat@1(VAR DecimalPlaces@1000 : Text[5]);
     VAR
       OK@1001 : Boolean;
@@ -529,6 +545,7 @@
         DecimalPlaces := STRSUBSTNO('%1:%2',DecimalPlacesPart1,DecimalPlacesPart2);
     END;
 
+    [External]
     PROCEDURE GetCurrencyCode@6(CurrencyCode@1000 : Code[10]) : Code[10];
     BEGIN
       CASE CurrencyCode OF
@@ -541,6 +558,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE GetCurrencySymbol@8() : Text[10];
     BEGIN
       IF "Local Currency Symbol" <> '' THEN
@@ -607,11 +625,13 @@
         UNTIL AnalysisView.NEXT = 0;
     END;
 
+    [External]
     PROCEDURE IsPostingAllowed@22(PostingDate@1000 : Date) : Boolean;
     BEGIN
       EXIT(PostingDate >= "Allow Posting From");
     END;
 
+    [External]
     PROCEDURE OptimGLEntLockForMultiuserEnv@4() : Boolean;
     VAR
       InventorySetup@1000 : Record 313;
@@ -626,6 +646,7 @@
       EXIT(TRUE);
     END;
 
+    [External]
     PROCEDURE FirstAllowedPostingDate@78() AllowedPostingDate : Date;
     VAR
       InvtPeriod@1000 : Record 5814;
@@ -635,6 +656,7 @@
         AllowedPostingDate := CALCDATE('<+1D>',AllowedPostingDate);
     END;
 
+    [External]
     PROCEDURE UpdateDimValueGlobalDimNo@7(xDimCode@1001 : Code[20];DimCode@1002 : Code[20];ShortcutDimNo@1003 : Integer);
     VAR
       DimensionValue@1000 : Record 349;
@@ -655,6 +677,26 @@
     LOCAL PROCEDURE HideDialog@5() : Boolean;
     BEGIN
       EXIT((CurrFieldNo = 0) OR NOT GUIALLOWED);
+    END;
+
+    PROCEDURE UseVat@9() : Boolean;
+    VAR
+      GeneralLedgerSetupRecordRef@1000 : RecordRef;
+      UseVATFieldRef@1001 : FieldRef;
+      UseVATFieldNo@1002 : Integer;
+    BEGIN
+      GeneralLedgerSetupRecordRef.OPEN(DATABASE::"General Ledger Setup",FALSE);
+
+      UseVATFieldNo := 10001;
+
+      IF NOT GeneralLedgerSetupRecordRef.FIELDEXIST(UseVATFieldNo) THEN
+        EXIT(TRUE);
+
+      IF NOT GeneralLedgerSetupRecordRef.FINDFIRST THEN
+        EXIT(FALSE);
+
+      UseVATFieldRef := GeneralLedgerSetupRecordRef.FIELD(UseVATFieldNo);
+      EXIT(UseVATFieldRef.VALUE);
     END;
 
     BEGIN

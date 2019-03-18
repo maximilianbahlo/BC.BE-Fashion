@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=15.09.15;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW19.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -58,6 +58,7 @@
       PaymentsFileNotFoundErr@1000 : TextConst 'DEU=Die Original-Zahlungsdatei wurde nicht gefunden.\Exportieren Sie eine neue Datei aus dem Fenster "Zahlungsausgangs Buch.-Blatt".;ENU=The original payment file was not found.\Export a new file from the Payment Journal window.';
       ExportToServerFile@1001 : Boolean;
 
+    [External]
     PROCEDURE CreateNew@1(NewIdentifier@1000 : Code[20];NewBankAccountNo@1001 : Code[20]);
     BEGIN
       RESET;
@@ -72,6 +73,7 @@
       INSERT;
     END;
 
+    [External]
     PROCEDURE SetStatus@3(NewStatus@1000 : Option);
     BEGIN
       LOCKTABLE;
@@ -80,6 +82,7 @@
       MODIFY;
     END;
 
+    [Internal]
     PROCEDURE Reexport@2();
     VAR
       CreditTransReExportHistory@1000 : Record 1209;
@@ -103,6 +106,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE SetFileContent@4(VAR DataExch@1000 : Record 1220);
     BEGIN
       LOCKTABLE;
@@ -112,6 +116,7 @@
       MODIFY;
     END;
 
+    [External]
     PROCEDURE EnableExportToServerFile@5();
     BEGIN
       ExportToServerFile := TRUE;

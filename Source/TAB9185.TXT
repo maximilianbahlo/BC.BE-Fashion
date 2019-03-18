@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=07.09.12;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW17.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -37,12 +37,14 @@
   CODE
   {
 
+    [External]
     PROCEDURE GetCaption@2(CodeIn@1002 : Code[10];LanguageCode@1000 : Code[10]) : Text[250];
     BEGIN
       IF GET(CodeIn,LanguageCode) THEN
         EXIT(Caption)
     END;
 
+    [External]
     PROCEDURE SetCaption@3(CodeIn@1003 : Code[10];LanguageCode@1000 : Code[10];CaptionIn@1001 : Text[250]);
     BEGIN
       IF GET(CodeIn,LanguageCode) THEN BEGIN

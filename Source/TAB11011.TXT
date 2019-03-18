@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.11.17;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVDACH10.00,OPP11.00;
+    Version List=NAVDACH11.00;
   }
   PROPERTIES
   {
@@ -80,7 +80,7 @@
     { 7   ;   ;XML-File Creation Date;Date        ;CaptionML=[DEU=XML-Datei erstellt am;
                                                               ENU=XML-File Creation Date];
                                                    Editable=No }
-    { 8   ;   ;No. Series          ;Code10        ;TableRelation="No. Series";
+    { 8   ;   ;No. Series          ;Code20        ;TableRelation="No. Series";
                                                    CaptionML=[DEU=Nummernserie;
                                                               ENU=No. Series];
                                                    Editable=No }
@@ -190,21 +190,6 @@
 
                                                    CaptionML=[DEU=Getrennt übermittelte Belege;
                                                               ENU=Documents Submitted Separately] }
-    { 5157882;;Affiliation         ;Boolean       ;OnValidate=VAR
-                                                                "+++OPplus+++"@5157804 : Integer;
-                                                                OPplusAnalysisSetup@5157802 : Record 5157882;
-                                                                Text001@5157803 : TextConst 'DEU=Bitte starten Sie zunächst die %1 Einrichtung.;ENU=Please start the %1 Setup first.';
-                                                              BEGIN
-                                                                // gbedv TAX ------------------------------------------------- BEGIN
-                                                                IF NOT OPplusAnalysisSetup.GET THEN
-                                                                  ERROR(Text001,OPplusAnalysisSetup.TABLECAPTION);
-                                                                CheckEditable;
-                                                                // gbedv TAX ------------------------------------------------- END
-                                                              END;
-
-                                                   CaptionML=[DEU=Organschaft;
-                                                              ENU=Affiliation];
-                                                   Description=TAX }
   }
   KEYS
   {
@@ -607,214 +592,7 @@
       "Amounts in Add. Rep. Currency" := UseAmtsInAddCurr2;
     END;
 
-    PROCEDURE "++++OPplus++++"@5157804();
     BEGIN
-    END;
-
-    PROCEDURE CalcTaxFiguresAff@5157803(VATStmtName@5157814 : Record 257;VAR TaxAmount@5157813 : ARRAY [100] OF Decimal;VAR TaxBase@5157812 : ARRAY [100] OF Decimal;VAR TaxUnrealizedAmount@5157811 : ARRAY [100] OF Decimal;VAR TaxUnrealizedBase@5157810 : ARRAY [100] OF Decimal;VAR Continued@5157809 : Decimal;VAR TotalLine1@5157808 : Decimal;VAR TotalLine2@5157807 : Decimal;VAR TotalLine3@5157806 : Decimal;VAR CompanyTmp@5157805 : TEMPORARY Record 2000000006);
-    VAR
-      VATStmtLine@5157804 : Record 256;
-      KeyFigure@5157803 : Integer;
-      i@5157802 : Integer;
-    BEGIN
-      // gbedv TAX -------------------------------------------------- BEGIN
-      VATStmtLine.SETRANGE("Statement Template Name",VATStmtName."Statement Template Name");
-      VATStmtLine.SETRANGE("Statement Name",VATStmtName.Name);
-      IF VATStmtLine.FINDFIRST THEN
-        REPEAT
-          IF NOT EVALUATE(KeyFigure,VATStmtLine."Row No.") THEN
-            KeyFigure := 0;
-          IF (KeyFigure > 0) AND (KeyFigure <= 100) THEN BEGIN
-            TotalAmount := 0;
-            TotalBase := 0;
-            TotalUnrealizedAmount := 0;
-            TotalUnrealizedBase := 0;
-            CalcLineTotalAff(VATStmtLine,0,CompanyTmp);
-            IF VATStmtLine."Print with" = VATStmtLine."Print with"::"Opposite Sign" THEN BEGIN
-              TaxAmount[KeyFigure] := TaxAmount[KeyFigure] - TotalAmount;
-              TaxBase[KeyFigure] := TaxBase[KeyFigure] - TotalBase;
-              TaxUnrealizedAmount[KeyFigure] := TaxUnrealizedAmount[KeyFigure] - TotalUnrealizedAmount;
-              TaxUnrealizedBase[KeyFigure] := TaxUnrealizedBase[KeyFigure] - TotalUnrealizedBase;
-            END ELSE BEGIN
-              TaxAmount[KeyFigure] := TaxAmount[KeyFigure] + TotalAmount;
-              TaxBase[KeyFigure] := TaxBase[KeyFigure] + TotalBase;
-              TaxUnrealizedAmount[KeyFigure] := TaxUnrealizedAmount[KeyFigure] + TotalUnrealizedAmount;
-              TaxUnrealizedBase[KeyFigure] := TaxUnrealizedBase[KeyFigure] + TotalUnrealizedBase;
-            END;
-            CASE KeyFigure OF
-              51,86,36,80,97,93,98,96,81,89 : Continued := Continued - TotalAmount;
-              47,53,74,85,65,79 : TotalLine1 := TotalLine1 - TotalAmount;
-              66,61,62,67,63,64,59 : TotalLine2 := TotalLine2 + TotalAmount;
-              69,39 : TotalLine3 := TotalLine3 - TotalAmount;
-            END;
-          END;
-        UNTIL VATStmtLine.NEXT = 0;
-      FOR i := 21 TO 100 DO BEGIN
-        IF ABS(TaxBase[i]) < 1 THEN
-          CASE i OF
-            35 : TaxAmount[36] := 0;
-            76 : TaxAmount[80] := 0;
-            95 : TaxAmount[98] := 0;
-            94 : TaxAmount[96] := 0;
-            52 : TaxAmount[53] := 0;
-            73 : TaxAmount[74] := 0;
-            46 : TaxAmount[47] := 0;
-            84 : TaxAmount[85] := 0;
-            57 : TaxAmount[58] := 0;
-            78 : TaxAmount[79] := 0; // PS60399
-          END;
-        TaxBase[i] := ROUND(TaxBase[i], 1, '<');
-        TaxUnrealizedBase[i] := ROUND(TaxUnrealizedBase[i], 1, '<');
-      END;
-      // gbedv TAX -------------------------------------------------- END
-    END;
-
-    LOCAL PROCEDURE CalcLineTotalAff@5157802(VATStmtLine2@5157804 : Record 256;Level@5157803 : Integer;VAR CompanyTemp@5157802 : TEMPORARY Record 2000000006) : Boolean;
-    VAR
-      GLAcc@5157811 : Record 15;
-      VATEntry@5157810 : Record 254;
-      i@5157809 : Integer;
-      ErrorText@5157808 : Text[80];
-      TmpAmount@5157805 : Decimal;
-      GLEntry@5157806 : Record 17;
-    BEGIN
-      // gbedv TAX -------------------------------------------------- BEGIN
-      CASE VATStmtLine2.Type OF
-        VATStmtLine2.Type::"Account Totaling":
-          IF VATStmtLine2."Account Totaling" <> '' THEN BEGIN
-            Amount := 0;
-            TmpAmount := 0;
-            IF CompanyTemp.FINDSET(FALSE,FALSE) THEN
-              REPEAT
-                GLAcc.CHANGECOMPANY(CompanyTemp.Name);
-                GLAcc.SETFILTER("No.",VATStmtLine2."Account Totaling");
-                IF GLAcc.FINDSET THEN
-                  REPEAT
-                    GLEntry.RESET;
-                    GLEntry.CHANGECOMPANY(CompanyTemp.Name);
-                    GLEntry.SETCURRENTKEY("G/L Account No.","Posting Date");
-                    GLEntry.SETRANGE("G/L Account No.",GLAcc."No.");
-                    GLEntry.SETRANGE("Posting Date",StartDate,EndDate);
-                    GLEntry.CALCSUMS(Amount,"Additional-Currency Amount");
-                    IF GLEntry.Amount <> 0 THEN
-                      TmpAmount := ConditionalAdd(0,GLEntry.Amount,GLEntry."Additional-Currency Amount")
-                    ELSE
-                      TmpAmount := 0;
-                    IF VATStmtLine2."From Company" <> '' THEN
-                      IF VATStmtLine2."From Company" <> CompanyTemp.Name THEN
-                        TmpAmount := 0;
-                    Amount := Amount + TmpAmount;
-                  UNTIL GLAcc.NEXT = 0;
-              UNTIL CompanyTemp.NEXT = 0;
-            CalcTotalAmount(VATStmtLine2);
-          END;
-        VATStmtLine2.Type::"VAT Entry Totaling":
-          BEGIN
-            Amount := 0;
-            TmpAmount := 0;
-            IF CompanyTemp.FINDSET(FALSE,FALSE) THEN
-              REPEAT
-                VATEntry.CHANGECOMPANY(CompanyTemp.Name);
-                VATEntry.SETCURRENTKEY(Type,Closed,"VAT Bus. Posting Group","VAT Prod. Posting Group",
-                "Tax Jurisdiction Code","Use Tax","Posting Date");
-                VATEntry.SETRANGE(Type,VATStmtLine2."Gen. Posting Type");
-                CASE Selection OF
-                  Selection::Open:
-                    VATEntry.SETRANGE(Closed,FALSE);
-                  Selection::Closed:
-                    VATEntry.SETRANGE(Closed,TRUE);
-                END;
-                VATEntry.SETRANGE("VAT Bus. Posting Group",VATStmtLine2."VAT Bus. Posting Group");
-                VATEntry.SETRANGE("VAT Prod. Posting Group",VATStmtLine2."VAT Prod. Posting Group");
-                IF PeriodSelection = PeriodSelection::"Before and Within Period" THEN
-                  VATEntry.SETRANGE("Posting Date",0D,EndDate)
-                ELSE
-                  VATEntry.SETRANGE("Posting Date",StartDate,EndDate);
-                CASE VATStmtLine2."Amount Type" OF
-                  VATStmtLine2."Amount Type"::Amount:
-                    BEGIN
-                      VATEntry.CALCSUMS(Amount,"Additional-Currency Amount");
-                      TmpAmount := ConditionalAdd(0,VATEntry.Amount,VATEntry."Additional-Currency Amount");
-                      IF VATStmtLine2."From Company" <> '' THEN
-                        IF VATStmtLine2."From Company" <> CompanyTemp.Name THEN
-                          TmpAmount := 0;
-                      Amount := Amount + TmpAmount;
-                    END;
-                  VATStmtLine2."Amount Type"::Base:
-                    BEGIN
-                      VATEntry.CALCSUMS(Base,"Additional-Currency Base");
-                      TmpAmount := ConditionalAdd(0,VATEntry.Base,VATEntry."Additional-Currency Base");
-                      IF VATStmtLine2."From Company" <> '' THEN
-                        IF VATStmtLine2."From Company" <> CompanyTemp.Name THEN
-                          TmpAmount := 0;
-                      Amount := Amount + TmpAmount;
-                    END;
-                  VATStmtLine2."Amount Type"::"Unrealized Amount":
-                    BEGIN
-                      VATEntry.CALCSUMS("Unrealized Amount","Add.-Currency Unrealized Amt.");
-                      TmpAmount := ConditionalAdd(0,VATEntry."Unrealized Amount",VATEntry."Add.-Currency Unrealized Amt.");
-                      IF VATStmtLine2."From Company" <> '' THEN
-                        IF VATStmtLine2."From Company" <> CompanyTemp.Name THEN
-                          TmpAmount := 0;
-                      Amount := Amount + TmpAmount;
-                    END;
-                  VATStmtLine2."Amount Type"::"Unrealized Base":
-                    BEGIN
-                      VATEntry.CALCSUMS("Unrealized Base","Add.-Currency Unrealized Base");
-                      TmpAmount := ConditionalAdd(0,VATEntry."Unrealized Base",VATEntry."Add.-Currency Unrealized Base");
-                      IF VATStmtLine2."From Company" <> '' THEN
-                        IF VATStmtLine2."From Company" <> CompanyTemp.Name THEN
-                          TmpAmount := 0;
-                      Amount := Amount + TmpAmount;
-                    END;
-                  ELSE
-                    VATStmtLine2.TESTFIELD("Amount Type");
-                END;
-              UNTIL CompanyTemp.NEXT = 0;
-            CalcTotalAmount(VATStmtLine2);
-          END;
-        VATStmtLine2.Type::"Row Totaling":
-          BEGIN
-            IF Level >= ARRAYLEN(LineNo) THEN
-              EXIT(FALSE);
-            Level := Level + 1;
-            LineNo[Level] := VATStmtLine2."Row No.";
-            IF VATStmtLine2."Row Totaling" = '' THEN
-              EXIT(TRUE);
-            VATStmtLine2.SETRANGE("Statement Template Name",VATStmtLine2."Statement Template Name");
-            VATStmtLine2.SETRANGE("Statement Name",VATStmtLine2."Statement Name");
-            VATStmtLine2.SETFILTER("Row No.",VATStmtLine2."Row Totaling");
-            IF VATStmtLine2.FIND('-') THEN
-              REPEAT
-                IF NOT CalcLineTotalAff(VATStmtLine2,Level,CompanyTemp) THEN BEGIN
-                  IF Level > 1 THEN
-                    EXIT(FALSE);
-                  FOR i := 1 TO ARRAYLEN(LineNo) DO
-                    ErrorText := ErrorText + LineNo[i] + ' => ';
-                  ErrorText := ErrorText + '...';
-                  VATStmtLine2.FIELDERROR("Row No.",ErrorText);
-                END;
-              UNTIL VATStmtLine2.NEXT = 0;
-          END;
-        VATStmtLine2.Type::Description:
-          ;
-      END;
-      EXIT(TRUE);
-      // gbedv TAX -------------------------------------------------- END
-    END;
-
-    BEGIN
-    {
-      -----------------------------------------------------
-      (c) gbedv, OPplus, All rights reserved
-
-      No.  Date        changed
-      -----------------------------------------------------
-      TAX  01.11.08    Balance and Taxes
-                       - New Field added
-                       - New Functions Added
-      -----------------------------------------------------
-    }
     END.
   }
 }

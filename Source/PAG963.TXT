@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -28,18 +28,21 @@
                 GroupType=Repeater }
 
     { 2   ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt das Datum an, an dem eine Bemerkung für eine archivierte Arbeitszeittabelle eingegeben wurde.;
+                ToolTipML=[DEU=Gibt das Datum an, an dem eine Bemerkung für einen archivierten Arbeitszeitnachweis eingegeben wurde.;
                            ENU=Specifies the date when a comment was entered for an archived time sheet.];
+                ApplicationArea=#Advanced;
                 SourceExpr=Date }
 
     { 4   ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt die Bemerkung an, die sich auf eine archivierte Arbeitszeittabelle oder Arbeitszeittabellenzeile bezieht.;
+                ToolTipML=[DEU=Gibt die Bemerkung an, die sich auf einen archivierten Arbeitszeitnachweis oder Arbeitszeitnachweiszeile bezieht.;
                            ENU=Specifies the comment relating to an archived time sheet or time sheet line.];
+                ApplicationArea=#Advanced;
                 SourceExpr=Comment }
 
     { 6   ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt einen Code für eine Bemerkung für eine archivierte Arbeitszeittabelle an.;
+                ToolTipML=[DEU=Gibt einen Code für eine Bemerkung für einen archivierten Arbeitszeitnachweis an.;
                            ENU=Specifies a code for a comment for an archived time sheet.];
+                ApplicationArea=#Advanced;
                 SourceExpr=Code;
                 Visible=FALSE }
 

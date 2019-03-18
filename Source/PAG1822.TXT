@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=26.09.17;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00.00.18609;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -43,7 +43,6 @@
                       Promoted=Yes;
                       Image=View;
                       PromotedCategory=Category4;
-                      RunPageMode=View;
                       OnAction=BEGIN
                                  Navigate;
                                END;
@@ -60,10 +59,14 @@
                 GroupType=Repeater }
 
     { 3   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Typ der Ressource an.;
+                           ENU=Specifies the type of resource.];
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr="Item Type" }
 
     { 4   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Namen an.;
+                           ENU=Specifies the name.];
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr=Name;
                 OnDrillDown=BEGIN
@@ -72,6 +75,8 @@
                              }
 
     { 5   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt das Symbol für die Schaltfläche zum Öffnen der Ressource an.;
+                           ENU=Specifies the icon for the button that opens the resource.];
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr=Icon }
 

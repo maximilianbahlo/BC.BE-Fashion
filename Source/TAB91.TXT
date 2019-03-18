@@ -2,12 +2,24 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.11.17;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00,OPP11.00,FN9.02,FDOC,MDE,MDM;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
+    OnInsert=VAR
+               User@1000 : Record 2000000120;
+             BEGIN
+               IF "E-Mail" <> '' THEN
+                 EXIT;
+               IF "User ID" <> '' THEN
+                 EXIT;
+               User.SETRANGE("User Name","User ID");
+               IF User.FINDFIRST THEN
+                 "E-Mail" := COPYSTR(User."Contact Email",1,MAXSTRLEN("E-Mail"));
+             END;
+
     OnDelete=VAR
                NotificationSetup@1000 : Record 1512;
              BEGIN
@@ -45,7 +57,7 @@
                                                               ENU=Allow Posting To] }
     { 4   ;   ;Register Time       ;Boolean       ;CaptionML=[DEU=Protokollzeit;
                                                               ENU=Register Time] }
-    { 10  ;   ;Salespers./Purch. Code;Code10      ;TableRelation=Salesperson/Purchaser.Code;
+    { 10  ;   ;Salespers./Purch. Code;Code20      ;TableRelation=Salesperson/Purchaser;
                                                    OnValidate=VAR
                                                                 UserSetup@1000 : Record 91;
                                                               BEGIN
@@ -54,6 +66,7 @@
                                                                   UserSetup.SETRANGE("Salespers./Purch. Code","Salespers./Purch. Code");
                                                                   IF UserSetup.FINDFIRST THEN
                                                                     ERROR(Text001,"Salespers./Purch. Code",UserSetup."User ID");
+                                                                  UpdateSalesPerson;
                                                                 END;
                                                               END;
 
@@ -126,7 +139,14 @@
 
                                                    CaptionML=[DEU=Stellvertreter;
                                                               ENU=Substitute] }
-    { 17  ;   ;E-Mail              ;Text100       ;ExtendedDatatype=E-Mail;
+    { 17  ;   ;E-Mail              ;Text100       ;OnValidate=VAR
+                                                                MailManagement@1000 : Codeunit 9520;
+                                                              BEGIN
+                                                                UpdateSalesPerson;
+                                                                MailManagement.ValidateEmailAddressField("E-Mail");
+                                                              END;
+
+                                                   ExtendedDatatype=E-Mail;
                                                    CaptionML=[DEU=E-Mail;
                                                               ENU=E-Mail] }
     { 19  ;   ;Request Amount Approval Limit;Integer;
@@ -166,7 +186,7 @@
                                                    OptionCaptionML=[DEU=Vollständiger Benutzer,Eingeschränkter Benutzer,Einziger Benutzer des Geräts,Windows-Gruppe,Externer Benutzer;
                                                                     ENU=Full User,Limited User,Device Only User,Windows Group,External User];
                                                    OptionString=Full User,Limited User,Device Only User,Windows Group,External User }
-    { 950 ;   ;Time Sheet Admin.   ;Boolean       ;CaptionML=[DEU=Arbeitszeittabellenadministrator;
+    { 950 ;   ;Time Sheet Admin.   ;Boolean       ;CaptionML=[DEU=Arbeitszeitnachweisadministrator;
                                                               ENU=Time Sheet Admin.] }
     { 5600;   ;Allow FA Posting From;Date         ;CaptionML=[DEU=Anlagenbuchungen zugel. ab;
                                                               ENU=Allow FA Posting From] }
@@ -181,29 +201,6 @@
     { 5900;   ;Service Resp. Ctr. Filter;Code10   ;TableRelation="Responsibility Center";
                                                    CaptionML=[DEU=Serv.-Zuständigk.-Einh. Filter;
                                                               ENU=Service Resp. Ctr. Filter] }
-    { 5079202;;Photo Camera Path   ;Text250       ;CaptionML=[DEU=Foto Kamerapfad;
-                                                              ENU=Photo Camera Path];
-                                                   Description=FN }
-    { 5079203;;Finish Advice       ;Boolean       ;CaptionML=[DEU=Avis abschließen;
-                                                              ENU=Finish Advice];
-                                                   Description=FN }
-    { 5079204;;Start Item Correction;Boolean      ;CaptionML=[DEU=Artikelkorrektur starten;
-                                                              ENU=Start Item Correction];
-                                                   Description=FN }
-    { 5079205;;Hide Fashion Documents;Boolean     ;CaptionML=[DEU=Fashion Dokumente nicht anzeigen;
-                                                              ENU=Hide Fashion Documents];
-                                                   Description=FN FDOC }
-    { 5079206;;Whse. Pos. & Neg. Adj. allowed;Boolean;
-                                                   CaptionML=[DEU=Logistik Entnahme / Zugang über Scanforms erlaubt;
-                                                              ENU=Whse. Pos. & Neg. Adj. allowed];
-                                                   Description=FN MDE }
-    { 5157802;;Payment Release allowed;Boolean    ;CaptionML=[DEU=Zahlungsverkehr Freigabe erlaubt;
-                                                              ENU=Payment Approval allowed];
-                                                   Description=PMT }
-    { 5407620;;Use Master Data Setup;Boolean      ;Description=FN MDM }
-    { 5407621;;Allow Post Log. Correction;Boolean ;CaptionML=[DEU=Erlaube Buchung Korrekturbeleg;
-                                                              ENU=Allow Post Log. Correction];
-                                                   Description=FN BEDAV ASH 160314 }
   }
   KEYS
   {
@@ -220,6 +217,7 @@
       Text003@1002 : TextConst 'DEU="%1 und %2 können nicht zugleich vorhanden sein. ";ENU="You cannot have both a %1 and %2. "';
       Text005@1004 : TextConst 'DEU=Die Genehmigungsgrenzwerte können nicht kleiner als Null sein.;ENU=You cannot have approval limits less than zero.';
 
+    [External]
     PROCEDURE CreateApprovalUserSetup@3(User@1000 : Record 2000000120);
     VAR
       UserSetup@1001 : Record 91;
@@ -236,6 +234,7 @@
       IF ApprovalUserSetup.INSERT THEN;
     END;
 
+    [External]
     PROCEDURE GetDefaultSalesAmountApprovalLimit@1() : Integer;
     VAR
       UserSetup@1001 : Record 91;
@@ -256,6 +255,7 @@
       EXIT(0);
     END;
 
+    [External]
     PROCEDURE GetDefaultPurchaseAmountApprovalLimit@2() : Integer;
     VAR
       UserSetup@1002 : Record 91;
@@ -276,6 +276,7 @@
       EXIT(0);
     END;
 
+    [External]
     PROCEDURE HideExternalUsers@5();
     VAR
       PermissionManager@1001 : Codeunit 9002;
@@ -291,31 +292,17 @@
       FILTERGROUP := OriginalFilterGroup;
     END;
 
+    LOCAL PROCEDURE UpdateSalesPerson@4();
+    VAR
+      SalespersonPurchaser@1000 : Record 13;
     BEGIN
-    {
-      -----------------------------------------------------
-      (c) gbedv, OPplus, All rights reserved
+      IF ("E-Mail" <> '') AND SalespersonPurchaser.GET("Salespers./Purch. Code") THEN BEGIN
+        SalespersonPurchaser."E-Mail" := COPYSTR("E-Mail",1,MAXSTRLEN(SalespersonPurchaser."E-Mail"));
+        SalespersonPurchaser.MODIFY;
+      END;
+    END;
 
-      No.  Date       changed
-      -----------------------------------------------------
-      PMT  01.05.12   OPplus Payment
-                      - New Field
-      -----------------------------------------------------
-
-      Fashion FDOC,MDE,MDM
-
-      BEDAV DAN 15.04.2014 Anpassung für FDOC
-      BEDAV FL 09.02.15 Feld 5079206
-      BEDAV ASH 160314  Feld 5407621 (Erlaube Buchung Korrekturbeleg)
-      -----------------------------------------------------
-      (c) gbedv, OPplus, All rights reserved
-
-      No.  Date       changed
-      -----------------------------------------------------
-      PMT  01.05.12   OPplus Payment
-                      - Field deleted
-      -----------------------------------------------------
-    }
+    BEGIN
     END.
   }
 }

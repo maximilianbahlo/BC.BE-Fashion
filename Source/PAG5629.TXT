@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=21.12.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00.00.19846;
   }
   PROPERTIES
   {
@@ -16,9 +16,16 @@
     DataCaptionFields=Journal Batch Name;
     PageType=Worksheet;
     AutoSplitKey=Yes;
+    PromotedActionCategoriesML=[DEU=Neu,Verarbeiten,Bericht,Seite;
+                                ENU=New,Process,Report,Page];
     OnOpenPage=VAR
+                 ServerConfigSettingHandler@1001 : Codeunit 6723;
                  JnlSelected@1000 : Boolean;
                BEGIN
+                 IsSaasExcelAddinEnabled := ServerConfigSettingHandler.GetIsSaasExcelAddinEnabled;
+                 IF ClientTypeManagement.GetCurrentClientType = CLIENTTYPE::ODataV4 THEN
+                   EXIT;
+
                  IF IsOpenedFromBatch THEN BEGIN
                    CurrentJnlBatchName := "Journal Batch Name";
                    FAJnlManagement.OpenJournal(CurrentJnlBatchName,Rec);
@@ -56,8 +63,8 @@
                       ShortCutKey=Shift+Ctrl+D;
                       CaptionML=[DEU=Dimensionen;
                                  ENU=Dimensions];
-                      ToolTipML=[DEU=Zeigt Dimensionen an oder bearbeitet sie, wie etwa einen Bereich, ein Projekt oder eine Abteilung, die Sie Verkaufs- oder Einkaufsbelegen zuweisen können, um die Kosten zu verteilen und den Transaktionsverlauf zu analysieren.;
-                                 ENU=View or edits dimensions, such as area, project, or department, that you can assign to sales and purchase documents to distribute costs and analyze transaction history.];
+                      ToolTipML=[DEU=Zeigt Dimensionen an oder bearbeitet Dimensionen, wie etwa eines Bereichs, eines Projekts oder einer Abteilung, die Sie Verkaufs- oder Einkaufsbelegen zuweisen können, um die Kosten zu verteilen und den Transaktionsverlauf zu analysieren.;
+                                 ENU=View or edit dimensions, such as area, project, or department, that you can assign to sales and purchase documents to distribute costs and analyze transaction history.];
                       ApplicationArea=#Suite;
                       Image=Dimensions;
                       OnAction=BEGIN
@@ -83,8 +90,8 @@
                       ShortCutKey=Ctrl+F7;
                       CaptionML=[DEU=&Posten;
                                  ENU=Ledger E&ntries];
-                      ToolTipML=[DEU=Zeigt die Posten für die ausgewählte Anlage an.;
-                                 ENU=View the ledger entries for the selected fixed asset.];
+                      ToolTipML=[DEU=Zeigt die Historie der Transaktionen an, die für den ausgewählten Datensatz gebucht wurden.;
+                                 ENU=View the history of transactions that have been posted for the selected record.];
                       ApplicationArea=#FixedAssets;
                       RunObject=Codeunit 5634;
                       Image=CustomerLedger }
@@ -111,7 +118,7 @@
                       ShortCutKey=F9;
                       CaptionML=[DEU=Bu&chen;
                                  ENU=P&ost];
-                      ToolTipML=[DEU=Schließt den Beleg oder das Buch.-Blatt durch Buchen der Beträge und Mengen auf den entsprechenden Konten in den Firmenbüchern ab.;
+                      ToolTipML=[DEU=Schließt den Beleg oder das Buch.-Blatt durch Buchen der Beträge und Mengen auf die entsprechenden Konten in den Firmenbüchern ab.;
                                  ENU=Finalize the document or journal by posting the amounts and quantities to the related accounts in your company books.];
                       ApplicationArea=#FixedAssets;
                       Promoted=Yes;
@@ -142,7 +149,7 @@
                       ShortCutKey=Shift+F9;
                       CaptionML=[DEU=Buchen und d&rucken;
                                  ENU=Post and &Print];
-                      ToolTipML=[DEU=Schließt den Beleg oder das Buch.-Blatt ab und bereitet das Drucken vor. Die Werte und Mengen werden auf den entsprechenden Konten gebucht. Ein Berichtanforderungsfenster wird geöffnet, in dem Sie angeben können, was auf dem Ausdruck enthalten sein soll.;
+                      ToolTipML=[DEU=Schließt den Beleg oder das Buch.-Blatt ab und bereitet das Drucken vor. Die Werte und Mengen werden auf die entsprechenden Konten gebucht. Ein Berichtanforderungsfenster wird geöffnet, in dem Sie angeben können, was auf dem Ausdruck enthalten sein soll.;
                                  ENU=Finalize and prepare to print the document or journal. The values and quantities are posted to the related accounts. A report request window where you can specify what to include on the print-out.];
                       ApplicationArea=#FixedAssets;
                       Promoted=Yes;
@@ -153,6 +160,28 @@
                                  CODEUNIT.RUN(CODEUNIT::"FA. Jnl.-Post+Print",Rec);
                                  CurrentJnlBatchName := GETRANGEMAX("Journal Batch Name");
                                  CurrPage.UPDATE(FALSE);
+                               END;
+                                }
+      { 12      ;1   ;ActionGroup;
+                      CaptionML=[DEU=Seite;
+                                 ENU=Page] }
+      { 10      ;2   ;Action    ;
+                      Name=EditInExcel;
+                      CaptionML=[DEU=In Excel bearbeiten;
+                                 ENU=Edit in Excel];
+                      ToolTipML=[DEU=Sendet die Daten im Buch.-Blatt zur Analyse oder Bearbeitung an eine Excel-Datei.;
+                                 ENU=Send the data in the journal to an Excel file for analysis or editing.];
+                      ApplicationArea=#Basic,#Suite;
+                      Promoted=Yes;
+                      Visible=IsSaasExcelAddinEnabled;
+                      PromotedIsBig=Yes;
+                      Image=Excel;
+                      PromotedCategory=Category4;
+                      PromotedOnly=Yes;
+                      OnAction=VAR
+                                 ODataUtility@1000 : Codeunit 6710;
+                               BEGIN
+                                 ODataUtility.EditJournalWorksheetInExcel(CurrPage.CAPTION,CurrPage.OBJECTID(FALSE),"Journal Batch Name","Journal Template Name");
                                END;
                                 }
     }
@@ -166,8 +195,8 @@
                 Lookup=Yes;
                 CaptionML=[DEU=Buch.-Blattname;
                            ENU=Batch Name];
-                ToolTipML=[DEU=Gibt den Buch.-Blattnamen des Anlagenbuchungs-Blatts an.;
-                           ENU=Specifies the name of the journal batch of the fixed asset journal.];
+                ToolTipML=[DEU=Gibt den Namen des Buch.-Blattnamens an, eines personalisierten Buch.-Blattlayouts, auf dem die Erfassung basiert.;
+                           ENU=Specifies the name of the journal batch, a personalized journal layout, that the journal is based on.];
                 ApplicationArea=#FixedAssets;
                 SourceExpr=CurrentJnlBatchName;
                 OnValidate=BEGIN
@@ -186,8 +215,8 @@
                 GroupType=Repeater }
 
     { 3   ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt das Datum an, das als Buchungsdatum in Anlagenposten verwendet wird.;
-                           ENU=Specifies the date that will be used as the posting date on FA ledger entries.];
+                ToolTipML=[DEU=Gibt das Buchungsdatum der zugehörigen Anlagentransaktion an, beispielsweise eine Abschreibung.;
+                           ENU=Specifies the posting date of the related fixed asset transaction, such as a depreciation.];
                 ApplicationArea=#FixedAssets;
                 SourceExpr="FA Posting Date" }
 
@@ -211,8 +240,8 @@
                 SourceExpr="Document No." }
 
     { 9   ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt die Nummer der Ressource an, für die der Posten gebucht werden soll.;
-                           ENU=Specifies the number of the resource you want to post an entry for.];
+                ToolTipML=[DEU="Gibt die Nummer des zugehörigen Anlagenpostens an. ";
+                           ENU="Specifies the number of the related fixed asset. "];
                 ApplicationArea=#FixedAssets;
                 SourceExpr="FA No.";
                 OnValidate=BEGIN
@@ -222,20 +251,20 @@
                             }
 
     { 17  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt den Code des Abschreibungsbuches an, auf das diese Zeile gebucht wird.;
-                           ENU=Specifies the code for the depreciation book to which the line will be posted.];
+                ToolTipML=[DEU=Gibt den Code für das AfA-Buch an, in das der Posten gebucht wird, wenn Sie im Feld "Art" für diesen Posten "Anlage" ausgewählt haben.;
+                           ENU=Specifies the code for the depreciation book to which the line will be posted if you have selected Fixed Asset in the Type field for this line.];
                 ApplicationArea=#FixedAssets;
                 SourceExpr="Depreciation Book Code" }
 
     { 11  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt die entsprechende Buchungsart für den Betrag an, den Sie buchen möchten.;
-                           ENU=Specifies the appropriate posting type for the amount you want to post.];
+                ToolTipML=[DEU=Gibt die Buchungsart an, wenn Feld "Kontoart" den Eintrag "Anlage" enthält.;
+                           ENU=Specifies the posting type, if Account Type field contains Fixed Asset.];
                 ApplicationArea=#FixedAssets;
                 SourceExpr="FA Posting Type" }
 
     { 13  ;2   ;Field     ;
-                ToolTipML=[DEU=Ruft den Inhalt der Beschreibung automatisch aus der Anlagenkarte ab, wenn das Feld "Anlagennr." ausgefüllt ist.;
-                           ENU=Automatically retrieves the description from the FA card when the FA No. field is filled in.];
+                ToolTipML=[DEU="Gibt eine Beschreibung der Anlage an. ";
+                           ENU="Specifies a description of the fixed asset. "];
                 ApplicationArea=#FixedAssets;
                 SourceExpr=Description }
 
@@ -245,16 +274,30 @@
                 ApplicationArea=#FixedAssets;
                 SourceExpr=Amount }
 
+    { 6   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Gesamtmenge der Posten an, die negative Beträge darstellen.;
+                           ENU=Specifies the total of the ledger entries that represent debits.];
+                ApplicationArea=#FixedAssets;
+                SourceExpr="Debit Amount";
+                Visible=FALSE }
+
+    { 8   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Gesamtmenge der Posten an, die positive Beträge darstellen.;
+                           ENU=Specifies the total of the ledger entries that represent credits.];
+                ApplicationArea=#FixedAssets;
+                SourceExpr="Credit Amount";
+                Visible=FALSE }
+
     { 54  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt den Code für die Shortcutdimension 1 an.;
-                           ENU=Specifies the code for Shortcut Dimension 1.];
+                ToolTipML=[DEU=Gibt den Code für Shortcutdimension 1 an (einer der zwei globalen Dimensionscodes, die Sie im Fenster "Finanzbuchhaltung Einrichtung" eingerichtet haben).;
+                           ENU=Specifies the code for Shortcut Dimension 1, which is one of two global dimension codes that you set up in the General Ledger Setup window.];
                 ApplicationArea=#Suite;
                 SourceExpr="Shortcut Dimension 1 Code";
                 Visible=FALSE }
 
     { 56  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt den Code für die Shortcutdimension 2 an.;
-                           ENU=Specifies the code for Shortcut Dimension 2.];
+                ToolTipML=[DEU=Gibt den Code für Shortcutdimension 2 an (einer der zwei globalen Dimensionscodes, die Sie im Fenster "Finanzbuchhaltung Einrichtung" eingerichtet haben).;
+                           ENU=Specifies the code for Shortcut Dimension 2, which is one of two global dimension codes that you set up in the General Ledger Setup window.];
                 ApplicationArea=#Suite;
                 SourceExpr="Shortcut Dimension 2 Code";
                 Visible=FALSE }
@@ -350,8 +393,8 @@
                             }
 
     { 19  ;2   ;Field     ;
-                ToolTipML=[DEU=Stellt den geschätzten verbleibenden Wert einer Anlage dar, der nicht mehr verwendet werden kann.;
-                           ENU=Represents the estimated residual value of a fixed asset when it can no longer be used.];
+                ToolTipML=[DEU=Gibt den geschätzten verbleibenden Wert einer Anlage an, der nicht mehr verwendet werden kann.;
+                           ENU=Specifies the estimated residual value of a fixed asset when it can no longer be used.];
                 ApplicationArea=#FixedAssets;
                 SourceExpr="Salvage Value";
                 Visible=FALSE }
@@ -363,14 +406,14 @@
                 SourceExpr="No. of Depreciation Days" }
 
     { 29  ;2   ;Field     ;
-                ToolTipML=[DEU=Legt fest, ob die Abschreibung der vorhandenen (alten) Anlage automatisch gebucht werden soll.;
-                           ENU=Specifies whether to automatically post depreciation of the existing (old) fixed asset.];
+                ToolTipML=[DEU=Gibt an, ob bis zum Anlagedatum der Zeile AfA berechnet wurde.;
+                           ENU=Specifies if depreciation was calculated until the FA posting date of the line.];
                 ApplicationArea=#FixedAssets;
                 SourceExpr="Depr. until FA Posting Date" }
 
     { 31  ;2   ;Field     ;
-                ToolTipML=[DEU=Legt fest, ob zusätzliche Anschaffungskosten und ein möglicher Restwert zu einer angeschafften Anlage gebucht werden sollen.;
-                           ENU=Specifies whether to post an additional acquisition cost and a possible salvage value to an acquired asset.];
+                ToolTipML=[DEU=Gibt an, ob bei der Buchung dieser Zeile bereits eine Abschreibung der zusätzlichen Anschaffungskosten erfolgte, die sich proportional zu dem Betrag verhält, um den die Anlage bereits abgeschrieben wurde.;
+                           ENU=Specifies if, when this line was posted, the additional acquisition cost posted on the line was depreciated in proportion to the amount by which the fixed asset had already been depreciated.];
                 ApplicationArea=#FixedAssets;
                 SourceExpr="Depr. Acquisition Cost" }
 
@@ -397,13 +440,13 @@
                             }
 
     { 36  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt eine Anlagennummer an.;
-                           ENU=Specifies a fixed asset number.];
+                ToolTipML=[DEU=Gibt die Nummer einer Anlage mit aktiviertem Kontrollkästchen "Plananlage" an. Wenn Sie das Buch.-Blatt oder die Belegzeile buchen, wird ein zusätzlicher Posten für die budgetierte Anlage erstellt, bei der der Betrag das umgekehrte Vorzeichen hat.;
+                           ENU=Specifies the number of a fixed asset with the Budgeted Asset check box selected. When you post the journal or document line, an additional entry is created for the budgeted fixed asset where the amount has the opposite sign.];
                 ApplicationArea=#Suite;
                 SourceExpr="Budgeted FA No." }
 
     { 52  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt einen Abschreibungsbuchcode an, wenn die Buch.-Blattzeile in diesem Abschreibungsbuch gebucht werden sollen, sowie in das Abschreibungsbuch im Feld "Abschreibungsbuchcode".;
+                ToolTipML=[DEU=Gibt einen Abschreibungsbuchcode an, wenn die Buch.-Blattzeile in diesem Abschreibungsbuch gebucht werden soll, sowie in das Abschreibungsbuch im Feld "Abschreibungsbuchcode".;
                            ENU=Specifies a depreciation book code if you want the journal line to be posted to that depreciation book, as well as to the depreciation book in the Depreciation Book Code field.];
                 ApplicationArea=#FixedAssets;
                 SourceExpr="Duplicate in Depreciation Book" }
@@ -416,8 +459,8 @@
                 Visible=FALSE }
 
     { 21  ;2   ;Field     ;
-                ToolTipML=[DEU=Wählt das Feld automatisch aus, wenn der Posten aus einem Anlagenumbuchungsblatt generiert wurde.;
-                           ENU=Automatically selects the field if the entry was generated from an FA reclassification journal.];
+                ToolTipML=[DEU=Gibt an, ob der Posten aus einem Anlagenumbuchungs-Blatt generiert wurde.;
+                           ENU=Specifies if the entry was generated from a fixed asset reclassification journal.];
                 ApplicationArea=#FixedAssets;
                 SourceExpr="FA Reclassification Entry" }
 
@@ -463,9 +506,11 @@
     VAR
       FAJnlManagement@1000 : Codeunit 5638;
       ReportPrint@1001 : Codeunit 228;
+      ClientTypeManagement@1077 : Codeunit 4;
       CurrentJnlBatchName@1002 : Code[10];
       FADescription@1003 : Text[30];
       ShortcutDimCode@1004 : ARRAY [8] OF Code[20];
+      IsSaasExcelAddinEnabled@1005 : Boolean;
 
     LOCAL PROCEDURE CurrentJnlBatchNameOnAfterVali@19002411();
     BEGIN

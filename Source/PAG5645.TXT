@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=21.12.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00.00.19846;
   }
   PROPERTIES
   {
@@ -37,6 +37,9 @@
       { 7       ;2   ;Action    ;
                       CaptionML=[DEU=Be&merkungen;
                                  ENU=Co&mments];
+                      ToolTipML=[DEU=Zeigen Sie Bemerkungen an, oder fügen Sie sie dem Datensatz hinzu.;
+                                 ENU=View or add comments for the record.];
+                      ApplicationArea=#Advanced;
                       RunObject=Page 124;
                       RunPageLink=Table Name=CONST(Insurance),
                                   No.=FIELD(No.);
@@ -169,8 +172,8 @@
                 GroupType=Repeater }
 
     { 2   ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt eine Nummer für die Versicherungspolice an.;
-                           ENU=Specifies a number for the insurance policy.];
+                ToolTipML=[DEU=Gibt die Nummer des beteiligten Postens oder Datensatz entsprechend der festgelegten Nummernserie an.;
+                           ENU=Specifies the number of the involved entry or record, according to the specified number series.];
                 ApplicationArea=#FixedAssets;
                 SourceExpr="No." }
 
@@ -209,13 +212,14 @@
     { 14  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Standortcode der Anlage(n) an, die mit dieser Versicherung verknüpft werden soll/sollen.;
                            ENU=Specifies the code of the location of the fixed asset(s) linked to the insurance policy.];
+                ApplicationArea=#Advanced;
                 SourceExpr="FA Location Code";
                 Visible=FALSE }
 
     { 20  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt eine Suchbeschreibung für die Versicherungspolice an.;
                            ENU=Specifies a search description for the insurance policy.];
-                ApplicationArea=#FixedAssets;
+                ApplicationArea=#Advanced;
                 SourceExpr="Search Description" }
 
     { 1900000007;0;Container;

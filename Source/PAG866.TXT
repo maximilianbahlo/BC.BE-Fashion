@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -102,6 +102,7 @@
                            ENU=Service Orders];
                 ToolTipML=[DEU=Gibt Beträge an, die sich auf Serviceaufträge beziehen.;
                            ENU=Specifies amounts related to service orders.];
+                ApplicationArea=#Service;
                 SourceExpr=Amounts[CFForecastEntry."Source Type"::"Service Orders"];
                 AutoFormatType=10;
                 AutoFormatExpr=FormatStr;
@@ -116,6 +117,7 @@
                            ENU=Fixed Assets Disposal];
                 ToolTipML=[DEU=Gibt Beträge an, die sich auf Anlagenabgänge beziehen.;
                            ENU=Specifies amounts related to fixed assets disposal.];
+                ApplicationArea=#Advanced;
                 SourceExpr=Amounts[CFForecastEntry."Source Type"::"Fixed Assets Disposal"];
                 AutoFormatType=10;
                 AutoFormatExpr=FormatStr;
@@ -160,6 +162,7 @@
                            ENU=Purchase Orders];
                 ToolTipML=[DEU=Gibt Beträge an, die sich auf Bestellungen beziehen.;
                            ENU=Specifies amounts related to purchase orders.];
+                ApplicationArea=#Advanced;
                 SourceExpr=Amounts[CFForecastEntry."Source Type"::"Purchase Order"];
                 AutoFormatType=10;
                 AutoFormatExpr=FormatStr;
@@ -174,6 +177,7 @@
                            ENU=Fixed Assets Budget];
                 ToolTipML=[DEU=Gibt Beträge an, die sich auf Anlagen beziehen.;
                            ENU=Specifies amounts related to fixed assets.];
+                ApplicationArea=#Advanced;
                 SourceExpr=Amounts[CFForecastEntry."Source Type"::"Fixed Assets Budget"];
                 AutoFormatType=10;
                 AutoFormatExpr=FormatStr;
@@ -275,6 +279,7 @@
       CashFlowSum@1022 : Decimal;
       Amounts@1004 : ARRAY [15] OF Decimal;
 
+    [External]
     PROCEDURE Set@1000(VAR NewCashFlowForecast@1000 : Record 840;NewPeriodType@1001 : Integer;NewAmountType@1002 : 'Net Change,Balance at Date';RoundingFactor2@1003 : 'None,1,1000,1000000');
     BEGIN
       CashFlowForecast.COPY(NewCashFlowForecast);

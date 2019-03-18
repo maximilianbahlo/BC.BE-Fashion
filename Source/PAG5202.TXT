@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.11.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00.00.14199;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -42,8 +42,12 @@
                       Image=Camera;
                       PromotedCategory=Process;
                       OnAction=VAR
-                                 CameraOptions@1000 : DotNet "'Microsoft.Dynamics.Nav.ClientExtensions, Version=10.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.Client.Capabilities.CameraOptions";
+                                 CameraOptions@1000 : DotNet "'Microsoft.Dynamics.Nav.ClientExtensions, Version=11.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.Client.Capabilities.CameraOptions";
                                BEGIN
+                                 TESTFIELD("No.");
+                                 TESTFIELD("First Name");
+                                 TESTFIELD("Last Name");
+
                                  IF NOT CameraAvailable THEN
                                    EXIT;
                                  CameraOptions := CameraOptions.CameraOptions;
@@ -64,6 +68,10 @@
                                  FileName@1000 : Text;
                                  ClientFileName@1002 : Text;
                                BEGIN
+                                 TESTFIELD("No.");
+                                 TESTFIELD("First Name");
+                                 TESTFIELD("Last Name");
+
                                  IF Image.HASVALUE THEN
                                    IF NOT CONFIRM(OverrideImageQst) THEN
                                      EXIT;
@@ -74,7 +82,9 @@
 
                                  CLEAR(Image);
                                  Image.IMPORTFILE(FileName,ClientFileName);
-                                 MODIFY(TRUE);
+                                 IF NOT INSERT(TRUE) THEN
+                                   MODIFY(TRUE);
+
                                  IF FileManagement.DeleteServerFile(FileName) THEN;
                                END;
                                 }
@@ -94,6 +104,10 @@
                                  ToFile@1003 : Text;
                                  ExportPath@1005 : Text;
                                BEGIN
+                                 TESTFIELD("No.");
+                                 TESTFIELD("First Name");
+                                 TESTFIELD("Last Name");
+
                                  NameValueBuffer.DELETEALL;
                                  ExportPath := TEMPORARYPATH + "No." + FORMAT(Image.MEDIAID);
                                  Image.EXPORTFILE(ExportPath);
@@ -115,6 +129,8 @@
                       Enabled=DeleteExportEnabled;
                       Image=Delete;
                       OnAction=BEGIN
+                                 TESTFIELD("No.");
+
                                  IF NOT CONFIRM(DeleteImageQst) THEN
                                    EXIT;
 
@@ -140,7 +156,7 @@
   CODE
   {
     VAR
-      CameraProvider@1000 : DotNet "'Microsoft.Dynamics.Nav.ClientExtensions, Version=10.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.Client.Capabilities.CameraProvider" WITHEVENTS RUNONCLIENT;
+      CameraProvider@1000 : DotNet "'Microsoft.Dynamics.Nav.ClientExtensions, Version=11.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.Client.Capabilities.CameraProvider" WITHEVENTS RUNONCLIENT;
       CameraAvailable@1002 : Boolean;
       OverrideImageQst@1007 : TextConst 'DEU=Das vorhandene Bild wird ersetzt. Möchten Sie fortfahren?;ENU=The existing picture will be replaced. Do you want to continue?';
       DeleteImageQst@1003 : TextConst 'DEU=Möchten Sie das Bild wirklich löschen?;ENU=Are you sure you want to delete the picture?';
@@ -172,7 +188,8 @@
 
       CLEAR(Image);
       Image.IMPORTSTREAM(Instream,PictureName);
-      MODIFY(TRUE);
+      IF NOT INSERT(TRUE) THEN
+        MODIFY(TRUE);
 
       File.CLOSE;
       IF ERASE(PictureFilePath) THEN;

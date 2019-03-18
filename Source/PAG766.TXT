@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -100,18 +100,21 @@
     { 2   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Nummer der Kontenschemazeile an, auf der das Diagramm basiert.;
                            ENU=Specifies the number of the account schedule line that the chart is based on.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Account Schedule Line No.";
                 Visible=FALSE }
 
     { 3   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Zeilennummer an. Dieses Feld ist nur zur internen Verwendung vorgesehen.;
                            ENU=Specifies the line number. This field is intended only for internal use.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Column Layout Line No.";
                 Visible=FALSE }
 
     { 4   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Kontenschemaspalten oder -zeilen an, die Sie im Fenster "Diagrammeinrichtung für Kontenschemata" zur Anzeige auswählen.;
                            ENU=Specifies the account schedule columns or lines that you select to include in the Account Schedules Chart Setup window.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Original Measure Name";
                 Visible=FALSE }
 
@@ -140,6 +143,7 @@
       AccountSchedulesChartSetup@1001 : Record 762;
       IsMeasure@1000 : Boolean;
 
+    [External]
     PROCEDURE SetViewAsMeasure@1(Value@1000 : Boolean);
     BEGIN
       IsMeasure := Value;
@@ -157,6 +161,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE SetSetupRec@3(VAR NewAccountSchedulesChartSetup@1000 : Record 762);
     BEGIN
       AccountSchedulesChartSetup := NewAccountSchedulesChartSetup;

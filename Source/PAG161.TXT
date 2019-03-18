@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -178,7 +178,7 @@
                            ENU=Parcels];
                 ToolTipML=[DEU=Gibt die Gesamtanzahl der Pakete des Einkaufsbelegs an.;
                            ENU=Specifies the total number of parcels in the purchase document.];
-                ApplicationArea=#Basic,#Suite;
+                ApplicationArea=#Advanced;
                 DecimalPlaces=0:5;
                 SourceExpr=TotalPurchLine."Units per Parcel";
                 Editable=FALSE }
@@ -198,7 +198,7 @@
                            ENU=Gross Weight];
                 ToolTipML=[DEU=Gibt das Gesamtbruttogewicht der Artikel des Einkaufsbelegs an.;
                            ENU=Specifies the total gross weight of the items in the purchase document.];
-                ApplicationArea=#Basic,#Suite;
+                ApplicationArea=#Advanced;
                 DecimalPlaces=0:5;
                 SourceExpr=TotalPurchLine."Gross Weight";
                 Editable=FALSE }
@@ -208,7 +208,7 @@
                            ENU=Volume];
                 ToolTipML=[DEU=Gibt das Gesamtvolumen der Artikel des Einkaufsbelegs an.;
                            ENU=Specifies the total volume of the items in the purchase document.];
-                ApplicationArea=#Basic,#Suite;
+                ApplicationArea=#Advanced;
                 DecimalPlaces=0:5;
                 SourceExpr=TotalPurchLine."Unit Volume";
                 Editable=FALSE }

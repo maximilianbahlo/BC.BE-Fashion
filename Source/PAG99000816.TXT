@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -83,6 +83,9 @@
                 Name=MaterialCost_StandardCost;
                 CaptionML=[DEU=Materialkosten;
                            ENU=Material Cost];
+                ToolTipML=[DEU=Gibt die Materialkosten in Verbindung mit dem Fertigungsauftrag an.;
+                           ENU=Specifies the material cost related to the production order.];
+                ApplicationArea=#Manufacturing;
                 SourceExpr=StdCost[1];
                 AutoFormatType=1;
                 Editable=FALSE }
@@ -91,6 +94,9 @@
                 Name=CapacityCost_StandardCost;
                 CaptionML=[DEU=Kapazitätskosten;
                            ENU=Capacity Cost];
+                ToolTipML=[DEU=Gibt den Einstandsbetrag aller Fertigungskapazitäten (Arbeitsplätze und Arbeitsplatzgruppen) an, die für die Zeilen im Fertigungsauftrag verwendet werden.;
+                           ENU=Specifies the cost amount of all production capacities (machine and work centers) that are used for lines in the production order.];
+                ApplicationArea=#Manufacturing;
                 SourceExpr=StdCost[2];
                 AutoFormatType=1;
                 Editable=FALSE }
@@ -98,6 +104,9 @@
     { 30  ;4   ;Field     ;
                 CaptionML=[DEU=Fremdarbeitskosten;
                            ENU=Subcontracted Cost];
+                ToolTipML=[DEU=Gibt den Fremdarbeitskostenbetrag aller Zeilen im Fertigungsauftrag an.;
+                           ENU=Specifies the subcontracted cost amount of all the lines in the production order.];
+                ApplicationArea=#Manufacturing;
                 SourceExpr=StdCost[3];
                 AutoFormatType=1;
                 Editable=FALSE }
@@ -105,6 +114,9 @@
     { 29  ;4   ;Field     ;
                 CaptionML=[DEU=Kapazitätsgemeinkosten;
                            ENU=Capacity Overhead];
+                ToolTipML=[DEU=Gibt den Kapazitätsgemeinbetrag aller Zeilen im Fertigungsauftrag an.;
+                           ENU=Specifies the capacity overhead amount of all the lines in the production order.];
+                ApplicationArea=#Manufacturing;
                 SourceExpr=StdCost[4];
                 AutoFormatType=1;
                 Editable=FALSE }
@@ -112,6 +124,9 @@
     { 45  ;4   ;Field     ;
                 CaptionML=[DEU=Produktionsgemeinkosten;
                            ENU=Manufacturing Overhead];
+                ToolTipML=[DEU=Gibt die Produktionsgemeinkosten in Verbindung mit dem Fertigungsauftrag an.;
+                           ENU=Specifies the manufacturing overhead related to the production order.];
+                ApplicationArea=#Manufacturing;
                 SourceExpr=StdCost[5];
                 AutoFormatType=1;
                 Editable=FALSE }
@@ -120,6 +135,9 @@
                 Name=TotalCost_StandardCost;
                 CaptionML=[DEU=Einstandsbetrag;
                            ENU=Total Cost];
+                ToolTipML=[DEU=Gibt die Summe der Zeilen in jeder Spalte an.;
+                           ENU=Specifies the sum of the lines in each column.];
+                ApplicationArea=#Manufacturing;
                 SourceExpr=StdCost[6];
                 AutoFormatType=1;
                 Editable=FALSE }
@@ -127,6 +145,9 @@
     { 10  ;4   ;Field     ;
                 CaptionML=[DEU=Kapazitätsbedarf;
                            ENU=Capacity Need];
+                ToolTipML=[DEU=Gibt den Gesamtkapazitätsbedarf aller Zeilen im Fertigungsauftrag an.;
+                           ENU=Specifies the total capacity need of all the lines in the production order.];
+                ApplicationArea=#Manufacturing;
                 SourceExpr=CapacityUoM;
                 TableRelation="Capacity Unit of Measure".Code;
                 OnValidate=VAR
@@ -143,6 +164,7 @@
 
     { 39  ;4   ;Field     ;
                 Name=MaterialCost_ExpectedCost;
+                ApplicationArea=#Manufacturing;
                 SourceExpr=ExpCost[1];
                 AutoFormatType=1;
                 Editable=FALSE;
@@ -150,36 +172,42 @@
 
     { 9   ;4   ;Field     ;
                 Name=CapacityCost_ExpectedCost;
+                ApplicationArea=#Manufacturing;
                 SourceExpr=ExpCost[2];
                 AutoFormatType=1;
                 Editable=FALSE;
                 ShowCaption=No }
 
     { 31  ;4   ;Field     ;
+                ApplicationArea=#Manufacturing;
                 SourceExpr=ExpCost[3];
                 AutoFormatType=1;
                 Editable=FALSE;
                 ShowCaption=No }
 
     { 32  ;4   ;Field     ;
+                ApplicationArea=#Manufacturing;
                 SourceExpr=ExpCost[4];
                 AutoFormatType=1;
                 Editable=FALSE;
                 ShowCaption=No }
 
     { 44  ;4   ;Field     ;
+                ApplicationArea=#Manufacturing;
                 SourceExpr=ExpCost[5];
                 Editable=FALSE;
                 ShowCaption=No }
 
     { 19  ;4   ;Field     ;
                 Name=TotalCost_ExpectedCost;
+                ApplicationArea=#Manufacturing;
                 SourceExpr=ExpCost[6];
                 AutoFormatType=1;
                 Editable=FALSE;
                 ShowCaption=No }
 
     { 11  ;4   ;Field     ;
+                ApplicationArea=#Manufacturing;
                 DecimalPlaces=0:5;
                 SourceExpr=ExpCapNeed;
                 Editable=FALSE;
@@ -195,6 +223,7 @@
 
     { 40  ;4   ;Field     ;
                 Name=MaterialCost_ActualCost;
+                ApplicationArea=#Manufacturing;
                 SourceExpr=ActCost[1];
                 AutoFormatType=1;
                 Editable=FALSE;
@@ -202,36 +231,42 @@
 
     { 12  ;4   ;Field     ;
                 Name=CapacityCost_ActualCost;
+                ApplicationArea=#Manufacturing;
                 SourceExpr=ActCost[2];
                 AutoFormatType=1;
                 Editable=FALSE;
                 ShowCaption=No }
 
     { 33  ;4   ;Field     ;
+                ApplicationArea=#Manufacturing;
                 SourceExpr=ActCost[3];
                 AutoFormatType=1;
                 Editable=FALSE;
                 ShowCaption=No }
 
     { 34  ;4   ;Field     ;
+                ApplicationArea=#Manufacturing;
                 SourceExpr=ActCost[4];
                 AutoFormatType=1;
                 Editable=FALSE;
                 ShowCaption=No }
 
     { 43  ;4   ;Field     ;
+                ApplicationArea=#Manufacturing;
                 SourceExpr=ActCost[5];
                 Editable=FALSE;
                 ShowCaption=No }
 
     { 20  ;4   ;Field     ;
                 Name=TotalCost_ActualCost;
+                ApplicationArea=#Manufacturing;
                 SourceExpr=ActCost[6];
                 AutoFormatType=1;
                 Editable=FALSE;
                 ShowCaption=No }
 
     { 14  ;4   ;Field     ;
+                ApplicationArea=#Manufacturing;
                 DecimalPlaces=0:5;
                 SourceExpr=ActTimeUsed;
                 Editable=FALSE;
@@ -246,42 +281,49 @@
                            ENU=Dev. %] }
 
     { 41  ;4   ;Field     ;
+                ApplicationArea=#Manufacturing;
                 DecimalPlaces=0:5;
                 SourceExpr=VarPct[1];
                 Editable=FALSE;
                 ShowCaption=No }
 
     { 15  ;4   ;Field     ;
+                ApplicationArea=#Manufacturing;
                 DecimalPlaces=0:5;
                 SourceExpr=VarPct[2];
                 Editable=FALSE;
                 ShowCaption=No }
 
     { 35  ;4   ;Field     ;
+                ApplicationArea=#Manufacturing;
                 DecimalPlaces=0:5;
                 SourceExpr=VarPct[3];
                 Editable=FALSE;
                 ShowCaption=No }
 
     { 36  ;4   ;Field     ;
+                ApplicationArea=#Manufacturing;
                 DecimalPlaces=0:5;
                 SourceExpr=VarPct[4];
                 Editable=FALSE;
                 ShowCaption=No }
 
     { 42  ;4   ;Field     ;
+                ApplicationArea=#Manufacturing;
                 DecimalPlaces=0:5;
                 SourceExpr=VarPct[5];
                 Editable=FALSE;
                 ShowCaption=No }
 
     { 21  ;4   ;Field     ;
+                ApplicationArea=#Manufacturing;
                 DecimalPlaces=0:5;
                 SourceExpr=VarPct[6];
                 Editable=FALSE;
                 ShowCaption=No }
 
     { 17  ;4   ;Field     ;
+                ApplicationArea=#Manufacturing;
                 DecimalPlaces=0:5;
                 SourceExpr=TimeExpendedPct;
                 Editable=FALSE;
@@ -292,44 +334,46 @@
                            ENU=Variance] }
 
     { 24  ;4   ;Field     ;
+                ApplicationArea=#Manufacturing;
                 SourceExpr=VarAmt[1];
                 AutoFormatType=1;
                 Editable=FALSE;
                 ShowCaption=No }
 
     { 22  ;4   ;Field     ;
+                ApplicationArea=#Manufacturing;
                 SourceExpr=VarAmt[2];
                 AutoFormatType=1;
                 Editable=FALSE;
                 ShowCaption=No }
 
     { 16  ;4   ;Field     ;
+                ApplicationArea=#Manufacturing;
                 SourceExpr=VarAmt[3];
                 AutoFormatType=1;
                 Editable=FALSE;
                 ShowCaption=No }
 
     { 13  ;4   ;Field     ;
+                ApplicationArea=#Manufacturing;
                 SourceExpr=VarAmt[4];
                 AutoFormatType=1;
                 Editable=FALSE;
                 ShowCaption=No }
 
     { 7   ;4   ;Field     ;
+                ApplicationArea=#Manufacturing;
                 SourceExpr=VarAmt[5];
                 AutoFormatType=1;
                 Editable=FALSE;
                 ShowCaption=No }
 
     { 47  ;4   ;Field     ;
+                ApplicationArea=#Manufacturing;
                 SourceExpr=VarAmt[6];
                 AutoFormatType=1;
                 Editable=FALSE;
                 ShowCaption=No }
-
-    { 49  ;4   ;Field     ;
-                SourceExpr=Text000;
-                Visible=FALSE }
 
   }
   CODE
@@ -348,7 +392,6 @@
       TimeExpendedPct@1003 : Decimal;
       ExpCapNeed@1009 : Decimal;
       ActTimeUsed@1010 : Decimal;
-      Text000@1011 : TextConst 'DEU=Platzhalter;ENU=Placeholder';
       CapacityUoM@1012 : Code[10];
 
     LOCAL PROCEDURE CalcTotal@2(Operand@1000 : ARRAY [6] OF Decimal;VAR Total@1001 : Decimal);

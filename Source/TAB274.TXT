@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=23.11.17;
+    Date=21.12.17;
     Time=12:00:00;
-    Version List=NAVW110.00.00.19421;
+    Version List=NAVW111.00.00.19846;
   }
   PROPERTIES
   {
@@ -140,7 +140,7 @@
                                                               ENU=Account Type];
                                                    OptionCaptionML=[DEU=Sachkonto,Debitor,Kreditor,Bankkonto,Anlage,IC-Partner;
                                                                     ENU=G/L Account,Customer,Vendor,Bank Account,Fixed Asset,IC Partner];
-                                                   OptionString=G/L Account,Customer,Vendor,Bank Account,Fixed Asset,IC Partner }
+                                                   OptionString=G/L Account,Customer,Vendor,Bank Account,Fixed Asset,IC Partner,Employee }
     { 22  ;   ;Account No.         ;Code20        ;TableRelation=IF (Account Type=CONST(G/L Account)) "G/L Account" WHERE (Account Type=CONST(Posting),
                                                                                                                            Blocked=CONST(No))
                                                                                                                            ELSE IF (Account Type=CONST(Customer)) Customer
@@ -150,7 +150,9 @@
                                                                                                                            ELSE IF (Account Type=CONST(IC Partner)) "IC Partner";
                                                    OnValidate=BEGIN
                                                                 TESTFIELD("Applied Amount",0);
-                                                                CreateDim;
+                                                                CreateDim(
+                                                                  DimMgt.TypeToTableID1("Account Type"),"Account No.",
+                                                                  DATABASE::"Salesperson/Purchaser",GetSalepersonPurchaserCode);
                                                                 DimMgt.UpdateGlobalDimFromDimSetID("Dimension Set ID","Shortcut Dimension 1 Code","Shortcut Dimension 2 Code");
                                                               END;
 
@@ -254,6 +256,7 @@
       ExcessiveAmountErr@1010 : TextConst '@@@=%1 is the amount that is not applied (there is filed on the page named Remaining Amount To Apply);DEU=Der auszugleichende Restbetrag ist %1.;ENU=The remaining amount to apply is %1.';
       ImportPostedTransactionsQst@1014 : TextConst 'DEU=Der Bankauszug enthält Zahlungen, die bereits zugeordnet wurden, doch die zugehörigen Bankposten wurden nicht geschlossen.\\Möchten Sie diese Zahlungen im Bericht einschließen?;ENU=The bank statement contains payments that are already applied, but the related bank account ledger entries are not closed.\\Do you want to include these payments in the import?';
 
+    [External]
     PROCEDURE DisplayApplication@2();
     VAR
       PaymentApplication@1000 : Page 1292;
@@ -296,6 +299,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE GetCurrencyCode@3() : Code[10];
     VAR
       BankAcc@1000 : Record 270;
@@ -309,6 +313,7 @@
       EXIT('');
     END;
 
+    [External]
     PROCEDURE GetStyle@35() : Text;
     BEGIN
       IF "Applied Entries" <> 0 THEN
@@ -317,6 +322,7 @@
       EXIT('');
     END;
 
+    [External]
     PROCEDURE ClearDataExchEntries@5();
     VAR
       DataExchField@1000 : Record 1221;
@@ -333,6 +339,7 @@
         DataExchField.DeleteRelatedRecords("Data Exch. Entry No.",0);
     END;
 
+    [External]
     PROCEDURE ShowDimensions@25();
     BEGIN
       "Dimension Set ID" :=
@@ -340,7 +347,7 @@
       DimMgt.UpdateGlobalDimFromDimSetID("Dimension Set ID","Shortcut Dimension 1 Code","Shortcut Dimension 2 Code");
     END;
 
-    LOCAL PROCEDURE CreateDim@26();
+    LOCAL PROCEDURE CreateDim@26(Type1@1000 : Integer;No1@1001 : Code[20];Type2@1007 : Integer;No2@1006 : Code[20]);
     VAR
       SourceCodeSetup@1002 : Record 242;
       BankAccReconciliation@1005 : Record 273;
@@ -348,19 +355,22 @@
       No@1004 : ARRAY [10] OF Code[20];
     BEGIN
       SourceCodeSetup.GET;
-      TableID[1] := DimMgt.TypeToTableID1("Account Type");
-      No[1] := "Account No.";
-      TableID[2] := DATABASE::"Salesperson/Purchaser";
-      No[2] := GetSalepersonPurchaserCode;
+      TableID[1] := Type1;
+      No[1] := No1;
+      TableID[2] := Type2;
+      No[2] := No2;
+      OnAfterCreateDimTableIDs(Rec,CurrFieldNo,TableID,No);
+
       "Shortcut Dimension 1 Code" := '';
       "Shortcut Dimension 2 Code" := '';
       BankAccReconciliation.GET("Statement Type","Bank Account No.","Statement No.");
       "Dimension Set ID" :=
-        DimMgt.GetDefaultDimID(
-          TableID,No,SourceCodeSetup."Payment Reconciliation Journal",
+        DimMgt.GetRecDefaultDimID(
+          Rec,CurrFieldNo,TableID,No,SourceCodeSetup."Payment Reconciliation Journal",
           "Shortcut Dimension 1 Code","Shortcut Dimension 2 Code",BankAccReconciliation."Dimension Set ID",DATABASE::"Bank Account");
     END;
 
+    [External]
     PROCEDURE SetUpNewLine@34();
     BEGIN
       "Transaction Date" := WORKDATE;
@@ -368,16 +378,19 @@
       "Document No." := '';
     END;
 
+    [External]
     PROCEDURE ValidateShortcutDimCode@29(FieldNumber@1000 : Integer;VAR ShortcutDimCode@1001 : Code[20]);
     BEGIN
       DimMgt.ValidateShortcutDimValues(FieldNumber,ShortcutDimCode,"Dimension Set ID");
     END;
 
+    [External]
     PROCEDURE ShowShortcutDimCode@50(VAR ShortcutDimCode@1000 : ARRAY [8] OF Code[20]);
     BEGIN
       DimMgt.GetShortcutDimensions("Dimension Set ID",ShortcutDimCode);
     END;
 
+    [External]
     PROCEDURE AcceptAppliedPaymentEntriesSelectedLines@12();
     BEGIN
       IF FINDSET THEN
@@ -386,6 +399,7 @@
         UNTIL NEXT = 0;
     END;
 
+    [External]
     PROCEDURE RejectAppliedPaymentEntriesSelectedLines@18();
     BEGIN
       IF FINDSET THEN
@@ -394,12 +408,14 @@
         UNTIL NEXT = 0;
     END;
 
+    [External]
     PROCEDURE RejectAppliedPayment@6();
     BEGIN
       RemoveAppliedPaymentEntries;
       DeletePaymentMatchingDetails;
     END;
 
+    [External]
     PROCEDURE AcceptApplication@4();
     VAR
       AppliedPaymentEntry@1000 : Record 1294;
@@ -468,6 +484,7 @@
         END;
     END;
 
+    [External]
     PROCEDURE SetManualApplication@33();
     VAR
       AppliedPaymentEntry@1000 : Record 1294;
@@ -500,6 +517,7 @@
       PaymentMatchingDetails.DELETEALL(TRUE);
     END;
 
+    [External]
     PROCEDURE GetAppliedEntryAccountName@47(AppliedToEntryNo@1000 : Integer) : Text;
     VAR
       AccountType@1005 : Option;
@@ -510,6 +528,7 @@
       EXIT(GetAccountName(AccountType,AccountNo));
     END;
 
+    [External]
     PROCEDURE GetAppliedToName@14() : Text;
     VAR
       AccountType@1005 : Option;
@@ -520,6 +539,7 @@
       EXIT(GetAccountName(AccountType,AccountNo));
     END;
 
+    [External]
     PROCEDURE GetAppliedEntryAccountType@43(AppliedToEntryNo@1000 : Integer) : Integer;
     VAR
       BankAccountLedgerEntry@1003 : Record 271;
@@ -530,6 +550,7 @@
       EXIT("Account Type");
     END;
 
+    [External]
     PROCEDURE GetAppliedToAccountType@36() : Integer;
     VAR
       BankAccountLedgerEntry@1003 : Record 271;
@@ -540,6 +561,7 @@
       EXIT("Account Type");
     END;
 
+    [External]
     PROCEDURE GetAppliedEntryAccountNo@39(AppliedToEntryNo@1000 : Integer) : Code[20];
     VAR
       CustLedgerEntry@1001 : Record 21;
@@ -560,6 +582,7 @@
       EXIT("Account No.");
     END;
 
+    [External]
     PROCEDURE GetAppliedToAccountNo@37() : Code[20];
     VAR
       BankAccountLedgerEntry@1004 : Record 271;
@@ -596,6 +619,7 @@
       EXIT(Name);
     END;
 
+    [External]
     PROCEDURE AppliedEntryAccountDrillDown@46(AppliedEntryNo@1000 : Integer);
     VAR
       AccountType@1004 : Option;
@@ -606,6 +630,7 @@
       OpenAccountPage(AccountType,AccountNo);
     END;
 
+    [External]
     PROCEDURE AppliedToDrillDown@16();
     VAR
       AccountType@1004 : Option;
@@ -647,11 +672,13 @@
       END;
     END;
 
+    [External]
     PROCEDURE DrillDownOnNoOfLedgerEntriesWithinAmountTolerance@21();
     BEGIN
       DrillDownOnNoOfLedgerEntriesBasedOnAmount(AmountWithinToleranceRangeTok);
     END;
 
+    [External]
     PROCEDURE DrillDownOnNoOfLedgerEntriesOutsideOfAmountTolerance@23();
     BEGIN
       DrillDownOnNoOfLedgerEntriesBasedOnAmount(AmountOustideToleranceRangeTok);
@@ -772,6 +799,7 @@
         BankAccountLedgerEntry.SETRANGE("Bank Account No.",AccountNo);
     END;
 
+    [External]
     PROCEDURE FilterBankRecLines@20(BankAccRecon@1000 : Record 273);
     BEGIN
       RESET;
@@ -780,12 +808,14 @@
       SETRANGE("Statement No.",BankAccRecon."Statement No.");
     END;
 
+    [External]
     PROCEDURE LinesExist@19(BankAccRecon@1001 : Record 273) : Boolean;
     BEGIN
       FilterBankRecLines(BankAccRecon);
       EXIT(FINDSET);
     END;
 
+    [External]
     PROCEDURE GetAppliedToDocumentNo@30() : Text;
     VAR
       ApplyType@1002 : 'Document No.,Entry No.';
@@ -793,6 +823,7 @@
       EXIT(GetAppliedNo(ApplyType::"Document No."));
     END;
 
+    [External]
     PROCEDURE GetAppliedToEntryNo@13() : Text;
     VAR
       ApplyType@1000 : 'Document No.,Entry No.';
@@ -844,6 +875,7 @@
       EXIT(AppliedNumbers);
     END;
 
+    [External]
     PROCEDURE TransferRemainingAmountToAccount@31();
     VAR
       AppliedPaymentEntry@1000 : Record 1294;
@@ -858,6 +890,7 @@
       AppliedPaymentEntry.INSERT(TRUE);
     END;
 
+    [External]
     PROCEDURE GetAmountRangeForTolerance@8(VAR MinAmount@1001 : Decimal;VAR MaxAmount@1002 : Decimal);
     VAR
       BankAccount@1000 : Record 270;
@@ -893,6 +926,7 @@
       MaxAmount := ROUND(MaxAmount);
     END;
 
+    [External]
     PROCEDURE GetAppliedPmtData@52(VAR AppliedPmtEntry@1000 : Record 1294;VAR RemainingAmountAfterPosting@1002 : Decimal;VAR DifferenceStatementAmtToApplEntryAmount@1001 : Decimal;PmtAppliedToTxt@1004 : Text);
     VAR
       CurrRemAmtAfterPosting@1003 : Decimal;
@@ -929,6 +963,7 @@
       END
     END;
 
+    [External]
     PROCEDURE IsTransactionPostedAndReconciled@27() : Boolean;
     VAR
       PostedPaymentReconLine@1001 : Record 1296;
@@ -984,6 +1019,7 @@
       EXIT(BankAccReconciliation."Import Posted Transactions" = BankAccReconciliation."Import Posted Transactions"::Yes);
     END;
 
+    [External]
     PROCEDURE CanImport@44() : Boolean;
     BEGIN
       IF IsTransactionPostedAndReconciled OR IsTransactionAlreadyImported THEN
@@ -1010,6 +1046,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE GetAppliesToID@62() : Code[50];
     VAR
       CustLedgerEntry@1001 : Record 21;
@@ -1017,6 +1054,7 @@
       EXIT(COPYSTR(FORMAT("Statement No.") + '-' + FORMAT("Statement Line No."),1,MAXSTRLEN(CustLedgerEntry."Applies-to ID")));
     END;
 
+    [External]
     PROCEDURE GetDescription@53() : Text[50];
     VAR
       AppliedPaymentEntry@1000 : Record 1294;
@@ -1031,6 +1069,11 @@
           EXIT(AppliedPaymentEntry.Description);
 
       EXIT('');
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterCreateDimTableIDs@164(VAR BankAccReconciliationLine@1000 : Record 274;FieldNo@1001 : Integer;TableID@1003 : ARRAY [10] OF Integer;No@1002 : ARRAY [10] OF Code[20]);
+    BEGIN
     END;
 
     BEGIN

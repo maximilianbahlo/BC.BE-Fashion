@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -48,6 +48,7 @@
   CODE
   {
 
+    [External]
     PROCEDURE InsertRec@2(DataExchNo@1000 : Integer;LineNo@1001 : Integer;ColumnNo@1002 : Integer;NewValue@1003 : Text[250];DataExchLineDefCode@1004 : Code[20]);
     BEGIN
       INIT;
@@ -59,11 +60,13 @@
       INSERT;
     END;
 
+    [External]
     PROCEDURE InsertRecXMLField@1(DataExchNo@1000 : Integer;LineNo@1001 : Integer;ColumnNo@1002 : Integer;NodeId@1004 : Text[250];NodeValue@1003 : Text;DataExchLineDefCode@1005 : Code[20]);
     BEGIN
       InsertRecXMLFieldWithParentNodeID(DataExchNo,LineNo,ColumnNo,NodeId,'',NodeValue,DataExchLineDefCode)
     END;
 
+    [External]
     PROCEDURE InsertRecXMLFieldWithParentNodeID@4(DataExchNo@1000 : Integer;LineNo@1001 : Integer;ColumnNo@1002 : Integer;NodeId@1004 : Text[250];ParentNodeId@1006 : Text[250];NodeValue@1003 : Text;DataExchLineDefCode@1005 : Code[20]);
     BEGIN
       INIT;
@@ -77,6 +80,7 @@
       INSERT;
     END;
 
+    [External]
     PROCEDURE InsertRecXMLFieldDefinition@5(DataExchNo@1000 : Integer;LineNo@1001 : Integer;NodeId@1004 : Text[250];ParentNodeId@1006 : Text[250];NewValue@1003 : Text[250];DataExchLineDefCode@1005 : Code[20]);
     BEGIN
       // this record represents the line definition and it has ColumnNo set to -1
@@ -85,6 +89,7 @@
       InsertRecXMLFieldWithParentNodeID(DataExchNo,LineNo,-1,NodeId,ParentNodeId,NewValue,DataExchLineDefCode)
     END;
 
+    [External]
     PROCEDURE GetFieldName@1060() : Text;
     VAR
       DataExchColumnDef@1060 : Record 1223;
@@ -96,6 +101,7 @@
       EXIT('');
     END;
 
+    [External]
     PROCEDURE DeleteRelatedRecords@3(DataExchNo@1000 : Integer;LineNo@1001 : Integer);
     BEGIN
       SETRANGE("Data Exch. No.",DataExchNo);

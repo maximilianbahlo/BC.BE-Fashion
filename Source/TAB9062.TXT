@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -70,6 +70,7 @@
       SecurityActivityTok@1003 : TextConst 'DEU=Benutzerüberprüfung;ENU=User review';
       SecurityContextTok@1002 : TextConst 'DEU=Sicherheitsverwaltung;ENU=Security administration';
 
+    [External]
     PROCEDURE KeepOnlyEnabledUsers@1();
     VAR
       User@1000 : Record 2000000120;
@@ -84,21 +85,25 @@
       UNTIL User.NEXT = 0;
     END;
 
+    [Internal]
     PROCEDURE LoadUsers@2();
     VAR
       User@1000 : Record 2000000120;
       UserSecurityStatus@1001 : Record 9062;
       UserPlan@1002 : Record 9005;
+      PermissionManager@1003 : Codeunit 9002;
+      IsSaaS@1004 : Boolean;
     BEGIN
       User.SETRANGE(State,User.State::Enabled);
       HideExternalUsers(User);
       IF NOT User.FINDSET THEN
         EXIT;
 
+      IsSaaS := PermissionManager.SoftwareAsAService;
       REPEAT
         IF UserSecurityStatus.GET(User."User Security ID") THEN BEGIN
           UserPlan.SETRANGE("User Security ID","User Security ID");
-          IF UserPlan.COUNT <= 1 THEN BEGIN
+          IF UserPlan.ISEMPTY AND IsSaaS THEN BEGIN
             UserSecurityStatus.Reviewed := FALSE;
             UserSecurityStatus.MODIFY(TRUE);
           END;
@@ -111,6 +116,7 @@
       UNTIL User.NEXT = 0;
     END;
 
+    [External]
     PROCEDURE LogUserReviewActivity@3();
     VAR
       ActivityLog@1001 : Record 710;

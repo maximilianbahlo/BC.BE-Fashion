@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=31.05.17;
+    Date=21.12.17;
     Time=12:00:00;
-    Version List=NAVW110.00.00.16177,FN7.02;
+    Version List=NAVW111.00.00.19846;
   }
   PROPERTIES
   {
@@ -17,7 +17,7 @@
     PageType=List;
     CardPageID=Contact Card;
     OnInit=BEGIN
-             ActionVisible := CURRENTCLIENTTYPE = CLIENTTYPE::Windows;
+             ActionVisible := ClientTypeManagement.GetCurrentClientType = CLIENTTYPE::Windows;
            END;
 
     OnOpenPage=VAR
@@ -102,7 +102,6 @@
                       ToolTipML=[DEU=Öffnet das Fenster "Profilbefragungen".;
                                  ENU=Open the Profile Questionnaires window.];
                       ApplicationArea=#RelationshipMgmt;
-                      Visible=ActionVisible;
                       Image=Answers;
                       OnAction=VAR
                                  ProfileManagement@1001 : Codeunit 5059;
@@ -114,7 +113,7 @@
                       CaptionML=[DEU=Bi&ld;
                                  ENU=&Picture];
                       ToolTipML=[DEU=Zeigt ein Bild der Kontaktperson oder beispielsweise das Unternehmenslogo an oder fügt es hinzu.;
-                                 ENU=View or add a picture of the contact person, or for example, the company's logo.];
+                                 ENU=View or add a picture of the contact person or, for example, the company's logo.];
                       ApplicationArea=#Suite,#RelationshipMgmt;
                       RunObject=Page 5104;
                       RunPageLink=No.=FIELD(No.);
@@ -123,8 +122,9 @@
       { 44      ;2   ;Action    ;
                       CaptionML=[DEU=Be&merkungen;
                                  ENU=Co&mments];
-                      ToolTipML=[DEU=Zeigt Bemerkungen an oder fügt diese hinzu.;
-                                 ENU=View or add comments.];
+                      ToolTipML=[DEU=Zeigen Sie Bemerkungen an, oder fügen Sie sie dem Datensatz hinzu.;
+                                 ENU=View or add comments for the record.];
+                      ApplicationArea=#Advanced;
                       RunObject=Page 5072;
                       RunPageLink=Table Name=CONST(Contact),
                                   No.=FIELD(No.),
@@ -154,16 +154,16 @@
                       Image=DateRange }
       { 25      ;1   ;ActionGroup;
                       Name=ActionGroupCRM;
-                      CaptionML=[DEU=Dynamics CRM;
-                                 ENU=Dynamics CRM];
+                      CaptionML=[DEU=Dynamics 365 for Sales;
+                                 ENU=Dynamics 365 for Sales];
                       Visible=CRMIntegrationEnabled }
       { 23      ;2   ;Action    ;
                       Name=CRMGotoContact;
                       CaptionML=[DEU=Kontakt;
                                  ENU=Contact];
-                      ToolTipML=[DEU=Öffnet den gekoppelten Dynamics CRM-Kontakt.;
-                                 ENU=Open the coupled Dynamics CRM contact.];
-                      ApplicationArea=#All;
+                      ToolTipML=[DEU=Öffnet den gekoppelten Dynamics 365 for Sales-Kontakt.;
+                                 ENU=Open the coupled Dynamics 365 for Sales contact.];
+                      ApplicationArea=#Suite;
                       Enabled=(Type <> Type::Company) AND ("Company No." <> '');
                       Image=CoupledContactPerson;
                       OnAction=VAR
@@ -175,11 +175,11 @@
       { 27      ;2   ;Action    ;
                       Name=CRMSynchronizeNow;
                       AccessByPermission=TableData 5331=IM;
-                      CaptionML=[DEU=Jetzt synchronisieren;
-                                 ENU=Synchronize Now];
-                      ToolTipML=[DEU=Sendet aktualisierte Daten an Microsoft Dynamics CRM oder ruft diese ab.;
-                                 ENU=Send or get updated data to or from Microsoft Dynamics CRM.];
-                      ApplicationArea=#All;
+                      CaptionML=[DEU=Synchronisieren;
+                                 ENU=Synchronize];
+                      ToolTipML=[DEU=Sendet aktualisierte Daten an Dynamics 365 for Sales, oder ruft diese ab.;
+                                 ENU=Send or get updated data to or from Dynamics 365 for Sales.];
+                      ApplicationArea=#Suite;
                       Enabled=(Type <> Type::Company) AND ("Company No." <> '');
                       Image=Refresh;
                       OnAction=VAR
@@ -203,8 +203,8 @@
                       CaptionML=[@@@=Coupling is a noun;
                                  DEU=Kopplung;
                                  ENU=Coupling];
-                      ToolTipML=[DEU=Erstellt, ändert oder löscht eine Kopplung zwischen dem Microsoft Dynamics NAV-Datensatz und einem Microsoft Dynamics CRM-Datensatz.;
-                                 ENU=Create, change, or delete a coupling between the Microsoft Dynamics NAV record and a Microsoft Dynamics CRM record.];
+                      ToolTipML=[DEU=Erstellt, ändert oder löscht eine Kopplung zwischen dem Microsoft Dynamics NAV-Datensatz und einem Dynamics 365 for Sales-Datensatz.;
+                                 ENU=Create, change, or delete a coupling between the Microsoft Dynamics NAV record and a Dynamics 365 for Sales record.];
                       Enabled=(Type <> Type::Company) AND ("Company No." <> '');
                       Image=LinkAccount }
       { 21      ;3   ;Action    ;
@@ -212,9 +212,9 @@
                       AccessByPermission=TableData 5331=IM;
                       CaptionML=[DEU=Kopplung einrichten;
                                  ENU=Set Up Coupling];
-                      ToolTipML=[DEU=Erstellen Sie die Kopplung mit einem Microsoft Dynamics CRM-Kontakt oder ändern Sie diese.;
-                                 ENU=Create or modify the coupling to a Microsoft Dynamics CRM contact.];
-                      ApplicationArea=#All;
+                      ToolTipML=[DEU=Erstellt oder ändert die Kopplung mit einem Dynamics 365 for Sales-Kontakt.;
+                                 ENU=Create or modify the coupling to a Dynamics 365 for Sales contact.];
+                      ApplicationArea=#Suite;
                       Image=LinkAccount;
                       OnAction=VAR
                                  CRMIntegrationManagement@1000 : Codeunit 5330;
@@ -227,9 +227,9 @@
                       AccessByPermission=TableData 5331=IM;
                       CaptionML=[DEU=Kopplung löschen;
                                  ENU=Delete Coupling];
-                      ToolTipML=[DEU=Löschen Sie die Kopplung mit einem Microsoft Dynamics CRM-Kontakt.;
-                                 ENU=Delete the coupling to a Microsoft Dynamics CRM contact.];
-                      ApplicationArea=#All;
+                      ToolTipML=[DEU=Löscht die Kopplung mit einem Dynamics 365 for Sales-Kontakt.;
+                                 ENU=Delete the coupling to a Dynamics 365 for Sales contact.];
+                      ApplicationArea=#Suite;
                       Enabled=CRMIsCoupledToRecord;
                       Image=UnLinkAccount;
                       OnAction=VAR
@@ -245,41 +245,47 @@
                       Image=NewCustomer }
       { 15      ;3   ;Action    ;
                       Name=CreateInCRM;
-                      CaptionML=[DEU=Kontakt in Dynamics CRM erstellen;
-                                 ENU=Create Contact in Dynamics CRM];
-                      ToolTipML=[DEU=Erstellt einen Kontakt in Dynamics CRM, der mit einem Kontakt in Ihrem Unternehmen verknüpft ist.;
-                                 ENU=Create a contact in Dynamics CRM that is linked to a contact in your company.];
-                      ApplicationArea=#Suite,#RelationshipMgmt;
+                      CaptionML=[DEU=Kontakt in Dynamics 365 for Sales erstellen;
+                                 ENU=Create Contact in Dynamics 365 for Sales];
+                      ToolTipML=[DEU=Erstellt einen Kontakt in Dynamics 365 for Sales, der mit einem Kontakt in Ihrem Unternehmen verknüpft ist.;
+                                 ENU=Create a contact in Dynamics 365 for Sales that is linked to a contact in your company.];
+                      ApplicationArea=#Suite;
                       Enabled=(Type <> Type::Company) AND ("Company No." <> '');
                       Image=NewCustomer;
                       OnAction=VAR
                                  Contact@1001 : Record 5050;
                                  CRMIntegrationManagement@1000 : Codeunit 5330;
-                                 ContactRecordRef@1002 : RecordRef;
                                BEGIN
                                  CurrPage.SETSELECTIONFILTER(Contact);
-                                 Contact.NEXT;
-
-                                 IF Contact.COUNT = 1 THEN
-                                   CRMIntegrationManagement.CreateNewRecordInCRM(RECORDID,FALSE)
-                                 ELSE BEGIN
-                                   ContactRecordRef.GETTABLE(Contact);
-                                   CRMIntegrationManagement.CreateNewRecordsInCRM(ContactRecordRef);
-                                 END
+                                 CRMIntegrationManagement.CreateNewRecordsInCRM(Contact);
                                END;
                                 }
       { 13      ;3   ;Action    ;
                       Name=CreateFromCRM;
                       CaptionML=[DEU=Kontakt in Dynamics NAV erstellen;
                                  ENU=Create Contact in Dynamics NAV];
-                      ToolTipML=[DEU=Erstellt einen Kontakt hier in Ihrem Unternehmen, der mit dem Dynamics CRM-Kontakt verknüpft ist.;
-                                 ENU=Create a contact here in your company that is linked to the Dynamics CRM contact.];
-                      ApplicationArea=#Suite,#RelationshipMgmt;
+                      ToolTipML=[DEU=Erstellt einen Kontakt hier in Ihrem Unternehmen, der mit dem Dynamics 365 for Sales-Kontakt verknüpft ist.;
+                                 ENU=Create a contact here in your company that is linked to the Dynamics 365 for Sales contact.];
+                      ApplicationArea=#Suite;
                       Image=NewCustomer;
                       OnAction=VAR
                                  CRMIntegrationManagement@1000 : Codeunit 5330;
                                BEGIN
-                                 CRMIntegrationManagement.ManageCreateNewRecordFromCRM(DATABASE::Contact);
+                                 CRMIntegrationManagement.CreateNewContactFromCRM;
+                               END;
+                                }
+      { 52      ;2   ;Action    ;
+                      Name=ShowLog;
+                      CaptionML=[DEU=Synchronisierungsprotokoll;
+                                 ENU=Synchronization Log];
+                      ToolTipML=[DEU=Zeigt die Integrationssynchronisierungsaufträge für die Kontakttabelle an.;
+                                 ENU=View integration synchronization jobs for the contact table.];
+                      ApplicationArea=#Suite;
+                      Image=Log;
+                      OnAction=VAR
+                                 CRMIntegrationManagement@1000 : Codeunit 5330;
+                               BEGIN
+                                 CRMIntegrationManagement.ShowLog(RECORDID);
                                END;
                                 }
       { 5       ;1   ;ActionGroup;
@@ -332,10 +338,11 @@
                                  ENU=Tasks];
                       Image=Task }
       { 50      ;2   ;Action    ;
-                      CaptionML=[DEU=Aufga&ben;
-                                 ENU=T&o-dos];
-                      ToolTipML=[DEU=Zeigt die Liste der Aufgaben an.;
-                                 ENU=View the list of to-dos.];
+                      CaptionML=[DEU=A&ufgaben;
+                                 ENU=T&asks];
+                      ToolTipML=[DEU=Zeigt alle Marketingaufgaben an, die die Kontaktperson betreffen.;
+                                 ENU=View all marketing tasks that involve the contact person.];
+                      ApplicationArea=#RelationshipMgmt;
                       RunObject=Page 5096;
                       RunPageView=SORTING(Contact Company No.,Contact No.);
                       RunPageLink=Contact Company No.=FIELD(Company No.),
@@ -375,6 +382,7 @@
                                  ENU=Documents];
                       Image=Documents }
       { 68      ;2   ;Action    ;
+                      Name=ShowSalesQuotes;
                       CaptionML=[DEU=&Angebote;
                                  ENU=Sales &Quotes];
                       ToolTipML=[DEU=Zeigen Sie Verkaufsangebote für den Kontakt an.;
@@ -545,8 +553,8 @@
                                 }
       { 31      ;1   ;Action    ;
                       AccessByPermission=TableData 5062=R;
-                      CaptionML=[DEU=Aktivität &erst.;
-                                 ENU=Create &Interact];
+                      CaptionML=[DEU=Akt&ivität erstellen;
+                                 ENU=Create &Interaction];
                       ToolTipML=[DEU=Erstellt eine Aktivität mit einem bestimmten Kontakt.;
                                  ENU=Create an interaction with a specified contact.];
                       ApplicationArea=#RelationshipMgmt;
@@ -559,7 +567,7 @@
                                 }
       { 51      ;1   ;Action    ;
                       CaptionML=[DEU=Verkaufschance erstellen;
-                                 ENU=Create Oportunity];
+                                 ENU=Create Opportunity];
                       ToolTipML=[DEU=Registrieren Sie eine Verkaufschance für den Kontakt.;
                                  ENU=Register a sales opportunity for the contact.];
                       ApplicationArea=#RelationshipMgmt;
@@ -601,8 +609,8 @@
                       Name=NewSalesQuote;
                       CaptionML=[DEU=Neues Verkaufsangebot;
                                  ENU=New Sales Quote];
-                      ToolTipML=[DEU=Erstellen Sie ein neues Verkaufsangebot.;
-                                 ENU=Create a new sales quote.];
+                      ToolTipML=[DEU=Bietet einem Debitor Artikel oder Dienste an.;
+                                 ENU=Offer items or services to a customer.];
                       ApplicationArea=#Basic,#Suite;
                       Promoted=Yes;
                       Image=NewSalesQuote;
@@ -648,8 +656,8 @@
                 GroupType=Repeater }
 
     { 2   ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt die Kontaktnummer an.;
-                           ENU=Specifies the contact number.];
+                ToolTipML=[DEU=Gibt die Nummer des beteiligten Postens oder Datensatz entsprechend der festgelegten Nummernserie an.;
+                           ENU=Specifies the number of the involved entry or record, according to the specified number series.];
                 ApplicationArea=#All;
                 SourceExpr="No.";
                 Style=Strong;
@@ -671,17 +679,15 @@
                 Visible=FALSE }
 
     { 6   ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt die PLZ für den Kontakt an.;
-                           ENU=Specifies the post code for the contact.];
+                ToolTipML=[DEU=Gibt die Postleitzahl an.;
+                           ENU=Specifies the postal code.];
                 ApplicationArea=#Basic,#Suite;
-                SourceExpr="Post Code" }
-
-    { 5079200;2;Field     ;
-                SourceExpr=City }
+                SourceExpr="Post Code";
+                Visible=FALSE }
 
     { 8   ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt den Länder-/Regionscode für den Kontakt an.;
-                           ENU=Specifies the country/region code for the contact.];
+                ToolTipML=[DEU=Gibt das Land/die Region der Adresse an.;
+                           ENU=Specifies the country/region of the address.];
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr="Country/Region Code";
                 Visible=FALSE }
@@ -700,6 +706,7 @@
                 Visible=FALSE }
 
     { 48  ;2   ;Field     ;
+                ExtendedDatatype=E-Mail;
                 ToolTipML=[DEU=Gibt die E-Mail-Adresse des Kontakts an.;
                            ENU=Specifies the contact's email.];
                 ApplicationArea=#Basic,#Suite;
@@ -732,15 +739,15 @@
                 Visible=FALSE }
 
     { 20  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt den Sprachcode für den Kontakt an.;
-                           ENU=Specifies the language code for the contact.];
+                ToolTipML=[DEU=Gibt die Sprache an, die verwendet wird, wenn der angegebene Text auf Belegen für ausländische Geschäftspartner übersetzt wird, z. B. eine Beschreibung des Artikels auf einer Auftragsbestätigung.;
+                           ENU=Specifies the language that is used when translating specified text on documents to foreign business partner, such as an item description on an order confirmation.];
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr="Language Code";
                 Visible=FALSE }
 
     { 22  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt den Suchbegriff des Kontakts an. Sie können dieses Feld zur Suche nach einem Kontakt verwenden, wenn Sie sich nicht an die Kontaktnummer erinnern können.;
-                           ENU=Specifies the search name of the contact. You can use this field to search for a contact when you cannot remember the contact number.];
+                ToolTipML=[DEU=Gibt einen alternativen Namen an, den Sie zur Suche nach dem fraglichen Datensatz verwenden können, wenn Sie sich nicht an den Wert im Feld "Name" erinnern können.;
+                           ENU=Specifies an alternate name that you can use to search for the record in question when you cannot remember the value in the Name field.];
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr="Search Name";
                 Visible=FALSE }
@@ -767,6 +774,7 @@
   CODE
   {
     VAR
+      ClientTypeManagement@1000 : Codeunit 4;
       StyleIsStrong@1001 : Boolean INDATASET;
       CompanyGroupEnabled@1004 : Boolean;
       PersonGroupEnabled@1003 : Boolean;
@@ -780,6 +788,7 @@
       PersonGroupEnabled := Type = Type::Person;
     END;
 
+    [Internal]
     PROCEDURE SyncExchangeContacts@2(FullSync@1001 : Boolean);
     VAR
       ExchangeSync@1002 : Record 6700;

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=07.09.12;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW17.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -19,11 +19,13 @@
       InboundDocument@1005 : DotNet "'System.Xml, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Xml.XmlDocument";
       OutboundDocument@1008 : DotNet "'System.Xml, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Xml.XmlDocument";
 
+    [External]
     PROCEDURE SendXMLReply@3(xmlout@1000 : DotNet "'System.Xml, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Xml.XmlDocument");
     BEGIN
       OutboundDocument := xmlout;
     END;
 
+    [Internal]
     PROCEDURE SendError@1(ErrorString@1000 : Text[250]);
     VAR
       XMLDOMMgt@1006 : Codeunit 6224;
@@ -49,6 +51,7 @@
       CLEAR(Child);
     END;
 
+    [Internal]
     PROCEDURE ProcessDocument@2(Document@1001 : DotNet "'System.Xml, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Xml.XmlDocument");
     VAR
       MiniformMgt@1000 : Codeunit 7702;
@@ -57,6 +60,7 @@
       MiniformMgt.ReceiveXML(InboundDocument);
     END;
 
+    [External]
     PROCEDURE GetOutboundDocument@5(VAR Document@1001 : DotNet "'System.Xml, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Xml.XmlDocument");
     BEGIN
       Document := OutboundDocument;

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=23.11.17;
+    Date=21.12.17;
     Time=12:00:00;
-    Version List=NAVW110.00.00.19421;
+    Version List=NAVW111.00.00.19846;
   }
   PROPERTIES
   {
@@ -23,6 +23,9 @@
                   PageGroupNo := 1;
                   NextPageGroupNo := 1;
                   CustFilterCheck := (CustFilter <> 'No.');
+
+                  TodayFormatted := TypeHelper.GetFormattedCurrentDateTimeInUserTimeZone('f');
+                  CompanyDisplayName := COMPANYPROPERTY.DISPLAYNAME;
                 END;
 
   }
@@ -42,10 +45,10 @@
                ReqFilterFields=No. }
 
     { 3   ;1   ;Column  ;TodayFormatted      ;
-               SourceExpr=TypeHelper.GetFormattedCurrentDateTimeInUserTimeZone('f') }
+               SourceExpr=TodayFormatted }
 
     { 4   ;1   ;Column  ;CompanyName         ;
-               SourceExpr=COMPANYNAME }
+               SourceExpr=CompanyDisplayName }
 
     { 108 ;1   ;Column  ;FormatEndingDate    ;
                SourceExpr=STRSUBSTNO(Text006,FORMAT(EndingDate,0,4)) }
@@ -623,6 +626,8 @@
       OnOpenPage=BEGIN
                    IF EndingDate = 0D THEN
                      EndingDate := WORKDATE;
+                   IF FORMAT(PeriodLength) = '' THEN
+                     EVALUATE(PeriodLength,'<1M>');
                  END;
 
     }
@@ -659,8 +664,8 @@
                   Name=PeriodLength;
                   CaptionML=[DEU=Periodenlänge;
                              ENU=Period Length];
-                  ToolTipML=[DEU=Gibt die Länge der einzelnen Perioden an. Geben Sie für einen Monat z. B. "1M" ein.;
-                             ENU=Specifies the length of each period, for example, enter "1M" for one month.];
+                  ToolTipML=[DEU=Gibt die Periode an, für die Daten im Bericht angezeigt werden. Geben Sie z. B. "1M" für einen Monat, "30D" für 30 Tage, "3Q" für drei Quartale oder "5Y" für fünf Jahre ein.;
+                             ENU=Specifies the period for which data is shown in the report. For example, enter "1M" for one month, "30D" for thirty days, "3Q" for three quarters, or "5Y" for five years.];
                   ApplicationArea=#Basic,#Suite;
                   SourceExpr=PeriodLength }
 
@@ -762,7 +767,9 @@
       OriginalAmtCptnLbl@4991 : TextConst 'DEU=Währungscode;ENU=Currency Code';
       TotalLCYCptnLbl@4055 : TextConst 'DEU=Gesamt (MW);ENU=Total (LCY)';
       CurrSpecificationCptnLbl@3382 : TextConst 'DEU=Währungsspezifikation;ENU=Currency Specification';
-      EnterDateFormulaErr@1026 : TextConst 'DEU=Geben Sie im Feld ''Periodenlänge'' eine Datumsformel ein.;ENU=Enter a date formula in the Period Length field.';
+      EnterDateFormulaErr@1026 : TextConst 'DEU=Geben Sie im Feld "Periodenlänge" eine Datumsformel ein.;ENU=Enter a date formula in the Period Length field.';
+      TodayFormatted@1034 : Text;
+      CompanyDisplayName@1038 : Text;
 
     LOCAL PROCEDURE CalcDates@5();
     VAR
@@ -910,7 +917,7 @@
   RDLDATA
   {
     <?xml version="1.0" encoding="utf-8"?>
-<Report xmlns:rd="http://schemas.microsoft.com/SQLServer/reporting/reportdesigner" xmlns="http://schemas.microsoft.com/sqlserver/reporting/2010/01/reportdefinition">
+<Report xmlns="http://schemas.microsoft.com/sqlserver/reporting/2016/01/reportdefinition" xmlns:rd="http://schemas.microsoft.com/SQLServer/reporting/reportdesigner">
   <AutoRefresh>0</AutoRefresh>
   <DataSources>
     <DataSource Name="DataSource">
@@ -6968,6 +6975,29 @@
       <Prompt>BalanceCaption</Prompt>
     </ReportParameter>
   </ReportParameters>
+  <ReportParametersLayout>
+    <GridLayoutDefinition>
+      <NumberOfColumns>1</NumberOfColumns>
+      <NumberOfRows>3</NumberOfRows>
+      <CellDefinitions>
+        <CellDefinition>
+          <ColumnIndex>0</ColumnIndex>
+          <RowIndex>0</RowIndex>
+          <ParameterName>Name1_CustCaption</ParameterName>
+        </CellDefinition>
+        <CellDefinition>
+          <ColumnIndex>0</ColumnIndex>
+          <RowIndex>1</RowIndex>
+          <ParameterName>No_CustCaption</ParameterName>
+        </CellDefinition>
+        <CellDefinition>
+          <ColumnIndex>0</ColumnIndex>
+          <RowIndex>2</RowIndex>
+          <ParameterName>BalanceCaption</ParameterName>
+        </CellDefinition>
+      </CellDefinitions>
+    </GridLayoutDefinition>
+  </ReportParametersLayout>
   <Code>Public Function BlankZero(ByVal Value As Decimal)
     if Value = 0 then
         Return ""

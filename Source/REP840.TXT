@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -578,11 +578,16 @@
       { 2   ;3   ;Field     ;
                   CaptionML=[DEU=Serviceaufträge;
                              ENU=Service Orders];
+                  ToolTipML=[DEU=Gibt an, ob Serviceaufträge in die Cashflowplanung einbezogen werden sollen.;
+                             ENU=Specifies if you want to include service orders in the cash flow forecast.];
+                  ApplicationArea=#Advanced;
                   SourceExpr=ConsiderSource[SourceType::"Service Orders"] }
 
       { 13  ;3   ;Field     ;
                   CaptionML=[DEU=Anlagenabgang;
                              ENU=Fixed Assets Disposal];
+                  ToolTipML=[DEU=Gibt an, ob geplante Verkäufe von Anlagen als Umsatzerlöse in die Cashflowvorhersage einbezogen werden.;
+                             ENU=Specifies if planned sales of fixed assets as revenues are included in the cash flow forecast.];
                   ApplicationArea=#FixedAssets;
                   SourceExpr=ConsiderSource[SourceType::"Sale of Fixed Asset"] }
 
@@ -605,11 +610,16 @@
       { 7   ;3   ;Field     ;
                   CaptionML=[DEU=Bestellungen;
                              ENU=Purchase Orders];
+                  ToolTipML=[DEU=Gibt an, ob Einkaufsbestellungen in die Cashflowplanung einbezogen werden sollen.;
+                             ENU=Specifies if you want to include purchase orders in the cash flow forecast.];
+                  ApplicationArea=#Advanced;
                   SourceExpr=ConsiderSource[SourceType::"Purchase Order"] }
 
       { 10  ;3   ;Field     ;
                   CaptionML=[DEU=Anlagenbudget;
                              ENU=Fixed Assets Budget];
+                  ToolTipML=[DEU=Gibt an, ob geplante Investitionen von Anlagen in die Cashflowvorhersage einbezogen werden.;
+                             ENU=Specifies if planned investments of fixed assets are included in the cash flow forecast.];
                   ApplicationArea=#FixedAssets;
                   SourceExpr=ConsiderSource[SourceType::"Budgeted Fixed Asset"] }
 
@@ -666,7 +676,7 @@
                   CaptionML=[DEU=Nach Belegart gruppieren;
                              ENU=Group by Document Type];
                   ToolTipML=[DEU=Gibt an, ob die Informationen nach Verkaufsaufträgen, Bestellungen und Serviceaufträgen gruppiert sind.;
-                             ENU=Specifies if the information is groups by sales orders, purchase orders, and service orders.];
+                             ENU=Specifies if the information is grouped by sales orders, purchase orders, and service orders.];
                   ApplicationArea=#Basic,#Suite;
                   SourceExpr=Summarized }
 
@@ -741,15 +751,24 @@
       DummyDate@1043 : Date;
       TaxLastSourceTableNumProcessed@1047 : Integer;
       TaxLastPayableDateProcessed@1051 : Date;
-      CortanaForecastDescriptionTxt@1024 : TextConst '@@@="%1 =RECEIVABLES or PAYABLES, %2 = Date; %3 Percentage";DEU=Voraussichtliche %1 für den Zeitraum von %2 mit einer Genauigkeit von +/- %3.;ENU=Predicted %1 for the period starting from %2 with precision of +/-  %3.';
+      CortanaForecastDescriptionTxt@1024 : TextConst '@@@="%1 =RECEIVABLES or PAYABLES or PAYABLES TAX or RECEIVABLES TAX, %2 = Date; %3 Percentage";DEU=Voraussichtliche %1 im Zeitraum ab dem %2 mit einer Genauigkeit von +/-  %3.;ENU=Predicted %1 in the period starting on %2 with precision of +/-  %3.';
+      CortanaForecastTaxDescriptionTxt@1072 : TextConst '@@@="%1 =RECEIVABLES or PAYABLES, %2 = Date; %3 Percentage";DEU=Voraussichtliche Steuer auf %1 im Zeitraum ab dem %2 mit einer Genauigkeit von +/-  %3.;ENU=Predicted tax on %1 in the period starting on %2 with precision of +/-  %3.';
       CortanaCorrectionDescriptionTxt@1064 : TextConst '@@@="%1 = SALES ORDERS or PURCHASE ORDERS";DEU=Korrektur aufgrund gebuchter %1;ENU=Correction due to posted %1';
+      CortanaCorrectionTaxDescriptionTxt@1070 : TextConst '@@@="%1 = RECEIVABLES or PAYABLES";DEU=Korrektur des Steuerbetrags aufgrund der Buchung von %1;ENU=Correction of tax amount due to posted %1';
       CortanaOrdersCorrectionDescriptionTxt@1038 : TextConst '@@@="%1 = SALES or PURCHASE";DEU=Korrektur aufgrund von %1;ENU=Correction due to %1';
+      CortanaOrdersTaxCorrectionDescriptionTxt@1071 : TextConst '@@@="%1 = SALES ORDERS or PURCHASE ORDERS";DEU=Korrektur des Steuerbetrags aufgrund %1;ENU=Correction of tax amount due to %1';
       XRECEIVABLESTxt@1039 : TextConst '@@@={locked};DEU=RECEIVABLES;ENU=RECEIVABLES';
       XPAYABLESTxt@1054 : TextConst '@@@={locked};DEU=PAYABLES;ENU=PAYABLES';
       XPAYABLESCORRECTIONTxt@1055 : TextConst 'DEU=Verbindlichkeitenkorrektur;ENU=Payables Correction';
       XRECEIVABLESCORRECTIONTxt@1057 : TextConst 'DEU=Forderungenkorrektur;ENU=Receivables Correction';
       XSALESORDERSTxt@1060 : TextConst 'DEU=Verkaufsaufträge;ENU=Sales Orders';
       XPURCHORDERSTxt@1062 : TextConst 'DEU=Bestellungen;ENU=Purchase Orders';
+      XTAXPAYABLESTxt@1069 : TextConst '@@@={locked};DEU=TAX TO RETURN;ENU=TAX TO RETURN';
+      XTAXRECEIVABLESTxt@1068 : TextConst '@@@={locked};DEU=TAX TO PAY;ENU=TAX TO PAY';
+      XTAXPAYABLESCORRECTIONTxt@1067 : TextConst 'DEU=Steuer aus Einkaufsposten;ENU=Tax from Purchase entries';
+      XTAXRECEIVABLESCORRECTIONTxt@1065 : TextConst 'DEU=Steuer aus Verkaufsposten;ENU=Tax from Sales entries';
+      XTAXSALESORDERSTxt@1059 : TextConst 'DEU=Steuer aus Verkaufsaufträgen;ENU=Tax from Sales Orders';
+      XTAXPURCHORDERSTxt@1058 : TextConst 'DEU=Steuer aus Bestellungen;ENU=Tax from Purchase Orders';
 
     LOCAL PROCEDURE InsertConditionMet@31() : Boolean;
     BEGIN
@@ -1223,58 +1242,43 @@
 
     LOCAL PROCEDURE InsertCFLineForJobPlanningLine@18();
     VAR
-      JobPlanningLine2@1001 : Record 1003;
       Job@1000 : Record 167;
       InsertConditionHasBeenMetAlready@1002 : Boolean;
     BEGIN
-      JobPlanningLine2 := "Job Planning Line";
-      IF Summarized AND (JobPlanningLine2.NEXT <> 0) AND
-         (JobPlanningLine2."Job Task No." = "Job Planning Line"."Job Task No.")
+      IF (TempCFWorksheetLine."Source Type" = TempCFWorksheetLine."Source Type"::Job) AND
+         ("Job Planning Line"."Job No." = TempCFWorksheetLine."Source No.") AND
+         ("Job Planning Line"."Planning Date" = TempCFWorksheetLine."Document Date") AND
+         ("Job Planning Line"."Document No." = TempCFWorksheetLine."Document No.")
       THEN BEGIN
-        TotalAmt += GetJobPlanningAmountForCFLine("Job Planning Line");
-
-        MultiSalesLines := TRUE;
+        InsertConditionHasBeenMetAlready := InsertConditionMet;
+        TempCFWorksheetLine."Amount (LCY)" += GetJobPlanningAmountForCFLine("Job Planning Line");
+        InsertOrModifyCFLine(InsertConditionHasBeenMetAlready);
       END ELSE
-        IF (TempCFWorksheetLine."Source Type" = TempCFWorksheetLine."Source Type"::Job) AND
-           ("Job Planning Line"."Job No." = TempCFWorksheetLine."Source No.") AND
-           ("Job Planning Line"."Planning Date" = TempCFWorksheetLine."Document Date") AND
-           ("Job Planning Line"."Document No." = TempCFWorksheetLine."Document No.")
-        THEN BEGIN
-          InsertConditionHasBeenMetAlready := InsertConditionMet;
-          TempCFWorksheetLine."Amount (LCY)" += GetJobPlanningAmountForCFLine("Job Planning Line");
-          InsertOrModifyCFLine(InsertConditionHasBeenMetAlready);
-        END ELSE
-          WITH CFWorksheetLine2 DO BEGIN
-            INIT;
-            "Source Type" := "Source Type"::Job;
-            "Source No." := "Job Planning Line"."Job No.";
-            "Document Type" := "Document Type"::Invoice;
-            "Document Date" := "Job Planning Line"."Planning Date";
+        WITH CFWorksheetLine2 DO BEGIN
+          INIT;
+          "Source Type" := "Source Type"::Job;
+          "Source No." := "Job Planning Line"."Job No.";
+          "Document Type" := "Document Type"::Invoice;
+          "Document Date" := "Job Planning Line"."Planning Date";
 
-            Job.GET("Job Planning Line"."Job No.");
-            "Shortcut Dimension 1 Code" := Job."Global Dimension 1 Code";
-            "Shortcut Dimension 2 Code" := Job."Global Dimension 2 Code";
-            "Cash Flow Account No." := CFSetup."Job CF Account No.";
-            Description :=
-              COPYSTR(
-                STRSUBSTNO(
-                  Text025,
-                  Job.TABLECAPTION,
-                  Job.Description,
-                  FORMAT("Job Planning Line"."Document Date")),
-                1,MAXSTRLEN(Description));
-            SetCashFlowDate(CFWorksheetLine2,"Job Planning Line"."Planning Date");
-            "Document No." := "Job Planning Line"."Document No.";
-            "Amount (LCY)" := GetJobPlanningAmountForCFLine("Job Planning Line");
+          Job.GET("Job Planning Line"."Job No.");
+          "Shortcut Dimension 1 Code" := Job."Global Dimension 1 Code";
+          "Shortcut Dimension 2 Code" := Job."Global Dimension 2 Code";
+          "Cash Flow Account No." := CFSetup."Job CF Account No.";
+          Description :=
+            COPYSTR(
+              STRSUBSTNO(
+                Text025,
+                Job.TABLECAPTION,
+                Job.Description,
+                FORMAT("Job Planning Line"."Document Date")),
+              1,MAXSTRLEN(Description));
+          SetCashFlowDate(CFWorksheetLine2,"Job Planning Line"."Planning Date");
+          "Document No." := "Job Planning Line"."Document No.";
+          "Amount (LCY)" := GetJobPlanningAmountForCFLine("Job Planning Line");
 
-            IF Summarized AND MultiSalesLines THEN BEGIN
-              "Amount (LCY)" := "Amount (LCY)" + TotalAmt;
-              MultiSalesLines := FALSE;
-              TotalAmt := 0;
-            END;
-
-            InsertTempCFWorksheetLine(0);
-          END;
+          InsertTempCFWorksheetLine(0);
+        END;
     END;
 
     LOCAL PROCEDURE InsertCFLineForTax@27(SourceTableNum@1000 : Integer);
@@ -1349,7 +1353,7 @@
               "Cash Flow Account No." := CFSetup."Receivables CF Account No.";
               Description :=
                 STRSUBSTNO(
-                  CortanaForecastDescriptionTxt,XRECEIVABLESTxt,"Cortana Intelligence"."Period Start",
+                  CortanaForecastDescriptionTxt,LOWERCASE(XRECEIVABLESTxt),"Cortana Intelligence"."Period Start",
                   ROUND("Cortana Intelligence".Delta));
             END;
           XPAYABLESTxt:
@@ -1357,31 +1361,73 @@
               "Cash Flow Account No." := CFSetup."Payables CF Account No.";
               Description :=
                 STRSUBSTNO(
-                  CortanaForecastDescriptionTxt,XPAYABLESTxt,"Cortana Intelligence"."Period Start",
+                  CortanaForecastDescriptionTxt,LOWERCASE(XPAYABLESTxt),"Cortana Intelligence"."Period Start",
                   ROUND("Cortana Intelligence".Delta));
             END;
           XPAYABLESCORRECTIONTxt:
             IF ConsiderSource["Source Type"::Payables] THEN BEGIN
               "Cash Flow Account No." := CFSetup."Payables CF Account No.";
-              Description := STRSUBSTNO(CortanaCorrectionDescriptionTxt,XPAYABLESTxt);
+              Description := STRSUBSTNO(CortanaCorrectionDescriptionTxt,LOWERCASE(XPAYABLESTxt));
             END ELSE
               EXIT;
           XRECEIVABLESCORRECTIONTxt:
             IF ConsiderSource["Source Type"::Receivables] THEN BEGIN
               "Cash Flow Account No." := CFSetup."Receivables CF Account No.";
-              Description := STRSUBSTNO(CortanaCorrectionDescriptionTxt,XRECEIVABLESTxt)
+              Description := STRSUBSTNO(CortanaCorrectionDescriptionTxt,LOWERCASE(XRECEIVABLESTxt))
             END ELSE
               EXIT;
           XPURCHORDERSTxt:
             IF ConsiderSource["Source Type"::"Purchase Orders"] THEN BEGIN
               "Cash Flow Account No." := CFSetup."Purch. Order CF Account No.";
-              Description := STRSUBSTNO(CortanaOrdersCorrectionDescriptionTxt,XPURCHORDERSTxt)
+              Description := STRSUBSTNO(CortanaOrdersCorrectionDescriptionTxt,LOWERCASE(XPURCHORDERSTxt))
             END ELSE
               EXIT;
           XSALESORDERSTxt:
             IF ConsiderSource["Source Type"::"Sales Orders"] THEN BEGIN
               "Cash Flow Account No." := CFSetup."Sales Order CF Account No.";
-              Description := STRSUBSTNO(CortanaOrdersCorrectionDescriptionTxt,XSALESORDERSTxt)
+              Description := STRSUBSTNO(CortanaOrdersCorrectionDescriptionTxt,LOWERCASE(XSALESORDERSTxt))
+            END ELSE
+              EXIT;
+          XTAXRECEIVABLESTxt:
+            IF ConsiderSource["Source Type"::Tax] THEN BEGIN
+              "Cash Flow Account No." := CFSetup."Tax CF Account No.";
+              Description :=
+                STRSUBSTNO(
+                  CortanaForecastTaxDescriptionTxt,LOWERCASE(XRECEIVABLESTxt),"Cortana Intelligence"."Period Start",
+                  ROUND("Cortana Intelligence".Delta))
+            END ELSE
+              EXIT;
+          XTAXPAYABLESTxt:
+            IF ConsiderSource["Source Type"::Tax] THEN BEGIN
+              "Cash Flow Account No." := CFSetup."Tax CF Account No.";
+              Description :=
+                STRSUBSTNO(
+                  CortanaForecastTaxDescriptionTxt,LOWERCASE(XPAYABLESTxt),"Cortana Intelligence"."Period Start",
+                  ROUND("Cortana Intelligence".Delta));
+            END ELSE
+              EXIT;
+          XTAXPAYABLESCORRECTIONTxt:
+            IF ConsiderSource["Source Type"::Tax] THEN BEGIN
+              "Cash Flow Account No." := CFSetup."Tax CF Account No.";
+              Description := STRSUBSTNO(CortanaCorrectionTaxDescriptionTxt,LOWERCASE(XPAYABLESTxt));
+            END ELSE
+              EXIT;
+          XTAXRECEIVABLESCORRECTIONTxt:
+            IF ConsiderSource["Source Type"::Tax] THEN BEGIN
+              "Cash Flow Account No." := CFSetup."Tax CF Account No.";
+              Description := STRSUBSTNO(CortanaCorrectionTaxDescriptionTxt,LOWERCASE(XRECEIVABLESTxt))
+            END ELSE
+              EXIT;
+          XTAXPURCHORDERSTxt:
+            IF ConsiderSource["Source Type"::Tax] THEN BEGIN
+              "Cash Flow Account No." := CFSetup."Tax CF Account No.";
+              Description := STRSUBSTNO(CortanaOrdersTaxCorrectionDescriptionTxt,LOWERCASE(XPURCHORDERSTxt))
+            END ELSE
+              EXIT;
+          XTAXSALESORDERSTxt:
+            IF ConsiderSource["Source Type"::Tax] THEN BEGIN
+              "Cash Flow Account No." := CFSetup."Tax CF Account No.";
+              Description := STRSUBSTNO(CortanaOrdersTaxCorrectionDescriptionTxt,LOWERCASE(XSALESORDERSTxt))
             END ELSE
               EXIT;
         END;
@@ -1499,6 +1545,7 @@
       EXIT(TRUE);
     END;
 
+    [External]
     PROCEDURE InitializeRequest@13(NewConsiderSource@1000 : ARRAY [16] OF Boolean;CFNo@1011 : Code[20];NewGLBudgetName@1012 : Code[10];GroupByDocumentType@1001 : Boolean);
     BEGIN
       COPYARRAY(ConsiderSource,NewConsiderSource,1);

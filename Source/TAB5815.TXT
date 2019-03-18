@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=30.03.17;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00.00.16177;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -61,6 +61,7 @@
   CODE
   {
 
+    [External]
     PROCEDURE RemoveItemRegNo@4(EntryNo@1002 : Integer;PhysInventory@1003 : Boolean);
     VAR
       ItemReg@1000 : Record 46;

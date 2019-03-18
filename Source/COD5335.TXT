@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -23,14 +23,20 @@
       CurrentIntegrationTableMapping@1020 : Record 5335;
       TempIntegrationFieldMapping@1022 : TEMPORARY Record 5337;
       IntegrationTableConnectionType@1008 : TableConnectionType;
-      SynchActionType@1003 : 'None,Insert,Modify,ForceModify,IgnoreUnchanged,Fail,Skip';
+      SynchActionType@1003 : 'None,Insert,Modify,ForceModify,IgnoreUnchanged,Fail,Skip,Delete';
       JobState@1012 : 'Ready,Created,In Progress';
       UnableToDetectSynchDirectionErr@1017 : TextConst 'DEU=Die Synchronisierungsrichtung kann nicht bestimmt werden.;ENU=The synchronization direction cannot be determined.';
       MappingDoesNotAllowDirectionErr@1018 : TextConst '@@@="%1 = Integration Table Mapping caption, %2 Integration Table Mapping Name, %3 = the calculated synch. direction (FromIntegrationTable|ToIntegrationTable)";DEU=%1 %2 ist nicht für die %3 Synchronisierung konfiguriert.;ENU=The %1 %2 is not configured for %3 synchronization.';
       InvalidStateErr@1013 : TextConst 'DEU=Der Synchronisierungsprozess weist einen ungültigen Zustand auf.;ENU=The synchronization process is in a state that is not valid.';
       DirectionChangeIsNotSupportedErr@1019 : TextConst 'DEU=Sie können die Synchronisierungsrichtung nach Beginn eines Auftrags nicht ändern.;ENU=You cannot change the synchronization direction after a job has started.';
+      TablesDoNotMatchMappingErr@1000 : TextConst '@@@="%1,%2 - tables Ids; %2 - name of the mapping.";DEU=Herkunftstabelle %1 und Zieltabelle %2 stimmen nicht mit der Integrationstabellenzuordnung %3 überein.;ENU=Source table %1 and destination table %2 do not match integration table mapping %3.';
+      JobQueueLogEntryNo@1004 : Integer;
 
-    PROCEDURE BeginIntegrationSynchJob@38(ConnectionType@1005 : TableConnectionType;IntegrationTableMapping@1001 : Record 5335) : Boolean;
+    [External]
+    PROCEDURE BeginIntegrationSynchJob@38(ConnectionType@1005 : TableConnectionType;VAR IntegrationTableMapping@1001 : Record 5335;SourceTableID@1000 : Integer) JobID : GUID;
+    VAR
+      DirectionIsDefined@1004 : Boolean;
+      ErrorMessage@1002 : Text;
     BEGIN
       EnsureState(JobState::Ready);
 
@@ -39,78 +45,148 @@
 
       IntegrationTableConnectionType := ConnectionType;
       CurrentIntegrationTableMapping := IntegrationTableMapping;
+      JobQueueLogEntryNo := IntegrationTableMapping.GetJobLogEntryNo;
+      DirectionIsDefined := DetermineSynchDirection(SourceTableID,ErrorMessage);
 
-      IF StartIntegrationSynchJob(IntegrationTableMapping) THEN BEGIN
+      JobID := InitIntegrationSynchJob;
+      IF NOT ISNULLGUID(JobID) THEN BEGIN
         JobState := JobState::Created;
-        EXIT(TRUE);
+        IF NOT DirectionIsDefined THEN
+          FinishIntegrationSynchJob(ErrorMessage);
       END;
     END;
 
-    PROCEDURE Synchronize@41(SourceRecordRef@1000 : RecordRef;VAR DestinationRecordRef@1005 : RecordRef;IgnoreChanges@1004 : Boolean;IgnoreSynchOnlyCoupledRecords@1001 : Boolean) : Boolean;
+    [External]
+    PROCEDURE BeginIntegrationSynchJobLoging@5(ConnectionType@1000 : TableConnectionType;CodeunitID@1001 : Integer;JobLogEntryNo@1002 : Integer) JobID : GUID;
+    BEGIN
+      EnsureState(JobState::Ready);
+
+      CLEAR(CurrentIntegrationSynchJob);
+      CLEAR(CurrentIntegrationTableMapping);
+
+      IntegrationTableConnectionType := ConnectionType;
+      JobQueueLogEntryNo := JobLogEntryNo;
+      CurrentIntegrationTableMapping."Table ID" := DATABASE::Customer;
+      CurrentIntegrationTableMapping.Name := FORMAT(CodeunitID);
+      CurrentIntegrationTableMapping.Direction := CurrentIntegrationTableMapping.Direction::ToIntegrationTable;
+
+      JobID := InitIntegrationSynchJob;
+      IF NOT ISNULLGUID(JobID) THEN
+        JobState := JobState::Created;
+    END;
+
+    [Internal]
+    PROCEDURE Synchronize@41(VAR SourceRecordRef@1000 : RecordRef;VAR DestinationRecordRef@1005 : RecordRef;ForceModify@1004 : Boolean;IgnoreSynchOnlyCoupledRecords@1001 : Boolean) : Boolean;
     VAR
       IntegrationRecordSynch@1006 : Codeunit 5336;
       IntegrationRecSynchInvoke@1008 : Codeunit 5345;
-      SynchDirection@1002 : Option;
       SynchAction@1003 : Option;
-      ErrorMessage@1007 : Text;
     BEGIN
-      EnsureState(JobState::Created);
-
-      IF NOT DetermineSynchDirection(SourceRecordRef,CurrentIntegrationTableMapping,SynchDirection,ErrorMessage) THEN BEGIN
-        FinishIntegrationSynchJob(ErrorMessage);
+      IF NOT DoesSourceMatchMapping(SourceRecordRef.NUMBER) THEN BEGIN
+        FinishIntegrationSynchJob(
+          STRSUBSTNO(
+            TablesDoNotMatchMappingErr,SourceRecordRef.NUMBER,DestinationRecordRef.NUMBER,CurrentIntegrationTableMapping.GetName));
         EXIT(FALSE);
       END;
 
+      EnsureState(JobState::Created);
       // Ready to synch.
       COMMIT;
 
       // First synch. fixes direction
       IF JobState = JobState::Created THEN BEGIN
-        CurrentIntegrationSynchJob."Synch. Direction" := SynchDirection;
         JobState := JobState::"In Progress";
+        CurrentIntegrationSynchJob."Synch. Direction" := CurrentIntegrationTableMapping.Direction;
         CurrentIntegrationSynchJob.MODIFY(TRUE);
 
-        BuildTempIntegrationFieldMapping(CurrentIntegrationTableMapping,SynchDirection,TempIntegrationFieldMapping);
+        BuildTempIntegrationFieldMapping(
+          CurrentIntegrationTableMapping,CurrentIntegrationTableMapping.Direction,TempIntegrationFieldMapping);
         COMMIT;
       END ELSE
-        IF SynchDirection <> CurrentIntegrationSynchJob."Synch. Direction" THEN
+        IF CurrentIntegrationTableMapping.Direction <> CurrentIntegrationSynchJob."Synch. Direction" THEN
           ERROR(DirectionChangeIsNotSupportedErr);
 
-      IF IgnoreChanges THEN
+      IF ForceModify THEN
         SynchAction := SynchActionType::ForceModify
       ELSE
         SynchAction := SynchActionType::Skip;
 
-      IF NOT SourceRecordRef.ISEMPTY THEN BEGIN
-        IntegrationRecordSynch.SetFieldMapping(TempIntegrationFieldMapping);
-        IntegrationRecSynchInvoke.SetContext(
-          CurrentIntegrationTableMapping,SourceRecordRef,DestinationRecordRef,
-          IntegrationRecordSynch,SynchAction,IgnoreSynchOnlyCoupledRecords,CurrentIntegrationSynchJob.ID,
-          IntegrationTableConnectionType);
-        IF NOT IntegrationRecSynchInvoke.RUN THEN BEGIN
-          SynchAction := SynchActionType::Fail;
-          LogSynchError(SourceRecordRef,DestinationRecordRef,GETLASTERRORTEXT);
-          IncrementSynchJobCounters(SynchAction);
-          EXIT(FALSE);
+      IF SourceRecordRef.COUNT <> 0 THEN BEGIN
+        IF IsRecordSkipped(SourceRecordRef) THEN
+          SynchAction := SynchActionType::Skip
+        ELSE BEGIN
+          IntegrationRecordSynch.SetFieldMapping(TempIntegrationFieldMapping);
+          IntegrationRecSynchInvoke.SetContext(
+            CurrentIntegrationTableMapping,SourceRecordRef,DestinationRecordRef,
+            IntegrationRecordSynch,SynchAction,IgnoreSynchOnlyCoupledRecords,CurrentIntegrationSynchJob.ID,
+            IntegrationTableConnectionType);
+          IF NOT IntegrationRecSynchInvoke.RUN THEN BEGIN
+            LogSynchError(SourceRecordRef,DestinationRecordRef,GETLASTERRORTEXT);
+            IntegrationRecSynchInvoke.MarkIntegrationRecordAsFailed(
+              CurrentIntegrationTableMapping,SourceRecordRef,CurrentIntegrationSynchJob.ID,IntegrationTableConnectionType);
+            EXIT(FALSE);
+          END;
+          IntegrationRecSynchInvoke.GetContext(
+            CurrentIntegrationTableMapping,SourceRecordRef,DestinationRecordRef,IntegrationRecordSynch,SynchAction);
         END;
-        IntegrationRecSynchInvoke.GetContext(
-          CurrentIntegrationTableMapping,SourceRecordRef,DestinationRecordRef,IntegrationRecordSynch,SynchAction);
-
         IncrementSynchJobCounters(SynchAction);
       END;
 
       EXIT(TRUE);
     END;
 
+    [External]
+    PROCEDURE Delete@1(RecRef@1000 : RecordRef) : Boolean;
+    VAR
+      IntegrationRecDeleteInvoke@1003 : Codeunit 5347;
+      SynchDirection@1001 : Option;
+      SynchAction@1002 : Option;
+    BEGIN
+      EnsureState(JobState::Created);
+
+      JobState := JobState::"In Progress";
+      CASE RecRef.NUMBER OF
+        CurrentIntegrationTableMapping."Table ID":
+          SynchDirection := CurrentIntegrationTableMapping.Direction::FromIntegrationTable;
+        CurrentIntegrationTableMapping."Integration Table ID":
+          SynchDirection := CurrentIntegrationTableMapping.Direction::ToIntegrationTable;
+      END;
+      CurrentIntegrationSynchJob.MODIFY(TRUE);
+      COMMIT;
+      SynchAction := SynchActionType::Delete;
+
+      IntegrationRecDeleteInvoke.SetContext(
+        CurrentIntegrationTableMapping,RecRef,
+        SynchAction,CurrentIntegrationSynchJob.ID);
+      IF NOT IntegrationRecDeleteInvoke.RUN THEN BEGIN
+        LogSynchError(RecRef,RecRef,GETLASTERRORTEXT);
+        EXIT(FALSE);
+      END;
+      IntegrationRecDeleteInvoke.GetContext(
+        CurrentIntegrationTableMapping,RecRef,SynchAction);
+
+      IncrementSynchJobCounters(SynchAction);
+
+      EXIT(TRUE);
+    END;
+
+    [External]
     PROCEDURE EndIntegrationSynchJob@50() : GUID;
     BEGIN
+      EXIT(EndIntegrationSynchJobWithMsg(''));
+    END;
+
+    [External]
+    PROCEDURE EndIntegrationSynchJobWithMsg@7(FinalMessage@1000 : Text) : GUID;
+    BEGIN
       IF CurrentIntegrationSynchJob."Finish Date/Time" = 0DT THEN
-        FinishIntegrationSynchJob('');
+        FinishIntegrationSynchJob(FinalMessage);
 
       JobState := JobState::Ready;
       EXIT(CurrentIntegrationSynchJob.ID);
     END;
 
+    [External]
     PROCEDURE GetRowLastModifiedOn@2(IntegrationTableMapping@1000 : Record 5335;FromRecordRef@1001 : RecordRef) : DateTime;
     VAR
       IntegrationRecord@1002 : Record 5151;
@@ -126,6 +202,12 @@
       ERROR(IntegrationRecordNotFoundErr,FORMAT(FromRecordRef.RECORDID,0,1));
     END;
 
+    [External]
+    PROCEDURE GetStartDateTime@6() : DateTime;
+    BEGIN
+      EXIT(CurrentIntegrationSynchJob."Start Date/Time");
+    END;
+
     LOCAL PROCEDURE EnsureState@51(RequiredState@1000 : Option);
     BEGIN
       IF (JobState = JobState::"In Progress") AND (RequiredState = JobState::Created) THEN
@@ -135,43 +217,47 @@
         ERROR(InvalidStateErr);
     END;
 
-    LOCAL PROCEDURE DetermineSynchDirection@49(SourceRecordRef@1000 : RecordRef;IntegrationTableMapping@1001 : Record 5335;VAR SynchDirection@1003 : Option;VAR ErrorMessage@1005 : Text) : Boolean;
+    LOCAL PROCEDURE DetermineSynchDirection@49(TableID@1000 : Integer;VAR ErrorMessage@1005 : Text) : Boolean;
     VAR
       DummyIntegrationTableMapping@1004 : Record 5335;
-      TempSynchDirection@1002 : Option;
+      SynchDirection@1002 : Option;
     BEGIN
-      ErrorMessage := '';
-      CASE SourceRecordRef.NUMBER OF
-        IntegrationTableMapping."Table ID":
-          TempSynchDirection := IntegrationTableMapping.Direction::ToIntegrationTable;
-        IntegrationTableMapping."Integration Table ID":
-          TempSynchDirection := IntegrationTableMapping.Direction::FromIntegrationTable;
-        ELSE BEGIN
-          ErrorMessage := UnableToDetectSynchDirectionErr;
+      WITH CurrentIntegrationTableMapping DO BEGIN
+        ErrorMessage := '';
+        CASE TableID OF
+          "Table ID":
+            SynchDirection := Direction::ToIntegrationTable;
+          "Integration Table ID":
+            SynchDirection := Direction::FromIntegrationTable;
+          ELSE BEGIN
+            ErrorMessage := UnableToDetectSynchDirectionErr;
+            EXIT(FALSE);
+          END;
+        END;
+
+        IF NOT (Direction IN [SynchDirection,Direction::Bidirectional]) THEN BEGIN
+          DummyIntegrationTableMapping.Direction := SynchDirection;
+          ErrorMessage :=
+            STRSUBSTNO(
+              MappingDoesNotAllowDirectionErr,TABLECAPTION,Name,
+              DummyIntegrationTableMapping.Direction);
           EXIT(FALSE);
         END;
-      END;
 
-      IF NOT (IntegrationTableMapping.Direction IN [TempSynchDirection,IntegrationTableMapping.Direction::Bidirectional]) THEN BEGIN
-        DummyIntegrationTableMapping.Direction := TempSynchDirection;
-        ErrorMessage :=
-          STRSUBSTNO(
-            MappingDoesNotAllowDirectionErr,IntegrationTableMapping.TABLECAPTION,IntegrationTableMapping.Name,
-            DummyIntegrationTableMapping.Direction);
-        EXIT(FALSE);
+        Direction := SynchDirection;
       END;
-
-      SynchDirection := TempSynchDirection;
       EXIT(TRUE);
     END;
 
-    LOCAL PROCEDURE StartIntegrationSynchJob@22(IntegrationTableMapping@1003 : Record 5335) : Boolean;
+    LOCAL PROCEDURE InitIntegrationSynchJob@22() : GUID;
+    VAR
+      JobID@1000 : GUID;
     BEGIN
-      CreateIntegrationSynchJobEntry(IntegrationTableMapping.Name,IntegrationTableMapping.Direction);
+      JobID := CreateIntegrationSynchJobEntry;
 
-      IF EnsureIntegrationServicesState(IntegrationTableMapping) THEN BEGIN // Prepare for processing
+      IF EnsureIntegrationServicesState THEN BEGIN // Prepare for processing
         COMMIT;
-        EXIT(TRUE);
+        EXIT(JobID);
       END;
     END;
 
@@ -186,7 +272,7 @@
       COMMIT;
     END;
 
-    LOCAL PROCEDURE CreateIntegrationSynchJobEntry@8(MappingName@1001 : Code[20];MappingDirection@1000 : Option);
+    LOCAL PROCEDURE CreateIntegrationSynchJobEntry@8() JobID : GUID;
     BEGIN
       WITH CurrentIntegrationSynchJob DO
         IF ISEMPTY OR ISNULLGUID(ID) THEN BEGIN
@@ -194,14 +280,16 @@
           INIT;
           ID := CREATEGUID;
           "Start Date/Time" := CURRENTDATETIME;
-          "Integration Table Mapping Name" := MappingName;
-          "Synch. Direction" := MappingDirection;
+          "Integration Table Mapping Name" := CurrentIntegrationTableMapping.GetName;
+          "Synch. Direction" := CurrentIntegrationTableMapping.Direction;
+          "Job Queue Log Entry No." := JobQueueLogEntryNo;
           INSERT(TRUE);
           COMMIT;
+          JobID := ID;
         END;
     END;
 
-    LOCAL PROCEDURE EnsureIntegrationServicesState@12(VAR IntegrationTableMapping@1000 : Record 5335) : Boolean;
+    LOCAL PROCEDURE EnsureIntegrationServicesState@12() : Boolean;
     VAR
       IntegrationManagement@1001 : Codeunit 5150;
     BEGIN
@@ -210,13 +298,18 @@
         EXIT(FALSE);
       END;
 
-      IF IntegrationManagement.IsIntegrationRecord(IntegrationTableMapping."Table ID") THEN
-        EXIT(TRUE);
+      WITH CurrentIntegrationTableMapping DO BEGIN
+        IF IntegrationManagement.IsIntegrationRecord("Table ID") THEN
+          EXIT(TRUE);
 
-      IF IntegrationManagement.IsIntegrationRecordChild(IntegrationTableMapping."Table ID") THEN
-        EXIT(TRUE);
+        IF IntegrationManagement.IsIntegrationRecordChild("Table ID") THEN
+          EXIT(TRUE);
 
-      FinishIntegrationSynchJob(STRSUBSTNO(RecordMustBeIntegrationRecordErr,IntegrationTableMapping."Table ID"));
+        IF "Integration Table ID" = DATABASE::"Graph Contact" THEN
+          EXIT(TRUE);
+
+        FinishIntegrationSynchJob(STRSUBSTNO(RecordMustBeIntegrationRecordErr,"Table ID"));
+      END;
       EXIT(FALSE);
     END;
 
@@ -253,11 +346,12 @@
       END;
     END;
 
-    LOCAL PROCEDURE LogSynchError@30(VAR SourceRecordRef@1000 : RecordRef;VAR DestinationRecordRef@1001 : RecordRef;ErrorMessage@1002 : Text);
+    PROCEDURE LogSynchError@30(VAR SourceRecordRef@1000 : RecordRef;VAR DestinationRecordRef@1001 : RecordRef;ErrorMessage@1002 : Text);
     VAR
       IntegrationSynchJobErrors@1003 : Record 5339;
       DummyEmptyRecordID@1004 : RecordID;
     BEGIN
+      IncrementSynchJobCounters(SynchActionType::Fail);
       IF DestinationRecordRef.NUMBER = 0 THEN
         IntegrationSynchJobErrors.LogSynchError(
           CurrentIntegrationSynchJob.ID,SourceRecordRef.RECORDID,DummyEmptyRecordID,ErrorMessage)
@@ -270,25 +364,54 @@
       END;
     END;
 
-    LOCAL PROCEDURE CountSynchActionIn@19(ExpectedSynchActionValue@1000 : Option;ActualSynchActionValue@1001 : Option) : Integer;
+    PROCEDURE IncrementSynchJobCounters@23(SynchAction@1000 : Option);
     BEGIN
-      IF ActualSynchActionValue = ExpectedSynchActionValue THEN
-        EXIT(1);
-      EXIT(0);
+      UpdateSynchJobCounters(SynchAction,1)
     END;
 
-    LOCAL PROCEDURE IncrementSynchJobCounters@23(SynchAction@1000 : Option);
+    PROCEDURE UpdateSynchJobCounters@9(SynchAction@1000 : Option;Counter@1001 : Integer);
     BEGIN
+      IF Counter = 0 THEN
+        EXIT;
       WITH CurrentIntegrationSynchJob DO BEGIN
-        Inserted += CountSynchActionIn(SynchActionType::Insert,SynchAction);
-        Modified +=
-          (CountSynchActionIn(SynchActionType::Modify,SynchAction) + CountSynchActionIn(SynchActionType::ForceModify,SynchAction));
-        Unchanged += CountSynchActionIn(SynchActionType::IgnoreUnchanged,SynchAction);
-        Skipped += CountSynchActionIn(SynchActionType::Skip,SynchAction);
-        Failed += CountSynchActionIn(SynchActionType::Fail,SynchAction);
+        CASE SynchAction OF
+          SynchActionType::Insert:
+            Inserted += Counter;
+          SynchActionType::Modify,SynchActionType::ForceModify:
+            Modified += Counter;
+          SynchActionType::IgnoreUnchanged:
+            Unchanged += Counter;
+          SynchActionType::Skip:
+            Skipped += Counter;
+          SynchActionType::Fail:
+            Failed += Counter;
+          SynchActionType::Delete:
+            Deleted += Counter;
+          ELSE
+            EXIT
+        END;
         MODIFY;
         COMMIT;
       END;
+    END;
+
+    LOCAL PROCEDURE DoesSourceMatchMapping@3(SourceTableID@1000 : Integer) : Boolean;
+    BEGIN
+      WITH CurrentIntegrationTableMapping DO
+        CASE Direction OF
+          Direction::ToIntegrationTable:
+            EXIT(SourceTableID = "Table ID");
+          Direction::FromIntegrationTable:
+            EXIT(SourceTableID = "Integration Table ID");
+        END;
+    END;
+
+    LOCAL PROCEDURE IsRecordSkipped@4(RecRef@1000 : RecordRef) : Boolean;
+    VAR
+      CRMIntegrationRecord@1001 : Record 5331;
+    BEGIN
+      CRMIntegrationRecord.FindByRecordID(RecRef.RECORDID);
+      EXIT(CRMIntegrationRecord.Skipped);
     END;
 
     BEGIN

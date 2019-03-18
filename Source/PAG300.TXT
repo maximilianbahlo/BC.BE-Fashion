@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=30.10.16;
+    Date=21.12.17;
     Time=12:00:00;
-    Version List=NAVW110.00,FN10.00,EDI,KS;
+    Version List=NAVW111.00.00.19846;
   }
   PROPERTIES
   {
@@ -61,9 +61,6 @@
                            ENU=Specifies the name associated with the ship-to address.];
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr=Name }
-
-    { 5079203;3;Field     ;
-                SourceExpr="Name 2" }
 
     { 6   ;3   ;Field     ;
                 ToolTipML=[DEU=Legt die Lieferadresse fest.;
@@ -132,6 +129,7 @@
                 Importance=Additional }
 
     { 38  ;2   ;Field     ;
+                ExtendedDatatype=E-Mail;
                 ToolTipML=[DEU=Gibt die E-Mail-Adresse des Empfängers an.;
                            ENU=Specifies the recipient's email address.];
                 ApplicationArea=#Basic,#Suite;
@@ -139,8 +137,8 @@
                 Importance=Additional }
 
     { 40  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt die Adresse der Homepage des Empfängers an.;
-                           ENU=Specifies the recipient's home page address.];
+                ToolTipML=[DEU=Gibt die Website des Empfängers an.;
+                           ENU=Specifies the recipient's web site.];
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr="Home Page";
                 Importance=Additional }
@@ -148,6 +146,7 @@
     { 30  ;2   ;Field     ;
                 ToolTipML=[DEU=Legt den Lagerortcode fest, der für den Empfänger verwendet werden soll.;
                            ENU=Specifies the location code to be used for the recipient.];
+                ApplicationArea=#Location;
                 SourceExpr="Location Code" }
 
     { 18  ;2   ;Field     ;
@@ -158,15 +157,15 @@
                 Importance=Additional }
 
     { 32  ;2   ;Field     ;
-                ToolTipML=[DEU=Legt den zur Lieferadresse gehörenden Zustellercode fest.;
-                           ENU=Specifies the shipping agent code for the ship-to address.];
+                ToolTipML=[DEU=Gibt den Code des Zustellers an, der diese Artikel befördert.;
+                           ENU=Specifies the code for the shipping agent who is transporting the items.];
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr="Shipping Agent Code";
                 Importance=Additional }
 
     { 46  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt den Code für die Zustellertransportart an, die für diesen Debitor verwendet wird.;
-                           ENU=Specifies the code for the shipping agent service to use for this customer.];
+                ToolTipML=[DEU=Gibt den Code für den Service an, wie etwa 24 St.-Lieferung, den der Zusteller anbietet.;
+                           ENU=Specifies the code for the service, such as a one-day delivery, that is offered by the shipping agent.];
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr="Shipping Agent Service Code";
                 Importance=Additional }
@@ -174,6 +173,7 @@
     { 44  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Code für das Servicegebiet an, in dem sich die Lief. an Adresse befindet.;
                            ENU=Specifies the code for the service zone in which the ship-to address is located.];
+                ApplicationArea=#Service;
                 SourceExpr="Service Zone Code" }
 
     { 20  ;2   ;Field     ;
@@ -183,30 +183,12 @@
                 SourceExpr="Last Date Modified";
                 Importance=Additional }
 
-    { 5079206;2;Field     ;
-                SourceExpr="Distribution Center" }
-
-    { 5079205;2;Field     ;
-                SourceExpr="Source Ship-to-Addr. Cust. No.";
-                Editable=FALSE }
-
-    { 5079204;2;Field     ;
-                SourceExpr="Source Ship-to Code";
-                Editable=FALSE }
-
     { 55  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Nummer des Debitors an.;
                            ENU=Specifies the customer number.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Customer No.";
                 Visible=FALSE }
-
-    { 5079200;1;Group     ;
-                CaptionML=[DEU=EDI;
-                           ENU=EDI];
-                GroupType=Group }
-
-    { 5079201;2;Field     ;
-                SourceExpr="No. of GLN" }
 
     { 1900000007;0;Container;
                 ContainerType=FactBoxArea }
@@ -228,12 +210,6 @@
       ShowMapLbl@1000 : TextConst 'DEU=Auf Karte anzeigen;ENU=Show on Map';
 
     BEGIN
-    {
-      Fashion KS
-
-      BEDAV SF 14.03.16 Struktur
-      BEDAV BL 27.05.2016 EDI alternative Consignee entfernt
-    }
     END.
   }
 }

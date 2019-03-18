@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.08.17;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00.00.18197;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -590,18 +590,27 @@
       { 1   ;2   ;Field     ;
                   CaptionML=[DEU=Anzahl Kopien;
                              ENU=No. of Copies];
+                  ToolTipML=[DEU=Gibt an, wie viele Kopien des Belegs gedruckt werden sollen.;
+                             ENU=Specifies how many copies of the document to print.];
+                  ApplicationArea=#Service;
                   SourceExpr=NoOfCopies }
 
       { 4   ;2   ;Field     ;
                   CaptionML=[DEU=Interne Informationen anzeigen;
                              ENU=Show Internal Information];
+                  ToolTipML=[DEU=Gibt an, ob der gedruckte Bericht Informationen anzeigen soll, die nur für die interne Verwendung sind.;
+                             ENU=Specifies if you want the printed report to show information that is only for internal use.];
+                  ApplicationArea=#Service;
                   SourceExpr=ShowInternalInfo }
 
       { 3   ;2   ;Field     ;
                   CaptionML=[DEU=Beträge basierend auf;
                              ENU=Amounts Based on];
+                  ToolTipML=[DEU=Gibt die Beträge an, auf denen der Serviceauftrag basiert.;
+                             ENU=Specifies the amounts that the service order is based on.];
                   OptionCaptionML=[DEU=Menge,Fakturierte Menge;
                                    ENU=Quantity,Quantity Invoiced];
+                  ApplicationArea=#Service;
                   SourceExpr=ShowQty }
 
     }
@@ -684,7 +693,7 @@
   RDLDATA
   {
     <?xml version="1.0" encoding="utf-8"?>
-<Report xmlns:rd="http://schemas.microsoft.com/SQLServer/reporting/reportdesigner" xmlns="http://schemas.microsoft.com/sqlserver/reporting/2010/01/reportdefinition">
+<Report xmlns="http://schemas.microsoft.com/sqlserver/reporting/2016/01/reportdefinition" xmlns:rd="http://schemas.microsoft.com/SQLServer/reporting/reportdesigner">
   <AutoRefresh>0</AutoRefresh>
   <DataSources>
     <DataSource Name="DataSource">
@@ -1133,7 +1142,7 @@
                                               <Paragraph>
                                                 <TextRuns>
                                                   <TextRun>
-                                                    <Value></Value>
+                                                    <Value />
                                                     <Style>
                                                       <Color>Red</Color>
                                                     </Style>

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=23.11.17;
+    Date=21.12.17;
     Time=12:00:00;
-    Version List=NAVW110.00.00.19421;
+    Version List=NAVW111.00.00.19846;
   }
   PROPERTIES
   {
@@ -137,7 +137,11 @@
           "Statement Type"::"Bank Reconciliation":
             TransferToBankStmt(BankAccRecon);
           "Statement Type"::"Payment Application":
-            TransferToPostPmtAppln(BankAccRecon);
+            BEGIN
+              TransferToPostPmtAppln(BankAccRecon);
+              IF NOT "Post Payments Only" THEN
+                TransferToBankStmt(BankAccRecon);
+            END;
         END;
       END;
     END;
@@ -266,6 +270,7 @@
 
     LOCAL PROCEDURE PostPaymentApplications@21(BankAccReconLine@1001 : Record 274;VAR AppliedAmount@1000 : Decimal);
     VAR
+      BankAccReconciliation@1011 : Record 273;
       CurrExchRate@1009 : Record 330;
       AppliedPmtEntry@1002 : Record 1294;
       BankAccountLedgerEntry@1005 : Record 271;
@@ -289,6 +294,9 @@
           "Document Type" := "Document Type"::Refund;
 
         "Account Type" := BankAccReconLine.GetAppliedToAccountType;
+        BankAccReconciliation.GET(
+          BankAccReconLine."Statement Type",BankAccReconLine."Bank Account No.",BankAccReconLine."Statement No.");
+        "Copy VAT Setup to Jnl. Lines" := BankAccReconciliation."Copy VAT Setup to Jnl. Line";
         VALIDATE("Account No.",BankAccReconLine.GetAppliedToAccountNo);
         "Dimension Set ID" := BankAccReconLine."Dimension Set ID";
         DimensionManagement.UpdateGlobalDimFromDimSetID(
@@ -446,6 +454,7 @@
       PostedPmtReconHdr.INSERT;
     END;
 
+    [Internal]
     PROCEDURE ApplyCustLedgEntry@12(AppliedPmtEntry@1000 : Record 1294;AppliesToID@1001 : Code[50];PostingDate@1004 : Date;PmtDiscDueDate@1007 : Date;PmtDiscToleranceDate@1006 : Date;RemPmtDiscPossible@1003 : Decimal);
     VAR
       CustLedgEntry@1002 : Record 21;
@@ -472,6 +481,7 @@
       END;
     END;
 
+    [Internal]
     PROCEDURE ApplyVendLedgEntry@14(AppliedPmtEntry@1000 : Record 1294;AppliesToID@1001 : Code[50];PostingDate@1003 : Date;PmtDiscDueDate@1007 : Date;PmtDiscToleranceDate@1006 : Date;RemPmtDiscPossible@1004 : Decimal);
     VAR
       VendLedgEntry@1002 : Record 25;

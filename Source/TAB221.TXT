@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=04.08.17;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00.00.17972,OPP10.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -124,7 +124,7 @@
                                                    OptionCaptionML=[DEU=" ,Einkauf,Verkauf";
                                                                     ENU=" ,Purchase,Sale"];
                                                    OptionString=[ ,Purchase,Sale] }
-    { 12  ;   ;Gen. Bus. Posting Group;Code10     ;TableRelation="Gen. Business Posting Group";
+    { 12  ;   ;Gen. Bus. Posting Group;Code20     ;TableRelation="Gen. Business Posting Group";
                                                    OnValidate=BEGIN
                                                                 IF xRec."Gen. Bus. Posting Group" <> "Gen. Bus. Posting Group" THEN
                                                                   IF GenBusPostingGrp.ValidateVatBusPostingGroup(GenBusPostingGrp,"Gen. Bus. Posting Group") THEN
@@ -133,7 +133,7 @@
 
                                                    CaptionML=[DEU=Geschäftsbuchungsgruppe;
                                                               ENU=Gen. Bus. Posting Group] }
-    { 13  ;   ;Gen. Prod. Posting Group;Code10    ;TableRelation="Gen. Product Posting Group";
+    { 13  ;   ;Gen. Prod. Posting Group;Code20    ;TableRelation="Gen. Product Posting Group";
                                                    OnValidate=BEGIN
                                                                 IF xRec."Gen. Prod. Posting Group" <> "Gen. Prod. Posting Group" THEN
                                                                   IF GenProdPostingGrp.ValidateVatProdPostingGroup(GenProdPostingGrp,"Gen. Prod. Posting Group") THEN
@@ -177,7 +177,7 @@
 
                                                    CaptionML=[DEU=Steuerpflichtig;
                                                               ENU=Tax Liable] }
-    { 20  ;   ;Tax Group Code      ;Code10        ;TableRelation="Tax Group";
+    { 20  ;   ;Tax Group Code      ;Code20        ;TableRelation="Tax Group";
                                                    OnValidate=BEGIN
                                                                 VALIDATE("VAT Prod. Posting Group");
                                                               END;
@@ -190,14 +190,14 @@
 
                                                    CaptionML=[DEU=Verbrauchssteuer;
                                                               ENU=Use Tax] }
-    { 22  ;   ;VAT Bus. Posting Group;Code10      ;TableRelation="VAT Business Posting Group";
+    { 22  ;   ;VAT Bus. Posting Group;Code20      ;TableRelation="VAT Business Posting Group";
                                                    OnValidate=BEGIN
                                                                 VALIDATE("VAT Prod. Posting Group");
                                                               END;
 
                                                    CaptionML=[DEU=MwSt.-Geschäftsbuchungsgruppe;
                                                               ENU=VAT Bus. Posting Group] }
-    { 23  ;   ;VAT Prod. Posting Group;Code10     ;TableRelation="VAT Product Posting Group";
+    { 23  ;   ;VAT Prod. Posting Group;Code20     ;TableRelation="VAT Product Posting Group";
                                                    OnValidate=BEGIN
                                                                 GenJnlLine.GET("Journal Template Name","Journal Batch Name","Journal Line No.");
                                                                 CheckVAT(GenJnlLine);
@@ -222,9 +222,6 @@
                                                    CaptionML=[DEU=Dimensionssatz-ID;
                                                               ENU=Dimension Set ID];
                                                    Editable=No }
-    { 5157802;;Invoice Entrance Date;Date         ;CaptionML=[DEU=Belegeingangsdatum;
-                                                              ENU=Document Entrance Date];
-                                                   Description=TAX }
   }
   KEYS
   {
@@ -245,9 +242,8 @@
       GenBusPostingGrp@1003 : Record 250;
       GenProdPostingGrp@1004 : Record 251;
       DimMgt@1005 : Codeunit 408;
-      "+++OPplus+++"@5157802 : Integer;
-      OPPTriggerMgt@5157803 : Codeunit 5158001;
 
+    [External]
     PROCEDURE UpdateAllocations@2(VAR GenJnlLine@1000 : Record 81);
     VAR
       GenJnlAlloc@1001 : Record 221;
@@ -286,11 +282,6 @@
             IF NOT FromAllocations THEN
               GenJnlAlloc.CheckVAT(GenJnlLine);
             IF GenJnlAlloc."Allocation Quantity" = 0 THEN BEGIN
-              // gbedv OPP ------------------------------------------------- BEGIN
-              IF NOT OPPTriggerMgt.IsImportedAsAccount(GenJnlLine) THEN
-                TotalAmountLCY2 := TotalAmountLCY2 - (-GenJnlLine."Amount (LCY)") * GenJnlAlloc."Allocation %" / 100
-              ELSE
-              // gbedv OPP ------------------------------------------------- END
               TotalAmountLCY2 := TotalAmountLCY2 - GenJnlLine."Amount (LCY)" * GenJnlAlloc."Allocation %" / 100;
               GenJnlAlloc.Amount := ROUND(TotalAmountLCY2) - TotalAmountLCYRnded2;
               TotalAmountLCYRnded2 := TotalAmountLCYRnded2 + GenJnlAlloc.Amount;
@@ -307,11 +298,6 @@
               TotalPct := TotalPct + GenJnlAlloc."Allocation Quantity" / TotalQty * 100;
               GenJnlAlloc."Allocation %" := ROUND(TotalPct,0.01) - TotalPctRnded;
               TotalPctRnded := TotalPctRnded + GenJnlAlloc."Allocation %";
-              // gbedv OPP ------------------------------------------------- BEGIN
-              IF NOT OPPTriggerMgt.IsImportedAsAccount(GenJnlLine) THEN
-                TotalAmountLCY := TotalAmountLCY - (-GenJnlLine."Amount (LCY)") * GenJnlAlloc."Allocation Quantity" / TotalQty
-              ELSE
-              // gbedv OPP ------------------------------------------------- END
               TotalAmountLCY := TotalAmountLCY - GenJnlLine."Amount (LCY)" * GenJnlAlloc."Allocation Quantity" / TotalQty;
               GenJnlAlloc.Amount := ROUND(TotalAmountLCY) - TotalAmountLCYRnded;
               TotalAmountLCYRnded := TotalAmountLCYRnded + GenJnlAlloc.Amount;
@@ -328,6 +314,7 @@
         FIND;
     END;
 
+    [External]
     PROCEDURE UpdateAllocationsAddCurr@6(VAR GenJnlLine@1000 : Record 81;AddCurrAmount@1001 : Decimal);
     VAR
       GenJnlAlloc@1002 : Record 221;
@@ -398,6 +385,7 @@
       GenJnlLine.MODIFY;
     END;
 
+    [External]
     PROCEDURE CheckVAT@1(VAR GenJnlLine@1000 : Record 81);
     BEGIN
       IF ("Gen. Posting Type" <> 0) AND (GenJnlLine."Gen. Posting Type" <> 0) THEN
@@ -406,6 +394,7 @@
           GenJnlLine.FIELDCAPTION("Gen. Posting Type"));
     END;
 
+    [External]
     PROCEDURE UpdateVAT@3(VAR GenJnlLine@1000 : Record 81);
     VAR
       GenJnlLine2@1001 : Record 81;
@@ -419,6 +408,7 @@
       "VAT %" := GenJnlLine2."VAT %";
     END;
 
+    [External]
     PROCEDURE GetCurrencyCode@5() : Code[10];
     VAR
       GenJnlLine3@1000 : Record 81;
@@ -439,28 +429,34 @@
     BEGIN
       TableID[1] := Type1;
       No[1] := No1;
+      OnAfterCreateDimTableIDs(Rec,CurrFieldNo,TableID,No);
+
       "Shortcut Dimension 1 Code" := '';
       "Shortcut Dimension 2 Code" := '';
       "Dimension Set ID" :=
-        DimMgt.GetDefaultDimID(TableID,No,'',"Shortcut Dimension 1 Code","Shortcut Dimension 2 Code",0,0);
+        DimMgt.GetRecDefaultDimID(Rec,CurrFieldNo,TableID,No,'',"Shortcut Dimension 1 Code","Shortcut Dimension 2 Code",0,0);
     END;
 
+    [External]
     PROCEDURE ValidateShortcutDimCode@14(FieldNumber@1000 : Integer;VAR ShortcutDimCode@1001 : Code[20]);
     BEGIN
       DimMgt.ValidateShortcutDimValues(FieldNumber,ShortcutDimCode,"Dimension Set ID");
     END;
 
+    [External]
     PROCEDURE LookupShortcutDimCode@18(FieldNumber@1000 : Integer;VAR ShortcutDimCode@1001 : Code[20]);
     BEGIN
       DimMgt.LookupDimValueCode(FieldNumber,ShortcutDimCode);
       DimMgt.ValidateShortcutDimValues(FieldNumber,ShortcutDimCode,"Dimension Set ID");
     END;
 
+    [External]
     PROCEDURE ShowShortcutDimCode@15(VAR ShortcutDimCode@1000 : ARRAY [8] OF Code[20]);
     BEGIN
       DimMgt.GetShortcutDimensions("Dimension Set ID",ShortcutDimCode);
     END;
 
+    [External]
     PROCEDURE ShowDimensions@7();
     BEGIN
       "Dimension Set ID" :=
@@ -469,16 +465,12 @@
           "Shortcut Dimension 1 Code","Shortcut Dimension 2 Code");
     END;
 
+    [Integration]
+    LOCAL PROCEDURE OnAfterCreateDimTableIDs@164(VAR GenJnlAllocation@1000 : Record 221;FieldNo@1001 : Integer;TableID@1003 : ARRAY [10] OF Integer;No@1002 : ARRAY [10] OF Code[20]);
     BEGIN
-    {
-      -----------------------------------------------------
-      (c) gbedv, OPplus, All rights reserved
+    END;
 
-      No.  Date       changed
-      -----------------------------------------------------
-      OPP  15.10.13   - New Field added
-      -----------------------------------------------------
-    }
+    BEGIN
     END.
   }
 }

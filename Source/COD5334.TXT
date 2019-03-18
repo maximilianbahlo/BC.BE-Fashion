@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.08.17;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00.00.18197;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -15,14 +15,17 @@
   CODE
   {
     VAR
-      JobQueueEntryNameTok@1002 : TextConst '@@@="%1 = The Integration Table Name to synchronized (ex. CUSTOMER)";DEU=" %1 - Dynamics CRM-Synchronisierungsauftrag.";ENU=" %1 - Dynamics CRM synchronization job."';
+      JobQueueEntryNameTok@1002 : TextConst '@@@="%1 = The Integration Table Name to synchronized (ex. CUSTOMER), %2 = CRM product name";DEU=" %1 - %2-Synchronisierungsauftrag.";ENU=" %1 - %2 synchronization job."';
       IntegrationTablePrefixTok@1003 : TextConst '@@@={Locked} Product name;DEU=Dynamics CRM;ENU=Dynamics CRM';
-      CustomStatisticsSynchJobDescTxt@1006 : TextConst 'DEU=Debitorenstatistik - Dynamics CRM-Synchronisierungsauftrag;ENU=Customer Statistics - Dynamics CRM synchronization job.';
+      CustomStatisticsSynchJobDescTxt@1006 : TextConst '@@@="%1 = CRM product name";DEU=Debitorenstatistik - %1-Synchronisierungsauftrag.;ENU=Customer Statistics - %1 synchronization job.';
       CRMAccountConfigTemplateCodeTok@1007 : TextConst '@@@=Config. Template code for CRM Accounts created from Customers. Max length 10.;DEU=CRMACCOUNT;ENU=CRMACCOUNT';
       CRMAccountConfigTemplateDescTxt@1009 : TextConst '@@@=Max. length 50.;DEU=Neue CRM-Kontodatensätze wurden während der Synchronisierung erstellt.;ENU=New CRM Account records created during synch.';
       CustomerConfigTemplateCodeTok@1008 : TextConst '@@@=Customer template code for new customers created from CRM data. Max length 10.;DEU=CRMCUST;ENU=CRMCUST';
       CustomerConfigTemplateDescTxt@1010 : TextConst '@@@=Max. length 50.;DEU=Neue Debitorendatensätze wurden während der Synchronisierung erstellt.;ENU=New Customer records created during synch.';
+      CRMProductName@1000 : Codeunit 5344;
+      AutoCreateSalesOrdersTxt@1001 : TextConst '@@@="%1 = CRM product name";DEU=Verkaufsaufträge automatisch aus Verkaufsaufträgen erstellen, die in %1 übermittelt wurden.;ENU=Automatically create sales orders from sales orders that are submitted in %1.';
 
+    [Internal]
     PROCEDURE ResetConfiguration@9(CRMConnectionSetup@1000 : Record 5330);
     VAR
       TempCRMConnectionSetup@1004 : TEMPORARY Record 5330;
@@ -49,8 +52,11 @@
       ResetShippingAgentMapping('SHIPPING AGENT');
       ResetShipmentMethodMapping('SHIPMENT METHOD');
       ResetPaymentTermsMapping('PAYMENT TERMS');
+      ResetOpportunityMapping('OPPORTUNITY');
 
       RecreateStatisticsJobQueueEntry(EnqueueJobQueEntries);
+      IF CRMConnectionSetup."Auto Create Sales Orders" THEN
+        RecreateAutoCreateSalesOrdersJobQueueEntry(EnqueueJobQueEntries);
 
       IF CRMIntegrationManagement.IsCRMSolutionInstalled THEN
         ResetCRMNAVConnectionData;
@@ -77,6 +83,7 @@
       CRMSystemuser.RESET;
       CRMSystemuser.SETRANGE(IsDisabled,FALSE);
       CRMSystemuser.SETRANGE(IsLicensed,TRUE);
+      CRMSystemuser.SETRANGE(IsIntegrationUser,FALSE);
       IntegrationTableMapping.SetIntegrationTableFilter(
         GetTableFilterFromView(DATABASE::"CRM Systemuser",CRMSystemuser.TABLECAPTION,CRMSystemuser.GETVIEW));
       IntegrationTableMapping.MODIFY;
@@ -105,7 +112,7 @@
         IntegrationFieldMapping.Direction::FromIntegrationTable,
         '',TRUE,FALSE);
 
-      RecreateJobQueueEntry(IntegrationTableMapping,30,ShouldRecreateJobQueueEntry);
+      RecreateJobQueueEntryFromIntTableMapping(IntegrationTableMapping,30,ShouldRecreateJobQueueEntry);
     END;
 
     LOCAL PROCEDURE ResetCustomerAccountMapping@2(IntegrationTableMappingName@1004 : Code[20];ShouldRecreateJobQueueEntry@1003 : Boolean);
@@ -125,6 +132,7 @@
       CRMAccount.SETRANGE(CustomerTypeCode,CRMAccount.CustomerTypeCode::Customer);
       IntegrationTableMapping.SetIntegrationTableFilter(
         GetTableFilterFromView(DATABASE::"CRM Account",CRMAccount.TABLECAPTION,CRMAccount.GETVIEW));
+      IntegrationTableMapping."Dependency Filter" := 'SALESPEOPLE|CURRENCY';
       IntegrationTableMapping.MODIFY;
 
       // Name > Name
@@ -255,7 +263,15 @@
         IntegrationFieldMapping.Direction::ToIntegrationTable,
         '',TRUE,FALSE);
 
-      RecreateJobQueueEntry(IntegrationTableMapping,2,ShouldRecreateJobQueueEntry);
+      // "Primary Contact No." > PrimaryContactId
+      InsertIntegrationFieldMappingWithClearOnFail(
+        IntegrationTableMappingName,
+        Customer.FIELDNO("Primary Contact No."),
+        CRMAccount.FIELDNO(PrimaryContactId),
+        IntegrationFieldMapping.Direction::Bidirectional,
+        '',TRUE,FALSE);
+
+      RecreateJobQueueEntryFromIntTableMapping(IntegrationTableMapping,2,ShouldRecreateJobQueueEntry);
     END;
 
     LOCAL PROCEDURE ResetContactContactMapping@3(IntegrationTableMappingName@1005 : Code[20];EnqueueJobQueEntry@1003 : Boolean);
@@ -282,6 +298,7 @@
       CRMContact.SETRANGE(ParentCustomerIdType,CRMContact.ParentCustomerIdType::account);
       IntegrationTableMapping.SetIntegrationTableFilter(
         GetTableFilterFromView(DATABASE::"CRM Contact",CRMContact.TABLECAPTION,CRMContact.GETVIEW));
+      IntegrationTableMapping."Dependency Filter" := 'CUSTOMER';
       IntegrationTableMapping.MODIFY;
 
       // "Currency Code" > TransactionCurrencyId
@@ -426,7 +443,7 @@
         IntegrationFieldMapping.Direction::ToIntegrationTable,
         FORMAT(CRMContact.ParentCustomerIdType::account),FALSE,FALSE);
 
-      RecreateJobQueueEntry(IntegrationTableMapping,2,EnqueueJobQueEntry);
+      RecreateJobQueueEntryFromIntTableMapping(IntegrationTableMapping,2,EnqueueJobQueEntry);
     END;
 
     LOCAL PROCEDURE ResetCurrencyTransactionCurrencyMapping@10(IntegrationTableMappingName@1002 : Code[20];EnqueueJobQueEntry@1001 : Boolean);
@@ -469,7 +486,7 @@
         IntegrationFieldMapping.Direction::ToIntegrationTable,
         '',TRUE,FALSE);
 
-      RecreateJobQueueEntry(IntegrationTableMapping,2,EnqueueJobQueEntry);
+      RecreateJobQueueEntryFromIntTableMapping(IntegrationTableMapping,2,EnqueueJobQueEntry);
     END;
 
     LOCAL PROCEDURE ResetItemProductMapping@12(IntegrationTableMappingName@1002 : Code[20];EnqueueJobQueEntry@1001 : Boolean);
@@ -485,6 +502,7 @@
         CRMProduct.FIELDNO(ProductId),CRMProduct.FIELDNO(ModifiedOn),
         '','',TRUE);
 
+      IntegrationTableMapping."Dependency Filter" := 'UNIT OF MEASURE';
       SetIntegrationTableFilterForCRMProduct(IntegrationTableMapping,CRMProduct,CRMProduct.ProductTypeCode::SalesInventory);
 
       // "No." > ProductNumber
@@ -567,14 +585,15 @@
         IntegrationFieldMapping.Direction::ToIntegrationTable,
         '',TRUE,FALSE);
 
+      // Base Unit of Measure > DefaultUoMScheduleId
       InsertIntegrationFieldMapping(
         IntegrationTableMappingName,
         Item.FIELDNO("Base Unit of Measure"),
-        CRMProduct.FIELDNO(DefaultUoMIdName),
+        CRMProduct.FIELDNO(DefaultUoMScheduleId),
         IntegrationFieldMapping.Direction::Bidirectional,
         '',TRUE,FALSE);
 
-      RecreateJobQueueEntry(IntegrationTableMapping,30,EnqueueJobQueEntry);
+      RecreateJobQueueEntryFromIntTableMapping(IntegrationTableMapping,30,EnqueueJobQueEntry);
     END;
 
     LOCAL PROCEDURE ResetResourceProductMapping@13(IntegrationTableMappingName@1002 : Code[20];EnqueueJobQueEntry@1001 : Boolean);
@@ -590,6 +609,7 @@
         CRMProduct.FIELDNO(ProductId),CRMProduct.FIELDNO(ModifiedOn),
         '','',TRUE);
 
+      IntegrationTableMapping."Dependency Filter" := 'UNIT OF MEASURE';
       SetIntegrationTableFilterForCRMProduct(IntegrationTableMapping,CRMProduct,CRMProduct.ProductTypeCode::Services);
 
       // "No." > ProductNumber
@@ -648,7 +668,7 @@
         IntegrationFieldMapping.Direction::ToIntegrationTable,
         '',TRUE,FALSE);
 
-      RecreateJobQueueEntry(IntegrationTableMapping,2,EnqueueJobQueEntry);
+      RecreateJobQueueEntryFromIntTableMapping(IntegrationTableMapping,2,EnqueueJobQueEntry);
     END;
 
     LOCAL PROCEDURE ResetSalesInvoiceHeaderInvoiceMapping@23(IntegrationTableMappingName@1002 : Code[20];EnqueueJobQueEntry@1001 : Boolean);
@@ -663,6 +683,8 @@
         DATABASE::"Sales Invoice Header",DATABASE::"CRM Invoice",
         CRMInvoice.FIELDNO(InvoiceId),CRMInvoice.FIELDNO(ModifiedOn),
         '','',TRUE);
+      IntegrationTableMapping."Dependency Filter" := 'OPPORTUNITY';
+      IntegrationTableMapping.MODIFY;
 
       // "No." > InvoiceNumber
       InsertIntegrationFieldMapping(
@@ -685,14 +707,6 @@
         IntegrationTableMappingName,
         SalesInvoiceHeader.FIELDNO("Due Date"),
         CRMInvoice.FIELDNO(DueDate),
-        IntegrationFieldMapping.Direction::ToIntegrationTable,
-        '',TRUE,FALSE);
-
-      // Payment Discount % > DiscountPercentage
-      InsertIntegrationFieldMapping(
-        IntegrationTableMappingName,
-        SalesInvoiceHeader.FIELDNO("Payment Discount %"),
-        CRMInvoice.FIELDNO(DiscountPercentage),
         IntegrationFieldMapping.Direction::ToIntegrationTable,
         '',TRUE,FALSE);
 
@@ -816,7 +830,15 @@
         IntegrationFieldMapping.Direction::ToIntegrationTable,
         '',TRUE,FALSE);
 
-      // Amount
+      // Amount > TotalAmountLessFreight
+      InsertIntegrationFieldMapping(
+        IntegrationTableMappingName,
+        SalesInvoiceHeader.FIELDNO(Amount),
+        CRMInvoice.FIELDNO(TotalAmountLessFreight),
+        IntegrationFieldMapping.Direction::ToIntegrationTable,
+        '',TRUE,FALSE);
+
+      // "Amount Including VAT" > TotalAmount
       InsertIntegrationFieldMapping(
         IntegrationTableMappingName,
         SalesInvoiceHeader.FIELDNO("Amount Including VAT"),
@@ -824,11 +846,11 @@
         IntegrationFieldMapping.Direction::ToIntegrationTable,
         '',TRUE,FALSE);
 
-      // Amount
+      // "Invoice Discount Amount" > DiscountAmount
       InsertIntegrationFieldMapping(
         IntegrationTableMappingName,
-        SalesInvoiceHeader.FIELDNO("Amount Including VAT"),
-        CRMInvoice.FIELDNO(TotalLineItemAmount),
+        SalesInvoiceHeader.FIELDNO("Invoice Discount Amount"),
+        CRMInvoice.FIELDNO(DiscountAmount),
         IntegrationFieldMapping.Direction::ToIntegrationTable,
         '',TRUE,FALSE);
 
@@ -848,7 +870,7 @@
         IntegrationFieldMapping.Direction::ToIntegrationTable,
         '',TRUE,FALSE);
 
-      RecreateJobQueueEntry(IntegrationTableMapping,30,EnqueueJobQueEntry);
+      RecreateJobQueueEntryFromIntTableMapping(IntegrationTableMapping,30,EnqueueJobQueEntry);
     END;
 
     LOCAL PROCEDURE ResetSalesInvoiceLineInvoiceMapping@25(IntegrationTableMappingName@1001 : Code[20]);
@@ -863,6 +885,8 @@
         DATABASE::"Sales Invoice Line",DATABASE::"CRM Invoicedetail",
         CRMInvoicedetail.FIELDNO(InvoiceDetailId),CRMInvoicedetail.FIELDNO(ModifiedOn),
         '','',FALSE);
+      IntegrationTableMapping."Dependency Filter" := 'POSTEDSALESINV-INV';
+      IntegrationTableMapping.MODIFY;
 
       // Quantity -> Quantity
       InsertIntegrationFieldMapping(
@@ -925,6 +949,8 @@
         DATABASE::"Customer Price Group",DATABASE::"CRM Pricelevel",
         CRMPricelevel.FIELDNO(PriceLevelId),CRMPricelevel.FIELDNO(ModifiedOn),
         '','',TRUE);
+      IntegrationTableMapping."Dependency Filter" := 'CURRENCY';
+      IntegrationTableMapping.MODIFY;
 
       // Code > Name
       InsertIntegrationFieldMapping(
@@ -934,7 +960,7 @@
         IntegrationFieldMapping.Direction::ToIntegrationTable,
         '',TRUE,FALSE);
 
-      RecreateJobQueueEntry(IntegrationTableMapping,30,EnqueueJobQueEntry);
+      RecreateJobQueueEntryFromIntTableMapping(IntegrationTableMapping,30,EnqueueJobQueEntry);
     END;
 
     LOCAL PROCEDURE ResetSalesPriceProductPricelevelMapping@27(IntegrationTableMappingName@1001 : Code[20];EnqueueJobQueEntry@1005 : Boolean);
@@ -956,6 +982,7 @@
       IntegrationTableMapping.SetTableFilter(
         GetTableFilterFromView(DATABASE::"Sales Price",SalesPrice.TABLECAPTION,SalesPrice.GETVIEW));
 
+      IntegrationTableMapping."Dependency Filter" := 'CUSTPRCGRP-PRICE|ITEM-PRODUCT';
       IntegrationTableMapping.MODIFY;
 
       // "Sales Code" > PriceLevelId
@@ -1005,7 +1032,7 @@
         IntegrationFieldMapping.Direction::ToIntegrationTable,
         '',TRUE,FALSE);
 
-      RecreateJobQueueEntry(IntegrationTableMapping,30,EnqueueJobQueEntry);
+      RecreateJobQueueEntryFromIntTableMapping(IntegrationTableMapping,30,EnqueueJobQueEntry);
     END;
 
     LOCAL PROCEDURE ResetUnitOfMeasureUoMScheduleMapping@11(IntegrationTableMappingName@1002 : Code[20];EnqueueJobQueEntry@1001 : Boolean);
@@ -1029,7 +1056,7 @@
         IntegrationFieldMapping.Direction::ToIntegrationTable,
         '',TRUE,FALSE);
 
-      RecreateJobQueueEntry(IntegrationTableMapping,2,EnqueueJobQueEntry);
+      RecreateJobQueueEntryFromIntTableMapping(IntegrationTableMapping,2,EnqueueJobQueEntry);
     END;
 
     LOCAL PROCEDURE ResetShippingAgentMapping@35(IntegrationTableMappingName@1003 : Code[20]);
@@ -1107,81 +1134,133 @@
       CRMIntegrationTableSynch.SynchOption(IntegrationTableMapping);
     END;
 
+    LOCAL PROCEDURE ResetOpportunityMapping@37(IntegrationTableMappingName@1003 : Code[20]);
+    VAR
+      IntegrationTableMapping@1004 : Record 5335;
+      IntegrationFieldMapping@1002 : Record 5336;
+      Opportunity@1000 : Record 5092;
+      CRMOpportunity@1001 : Record 5343;
+      CRMIntegrationTableSynch@1005 : Codeunit 5340;
+    BEGIN
+      InsertIntegrationTableMapping(
+        IntegrationTableMapping,IntegrationTableMappingName,
+        DATABASE::Opportunity,DATABASE::"CRM Opportunity",
+        CRMOpportunity.FIELDNO(OpportunityId),CRMOpportunity.FIELDNO(ModifiedOn),
+        '','',FALSE);
+      IntegrationTableMapping."Dependency Filter" := 'CONTACT';
+      IntegrationTableMapping.MODIFY;
+
+      // Description > Name
+      InsertIntegrationFieldMapping(
+        IntegrationTableMappingName,
+        Opportunity.FIELDNO(Description),
+        CRMOpportunity.FIELDNO(Name),
+        IntegrationFieldMapping.Direction::Bidirectional,
+        '',TRUE,FALSE);
+
+      // "Contact No." > ParentContactId
+      InsertIntegrationFieldMapping(
+        IntegrationTableMappingName,
+        Opportunity.FIELDNO("Contact No."),
+        CRMOpportunity.FIELDNO(ParentContactId),
+        IntegrationFieldMapping.Direction::ToIntegrationTable,
+        '',TRUE,FALSE);
+
+      // OwnerId = systemuser
+      InsertIntegrationFieldMapping(
+        IntegrationTableMappingName,
+        0,CRMOpportunity.FIELDNO(OwnerIdType),
+        IntegrationFieldMapping.Direction::ToIntegrationTable,
+        FORMAT(CRMOpportunity.OwnerIdType::systemuser),FALSE,FALSE);
+
+      // "Salesperson Code" > OwnerId
+      InsertIntegrationFieldMapping(
+        IntegrationTableMappingName,
+        Opportunity.FIELDNO("Salesperson Code"),
+        CRMOpportunity.FIELDNO(OwnerId),
+        IntegrationFieldMapping.Direction::ToIntegrationTable,
+        '',TRUE,FALSE);
+
+      // "Estimated Value (LCY)" > EstimatedValue
+      InsertIntegrationFieldMapping(
+        IntegrationTableMappingName,
+        Opportunity.FIELDNO("Estimated Value (LCY)"),
+        CRMOpportunity.FIELDNO(EstimatedValue),
+        IntegrationFieldMapping.Direction::ToIntegrationTable,
+        '',TRUE,FALSE);
+
+      // "Estimated Closing Date" > EstimatedCloseDate
+      InsertIntegrationFieldMapping(
+        IntegrationTableMappingName,
+        Opportunity.FIELDNO("Estimated Closing Date"),
+        CRMOpportunity.FIELDNO(EstimatedCloseDate),
+        IntegrationFieldMapping.Direction::ToIntegrationTable,
+        '',TRUE,FALSE);
+
+      CRMIntegrationTableSynch.SynchOption(IntegrationTableMapping);
+    END;
+
     LOCAL PROCEDURE InsertIntegrationTableMapping@5(VAR IntegrationTableMapping@1008 : Record 5335;MappingName@1000 : Code[20];TableNo@1001 : Integer;IntegrationTableNo@1002 : Integer;IntegrationTableUIDFieldNo@1005 : Integer;IntegrationTableModifiedFieldNo@1006 : Integer;TableConfigTemplateCode@1003 : Code[10];IntegrationTableConfigTemplateCode@1007 : Code[10];SynchOnlyCoupledRecords@1009 : Boolean);
     BEGIN
-      WITH IntegrationTableMapping DO BEGIN
-        IF GET(MappingName) THEN
-          DELETE(TRUE);
-        INIT;
-        Name := MappingName;
-        "Table ID" := TableNo;
-        "Integration Table ID" := IntegrationTableNo;
-        "Synch. Codeunit ID" := CODEUNIT::"CRM Integration Table Synch.";
-        VALIDATE("Integration Table UID Fld. No.",IntegrationTableUIDFieldNo);
-        "Int. Tbl. Modified On Fld. No." := IntegrationTableModifiedFieldNo;
-        "Table Config Template Code" := TableConfigTemplateCode;
-        "Int. Tbl. Config Template Code" := IntegrationTableConfigTemplateCode;
-        Direction := GetDefaultDirection("Table ID");
-        "Int. Tbl. Caption Prefix" := IntegrationTablePrefixTok;
-        "Synch. Only Coupled Records" := SynchOnlyCoupledRecords;
-        INSERT;
-      END;
+      IntegrationTableMapping.CreateRecord(MappingName,TableNo,IntegrationTableNo,IntegrationTableUIDFieldNo,
+        IntegrationTableModifiedFieldNo,TableConfigTemplateCode,IntegrationTableConfigTemplateCode,
+        SynchOnlyCoupledRecords,GetDefaultDirection(TableNo),IntegrationTablePrefixTok);
     END;
 
     LOCAL PROCEDURE InsertIntegrationFieldMapping@1(IntegrationTableMappingName@1000 : Code[20];TableFieldNo@1001 : Integer;IntegrationTableFieldNo@1002 : Integer;SynchDirection@1004 : Option;ConstValue@1005 : Text;ValidateField@1003 : Boolean;ValidateIntegrationTableField@1006 : Boolean);
     VAR
       IntegrationFieldMapping@1007 : Record 5336;
     BEGIN
-      WITH IntegrationFieldMapping DO BEGIN
+      IntegrationFieldMapping.CreateRecord(IntegrationTableMappingName,TableFieldNo,IntegrationTableFieldNo,SynchDirection,
+        ConstValue,ValidateField,ValidateIntegrationTableField);
+    END;
+
+    LOCAL PROCEDURE InsertIntegrationFieldMappingWithClearOnFail@45(IntegrationTableMappingName@1000 : Code[20];TableFieldNo@1001 : Integer;IntegrationTableFieldNo@1002 : Integer;SynchDirection@1004 : Option;ConstValue@1005 : Text;ValidateField@1003 : Boolean;ValidateIntegrationTableField@1006 : Boolean);
+    VAR
+      IntegrationFieldMapping@1007 : Record 5336;
+    BEGIN
+      IntegrationFieldMapping.CreateRecord(IntegrationTableMappingName,TableFieldNo,IntegrationTableFieldNo,SynchDirection,
+        ConstValue,ValidateField,ValidateIntegrationTableField);
+      IntegrationFieldMapping."Clear Value on Failed Sync" := TRUE;
+      IntegrationFieldMapping.MODIFY;
+    END;
+
+    [External]
+    PROCEDURE CreateJobQueueEntry@36(IntegrationTableMapping@1003 : Record 5335) : Boolean;
+    VAR
+      JobQueueEntry@1001 : Record 472;
+    BEGIN
+      WITH JobQueueEntry DO BEGIN
         INIT;
-        "No." := 0;
-        "Integration Table Mapping Name" := IntegrationTableMappingName;
-        "Field No." := TableFieldNo;
-        "Integration Table Field No." := IntegrationTableFieldNo;
-        Direction := SynchDirection;
-        "Constant Value" := COPYSTR(ConstValue,1,MAXSTRLEN("Constant Value"));
-        "Validate Field" := ValidateField;
-        "Validate Integration Table Fld" := ValidateIntegrationTableField;
-        INSERT;
+        CLEAR(ID); // "Job Queue - Enqueue" is to define new ID
+        "Earliest Start Date/Time" := CURRENTDATETIME + 1000;
+        "Object Type to Run" := "Object Type to Run"::Codeunit;
+        "Object ID to Run" := CODEUNIT::"Integration Synch. Job Runner";
+        "Record ID to Process" := IntegrationTableMapping.RECORDID;
+        "Run in User Session" := FALSE;
+        "Notify On Success" := FALSE;
+        "Maximum No. of Attempts to Run" := 2;
+        Status := Status::Ready;
+        "Rerun Delay (sec.)" := 30;
+        Description :=
+          COPYSTR(
+            STRSUBSTNO(
+              JobQueueEntryNameTok,IntegrationTableMapping.GetTempDescription,CRMProductName.SHORT),1,MAXSTRLEN(Description));
+        EXIT(CODEUNIT.RUN(CODEUNIT::"Job Queue - Enqueue",JobQueueEntry))
       END;
     END;
 
     LOCAL PROCEDURE RecreateStatisticsJobQueueEntry@14(EnqueueJobQueEntry@1001 : Boolean);
-    VAR
-      JobQueueEntry@1000 : Record 472;
     BEGIN
-      WITH JobQueueEntry DO BEGIN
-        SETRANGE("Object Type to Run","Object Type to Run"::Codeunit);
-        SETRANGE("Object ID to Run",CODEUNIT::"CRM Statistics Job");
-        DELETEALL;
-
-        INIT;
-        ID := CREATEGUID;
-        "Earliest Start Date/Time" := CREATEDATETIME(TODAY,TIME);
-        "Object Type to Run" := "Object Type to Run"::Codeunit;
-        "Object ID to Run" := CODEUNIT::"CRM Statistics Job";
-        Priority := 1000;
-        Description := COPYSTR(CustomStatisticsSynchJobDescTxt,1,MAXSTRLEN(Description));
-        "Recurring Job" := TRUE;
-        "No. of Minutes between Runs" := 30;
-        "Run on Mondays" := TRUE;
-        "Run on Tuesdays" := TRUE;
-        "Run on Wednesdays" := TRUE;
-        "Run on Thursdays" := TRUE;
-        "Run on Fridays" := TRUE;
-        "Run on Saturdays" := TRUE;
-        "Run on Sundays" := TRUE;
-        "Maximum No. of Attempts to Run" := 2;
-        Status := Status::"On Hold";
-        "Rerun Delay (sec.)" := 30;
-        IF EnqueueJobQueEntry THEN
-          CODEUNIT.RUN(CODEUNIT::"Job Queue - Enqueue",JobQueueEntry)
-        ELSE
-          INSERT;
-      END;
+      RecreateJobQueueEntry(
+        EnqueueJobQueEntry,
+        CODEUNIT::"CRM Statistics Job",
+        30,
+        STRSUBSTNO(CustomStatisticsSynchJobDescTxt,CRMProductName.SHORT),
+        FALSE);
     END;
 
-    LOCAL PROCEDURE RecreateJobQueueEntry@8(IntegrationTableMapping@1003 : Record 5335;IntervalInMinutes@1002 : Integer;ShouldRecreateJobQueueEntry@1000 : Boolean);
+    LOCAL PROCEDURE RecreateJobQueueEntryFromIntTableMapping@8(IntegrationTableMapping@1003 : Record 5335;IntervalInMinutes@1002 : Integer;ShouldRecreateJobQueueEntry@1000 : Boolean);
     VAR
       JobQueueEntry@1001 : Record 472;
     BEGIN
@@ -1189,36 +1268,27 @@
         SETRANGE("Object Type to Run","Object Type to Run"::Codeunit);
         SETRANGE("Object ID to Run",CODEUNIT::"Integration Synch. Job Runner");
         SETRANGE("Record ID to Process",IntegrationTableMapping.RECORDID);
-        DELETEALL(TRUE);
+        DeleteTasks;
 
-        INIT;
-        ID := CREATEGUID;
-        "Earliest Start Date/Time" := CREATEDATETIME(TODAY,TIME);
+        InitRecurringJob(IntervalInMinutes);
         "Object Type to Run" := "Object Type to Run"::Codeunit;
         "Object ID to Run" := CODEUNIT::"Integration Synch. Job Runner";
         "Record ID to Process" := IntegrationTableMapping.RECORDID;
         "Run in User Session" := FALSE;
         Priority := 1000;
-        Description := COPYSTR(STRSUBSTNO(JobQueueEntryNameTok,IntegrationTableMapping.Name),1,MAXSTRLEN(Description));
-        "Recurring Job" := TRUE;
-        "No. of Minutes between Runs" := IntervalInMinutes;
-        "Run on Mondays" := TRUE;
-        "Run on Tuesdays" := TRUE;
-        "Run on Wednesdays" := TRUE;
-        "Run on Thursdays" := TRUE;
-        "Run on Fridays" := TRUE;
-        "Run on Saturdays" := TRUE;
-        "Run on Sundays" := TRUE;
+        Description :=
+          COPYSTR(STRSUBSTNO(JobQueueEntryNameTok,IntegrationTableMapping.Name,CRMProductName.SHORT),1,MAXSTRLEN(Description));
         "Maximum No. of Attempts to Run" := 10;
         Status := Status::Ready;
         "Rerun Delay (sec.)" := 30;
         IF ShouldRecreateJobQueueEntry THEN
           CODEUNIT.RUN(CODEUNIT::"Job Queue - Enqueue",JobQueueEntry)
         ELSE
-          INSERT;
+          INSERT(TRUE);
       END;
     END;
 
+    [Internal]
     PROCEDURE ResetCRMNAVConnectionData@19();
     VAR
       CRMIntegrationManagement@1000 : Codeunit 5330;
@@ -1228,11 +1298,61 @@
         GETURL(CLIENTTYPE::OData,COMPANYNAME),'','');
     END;
 
+    PROCEDURE RecreateAutoCreateSalesOrdersJobQueueEntry@42(EnqueueJobQueEntry@1001 : Boolean);
+    BEGIN
+      RecreateJobQueueEntry(
+        EnqueueJobQueEntry,
+        CODEUNIT::"Auto Create Sales Orders",
+        2,
+        STRSUBSTNO(AutoCreateSalesOrdersTxt,CRMProductName.SHORT),
+        FALSE);
+    END;
+
+    LOCAL PROCEDURE RecreateJobQueueEntry@40(EnqueueJobQueEntry@1001 : Boolean;CodeunitId@1005 : Integer;MinutesBetweenRun@1002 : Integer;EntryDescription@1003 : Text;StatusReady@1004 : Boolean);
+    VAR
+      JobQueueEntry@1000 : Record 472;
+    BEGIN
+      WITH JobQueueEntry DO BEGIN
+        SETRANGE("Object Type to Run","Object Type to Run"::Codeunit);
+        SETRANGE("Object ID to Run",CodeunitId);
+        DeleteTasks;
+
+        InitRecurringJob(MinutesBetweenRun);
+        "Object Type to Run" := "Object Type to Run"::Codeunit;
+        "Object ID to Run" := CodeunitId;
+        Priority := 1000;
+        Description := COPYSTR(EntryDescription,1,MAXSTRLEN(Description));
+        "Maximum No. of Attempts to Run" := 2;
+        IF StatusReady THEN
+          Status := Status::Ready
+        ELSE
+          Status := Status::"On Hold";
+        "Rerun Delay (sec.)" := 30;
+        IF EnqueueJobQueEntry THEN
+          CODEUNIT.RUN(CODEUNIT::"Job Queue - Enqueue",JobQueueEntry)
+        ELSE
+          INSERT(TRUE);
+      END;
+    END;
+
+    PROCEDURE DeleteAutoCreateSalesOrdersJobQueueEntry@41();
+    VAR
+      JobQueueEntry@1000 : Record 472;
+    BEGIN
+      WITH JobQueueEntry DO BEGIN
+        SETRANGE("Object Type to Run","Object Type to Run"::Codeunit);
+        SETRANGE("Object ID to Run",CODEUNIT::"Auto Create Sales Orders");
+        DeleteTasks;
+      END;
+    END;
+
+    [External]
     PROCEDURE GetAddPostedSalesDocumentToCRMAccountWallConfig@4() : Boolean;
     BEGIN
       EXIT(TRUE);
     END;
 
+    [External]
     PROCEDURE GetAllowNonSecureConnections@20() : Boolean;
     BEGIN
       // Most OnPrem solutions uses http if running in a private domain. CRM Server only demands https if the system has been
@@ -1241,6 +1361,7 @@
       EXIT(TRUE);
     END;
 
+    [External]
     PROCEDURE GetCRMTableNo@32(NAVTableID@1000 : Integer) : Integer;
     BEGIN
       CASE NAVTableID OF
@@ -1265,9 +1386,12 @@
           EXIT(DATABASE::"CRM Systemuser");
         DATABASE::"Unit of Measure":
           EXIT(DATABASE::"CRM Uomschedule");
+        DATABASE::Opportunity:
+          EXIT(DATABASE::"CRM Opportunity");
       END;
     END;
 
+    [External]
     PROCEDURE GetDefaultDirection@33(NAVTableID@1000 : Integer) : Integer;
     VAR
       IntegrationTableMapping@1001 : Record 5335;
@@ -1276,7 +1400,8 @@
         DATABASE::Contact,
         DATABASE::Customer,
         DATABASE::Item,
-        DATABASE::Resource:
+        DATABASE::Resource,
+        DATABASE::Opportunity:
           EXIT(IntegrationTableMapping.Direction::Bidirectional);
         DATABASE::Currency,
         DATABASE::"Customer Price Group",
@@ -1293,11 +1418,13 @@
       END;
     END;
 
+    [External]
     PROCEDURE GetProductQuantityPrecision@16() : Integer;
     BEGIN
       EXIT(2);
     END;
 
+    [External]
     PROCEDURE GetNameFieldNo@34(TableID@1000 : Integer) : Integer;
     VAR
       Contact@1001 : Record 5050;
@@ -1315,6 +1442,8 @@
       CRMSystemuser@1019 : Record 5340;
       UnitOfMeasure@1020 : Record 204;
       CRMUomschedule@1021 : Record 5362;
+      Opportunity@1012 : Record 5092;
+      CRMOpportunity@1013 : Record 5343;
     BEGIN
       CASE TableID OF
         DATABASE::Contact:
@@ -1347,6 +1476,10 @@
           EXIT(UnitOfMeasure.FIELDNO(Code));
         DATABASE::"CRM Uomschedule":
           EXIT(CRMUomschedule.FIELDNO(Name));
+        DATABASE::Opportunity:
+          EXIT(Opportunity.FIELDNO(Description));
+        DATABASE::"CRM Opportunity":
+          EXIT(CRMOpportunity.FIELDNO(Name));
       END;
     END;
 
@@ -1359,6 +1492,7 @@
       EXIT(FilterBuilder.GETVIEW(Caption,TRUE));
     END;
 
+    [External]
     PROCEDURE GetPrioritizedMappingList@21(VAR NameValueBuffer@1000 : Record 823);
     VAR
       Field@1003 : Record 2000000041;
@@ -1398,6 +1532,7 @@
     BEGIN
       WITH IntegrationTableMapping DO BEGIN
         RESET;
+        SETRANGE("Delete After Synchronization",FALSE);
         IF TableID > 0 THEN
           SETRANGE("Table ID",TableID);
         IF IntegrationTableID > 0 THEN
@@ -1428,6 +1563,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE GetTableIDCRMEntityNameMapping@22(VAR TempNameValueBuffer@1000 : TEMPORARY Record 823);
     BEGIN
       TempNameValueBuffer.RESET;
@@ -1452,6 +1588,9 @@
       AddEntityTableMapping('invoice',DATABASE::"Sales Invoice Header",TempNameValueBuffer);
       AddEntityTableMapping('invoice',DATABASE::"CRM Invoice",TempNameValueBuffer);
 
+      AddEntityTableMapping('opportunity',DATABASE::Opportunity,TempNameValueBuffer);
+      AddEntityTableMapping('opportunity',DATABASE::"CRM Opportunity",TempNameValueBuffer);
+
       // Only NAV
       AddEntityTableMapping('pricelevel',DATABASE::"Customer Price Group",TempNameValueBuffer);
       AddEntityTableMapping('transactioncurrency',DATABASE::Currency,TempNameValueBuffer);
@@ -1459,7 +1598,6 @@
 
       // Only CRM
       AddEntityTableMapping('incident',DATABASE::"CRM Incident",TempNameValueBuffer);
-      AddEntityTableMapping('opportunity',DATABASE::"CRM Opportunity",TempNameValueBuffer);
       AddEntityTableMapping('quote',DATABASE::"CRM Quote",TempNameValueBuffer);
     END;
 

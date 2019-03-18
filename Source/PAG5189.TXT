@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -84,8 +84,6 @@
                       Name=Finish;
                       CaptionML=[DEU=B&eenden;
                                  ENU=&Finish];
-                      ToolTipML=[DEU=Schließt die Bewertung ab.;
-                                 ENU=Complete the rating.];
                       ApplicationArea=#RelationshipMgmt;
                       Enabled=FinishEnable;
                       InFooterBar=Yes;
@@ -123,8 +121,6 @@
     { 3   ;2   ;Group      }
 
     { 74  ;3   ;Field     ;
-                ToolTipML=[DEU=Gibt Optionen für das Befragungsintervall an.;
-                           ENU=Specifies options for the questionnaire interval.];
                 ApplicationArea=#RelationshipMgmt;
                 SourceExpr="Interval Option";
                 ValuesAllowed=Interval;
@@ -137,8 +133,6 @@
     { 12  ;3   ;Field     ;
                 CaptionML=[DEU=Von:;
                            ENU=From:];
-                ToolTipML=[DEU=Gibt den Wert im Assistenten an.;
-                           ENU=Specifies the value in the wizard.];
                 ApplicationArea=#RelationshipMgmt;
                 DecimalPlaces=0:;
                 BlankZero=Yes;
@@ -148,8 +142,6 @@
     { 18  ;3   ;Field     ;
                 CaptionML=[DEU=Bis:;
                            ENU=To:];
-                ToolTipML=[DEU=Gibt den Wert im Assistenten an.;
-                           ENU=Specifies the value in the wizard.];
                 ApplicationArea=#RelationshipMgmt;
                 DecimalPlaces=0:;
                 BlankZero=Yes;
@@ -160,8 +152,6 @@
 
     { 78  ;3   ;Field     ;
                 Name=Interval Option2;
-                ToolTipML=[DEU=Gibt Optionen für das Befragungsintervall an.;
-                           ENU=Specifies options for the questionnaire interval.];
                 ApplicationArea=#RelationshipMgmt;
                 SourceExpr="Interval Option";
                 ValuesAllowed=Minimum;
@@ -175,8 +165,6 @@
                 Name=Minimum;
                 CaptionML=[DEU=Von:;
                            ENU=From:];
-                ToolTipML=[DEU=Gibt den Wert im Assistenten an.;
-                           ENU=Specifies the value in the wizard.];
                 ApplicationArea=#RelationshipMgmt;
                 DecimalPlaces=0:;
                 BlankZero=Yes;
@@ -187,8 +175,6 @@
 
     { 76  ;3   ;Field     ;
                 Name=Interval Option3;
-                ToolTipML=[DEU=Gibt Optionen für das Befragungsintervall an.;
-                           ENU=Specifies options for the questionnaire interval.];
                 ApplicationArea=#RelationshipMgmt;
                 SourceExpr="Interval Option";
                 ValuesAllowed=Maximum;
@@ -202,8 +188,6 @@
                 Name=Maximum;
                 CaptionML=[DEU=Bis:;
                            ENU=To:];
-                ToolTipML=[DEU=Gibt den Wert im Assistenten an.;
-                           ENU=Specifies the value in the wizard.];
                 ApplicationArea=#RelationshipMgmt;
                 DecimalPlaces=0:;
                 BlankZero=Yes;
@@ -222,8 +206,6 @@
     { 24  ;2   ;Field     ;
                 CaptionML=[DEU=Für welche Befragung soll diese Bewertung erstellt werden?;
                            ENU=For which questionnaire should this rating be created];
-                ToolTipML=[DEU=Gibt den Code der Profilbefragung an, mit der die Zeile verknüpft ist.;
-                           ENU=Specifies the code of the profile questionnaire to which the line is linked.];
                 ApplicationArea=#RelationshipMgmt;
                 SourceExpr="Profile Questionnaire Code";
                 TableRelation="Profile Questionnaire Header" }
@@ -231,8 +213,6 @@
     { 48  ;2   ;Field     ;
                 CaptionML=[DEU=Bitte beschreiben Sie die Art der Bewertung (z. B. allgemeine Kundenbewertung);
                            ENU=Describe the type of rating (for example, Overall Customer Rating)];
-                ToolTipML=[DEU=Gibt die Profilfrage oder -antwort an.;
-                           ENU=Specifies the profile question or answer.];
                 ApplicationArea=#RelationshipMgmt;
                 SourceExpr=Description;
                 MultiLine=Yes }
@@ -240,8 +220,6 @@
     { 34  ;2   ;Field     ;
                 CaptionML=[DEU=Wie hoch muss der Prozentsatz an beantworteten Fragen sein, bevor eine Bewertung zugewiesen wird?;
                            ENU=What percentage of questions need to be answered before a rating is assigned?];
-                ToolTipML=[DEU=Gibt die Anzahl der Fragen in Prozent an, die für die Berechnung dieser Bewertung beantwortet werden müssen.;
-                           ENU=Specifies the number of questions in percentage that must be answered for this rating to be calculated.];
                 ApplicationArea=#RelationshipMgmt;
                 SourceExpr="Min. % Questions Answered";
                 MultiLine=Yes }
@@ -273,8 +251,6 @@
     { 22  ;2   ;Field     ;
                 CaptionML=[DEU=Bitte geben Sie an, welche der folgenden Gruppierungsmethoden für die Bewertung Ihrer Kontakte verwendet werden soll.;
                            ENU=Specify which of the following grouping methods you will use to rate your contacts.];
-                ToolTipML=[DEU=Gibt Optionen für die Fragebogenantworten an.;
-                           ENU=Specifies options for questionnaire answers.];
                 ApplicationArea=#RelationshipMgmt;
                 SourceExpr="Answer Option";
                 ValuesAllowed=[HighLow;ABC;Custom];

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=21.12.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00.00.19846;
   }
   PROPERTIES
   {
@@ -40,6 +40,7 @@
                                  ENU=Dimensions];
                       ToolTipML=[DEU=Anzeigen oder Bearbeiten von Dimensionen, wie etwa eines Bereichs, eines Projekts oder einer Abteilung, die Sie Verkaufs- oder Einkaufsbelegen zuweisen können, um die Kosten zu verteilen und den Transaktionsverlauf zu analysieren.;
                                  ENU=View or edit dimensions, such as area, project, or department, that you can assign to sales and purchase documents to distribute costs and analyze transaction history.];
+                      ApplicationArea=#Dimensions;
                       Image=Dimensions;
                       OnAction=BEGIN
                                  ShowDimensions;
@@ -57,7 +58,8 @@
 
     { 2   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt Art, Artikel, Ressource, Kosten und Sachkonto an, die der Standardservicezeile zugeordnet sind.;
-                           ENU=Indicates the type, item, resource, cost, or g/l account associated with the standard service line.];
+                           ENU=Specifies the type, item, resource, cost, or g/l account associated with the standard service line.];
+                ApplicationArea=#Service;
                 SourceExpr=Type;
                 OnValidate=BEGIN
                              TypeOnAfterValidate;
@@ -65,51 +67,60 @@
                             }
 
     { 4   ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt die Nummer eines Artikels, einer Ressource oder eines Sachkontos an, je nach Inhalt im Feld "Art".;
-                           ENU=Specifies the number of an item, resource, cost, or general ledger account, depending on the contents of the Type field.];
+                ToolTipML=[DEU=Gibt die Nummer des beteiligten Postens oder Datensatz entsprechend der festgelegten Nummernserie an.;
+                           ENU=Specifies the number of the involved entry or record, according to the specified number series.];
+                ApplicationArea=#Service;
                 SourceExpr="No." }
 
     { 18  ;2   ;Field     ;
-                ToolTipML=[DEU=Kennzeichnet einen Variantencode des Artikels in der Zeile.;
-                           ENU=Identifies a variant code for the item on the line.];
+                ToolTipML=[DEU=Gibt die Variante des Artikels in der Zeile an.;
+                           ENU=Specifies the variant of the item on the line.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Variant Code";
                 Visible=FALSE }
 
     { 6   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt eine Beschreibung dieses Postens an.;
                            ENU=Specifies a description of this entry.];
+                ApplicationArea=#Service;
                 SourceExpr=Description }
 
     { 8   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Anzahl der Artikeleinheiten, Arbeitsstunden oder Kosten in der Zeile an.;
                            ENU=Specifies the number of item units, resource hours, or costs on the line.];
+                ApplicationArea=#Service;
                 SourceExpr=Quantity }
 
     { 12  ;2   ;Field     ;
-                ToolTipML=[DEU=Kennzeichnet die Einheit, die beim Ermitteln eines VK-Preises verwendet wird.;
-                           ENU=Identifies the unit of measure used when a unit price is determined.];
+                ToolTipML=[DEU=Gibt an, wie eine Einheit des Artikels oder der Ressource gemessen wird (z. B. Stück oder Stunden). Standardmäßig wird der Wert im Feld "Basiseinheitencode" auf der Artikel- oder Ressourcenkarte eingefügt.;
+                           ENU=Specifies how each unit of the item or resource is measured, such as in pieces or hours. By default, the value in the Base Unit of Measure field on the item or resource card is inserted.];
+                ApplicationArea=#Service;
                 SourceExpr="Unit of Measure Code";
                 Visible=FALSE }
 
     { 10  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den gesamten Nettobetrag für diese Standardservicezeile an.;
                            ENU=Specifies the net amount for this standard service line.];
+                ApplicationArea=#Service;
                 SourceExpr="Amount Excl. VAT";
                 Visible=FALSE }
 
     { 14  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt den Wert von Shortcutdimension 1 an, die der Standardservicezeile zugeordnet ist.;
-                           ENU=Specifies the value of Shortcut Dimension 1 that is linked to the standard service line.];
+                ToolTipML=[DEU=Gibt den Code für Shortcutdimension 1 an (einer der zwei globalen Dimensionscodes, die Sie im Fenster "Finanzbuchhaltung Einrichtung" eingerichtet haben).;
+                           ENU=Specifies the code for Shortcut Dimension 1, which is one of two global dimension codes that you set up in the General Ledger Setup window.];
+                ApplicationArea=#Dimensions;
                 SourceExpr="Shortcut Dimension 1 Code";
                 Visible=FALSE }
 
     { 16  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt den Wert von Shortcutdimension 2 an, die der Standardservicezeile zugeordnet ist.;
-                           ENU=Identifies the value of Shortcut Dimension 2 that is assigned to the standard service line.];
+                ToolTipML=[DEU=Gibt den Code für Shortcutdimension 2 an (einer der zwei globalen Dimensionscodes, die Sie im Fenster "Finanzbuchhaltung Einrichtung" eingerichtet haben).;
+                           ENU=Specifies the code for Shortcut Dimension 2, which is one of two global dimension codes that you set up in the General Ledger Setup window.];
+                ApplicationArea=#Dimensions;
                 SourceExpr="Shortcut Dimension 2 Code";
                 Visible=FALSE }
 
     { 300 ;2   ;Field     ;
+                ApplicationArea=#Dimensions;
                 SourceExpr=ShortcutDimCode[3];
                 CaptionClass='1,2,3';
                 TableRelation="Dimension Value".Code WHERE (Global Dimension No.=CONST(3),
@@ -122,6 +133,7 @@
                             }
 
     { 302 ;2   ;Field     ;
+                ApplicationArea=#Dimensions;
                 SourceExpr=ShortcutDimCode[4];
                 CaptionClass='1,2,4';
                 TableRelation="Dimension Value".Code WHERE (Global Dimension No.=CONST(4),
@@ -134,6 +146,7 @@
                             }
 
     { 304 ;2   ;Field     ;
+                ApplicationArea=#Dimensions;
                 SourceExpr=ShortcutDimCode[5];
                 CaptionClass='1,2,5';
                 TableRelation="Dimension Value".Code WHERE (Global Dimension No.=CONST(5),
@@ -146,6 +159,7 @@
                             }
 
     { 306 ;2   ;Field     ;
+                ApplicationArea=#Dimensions;
                 SourceExpr=ShortcutDimCode[6];
                 CaptionClass='1,2,6';
                 TableRelation="Dimension Value".Code WHERE (Global Dimension No.=CONST(6),
@@ -158,6 +172,7 @@
                             }
 
     { 308 ;2   ;Field     ;
+                ApplicationArea=#Dimensions;
                 SourceExpr=ShortcutDimCode[7];
                 CaptionClass='1,2,7';
                 TableRelation="Dimension Value".Code WHERE (Global Dimension No.=CONST(7),
@@ -170,6 +185,7 @@
                             }
 
     { 310 ;2   ;Field     ;
+                ApplicationArea=#Dimensions;
                 SourceExpr=ShortcutDimCode[8];
                 CaptionClass='1,2,8';
                 TableRelation="Dimension Value".Code WHERE (Global Dimension No.=CONST(8),

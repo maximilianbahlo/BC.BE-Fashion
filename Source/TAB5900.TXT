@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.11.17;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00.00.18609,OPP11.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -29,6 +29,9 @@
                CLEAR(ServLogMgt);
                ServLogMgt.ServHeaderCreate(Rec);
 
+               IF "Salesperson Code" = '' THEN
+                 SetDefaultSalesperson;
+
                IF GETFILTER("Customer No.") <> '' THEN BEGIN
                  CLEAR(xRec."Ship-to Code");
                  IF GETRANGEMIN("Customer No.") = GETRANGEMAX("Customer No.") THEN
@@ -47,15 +50,16 @@
     OnDelete=VAR
                ServDocRegister@1000 : Record 5936;
                ServDocLog@1001 : Record 5912;
+               ServOrderAlloc@1007 : Record 5950;
+               ServCommentLine@1008 : Record 5906;
                WhseRequest@1003 : Record 5765;
+               Loaner@1006 : Record 5913;
                LoanerEntry@1004 : Record 5914;
                ServAllocMgt@1002 : Codeunit 5930;
                ReservMgt@1005 : Codeunit 99000845;
              BEGIN
                IF NOT UserSetupMgt.CheckRespCenter(2,"Responsibility Center") THEN
-                 ERROR(
-                   Text000,
-                   RespCenter.TABLECAPTION,UserSetupMgt.GetServiceFilter);
+                 ERROR(Text000,UserSetupMgt.GetServiceFilter);
 
                IF "Document Type" = "Document Type"::Invoice THEN BEGIN
                  ServLine.RESET;
@@ -66,8 +70,7 @@
                    ERROR(Text046,"No.");
                END;
 
-               ServPost.DeleteHeader(
-                 Rec,ServShptHeader,ServInvHeader,ServCrMemoHeader);
+               ServPost.DeleteHeader(Rec,ServShptHeader,ServInvHeader,ServCrMemoHeader);
                VALIDATE("Applies-to ID",'');
 
                ServLine.RESET;
@@ -75,11 +78,7 @@
 
                ReservMgt.DeleteDocumentReservation(DATABASE::"Service Line","Document Type","No.",HideValidationDialog);
 
-               WhseRequest.SETRANGE("Source Type",DATABASE::"Service Line");
-               WhseRequest.SETRANGE("Source Subtype","Document Type");
-               WhseRequest.SETRANGE("Source No.","No.");
-               IF NOT WhseRequest.ISEMPTY THEN
-                 WhseRequest.DELETEALL(TRUE);
+               WhseRequest.DeleteRequest(DATABASE::"Service Line","Document Type","No.");
 
                ServLine.SETRANGE("Document Type","Document Type");
                ServLine.SETRANGE("Document No.","No.");
@@ -321,7 +320,10 @@
                                                    CaptionML=[DEU=Nr.;
                                                               ENU=No.] }
     { 4   ;   ;Bill-to Customer No.;Code20        ;TableRelation=Customer;
-                                                   OnValidate=BEGIN
+                                                   OnValidate=VAR
+                                                                PaymentTerms@1001 : Record 3;
+                                                                CustCheckCrLimit@1000 : Codeunit 312;
+                                                              BEGIN
                                                                 IF (xRec."Bill-to Customer No." <> "Bill-to Customer No.") AND
                                                                    (xRec."Bill-to Customer No." <> '')
                                                                 THEN BEGIN
@@ -343,7 +345,7 @@
                                                                         ServLine.TESTFIELD("Quantity Shipped",0)
                                                                       ELSE
                                                                         ServLine.TESTFIELD("Shipment No.",'');
-                                                                    ServLine.RESET
+                                                                    ServLine.RESET;
                                                                   END ELSE
                                                                     "Bill-to Customer No." := xRec."Bill-to Customer No.";
                                                                 END;
@@ -355,7 +357,7 @@
                                                                 IF GUIALLOWED AND NOT HideValidationDialog AND
                                                                    ("Document Type" IN ["Document Type"::Quote,"Document Type"::Order,"Document Type"::Invoice])
                                                                 THEN
-                                                                  CustCheckCreditLimit.ServiceHeaderCheck(Rec);
+                                                                  CustCheckCrLimit.ServiceHeaderCheck(Rec);
 
                                                                 "Bill-to Name" := Cust.Name;
                                                                 "Bill-to Name 2" := Cust."Name 2";
@@ -448,7 +450,9 @@
     { 11  ;   ;Your Reference      ;Text35        ;CaptionML=[DEU=Ihre Referenz;
                                                               ENU=Your Reference] }
     { 12  ;   ;Ship-to Code        ;Code10        ;TableRelation="Ship-to Address".Code WHERE (Customer No.=FIELD(Customer No.));
-                                                   OnValidate=BEGIN
+                                                   OnValidate=VAR
+                                                                ShipToAddr@1000 : Record 222;
+                                                              BEGIN
                                                                 IF ("Ship-to Code" <> xRec."Ship-to Code") AND
                                                                    ("Customer No." = xRec."Customer No.")
                                                                 THEN BEGIN
@@ -487,35 +491,25 @@
                                                                         "Location Code" := Cust."Location Code";
                                                                       "Tax Area Code" := Cust."Tax Area Code";
                                                                     END;
-                                                                    ShiptoAddr.GET("Customer No.","Ship-to Code");
-                                                                    "Ship-to Name" := ShiptoAddr.Name;
-                                                                    "Ship-to Name 2" := ShiptoAddr."Name 2";
-                                                                    "Ship-to Address" := ShiptoAddr.Address;
-                                                                    "Ship-to Address 2" := ShiptoAddr."Address 2";
-                                                                    "Ship-to City" := ShiptoAddr.City;
-                                                                    "Ship-to Post Code" := ShiptoAddr."Post Code";
-                                                                    "Ship-to County" := ShiptoAddr.County;
-                                                                    VALIDATE("Ship-to Country/Region Code",ShiptoAddr."Country/Region Code");
-                                                                    "Ship-to Contact" := ShiptoAddr.Contact;
-                                                                    "Ship-to Phone" := ShiptoAddr."Phone No.";
-                                                                    IF ShiptoAddr."Location Code" <> '' THEN
-                                                                      "Location Code" := ShiptoAddr."Location Code";
-                                                                    "Ship-to Fax No." := ShiptoAddr."Fax No.";
-                                                                    "Ship-to E-Mail" := ShiptoAddr."E-Mail";
-                                                                    IF ShiptoAddr."Tax Area Code" <> '' THEN
-                                                                      "Tax Area Code" := ShiptoAddr."Tax Area Code";
-                                                                    "Tax Liable" := ShiptoAddr."Tax Liable";
+                                                                    ShipToAddr.GET("Customer No.","Ship-to Code");
+                                                                    SetShipToAddress(
+                                                                      ShipToAddr.Name,ShipToAddr."Name 2",ShipToAddr.Address,ShipToAddr."Address 2",
+                                                                      ShipToAddr.City,ShipToAddr."Post Code",ShipToAddr.County,ShipToAddr."Country/Region Code");
+                                                                    "Ship-to Contact" := ShipToAddr.Contact;
+                                                                    "Ship-to Phone" := ShipToAddr."Phone No.";
+                                                                    IF ShipToAddr."Location Code" <> '' THEN
+                                                                      "Location Code" := ShipToAddr."Location Code";
+                                                                    "Ship-to Fax No." := ShipToAddr."Fax No.";
+                                                                    "Ship-to E-Mail" := ShipToAddr."E-Mail";
+                                                                    IF ShipToAddr."Tax Area Code" <> '' THEN
+                                                                      "Tax Area Code" := ShipToAddr."Tax Area Code";
+                                                                    "Tax Liable" := ShipToAddr."Tax Liable";
                                                                   END ELSE
                                                                     IF "Customer No." <> '' THEN BEGIN
                                                                       GetCust("Customer No.");
-                                                                      "Ship-to Name" := Cust.Name;
-                                                                      "Ship-to Name 2" := Cust."Name 2";
-                                                                      "Ship-to Address" := Cust.Address;
-                                                                      "Ship-to Address 2" := Cust."Address 2";
-                                                                      "Ship-to City" := Cust.City;
-                                                                      "Ship-to Post Code" := Cust."Post Code";
-                                                                      "Ship-to County" := Cust.County;
-                                                                      VALIDATE("Ship-to Country/Region Code",Cust."Country/Region Code");
+                                                                      SetShipToAddress(
+                                                                        Cust.Name,Cust."Name 2",Cust.Address,Cust."Address 2",
+                                                                        Cust.City,Cust."Post Code",Cust.County,Cust."Country/Region Code");
                                                                       "Ship-to Contact" := Cust.Contact;
                                                                       "Ship-to Phone" := Cust."Phone No.";
                                                                       "Tax Area Code" := Cust."Tax Area Code";
@@ -667,7 +661,9 @@
     { 22  ;   ;Posting Description ;Text50        ;CaptionML=[DEU=Buchungsbeschreibung;
                                                               ENU=Posting Description] }
     { 23  ;   ;Payment Terms Code  ;Code10        ;TableRelation="Payment Terms";
-                                                   OnValidate=BEGIN
+                                                   OnValidate=VAR
+                                                                PaymentTerms@1000 : Record 3;
+                                                              BEGIN
                                                                 IF ("Payment Terms Code" <> '') AND ("Document Date" <> 0D) THEN BEGIN
                                                                   PaymentTerms.GET("Payment Terms Code");
                                                                   IF ("Document Type" IN ["Document Type"::"Credit Memo"]) AND
@@ -747,7 +743,7 @@
                                                    CaptionML=[DEU=Shortcutdimensionscode 2;
                                                               ENU=Shortcut Dimension 2 Code];
                                                    CaptionClass='1,2,2' }
-    { 31  ;   ;Customer Posting Group;Code10      ;TableRelation="Customer Posting Group";
+    { 31  ;   ;Customer Posting Group;Code20      ;TableRelation="Customer Posting Group";
                                                    CaptionML=[DEU=Debitorenbuchungsgruppe;
                                                               ENU=Customer Posting Group];
                                                    Editable=No }
@@ -895,7 +891,7 @@
 
                                                    CaptionML=[DEU=Sprachcode;
                                                               ENU=Language Code] }
-    { 43  ;   ;Salesperson Code    ;Code10        ;TableRelation=Salesperson/Purchaser;
+    { 43  ;   ;Salesperson Code    ;Code20        ;TableRelation=Salesperson/Purchaser;
                                                    OnValidate=BEGIN
                                                                 CreateDim(
                                                                   DATABASE::"Salesperson/Purchaser","Salesperson Code",
@@ -923,42 +919,33 @@
                                                    OptionCaptionML=[DEU=" ,Zahlung,Rechnung,Gutschrift,Zinsrechnung,Mahnung,Erstattung";
                                                                     ENU=" ,Payment,Invoice,Credit Memo,Finance Charge Memo,Reminder,Refund"];
                                                    OptionString=[ ,Payment,Invoice,Credit Memo,Finance Charge Memo,Reminder,Refund] }
-    { 53  ;   ;Applies-to Doc. No. ;Code20        ;OnValidate=BEGIN
+    { 53  ;   ;Applies-to Doc. No. ;Code20        ;OnValidate=VAR
+                                                                CustLedgEntry@1000 : Record 21;
+                                                              BEGIN
                                                                 IF "Applies-to Doc. No." <> '' THEN
                                                                   TESTFIELD("Bal. Account No.",'');
 
                                                                 IF ("Applies-to Doc. No." <> xRec."Applies-to Doc. No.") AND (xRec."Applies-to Doc. No." <> '') AND
                                                                    ("Applies-to Doc. No." <> '')
                                                                 THEN BEGIN
-                                                                  SetAmountToApply("Applies-to Doc. No.","Customer No.");
-                                                                  SetAmountToApply(xRec."Applies-to Doc. No.","Customer No.");
+                                                                  CustLedgEntry.SetAmountToApply("Applies-to Doc. No.","Customer No.");
+                                                                  CustLedgEntry.SetAmountToApply(xRec."Applies-to Doc. No.","Customer No.");
                                                                 END ELSE
                                                                   IF ("Applies-to Doc. No." <> xRec."Applies-to Doc. No.") AND (xRec."Applies-to Doc. No." = '') THEN
-                                                                    SetAmountToApply("Applies-to Doc. No.","Customer No.")
+                                                                    CustLedgEntry.SetAmountToApply("Applies-to Doc. No.","Customer No.")
                                                                   ELSE
                                                                     IF ("Applies-to Doc. No." <> xRec."Applies-to Doc. No.") AND ("Applies-to Doc. No." = '') THEN
-                                                                      SetAmountToApply(xRec."Applies-to Doc. No.","Customer No.");
+                                                                      CustLedgEntry.SetAmountToApply(xRec."Applies-to Doc. No.","Customer No.");
                                                               END;
 
                                                    OnLookup=VAR
+                                                              CustLedgEntry@1001 : Record 21;
+                                                              GenJnlLine@1002 : Record 81;
+                                                              GenJnlApply@1003 : Codeunit 225;
                                                               ApplyCustEntries@1000 : Page 232;
                                                             BEGIN
                                                               TESTFIELD("Bal. Account No.",'');
-                                                              CustLedgEntry.SETCURRENTKEY("Customer No.",Open,Positive,"Due Date");
-                                                              CustLedgEntry.SETRANGE("Customer No.","Bill-to Customer No.");
-                                                              CustLedgEntry.SETRANGE(Open,TRUE);
-                                                              IF "Applies-to Doc. No." <> '' THEN BEGIN
-                                                                CustLedgEntry.SETRANGE("Document Type","Applies-to Doc. Type");
-                                                                CustLedgEntry.SETRANGE("Document No.","Applies-to Doc. No.");
-                                                                IF CustLedgEntry.FINDFIRST THEN;
-                                                                CustLedgEntry.SETRANGE("Document Type");
-                                                                CustLedgEntry.SETRANGE("Document No.");
-                                                              END ELSE
-                                                                IF "Applies-to Doc. Type" <> 0 THEN BEGIN
-                                                                  CustLedgEntry.SETRANGE("Document Type","Applies-to Doc. Type");
-                                                                  IF CustLedgEntry.FINDFIRST THEN
-                                                                    CustLedgEntry.SETRANGE("Document Type");
-                                                                END;
+                                                              CustLedgEntry.SetApplyToFilters("Bill-to Customer No.","Applies-to Doc. Type","Applies-to Doc. No.",0);
 
                                                               ApplyCustEntries.SetService(Rec,CustLedgEntry,ServHeader.FIELDNO("Applies-to Doc. No."));
                                                               ApplyCustEntries.SETTABLEVIEW(CustLedgEntry);
@@ -978,7 +965,10 @@
                                                               ENU=Applies-to Doc. No.] }
     { 55  ;   ;Bal. Account No.    ;Code20        ;TableRelation=IF (Bal. Account Type=CONST(G/L Account)) "G/L Account"
                                                                  ELSE IF (Bal. Account Type=CONST(Bank Account)) "Bank Account";
-                                                   OnValidate=BEGIN
+                                                   OnValidate=VAR
+                                                                GLAcc@1000 : Record 15;
+                                                                BankAcc@1001 : Record 270;
+                                                              BEGIN
                                                                 IF "Bal. Account No." <> '' THEN
                                                                   CASE "Bal. Account Type" OF
                                                                     "Bal. Account Type"::"G/L Account":
@@ -1015,11 +1005,13 @@
     { 73  ;   ;Reason Code         ;Code10        ;TableRelation="Reason Code";
                                                    CaptionML=[DEU=Ursachencode;
                                                               ENU=Reason Code] }
-    { 74  ;   ;Gen. Bus. Posting Group;Code10     ;TableRelation="Gen. Business Posting Group";
-                                                   OnValidate=BEGIN
+    { 74  ;   ;Gen. Bus. Posting Group;Code20     ;TableRelation="Gen. Business Posting Group";
+                                                   OnValidate=VAR
+                                                                GenBusPostingGroup@1000 : Record 250;
+                                                              BEGIN
                                                                 IF "Gen. Bus. Posting Group" <> xRec."Gen. Bus. Posting Group" THEN BEGIN
-                                                                  IF GenBusPostingGrp.ValidateVatBusPostingGroup(GenBusPostingGrp,"Gen. Bus. Posting Group") THEN
-                                                                    "VAT Bus. Posting Group" := GenBusPostingGrp."Def. VAT Bus. Posting Group";
+                                                                  IF GenBusPostingGroup.ValidateVatBusPostingGroup(GenBusPostingGroup,"Gen. Bus. Posting Group") THEN
+                                                                    "VAT Bus. Posting Group" := GenBusPostingGroup."Def. VAT Bus. Posting Group";
                                                                   RecreateServLines(FIELDCAPTION("Gen. Bus. Posting Group"));
                                                                 END;
                                                               END;
@@ -1134,7 +1126,7 @@
                                                                 IF "Ship-to Country/Region Code" <> '' THEN
                                                                   "VAT Country/Region Code" := "Ship-to Country/Region Code"
                                                                 ELSE
-                                                                  "VAT Country/Region Code" := "Country/Region Code"
+                                                                  "VAT Country/Region Code" := "Country/Region Code";
                                                               END;
 
                                                    CaptionML=[DEU=Lief. an Länder-/Regionscode;
@@ -1174,13 +1166,13 @@
                                                    CaptionML=[DEU=Verfahren;
                                                               ENU=Transaction Specification] }
     { 104 ;   ;Payment Method Code ;Code10        ;TableRelation="Payment Method";
-                                                   OnValidate=BEGIN
-                                                                PaymentMethod.INIT;
-                                                                IF "Payment Method Code" <> '' THEN
-                                                                  PaymentMethod.GET("Payment Method Code");
-                                                                "Bal. Account Type" := PaymentMethod."Bal. Account Type";
-                                                                "Bal. Account No." := PaymentMethod."Bal. Account No.";
-
+                                                   OnValidate=VAR
+                                                                PaymentMethod@1000 : Record 289;
+                                                              BEGIN
+                                                                IF PaymentMethod.GET("Payment Method Code") THEN BEGIN
+                                                                  "Bal. Account Type" := PaymentMethod."Bal. Account Type";
+                                                                  "Bal. Account No." := PaymentMethod."Bal. Account No.";
+                                                                END;
                                                                 IF "Bal. Account No." <> '' THEN BEGIN
                                                                   TESTFIELD("Applies-to Doc. No.",'');
                                                                   TESTFIELD("Applies-to ID",'');
@@ -1203,11 +1195,11 @@
                                                    AccessByPermission=TableData 5790=R;
                                                    CaptionML=[DEU=Zustellercode;
                                                               ENU=Shipping Agent Code] }
-    { 107 ;   ;No. Series          ;Code10        ;TableRelation="No. Series";
+    { 107 ;   ;No. Series          ;Code20        ;TableRelation="No. Series";
                                                    CaptionML=[DEU=Nummernserie;
                                                               ENU=No. Series];
                                                    Editable=No }
-    { 108 ;   ;Posting No. Series  ;Code10        ;TableRelation="No. Series";
+    { 108 ;   ;Posting No. Series  ;Code20        ;TableRelation="No. Series";
                                                    OnValidate=BEGIN
                                                                 IF "Posting No. Series" <> '' THEN BEGIN
                                                                   ServSetup.GET;
@@ -1230,7 +1222,7 @@
 
                                                    CaptionML=[DEU=Buchungsnr.-Serie;
                                                               ENU=Posting No. Series] }
-    { 109 ;   ;Shipping No. Series ;Code10        ;TableRelation="No. Series";
+    { 109 ;   ;Shipping No. Series ;Code20        ;TableRelation="No. Series";
                                                    OnValidate=BEGIN
                                                                 IF "Shipping No. Series" <> '' THEN BEGIN
                                                                   ServSetup.GET;
@@ -1255,7 +1247,7 @@
 
                                                    CaptionML=[DEU=Steuerpflichtig;
                                                               ENU=Tax Liable] }
-    { 116 ;   ;VAT Bus. Posting Group;Code10      ;TableRelation="VAT Business Posting Group";
+    { 116 ;   ;VAT Bus. Posting Group;Code20      ;TableRelation="VAT Business Posting Group";
                                                    OnValidate=BEGIN
                                                                 IF "VAT Bus. Posting Group" <> xRec."VAT Bus. Posting Group" THEN
                                                                   RecreateServLines(FIELDCAPTION("VAT Bus. Posting Group"));
@@ -1269,6 +1261,7 @@
                                                                     ENU=Never,Optional,Always];
                                                    OptionString=Never,Optional,Always }
     { 118 ;   ;Applies-to ID       ;Code50        ;OnValidate=VAR
+                                                                CustLedgEntry@1002 : Record 21;
                                                                 TempCustLedgEntry@1000 : TEMPORARY Record 21;
                                                                 CustEntrySetApplID@1001 : Codeunit 101;
                                                               BEGIN
@@ -1329,6 +1322,7 @@
                                                    MaxValue=100 }
     { 120 ;   ;Status              ;Option        ;OnValidate=VAR
                                                                 JobQueueEntry@1000 : Record 472;
+                                                                RepairStatus@1001 : Record 5927;
                                                               BEGIN
                                                                 ServItemLine.RESET;
                                                                 ServItemLine.SETRANGE("Document Type","Document Type");
@@ -1461,18 +1455,7 @@
                                                                     IF ("Contact No." = '') AND ("Customer No." = '') THEN BEGIN
                                                                       IF NOT ServLine.ISEMPTY THEN
                                                                         ERROR(Text050,FIELDCAPTION("Contact No."));
-                                                                      INIT;
-                                                                      ServSetup.GET;
-                                                                      InitRecord;
-                                                                      "No. Series" := xRec."No. Series";
-                                                                      IF xRec."Shipping No." <> '' THEN BEGIN
-                                                                        "Shipping No. Series" := xRec."Shipping No. Series";
-                                                                        "Shipping No." := xRec."Shipping No.";
-                                                                      END;
-                                                                      IF xRec."Posting No." <> '' THEN BEGIN
-                                                                        "Posting No. Series" := xRec."Posting No. Series";
-                                                                        "Posting No." := xRec."Posting No.";
-                                                                      END;
+                                                                      InitRecordFromContact;
                                                                       EXIT;
                                                                     END;
                                                                   END ELSE BEGIN
@@ -1483,11 +1466,7 @@
 
                                                                 IF ("Customer No." <> '') AND ("Contact No." <> '') THEN BEGIN
                                                                   Cont.GET("Contact No.");
-                                                                  ContBusinessRelation.RESET;
-                                                                  ContBusinessRelation.SETCURRENTKEY("Link to Table","No.");
-                                                                  ContBusinessRelation.SETRANGE("Link to Table",ContBusinessRelation."Link to Table"::Customer);
-                                                                  ContBusinessRelation.SETRANGE("No.","Customer No.");
-                                                                  IF ContBusinessRelation.FINDFIRST AND
+                                                                  IF ContBusinessRelation.FindByRelation(ContBusinessRelation."Link to Table"::Customer,"Customer No.") AND
                                                                      (ContBusinessRelation."Contact No." <> Cont."Company No.")
                                                                   THEN
                                                                     ERROR(Text038,Cont."No.",Cont.Name,"Customer No.");
@@ -1503,16 +1482,11 @@
                                                               IF "Customer No." <> '' THEN
                                                                 IF Cont.GET("Contact No.") THEN
                                                                   Cont.SETRANGE("Company No.",Cont."Company No.")
-                                                                ELSE BEGIN
-                                                                  ContBusinessRelation.RESET;
-                                                                  ContBusinessRelation.SETCURRENTKEY("Link to Table","No.");
-                                                                  ContBusinessRelation.SETRANGE("Link to Table",ContBusinessRelation."Link to Table"::Customer);
-                                                                  ContBusinessRelation.SETRANGE("No.","Customer No.");
-                                                                  IF ContBusinessRelation.FINDFIRST THEN
+                                                                ELSE
+                                                                  IF ContBusinessRelation.FindByRelation(ContBusinessRelation."Link to Table"::Customer,"Customer No.") THEN
                                                                     Cont.SETRANGE("Company No.",ContBusinessRelation."Contact No.")
                                                                   ELSE
                                                                     Cont.SETRANGE("No.",'');
-                                                                END;
 
                                                               IF "Contact No." <> '' THEN
                                                                 IF Cont.GET("Contact No.") THEN ;
@@ -1543,18 +1517,7 @@
                                                                     IF ("Bill-to Contact No." = '') AND ("Bill-to Customer No." = '') THEN BEGIN
                                                                       IF NOT ServLine.ISEMPTY THEN
                                                                         ERROR(Text050,FIELDCAPTION("Bill-to Contact No."));
-                                                                      INIT;
-                                                                      ServSetup.GET;
-                                                                      InitRecord;
-                                                                      "No. Series" := xRec."No. Series";
-                                                                      IF xRec."Shipping No." <> '' THEN BEGIN
-                                                                        "Shipping No. Series" := xRec."Shipping No. Series";
-                                                                        "Shipping No." := xRec."Shipping No.";
-                                                                      END;
-                                                                      IF xRec."Posting No." <> '' THEN BEGIN
-                                                                        "Posting No. Series" := xRec."Posting No. Series";
-                                                                        "Posting No." := xRec."Posting No.";
-                                                                      END;
+                                                                      InitRecordFromContact;
                                                                       EXIT;
                                                                     END;
                                                                   END ELSE BEGIN
@@ -1565,11 +1528,7 @@
 
                                                                 IF ("Bill-to Customer No." <> '') AND ("Bill-to Contact No." <> '') THEN BEGIN
                                                                   Cont.GET("Bill-to Contact No.");
-                                                                  ContBusinessRelation.RESET;
-                                                                  ContBusinessRelation.SETCURRENTKEY("Link to Table","No.");
-                                                                  ContBusinessRelation.SETRANGE("Link to Table",ContBusinessRelation."Link to Table"::Customer);
-                                                                  ContBusinessRelation.SETRANGE("No.","Bill-to Customer No.");
-                                                                  IF ContBusinessRelation.FINDFIRST AND
+                                                                  IF ContBusinessRelation.FindByRelation(ContBusinessRelation."Link to Table"::Customer,"Bill-to Customer No.") AND
                                                                      (ContBusinessRelation."Contact No." <> Cont."Company No.")
                                                                   THEN
                                                                     ERROR(Text038,Cont."No.",Cont.Name,"Bill-to Customer No.");
@@ -1585,16 +1544,11 @@
                                                               IF "Bill-to Customer No." <> '' THEN
                                                                 IF Cont.GET("Bill-to Contact No.") THEN
                                                                   Cont.SETRANGE("Company No.",Cont."Company No.")
-                                                                ELSE BEGIN
-                                                                  ContBusinessRelation.RESET;
-                                                                  ContBusinessRelation.SETCURRENTKEY("Link to Table","No.");
-                                                                  ContBusinessRelation.SETRANGE("Link to Table",ContBusinessRelation."Link to Table"::Customer);
-                                                                  ContBusinessRelation.SETRANGE("No.","Bill-to Customer No.");
-                                                                  IF ContBusinessRelation.FINDFIRST THEN
+                                                                ELSE
+                                                                  IF ContBusinessRelation.FindByRelation(ContBusinessRelation."Link to Table"::Customer,"Bill-to Customer No.") THEN
                                                                     Cont.SETRANGE("Company No.",ContBusinessRelation."Contact No.")
                                                                   ELSE
                                                                     Cont.SETRANGE("No.",'');
-                                                                END;
 
                                                               IF "Bill-to Contact No." <> '' THEN
                                                                 IF Cont.GET("Bill-to Contact No.") THEN ;
@@ -1742,7 +1696,13 @@
     { 5915;   ;Phone No.           ;Text30        ;ExtendedDatatype=Phone No.;
                                                    CaptionML=[DEU=Telefonnr.;
                                                               ENU=Phone No.] }
-    { 5916;   ;E-Mail              ;Text80        ;ExtendedDatatype=E-Mail;
+    { 5916;   ;E-Mail              ;Text80        ;OnValidate=VAR
+                                                                MailManagement@1000 : Codeunit 9520;
+                                                              BEGIN
+                                                                MailManagement.ValidateEmailAddressField("E-Mail");
+                                                              END;
+
+                                                   ExtendedDatatype=E-Mail;
                                                    CaptionML=[DEU=E-Mail;
                                                               ENU=Email] }
     { 5917;   ;Phone No. 2         ;Text30        ;ExtendedDatatype=Phone No.;
@@ -2011,17 +1971,20 @@
                                                                                                                  Customer No.=FIELD(Customer No.),
                                                                                                                  Ship-to Code=FIELD(Ship-to Code),
                                                                                                                  Bill-to Customer No.=FIELD(Bill-to Customer No.));
-                                                   OnValidate=BEGIN
+                                                   OnValidate=VAR
+                                                                ServContractHeader@1001 : Record 5965;
+                                                                ServContractLine@1000 : Record 5964;
+                                                              BEGIN
                                                                 IF "Contract No." <> xRec."Contract No." THEN BEGIN
                                                                   IF "Contract No." <> '' THEN BEGIN
                                                                     TESTFIELD("Order Date");
-                                                                    ServContract.GET(ServContract."Contract Type"::Contract,"Contract No.");
-                                                                    IF ServContract.Status <> ServContract.Status::Signed THEN
+                                                                    ServContractHeader.GET(ServContractHeader."Contract Type"::Contract,"Contract No.");
+                                                                    IF ServContractHeader.Status <> ServContractHeader.Status::Signed THEN
                                                                       ERROR(Text041,"Contract No.");
-                                                                    IF ServContract."Starting Date" > "Order Date" THEN
+                                                                    IF ServContractHeader."Starting Date" > "Order Date" THEN
                                                                       ERROR(Text042,"Contract No.");
-                                                                    IF (ServContract."Expiration Date" <> 0D) AND
-                                                                       (ServContract."Expiration Date" < "Order Date")
+                                                                    IF (ServContractHeader."Expiration Date" <> 0D) AND
+                                                                       (ServContractHeader."Expiration Date" < "Order Date")
                                                                     THEN
                                                                       ERROR(Text043,"Contract No.");
                                                                   END;
@@ -2045,13 +2008,13 @@
                                                                   IF "Contract No." <> '' THEN BEGIN
                                                                     TESTFIELD("Customer No.");
                                                                     TESTFIELD("Bill-to Customer No.");
-                                                                    "Default Response Time (Hours)" := ServContract."Response Time (Hours)";
-                                                                    TESTFIELD("Ship-to Code",ServContract."Ship-to Code");
-                                                                    "Service Order Type" := ServContract."Service Order Type";
-                                                                    VALIDATE("Currency Code",ServContract."Currency Code");
-                                                                    "Max. Labor Unit Price" := ServContract."Max. Labor Unit Price";
-                                                                    "Your Reference" := ServContract."Your Reference";
-                                                                    "Service Zone Code" := ServContract."Service Zone Code";
+                                                                    "Default Response Time (Hours)" := ServContractHeader."Response Time (Hours)";
+                                                                    TESTFIELD("Ship-to Code",ServContractHeader."Ship-to Code");
+                                                                    "Service Order Type" := ServContractHeader."Service Order Type";
+                                                                    VALIDATE("Currency Code",ServContractHeader."Currency Code");
+                                                                    "Max. Labor Unit Price" := ServContractHeader."Max. Labor Unit Price";
+                                                                    "Your Reference" := ServContractHeader."Your Reference";
+                                                                    "Service Zone Code" := ServContractHeader."Service Zone Code";
                                                                   END;
                                                                 END;
 
@@ -2064,29 +2027,31 @@
                                                                     DATABASE::"Responsibility Center","Responsibility Center");
                                                               END;
 
-                                                   OnLookup=BEGIN
-                                                              IF "Contract No." <> '' THEN BEGIN
-                                                                IF ServContract.GET(ServContract."Contract Type"::Contract,"Contract No.") THEN
-                                                                  ServContractList.SETRECORD(ServContract);
-                                                              END;
+                                                   OnLookup=VAR
+                                                              ServContractHeader@1000 : Record 5965;
+                                                              ServContractList@1001 : Page 6051;
+                                                            BEGIN
+                                                              IF "Contract No." <> '' THEN
+                                                                IF ServContractHeader.GET(ServContractHeader."Contract Type"::Contract,"Contract No.") THEN
+                                                                  ServContractList.SETRECORD(ServContractHeader);
 
-                                                              ServContract.RESET;
-                                                              ServContract.FILTERGROUP(2);
-                                                              ServContract.SETCURRENTKEY("Customer No.","Ship-to Code");
-                                                              ServContract.SETRANGE("Customer No.","Customer No.");
-                                                              ServContract.SETRANGE("Ship-to Code","Ship-to Code");
-                                                              ServContract.SETRANGE("Contract Type",ServContract."Contract Type"::Contract);
-                                                              ServContract.SETRANGE("Bill-to Customer No.","Bill-to Customer No.");
-                                                              ServContract.SETRANGE(Status,ServContract.Status::Signed);
-                                                              ServContract.SETFILTER("Starting Date",'<=%1',"Order Date");
-                                                              ServContract.SETFILTER("Expiration Date",'>=%1 | =%2',"Order Date",0D);
-                                                              ServContract.FILTERGROUP(0);
+                                                              ServContractHeader.RESET;
+                                                              ServContractHeader.FILTERGROUP(2);
+                                                              ServContractHeader.SETCURRENTKEY("Customer No.","Ship-to Code");
+                                                              ServContractHeader.SETRANGE("Customer No.","Customer No.");
+                                                              ServContractHeader.SETRANGE("Ship-to Code","Ship-to Code");
+                                                              ServContractHeader.SETRANGE("Contract Type",ServContractHeader."Contract Type"::Contract);
+                                                              ServContractHeader.SETRANGE("Bill-to Customer No.","Bill-to Customer No.");
+                                                              ServContractHeader.SETRANGE(Status,ServContractHeader.Status::Signed);
+                                                              ServContractHeader.SETFILTER("Starting Date",'<=%1',"Order Date");
+                                                              ServContractHeader.SETFILTER("Expiration Date",'>=%1 | =%2',"Order Date",0D);
+                                                              ServContractHeader.FILTERGROUP(0);
                                                               CLEAR(ServContractList);
-                                                              ServContractList.SETTABLEVIEW(ServContract);
+                                                              ServContractList.SETTABLEVIEW(ServContractHeader);
                                                               ServContractList.LOOKUPMODE(TRUE);
                                                               IF ServContractList.RUNMODAL = ACTION::LookupOK THEN BEGIN
-                                                                ServContractList.GETRECORD(ServContract);
-                                                                VALIDATE("Contract No.",ServContract."Contract No.");
+                                                                ServContractList.GETRECORD(ServContractHeader);
+                                                                VALIDATE("Contract No.",ServContractHeader."Contract No.");
                                                               END;
                                                             END;
 
@@ -2112,7 +2077,13 @@
                                                               ENU=Contract Filter] }
     { 5955;   ;Ship-to Fax No.     ;Text30        ;CaptionML=[DEU=Lief. an Faxnr.;
                                                               ENU=Ship-to Fax No.] }
-    { 5956;   ;Ship-to E-Mail      ;Text80        ;ExtendedDatatype=E-Mail;
+    { 5956;   ;Ship-to E-Mail      ;Text80        ;OnValidate=VAR
+                                                                MailManagement@1000 : Codeunit 9520;
+                                                              BEGIN
+                                                                MailManagement.ValidateEmailAddressField("Ship-to E-Mail");
+                                                              END;
+
+                                                   ExtendedDatatype=E-Mail;
                                                    CaptionML=[DEU=Lief. an E-Mail;
                                                               ENU=Ship-to Email] }
     { 5957;   ;Resource Group Filter;Code20       ;FieldClass=FlowFilter;
@@ -2130,9 +2101,11 @@
                                                    CaptionML=[DEU=Servicegebietsfilter;
                                                               ENU=Service Zone Filter] }
     { 5968;   ;Service Zone Code   ;Code10        ;TableRelation="Service Zone".Code;
-                                                   OnValidate=BEGIN
-                                                                IF ShiptoAddr.GET("Customer No.","Ship-to Code") THEN
-                                                                  "Service Zone Code" := ShiptoAddr."Service Zone Code"
+                                                   OnValidate=VAR
+                                                                ShipToAddr@1000 : Record 222;
+                                                              BEGIN
+                                                                IF ShipToAddr.GET("Customer No.","Ship-to Code") THEN
+                                                                  "Service Zone Code" := ShipToAddr."Service Zone Code"
                                                                 ELSE
                                                                   IF Cust.GET("Customer No.") THEN
                                                                     "Service Zone Code" := Cust."Service Zone Code"
@@ -2154,38 +2127,13 @@
     { 9000;   ;Assigned User ID    ;Code50        ;TableRelation="User Setup";
                                                    OnValidate=BEGIN
                                                                 IF NOT UserSetupMgt.CheckRespCenter2(2,"Responsibility Center","Assigned User ID") THEN
-                                                                  ERROR(
-                                                                    Text060,"Assigned User ID",
-                                                                    RespCenter.TABLECAPTION,UserSetupMgt.GetServiceFilter2("Assigned User ID"));
+                                                                  ERROR(Text060,"Assigned User ID",UserSetupMgt.GetServiceFilter2("Assigned User ID"));
                                                               END;
 
                                                    CaptionML=[DEU=Zugewiesene Benutzer-ID;
                                                               ENU=Assigned User ID] }
     { 9001;   ;Quote No.           ;Code20        ;CaptionML=[DEU=Angebotsnr.;
                                                               ENU=Quote No.] }
-    { 5157894;;Payment Bank Code   ;Code10        ;TableRelation="Customer Bank Account".Code WHERE (Customer No.=FIELD(Bill-to Customer No.));
-                                                   OnValidate=BEGIN
-                                                                // gbedv OPP -------------------------------------------------- BEGIN
-                                                                "Mandate ID" := '';
-                                                                // gbedv OPP -------------------------------------------------- END
-                                                              END;
-
-                                                   CaptionML=[DEU=Bankkonto Zahlung;
-                                                              ENU=Payment Bank Code];
-                                                   Description=PMT }
-    { 5157895;;Mandate ID          ;Code35        ;TableRelation="Bank Account Mandate"."Mandate ID" WHERE (Account Type=CONST(Customer),
-                                                                                                            Account No.=FIELD(Bill-to Customer No.));
-                                                   OnValidate=VAR
-                                                                PmtTools@5157802 : Codeunit 5157892;
-                                                              BEGIN
-                                                                // gbedv OPP -------------------------------------------------- BEGIN
-                                                                PmtTools.ValidateMandate("Mandate ID","Posting Date",0,"Payment Bank Code");
-                                                                // gbedv OPP -------------------------------------------------- END
-                                                              END;
-
-                                                   CaptionML=[DEU=Mandatsreferenz;
-                                                              ENU=Mandate ID];
-                                                   Description=PMT }
   }
   KEYS
   {
@@ -2204,7 +2152,7 @@
   CODE
   {
     VAR
-      Text000@1000 : TextConst '@@@="%1=Responsibility center table caption;%2=User management service filter;";DEU=Sie können diesen Beleg nicht löschen. Ihre Benutzereinrichtung lässt nur %1 %2 zu.;ENU=You cannot delete this document. Your identification is set up to process from %1 %2 only.';
+      Text000@1000 : TextConst '@@@="%1=User management service filter;";DEU=Sie können diesen Beleg nicht löschen. Ihre Benutzereinrichtung lässt nur den Zuständigkeitseinheitencode %1 zu.;ENU=You cannot delete this document. Your identification is set up to process from Responsibility Center %1 only.';
       Text001@1001 : TextConst 'DEU=Eine Änderung von %1 im Servicekopf %2 ändert keine bestehenden Servicezeilen.\Sie müssen die vorhandenen Servicezeilen manuell aktualisieren.;ENU=Changing %1 in service header %2 will not update the existing service lines.\You must update the existing service lines manually.';
       Text003@1003 : TextConst '@@@="%1=Customer number field caption;%2=Document type;%3=Number field caption;%4=Number;%5=Contract number field caption;%6=Contract number; ";DEU=Sie können die %1 nicht ändern, da sich %2 %3 %4 auf einen %5 %6 bezieht.;ENU=You cannot change the %1 because the %2 %3 %4 is associated with a %5 %6.';
       Text004@1004 : TextConst 'DEU=Wenn Sie %1 ändern, werden die vorhandene Serviceartikelzeile und die Servicezeile gelöscht.\Möchten Sie %1 ändern?;ENU=When you change the %1 the existing Service item line and service line will be deleted.\Do you want to change the %1?';
@@ -2225,24 +2173,9 @@
       ServHeader@1025 : Record 5900;
       ServLine@1026 : Record 5902;
       ServItemLine@1027 : Record 5901;
-      ShiptoAddr@1028 : Record 222;
-      ServOrderAlloc@1029 : Record 5950;
-      ServCommentLine@1030 : Record 5906;
       PostCode@1031 : Record 225;
-      GenBusPostingGrp@1032 : Record 250;
       CurrExchRate@1033 : Record 330;
       GLSetup@1034 : Record 98;
-      RespCenter@1035 : Record 5714;
-      ServContract@1036 : Record 5965;
-      ServContractLine@1072 : Record 5964;
-      RepairStatus@1058 : Record 5927;
-      Loaner@1066 : Record 5913;
-      GLAcc@1006 : Record 15;
-      GenJnlLine@1014 : Record 81;
-      BankAcc@1049 : Record 270;
-      PaymentTerms@1074 : Record 3;
-      PaymentMethod@1067 : Record 289;
-      CustLedgEntry@1086 : Record 21;
       ServShptHeader@1085 : Record 5990;
       ServInvHeader@1084 : Record 5992;
       ServCrMemoHeader@1077 : Record 5994;
@@ -2252,13 +2185,9 @@
       DimMgt@1038 : Codeunit 408;
       NoSeriesMgt@1039 : Codeunit 396;
       ServLogMgt@1040 : Codeunit 5906;
-      CustCheckCreditLimit@1041 : Codeunit 312;
-      TransferExtendedText@1042 : Codeunit 378;
       UserSetupMgt@1043 : Codeunit 5700;
       NotifyCust@1044 : Codeunit 5915;
-      GenJnlApply@1009 : Codeunit 225;
       ServPost@1101 : Codeunit 5980;
-      ServContractList@1071 : Page 6051;
       CurrencyDate@1046 : Date;
       TempLinkToServItem@1047 : Boolean;
       HideValidationDialog@1048 : Boolean;
@@ -2293,7 +2222,7 @@
       Text055@1079 : TextConst 'DEU=Sie haben das Feld %1 geändert. Die Neuberechnung der MwSt. kann Differenzen im Dezimalbereich hervorrufen. Daher müssen Sie anschließend die Beträge überprüfen. Möchten Sie das Feld ''%2'' in den Zeilen aktualisieren, um den neuen Wert von ''%1'' zu berücksichtigen?;ENU=You have modified the %1 field. Note that the recalculation of VAT may cause penny differences, so you must check the amounts afterwards. Do you want to update the %2 field on the lines to reflect the new value of %1?';
       Text057@1103 : TextConst 'DEU=Beim Ändern von %1 wird die vorhandene Servicezeile gelöscht.\Möchten Sie %1 ändern?;ENU=When you change the %1 the existing service line will be deleted.\Do you want to change the %1?';
       Text058@1088 : TextConst '@@@="%1=Currency code field caption;%2=Document type;%3=Number;%4=Contract number;";DEU=%1 kann nicht geändert werden, weil %2 %3 mit Vertrag %4 verknüpft ist.;ENU=You cannot change %1 because %2 %3 is linked to Contract %4.';
-      Text060@1154 : TextConst '@@@="%1=Assigned user ID;%2=Responsibility Center table caption;%2=User management service filter assigned user id;";DEU=%1 ist nur für die Verarbeitung von %2 %3 eingerichtet.;ENU=%1 is set up to process from %2 %3 only.';
+      Text060@1154 : TextConst '@@@="%1=Assigned user ID;%2=User management service filter assigned user id;";DEU=Zuständigkeitseinheitencode lässt nur die Verarbeitung von %1 %2 zu.;ENU=Responsibility Center is set up to process from %1 %2 only.';
       Text061@1099 : TextConst 'DEU=Sie haben unter Umständen eine Dimension geändert.\\Möchten Sie die Zeilen aktualisieren?;ENU=You may have changed a dimension.\\Do you want to update the lines?';
       Text062@1087 : TextConst 'DEU=Für ''%1'' ist eine offene Lagerkommissionierung vorhanden. Außerdem ist ''%2'' auf ''%3'' festgelegt.\\Buchen oder löschen Sie zunächst die Lagerkommissionierung, oder legen Sie ''%2'' auf ''Teillieferung'' fest.;ENU=An open inventory pick exists for the %1 and because %2 is %3.\\You must first post or delete the inventory pick or change %2 to Partial.';
       Text063@1102 : TextConst 'DEU=Für ''%1'' ist ein offener Warenausgang vorhanden, und ''%2'' ist auf ''%3'' festgelegt.\\Fügen Sie die Artikel dem vorhandenen Warenausgang als neue Zeilen hinzu, oder legen Sie ''%2'' auf ''Teillieferung'' fest.;ENU=An open warehouse shipment exists for the %1 and %2 is %3.\\You must add the item(s) as new line(s) to the existing warehouse shipment or change %2 to Partial.';
@@ -2345,6 +2274,7 @@
       No[4] := No4;
       TableID[5] := Type5;
       No[5] := No5;
+      OnAfterCreateDimTableIDs(Rec,CurrFieldNo,TableID,No);
 
       "Shortcut Dimension 1 Code" := '';
       "Shortcut Dimension 2 Code" := '';
@@ -2356,8 +2286,8 @@
       END;
 
       "Dimension Set ID" :=
-        DimMgt.GetDefaultDimID(
-          TableID,No,SourceCodeSetup."Service Management",
+        DimMgt.GetRecDefaultDimID(
+          Rec,CurrFieldNo,TableID,No,SourceCodeSetup."Service Management",
           "Shortcut Dimension 1 Code","Shortcut Dimension 2 Code",ContractDimensionSetID,DATABASE::"Service Contract Header");
 
       IF ("Dimension Set ID" <> OldDimSetID) AND (ServItemLineExists OR ServLineExists) THEN BEGIN
@@ -2366,6 +2296,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE UpdateAllLineDim@41(NewParentDimSetID@1000 : Integer;OldParentDimSetID@1001 : Integer);
     VAR
       NewDimSetID@1002 : Integer;
@@ -2461,7 +2392,7 @@
                 ServLine.MODIFY;
               END;
               TempServLine.INSERT;
-              RecreateReservEntry(ServLine,0,TRUE);
+              CopyReservEntryToTemp(ServLine);
             UNTIL ServLine.NEXT = 0;
 
             IF "Location Code" <> xRec."Location Code" THEN
@@ -2600,11 +2531,14 @@
                   ServLine.VALIDATE("Shipping Agent Service Code","Shipping Agent Service Code");
                   ServLine.MODIFY(TRUE);
                 END;
+              ELSE
+                OnUpdateServLineByChangedFieldName(ServHeader,ServLine,ChangedFieldName);
             END;
           UNTIL ServLine.NEXT = 0;
       END;
     END;
 
+    [External]
     PROCEDURE TestMandatoryFields@9(VAR PassedServLine@1002 : Record 5902);
     BEGIN
       ServSetup.GET;
@@ -2685,6 +2619,7 @@
           UNTIL ServLine.NEXT = 0;
     END;
 
+    [External]
     PROCEDURE UpdateResponseDateTime@3();
     BEGIN
       ServItemLine.RESET;
@@ -2787,11 +2722,13 @@
       END;
     END;
 
+    [External]
     PROCEDURE SetHideValidationDialog@14(NewHideValidationDialog@1000 : Boolean);
     BEGIN
       HideValidationDialog := NewHideValidationDialog;
     END;
 
+    [External]
     PROCEDURE SetValidatingFromLines@17(NewValidatingFromLines@1000 : Boolean);
     BEGIN
       ValidatingFromLines := NewValidatingFromLines;
@@ -2852,16 +2789,11 @@
         END ELSE BEGIN
           IF Cust."Primary Contact No." <> '' THEN
             "Contact No." := Cust."Primary Contact No."
-          ELSE BEGIN
-            ContBusRel.RESET;
-            ContBusRel.SETCURRENTKEY("Link to Table","No.");
-            ContBusRel.SETRANGE("Link to Table",ContBusRel."Link to Table"::Customer);
-            ContBusRel.SETRANGE("No.","Customer No.");
-            IF ContBusRel.FINDFIRST THEN
+          ELSE
+            IF ContBusRel.FindByRelation(ContBusRel."Link to Table"::Customer,"Customer No.") THEN
               "Contact No." := ContBusRel."Contact No."
             ELSE
               "Contact No." := '';
-          END;
           "Contact Name" := Cust.Contact;
         END;
       END;
@@ -2882,16 +2814,11 @@
         END ELSE BEGIN
           IF Cust."Primary Contact No." <> '' THEN
             "Bill-to Contact No." := Cust."Primary Contact No."
-          ELSE BEGIN
-            ContBusRel.RESET;
-            ContBusRel.SETCURRENTKEY("Link to Table","No.");
-            ContBusRel.SETRANGE("Link to Table",ContBusRel."Link to Table"::Customer);
-            ContBusRel.SETRANGE("No.","Bill-to Customer No.");
-            IF ContBusRel.FINDFIRST THEN
+          ELSE
+            IF ContBusRel.FindByRelation(ContBusRel."Link to Table"::Customer,"Bill-to Customer No.") THEN
               "Bill-to Contact No." := ContBusRel."Contact No."
             ELSE
               "Bill-to Contact No." := '';
-          END;
           "Bill-to Contact" := Cust.Contact;
         END;
       END;
@@ -2922,11 +2849,7 @@
         ELSE
           "Contact Name" := '';
 
-      ContBusinessRelation.RESET;
-      ContBusinessRelation.SETCURRENTKEY("Link to Table","No.");
-      ContBusinessRelation.SETRANGE("Link to Table",ContBusinessRelation."Link to Table"::Customer);
-      ContBusinessRelation.SETRANGE("Contact No.",Cont."Company No.");
-      IF ContBusinessRelation.FINDFIRST THEN BEGIN
+      IF ContBusinessRelation.FindByContact(ContBusinessRelation."Link to Table"::Customer,Cont."Company No.") THEN BEGIN
         IF ("Customer No." <> '') AND
            ("Customer No." <> ContBusinessRelation."No.")
         THEN
@@ -2944,6 +2867,8 @@
          ("Bill-to Customer No." = '')
       THEN
         VALIDATE("Bill-to Contact No.","Contact No.");
+
+      OnAfterUpdateCust(Rec);
     END;
 
     LOCAL PROCEDURE UpdateBillToCust@26(ContactNo@1000 : Code[20]);
@@ -2966,11 +2891,7 @@
         EXIT;
       END;
 
-      ContBusinessRelation.RESET;
-      ContBusinessRelation.SETCURRENTKEY("Link to Table","No.");
-      ContBusinessRelation.SETRANGE("Link to Table",ContBusinessRelation."Link to Table"::Customer);
-      ContBusinessRelation.SETRANGE("Contact No.",Cont."Company No.");
-      IF ContBusinessRelation.FINDFIRST THEN BEGIN
+      IF ContBusinessRelation.FindByContact(ContBusinessRelation."Link to Table"::Customer,Cont."Company No.") THEN BEGIN
         IF "Bill-to Customer No." = '' THEN BEGIN
           SkipBillToContact := TRUE;
           VALIDATE("Bill-to Customer No.",ContBusinessRelation."No.");
@@ -3000,17 +2921,14 @@
         IF GETFILTER("Contact No.") <> '' THEN
           IF GETRANGEMIN("Contact No.") = GETRANGEMAX("Contact No.") THEN BEGIN
             Cont.GET(GETRANGEMIN("Contact No."));
-            ContBusinessRelation.RESET;
-            ContBusinessRelation.SETCURRENTKEY("Link to Table","No.");
-            ContBusinessRelation.SETRANGE("Link to Table",ContBusinessRelation."Link to Table"::Customer);
-            ContBusinessRelation.SETRANGE("Contact No.",Cont."Company No.");
-            IF ContBusinessRelation.FINDFIRST THEN BEGIN
+            IF ContBusinessRelation.FindByContact(ContBusinessRelation."Link to Table"::Customer,Cont."Company No.") THEN BEGIN
               ServHeader."Bill-to Customer No." := ContBusinessRelation."No.";
               CustCheckCreditLimit.ServiceHeaderCheck(ServHeader);
             END;
           END;
     END;
 
+    [External]
     PROCEDURE UpdateServiceOrderChangeLog@22(VAR OldServHeader@1000 : Record 5900);
     BEGIN
       IF Status <> OldServHeader.Status THEN
@@ -3033,6 +2951,7 @@
       EXIT(ServSetup."Posted Service Invoice Nos.");
     END;
 
+    [External]
     PROCEDURE InitRecord@32();
     BEGIN
       CASE "Document Type" OF
@@ -3093,6 +3012,24 @@
           "Responsibility Center" := UserSetupMgt.GetRespCenter(2,"Responsibility Center")
       ELSE
         "Responsibility Center" := UserSetupMgt.GetServiceFilter;
+
+      OnAfterInitRecord(Rec);
+    END;
+
+    LOCAL PROCEDURE InitRecordFromContact@43();
+    BEGIN
+      INIT;
+      ServSetup.GET;
+      InitRecord;
+      "No. Series" := xRec."No. Series";
+      IF xRec."Shipping No." <> '' THEN BEGIN
+        "Shipping No. Series" := xRec."Shipping No. Series";
+        "Shipping No." := xRec."Shipping No.";
+      END;
+      IF xRec."Posting No." <> '' THEN BEGIN
+        "Posting No. Series" := xRec."Posting No. Series";
+        "Posting No." := xRec."Posting No.";
+      END;
     END;
 
     LOCAL PROCEDURE GetCust@30(CustNo@1000 : Code[20]);
@@ -3121,32 +3058,39 @@
       IF "Document Type" = "Document Type"::"Credit Memo" THEN BEGIN
         IF "Location Code" <> '' THEN BEGIN
           Location.GET("Location Code");
-          "Ship-to Name" := Location.Name;
-          "Ship-to Name 2" := Location."Name 2";
-          "Ship-to Address" := Location.Address;
-          "Ship-to Address 2" := Location."Address 2";
-          "Ship-to City" := Location.City;
-          "Ship-to Post Code" := Location."Post Code";
-          "Ship-to County" := Location.County;
-          "Ship-to Country/Region Code" := Location."Country/Region Code";
+          SetShipToAddress(
+            Location.Name,Location."Name 2",Location.Address,Location."Address 2",
+            Location.City,Location."Post Code",Location.County,Location."Country/Region Code");
           "Ship-to Contact" := Location.Contact;
         END ELSE BEGIN
           CompanyInfo.GET;
           "Ship-to Code" := '';
-          "Ship-to Name" := CompanyInfo."Ship-to Name";
-          "Ship-to Name 2" := CompanyInfo."Ship-to Name 2";
-          "Ship-to Address" := CompanyInfo."Ship-to Address";
-          "Ship-to Address 2" := CompanyInfo."Ship-to Address 2";
-          "Ship-to City" := CompanyInfo."Ship-to City";
-          "Ship-to Post Code" := CompanyInfo."Ship-to Post Code";
-          "Ship-to County" := CompanyInfo."Ship-to County";
-          "Ship-to Country/Region Code" := CompanyInfo."Ship-to Country/Region Code";
+          SetShipToAddress(
+            CompanyInfo."Ship-to Name",CompanyInfo."Ship-to Name 2",CompanyInfo."Ship-to Address",CompanyInfo."Ship-to Address 2",
+            CompanyInfo."Ship-to City",CompanyInfo."Ship-to Post Code",CompanyInfo."Ship-to County",
+            CompanyInfo."Ship-to Country/Region Code");
           "Ship-to Contact" := CompanyInfo."Ship-to Contact";
         END;
         "VAT Country/Region Code" := "Country/Region Code";
       END;
+
+      OnAfterUpdateShipToAddress(Rec);
     END;
 
+    [External]
+    PROCEDURE SetShipToAddress@117(ShipToName@1000 : Text[50];ShipToName2@1001 : Text[50];ShipToAddress@1002 : Text[50];ShipToAddress2@1003 : Text[50];ShipToCity@1004 : Text[30];ShipToPostCode@1005 : Code[20];ShipToCounty@1006 : Text[30];ShipToCountryRegionCode@1007 : Code[10]);
+    BEGIN
+      "Ship-to Name" := ShipToName;
+      "Ship-to Name 2" := ShipToName2;
+      "Ship-to Address" := ShipToAddress;
+      "Ship-to Address 2" := ShipToAddress2;
+      "Ship-to City" := ShipToCity;
+      "Ship-to Post Code" := ShipToPostCode;
+      "Ship-to County" := ShipToCounty;
+      VALIDATE("Ship-to Country/Region Code",ShipToCountryRegionCode);
+    END;
+
+    [External]
     PROCEDURE ConfirmDeletion@36() : Boolean;
     BEGIN
       ServPost.TestDeleteHeader(Rec,ServShptHeader,ServInvHeader,ServCrMemoHeader);
@@ -3174,56 +3118,34 @@
       EXIT(TRUE);
     END;
 
-    PROCEDURE SetAmountToApply@35(AppliesToDocNo@1000 : Code[20];CurstomerNo@1001 : Code[20]);
-    VAR
-      CustLedgEntry@1002 : Record 21;
+    LOCAL PROCEDURE CopyReservEntryToTemp@44(OldServLine@1001 : Record 5902);
     BEGIN
-      CustLedgEntry.SETCURRENTKEY("Document No.");
-      CustLedgEntry.SETRANGE("Document No.",AppliesToDocNo);
-      CustLedgEntry.SETRANGE("Customer No.",CurstomerNo);
-      CustLedgEntry.SETRANGE(Open,TRUE);
-      IF CustLedgEntry.FINDFIRST THEN BEGIN
-        IF CustLedgEntry."Amount to Apply" = 0 THEN BEGIN
-          CustLedgEntry.CALCFIELDS("Remaining Amount");
-          CustLedgEntry."Amount to Apply" := CustLedgEntry."Remaining Amount";
-        END ELSE
-          CustLedgEntry."Amount to Apply" := 0;
-        CODEUNIT.RUN(CODEUNIT::"Cust. Entry-Edit",CustLedgEntry);
-      END;
+      ReservEntry.RESET;
+      ReservEntry.SetSourceFilter(
+        DATABASE::"Service Line",OldServLine."Document Type",OldServLine."Document No.",OldServLine."Line No.",FALSE);
+      IF ReservEntry.FINDSET THEN
+        REPEAT
+          TempReservEntry := ReservEntry;
+          TempReservEntry.INSERT;
+        UNTIL ReservEntry.NEXT = 0;
+      ReservEntry.DELETEALL;
     END;
 
-    LOCAL PROCEDURE RecreateReservEntry@34(OldServLine@1000 : Record 5902;NewSourceRefNo@1001 : Integer;ToTemp@1002 : Boolean);
+    LOCAL PROCEDURE CopyReservEntryFromTemp@56(OldServLine@1001 : Record 5902;NewSourceRefNo@1000 : Integer);
     BEGIN
-      IF ToTemp THEN BEGIN
-        CLEAR(ReservEntry);
-        ReservEntry.SETCURRENTKEY("Source ID","Source Ref. No.","Source Type","Source Subtype");
-        ReservEntry.SETRANGE("Source ID",OldServLine."Document No.");
-        ReservEntry.SETRANGE("Source Ref. No.",OldServLine."Line No.");
-        ReservEntry.SETRANGE("Source Type",DATABASE::"Service Line");
-        ReservEntry.SETRANGE("Source Subtype",OldServLine."Document Type");
-        IF ReservEntry.FINDSET THEN
-          REPEAT
-            TempReservEntry := ReservEntry;
-            TempReservEntry.INSERT;
-          UNTIL ReservEntry.NEXT = 0;
-        ReservEntry.DELETEALL;
-      END ELSE BEGIN
-        CLEAR(TempReservEntry);
-        TempReservEntry.SETCURRENTKEY("Source ID","Source Ref. No.","Source Type","Source Subtype");
-        TempReservEntry.SETRANGE("Source Type",DATABASE::"Service Line");
-        TempReservEntry.SETRANGE("Source Subtype",OldServLine."Document Type");
-        TempReservEntry.SETRANGE("Source ID",OldServLine."Document No.");
-        TempReservEntry.SETRANGE("Source Ref. No.",OldServLine."Line No.");
-        IF TempReservEntry.FINDSET THEN
-          REPEAT
-            ReservEntry := TempReservEntry;
-            ReservEntry."Source Ref. No." := NewSourceRefNo;
-            IF NOT ReservEntry.INSERT THEN;
-          UNTIL TempReservEntry.NEXT = 0;
-        TempReservEntry.DELETEALL;
-      END;
+      TempReservEntry.RESET;
+      TempReservEntry.SetSourceFilter(
+        DATABASE::"Service Line",OldServLine."Document Type",OldServLine."Document No.",OldServLine."Line No.",FALSE);
+      IF TempReservEntry.FINDSET THEN
+        REPEAT
+          ReservEntry := TempReservEntry;
+          ReservEntry."Source Ref. No." := NewSourceRefNo;
+          IF NOT ReservEntry.INSERT THEN;
+        UNTIL TempReservEntry.NEXT = 0;
+      TempReservEntry.DELETEALL;
     END;
 
+    [External]
     PROCEDURE ShowDocDim@23();
     VAR
       OldDimSetID@1000 : Integer;
@@ -3240,6 +3162,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE LookupAdjmtValueEntries@37(QtyType@1000 : 'General,Invoicing');
     VAR
       ItemLedgEntry@1004 : Record 32;
@@ -3299,6 +3222,7 @@
         UNTIL ValueEntry.NEXT = 0;
     END;
 
+    [Internal]
     PROCEDURE CalcInvDiscForHeader@45();
     VAR
       ServiceInvDisc@1000 : Codeunit 5950;
@@ -3306,6 +3230,7 @@
       ServiceInvDisc.CalculateIncDiscForHeader(Rec);
     END;
 
+    [External]
     PROCEDURE SetSecurityFilterOnRespCenter@42();
     BEGIN
       IF UserSetupMgt.GetServiceFilter <> '' THEN BEGIN
@@ -3348,6 +3273,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE InventoryPickConflict@47(DocType@1004 : 'Quote,Order,Invoice,Credit Memo';DocNo@1003 : Code[20];ShippingAdvice@1002 : 'Partial,Complete') : Boolean;
     VAR
       WarehouseActivityLine@1000 : Record 5767;
@@ -3369,11 +3295,13 @@
       EXIT(TRUE);
     END;
 
+    [External]
     PROCEDURE InvPickConflictResolutionTxt@48() : Text[500];
     BEGIN
       EXIT(STRSUBSTNO(Text062,TABLECAPTION,FIELDCAPTION("Shipping Advice"),FORMAT("Shipping Advice")));
     END;
 
+    [External]
     PROCEDURE WhseShpmntConflict@52(DocType@1002 : 'Quote,Order,Invoice,Credit Memo';DocNo@1001 : Code[20];ShippingAdvice@1000 : 'Partial,Complete') : Boolean;
     VAR
       WarehouseShipmentLine@1003 : Record 7321;
@@ -3389,6 +3317,7 @@
       EXIT(TRUE);
     END;
 
+    [External]
     PROCEDURE WhseShpmtConflictResolutionTxt@54() : Text[500];
     BEGIN
       EXIT(STRSUBSTNO(Text063,TABLECAPTION,FIELDCAPTION("Shipping Advice"),FORMAT("Shipping Advice")));
@@ -3418,6 +3347,8 @@
     END;
 
     LOCAL PROCEDURE CreateServiceLines@50(VAR TempServLine@1004 : TEMPORARY Record 5902;VAR ExtendedTextAdded@1000 : Boolean);
+    VAR
+      TransferExtendedText@1001 : Codeunit 378;
     BEGIN
       ServLine.INIT;
       ServLine."Line No." := 0;
@@ -3487,13 +3418,15 @@
           IF NOT ExtendedTextAdded THEN BEGIN
             TransferExtendedText.ServCheckIfAnyExtText(ServLine,TRUE);
             TransferExtendedText.InsertServExtText(ServLine);
+            OnAfterTransferExtendedTextForServLineRecreation(ServLine);
             ServLine.FIND('+');
             ExtendedTextAdded := TRUE;
           END;
-        RecreateReservEntry(TempServLine,ServLine."Line No.",FALSE);
+        CopyReservEntryFromTemp(TempServLine,ServLine."Line No.");
       UNTIL TempServLine.NEXT = 0;
     END;
 
+    [External]
     PROCEDURE SetCustomerFromFilter@186();
     VAR
       CustomerNo@1000 : Code[20];
@@ -3545,6 +3478,7 @@
         END;
     END;
 
+    [External]
     PROCEDURE CopyCustomerFilter@51();
     VAR
       CustomerFilter@1000 : Text;
@@ -3570,6 +3504,7 @@
       EXIT(FALSE);
     END;
 
+    [External]
     PROCEDURE ConfirmCloseUnposted@98() : Boolean;
     VAR
       InstructionMgt@1000 : Codeunit 1330;
@@ -3579,17 +3514,48 @@
       EXIT(TRUE)
     END;
 
+    LOCAL PROCEDURE SetDefaultSalesperson@18();
+    VAR
+      UserSetup@1000 : Record 91;
     BEGIN
-    {
-      -----------------------------------------------------
-      (c) gbedv, OPplus, All rights reserved
+      IF NOT UserSetup.GET(USERID) THEN
+        EXIT;
 
-      No.  Date       changed
-      -----------------------------------------------------
-      OPP  01.05.13   OPplus Modules
-                      - New Fields added
-      -----------------------------------------------------
-    }
+      IF UserSetup."Salespers./Purch. Code" <> '' THEN
+        VALIDATE("Salesperson Code",UserSetup."Salespers./Purch. Code");
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterInitRecord@34(VAR ServiceHeader@1000 : Record 5900);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterUpdateShipToAddress@137(VAR ServiceHeader@1000 : Record 5900);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnUpdateServLineByChangedFieldName@139(ServiceHeader@1000 : Record 5900;VAR ServiceLine@1001 : Record 5902;ChangedFieldName@1002 : Text[100]);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterCreateDimTableIDs@138(VAR ServiceHeader@1000 : Record 5900;FieldNo@1001 : Integer;TableID@1003 : ARRAY [10] OF Integer;No@1002 : ARRAY [10] OF Code[20]);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterUpdateCust@140(VAR ServiceHeader@1000 : Record 5900);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterTransferExtendedTextForServLineRecreation@141(VAR ServLine@1001 : Record 5902);
+    BEGIN
+    END;
+
+    BEGIN
     END.
   }
 }

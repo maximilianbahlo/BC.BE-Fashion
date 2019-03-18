@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=09.09.14;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW18.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -18,6 +18,7 @@
       TraceLogInStream@1000 : InStream;
       TraceStreamLogAlreadyInUseErr@1001 : TextConst 'DEU=Debugstream-Protokollierung wird bereits verwendet.;ENU=Debug stream logging is already in use.';
 
+    [Internal]
     PROCEDURE LogStreamToTempFile@33(VAR ToLogInStream@1000 : InStream;Name@1005 : Text;VAR TraceLogTempBlob@1001 : Record 99008535) Filename : Text;
     VAR
       FileManagement@1002 : Codeunit 419;
@@ -39,12 +40,26 @@
       ToLogInStream := TraceLogInStream;
     END;
 
+    [Internal]
     PROCEDURE LogXmlDocToTempFile@67(VAR XmlDoc@1004 : DotNet "'System.Xml, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Xml.XmlDocument";Name@1005 : Text) Filename : Text;
     VAR
       FileManagement@1002 : Codeunit 419;
     BEGIN
       Filename := FileManagement.ServerTempFileName(Name + '.XML');
       XmlDoc.Save(Filename);
+    END;
+
+    [External]
+    PROCEDURE LogTextToTempFile@2(TextToLog@1000 : Text;FileName@1005 : Text);
+    VAR
+      FileManagement@1002 : Codeunit 419;
+      OutStream@1003 : OutStream;
+      TempFile@1004 : File;
+    BEGIN
+      TempFile.CREATE(FileManagement.ServerTempFileName(FileName + '.txt'));
+      TempFile.CREATEOUTSTREAM(OutStream);
+      OutStream.WRITETEXT(TextToLog);
+      TempFile.CLOSE;
     END;
 
     BEGIN

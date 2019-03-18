@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -69,8 +69,8 @@
                 SourceExpr="Recog. Costs Amount" }
 
     { 3   ;1   ;Field     ;
-                ToolTipML=[DEU=Gibt den Betrag deklarierte Verkäufe an, der zuletzt für das Projekt berechnet wurde. Der deaktivierte Verkaufsbetrag für das Projekt ist die Summe der WIP-Projektposten für deaktivierte Verkäufe.;
-                           ENU=Specifies the recognized sales amount that was last calculated for the job. The Recog. Sales Amount for the job is the sum of the Recognized Sales Job WIP Entries.];
+                ToolTipML=[DEU=Gibt den Betrag deklarierte Verkäufe an, der zuletzt für das Projekt berechnet wurde. Der Wert setzt sich aus der Summe der WIP-Projektposten für deklarierte Verkäufe zusammen.;
+                           ENU=Specifies the recognized sales amount that was last calculated for the job, which is the sum of the Recognized Sales Job WIP Entries.];
                 ApplicationArea=#Jobs;
                 SourceExpr="Recog. Sales Amount" }
 

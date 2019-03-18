@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -29,6 +29,9 @@
       { 24      ;2   ;Action    ;
                       CaptionML=[DEU=Be&merkungen;
                                  ENU=Co&mments];
+                      ToolTipML=[DEU=Zeigen Sie Bemerkungen an, oder fügen Sie sie dem Datensatz hinzu.;
+                                 ENU=View or add comments for the record.];
+                      ApplicationArea=#Advanced;
                       RunObject=Page 5222;
                       RunPageLink=Table Name=CONST(Employee Absence),
                                   Table Line No.=FIELD(Entry No.);
@@ -37,12 +40,18 @@
       { 28      ;2   ;Action    ;
                       CaptionML=[DEU=Übersicht nach &Kategorien;
                                  ENU=Overview by &Categories];
+                      ToolTipML=[DEU=Kategorisierte Abwesenheitsinformationen für die Mitarbeiter anzeigen.;
+                                 ENU=View categorized absence information for employees.];
+                      ApplicationArea=#Advanced;
                       RunObject=Page 5231;
                       RunPageLink=Employee No. Filter=FIELD(Employee No.);
                       Image=AbsenceCategory }
       { 29      ;2   ;Action    ;
                       CaptionML=[DEU=Übersicht nach &Perioden;
                                  ENU=Overview by &Periods];
+                      ToolTipML=[DEU=Abwesenheitsinformationen für die Mitarbeiter nach Periode anzeigen.;
+                                 ENU=View absence information for employees by period.];
+                      ApplicationArea=#Advanced;
                       RunObject=Page 5225;
                       Image=AbsenceCalendar }
     }
@@ -58,47 +67,56 @@
     { 21  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt eine Nummer für den Mitarbeiter an.;
                            ENU=Specifies a number for the employee.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Employee No." }
 
     { 2   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den ersten Tag der in dieser Zeile registrierten Abwesenheit des Mitarbeiters an.;
                            ENU=Specifies the first day of the employee's absence registered on this line.];
+                ApplicationArea=#Advanced;
                 SourceExpr="From Date" }
 
     { 4   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den letzten Tag der in dieser Zeile registrierten Abwesenheit des Mitarbeiters an.;
                            ENU=Specifies the last day of the employee's absence registered on this line.];
+                ApplicationArea=#Advanced;
                 SourceExpr="To Date" }
 
     { 6   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt einen Code Abwesenheitsgrund zum Definieren der Art der Abwesenheit an.;
                            ENU=Specifies a cause of absence code to define the type of absence.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Cause of Absence Code" }
 
     { 8   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt eine Beschreibung der Abwesenheit an.;
                            ENU=Specifies a description of the absence.];
+                ApplicationArea=#Advanced;
                 SourceExpr=Description }
 
     { 10  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Abwesenheiten zugeordnete Menge in Stunden oder Tagen an.;
                            ENU=Specifies the quantity associated with absences, in hours or days.];
+                ApplicationArea=#Advanced;
                 SourceExpr=Quantity }
 
     { 12  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt den Einheitencode für die Abwesenheit an.;
-                           ENU=Specifies the unit of measure for the absence.];
+                ToolTipML=[DEU=Gibt an, wie eine Einheit des Artikels oder der Ressource gemessen wird (z. B. Stück oder Stunden). Standardmäßig wird der Wert im Feld "Basiseinheitencode" auf der Artikel- oder Ressourcenkarte eingefügt.;
+                           ENU=Specifies how each unit of the item or resource is measured, such as in pieces or hours. By default, the value in the Base Unit of Measure field on the item or resource card is inserted.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Unit of Measure Code" }
 
     { 19  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Abwesenheiten zugeordnete Menge in Stunden oder Tagen an.;
                            ENU=Specifies the quantity associated with absences, in hours or days.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Quantity (Base)";
                 Visible=FALSE }
 
     { 25  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt an, ob eine Bemerkung diesem Posten zugeordnet ist.;
                            ENU=Specifies if a comment is associated with this entry.];
+                ApplicationArea=#Advanced;
                 SourceExpr=Comment }
 
     { 1900000007;0;Container;

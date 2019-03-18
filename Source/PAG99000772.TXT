@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -26,6 +26,9 @@
                       Name=Update;
                       CaptionML=[DEU=Aktualisieren;
                                  ENU=Update];
+                      ToolTipML=[DEU=Aktualisiert den Kalender mit allen neuen Abwesenheitsposten.;
+                                 ENU=Update the calendar with any new absence entries.];
+                      ApplicationArea=#Manufacturing;
                       Image=Refresh;
                       OnAction=VAR
                                  CalendarAbsenceEntry@1000 : Record 99000760;
@@ -49,43 +52,51 @@
     { 2   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt das Datum an, das diesem Fehlzeitenposten zugeordnet ist.;
                            ENU=Specifies the date associated with this absence entry.];
+                ApplicationArea=#Manufacturing;
                 SourceExpr=Date }
 
     { 19  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt das Datum und die Startzeit zusammen in einem als "Startdatum/-zeit" bezeichnetem Format an.;
                            ENU=Specifies the date and the starting time, which are combined in a format called "starting date-time".];
+                ApplicationArea=#Manufacturing;
                 SourceExpr="Starting Date-Time";
                 Visible=FALSE }
 
     { 6   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Startzeit des Fehlzeitenpostens an.;
                            ENU=Specifies the starting time of the absence entry.];
+                ApplicationArea=#Manufacturing;
                 SourceExpr="Starting Time" }
 
     { 21  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt das Datum und die Endzeit zusammen in einem als "Enddatum/-Zeit" bezeichneten Format an.;
                            ENU=Specifies the date and the ending time, which are combined in a format called "ending date-time".];
+                ApplicationArea=#Manufacturing;
                 SourceExpr="Ending Date-Time";
                 Visible=FALSE }
 
     { 8   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Endzeit des Fehlzeitenpostens an.;
                            ENU=Specifies the ending time of the absence entry.];
+                ApplicationArea=#Manufacturing;
                 SourceExpr="Ending Time" }
 
     { 12  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Beschreibung des Fehlzeitenpostens an, z. B. "Urlaub" oder "Ferien".;
                            ENU=Specifies the description for the absence entry, for example, holiday or vacation"];
+                ApplicationArea=#Manufacturing;
                 SourceExpr=Description }
 
     { 4   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Gesamtkapazität dieses Fehlzeitenpostens an, die für den Arbeitsplatz oder die Arbeitsplatzgruppe geplant wurde.;
                            ENU=Specifies the capacity of the absence entry, which was planned for this work center or machine center.];
+                ApplicationArea=#Manufacturing;
                 SourceExpr=Capacity }
 
     { 17  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt an, dass der Kalender mit diesem Fehlzeitenposten aktualisiert wurde.;
                            ENU=Specifies the calendar has been updated with this absence entry.];
+                ApplicationArea=#Manufacturing;
                 SourceExpr=Updated }
 
     { 1900000007;0;Container;

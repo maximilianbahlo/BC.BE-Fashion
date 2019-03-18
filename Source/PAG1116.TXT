@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=07.09.12;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW17.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -20,6 +20,9 @@
                       ShortCutKey=Return;
                       CaptionML=[DEU=Kostenbudget pro Periode;
                                  ENU=Cost Budget per Period];
+                      ToolTipML=[DEU=Zeigt den zusammengefassten Betrag an, der für jede Kostenart in verschiedenen Zeitperioden geplant ist.;
+                                 ENU=View a summary of the amount budgeted for each cost type in different time periods.];
+                      ApplicationArea=#CostAccounting;
                       RunObject=Page 1117;
                       RunPageLink=Budget Filter=FIELD(Name);
                       Promoted=Yes;
@@ -29,6 +32,9 @@
       { 3       ;1   ;Action    ;
                       CaptionML=[DEU=Kostenbudget nach Kostenstelle;
                                  ENU=Cost Budget by Cost Center];
+                      ToolTipML=[DEU=Zeigt den zusammengefassten Betrag an, der für jede Kostenstelle in verschiedenen Zeitperioden geplant ist.;
+                                 ENU=View a summary of the amount budgeted for each cost center in different time periods.];
+                      ApplicationArea=#CostAccounting;
                       RunObject=Page 1118;
                       RunPageLink=Budget Filter=FIELD(Name);
                       Promoted=Yes;
@@ -37,6 +43,9 @@
       { 4       ;1   ;Action    ;
                       CaptionML=[DEU=Kostenbudget nach Kostenträger;
                                  ENU=Cost Budget by Cost Object];
+                      ToolTipML=[DEU=Zeigt den zusammengefassten Betrag an, der für jeden Kostenträger in verschiedenen Zeitperioden geplant ist.;
+                                 ENU=View a summary of the amount budgeted for each cost object in different time periods.];
+                      ApplicationArea=#CostAccounting;
                       RunObject=Page 1119;
                       RunPageLink=Budget Filter=FIELD(Name);
                       Promoted=Yes;
@@ -45,6 +54,9 @@
       { 5       ;1   ;Action    ;
                       CaptionML=[DEU=Kostenbudget/Umlagerung;
                                  ENU=Cost Budget/Movement];
+                      ToolTipML=[DEU=Zeigt eine Zusammenfassung der Bewegungen und der budgetierten Beträge für die Kostenart an, die Sie im Kostenartenplan auswählen.;
+                                 ENU=View a summary of the net changes and the budgeted amounts for different time periods for the cost type that you select in the chart of cost types.];
+                      ApplicationArea=#CostAccounting;
                       RunObject=Page 1120;
                       RunPageLink=Budget Filter=FIELD(Name);
                       Promoted=Yes;
@@ -58,6 +70,9 @@
       { 7       ;2   ;Action    ;
                       CaptionML=[DEU=Budget in Ist-Werte übertragen;
                                  ENU=Transfer Budget to Actual];
+                      ToolTipML=[DEU=Übertragen Sie die Soll-Kosten auf die tatsächlichen Kosten der Kostenstellen oder Kostenträger. Am Anfang des Jahres erstellen einige Unternehmen ein Kostenbudget und übertragen diese budgetierten Kosten auf die Kostenstellen oder Kostenträger. Die Budgetposten können auf ein Kosten-Buch.-Blatt übertragen und als Ist-Kosten im Buch.-Blatt gebucht werden.;
+                                 ENU=Transfer the budgeted costs to the actual costs of cost centers or cost objects. At the beginning of the year, some companies establish a cost budget and then transfer these budgeted costs to cost centers or cost objects. The budget entries can be transferred to a cost journal and posted as actual costs in the journal.];
+                      ApplicationArea=#CostAccounting;
                       RunObject=Report 1137;
                       Image=CopyCostBudgettoCOA }
     }
@@ -71,15 +86,22 @@
                 GroupType=Repeater }
 
     { 12  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Namen des Kostenbudgets an.;
+                           ENU=Specifies the name of the cost budget.];
+                ApplicationArea=#CostAccounting;
                 SourceExpr=Name }
 
     { 13  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt eine Beschreibung des Kostenbudgets an.;
+                           ENU=Specifies a description of the cost budget.];
+                ApplicationArea=#CostAccounting;
                 SourceExpr=Description }
 
   }
   CODE
   {
 
+    [Internal]
     PROCEDURE GetSelectionFilter@3() : Text;
     VAR
       CostBudgetName@1002 : Record 1110;

@@ -2,13 +2,25 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=15.09.15;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW19.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
     DataCaptionFields=Code,Description;
+    OnInsert=BEGIN
+               SetLastModifiedDateTime;
+             END;
+
+    OnModify=BEGIN
+               SetLastModifiedDateTime;
+             END;
+
+    OnRename=BEGIN
+               SetLastModifiedDateTime;
+             END;
+
     CaptionML=[DEU=MwSt.-Geschäftsbuchungsgrp.;
                ENU=VAT Business Posting Group];
     LookupPageID=Page470;
@@ -16,11 +28,16 @@
   }
   FIELDS
   {
-    { 1   ;   ;Code                ;Code10        ;CaptionML=[DEU=Code;
+    { 1   ;   ;Code                ;Code20        ;CaptionML=[DEU=Code;
                                                               ENU=Code];
                                                    NotBlank=Yes }
     { 2   ;   ;Description         ;Text50        ;CaptionML=[DEU=Beschreibung;
                                                               ENU=Description] }
+    { 10  ;   ;Last Modified Date Time;DateTime   ;CaptionML=[DEU=Datum/Uhrzeit der letzten Änderung;
+                                                              ENU=Last Modified Date Time];
+                                                   Editable=No }
+    { 8000;   ;Id                  ;GUID          ;CaptionML=[DEU=ID;
+                                                              ENU=Id] }
   }
   KEYS
   {
@@ -32,6 +49,11 @@
   }
   CODE
   {
+
+    LOCAL PROCEDURE SetLastModifiedDateTime@16();
+    BEGIN
+      "Last Modified Date Time" := CURRENTDATETIME;
+    END;
 
     BEGIN
     END.

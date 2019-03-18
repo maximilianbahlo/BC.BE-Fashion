@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -189,14 +189,16 @@
   CODE
   {
     VAR
-      CurrQuestnCode@1003 : Code[10];
-      TargetQuestnCode@1000 : Code[10];
+      ClientTypeManagement@1077 : Codeunit 4;
+      CurrQuestnCode@1003 : Code[20];
+      TargetQuestnCode@1000 : Code[20];
       TargetQuestLineNo@1002 : Integer;
       TargetQuestnLineNoEnd@1005 : Integer;
       Points@1001 : Decimal;
       StyleIsStrong@1006 : Boolean INDATASET;
       DescriptionIndent@19057867 : Integer INDATASET;
 
+    [External]
     PROCEDURE SetRatingFilter@1();
     BEGIN
       FILTERGROUP(2);
@@ -209,7 +211,7 @@
 
     LOCAL PROCEDURE GetCaption@2() : Text;
     BEGIN
-      IF CURRENTCLIENTTYPE = CLIENTTYPE::Phone THEN
+      IF ClientTypeManagement.GetCurrentClientType = CLIENTTYPE::Phone THEN
         EXIT(STRSUBSTNO('%1 %2',CurrPage.CAPTION,"Profile Questionnaire Code"));
 
       EXIT(FORMAT("Profile Questionnaire Code"));

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=04.08.17;
+    Date=21.12.17;
     Time=12:00:00;
-    Version List=NAVW110.00.00.17972;
+    Version List=NAVW111.00.00.19846;
   }
   PROPERTIES
   {
@@ -21,7 +21,7 @@
              SalespersonCodeEditable := TRUE;
              OpportunityDescriptionEditable := TRUE;
              CampaignDescriptionEditable := TRUE;
-             IsOnMobile := CURRENTCLIENTTYPE = CLIENTTYPE::Phone;
+             IsOnMobile := ClientTypeManagement.GetCurrentClientType = CLIENTTYPE::Phone;
            END;
 
     OnOpenPage=BEGIN
@@ -88,8 +88,9 @@
       { 6       ;1   ;Action    ;
                       CaptionML=[DEU=Be&merkungen;
                                  ENU=Co&mments];
-                      ToolTipML=[DEU=Zeigt Bemerkungen an oder fügt diese hinzu.;
-                                 ENU=View or add comments.];
+                      ToolTipML=[DEU=Zeigen Sie Bemerkungen an, oder fügen Sie sie dem Datensatz hinzu.;
+                                 ENU=View or add comments for the record.];
+                      ApplicationArea=#RelationshipMgmt;
                       Image=ViewComments;
                       OnAction=BEGIN
                                  ShowComment;
@@ -188,8 +189,8 @@
                 ShowMandatory=TRUE }
 
     { 2   ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt die Sprache an, die Sie in dieser Aktivität verwenden.;
-                           ENU=Specifies the language that you will use in this interaction.];
+                ToolTipML=[DEU=Gibt die Sprache an, die verwendet wird, wenn der angegebene Text auf Belegen für ausländische Geschäftspartner übersetzt wird, z. B. eine Beschreibung des Artikels auf einer Auftragsbestätigung.;
+                           ENU=Specifies the language that is used when translating specified text on documents to foreign business partner, such as an item description on an order confirmation.];
                 ApplicationArea=#RelationshipMgmt;
                 SourceExpr="Language Code";
                 Enabled=IsMainInfoSet;
@@ -206,7 +207,7 @@
                           }
 
     { 4   ;1   ;Group     ;
-                Name=Content;
+                Name=BodyContent;
                 CaptionML=[DEU=Inhalt;
                            ENU=Content];
                 Visible=HTMLAttachment;
@@ -231,8 +232,8 @@
                 GroupType=Group }
 
     { 45  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt die Art der Korrespondenz an, die für diese Aktivität verwendet wird: E-Mail, Fax oder ein gedruckter Brief.;
-                           ENU=Specifies the type of correspondence that you use for this interaction: email, fax, or a printed letter.];
+                ToolTipML=[DEU=Gibt die Korrespondenzart für die Aktivität an. HINWEIS: Bei Verwendung des Webclients dürfen Sie nicht die Option "Brief" auswählen, da der Druck über den Webclient nicht möglich ist.;
+                           ENU=Specifies the type of correspondence for the interaction. NOTE: If you use the Web client, you must not select the Hard Copy option because printing is not possible from the web client.];
                 ApplicationArea=#RelationshipMgmt;
                 SourceExpr="Correspondence Type";
                 Importance=Additional;
@@ -253,8 +254,8 @@
                 Enabled=IsMainInfoSet }
 
     { 52  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt die Uhrzeit an, zu der die Aktivität ausgeführt wurde.;
-                           ENU=Specifies the time when the interaction took place];
+                ToolTipML=[DEU=Gibt die Uhrzeit an, zu der die Aktivität ausgeführt wurde;
+                           ENU=Specifies the time when the interaction took place];
                 ApplicationArea=#RelationshipMgmt;
                 SourceExpr="Time of Interaction";
                 Importance=Additional;
@@ -316,6 +317,7 @@
                            ENU=Campaign];
                 ToolTipML=[DEU=Gibt die Kampagne an, die mit dem Segment verbunden ist. Die Beschreibung wird von der Kampagnenkarte übernommen.;
                            ENU=Specifies the campaign that is related to the segment. The description is copied from the campaign card.];
+                ApplicationArea=#RelationshipMgmt;
                 SourceExpr="Campaign Description";
                 TableRelation=Campaign;
                 Importance=Promoted;
@@ -339,6 +341,7 @@
                            ENU=Contact is Targeted];
                 ToolTipML=[DEU=Gibt an, dass das Segment in dieser Aktivität das Ziel einer Kampagne ist. Hiermit wird die Rücklaufrate einer Kampagne gemessen.;
                            ENU=Specifies that the segment involved in this interaction is the target of a campaign. This is used to measure the response rate of a campaign.];
+                ApplicationArea=#RelationshipMgmt;
                 SourceExpr="Campaign Target";
                 Importance=Additional;
                 Enabled=IsMainInfoSet }
@@ -348,6 +351,7 @@
                            ENU=Campaign Response];
                 ToolTipML=[DEU=Gibt an, dass die für das Segment erstellte Aktivität die Reaktion auf eine Kampagne ist. Dies können z. B. Coupons sein, die als Reaktion auf eine Kampagne verschickt werden.;
                            ENU=Specifies that the interaction created for the segment is the response to a campaign. For example, coupons that are sent as a response to a campaign.];
+                ApplicationArea=#RelationshipMgmt;
                 SourceExpr="Campaign Response";
                 Importance=Additional;
                 Enabled=IsMainInfoSet }
@@ -381,7 +385,8 @@
     VAR
       SalesPurchPerson@1007 : Record 13;
       Campaign@1008 : Record 5071;
-      Todo@1022 : Record 5080;
+      Task@1022 : Record 5080;
+      ClientTypeManagement@1001 : Codeunit 4;
       HTMLContentBodyText@1011 : Text;
       CampaignDescriptionEditable@19061248 : Boolean INDATASET;
       OpportunityDescriptionEditable@19023234 : Boolean INDATASET;
@@ -406,8 +411,8 @@
         CaptionStr := COPYSTR(CaptionStr + ' ' + SalesPurchPerson.Code + ' ' + SalesPurchPerson.Name,1,MAXSTRLEN(CaptionStr));
       IF Campaign.GET(GETFILTER("Campaign No.")) THEN
         CaptionStr := COPYSTR(CaptionStr + ' ' + Campaign."No." + ' ' + Campaign.Description,1,MAXSTRLEN(CaptionStr));
-      IF Todo.GET(GETFILTER("To-do No.")) THEN
-        CaptionStr := COPYSTR(CaptionStr + ' ' + Todo."No." + ' ' + Todo.Description,1,MAXSTRLEN(CaptionStr));
+      IF Task.GET(GETFILTER("To-do No.")) THEN
+        CaptionStr := COPYSTR(CaptionStr + ' ' + Task."No." + ' ' + Task.Description,1,MAXSTRLEN(CaptionStr));
 
       IF CaptionStr = '' THEN
         CaptionStr := UntitledTxt;

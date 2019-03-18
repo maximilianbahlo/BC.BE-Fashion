@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -28,8 +28,9 @@
                 GroupType=Repeater }
 
     { 3   ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt die ID an. Dieses Feld ist nur zur internen Verwendung vorgesehen.;
-                           ENU=Specifies the ID. This field is intended only for internal use.];
+                ToolTipML=[DEU=Gibt die ID des Benutzers an, der die Buchung des Postens vorgenommen hat (z. B. zur Verwendung im Änderungsprotokoll).;
+                           ENU=Specifies the ID of the user who posted the entry, to be used, for example, in the change log.];
+                ApplicationArea=#Advanced;
                 SourceExpr="User ID";
                 Visible=FALSE }
 
@@ -42,18 +43,21 @@
     { 5   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Namen des Kontenschemas an, das zum Generieren des im Fenster "Finanzleistung" angezeigten Diagramms verwendet wird.;
                            ENU=Specifies the name of the account schedule that is used to generate the chart that is shown in the Finance Performance window.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Account Schedule Name";
                 Visible=FALSE }
 
     { 6   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Namen des Spaltenlayouts im Kontenschema an, das zum Generieren des im Fenster "Finanzleistung" angezeigten erweiterten Diagramms verwendet wird.;
                            ENU=Specifies the name of the column layout in the account schedule that is used to generate the advanced chart that is shown in the Finance Performance window.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Column Layout Name";
                 Visible=FALSE }
 
     { 7   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt an, wie die Werte aus dem ausgewählten Kontenschema im spezifischen Diagramm angezeigt werden.;
                            ENU=Specifies how the values from the selected account schedule are displayed in the specific chart.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Base X-Axis on";
                 Visible=FALSE }
 
@@ -72,12 +76,14 @@
     { 10  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Länge von Perioden im Diagramm an.;
                            ENU=Specifies the length of periods in the chart.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Period Length";
                 Visible=FALSE }
 
     { 11  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt an, wie viele Perioden im Diagramm angezeigt werden.;
                            ENU=Specifies how many periods are shown in the chart.];
+                ApplicationArea=#Advanced;
                 SourceExpr="No. of Periods";
                 Visible=FALSE }
 

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -248,6 +248,7 @@
       MaxColumns@1000 : Integer;
       Text001@1006 : TextConst 'DEU=Ungültiges Spaltenlayout.;ENU=Invalid Column Layout.';
 
+    [External]
     PROCEDURE SetFilters@1(AnalysisReportChartSetup@1000 : Record 770);
     BEGIN
       RESET;

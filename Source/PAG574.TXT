@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=21.12.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00.00.19846;
   }
   PROPERTIES
   {
@@ -15,6 +15,14 @@
     SourceTable=Table380;
     DataCaptionFields=Vendor Ledger Entry No.,Vendor No.;
     PageType=List;
+    OnInit=BEGIN
+             AmountVisible := TRUE;
+           END;
+
+    OnOpenPage=BEGIN
+                 ShowAmounts;
+               END;
+
     ActionList=ACTIONS
     {
       { 1900000004;0 ;ActionContainer;
@@ -94,12 +102,14 @@
     { 42  ;2   ;Field     ;
                 ToolTipML=[DEU=Legt den globalen Dimensionscode 1 des ursprünglichen Kreditorenpostens fest.;
                            ENU=Specifies the Global Dimension 1 code of the initial vendor ledger entry.];
+                ApplicationArea=#Dimensions;
                 SourceExpr="Initial Entry Global Dim. 1";
                 Visible=FALSE }
 
     { 44  ;2   ;Field     ;
                 ToolTipML=[DEU=Legt den globalen Dimensionscode 2 des ursprünglichen Kreditorenpostens fest.;
                            ENU=Specifies the Global Dimension 2 code of the initial vendor ledger entry.];
+                ApplicationArea=#Dimensions;
                 SourceExpr="Initial Entry Global Dim. 2";
                 Visible=FALSE }
 
@@ -114,13 +124,43 @@
                            ENU=Specifies the amount of the detailed vendor ledger entry.];
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr=Amount;
+                Visible=AmountVisible;
                 Editable=FALSE }
 
     { 16  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Betrag des Postens in MW an.;
                            ENU=Specifies the amount of the entry in LCY.];
                 ApplicationArea=#Basic,#Suite;
-                SourceExpr="Amount (LCY)" }
+                SourceExpr="Amount (LCY)";
+                Visible=AmountVisible }
+
+    { 3   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Gesamtmenge der Posten an, die negative Beträge darstellen.;
+                           ENU=Specifies the total of the ledger entries that represent debits.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Debit Amount";
+                Visible=DebitCreditVisible }
+
+    { 7   ;2   ;Field     ;
+                ToolTipML=[DEU="Gibt die Gesamtmenge der Posten an, die negative Beträge darstellen; wird in Mandantenwährung angezeigt.";
+                           ENU=Specifies the total of the ledger entries that represent debits, expressed in LCY.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Debit Amount (LCY)";
+                Visible=DebitCreditVisible }
+
+    { 5   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Gesamtmenge der Posten an, die positive Beträge darstellen.;
+                           ENU=Specifies the total of the ledger entries that represent credits.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Credit Amount";
+                Visible=DebitCreditVisible }
+
+    { 9   ;2   ;Field     ;
+                ToolTipML=[DEU="Gibt die Gesamtmenge der Posten an, die Guthaben darstellen; wird in Mandantenwährung angezeigt.";
+                           ENU=Specifies the total of the ledger entries that represent credits, expressed in LCY.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Credit Amount (LCY)";
+                Visible=DebitCreditVisible }
 
     { 40  ;2   ;Field     ;
                 ToolTipML=[DEU=Legt das Datum fest, an dem der Ursprungsposten zur Zahlung fällig ist.;
@@ -129,44 +169,50 @@
                 SourceExpr="Initial Entry Due Date" }
 
     { 22  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt die ID des Benutzers an, der den Posten erstellt hat.;
-                           ENU=Specifies the ID of the user who created the entry.];
+                ToolTipML=[DEU=Gibt die ID des Benutzers an, der die Buchung des Postens vorgenommen hat (z. B. zur Verwendung im Änderungsprotokoll).;
+                           ENU=Specifies the ID of the user who posted the entry, to be used, for example, in the change log.];
+                ApplicationArea=#Advanced;
                 SourceExpr="User ID";
                 Visible=FALSE }
 
     { 24  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Herkunftscode an, der angibt, wo der Posten erzeugt wurde.;
                            ENU=Specifies the source code that specifies where the entry was created.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Source Code";
                 Visible=FALSE }
 
     { 30  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Ursachencode an, einen zusätzlichen Code, der Sie in die Lage versetzt, den Posten zu verfolgen.;
                            ENU=Specifies the reason code, a supplementary source code that enables you to trace the entry.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Reason Code";
                 Visible=FALSE }
 
     { 28  ;2   ;Field     ;
                 ToolTipML=[DEU=Legt fest, ob der Ausgleich für den Posten im Fenster "Kred.-Postenausgleich aufheben" aufgehoben wurde. Dabei wird die Postennummer im Feld "Ausgleich aufgehoben von Lfd. Nr." verwendet.;
                            ENU=Specifies whether the entry has been unapplied (undone) from the Unapply Vendor Entries window by the entry no. shown in the Unapplied by Entry No. field.];
+                ApplicationArea=#Advanced;
                 SourceExpr=Unapplied;
                 Visible=FALSE }
 
     { 33  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Nummer des Korrekturpostens an, wenn der Ausgleich für den ursprünglichen Posten im Fenster "Kred.-Postenausgleich aufheben" aufgehoben wurde.;
                            ENU=Specifies the number of the correcting entry, if the original entry has been unapplied (undone) from the Unapply Vendor Entries window.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Unapplied by Entry No.";
                 Visible=FALSE }
 
     { 4   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Postennummer des Kreditorenpostens an, zu dem dieser detaillierte Kreditorenposten erzeugt wurde.;
                            ENU=Specifies the entry number of the vendor ledger entry that the detailed vendor ledger entry line was created for.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Vendor Ledger Entry No.";
                 Visible=FALSE }
 
     { 2   ;2   ;Field     ;
-                ToolTipML=[DEU=Legt die Postennummer des detaillierten Kreditorenpostens fest.;
-                           ENU=Specifies the entry number of the detailed vendor ledger entry.];
+                ToolTipML=[DEU=Gibt die Nummer des Postens an, die ihm bei seiner Erstellung aus der angegebenen Nummernserie zugewiesen wurde.;
+                           ENU=Specifies the number of the entry, as assigned from the specified number series when the entry was created.];
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr="Entry No." }
 
@@ -188,6 +234,17 @@
   {
     VAR
       Navigate@1000 : Page 344;
+      AmountVisible@1002 : Boolean;
+      DebitCreditVisible@1001 : Boolean;
+
+    LOCAL PROCEDURE ShowAmounts@8();
+    VAR
+      GLSetup@1000 : Record 98;
+    BEGIN
+      GLSetup.GET;
+      AmountVisible := NOT (GLSetup."Show Amounts" = GLSetup."Show Amounts"::"Debit/Credit Only");
+      DebitCreditVisible := NOT (GLSetup."Show Amounts" = GLSetup."Show Amounts"::"Amount Only");
+    END;
 
     BEGIN
     END.

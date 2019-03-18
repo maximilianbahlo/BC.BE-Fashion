@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=21.12.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00.00.19846;
   }
   PROPERTIES
   {
@@ -44,8 +44,8 @@
                 GroupType=Repeater }
 
     { 2   ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt die Nummer des Versicherungsjournals an.;
-                           ENU=Specifies the number of the insurance register.];
+                ToolTipML=[DEU=Gibt die Nummer des beteiligten Postens oder Datensatz entsprechend der festgelegten Nummernserie an.;
+                           ENU=Specifies the number of the involved entry or record, according to the specified number series.];
                 ApplicationArea=#FixedAssets;
                 SourceExpr="No." }
 
@@ -56,26 +56,26 @@
                 SourceExpr="Creation Date" }
 
     { 12  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt die ID des Benutzers an, der das Versicherungsjournal durch Buchen der Posten erstellt hat.;
-                           ENU=Specifies the ID of the user who created the insurance register by posting the entries.];
+                ToolTipML=[DEU=Gibt die ID des Benutzers an, der die Buchung des Postens vorgenommen hat (z. B. zur Verwendung im Änderungsprotokoll).;
+                           ENU=Specifies the ID of the user who posted the entry, to be used, for example, in the change log.];
                 ApplicationArea=#FixedAssets;
                 SourceExpr="User ID" }
 
     { 10  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt den Herkunftscode für die Posten im Versicherungsjournal an.;
-                           ENU=Specifies the source code for the entries in the insurance register.];
+                ToolTipML=[DEU=Gibt den Herkunftscode an, der angibt, wo der Posten erzeugt wurde.;
+                           ENU=Specifies the source code that specifies where the entry was created.];
                 ApplicationArea=#FixedAssets;
                 SourceExpr="Source Code" }
 
     { 14  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt den Versicherungs Buch.-Blattnamen an, aus dem die Posten gebucht wurden.;
-                           ENU=Specifies the insurance journal batch name that the entries were posted from.];
+                ToolTipML=[DEU=Gibt den Namen des Buch.-Blattnamens an, eines personalisierten Buch.-Blattlayouts, in dem Posten gebucht wurden.;
+                           ENU=Specifies the name of the journal batch, a personalized journal layout, that the entries were posted from.];
                 ApplicationArea=#FixedAssets;
                 SourceExpr="Journal Batch Name" }
 
     { 4   ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt die erste Nummer des Versicherungspostens im Journal an.;
-                           ENU=Specifies the first insurance entry number in the register.];
+                ToolTipML=[DEU=Gibt die erste Artikelposten Lfd. Nr. im Journal an.;
+                           ENU=Specifies the first item entry number in the register.];
                 ApplicationArea=#FixedAssets;
                 SourceExpr="From Entry No." }
 

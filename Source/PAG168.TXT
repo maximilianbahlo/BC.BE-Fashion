@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=21.12.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00.00.19846;
   }
   PROPERTIES
   {
@@ -30,9 +30,23 @@
                                  ENU=Dimensions];
                       ToolTipML=[DEU=Anzeigen oder Bearbeiten von Dimensionen, wie etwa eines Bereichs, eines Projekts oder einer Abteilung, die Sie Verkaufs- oder Einkaufsbelegen zuweisen können, um die Kosten zu verteilen und den Transaktionsverlauf zu analysieren.;
                                  ENU=View or edit dimensions, such as area, project, or department, that you can assign to sales and purchase documents to distribute costs and analyze transaction history.];
+                      ApplicationArea=#Dimensions;
                       Image=Dimensions;
                       OnAction=BEGIN
                                  ShowDimensions;
+                               END;
+                                }
+      { 3       ;2   ;Action    ;
+                      Name=SetDimensionFilter;
+                      Ellipsis=Yes;
+                      CaptionML=[DEU=Dimensionsfilter festlegen;
+                                 ENU=Set Dimension Filter];
+                      ToolTipML=[DEU=Beschränkt die Posten entsprechend den angegebenen Dimensionsfiltern.;
+                                 ENU=Limit the entries according to dimension filters that you specify.];
+                      ApplicationArea=#Dimensions;
+                      Image=Filter;
+                      OnAction=BEGIN
+                                 SETFILTER("Dimension Set ID",DimensionSetIDFilter.LookupFilter);
                                END;
                                 }
     }
@@ -48,233 +62,285 @@
     { 18  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt das Datum an, an dem dieser Posten gebucht wurde.;
                            ENU=Specifies the date when this entry was posted.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Posting Date" }
 
     { 20  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Art für diesen Posten an.;
                            ENU=Specifies the type for this entry.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Entry Type" }
 
     { 14  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Art des Serviceauftrags an, wenn dieser Posten für einen Serviceauftrag erstellt wurde.;
                            ENU=Specifies the type of the service order if this entry was created for a service order.];
+                ApplicationArea=#Service;
                 SourceExpr="Service Order Type";
                 Visible=FALSE }
 
     { 4   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Nummer des Servicevertrags an, wenn dieser Posten mit einem Servicevertrag verknüpft ist.;
                            ENU=Specifies the number of the service contract, if this entry is linked to a service contract.];
+                ApplicationArea=#Service;
                 SourceExpr="Service Contract No." }
 
     { 81  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Nummer des Serviceauftrags an, wenn dieser Posten für einen Serviceauftrag erstellt wurde.;
                            ENU=Specifies the number of the service order, if this entry was created for a service order.];
+                ApplicationArea=#Service;
                 SourceExpr="Service Order No." }
 
     { 83  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt die diesem Posten zugewiesene Projektnummer an.;
-                           ENU=Specifies the job number assigned to this entry.];
+                ToolTipML=[DEU=Gibt die Nummer des zugehörigen Projekts an.;
+                           ENU=Specifies the number of the related job.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Job No.";
                 Visible=FALSE }
 
     { 79  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt die diesem Posten zugewiesene Projektaufgabennummer an.;
-                           ENU=Specifies the job task number assigned to this entry.];
+                ToolTipML=[DEU=Gibt die Nummer der zugehörigen Projektaufgaben an.;
+                           ENU=Specifies the number of the related job task.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Job Task No.";
                 Visible=FALSE }
 
     { 91  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Art der Buch.-Blattzeile an, die in der Tabelle "Projektplanungszeile" erstellt wird und mit diesem Projektposten verknüpft ist.;
                            ENU=Specifies the journal line type that is created in the Job Planning Line table and linked to this job ledger entry.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Job Line Type";
                 Visible=FALSE }
 
     { 6   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Belegart des Servicepostens an.;
                            ENU=Specifies the document type of the service ledger entry.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Document Type" }
 
     { 8   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Nummer des Belegs an, aus dem dieser Posten erstellt wurde.;
                            ENU=Specifies the number of the document from which this entry was created.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Document No." }
 
     { 69  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt die Rech. an Deb.-Nr. dieses Postens an.;
-                           ENU=Specifies the bill-to customer number of this entry.];
+                ToolTipML=[DEU=Gibt die Nummer des Debitors an, an den Sie die Rechnung oder Gutschrift senden oder gesendet haben.;
+                           ENU=Specifies the number of the customer that you send or sent the invoice or credit memo to.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Bill-to Customer No.";
                 Visible=FALSE }
 
     { 24  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Nummer des mit diesem Posten verknüpften Debitors an.;
                            ENU=Specifies the number of the customer related to this entry.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Customer No." }
 
     { 26  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt den Lief. an Code für den Debitor an, der diesem Posten zugeordnet ist.;
-                           ENU=Specifies the ship-to code for the customer associated with this entry.];
+                ToolTipML=[DEU=Gibt einen Code für eine alternative Lieferadresse an, um zu einer anderen Adresse als der automatisch eingegebenen zu liefern. Dieses Feld wird auch im Falle von Direktlieferungen verwendet.;
+                           ENU=Specifies a code for an alternate shipment address if you want to ship to another address than the one that has been entered automatically. This field is also used in case of drop shipment.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Ship-to Code";
                 Visible=FALSE }
 
     { 43  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Nummer des Serviceartikels an, der diesem Posten zugeordnet ist.;
                            ENU=Specifies the number of the serviced item associated with this entry.];
+                ApplicationArea=#Service;
                 SourceExpr="Service Item No. (Serviced)" }
 
     { 28  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Nummer des Serviceartikels an, der diesem Posten zugeordnet ist.;
                            ENU=Specifies the number of the serviced item associated with this entry.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Item No. (Serviced)" }
 
     { 30  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Seriennummer des Serviceartikels an, der diesem Posten zugeordnet ist.;
                            ENU=Specifies the serial number of the serviced item associated with this entry.];
+                ApplicationArea=#ItemTracking;
                 SourceExpr="Serial No. (Serviced)" }
 
     { 34  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt das Fakturierungsintervall des Vertrags an, wenn dieser Posten aus einem Servicevertrag stammt.;
                            ENU=Specifies the invoice period of that contract, if this entry originates from a service contract.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Contract Invoice Period";
                 Visible=FALSE }
 
     { 39  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt den globalen Dimensionscode 1 an, der diesem Posten zugeordnet ist.;
-                           ENU=Specifies the Global Dimension 1 code associated with this entry.];
+                ToolTipML=[DEU=Gibt den Code für die globale Dimension an, die für Analysezwecke mit dem Datensatz oder Posten verknüpft ist. Zwei globale Dimensionen, in der Regel für die wichtigsten Aktivitäten des Unternehmens, sind auf allen Karten, Belegen, Berichten und Listen verfügbar.;
+                           ENU=Specifies the code for the global dimension that is linked to the record or entry for analysis purposes. Two global dimensions, typically for the company's most important activities, are available on all cards, documents, reports, and lists.];
+                ApplicationArea=#Dimensions;
                 SourceExpr="Global Dimension 1 Code" }
 
     { 41  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt den globalen Dimensionscode 2 an, der diesem Posten zugeordnet ist.;
-                           ENU=Specifies the Global Dimension 2 code associated with this entry.];
+                ToolTipML=[DEU=Gibt den Code für die globale Dimension an, die für Analysezwecke mit dem Datensatz oder Posten verknüpft ist. Zwei globale Dimensionen, in der Regel für die wichtigsten Aktivitäten des Unternehmens, sind auf allen Karten, Belegen, Berichten und Listen verfügbar.;
+                           ENU=Specifies the code for the global dimension that is linked to the record or entry for analysis purposes. Two global dimensions, typically for the company's most important activities, are available on all cards, documents, reports, and lists.];
+                ApplicationArea=#Dimensions;
                 SourceExpr="Global Dimension 2 Code" }
 
     { 47  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Vertragsgruppencode des Servicevertrags an, dem dieser Posten zugeordnet ist.;
                            ENU=Specifies the contract group code of the service contract to which this entry is associated.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Contract Group Code";
                 Visible=FALSE }
 
     { 49  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Herkunftsart dieses Postens an.;
                            ENU=Specifies the type of origin of this entry.];
+                ApplicationArea=#Advanced;
                 SourceExpr=Type }
 
     { 51  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt die Vertragsnummer, den Standardtextcode, die Ressourcennummer, die Artikelnummer, den Servicekostencode oder das Sachkonto für diesen Posten an.;
-                           ENU=Specifies the contract number, standard text code, resource number, item number, service cost code, or the general ledger account for this entry.];
+                ToolTipML=[DEU=Gibt die Nummer des beteiligten Postens oder Datensatz entsprechend der festgelegten Nummernserie an.;
+                           ENU=Specifies the number of the involved entry or record, according to the specified number series.];
+                ApplicationArea=#Advanced;
                 SourceExpr="No." }
 
     { 53  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt den Einstandsbetrag (gesamt) dieses Postens an.;
-                           ENU=Specifies the total cost amount of this entry.];
+                ToolTipML=[DEU=Gibt den Einstandsbetrag in der Zeile durch Multiplizieren des Einstandspreises mit der Menge an.;
+                           ENU=Specifies the total cost on the line by multiplying the unit cost by the quantity.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Cost Amount" }
 
     { 55  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den gesamten Rabattbetrag für diesen Posten an.;
                            ENU=Specifies the total discount amount on this entry.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Discount Amount" }
 
     { 57  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt den Einstandspreis dieses Postens an.;
-                           ENU=Specifies the unit cost of this entry.];
+                ToolTipML=[DEU=Gibt den die Kosten einer Einheit des Artikels oder der Ressourcen in der Zeile an.;
+                           ENU=Specifies the cost of one unit of the item or resource on the line.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Unit Cost" }
 
     { 59  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Anzahl der Einheiten in diesem Posten an.;
                            ENU=Specifies the number of units in this entry.];
+                ApplicationArea=#Advanced;
                 SourceExpr=Quantity }
 
     { 61  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Anzahl der Einheiten in diesem Artikel an, die fakturiert werden sollen.;
                            ENU=Specifies the number of units in this entry that should be invoiced.];
+                ApplicationArea=#Service;
                 SourceExpr="Charged Qty." }
 
     { 63  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt den Preis einer Einheit des Serviceartikels in diesem Posten an.;
-                           ENU=Specifies the price of one unit of the service item in this entry.];
+                ToolTipML=[DEU=Gibt den Preis einer Einheit des Artikels oder der Ressource an. Sie können einen Preis manuell eingeben oder ihn entsprechend dem Feld "VK-Preis/DB - Berechnung" auf der entsprechenden Karte eingeben lassen.;
+                           ENU=Specifies the price of one unit of the item or resource. You can enter a price manually or have it entered according to the Price/Profit Calculation field on the related card.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Unit Price" }
 
     { 65  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Rabattprozentsatz dieses Postens an.;
                            ENU=Specifies the discount percentage of this entry.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Discount %" }
 
     { 67  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den gesamten Vertragsrabattbetrag dieses Postens an.;
                            ENU=Specifies the total contract discount amount of this entry.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Contract Disc. Amount";
                 Visible=FALSE }
 
     { 22  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt den Betrag dieses Postens an.;
-                           ENU=Specifies the amount of this entry.];
+                ToolTipML=[DEU=Gibt den Betrag des Postens in MW an.;
+                           ENU=Specifies the amount of the entry in LCY.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Amount (LCY)" }
 
     { 16  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt an, dass dieser Posten kein Vorauszahlungsposten eines Servicevertrags ist.;
                            ENU=Specifies that this entry is not a prepaid entry from a service contract.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Moved from Prepaid Acc." }
 
     { 10  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Code der Servicevertragskontengruppe an, dem der Servicevertrag zugeordnet ist, wenn dieser Posten in einem Servicevertrag enthalten ist.;
                            ENU=Specifies the service contract account group code the service contract is associated with, if this entry is included in a service contract.];
+                ApplicationArea=#Service;
                 SourceExpr="Serv. Contract Acc. Gr. Code" }
 
     { 71  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Problemursachencode für diesen Posten an.;
                            ENU=Specifies the fault reason code for this entry.];
+                ApplicationArea=#Service;
                 SourceExpr="Fault Reason Code" }
 
     { 73  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt eine Beschreibung der Ressource, des Artikels, der Kosten, des Standardtexts, des Sachkontos oder des Servicevertrags an, der diesem Posten zugeordnet ist.;
                            ENU=Specifies a description of the resource, item, cost, standard text, general ledger account, or service contract associated with this entry.];
+                ApplicationArea=#Advanced;
                 SourceExpr=Description }
 
     { 85  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt den Code der Geschäftsbuchungsgruppe an, die diesem Posten zugeordnet ist.;
-                           ENU=Specifies the code for the general business posting group associated with this entry.];
+                ToolTipML=[DEU=Gibt den Handelstyp des Kreditors oder Debitors an, um Transaktionen für diesen Geschäftspartner mit dem entsprechenden Sachkonto entsprechend der Buchungsmatrix Einrichtung zu verknüpfen.;
+                           ENU=Specifies the vendor's or customer's trade type to link transactions made for this business partner with the appropriate general ledger account according to the general posting setup.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Gen. Bus. Posting Group" }
 
     { 87  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt den Code der Produktbuchungsgruppe an, die diesem Posten zugeordnet ist.;
-                           ENU=Specifies the code for the general production posting group associated with this entry.];
+                ToolTipML=[DEU=Gibt den Produkttyp des Artikels an, um Transaktionen für diesen Artikel mit dem entsprechenden Sachkonto entsprechend der Buchungsmatrix Einrichtung zu verknüpfen.;
+                           ENU=Specifies the item's product type to link transactions made for this item with the appropriate general ledger account according to the general posting setup.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Gen. Prod. Posting Group" }
 
     { 89  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Code für den Lagerort an, der diesem Posten zugeordnet ist.;
                            ENU=Specifies the code for the location associated with this entry.];
+                ApplicationArea=#Location;
                 SourceExpr="Location Code";
                 Visible=FALSE }
 
     { 45  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt den Lagerplatzcode für diesen Posten an.;
-                           ENU=Specifies the bin code for this entry.];
+                ToolTipML=[DEU=Gibt den Lagerplatz an, an dem die Artikel kommissioniert oder eingelagert werden.;
+                           ENU=Specifies the bin where the items are picked or put away.];
+                ApplicationArea=#Warehouse;
                 SourceExpr="Bin Code";
                 Visible=FALSE }
 
     { 12  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt an, ob der Servicevertrag oder der vertragsbezogene Serviceauftrag vorausbezahlt wurde.;
                            ENU=Specifies whether the service contract or contract-related service order was prepaid.];
+                ApplicationArea=#Advanced;
                 SourceExpr=Prepaid;
                 Visible=FALSE }
 
     { 93  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt vertragsbezogene Serviceposten an.;
                            ENU=Specifies contract-related service ledger entries.];
+                ApplicationArea=#Advanced;
                 SourceExpr=Open }
 
     { 32  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt die ID des Benutzers an, der den diesem Posten zugeordneten Beleg bearbeitet hat.;
-                           ENU=Specifies the ID of the user who worked on the document associated with this entry.];
+                ToolTipML=[DEU=Gibt die ID des Benutzers an, der die Buchung des Postens vorgenommen hat (z. B. zur Verwendung im Änderungsprotokoll).;
+                           ENU=Specifies the ID of the user who posted the entry, to be used, for example, in the change log.];
+                ApplicationArea=#Advanced;
                 SourceExpr="User ID" }
 
     { 77  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Betrag für diesen Posten an.;
                            ENU=Specifies the amount on this entry.];
+                ApplicationArea=#Advanced;
                 SourceExpr=Amount }
+
+    { 2   ;2   ;Field     ;
+                ToolTipML=[DEU=Zeigt eine Referenz zu einer Kombination von Dimensionswerten an. Die Ist-Werte werden in der Tabelle "Dimensionssatzposten" gespeichert.;
+                           ENU=Specifies a reference to a combination of dimension values. The actual values are stored in the Dimension Set Entry table.];
+                ApplicationArea=#Dimensions;
+                SourceExpr="Dimension Set ID";
+                Visible=FALSE }
 
   }
   CODE
   {
+    VAR
+      DimensionSetIDFilter@1000 : Page 481;
 
     BEGIN
     END.

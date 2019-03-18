@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -96,6 +96,7 @@
       TempDefaultDim3@1004 : TEMPORARY Record 352;
       TotalRecNo@1005 : Integer;
 
+    [External]
     PROCEDURE SetMultiGLAcc@1(VAR GLAcc@1000 : Record 15);
     BEGIN
       TempDefaultDim2.DELETEALL;
@@ -148,6 +149,7 @@
         UNTIL NEXT = 0;
     END;
 
+    [External]
     PROCEDURE SetMultiCust@3(VAR Cust@1000 : Record 18);
     BEGIN
       TempDefaultDim2.DELETEALL;
@@ -158,6 +160,7 @@
           UNTIL NEXT = 0;
     END;
 
+    [External]
     PROCEDURE SetMultiVendor@4(VAR Vend@1000 : Record 23);
     BEGIN
       TempDefaultDim2.DELETEALL;
@@ -168,6 +171,7 @@
           UNTIL NEXT = 0;
     END;
 
+    [External]
     PROCEDURE SetMultiItem@5(VAR Item@1000 : Record 27);
     BEGIN
       TempDefaultDim2.DELETEALL;
@@ -178,6 +182,7 @@
           UNTIL NEXT = 0;
     END;
 
+    [External]
     PROCEDURE SetMultiResGr@6(VAR ResGr@1000 : Record 152);
     BEGIN
       TempDefaultDim2.DELETEALL;
@@ -188,6 +193,7 @@
           UNTIL NEXT = 0;
     END;
 
+    [External]
     PROCEDURE SetMultiResource@7(VAR Res@1000 : Record 156);
     BEGIN
       TempDefaultDim2.DELETEALL;
@@ -198,6 +204,7 @@
           UNTIL NEXT = 0;
     END;
 
+    [External]
     PROCEDURE SetMultiJob@8(VAR Job@1000 : Record 167);
     BEGIN
       TempDefaultDim2.DELETEALL;
@@ -208,6 +215,7 @@
           UNTIL NEXT = 0;
     END;
 
+    [External]
     PROCEDURE SetMultiBankAcc@9(VAR BankAcc@1000 : Record 270);
     BEGIN
       TempDefaultDim2.DELETEALL;
@@ -218,6 +226,7 @@
           UNTIL NEXT = 0;
     END;
 
+    [External]
     PROCEDURE SetMultiEmployee@11(VAR Employee@1000 : Record 5200);
     BEGIN
       TempDefaultDim2.DELETEALL;
@@ -228,6 +237,7 @@
           UNTIL NEXT = 0;
     END;
 
+    [External]
     PROCEDURE SetMultiFA@12(VAR FA@1000 : Record 5600);
     BEGIN
       TempDefaultDim2.DELETEALL;
@@ -238,6 +248,7 @@
           UNTIL NEXT = 0;
     END;
 
+    [External]
     PROCEDURE SetMultiInsurance@13(VAR Insurance@1000 : Record 5628);
     BEGIN
       TempDefaultDim2.DELETEALL;
@@ -248,6 +259,7 @@
           UNTIL NEXT = 0;
     END;
 
+    [External]
     PROCEDURE SetMultiRespCenter@10(VAR RespCenter@1000 : Record 5714);
     BEGIN
       TempDefaultDim2.DELETEALL;
@@ -258,6 +270,7 @@
           UNTIL NEXT = 0;
     END;
 
+    [External]
     PROCEDURE SetMultiSalesperson@16(VAR SalesPurchPerson@1000 : Record 13);
     BEGIN
       TempDefaultDim2.DELETEALL;
@@ -268,6 +281,7 @@
           UNTIL NEXT = 0;
     END;
 
+    [External]
     PROCEDURE SetMultiWorkCenter@18(VAR WorkCenter@1000 : Record 99000754);
     BEGIN
       TempDefaultDim2.DELETEALL;
@@ -278,6 +292,7 @@
           UNTIL NEXT = 0;
     END;
 
+    [External]
     PROCEDURE SetMultiCampaign@17(VAR Campaign@1000 : Record 5071);
     BEGIN
       TempDefaultDim2.DELETEALL;
@@ -288,6 +303,7 @@
           UNTIL NEXT = 0;
     END;
 
+    [External]
     PROCEDURE SetMultiCustTemplate@19(VAR CustTemplate@1000 : Record 5105);
     BEGIN
       TempDefaultDim2.DELETEALL;
@@ -375,6 +391,7 @@
         "Multi Selection Action",'<>%1',"Multi Selection Action"::Delete);
     END;
 
+    [External]
     PROCEDURE SetMultiServiceItem@20(VAR ServiceItem@1000 : Record 5940);
     BEGIN
       TempDefaultDim2.DELETEALL;
@@ -385,6 +402,7 @@
           UNTIL NEXT = 0;
     END;
 
+    [External]
     PROCEDURE SetMultiServiceItemGroup@21(VAR ServiceItemGroup@1000 : Record 5904);
     BEGIN
       TempDefaultDim2.DELETEALL;
@@ -395,6 +413,7 @@
           UNTIL NEXT = 0;
     END;
 
+    [External]
     PROCEDURE SetMultiServiceOrderType@22(VAR ServiceOrderType@1000 : Record 5903);
     BEGIN
       TempDefaultDim2.DELETEALL;

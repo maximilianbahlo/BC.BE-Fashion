@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -49,31 +49,37 @@
       BreakOnRecordChanges@1001 : Boolean;
       SkipCodeunit1@1002 : Boolean;
 
+    [External]
     PROCEDURE SetBreakOnError@51(Value@1000 : Boolean);
     BEGIN
       BreakOnError := Value;
     END;
 
+    [External]
     PROCEDURE GetBreakOnError@1() : Boolean;
     BEGIN
       EXIT(BreakOnError);
     END;
 
+    [External]
     PROCEDURE SetBreakOnRecordChanges@52(Value@1000 : Boolean);
     BEGIN
       BreakOnRecordChanges := Value;
     END;
 
+    [External]
     PROCEDURE GetBreakOnRecordChanges@2() : Boolean;
     BEGIN
       EXIT(BreakOnRecordChanges);
     END;
 
+    [External]
     PROCEDURE SetSkipCodeunit1@3(Value@1000 : Boolean);
     BEGIN
       SkipCodeunit1 := Value;
     END;
 
+    [External]
     PROCEDURE GetSkipCodeunit1@4() : Boolean;
     BEGIN
       EXIT(SkipCodeunit1);

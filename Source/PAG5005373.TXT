@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVDACH10.00;
+    Version List=NAVDACH11.00;
   }
   PROPERTIES
   {
@@ -107,6 +107,8 @@
     { 1140004;4;Field     ;
                 CaptionML=[DEU=Zeilen ohne Differenz;
                            ENU=Lines Without Difference];
+                ToolTipML=[DEU=Gibt die Anzahl der Zeilen an, in denen der tatsächliche Lagerbestand dem berechneten Lagerbestand entspricht.;
+                           ENU=Specifies the number of lines with no difference between actual and calculated inventory.];
                 SourceExpr=NoCorrectLines;
                 OnDrillDown=BEGIN
                               PostedPhysInvtOrderLine2.RESET;
@@ -121,6 +123,8 @@
     { 1140006;4;Field     ;
                 CaptionML=[DEU=Zeilen mit positiver Differenz;
                            ENU=Lines Pos. Difference];
+                ToolTipML=[DEU=Gibt die Anzahl der Zeilen an, in denen eine positive Differenz zwischen dem tatsächlichen Lagerbestand dem berechneten Lagerbestand besteht.;
+                           ENU=Specifies the number of lines with a positive difference between actual and calculated inventory.];
                 SourceExpr=NoPosDiffLines;
                 OnDrillDown=BEGIN
                               PostedPhysInvtOrderLine2.RESET;
@@ -135,6 +139,8 @@
     { 1140008;4;Field     ;
                 CaptionML=[DEU=Zeilen mit negativer Differenz;
                            ENU=Lines Neg. Difference];
+                ToolTipML=[DEU=Gibt die Anzahl der Zeilen an, in denen eine Negative Differenz zwischen dem tatsächlichen Lagerbestand dem berechneten Lagerbestand besteht.;
+                           ENU=Specifies the number of lines with a negative difference between actual and calculated inventory.];
                 SourceExpr=NoNegDiffLines;
                 OnDrillDown=BEGIN
                               PostedPhysInvtOrderLine2.RESET;

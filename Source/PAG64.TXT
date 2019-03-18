@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.02.17;
+    Date=21.12.17;
     Time=12:00:00;
-    Version List=NAVW110.00,FN10.03,SAL;
+    Version List=NAVW111.00.00.19846;
   }
   PROPERTIES
   {
@@ -28,16 +28,16 @@
                 SourceExpr="User ID" }
 
     { 11  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt den Bericht an, der mit einem bestimmten Benutzer und/oder Drucker verknüpft wird.;
-                           ENU=Specifies the report that will be linked to a particular user and/or printer.];
+                ToolTipML=[DEU=Gibt die Objekt-ID des Berichts an.;
+                           ENU=Specifies the object ID of the report.];
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr="Report ID";
                 LookupPageID=Objects }
 
     { 4   ;2   ;Field     ;
                 DrillDown=No;
-                ToolTipML=[DEU=Gibt den Namen des Berichts an.;
-                           ENU=Specifies the name of the report.];
+                ToolTipML=[DEU=Gibt den Anzeigenamen des Berichts an.;
+                           ENU=Specifies the display name of the report.];
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr="Report Caption" }
 
@@ -47,9 +47,6 @@
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr="Printer Name";
                 LookupPageID=Printers }
-
-    { 5079200;2;Field     ;
-                SourceExpr="Printer Path" }
 
     { 1900000007;0;Container;
                 ContainerType=FactBoxArea }
@@ -69,9 +66,6 @@
   {
 
     BEGIN
-    {
-      BEDAV FN SAL - Feld "Printer Path" für direkte Ansteuerung ZPL-Druck
-    }
     END.
   }
 }

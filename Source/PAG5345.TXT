@@ -2,15 +2,15 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
     Editable=No;
-    CaptionML=[DEU=Microsoft Dynamics CRM-Transaktionswährungen;
-               ENU=Microsoft Dynamics CRM Transaction Currencies];
+    CaptionML=[DEU=Transaktionswährungen - Microsoft Dynamics 365 for Sales;
+               ENU=Transaction Currencies - Microsoft Dynamics 365 for Sales];
     SourceTable=Table5345;
     SourceTableView=SORTING(ISOCurrencyCode);
     PageType=List;
@@ -48,8 +48,8 @@
     { 4   ;2   ;Field     ;
                 CaptionML=[DEU=ISO-Währungscode;
                            ENU=ISO Currency Code];
-                ToolTipML=[DEU=Legt den ISO-Währungscode fest, der in Dynamics CRM erforderlich ist.;
-                           ENU=Specifies the ISO currency code, which is required in Dynamics CRM.];
+                ToolTipML=[DEU=Legt den ISO-Währungscode fest, der in Dynamics 365 for Sales erforderlich ist.;
+                           ENU=Specifies the ISO currency code, which is required in Dynamics 365 for Sales.];
                 ApplicationArea=#Suite;
                 SourceExpr=ISOCurrencyCode;
                 StyleExpr=FirstColumnStyle }
@@ -66,8 +66,8 @@
                 Name=Coupled;
                 CaptionML=[DEU=Gekoppelt;
                            ENU=Coupled];
-                ToolTipML=[DEU=Gibt an, ob der Dynamics CRM-Datensatz mit Dynamics NAV gekoppelt ist.;
-                           ENU=Specifies if the Dynamics CRM record is coupled to Dynamics NAV.];
+                ToolTipML=[DEU=Gibt an, ob der Dynamics 365 for Sales-Datensatz an Dynamics NAV gekoppelt ist.;
+                           ENU=Specifies if the Dynamics 365 for Sales record is coupled to Dynamics NAV.];
                 ApplicationArea=#Suite;
                 SourceExpr=Coupled }
 
@@ -79,6 +79,7 @@
       Coupled@1001 : Text;
       FirstColumnStyle@1004 : Text;
 
+    [External]
     PROCEDURE SetCurrentlyCoupledCRMTransactioncurrency@2(CRMTransactioncurrency@1000 : Record 5345);
     BEGIN
       CurrentlyCoupledCRMTransactioncurrency := CRMTransactioncurrency;

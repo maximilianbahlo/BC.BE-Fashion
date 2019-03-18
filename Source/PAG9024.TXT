@@ -2,15 +2,16 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=21.12.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00.00.19846;
   }
   PROPERTIES
   {
     Editable=No;
-    CaptionML=[DEU=Rollencenter: Sicherheitsadministrator;
-               ENU=Security Admin Role Center];
+    CaptionML=[@@@=Use same translation as 'Profile Description' (if applicable);
+               DEU=Administration von Benutzern, Benutzergruppen und Berechtigungen;
+               ENU=Administration of users, user groups and permissions];
     Description=Manage users, users groups and permissions;
     PageType=RoleCenter;
     ActionList=ACTIONS
@@ -22,22 +23,24 @@
                       Name=User Groups;
                       CaptionML=[DEU=Benutzergruppen;
                                  ENU=User Groups];
-                      ToolTipML=[DEU=Richtet Benutzergruppen oder ändert diese, um Benutzern schnell Zugriff auf Funktionen zu gewähren, die für ihre Arbeit relevant sind.;
-                                 ENU=Set up or modify user groups as a fast way of giving users access to the functionality that is relevant to their work.];
+                      ToolTipML=[DEU=Benutzergruppen definieren, damit Sie Berechtigungssätze problemlos mehreren Benutzern zuweisen können. Sie können eine Funktion verwenden, um alle Berechtigungssätze aus einer bestehenden Benutzergruppe in die neue Benutzergruppe zu kopieren.;
+                                 ENU=Define user groups so that you can assign permission sets to multiple users easily. You can use a function to copy all permission sets from an existing user group to your new user group.];
                       ApplicationArea=#Basic,#Suite;
                       RunObject=Page 9830 }
       { 9       ;1   ;Action    ;
                       Name=Users;
                       CaptionML=[DEU=Benutzer;
                                  ENU=Users];
+                      ToolTipML=[DEU=Datenbankbenutzer einrichten und ihnen Berechtigungssätze zuweisen, um zu definieren, auf welche Datenbankobjekte bzw. auf welche Benutzeroberflächenelemente sie bei welchen Mandanten Zugriff haben. Sie können die Benutzer Benutzergruppen zuweisen, um mehreren Benutzern einfach die gleichen Berechtigungssätze zuweisen zu können. Im Fenster "Benutzereinrichtung" können Administratoren Zeiträume definieren, in denen die angegebenen Benutzer buchen können, und sie können auch angeben, ob das System protokolliert, wann die Benutzer angemeldet sind.;
+                                 ENU=Set up the database users and assign their permission sets to define which database objects, and thereby which UI elements, they have access to, and in which companies. You can add users to user groups to make it easier to assign the same permission sets to multiple users. In the User Setup window, administrators can define periods of time during which specified users are able to post, and also specify if the system logs when users are logged on.];
                       ApplicationArea=#Basic,#Suite;
                       RunObject=Page 9800 }
       { 13      ;1   ;Action    ;
                       Name=User Review Log;
                       CaptionML=[DEU=Benutzerüberprüfungsprotokoll;
                                  ENU=User Review Log];
-                      ToolTipML=[DEU=Zeigt ein Protokoll der Benutzeraktivitäten in der Datenbank an.;
-                                 ENU=View a log of users' activities in the database.];
+                      ToolTipML=[DEU="Die Benutzeraktivitäten in der Datenbank überwachen, indem Sie Änderungen an Daten von Tabellen prüfen, die Sie zum Nachverfolgen auswählen. Die Änderungsprotokolleinträge werden chronologisch sortiert und zeigen Änderungen, die an den Feldern der angegebenen Tabellen vorgenommen werden. ";
+                                 ENU="Monitor users' activities in the database by reviewing changes that are made to data in tables that you select to track. Change log entries are chronologically ordered and show changes that are made to the fields on the specified tables. "];
                       ApplicationArea=#Basic,#Suite;
                       RunObject=Page 710;
                       RunPageView=WHERE(Table No Filter=FILTER(9062)) }
@@ -45,16 +48,16 @@
                       Name=Permission Sets;
                       CaptionML=[DEU=Berechtigungssätze;
                                  ENU=Permission Sets];
-                      ToolTipML=[DEU=Zeigen Sie an oder bearbeiten Sie, auf welche Featureobjekte Benutzer zugreifen müssen, und richten Sie die entsprechenden Berechtigungen in Berechtigungssätzen ein, die Sie den Benutzern der Datenbank zuweisen können.;
-                                 ENU=View or edit which feature objects that users need to access and set up the related permissions in permission sets that you can assign to the users of the database.];
+                      ToolTipML=[DEU=Sammlungen von Berechtigungen definieren, die jeweils verschiedene Zugriffsrechte auf bestimmte Datenbankobjekte darstellen, und überprüfen, welche Berechtigungssätze den Datenbankbenutzern zugewiesen sind, damit sie ihre Aufgaben in der Benutzeroberfläche erledigen können. Den Benutzern werden entsprechend dem Office 365-Abonnementplan Berechtigungssätze zugewiesen.;
+                                 ENU=Define collections of permissions each representing different access rights to certain database objects, and review which permission sets are assigned to users of the database to enable them to perform their tasks in the user interface. Users are assigned permission sets according to the Office 365 subscription plan.];
                       ApplicationArea=#Basic,#Suite;
                       RunObject=Page 9802 }
       { 11      ;1   ;Action    ;
                       Name=Plans;
                       CaptionML=[DEU=Pläne;
                                  ENU=Plans];
-                      ToolTipML=[DEU=Zeigt Abonnementpläne an.;
-                                 ENU=View subscription plans.];
+                      ToolTipML=[DEU=Die Details Ihres Office 365-Abonnements anzeigen, einschließlich der Profile anderer Benutzer und deren zugewiesenen Lizenzen, z. B. die Team Member-Lizenz. Beachten Sie, dass Benutzer in Office 365 erstellt und dann mit der Aktion "Benutzer von Office 365 abrufen" in Dynamics NAV importiert werden.;
+                                 ENU=View the details of your Office 365 subscription, including your different user profiles and their assigned licenses, such as the Team Member license. Note that users are created in Office 365 and then imported into Dynamics NAV with the Get Users from Office 365 action.];
                       ApplicationArea=#Basic,#Suite;
                       RunObject=Page 9824;
                       RunPageMode=View }
@@ -63,17 +66,68 @@
       { 24      ;1   ;ActionGroup;
                       CaptionML=[DEU=Self-Service;
                                  ENU=Self-Service];
-                      ToolTipML=[DEU=Verwalten Sie Ihre Arbeitszeittabellen und Zuweisungen.;
+                      ToolTipML=[DEU=Verwalten Sie Ihre Arbeitszeitnachweise und Zuweisungen.;
                                  ENU=Manage your time sheets and assignments.];
                       Image=HumanResources }
       { 21      ;2   ;Action    ;
-                      CaptionML=[DEU=Arbeitszeittabellen;
+                      CaptionML=[DEU=Arbeitszeitnachweise;
                                  ENU=Time Sheets];
-                      ToolTipML=[DEU=Zeigt alle Arbeitszeittabellen an.;
-                                 ENU=View all time sheets.];
+                      ToolTipML=[DEU=Ressourcen das Registrieren der Zeit ermöglichen. Falls eine Genehmigung erforderlich ist, können Arbeitszeitnachweisposten bei Genehmigung im entsprechenden Projekt Buch.-Blatt oder Ressourcen Buch.-Blatt als Teil der Berichterstellung zum Projektfortschritt gebucht werden. Um Einrichtungszeit zu sparen und die Korrektheit der Daten zu gewährleisten, können Sie Projektplanzeilen in Arbeitszeitnachweise kopieren.;
+                                 ENU=Enable resources to register time. When approved, if approval is required, time sheet entries can be posted to the relevant job journal or resource journal as part of project progress reporting. To save setup time and to ensure data correctness, you can copy job planning lines into time sheets.];
                       ApplicationArea=#Suite;
                       RunObject=Page 951;
                       Gesture=None }
+      { 25      ;2   ;Action    ;
+                      Name=Page Time Sheet List Open;
+                      CaptionML=[DEU=Öffnen;
+                                 ENU=Open];
+                      ToolTipML=[DEU=Öffnet die Karte für den ausgewählten Datensatz.;
+                                 ENU=Open the card for the selected record.];
+                      ApplicationArea=#Suite;
+                      RunObject=Page 951;
+                      RunPageView=WHERE(Open Exists=CONST(Yes)) }
+      { 23      ;2   ;Action    ;
+                      Name=Page Time Sheet List Submitted;
+                      CaptionML=[DEU=Übermittelt;
+                                 ENU=Submitted];
+                      ToolTipML=[DEU=Zeigt übermittelte Arbeitszeitnachweise an.;
+                                 ENU=View submitted time sheets.];
+                      ApplicationArea=#Suite;
+                      RunObject=Page 951;
+                      RunPageView=WHERE(Submitted Exists=CONST(Yes)) }
+      { 22      ;2   ;Action    ;
+                      Name=Page Time Sheet List Rejected;
+                      CaptionML=[DEU=Abgelehnt;
+                                 ENU=Rejected];
+                      ToolTipML=[DEU=Zeigt abgelehnte Arbeitszeitnachweise an.;
+                                 ENU=View rejected time sheets.];
+                      ApplicationArea=#Suite;
+                      RunObject=Page 951;
+                      RunPageView=WHERE(Rejected Exists=CONST(Yes)) }
+      { 20      ;2   ;Action    ;
+                      Name=Page Time Sheet List Approved;
+                      CaptionML=[DEU=Genehmigt;
+                                 ENU=Approved];
+                      ToolTipML=[DEU=Zeigt genehmigte Arbeitszeitnachweise an.;
+                                 ENU=View approved time sheets.];
+                      ApplicationArea=#Suite;
+                      RunObject=Page 951;
+                      RunPageView=WHERE(Approved Exists=CONST(Yes)) }
+      { 16      ;    ;ActionContainer;
+                      ActionContainerType=ActionItems }
+      { 19      ;1   ;ActionGroup;
+                      CaptionML=[DEU=Flow;
+                                 ENU=Flow] }
+      { 17      ;2   ;Action    ;
+                      Name=Manage Flows;
+                      CaptionML=[DEU=Workflows verwalten;
+                                 ENU=Manage Flows];
+                      ToolTipML=[DEU=Mit Flow erstellte automatische Workflows anzeigen oder bearbeiten.;
+                                 ENU=View or edit automated workflows created with Flow.;
+                                 ENG=View and manage your flows.];
+                      ApplicationArea=#Basic,#Suite;
+                      RunObject=Page 6401;
+                      Image=Flow }
     }
   }
   CONTROLS
@@ -104,6 +158,7 @@
                 GroupType=Group }
 
     { 12  ;2   ;Part      ;
+                ApplicationArea=#Advanced;
                 PagePartID=Page773;
                 PartType=Page }
 

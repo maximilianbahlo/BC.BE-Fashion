@@ -2,14 +2,15 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=21.12.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00.00.19846;
   }
   PROPERTIES
   {
-    CaptionML=[DEU=Rollencenter;
-               ENU=Role Center];
+    CaptionML=[@@@="{Dependency=Match,""ProfileDescription_RESOURCEMANAGER""}";
+               DEU=Ressourcen-Manager;
+               ENU=Resource Manager];
     PageType=RoleCenter;
     ActionList=ACTIONS
     {
@@ -18,21 +19,33 @@
       { 7       ;1   ;Action    ;
                       CaptionML=[DEU=Ressourcen&statistik;
                                  ENU=Resource &Statistics];
+                      ToolTipML=[DEU=Detaillierte Informationen zum Verbrauch und Verkauf der einzelnen Ressourcen anzeigen. Im Fenster "Ressourcenstatistik" werden sowohl die Einheiten als auch die entsprechenden Beträge angezeigt.;
+                                 ENU=View detailed information about usage and sales of each resource. The Resource Statistics window shows both the units of measure and the corresponding amounts.];
+                      ApplicationArea=#Advanced;
                       RunObject=Report 1105;
                       Image=Report }
       { 8       ;1   ;Action    ;
                       CaptionML=[DEU=Ressourcen&verwendung;
                                  ENU=Resource &Utilization];
+                      ToolTipML=[DEU="Statistische Informationen über den Verbrauch jeder Ressource anzeigen. Die Verbrauchsmenge der Ressource wird mit ihrer Kapazität und der verbleibenden Kapazität (im Feld ""Saldo"") unter Verwendung dieser Formel verglichen: Saldo = Kapazität - Verbrauch (Menge).";
+                                 ENU="View statistical information about the usage of each resource. The resource's usage quantity is compared with its capacity and the remaining capacity (in the Balance field), according to this formula: Balance = Capacity - Usage (Qty.)"];
+                      ApplicationArea=#Advanced;
                       RunObject=Report 1106;
                       Image=Report }
       { 9       ;1   ;Action    ;
                       CaptionML=[DEU=Ressource - VK-&Preisliste;
                                  ENU=Resource - &Price List];
+                      ToolTipML=[DEU=Eine Liste der VK-Preise für die Ressourcen anzeigen. Standardmäßig basiert ein VK-Preis auf dem Preis im Fenster "Ressourcen VK-Preise". Falls kein gültiger alternativer Preis vorhanden ist, wird der VK-Preis von der Ressourcenkarte verwendet. Der Bericht kann vom Verkaufspersonal verwendet oder an Debitoren gesendet werden.;
+                                 ENU=View a list of unit prices for the resources. By default, a unit price is based on the price in the Resource Prices window. If there is no valid alternative price, then the unit price from the resource card is used. The report can be used by the company's salespeople or sent to customers.];
+                      ApplicationArea=#Advanced;
                       RunObject=Report 1101;
                       Image=Report }
       { 11      ;1   ;Action    ;
                       CaptionML=[DEU=Ressource - K&ostenanalyse;
                                  ENU=Resource - Cost &Breakdown];
+                      ToolTipML=[DEU=Zeigt den Einkaufspreis und den gesamten direkten Kosten für jede Ressource. In diesem Bericht werden nur Buchungen von Verbräuchen berücksichtigt. Der Ressourcenverbrauch kann im Ressourcen- oder im Projekt Buch.-Blatt gebucht werden.;
+                                 ENU=View the direct unit costs and the total direct costs for each resource. Only usage postings are considered in this report. Resource usage can be posted in the resource journal or the job journal.];
+                      ApplicationArea=#Advanced;
                       RunObject=Report 1107;
                       Image=Report }
       { 1900000011;0 ;ActionContainer;
@@ -41,47 +54,110 @@
                       Name=Resources;
                       CaptionML=[DEU=Ressourcen;
                                  ENU=Resources];
+                      ToolTipML=[DEU=Projektaktivitäten Ihrer Ressourcen durch Einrichten von Kosten und Preisen verwalten. Die projektbezogenen Preise, Rabatte und Kostenfaktorregeln werden auf der entsprechenden Projektkarte eingerichtet. Die Kosten und Preise können für einzelne Ressourcen, für Ressourcengruppen oder für alle verfügbaren Ressourcen des Unternehmens angegeben werden. Wenn Ressourcen in einem Projekt verwendet oder verkauft werden, werden die festgelegten Preise und Kosten für das Projekt erfasst.;
+                                 ENU=Manage your resources' job activities by setting up their costs and prices. The job-related prices, discounts, and cost factor rules are set up on the respective job card. You can specify the costs and prices for individual resources, resource groups, or all available resources of the company. When resources are used or sold in a job, the specified prices and costs are recorded for the project.];
+                      ApplicationArea=#Advanced;
                       RunObject=Page 77 }
       { 14      ;1   ;Action    ;
                       Name=ResourcesPeople;
                       CaptionML=[DEU=Personen;
                                  ENU=People];
+                      ToolTipML=[DEU=Die Liste der Personen anzeigen, die Projekten zugeordnet werden können.;
+                                 ENU=View the list of people that can be assigned to jobs.];
+                      ApplicationArea=#Advanced;
                       RunObject=Page 77;
                       RunPageView=WHERE(Type=FILTER(Person)) }
       { 15      ;1   ;Action    ;
                       Name=ResourcesMachines;
                       CaptionML=[DEU=Maschinen;
                                  ENU=Machines];
+                      ToolTipML=[DEU=Die Liste der Maschinen anzeigen, die Projekten zugeordnet werden können.;
+                                 ENU=View the list of machines that can be assigned to jobs.];
+                      ApplicationArea=#Manufacturing;
                       RunObject=Page 77;
                       RunPageView=WHERE(Type=FILTER(Machine)) }
       { 20      ;1   ;Action    ;
                       CaptionML=[DEU=Ressourcengruppen;
                                  ENU=Resource Groups];
+                      ToolTipML=[DEU=Zeigt alle Ressourcengruppen an.;
+                                 ENU=View all resource groups.];
+                      ApplicationArea=#Advanced;
                       RunObject=Page 72 }
       { 35      ;1   ;Action    ;
                       Name=ResourceJournals;
                       CaptionML=[DEU=Ressourcen Buch.-Blätter;
                                  ENU=Resource Journals];
+                      ToolTipML=[DEU=Zeigt alle Ressourcen Buch.-Blätter an.;
+                                 ENU=View all resource journals.];
+                      ApplicationArea=#Advanced;
                       RunObject=Page 272;
                       RunPageView=WHERE(Recurring=CONST(No)) }
       { 36      ;1   ;Action    ;
                       Name=RecurringResourceJournals;
                       CaptionML=[DEU=Wiederk. Ressource Buch.-Blätter;
                                  ENU=Recurring Resource Journals];
+                      ToolTipML=[DEU=Zeigt alle wiederkehrenden Ressourcen-Buchungsblätter an.;
+                                 ENU=View all recurring resource journals.];
+                      ApplicationArea=#Advanced;
                       RunObject=Page 272;
                       RunPageView=WHERE(Recurring=CONST(Yes)) }
       { 10      ;1   ;Action    ;
                       CaptionML=[DEU=Projekte;
                                  ENU=Jobs];
+                      ToolTipML=[DEU=Eine Projektaktivität definieren, indem eine in zwei Ebenen strukturierte Projektkarte mit integrierten Projektaufgaben und Projektplanzeilen erstellt wird. Mit einer Projektaufgabe können Sie Projektplanungszeilen einrichten und den Verbrauch für das Projekt buchen. Die Projektplanzeilen geben den genauen Verbrauch von Ressourcen, Artikeln und verschiedenen Aufwandssachposten an.;
+                                 ENU=Define a project activity by creating a job card with integrated job tasks and job planning lines, structured in two layers. The job task enables you to set up job planning lines and to post consumption to the job. The job planning lines specify the detailed use of resources, items, and various general ledger expenses.];
+                      ApplicationArea=#Advanced;
                       RunObject=Page 89;
                       Image=Job }
       { 1       ;1   ;Action    ;
-                      CaptionML=[DEU=Arbeitszeittabellen;
+                      CaptionML=[DEU=Arbeitszeitnachweise;
                                  ENU=Time Sheets];
+                      ToolTipML=[DEU=Ressourcen das Registrieren der Zeit ermöglichen. Falls eine Genehmigung erforderlich ist, können Arbeitszeitnachweisposten bei Genehmigung im entsprechenden Projekt Buch.-Blatt oder Ressourcen Buch.-Blatt als Teil der Berichterstellung zum Projektfortschritt gebucht werden. Um Einrichtungszeit zu sparen und die Korrektheit der Daten zu gewährleisten, können Sie Projektplanzeilen in Arbeitszeitnachweise kopieren.;
+                                 ENU=Enable resources to register time. When approved, if approval is required, time sheet entries can be posted to the relevant job journal or resource journal as part of project progress reporting. To save setup time and to ensure data correctness, you can copy job planning lines into time sheets.];
+                      ApplicationArea=#Advanced;
                       RunObject=Page 951 }
+      { 25      ;1   ;Action    ;
+                      Name=Page Time Sheet List Open;
+                      CaptionML=[DEU=Öffnen;
+                                 ENU=Open];
+                      ToolTipML=[DEU=Öffnet die Karte für den ausgewählten Datensatz.;
+                                 ENU=Open the card for the selected record.];
+                      ApplicationArea=#Suite;
+                      RunObject=Page 951;
+                      RunPageView=WHERE(Open Exists=CONST(Yes)) }
+      { 24      ;1   ;Action    ;
+                      Name=Page Time Sheet List Submitted;
+                      CaptionML=[DEU=Übermittelt;
+                                 ENU=Submitted];
+                      ToolTipML=[DEU=Zeigt übermittelte Arbeitszeitnachweise an.;
+                                 ENU=View submitted time sheets.];
+                      ApplicationArea=#Suite;
+                      RunObject=Page 951;
+                      RunPageView=WHERE(Submitted Exists=CONST(Yes)) }
+      { 23      ;1   ;Action    ;
+                      Name=Page Time Sheet List Rejected;
+                      CaptionML=[DEU=Abgelehnt;
+                                 ENU=Rejected];
+                      ToolTipML=[DEU=Zeigt abgelehnte Arbeitszeitnachweise an.;
+                                 ENU=View rejected time sheets.];
+                      ApplicationArea=#Suite;
+                      RunObject=Page 951;
+                      RunPageView=WHERE(Rejected Exists=CONST(Yes)) }
+      { 21      ;1   ;Action    ;
+                      Name=Page Time Sheet List Approved;
+                      CaptionML=[DEU=Genehmigt;
+                                 ENU=Approved];
+                      ToolTipML=[DEU=Zeigt genehmigte Arbeitszeitnachweise an.;
+                                 ENU=View approved time sheets.];
+                      ApplicationArea=#Suite;
+                      RunObject=Page 951;
+                      RunPageView=WHERE(Approved Exists=CONST(Yes)) }
       { 4       ;1   ;Action    ;
-                      CaptionML=[DEU=Arbeitszeittabellen für Manager;
+                      CaptionML=[DEU=Arbeitszeitnachweise für Manager;
                                  ENU=Manager Time Sheets];
+                      ToolTipML=[DEU=Die Liste Ihrer Arbeitszeitnachweise öffnen.;
+                                 ENU=Open the list of your time sheets.];
+                      ApplicationArea=#Advanced;
                       RunObject=Page 953 }
       { 1900000012;0 ;ActionContainer;
                       ActionContainerType=ActivityButtons }
@@ -92,24 +168,39 @@
       { 29      ;2   ;Action    ;
                       CaptionML=[DEU=Ressourcen Einst.-Pr.;
                                  ENU=Resource Costs];
+                      ToolTipML=[DEU=Alternative Einstandspreise für Ressourcen anzeigen oder bearbeiten. Einstandspreise für Ressourcen können für alle Ressourcen, für Ressourcengruppen oder für einzelne Ressourcen gelten. Sie können auch gefiltert werden, sodass sie nur für einen bestimmten Arbeitstypencode gelten. Wenn z. B. ein Mitarbeiter einen anderen Stundensatz für Überstunden hat, können Sie für diesen Arbeitstyp einen Einstandspreis einrichten.;
+                                 ENU=View or edit alternate costs for resources. Resource costs can apply to all resources, to resource groups or to individual resources. They can also be filtered so that they apply only to a specific work type code. For example, if an employee has a different hourly rate for overtime work, you can set up a resource cost for this work type.];
+                      ApplicationArea=#Advanced;
                       RunObject=Page 203 }
       { 30      ;2   ;Action    ;
                       CaptionML=[DEU=Ressourcen VK-Preise;
                                  ENU=Resource Prices];
+                      ToolTipML=[DEU=Die Preise der Ressourcen anzeigen.;
+                                 ENU=View the prices of resources.];
+                      ApplicationArea=#Advanced;
                       RunObject=Page 204 }
       { 32      ;2   ;Action    ;
                       CaptionML=[DEU=Ressourcenservicegebiete;
                                  ENU=Resource Service Zones];
+                      ToolTipML=[DEU=Die Zuweisung von Ressourcen zu Servicegebieten anzeigen. Wenn Sie einer Serviceaufgabe, die beim Debitor vor Ort ausgeführt werden soll, eine Ressource zuordnen, können Sie eine Ressource auswählen, die sich im Servicegebiet des Debitors befindet.;
+                                 ENU=View the assignment of resources to service zones. When you allocate a resource to a service task that is to be performed at the customer site, you can select a resource that is located in the same service zone as the customer.];
+                      ApplicationArea=#Advanced;
                       RunObject=Page 6021;
                       Image=Resource }
       { 33      ;2   ;Action    ;
                       CaptionML=[DEU=Ressourcenlagerorte;
                                  ENU=Resource Locations];
+                      ToolTipML=[DEU=Anzeigen, wo sich Ressourcen befinden, oder Ressourcen Lagerorten zuweisen.;
+                                 ENU=View where resources are located or assign resources to locations.];
+                      ApplicationArea=#Advanced;
                       RunObject=Page 6015;
                       Image=Resource }
       { 34      ;2   ;Action    ;
                       CaptionML=[DEU=Arbeitstypen;
                                  ENU=Work Types];
+                      ToolTipML=[DEU=Die Liste der Arbeitstypen anzeigen oder bearbeiten, die in Verbindung mit der Buchung von Verbrauch und Verkauf in Projekt Buch.-Blättern, Ressourcen Buch.-Blättern, Verkaufsrechnungen usw. verwendet werden. Arbeitstypen zeigen die verschiedenen Arten von Arbeit an, die eine Ressource ausführen kann, wie z. B. Überstunden oder Transport.;
+                                 ENU=View or edit the list of work types that are used with the registration of both the usage and sales of resources in job journals, resource journals, sales invoices, and so on. Work types indicate the various kinds of work that a resource is capable of carrying out, such as overtime or transportation.];
+                      ApplicationArea=#Manufacturing;
                       RunObject=Page 208 }
       { 1900000004;0 ;ActionContainer;
                       ActionContainerType=ActionItems }
@@ -120,31 +211,49 @@
       { 2       ;1   ;Action    ;
                       CaptionML=[DEU=Ressourcenpreise ju&stieren;
                                  ENU=Adjust R&esource Costs/Prices];
+                      ToolTipML=[DEU=Ein oder mehrere Felder auf der Ressourcenkarte anpassen. So können Sie z. B. den EK-Preis für alle Ressourcen einer Ressourcengruppe um 10 % erhöhen. Die Änderungen werden beim Ausführen der Stapelverarbeitung sofort wirksam. Die Felder auf der Ressourcenkarte, die mit dem aktualisierten Feld verknüpft sind, werden ebenfalls geändert.;
+                                 ENU=Adjust one or more fields on the resource card. For example, you can change the direct unit cost by 10 percent on all resources from a specific resource group. The changes are processed immediately after the batch job is started. The fields on the resource card that are dependent on the adjusted field are also changed.];
+                      ApplicationArea=#Advanced;
                       RunObject=Report 1195;
                       Image=Report }
       { 16      ;1   ;Action    ;
                       CaptionML=[DEU=Ressourcen-VK-Preisv&orschläge;
                                  ENU=Resource P&rice Changes];
+                      ToolTipML=[DEU=Alternative VK-Preise durch Ausführen der Stapelverarbeitung "Res.-VK-Preisvorschlag (Res.)" oder der Stapelverarbeitung "Res.-VK-Preisvorschlag (Preis)" bearbeiten oder aktualisieren.;
+                                 ENU=Edit or update alternate resource prices, by running either the Suggest Res. Price Chg. (Res.) batch job or the Suggest Res. Price Chg. (Price) batch job.];
+                      ApplicationArea=#Advanced;
                       RunObject=Page 493;
                       Image=ResourcePrice }
       { 3       ;1   ;Action    ;
                       CaptionML=[DEU=Res.-VK-Pre&isvorschlag von Ressource;
                                  ENU=Resource Pr&ice Chg from Resource];
+                      ToolTipML=[DEU=Die alternativen VK-Preise im Fenster "Ressourcen VK-Preise" mit den Preisen im Fenster "Ressourcen-VK-Preisvorschläge" aktualisieren.;
+                                 ENU=Update the alternate prices in the Resource Prices window with the ones in the Resource Price Change s window.];
+                      ApplicationArea=#Advanced;
                       RunObject=Report 1191;
                       Image=Report }
       { 5       ;1   ;Action    ;
                       CaptionML=[DEU=Res.-VK-Preisvorschlag &von VK-Preisen;
                                  ENU=Resource Pri&ce Chg from Prices];
+                      ToolTipML=[DEU=Die alternativen VK-Preise im Fenster "Ressourcen VK-Preise" mit den Preisen im Fenster "Ressourcen-VK-Preisvorschläge" aktualisieren.;
+                                 ENU=Update the alternate prices in the Resource Prices window with the ones in the Resource Price Change s window.];
+                      ApplicationArea=#Advanced;
                       RunObject=Report 1192;
                       Image=Report }
       { 6       ;1   ;Action    ;
                       CaptionML=[DEU=Res.-VK-Preisvorschläge übern&ehmen;
                                  ENU=I&mplement Resource Price Changes];
+                      ToolTipML=[DEU=Aktualisiert die alternativen VK-Preise im Fenster "Ressourcen VK-Preise" mit denen im Fenster "Ressourcen-VK-Preisvorschläge". Preisänderungsvorschläge können mit den Stapelverarbeitungen "Res.-VK-Preisvorschlag (Preis)" oder "Res.-VK-Preisvorschlag (Res.)" erstellt werden. Sie können die Preisänderungsvorschläge außerdem im Fenster "Ressourcen-VK-Preisvorschläge" bearbeiten, bevor Sie die Vorschläge umsetzen.;
+                                 ENU=Update the alternate prices in the Resource Prices window with the ones in the Resource Price Changes window. Price change suggestions can be created with the Suggest Res. Price Chg.(Price) or the Suggest Res. Price Chg. (Res.) batch job. You can also modify the price change suggestions in the Resource Price Changes window before you implement them.];
+                      ApplicationArea=#Advanced;
                       RunObject=Report 1193;
                       Image=ImplementPriceChange }
       { 12      ;1   ;Action    ;
-                      CaptionML=[DEU=Arbeitszeittabellen erstellen;
+                      CaptionML=[DEU=Arbeitszeitnachweise erstellen;
                                  ENU=Create Time Sheets];
+                      ToolTipML=[DEU=Erstellt neue Arbeitszeitnachweise für Ressourcen.;
+                                 ENU=Create new time sheets for resources.];
+                      ApplicationArea=#Advanced;
                       RunObject=Report 950;
                       Image=NewTimesheet }
     }
@@ -157,33 +266,40 @@
     { 1900724808;1;Group   }
 
     { 1904257908;2;Part   ;
+                ApplicationArea=#Advanced;
                 PagePartID=Page9067;
                 PartType=Page }
 
     { 1907692008;2;Part   ;
+                ApplicationArea=#Advanced;
                 PagePartID=Page9150;
                 PartType=Page }
 
     { 1900724708;1;Group   }
 
     { 19  ;2   ;Part      ;
+                ApplicationArea=#Advanced;
                 PagePartID=Page675;
                 Visible=false;
                 PartType=Page }
 
     { 18  ;2   ;Part      ;
+                ApplicationArea=#Advanced;
                 PagePartID=Page972;
                 PartType=Page }
 
     { 22  ;2   ;Part      ;
+                ApplicationArea=#Advanced;
                 PagePartID=Page681;
                 PartType=Page }
 
     { 1903012608;2;Part   ;
+                ApplicationArea=#Advanced;
                 PagePartID=Page9175;
                 PartType=Page }
 
     { 1901377608;2;Part   ;
+                ApplicationArea=#Advanced;
                 PartType=System;
                 SystemPartID=MyNotes }
 

@@ -2,29 +2,32 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.11.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW19.00,OPP7.02.03,FN9.02;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
     DataCaptionFields=Code,Description;
+    OnInsert=BEGIN
+               SetLastModifiedDateTime;
+             END;
+
+    OnModify=BEGIN
+               SetLastModifiedDateTime;
+             END;
+
     OnDelete=VAR
                PaymentTermsTranslation@1000 : Record 462;
-               FashionCheckMgt_LC@5079201 : Codeunit 5079310;
-               RecRefToCheck_LTR@5079200 : RecordRef;
              BEGIN
-               // Fashion...
-               // BEDAV THK 10.02.16...
-               RecRefToCheck_LTR.GETTABLE(Rec);
-               FashionCheckMgt_LC.CheckDelete(RecRefToCheck_LTR);
-               // ...BEDAV THK 10.02.16
-               // ...Fashion
-
                WITH PaymentTermsTranslation DO BEGIN
                  SETRANGE("Payment Term",Code);
                  DELETEALL
                END;
+             END;
+
+    OnRename=BEGIN
+               SetLastModifiedDateTime;
              END;
 
     CaptionML=[DEU=Zahlungsbedingungen;
@@ -51,53 +54,11 @@
     { 6   ;   ;Calc. Pmt. Disc. on Cr. Memos;Boolean;
                                                    CaptionML=[DEU=Skonto auf Gutschrift berech.;
                                                               ENU=Calc. Pmt. Disc. on Cr. Memos] }
-    { 5157802;;Immediate Annuity Credit Disc.;Boolean;
-                                                   CaptionML=[DEU=Gutschrift/Erstattung auch bei Skonto sofort fällig;
-                                                              ENU=Immediate Annuity Credit Disc./Refund];
-                                                   Description=EA }
-    { 5483212;;Discount Date Calculation 2;DateFormula;
-                                                   CaptionML=[DEU=Skontoformel 2;
-                                                              ENU=Discount Date Calculation 2];
-                                                   Description=MP }
-    { 5483213;;Discount % 2        ;Decimal       ;CaptionML=[DEU=Skonto % 2;
-                                                              ENU=Discount % 2];
-                                                   DecimalPlaces=0:5;
-                                                   MinValue=0;
-                                                   MaxValue=100;
-                                                   Description=MP }
-    { 5483214;;Discount Date Calculation 3;DateFormula;
-                                                   CaptionML=[DEU=Skontoformel 3;
-                                                              ENU=Discount Date Calculation 3];
-                                                   Description=MP }
-    { 5483215;;Discount % 3        ;Decimal       ;CaptionML=[DEU=Skonto % 3;
-                                                              ENU=Discount % 3];
-                                                   DecimalPlaces=0:5;
-                                                   MinValue=0;
-                                                   MaxValue=100;
-                                                   Description=MP }
-    { 5483216;;Value Date Calculation;DateFormula ;CaptionML=[DEU=Valutaformel;
-                                                              ENU=Value Date Calculation];
-                                                   Description=MP }
-    { 5483217;;Discount Date Calculation 4;DateFormula;
-                                                   CaptionML=[DEU=Skontoformel 4;
-                                                              ENU=Discount Date Calculation 4];
-                                                   Description=MP }
-    { 5483218;;Discount % 4        ;Decimal       ;CaptionML=[DEU=Skonto % 4;
-                                                              ENU=Discount % 4];
-                                                   DecimalPlaces=0:5;
-                                                   MinValue=0;
-                                                   MaxValue=100;
-                                                   Description=MP }
-    { 5483219;;Discount Date Calculation 5;DateFormula;
-                                                   CaptionML=[DEU=Skontoformel 5;
-                                                              ENU=Discount Date Calculation 5];
-                                                   Description=MP }
-    { 5483220;;Discount % 5        ;Decimal       ;CaptionML=[DEU=Skonto % 5;
-                                                              ENU=Discount % 5];
-                                                   DecimalPlaces=0:5;
-                                                   MinValue=0;
-                                                   MaxValue=100;
-                                                   Description=MP }
+    { 8   ;   ;Last Modified Date Time;DateTime   ;CaptionML=[DEU=Datum/Uhrzeit der letzten Änderung;
+                                                              ENU=Last Modified Date Time];
+                                                   Editable=No }
+    { 8000;   ;Id                  ;GUID          ;CaptionML=[DEU=ID;
+                                                              ENU=Id] }
   }
   KEYS
   {
@@ -111,6 +72,12 @@
   CODE
   {
 
+    LOCAL PROCEDURE SetLastModifiedDateTime@16();
+    BEGIN
+      "Last Modified Date Time" := CURRENTDATETIME;
+    END;
+
+    [External]
     PROCEDURE TranslateDescription@1(VAR PaymentTerms@1000 : Record 3;Language@1001 : Code[10]);
     VAR
       PaymentTermsTranslation@1002 : Record 462;
@@ -119,29 +86,28 @@
         PaymentTerms.Description := PaymentTermsTranslation.Description;
     END;
 
+    PROCEDURE GetDescriptionInCurrentLanguage@2() : Text[50];
+    VAR
+      Language@1000 : Record 8;
+      PaymentTermTranslation@1001 : Record 462;
     BEGIN
-    {
-      -----------------------------------------------------
-      (c) gbedv, OPplus, All rights reserved
+      IF PaymentTermTranslation.GET(Code,Language.GetUserLanguage) THEN
+        EXIT(PaymentTermTranslation.Description);
 
-      No.  Date       changed
-      -----------------------------------------------------
-      OPP  01.05.12   - New Field added
+      EXIT(Description);
+    END;
 
-      MP   01.12.06   Multiple Payment Discount
-                      - New Fields added
-      -----------------------------------------------------
+    [External]
+    PROCEDURE UsePaymentDiscount@3() : Boolean;
+    VAR
+      PaymentTerms@1000 : Record 3;
+    BEGIN
+      PaymentTerms.SETFILTER("Discount %",'<>%1',0);
 
-      Fashion
-      BEDAV THK 10.02.16 - Verwendung prüfen vor dem Löschen
-      -----------------------------------------------------
-      (c) gbedv, OPplus, All rights reserved
+      EXIT(NOT PaymentTerms.ISEMPTY);
+    END;
 
-      No.  Date       changed
-      -----------------------------------------------------
-      OPP  01.05.12   - New Field added
-      -----------------------------------------------------
-    }
+    BEGIN
     END.
   }
 }

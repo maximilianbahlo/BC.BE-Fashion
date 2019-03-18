@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVDACH10.00;
+    Version List=NAVDACH11.00;
   }
   PROPERTIES
   {
@@ -89,12 +89,16 @@
       { 3   ;2   ;Field     ;
                   CaptionML=[DEU=Nur nicht erfasste Zeilen;
                              ENU=Only Lines Not In Recordings];
+                  ToolTipML=[DEU=Gibt an, dass das Programm nur dann eine neue Inventurerfassungszeile generieren soll, wenn die Daten in keiner anderen Inventurerfassungszeile vorhanden sind. Sie können diese Option verwenden, um alle nicht erfassten Inventurauftragszeilen zu generieren, wenn bereits einige Inventurerfassungszeilen für einen Inventurauftrag vorhanden sind.;
+                             ENU=Specifies that you want the program to generate a new physical inventory recording line only when the data does not exist in any other physical inventory recording line. You can use this option to generate all non-recorded physical inventory order lines if there are already some physical inventory recordings for a physical inventory order.];
                   ApplicationArea=#Basic,#Suite;
                   SourceExpr=OnlyLinesNotInRecordings }
 
       { 5   ;2   ;Field     ;
                   CaptionML=[DEU=Erfassung ohne Auftrag erlaubt;
                              ENU=Recording Without Order Permit];
+                  ToolTipML=[DEU=Gibt an, dass der Inhalt des Felds "Erfassung" ohne Auftrag aus der Inventurerfassung kopiert werden darf.;
+                             ENU=Specifies that the content of the Recording field is copied without order permit of the physical inventory recording.];
                   ApplicationArea=#Basic,#Suite;
                   SourceExpr=RecWithoutOrderPermit }
 

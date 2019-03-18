@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -93,36 +93,57 @@
       { 21  ;3   ;Field     ;
                   CaptionML=[DEU=Nach Logistikbeleg;
                              ENU=Per Whse. Document];
+                  ToolTipML=[DEU=Gibt an, ob getrennte Kommissionierungsbelege für Vorschlagszeilen mit demselben Herkunftsbeleg erstellt werden sollen.;
+                             ENU=Specifies if you want to create separate pick documents for worksheet lines with the same warehouse source document.];
+                  ApplicationArea=#Warehouse;
                   SourceExpr=PerWhseDoc }
 
       { 3   ;3   ;Field     ;
                   CaptionML=[DEU=Nach Deb./Kred./Lagerort;
                              ENU=Per Cust./Vend./Loc.];
+                  ToolTipML=[DEU=Gibt an, ob getrennte Kommissionierungsbelege für jeden Debitor (Verkaufsaufträge), Kreditor (Einkaufsreklamationen) und Lagerort (Umlagerungsaufträge) erstellt werden sollen.;
+                             ENU=Specifies if you want to create separate pick documents for each customer (sale orders), vendor (purchase return orders), and location (transfer orders).];
+                  ApplicationArea=#Warehouse;
                   SourceExpr=PerDestination }
 
       { 6   ;3   ;Field     ;
                   CaptionML=[DEU=Nach Artikel;
                              ENU=Per Item];
+                  ToolTipML=[DEU=Gibt an, ob getrennte Kommissionierungsbelege für jeden Artikel im Kommissioniervorschlag erstellt werden sollen.;
+                             ENU=Specifies if you want to create separate pick documents for each item in the pick worksheet.];
+                  ApplicationArea=#Warehouse;
                   SourceExpr=PerItem }
 
       { 23  ;3   ;Field     ;
                   CaptionML=[DEU=Nach Zone;
                              ENU=Per From Zone];
+                  ToolTipML=[DEU=Gibt an, ob getrennte Kommissionierungsbelege für jede Zone erstellt werden sollen, aus der Sie Artikel entnehmen.;
+                             ENU=Specifies if you want to create separate pick documents for each zone that you will take the items from.];
+                  ApplicationArea=#Warehouse;
                   SourceExpr=PerZone }
 
       { 8   ;3   ;Field     ;
                   CaptionML=[DEU=Nach Lagerplatznr.;
                              ENU=Per Bin];
+                  ToolTipML=[DEU=Gibt an, ob getrennte Kommissionierungsbelege für jeden Lagerplatz erstellt werden sollen, aus dem Sie Artikel entnehmen.;
+                             ENU=Specifies if you want to create separate pick documents for each bin that you will take the items from.];
+                  ApplicationArea=#Warehouse;
                   SourceExpr=PerBin }
 
       { 10  ;3   ;Field     ;
                   CaptionML=[DEU=Nach Fälligkeitsdatum;
                              ENU=Per Due Date];
+                  ToolTipML=[DEU=Gibt an, ob getrennte Kommissionierungsbelege für Herkunftsbelege mit demselben Fälligkeitsdatum erstellt werden sollen.;
+                             ENU=Specifies if you want to create separate pick documents for source documents that have the same due date.];
+                  ApplicationArea=#Warehouse;
                   SourceExpr=PerDate }
 
       { 1   ;2   ;Field     ;
                   CaptionML=[DEU=Max. Anzahl Kommissionierzeilen;
                              ENU=Max. No. of Pick Lines];
+                  ToolTipML=[DEU=Gibt an, ob Kommissionierungsbelege erstellt werden sollen, die nicht mehr als die angegebene Anzahl von Zeilen in den einzelnen Dokumenten haben.;
+                             ENU=Specifies if you want to create pick documents that have no more than the specified number of lines in each document.];
+                  ApplicationArea=#Warehouse;
                   BlankZero=Yes;
                   SourceExpr=MaxNoOfLines;
                   MultiLine=Yes }
@@ -130,6 +151,9 @@
       { 12  ;2   ;Field     ;
                   CaptionML=[DEU=Max. Anzahl Komm.-Herkunftsbelege;
                              ENU=Max. No. of Pick Source Docs.];
+                  ToolTipML=[DEU=Gibt an, ob Kommissionierungsbelege erstellt werden sollen, die jeweils nicht mehr als die angegebene Anzahl von Herkunftsbelegen abdecken.;
+                             ENU=Specifies if you want to create pick documents that each cover no more than the specified number of source documents.];
+                  ApplicationArea=#Warehouse;
                   BlankZero=Yes;
                   SourceExpr=MaxNoOfSourceDoc;
                   MultiLine=Yes }
@@ -137,6 +161,9 @@
       { 16  ;2   ;Field     ;
                   CaptionML=[DEU=Zugewiesene Benutzer-ID;
                              ENU=Assigned User ID];
+                  ToolTipML=[DEU=Gibt die ID des zugewiesenen Benutzers für die Kommissionieranweisung an.;
+                             ENU=Specifies the ID of the assigned user to perform the pick instruction.];
+                  ApplicationArea=#Warehouse;
                   SourceExpr=AssignedID;
                   TableRelation="Warehouse Employee";
                   OnValidate=VAR
@@ -164,24 +191,36 @@
       { 18  ;2   ;Field     ;
                   CaptionML=[DEU=Sortiermethode für Kommissionierzeilen;
                              ENU=Sorting Method for Pick Lines];
+                  ToolTipML=[DEU=Gibt an, dass eine Auswahl aus den verfügbaren Optionen getroffen werden soll, um Zeilen im erstellten Kommissionierungsbeleg zu sortieren.;
+                             ENU=Specifies that you want to select from the available options to sort lines in the created pick document.];
                   OptionCaptionML=[DEU=" ,Artikel,Beleg,Regalnummer oder Lagerplatz,Fälligkeitsdatum,Ziel,Lagerplatzpriorität,Aktionsart";
                                    ENU=" ,Item,Document,Shelf/Bin No.,Due Date,Destination,Bin Ranking,Action Type"];
+                  ApplicationArea=#Warehouse;
                   SourceExpr=SortPick;
                   MultiLine=Yes }
 
       { 26  ;2   ;Field     ;
                   CaptionML=[DEU=Gebindeanbruchsfilter verw.;
                              ENU=Set Breakbulk Filter];
+                  ToolTipML=[DEU=Gibt an, ob die Gebindeanbruch-Kommissionierzwischenzeilen angezeigt werden sollen, wenn eine größere Maßeinheit in eine kleinere Maßeinheit konvertiert wird und vollständig entnommen wird.;
+                             ENU=Specifies if you do not want to view the intermediate breakbulk pick lines, when a larger unit of measure is converted to a smaller unit of measure and completely picked.];
+                  ApplicationArea=#Warehouse;
                   SourceExpr=BreakbulkFilter }
 
       { 24  ;2   ;Field     ;
                   CaptionML=[DEU=Bewegungsmenge nicht ausfüllen;
                              ENU=Do Not Fill Qty. to Handle];
+                  ToolTipML=[DEU=Gibt an, ob Sie das Feld "Zu bearbeitende Menge" in den erstellten Kommissionierzeilen leer lassen möchten.;
+                             ENU=Specifies if you want to leave the Quantity to Handle field in the created pick lines empty.];
+                  ApplicationArea=#Warehouse;
                   SourceExpr=DoNotFillQtytoHandle }
 
       { 14  ;2   ;Field     ;
                   CaptionML=[DEU=Kommissionierschein drucken;
                              ENU=Print Pick];
+                  ToolTipML=[DEU=Gibt an, dass die Kommissionierungsbelege gedruckt werden sollen, wenn diese erstellt werden.;
+                             ENU=Specifies that you want to print the pick documents when they are created.];
+                  ApplicationArea=#Warehouse;
                   SourceExpr=PrintPick }
 
     }

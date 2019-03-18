@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=28.04.17;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00.00.16585;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -20,26 +20,117 @@
       CannotSynchOnlyLinesErr@1012 : TextConst 'DEU=Rechnungszeilen können nicht separat synchronisiert werden.;ENU=Cannot synchronize invoice lines separately.';
       CannotSynchProductErr@1010 : TextConst '@@@="%1=product identification";DEU=Das Produkt %1 kann nicht synchronisiert werden.;ENU=Cannot synchronize the product %1.';
       RecordNotFoundErr@1001 : TextConst '@@@="%1 = The lookup value when searching for the source record, %2 = Source table caption";DEU=%1 in Tabelle %2 kann nicht gefunden werden.;ENU=Cannot find %1 in table %2.';
-      RecordMustBeCoupledErr@1003 : TextConst '@@@="%1 = Record ID";DEU=%1 muss mit Microsoft einem Dynamics CRM-Konto gekoppelt sein.;ENU=%1 must be coupled to a Microsoft Dynamics CRM Account.';
       ContactsMustBeRelatedToCompanyErr@1004 : TextConst '@@@="%1 = Contact No.";DEU=Der Kontakt %1 muss ein Kontaktunternehmen mit einer Geschäftsbeziehung zu einem Debitoren aufweisen.;ENU=The contact %1 must have a contact company that has a business relation to a customer.';
       ContactMissingCompanyErr@1008 : TextConst 'DEU=Der Kontakt kann nicht hergestellt werden, weil das Unternehmen nicht vorhanden ist.;ENU=The contact cannot be created because the company does not exist.';
       CRMSynchHelper@1009 : Codeunit 5342;
-      CRMUnitGroupExistsAndIsInactiveErr@1005 : TextConst '@@@="%1=table caption: Unit Group,%2=The name of the indicated Unit Group";DEU=%1 %2 ist in Microsoft Dynamics CRM bereits vorhanden, kann aber nicht synchronisiert werden, weil es inaktiv ist.;ENU=The %1 %2 already exists in Microsoft Dynamics CRM, but it cannot be synchronized, because it is inactive.';
-      CRMUnitGroupContainsMoreThanOneUoMErr@1006 : TextConst '@@@="%1=table caption: Unit Group,%2=The name of the indicated Unit Group,%3=table caption: Unit.";DEU=Das Microsoft Dynamics CRM %1 %2 enthält mehr als eine %3. Diese Einrichtung kann nicht für die Synchronisierung verwendet werden.;ENU=The Microsoft Dynamics CRM %1 %2 contains more than one %3. This setup cannot be used for synchronization.';
-      CustomerHasChangedErr@1000 : TextConst '@@@="%1=CRM sales order number";DEU=Die Rechnung kann nicht in Microsoft Dynamics CRM erstellt werden. Der Debitor des ursprünglichen Microsoft Dynamics CRM-Verkaufsauftrags %1 wurde geändert oder ist nicht mehr gekoppelt.;ENU=Cannot create the invoice in Microsoft Dynamics CRM. The customer from the original Microsoft Dynamics CRM sales order %1 was changed or is no longer coupled.';
-      NoCoupledSalesInvoiceHeaderErr@1007 : TextConst 'DEU=Der gekoppelte Microsoft Dynamics CRM-Rechnungskopf kann nicht gefunden werden.;ENU=Cannot find the coupled Microsoft Dynamics CRM invoice header.';
-      NoCoupledPricelevelErr@1014 : TextConst 'DEU=Die gekoppelte Microsoft Dynamics CRM-Preisliste wurde nicht gefunden.;ENU=Cannot find the coupled Microsoft Dynamics CRM price list.';
-      PostedSalesInvInFCYErr@1015 : TextConst 'DEU=Nur gebuchte Verkaufsrechnungen in der Mandantenwährung können mit Microsoft CRM gekoppelt werden.;ENU=Only posted sales invoices in the local currency can be coupled to Microsoft CRM.';
-      CRMRecordMustBeCoupledErr@1016 : TextConst '@@@="%1 =field caption, %2 = field value, %3 - product name ";DEU=%1 %2 muss mit einem Datensatz in %3 gekoppelt werden.;ENU=%1 %2 must be coupled to a record in %3.';
-      NAVRecordMustBeCoupledErr@1013 : TextConst '@@@="%1 =field caption, %2 = field value";DEU=%1 %2 muss mit einem Datensatz in Dynamics CRM gekoppelt werden.;ENU=%1 %2 must be coupled to a record in Dynamics CRM.';
+      CRMUnitGroupExistsAndIsInactiveErr@1005 : TextConst '@@@="%1=table caption: Unit Group,%2=The name of the indicated Unit Group";DEU=%1 %2 ist in %3 bereits vorhanden, kann aber nicht synchronisiert werden, weil es inaktiv ist.;ENU=The %1 %2 already exists in %3, but it cannot be synchronized, because it is inactive.';
+      CRMUnitGroupContainsMoreThanOneUoMErr@1006 : TextConst '@@@="%1=table caption: Unit Group,%2=The name of the indicated Unit Group,%3=table caption: Unit., %4 = CRM product name";DEU=%4 %1 %2 enthält mehr als eine %3. Diese Einrichtung kann nicht für die Synchronisierung verwendet werden.;ENU=The %4 %1 %2 contains more than one %3. This setup cannot be used for synchronization.';
+      CustomerHasChangedErr@1000 : TextConst '@@@="%1=CRM sales order number, %2 = CRM product name";DEU=Die Rechnung kann in %2 nicht erstellt werden. Der Debitor des ursprünglichen %2-Verkaufsauftrags %1 wurde geändert oder ist nicht mehr gekoppelt.;ENU=Cannot create the invoice in %2. The customer from the original %2 sales order %1 was changed or is no longer coupled.';
+      NoCoupledSalesInvoiceHeaderErr@1007 : TextConst '@@@="%1 = CRM product name";DEU=Der gekoppelte %1-Rechnungskopf wurde nicht gefunden.;ENU=Cannot find the coupled %1 invoice header.';
+      RecordMustBeCoupledErr@1016 : TextConst '@@@="%1 =field caption, %2 = field value, %3 - product name ";DEU=%1 %2 muss mit einem Datensatz in %3 gekoppelt werden.;ENU=%1 %2 must be coupled to a record in %3.';
       MappingMustBeSetForGUIDFieldErr@1017 : TextConst '@@@=%1 and %2 are table IDs, %3 and %4 are field captions.;DEU=Tabelle %1 muss Tabelle %2 zugeordnet werden, um einen Wert zwischen den Feldern %3 und %4 zu übertragen.;ENU=Table %1 must be mapped to table %2 to transfer value between fields %3  and %4.';
+      CRMProductName@1002 : Codeunit 5344;
 
+    [External]
     PROCEDURE ClearCache@5();
     BEGIN
       CRMSynchHelper.ClearCache;
     END;
 
+    [EventSubscriber(Codeunit,449,OnAfterRun)]
+    LOCAL PROCEDURE OnAfterJobQueueEntryRun@63(VAR JobQueueEntry@1000 : Record 472);
+    VAR
+      IntegrationSynchJob@1003 : Record 5338;
+      IntegrationTableMapping@1001 : Record 5335;
+      CRMCustomerContactLink@1002 : Codeunit 5351;
+    BEGIN
+      IF IsJobQueueEntryCRMIntegrationJob(JobQueueEntry,IntegrationTableMapping) THEN BEGIN
+        JobQueueEntry."On Hold Due to Inactivity" :=
+          IntegrationSynchJob.HaveJobsBeenIdle(JobQueueEntry.GetLastLogEntryNo);
+
+        IF IntegrationTableMapping."Table ID" IN [DATABASE::Customer,DATABASE::Contact] THEN
+          CRMCustomerContactLink.EnqueueJobQueueEntry(CODEUNIT::"CRM Customer-Contact Link",IntegrationTableMapping);
+      END;
+    END;
+
+    [EventSubscriber(Table,472,OnFindingIfJobNeedsToBeRun)]
+    LOCAL PROCEDURE OnFindingIfJobNeedsToBeRun@40(VAR Sender@1000 : Record 472;VAR Result@1001 : Boolean);
+    VAR
+      CRMConnectionSetup@1005 : Record 5330;
+      IntegrationTableMapping@1002 : Record 5335;
+      CRMIntegrationManagement@1004 : Codeunit 5330;
+      RecRef@1003 : RecordRef;
+      ConnectionID@1006 : GUID;
+    BEGIN
+      IF IsJobQueueEntryCRMIntegrationJob(Sender,IntegrationTableMapping) AND
+         CRMIntegrationManagement.IsCRMTable(IntegrationTableMapping."Integration Table ID")
+      THEN BEGIN
+        CRMConnectionSetup.GET;
+        IF CRMConnectionSetup."Is Enabled" THEN BEGIN
+          ConnectionID := FORMAT(CREATEGUID);
+          CRMConnectionSetup.RegisterConnectionWithName(ConnectionID);
+          RecRef.OPEN(IntegrationTableMapping."Integration Table ID");
+          IntegrationTableMapping.SetIntRecordRefFilter(RecRef);
+          Result := NOT RecRef.ISEMPTY;
+          RecRef.CLOSE;
+          CRMConnectionSetup.UnregisterConnectionWithName(ConnectionID);
+        END;
+      END;
+    END;
+
+    [EventSubscriber(Page,674,OnShowDetails)]
+    LOCAL PROCEDURE OnShowDetailedLog@65(JobQueueLogEntry@1000 : Record 474);
+    VAR
+      IntegrationSynchJob@1001 : Record 5338;
+    BEGIN
+      IF (JobQueueLogEntry."Object Type to Run" = JobQueueLogEntry."Object Type to Run"::Codeunit) AND
+         (JobQueueLogEntry."Object ID to Run" IN [CODEUNIT::"Integration Synch. Job Runner",CODEUNIT::"CRM Statistics Job"])
+      THEN BEGIN
+        IntegrationSynchJob.SETRANGE("Job Queue Log Entry No.",JobQueueLogEntry."Entry No.");
+        PAGE.RUNMODAL(PAGE::"Integration Synch. Job List",IntegrationSynchJob);
+      END;
+    END;
+
+    LOCAL PROCEDURE IsJobQueueEntryCRMIntegrationJob@64(JobQueueEntry@1000 : Record 472;VAR IntegrationTableMapping@1001 : Record 5335) : Boolean;
+    VAR
+      RecRef@1002 : RecordRef;
+    BEGIN
+      CLEAR(IntegrationTableMapping);
+      IF JobQueueEntry."Object Type to Run" <> JobQueueEntry."Object Type to Run"::Codeunit THEN
+        EXIT(FALSE);
+      CASE JobQueueEntry."Object ID to Run" OF
+        CODEUNIT::"CRM Statistics Job":
+          EXIT(TRUE);
+        CODEUNIT::"Integration Synch. Job Runner":
+          BEGIN
+            RecRef.GET(JobQueueEntry."Record ID to Process");
+            IF RecRef.NUMBER = DATABASE::"Integration Table Mapping" THEN BEGIN
+              RecRef.SETTABLE(IntegrationTableMapping);
+              EXIT(IntegrationTableMapping."Synch. Codeunit ID" = CODEUNIT::"CRM Integration Table Synch.");
+            END;
+          END;
+      END;
+    END;
+
+    [EventSubscriber(Table,472,OnAfterDeleteEvent)]
+    LOCAL PROCEDURE OnCleanupAfterJobExecution@61(VAR Rec@1000 : Record 472;RunTrigger@1001 : Boolean);
+    VAR
+      IntegrationTableMapping@1004 : Record 5335;
+      RecordID@1002 : RecordID;
+      RecRef@1003 : RecordRef;
+    BEGIN
+      RecordID := Rec."Record ID to Process";
+      IF RecordID.TABLENO = DATABASE::"Integration Table Mapping" THEN BEGIN
+        RecRef := RecordID.GETRECORD;
+        RecRef.SETTABLE(IntegrationTableMapping);
+        IF IntegrationTableMapping.GET(IntegrationTableMapping.Name) THEN
+          IF IntegrationTableMapping."Delete After Synchronization" THEN
+            IntegrationTableMapping.DELETE(TRUE);
+      END;
+    END;
+
     [EventSubscriber(Codeunit,5345,OnBeforeTransferRecordFields)]
+    [Internal]
     PROCEDURE OnBeforeTransferRecordFields@54(SourceRecordRef@1001 : RecordRef;VAR DestinationRecordRef@1002 : RecordRef);
     BEGIN
       CASE GetSourceDestCode(SourceRecordRef,DestinationRecordRef) OF
@@ -49,6 +140,7 @@
     END;
 
     [EventSubscriber(Codeunit,5336,OnTransferFieldData)]
+    [Internal]
     PROCEDURE OnTransferFieldData@22(SourceFieldRef@1000 : FieldRef;DestinationFieldRef@1001 : FieldRef;VAR NewValue@1002 : Variant;VAR IsValueFound@1003 : Boolean;VAR NeedsConversion@1004 : Boolean);
     VAR
       IntegrationTableMapping@1006 : Record 5335;
@@ -66,6 +158,7 @@
     END;
 
     [EventSubscriber(Codeunit,5345,OnAfterTransferRecordFields)]
+    [Internal]
     PROCEDURE OnAfterTransferRecordFields@35(SourceRecordRef@1002 : RecordRef;VAR DestinationRecordRef@1001 : RecordRef;VAR AdditionalFieldsWereModified@1000 : Boolean;DestinationIsInserted@1003 : Boolean);
     BEGIN
       CASE GetSourceDestCode(SourceRecordRef,DestinationRecordRef) OF
@@ -107,6 +200,7 @@
     END;
 
     [EventSubscriber(Codeunit,5345,OnBeforeInsertRecord)]
+    [Internal]
     PROCEDURE OnBeforeInsertRecord@42(SourceRecordRef@1001 : RecordRef;VAR DestinationRecordRef@1000 : RecordRef);
     BEGIN
       CASE GetSourceDestCode(SourceRecordRef,DestinationRecordRef) OF
@@ -132,6 +226,7 @@
     END;
 
     [EventSubscriber(Codeunit,5345,OnAfterInsertRecord)]
+    [Internal]
     PROCEDURE OnAfterInsertRecord@45(SourceRecordRef@1001 : RecordRef;DestinationRecordRef@1000 : RecordRef);
     BEGIN
       CASE GetSourceDestCode(SourceRecordRef,DestinationRecordRef) OF
@@ -148,6 +243,7 @@
     END;
 
     [EventSubscriber(Codeunit,5345,OnBeforeModifyRecord)]
+    [Internal]
     PROCEDURE OnBeforeModifyRecord@49(SourceRecordRef@1001 : RecordRef;VAR DestinationRecordRef@1002 : RecordRef);
     BEGIN
       CASE GetSourceDestCode(SourceRecordRef,DestinationRecordRef) OF
@@ -157,6 +253,7 @@
     END;
 
     [EventSubscriber(Codeunit,5345,OnAfterModifyRecord)]
+    [Internal]
     PROCEDURE OnAfterModifyRecord@51(SourceRecordRef@1001 : RecordRef;VAR DestinationRecordRef@1002 : RecordRef);
     BEGIN
       CASE GetSourceDestCode(SourceRecordRef,DestinationRecordRef) OF
@@ -178,8 +275,12 @@
     END;
 
     [EventSubscriber(Codeunit,5340,OnQueryPostFilterIgnoreRecord)]
+    [External]
     PROCEDURE OnQueryPostFilterIgnoreRecord@36(SourceRecordRef@1001 : RecordRef;VAR IgnoreRecord@1002 : Boolean);
     BEGIN
+      IF IgnoreRecord THEN
+        EXIT;
+
       CASE SourceRecordRef.NUMBER OF
         DATABASE::Contact:
           IgnoreRecord := HandleContactQueryPostFilterIgnoreRecord(SourceRecordRef);
@@ -189,6 +290,7 @@
     END;
 
     [EventSubscriber(Codeunit,5345,OnFindUncoupledDestinationRecord)]
+    [External]
     PROCEDURE OnFindUncoupledDestinationRecord@46(SourceRecordRef@1001 : RecordRef;VAR DestinationRecordRef@1002 : RecordRef;VAR DestinationIsDeleted@1003 : Boolean;VAR DestinationFound@1004 : Boolean);
     BEGIN
       CASE GetSourceDestCode(SourceRecordRef,DestinationRecordRef) OF
@@ -338,12 +440,21 @@
       DestinationRecordRef.SETTABLE(CRMInvoice);
 
       SalesInvoiceLine.SETRANGE("Document No.",SalesInvoiceHeader."No.");
-      IF SalesInvoiceLine.FINDFIRST THEN BEGIN
+      IF NOT SalesInvoiceLine.ISEMPTY THEN BEGIN
         SourceLinesRecordRef.GETTABLE(SalesInvoiceLine);
         CRMIntegrationTableSynch.SynchRecordsToIntegrationTable(SourceLinesRecordRef,FALSE,FALSE);
+
+        SalesInvoiceLine.CALCSUMS("Line Discount Amount");
+        CRMInvoice.TotalLineItemDiscountAmount := SalesInvoiceLine."Line Discount Amount";
       END;
 
+      CRMInvoice.FreightAmount := 0;
+      CRMInvoice.DiscountPercentage := 0;
+      CRMInvoice.TotalTax := CRMInvoice.TotalAmount - CRMInvoice.TotalAmountLessFreight;
+      CRMInvoice.TotalDiscountAmount := CRMInvoice.DiscountAmount + CRMInvoice.TotalLineItemDiscountAmount;
+      CRMInvoice.MODIFY;
       CRMSynchHelper.UpdateCRMInvoiceStatus(CRMInvoice,SalesInvoiceHeader);
+
       CRMSynchHelper.SetSalesInvoiceHeaderCoupledToCRM(SalesInvoiceHeader);
     END;
 
@@ -379,26 +490,26 @@
 
         IF NOT CRMSalesOrderToSalesOrder.GetCoupledCustomer(CRMSalesorder,Customer) THEN BEGIN
           IF NOT CRMSalesOrderToSalesOrder.GetCRMAccountOfCRMSalesOrder(CRMSalesorder,CRMAccount) THEN
-            ERROR(CustomerHasChangedErr,CRMSalesorder.OrderNumber);
+            ERROR(CustomerHasChangedErr,CRMSalesorder.OrderNumber,CRMProductName.SHORT);
           IF NOT CRMSynchHelper.SynchRecordIfMappingExists(DATABASE::"CRM Account",CRMAccount.AccountId) THEN
-            ERROR(CustomerHasChangedErr,CRMSalesorder.OrderNumber);
+            ERROR(CustomerHasChangedErr,CRMSalesorder.OrderNumber,CRMProductName.SHORT);
         END;
         IF Customer."No." <> SalesInvoiceHeader."Sell-to Customer No." THEN
-          ERROR(CustomerHasChangedErr,CRMSalesorder.OrderNumber);
+          ERROR(CustomerHasChangedErr,CRMSalesorder.OrderNumber,CRMProductName.SHORT);
         CRMInvoice.CustomerId := CRMSalesorder.CustomerId;
         CRMInvoice.CustomerIdType := CRMSalesorder.CustomerIdType;
       END ELSE BEGIN
-        IF SalesInvoiceHeader."Currency Code" <> '' THEN
-          ERROR(PostedSalesInvInFCYErr);
         CRMInvoice.Name := SalesInvoiceHeader."No.";
         Customer.GET(SalesInvoiceHeader."Sell-to Customer No.");
 
         IF NOT CRMIntegrationRecord.FindIDFromRecordID(Customer.RECORDID,AccountId) THEN
           IF NOT CRMSynchHelper.SynchRecordIfMappingExists(DATABASE::Customer,Customer.RECORDID) THEN
-            ERROR(CustomerHasChangedErr,CRMSalesorder.OrderNumber);
+            ERROR(CustomerHasChangedErr,CRMSalesorder.OrderNumber,CRMProductName.SHORT);
         CRMInvoice.CustomerId := AccountId;
         CRMInvoice.CustomerIdType := CRMInvoice.CustomerIdType::account;
-        CRMSynchHelper.GetOrCreateCRMDefaultPriceList(CRMPricelevel);
+        IF NOT CRMSynchHelper.FindCRMPriceListByCurrencyCode(CRMPricelevel,SalesInvoiceHeader."Currency Code") THEN
+          CRMSynchHelper.CreateCRMPricelevelInCurrency(
+            CRMPricelevel,SalesInvoiceHeader."Currency Code",SalesInvoiceHeader."Currency Factor");
         CRMInvoice.PriceLevelId := CRMPricelevel.PriceLevelId;
       END;
       DestinationRecordRef.GETTABLE(CRMInvoice);
@@ -412,8 +523,13 @@
       SourceRecordRef.SETTABLE(SalesInvoiceLine);
       DestinationRecordRef.SETTABLE(CRMInvoicedetail);
 
-      CRMInvoicedetail.BaseAmount := SalesInvoiceLine.Amount;
-      CRMInvoicedetail.ExtendedAmount := SalesInvoiceLine."Amount Including VAT";
+      CRMInvoicedetail.VolumeDiscountAmount := 0;
+      CRMInvoicedetail.ManualDiscountAmount := SalesInvoiceLine."Line Discount Amount";
+      CRMInvoicedetail.Tax := SalesInvoiceLine."Amount Including VAT" - SalesInvoiceLine.Amount;
+      CRMInvoicedetail.BaseAmount :=
+        SalesInvoiceLine.Amount + SalesInvoiceLine."Inv. Discount Amount" + SalesInvoiceLine."Line Discount Amount";
+      CRMInvoicedetail.ExtendedAmount :=
+        SalesInvoiceLine."Amount Including VAT" + SalesInvoiceLine."Inv. Discount Amount";
       CRMInvoicedetail.MODIFY;
 
       DestinationRecordRef.GETTABLE(CRMInvoicedetail);
@@ -433,12 +549,15 @@
       // Get the NAV and CRM invoice headers
       SalesInvoiceHeader.GET(SalesInvoiceLine."Document No.");
       IF NOT CRMIntegrationRecord.FindIDFromRecordID(SalesInvoiceHeader.RECORDID,CRMSalesInvoiceHeaderId) THEN
-        ERROR(NoCoupledSalesInvoiceHeaderErr);
+        ERROR(NoCoupledSalesInvoiceHeaderErr,CRMProductName.SHORT);
 
       // Initialize the CRM invoice lines
       InitializeCRMInvoiceLineFromCRMHeader(CRMInvoicedetail,CRMSalesInvoiceHeaderId);
+      InitializeCRMInvoiceLineFromSalesInvoiceHeader(CRMInvoicedetail,SalesInvoiceHeader);
       InitializeCRMInvoiceLineFromSalesInvoiceLine(CRMInvoicedetail,SalesInvoiceLine);
       InitializeCRMInvoiceLineWithProductDetails(CRMInvoicedetail,SalesInvoiceLine);
+
+      CRMSynchHelper.CreateCRMProductpriceIfAbsent(CRMInvoicedetail);
 
       DestinationRecordRef.GETTABLE(CRMInvoicedetail);
     END;
@@ -485,7 +604,7 @@
 
       SalesPrice.SETRANGE("Sales Type",SalesPrice."Sales Type"::"Customer Price Group");
       SalesPrice.SETRANGE("Sales Code",CustomerPriceGroup.Code);
-      IF SalesPrice.FINDFIRST THEN BEGIN
+      IF NOT SalesPrice.ISEMPTY THEN BEGIN
         SalesPriceRecordRef.GETTABLE(SalesPrice);
         CRMIntegrationTableSynch.SynchRecordsToIntegrationTable(SalesPriceRecordRef,FALSE,FALSE);
       END;
@@ -498,9 +617,6 @@
       CRMUom@1001 : Record 5361;
     BEGIN
       DestinationRecordRef.SETTABLE(CRMProductpricelevel);
-      IF ISNULLGUID(CRMProductpricelevel.PriceLevelId) THEN
-        ERROR(NoCoupledPricelevelErr);
-
       SourceRecordRef.SETTABLE(SalesPrice);
       FindCRMUoMIdForSalesPrice(SalesPrice,CRMUom);
       IF CRMProductpricelevel.UoMId <> CRMUom.UoMId THEN BEGIN
@@ -566,7 +682,7 @@
         AdditionalFieldsWereModified := TRUE;
 
       // Create or update the default price list
-      IF CRMSynchHelper.CreatePriceListElementsOnProduct(CRMProduct) THEN
+      IF CRMSynchHelper.UpdateCRMPriceListItem(CRMProduct) THEN
         AdditionalFieldsWereModified := TRUE;
 
       // Update the Vendor Name
@@ -590,7 +706,7 @@
       CRMProduct@1000 : Record 5348;
     BEGIN
       DestinationRecordRef.SETTABLE(CRMProduct);
-      CRMSynchHelper.CreatePriceListElementsOnProduct(CRMProduct);
+      CRMSynchHelper.UpdateCRMPriceListItem(CRMProduct);
       CRMSynchHelper.SetCRMProductStateToActive(CRMProduct);
       CRMProduct.MODIFY;
       DestinationRecordRef.GETTABLE(CRMProduct);
@@ -774,12 +890,14 @@
     BEGIN
       // If the CRM Unit Group is not active throw and error
       IF CRMUomScheduleStateCode = CRMUomschedule.StateCode::Inactive THEN
-        ERROR(CRMUnitGroupExistsAndIsInactiveErr,CRMUomschedule.TABLECAPTION,CRMUomScheduleName);
+        ERROR(CRMUnitGroupExistsAndIsInactiveErr,CRMUomschedule.TABLECAPTION,CRMUomScheduleName,CRMProductName.SHORT);
 
       // If the CRM Unit Group contains > 1 Units, fail
       CRMUom.SETRANGE(UoMScheduleId,CRMUomScheduleId);
       IF CRMUom.COUNT > 1 THEN
-        ERROR(CRMUnitGroupContainsMoreThanOneUoMErr,CRMUomschedule.TABLECAPTION,CRMUomScheduleName,CRMUom.TABLECAPTION);
+        ERROR(
+          CRMUnitGroupContainsMoreThanOneUoMErr,CRMUomschedule.TABLECAPTION,CRMUomScheduleName,CRMUom.TABLECAPTION,
+          CRMProductName.SHORT);
 
       // If the CRM Unit Group contains zero Units, then exit (no match found)
       IF NOT CRMUom.FINDFIRST THEN
@@ -826,8 +944,7 @@
       IF NOT Customer.GET(ContactBusinessRelation."No.") THEN
         ERROR(RecordNotFoundErr,Customer.TABLECAPTION,ContactBusinessRelation."No.");
 
-      IF NOT CRMIntegrationRecord.FindIDFromRecordID(Customer.RECORDID,AccountId) THEN
-        ERROR(RecordMustBeCoupledErr,FORMAT(Customer.RECORDID,0,1));
+      CRMIntegrationRecord.FindIDFromRecordID(Customer.RECORDID,AccountId);
     END;
 
     LOCAL PROCEDURE InitializeCRMInvoiceLineFromCRMHeader@33(VAR CRMInvoicedetail@1001 : Record 5356;CRMInvoiceId@1000 : GUID);
@@ -851,6 +968,15 @@
       CRMInvoicedetail.ShipTo_Telephone := CRMInvoice.ShipTo_Telephone;
     END;
 
+    LOCAL PROCEDURE InitializeCRMInvoiceLineFromSalesInvoiceHeader@66(VAR CRMInvoicedetail@1001 : Record 5356;SalesInvoiceHeader@1000 : Record 112);
+    BEGIN
+      CRMInvoicedetail.TransactionCurrencyId := CRMSynchHelper.GetCRMTransactioncurrency(SalesInvoiceHeader."Currency Code");
+      IF SalesInvoiceHeader."Currency Factor" = 0 THEN
+        CRMInvoicedetail.ExchangeRate := 1
+      ELSE
+        CRMInvoicedetail.ExchangeRate := ROUND(1 / SalesInvoiceHeader."Currency Factor");
+    END;
+
     LOCAL PROCEDURE InitializeCRMInvoiceLineFromSalesInvoiceLine@24(VAR CRMInvoicedetail@1001 : Record 5356;SalesInvoiceLine@1000 : Record 113);
     BEGIN
       CRMInvoicedetail.LineItemNumber := SalesInvoiceLine."Line No.";
@@ -871,8 +997,6 @@
       END ELSE BEGIN
         // There is a coupled product or resource in CRM, transfer data from there
         CRMProduct.GET(CRMProductId);
-        CRMInvoicedetail.TransactionCurrencyId := CRMProduct.TransactionCurrencyId;
-        CRMInvoicedetail.ExchangeRate := CRMProduct.ExchangeRate;
         CRMInvoicedetail.ProductId := CRMProduct.ProductId;
         CRMInvoicedetail.UoMId := CRMProduct.DefaultUoMId;
       END;
@@ -896,6 +1020,7 @@
           IntegrationTableMapping.SETRANGE("Integration Table ID",SourceTableID);
           Direction := IntegrationTableMapping.Direction::FromIntegrationTable;
         END;
+        IntegrationTableMapping.SETRANGE("Delete After Synchronization",FALSE);
         IF IntegrationTableMapping.FINDFIRST THEN BEGIN
           IntegrationTableMapping.Direction := Direction;
           EXIT(TRUE);
@@ -989,7 +1114,7 @@
         CRMTransactioncurrency.GET(CRMSynchHelper.GetCRMTransactioncurrency(SalesPrice."Currency Code"));
         CheckSalesPricesForSync(CustomerPriceGroup.Code,SalesPrice."Currency Code");
       END ELSE
-        CRMSynchHelper.GetOrCreateNAVLCYInCRM(CRMTransactioncurrency);
+        CRMSynchHelper.FindNAVLocalCurrencyInCRM(CRMTransactioncurrency);
     END;
 
     LOCAL PROCEDURE CheckItemOrResourceIsNotBlocked@57(SourceRecordRef@1000 : RecordRef);
@@ -1044,15 +1169,18 @@
         EXIT(TRUE);
       CASE IntegrationTableMapping.Direction OF
         IntegrationTableMapping.Direction::ToIntegrationTable:
-          BEGIN
-            IF FORMAT(SourceFieldRef.VALUE) = '' THEN BEGIN
-              NewValue := CRMID; // Blank GUID
-              IsValueFound := TRUE;
-            END ELSE
-              IF FindRecordIDByPK(SourceFieldRef.RELATION,SourceFieldRef.VALUE,RecID) THEN
-                IsValueFound := CRMIntegrationRecord.FindIDFromRecordID(RecID,NewValue)
-              ELSE
-                ERROR(NAVRecordMustBeCoupledErr,SourceFieldRef.NAME,SourceFieldRef.VALUE);
+          IF FORMAT(SourceFieldRef.VALUE) = '' THEN BEGIN
+            NewValue := CRMID; // Blank GUID
+            IsValueFound := TRUE;
+          END ELSE BEGIN
+            IF FindRecordIDByPK(SourceFieldRef.RELATION,SourceFieldRef.VALUE,RecID) THEN
+              IF CRMIntegrationRecord.FindIDFromRecordID(RecID,NewValue) THEN
+                EXIT(TRUE);
+            IF IsClearValueOnFailedSync(SourceFieldRef,DestinationFieldRef) THEN BEGIN
+              NewValue := CRMID;
+              EXIT(TRUE);
+            END;
+            ERROR(RecordMustBeCoupledErr,SourceFieldRef.NAME,SourceFieldRef.VALUE,CRMProductName.SHORT);
           END;
         IntegrationTableMapping.Direction::FromIntegrationTable:
           BEGIN
@@ -1060,11 +1188,16 @@
             IF ISNULLGUID(CRMID) THEN BEGIN
               NewValue := '';
               IsValueFound := TRUE;
-            END ELSE
+            END ELSE BEGIN
               IF CRMIntegrationRecord.FindRecordIDFromID(CRMID,DestinationFieldRef.RELATION,RecID) THEN
-                IsValueFound := FindPKByRecordID(RecID,NewValue)
-              ELSE
-                ERROR(CRMRecordMustBeCoupledErr,SourceFieldRef.NAME,CRMID,PRODUCTNAME.SHORT);
+                IF FindPKByRecordID(RecID,NewValue) THEN
+                  EXIT(TRUE);
+              IF IsClearValueOnFailedSync(DestinationFieldRef,SourceFieldRef) THEN BEGIN
+                NewValue := '';
+                EXIT(TRUE);
+              END;
+              ERROR(RecordMustBeCoupledErr,SourceFieldRef.NAME,CRMID,PRODUCTNAME.SHORT);
+            END;
           END;
       END;
     END;
@@ -1077,7 +1210,7 @@
       CASE SourceFieldRef.RELATION OF
         DATABASE::Currency: // special handling of Local currency
           IF FORMAT(SourceFieldRef.VALUE) = '' THEN BEGIN
-            CRMSynchHelper.GetOrCreateNAVLCYInCRM(CRMTransactioncurrency);
+            CRMSynchHelper.FindNAVLocalCurrencyInCRM(CRMTransactioncurrency);
             NewValue := CRMTransactioncurrency.TransactionCurrencyId;
             IsValueFound := TRUE;
           END;
@@ -1117,6 +1250,34 @@
       Found := RecordRef.FINDFIRST;
       RecID := RecordRef.RECORDID;
       RecordRef.CLOSE;
+    END;
+
+    LOCAL PROCEDURE FindSourceIntegrationTableMapping@68(VAR IntegrationTableMapping@1005 : Record 5335;SourceFieldRef@1002 : FieldRef;DestinationFieldRef@1000 : FieldRef) : Boolean;
+    VAR
+      SourceRecRef@1006 : RecordRef;
+      DestinationRecRef@1007 : RecordRef;
+    BEGIN
+      SourceRecRef := SourceFieldRef.RECORD;
+      DestinationRecRef := DestinationFieldRef.RECORD;
+      IntegrationTableMapping.SETRANGE("Table ID",SourceRecRef.NUMBER);
+      IntegrationTableMapping.SETRANGE("Integration Table ID",DestinationRecRef.NUMBER);
+      EXIT(IntegrationTableMapping.FINDFIRST);
+    END;
+
+    LOCAL PROCEDURE IsClearValueOnFailedSync@67(SourceFieldRef@1002 : FieldRef;DestinationFieldRef@1000 : FieldRef) : Boolean;
+    VAR
+      IntegrationTableMapping@1005 : Record 5335;
+      IntegrationFieldMapping@1001 : Record 5336;
+    BEGIN
+      IF FindSourceIntegrationTableMapping(IntegrationTableMapping,SourceFieldRef,DestinationFieldRef) THEN
+        WITH IntegrationFieldMapping DO BEGIN
+          SETRANGE("Integration Table Mapping Name",IntegrationTableMapping.Name);
+          SETRANGE("Field No.",SourceFieldRef.NUMBER);
+          SETRANGE("Integration Table Field No.",DestinationFieldRef.NUMBER);
+          FINDFIRST;
+          EXIT("Clear Value on Failed Sync");
+        END;
+      EXIT(FALSE);
     END;
 
     BEGIN

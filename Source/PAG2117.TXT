@@ -2,20 +2,41 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
-    CaptionML=[DEU=Als bezahlt markieren;
-               ENU=Mark as paid];
+    CaptionML=[DEU=Zahlung registrieren;
+               ENU=Register payment];
     InsertAllowed=No;
     DeleteAllowed=No;
     SourceTable=Table981;
     PageType=StandardDialog;
     SourceTableTemporary=Yes;
+    RefreshOnActivate=Yes;
     ShowFilter=No;
+    OnOpenPage=BEGIN
+                 SetDefaultDate;
+               END;
+
+    OnQueryClosePage=BEGIN
+                       IF CloseAction <> ACTION::OK THEN
+                         EXIT;
+                       TempPaymentRegistrationBuffer.VALIDATE("Payment Method Code",PaymentMethodCode);
+                       TempPaymentRegistrationBuffer.MODIFY(TRUE);
+                       IF TempPaymentRegistrationBuffer."Amount Received" = 0 THEN
+                         ERROR(MustSpecifyAmountErr);
+                     END;
+
+    OnAfterGetCurrRecord=BEGIN
+                           RefreshPaymentRegistrationBuffer(TempPaymentRegistrationBuffer);
+
+                           SetPaymentRegistrationBuffer(TempPaymentRegistrationBuffer);
+                           PaymentMethodCode := TempPaymentRegistrationBuffer."Payment Method Code";
+                         END;
+
   }
   CONTROLS
   {
@@ -26,37 +47,111 @@
                 Name=General;
                 CaptionML=[DEU=Zahlung;
                            ENU=Payment];
+                GroupType=Group;
+                InstructionalTextML=[DEU=Wie hoch ist der erhaltene Zahlungsbetrag?;
+                                     ENU=What is the payment amount received?] }
+
+    { 4   ;2   ;Field     ;
+                Name=AmountReceived;
+                CaptionML=[DEU=Erhaltener Betrag;
+                           ENU=Amount Received];
+                ToolTipML=[DEU=Gibt den erhaltenen Zahlungsbetrag an.;
+                           ENU=Specifies the payment received.];
+                ApplicationArea=#Basic,#Suite,#Invoicing;
+                SourceExpr=TempPaymentRegistrationBuffer."Amount Received";
+                OnValidate=BEGIN
+                             IF TempPaymentRegistrationBuffer."Amount Received" < 0 THEN BEGIN
+                               TempPaymentRegistrationBuffer."Amount Received" := 0;
+                               MESSAGE(AmountReceivedSettoZeroMsg);
+                             END;
+                             TempPaymentRegistrationBuffer.VALIDATE("Amount Received");
+                             AmountModified := TRUE;
+                           END;
+                            }
+
+    { 10  ;2   ;Field     ;
+                Name=PaymentMethod;
+                CaptionML=[DEU=Zahlungsform;
+                           ENU=Payment Method];
+                ToolTipML=[DEU=Gibt an, wie die Zahlung geleistet wurde.;
+                           ENU=Specifies how payment was made.];
+                ApplicationArea=#Basic,#Suite,#Invoicing;
+                SourceExpr=PaymentMethodCode;
+                TableRelation="Payment Method" WHERE (Use for Invoicing=CONST(Yes));
+                OnLookup=VAR
+                           O365PaymentMethod@1000 : Record 2154;
+                           CloseAction@1001 : Action;
+                         BEGIN
+                           CloseAction := PAGE.RUNMODAL(PAGE::"O365 Payment Method List",O365PaymentMethod);
+                           IF CloseAction <> ACTION::LookupOK THEN
+                             EXIT;
+
+                           TempPaymentRegistrationBuffer.VALIDATE("Payment Method Code",O365PaymentMethod.Code);
+                         END;
+
+                QuickEntry=False }
+
+    { 9   ;1   ;Group     ;
+                CaptionML=[DEU=Zahlungsdatum;
+                           ENU=Payment Date];
+                GroupType=Group;
+                InstructionalTextML=[DEU=Wann ist der Zahlungsbetrag eingegangen?;
+                                     ENU=When was the payment amount received?] }
+
+    { 3   ;2   ;Field     ;
+                Name=DateReceived;
+                CaptionML=[DEU=Empfangsdatum;
+                           ENU=Date Received];
+                ToolTipML=[DEU=Gibt das Datum an, an dem die Zahlung eingegangen ist.;
+                           ENU=Specifies the date the payment is received.];
+                ApplicationArea=#Basic,#Suite,#Invoicing;
+                SourceExpr=TempPaymentRegistrationBuffer."Date Received";
+                Importance=Additional;
+                OnValidate=VAR
+                             SalesInvoiceHeader@1000 : Record 112;
+                           BEGIN
+                             IF SalesInvoiceHeader.GET(TempPaymentRegistrationBuffer."Document No.") THEN
+                               IF TempPaymentRegistrationBuffer."Date Received" < SalesInvoiceHeader."Posting Date" THEN BEGIN
+                                 TempPaymentRegistrationBuffer."Date Received" := SalesInvoiceHeader."Posting Date";
+                                 MESSAGE(DateReceivedHasBeenSetToPostingDateMsg);
+                               END;
+                             TempPaymentRegistrationBuffer.VALIDATE("Date Received");
+                           END;
+                            }
+
+    { 8   ;1   ;Group     ;
+                CaptionML=[DEU=Restauftragsbetrag;
+                           ENU=Outstanding Amount];
                 GroupType=Group }
 
     { 7   ;2   ;Field     ;
+                Name=AmountBefore;
+                CaptionML=[DEU=Vor Zahlung;
+                           ENU=Before Payment];
                 ToolTipML=[DEU=Legt den Betrag fest, der noch zu zahlen ist.;
                            ENU=Specifies the amount that still needs to be paid.];
-                ApplicationArea=#Basic,#Suite;
-                SourceExpr="Rem. Amt. after Discount";
+                ApplicationArea=#Basic,#Suite,#Invoicing;
+                SourceExpr=TempPaymentRegistrationBuffer."Rem. Amt. after Discount";
+                AutoFormatType=10;
+                AutoFormatExpr='1';
                 Editable=FALSE }
-
-    { 4   ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt den erhaltenen Zahlungsbetrag an.;
-                           ENU=Specifies the payment received.];
-                ApplicationArea=#Basic,#Suite;
-                SourceExpr="Amount Received" }
 
     { 5   ;2   ;Field     ;
+                Name=AmountAfter;
+                CaptionML=[DEU=Nach Zahlung;
+                           ENU=After Payment];
                 ToolTipML=[DEU=Gibt den Betrag an, der noch nicht bezahlt wurde.;
                            ENU=Specifies the amount that has not been paid.];
-                ApplicationArea=#Basic,#Suite;
-                SourceExpr="Remaining Amount";
+                ApplicationArea=#Basic,#Suite,#Invoicing;
+                SourceExpr=TempPaymentRegistrationBuffer."Remaining Amount";
+                AutoFormatType=10;
+                AutoFormatExpr='1';
+                Importance=Additional;
                 Editable=FALSE }
-
-    { 3   ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt das Datum an, an dem die Zahlung eingegangen ist.;
-                           ENU=Specifies the date the payment is received.];
-                ApplicationArea=#Basic,#Suite;
-                SourceExpr="Date Received" }
 
     { 6   ;1   ;Part      ;
                 Name=SalesHistoryListPart;
-                ApplicationArea=#Basic,#Suite;
+                ApplicationArea=#Basic,#Suite,#Invoicing;
                 PagePartID=Page2119;
                 Visible=SalesHistoryHasEntries;
                 PartType=Page }
@@ -65,12 +160,47 @@
   CODE
   {
     VAR
+      TempPaymentRegistrationBuffer@1000 : TEMPORARY Record 981;
       SalesHistoryHasEntries@1001 : Boolean;
+      MustSpecifyAmountErr@1004 : TextConst 'DEU=Geben Sie den empfangenen Betrag an.;ENU=Specify the amount received.';
+      AmountReceivedSettoZeroMsg@1002 : TextConst 'DEU=Negative Beträge sind nicht zulässig, daher setzen wir sie auf null. Aktualisieren Sie den Betrag erneut.;ENU=Negative amounts are not allowed, so we set it to zero. Update the amount again.';
+      DateReceivedHasBeenSetToPostingDateMsg@1003 : TextConst 'DEU=Das Empfangsdatum liegt vor dem Datum, an dem die Rechnung gesendet wurde. Wir legen das Datum daher auf das Sendedatum fest.;ENU=The received date is earlier than the date the invoice was sent, so we set the date to when it was sent.';
+      AmountModified@1006 : Boolean;
+      PaymentMethodCode@1007 : Code[10];
 
-    PROCEDURE SetPaymentRegistrationBuffer@1(VAR TempPaymentRegistrationBuffer@1000 : TEMPORARY Record 981);
+    [Internal]
+    PROCEDURE SetPaymentRegistrationBuffer@1(VAR NewTempPaymentRegistrationBuffer@1000 : TEMPORARY Record 981);
     BEGIN
-      COPY(TempPaymentRegistrationBuffer,TRUE);
-      SalesHistoryHasEntries := CurrPage.SalesHistoryListPart.PAGE.ShowHistory("Document No.");
+      TempPaymentRegistrationBuffer.COPY(NewTempPaymentRegistrationBuffer,TRUE);
+      SalesHistoryHasEntries :=
+        CurrPage.SalesHistoryListPart.PAGE.ShowHistory(TempPaymentRegistrationBuffer."Document No.");
+    END;
+
+    PROCEDURE RefreshPaymentRegistrationBuffer@2(VAR InTempPaymentRegistrationBuffer@1000 : TEMPORARY Record 981);
+    VAR
+      NewPaymentRegistrationBuffer@1002 : Record 981;
+      O365SalesInvoicePayment@1003 : Codeunit 2105;
+    BEGIN
+      O365SalesInvoicePayment.CalculatePaymentRegistrationBuffer(
+        InTempPaymentRegistrationBuffer."Document No.",NewPaymentRegistrationBuffer);
+
+      IF (NOT AmountModified) OR
+         (InTempPaymentRegistrationBuffer."Rem. Amt. after Discount" <> NewPaymentRegistrationBuffer."Rem. Amt. after Discount")
+      THEN BEGIN
+        NewPaymentRegistrationBuffer.VALIDATE("Payment Method Code",InTempPaymentRegistrationBuffer."Payment Method Code");
+        NewPaymentRegistrationBuffer.VALIDATE("Date Received",InTempPaymentRegistrationBuffer."Date Received");
+
+        InTempPaymentRegistrationBuffer.COPY(NewPaymentRegistrationBuffer);
+      END;
+    END;
+
+    LOCAL PROCEDURE SetDefaultDate@5();
+    VAR
+      SalesInvoiceHeader@1000 : Record 112;
+    BEGIN
+      IF SalesInvoiceHeader.GET(TempPaymentRegistrationBuffer."Document No.") THEN
+        IF TempPaymentRegistrationBuffer."Date Received" < SalesInvoiceHeader."Posting Date" THEN
+          TempPaymentRegistrationBuffer.VALIDATE("Date Received",SalesInvoiceHeader."Posting Date");
     END;
 
     BEGIN

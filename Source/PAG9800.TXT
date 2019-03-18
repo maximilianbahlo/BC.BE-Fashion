@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=28.01.17;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00.00.15140;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -14,11 +14,15 @@
     DelayedInsert=Yes;
     PageType=List;
     CardPageID=User Card;
-    OnOpenPage=VAR
-                 PermissionManager@1001 : Codeunit 9002;
-               BEGIN
+    OnInit=VAR
+             PermissionManager@1000 : Codeunit 9002;
+           BEGIN
+             SoftwareAsAService := PermissionManager.SoftwareAsAService;
+             CurrentUserIsSuper := PermissionManager.IsSuper(USERSECURITYID);
+           END;
+
+    OnOpenPage=BEGIN
                  NoUserExists := ISEMPTY;
-                 SoftwareAsAService := PermissionManager.SoftwareAsAService;
 
                  HideExternalUsers;
                END;
@@ -26,6 +30,7 @@
     OnAfterGetRecord=BEGIN
                        WindowsUserName := IdentityManagement.UserName("Windows Security ID");
                        NoUserExists := FALSE;
+                       RestoreUserGroupsForAnotherUser := "User Security ID" <> USERSECURITYID;
                      END;
 
     OnNewRecord=BEGIN
@@ -34,15 +39,15 @@
                 END;
 
     OnInsertRecord=BEGIN
-                     IF SoftwareAsAService THEN
-                       ERROR(CannotCreateUsersErr);
+                     IF NOT UserCard.ManageUsersIsAllowed THEN
+                       ERROR('');
                      IF "User Name" = '' THEN
-                       ERROR(Text004,FIELDCAPTION("User Name"));
+                       ERROR(Text004Err,FIELDCAPTION("User Name"));
                    END;
 
     OnDeleteRecord=BEGIN
-                     IF SoftwareAsAService THEN
-                       ERROR(CannotDeleteUsersErr)
+                     IF NOT UserCard.ManageUsersIsAllowed THEN
+                       ERROR('');
                    END;
 
     ActionList=ACTIONS
@@ -99,8 +104,8 @@
       { 23      ;1   ;Action    ;
                       CaptionML=[DEU=Benutzereinrichtung;
                                  ENU=User Setup];
-                      ToolTipML=[DEU=Benutzer einrichten, um den Zugriff zum Buchen in die Finanzbuchhaltung zu beschränken;
-                                 ENU=Set up users to restrict access to post to the general ledger.];
+                      ToolTipML=[DEU=Richten Sie Benutzer ein, und definieren Sie die Berechtigungen.;
+                                 ENU=Set up users and define their permissions..];
                       ApplicationArea=#Basic,#Suite;
                       RunObject=Page 119;
                       Image=UserSetup }
@@ -109,11 +114,15 @@
                                  ENU=Printer Selections];
                       ToolTipML=[DEU=Dient zum Zuweisen von Druckern zu Benutzern bzw. Berichten, damit ein Benutzer immer einen bestimmten Drucker verwendet oder ein bestimmter Bericht nur auf einem bestimmten Drucker gedruckt wird.;
                                  ENU=Assign printers to users and/or reports so that a user always uses a specific printer, or a specific report only prints on a specific printer.];
+                      ApplicationArea=#Advanced;
                       RunObject=Page 64;
                       Image=Print }
       { 27      ;1   ;Action    ;
                       CaptionML=[DEU=Lagermitarbeiter;
                                  ENU=Warehouse Employees];
+                      ToolTipML=[DEU=Zeigt die Lagermitarbeiter an, die im System vorhanden sind.;
+                                 ENU=View the warehouse employees that exist in the system.];
+                      ApplicationArea=#Warehouse;
                       RunObject=Page 7328;
                       Image=WarehouseSetup }
       { 31      ;1   ;Action    ;
@@ -160,6 +169,23 @@
                                  CurrPage.UPDATE;
                                END;
                                 }
+      { 36      ;1   ;Action    ;
+                      Name=Invite External Accountant;
+                      CaptionML=[DEU=Externen Buchhalter einladen;
+                                 ENU=Invite External Accountant];
+                      ToolTipML=[DEU=Externen Buchhalter mit Zugriff auf Dynamics NAV einrichten;
+                                 ENU=Set up an external accountant with access to your Dynamics NAV.];
+                      ApplicationArea=#Basic,#Suite;
+                      Promoted=Yes;
+                      Visible=SoftwareAsAService;
+                      PromotedIsBig=Yes;
+                      Image=SalesPerson;
+                      PromotedOnly=Yes;
+                      OnAction=BEGIN
+                                 PAGE.RUN(PAGE::"Invite External Accountant");
+                                 CurrPage.UPDATE(FALSE);
+                               END;
+                                }
       { 35      ;1   ;Action    ;
                       Name=Restore User Default User Groups;
                       CaptionML=[DEU=Standard-Benutzergruppen des Benutzers wiederherstellen;
@@ -168,13 +194,16 @@
                                  ENU=Restore the default user groups for the user's subscription plan.];
                       ApplicationArea=#Basic,#Suite;
                       Visible=SoftwareAsAService;
+                      Enabled=CurrentUserIsSuper AND RestoreUserGroupsForAnotherUser AND (NOT NoUserExists);
                       Image=UserInterface;
                       OnAction=VAR
                                  PermissionManager@1000 : Codeunit 9002;
                                  AzureADUserManagement@1001 : Codeunit 9010;
                                BEGIN
-                                 AzureADUserManagement.UpdateUserPlansFromAzureGraphAllUsers;
-                                 PermissionManager.ResetUserToDefaultUserGroups("User Security ID");
+                                 IF CONFIRM(RestoreUserGroupsToDefaultQst,FALSE,"User Name") THEN BEGIN
+                                   AzureADUserManagement.RefreshUserPlanAssignments("User Security ID");
+                                   PermissionManager.ResetUserToDefaultUserGroups("User Security ID");
+                                 END;
                                END;
                                 }
     }
@@ -191,6 +220,7 @@
     { 3   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt eine ID an, mit der der Benutzer eindeutig identifiziert wird. Dieser Wert wird automatisch erzeugt und sollte nicht geändert werden.;
                            ENU=Specifies an ID that uniquely identifies the user. This value is generated automatically and should not be changed.];
+                ApplicationArea=#Advanced;
                 SourceExpr="User Security ID";
                 Visible=FALSE }
 
@@ -217,9 +247,16 @@
                 SourceExpr="Full Name";
                 Editable=NOT SoftwareAsAService }
 
+    { 77  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt an, ob der Benutzeranmeldename aktiviert ist.;
+                           ENU=Specifies if the user's login is enabled.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr=State }
+
     { 7   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Windows-Sicherheitskennung des Benutzers an. Dies ist nur für die Windows-Authentifizierung relevant.;
                            ENU=Specifies the Windows Security ID of the user. This is only relevant for Windows authentication.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Windows Security ID";
                 Visible=FALSE }
 
@@ -229,29 +266,27 @@
                            ENU=Windows User Name];
                 ToolTipML=[DEU=Gibt den Benutzernamen in Windows an.;
                            ENU=Specifies the user's name on Windows.];
-                ApplicationArea=#Basic,#Suite;
+                ApplicationArea=#Advanced;
                 SourceExpr=WindowsUserName;
-                Visible=NOT SoftwareAsAService;
                 OnValidate=VAR
                              UserSID@1000 : Text;
                            BEGIN
-                             IF WindowsUserName = '' THEN BEGIN
-                               "Windows Security ID" := '';
-                             END ELSE BEGIN
+                             IF WindowsUserName = '' THEN
+                               "Windows Security ID" := ''
+                             ELSE BEGIN
                                UserSID := SID(WindowsUserName);
                                WindowsUserName := IdentityManagement.UserName(UserSID);
                                IF WindowsUserName <> '' THEN BEGIN
                                  "Windows Security ID" := UserSID;
                                  ValidateSid;
                                  SetUserName;
-                               END ELSE BEGIN
-                                 ERROR(Text001,WindowsUserName);
-                               END
+                               END ELSE
+                                 ERROR(Text001Err,WindowsUserName);
                              END;
                            END;
 
                 OnAssistEdit=VAR
-                               DSOP@1000 : DotNet "'Microsoft.Dynamics.Nav.Management.DSObjectPickerWrapper, Version=10.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.Management.DSObjectPicker.DSObjectPickerWrapper" RUNONCLIENT;
+                               DSOP@1000 : DotNet "'Microsoft.Dynamics.Nav.Management.DSObjectPickerWrapper, Version=11.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.Management.DSObjectPicker.DSObjectPickerWrapper" RUNONCLIENT;
                                result@1001 : Text;
                              BEGIN
                                DSOP := DSOP.DSObjectPickerWrapper;
@@ -271,14 +306,15 @@
                            ENU=License Type];
                 ToolTipML=[DEU=Legt den Typ der Lizenz fest, die für den Benutzer gilt. Weitere Informationen finden Sie unter "Lizenztypen".;
                            ENU=Specifies the type of license that applies to the user. For more information, see License Types.];
-                ApplicationArea=#Basic,#Suite;
-                SourceExpr="License Type";
-                Visible=NOT SoftwareAsAService }
+                ApplicationArea=#Advanced;
+                SourceExpr="License Type" }
 
     { 13  ;2   ;Field     ;
                 Name=Authentication Email;
+                ExtendedDatatype=E-Mail;
                 ToolTipML=[DEU=Gibt das Microsoft-Konto an, mit dem sich dieser Benutzer an Office 365 oder SharePoint Online anmeldet.;
                            ENU=Specifies the Microsoft account that this user signs into Office 365 or SharePoint Online with.];
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr="Authentication Email";
                 Visible=SoftwareAsAService;
                 Editable=FALSE }
@@ -313,12 +349,14 @@
                 PartType=Page }
 
     { 32  ;1   ;Part      ;
+                ApplicationArea=#Advanced;
                 SubPageLink=User ID=FIELD(User Name);
                 PagePartID=Page9839;
                 PartType=Page;
                 ShowFilter=No }
 
     { 28  ;1   ;Part      ;
+                ApplicationArea=#Advanced;
                 SubPageLink=User ID=FIELD(User Name);
                 PagePartID=Page9150;
                 Visible=FALSE;
@@ -327,6 +365,7 @@
                 ShowFilter=No }
 
     { 29  ;1   ;Part      ;
+                ApplicationArea=#Advanced;
                 SubPageLink=User ID=FIELD(User Name);
                 PagePartID=Page9151;
                 Visible=FALSE;
@@ -335,6 +374,7 @@
                 ShowFilter=No }
 
     { 30  ;1   ;Part      ;
+                ApplicationArea=#Advanced;
                 SubPageLink=User ID=FIELD(User Name);
                 PagePartID=Page9152;
                 Visible=FALSE;
@@ -357,31 +397,33 @@
   {
     VAR
       IdentityManagement@1004 : Codeunit 9801;
+      UserCard@1009 : Page 9807;
       WindowsUserName@1000 : Text[208];
-      Text001@1003 : TextConst 'DEU=Das Konto ''%1'' ist kein gültiges Windows-Konto.;ENU=The account %1 is not a valid Windows account.';
-      Text002@1002 : TextConst 'DEU=Das Konto ''%1'' ist bereits vorhanden.;ENU=The account %1 already exists.';
-      Text003@1001 : TextConst 'DEU=Das Konto ''%1'' ist unzulässig.;ENU=The account %1 is not allowed.';
-      Text004@1005 : TextConst 'DEU=%1 darf nicht leer sein.;ENU=%1 cannot be empty.';
+      Text001Err@1003 : TextConst '@@@="%1=user name";DEU=Das Konto ''%1'' ist kein gültiges Windows-Konto.;ENU=The account %1 is not a valid Windows account.';
+      Text002Err@1002 : TextConst '@@@="%1=user name";DEU=Das Konto ''%1'' ist bereits vorhanden.;ENU=The account %1 already exists.';
+      Text003Err@1001 : TextConst '@@@="%1=user name";DEU=Das Konto ''%1'' ist unzulässig.;ENU=The account %1 is not allowed.';
+      Text004Err@1005 : TextConst '@@@="%1=user name";DEU=%1 darf nicht leer sein.;ENU=%1 cannot be empty.';
       NoUserExists@1006 : Boolean;
       CreateQst@1007 : TextConst '@@@="%1=user name, e.g. europe\myaccountname";DEU=Möchten Sie %1 als Administrator erstellen?;ENU=Do you want to create %1 as super user?';
       SoftwareAsAService@1008 : Boolean;
-      CannotCreateUsersErr@1009 : TextConst 'DEU=Sie können keine Benutzer auf dieser Seite hinzufügen. Administratoren können Benutzer im Office 365-Verwaltungsportal hinzufügen.;ENU=You cannot add users on this page. Administrators can add users in the Office 365 administration portal.';
-      CannotDeleteUsersErr@1010 : TextConst 'DEU=Sie können keine Benutzer auf dieser Seite löschen. Administratoren können Benutzer im Office 365-Verwaltungsportal löschen.;ENU=You cannot delete users on this page. Administrators can delete users in the Office 365 administration portal.';
+      RestoreUserGroupsToDefaultQst@1011 : TextConst '@@@=Do you want to restore the default user groups to for user Annie?;DEU=Möchten Sie die standardmäßigen Benutzergruppen für Benutzer %1 wiederherstellen?;ENU=Do you want to restore the default user groups to for user %1?';
+      CurrentUserIsSuper@1014 : Boolean;
+      RestoreUserGroupsForAnotherUser@1013 : Boolean;
 
     LOCAL PROCEDURE ValidateSid@1();
     VAR
       User@1000 : Record 2000000120;
     BEGIN
       IF "Windows Security ID" = '' THEN
-        ERROR(Text001,"User Name");
+        ERROR(Text001Err,"User Name");
 
       IF ("Windows Security ID" = 'S-1-1-0') OR ("Windows Security ID" = 'S-1-5-7') THEN
-        ERROR(Text003,"User Name");
+        ERROR(Text003Err,"User Name");
 
       User.SETFILTER("Windows Security ID","Windows Security ID");
       User.SETFILTER("User Security ID",'<>%1',"User Security ID");
       IF NOT User.ISEMPTY THEN
-        ERROR(Text002,WindowsUserName);
+        ERROR(Text002Err,WindowsUserName);
     END;
 
     LOCAL PROCEDURE ValidateUserName@3();
@@ -398,6 +440,7 @@
       ValidateUserName;
     END;
 
+    [Internal]
     PROCEDURE GetSelectionFilter@2(VAR User@1000 : Record 2000000120);
     BEGIN
       CurrPage.SETSELECTIONFILTER(User);

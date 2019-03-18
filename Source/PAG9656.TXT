@@ -2,14 +2,14 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
     Editable=No;
-    CaptionML=[DEU=Aktualisierungsprotokoll Berichtlayout;
+    CaptionML=[DEU=Aktualisierungsprotokoll Berichtslayout;
                ENU=Report Layout Update Log];
     SourceTable=Table9656;
     PageType=List;
@@ -22,6 +22,9 @@
                       Name=Edit;
                       CaptionML=[DEU=Bearbeiten;
                                  ENU=Edit];
+                      ToolTipML=[DEU=Bearbeitet das Berichtslayout.;
+                                 ENU=Edit a report layout.];
+                      ApplicationArea=#Advanced;
                       Promoted=Yes;
                       Image=Edit;
                       PromotedCategory=Process;
@@ -50,6 +53,7 @@
                            ENU=Report ID];
                 ToolTipML=[DEU=Gibt die ID des Berichtsobjekts an, für das das benutzerdefinierte Berichtslayout verwendet wird.;
                            ENU=Specifies the ID of the report object that uses the custom report layout.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Report ID" }
 
     { 7   ;2   ;Field     ;
@@ -57,6 +61,7 @@
                            ENU=Layout Description];
                 ToolTipML=[DEU=Gibt eine Beschreibung des Berichtslayouts an.;
                            ENU=Specifies a description of the report layout.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Layout Description" }
 
     { 10  ;2   ;Field     ;
@@ -64,6 +69,7 @@
                            ENU=Layout Type];
                 ToolTipML=[DEU=Gibt den Dateityp des Berichtslayouts an. Die folgende Tabelle enthält die verfügbaren Typen:;
                            ENU=Specifies the file type of the report layout. The following table includes the types that are available:];
+                ApplicationArea=#Advanced;
                 SourceExpr="Layout Type" }
 
     { 3   ;2   ;Field     ;
@@ -71,6 +77,7 @@
                            ENU=Status];
                 ToolTipML=[DEU=Gibt den Aktualisierungsstatus des Berichtslayouts an.;
                            ENU=Specifies the status of the report layout update.];
+                ApplicationArea=#Advanced;
                 SourceExpr=Status }
 
     { 4   ;2   ;Field     ;
@@ -78,6 +85,7 @@
                            ENU=Field Name];
                 ToolTipML=[DEU=Gibt das Feld oder das Element im Berichtslayout an, zu dem die Aktualisierung gehört.;
                            ENU=Specifies the field or element in the report layout that the update pertains to.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Field Name" }
 
     { 5   ;2   ;Field     ;
@@ -85,6 +93,7 @@
                            ENU=Message];
                 ToolTipML=[DEU=Gibt detaillierte Informationen zur Aktualisierung des Berichtslayouts an. Diese Informationen sind im Fehlerfall nützlich, um den Fehler zu beheben.;
                            ENU=Specifies detailed information about the update to the report layout. This information is useful when an error occurs to help you fix the error.];
+                ApplicationArea=#Advanced;
                 SourceExpr=Message }
 
   }

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=30.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVDACH10.00,FN7.05;
+    Version List=NAVDACH11.00;
   }
   PROPERTIES
   {
@@ -134,7 +134,7 @@
                SourceExpr=CurrReport.PAGENO }
 
     { 1140005;2;Column  ;COMPANYNAME         ;
-               SourceExpr=COMPANYNAME }
+               SourceExpr=COMPANYPROPERTY.DISPLAYNAME }
 
     { 1140006;2;Column  ;USERID              ;
                SourceExpr=USERID }
@@ -397,6 +397,8 @@
       { 1140076;2;Field     ;
                   CaptionML=[DEU=Intrastat-Buchungsblattzeilen anzeigen;
                              ENU=Show Intrastat Journal Lines];
+                  ToolTipML=[DEU=Gibt an, ob im Bericht nur die Informationen angezeigt werden, die an die Steuerbehörden gemeldet werden müssen, statt der Daten der Buchungsblattzeilen.;
+                             ENU=Specifies if the report only displays the information that must be reported to the tax authorities and not the lines in the journal.];
                   ApplicationArea=#Basic,#Suite;
                   SourceExpr=PrintJnlLines;
                   MultiLine=Yes }
@@ -421,7 +423,7 @@
       PrintJnlLines@1140008 : Boolean;
       Heading@1140009 : Boolean;
       HeaderText@1140010 : Text[30];
-      OldTariffNo@1140011 : Code[20];
+      OldTariffNo@1140011 : Code[10];
       VATIDNo@1140012 : Code[11];
       SumTotalWeight@1140013 : Decimal;
       Number@1140015 : Integer;
@@ -445,15 +447,12 @@
       NoOfRecords_Control1140075CaptionLbl@1147523 : TextConst 'DEU=Anzahl Posten;ENU=No. of Entries';
 
     BEGIN
-    {
-      Fashion OldTariffNo von 10 auf 20 Feldlänge geändert
-    }
     END.
   }
   RDLDATA
   {
     <?xml version="1.0" encoding="utf-8"?>
-<Report xmlns:rd="http://schemas.microsoft.com/SQLServer/reporting/reportdesigner" xmlns="http://schemas.microsoft.com/sqlserver/reporting/2010/01/reportdefinition">
+<Report xmlns="http://schemas.microsoft.com/sqlserver/reporting/2016/01/reportdefinition" xmlns:rd="http://schemas.microsoft.com/SQLServer/reporting/reportdesigner">
   <AutoRefresh>0</AutoRefresh>
   <DataSources>
     <DataSource Name="DataSource">
@@ -1849,7 +1848,7 @@
                           </Paragraphs>
                           <ZIndex>351</ZIndex>
                           <Visibility>
-                            <Hidden>=iif(Fields!PrintJnlLines.Value,FALSE,TRUE)</Hidden>
+                            <Hidden>=IIF(Fields!PrintJnlLines.Value,FALSE,TRUE)</Hidden>
                           </Visibility>
                           <DataElementOutput>NoOutput</DataElementOutput>
                           <Style>
@@ -4294,7 +4293,7 @@
                     </TablixMember>
                     <TablixMember>
                       <Visibility>
-                        <Hidden>=Fields!PrintJnlLines.Value</Hidden>
+                        <Hidden>=IIF(Fields!PrintJnlLines.Value,TRUE,FALSE)</Hidden>
                       </Visibility>
                       <KeepWithGroup>After</KeepWithGroup>
                       <RepeatOnNewPage>true</RepeatOnNewPage>
@@ -4302,7 +4301,7 @@
                     </TablixMember>
                     <TablixMember>
                       <Visibility>
-                        <Hidden>=Not(Fields!PrintJnlLines.Value)</Hidden>
+                        <Hidden>=IIF(Fields!PrintJnlLines.Value,FALSE,TRUE)</Hidden>
                       </Visibility>
                       <KeepWithGroup>After</KeepWithGroup>
                       <RepeatOnNewPage>true</RepeatOnNewPage>
@@ -4338,63 +4337,63 @@
                           <TablixMembers>
                             <TablixMember>
                               <Visibility>
-                                <Hidden>=Not(Fields!PrintJnlLines.Value AND Not Fields!Heading.Value)</Hidden>
+                                <Hidden>=IIF(Fields!PrintJnlLines.Value AND Not Fields!Heading.Value,FALSE,TRUE)</Hidden>
                               </Visibility>
                               <KeepWithGroup>After</KeepWithGroup>
                               <KeepTogether>true</KeepTogether>
                             </TablixMember>
                             <TablixMember>
                               <Visibility>
-                                <Hidden>=Not(Fields!PrintJnlLines.Value AND Not Fields!Heading.Value)</Hidden>
+                                <Hidden>=IIF(Fields!PrintJnlLines.Value AND Not Fields!Heading.Value,FALSE,TRUE)</Hidden>
                               </Visibility>
                               <KeepWithGroup>After</KeepWithGroup>
                               <KeepTogether>true</KeepTogether>
                             </TablixMember>
                             <TablixMember>
                               <Visibility>
-                                <Hidden>=Not(Fields!PrintJnlLines.Value AND Not Fields!Heading.Value)</Hidden>
+                                <Hidden>=IIF(Fields!PrintJnlLines.Value AND Not Fields!Heading.Value,FALSE,TRUE)</Hidden>
                               </Visibility>
                               <KeepWithGroup>After</KeepWithGroup>
                               <KeepTogether>true</KeepTogether>
                             </TablixMember>
                             <TablixMember>
                               <Visibility>
-                                <Hidden>=Not(Fields!PrintJnlLines.Value AND Not Fields!Heading.Value)</Hidden>
+                                <Hidden>=IIF(Fields!PrintJnlLines.Value AND Not Fields!Heading.Value,FALSE,TRUE)</Hidden>
                               </Visibility>
                               <KeepWithGroup>After</KeepWithGroup>
                               <KeepTogether>true</KeepTogether>
                             </TablixMember>
                             <TablixMember>
                               <Visibility>
-                                <Hidden>=Not(Fields!PrintJnlLines.Value AND Not Fields!Heading.Value)</Hidden>
+                                <Hidden>=IIF(Fields!PrintJnlLines.Value AND Not Fields!Heading.Value,FALSE,TRUE)</Hidden>
                               </Visibility>
                               <KeepWithGroup>After</KeepWithGroup>
                               <KeepTogether>true</KeepTogether>
                             </TablixMember>
                             <TablixMember>
                               <Visibility>
-                                <Hidden>=Not(Fields!PrintJnlLines.Value AND Not Fields!Heading.Value)</Hidden>
+                                <Hidden>=IIF(Fields!PrintJnlLines.Value AND Not Fields!Heading.Value,FALSE,TRUE)</Hidden>
                               </Visibility>
                               <KeepWithGroup>After</KeepWithGroup>
                               <KeepTogether>true</KeepTogether>
                             </TablixMember>
                             <TablixMember>
                               <Visibility>
-                                <Hidden>=Not(Fields!PrintJnlLines.Value AND Not Fields!Heading.Value)</Hidden>
+                                <Hidden>=IIF(Fields!PrintJnlLines.Value AND Not Fields!Heading.Value,FALSE,TRUE)</Hidden>
                               </Visibility>
                               <KeepWithGroup>After</KeepWithGroup>
                               <KeepTogether>true</KeepTogether>
                             </TablixMember>
                             <TablixMember>
                               <Visibility>
-                                <Hidden>=Not(Fields!PrintJnlLines.Value AND Not Fields!Heading.Value)</Hidden>
+                                <Hidden>=IIF(Fields!PrintJnlLines.Value AND Not Fields!Heading.Value,FALSE,TRUE)</Hidden>
                               </Visibility>
                               <KeepWithGroup>After</KeepWithGroup>
                               <KeepTogether>true</KeepTogether>
                             </TablixMember>
                             <TablixMember>
                               <Visibility>
-                                <Hidden>=Not(Fields!PrintJnlLines.Value AND Not Fields!Heading.Value)</Hidden>
+                                <Hidden>=IIF(Fields!PrintJnlLines.Value AND Not Fields!Heading.Value,FALSE,TRUE)</Hidden>
                               </Visibility>
                               <KeepWithGroup>After</KeepWithGroup>
                               <KeepTogether>true</KeepTogether>
@@ -4406,7 +4405,7 @@
                               <TablixMembers>
                                 <TablixMember>
                                   <Visibility>
-                                    <Hidden>=Not(Fields!PrintJnlLines.Value)</Hidden>
+                                    <Hidden>=IIF(Fields!PrintJnlLines.Value,FALSE,TRUE)</Hidden>
                                   </Visibility>
                                 </TablixMember>
                               </TablixMembers>
@@ -4416,35 +4415,35 @@
                             </TablixMember>
                             <TablixMember>
                               <Visibility>
-                                <Hidden>=Fields!PrintJnlLines.Value</Hidden>
+                                <Hidden>=IIF(Fields!PrintJnlLines.Value,TRUE,FALSE)</Hidden>
                               </Visibility>
                               <KeepWithGroup>Before</KeepWithGroup>
                               <KeepTogether>true</KeepTogether>
                             </TablixMember>
                             <TablixMember>
                               <Visibility>
-                                <Hidden>=Fields!PrintJnlLines.Value</Hidden>
+                                <Hidden>=IIF(Fields!PrintJnlLines.Value,TRUE,FALSE)</Hidden>
                               </Visibility>
                               <KeepWithGroup>Before</KeepWithGroup>
                               <KeepTogether>true</KeepTogether>
                             </TablixMember>
                             <TablixMember>
                               <Visibility>
-                                <Hidden>=Not(Fields!PrintJnlLines.Value)</Hidden>
+                                <Hidden>=IIF(Fields!PrintJnlLines.Value,FALSE,TRUE)</Hidden>
                               </Visibility>
                               <KeepWithGroup>Before</KeepWithGroup>
                               <KeepTogether>true</KeepTogether>
                             </TablixMember>
                             <TablixMember>
                               <Visibility>
-                                <Hidden>=Not(Fields!PrintJnlLines.Value)</Hidden>
+                                <Hidden>=IIF(Fields!PrintJnlLines.Value,FALSE,TRUE)</Hidden>
                               </Visibility>
                               <KeepWithGroup>Before</KeepWithGroup>
                               <KeepTogether>true</KeepTogether>
                             </TablixMember>
                             <TablixMember>
                               <Visibility>
-                                <Hidden>=Not(Fields!PrintJnlLines.Value)</Hidden>
+                                <Hidden>=IIF(Fields!PrintJnlLines.Value,FALSE,TRUE)</Hidden>
                               </Visibility>
                               <KeepWithGroup>Before</KeepWithGroup>
                               <KeepTogether>true</KeepTogether>
@@ -4459,35 +4458,35 @@
                     </TablixMember>
                     <TablixMember>
                       <Visibility>
-                        <Hidden>=Fields!PrintJnlLines.Value</Hidden>
+                        <Hidden>=IIF(Fields!PrintJnlLines.Value,FALSE,TRUE)</Hidden>
                       </Visibility>
                       <KeepWithGroup>Before</KeepWithGroup>
                       <KeepTogether>true</KeepTogether>
                     </TablixMember>
                     <TablixMember>
                       <Visibility>
-                        <Hidden>=Fields!PrintJnlLines.Value</Hidden>
+                        <Hidden>=IIF(Fields!PrintJnlLines.Value,FALSE,TRUE)</Hidden>
                       </Visibility>
                       <KeepWithGroup>Before</KeepWithGroup>
                       <KeepTogether>true</KeepTogether>
                     </TablixMember>
                     <TablixMember>
                       <Visibility>
-                        <Hidden>=Not(Fields!PrintJnlLines.Value)</Hidden>
+                        <Hidden>=IIF(Fields!PrintJnlLines.Value,FALSE,TRUE)</Hidden>
                       </Visibility>
                       <KeepWithGroup>Before</KeepWithGroup>
                       <KeepTogether>true</KeepTogether>
                     </TablixMember>
                     <TablixMember>
                       <Visibility>
-                        <Hidden>=Not(Fields!PrintJnlLines.Value)</Hidden>
+                        <Hidden>=IIF(Fields!PrintJnlLines.Value,FALSE,TRUE)</Hidden>
                       </Visibility>
                       <KeepWithGroup>Before</KeepWithGroup>
                       <KeepTogether>true</KeepTogether>
                     </TablixMember>
                     <TablixMember>
                       <Visibility>
-                        <Hidden>=Not(Fields!PrintJnlLines.Value)</Hidden>
+                        <Hidden>=IIF(Fields!PrintJnlLines.Value,FALSE,TRUE)</Hidden>
                       </Visibility>
                       <KeepWithGroup>Before</KeepWithGroup>
                       <KeepTogether>true</KeepTogether>

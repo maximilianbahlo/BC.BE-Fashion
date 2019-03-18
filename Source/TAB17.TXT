@@ -2,12 +2,24 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=04.08.17;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00.00.17972,NAVDACH10.00.00.17972,OPP10.00,FN7.02,IC;
+    Version List=NAVW111.00,NAVDACH11.00;
   }
   PROPERTIES
   {
+    OnInsert=BEGIN
+               "Last Modified DateTime" := CURRENTDATETIME;
+             END;
+
+    OnModify=BEGIN
+               "Last Modified DateTime" := CURRENTDATETIME;
+             END;
+
+    OnRename=BEGIN
+               "Last Modified DateTime" := CURRENTDATETIME;
+             END;
+
     CaptionML=[DEU=Sachposten;
                ENU=G/L Entry];
     LookupPageID=Page20;
@@ -18,6 +30,10 @@
     { 1   ;   ;Entry No.           ;Integer       ;CaptionML=[DEU=Lfd. Nr.;
                                                               ENU=Entry No.] }
     { 3   ;   ;G/L Account No.     ;Code20        ;TableRelation="G/L Account";
+                                                   OnValidate=BEGIN
+                                                                UpdateAccountID;
+                                                              END;
+
                                                    CaptionML=[DEU=Sachkontonr.;
                                                               ENU=G/L Account No.] }
     { 4   ;   ;Posting Date        ;Date          ;CaptionML=[DEU=Buchungsdatum;
@@ -43,7 +59,8 @@
                                                                  ELSE IF (Bal. Account Type=CONST(Vendor)) Vendor
                                                                  ELSE IF (Bal. Account Type=CONST(Bank Account)) "Bank Account"
                                                                  ELSE IF (Bal. Account Type=CONST(Fixed Asset)) "Fixed Asset"
-                                                                 ELSE IF (Bal. Account Type=CONST(IC Partner)) "IC Partner";
+                                                                 ELSE IF (Bal. Account Type=CONST(IC Partner)) "IC Partner"
+                                                                 ELSE IF (Bal. Account Type=CONST(Employee)) Employee;
                                                    CaptionML=[DEU=Gegenkontonr.;
                                                               ENU=Bal. Account No.] }
     { 17  ;   ;Amount              ;Decimal       ;CaptionML=[DEU=Betrag;
@@ -97,17 +114,17 @@
                                                    OptionCaptionML=[DEU=" ,Einkauf,Verkauf,Ausgleich";
                                                                     ENU=" ,Purchase,Sale,Settlement"];
                                                    OptionString=[ ,Purchase,Sale,Settlement] }
-    { 49  ;   ;Gen. Bus. Posting Group;Code10     ;TableRelation="Gen. Business Posting Group";
+    { 49  ;   ;Gen. Bus. Posting Group;Code20     ;TableRelation="Gen. Business Posting Group";
                                                    CaptionML=[DEU=Geschäftsbuchungsgruppe;
                                                               ENU=Gen. Bus. Posting Group] }
-    { 50  ;   ;Gen. Prod. Posting Group;Code10    ;TableRelation="Gen. Product Posting Group";
+    { 50  ;   ;Gen. Prod. Posting Group;Code20    ;TableRelation="Gen. Product Posting Group";
                                                    CaptionML=[DEU=Produktbuchungsgruppe;
                                                               ENU=Gen. Prod. Posting Group] }
     { 51  ;   ;Bal. Account Type   ;Option        ;CaptionML=[DEU=Gegenkontoart;
                                                               ENU=Bal. Account Type];
-                                                   OptionCaptionML=[DEU=Sachkonto,Debitor,Kreditor,Bankkonto,Anlage,IC-Partner;
-                                                                    ENU=G/L Account,Customer,Vendor,Bank Account,Fixed Asset,IC Partner];
-                                                   OptionString=G/L Account,Customer,Vendor,Bank Account,Fixed Asset,IC Partner }
+                                                   OptionCaptionML=[DEU=Sachkonto,Debitor,Kreditor,Bankkonto,Anlage,IC-Partner,Mitarbeiter;
+                                                                    ENU=G/L Account,Customer,Vendor,Bank Account,Fixed Asset,IC Partner,Employee];
+                                                   OptionString=G/L Account,Customer,Vendor,Bank Account,Fixed Asset,IC Partner,Employee }
     { 52  ;   ;Transaction No.     ;Integer       ;CaptionML=[DEU=Transaktionsnr.;
                                                               ENU=Transaction No.] }
     { 53  ;   ;Debit Amount        ;Decimal       ;CaptionML=[DEU=Sollbetrag;
@@ -125,16 +142,17 @@
                                                               ENU=External Document No.] }
     { 57  ;   ;Source Type         ;Option        ;CaptionML=[DEU=Herkunftsart;
                                                               ENU=Source Type];
-                                                   OptionCaptionML=[DEU=" ,Debitor,Kreditor,Bankkonto,Anlage";
-                                                                    ENU=" ,Customer,Vendor,Bank Account,Fixed Asset"];
-                                                   OptionString=[ ,Customer,Vendor,Bank Account,Fixed Asset] }
+                                                   OptionCaptionML=[DEU=" ,Debitor,Kreditor,Bankkonto,Anlage,Mitarbeiter";
+                                                                    ENU=" ,Customer,Vendor,Bank Account,Fixed Asset,Employee"];
+                                                   OptionString=[ ,Customer,Vendor,Bank Account,Fixed Asset,Employee] }
     { 58  ;   ;Source No.          ;Code20        ;TableRelation=IF (Source Type=CONST(Customer)) Customer
                                                                  ELSE IF (Source Type=CONST(Vendor)) Vendor
                                                                  ELSE IF (Source Type=CONST(Bank Account)) "Bank Account"
-                                                                 ELSE IF (Source Type=CONST(Fixed Asset)) "Fixed Asset";
+                                                                 ELSE IF (Source Type=CONST(Fixed Asset)) "Fixed Asset"
+                                                                 ELSE IF (Source Type=CONST(Employee)) Employee;
                                                    CaptionML=[DEU=Herkunftsnr.;
                                                               ENU=Source No.] }
-    { 59  ;   ;No. Series          ;Code10        ;TableRelation="No. Series";
+    { 59  ;   ;No. Series          ;Code20        ;TableRelation="No. Series";
                                                    CaptionML=[DEU=Nummernserie;
                                                               ENU=No. Series] }
     { 60  ;   ;Tax Area Code       ;Code20        ;TableRelation="Tax Area";
@@ -142,15 +160,15 @@
                                                               ENU=Tax Area Code] }
     { 61  ;   ;Tax Liable          ;Boolean       ;CaptionML=[DEU=Steuerpflichtig;
                                                               ENU=Tax Liable] }
-    { 62  ;   ;Tax Group Code      ;Code10        ;TableRelation="Tax Group";
+    { 62  ;   ;Tax Group Code      ;Code20        ;TableRelation="Tax Group";
                                                    CaptionML=[DEU=Steuergruppencode;
                                                               ENU=Tax Group Code] }
     { 63  ;   ;Use Tax             ;Boolean       ;CaptionML=[DEU=Verbrauchssteuer;
                                                               ENU=Use Tax] }
-    { 64  ;   ;VAT Bus. Posting Group;Code10      ;TableRelation="VAT Business Posting Group";
+    { 64  ;   ;VAT Bus. Posting Group;Code20      ;TableRelation="VAT Business Posting Group";
                                                    CaptionML=[DEU=MwSt.-Geschäftsbuchungsgruppe;
                                                               ENU=VAT Bus. Posting Group] }
-    { 65  ;   ;VAT Prod. Posting Group;Code10     ;TableRelation="VAT Product Posting Group";
+    { 65  ;   ;VAT Prod. Posting Group;Code20     ;TableRelation="VAT Product Posting Group";
                                                    CaptionML=[DEU=MwSt.-Produktbuchungsgruppe;
                                                               ENU=VAT Prod. Posting Group] }
     { 68  ;   ;Additional-Currency Amount;Decimal ;AccessByPermission=TableData 4=R;
@@ -208,86 +226,17 @@
                                                    CaptionML=[DEU=Anlagenposten Lfd. Nr.;
                                                               ENU=FA Entry No.];
                                                    BlankZero=Yes }
-    { 5157802;;Pmt. Import Entry No.;Integer      ;CaptionML=[DEU=Imp. Zahlungsbeleg;
-                                                              ENU=Pmt. Import Entry No.];
-                                                   Description=EA;
-                                                   Editable=No }
-    { 5157803;;Orig. Currency Code ;Code10        ;CaptionML=[DEU=Urspr. Währungscode;
-                                                              ENU=Orig. Currency Code];
-                                                   Description=EA;
-                                                   Editable=No }
-    { 5157804;;Original Amount (FCY);Decimal      ;CaptionML=[DEU=Ursprungsbetrag (FW);
-                                                              ENU=Original Amount (FCY)];
-                                                   Description=EA;
-                                                   Editable=No }
-    { 5157805;;Posted at           ;Date          ;CaptionML=[DEU=Gebucht am;
-                                                              ENU=Posted on];
-                                                   Description=EA }
-    { 5157806;;Applying Entry      ;Boolean       ;CaptionML=[DEU=Ausgleichsposten;
-                                                              ENU=Applying Entry];
-                                                   Description=GLOE }
-    { 5157807;;Amount to Apply     ;Decimal       ;CaptionML=[DEU=Ausgleichsbetrag;
-                                                              ENU=Amount to Apply];
-                                                   Description=GLOE }
-    { 5157852;;Date Filter         ;Date          ;FieldClass=FlowFilter;
-                                                   CaptionML=[DEU=Datumsfilter;
-                                                              ENU=Date Filter];
-                                                   Description=GLOE }
-    { 5157853;;Remaining Amount    ;Decimal       ;FieldClass=FlowField;
-                                                   CalcFormula=Sum("Detailed Gen. Ledg. Entry".Amount WHERE (Gen. Ledger Entry No.=FIELD(Entry No.),
-                                                                                                             Posting Date=FIELD(Date Filter)));
-                                                   CaptionML=[DEU=Restbetrag;
-                                                              ENU=Remaining Amount];
-                                                   Description=GLOE;
-                                                   Editable=No;
-                                                   AutoFormatType=1 }
-    { 5157854;;Applies-to Doc. Type;Option        ;CaptionML=[DEU=Ausgleich-mit Belegart;
-                                                              ENU=Applies-to Doc. Type];
-                                                   OptionCaptionML=[DEU=" ,Zahlung,Rechnung,Gutschrift,Zinsrechnung,Mahnung,Erstattung";
-                                                                    ENU=" ,Payment,Invoice,Credit Memo,Finance Charge Memo,Reminder,Refund"];
-                                                   OptionString=[ ,Payment,Invoice,Credit Memo,Finance Charge Memo,Reminder,Refund];
-                                                   Description=GLOE }
-    { 5157855;;Applies-to Doc. No. ;Code20        ;CaptionML=[DEU=Ausgleich-mit Belegnr.;
-                                                              ENU=Applies-to Doc. No.];
-                                                   Description=GLOE }
-    { 5157856;;Open                ;Boolean       ;CaptionML=[DEU=Offen;
-                                                              ENU=Open];
-                                                   Description=GLOE }
-    { 5157857;;Closed by Entry No. ;Integer       ;TableRelation="G/L Entry";
-                                                   CaptionML=[DEU=Geschlossen von Lfd. Nr.;
-                                                              ENU=Closed by Entry No.];
-                                                   Description=GLOE }
-    { 5157858;;Closed at Date      ;Date          ;CaptionML=[DEU=Geschlossen am;
-                                                              ENU=Closed at Date];
-                                                   Description=GLOE }
-    { 5157859;;Closed by Amount    ;Decimal       ;CaptionML=[DEU=Geschlossen mit Betrag;
-                                                              ENU=Closed by Amount];
-                                                   Description=GLOE;
-                                                   AutoFormatType=1 }
-    { 5157860;;Applies-to ID       ;Code50        ;OnValidate=BEGIN
-                                                                TESTFIELD(Open,TRUE);
+    { 8001;   ;Account Id          ;GUID          ;FieldClass=FlowField;
+                                                   CalcFormula=Lookup("G/L Account".Id WHERE (No.=FIELD(G/L Account No.)));
+                                                   TableRelation="G/L Account".Id;
+                                                   OnValidate=BEGIN
+                                                                UpdateAccountNo;
                                                               END;
 
-                                                   CaptionML=[DEU=Ausgleichs ID;
-                                                              ENU=Applies-to ID];
-                                                   Description=GLOE }
-    { 5157861;;Positive            ;Boolean       ;CaptionML=[DEU=Positiv;
-                                                              ENU=Positive];
-                                                   Description=GLOE }
-    { 5157862;;Entry Comment       ;Boolean       ;FieldClass=FlowField;
-                                                   CalcFormula=Exist("Ledger Entry Comment Line" WHERE (Table Name=CONST(G/L Account),
-                                                                                                        No.=FIELD(G/L Account No.),
-                                                                                                        Entry No.=FIELD(Entry No.)));
-                                                   CaptionML=[DEU=Postenbemerkung;
-                                                              ENU=Entry Comment];
-                                                   Description=VAL;
-                                                   Editable=No }
-    { 5157882;;Invoice Entrance Date;Date         ;CaptionML=[DEU=Belegeingangsdatum;
-                                                              ENU=Document Entrance Date];
-                                                   Description=TAX }
-    { 5232600;;IC Transaction No.  ;Integer       ;CaptionML=[DEU=IC Transaktionsnr.;
-                                                              ENU=IC Transaction No.];
-                                                   Description=FN IC;
+                                                   CaptionML=[DEU=Konto-ID;
+                                                              ENU=Account Id] }
+    { 8005;   ;Last Modified DateTime;DateTime    ;CaptionML=[DEU=Datum/Uhrzeit der letzten Änderung;
+                                                              ENU=Last Modified DateTime];
                                                    Editable=No }
   }
   KEYS
@@ -306,12 +255,6 @@
     {    ;G/L Account No.,Job No.,Posting Date    ;SumIndexFields=Amount }
     {    ;Posting Date,G/L Account No.,Dimension Set ID;
                                                    SumIndexFields=Amount }
-    {    ;G/L Account No.,Applies-to ID,Open,Positive;
-                                                   KeyGroups=GLOE }
-    {    ;Document No.,Document Type,G/L Account No.;
-                                                   KeyGroups=GLOE }
-    {    ;Closed by Entry No.                     ;KeyGroups=GLOE }
-    {    ;G/L Account No.,Open,Posting Date       ;KeyGroups=GLOE }
   }
   FIELDGROUPS
   {
@@ -323,6 +266,7 @@
       GLSetup@1000 : Record 98;
       GLSetupRead@1002 : Boolean;
 
+    [External]
     PROCEDURE GetCurrencyCode@1() : Code[10];
     BEGIN
       IF NOT GLSetupRead THEN BEGIN
@@ -332,6 +276,7 @@
       EXIT(GLSetup."Additional Reporting Currency");
     END;
 
+    [External]
     PROCEDURE ShowValueEntries@8();
     VAR
       GLItemLedgRelation@1000 : Record 5823;
@@ -350,6 +295,7 @@
       PAGE.RUNMODAL(0,TempValueEntry);
     END;
 
+    [External]
     PROCEDURE ShowDimensions@2();
     VAR
       DimMgt@1000 : Codeunit 408;
@@ -357,6 +303,7 @@
       DimMgt.ShowDimensionSet("Dimension Set ID",STRSUBSTNO('%1 %2',TABLECAPTION,"Entry No."));
     END;
 
+    [External]
     PROCEDURE UpdateDebitCredit@3(Correction@1000 : Boolean);
     BEGIN
       IF ((Amount > 0) AND (NOT Correction)) OR
@@ -380,6 +327,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE CopyFromGenJnlLine@4(GenJnlLine@1000 : Record 81);
     BEGIN
       "Posting Date" := GenJnlLine."Posting Date";
@@ -394,10 +342,16 @@
       "Dimension Set ID" := GenJnlLine."Dimension Set ID";
       "Source Code" := GenJnlLine."Source Code";
       IF GenJnlLine."Account Type" = GenJnlLine."Account Type"::"G/L Account" THEN BEGIN
-        "Source Type" := GenJnlLine."Source Type";
+        IF GenJnlLine."Source Type" = GenJnlLine."Source Type"::Employee THEN
+          "Source Type" := "Source Type"::Employee
+        ELSE
+          "Source Type" := GenJnlLine."Source Type";
         "Source No." := GenJnlLine."Source No.";
       END ELSE BEGIN
-        "Source Type" := GenJnlLine."Account Type";
+        IF GenJnlLine."Account Type" = GenJnlLine."Account Type"::Employee THEN
+          "Source Type" := "Source Type"::Employee
+        ELSE
+          "Source Type" := GenJnlLine."Account Type";
         "Source No." := GenJnlLine."Account No.";
       END;
       IF (GenJnlLine."Account Type" = GenJnlLine."Account Type"::"IC Partner") OR
@@ -415,6 +369,7 @@
       OnAfterCopyGLEntryFromGenJnlLine(Rec,GenJnlLine);
     END;
 
+    [External]
     PROCEDURE CopyPostingGroupsFromGLEntry@5(GLEntry@1000 : Record 17);
     BEGIN
       "Gen. Posting Type" := GLEntry."Gen. Posting Type";
@@ -428,6 +383,7 @@
       "Use Tax" := GLEntry."Use Tax";
     END;
 
+    [External]
     PROCEDURE CopyPostingGroupsFromVATEntry@96(VATEntry@1001 : Record 254);
     BEGIN
       "Gen. Posting Type" := VATEntry.Type;
@@ -441,6 +397,7 @@
       "Use Tax" := VATEntry."Use Tax";
     END;
 
+    [External]
     PROCEDURE CopyPostingGroupsFromGenJnlLine@19(GenJnlLine@1000 : Record 81);
     BEGIN
       "Gen. Posting Type" := GenJnlLine."Gen. Posting Type";
@@ -454,6 +411,7 @@
       "Use Tax" := GenJnlLine."Use Tax";
     END;
 
+    [External]
     PROCEDURE CopyPostingGroupsFromDtldCVBuf@94(DtldCVLedgEntryBuf@1001 : Record 383;GenPostingType@1002 : ' ,Purchase,Sale,Settlement');
     BEGIN
       "Gen. Posting Type" := GenPostingType;
@@ -468,10 +426,12 @@
     END;
 
     [Integration]
+    [External]
     LOCAL PROCEDURE OnAfterCopyGLEntryFromGenJnlLine@6(VAR GLEntry@1000 : Record 17;VAR GenJournalLine@1001 : Record 81);
     BEGIN
     END;
 
+    [External]
     PROCEDURE CopyFromDeferralPostBuffer@46(DeferralPostBuffer@1001 : Record 1703);
     BEGIN
       "System-Created Entry" := DeferralPostBuffer."System-Created Entry";
@@ -486,24 +446,36 @@
       "Use Tax" := DeferralPostBuffer."Use Tax";
     END;
 
+    PROCEDURE UpdateAccountID@1166();
+    VAR
+      GLAccount@1000 : Record 15;
     BEGIN
-    {
-      -----------------------------------------------------
-      (c) gbedv, OPplus, All rights reserved
+      IF "G/L Account No." = '' THEN BEGIN
+        CLEAR("Account Id");
+        EXIT;
+      END;
 
-      No.  Date       changed
-      -----------------------------------------------------
-      EA   01.11.08   Extended Application
-                      - New Field added
-      GLOE 01.11.08   Gen. Ledger Open Entries
-                      - New Fields added
-                      - New Keys added
-      VAL  01.11.08   Views and Lists
-                      - New Field added
-      TAX  01.11.08   Tax and Balance
-                      - New Field added
-      -----------------------------------------------------
-    }
+      IF NOT GLAccount.GET("G/L Account No.") THEN
+        EXIT;
+
+      "Account Id" := GLAccount.Id;
+    END;
+
+    LOCAL PROCEDURE UpdateAccountNo@1164();
+    VAR
+      GLAccount@1001 : Record 15;
+    BEGIN
+      IF ISNULLGUID("Account Id") THEN
+        EXIT;
+
+      GLAccount.SETRANGE(Id,"Account Id");
+      IF NOT GLAccount.FINDFIRST THEN
+        EXIT;
+
+      "G/L Account No." := GLAccount."No.";
+    END;
+
+    BEGIN
     END.
   }
 }

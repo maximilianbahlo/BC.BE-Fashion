@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -19,6 +19,9 @@
       { 1906688806;1 ;Action    ;
                       CaptionML=[DEU=Arbeitsplan;
                                  ENU=Routing Sheet];
+                      ToolTipML=[DEU=Basisinformationen zu Arbeitsplänen anzeigen, zum Beispiel Weitergabemenge, Rüstzeit, Bearbeitungszeit und Zeiteinheit. Dieser Bericht zeigt die Arbeitsgänge, die in diesem Arbeitsplan ausgeführt werden, die verwendeten Arbeitsplätze oder Arbeitsplatzgruppen, das Personal, die Werkzeuge und die Beschreibung jedes Arbeitsgangs.;
+                                 ENU=View basic information for routings, such as send-ahead quantity, setup time, run time and time unit. This report shows you the operations to be performed in this routing, the work or machine centers to be used, the personnel, the tools, and the description of each operation.];
+                      ApplicationArea=#Manufacturing;
                       RunObject=Report 99000787;
                       Promoted=No;
                       Image=Report;
@@ -36,11 +39,13 @@
     { 2   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt einen Verbindungscode an.;
                            ENU=Specifies a routing link code.];
+                ApplicationArea=#Manufacturing;
                 SourceExpr=Code }
 
     { 4   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Beschreibung für den Verbindungscode an.;
                            ENU=Specifies the description for the routing link code.];
+                ApplicationArea=#Manufacturing;
                 SourceExpr=Description }
 
     { 1900000007;0;Container;

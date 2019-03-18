@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=07.09.12;
+    Date=21.12.17;
     Time=12:00:00;
-    Version List=NAVW17.00;
+    Version List=NAVW111.00.00.19846;
   }
   PROPERTIES
   {
@@ -24,6 +24,9 @@
                       ShortCutKey=Shift+F7;
                       CaptionML=[DEU=Karte;
                                  ENU=Card];
+                      ToolTipML=[DEU=Zeigt detaillierte Informationen über den in der Belegzeile oder Buchungsblattzeile befindlichen Datensatz an oder ändert diese.;
+                                 ENU=View or change detailed information about the record on the document or journal line.];
+                      ApplicationArea=#SalesReturnOrder;
                       Image=EditLines;
                       OnAction=VAR
                                  SalesHeader@1001 : Record 36;
@@ -67,9 +70,15 @@
                 GroupType=Repeater }
 
     { 2   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Art des zugehörigen Belegs an.;
+                           ENU=Specifies the type of the related document.];
+                ApplicationArea=#SalesReturnOrder;
                 SourceExpr="Document Type" }
 
     { 4   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Nummer des beteiligten Postens oder Datensatz entsprechend der festgelegten Nummernserie an.;
+                           ENU=Specifies the number of the involved entry or record, according to the specified number series.];
+                ApplicationArea=#SalesReturnOrder;
                 SourceExpr="No." }
 
     { 1900000007;0;Container;

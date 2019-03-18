@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.11.16;
+    Date=21.12.17;
     Time=12:00:00;
-    Version List=NAVW110.00,OPP10.00;
+    Version List=NAVW111.00.00.19846;
   }
   PROPERTIES
   {
@@ -43,9 +43,6 @@
                                  IF NOT CONFIRM(Text011,FALSE) THEN
                                    EXIT;
 
-                                 // gbedv EA -------------------------------------------------- BEGIN
-                                 CustEntryApplyPostedEntries.SetUnApplySpecificPayment(UnapplySpecificPayment);
-                                 // gbedv EA -------------------------------------------------- END
                                  CustEntryApplyPostedEntries.PostUnApplyCustomer(DtldCustLedgEntry2,DocNo,PostingDate);
                                  PostingDate := 0D;
                                  DocNo := '';
@@ -156,12 +153,14 @@
     { 12  ;2   ;Field     ;
                 ToolTipML=[DEU=Legt den globalen Dimensionscode 1 des ursprünglichen Debitorenpostens fest.;
                            ENU=Specifies the Global Dimension 1 code of the initial customer ledger entry.];
+                ApplicationArea=#Dimensions;
                 SourceExpr="Initial Entry Global Dim. 1";
                 Visible=FALSE }
 
     { 14  ;2   ;Field     ;
                 ToolTipML=[DEU=Legt den globalen Dimensionscode 2 des ursprünglichen Debitorenpostens fest.;
                            ENU=Specifies the Global Dimension 2 code of the initial customer ledger entry.];
+                ApplicationArea=#Dimensions;
                 SourceExpr="Initial Entry Global Dim. 2";
                 Visible=FALSE }
 
@@ -183,6 +182,34 @@
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr="Amount (LCY)" }
 
+    { 5   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Gesamtmenge der Posten an, die negative Beträge darstellen.;
+                           ENU=Specifies the total of the ledger entries that represent debits.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Debit Amount";
+                Visible=FALSE }
+
+    { 9   ;2   ;Field     ;
+                ToolTipML=[DEU="Gibt die Gesamtmenge der Posten an, die negative Beträge darstellen; wird in Mandantenwährung angezeigt.";
+                           ENU=Specifies the total of the ledger entries that represent debits, expressed in LCY.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Debit Amount (LCY)";
+                Visible=FALSE }
+
+    { 7   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Gesamtmenge der Posten an, die positive Beträge darstellen.;
+                           ENU=Specifies the total of the ledger entries that represent credits.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Credit Amount";
+                Visible=FALSE }
+
+    { 11  ;2   ;Field     ;
+                ToolTipML=[DEU="Gibt die Gesamtmenge der Posten an, die Guthaben darstellen; wird in Mandantenwährung angezeigt.";
+                           ENU=Specifies the total of the ledger entries that represent credits, expressed in LCY.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Credit Amount (LCY)";
+                Visible=FALSE }
+
     { 22  ;2   ;Field     ;
                 ToolTipML=[DEU=Legt das Datum fest, an dem der Ursprungsposten zur Zahlung fällig ist.;
                            ENU=Specifies the date on which the initial entry is due for payment.];
@@ -190,32 +217,36 @@
                 SourceExpr="Initial Entry Due Date" }
 
     { 24  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt die ID des Benutzers an, der den Posten erstellt hat.;
-                           ENU=Specifies the ID of the user who created the entry.];
+                ToolTipML=[DEU=Gibt die ID des Benutzers an, der die Buchung des Postens vorgenommen hat (z. B. zur Verwendung im Änderungsprotokoll).;
+                           ENU=Specifies the ID of the user who posted the entry, to be used, for example, in the change log.];
+                ApplicationArea=#Advanced;
                 SourceExpr="User ID";
                 Visible=FALSE }
 
     { 26  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Herkunftscode an, der angibt, wo der Posten erzeugt wurde.;
                            ENU=Specifies the source code that specifies where the entry was created.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Source Code";
                 Visible=FALSE }
 
     { 28  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Ursachencode an, einen zusätzlichen Code, der Sie in die Lage versetzt, den Posten zu verfolgen.;
                            ENU=Specifies the reason code, a supplementary source code that enables you to trace the entry.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Reason Code";
                 Visible=FALSE }
 
     { 30  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Postennummer des Debitorenpostens an, zu dem dieser detaillierte Debitorenposten erzeugt wurde.;
                            ENU=Specifies the entry number of the customer ledger entry that the detailed customer ledger entry line was created for.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Cust. Ledger Entry No.";
                 Visible=FALSE }
 
     { 38  ;2   ;Field     ;
-                ToolTipML=[DEU=Legt die Postennummer des detaillierten Debitorenpostens fest.;
-                           ENU=Specifies the entry number of the detailed customer ledger entry.];
+                ToolTipML=[DEU=Gibt die Nummer des Postens an, die ihm bei seiner Erstellung aus der angegebenen Nummernserie zugewiesen wurde.;
+                           ENU=Specifies the number of the entry, as assigned from the specified number series when the entry was created.];
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr="Entry No." }
 
@@ -231,9 +262,8 @@
       Text009@1008 : TextConst 'DEU=Der Ausgleich für diese Posten wurde erfolgreich aufgehoben.;ENU=The entries were successfully unapplied.';
       Text010@1003 : TextConst 'DEU=Es ist kein Ausgleich zum Aufheben vorhanden.;ENU=There is nothing to unapply.';
       Text011@1006 : TextConst 'DEU=Zum Aufheben des Ausgleichs für diese Posten werden Korrekturposten gebucht.\Möchten Sie den Ausgleich der Posten aufheben?;ENU=To unapply these entries, correcting entries will be posted.\Do you want to unapply the entries?';
-      "+++OPplus+++"@5157803 : Integer;
-      UnapplySpecificPayment@5157802 : Boolean;
 
+    [External]
     PROCEDURE SetDtldCustLedgEntry@4(EntryNo@1001 : Integer);
     BEGIN
       DtldCustLedgEntry2.GET(EntryNo);
@@ -255,11 +285,6 @@
         DtldCustLedgEntry.SETRANGE("Transaction No.",DtldCustLedgEntry2."Transaction No.");
       END;
       DtldCustLedgEntry.SETRANGE("Customer No.",DtldCustLedgEntry2."Customer No.");
-      // gbedv EA -------------------------------------------------- BEGIN
-      DtldCustLedgEntry.SETRANGE("Unapply this Block");
-      IF UnapplySpecificPayment THEN
-        DtldCustLedgEntry.SETRANGE("Unapply this Block",UnapplySpecificPayment);
-      // gbedv EA -------------------------------------------------- END
       DELETEALL;
       IF DtldCustLedgEntry.FINDSET THEN
         REPEAT
@@ -292,28 +317,7 @@
           CustLedgEntryNo));
     END;
 
-    PROCEDURE "++++OPplus++++"@5157802();
     BEGIN
-    END;
-
-    PROCEDURE SetUnapplySpecificPayment@5157803(NewSpecificPayment@5157802 : Boolean);
-    BEGIN
-      // gbedv EA -------------------------------------------------- BEGIN
-      UnapplySpecificPayment := NewSpecificPayment;
-      // gbedv EA -------------------------------------------------- END
-    END;
-
-    BEGIN
-    {
-      -----------------------------------------------------
-      (c) gbedv, OPplus, All rights reserved
-
-      No.  Date       changed
-      -----------------------------------------------------
-      EA   14.01.15   Extended Application
-                      - New Function
-      -----------------------------------------------------
-    }
     END.
   }
 }

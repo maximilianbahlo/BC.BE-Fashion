@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=04.08.17;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVDACH10.00.00.17972;
+    Version List=NAVDACH11.00;
   }
   PROPERTIES
   {

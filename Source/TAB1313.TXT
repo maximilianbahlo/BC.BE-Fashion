@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -118,6 +118,22 @@
                                                    CalcFormula=Count("Purchase Header" WHERE (Document Type=FILTER(Order)));
                                                    CaptionML=[DEU=Bestellungen;
                                                               ENU=Purchase Orders] }
+    { 27  ;   ;Uninvoiced Bookings ;Integer       ;CaptionML=[DEU=Nicht fakturierte Bookings;
+                                                              ENU=Uninvoiced Bookings];
+                                                   Editable=No }
+    { 28  ;   ;IC Inbox Transactions;Integer      ;FieldClass=FlowField;
+                                                   CalcFormula=Count("IC Inbox Transaction");
+                                                   CaptionML=[DEU=IC-Eingangstransaktionen;
+                                                              ENU=IC Inbox Transactions] }
+    { 29  ;   ;IC Outbox Transactions;Integer     ;FieldClass=FlowField;
+                                                   CalcFormula=Count("IC Outbox Transaction");
+                                                   CaptionML=[DEU=IC-Ausgangstransaktionen;
+                                                              ENU=IC Outbox Transactions] }
+    { 30  ;   ;Pending Tasks       ;Integer       ;FieldClass=FlowField;
+                                                   CalcFormula=Count("User Task" WHERE (Assigned To User Name=FIELD(User ID Filter),
+                                                                                        Percent Complete=FILTER(<>100)));
+                                                   CaptionML=[DEU=Ausstehende Aufgaben;
+                                                              ENU=Pending Tasks] }
   }
   KEYS
   {

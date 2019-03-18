@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=21.12.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00.00.19846;
   }
   PROPERTIES
   {
@@ -23,26 +23,31 @@
                            ENU=Resource No.];
                 ToolTipML=[DEU=Gibt eine Nummer für die Ressource an.;
                            ENU=Specifies a number for the resource.];
+                ApplicationArea=#Assembly;
                 SourceExpr="No." }
 
     { 3   ;1   ;Field     ;
                 ToolTipML=[DEU=Gibt an, ob die Ressource eine Person oder eine Maschine ist.;
                            ENU=Specifies whether the resource is a person or a machine.];
+                ApplicationArea=#Assembly;
                 SourceExpr=Type }
 
     { 4   ;1   ;Field     ;
                 ToolTipML=[DEU=Gibt den Titel der Person an.;
                            ENU=Specifies the person's job title.];
+                ApplicationArea=#Assembly;
                 SourceExpr="Job Title" }
 
     { 5   ;1   ;Field     ;
-                ToolTipML=[DEU=Gibt die Basiseinheit für die Ressource an, z. B. Stunde, Stück oder Kilometer.;
-                           ENU=Specifies the base unit used to measure the resource, such as hour, piece, or kilometer.];
+                ToolTipML=[DEU=Gibt die Basiseinheit an, in der die Ressource gemessen wird, beispielsweise Stunde, Stück oder Kilometer. Die Basiseinheit dient auch als Konvertierungsbasis für alternative Einheiten.;
+                           ENU=Specifies the base unit used to measure the resource, such as hour, piece, or kilometer. The base unit of measure also serves as the conversion basis for alternate units of measure.];
+                ApplicationArea=#Assembly;
                 SourceExpr="Base Unit of Measure" }
 
     { 6   ;1   ;Field     ;
-                ToolTipML=[DEU=Gibt die Kosten einer Ressourceneinheit an.;
-                           ENU=Specifies the cost of one unit of the resource.];
+                ToolTipML=[DEU=Gibt den die Kosten einer Einheit des Artikels oder der Ressourcen in der Zeile an.;
+                           ENU=Specifies the cost of one unit of the item or resource on the line.];
+                ApplicationArea=#Assembly;
                 SourceExpr="Unit Cost" }
 
   }

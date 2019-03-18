@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=27.10.17;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00.00.18976,FN8.01,WHS;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -215,11 +215,8 @@
     LOCAL PROCEDURE InsertTempWhseActivLine@10(WhseActivLine@1000 : Record 5767;ItemTrackingRequired@1001 : Boolean);
     BEGIN
       WITH WhseActivLine DO BEGIN
-        TempWhseActivLine.SETRANGE("Source Type","Source Type");
-        TempWhseActivLine.SETRANGE("Source Subtype","Source Subtype");
-        TempWhseActivLine.SETRANGE("Source No.","Source No.");
-        TempWhseActivLine.SETRANGE("Source Line No.","Source Line No.");
-        TempWhseActivLine.SETRANGE("Source Subline No.","Source Subline No.");
+        TempWhseActivLine.SetSourceFilter(
+          "Source Type","Source Subtype","Source No.","Source Line No.","Source Subline No.",FALSE);
         IF TempWhseActivLine.FIND('-') THEN BEGIN
           TempWhseActivLine."Qty. to Handle" := TempWhseActivLine."Qty. to Handle" + "Qty. to Handle";
           TempWhseActivLine.MODIFY;
@@ -257,6 +254,7 @@
                     PurchLine.VALIDATE("Return Qty. to Ship",0);
                   PurchLine.VALIDATE("Qty. to Invoice",0);
                   PurchLine.MODIFY;
+                  OnAfterPurchLineModify(PurchLine);
                 UNTIL PurchLine.NEXT = 0;
 
               IF (PurchHeader."Posting Date" <> "Posting Date") AND ("Posting Date" <> 0D) THEN BEGIN
@@ -295,6 +293,7 @@
                     SalesLine.VALIDATE("Return Qty. to Receive",0);
                   SalesLine.VALIDATE("Qty. to Invoice",0);
                   SalesLine.MODIFY;
+                  OnAfterSalesLineModify(SalesLine);
                 UNTIL SalesLine.NEXT = 0;
 
               IF (SalesHeader."Posting Date" <> "Posting Date") AND ("Posting Date" <> 0D) THEN BEGIN
@@ -363,6 +362,7 @@
               END;
               PurchLine."Bin Code" := "Bin Code";
               PurchLine.MODIFY;
+              OnAfterPurchLineModify(PurchLine);
             END;
           DATABASE::"Sales Line":
             BEGIN
@@ -384,6 +384,7 @@
                 ATOLink.UpdateQtyToAsmFromInvtPickLine(TempWhseActivLine);
                 ATOLink.UpdateAsmBinCodeFromInvtPickLine(TempWhseActivLine);
               END;
+              OnAfterSalesLineModify(SalesLine);
             END;
           DATABASE::"Transfer Line":
             BEGIN
@@ -509,9 +510,6 @@
     LOCAL PROCEDURE CreateWhseJnlLine@22(VAR WhseJnlLine@1001 : Record 7311;WhseActivLine@1000 : Record 5767);
     VAR
       WMSMgt@1003 : Codeunit 7302;
-      "---WHS---"@5079201 : Integer;
-      Item_LT@5079200 : Record 27;
-      "---WHS----"@5079202 : Integer;
     BEGIN
       WITH WhseActivLine DO BEGIN
         WhseJnlLine.INIT;
@@ -591,19 +589,6 @@
         WhseJnlLine."Lot No." := "Lot No.";
         WhseJnlLine."Warranty Date" := "Warranty Date";
         WhseJnlLine."Expiration Date" := "Expiration Date";
-
-        // Fashion WHS...
-        WhseJnlLine."Item No. 2" := "Item No. 2";
-        WhseJnlLine.Description := Description;
-        WhseJnlLine."Size Run" := "Size Run";
-        WhseJnlLine.Size := Size;
-        WhseJnlLine.Colour := Colour;
-        IF Item_LT.GET(WhseJnlLine."Item No.") THEN BEGIN
-          WhseJnlLine."Item Category Code" := Item_LT."Item Category Code";
-          WhseJnlLine."Vendor Item No." := Item_LT."Vendor Item No.";
-        END;
-        // ...Fashion WHS
-
       END;
     END;
 
@@ -827,16 +812,19 @@
         Item.GET(ItemNo);
     END;
 
+    [External]
     PROCEDURE ShowHideDialog@36(HideDialog2@1000 : Boolean);
     BEGIN
       HideDialog := HideDialog2;
     END;
 
+    [External]
     PROCEDURE SetInvoiceSourceDoc@1(Invoice@1000 : Boolean);
     BEGIN
       InvoiceSourceDoc := Invoice;
     END;
 
+    [External]
     PROCEDURE PrintDocument@19(SetPrint@1000 : Boolean);
     BEGIN
       PrintDoc := SetPrint;
@@ -858,10 +846,17 @@
       EXIT(SNRequired OR LNRequired);
     END;
 
+    [Integration]
+    LOCAL PROCEDURE OnAfterSalesLineModify@1001(VAR SalesLine@1000 : Record 37);
     BEGIN
-    {
-      Fashion WHS
-    }
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterPurchLineModify@1002(VAR PurchaseLine@1000 : Record 39);
+    BEGIN
+    END;
+
+    BEGIN
     END.
   }
 }

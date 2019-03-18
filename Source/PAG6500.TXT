@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -26,11 +26,6 @@
                  UpdateSelectedQuantity;
 
                  BinContentVisible := CurrBinCode <> '';
-
-                 IF SelectedQuantityVisible THEN BEGIN
-                 END
-                 ELSE
-                   IF "Serial No." <> '' THEN;
                END;
 
     OnAfterGetCurrRecord=BEGIN
@@ -49,18 +44,21 @@
     { 18  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Chargennummer an, für die die Verfügbarkeit im Fenster "Artikelverf.-Zusammenfassung" angezeigt wird.;
                            ENU=Specifies the lot number for which availability is presented in the Item Tracking Summary window.];
+                ApplicationArea=#ItemTracking;
                 SourceExpr="Lot No.";
                 Editable=FALSE }
 
     { 16  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Seriennummer an, für die die Verfügbarkeit im Fenster "Artikelverf.-Zusammenfassung" angezeigt wird.;
                            ENU=Specifies the serial number for which availability is presented in the Item Tracking Summary window.];
+                ApplicationArea=#ItemTracking;
                 SourceExpr="Serial No.";
                 Editable=FALSE }
 
     { 20  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt das Garantieablaufdatum des Artikels mit der Artikelverfolgungsnummer an.;
                            ENU=Specifies the warranty expiration date, if any, of the item carrying the item tracking number.];
+                ApplicationArea=#ItemTracking;
                 SourceExpr="Warranty Date";
                 Visible=FALSE;
                 Editable=FALSE }
@@ -68,6 +66,7 @@
     { 22  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt das Ablaufdatum des Artikels mit der Artikelverfolgungsnummer an.;
                            ENU=Specifies the expiration date, if any, of the item carrying the item tracking number.];
+                ApplicationArea=#ItemTracking;
                 SourceExpr="Expiration Date";
                 Visible=FALSE;
                 Editable=FALSE }
@@ -76,6 +75,7 @@
                 DrillDown=Yes;
                 ToolTipML=[DEU=Gibt die Gesamtmenge des Artikels im Lager an.;
                            ENU=Specifies the total quantity of the item in inventory.];
+                ApplicationArea=#ItemTracking;
                 SourceExpr="Total Quantity";
                 Editable=FALSE;
                 OnDrillDown=BEGIN
@@ -87,6 +87,7 @@
                 DrillDown=Yes;
                 ToolTipML=[DEU=Gibt die Gesamtmenge der angeforderten Los- oder Seriennummer in allen Belegen an.;
                            ENU=Specifies the total quantity of the lot or serial number that is requested in all documents.];
+                ApplicationArea=#ItemTracking;
                 SourceExpr="Total Requested Quantity";
                 Editable=FALSE;
                 OnDrillDown=BEGIN
@@ -97,18 +98,21 @@
     { 31  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Menge aus der Artikelverfolgungszeile an, die im Beleg ausgewählt ist, aber noch nicht in die Datenbank übernommen wurde.;
                            ENU=Specifies the quantity from the item tracking line that is selected on the document but not yet committed to the database.];
+                ApplicationArea=#ItemTracking;
                 SourceExpr="Current Pending Quantity";
                 Editable=FALSE }
 
     { 12  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Menge an, die der Benutzer in Posten der Art in der Zeile anfordern kann.;
                            ENU=Specifies the quantity available for the user to request, in entries of the type on the line.];
+                ApplicationArea=#ItemTracking;
                 SourceExpr="Total Available Quantity";
                 Editable=FALSE }
 
     { 14  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Menge der im Posten enthaltenen Artikel an, die für die Zeile reserviert sind, von der aus das Fenster "Reservierung" geöffnet wird.;
                            ENU=Specifies the quantity of items in the entry that are reserved for the line that the Reservation window is opened from.];
+                ApplicationArea=#ItemTracking;
                 SourceExpr="Current Reserved Quantity";
                 Visible=FALSE;
                 Editable=FALSE }
@@ -116,6 +120,7 @@
     { 10  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Gesamtmenge des relevanten Artikels an, die in Belegen oder Posten der Art in der Zeile reserviert ist.;
                            ENU=Specifies the total quantity of the relevant item that is reserved on documents or entries of the type on the line.];
+                ApplicationArea=#ItemTracking;
                 SourceExpr="Total Reserved Quantity";
                 Visible=FALSE;
                 Editable=FALSE }
@@ -123,6 +128,7 @@
     { 34  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Menge des Artikels an, der sich am in der Belegzeile angegebenen Lagerplatz befindet.;
                            ENU=Specifies the quantity of the item in the bin specified in the document line.];
+                ApplicationArea=#Warehouse;
                 SourceExpr="Bin Content";
                 Visible=BinContentVisible;
                 OnDrillDown=BEGIN
@@ -133,6 +139,7 @@
     { 2   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Menge für die einzelnen Chargen- oder Seriennummern an, die sie verwenden möchten, um den Bedarf für die Transaktion zu erfüllen.;
                            ENU=Specifies the quantity of each lot or serial number that you want to use to fulfill the demand for the transaction.];
+                ApplicationArea=#ItemTracking;
                 SourceExpr="Selected Quantity";
                 Visible=SelectedQuantityVisible;
                 Editable=SelectedQuantityEditable;
@@ -150,7 +157,9 @@
 
     { 1900545401;3;Group  ;
                 CaptionML=[DEU=Auswählbar;
-                           ENU=Selectable] }
+                           ENU=Selectable];
+                Visible=MaxQuantity1Visible;
+                GroupType=Group }
 
     { 27  ;4   ;Field     ;
                 Name=MaxQuantity1;
@@ -158,14 +167,16 @@
                            ENU=Selectable];
                 ToolTipML=[DEU=Gibt den Wert aus dem Feld "Undefiniert" im Fenster "Artikelverfolgungszeilen" an. Dieser Wert gibt an, wie viel ausgewählt werden kann.;
                            ENU=Specifies the value from the Undefined field on the Item Tracking Lines window. This value indicates how much can be selected.];
+                ApplicationArea=#ItemTracking;
                 DecimalPlaces=0:5;
                 SourceExpr=MaxQuantity;
-                Visible=MaxQuantity1Visible;
                 Editable=FALSE }
 
     { 1900724401;3;Group  ;
                 CaptionML=[DEU=Ausgewählt;
-                           ENU=Selected] }
+                           ENU=Selected];
+                Visible=Selected1Visible;
+                GroupType=Group }
 
     { 5   ;4   ;Field     ;
                 Name=Selected1;
@@ -173,14 +184,16 @@
                            ENU=Selected];
                 ToolTipML=[DEU=Gibt die Gesamtmenge an, die Sie ausgewählt haben. Diese gibt die Summe der Mengen in den Feldern "Ausgewählte Menge" an.;
                            ENU=Specifies the sum of the quantity that you have selected. It Specifies a total of the quantities in the Selected Quantity fields.];
+                ApplicationArea=#ItemTracking;
                 DecimalPlaces=0:5;
                 SourceExpr=SelectedQuantity;
-                Visible=Selected1Visible;
                 Editable=FALSE }
 
     { 1900724101;3;Group  ;
                 CaptionML=[DEU=Undefiniert;
-                           ENU=Undefined] }
+                           ENU=Undefined];
+                Visible=Undefined1Visible;
+                GroupType=Group }
 
     { 6   ;4   ;Field     ;
                 Name=Undefined1;
@@ -188,10 +201,10 @@
                            ENU=Undefined];
                 ToolTipML=[DEU=Gibt den Unterschied zwischen der Menge, die für die Belegzeile ausgewählt werden kann, und der in diesem Fenster ausgewählten Menge an.;
                            ENU=Specifies the difference between the quantity that can be selected for the document line, and the quantity selected in this window.];
+                ApplicationArea=#ItemTracking;
                 DecimalPlaces=2:5;
                 BlankZero=Yes;
                 SourceExpr=MaxQuantity - SelectedQuantity;
-                Visible=Undefined1Visible;
                 Editable=FALSE }
 
   }
@@ -212,6 +225,7 @@
       Undefined1Visible@19007737 : Boolean INDATASET;
       SelectedQuantityEditable@19031275 : Boolean INDATASET;
 
+    [External]
     PROCEDURE SetSources@1(VAR ReservEntry@1000 : Record 337;VAR EntrySummary@1001 : Record 338);
     VAR
       xEntrySummary@1002 : Record 338;
@@ -238,6 +252,7 @@
       UpdateSelectedQuantity;
     END;
 
+    [External]
     PROCEDURE SetSelectionMode@2(SelectionMode@1000 : Boolean);
     BEGIN
       SelectedQuantityVisible := SelectionMode;
@@ -247,11 +262,13 @@
       Undefined1Visible := SelectionMode;
     END;
 
+    [External]
     PROCEDURE SetMaxQuantity@3(MaxQty@1000 : Decimal);
     BEGIN
       MaxQuantity := MaxQty;
     END;
 
+    [External]
     PROCEDURE SetCurrentBinAndItemTrkgCode@8(BinCode@1000 : Code[20];ItemTrackingCode@1001 : Record 6502);
     BEGIN
       ItemTrackingDataCollection.SetCurrentBinAndItemTrkgCode(BinCode,ItemTrackingCode);
@@ -260,9 +277,36 @@
       CurrItemTrackingCode := ItemTrackingCode;
     END;
 
-    PROCEDURE AutoSelectLotSerialNo@6();
+    [External]
+    PROCEDURE AutoSelectTrackingNo@56();
+    VAR
+      AvailableQty@1002 : Decimal;
+      SelectedQty@1000 : Decimal;
     BEGIN
-      ItemTrackingDataCollection.AutoSelectLotSerialNo(Rec,MaxQuantity);
+      IF MaxQuantity = 0 THEN
+        EXIT;
+
+      SelectedQty := MaxQuantity;
+      IF FINDSET THEN
+        REPEAT
+          AvailableQty := "Total Available Quantity";
+          IF "Bin Active" THEN
+            AvailableQty := MinValueAbs("Bin Content","Total Available Quantity");
+
+          IF AvailableQty > 0 THEN BEGIN
+            "Selected Quantity" := MinValueAbs(AvailableQty,SelectedQty);
+            SelectedQty -= "Selected Quantity";
+            MODIFY;
+          END;
+        UNTIL (NEXT = 0) OR (SelectedQty <= 0);
+    END;
+
+    LOCAL PROCEDURE MinValueAbs@20(Value1@1000 : Decimal;Value2@1001 : Decimal) : Decimal;
+    BEGIN
+      IF ABS(Value1) < ABS(Value2) THEN
+        EXIT(Value1);
+
+      EXIT(Value2);
     END;
 
     LOCAL PROCEDURE UpdateSelectedQuantity@4();
@@ -278,6 +322,7 @@
       Rec := xEntrySummary;
     END;
 
+    [External]
     PROCEDURE GetSelected@5(VAR EntrySummary@1000 : Record 338);
     BEGIN
       EntrySummary.RESET;

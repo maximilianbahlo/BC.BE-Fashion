@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=21.12.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00.00.19846;
   }
   PROPERTIES
   {
@@ -29,8 +29,8 @@
                            ENU=Options] }
 
     { 1011;2   ;Field     ;
-                ToolTipML=[DEU=Gibt die Nummer des Datensatzes an.;
-                           ENU=Specifies the number of the record.];
+                ToolTipML=[DEU=Gibt die Nummer des beteiligten Postens oder Datensatz entsprechend der festgelegten Nummernserie an.;
+                           ENU=Specifies the number of the involved entry or record, according to the specified number series.];
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr="No.";
                 Editable=FALSE }
@@ -45,6 +45,8 @@
     { 1017;2   ;Field     ;
                 CaptionML=[DEU=An;
                            ENU=To];
+                ToolTipML=[DEU=Legt ein Startdatum fest, bis zu dem manuelle Zahlungen in die Cashflowvorhersage einbezogen werden sollen.;
+                           ENU=Specifies a starting date to which manual payments should be included in cash flow forecast.];
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr="Manual Payments To";
                 Editable=FALSE }
@@ -52,6 +54,8 @@
     { 1021;2   ;Field     ;
                 CaptionML=[DEU=Liquide Mittel;
                            ENU=Liquid Funds];
+                ToolTipML=[DEU=Gibt an, ob die Cashflowvorhersage liquide Mittel in die Finanzbuchhaltung einbeziehen soll.;
+                           ENU=Specifies if the cash flow forecast must include liquid funds in the general ledger.];
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr=LiquidFunds;
                 AutoFormatType=10;
@@ -72,6 +76,8 @@
     { 1019;2   ;Field     ;
                 CaptionML=[DEU=Rundungsfaktor;
                            ENU=Rounding Factor];
+                ToolTipML=[DEU=Gibt den Faktor an, der zum Runden der Beträge verwendet wird.;
+                           ENU=Specifies the factor that is used to round the amounts.];
                 OptionCaptionML=[DEU=Kein,1,1000,1000000;
                                  ENU=None,1,1000,1000000];
                 ApplicationArea=#Basic,#Suite;

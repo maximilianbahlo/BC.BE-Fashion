@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.08.17;
+    Date=21.12.17;
     Time=12:00:00;
-    Version List=NAVW110.00.00.18197,FN7.03,WHS;
+    Version List=NAVW111.00.00.19846;
   }
   PROPERTIES
   {
@@ -35,6 +35,7 @@
       EXIT(TRUE);
     END;
 
+    [External]
     PROCEDURE GetOutboundDocs@1(VAR WhseShptHeader@1003 : Record 7320);
     VAR
       WhseGetSourceFilterRec@1001 : Record 5771;
@@ -52,6 +53,7 @@
       WhseShptHeader.MODIFY;
     END;
 
+    [External]
     PROCEDURE GetSingleOutboundDoc@2(VAR WhseShptHeader@1000 : Record 7320);
     VAR
       WhseRqst@1001 : Record 5765;
@@ -67,17 +69,6 @@
       WhseRqst.SETRANGE("Document Status",WhseRqst."Document Status"::Released);
       WhseRqst.SETRANGE("Completely Handled",FALSE);
 
-      // Fashion...
-      IF (WhseShptHeader."Destination Type" = WhseShptHeader."Destination Type"::Customer) AND
-        (WhseShptHeader."Destination No." <> '')
-      THEN BEGIN
-        WhseRqst.FILTERGROUP(2);
-        WhseRqst.SETRANGE("Destination Type",WhseRqst."Destination Type"::Customer);
-        WhseRqst.SETRANGE("Destination No.",WhseShptHeader."Destination No.");
-        WhseRqst.FILTERGROUP(0);
-      END;
-      // ...Fashion
-
       SourceDocSelection.LOOKUPMODE(TRUE);
       SourceDocSelection.SETTABLEVIEW(WhseRqst);
       IF SourceDocSelection.RUNMODAL <> ACTION::LookupOK THEN
@@ -91,18 +82,18 @@
       GetSourceDocuments.SETTABLEVIEW(WhseRqst);
       GetSourceDocuments.RUNMODAL;
 
-      WhseShptHeader.GET(WhseShptHeader."No.");   // Fashion
-
       WhseShptHeader."Document Status" :=
         WhseShptHeader.GetDocumentStatus(0);
       WhseShptHeader.MODIFY;
     END;
 
+    [Internal]
     PROCEDURE CreateFromSalesOrder@3(SalesHeader@1000 : Record 36);
     BEGIN
       ShowResult(CreateFromSalesOrderHideDialog(SalesHeader));
     END;
 
+    [Internal]
     PROCEDURE CreateFromSalesOrderHideDialog@15(SalesHeader@1000 : Record 36) : Boolean;
     VAR
       WhseRqst@1001 : Record 5765;
@@ -119,11 +110,13 @@
       EXIT(TRUE);
     END;
 
+    [External]
     PROCEDURE CreateFromPurchaseReturnOrder@6(PurchHeader@1000 : Record 38);
     BEGIN
       ShowResult(CreateFromPurchReturnOrderHideDialog(PurchHeader));
     END;
 
+    [External]
     PROCEDURE CreateFromPurchReturnOrderHideDialog@20(PurchHeader@1000 : Record 38) : Boolean;
     VAR
       WhseRqst@1001 : Record 5765;
@@ -132,11 +125,13 @@
       EXIT(CreateWhseShipmentHeaderFromWhseRequest(WhseRqst));
     END;
 
+    [External]
     PROCEDURE CreateFromOutbndTransferOrder@4(TransHeader@1000 : Record 5740);
     BEGIN
       ShowResult(CreateFromOutbndTransferOrderHideDialog(TransHeader));
     END;
 
+    [External]
     PROCEDURE CreateFromOutbndTransferOrderHideDialog@23(TransHeader@1000 : Record 5740) : Boolean;
     VAR
       WhseRqst@1001 : Record 5765;
@@ -145,11 +140,13 @@
       EXIT(CreateWhseShipmentHeaderFromWhseRequest(WhseRqst));
     END;
 
+    [External]
     PROCEDURE CreateFromServiceOrder@10(ServiceHeader@1000 : Record 5900);
     BEGIN
       ShowResult(CreateFromServiceOrderHideDialog(ServiceHeader));
     END;
 
+    [External]
     PROCEDURE CreateFromServiceOrderHideDialog@26(ServiceHeader@1000 : Record 5900) : Boolean;
     VAR
       WhseRqst@1001 : Record 5765;
@@ -158,6 +155,7 @@
       EXIT(CreateWhseShipmentHeaderFromWhseRequest(WhseRqst));
     END;
 
+    [External]
     PROCEDURE GetSingleWhsePickDoc@5(CurrentWhseWkshTemplate@1008 : Code[10];CurrentWhseWkshName@1004 : Code[10];LocationCode@1000 : Code[10]);
     VAR
       PickWkshName@1005 : Record 7327;
@@ -186,11 +184,13 @@
       GetWhseSourceDocuments.RUNMODAL;
     END;
 
+    [External]
     PROCEDURE CheckSalesHeader@7(SalesHeader@1000 : Record 36;ShowError@1001 : Boolean) : Boolean;
     VAR
       SalesLine@1002 : Record 37;
       SalesLine2@1003 : Record 37;
       CurrItemVariant@1010 : Record 5401;
+      Item@1005 : Record 27;
       SalesOrder@1004 : Page 42;
       QtyOutstandingBase@1006 : Decimal;
       RecordNo@1007 : Integer;
@@ -208,40 +208,49 @@
           SalesLine2.COPYFILTERS(SalesLine);
           SalesLine2.SETCURRENTKEY("Document Type","Document No.","Location Code");
           SalesLine2.SETFILTER("Location Code",'<> %1',SalesLine."Location Code");
-          IF NOT SalesLine2.ISEMPTY THEN BEGIN
-            IF ShowError THEN
-              ERROR(Text001,FIELDCAPTION("Shipping Advice"),"Shipping Advice",
-                SalesOrder.CAPTION,"No.",SalesLine.Type);
-            EXIT(TRUE);
+          IF SalesLine2.FINDSET THEN BEGIN
+            REPEAT
+              Item.GET(SalesLine2."No.");
+              IF Item.Type = Item.Type::Inventory THEN BEGIN
+                IF ShowError THEN
+                  ERROR(Text001,FIELDCAPTION("Shipping Advice"),"Shipping Advice",
+                    SalesOrder.CAPTION,"No.",SalesLine.Type);
+                EXIT(TRUE);
+              END;
+            UNTIL SalesLine2.NEXT = 0;
           END;
 
           SetItemVariant(CurrItemVariant,SalesLine."No.",SalesLine."Variant Code");
           TotalNoOfRecords := SalesLine.COUNT;
           REPEAT
-            RecordNo += 1;
-            IF EqualItemVariant(CurrItemVariant,SalesLine."No.",SalesLine."Variant Code") THEN
-              QtyOutstandingBase += SalesLine."Outstanding Qty. (Base)"
-            ELSE BEGIN
-              IF CheckAvailability(
-                   CurrItemVariant,QtyOutstandingBase,SalesLine."Location Code",
-                   SalesOrder.CAPTION,DATABASE::"Sales Line","Document Type","No.",ShowError)
-              THEN
-                EXIT(TRUE);
-              SetItemVariant(CurrItemVariant,SalesLine."No.",SalesLine."Variant Code");
-              QtyOutstandingBase := SalesLine."Outstanding Qty. (Base)";
-            END;
-            IF RecordNo = TotalNoOfRecords THEN BEGIN // last record
-              IF CheckAvailability(
-                   CurrItemVariant,QtyOutstandingBase,SalesLine."Location Code",
-                   SalesOrder.CAPTION,DATABASE::"Sales Line","Document Type","No.",ShowError)
-              THEN
-                EXIT(TRUE);
+            Item.GET(SalesLine."No.");
+            IF Item.Type = Item.Type::Inventory THEN BEGIN
+              RecordNo += 1;
+              IF EqualItemVariant(CurrItemVariant,SalesLine."No.",SalesLine."Variant Code") THEN
+                QtyOutstandingBase += SalesLine."Outstanding Qty. (Base)"
+              ELSE BEGIN
+                IF CheckAvailability(
+                     CurrItemVariant,QtyOutstandingBase,SalesLine."Location Code",
+                     SalesOrder.CAPTION,DATABASE::"Sales Line","Document Type","No.",ShowError)
+                THEN
+                  EXIT(TRUE);
+                SetItemVariant(CurrItemVariant,SalesLine."No.",SalesLine."Variant Code");
+                QtyOutstandingBase := SalesLine."Outstanding Qty. (Base)";
+              END;
+              IF RecordNo = TotalNoOfRecords THEN BEGIN // last record
+                IF CheckAvailability(
+                     CurrItemVariant,QtyOutstandingBase,SalesLine."Location Code",
+                     SalesOrder.CAPTION,DATABASE::"Sales Line","Document Type","No.",ShowError)
+                THEN
+                  EXIT(TRUE);
+              END;
             END;
           UNTIL SalesLine.NEXT = 0; // sorted by item
         END;
       END;
     END;
 
+    [External]
     PROCEDURE CheckTransferHeader@8(TransferHeader@1000 : Record 5740;ShowError@1001 : Boolean) : Boolean;
     VAR
       TransferLine@1002 : Record 5741;
@@ -299,14 +308,11 @@
         CALCFIELDS(Inventory,"Reserved Qty. on Inventory");
 
         // find qty reserved for this order
-        ReservEntry.SETCURRENTKEY("Source ID","Source Ref. No.","Source Type","Source Subtype");
+        ReservEntry.SetSourceFilter(SourceType,SourceSubType,SourceID,-1,TRUE);
         ReservEntry.SETRANGE("Item No.",CurrItemVariant."Item No.");
         ReservEntry.SETRANGE("Location Code",LocationCode);
         ReservEntry.SETRANGE("Variant Code",CurrItemVariant.Code);
         ReservEntry.SETRANGE("Reservation Status",ReservEntry."Reservation Status"::Reservation);
-        ReservEntry.SETRANGE("Source Type",SourceType);
-        ReservEntry.SETRANGE("Source Subtype",SourceSubType);
-        ReservEntry.SETRANGE("Source ID",SourceID);
         IF ReservEntry.FINDSET THEN
           REPEAT
             ReservEntry2.GET(ReservEntry."Entry No.",NOT ReservEntry.Positive);
@@ -359,43 +365,6 @@
       EXIT((CurrItemVariant."Item No." = ItemNo) AND (CurrItemVariant.Code = VariantCode));
     END;
 
-    PROCEDURE "###Fashion###"@5079200();
-    BEGIN
-    END;
-
-    PROCEDURE CreateFromSalesOrderForLogist_FN@5079201(SalesHeader@5079201 : Record 36;VAR WarehouseShipmentHeader_RPT@5079200 : Record 7320);
-    VAR
-      WhseRqst@5079204 : Record 5765;
-      WhseShptHeader@5079203 : Record 7320;
-      GetSourceDocuments@5079202 : Report 5753;
-      Text001_L@5079205 : TextConst 'DEU=Auftrag nicht freigegeben (%1).';
-    BEGIN
-      // Fashion WHS...
-      WITH SalesHeader DO BEGIN
-        //!!TESTFIELD(Status,Status::Released);     //FN WHS Auskommentiert
-
-        IF WhseShpmntConflict("Document Type","No.","Shipping Advice") THEN
-          ERROR(Text003,FORMAT("Shipping Advice"));
-        CheckSalesHeader(SalesHeader,TRUE);
-        WhseRqst.SETRANGE(Type,WhseRqst.Type::Outbound);
-        WhseRqst.SETRANGE("Source Type",DATABASE::"Sales Line");
-        WhseRqst.SETRANGE("Source Subtype","Document Type");
-        WhseRqst.SETRANGE("Source No.","No.");
-        WhseRqst.SETRANGE("Document Status",WhseRqst."Document Status"::Released);
-        GetRequireShipRqst(WhseRqst);
-      END;
-
-      IF WhseRqst.FINDFIRST THEN BEGIN
-        GetSourceDocuments.USEREQUESTPAGE(FALSE);
-        GetSourceDocuments.SETTABLEVIEW(WhseRqst);
-        GetSourceDocuments.RUNMODAL;
-        GetSourceDocuments.GetLastShptHeader(WhseShptHeader);
-
-        WarehouseShipmentHeader_RPT := WhseShptHeader;
-      END;
-      // ...Fashion WHS
-    END;
-
     LOCAL PROCEDURE FindWarehouseRequestForSalesOrder@17(VAR WhseRqst@1000 : Record 5765;SalesHeader@1001 : Record 36);
     BEGIN
       WITH SalesHeader DO BEGIN
@@ -404,9 +373,7 @@
           ERROR(Text003,FORMAT("Shipping Advice"));
         CheckSalesHeader(SalesHeader,TRUE);
         WhseRqst.SETRANGE(Type,WhseRqst.Type::Outbound);
-        WhseRqst.SETRANGE("Source Type",DATABASE::"Sales Line");
-        WhseRqst.SETRANGE("Source Subtype","Document Type");
-        WhseRqst.SETRANGE("Source No.","No.");
+        WhseRqst.SetSourceFilter(DATABASE::"Sales Line","Document Type","No.");
         WhseRqst.SETRANGE("Document Status",WhseRqst."Document Status"::Released);
         GetRequireShipRqst(WhseRqst);
       END;
@@ -417,9 +384,7 @@
       WITH PurchHeader DO BEGIN
         TESTFIELD(Status,Status::Released);
         WhseRqst.SETRANGE(Type,WhseRqst.Type::Outbound);
-        WhseRqst.SETRANGE("Source Type",DATABASE::"Purchase Line");
-        WhseRqst.SETRANGE("Source Subtype","Document Type");
-        WhseRqst.SETRANGE("Source No.","No.");
+        WhseRqst.SetSourceFilter(DATABASE::"Purchase Line","Document Type","No.");
         WhseRqst.SETRANGE("Document Status",WhseRqst."Document Status"::Released);
         GetRequireShipRqst(WhseRqst);
       END;
@@ -431,9 +396,7 @@
         TESTFIELD(Status,Status::Released);
         CheckTransferHeader(TransHeader,TRUE);
         WhseRqst.SETRANGE(Type,WhseRqst.Type::Outbound);
-        WhseRqst.SETRANGE("Source Type",DATABASE::"Transfer Line");
-        WhseRqst.SETRANGE("Source Subtype",0);
-        WhseRqst.SETRANGE("Source No.","No.");
+        WhseRqst.SetSourceFilter(DATABASE::"Transfer Line",0,"No.");
         WhseRqst.SETRANGE("Document Status",WhseRqst."Document Status"::Released);
         GetRequireShipRqst(WhseRqst);
       END;
@@ -444,9 +407,7 @@
       WITH ServiceHeader DO BEGIN
         TESTFIELD("Release Status","Release Status"::"Released to Ship");
         WhseRqst.SETRANGE(Type,WhseRqst.Type::Outbound);
-        WhseRqst.SETRANGE("Source Type",DATABASE::"Service Line");
-        WhseRqst.SETRANGE("Source Subtype","Document Type");
-        WhseRqst.SETRANGE("Source No.","No.");
+        WhseRqst.SetSourceFilter(DATABASE::"Service Line","Document Type","No.");
         WhseRqst.SETRANGE("Document Status",WhseRqst."Document Status"::Released);
         GetRequireShipRqst(WhseRqst);
       END;
@@ -464,9 +425,6 @@
     END;
 
     BEGIN
-    {
-      Fashion WHS
-    }
     END.
   }
 }

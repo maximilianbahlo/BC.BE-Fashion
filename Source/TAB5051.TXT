@@ -2,38 +2,45 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
     DataCaptionFields=Contact No.,Code,Company Name;
-    OnInsert=BEGIN
-               TouchContact("Contact No.");
+    OnInsert=VAR
+               Contact@1000 : Record 5050;
+             BEGIN
+               Contact.TouchContact("Contact No.");
              END;
 
-    OnModify=BEGIN
+    OnModify=VAR
+               Contact@1000 : Record 5050;
+             BEGIN
                "Last Date Modified" := TODAY;
-               TouchContact("Contact No.");
+               Contact.TouchContact("Contact No.");
              END;
 
     OnDelete=VAR
+               Contact@1001 : Record 5050;
                ContAltAddrDateRange@1000 : Record 5052;
              BEGIN
-               TouchContact("Contact No.");
+               Contact.TouchContact("Contact No.");
 
                ContAltAddrDateRange.SETRANGE("Contact No.","Contact No.");
                ContAltAddrDateRange.SETRANGE("Contact Alt. Address Code",Code);
                ContAltAddrDateRange.DELETEALL;
              END;
 
-    OnRename=BEGIN
+    OnRename=VAR
+               Contact@1000 : Record 5050;
+             BEGIN
                IF xRec."Contact No." = "Contact No." THEN
-                 TouchContact("Contact No.")
+                 Contact.TouchContact("Contact No.")
                ELSE BEGIN
-                 TouchContact("Contact No.");
-                 TouchContact(xRec."Contact No.");
+                 Contact.TouchContact("Contact No.");
+                 Contact.TouchContact(xRec."Contact No.");
                END;
              END;
 
@@ -94,9 +101,12 @@
                                                               ENU=Mobile Phone No.] }
     { 16  ;   ;Pager               ;Text30        ;CaptionML=[DEU=Pager;
                                                               ENU=Pager] }
-    { 17  ;   ;E-Mail              ;Text80        ;OnValidate=BEGIN
+    { 17  ;   ;E-Mail              ;Text80        ;OnValidate=VAR
+                                                                MailManagement@1000 : Codeunit 9520;
+                                                              BEGIN
                                                                 IF ("Search E-Mail" = UPPERCASE(xRec."E-Mail")) OR ("Search E-Mail" = '') THEN
                                                                   "Search E-Mail" := "E-Mail";
+                                                                MailManagement.ValidateEmailAddressField("E-Mail");
                                                               END;
 
                                                    ExtendedDatatype=E-Mail;
@@ -126,15 +136,6 @@
   {
     VAR
       PostCode@1001 : Record 225;
-      Cont@1000 : Record 5050;
-
-    LOCAL PROCEDURE TouchContact@1(ContactNo@1000 : Code[20]);
-    BEGIN
-      Cont.LOCKTABLE;
-      Cont.GET(ContactNo);
-      Cont."Last Date Modified" := TODAY;
-      Cont.MODIFY;
-    END;
 
     BEGIN
     END.

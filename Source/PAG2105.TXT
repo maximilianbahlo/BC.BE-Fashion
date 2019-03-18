@@ -2,22 +2,28 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=21.12.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00.00.19846;
   }
   PROPERTIES
   {
     Editable=No;
-    CaptionML=[DEU=Debitoren;
-               ENU=Customers];
+    CaptionML=[DEU=Fakturierte Debitoren;
+               ENU=Customers invoiced];
     InsertAllowed=No;
     DeleteAllowed=No;
     ModifyAllowed=No;
-    SourceTable=Table18;
-    SourceTableView=SORTING(Name);
+    SourceTable=Table2107;
+    SourceTableView=SORTING(Inv. Amounts (LCY))
+                    ORDER(Descending);
     PageType=ListPart;
     SourceTableTemporary=Yes;
+    OnOpenPage=BEGIN
+                 SETRANGE("Date Filter",0D,WORKDATE - 1); // Calculating overdue abount (Balance Due (LCY))
+                 OverdueBalanceAutoFormatExpr := STRSUBSTNO(AutoFormatExprWithPrefixTxt,OverdueTxt);
+               END;
+
     ActionList=ACTIONS
     {
       { 3       ;    ;ActionContainer;
@@ -28,11 +34,18 @@
                                  ENU=View];
                       ToolTipML=[DEU=Öffnet die Karte für den ausgewählten Datensatz.;
                                  ENU=Open the card for the selected record.];
-                      ApplicationArea=#Basic, #Suite;
-                      RunObject=Page 2109;
-                      RunPageLink=Sell-to Customer Name=FIELD(Name);
+                      ApplicationArea=#Basic,#Suite,#Invoicing;
                       Visible=False;
                       Image=ViewDetails;
+                      OnAction=VAR
+                                 O365SalesDocument@1000 : Record 2103;
+                               BEGIN
+                                 O365SalesDocument.SETRANGE("Sell-to Customer Name",Name);
+                                 O365SalesDocument.SETRANGE(Posted,TRUE);
+                                 O365SalesDocument.SETRANGE("Document Date",StartOfMonthDate,EndOfMonthDate);
+                                 PAGE.RUNMODAL(PAGE::"O365 Customer Sales Documents",O365SalesDocument);
+                               END;
+
                       Gesture=None }
     }
   }
@@ -47,72 +60,88 @@
                 GroupType=Repeater }
 
     { 2   ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt die Nummer des Debitors an.;
-                           ENU=Specifies the number of the customer.];
-                ApplicationArea=#Basic,#Suite;
+                ToolTipML=[DEU=Gibt die Nummer des beteiligten Postens oder Datensatz entsprechend der festgelegten Nummernserie an.;
+                           ENU=Specifies the number of the involved entry or record, according to the specified number series.];
+                ApplicationArea=#Basic,#Suite,#Invoicing;
                 SourceExpr="No.";
                 Visible=FALSE }
 
     { 4   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Namen des Debitors an. Der Name wird auf allen Verkaufsbelegen für den Debitor angezeigt. Sie können bis zu 50 Zeichen, sowohl Ziffern als auch Buchstaben, eingeben.;
                            ENU=Specifies the customer's name. This name will appear on all sales documents for the customer. You can enter a maximum of 50 characters, both numbers and letters.];
-                ApplicationArea=#Basic,#Suite;
+                ApplicationArea=#Basic,#Suite,#Invoicing;
                 SourceExpr=Name }
-
-    { 6   ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt die Telefonnummer des Debitors an.;
-                           ENU=Specifies the customer's telephone number.];
-                ApplicationArea=#Basic,#Suite;
-                SourceExpr="Phone No." }
 
     { 34  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Namen der Kontaktperson bei diesem Debitor an.;
                            ENU=Specifies the name of the person you regularly contact when you do business with this customer.];
-                ApplicationArea=#Basic,#Suite;
+                ApplicationArea=#Basic,#Suite,#Invoicing;
                 SourceExpr=Contact }
-
-    { 62  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt den Zahlungsbetrag an, den der Debitor für abgeschlossene Verkäufe schuldet. Dieser Wert wird auch als der Saldo des Debitors bezeichnet.;
-                           ENU=Specifies the payment amount that the customer owes for completed sales. This value is also known as the customer's balance.];
-                ApplicationArea=#Basic,#Suite;
-                SourceExpr="Balance (LCY)";
-                OnDrillDown=BEGIN
-                              OpenCustomerLedgerEntries(FALSE);
-                            END;
-                             }
 
     { 59  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt Zahlungen des Debitors an, die nach dem heutigen Datum überfällig sind.;
                            ENU=Specifies payments from the customer that are overdue per today's date.];
-                ApplicationArea=#Basic,#Suite;
+                ApplicationArea=#Basic,#Suite,#Invoicing;
+                BlankZero=Yes;
                 SourceExpr="Balance Due (LCY)";
-                OnDrillDown=BEGIN
-                              OpenCustomerLedgerEntries(TRUE);
-                            END;
-                             }
+                AutoFormatType=10;
+                AutoFormatExpr=OverdueBalanceAutoFormatExpr;
+                Style=Attention;
+                StyleExpr=TRUE }
 
-    { 32  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt den gesamten Nettobetrag der Verkäufe an den Debitor in MW an.;
-                           ENU=Specifies the total net amount of sales to the customer in LCY.];
-                ApplicationArea=#Basic,#Suite;
-                SourceExpr="Sales (LCY)" }
+    { 7   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Zahlungsbetrag an, den der Debitor für abgeschlossene Verkäufe schuldet. Dieser Wert wird auch als der Saldo des Debitors bezeichnet.;
+                           ENU=Specifies the payment amount that the customer owes for completed sales. This value is also known as the customer's balance.];
+                ApplicationArea=#Basic,#Suite,#Invoicing;
+                SourceExpr="Balance (LCY)";
+                AutoFormatType=10;
+                AutoFormatExpr='1' }
+
+    { 6   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Zahlungsbetrag an, den der Debitor für abgeschlossene Verkäufe schuldet. Dieser Wert wird auch als der Saldo des Debitors bezeichnet.;
+                           ENU=Specifies the payment amount that the customer owes for completed sales. This value is also known as the customer's balance.];
+                ApplicationArea=#Basic,#Suite,#Invoicing;
+                SourceExpr="Inv. Amounts (LCY)";
+                AutoFormatType=10;
+                AutoFormatExpr='1' }
 
   }
   CODE
   {
+    VAR
+      AutoFormatExprWithPrefixTxt@1000 : TextConst '@@@={Locked};DEU=1,,%1;ENU=1,,%1';
+      OverdueTxt@1001 : TextConst 'DEU=Überfällig:;ENU=Overdue:';
+      EndOfMonthDate@1004 : Date;
+      StartOfMonthDate@1005 : Date;
+      OverdueBalanceAutoFormatExpr@1002 : Text;
+      CurrentMonth@1003 : Integer;
 
-    PROCEDURE InsertData@2(VAR TempCustomer@1000 : TEMPORARY Record 18);
+    [External]
+    PROCEDURE InsertData@2(Month@1000 : Integer);
+    VAR
+      Customer@1001 : Record 18;
+      O365SalesStatistics@1002 : Codeunit 2100;
+      CurrentMonthDateFormula@1003 : DateFormula;
     BEGIN
-      TempCustomer.SETCURRENTKEY(Name);
-      IF NOT TempCustomer.FINDSET THEN
+      CurrentMonth := Month;
+      IF NOT O365SalesStatistics.GenerateMonthlyCustomers(Month,Customer) THEN
         EXIT;
+
+      IF NOT Customer.FINDSET THEN
+        EXIT;
+      StartOfMonthDate := DMY2DATE(1,CurrentMonth,DATE2DMY(WORKDATE,3));
+      EVALUATE(CurrentMonthDateFormula,'<CM>');
+      EndOfMonthDate := CALCDATE(CurrentMonthDateFormula,StartOfMonthDate);
+      Customer.SETRANGE("Date Filter",StartOfMonthDate,EndOfMonthDate);
 
       DELETEALL;
 
       REPEAT
-        COPY(TempCustomer);
-        INSERT;
-      UNTIL TempCustomer.NEXT = 0;
+        Customer.CALCFIELDS("Net Change (LCY)");
+        TRANSFERFIELDS(Customer,TRUE);
+        "Inv. Amounts (LCY)" := Customer."Net Change (LCY)";
+        INSERT(TRUE);
+      UNTIL Customer.NEXT = 0;
 
       CurrPage.UPDATE;
     END;

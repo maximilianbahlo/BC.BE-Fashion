@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=23.01.17;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00.00.15052;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -98,7 +98,7 @@
                                           IF "Remaining Quantity" < 0 THEN
                                             ERROR(
                                               STRSUBSTNO(Text005,BuildErrorText) +
-                                              STRSUBSTNO(Text009,CheckNegInv.OBJECTID));
+                                              STRSUBSTNO(Text009,ItemsWithNegativeInventory.OBJECTID));
 
                                           IF "Remaining Quantity" > 0 THEN
                                             CreateWhseJnlLine;
@@ -170,6 +170,9 @@
       { 1   ;2   ;Field     ;
                   CaptionML=[DEU=Lagerortcode;
                              ENU=Location Code];
+                  ToolTipML=[DEU="Gibt den Lagerort an, an dem die Lageraktivität erfolgt. ";
+                             ENU="Specifies the location where the warehouse activity takes place. "];
+                  ApplicationArea=#Warehouse;
                   SourceExpr=LocCode;
                   OnValidate=BEGIN
                                Location.GET(LocCode);
@@ -194,6 +197,9 @@
       { 3   ;2   ;Field     ;
                   CaptionML=[DEU=Ausgleichslagerplatzcode;
                              ENU=Adjustment Bin Code];
+                  ToolTipML=[DEU=Gibt den Code des Artikels in der Lagerplatzübersicht an.;
+                             ENU=Specifies the code of the item on the bin list.];
+                  ApplicationArea=#Warehouse;
                   SourceExpr=AdjBinCode;
                   OnValidate=BEGIN
                                IF AdjBinCode <> '' THEN
@@ -233,7 +239,7 @@
       ItemUnitOfMeasure@1001 : Record 5404;
       Location@1002 : Record 14;
       Bin@1003 : Record 7354;
-      CheckNegInv@1010 : Report 5757;
+      ItemsWithNegativeInventory@1010 : Report 5757;
       WMSMgt@1019 : Codeunit 7302;
       Window@1013 : Dialog;
       LocCode@1000 : Code[10];
@@ -253,7 +259,7 @@
       Text009@1030 : TextConst 'DEU=Verwenden Sie bitte den Bericht %1, um alle negativen Lagerbestände des Lagerortes zu ermitteln.;ENU=Run %1 for a report of all negative inventory in the location.';
       Text010@1039 : TextConst 'DEU=Dieser Lagerort weist Lagerbestände auf. Klicken Sie bitte auf "Ja", um zu bestätigen, dass dieser Lagerort für den Logistikbereich zur Verfügung gestellt werden soll. Dies erfolgt mit Hilfe einer Stapelverarbeitung, die Lagerplatzposten für den Lagerbestand dieses Lagerortes erstellt.\\;ENU=Inventory exists on this location. By choosing Yes from this warning, you are confirming that you want to enable this location to use Warehouse Management Systems by running a batch job to create warehouse entries for the inventory in this location.\\';
       Text011@1038 : TextConst 'DEU="Falls Sie fortfahren möchten, stellen Sie bitte sicher, dass keine negativen Lagerbestände am Lagerort vorhanden sind. Negative Lagerbestände an Lagerorten, die im Lagerverwaltungssystem verwendet werden, sind nicht zulässig und müssen durch eine entsprechende Lagerbuchung bereinigt werden. ";ENU="If you want to proceed, you must first ensure that no negative inventory exists in the location. Negative inventory is not allowed in a location that uses warehouse management logic and must be cleared by posting a suitable quantity to inventory. "';
-      Text012@1037 : TextConst 'DEU=Sie können eine Prüfung auf negative Lagerbestände durchführen. Verwenden Sie hierzu "Neg. Lagerbestände ermitteln".\\;ENU=You can perform a check for negative inventory by using the Check on Negative Inventory report.\\';
+      Text012@1037 : TextConst 'DEU=Sie können eine Prüfung auf negative Lagerbestände durchführen. Verwenden Sie hierzu den Bericht "Artikel mit negativem Lagerbestand".\\;ENU=You can perform a check for negative inventory by using the Items with Negative Inventory report.\\';
       Text013@1036 : TextConst 'DEU="Wenn Sie sichergestellt haben, dass an diesem Lagerort keine negativen Lagerbestände existieren, setzen Sie diese Stapelverarbeitung fort. Sollten dennoch negative Bestände vorhanden sein, wird die Stapelverarbeitung mit einer Fehlermeldung abgebrochen. ";ENU="If you can confirm that no negative inventory exists in the location, proceed with the conversion batch job. If negative inventory is found, the batch job will stop with an error message. "';
       Text014@1035 : TextConst 'DEU=Diese Stapelverarbeitung wird Eröffnungslagerplatzposten erstellen. Sie müssen diese Eröffnungslagerplatzposten im Ausgleichslagerplatz ausgleichen, indem Sie ein Logistik Inventur Buch.-Blatt oder ein Logistik Artikel Buch.-Blatt für die Zuweisung von Zonen und Lagerplätzen buchen.\;ENU=The result of this batch job is that initial warehouse entries will be created. You must balance these initial warehouse entries on the adjustment bin by posting a warehouse physical inventory journal or a warehouse item journal to assign zones and bins to items.\';
       Text015@1034 : TextConst 'DEU=Sie müssen erst Zonen und Lagerplätze erstellen, bevor Sie eine Logistik Inventur buchen können.\\;ENU=You must create zones and bins before posting a warehouse physical inventory.\\';

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.11.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00.00.14199;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -48,8 +48,9 @@
                   Name=PrintOrders;
                   CaptionML=[DEU=Bestellungen/Aufträge drucken;
                              ENU=Print Orders];
-                  ToolTipML=[DEU=Gibt an, ob die Bestellungen nach der Erstellung gedruckt werden soll.;
+                  ToolTipML=[DEU=Gibt an, ob die Bestellungen nach der Erstellung gedruckt werden sollen.;
                              ENU=Specifies whether to print the purchase orders after they are created.];
+                  ApplicationArea=#Planning;
                   SourceExpr=PrintOrders }
 
     }

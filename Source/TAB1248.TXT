@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -60,6 +60,7 @@
   CODE
   {
 
+    [External]
     PROCEDURE InsertFromCustomerLedgerEntry@1(CustLedgerEntry@1000 : Record 21;UseLCYAmounts@1001 : Boolean;VAR UsePaymentDiscounts@1002 : Boolean);
     BEGIN
       CLEAR(Rec);
@@ -91,6 +92,7 @@
       INSERT(TRUE);
     END;
 
+    [External]
     PROCEDURE InsertFromVendorLedgerEntry@4(VendorLedgerEntry@1000 : Record 25;UseLCYAmounts@1001 : Boolean;VAR UsePaymentDiscounts@1002 : Boolean);
     BEGIN
       CLEAR(Rec);
@@ -122,6 +124,7 @@
       INSERT(TRUE);
     END;
 
+    [External]
     PROCEDURE InsertFromBankAccLedgerEntry@5(BankAccountLedgerEntry@1000 : Record 271);
     BEGIN
       CLEAR(Rec);
@@ -140,6 +143,7 @@
       INSERT(TRUE);
     END;
 
+    [External]
     PROCEDURE GetApplicableRemainingAmount@6(BankAccReconciliationLine@1000 : Record 274;UsePaymentDiscounts@1001 : Boolean) : Decimal;
     BEGIN
       IF NOT UsePaymentDiscounts THEN
@@ -151,11 +155,13 @@
       EXIT("Remaining Amt. Incl. Discount");
     END;
 
+    [External]
     PROCEDURE GetNoOfLedgerEntriesWithinRange@9(MinAmount@1001 : Decimal;MaxAmount@1000 : Decimal;TransactionDate@1002 : Date;UsePaymentDiscounts@1004 : Boolean) : Integer;
     BEGIN
       EXIT(GetNoOfLedgerEntriesInAmountRange(MinAmount,MaxAmount,TransactionDate,'>=%1&<=%2',UsePaymentDiscounts));
     END;
 
+    [External]
     PROCEDURE GetNoOfLedgerEntriesOutsideRange@10(MinAmount@1002 : Decimal;MaxAmount@1001 : Decimal;TransactionDate@1000 : Date;UsePaymentDiscounts@1003 : Boolean) : Integer;
     BEGIN
       EXIT(GetNoOfLedgerEntriesInAmountRange(MinAmount,MaxAmount,TransactionDate,'<%1|>%2',UsePaymentDiscounts));

@@ -2,13 +2,13 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVDACH10.00;
+    Version List=NAVDACH11.00;
   }
   PROPERTIES
   {
-    CaptionML=[DEU=Lieferanmahnungsbemerkungen;
+    CaptionML=[DEU=Lieferbenachrichtigungsbemerkungen;
                ENU=Delivery Reminder Comment Line];
     MultipleNewLines=Yes;
     SourceTable=Table5005275;

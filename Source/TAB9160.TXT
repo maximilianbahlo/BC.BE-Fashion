@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.11.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00.00.14199;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -30,6 +30,7 @@
     VAR
       LastIndex@1000 : Integer;
 
+    [External]
     PROCEDURE Push@1(NewValue@1000 : RecordID);
     BEGIN
       VALIDATE(StackOrder,LastIndex);
@@ -38,6 +39,7 @@
       LastIndex := LastIndex + 1;
     END;
 
+    [External]
     PROCEDURE Pop@2(VAR TopValue@1000 : RecordID) : Boolean;
     BEGIN
       IF FINDLAST THEN BEGIN
@@ -49,6 +51,7 @@
       EXIT(FALSE);
     END;
 
+    [External]
     PROCEDURE Peek@5(VAR TopValue@1000 : RecordID) : Boolean;
     BEGIN
       IF FINDLAST THEN BEGIN

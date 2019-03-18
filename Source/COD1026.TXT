@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=30.06.17;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00.00.17501;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -19,6 +19,7 @@
       Text001@1002 : TextConst '@@@=The specified Job Planning Line does not have Usage Link enabled.;DEU=''%2'' ist für das angegebene Element vom Typ ''%1'' nicht aktiviert.;ENU=The specified %1 does not have %2 enabled.';
       ConfirmUsageWithBlankLineTypeQst@1000 : TextConst 'DEU=Der Verbrauch wird nicht mit der Projektplanungszeile verknüpft, da das Feld "Zeilenart" leer ist.\\Möchten Sie fortfahren?;ENU=Usage will not be linked to the job planning line because the Line Type field is empty.\\Do you want to continue?';
 
+    [External]
     PROCEDURE ApplyUsage@1(JobLedgerEntry@1001 : Record 169;JobJournalLine@1004 : Record 210);
     BEGIN
       IF JobJournalLine."Job Planning Line No." = 0 THEN
@@ -87,6 +88,7 @@
       JobUsageLink.Create(JobPlanningLine,JobLedgerEntry);
     END;
 
+    [External]
     PROCEDURE FindMatchingJobPlanningLine@5(VAR JobPlanningLine@1000 : Record 1003;JobLedgerEntry@1001 : Record 169) : Boolean;
     VAR
       Resource@1003 : Record 156;

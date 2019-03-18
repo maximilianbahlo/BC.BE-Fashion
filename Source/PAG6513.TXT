@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=07.09.12;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW17.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -32,6 +32,7 @@
     { 1   ;2   ;Field     ;
                 CaptionML=[DEU=Artikelnr.;
                            ENU=Item No.];
+                ApplicationArea=#ItemTracking;
                 SourceExpr=ItemNo;
                 Editable=FALSE;
                 OnLookup=BEGIN
@@ -43,6 +44,7 @@
     { 3   ;2   ;Field     ;
                 CaptionML=[DEU=Variantencode;
                            ENU=Variant Code];
+                ApplicationArea=#Advanced;
                 SourceExpr=VariantCode;
                 Editable=FALSE;
                 OnLookup=BEGIN
@@ -57,11 +59,13 @@
     { 5   ;2   ;Field     ;
                 CaptionML=[DEU=Menge zu erstellen;
                            ENU=Quantity to Create];
+                ApplicationArea=#ItemTracking;
                 SourceExpr=QtyToCreate }
 
     { 7   ;2   ;Field     ;
                 CaptionML=[DEU=Neue Chargennr. erstellen;
                            ENU=Create New Lot No.];
+                ApplicationArea=#ItemTracking;
                 SourceExpr=CreateNewLotNo }
 
   }
@@ -79,6 +83,7 @@
       InitQtyToCreate@1008 : Integer;
       InitCreateNewLotNo@1009 : Boolean;
 
+    [External]
     PROCEDURE SetFields@1(SetItemNo@1000 : Code[20];SetVariantCode@1001 : Code[10];SetQtyToCreate@1002 : Integer;SetCreateNewLotNo@1003 : Boolean);
     BEGIN
       InitItemNo := SetItemNo;
@@ -87,6 +92,7 @@
       InitCreateNewLotNo := SetCreateNewLotNo;
     END;
 
+    [External]
     PROCEDURE GetFields@2(VAR GetQtyToCreate@1000 : Integer;VAR GetCreateNewLotNo@1001 : Boolean);
     BEGIN
       GetQtyToCreate := QtyToCreate;

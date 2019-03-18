@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -22,6 +22,7 @@
 
                  SETFILTER("Date Filter2",'<=%1',CREATEDATETIME(TODAY,0T));
                  SETFILTER("Date Filter3",'>%1',CREATEDATETIME(TODAY,0T));
+                 SETFILTER("User ID Filter",USERID);
                END;
 
   }
@@ -39,14 +40,23 @@
                   { 12      ;0   ;Action    ;
                                   CaptionML=[DEU=Karte für Aufgabenwarteschlangenposten bearbeiten;
                                              ENU=Edit Job Queue Entry Card];
+                                  ToolTipML=[DEU=Dient zum Ändern der Einstellungen für den Aufgabenwarteschlangenposten.;
+                                             ENU=Change the settings for the job queue entry.];
+                                  ApplicationArea=#Advanced;
                                   RunObject=Page 673 }
                   { 13      ;0   ;Action    ;
                                   CaptionML=[DEU=Benutzereinrichtung bearbeiten;
                                              ENU=Edit User Setup];
+                                  ToolTipML=[DEU=Benutzer und ihre Berechtigungen verwalten.;
+                                             ENU=Manage users and their permissions.];
+                                  ApplicationArea=#Advanced;
                                   RunObject=Page 119 }
                   { 14      ;0   ;Action    ;
                                   CaptionML=[DEU=Migrationsübersicht bearbeiten;
                                              ENU=Edit Migration Overview];
+                                  ToolTipML=[DEU=Verschaffen Sie sich einen Überblick über alle Schritte bei der Migration.;
+                                             ENU=Get an overview of data migration tasks.];
+                                  ApplicationArea=#Advanced;
                                   RunObject=Page 8614 }
                 }
                  }
@@ -54,20 +64,38 @@
     { 6   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Anzahl der Aufgabenwarteschlangenposten an, die im Rollencenter im Verwaltungsstapel angezeigt werden. Die Belege werden nach dem heutigen Datum gefiltert.;
                            ENU=Specifies the number of job queue entries that are displayed in the Administration Cue on the Role Center. The documents are filtered by today's date.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Job Queue Entries Until Today";
                 DrillDownPageID=Job Queue Entries }
 
     { 8   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Periodennummer der Belege an, die im Rollencenter im Verwaltungsstapel angezeigt werden.;
                            ENU=Specifies the period number of the documents that are displayed in the Administration Cue on the Role Center.];
+                ApplicationArea=#Advanced;
                 SourceExpr="User Posting Period";
                 DrillDownPageID=User Setup }
 
     { 10  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Periodennummer der Nummernserie für die Belege an, die im Rollencenter im Verwaltungsstapel angezeigt werden. Die Belege werden nach dem heutigen Datum gefiltert.;
                            ENU=Specifies the period number of the number series for the documents that are displayed in the Administration Cue on the Role Center. The documents are filtered by today's date.];
+                ApplicationArea=#Advanced;
                 SourceExpr="No. Series Period";
                 DrillDownPageID=No. Series Lines }
+
+    { 3   ;1   ;Group     ;
+                CaptionML=[DEU=Meine Benutzeraufgaben;
+                           ENU=My User Tasks];
+                GroupType=CueGroup }
+
+    { 2   ;2   ;Field     ;
+                CaptionML=[DEU=Ausstehende Benutzeraufgaben;
+                           ENU=Pending User Tasks];
+                ToolTipML=[DEU=Gibt die Anzahl der ausstehenden Aufgaben an, die Ihnen zugewiesen sind.;
+                           ENU=Specifies the number of pending tasks that are assigned to you.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Pending Tasks";
+                Image=Checklist;
+                DrillDownPageID=User Task List }
 
   }
   CODE

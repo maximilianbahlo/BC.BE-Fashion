@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=09.09.14;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW18.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -20,6 +20,9 @@
     { 2   ;1   ;Field     ;
                 CaptionML=[DEU=Connect Online;
                            ENU=Connect Online];
+                ToolTipML=[DEU="Gibt an, ob Sie klicken können, um eine zu Website öffnen und den vollständigen Inhalt zu lesen. ";
+                           ENU="Specifies whether you can click to open a website and read the full content. "];
+                ApplicationArea=#Advanced;
                 SourceExpr=Parameters;
                 ControlAddIn=[Microsoft.Dynamics.Nav.Client.DynamicsOnlineConnect;PublicKeyToken=31bf3856ad364e35] }
 

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=21.12.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00.00.19846;
   }
   PROPERTIES
   {
@@ -123,6 +123,7 @@
                                  ENU=Dimensions];
                       ToolTipML=[DEU=Anzeigen oder Bearbeiten von Dimensionen, wie etwa eines Bereichs, eines Projekts oder einer Abteilung, die Sie Verkaufs- oder Einkaufsbelegen zuweisen können, um die Kosten zu verteilen und den Transaktionsverlauf zu analysieren.;
                                  ENU=View or edit dimensions, such as area, project, or department, that you can assign to sales and purchase documents to distribute costs and analyze transaction history.];
+                      ApplicationArea=#Dimensions;
                       Image=Dimensions;
                       OnAction=BEGIN
                                  ShowDimensions;
@@ -176,8 +177,8 @@
                 SourceExpr="Amount (LCY)" }
 
     { 1014;2   ;Field     ;
-                ToolTipML=[DEU=Gibt die Nummer an, die dem Posten zugeordnet ist.;
-                           ENU=Specifies the number that is assigned to the entry.];
+                ToolTipML=[DEU=Gibt die Nummer des Postens an, die ihm bei seiner Erstellung aus der angegebenen Nummernserie zugewiesen wurde.;
+                           ENU=Specifies the number of the entry, as assigned from the specified number series when the entry was created.];
                 ApplicationArea=#Suite;
                 SourceExpr="Entry No." }
 
@@ -573,9 +574,9 @@
       TempCFForecastEntry@1001 : TEMPORARY Record 847;
       DimSetEntry@1004 : Record 480;
       DimensionMatrix@1003 : Record 348;
-      MATRIX_CellData@1005 : ARRAY [32] OF Text[1024];
-      MATRIX_ColumnCaptions@1006 : ARRAY [32] OF Text[1024];
-      MATRIX_PKFirstCaptionInSet@1007 : Text[1024];
+      MATRIX_CellData@1005 : ARRAY [32] OF Text[80];
+      MATRIX_ColumnCaptions@1006 : ARRAY [32] OF Text[80];
+      MATRIX_PKFirstCaptionInSet@1007 : Text;
       MATRIX_NoOfMatrixColumns@1008 : Integer;
       MATRIX_CurrentColumnOrdinal@1009 : Integer;
       MATRIX_CurrSetLength@1010 : Integer;
@@ -648,7 +649,8 @@
       EXIT(DimensionMatrix.NEXT(Steps));
     END;
 
-    PROCEDURE Load@1(NewMATRIX_Captions@1000 : ARRAY [32] OF Text[1024];PKFirstCaptionInSet@1001 : Text[1024];LengthOfCurrSet@1002 : Integer);
+    [External]
+    PROCEDURE Load@1(NewMATRIX_Captions@1000 : ARRAY [32] OF Text[80];PKFirstCaptionInSet@1001 : Text;LengthOfCurrSet@1002 : Integer);
     BEGIN
       COPYARRAY(MATRIX_ColumnCaptions,NewMATRIX_Captions,1);
       MATRIX_PKFirstCaptionInSet := PKFirstCaptionInSet;
@@ -666,6 +668,7 @@
       PAGE.RUNMODAL(PAGE::"Dimension Value List",DimVal);
     END;
 
+    [External]
     PROCEDURE SetTempCFForecastEntry@3(VAR NewCFForecastEntry@1000 : Record 847);
     BEGIN
       RunOnTempRec := TRUE;
@@ -677,6 +680,7 @@
         UNTIL NewCFForecastEntry.NEXT = 0;
     END;
 
+    [External]
     PROCEDURE SetColumnVisibility@4();
     BEGIN
       Field1Visible := MATRIX_CurrSetLength >= 1;

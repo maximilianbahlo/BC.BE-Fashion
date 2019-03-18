@@ -2,14 +2,15 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.11.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00.00.14199;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
     CaptionML=[DEU=Datenaustauschstandard und Karte importieren/exportieren;
                ENU=Imp / Exp Data Exch Def & Map];
+    Encoding=UTF-8;
     Format/Evaluate=XML Format/Evaluate;
   }
   ELEMENTS
@@ -286,6 +287,11 @@
                                                   SourceField=Data Exch. Column Def::Pad Character;
                                                   Occurrence=Optional }
 
+    { [{C573D44C-8C62-4879-AEB6-C4738F547087}];4 ;Justification       ;Attribute;Field  ;
+                                                  DataType=Option;
+                                                  SourceField=Data Exch. Column Def::Justification;
+                                                  Occurrence=Optional }
+
     { [{0FE1DDC2-10CA-4742-A643-FAD91987CB44}];3 ;DataExchMapping     ;Element ;Table   ;
                                                   SourceTable=Table1224;
                                                   LinkFields=Field1=FIELD(Field1),
@@ -473,16 +479,20 @@
                                                                                       "Data Exch. Field Mapping".VALIDATE("Transformation Rule",TransformationRuleRec.GetFourthToSixthSubstringCode);
                                                                                     'YYYYMMDD_DATE':
                                                                                       "Data Exch. Field Mapping".VALIDATE("Transformation Rule",TransformationRuleRec.GetYYYYMMDDCode);
+                                                                                    'YYYYMMDDHHMMSS_FMT':
+                                                                                      "Data Exch. Field Mapping".VALIDATE("Transformation Rule",TransformationRuleRec.GetYYYYMMDDHHMMSSCode);
                                                                                     'ALPHANUMERIC_ONLY':
                                                                                       "Data Exch. Field Mapping".VALIDATE("Transformation Rule",TransformationRuleRec.GetAlphanumericCode);
                                                                                     'DK_DECIMAL_FORMAT':
                                                                                       "Data Exch. Field Mapping".VALIDATE("Transformation Rule",TransformationRuleRec.GetDanishDecimalFormatCode);
                                                                                     'US_DATE_FORMAT':
                                                                                       "Data Exch. Field Mapping".VALIDATE("Transformation Rule",TransformationRuleRec.GetUSDateFormatCode);
+                                                                                    'US_DATETIME_FORMAT':
+                                                                                      "Data Exch. Field Mapping".VALIDATE("Transformation Rule",TransformationRuleRec.GetUSDateTimeFormatCode);
                                                                                     'DELETE_NOTPROVIDED':
                                                                                       "Data Exch. Field Mapping".VALIDATE("Transformation Rule",TransformationRuleRec.GetDeleteNOTPROVIDEDCode);
                                                                                     ELSE
-                                                                                      "Data Exch. Field Mapping".VALIDATE("Transformation Rule",TransformationRule);
+                                                                                      "Data Exch. Field Mapping"."Transformation Rule" := TransformationRule;
                                                                                   END;
                                                                                 END;
 
@@ -502,19 +512,81 @@
                                                                                      TransformationRule := 'FOURTH_TO_SIXTH_CHAR';
                                                                                    TransformationRuleRec.GetYYYYMMDDCode:
                                                                                      TransformationRule := 'YYYYMMDD_DATE';
+                                                                                   TransformationRuleRec.GetYYYYMMDDHHMMSSCode:
+                                                                                     TransformationRule := 'YYYYMMDDHHMMSS_FMT';
                                                                                    TransformationRuleRec.GetAlphanumericCode:
                                                                                      TransformationRule := 'ALPHANUMERIC_ONLY';
                                                                                    TransformationRuleRec.GetDanishDecimalFormatCode:
                                                                                      TransformationRule := 'DK_DECIMAL_FORMAT';
                                                                                    TransformationRuleRec.GetUSDateFormatCode:
                                                                                      TransformationRule := 'US_DATE_FORMAT';
+                                                                                   TransformationRuleRec.GetUSDateTimeFormatCode:
+                                                                                     TransformationRule := 'US_DATETIME_FORMAT';
                                                                                    TransformationRuleRec.GetDeleteNOTPROVIDEDCode:
                                                                                      TransformationRule := 'DELETE_NOTPROVIDED';
-                                                                                   ELSE
+                                                                                   ELSE BEGIN
                                                                                      TransformationRule := "Data Exch. Field Mapping"."Transformation Rule";
+                                                                                     IF (TransformationRule <> '') AND NOT TempTransformationRuleRec.GET(TransformationRule) THEN BEGIN
+                                                                                       TransformationRuleRec.GET(TransformationRule);
+                                                                                       TempTransformationRuleRec := TransformationRuleRec;
+                                                                                       TempTransformationRuleRec.INSERT;
+                                                                                     END;
+                                                                                   END;
                                                                                  END;
                                                                                END;
                                                                                 }
+
+    { [{8B81BD34-9936-4F95-9883-A91F58341E6F}];5 ;TransformationRules ;Element ;Table   ;
+                                                  VariableName=TempTransformationRuleRec;
+                                                  SourceTable=Table1237;
+                                                  Temporary=Yes;
+                                                  AutoReplace=Yes;
+                                                  MinOccurs=Zero;
+                                                  Import::OnAfterInsertRecord=VAR
+                                                                                TransformationRuleRec@10000200 : Record 1237;
+                                                                              BEGIN
+                                                                                IF NOT TransformationRuleRec.GET(TempTransformationRuleRec.Code) THEN BEGIN
+                                                                                  TransformationRuleRec := TempTransformationRuleRec;
+                                                                                  TransformationRuleRec.INSERT;
+                                                                                END;
+                                                                              END;
+                                                                               }
+
+    { [{80008ED2-013D-4265-88E6-2070FAFE2A96}];6 ;Code                ;Element ;Field   ;
+                                                  DataType=Code;
+                                                  SourceField=TempTransformationRuleRec::Code }
+
+    { [{BEB9ED1E-FA3C-4197-9C0D-42BD77FBA424}];6 ;Description         ;Element ;Field   ;
+                                                  DataType=Text;
+                                                  SourceField=TempTransformationRuleRec::Description }
+
+    { [{C15D65D8-3131-4E0D-8259-6BBBAFE78C77}];6 ;TransformationType  ;Element ;Field   ;
+                                                  DataType=Option;
+                                                  SourceField=TempTransformationRuleRec::Transformation Type }
+
+    { [{5A4A7F56-8B2D-4E89-80D3-C8291E6DF278}];6 ;FindValue           ;Element ;Field   ;
+                                                  DataType=Text;
+                                                  SourceField=TempTransformationRuleRec::Find Value }
+
+    { [{3E4619BD-1A1A-4A67-9193-F1FAAE75E9E9}];6 ;ReplaceValue        ;Element ;Field   ;
+                                                  DataType=Text;
+                                                  SourceField=TempTransformationRuleRec::Replace Value }
+
+    { [{5293E82E-6FA9-4596-8654-A17FD8B515A5}];6 ;StartPosition       ;Element ;Field   ;
+                                                  DataType=Integer;
+                                                  SourceField=TempTransformationRuleRec::Start Position }
+
+    { [{7B252EFB-E5DF-4A62-8D30-47017CB8530A}];6 ;Length              ;Element ;Field   ;
+                                                  DataType=Integer;
+                                                  SourceField=TempTransformationRuleRec::Length }
+
+    { [{CD03E36F-6617-419F-B23B-4B23B9F94451}];6 ;DataFormat          ;Element ;Field   ;
+                                                  DataType=Text;
+                                                  SourceField=TempTransformationRuleRec::Data Format }
+
+    { [{79B1A722-9688-480F-B245-69D252965ED7}];6 ;DataFormattingCulture;Element;Field   ;
+                                                  DataType=Text;
+                                                  SourceField=TempTransformationRuleRec::Data Formatting Culture }
 
   }
   EVENTS

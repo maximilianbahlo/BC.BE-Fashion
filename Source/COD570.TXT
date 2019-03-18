@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -47,6 +47,7 @@
       IncomeProdSalesTxt@1033 : TextConst 'DEU=Einnahmen, Produktverkäufe;ENU=Income, Product Sales';
       IncomeSalesDiscountsTxt@1034 : TextConst 'DEU=Verkaufsrabatte;ENU=Sales Discounts';
       IncomeSalesReturnsTxt@1035 : TextConst 'DEU=Retouren und Rückstellungen;ENU=Sales Returns & Allowances';
+      IncomeInterestTxt@1049 : TextConst 'DEU=Einnahmen, Zinsen;ENU=Income, Interest';
       COGSLaborTxt@1036 : TextConst 'DEU=Arbeit;ENU=Labor';
       COGSMaterialsTxt@1018 : TextConst 'DEU=Materialien;ENU=Materials';
       COGSDiscountsGrantedTxt@1054 : TextConst 'DEU=Gewährte Rabatte;ENU=Discounts Granted';
@@ -69,6 +70,7 @@
       IncomeJobsTxt@1047 : TextConst 'DEU=Einnahmen, Projekte;ENU=Income, Jobs';
       JobSalesContraTxt@1048 : TextConst 'DEU=Projektverkäufe Gegenkonto;ENU=Job Sales Contra';
 
+    [External]
     PROCEDURE InitializeAccountCategories@7();
     VAR
       GLAccountCategory@1001 : Record 570;
@@ -137,6 +139,7 @@
         CategoryID[2] := AddCategory(0,CategoryID[1],"Account Category"::Income,IncomeJobsTxt,FALSE,0);
         CategoryID[2] := AddCategory(0,CategoryID[1],"Account Category"::Income,IncomeSalesDiscountsTxt,FALSE,0);
         CategoryID[2] := AddCategory(0,CategoryID[1],"Account Category"::Income,IncomeSalesReturnsTxt,FALSE,0);
+        CategoryID[2] := AddCategory(0,CategoryID[1],"Account Category"::Income,IncomeInterestTxt,FALSE,0);
         CategoryID[2] := AddCategory(0,CategoryID[1],"Account Category"::Income,JobSalesContraTxt,FALSE,0);
         CategoryID[1] := AddCategory(0,0,"Account Category"::"Cost of Goods Sold",'',TRUE,0);
         CategoryID[2] := AddCategory(0,CategoryID[1],"Account Category"::"Cost of Goods Sold",COGSLaborTxt,FALSE,0);
@@ -162,6 +165,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE AddCategory@5(InsertAfterEntryNo@1004 : Integer;ParentEntryNo@1000 : Integer;AccountCategory@1001 : Option;NewDescription@1002 : Text[80];SystemGenerated@1007 : Boolean;CashFlowActivity@1008 : Option) : Integer;
     VAR
       GLAccountCategory@1003 : Record 570;
@@ -195,30 +199,31 @@
       EXIT(GLAccountCategory."Entry No.");
     END;
 
+    [External]
     PROCEDURE InitializeStandardAccountSchedules@1();
     VAR
       GeneralLedgerSetup@1000 : Record 98;
-      BalanceColumnName@1001 : Code[10];
-      NetChangeColumnName@1002 : Code[10];
     BEGIN
       IF NOT GeneralLedgerSetup.GET THEN
         EXIT;
 
-      BalanceColumnName := CreateUniqueColumnLayoutName(BalanceColumnNameTxt);
-      AddColumnLayout(BalanceColumnName,BalanceColumnDescTxt,TRUE);
-      NetChangeColumnName := CreateUniqueColumnLayoutName(NetChangeColumnNameTxt);
-      AddColumnLayout(NetChangeColumnName,NetChangeColumnDescTxt,FALSE);
+      AddColumnLayout(BalanceColumnNameTxt,BalanceColumnDescTxt,TRUE);
+      AddColumnLayout(NetChangeColumnNameTxt,NetChangeColumnDescTxt,FALSE);
 
-      GeneralLedgerSetup."Acc. Sched. for Balance Sheet" := CreateUniqueAccSchedName(BalanceSheetCodeTxt);
-      GeneralLedgerSetup."Acc. Sched. for Income Stmt." := CreateUniqueAccSchedName(IncomeStmdCodeTxt);
-      GeneralLedgerSetup."Acc. Sched. for Cash Flow Stmt" := CreateUniqueAccSchedName(CashFlowCodeTxt);
-      GeneralLedgerSetup."Acc. Sched. for Retained Earn." := CreateUniqueAccSchedName(RetainedEarnCodeTxt);
+      IF GeneralLedgerSetup."Acc. Sched. for Balance Sheet" = '' THEN
+        GeneralLedgerSetup."Acc. Sched. for Balance Sheet" := CreateUniqueAccSchedName(BalanceSheetCodeTxt);
+      IF GeneralLedgerSetup."Acc. Sched. for Income Stmt." = '' THEN
+        GeneralLedgerSetup."Acc. Sched. for Income Stmt." := CreateUniqueAccSchedName(IncomeStmdCodeTxt);
+      IF GeneralLedgerSetup."Acc. Sched. for Cash Flow Stmt" = '' THEN
+        GeneralLedgerSetup."Acc. Sched. for Cash Flow Stmt" := CreateUniqueAccSchedName(CashFlowCodeTxt);
+      IF GeneralLedgerSetup."Acc. Sched. for Retained Earn." = '' THEN
+        GeneralLedgerSetup."Acc. Sched. for Retained Earn." := CreateUniqueAccSchedName(RetainedEarnCodeTxt);
       GeneralLedgerSetup.MODIFY;
 
-      AddAccountSchedule(GeneralLedgerSetup."Acc. Sched. for Balance Sheet",BalanceSheetDescTxt,BalanceColumnName);
-      AddAccountSchedule(GeneralLedgerSetup."Acc. Sched. for Income Stmt.",IncomeStmdDescTxt,NetChangeColumnName);
-      AddAccountSchedule(GeneralLedgerSetup."Acc. Sched. for Cash Flow Stmt",CashFlowDescTxt,NetChangeColumnName);
-      AddAccountSchedule(GeneralLedgerSetup."Acc. Sched. for Retained Earn.",RetainedEarnDescTxt,NetChangeColumnName);
+      AddAccountSchedule(GeneralLedgerSetup."Acc. Sched. for Balance Sheet",BalanceSheetDescTxt,BalanceColumnNameTxt);
+      AddAccountSchedule(GeneralLedgerSetup."Acc. Sched. for Income Stmt.",IncomeStmdDescTxt,NetChangeColumnNameTxt);
+      AddAccountSchedule(GeneralLedgerSetup."Acc. Sched. for Cash Flow Stmt",CashFlowDescTxt,NetChangeColumnNameTxt);
+      AddAccountSchedule(GeneralLedgerSetup."Acc. Sched. for Retained Earn.",RetainedEarnDescTxt,NetChangeColumnNameTxt);
     END;
 
     LOCAL PROCEDURE AddAccountSchedule@3(NewName@1000 : Code[10];NewDescription@1002 : Text[80];DefaultColumnName@1003 : Code[10]);
@@ -257,6 +262,7 @@
       ColumnLayout.INSERT;
     END;
 
+    [External]
     PROCEDURE GetGLSetup@2(VAR GeneralLedgerSetup@1000 : Record 98);
     BEGIN
       GeneralLedgerSetup.GET;
@@ -281,16 +287,6 @@
       EXIT(SuggestedName);
     END;
 
-    LOCAL PROCEDURE CreateUniqueColumnLayoutName@10(SuggestedName@1000 : Code[10]) : Code[10];
-    VAR
-      ColumnLayoutName@1001 : Record 333;
-      i@1002 : Integer;
-    BEGIN
-      WHILE ColumnLayoutName.GET(SuggestedName) AND (i < 1000) DO
-        SuggestedName := GenerateNextName(SuggestedName,i);
-      EXIT(SuggestedName);
-    END;
-
     LOCAL PROCEDURE GenerateNextName@8(SuggestedName@1000 : Code[10];VAR i@1001 : Integer) : Code[10];
     VAR
       NumPart@1002 : Code[3];
@@ -300,6 +296,7 @@
       EXIT(COPYSTR(SuggestedName,1,MAXSTRLEN(SuggestedName) - STRLEN(NumPart)) + NumPart);
     END;
 
+    [External]
     PROCEDURE RunAccountScheduleReport@11(AccSchedName@1000 : Code[10]);
     VAR
       AccountSchedule@1001 : Report 25;
@@ -337,201 +334,247 @@
       CODEUNIT.RUN(CODEUNIT::"Categ. Generate Acc. Schedules");
     END;
 
+    [External]
     PROCEDURE GetCurrentAssets@20() : Text;
     BEGIN
       EXIT(CurrentAssetsTxt);
     END;
 
+    [External]
     PROCEDURE GetAR@21() : Text;
     BEGIN
       EXIT(ARTxt);
     END;
 
+    [External]
     PROCEDURE GetCash@22() : Text;
     BEGIN
       EXIT(CashTxt);
     END;
 
+    [External]
     PROCEDURE GetPrepaidExpenses@23() : Text;
     BEGIN
       EXIT(PrepaidExpensesTxt);
     END;
 
+    [External]
     PROCEDURE GetInventory@24() : Text;
     BEGIN
       EXIT(InventoryTxt);
     END;
 
+    [External]
     PROCEDURE GetFixedAssets@25() : Text;
     BEGIN
       EXIT(FixedAssetsTxt);
     END;
 
+    [External]
     PROCEDURE GetEquipment@26() : Text;
     BEGIN
       EXIT(EquipementTxt);
     END;
 
+    [External]
     PROCEDURE GetAccumDeprec@27() : Text;
     BEGIN
       EXIT(AccumDeprecTxt);
     END;
 
+    [External]
     PROCEDURE GetCurrentLiabilities@28() : Text;
     BEGIN
       EXIT(CurrentLiabilitiesTxt);
     END;
 
+    [External]
     PROCEDURE GetPayrollLiabilities@29() : Text;
     BEGIN
       EXIT(PayrollLiabilitiesTxt);
     END;
 
+    [External]
     PROCEDURE GetLongTermLiabilities@30() : Text;
     BEGIN
       EXIT(LongTermLiabilitiesTxt);
     END;
 
+    [External]
     PROCEDURE GetCommonStock@31() : Text;
     BEGIN
       EXIT(CommonStockTxt);
     END;
 
+    [External]
     PROCEDURE GetRetEarnings@32() : Text;
     BEGIN
       EXIT(RetEarningsTxt);
     END;
 
+    [External]
     PROCEDURE GetDistrToShareholders@33() : Text;
     BEGIN
       EXIT(DistrToShareholdersTxt);
     END;
 
+    [External]
     PROCEDURE GetIncomeService@34() : Text;
     BEGIN
       EXIT(IncomeServiceTxt);
     END;
 
+    [External]
     PROCEDURE GetIncomeProdSales@35() : Text;
     BEGIN
       EXIT(IncomeProdSalesTxt);
     END;
 
+    [External]
     PROCEDURE GetIncomeSalesDiscounts@60() : Text;
     BEGIN
       EXIT(IncomeSalesDiscountsTxt);
     END;
 
+    [External]
     PROCEDURE GetIncomeSalesReturns@37() : Text;
     BEGIN
       EXIT(IncomeSalesReturnsTxt);
     END;
 
+    [External]
+    PROCEDURE GetIncomeInterest@56() : Text;
+    BEGIN
+      EXIT(IncomeInterestTxt);
+    END;
+
+    [External]
     PROCEDURE GetCOGSLabor@38() : Text;
     BEGIN
       EXIT(COGSLaborTxt);
     END;
 
+    [External]
     PROCEDURE GetCOGSMaterials@39() : Text;
     BEGIN
       EXIT(COGSMaterialsTxt);
     END;
 
+    [External]
     PROCEDURE GetCOGSDiscountsGranted@51() : Text;
     BEGIN
       EXIT(COGSDiscountsGrantedTxt);
     END;
 
+    [External]
     PROCEDURE GetRentExpense@40() : Text;
     BEGIN
       EXIT(RentExpenseTxt);
     END;
 
+    [External]
     PROCEDURE GetAdvertisingExpense@41() : Text;
     BEGIN
       EXIT(AdvertisingExpenseTxt);
     END;
 
+    [External]
     PROCEDURE GetInterestExpense@42() : Text;
     BEGIN
       EXIT(InterestExpenseTxt);
     END;
 
+    [External]
     PROCEDURE GetFeesExpense@43() : Text;
     BEGIN
       EXIT(FeesExpenseTxt);
     END;
 
+    [External]
     PROCEDURE GetInsuranceExpense@44() : Text;
     BEGIN
       EXIT(InsuranceExpenseTxt);
     END;
 
+    [External]
     PROCEDURE GetPayrollExpense@45() : Text;
     BEGIN
       EXIT(PayrollExpenseTxt);
     END;
 
+    [External]
     PROCEDURE GetBenefitsExpense@46() : Text;
     BEGIN
       EXIT(BenefitsExpenseTxt);
     END;
 
+    [External]
     PROCEDURE GetRepairsExpense@47() : Text;
     BEGIN
       EXIT(RepairsTxt);
     END;
 
+    [External]
     PROCEDURE GetUtilitiesExpense@48() : Text;
     BEGIN
       EXIT(UtilitiesExpenseTxt);
     END;
 
+    [External]
     PROCEDURE GetOtherIncomeExpense@49() : Text;
     BEGIN
       EXIT(OtherIncomeExpenseTxt);
     END;
 
+    [External]
     PROCEDURE GetTaxExpense@50() : Text;
     BEGIN
       EXIT(TaxExpenseTxt);
     END;
 
+    [External]
     PROCEDURE GetTravelExpense@52() : Text;
     BEGIN
       EXIT(TravelExpenseTxt);
     END;
 
+    [External]
     PROCEDURE GetVehicleExpenses@53() : Text;
     BEGIN
       EXIT(VehicleExpensesTxt);
     END;
 
+    [External]
     PROCEDURE GetBadDebtExpense@15() : Text;
     BEGIN
       EXIT(BadDebtExpenseTxt);
     END;
 
+    [External]
     PROCEDURE GetSalariesExpense@17() : Text;
     BEGIN
       EXIT(SalariesExpenseTxt);
     END;
 
+    [External]
     PROCEDURE GetJobsCost@18() : Text;
     BEGIN
       EXIT(JobsCostTxt);
     END;
 
+    [External]
     PROCEDURE GetIncomeJobs@19() : Text;
     BEGIN
       EXIT(IncomeJobsTxt);
     END;
 
+    [External]
     PROCEDURE GetJobSalesContra@36() : Text;
     BEGIN
       EXIT(JobSalesContraTxt);
     END;
 
+    [External]
     PROCEDURE GetAccountCategory@12(VAR GLAccountCategory@1000 : Record 570;Category@1002 : Option);
     BEGIN
       GLAccountCategory.SETRANGE("Account Category",Category);
@@ -539,12 +582,79 @@
       IF GLAccountCategory.FINDFIRST THEN;
     END;
 
+    [External]
     PROCEDURE GetAccountSubcategory@14(VAR GLAccountCategory@1000 : Record 570;Category@1002 : Option;Description@1001 : Text);
     BEGIN
       GLAccountCategory.SETRANGE("Account Category",Category);
       GLAccountCategory.SETFILTER("Parent Entry No.",'<>%1',0);
       GLAccountCategory.SETRANGE(Description,Description);
       IF GLAccountCategory.FINDFIRST THEN;
+    END;
+
+    [External]
+    PROCEDURE GetSubcategoryEntryNo@55(Category@1000 : Option;SubcategoryDescription@1001 : Text) : Integer;
+    VAR
+      GLAccountCategory@1002 : Record 570;
+    BEGIN
+      GLAccountCategory.SETRANGE("Account Category",Category);
+      GLAccountCategory.SETRANGE(Description,SubcategoryDescription);
+      IF GLAccountCategory.FINDFIRST THEN
+        EXIT(GLAccountCategory."Entry No.");
+    END;
+
+    [External]
+    PROCEDURE CheckGLAccount@54(AccNo@1000 : Code[20];CheckProdPostingGroup@1001 : Boolean;CheckDirectPosting@1002 : Boolean;AccountCategory@1005 : Option;AccountSubcategory@1004 : Text);
+    VAR
+      GLAcc@1003 : Record 15;
+    BEGIN
+      IF AccNo = '' THEN
+        EXIT;
+
+      GLAcc.GET(AccNo);
+      GLAcc.CheckGLAcc;
+      IF CheckProdPostingGroup THEN
+        GLAcc.TESTFIELD("Gen. Prod. Posting Group");
+      IF CheckDirectPosting THEN
+        GLAcc.TESTFIELD("Direct Posting",TRUE);
+      IF GLAcc."Account Category" = 0 THEN BEGIN
+        GLAcc.VALIDATE("Account Category",AccountCategory);
+        IF AccountSubcategory <> '' THEN
+          GLAcc.VALIDATE("Account Subcategory Entry No.",GetSubcategoryEntryNo(AccountCategory,AccountSubcategory));
+        GLAcc.MODIFY;
+      END;
+    END;
+
+    PROCEDURE LookupGLAccount@16(VAR AccountNo@1005 : Code[20];AccountCategory@1000 : Option;AccountSubcategoryFilter@1001 : Text);
+    VAR
+      GLAccount@1002 : Record 15;
+      GLAccountCategory@1003 : Record 570;
+      GLAccountList@1004 : Page 18;
+      EntryNoFilter@1006 : Text;
+    BEGIN
+      GLAccount.RESET;
+      GLAccount.SETRANGE("Account Type",GLAccount."Account Type"::Posting);
+      GLAccountCategory.SETRANGE("Account Category",AccountCategory);
+      GLAccountCategory.SETFILTER(Description,AccountSubcategoryFilter);
+      IF NOT GLAccountCategory.ISEMPTY THEN BEGIN
+        EntryNoFilter := '';
+        GLAccountCategory.FINDSET;
+        REPEAT
+          EntryNoFilter := EntryNoFilter + FORMAT(GLAccountCategory."Entry No.") + '|';
+        UNTIL GLAccountCategory.NEXT = 0;
+        EntryNoFilter := COPYSTR(EntryNoFilter,1,STRLEN(EntryNoFilter) - 1);
+        GLAccount.SETRANGE("Account Category",GLAccountCategory."Account Category");
+        GLAccount.SETFILTER("Account Subcategory Entry No.",EntryNoFilter);
+        IF NOT GLAccount.FINDFIRST THEN BEGIN
+          GLAccount.SETRANGE("Account Category",0);
+          GLAccount.SETRANGE("Account Subcategory Entry No.",0);
+        END;
+      END;
+      GLAccountList.SETTABLEVIEW(GLAccount);
+      GLAccountList.LOOKUPMODE(TRUE);
+      IF GLAccountList.RUNMODAL = ACTION::LookupOK THEN BEGIN
+        GLAccountList.GETRECORD(GLAccount);
+        AccountNo := GLAccount."No.";
+      END;
     END;
 
     BEGIN

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -26,12 +26,16 @@
     { 2   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Wert der Outlook-Eigenschaft an.;
                            ENU=Specifies the value of the Outlook property.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Outlook Value" }
 
     { 4   ;2   ;Field     ;
                 Lookup=Yes;
                 CaptionML=[DEU=Feldwert;
                            ENU=Field Value];
+                ToolTipML=[DEU=Gibt den Wert des Felds an, das synchronisiert werden soll.;
+                           ENU=Specifies the value of the field that will be synchronized.];
+                ApplicationArea=#Advanced;
                 SourceExpr=GetFieldValue;
                 OnLookup=VAR
                            OutlookSynchSetupMgt@1003 : Codeunit 5300;

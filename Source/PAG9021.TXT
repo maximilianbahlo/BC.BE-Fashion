@@ -2,14 +2,15 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
-    CaptionML=[DEU=Rollencenter;
-               ENU=Role Center];
+    CaptionML=[@@@="{Dependency=Match,""ProfileDescription_RAPIDSTARTSERVICES""}";
+               DEU=RapidStart Services Implementer;
+               ENU=RapidStart Services Implementer];
     PageType=RoleCenter;
     ActionList=ACTIONS
     {
@@ -22,22 +23,37 @@
                       Name=Worksheet;
                       CaptionML=[DEU=Vorschlag;
                                  ENU=Worksheet];
+                      ToolTipML=[DEU=Planen und konfigurieren, wie eine neue Lösung auf der Grundlage vorhandener Daten und Debitorenanforderungen initialisiert werden soll.;
+                                 ENU=Plan and configure how to initialize a new solution based on legacy data and the customers requirements.];
+                      ApplicationArea=#Advanced;
                       RunObject=Page 8632 }
       { 18      ;2   ;Action    ;
                       CaptionML=[DEU=Pakete;
                                  ENU=Packages];
+                      ToolTipML=[DEU=Pakete der zu migrieren Daten anzeigen oder bearbeiten.;
+                                 ENU=View or edit packages of data to be migrated.];
+                      ApplicationArea=#Advanced;
                       RunObject=Page 8615 }
       { 19      ;2   ;Action    ;
                       CaptionML=[DEU=Tabellen;
                                  ENU=Tables];
+                      ToolTipML=[DEU="Die Liste der Tabellen mit zu migrierenden Daten anzeigen. ";
+                                 ENU="View the list of tables that hold data to be migrated. "];
+                      ApplicationArea=#Advanced;
                       RunObject=Page 8630 }
       { 4       ;2   ;Action    ;
                       CaptionML=[DEU=Fragebögen;
                                  ENU=Questionnaires];
+                      ToolTipML=[DEU=Die Liste der Fragebögen anzeigen, die der Debitor ausgefüllt hat, um die Anforderungen der Lösung und Einrichtungsdaten zu strukturieren und zu dokumentieren.;
+                                 ENU=View the list of questionnaires that the customer has filled in to structure and document the solution needs and setup data.];
+                      ApplicationArea=#Advanced;
                       RunObject=Page 8610 }
       { 7       ;2   ;Action    ;
                       CaptionML=[DEU=Vorlagen;
                                  ENU=Templates];
+                      ToolTipML=[DEU=Zeigen Sie Datenvorlagen an, oder bearbeiten Sie sie.;
+                                 ENU=View or edit data templates.];
+                      ApplicationArea=#Advanced;
                       RunObject=Page 8620 }
       { 12      ;    ;ActionContainer;
                       ActionContainerType=ActionItems }
@@ -47,6 +63,9 @@
       { 13      ;2   ;Action    ;
                       CaptionML=[DEU=RapidStart Services-Assistent;
                                  ENU=RapidStart Services Wizard];
+                      ToolTipML=[DEU=Das unterstützte Setup zum Initialisieren einer neuen Lösung auf der Grundlage vorhandener Daten und den Debitorenanforderungen öffnen.;
+                                 ENU=Open the assisted setup guide for initializing a new solution based on legacy data and the customers requirements.];
+                      ApplicationArea=#Advanced;
                       RunObject=Page 8629;
                       Promoted=Yes;
                       PromotedIsBig=Yes;
@@ -57,6 +76,9 @@
                       Ellipsis=Yes;
                       CaptionML=[DEU=Konfigurationsvorschlag;
                                  ENU=Configuration Worksheet];
+                      ToolTipML=[DEU=Planen und konfigurieren, wie eine neue Lösung auf der Grundlage vorhandener Daten und Debitorenanforderungen initialisiert werden soll.;
+                                 ENU=Plan and configure how to initialize a new solution based on legacy data and the customers requirements.];
+                      ApplicationArea=#Advanced;
                       RunObject=Page 8632;
                       Promoted=Yes;
                       PromotedIsBig=Yes;
@@ -65,6 +87,9 @@
       { 24      ;2   ;Action    ;
                       CaptionML=[DEU=Einrichtung abschließen;
                                  ENU=Complete Setup];
+                      ToolTipML=[DEU=Den RapidStart-Assistenten öffnen.;
+                                 ENU=Open the Rapid Start setup wizard.];
+                      ApplicationArea=#Advanced;
                       RunObject=Page 8638;
                       Promoted=Yes;
                       PromotedIsBig=Yes;
@@ -83,12 +108,14 @@
     { 3   ;2   ;Part      ;
                 CaptionML=[DEU=Aktivitäten;
                            ENU=Activities];
+                ApplicationArea=#Advanced;
                 PagePartID=Page9075;
                 PartType=Page }
 
     { 8   ;2   ;Part      ;
                 CaptionML=[DEU=Konfigurationsbereiche;
                            ENU=Configuration Areas];
+                ApplicationArea=#Advanced;
                 SubPageView=SORTING(Vertical Sorting);
                 PagePartID=Page8631;
                 PartType=Page }
@@ -97,6 +124,7 @@
                 GroupType=Group }
 
     { 10  ;2   ;Part      ;
+                ApplicationArea=#Advanced;
                 PartType=System;
                 SystemPartID=MyNotes }
 

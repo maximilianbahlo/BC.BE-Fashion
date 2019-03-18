@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=23.01.17;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00.00.15052;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -37,7 +37,7 @@
 
     { 3   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den kurzen Namen für die Benachrichtigung an. Wählen Sie den Namen aus, um eine Beschreibung der Benachrichtigung anzuzeigen.;
-                           ENU=Specifies the short name of the notification. To see a description of the notfication, choose the name.];
+                           ENU=Specifies the short name of the notification. To see a description of the notification, choose the name.];
                 ApplicationArea=#All;
                 SourceExpr=Name;
                 Editable=FALSE;
@@ -47,6 +47,8 @@
                              }
 
     { 4   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt an, dass Benachrichtigungen aktiviert sind.;
+                           ENU=Specifies that notifications are enabled.];
                 ApplicationArea=#All;
                 SourceExpr=Enabled;
                 OnValidate=BEGIN
@@ -60,6 +62,8 @@
     { 5   ;2   ;Field     ;
                 CaptionML=[DEU=Bedingungen;
                            ENU=Conditions];
+                ToolTipML=[DEU="Gibt die Bedingungen an, unter denen ich Benachrichtigungen erhalte. ";
+                           ENU="Specifies the conditions under which I get notifications. "];
                 ApplicationArea=#All;
                 SourceExpr=Filters;
                 Editable=FALSE;
@@ -77,12 +81,14 @@
     VAR
       Filters@1003 : Text;
 
+    [External]
     PROCEDURE InitializeNotificationsWithDefaultState@1();
     BEGIN
       OnInitializingNotificationWithDefaultState;
     END;
 
     [Integration]
+    [External]
     LOCAL PROCEDURE OnInitializingNotificationWithDefaultState@10();
     BEGIN
     END;

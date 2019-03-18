@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -90,16 +90,19 @@
       SelectedTableNo@1007 : Integer;
       Text004@1009 : TextConst 'DEU=Tabellennr. %1 wurde nicht eingerichtet.;ENU=Table No. %1 is not set up.';
 
+    [External]
     PROCEDURE GetTableNo@1020001() : Integer;
     BEGIN
       EXIT(SelectedTableNo);
     END;
 
+    [External]
     PROCEDURE GetRecPosition@1020002() : Text[1000];
     BEGIN
       EXIT(SelectedRecPosition);
     END;
 
+    [External]
     PROCEDURE SetTableNo@1020000();
     BEGIN
       CASE LookupSelection OF
@@ -328,6 +331,7 @@
       ERROR(Text003,LookupCode,DATABASE::"Order Address");
     END;
 
+    [External]
     PROCEDURE Getdefaults@1(VAR ActualDistance@1001 : 'Miles,Kilometers';VAR ActualRoute@1000 : 'Quickest,Shortest');
     BEGIN
       ActualDistance := Distance;

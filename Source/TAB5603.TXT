@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -48,10 +48,10 @@
     { 8   ;   ;Automatic Insurance Posting;Boolean;InitValue=Yes;
                                                    CaptionML=[DEU=Autom. Versicherungsbuchung;
                                                               ENU=Automatic Insurance Posting] }
-    { 9   ;   ;Fixed Asset Nos.    ;Code10        ;TableRelation="No. Series";
+    { 9   ;   ;Fixed Asset Nos.    ;Code20        ;TableRelation="No. Series";
                                                    CaptionML=[DEU=Anlagennummern;
                                                               ENU=Fixed Asset Nos.] }
-    { 10  ;   ;Insurance Nos.      ;Code10        ;TableRelation="No. Series";
+    { 10  ;   ;Insurance Nos.      ;Code20        ;TableRelation="No. Series";
                                                    AccessByPermission=TableData 5628=R;
                                                    CaptionML=[DEU=Versicherungsnummern;
                                                               ENU=Insurance Nos.] }

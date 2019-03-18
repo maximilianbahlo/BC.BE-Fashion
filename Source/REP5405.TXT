@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=23.09.13;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW17.10;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -91,18 +91,27 @@
       { 1   ;2   ;Field     ;
                   CaptionML=[DEU=Buchungsdatum;
                              ENU=Posting Date];
+                  ToolTipML=[DEU=Gibt das Buchungsdatum an, das das Programm im Fenster "Verbrauchs Buch.-Blatt" verwenden soll.;
+                             ENU=Specifies the posting date that you want the program to use in the Consumption Journal window.];
+                  ApplicationArea=#Manufacturing;
                   SourceExpr=PostingDate }
 
       { 4   ;2   ;Field     ;
                   CaptionML=[DEU=Berechnung basiert auf;
                              ENU=Calculation Based on];
+                  ToolTipML=[DEU=Gibt an, ob die Berechnung der Verbrauchsmenge auf der Ist-Menge oder der Soll-Menge (der Menge von Artikeln, die Sie produzieren wollen) basiert.;
+                             ENU=Specifies whether the calculation of the quantity to consume is based on the actual output or on the expected output (the quantity of finished goods that you expect to produce).];
                   OptionCaptionML=[DEU=Ist-Menge,Soll-Menge;
                                    ENU=Actual Output,Expected Output];
+                  ApplicationArea=#Manufacturing;
                   SourceExpr=CalcBasedOn }
 
       { 6   ;2   ;Field     ;
                   CaptionML=[DEU=Kommissionierung von Lagerort;
                              ENU=Picking Location];
+                  ToolTipML=[DEU=Gibt den Lagerort an, ab dem die Artikel vom Programm gebucht werden sollen.;
+                             ENU=Specifies the location from where you want the program to post the items.];
+                  ApplicationArea=#Location;
                   SourceExpr=LocationCode;
                   OnLookup=VAR
                              Location@1002 : Record 14;
@@ -191,6 +200,8 @@
         ItemJnlLine.VALIDATE("Prod. Order Comp. Line No.","Prod. Order Component"."Line No.");
 
         ItemJnlLine.INSERT;
+        OnAfterInsertItemJnlLine(ItemJnlLine);
+
         IF Item."Item Tracking Code" <> '' THEN
           ItemTrackingMgt.CopyItemTracking("Prod. Order Component".RowID1,ItemJnlLine.RowID1,FALSE);
       END;
@@ -202,6 +213,11 @@
     BEGIN
       ToTemplateName := TemplateName;
       ToBatchName := BatchName;
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterInsertItemJnlLine@1001(VAR ItemJournalLine@1000 : Record 83);
+    BEGIN
     END;
 
     BEGIN

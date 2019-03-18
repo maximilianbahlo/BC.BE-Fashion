@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=07.09.12;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW17.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -140,6 +140,7 @@
       ItemTrackingMgt@1000000000 : Codeunit 6500;
       WhereUsedMgt@1000 : Codeunit 6520;
 
+    [External]
     PROCEDURE SetDescription@2(Description2@1000 : Text[100]);
     BEGIN
       Description := FORMAT(Description2,-MAXSTRLEN(Description));

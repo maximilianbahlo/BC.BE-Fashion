@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -12,6 +12,14 @@
                ENU=Customer Posting Groups];
     SourceTable=Table92;
     PageType=List;
+    CardPageID=Customer Posting Group Card;
+    OnOpenPage=VAR
+                 ReminderTerms@1000 : Record 292;
+               BEGIN
+                 SetAccountVisibility(PmtToleranceVisible,PmtDiscountVisible,InvRoundingVisible,ApplnRoundingVisible);
+                 ReminderTerms.SetAccountVisibility(InterestAccountVisible,AddFeeAccountVisible,AddFeePerLineAccountVisible);
+               END;
+
   }
   CONTROLS
   {
@@ -22,94 +30,138 @@
                 GroupType=Repeater }
 
     { 2   ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt einen Debitorenbuchungsgruppencode an.;
-                           ENU=Specifies a customer posting group code.];
+                ToolTipML=[DEU=Gibt den Bezeichner für die Debitorenbuchungsgruppe an. Diese Auswahl treffen Sie, wenn Sie die Gruppe einer Entität oder einem Dokument zuweisen.;
+                           ENU=Specifies the identifier for the customer posting group. This is what you choose when you assign the group to an entity or document.];
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr=Code }
 
-    { 4   ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt die Sachkontonummer zum Buchen von Forderungen von Debitoren in dieser Buchungsgruppe an.;
-                           ENU=Specifies the general ledger account number to post receivables from customers in this posting group.];
+    { 3   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Beschreibung für die Debitorenbuchungsgruppe an.;
+                           ENU=Specifies the description for the customer posting group.];
                 ApplicationArea=#Basic,#Suite;
-                SourceExpr="Receivables Account" }
+                SourceExpr=Description }
+
+    { 4   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt das Sachkonto an, das beim Buchen von Forderungen von Debitoren in dieser Buchungsgruppe verwendet werden soll.;
+                           ENU=Specifies the general ledger account to use when you post receivables from customers in this posting group.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Receivables Account";
+                ShowMandatory=TRUE }
 
     { 14  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt die Sachkontonummer zum Buchen von Servicegebühren für Debitoren in dieser Buchungsgruppe an.;
-                           ENU=Specifies the general ledger account number to post service charges for customers in this posting group.];
+                ToolTipML=[DEU=Gibt das Sachkonto an, das beim Buchen von Servicegebühren für Debitoren in dieser Buchungsgruppe verwendet werden soll.;
+                           ENU=Specifies the general ledger account to use when you post service charges for customers in this posting group.];
                 ApplicationArea=#Basic,#Suite;
-                SourceExpr="Service Charge Acc." }
+                SourceExpr="Service Charge Acc.";
+                Importance=Additional }
 
     { 16  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt die Sachkontonummer zum Buchen von Debitoren gewährten Rabatten in dieser Buchungsgruppe an.;
-                           ENU=Specifies the general ledger account number to post payment discounts granted to customers in this posting group.];
+                ToolTipML=[DEU=Gibt das Sachkonto an, das beim Buchen von Debitoren gewährten Skonti in dieser Buchungsgruppe verwendet werden soll.;
+                           ENU=Specifies the general ledger account to use when you post payment discounts granted to customers in this posting group.];
                 ApplicationArea=#Basic,#Suite;
-                SourceExpr="Payment Disc. Debit Acc." }
+                SourceExpr="Payment Disc. Debit Acc.";
+                Importance=Additional;
+                Visible=PmtDiscountVisible }
 
     { 27  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt die Sachkontonummer zum Buchen von Debitoren gewährten reduzierten Skonti in dieser Buchungsgruppe an.;
-                           ENU=Specifies the general ledger account number to post reductions in payment discounts granted to customers in this posting group.];
+                ToolTipML=[DEU=Gibt das Sachkonto an, das beim Buchen von Debitoren gewährten reduzierten Skonti in dieser Buchungsgruppe verwendet werden soll.;
+                           ENU=Specifies the general ledger account to use when you post reductions in payment discounts granted to customers in this posting group.];
                 ApplicationArea=#Basic,#Suite;
-                SourceExpr="Payment Disc. Credit Acc." }
+                SourceExpr="Payment Disc. Credit Acc.";
+                Importance=Additional;
+                Visible=PmtDiscountVisible }
 
     { 10  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt die Sachkontonummer zum Buchen von Zinsen aus Mahnungen und Zinsrechnungen für Debitoren in dieser Buchungsgruppe an.;
-                           ENU=Specifies the general ledger account number to post interest from reminders and finance charge memos for customers in this posting group.];
+                ToolTipML=[DEU=Gibt das Sachkonto an, das beim Buchen von Zinsen aus Mahnungen und Zinsrechnungen für Debitoren in dieser Buchungsgruppe verwendet werden soll.;
+                           ENU=Specifies the general ledger account to use when you post interest from reminders and finance charge memos for customers in this posting group.];
                 ApplicationArea=#Basic,#Suite;
-                SourceExpr="Interest Account" }
+                SourceExpr="Interest Account";
+                Importance=Additional;
+                Visible=InterestAccountVisible }
 
     { 8   ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt die Sachkontonummer zum Buchen von Gebühren aus Mahnungen und Zinsrechnungen für Debitoren in dieser Buchungsgruppe an.;
-                           ENU=Specifies the general ledger account number to post additional fees from reminders and finance charge memos for customers in this posting group.];
+                ToolTipML=[DEU=Gibt das Sachkonto an, das beim Buchen von Gebühren aus Mahnungen und Zinsrechnungen für Debitoren in dieser Buchungsgruppe verwendet werden soll.;
+                           ENU=Specifies the general ledger account to use when you post additional fees from reminders and finance charge memos for customers in this posting group.];
                 ApplicationArea=#Basic,#Suite;
-                SourceExpr="Additional Fee Account" }
+                SourceExpr="Additional Fee Account";
+                Importance=Additional;
+                Visible=AddFeeAccountVisible }
 
     { 32  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt das Konto an, auf das Gebühren gebucht werden.;
-                           ENU=Specifies the account that additional fees are posted to.];
+                ToolTipML=[DEU=Gibt das Sachkonto an, auf dem zusätzliche Gebühren gebucht werden sollen.;
+                           ENU=Specifies the general ledger account that additional fees are posted to.];
                 ApplicationArea=#Basic,#Suite;
-                SourceExpr="Add. Fee per Line Account" }
+                SourceExpr="Add. Fee per Line Account";
+                Importance=Additional;
+                Visible=AddFeePerLineAccountVisible }
 
     { 6   ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt an, auf welches Konto Beträge aus Rechnungsrundungen gebucht werden sollen, wenn Sie Transaktionen mit Debitoren buchen.;
-                           ENU=Specifies to which account to post amounts resulting from invoice rounding when you post transactions involving customers.];
+                ToolTipML=[DEU=Gibt das Sachkonto an, das beim Buchen von Beträgen aus Rechnungsrundungen verwendet werden soll, wenn Sie Transaktionen für Debitoren buchen.;
+                           ENU=Specifies the general ledger account to use when you post amounts that result from invoice rounding when you post transactions for customers.];
                 ApplicationArea=#Basic,#Suite;
-                SourceExpr="Invoice Rounding Account" }
+                SourceExpr="Invoice Rounding Account";
+                Importance=Additional;
+                Visible=InvRoundingVisible }
 
     { 12  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt die Nummer des Sachkontos an, auf das Rundungsdifferenzen gebucht werden, die auftreten können, wenn Sie Posten in unterschiedlichen Währungen miteinander ausgleichen.;
-                           ENU=Specifies the general ledger account number to post rounding differences that can occur when you apply entries in different currencies to one another.];
+                ToolTipML=[DEU=Gibt das Sachkonto an, das beim Buchen von Rundungsdifferenzen verwendet werden soll. Diese Differenzen können auftreten, wenn Sie Posten in unterschiedlichen Währungen miteinander ausgleichen.;
+                           ENU=Specifies the general ledger account to use when you post rounding differences. These differences can occur when you apply entries in different currencies to one another.];
                 ApplicationArea=#Suite;
-                SourceExpr="Debit Curr. Appln. Rndg. Acc." }
+                SourceExpr="Debit Curr. Appln. Rndg. Acc.";
+                Importance=Additional;
+                Visible=ApplnRoundingVisible }
 
     { 21  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt die Nummer des Sachkontos an, auf das Rundungsdifferenzen gebucht werden, die auftreten können, wenn Sie Posten in unterschiedlichen Währungen miteinander ausgleichen.;
-                           ENU=Specifies the general ledger account number to post rounding differences that can occur when you apply entries in different currencies to one another.];
+                ToolTipML=[DEU=Gibt das Sachkonto an, das beim Buchen von Rundungsdifferenzen verwendet werden soll. Diese Differenzen können auftreten, wenn Sie Posten in unterschiedlichen Währungen miteinander ausgleichen.;
+                           ENU=Specifies the general ledger account to use when you post rounding differences. These differences can occur when you apply entries in different currencies to one another.];
                 ApplicationArea=#Suite;
-                SourceExpr="Credit Curr. Appln. Rndg. Acc." }
+                SourceExpr="Credit Curr. Appln. Rndg. Acc.";
+                Importance=Additional;
+                Visible=ApplnRoundingVisible }
 
     { 23  ;2   ;Field     ;
-                ToolTipML=[DEU=Zeigt die Nummer des Sachkontos zum Buchen von Rundungsdifferenzen aus dem Restbetrag an.;
-                           ENU=Specifies the general ledger account number to post rounding differences from remaining amount.];
+                ToolTipML=[DEU=Zeigt das Sachkonto an, das beim Buchen von Rundungsdifferenzen aus einem Restbetrag verwendet werden soll.;
+                           ENU=Specifies the general ledger account to use when you post rounding differences from a remaining amount.];
                 ApplicationArea=#Basic,#Suite;
-                SourceExpr="Debit Rounding Account" }
+                SourceExpr="Debit Rounding Account";
+                Importance=Additional }
 
     { 25  ;2   ;Field     ;
-                ToolTipML=[DEU=Zeigt die Nummer des Sachkontos zum Buchen von Rundungsdifferenzen aus dem Restbetrag an.;
-                           ENU=Specifies the general ledger account number to post rounding differences from remaining amount.];
+                ToolTipML=[DEU=Zeigt das Sachkonto an, das beim Buchen von Rundungsdifferenzen aus einem Restbetrag verwendet werden soll.;
+                           ENU=Specifies the general ledger account to use when you post rounding differences from a remaining amount.];
                 ApplicationArea=#Basic,#Suite;
-                SourceExpr="Credit Rounding Account" }
+                SourceExpr="Credit Rounding Account";
+                Importance=Additional }
 
     { 29  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt die Nummer des Sachkontos an, auf das die Zahlungstoleranz für diese Kombination aus Geschäfts- und Produktgruppe beim Buchen von Zahlungen für Verkäufe gebucht wird.;
-                           ENU=Specifies the general ledger account number to post payment tolerance when you post payments for sales with this particular combination of business group and product group.];
+                ToolTipML=[DEU=Gibt das Sachkonto an, das beim Buchen der Zahlungstoleranz und Zahlungen für Verkäufe verwendet werden soll. Dies gilt für diese bestimmte Kombination aus Geschäfts- und Produktgruppe.;
+                           ENU=Specifies the general ledger account to use when you post payment tolerance and payments for sales. This applies to this particular combination of business group and product group.];
                 ApplicationArea=#Basic,#Suite;
-                SourceExpr="Payment Tolerance Debit Acc." }
+                SourceExpr="Payment Tolerance Debit Acc.";
+                Importance=Additional;
+                Visible=PmtToleranceVisible }
 
     { 31  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt die Nummer des Sachkontos an, auf das die Zahlungstoleranz für diese Kombination aus Geschäfts- und Produktgruppe beim Buchen von Zahlungen für Verkäufe gebucht wird.;
-                           ENU=Specifies the general ledger account number to post payment tolerance when you post payments for sales with this particular combination of business group and product group.];
+                ToolTipML=[DEU=Gibt das Sachkonto an, das beim Buchen der Zahlungstoleranz und Zahlungen für Verkäufe verwendet werden soll. Dies gilt für diese bestimmte Kombination aus Geschäfts- und Produktgruppe.;
+                           ENU=Specifies the general ledger account to use when you post payment tolerance and payments for sales. This applies to this particular combination of business group and product group.];
                 ApplicationArea=#Basic,#Suite;
-                SourceExpr="Payment Tolerance Credit Acc." }
+                SourceExpr="Payment Tolerance Credit Acc.";
+                Importance=Additional;
+                Visible=PmtToleranceVisible }
+
+    { 11  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt an, wie häufig diese Buchungsgruppe in Debitoren verwendet wurde.;
+                           ENU=Specifies how many times this posting group have been used in Customers.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Used in Customers";
+                Importance=Additional }
+
+    { 13  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt an, wie häufig diese Buchungsgruppe in Posten verwendet wurde.;
+                           ENU=Specifies how many times this posting group have been used in Ledger Entries.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Used in Ledger Entries";
+                Importance=Additional }
 
     { 1900000007;0;Container;
                 ContainerType=FactBoxArea }
@@ -127,6 +179,14 @@
   }
   CODE
   {
+    VAR
+      PmtDiscountVisible@1005 : Boolean;
+      PmtToleranceVisible@1001 : Boolean;
+      InvRoundingVisible@1002 : Boolean;
+      ApplnRoundingVisible@1003 : Boolean;
+      InterestAccountVisible@1004 : Boolean;
+      AddFeeAccountVisible@1000 : Boolean;
+      AddFeePerLineAccountVisible@1006 : Boolean;
 
     BEGIN
     END.

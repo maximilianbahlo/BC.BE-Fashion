@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -105,7 +105,7 @@
 
     { 97  ;2   ;Field     ;
                 ApplicationArea=#Basic,#Suite;
-                SourceExpr=MediaRepositoryStandard.Image;
+                SourceExpr=MediaResourcesStandard."Media Reference";
                 Editable=FALSE;
                 ShowCaption=No }
 
@@ -116,7 +116,7 @@
 
     { 99  ;2   ;Field     ;
                 ApplicationArea=#Basic,#Suite;
-                SourceExpr=MediaRepositoryDone.Image;
+                SourceExpr=MediaResourcesDone."Media Reference";
                 Editable=FALSE;
                 ShowCaption=No }
 
@@ -183,8 +183,6 @@
                 DrillDown=Yes;
                 CaptionML=[DEU=Wird Ihre E-Mail-Adresse in Office 365 gehostet?;
                            ENU=Is your email hosted in Office 365?];
-                ToolTipML=[DEU=Gibt an, ob Ihre E-Mail-Adresse in Office 365 gehostet wird. Wählen Sie "Ja", wenn Sie Office 365 verwenden. Wählen Sie "Nein", wenn Sie Exchange verwenden, das nicht als Teil von Office 365 gehostet wird.;
-                           ENU=Specifies whether your email is hosted in O365. Select 'Yes' if you are using Office 365. Select 'No' if you are using Exchange that is not hosted as part of Office 365.];
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr=EmailIsHostedO365 }
 
@@ -204,6 +202,7 @@
 
     { 7   ;3   ;Field     ;
                 Name=Email;
+                ExtendedDatatype=E-Mail;
                 CaptionML=[DEU=E-Mail;
                            ENU=Email];
                 ApplicationArea=#Basic,#Suite;
@@ -250,8 +249,6 @@
                 Name=ExchangeUserName;
                 CaptionML=[DEU=Benutzername des Exchange-Administrators;
                            ENU=Exchange administrator user name];
-                ToolTipML=[DEU=Gibt den Benutzernamen Ihres Exchange-Kontos an. Dieses sollte den Domänennamen und den Benutzernamen enthalten und ein Konto mit der Berechtigung sein, Add-Ins für Ihr Unternehmen bereitzustellen.;
-                           ENU=Specifies your Exchange account user name. This should include the domain and user name and be an account with privilege to deploy add-ins for your organization.];
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr=UserName }
 
@@ -260,8 +257,6 @@
                 ExtendedDatatype=Masked;
                 CaptionML=[DEU=Kennwort des Exchange-Administrators;
                            ENU=Exchange administrator password];
-                ToolTipML=[DEU=Gibt Ihr Exchange-Kennwort an. Dieses wird nur zum Herstellen der Verbindung der Add-Ins mit der Exchange-Instanz verwendet.;
-                           ENU=Specifies your Exchange password. This is used only to connect to deploy the add-ins to your Exchange instance.];
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr=Password }
 
@@ -269,8 +264,6 @@
                 Name=ExchangeEndpoint;
                 CaptionML=[DEU=Exchange PowerShell-Endpunkt;
                            ENU=Exchange PowerShell endpoint];
-                ToolTipML=[DEU=Gibt den Exchange PowerShell-Remoteendpunkt an. Dieser ähnelt normalerweise einer URL wie: http://mail.cronus.com/PowerShell, je nach Exchange-Konfiguration Ihres Unternehmens. Wenn Sie den Endpunkt Ihres Unternehmens nicht kennen, wenden Sie sich an den Exchange-Administrator.;
-                           ENU=Specifies your Exchange remote PowerShell endpoint. This is usually similar to a URL such as: http://mail.cronus.com/PowerShell. This may differ based on your organization's Exchange configuration. If you do not know your organization's endpoint, please consult your Exchange administrator.];
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr=PSEndpoint }
 
@@ -331,7 +324,10 @@
     VAR
       MediaRepositoryStandard@1040 : Record 9400;
       MediaRepositoryDone@1041 : Record 9400;
+      MediaResourcesStandard@1033 : Record 2000000182;
+      MediaResourcesDone@1032 : Record 2000000182;
       ExchangeAddinSetup@1018 : Codeunit 5323;
+      ClientTypeManagement@1034 : Codeunit 4;
       Step@1008 : 'Intro,DeploymentMode,UseO365,Credentials,Email,Done';
       Email@1000 : Text[80];
       UserName@1020 : Text[80];
@@ -365,7 +361,7 @@
       DeployAddInMsg@1029 : TextConst '@@@=%1 is the name of an Office add-in.;DEU=%1 wird bereitgestellt.;ENU=Deploying %1.';
       ProgressTemplateMsg@1030 : TextConst '@@@={Locked};DEU=#1##########\@2@@@@@@@@@@;ENU=#1##########\@2@@@@@@@@@@';
 
-    LOCAL PROCEDURE NextStep@3(Backwards@1000 : Boolean);
+    LOCAL PROCEDURE NextStep@1003(Backwards@1000 : Boolean);
     BEGIN
       IF Backwards THEN
         Step := Step - 1
@@ -390,14 +386,14 @@
       CurrPage.UPDATE(TRUE);
     END;
 
-    LOCAL PROCEDURE ShowIntroStep@1();
+    LOCAL PROCEDURE ShowIntroStep@1001();
     BEGIN
       ResetWizardControls;
       IntroVisible := TRUE;
       BackEnabled := FALSE;
     END;
 
-    LOCAL PROCEDURE ShowDeploymentModeStep@7();
+    LOCAL PROCEDURE ShowDeploymentModeStep@1007();
     BEGIN
       ResetWizardControls;
       NextEnabled := TRUE;
@@ -405,7 +401,7 @@
       OnPremOrgDeploy := FALSE;
     END;
 
-    LOCAL PROCEDURE ShowO365Step@42(Backwards@1000 : Boolean);
+    LOCAL PROCEDURE ShowO365Step@1042(Backwards@1000 : Boolean);
     BEGIN
       ResetWizardControls;
       NextEnabled := TRUE;
@@ -415,7 +411,7 @@
         NextStep(Backwards);
     END;
 
-    LOCAL PROCEDURE ShowCredentialsStep@9(Backwards@1000 : Boolean);
+    LOCAL PROCEDURE ShowCredentialsStep@1009(Backwards@1000 : Boolean);
     BEGIN
       ResetWizardControls;
       CredentialsVisible := TRUE;
@@ -428,7 +424,7 @@
         NextStep(Backwards);
     END;
 
-    LOCAL PROCEDURE ShowEmailStep@23(Backwards@1001 : Boolean);
+    LOCAL PROCEDURE ShowEmailStep@1023(Backwards@1001 : Boolean);
     BEGIN
       ResetWizardControls;
       NextEnabled := TRUE;
@@ -438,7 +434,7 @@
         NextStep(Backwards);
     END;
 
-    LOCAL PROCEDURE ShowDoneStep@11();
+    LOCAL PROCEDURE ShowDoneStep@1011();
     BEGIN
       ResetWizardControls;
       DoneVisible := TRUE;
@@ -446,7 +442,7 @@
       FinishEnabled := TRUE;
     END;
 
-    LOCAL PROCEDURE ResetWizardControls@10();
+    LOCAL PROCEDURE ResetWizardControls@1010();
     BEGIN
       // Buttons
       BackEnabled := TRUE;
@@ -462,7 +458,7 @@
       O365Visible := FALSE;
     END;
 
-    LOCAL PROCEDURE DeployToExchange@43();
+    LOCAL PROCEDURE DeployToExchange@1043();
     VAR
       OfficeAddin@1000 : Record 1610;
       AddinDeploymentHelper@1001 : Codeunit 1640;
@@ -482,9 +478,9 @@
       IF DeploymentMode = DeploymentMode::User THEN BEGIN
         ProgressWindow.UPDATE(1,DeployAccountMsg);
         ProgressWindow.UPDATE(2,6000);
-        ExchangeAddinSetup.DeployAddins;
+        ExchangeAddinSetup.DeployAddins(OfficeAddin);
       END ELSE
-        IF OfficeAddin.FINDSET THEN BEGIN
+        IF OfficeAddin.GetAddins THEN BEGIN
           Progress := 4000;
           ProgressWindow.UPDATE(1,DeployOrgMsg);
           ProgressWindow.UPDATE(2,Progress);
@@ -500,7 +496,6 @@
             ProgressWindow.UPDATE(1,STRSUBSTNO(DeployAddInMsg,OfficeAddin.Name));
             ProgressWindow.UPDATE(2,Progress);
             AddinDeploymentHelper.DeployManifest(OfficeAddin);
-
           UNTIL OfficeAddin.NEXT = 0;
         END;
 
@@ -514,7 +509,7 @@
       ProgressWindow.CLOSE;
     END;
 
-    LOCAL PROCEDURE ValidateCredentials@13();
+    LOCAL PROCEDURE ValidateCredentials@1013();
     BEGIN
       IF SkipDeployment THEN
         EXIT;
@@ -532,22 +527,26 @@
       END;
     END;
 
-    PROCEDURE SkipDeploymentToExchange@2(Skip@1000 : Boolean);
+    [External]
+    PROCEDURE SkipDeploymentToExchange@1002(Skip@1000 : Boolean);
     BEGIN
       SkipDeployment := Skip;
     END;
 
-    LOCAL PROCEDURE NeedCredentials@17() : Boolean;
+    LOCAL PROCEDURE NeedCredentials@1017() : Boolean;
     BEGIN
       EXIT((DeploymentMode = DeploymentMode::Organization) OR CredentialsRequired);
     END;
 
-    LOCAL PROCEDURE LoadTopBanners@40();
+    LOCAL PROCEDURE LoadTopBanners@1040();
     BEGIN
-      IF MediaRepositoryStandard.GET('AssistedSetup-NoText-400px.png',FORMAT(CURRENTCLIENTTYPE)) AND
-         MediaRepositoryDone.GET('AssistedSetupDone-NoText-400px.png',FORMAT(CURRENTCLIENTTYPE))
+      IF MediaRepositoryStandard.GET('AssistedSetup-NoText-400px.png',FORMAT(ClientTypeManagement.GetCurrentClientType)) AND
+         MediaRepositoryDone.GET('AssistedSetupDone-NoText-400px.png',FORMAT(ClientTypeManagement.GetCurrentClientType))
       THEN
-        TopBannerVisible := MediaRepositoryDone.Image.HASVALUE;
+        IF MediaResourcesStandard.GET(MediaRepositoryStandard."Media Resources Ref") AND
+           MediaResourcesDone.GET(MediaRepositoryDone."Media Resources Ref")
+        THEN
+          TopBannerVisible := MediaResourcesDone."Media Reference".HASVALUE;
     END;
 
     BEGIN

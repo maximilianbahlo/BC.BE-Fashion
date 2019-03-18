@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=27.10.17;
+    Date=21.12.17;
     Time=12:00:00;
-    Version List=NAVW110.00.00.18976;
+    Version List=NAVW111.00.00.19846;
   }
   PROPERTIES
   {
@@ -142,8 +142,8 @@
                 Name=GLPrice;
                 CaptionML=[DEU=Gewinn/Verlust;
                            ENU=Gain/Loss];
-                ToolTipML=[DEU=Gibt die gesamten Gewinne (Haben) oder Verluste (Soll) der Anlage als FlowField an. Das Feld wird mithilfe der Posten im Fenster "Anlagenposten" berechnet. Zum Anzeigen der Anl.-Posten, die den angezeigten Betrag ergeben, klicken Sie auf das Feld.;
-                           ENU=Specifies the total gain (credit) or loss (debit) for the fixed asset as a FlowField. The field is calculated using the entries in the FA Ledger Entries window. To see the ledger entries that make up the amount shown, click the field.];
+                ToolTipML=[DEU=Gibt die gesamten Gewinne (Haben) oder Verluste (Soll) der Anlage an. Das Feld wird mithilfe der Posten im Fenster "Anlagenposten" berechnet. Zum Anzeigen der Anl.-Posten, die den angezeigten Betrag ergeben, klicken Sie auf das Feld.;
+                           ENU=Specifies the total gain (credit) or loss (debit) for the fixed asset. The field is calculated using the entries in the FA Ledger Entries window. To see the ledger entries that make up the amount shown, click the field.];
                 ApplicationArea=#All;
                 SourceExpr=GainLoss;
                 AutoFormatType=1;

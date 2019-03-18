@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -25,7 +25,8 @@
                 GroupType=Repeater }
 
     { 2   ;2   ;Field     ;
-                ToolTipML=;
+                ToolTipML=[DEU=Gibt an, dass diese Dimension enthalten sein wird.;
+                           ENU=Specifies that this dimension will be included.];
                 ApplicationArea=#Suite;
                 SourceExpr=Selected }
 
@@ -47,6 +48,7 @@
   CODE
   {
 
+    [External]
     PROCEDURE GetDimSelBuf@7(VAR TheDimSelectionBuf@1000 : Record 368);
     BEGIN
       TheDimSelectionBuf.DELETEALL;
@@ -57,6 +59,7 @@
         UNTIL NEXT = 0;
     END;
 
+    [External]
     PROCEDURE InsertDimSelBuf@11(NewSelected@1000 : Boolean;NewCode@1001 : Text[30];NewDescription@1002 : Text[30]);
     VAR
       Dim@1003 : Record 348;

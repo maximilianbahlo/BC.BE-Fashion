@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=15.09.15;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW19.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -215,6 +215,7 @@
       LargerThanRemainingErr@1002 : TextConst '@@@="%1 = an amount. %2 = currency code, e.g. 123.45 EUR";DEU=Sie können keinen Betrag erfassen, der größer als der Restbetrag für die Rechnung (%1 %2) ist, der nicht in anderen Erfassungseinträgen vorhanden ist.;ENU=You cannot collect an amount that is larger than the remaining amount for the invoice (%1 %2) that is not on other collection entries.';
       RejectQst@1003 : TextConst 'DEU=Möchten Sie diesen Erfassungseintrag ablehnen?;ENU=Do you want to reject this collection entry?';
 
+    [External]
     PROCEDURE CreateNew@3(DirectDebitCollectionNo@1000 : Integer;CustLedgerEntry@1001 : Record 21);
     BEGIN
       "Direct Debit Collection No." := DirectDebitCollectionNo;
@@ -229,6 +230,7 @@
       CODEUNIT.RUN(CODEUNIT::"SEPA DD-Check Line",Rec);
     END;
 
+    [External]
     PROCEDURE DeletePaymentFileErrors@61();
     VAR
       GenJnlLine@1001 : Record 81;
@@ -237,6 +239,7 @@
       GenJnlLine.DeletePaymentFileErrors;
     END;
 
+    [External]
     PROCEDURE HasPaymentFileErrors@5() : Boolean;
     VAR
       GenJnlLine@1001 : Record 81;
@@ -245,11 +248,13 @@
       EXIT(GenJnlLine.HasPaymentFileErrors);
     END;
 
+    [External]
     PROCEDURE ExportSEPA@2();
     BEGIN
       CODEUNIT.RUN(CODEUNIT::"SEPA DD-Export File",Rec);
     END;
 
+    [External]
     PROCEDURE InsertPaymentFileError@64(Text@1001 : Text);
     VAR
       GenJnlLine@1002 : Record 81;
@@ -258,6 +263,7 @@
       GenJnlLine.InsertPaymentFileError(Text);
     END;
 
+    [External]
     PROCEDURE Reject@1();
     VAR
       SEPADirectDebitMandate@1000 : Record 1230;

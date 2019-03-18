@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=30.06.17;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00.00.17501,NAVDACH10.00.00.17501;
+    Version List=NAVW111.00,NAVDACH11.00;
   }
   PROPERTIES
   {
@@ -28,6 +28,7 @@
       UseQtyToInvoice@1010 : Boolean;
       QtyToHandleAndInvoiceIsSet@1024 : Boolean;
 
+    [External]
     PROCEDURE CreateEntry@5(ItemNo@1000 : Code[20];VariantCode@1001 : Code[10];LocationCode@1002 : Code[10];Description@1004 : Text[50];ExpectedReceiptDate@1005 : Date;ShipmentDate@1006 : Date;TransferredFromEntryNo@1007 : Integer;Status@1008 : 'Reservation,Tracking,Surplus,Prospect');
     VAR
       ReservEntry@1009 : Record 337;
@@ -88,6 +89,9 @@
         ReservEntry2."Serial No." := InsertReservEntry2."Serial No.";
         ReservEntry2."Lot No." := InsertReservEntry2."Lot No.";
         ReservEntry2."Qty. per Unit of Measure" := InsertReservEntry2."Qty. per Unit of Measure";
+
+        OnAfterCopyFromInsertReservEntry(InsertReservEntry2,ReservEntry2);
+
         IF NOT QtyToHandleAndInvoiceIsSet THEN BEGIN
           ReservEntry2."Qty. to Handle (Base)" := ReservEntry2."Quantity (Base)";
           ReservEntry2."Qty. to Invoice (Base)" := ReservEntry2."Quantity (Base)";
@@ -138,25 +142,22 @@
       CLEAR(QtyToHandleAndInvoiceIsSet);
     END;
 
+    [External]
     PROCEDURE CreateReservEntry@6(ItemNo@1000 : Code[20];VariantCode@1001 : Code[10];LocationCode@1002 : Code[10];Description@1004 : Text[50];ExpectedReceiptDate@1005 : Date;ShipmentDate@1006 : Date);
     BEGIN
       CreateEntry(ItemNo,VariantCode,LocationCode,Description,
         ExpectedReceiptDate,ShipmentDate,0,0);
     END;
 
+    [External]
     PROCEDURE CreateReservEntryFor@40(ForType@1000 : Option;ForSubtype@1001 : Integer;ForID@1002 : Code[20];ForBatchName@1003 : Code[10];ForProdOrderLine@1004 : Integer;ForRefNo@1005 : Integer;ForQtyPerUOM@1006 : Decimal;Quantity@1010 : Decimal;QuantityBase@1007 : Decimal;ForSerialNo@1008 : Code[20];ForLotNo@1009 : Code[20]);
     VAR
-      sign@1011 : Integer;
+      Sign@1011 : Integer;
     BEGIN
-      InsertReservEntry."Source Type" := ForType;
-      InsertReservEntry."Source Subtype" := ForSubtype;
-      InsertReservEntry."Source ID" := ForID;
-      InsertReservEntry."Source Batch Name" := ForBatchName;
-      InsertReservEntry."Source Prod. Order Line" := ForProdOrderLine;
-      InsertReservEntry."Source Ref. No." := ForRefNo;
-      sign := SignFactor(InsertReservEntry);
-      InsertReservEntry.Quantity := sign * Quantity;
-      InsertReservEntry."Quantity (Base)" := sign * QuantityBase;
+      InsertReservEntry.SetSource(ForType,ForSubtype,ForID,ForRefNo,ForBatchName,ForProdOrderLine);
+      Sign := SignFactor(InsertReservEntry);
+      InsertReservEntry.Quantity := Sign * Quantity;
+      InsertReservEntry."Quantity (Base)" := Sign * QuantityBase;
       InsertReservEntry."Qty. per Unit of Measure" := ForQtyPerUOM;
       InsertReservEntry."Serial No." := ForSerialNo;
       InsertReservEntry."Lot No." := ForLotNo;
@@ -164,15 +165,11 @@
       InsertReservEntry.TESTFIELD("Qty. per Unit of Measure");
     END;
 
+    [External]
     PROCEDURE CreateReservEntryFrom@57(FromType@1000 : Option;FromSubtype@1001 : Integer;FromID@1002 : Code[20];FromBatchName@1003 : Code[10];FromProdOrderLine@1004 : Integer;FromRefNo@1005 : Integer;FromQtyPerUOM@1006 : Decimal;FromSerialNo@1007 : Code[20];FromLotNo@1008 : Code[20]);
     BEGIN
       InsertReservEntry2.INIT;
-      InsertReservEntry2."Source Type" := FromType;
-      InsertReservEntry2."Source Subtype" := FromSubtype;
-      InsertReservEntry2."Source ID" := FromID;
-      InsertReservEntry2."Source Batch Name" := FromBatchName;
-      InsertReservEntry2."Source Prod. Order Line" := FromProdOrderLine;
-      InsertReservEntry2."Source Ref. No." := FromRefNo;
+      InsertReservEntry2.SetSource(FromType,FromSubtype,FromID,FromRefNo,FromBatchName,FromProdOrderLine);
       InsertReservEntry2."Qty. per Unit of Measure" := FromQtyPerUOM;
       InsertReservEntry2."Serial No." := FromSerialNo;
       InsertReservEntry2."Lot No." := FromLotNo;
@@ -180,24 +177,28 @@
       InsertReservEntry2.TESTFIELD("Qty. per Unit of Measure");
     END;
 
+    [External]
     PROCEDURE SetBinding@8(Binding@1000 : ' ,Order-to-Order');
     BEGIN
       InsertReservEntry.Binding := Binding;
       InsertReservEntry2.Binding := Binding;
     END;
 
+    [External]
     PROCEDURE SetPlanningFlexibility@4(Flexibility@1000 : 'Unlimited,None');
     BEGIN
       InsertReservEntry."Planning Flexibility" := Flexibility;
       InsertReservEntry2."Planning Flexibility" := Flexibility;
     END;
 
+    [External]
     PROCEDURE SetDates@13(WarrantyDate@1001 : Date;ExpirationDate@1000 : Date);
     BEGIN
       InsertReservEntry."Warranty Date" := WarrantyDate;
       InsertReservEntry."Expiration Date" := ExpirationDate;
     END;
 
+    [External]
     PROCEDURE SetQtyToHandleAndInvoice@12(QtyToHandleBase@1000 : Decimal;QtyToInvoiceBase@1001 : Decimal);
     BEGIN
       InsertReservEntry."Qty. to Handle (Base)" := QtyToHandleBase;
@@ -205,22 +206,26 @@
       QtyToHandleAndInvoiceIsSet := TRUE;
     END;
 
+    [External]
     PROCEDURE SetNewSerialLotNo@11(NewSerialNo@1001 : Code[20];NewLotNo@1000 : Code[20]);
     BEGIN
       InsertReservEntry."New Serial No." := NewSerialNo;
       InsertReservEntry."New Lot No." := NewLotNo;
     END;
 
+    [External]
     PROCEDURE SetNewExpirationDate@19(NewExpirationDate@1001 : Date);
     BEGIN
       InsertReservEntry."New Expiration Date" := NewExpirationDate;
     END;
 
+    [External]
     PROCEDURE SetDisallowCancellation@25(NewDisallowCancellation@1000 : Boolean);
     BEGIN
       InsertReservEntry."Disallow Cancellation" := NewDisallowCancellation;
     END;
 
+    [External]
     PROCEDURE CreateRemainingReservEntry@58(VAR OldReservEntry@1000 : Record 337;RemainingQuantity@1003 : Decimal;RemainingQuantityBase@1001 : Decimal);
     VAR
       OldReservEntry2@1002 : Record 337;
@@ -251,6 +256,7 @@
         OldReservEntry."Entry No.",OldReservEntry."Reservation Status");
     END;
 
+    [External]
     PROCEDURE TransferReservEntry@1(NewType@1000 : Option;NewSubtype@1001 : Integer;NewID@1002 : Code[20];NewBatchName@1003 : Code[10];NewProdOrderLine@1004 : Integer;NewRefNo@1005 : Integer;QtyPerUOM@1006 : Decimal;OldReservEntry@1007 : Record 337;TransferQty@1008 : Decimal) : Decimal;
     VAR
       NewReservEntry@1009 : Record 337;
@@ -296,12 +302,7 @@
 
       NewReservEntry."Entry No." := OldReservEntry."Entry No.";
       NewReservEntry.Positive := OldReservEntry.Positive;
-      NewReservEntry."Source Type" := NewType;
-      NewReservEntry."Source Subtype" := NewSubtype;
-      NewReservEntry."Source ID" := NewID;
-      NewReservEntry."Source Batch Name" := NewBatchName;
-      NewReservEntry."Source Prod. Order Line" := NewProdOrderLine;
-      NewReservEntry."Source Ref. No." := NewRefNo;
+      NewReservEntry.SetSource(NewType,NewSubtype,NewID,NewRefNo,NewBatchName,NewProdOrderLine);
       NewReservEntry."Qty. per Unit of Measure" := QtyPerUOM;
 
       // Item Tracking on consumption, output and drop shipment:
@@ -362,6 +363,7 @@
         END;
       END ELSE
         IF ABS(TransferQty) < ABS(OldReservEntry."Quantity (Base)") THEN BEGIN
+          OnBeforeUseOldReservEntry(OldReservEntry,InsertReservEntry);
           IF OldReservEntry.Binding = OldReservEntry.Binding::"Order-to-Order" THEN
             SetBinding(OldReservEntry.Binding::"Order-to-Order");
           IF OldReservEntry."Disallow Cancellation" THEN
@@ -422,6 +424,7 @@
       EXIT(xTransferQty * CurrSignFactor);
     END;
 
+    [External]
     PROCEDURE SignFactor@2(VAR ReservEntry@1000 : Record 337) : Integer;
     BEGIN
       // Demand is regarded as negative, supply is regarded as positive.
@@ -519,20 +522,10 @@
         ERROR(Text000);
     END;
 
+    [External]
     PROCEDURE GetLastEntry@7(VAR ReservEntry@1000 : Record 337);
     BEGIN
       ReservEntry := LastReservEntry;
-    END;
-
-    PROCEDURE HasSamePointer@10(VAR ReservEntry@1000 : Record 337;VAR Reserventry2@1001 : Record 337) : Boolean;
-    BEGIN
-      EXIT(
-        (ReservEntry."Source Type" = Reserventry2."Source Type") AND
-        (ReservEntry."Source Subtype" = Reserventry2."Source Subtype") AND
-        (ReservEntry."Source ID" = Reserventry2."Source ID") AND
-        (ReservEntry."Source Batch Name" = Reserventry2."Source Batch Name") AND
-        (ReservEntry."Source Prod. Order Line" = Reserventry2."Source Prod. Order Line") AND
-        (ReservEntry."Source Ref. No." = Reserventry2."Source Ref. No."));
     END;
 
     LOCAL PROCEDURE AdjustDateIfItemLedgerEntry@9(VAR ReservEntry@1000 : Record 337);
@@ -563,10 +556,8 @@
         TempTrkgSpec1.VALIDATE("Quantity (Base)",NonReleasedQty);
         IF (TempTrkgSpec1."Source Type" <> DATABASE::"Item Ledger Entry") AND
            (ReservEntry."Reservation Status" <> ReservEntry."Reservation Status"::Reservation)
-        THEN BEGIN
-          TempTrkgSpec1."Serial No." := '';
-          TempTrkgSpec1."Lot No." := '';
-        END;
+        THEN
+          TempTrkgSpec1.ClearTracking;
         TempTrkgSpec1.INSERT;
       END;
 
@@ -585,10 +576,8 @@
         TempTrkgSpec2.VALIDATE("Quantity (Base)",NonReleasedQty);
         IF (TempTrkgSpec2."Source Type" <> DATABASE::"Item Ledger Entry") AND
            (ReservEntry2."Reservation Status" <> ReservEntry2."Reservation Status"::Reservation)
-        THEN BEGIN
-          TempTrkgSpec2."Serial No." := '';
-          TempTrkgSpec2."Lot No." := '';
-        END;
+        THEN
+          TempTrkgSpec2.ClearTracking;
         TempTrkgSpec2.INSERT;
       END;
 
@@ -614,8 +603,7 @@
         CASE NextState OF
           NextState::SetFilter1:
             BEGIN
-              TempTrkgSpec1.SETRANGE("Serial No.",TempTrkgSpec2."Serial No.");
-              TempTrkgSpec1.SETRANGE("Lot No.",TempTrkgSpec2."Lot No.");
+              TempTrkgSpec1.SetTrackingFilterFromSpec(TempTrkgSpec2);
               IF TempTrkgSpec1.FINDLAST THEN
                 NextState := NextState::Split
               ELSE
@@ -623,10 +611,9 @@
             END;
           NextState::LoosenFilter1:
             BEGIN
-              IF TempTrkgSpec2."Quantity (Base)" > 0 THEN BEGIN
-                TempTrkgSpec1.SETRANGE("Serial No.",'');
-                TempTrkgSpec1.SETRANGE("Lot No.",'');
-              END ELSE BEGIN
+              IF TempTrkgSpec2."Quantity (Base)" > 0 THEN
+                TempTrkgSpec1.SetTrackingFilterBlank
+              ELSE BEGIN
                 IF TempTrkgSpec2."Serial No." = '' THEN
                   TempTrkgSpec1.SETRANGE("Serial No.");
                 IF TempTrkgSpec2."Lot No." = '' THEN
@@ -639,8 +626,7 @@
             END;
           NextState::SetFilter2:
             BEGIN
-              TempTrkgSpec2.SETRANGE("Serial No.",TempTrkgSpec1."Serial No.");
-              TempTrkgSpec2.SETRANGE("Lot No.",TempTrkgSpec1."Lot No.");
+              TempTrkgSpec2.SetTrackingFilterFromSpec(TempTrkgSpec1);
               IF TempTrkgSpec2.FINDLAST THEN
                 NextState := NextState::Split
               ELSE
@@ -648,10 +634,9 @@
             END;
           NextState::LoosenFilter2:
             BEGIN
-              IF TempTrkgSpec1."Quantity (Base)" > 0 THEN BEGIN
-                TempTrkgSpec2.SETRANGE("Serial No.",'');
-                TempTrkgSpec2.SETRANGE("Lot No.",'');
-              END ELSE BEGIN
+              IF TempTrkgSpec1."Quantity (Base)" > 0 THEN
+                TempTrkgSpec2.SetTrackingFilterBlank
+              ELSE BEGIN
                 IF TempTrkgSpec1."Serial No." = '' THEN
                   TempTrkgSpec2.SETRANGE("Serial No.");
                 IF TempTrkgSpec1."Lot No." = '' THEN
@@ -669,8 +654,7 @@
               IF ABS(TempTrkgSpec1."Quantity (Base)") = ABS(TempTrkgSpec2."Quantity (Base)") THEN BEGIN
                 TempTrkgSpec1.DELETE;
                 TempTrkgSpec2.DELETE;
-                TempTrkgSpec1.SETRANGE("Serial No.");
-                TempTrkgSpec1.SETRANGE("Lot No.");
+                TempTrkgSpec1.ClearTrackingFilter;
                 IF TempTrkgSpec1.FINDLAST THEN
                   NextState := NextState::SetFilter2
                 ELSE BEGIN
@@ -743,10 +727,7 @@
       IF NOT TempTrkgSpec1.FINDFIRST THEN
         EXIT(FALSE);
 
-      ReservEntry."Serial No." := TempTrkgSpec1."Serial No.";
-      ReservEntry."Lot No." := TempTrkgSpec1."Lot No.";
-      ReservEntry."Warranty Date" := TempTrkgSpec1."Warranty Date";
-      ReservEntry."Expiration Date" := TempTrkgSpec1."Expiration Date";
+      ReservEntry.CopyTrackingFromSpec(TempTrkgSpec1);
       OldReservEntryQty := ReservEntry.Quantity;
       ReservEntry.VALIDATE("Quantity (Base)",TempTrkgSpec1."Quantity (Base)");
       IF ABS(ReservEntry.Quantity - OldReservEntryQty) <= 0.00001 THEN
@@ -755,10 +736,7 @@
 
       IF ReservEntry."Reservation Status" < ReservEntry."Reservation Status"::Surplus THEN BEGIN
         TempTrkgSpec2.GET(TempTrkgSpec1."Entry No.");
-        ReservEntry2."Serial No." := TempTrkgSpec2."Serial No.";
-        ReservEntry2."Lot No." := TempTrkgSpec2."Lot No.";
-        ReservEntry2."Warranty Date" := TempTrkgSpec2."Warranty Date";
-        ReservEntry2."Expiration Date" := TempTrkgSpec2."Expiration Date";
+        ReservEntry2.CopyTrackingFromSpec(TempTrkgSpec2);
         OldReservEntryQty := ReservEntry2.Quantity;
         ReservEntry2.VALIDATE("Quantity (Base)",TempTrkgSpec2."Quantity (Base)");
         IF ABS(ReservEntry2.Quantity - OldReservEntryQty) <= 0.00001 THEN
@@ -794,36 +772,43 @@
       END;
     END;
 
+    [External]
     PROCEDURE SetItemLedgEntryNo@16(EntryNo@1000 : Integer);
     BEGIN
       InsertReservEntry."Item Ledger Entry No." := EntryNo;
     END;
 
+    [External]
     PROCEDURE SetApplyToEntryNo@26(EntryNo@1000 : Integer);
     BEGIN
       InsertReservEntry."Appl.-to Item Entry" := EntryNo;
     END;
 
+    [External]
     PROCEDURE SetApplyFromEntryNo@78(EntryNo@1000 : Integer);
     BEGIN
       InsertReservEntry."Appl.-from Item Entry" := EntryNo;
     END;
 
+    [External]
     PROCEDURE SetOverruleItemTracking@18(Overrule@1000 : Boolean);
     BEGIN
       OverruleItemTracking := Overrule;
     END;
 
+    [External]
     PROCEDURE SetInbound@20(NewInbound@1000 : Boolean);
     BEGIN
       Inbound := NewInbound;
     END;
 
+    [External]
     PROCEDURE SetUseQtyToInvoice@22(UseQtyToInvoice2@1000 : Boolean);
     BEGIN
       UseQtyToInvoice := UseQtyToInvoice2;
     END;
 
+    [External]
     PROCEDURE UpdateItemTrackingAfterPosting@23(VAR ReservEntry@1000 : Record 337);
     VAR
       CurrSourceRefNo@1005 : Integer;
@@ -847,6 +832,7 @@
       UNTIL ReservEntry."Source Ref. No." = CurrSourceRefNo;
     END;
 
+    [External]
     PROCEDURE UpdReservEntryAfterPostingPick@24(TransHeader@1000 : Record 5740);
     VAR
       ReservEntry@1008 : Record 337;
@@ -855,13 +841,9 @@
       ReservEntryTo@1005 : Record 337;
     BEGIN
       ReservEntryFrom.RESET;
-      ReservEntryFrom.SETRANGE("Source Type",DATABASE::"Transfer Line");
-      ReservEntryFrom.SETRANGE("Source ID",TransHeader."No.");
-      ReservEntryFrom.SETRANGE("Source Batch Name",'');
-      ReservEntryFrom.SETRANGE("Source Prod. Order Line",0);
-      ReservEntryFrom.SETRANGE("Source Subtype",1);
-      ReservEntryFrom.SETRANGE("Lot No.",'');
-      ReservEntryFrom.SETRANGE("Serial No.",'');
+      ReservEntryFrom.SetSourceFilter(DATABASE::"Transfer Line",1,TransHeader."No.",-1,FALSE);
+      ReservEntryFrom.SetSourceFilter2('',0);
+      ReservEntryFrom.SetTrackingFilterBlank;
       IF ReservEntryFrom.FINDSET THEN
         REPEAT
           ReservEntry := ReservEntryFrom;
@@ -869,16 +851,13 @@
             SETRANGE(Positive,ReservEntry.Positive);
             SETRANGE("Item No.",ReservEntry."Item No.");
             SETRANGE("Location Code",ReservEntry."Location Code");
-            SETRANGE("Source Type",ReservEntry."Source Type");
-            SETRANGE("Source Subtype",ReservEntry."Source Subtype");
-            SETRANGE("Source ID",ReservEntry."Source ID");
+            SetSourceFilter(ReservEntry."Source Type",ReservEntry."Source Subtype",ReservEntry."Source ID",-1,FALSE);
             SETRANGE("Reservation Status","Reservation Status"::Surplus);
             SETRANGE("Source Prod. Order Line",ReservEntry."Source Ref. No.");
             IF FINDFIRST AND ReservEntryTo.GET(ReservEntry."Entry No.",NOT ReservEntry.Positive) THEN BEGIN
               ReservEntry."Source Prod. Order Line" := "Source Prod. Order Line";
               ReservEntry."Source Ref. No." := "Source Ref. No.";
-              ReservEntry."Lot No." := "Lot No.";
-              ReservEntry."Serial No." := "Serial No.";
+              ReservEntry.CopyTrackingFromReservEntry(SurplusReservEntry);
               ReservEntry.UpdateItemTracking;
               ReservEntry.MODIFY;
               DELETE;
@@ -898,16 +877,24 @@
            (FromReservationEntry."Source Subtype" = 0) AND
            FromReservationEntry.TrackingExists
         THEN BEGIN
-          ToReservationEntry.SETRANGE("Source Type",DATABASE::"Transfer Line");
-          ToReservationEntry.SETRANGE("Source Subtype",1);
-          ToReservationEntry.SETRANGE("Source ID",FromReservationEntry."Source ID");
-          ToReservationEntry.SETRANGE("Source Ref. No.",FromReservationEntry."Source Ref. No.");
+          ToReservationEntry.SetSourceFilter(
+            DATABASE::"Transfer Line",1,FromReservationEntry."Source ID",FromReservationEntry."Source Ref. No.",FALSE);
           IF ToReservationEntry.FINDSET THEN
             REPEAT
               CLEAR(ItemTrackingManagement);
               ItemTrackingManagement.SynchronizeItemTrackingByPtrs(FromReservationEntry,ToReservationEntry);
             UNTIL ToReservationEntry.NEXT = 0;
         END;
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterCopyFromInsertReservEntry@29(VAR InsertReservEntry@1000 : Record 337;VAR ReservEntry@1001 : Record 337);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeUseOldReservEntry@30(VAR ReservEntry@1000 : Record 337;VAR InsertReservEntry@1001 : Record 337);
+    BEGIN
     END;
 
     BEGIN

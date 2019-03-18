@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=07.09.12;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW17.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -22,6 +22,7 @@
       Text003@1003 : TextConst 'DEU=Es sind keine %1 Zeilen zum Aufteilen der entsprechenden %2 vorhanden.;ENU=There are no %1 lines to split the corresponding %2.';
       Text004@1004 : TextConst 'DEU=Sie können die Ressourcenzuordnung für Serviceartikelzeile ''%1'' nicht ändern, weil %2 %3 ist.;ENU=You cannot change the resource allocation for service item line %1 because the %2 is %3.';
 
+    [External]
     PROCEDURE AllocateDate@7(DocumentType@1000 : Integer;DocumentNo@1008 : Code[20];EntryNo@1001 : Integer;ResNo@1002 : Code[20];ResGrNo@1003 : Code[20];CurrentDate@1004 : Date;Quantity@1005 : Decimal);
     VAR
       ServHeader@1006 : Record 5900;
@@ -44,6 +45,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE CancelAllocation@3(VAR ServOrderAlloc@1000 : Record 5950);
     VAR
       ServHeader@1001 : Record 5900;
@@ -102,6 +104,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE CreateAllocationEntry@8(DocumentType@1007 : Integer;DocumentNo@1000 : Code[20];ServItemLineNo@1001 : Integer;ServItemNo@1002 : Code[20];ServSerialNo@1003 : Code[20]);
     VAR
       ServHeader@1004 : Record 5900;
@@ -129,6 +132,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE SplitAllocation@4(VAR SplitServOrderAlloc@1000 : Record 5950);
     VAR
       ServOrderAlloc@1001 : Record 5950;
@@ -197,6 +201,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE ResourceQualified@2(ResourceNo@1000 : Code[20];Type@1001 : 'Resource,Service Item Group,Item,Service Item';No@1002 : Code[20]) : Boolean;
     VAR
       ServMgtSetup@1003 : Record 5911;
@@ -226,6 +231,7 @@
       EXIT(TRUE);
     END;
 
+    [External]
     PROCEDURE QualifiedForServiceItemLine@5(VAR ServiceItemLine@1000 : Record 5901;ResourceNo@1002 : Code[20]) : Boolean;
     VAR
       ResourceSkill@1001 : Record 5956;
@@ -259,6 +265,7 @@
       EXIT(TRUE);
     END;
 
+    [External]
     PROCEDURE CheckServiceItemLineFinished@1(VAR ServHeader@1002 : Record 5900;ServiceItemLineNo@1000 : Integer);
     VAR
       ServiceItemLine@1003 : Record 5901;
@@ -273,6 +280,7 @@
           END;
     END;
 
+    [External]
     PROCEDURE SetServOrderAllocStatus@65(VAR ServHeader@1000 : Record 5900);
     VAR
       ServOrderAlloc@1001 : Record 5950;
@@ -292,6 +300,7 @@
         UNTIL ServOrderAlloc.NEXT = 0;
     END;
 
+    [External]
     PROCEDURE SetServLineAllocStatus@6(VAR ServLine@1000 : Record 5902);
     VAR
       ServOrderAlloc@1002 : Record 5950;

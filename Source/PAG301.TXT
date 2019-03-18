@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=30.10.16;
+    Date=21.12.17;
     Time=12:00:00;
-    Version List=NAVW110.00,FN9.02,KS;
+    Version List=NAVW111.00.00.19846;
   }
   PROPERTIES
   {
@@ -59,18 +59,21 @@
     { 6   ;2   ;Field     ;
                 ToolTipML=[DEU=Legt die Lieferadresse fest.;
                            ENU=Specifies the ship-to address.];
+                ApplicationArea=#Advanced;
                 SourceExpr=Address;
                 Visible=FALSE }
 
     { 27  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt zusätzliche Adressinformationen an.;
                            ENU=Specifies additional address information.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Address 2";
                 Visible=FALSE }
 
     { 13  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt die Postleitzahl der Adresse an.;
-                           ENU=Specifies the postal code of the address.];
+                ToolTipML=[DEU=Gibt die Postleitzahl an.;
+                           ENU=Specifies the postal code.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Post Code";
                 Visible=FALSE }
 
@@ -81,45 +84,38 @@
                 SourceExpr=City }
 
     { 15  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt den Länder-/Regionscode des Empfängers an.;
-                           ENU=Specifies the recipient's country/region code.];
+                ToolTipML=[DEU=Gibt das Land/die Region der Adresse an.;
+                           ENU=Specifies the country/region of the address.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Country/Region Code";
                 Visible=FALSE }
 
     { 17  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Telefonnummer des Empfängers an.;
                            ENU=Specifies the recipient's telephone number.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Phone No.";
                 Visible=FALSE }
 
     { 19  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Faxnummer des Empfängers an.;
                            ENU=Specifies the recipient's fax number.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Fax No.";
                 Visible=FALSE }
 
     { 21  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Namen der Kontaktperson für Lieferungen an diese Adresse an.;
                            ENU=Specifies the name of the person you contact about orders shipped to this address.];
+                ApplicationArea=#Advanced;
                 SourceExpr=Contact;
                 Visible=FALSE }
 
     { 23  ;2   ;Field     ;
                 ToolTipML=[DEU=Legt den Lagerortcode fest, der für den Empfänger verwendet werden soll.;
                            ENU=Specifies the location code to be used for the recipient.];
-                SourceExpr="Location Code";
-                Visible=TRUE }
-
-    { 5079202;2;Field     ;
-                SourceExpr="Distribution Center" }
-
-    { 5079201;2;Field     ;
-                SourceExpr="Source Ship-to-Addr. Cust. No.";
-                Editable=FALSE }
-
-    { 5079200;2;Field     ;
-                SourceExpr="Source Ship-to Code";
-                Editable=FALSE }
+                ApplicationArea=#Location;
+                SourceExpr="Location Code" }
 
     { 1900000007;0;Container;
                 ContainerType=FactBoxArea }
@@ -139,11 +135,6 @@
   {
 
     BEGIN
-    {
-      Fashion KS
-
-      BEDAV SF 14.03.16 Struktur
-    }
     END.
   }
 }

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -74,6 +74,7 @@
       Fetched@1000 : Boolean;
       TemplateTypeErr@1001 : TextConst '@@@="%1..5 lists Type=General,Purchases,Payments,Sales,Cash Receipts";DEU=Nur Fibu Buch.-Blatt-Vorlagen vom Typ %1, %2, %3, %4 oder %5 sind zulässig.;ENU=Only General Journal Templates of type %1, %2, %3, %4, or %5 are allowed.';
 
+    [External]
     PROCEDURE Fetch@1();
     BEGIN
       IF Fetched THEN

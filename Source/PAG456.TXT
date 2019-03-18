@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=26.09.17;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00.00.18609;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -81,6 +81,7 @@
                            ENU=Starting Date];
                 ToolTipML=[DEU=Gibt das Datum an, ab dem diese Zeile gilt.;
                            ENU=Specifies the date from which this line applies.];
+                ApplicationArea=#Advanced;
                 SourceExpr=StartDate;
                 Visible=FALSE;
                 Editable=FALSE;
@@ -149,6 +150,7 @@
                            ENU=Warning No.];
                 ToolTipML=[DEU=Gibt den Namen der Sprache des Diagramms an.;
                            ENU=Specifies the language name of the chart memo.];
+                ApplicationArea=#Advanced;
                 SourceExpr=WarningNo;
                 Visible=FALSE;
                 Editable=FALSE;
@@ -162,6 +164,7 @@
                            ENU=Increment-by No.];
                 ToolTipML=[DEU=Gibt die Intervallgröße an, um die die Nummern in der Serie jeweils erhöht werden soll.;
                            ENU=Specifies a number that represents the size of the interval by which the numbers in the series are spaced.];
+                ApplicationArea=#Advanced;
                 SourceExpr=IncrementByNo;
                 Visible=FALSE;
                 Editable=FALSE;

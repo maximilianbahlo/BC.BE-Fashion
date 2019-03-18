@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -27,13 +27,16 @@
   }
   FIELDGROUPS
   {
+    { 1   ;DropDown            ;Name                                     }
+    { 2   ;Brick               ;Name,Value                               }
   }
   CODE
   {
     VAR
       TemporaryErr@1000 : TextConst 'DEU=Der Datensatz muss temporär sein.;ENU=The record must be temporary.';
 
-    PROCEDURE AddNewEntry@1(NewName@1000 : Text[250];NewValue@1001 : Text[250]);
+    [External]
+    PROCEDURE AddNewEntry@1001(NewName@1000 : Text[250];NewValue@1001 : Text[250]);
     VAR
       NewID@1002 : Integer;
     BEGIN

@@ -2,23 +2,25 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=26.09.17;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVDACH10.00.00.18609;
+    Version List=NAVDACH11.00;
   }
   PROPERTIES
   {
     CaptionML=[DEU=Intrastat - Diskette DE;
                ENU=Intrastat - Disk Tax Auth DE];
     ProcessingOnly=Yes;
-    OnPreReport=BEGIN
+    OnPreReport=VAR
+                  IntraJnlManagement@1140000 : Codeunit 350;
+                BEGIN
                   IntrastatJnlLine4.COPYFILTERS("Intrastat Jnl. Line");
                   CompanyInfo.GET;
                   CompanyInfo.TESTFIELD("Registration No.");
                   CompanyInfo.TESTFIELD("Sales Authorized No.");
                   CompanyInfo.TESTFIELD("Purch. Authorized No.");
                   IF Path = '' THEN
-                    Path := Text1140002
+                    Path := IntraJnlManagement.GetDefaultSaveFolderPath
                   ELSE
                     IF COPYSTR(Path,STRLEN(Path),1) <> '\' THEN
                       Path := Path + '\';
@@ -151,7 +153,7 @@
                                 END;
 
                OnPostDataItem=VAR
-                                SilentDownload@1140000 : Boolean;
+                                CancelDownload@1140000 : Boolean;
                               BEGIN
                                 IF IntrastatJnlLine6."Internal Ref. No." <> '' THEN
                                   WriteReceiptFile;
@@ -166,10 +168,8 @@
                                 IntraFile.TRUNC;
                                 IntraFile.CLOSE;
 
-                                OnBeforeDownloadReceipt(SilentDownload);
-                                IF SilentDownload THEN
-                                  FileMgt.DownloadToFile(FilenameForReceipts,ToFile)
-                                ELSE
+                                OnBeforeDownloadReceipt(FilenameForReceipts,CancelDownload);
+                                IF NOT CancelDownload THEN
                                   DOWNLOAD(FilenameForReceipts,'',Path,'',ToFile);
                               END;
 
@@ -224,7 +224,7 @@
                                 END;
 
                OnPostDataItem=VAR
-                                SilentDownload@1140000 : Boolean;
+                                CancelDownload@1140000 : Boolean;
                               BEGIN
                                 IF IntrastatJnlLine6."Internal Ref. No." <> '' THEN
                                   WriteShipmentFile;
@@ -237,10 +237,8 @@
                                 IntraFile.TRUNC;
                                 IntraFile.CLOSE;
 
-                                OnBeforeDownloadShipment(SilentDownload);
-                                IF SilentDownload THEN
-                                  FileMgt.DownloadToFile(FilenameForShipments,ToFile)
-                                ELSE
+                                OnBeforeDownloadShipment(FilenameForShipments,CancelDownload);
+                                IF NOT CancelDownload THEN
                                   DOWNLOAD(FilenameForShipments,'',Path,'',ToFile);
 
                                 "Intrastat Jnl. Batch".Reported := TRUE;
@@ -256,9 +254,11 @@
     PROPERTIES
     {
       SaveValues=Yes;
-      OnOpenPage=BEGIN
+      OnOpenPage=VAR
+                   IntraJnlManagement@1140000 : Codeunit 350;
+                 BEGIN
                    IF Path = '' THEN
-                     Path := Text1140002;
+                     Path := IntraJnlManagement.GetDefaultSaveFolderPath;
                  END;
 
     }
@@ -274,6 +274,8 @@
       { 1   ;2   ;Field     ;
                   CaptionML=[DEU=Pfad;
                              ENU=Path];
+                  ToolTipML=[DEU=Gibt den Speicherort des Datenträgers an.;
+                             ENU=Specifies the location of the disk.];
                   ApplicationArea=#Basic,#Suite;
                   SourceExpr=Path }
 
@@ -287,7 +289,6 @@
     VAR
       Text001@1001 : TextConst 'DEU=ABCDEFGHIJKLMNOPQRSTUVWXYZ/-.+;ENU=ABCDEFGHIJKLMNOPQRSTUVWXYZ/-.+';
       Text003@1003 : TextConst 'DEU=%1 kann nicht in einem Feld der Länge %2 angezeigt werden.;ENU=It is not possible to display %1 in a field with a length of %2.';
-      Text1140002@1140002 : TextConst 'DEU=A:\;ENU=A:\';
       Text1140003@1140003 : TextConst 'DEU=.ASC;ENU=.ASC';
       Text1140006@1140006 : TextConst 'DEU=%1 kann nicht in einem Feld der Länge %2 angezeigt werden.;ENU=It is not possible to display %1 in a field with a length of %2.';
       IntrastatJnlLine4@1005 : Record 263;
@@ -300,7 +301,7 @@
       IntraReferenceNo@1010 : Text[10];
       CompoundField@1011 : Text[70];
       TempCompoundField@1012 : Text[70];
-      Path@1140012 : Text[250];
+      Path@1140012 : Text;
       FilenameForShipments@1140019 : Text;
       FilenameForReceipts@1140020 : Text;
       TempType@1013 : Integer;
@@ -344,6 +345,8 @@
       ELSE
         QuantityText := '';
 
+      CheckIntrastatJournalLine(IntrastatJnlLine6);
+
       IntraFile.WRITE(
         FORMAT(
           '11' + COPYSTR(IntrastatJnlLine6."Internal Ref. No.",3,2) + '00' +
@@ -370,6 +373,8 @@
       ELSE
         QuantityText := '';
 
+      CheckIntrastatJournalLine(IntrastatJnlLine6);
+
       IntraFile.WRITE(
         FORMAT(
           '22' + ' ' +
@@ -388,13 +393,22 @@
           FORMAT("Intrastat Jnl. Batch"."Currency Identifier",1),128));
     END;
 
+    LOCAL PROCEDURE CheckIntrastatJournalLine@1140003(IntrastatJnlLineSource@1140000 : Record 263);
+    VAR
+      IntrastatJnlLine@1140001 : Record 263;
+    BEGIN
+      IntrastatJnlLine := IntrastatJnlLineSource;
+      IntrastatJnlLine."Total Weight" := ROUND(IntrastatJnlLine."Total Weight",1);
+      IntrastatJnlLine.TESTFIELD("Total Weight");
+    END;
+
     [Integration]
-    LOCAL PROCEDURE OnBeforeDownloadReceipt@1140005(VAR SilentDownload@1140000 : Boolean);
+    LOCAL PROCEDURE OnBeforeDownloadReceipt@1140014(FileName@1140000 : Text;VAR Cancel@1140001 : Boolean);
     BEGIN
     END;
 
     [Integration]
-    LOCAL PROCEDURE OnBeforeDownloadShipment@1140006(VAR SilentDownload@1140000 : Boolean);
+    LOCAL PROCEDURE OnBeforeDownloadShipment@1140018(FileName@1140000 : Text;VAR Cancel@1140001 : Boolean);
     BEGIN
     END;
 

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.11.16;
+    Date=21.12.17;
     Time=12:00:00;
-    Version List=NAVW110.00,OPP10.00;
+    Version List=NAVW111.00.00.19846;
   }
   PROPERTIES
   {
@@ -26,17 +26,10 @@
     OnNewRecord=BEGIN
                   UpdateAllocationAmount;
                   CLEAR(ShortcutDimCode);
-                  // gbedv EA ---------------------------------------------------- BEGIN
-                  IF OPplusEnabled THEN
-                    IF xRec."Account No." <> '' THEN BEGIN
-                      VALIDATE("Account No.",xRec."Account No.");
-                      CurrPage.UPDATE(FALSE);
-                    END;
-                  // gbedv EA ---------------------------------------------------- END
                 END;
 
     OnAfterGetCurrRecord=BEGIN
-                            UpdateAllocationAmount;
+                           UpdateAllocationAmount;
                          END;
 
     ActionList=ACTIONS
@@ -52,8 +45,8 @@
                       ShortCutKey=Shift+Ctrl+D;
                       CaptionML=[DEU=Dimensionen;
                                  ENU=Dimensions];
-                      ToolTipML=[DEU=Zeigt Dimensionen an oder bearbeitet sie, wie etwa einen Bereich, ein Projekt oder eine Abteilung, die Sie Verkaufs- oder Einkaufsbelegen zuweisen können, um die Kosten zu verteilen und den Transaktionsverlauf zu analysieren.;
-                                 ENU=View or edits dimensions, such as area, project, or department, that you can assign to sales and purchase documents to distribute costs and analyze transaction history.];
+                      ToolTipML=[DEU=Zeigt Dimensionen an oder bearbeitet Dimensionen, wie etwa eines Bereichs, eines Projekts oder einer Abteilung, die Sie Verkaufs- oder Einkaufsbelegen zuweisen können, um die Kosten zu verteilen und den Transaktionsverlauf zu analysieren.;
+                                 ENU=View or edit dimensions, such as area, project, or department, that you can assign to sales and purchase documents to distribute costs and analyze transaction history.];
                       ApplicationArea=#Suite;
                       Image=Dimensions;
                       OnAction=BEGIN
@@ -86,8 +79,7 @@
                       RunPageView=SORTING(G/L Account No.);
                       RunPageLink=G/L Account No.=FIELD(Account No.);
                       Promoted=No;
-                      Image=GLRegisters;
-                      PromotedCategory=Process }
+                      Image=GLRegisters }
     }
   }
   CONTROLS
@@ -116,18 +108,21 @@
                 SourceExpr="Account Name" }
 
     { 8   ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt den Dimensionswertcode an, der in der Zuordnung gebucht wird.;
-                           ENU=Specifies the dimension value code posted to the allocation.];
+                ToolTipML=[DEU=Gibt den Code für Shortcutdimension 1 an (einer der zwei globalen Dimensionscodes, die Sie im Fenster "Finanzbuchhaltung Einrichtung" eingerichtet haben).;
+                           ENU=Specifies the code for Shortcut Dimension 1, which is one of two global dimension codes that you set up in the General Ledger Setup window.];
+                ApplicationArea=#Dimensions;
                 SourceExpr="Shortcut Dimension 1 Code";
                 Visible=FALSE }
 
     { 10  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt den Dimensionswertcode an, der in der Zuordnung gebucht wird.;
-                           ENU=Specifies the dimension value code posted to the allocation.];
+                ToolTipML=[DEU=Gibt den Code für Shortcutdimension 2 an (einer der zwei globalen Dimensionscodes, die Sie im Fenster "Finanzbuchhaltung Einrichtung" eingerichtet haben).;
+                           ENU=Specifies the code for Shortcut Dimension 2, which is one of two global dimension codes that you set up in the General Ledger Setup window.];
+                ApplicationArea=#Dimensions;
                 SourceExpr="Shortcut Dimension 2 Code";
                 Visible=FALSE }
 
     { 300 ;2   ;Field     ;
+                ApplicationArea=#Dimensions;
                 SourceExpr=ShortcutDimCode[3];
                 CaptionClass='1,2,3';
                 TableRelation="Dimension Value".Code WHERE (Global Dimension No.=CONST(3),
@@ -140,6 +135,7 @@
                             }
 
     { 302 ;2   ;Field     ;
+                ApplicationArea=#Dimensions;
                 SourceExpr=ShortcutDimCode[4];
                 CaptionClass='1,2,4';
                 TableRelation="Dimension Value".Code WHERE (Global Dimension No.=CONST(4),
@@ -152,6 +148,7 @@
                             }
 
     { 304 ;2   ;Field     ;
+                ApplicationArea=#Dimensions;
                 SourceExpr=ShortcutDimCode[5];
                 CaptionClass='1,2,5';
                 TableRelation="Dimension Value".Code WHERE (Global Dimension No.=CONST(5),
@@ -164,6 +161,7 @@
                             }
 
     { 306 ;2   ;Field     ;
+                ApplicationArea=#Dimensions;
                 SourceExpr=ShortcutDimCode[6];
                 CaptionClass='1,2,6';
                 TableRelation="Dimension Value".Code WHERE (Global Dimension No.=CONST(6),
@@ -176,6 +174,7 @@
                             }
 
     { 308 ;2   ;Field     ;
+                ApplicationArea=#Dimensions;
                 SourceExpr=ShortcutDimCode[7];
                 CaptionClass='1,2,7';
                 TableRelation="Dimension Value".Code WHERE (Global Dimension No.=CONST(7),
@@ -188,6 +187,7 @@
                             }
 
     { 310 ;2   ;Field     ;
+                ApplicationArea=#Dimensions;
                 SourceExpr=ShortcutDimCode[8];
                 CaptionClass='1,2,8';
                 TableRelation="Dimension Value".Code WHERE (Global Dimension No.=CONST(8),
@@ -200,32 +200,34 @@
                             }
 
     { 4   ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt die Buchungsart an, die für den Posten in der Verteilungs Buch.-Blattzeile gilt.;
-                           ENU=Specifies the general posting type that applies to the entry on the allocation journal line.];
+                ToolTipML=[DEU=Gibt den Typ der Transaktion an.;
+                           ENU=Specifies the type of transaction.];
                 ApplicationArea=#Suite;
                 SourceExpr="Gen. Posting Type" }
 
     { 31  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt die Geschäftsbuchungsgruppe an, die bei der Buchung des Postens in der Buch.-Blattzeile verwendet wird.;
-                           ENU=Specifies the general business posting group that will be used when you post the entry on the journal line.];
+                ToolTipML=[DEU=Gibt den Handelstyp des Kreditors oder Debitors an, um Transaktionen für diesen Geschäftspartner mit dem entsprechenden Sachkonto entsprechend der Buchungsmatrix Einrichtung zu verknüpfen.;
+                           ENU=Specifies the vendor's or customer's trade type to link transactions made for this business partner with the appropriate general ledger account according to the general posting setup.];
                 ApplicationArea=#Suite;
                 SourceExpr="Gen. Bus. Posting Group" }
 
     { 6   ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt die Produktbuchungsgruppe an, die bei der Buchung des Postens in der Buch.-Blattzeile verwendet wird.;
-                           ENU=Specifies the general product posting group that will be used when you post the entry on the journal line.];
+                ToolTipML=[DEU=Gibt den Produkttyp des Artikels an, um Transaktionen für diesen Artikel mit dem entsprechenden Sachkonto entsprechend der Buchungsmatrix Einrichtung zu verknüpfen.;
+                           ENU=Specifies the item's product type to link transactions made for this item with the appropriate general ledger account according to the general posting setup.];
                 ApplicationArea=#Suite;
                 SourceExpr="Gen. Prod. Posting Group" }
 
     { 29  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt den MwSt.-Geschäftsbuchungsgruppencode an, der bei der Buchung des Postens in der Buch.-Blattzeile verwendet wird.;
-                           ENU=Specifies the VAT business posting group code that will be used when you post the entry on the journal line.];
+                ToolTipML=[DEU=Gibt die MwSt.-Erklärung des beteiligten Debitors oder Kreditors an, um Transaktionen für diesen Datensatz mit dem entsprechenden Sachkonto entsprechend der MwSt.-Buchungsmatrix Einrichtung zu verknüpfen.;
+                           ENU=Specifies the VAT specification of the involved customer or vendor to link transactions made for this record with the appropriate general ledger account according to the VAT posting setup.];
+                ApplicationArea=#Advanced;
                 SourceExpr="VAT Bus. Posting Group";
                 Visible=FALSE }
 
     { 35  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt den Code der MwSt.-Produktbuchungsgruppe an, der bei der Buchung des Postens in der Buch.-Blattzeile verwendet wird.;
-                           ENU=Specifies the code of the VAT product posting group that will be used when you post the entry on the journal line.];
+                ToolTipML=[DEU=Gibt die MwSt.-Angabe des beteiligten Artikels bzw. der Ressource an, um Transaktionen für diesen Datensatz mit dem entsprechenden Sachkonto entsprechend der MwSt.-Buchungsmatrix Einrichtung zu verknüpfen.;
+                           ENU=Specifies the VAT specification of the involved item or resource to link transactions made for this record with the appropriate general ledger account according to the VAT posting setup.];
+                ApplicationArea=#Advanced;
                 SourceExpr="VAT Prod. Posting Group";
                 Visible=FALSE }
 
@@ -263,34 +265,6 @@
 
     { 1902205101;2;Group  ;
                 GroupType=FixedLayout }
-
-    { 5157805;3;Group     ;
-                CaptionML=[DEU=Gesamtbetrag;
-                           ENU=Total Amount];
-                Visible=OPplusEnabled }
-
-    { 5157804;4;Field     ;
-                CaptionML=[DEU=Verteilungsbetrag;
-                           ENU=AllocationAmount];
-                SourceExpr=FORMAT(TotalAmount,0,'<Sign><Integer Thousand><Decimals,3>');
-                AutoFormatType=1;
-                AutoFormatExpr=GetCurrencyCode;
-                Visible=OPplusEnabled;
-                Editable=FALSE }
-
-    { 5157803;3;Group     ;
-                CaptionML=[DEU=Restbetrag;
-                           ENU=Remaining Amount];
-                Visible=OPplusEnabled }
-
-    { 5157802;4;Field     ;
-                CaptionML=[DEU=Restbetrag;
-                           ENU=Remaining Amount];
-                SourceExpr=FORMAT(TotalAmount - (TotalAllocationAmount + Amount - xRec.Amount),0,'<Sign><Integer Thousand><Decimals,3>');
-                AutoFormatType=1;
-                AutoFormatExpr=GetCurrencyCode;
-                Visible=OPplusEnabled;
-                Editable=FALSE }
 
     { 1903867001;3;Group  ;
                 CaptionML=[DEU=Betrag;
@@ -349,9 +323,6 @@
       ShortcutDimCode@1004 : ARRAY [8] OF Code[20];
       AllocationAmountVisible@19037614 : Boolean INDATASET;
       TotalAllocationAmountVisible@19015479 : Boolean INDATASET;
-      "+++OPplus+++"@5157803 : Integer;
-      OPplusEnabled@5157802 : Boolean INDATASET;
-      TotalAmount@5157804 : Decimal;
 
     LOCAL PROCEDURE UpdateAllocationAmount@3();
     VAR
@@ -401,30 +372,7 @@
       CurrPage.UPDATE(FALSE);
     END;
 
-    PROCEDURE "++++OPplus++++"@5157802();
     BEGIN
-    END;
-
-    PROCEDURE SetTotalAmount@5157803(_TotalAmount@5157802 : Decimal);
-    BEGIN
-      // gbedv EA ---------------------------------------------------- BEGIN
-      TotalAmount := _TotalAmount;
-      OPplusEnabled := TRUE;
-      // gbedv EA ---------------------------------------------------- END
-    END;
-
-    BEGIN
-    {
-      -----------------------------------------------------
-      (c) gbedv, OPplus, All rights reserved
-
-      No.  Date       changed
-      -----------------------------------------------------
-      EA   03.07.15   Extended Application
-                      - New Group-Fields added
-                      - New function added
-      -----------------------------------------------------
-    }
     END.
   }
 }

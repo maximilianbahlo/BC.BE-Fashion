@@ -1,10 +1,10 @@
-﻿OBJECT Page 2128 O365 Email Settings
+﻿OBJECT Page 2128 O365 Email CC and BCC Settings
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -25,7 +25,7 @@
                            ENU=CC List];
                 ToolTipML=[DEU=Liste der CC-Empfänger auf alle neuen Rechnungen;
                            ENU=List of CC recipients on all new invoices];
-                ApplicationArea=#Basic,#Suite;
+                ApplicationArea=#Basic,#Suite,#Invoicing;
                 PagePartID=Page2126;
                 PartType=Page }
 
@@ -35,7 +35,7 @@
                            ENU=BCC List];
                 ToolTipML=[DEU=Liste der BCC-Empfänger auf alle neuen Rechnungen;
                            ENU=List of BCC recipients on all new invoices];
-                ApplicationArea=#Basic,#Suite;
+                ApplicationArea=#Basic,#Suite,#Invoicing;
                 PagePartID=Page2127;
                 PartType=Page }
 

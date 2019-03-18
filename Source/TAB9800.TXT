@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -17,7 +17,7 @@
                                                               ENU=Session ID] }
     { 3   ;   ;Object Type         ;Option        ;CaptionML=[DEU=Objektart;
                                                               ENU=Object Type];
-                                                   OptionCaptionML=[DEU=Table Data,Table,,Report,,Codeunit,XMLport,MenuSuite,Page,Query,System;
+                                                   OptionCaptionML=[DEU=Tabellendaten,Tabelle,,Bericht,,Codeunit,XMLport,MenuSuite,Seite,Abfrage,System;
                                                                     ENU=Table Data,Table,,Report,,Codeunit,XMLport,MenuSuite,Page,Query,System];
                                                    OptionString=Table Data,Table,,Report,,Codeunit,XMLport,MenuSuite,Page,Query,System }
     { 4   ;   ;Object ID           ;Integer       ;TableRelation=IF (Object Type=CONST(Table Data)) AllObj."Object ID" WHERE (Object Type=CONST(Table))

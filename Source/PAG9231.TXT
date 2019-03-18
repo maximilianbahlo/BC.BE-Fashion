@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=21.12.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00.00.19846;
   }
   PROPERTIES
   {
@@ -13,7 +13,7 @@
                ENU=Items by Location Matrix];
     LinksAllowed=No;
     SourceTable=Table27;
-    PageType=List;
+    PageType=ListPart;
     OnInit=BEGIN
              Field32Visible := TRUE;
              Field31Visible := TRUE;
@@ -57,17 +57,17 @@
                        MATRIX_CurrentColumnOrdinal@1018 : Integer;
                      BEGIN
                        MATRIX_CurrentColumnOrdinal := 0;
-                       IF MatrixRecord.FIND('-') THEN
+                       IF TempMatrixLocation.FINDSET THEN
                          REPEAT
                            MATRIX_CurrentColumnOrdinal := MATRIX_CurrentColumnOrdinal + 1;
                            MATRIX_OnAfterGetRecord(MATRIX_CurrentColumnOrdinal);
-                         UNTIL (MatrixRecord.NEXT(1) = 0) OR (MATRIX_CurrentColumnOrdinal = MATRIX_NoOfMatrixColumns);
+                         UNTIL (TempMatrixLocation.NEXT = 0) OR (MATRIX_CurrentColumnOrdinal = MATRIX_NoOfMatrixColumns);
                      END;
 
     ActionList=ACTIONS
     {
-      { 1900000003;0 ;ActionContainer;
-                      ActionContainerType=RelatedInformation }
+      { 1900000003;  ;ActionContainer;
+                      ActionContainerType=ActionItems }
       { 10      ;1   ;ActionGroup;
                       CaptionML=[DEU=Arti&kel;
                                  ENU=&Item];
@@ -80,6 +80,9 @@
                       Name=<Action3>;
                       CaptionML=[DEU=Ereignis;
                                  ENU=Event];
+                      ToolTipML=[DEU=Zeigt an, wie sich die tatsächliche und voraussichtliche verfügbare Menge eines Artikels im Laufe der Zeit gemäß den Angebots- und Nachfrageereignissen entwickelt.;
+                                 ENU=View how the actual and the projected available balance of an item will develop over time according to supply and demand events.];
+                      ApplicationArea=#Location;
                       Image=Event;
                       OnAction=BEGIN
                                  ItemAvailFormsMgt.ShowItemAvailFromItem(Rec,ItemAvailFormsMgt.ByEvent);
@@ -88,6 +91,9 @@
       { 12      ;3   ;Action    ;
                       CaptionML=[DEU=Periode;
                                  ENU=Period];
+                      ToolTipML=[DEU=Zeigt die voraussichtliche Menge des Artikels im Lauf der Zeit für Zeiträume an, wie etwa nach Tag, Woche oder Monat.;
+                                 ENU=Show the projected quantity of the item over time according to time periods, such as day, week, or month.];
+                      ApplicationArea=#Location;
                       RunObject=Page 157;
                       RunPageLink=No.=FIELD(No.),
                                   Global Dimension 1 Filter=FIELD(Global Dimension 1 Filter),
@@ -99,6 +105,9 @@
       { 13      ;3   ;Action    ;
                       CaptionML=[DEU=Variante;
                                  ENU=Variant];
+                      ToolTipML=[DEU=Zeigt die Varianten des Artikels an, oder ermöglicht deren Bearbeitung. Anstatt jede Farbe eines Artikels als separaten Artikel anzulegen, können Sie die verschiedenen Farben als Varianten des Artikels einrichten.;
+                                 ENU=View or edit the item's variants. Instead of setting up each color of an item as a separate item, you can set up the various colors as variants of the item.];
+                      ApplicationArea=#Advanced;
                       RunObject=Page 5414;
                       RunPageLink=No.=FIELD(No.),
                                   Global Dimension 1 Filter=FIELD(Global Dimension 1 Filter),
@@ -110,6 +119,9 @@
       { 14      ;3   ;Action    ;
                       CaptionML=[DEU=Lagerort;
                                  ENU=Location];
+                      ToolTipML=[DEU=Zeigt die tatsächliche und die voraussichtliche Menge eines Artikels nach Lagerort an.;
+                                 ENU=View the actual and projected quantity of the item per location.];
+                      ApplicationArea=#Location;
                       RunObject=Page 492;
                       RunPageLink=No.=FIELD(No.),
                                   Global Dimension 1 Filter=FIELD(Global Dimension 1 Filter),
@@ -121,6 +133,9 @@
       { 6       ;3   ;Action    ;
                       CaptionML=[DEU=Stücklistenebene;
                                  ENU=BOM Level];
+                      ToolTipML=[DEU=Zeigt die Verfügbarkeitszahlen für Stücklistenartikel an, die angeben, wie viele Einheiten eines übergeordneten Elements Sie auf Basis der Verfügbarkeit von untergeordneten Elementen erstellen können.;
+                                 ENU=View availability figures for items on bills of materials that show how many units of a parent item you can make based on the availability of child items.];
+                      ApplicationArea=#Advanced;
                       Image=BOMLevel;
                       OnAction=BEGIN
                                  ItemAvailFormsMgt.ShowItemAvailFromItem(Rec,ItemAvailFormsMgt.ByEvent);
@@ -137,17 +152,20 @@
                 GroupType=Repeater }
 
     { 2   ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt die Nummer des Artikels an.;
-                           ENU=Specifies the number of the item.];
+                ToolTipML=[DEU=Gibt die Nummer des beteiligten Postens oder Datensatz entsprechend der festgelegten Nummernserie an.;
+                           ENU=Specifies the number of the involved entry or record, according to the specified number series.];
+                ApplicationArea=#Location;
                 SourceExpr="No." }
 
     { 4   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt eine Beschreibung des Artikels an.;
                            ENU=Specifies a description of the item.];
+                ApplicationArea=#Location;
                 SourceExpr=Description }
 
     { 1008;2   ;Field     ;
                 Name=Field1;
+                ApplicationArea=#Location;
                 DecimalPlaces=0:5;
                 BlankNumbers=BlankZero;
                 SourceExpr=MATRIX_CellData[1];
@@ -160,6 +178,7 @@
 
     { 1009;2   ;Field     ;
                 Name=Field2;
+                ApplicationArea=#Location;
                 DecimalPlaces=0:5;
                 BlankNumbers=BlankZero;
                 SourceExpr=MATRIX_CellData[2];
@@ -172,6 +191,7 @@
 
     { 1010;2   ;Field     ;
                 Name=Field3;
+                ApplicationArea=#Location;
                 DecimalPlaces=0:5;
                 BlankNumbers=BlankZero;
                 SourceExpr=MATRIX_CellData[3];
@@ -184,6 +204,7 @@
 
     { 1011;2   ;Field     ;
                 Name=Field4;
+                ApplicationArea=#Location;
                 DecimalPlaces=0:5;
                 BlankNumbers=BlankZero;
                 SourceExpr=MATRIX_CellData[4];
@@ -196,6 +217,7 @@
 
     { 1012;2   ;Field     ;
                 Name=Field5;
+                ApplicationArea=#Location;
                 DecimalPlaces=0:5;
                 BlankNumbers=BlankZero;
                 SourceExpr=MATRIX_CellData[5];
@@ -208,6 +230,7 @@
 
     { 1013;2   ;Field     ;
                 Name=Field6;
+                ApplicationArea=#Location;
                 DecimalPlaces=0:5;
                 BlankNumbers=BlankZero;
                 SourceExpr=MATRIX_CellData[6];
@@ -220,6 +243,7 @@
 
     { 1014;2   ;Field     ;
                 Name=Field7;
+                ApplicationArea=#Location;
                 DecimalPlaces=0:5;
                 BlankNumbers=BlankZero;
                 SourceExpr=MATRIX_CellData[7];
@@ -232,6 +256,7 @@
 
     { 1015;2   ;Field     ;
                 Name=Field8;
+                ApplicationArea=#Location;
                 DecimalPlaces=0:5;
                 BlankNumbers=BlankZero;
                 SourceExpr=MATRIX_CellData[8];
@@ -244,6 +269,7 @@
 
     { 1016;2   ;Field     ;
                 Name=Field9;
+                ApplicationArea=#Location;
                 DecimalPlaces=0:5;
                 BlankNumbers=BlankZero;
                 SourceExpr=MATRIX_CellData[9];
@@ -256,6 +282,7 @@
 
     { 1017;2   ;Field     ;
                 Name=Field10;
+                ApplicationArea=#Location;
                 DecimalPlaces=0:5;
                 BlankNumbers=BlankZero;
                 SourceExpr=MATRIX_CellData[10];
@@ -268,6 +295,7 @@
 
     { 1018;2   ;Field     ;
                 Name=Field11;
+                ApplicationArea=#Location;
                 DecimalPlaces=0:5;
                 BlankNumbers=BlankZero;
                 SourceExpr=MATRIX_CellData[11];
@@ -280,6 +308,7 @@
 
     { 1019;2   ;Field     ;
                 Name=Field12;
+                ApplicationArea=#Location;
                 DecimalPlaces=0:5;
                 BlankNumbers=BlankZero;
                 SourceExpr=MATRIX_CellData[12];
@@ -292,6 +321,7 @@
 
     { 1020;2   ;Field     ;
                 Name=Field13;
+                ApplicationArea=#Location;
                 DecimalPlaces=0:5;
                 BlankNumbers=BlankZero;
                 SourceExpr=MATRIX_CellData[13];
@@ -304,6 +334,7 @@
 
     { 1021;2   ;Field     ;
                 Name=Field14;
+                ApplicationArea=#Location;
                 DecimalPlaces=0:5;
                 BlankNumbers=BlankZero;
                 SourceExpr=MATRIX_CellData[14];
@@ -316,6 +347,7 @@
 
     { 1022;2   ;Field     ;
                 Name=Field15;
+                ApplicationArea=#Location;
                 DecimalPlaces=0:5;
                 BlankNumbers=BlankZero;
                 SourceExpr=MATRIX_CellData[15];
@@ -328,6 +360,7 @@
 
     { 1023;2   ;Field     ;
                 Name=Field16;
+                ApplicationArea=#Location;
                 DecimalPlaces=0:5;
                 BlankNumbers=BlankZero;
                 SourceExpr=MATRIX_CellData[16];
@@ -340,6 +373,7 @@
 
     { 1024;2   ;Field     ;
                 Name=Field17;
+                ApplicationArea=#Location;
                 DecimalPlaces=0:5;
                 BlankNumbers=BlankZero;
                 SourceExpr=MATRIX_CellData[17];
@@ -352,6 +386,7 @@
 
     { 1025;2   ;Field     ;
                 Name=Field18;
+                ApplicationArea=#Location;
                 DecimalPlaces=0:5;
                 BlankNumbers=BlankZero;
                 SourceExpr=MATRIX_CellData[18];
@@ -364,6 +399,7 @@
 
     { 1026;2   ;Field     ;
                 Name=Field19;
+                ApplicationArea=#Location;
                 DecimalPlaces=0:5;
                 BlankNumbers=BlankZero;
                 SourceExpr=MATRIX_CellData[19];
@@ -376,6 +412,7 @@
 
     { 1027;2   ;Field     ;
                 Name=Field20;
+                ApplicationArea=#Location;
                 DecimalPlaces=0:5;
                 BlankNumbers=BlankZero;
                 SourceExpr=MATRIX_CellData[20];
@@ -388,6 +425,7 @@
 
     { 1028;2   ;Field     ;
                 Name=Field21;
+                ApplicationArea=#Location;
                 DecimalPlaces=0:5;
                 BlankNumbers=BlankZero;
                 SourceExpr=MATRIX_CellData[21];
@@ -400,6 +438,7 @@
 
     { 1029;2   ;Field     ;
                 Name=Field22;
+                ApplicationArea=#Location;
                 DecimalPlaces=0:5;
                 BlankNumbers=BlankZero;
                 SourceExpr=MATRIX_CellData[22];
@@ -412,6 +451,7 @@
 
     { 1030;2   ;Field     ;
                 Name=Field23;
+                ApplicationArea=#Location;
                 DecimalPlaces=0:5;
                 BlankNumbers=BlankZero;
                 SourceExpr=MATRIX_CellData[23];
@@ -424,6 +464,7 @@
 
     { 1031;2   ;Field     ;
                 Name=Field24;
+                ApplicationArea=#Location;
                 DecimalPlaces=0:5;
                 BlankNumbers=BlankZero;
                 SourceExpr=MATRIX_CellData[24];
@@ -436,6 +477,7 @@
 
     { 1032;2   ;Field     ;
                 Name=Field25;
+                ApplicationArea=#Location;
                 DecimalPlaces=0:5;
                 BlankNumbers=BlankZero;
                 SourceExpr=MATRIX_CellData[25];
@@ -448,6 +490,7 @@
 
     { 1033;2   ;Field     ;
                 Name=Field26;
+                ApplicationArea=#Location;
                 DecimalPlaces=0:5;
                 BlankNumbers=BlankZero;
                 SourceExpr=MATRIX_CellData[26];
@@ -460,6 +503,7 @@
 
     { 1034;2   ;Field     ;
                 Name=Field27;
+                ApplicationArea=#Location;
                 DecimalPlaces=0:5;
                 BlankNumbers=BlankZero;
                 SourceExpr=MATRIX_CellData[27];
@@ -472,6 +516,7 @@
 
     { 1035;2   ;Field     ;
                 Name=Field28;
+                ApplicationArea=#Location;
                 DecimalPlaces=0:5;
                 BlankNumbers=BlankZero;
                 SourceExpr=MATRIX_CellData[28];
@@ -484,6 +529,7 @@
 
     { 1036;2   ;Field     ;
                 Name=Field29;
+                ApplicationArea=#Location;
                 DecimalPlaces=0:5;
                 BlankNumbers=BlankZero;
                 SourceExpr=MATRIX_CellData[29];
@@ -496,6 +542,7 @@
 
     { 1037;2   ;Field     ;
                 Name=Field30;
+                ApplicationArea=#Location;
                 DecimalPlaces=0:5;
                 BlankNumbers=BlankZero;
                 SourceExpr=MATRIX_CellData[30];
@@ -508,6 +555,7 @@
 
     { 1038;2   ;Field     ;
                 Name=Field31;
+                ApplicationArea=#Location;
                 DecimalPlaces=0:5;
                 BlankNumbers=BlankZero;
                 SourceExpr=MATRIX_CellData[31];
@@ -520,6 +568,7 @@
 
     { 1039;2   ;Field     ;
                 Name=Field32;
+                ApplicationArea=#Location;
                 DecimalPlaces=0:5;
                 BlankNumbers=BlankZero;
                 SourceExpr=MATRIX_CellData[32];
@@ -536,11 +585,12 @@
     VAR
       ItemLedgerEntry@1035 : Record 32;
       MatrixRecords@1002 : ARRAY [32] OF Record 14;
-      MatrixRecord@1039 : Record 14;
+      TempMatrixLocation@1039 : TEMPORARY Record 14;
       ItemAvailFormsMgt@1003 : Codeunit 353;
       MATRIX_NoOfMatrixColumns@1001 : Integer;
       MATRIX_CellData@1042 : ARRAY [32] OF Decimal;
       MATRIX_ColumnCaption@1000 : ARRAY [32] OF Text[1024];
+      MATRIX_CurrSetLength@1004 : Integer;
       Field1Visible@19069335 : Boolean INDATASET;
       Field2Visible@19014807 : Boolean INDATASET;
       Field3Visible@19062679 : Boolean INDATASET;
@@ -576,20 +626,22 @@
 
     LOCAL PROCEDURE MATRIX_OnAfterGetRecord@1047(ColumnID@1000 : Integer);
     VAR
-      Item@1001 : Record 27;
+      TempItem@1001 : TEMPORARY Record 27;
     BEGIN
-      Item.COPY(Rec);
-      Item.SETRANGE("Location Filter",MatrixRecords[ColumnID].Code);
-      Item.CALCFIELDS(Inventory);
-      MATRIX_CellData[ColumnID] := Item.Inventory;
+      TempItem.COPY(Rec);
+      TempItem.SETRANGE("Location Filter",MatrixRecords[ColumnID].Code);
+      TempItem.CALCFIELDS(Inventory);
+      MATRIX_CellData[ColumnID] := TempItem.Inventory;
       SetVisible;
     END;
 
-    PROCEDURE Load@3(MatrixColumns1@1001 : ARRAY [32] OF Text[1024];VAR MatrixRecords1@1002 : ARRAY [32] OF Record 14;VAR MatrixRecord1@1000 : Record 14);
+    [External]
+    PROCEDURE Load@3(MatrixColumns1@1001 : ARRAY [32] OF Text[1024];VAR MatrixRecords1@1002 : ARRAY [32] OF Record 14;VAR MatrixRecord1@1000 : Record 14;CurrSetLength@1003 : Integer);
     BEGIN
+      MATRIX_CurrSetLength := CurrSetLength;
       COPYARRAY(MATRIX_ColumnCaption,MatrixColumns1,1);
       COPYARRAY(MatrixRecords,MatrixRecords1,1);
-      MatrixRecord.COPY(MatrixRecord1);
+      TempMatrixLocation.COPY(MatrixRecord1,TRUE);
     END;
 
     LOCAL PROCEDURE MatrixOnDrillDown@4(ColumnID@1000 : Integer);
@@ -601,40 +653,41 @@
       PAGE.RUN(0,ItemLedgerEntry);
     END;
 
+    [External]
     PROCEDURE SetVisible@6();
     BEGIN
-      Field1Visible := MATRIX_ColumnCaption[1] <> '';
-      Field2Visible := MATRIX_ColumnCaption[2] <> '';
-      Field3Visible := MATRIX_ColumnCaption[3] <> '';
-      Field4Visible := MATRIX_ColumnCaption[4] <> '';
-      Field5Visible := MATRIX_ColumnCaption[5] <> '';
-      Field6Visible := MATRIX_ColumnCaption[6] <> '';
-      Field7Visible := MATRIX_ColumnCaption[7] <> '';
-      Field8Visible := MATRIX_ColumnCaption[8] <> '';
-      Field9Visible := MATRIX_ColumnCaption[9] <> '';
-      Field10Visible := MATRIX_ColumnCaption[10] <> '';
-      Field11Visible := MATRIX_ColumnCaption[11] <> '';
-      Field12Visible := MATRIX_ColumnCaption[12] <> '';
-      Field13Visible := MATRIX_ColumnCaption[13] <> '';
-      Field14Visible := MATRIX_ColumnCaption[14] <> '';
-      Field15Visible := MATRIX_ColumnCaption[15] <> '';
-      Field16Visible := MATRIX_ColumnCaption[16] <> '';
-      Field17Visible := MATRIX_ColumnCaption[17] <> '';
-      Field18Visible := MATRIX_ColumnCaption[18] <> '';
-      Field19Visible := MATRIX_ColumnCaption[19] <> '';
-      Field20Visible := MATRIX_ColumnCaption[20] <> '';
-      Field21Visible := MATRIX_ColumnCaption[21] <> '';
-      Field22Visible := MATRIX_ColumnCaption[22] <> '';
-      Field23Visible := MATRIX_ColumnCaption[23] <> '';
-      Field24Visible := MATRIX_ColumnCaption[24] <> '';
-      Field25Visible := MATRIX_ColumnCaption[25] <> '';
-      Field26Visible := MATRIX_ColumnCaption[26] <> '';
-      Field27Visible := MATRIX_ColumnCaption[27] <> '';
-      Field28Visible := MATRIX_ColumnCaption[28] <> '';
-      Field29Visible := MATRIX_ColumnCaption[29] <> '';
-      Field30Visible := MATRIX_ColumnCaption[30] <> '';
-      Field31Visible := MATRIX_ColumnCaption[31] <> '';
-      Field32Visible := MATRIX_ColumnCaption[32] <> '';
+      Field1Visible := MATRIX_CurrSetLength > 0;
+      Field2Visible := MATRIX_CurrSetLength > 1;
+      Field3Visible := MATRIX_CurrSetLength > 2;
+      Field4Visible := MATRIX_CurrSetLength > 3;
+      Field5Visible := MATRIX_CurrSetLength > 4;
+      Field6Visible := MATRIX_CurrSetLength > 5;
+      Field7Visible := MATRIX_CurrSetLength > 6;
+      Field8Visible := MATRIX_CurrSetLength > 7;
+      Field9Visible := MATRIX_CurrSetLength > 8;
+      Field10Visible := MATRIX_CurrSetLength > 9;
+      Field11Visible := MATRIX_CurrSetLength > 10;
+      Field12Visible := MATRIX_CurrSetLength > 11;
+      Field13Visible := MATRIX_CurrSetLength > 12;
+      Field14Visible := MATRIX_CurrSetLength > 13;
+      Field15Visible := MATRIX_CurrSetLength > 14;
+      Field16Visible := MATRIX_CurrSetLength > 15;
+      Field17Visible := MATRIX_CurrSetLength > 16;
+      Field18Visible := MATRIX_CurrSetLength > 17;
+      Field19Visible := MATRIX_CurrSetLength > 18;
+      Field20Visible := MATRIX_CurrSetLength > 19;
+      Field21Visible := MATRIX_CurrSetLength > 20;
+      Field22Visible := MATRIX_CurrSetLength > 21;
+      Field23Visible := MATRIX_CurrSetLength > 22;
+      Field24Visible := MATRIX_CurrSetLength > 23;
+      Field25Visible := MATRIX_CurrSetLength > 24;
+      Field26Visible := MATRIX_CurrSetLength > 25;
+      Field27Visible := MATRIX_CurrSetLength > 26;
+      Field28Visible := MATRIX_CurrSetLength > 27;
+      Field29Visible := MATRIX_CurrSetLength > 28;
+      Field30Visible := MATRIX_CurrSetLength > 29;
+      Field31Visible := MATRIX_CurrSetLength > 30;
+      Field32Visible := MATRIX_CurrSetLength > 31;
     END;
 
     BEGIN

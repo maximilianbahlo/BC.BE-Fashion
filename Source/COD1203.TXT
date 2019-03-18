@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=23.01.17;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00.00.15052;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -177,6 +177,7 @@
       EXIT(NodeID + FORMAT(Seed,0,'<Integer,4><Filler Char,0>'))
     END;
 
+    [External]
     PROCEDURE EscapeMissingNamespacePrefix@5(XPath@1000 : Text) : Text;
     VAR
       TypeHelper@1004 : Codeunit 10;

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -113,6 +113,7 @@
       QtyToPurch@1011 : Decimal;
       GLSetupRead@1012 : Boolean;
 
+    [External]
     PROCEDURE SetWkShLine@1(NewReqLine@1000 : Record 246);
     BEGIN
       ReqLine := NewReqLine;

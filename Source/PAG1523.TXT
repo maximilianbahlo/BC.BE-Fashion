@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -311,6 +311,39 @@
 
                 ShowMandatory=TRUE }
 
+    { 35  ;2   ;Group     ;
+                Visible="Response Option Group" = 'GROUP 8';
+                GroupType=Group }
+
+    { 36  ;3   ;Field     ;
+                ToolTipML=[DEU=Gibt den Antworttyp für die Workflowreaktion an. Sie können hierfür keine Optionen festlegen.;
+                           ENU=Specifies the response type for the workflow response. You cannot set options for this.];
+                ApplicationArea=#Suite;
+                SourceExpr="Response Type";
+                OnValidate=BEGIN
+                             SetVisibilityOptions;
+                             CurrPage.UPDATE(TRUE)
+                           END;
+                            }
+
+    { 37  ;3   ;Group     ;
+                Visible=ShowResponseUserID;
+                GroupType=Group }
+
+    { 38  ;4   ;Field     ;
+                Name=ResponseUserId;
+                CaptionML=[DEU=Antwort-Benutzer-ID;
+                           ENU=Response User ID];
+                ToolTipML=[DEU=Gibt den Benutzer an, der für eine zulässige Antwort erforderlich ist.;
+                           ENU=Specifies the user necessary for an acceptable response.];
+                ApplicationArea=#Suite;
+                SourceExpr="Response User ID";
+                OnValidate=BEGIN
+                             CurrPage.UPDATE(TRUE);
+                           END;
+
+                ShowMandatory=True }
+
   }
   CODE
   {
@@ -323,6 +356,7 @@
       OpenPageTxt@1007 : TextConst '@@@=%1 is the page that will be opened when clicking the control;DEU=%1 öffnen;ENU=Open %1';
       TableFieldCaption@1009 : Text;
       ApplyAllValues@1002 : Boolean;
+      ShowResponseUserID@1006 : Boolean;
 
     LOCAL PROCEDURE GetEventTable@1();
     VAR
@@ -343,6 +377,7 @@
       CALCFIELDS("Response Option Group");
       ShowApprovalLimitType := "Approver Type" <> "Approver Type"::"Workflow User Group";
       ShowApproverUserId := ShowApprovalLimitType AND ("Approver Limit Type" = "Approver Limit Type"::"Specific Approver");
+      ShowResponseUserID := "Response Type" = "Response Type"::"User ID";
     END;
 
     LOCAL PROCEDURE LookupFieldCaption@4(TableNoFilter@1001 : Text;FieldNoFilter@1002 : Text) : Text;

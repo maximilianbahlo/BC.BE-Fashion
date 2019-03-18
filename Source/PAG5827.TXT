@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -215,6 +215,9 @@
     { 14  ;2   ;Field     ;
                 CaptionML=[DEU=Lagerortfilter;
                            ENU=Location Filter];
+                ToolTipML=[DEU=Gibt die Lagerorte an, für die Statistiken angezeigt werden.;
+                           ENU=Specifies the locations that statistics are shown for.];
+                ApplicationArea=#Advanced;
                 SourceExpr=LocationFilter;
                 OnLookup=VAR
                            Location@1002 : Record 14;
@@ -236,6 +239,7 @@
                            ENU=Variant Filter];
                 ToolTipML=[DEU=Gibt einen Filter an, um die im Fenster anzuzeigenden Varianten anzugeben.;
                            ENU=Specifies a filter to specify the variants that will be shown in the window.];
+                ApplicationArea=#Advanced;
                 SourceExpr=VariantFilter;
                 OnLookup=VAR
                            ItemVariant@1002 : Record 5401;
@@ -337,9 +341,9 @@
       ItemBuffer@1001 : Record 5821;
       IntegerLine@1000 : Record 2000000026;
       MATRIX_MatrixRecords@1159 : ARRAY [32] OF Record 367;
-      MATRIX_CaptionSet@1160 : ARRAY [32] OF Text[1024];
-      MATRIX_CaptionRange@1161 : Text[1024];
-      MATRIX_PrimKeyFirstCaptionInCu@1165 : Text[1024];
+      MATRIX_CaptionSet@1160 : ARRAY [32] OF Text[80];
+      MATRIX_CaptionRange@1161 : Text;
+      MATRIX_PrimKeyFirstCaptionInCu@1165 : Text;
       ColumnDimCode@1020 : Text[30];
       ItemName@1006 : Text[250];
       PeriodType@1008 : 'Day,Week,Month,Quarter,Year,Accounting Period';
@@ -609,6 +613,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE SetItem@11(VAR NewItem@1000 : Record 27);
     BEGIN
       Item.GET(NewItem."No.");

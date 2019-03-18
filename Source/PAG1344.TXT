@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=23.11.17;
+    Date=21.12.17;
     Time=12:00:00;
-    Version List=NAVW110.00.00.19421;
+    Version List=NAVW111.00.00.19846;
   }
   PROPERTIES
   {
@@ -56,8 +56,8 @@
                       ShortCutKey=Shift+Ctrl+D;
                       CaptionML=[DEU=Dimensionen;
                                  ENU=Dimensions];
-                      ToolTipML=[DEU=Zeigt Dimensionen an oder bearbeitet sie, wie etwa einen Bereich, ein Projekt oder eine Abteilung, die Sie Verkaufs- oder Einkaufsbelegen zuweisen können, um die Kosten zu verteilen und den Transaktionsverlauf zu analysieren.;
-                                 ENU=View or edits dimensions, such as area, project, or department, that you can assign to sales and purchase documents to distribute costs and analyze transaction history.];
+                      ToolTipML=[DEU=Zeigt Dimensionen an oder bearbeitet Dimensionen, wie etwa eines Bereichs, eines Projekts oder einer Abteilung, die Sie Verkaufs- oder Einkaufsbelegen zuweisen können, um die Kosten zu verteilen und den Transaktionsverlauf zu analysieren.;
+                                 ENU=View or edit dimensions, such as area, project, or department, that you can assign to sales and purchase documents to distribute costs and analyze transaction history.];
                       ApplicationArea=#Suite;
                       RunObject=Page 1343;
                       RunPageLink=Table Id=CONST(18),
@@ -152,6 +152,12 @@
                            ENU=Invoicing];
                 GroupType=Group }
 
+    { 4   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt an, ob die USt.-ID durch den USt.-ID-Überprüfungsdienst überprüft wurde.;
+                           ENU=Specifies if the VAT registration number has been validated by the VAT number validation service.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Validate EU Vat Reg. No." }
+
     { 20  ;2   ;Group     ;
                 Name=PostingDetails;
                 CaptionML=[DEU=Buchungsdetails;
@@ -186,8 +192,8 @@
                 Importance=Promoted }
 
     { 12  ;3   ;Field     ;
-                ToolTipML=[DEU=Gibt an, ob die Felder "EK-Preis" und "Zeilenbetrag" in den Bestellzeilen oder in Einkaufsberichten mit oder ohne MwSt. angezeigt werden.;
-                           ENU=Specifies if the Direct Unit Cost and Line Amount fields on the purchase lines and in purchase reports should be shown with or without VAT.];
+                ToolTipML=[DEU=Gibt an, ob die Felder "VK-Preis" und "Zeilenbetrag" in Belegzeilen mit oder ohne MwSt. angezeigt werden.;
+                           ENU=Specifies if the Unit Price and Line Amount fields on document lines should be shown with or without VAT.];
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr="Prices Including VAT" }
 
@@ -239,6 +245,7 @@
     { 3   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt an, wie der Kreditor Zinsen berechnet.;
                            ENU=Specifies how the vendor calculates finance charges.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Fin. Charge Terms Code";
                 Importance=Promoted }
 
@@ -253,7 +260,7 @@
   {
     VAR
       Vendor@1002 : Record 23;
-      NoSeries@1004 : Code[10];
+      NoSeries@1004 : Code[20];
       DimensionsEnabled@1000 : Boolean INDATASET;
       ProvideTemplateNameErr@1001 : TextConst '@@@=%1 Template Name;DEU=Geben Sie %1 ein.;ENU=You must enter a %1.';
       TemplateEnabled@1003 : Boolean;
@@ -276,6 +283,7 @@
         ERROR(STRSUBSTNO(ProvideTemplateNameErr,FIELDCAPTION("Template Name")));
     END;
 
+    [External]
     PROCEDURE CreateFromVend@1(FromVendor@1000 : Record 23);
     BEGIN
       Vendor := FromVendor;

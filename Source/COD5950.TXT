@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=30.06.17;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00.00.17501;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -55,7 +55,7 @@
           ServiceLine2.SETRANGE("Document No.","Document No.");
           ServiceLine2.SETRANGE("System-Created Entry",TRUE);
           ServiceLine2.SETRANGE(Type,ServiceLine2.Type::"G/L Account");
-          ServiceLine2.SETRANGE("No.",CustPostingGr."Service Charge Acc.");
+          ServiceLine2.SETRANGE("No.",CustPostingGr.GetServiceChargeAccount);
           IF ServiceLine2.FIND('+') THEN BEGIN
             ServiceChargeLineNo := ServiceLine2."Line No.";
             ServiceLine2.VALIDATE("Unit Price",0);
@@ -92,11 +92,7 @@
 
         IF ApplyServiceCharge THEN
           IF CustInvDisc."Service Charge" <> 0 THEN BEGIN
-            CustPostingGr.TESTFIELD("Service Charge Acc.");
-            IF ServHeader."Currency Code" = '' THEN
-              Currency.InitRoundingPrecision
-            ELSE
-              Currency.GET(ServHeader."Currency Code");
+            Currency.Initialize(ServHeader."Currency Code");
             IF TemporaryHeader THEN
               ServiceLine2.SetServHeader(ServHeader);
             IF ServiceChargeLineNo <> 0 THEN BEGIN
@@ -120,7 +116,7 @@
                 ServiceLine2.SetServHeader(ServHeader);
               ServiceLine2."Line No." := ServiceLine2."Line No." + GetNewServiceLineNoBias(ServiceLine2);
               ServiceLine2.Type := ServiceLine2.Type::"G/L Account";
-              ServiceLine2.VALIDATE("No.",CustPostingGr."Service Charge Acc.");
+              ServiceLine2.VALIDATE("No.",CustPostingGr.GetServiceChargeAccount);
               ServiceLine2.Description := Text000;
               ServiceLine2.VALIDATE(Quantity,1);
               IF ServHeader."Prices Including VAT" THEN
@@ -170,6 +166,7 @@
       EXIT(CustInvDisc.FINDFIRST);
     END;
 
+    [External]
     PROCEDURE CalculateWithServHeader@24(VAR TempServHeader@1000 : Record 5900;VAR ServiceLine@1003 : Record 5902;VAR TempServiceLine@1001 : Record 5902);
     BEGIN
       TemporaryHeader := TRUE;
@@ -177,6 +174,7 @@
         CalculateInvoiceDiscount(TempServHeader,ServiceLine,TempServiceLine);
     END;
 
+    [Internal]
     PROCEDURE CalculateIncDiscForHeader@3(VAR TempServiceHeader@1000 : Record 5900);
     VAR
       SalesSetup@1003 : Record 311;

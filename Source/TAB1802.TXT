@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -29,6 +29,8 @@
                                                               ENU=Import Failed] }
     { 5   ;   ;Company Setup Session ID;Integer   ;CaptionML=[DEU=Unternehmenseinrichtung - Session-ID;
                                                               ENU=Company Setup Session ID] }
+    { 6   ;   ;Task ID             ;GUID          ;CaptionML=[DEU=Aufgaben-ID;
+                                                              ENU=Task ID] }
   }
   KEYS
   {
@@ -40,6 +42,20 @@
   CODE
   {
 
+    [External]
+    PROCEDURE GetCompanySetupStatus@5(Name@1000 : Text[30]) SetupStatus : Integer;
+    BEGIN
+      IF GET(Name) THEN
+        OnGetCompanySetupStatus("Company Name",SetupStatus);
+    END;
+
+    PROCEDURE DrillDownSetupStatus@6(Name@1000 : Text[30]);
+    BEGIN
+      IF GET(Name) THEN
+        OnSetupStatusDrillDown("Company Name");
+    END;
+
+    [External]
     PROCEDURE SetEnabled@1(CompanyName@1002 : Text[30];Enable@1000 : Boolean;ResetState@1003 : Boolean);
     VAR
       AssistedCompanySetupStatus@1001 : Record 1802;
@@ -60,7 +76,18 @@
     END;
 
     [Integration]
+    [External]
     LOCAL PROCEDURE OnEnabled@2(SetupCompanyName@1000 : Text[30];AssistedSetupEnabled@1001 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnGetCompanySetupStatus@3(Name@1000 : Text[30];VAR SetupStatus@1001 : Integer);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnSetupStatusDrillDown@4(Name@1000 : Text[30]);
     BEGIN
     END;
 

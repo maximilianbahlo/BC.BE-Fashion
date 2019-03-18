@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=09.09.14;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW18.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -54,8 +54,11 @@
       BankPmtApplRule@1002 : Record 1252;
       TempBankStmtMatchingBuffer@1001 : TEMPORARY Record 1250;
       BankAccount@1004 : Record 270;
+      Handled@1213 : Boolean;
     BEGIN
-      GetCandidateRanking(BankAccReconLine,TempBankStmtMatchingBuffer);
+      OnBeforeTransferCandidatestoAppliedPmtEntries(BankAccReconLine,TempBankStmtMatchingBuffer,Handled);
+      IF NOT Handled THEN
+        GetCandidateRanking(BankAccReconLine,TempBankStmtMatchingBuffer);
       BankAccount.GET(BankAccReconLine."Bank Account No.");
 
       PaymentApplicationProposal.RESET;
@@ -70,6 +73,11 @@
             PaymentApplicationProposal.MODIFY(TRUE);
           END;
         UNTIL TempBankStmtMatchingBuffer.NEXT = 0;
+    END;
+
+    [Integration]
+    PROCEDURE OnBeforeTransferCandidatestoAppliedPmtEntries@1213(BankAccReconLine@1214 : Record 274;VAR TempBankStmtMatchingBuffer@1213 : TEMPORARY Record 1250;VAR Handled@1215 : Boolean);
+    BEGIN
     END;
 
     BEGIN

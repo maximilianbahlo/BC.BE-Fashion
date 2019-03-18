@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=15.09.15;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW19.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -17,6 +17,7 @@
   CODE
   {
 
+    [External]
     PROCEDURE GetCustomizedCueStyle@2(TableId@1001 : Integer;FieldId@1002 : Integer;CueValue@1004 : Decimal) : Text;
     VAR
       CueSetup@1000 : Record 9701;
@@ -26,6 +27,7 @@
       EXIT(CueSetup.ConvertStyleToStyleText(Style));
     END;
 
+    [External]
     PROCEDURE OpenCustomizePageForCurrentUser@1(TableId@1000 : Integer);
     VAR
       TempCueSetupRecord@1003 : TEMPORARY Record 9701;
@@ -37,6 +39,7 @@
       PAGE.RUNMODAL(PAGE::"Cue Setup End User",TempCueSetupRecord);
     END;
 
+    [External]
     PROCEDURE PopulateTempCueSetupRecords@3(VAR TempCueSetupPageSourceRec@1002 : TEMPORARY Record 9701);
     VAR
       CueSetup@1001 : Record 9701;
@@ -85,6 +88,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE CopyTempCueSetupRecordsToTable@6(VAR TempCueSetupPageSourceRec@1000 : TEMPORARY Record 9701);
     VAR
       CueSetup@1001 : Record 9701;
@@ -111,6 +115,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE ValidatePersonalizedField@10(VAR TempCueSetupPageSourceRec@1000 : TEMPORARY Record 9701);
     VAR
       CueSetup@1001 : Record 9701;

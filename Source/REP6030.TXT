@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -149,20 +149,29 @@
                   Name=PostingDate;
                   CaptionML=[DEU=Buchungsdatum;
                              ENU=Posting Date];
+                  ToolTipML=[DEU=Gibt Datum an, das als Buchungsdatum in den erstellten Servicerechnungen verwendet werden soll.;
+                             ENU=Specifies the date that you want to use as the posting date on the service invoices created.];
+                  ApplicationArea=#Service;
                   SourceExpr=PostingDate }
 
       { 2   ;2   ;Field     ;
                   Name=InvoiceToDate;
                   CaptionML=[DEU=Fakturierung bis heute;
                              ENU=Invoice to Date];
+                  ToolTipML=[DEU=Gibt das Datum an, bis zu welchem Sie die Verträge fakturieren möchten. Die Stapelverarbeitung umfasst Verträge mit den nächsten Fakturierungsterminen zu oder vor diesem Datum.;
+                             ENU=Specifies the date up to which you want to invoice contracts. The batch job includes contracts with next invoice dates on or before this date.];
+                  ApplicationArea=#Service;
                   SourceExpr=InvoiceToDate }
 
       { 5   ;2   ;Field     ;
                   Name=CreateInvoices;
                   CaptionML=[DEU=Aktion;
                              ENU=Action];
+                  ToolTipML=[DEU=Gibt die gewünschte Aktion für zur Fakturierung fällige Serviceverträge an.;
+                             ENU=Specifies the desired action for service contracts that are due for invoicing.];
                   OptionCaptionML=[DEU=Rechnungen erstellen,Nur Drucken;
                                    ENU=Create Invoices,Print Only];
+                  ApplicationArea=#Service;
                   SourceExpr=CreateInvoices }
 
     }

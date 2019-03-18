@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.11.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00.00.14199;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -71,6 +71,7 @@
       IncorrectNamespaceErr@1000 : TextConst '@@@="%1=file namespace,%2=supported namespace";DEU=Die importierte Datei enthält nicht unterstützten Namespace ''%1''. Der unterstützte Namespace ist ''%2''.;ENU=The imported file contains unsupported namespace "%1". The supported namespace is ''%2''.';
       DontPointToTheSameLineErr@1001 : TextConst '@@@="%1 =Parent Code and %2 = Code";DEU=%1 kann %2 nicht entsprechen.;ENU=%1 cannot be the same as %2.';
 
+    [External]
     PROCEDURE InsertRec@7(DataExchDefCode@1000 : Code[20];NewCode@1001 : Code[20];NewName@1002 : Text[100];ColumnCount@1003 : Integer);
     BEGIN
       VALIDATE("Data Exch. Def Code",DataExchDefCode);
@@ -80,6 +81,7 @@
       INSERT;
     END;
 
+    [External]
     PROCEDURE ValidateNamespace@3(XMLNode@1000 : DotNet "'System.Xml, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Xml.XmlNode");
     VAR
       NamespaceURI@1001 : Text;
@@ -91,6 +93,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE GetPath@1(TableId@1000 : Integer;FieldId@1001 : Integer) : Text;
     VAR
       DataExchFieldMapping@1002 : Record 1225;

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -24,16 +24,19 @@
     { 2   ;2   ;Field     ;
                 ToolTipML=[DEU=Legt den Währungscode fest, in dem Sie eine Gebühr für Mahnungen definieren möchten.;
                            ENU=Specifies the code for the currency in which you want to set up additional fees for reminders.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Currency Code" }
 
     { 4   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Betrag für eine Gebühr in Fremdwährung an, die in der Mahnung hinzugefügt werden soll.;
                            ENU=Specifies the amount of the additional fee in foreign currency that will be added on the reminder.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Additional Fee" }
 
     { 5   ;2   ;Field     ;
-                ToolTipML=[DEU=Legt fest, dass die Gebühr auf einzelne Mahnungszeilen verteilt werden soll.;
-                           ENU=Specifies that the fee will be distributed on individual reminder lines.];
+                ToolTipML=[DEU=Legt fest, dass die Gebühr auf einzelne Mahnungszeilen verteilt wird.;
+                           ENU=Specifies that the fee is distributed on individual reminder lines.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Add. Fee per Line" }
 
     { 1900000007;0;Container;

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -41,11 +41,13 @@
                       Name=GetChildren;
                       CaptionML=[DEU=Unterordner abrufen;
                                  ENU=Get subfolders];
+                      ToolTipML=[DEU=Zugriff auf den Unterordner. Wiederholen Sie den Vorgang, bis Sie auf den gewünschten Pfad zugreifen können.;
+                                 ENU=Access the subfolder. Repeat as many times as you need to access the path that you want.];
+                      ApplicationArea=#Advanced;
                       Promoted=Yes;
                       PromotedIsBig=Yes;
                       Image=Find;
                       PromotedCategory=Process;
-                      RunPageMode=View;
                       OnAction=VAR
                                  SelectedExchangeFolder@1001 : Record 5320;
                                  HasChildren@1002 : Boolean;
@@ -79,6 +81,7 @@
                            ENU=Folder Name];
                 ToolTipML=[DEU=Gibt den Namen des öffentlichen Ordners an, der für die Verwendung mit E-Mail-Protokollierung angegeben ist.;
                            ENU=Specifies the name of the public folder that is specified for use with email logging.];
+                ApplicationArea=#Advanced;
                 SourceExpr=Name }
 
     { 4   ;2   ;Field     ;
@@ -86,6 +89,7 @@
                            ENU=Folder Path];
                 ToolTipML=[DEU=Gibt den vollständigen Pfad zu dem öffentlichen Ordner an, der für die Verwendung mit E-Mail-Protokollierung angegeben ist.;
                            ENU=Specifies the complete path to the public folder that is specified for use with email logging.];
+                ApplicationArea=#Advanced;
                 SourceExpr=FullPath }
 
   }
@@ -94,6 +98,7 @@
     VAR
       ExchangeWebServicesClient@1004 : Codeunit 5320;
 
+    [External]
     PROCEDURE Initialize@1(ExchWebServicesClient@1000 : Codeunit 5320;Caption@1001 : Text);
     BEGIN
       ExchangeWebServicesClient := ExchWebServicesClient;

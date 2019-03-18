@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=23.11.17;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00.00.19421;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -221,6 +221,7 @@
       QtyOnCrossdockAllUomBase@1006 : Decimal;
       NotUsed@1003 : Decimal;
 
+    [External]
     PROCEDURE AutoFillQtyToCrossDock@1(VAR Rec@1000 : Record 5768);
     VAR
       CrossDock@1001 : Record 5768;
@@ -302,6 +303,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE ShowReservation@10();
     VAR
       SalesLine@1000 : Record 37;

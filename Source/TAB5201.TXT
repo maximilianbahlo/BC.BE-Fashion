@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=23.09.13;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW17.10;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -63,7 +63,13 @@
                                                               ENU=Phone No.] }
     { 11  ;   ;Fax No.             ;Text30        ;CaptionML=[DEU=Faxnr.;
                                                               ENU=Fax No.] }
-    { 12  ;   ;E-Mail              ;Text80        ;ExtendedDatatype=E-Mail;
+    { 12  ;   ;E-Mail              ;Text80        ;OnValidate=VAR
+                                                                MailManagement@1000 : Codeunit 9520;
+                                                              BEGIN
+                                                                MailManagement.ValidateEmailAddressField("E-Mail");
+                                                              END;
+
+                                                   ExtendedDatatype=E-Mail;
                                                    CaptionML=[DEU=E-Mail;
                                                               ENU=Email] }
     { 13  ;   ;Comment             ;Boolean       ;FieldClass=FlowField;

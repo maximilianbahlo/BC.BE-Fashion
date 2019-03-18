@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -131,12 +131,18 @@
                   Name=StartingDate;
                   CaptionML=[DEU=Startdatum;
                              ENU=Starting Date];
+                  ToolTipML=[DEU=Gibt das Startdatum für die Periode an, für die Serviceaufträge für Verträge erstellt werden sollen. Die Stapelverarbeitung umfasst Verträge mit Serviceartikeln, deren nächste geplante Servicedaten am oder nach diesem Datum liegen.;
+                             ENU=Specifies the starting date for the period that you want to create contract service orders for. The batch job includes contracts with service items that have next planned service dates on or later than this date.];
+                  ApplicationArea=#Service;
                   SourceExpr=StartDate }
 
       { 1   ;2   ;Field     ;
                   Name=EndingDate;
                   CaptionML=[DEU=Enddatum;
                              ENU=Ending Date];
+                  ToolTipML=[DEU=Gibt das Enddatum für die Periode an, für die Sie Serviceaufträge für Verträge erstellen möchten. Die Stapelverarbeitung umfasst Verträge mit Serviceartikeln, deren nächste geplante Servicedaten an oder vor diesem Datum liegen.;
+                             ENU=Specifies the ending date for the period that you want to create contract service orders for. The batch job includes contracts with service items with next planned service date on or earlier than this date.];
+                  ApplicationArea=#Service;
                   SourceExpr=EndDate;
                   OnValidate=BEGIN
                                IF EndDate < StartDate THEN
@@ -148,8 +154,11 @@
                   Name=CreateServiceOrders;
                   CaptionML=[DEU=Aktion;
                              ENU=Action];
+                  ToolTipML=[DEU=Gibt die gewünschte Aktion für Vertragsserviceaufträge an.;
+                             ENU=Specifies the desired action relating to contract service orders.];
                   OptionCaptionML=[DEU=Serviceauftrag erstellen,Nur Drucken;
                                    ENU=Create Service Order,Print Only];
+                  ApplicationArea=#Service;
                   SourceExpr=CreateServOrders }
 
     }

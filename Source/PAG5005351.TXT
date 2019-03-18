@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=30.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVDACH10.00,FN9.02,INV;
+    Version List=NAVDACH11.00;
   }
   PROPERTIES
   {
@@ -14,42 +14,23 @@
     SourceTable=Table5005350;
     PageType=List;
     CardPageID=Phys. Inventory Order;
-    OnOpenPage=BEGIN
-                 ErrorIfUserIsNotWhseEmployee_FN;  // Fashion
-               END;
-
-    OnFindRecord=BEGIN
-                   EXIT(FindFirstAllowedRec_FN(Which));  // Fashion
-                 END;
-
-    OnNextRecord=BEGIN
-                   EXIT(FindNextAllowedRec_FN(Steps));  // Fashion
-                 END;
-
     ActionList=ACTIONS
     {
-      { 5079200 ;0   ;ActionContainer;
-                      ActionContainerType=ActionItems }
-      { 5079201 ;1   ;Action    ;
-                      CaptionML=[DEU=Inventurterminverwaltung;
-                                 ENU=Phys. Inventory Management];
-                      RunObject=Page 5407531;
-                      Promoted=Yes;
-                      PromotedIsBig=Yes;
-                      Image=DataEntry;
-                      PromotedCategory=Process }
       { 1900000006;0 ;ActionContainer;
                       ActionContainerType=Reports }
       { 1903115606;1 ;Action    ;
                       CaptionML=[DEU=Inventurauftragsdifferenz;
                                  ENU=Phys. Inventory Order Diff.];
+                      ToolTipML=[DEU=Differenzliste nach dem Zählen anzeigen oder drucken.;
+                                 ENU=View or print the list of differences after counting.];
                       RunObject=Report 5005350;
                       Promoted=No;
-                      Image=PhysicalInventoryLedger;
                       PromotedCategory=Report }
       { 1905170706;1 ;Action    ;
                       CaptionML=[DEU=Inventurauftrag - Test;
                                  ENU=Phys. Invt. Order - Test];
+                      ToolTipML=[DEU=Das Ergebnis der Buchung der Inventurmengen anzeigen, bevor die eigentliche Buchung durchgeführt wird.;
+                                 ENU=View the result of posting the counted inventory quantities before you actually post.];
                       RunObject=Report 5005352;
                       Promoted=No;
                       Image=Report;
@@ -104,9 +85,6 @@
   {
 
     BEGIN
-    {
-      Fashion INV
-    }
     END.
   }
 }

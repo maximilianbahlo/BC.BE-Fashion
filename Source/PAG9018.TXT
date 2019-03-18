@@ -2,14 +2,15 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=21.12.17;
     Time=12:00:00;
-    Version List=NAVW110.00,NAVDACH10.00;
+    Version List=NAVW111.00.00.19846,NAVDACH11.00.00.19846;
   }
   PROPERTIES
   {
-    CaptionML=[DEU=Rollencenter;
-               ENU=Role Center];
+    CaptionML=[@@@="{Dependency=Match,""ProfileDescription_ITMANAGER""}";
+               DEU=IT-Manager;
+               ENU=IT Manager];
     PageType=RoleCenter;
     ActionList=ACTIONS
     {
@@ -18,6 +19,9 @@
       { 33      ;1   ;Action    ;
                       CaptionML=[DEU=Neg. Lager&bestände ermitteln;
                                  ENU=Check on Ne&gative Inventory];
+                      ToolTipML=[DEU=Eine Liste von Artikeln mit negativem Lagerbestand und offenen Logistikbelegen für einen Lagerort anzeigen.;
+                                 ENU=View a list of items with negative inventory and open warehouse documents for a location.];
+                      ApplicationArea=#Advanced;
                       RunObject=Report 5757;
                       Image=Report }
       { 1900000011;0 ;ActionContainer;
@@ -27,49 +31,82 @@
       { 46      ;1   ;Action    ;
                       CaptionML=[DEU=Aufgabenwarteschlangenposten;
                                  ENU=Job Queue Entries];
+                      ToolTipML=[DEU=Die Aufgaben anzeigen oder bearbeiten, die eingerichtet wurden, um Geschäftsprozesse automatisch in benutzerdefinierten Intervallen auszuführen.;
+                                 ENU=View or edit the tasks that are set up to run business processes automatically at user-defined intervals.];
+                      ApplicationArea=#Advanced;
                       RunObject=Page 672 }
       { 2       ;1   ;Action    ;
                       CaptionML=[DEU=Benutzer Einrichtung;
                                  ENU=User Setup];
+                      ToolTipML=[DEU=Benutzer einrichten und deren Berechtigungen definieren.;
+                                 ENU=Set up users and define their permissions.];
+                      ApplicationArea=#Advanced;
                       RunObject=Page 119;
                       Image=UserSetup }
       { 3       ;1   ;Action    ;
                       CaptionML=[DEU=Nummernserie;
                                  ENU=No. Series];
+                      ToolTipML=[DEU=Richten Sie die Nummernserien ein, aus denen neuen Karten und Belegen, z. B. Artikelkarten und Verkaufsrechnungen, automatisch eine neue Nummer zugewiesen wird.;
+                                 ENU=Set up the number series from which a new number is automatically assigned to new cards and documents, such as item cards and sales invoices.];
+                      ApplicationArea=#Advanced;
                       RunObject=Page 456 }
       { 7       ;1   ;Action    ;
                       CaptionML=[DEU=Genehmigungsbenutzereinrichtung;
                                  ENU=Approval User Setup];
+                      ToolTipML=[DEU=Informationen über die Workflowbenutzer anzeigen oder bearbeiten, die an Genehmigungsprozessen beteiligt sind, z. B. Genehmigung von Betragslimits für bestimmte Arten von Anforderungen und Vertreter von genehmigende Personen, an die Genehmigungsanfragen übertragen werden, wenn die ursprüngliche genehmigende Person abwesend ist.;
+                                 ENU=View or edit information about workflow users who are involved in approval processes, such as approval amount limits for specific types of requests and substitute approvers to whom approval requests are delegated when the original approver is absent.];
+                      ApplicationArea=#Advanced;
                       RunObject=Page 663 }
       { 8       ;1   ;Action    ;
                       CaptionML=[DEU=Workflow-Benutzergruppen;
                                  ENU=Workflow User Groups];
+                      ToolTipML=[DEU=Die Liste der Benutzer, die an Workflows beteiligt sind, und die zugehörigen Workflow-Benutzergruppen anzeigen oder bearbeiten.;
+                                 ENU=View or edit the list of users that take part in workflows and which workflow user groups they belong to.];
+                      ApplicationArea=#Advanced;
                       RunObject=Page 1533;
                       Image=Users }
       { 57      ;1   ;Action    ;
                       CaptionML=[DEU=Workflows;
                                  ENU=Workflows];
+                      ToolTipML=[DEU=Workflows einrichten oder aktivieren, die Geschäftsprozessaufgaben verbinden, die von verschiedenen Benutzern durchgeführt werden. Systemaufgaben, wie etwa automatisches Buchen, können als Schritte in Workflows eingefügt werden, entweder vor oder nach Benutzeraufgaben. Das Anfordern und Gewähren von Genehmigungen zum Erstellen neuer Datensätze sind typische Workflowschritte.;
+                                 ENU=Set up or enable workflows that connect business-process tasks performed by different users. System tasks, such as automatic posting, can be included as steps in workflows, preceded or followed by user tasks. Requesting and granting approval to create new records are typical workflow steps.];
+                      ApplicationArea=#Advanced;
                       RunObject=Page 1500;
                       Image=ApprovalSetup }
       { 9       ;1   ;Action    ;
                       CaptionML=[DEU=Datenvorlagen Übersicht;
                                  ENU=Data Templates List];
+                      ToolTipML=[DEU=Vorlage, die für die Datenmigration verwendet wird, anzeigen oder bearbeiten.;
+                                 ENU=View or edit template that are being used for data migration.];
+                      ApplicationArea=#Advanced;
                       RunObject=Page 8620 }
       { 10      ;1   ;Action    ;
                       CaptionML=[DEU=Basiskalenderübersicht;
                                  ENU=Base Calendar List];
+                      ToolTipML=[DEU=Die Liste der Kalender anzeigen, die für Ihr Unternehmen und Ihre Geschäftspartner zum Definieren vereinbarter Arbeitstage vorhanden sind.;
+                                 ENU=View the list of calendars that exist for your company and your business partners to define the agreed working days.];
+                      ApplicationArea=#Advanced;
                       RunObject=Page 7601 }
       { 11      ;1   ;Action    ;
                       CaptionML=[DEU=PLZ-Codes;
                                  ENU=Post Codes];
+                      ToolTipML=[DEU=Richten Sie die Postleitzahlen der Orte ein, in denen sich Ihre Geschäftspartner befinden.;
+                                 ENU=Set up the post codes of cities where your business partners are located.];
+                      ApplicationArea=#Advanced;
                       RunObject=Page 367 }
       { 12      ;1   ;Action    ;
                       CaptionML=[DEU=Ursachencodes;
                                  ENU=Reason Codes];
+                      ToolTipML=[DEU=Zeigt Codes an oder richtet Codes ein, die die Gründe für die Erstellung von Posten darstellen, z. B. "Reklamation", um anzugeben, warum eine Einkaufsgutschrift gebucht wurde.;
+                                 ENU=View or set up codes that specify reasons why entries were created, such as Return, to specify why a purchase credit memo was posted.];
+                      ApplicationArea=#Advanced;
                       RunObject=Page 259 }
       { 13      ;1   ;Action    ;
                       CaptionML=[DEU=Textbaustein;
                                  ENU=Extended Text];
+                      ToolTipML=[DEU=Einen zusätzlichen Text für die Beschreibung von Artikeln anzeigen oder bearbeiten. Erweiterter Text kann unter dem Feld "Beschreibung" in Belegzeilen für den Artikel eingefügt werden.;
+                                 ENU=View or edit additional text for the descriptions of items. Extended text can be inserted under the Description field on document lines for the item.];
+                      ApplicationArea=#Advanced;
                       RunObject=Page 391 }
       { 1900000012;0 ;ActionContainer;
                       ActionContainerType=ActivityButtons }
@@ -83,14 +120,23 @@
                       Name=JobQueue_JobQueueEntries;
                       CaptionML=[DEU=Aufgabenwarteschlangenposten;
                                  ENU=Job Queue Entries];
+                      ToolTipML=[DEU=Die Aufgaben anzeigen oder bearbeiten, die eingerichtet wurden, um Geschäftsprozesse automatisch in benutzerdefinierten Intervallen auszuführen.;
+                                 ENU=View or edit the tasks that are set up to run business processes automatically at user-defined intervals.];
+                      ApplicationArea=#Advanced;
                       RunObject=Page 672 }
       { 55      ;2   ;Action    ;
                       CaptionML=[DEU=Kategorieübersicht für Aufgabenwarteschlange;
                                  ENU=Job Queue Category List];
+                      ToolTipML=[DEU=Die Aufgabenkategorien anzeigen oder bearbeiten, die eingerichtet wurden, um Geschäftsprozesse automatisch in benutzerdefinierten Intervallen auszuführen.;
+                                 ENU=View or edit the task categories that are set up to run business processes automatically at user-defined intervals.];
+                      ApplicationArea=#Advanced;
                       RunObject=Page 671 }
       { 56      ;2   ;Action    ;
                       CaptionML=[DEU=Aufgabenwarteschlangen-Protokolleinträge;
                                  ENU=Job Queue Log Entries];
+                      ToolTipML=[DEU=Informationen zu Aufgabenwarteschlangenposten anzeigen, die ausgeführt oder aufgrund von Fehlern (einschließlich Aufgabenwarteschlangenposten mit dem Status "Abwarten") nicht ausgeführt wurden.;
+                                 ENU=View information for job queue entries that have run or have not run due to errors including job queue entries that have the status On Hold.];
+                      ApplicationArea=#Advanced;
                       RunObject=Page 674 }
       { 59      ;1   ;ActionGroup;
                       CaptionML=[DEU=Workflow;
@@ -101,22 +147,34 @@
                       Name=Workflows;
                       CaptionML=[DEU=Workflows;
                                  ENU=Workflows];
+                      ToolTipML=[DEU=Workflows einrichten oder aktivieren, die Geschäftsprozessaufgaben verbinden, die von verschiedenen Benutzern durchgeführt werden. Systemaufgaben, wie etwa automatisches Buchen, können als Schritte in Workflows eingefügt werden, entweder vor oder nach Benutzeraufgaben. Das Anfordern und Gewähren von Genehmigungen zum Erstellen neuer Datensätze sind typische Workflowschritte.;
+                                 ENU=Set up or enable workflows that connect business-process tasks performed by different users. System tasks, such as automatic posting, can be included as steps in workflows, preceded or followed by user tasks. Requesting and granting approval to create new records are typical workflow steps.];
+                      ApplicationArea=#Advanced;
                       RunObject=Page 1500;
                       Image=ApprovalSetup }
       { 62      ;2   ;Action    ;
                       CaptionML=[DEU=Workflowvorlagen;
                                  ENU=Workflow Templates];
+                      ToolTipML=[DEU=Die Liste der in der Standardversion Dynamics NAV für unterstützte Szenarien vorhandenen Workflowvorlagen anzeigen. Die Codes für Workflowvorlagen, die von Microsoft hinzugefügt werden, ist MS- vorangestellt. Sie können eine Workflowvorlage nicht ändern, aber zum Erstellen eines Workflows verwenden.;
+                                 ENU=View the list of workflow templates that exist in the standard version of Dynamics NAV for supported scenarios. The codes for workflow templates that are added by Microsoft are prefixed with MS-. You cannot modify a workflow template, but you use it to create a workflow.];
+                      ApplicationArea=#Advanced;
                       RunObject=Page 1505;
                       Image=Setup }
       { 64      ;2   ;Action    ;
                       Name=ApprovalUserSetup;
                       CaptionML=[DEU=Genehmigungsbenutzereinrichtung;
                                  ENU=Approval User Setup];
+                      ToolTipML=[DEU=Informationen über die Workflowbenutzer anzeigen oder bearbeiten, die an Genehmigungsprozessen beteiligt sind, z. B. Genehmigung von Betragslimits für bestimmte Arten von Anforderungen und Vertreter von genehmigende Personen, an die Genehmigungsanfragen übertragen werden, wenn die ursprüngliche genehmigende Person abwesend ist.;
+                                 ENU=View or edit information about workflow users who are involved in approval processes, such as approval amount limits for specific types of requests and substitute approvers to whom approval requests are delegated when the original approver is absent.];
+                      ApplicationArea=#Advanced;
                       RunObject=Page 663 }
       { 61      ;2   ;Action    ;
                       Name=WorkflowUserGroups;
                       CaptionML=[DEU=Workflow-Benutzergruppen;
                                  ENU=Workflow User Groups];
+                      ToolTipML=[DEU=Die Liste der Benutzer, die an Workflows beteiligt sind, und die zugehörigen Workflow-Benutzergruppen anzeigen oder bearbeiten.;
+                                 ENU=View or edit the list of users that take part in workflows and which workflow user groups they belong to.];
+                      ApplicationArea=#Advanced;
                       RunObject=Page 1533;
                       Image=Users }
       { 16      ;1   ;ActionGroup;
@@ -128,26 +186,44 @@
       { 14      ;2   ;Action    ;
                       CaptionML=[DEU=Zollpositionen;
                                  ENU=Tariff Numbers];
+                      ToolTipML=[DEU=Die Zollpositionsnummern für Artikel, die Ihr Unternehmen in der EU kauft und verkauft, anzeigen oder verändern. Diese Nummern werden für Intrastat-Berichte verwendet. Die Steuer- und Zollbehörden veröffentlichen Zollpositionsnummern - achtstellige Codes - für eine große Anzahl von Produkten.;
+                                 ENU=View or edit the list of tariff numbers for item that your company buys and sells in the EU. The numbers are used to report Intrastat. The tax and customs authorities publish tariff numbers, which are eight-digit item codes, for a large number of products.];
+                      ApplicationArea=#Advanced;
                       RunObject=Page 310 }
       { 15      ;2   ;Action    ;
                       CaptionML=[DEU=Art des Geschäftes;
                                  ENU=Transaction Types];
+                      ToolTipML=[DEU=Informationen anzeigen, die alle Unternehmen in der EU über ihre Geschäftsaktivitäten mit anderen EU-Ländern/-Regionen in Intrastat-Berichten angeben müssen.;
+                                 ENU=View information that all EU businesses must report for their trade with other EU countries/regions for Intrastat reporting.];
+                      ApplicationArea=#Advanced;
                       RunObject=Page 308 }
       { 17      ;2   ;Action    ;
                       CaptionML=[DEU=Verfahren;
                                  ENU=Transaction Specifications];
+                      ToolTipML=[DEU=Zusätzliche Informationen zu Intrastat-Berichten anzeigen.;
+                                 ENU=View additional information about Intrastat reporting.];
+                      ApplicationArea=#Advanced;
                       RunObject=Page 406 }
       { 18      ;2   ;Action    ;
                       CaptionML=[DEU=Verkehrszweige;
                                  ENU=Transport Methods];
+                      ToolTipML=[DEU=Für Intrastat-Berichte Informationen darüber anzeigen, wie viele Ihrer Artikel zwischen EU-Länder/Regionen transportiert werden.;
+                                 ENU=View information about how your items are transported between EU country/regions, for Intrastat reporting.];
+                      ApplicationArea=#Advanced;
                       RunObject=Page 309 }
       { 19      ;2   ;Action    ;
                       CaptionML=[DEU=Häfen;
                                  ENU=Entry/Exit Points];
+                      ToolTipML=[DEU=Codes für den Ort anzeigen oder bearbeiten, an den Waren aus dem Ausland oder von dem aus Ware ins Ausland geliefert werden. Diese Daten werden für INTRASTAT-Berichte verwendet.;
+                                 ENU=View or edit codes for the location to which items from abroad are shipped or from which you ship items abroad. The information is used when reporting to Intrastat.];
+                      ApplicationArea=#Advanced;
                       RunObject=Page 394 }
       { 20      ;2   ;Action    ;
                       CaptionML=[DEU=Bundesländer;
                                  ENU=Areas];
+                      ToolTipML=[DEU=Informationen über die Bereiche anzeigen oder bearbeiten, die für Ihre Konfiguration eingerichtet wurden. Die Informationen umfassen die Anzahl der Tabellen in den einzelnen Kategorien.;
+                                 ENU=View or edit information about the areas that you have set up for your configuration. The information includes a count of how many tables fall within each category.];
+                      ApplicationArea=#Advanced;
                       RunObject=Page 405 }
       { 39      ;1   ;ActionGroup;
                       CaptionML=[DEU=Mehrwertsteuernummern;
@@ -158,10 +234,15 @@
       { 22      ;2   ;Action    ;
                       CaptionML=[DEU=USt-IdNr.-Formate;
                                  ENU=VAT Registration No. Formats];
+                      ToolTipML=[DEU=Die Formate der USt-IdNr. in anderen Ländern/Regionen anzeigen.;
+                                 ENU=View the formats for VAT registration number in different countries/regions.];
+                      ApplicationArea=#Advanced;
                       RunObject=Page 575 }
       { 1140004 ;2   ;Action    ;
                       CaptionML=[DEU=GDPdU Definitionsgruppen;
                                  ENU=GDPdU Definition Groups];
+                      ToolTipML=[DEU=Gruppen von Datensatzdefinitionen, die zu exportierende Datensätze darstellen, anzeigen oder bearbeiten.;
+                                 ENU=View or edit groups of record definitions that represent data sets to be exported.];
                       RunObject=Page 11002 }
       { 1140005 ;2   ;Separator ;
                       IsHeader=Yes }
@@ -174,20 +255,32 @@
       { 49      ;2   ;Action    ;
                       CaptionML=[DEU=Verkaufsanalyseansichts-Übersicht;
                                  ENU=Sales Analysis View List];
+                      ToolTipML=[DEU=Die Liste der Ansichten anzeigen, die zum Analysen der Entwicklung Ihrer Verkaufsvolumen verwendet werden können. Außerdem können Sie anhand dieses Berichts die Leistung der Debitoren analysieren.;
+                                 ENU=View the list of views that you use to analyze the dynamics of your sales volumes. You can also use the report to analyze your customer's performance.];
+                      ApplicationArea=#Advanced;
                       RunObject=Page 9371 }
       { 50      ;2   ;Action    ;
                       CaptionML=[DEU=Einkaufsanalyseansichts-Übersicht;
                                  ENU=Purchase Analysis View List];
+                      ToolTipML=[DEU=Die Liste der Ansichten anzeigen, die zum Analysen der Entwicklung Ihrer Einkaufsvolumina verwendet werden können. Außerdem können Sie anhand dieses Berichts die Leistung der Kreditoren und die Einkaufspreise analysieren.;
+                                 ENU=View the list of views that you use to analyze the dynamics of your purchase volumes. You can also use the report to analyze your vendors' performance and purchase prices.];
+                      ApplicationArea=#Advanced;
                       RunObject=Page 9370 }
       { 51      ;2   ;Action    ;
                       CaptionML=[DEU=Lageranalyseansichten-Übersicht;
                                  ENU=Inventory Analysis View List];
+                      ToolTipML=[DEU=Die vordefinierten Ansichten der Artikel an einem angegebenen Speicherort nach deren Kombination von Dimensionen anzeigen oder bearbeiten.;
+                                 ENU=View or edit your predefined views of items at a specified location per their combination of dimensions.];
+                      ApplicationArea=#Advanced;
                       RunObject=Page 9372 }
       { 4       ;0   ;ActionContainer;
                       ActionContainerType=NewDocumentItems }
       { 21      ;1   ;Action    ;
                       CaptionML=[DEU=&Bestellung;
                                  ENU=Purchase &Order];
+                      ToolTipML=[DEU=Erstellt eine neue Bestellung.;
+                                 ENU=Create a new purchase order.];
+                      ApplicationArea=#Advanced;
                       RunObject=Page 50;
                       Promoted=No;
                       Image=Document;
@@ -202,31 +295,49 @@
       { 24      ;1   ;Action    ;
                       CaptionML=[DEU=&Firmendaten;
                                  ENU=Com&pany Information];
+                      ToolTipML=[DEU=Geben Sie grundlegende Informationen zu Ihrem Unternehmen ein, die einen kompletten Satz an Buchhaltungs- und Finanzinformationen eines Geschäftsunternehmens bilden. Geben Sie Informationen wie Name, Adresse und Lieferadresse ein. Die Informationen im Fenster "Firmeninformationen" werden auf Belege gedruckt, z. B. Verkaufsrechnungen.;
+                                 ENU=Specify basic information about your company, which designates a complete set of accounting information and financial statements for a business entity. You enter information such as name, addresses, and shipping information. The information in the Company Information window is printed on documents, such as sales invoices.];
+                      ApplicationArea=#Advanced;
                       RunObject=Page 1;
                       Image=CompanyInformation }
       { 25      ;1   ;Action    ;
                       CaptionML=[DEU=F&ormatvorlagen verwalten;
                                  ENU=&Manage Style Sheets];
+                      ToolTipML=[DEU=Ändert das Format der Datendateien, die Sie als Excel-Dateien importieren und exportieren.;
+                                 ENU=Change the formatting of data files that you import and export as Excel files.];
+                      ApplicationArea=#Advanced;
                       RunObject=Page 697;
                       Image=StyleSheet }
       { 26      ;1   ;Action    ;
                       CaptionML=[DEU=Mi&grationsübersicht;
                                  ENU=Migration O&verview];
+                      ToolTipML=[DEU=Zeigt die Datenmigrationsübersicht an.;
+                                 ENU=Show the data migration overview.];
+                      ApplicationArea=#Advanced;
                       RunObject=Page 8614;
                       Image=Migration }
       { 27      ;1   ;Action    ;
                       CaptionML=[DEU=Anlagen ve&rschieben;
                                  ENU=Relocate &Attachments];
+                      ToolTipML=[DEU=Geben Sie an, wo Anhänge gespeichert werden sollen.;
+                                 ENU=Specify where to store attachments.];
+                      ApplicationArea=#Advanced;
                       RunObject=Report 5181;
                       Image=ChangeTo }
       { 28      ;1   ;Action    ;
                       CaptionML=[DEU=&Lagerort erstellen;
                                  ENU=Create Warehouse &Location];
+                      ToolTipML=[DEU=Einen vorhandenen Lagerort für Lagerbestand aktivieren, damit Zonen und Lagerplätze als Lagerort verwendet werden können. Die Stapelverarbeitung erstellt zunächst Lagerplatzposten für den Ausgleichslagerplatz für alle Artikel, die über einen Bestand an dem Lagerort verfügen. Wenn die Stapelverarbeitung abgeschlossen ist, müssen Sie eine Inventur durchführen, damit diese ersten Posten durch die Buchung von Posten einer Logistik Inventur ausgeglichen werden können.;
+                                 ENU=Enable an existing inventory location to use zones and bins to operate as a warehouse location. The batch job creates initial warehouse entries for the warehouse adjustment bin for all items that have inventory in the location. It is necessary to perform a physical inventory after this batch job is finished so that these initial entries can be balanced by posting warehouse physical inventory entries.];
+                      ApplicationArea=#Warehouse;
                       RunObject=Report 5756;
                       Image=NewWarehouse }
       { 29      ;1   ;Action    ;
                       CaptionML=[DEU=Än&derungsprotokoll Einrichtung;
                                  ENU=C&hange Log Setup];
+                      ToolTipML=[DEU=Definieren Sie, welche Vertragsänderungen protokolliert werden.;
+                                 ENU=Define which contract changes are logged.];
+                      ApplicationArea=#Advanced;
                       RunObject=Page 592;
                       Image=LogSetup }
       { 30      ;1   ;Separator  }
@@ -237,115 +348,183 @@
       { 38      ;2   ;Action    ;
                       CaptionML=[DEU=Fr&agebogen einrichten;
                                  ENU=Setup &Questionnaire];
+                      ToolTipML=[DEU=Einen neuen Fragebogen erstellen, den der Debitor ausfüllt, um die Anforderungen der Lösung und Einrichtungsdaten zu strukturieren und zu dokumentieren.;
+                                 ENU=Create a new questionnaires that the customer will fill in to structure and document the solution needs and setup data.];
+                      ApplicationArea=#Advanced;
                       RunObject=Page 8610;
                       Image=QuestionaireSetup }
       { 40      ;2   ;Action    ;
                       CaptionML=[DEU=Finanzbuchhaltung Ein&richtung;
                                  ENU=&General Ledger Setup];
+                      ToolTipML=[DEU=Definieren Sie die Kontorichtlinien, wie z. B. Einzelheiten zur Rechnungsrundung, den Währungscode der Landeswährung, Adressformate und zusätzliche Berichtswährungen.;
+                                 ENU=Define your accounting policies, such as invoice rounding details, the currency code for your local currency, address formats, and whether you want to use an additional reporting currency.];
+                      ApplicationArea=#Advanced;
                       RunObject=Page 118;
                       Image=Setup }
       { 1140001 ;2   ;Action    ;
                       CaptionML=[DEU=Elektronische Umsatzsteuererklärung Einr.;
                                  ENU=Electronic VAT Decl. Setup];
+                      ToolTipML=[DEU=Die Authentifizierung Ihres Unternehmens und andere Einstellungen für die Übermittlung der elektronischen MwSt.-Anmeldung an das Onlineportal ELSTER (Elektronische Steuererklärungen) einrichten.;
+                                 ENU=Configure your company's authentication and other settings for submitting electronic VAT declarations to the German tax authorities' Elektronische Steuererklärungen (ELSTER) online portal.];
                       RunObject=Page 11019 }
       { 41      ;2   ;Action    ;
                       CaptionML=[DEU=De&bitoren && Verkauf Einr.;
                                  ENU=Sales && Re&ceivables Setup];
+                      ToolTipML=[DEU=Definieren Sie Ihre allgemeinen Richtlinien für die Fakturierung von Verkäufen und Reklamationen, wann etwa Kreditlimit- und Lagerbestandswarnungen angezeigt und wie Verkaufsrabatte gebucht werden sollen. Richten Sie Ihre Nummernserie zum Erstellen von Debitoren und verschiedenen Verkaufsbelegen ein.;
+                                 ENU=Define your general policies for sales invoicing and returns, such as when to show credit and stockout warnings and how to post sales discounts. Set up your number series for creating customers and different sales documents.];
+                      ApplicationArea=#Advanced;
                       RunObject=Page 459;
                       Image=Setup }
       { 42      ;2   ;Action    ;
                       CaptionML=[DEU=Kre&ditoren && Einkauf Einr.;
                                  ENU=Purchase && &Payables Setup];
+                      ToolTipML=[DEU=Definieren Sie Ihre allgemeinen Richtlinien für die Fakturierung von Einkäufen und Reklamationen, ob etwa Kreditorenrechnungsnummern angezeigt und wie Einkaufsrabatte gebucht werden sollen. Richten Sie Ihre Nummernserie zum Erstellen von Kreditoren und verschiedenen Einkaufsbelegen ein.;
+                                 ENU=Define your general policies for purchase invoicing and returns, such as whether to require vendor invoice numbers and how to post purchase discounts. Set up your number series for creating vendors and different purchase documents.];
+                      ApplicationArea=#Advanced;
                       RunObject=Page 460;
                       Image=ReceivablesPayablesSetup }
       { 43      ;2   ;Action    ;
                       CaptionML=[DEU=Anlageneinrich&tung;
                                  ENU=Fixed &Asset Setup];
+                      ToolTipML=[DEU=Die Unternehmensrichtlinien für die Verwaltung von Anlagen konfigurieren.;
+                                 ENU=Configure your company's policies for managing fixed assets.];
+                      ApplicationArea=#Advanced;
                       RunObject=Page 5607;
                       Image=Setup }
       { 44      ;2   ;Action    ;
                       CaptionML=[DEU=&Marketing & Vertrieb Einr.;
                                  ENU=Mar&keting Setup];
+                      ToolTipML=[DEU=Unternehmensrichtlinien für das Marketing konfigurieren.;
+                                 ENU=Configure your company's policies for marketing.];
+                      ApplicationArea=#Advanced;
                       RunObject=Page 5094;
                       Image=MarketingSetup }
       { 45      ;2   ;Action    ;
                       CaptionML=[DEU=Liefertermin&zusagen Einrichtung;
                                  ENU=Or&der Promising Setup];
+                      ToolTipML=[DEU=Die Unternehmensrichtlinien für die Berechnung der Lieferdaten konfigurieren.;
+                                 ENU=Configure your company's policies for calculating delivery dates.];
+                      ApplicationArea=#Planning;
                       RunObject=Page 99000958;
                       Image=OrderPromisingSetup }
       { 63      ;2   ;Action    ;
                       CaptionML=[DEU=Katalo&gartikel Einrichtung;
                                  ENU=Nonstock &Item Setup];
+                      ToolTipML=[DEU=Die Unternehmensrichtlinien für die Artikel konfigurieren, die Sie verkaufen, aber im Lager führen.;
+                                 ENU=Configure your company's policies for items that you sell but do keep on inventory.];
+                      ApplicationArea=#Advanced;
                       RunObject=Page 5732;
                       Image=NonStockItemSetup }
       { 65      ;2   ;Action    ;
                       CaptionML=[DEU=Aktivitätenvor&lage Einrichtung;
                                  ENU=Interaction &Template Setup];
+                      ToolTipML=[DEU=Konfigurieren Sie, wie Sie Vorlagen zum Erstellen von Interaktionen verwenden.;
+                                 ENU=Configure how you use templates to create interactions.];
+                      ApplicationArea=#Advanced;
                       RunObject=Page 5186;
                       Image=InteractionTemplateSetup }
       { 67      ;2   ;Action    ;
                       CaptionML=[DEU=Lager Ei&nrichtung;
                                  ENU=Inve&ntory Setup];
+                      ToolTipML=[DEU=Definieren Sie Ihre allgemeinen Lagerrichtlinien, z. B. ob negativer Bestand zugelassen ist und wie Artikelkosten gebucht und reguliert werden sollen. Richten Sie Ihre Nummernserie zum Erstellen neuer Lagerartikel oder Dienste ein.;
+                                 ENU=Define your general inventory policies, such as whether to allow negative inventory and how to post and adjust item costs. Set up your number series for creating new inventory items or services.];
+                      ApplicationArea=#Advanced;
                       RunObject=Page 461;
                       Image=InventorySetup }
       { 34      ;2   ;Action    ;
                       CaptionML=[DEU=Logi&stik Einrichtung;
                                  ENU=&Warehouse Setup];
+                      ToolTipML=[DEU=Die Lagerrichtlinien des Unternehmens konfigurieren, z. B. ob an Standorten standardmäßig Kommissionierung und Einlagerung erforderlich sind.;
+                                 ENU=Configure your company's warehouse policies, such as whether to require picking and putting away at locations by default.];
+                      ApplicationArea=#Warehouse;
                       RunObject=Page 5775;
                       Image=WarehouseSetup }
       { 35      ;2   ;Action    ;
                       CaptionML=[DEU=Mini&forms;
                                  ENU=Mini&forms];
+                      ToolTipML=[DEU="Die speziellen Seiten für Benutzer von Handheld-Geräten anzeigen oder bearbeiten. ";
+                                 ENU="View or edit special pages for users of hand-held devices. "];
+                      ApplicationArea=#Warehouse;
                       RunObject=Page 7703;
                       Image=MiniForm }
       { 69      ;2   ;Action    ;
                       CaptionML=[DEU=Produ&ktion Einrichtung;
                                  ENU=Man&ufacturing Setup];
+                      ToolTipML=[DEU=Definiert die Unternehmensrichtlinien für die Produktion, z. B. den standardmäßigen Sicherheitszuschlag für die Beschaffungszeit und die Anzeige von Warnungen im Planungsvorschlag.;
+                                 ENU=Define company policies for manufacturing, such as the default safety lead time and whether warnings are displayed in the planning worksheet.];
+                      ApplicationArea=#Manufacturing;
                       RunObject=Page 99000768;
                       Image=ProductionSetup }
       { 70      ;2   ;Action    ;
                       CaptionML=[DEU=Ress&ourcen Einr.;
                                  ENU=Res&ources Setup];
+                      ToolTipML=[DEU=Die Unternehmensrichtlinien für die Ressourcenplanung konfigurieren, z. B. welche Arbeitszeitnachweise verwendet werden soll.;
+                                 ENU=Configure your company's policies for resource planning, such as which time sheets to use.];
+                      ApplicationArea=#Advanced;
                       RunObject=Page 462;
                       Image=ResourceSetup }
       { 71      ;2   ;Action    ;
                       CaptionML=[DEU=Servi&ce Einrichtung;
                                  ENU=&Service Setup];
+                      ToolTipML=[DEU=Unternehmensrichtlinien für die Serviceverwaltung konfigurieren.;
+                                 ENU=Configure your company policies for service management.];
+                      ApplicationArea=#Service;
                       RunObject=Page 5919;
                       Image=ServiceSetup }
       { 72      ;2   ;Action    ;
                       CaptionML=[DEU=Personal&wesen Einrichtung;
                                  ENU=&Human Resource Setup];
+                      ToolTipML=[DEU=Definieren Sie Richtlinien für Personalverwaltung, z. B. die Nummernserie für Mitarbeiter und Maßeinheiten.;
+                                 ENU=Define your policies for human resource management, such as number series for employees and units of measure.];
+                      ApplicationArea=#Advanced;
                       RunObject=Page 5233;
                       Image=HRSetup }
       { 74      ;2   ;Action    ;
                       CaptionML=[DEU=Ser&viceauftragsstatus Einr.;
                                  ENU=&Service Order Status Setup];
+                      ToolTipML=[DEU=Verschiedene Optionen des Serviceauftragsstatus und die jeweils zugewiesene Prioritätsstufe anzeigen oder bearbeiten.;
+                                 ENU=View or edit different service order status options and the level of priority assigned to each one.];
+                      ApplicationArea=#Service;
                       RunObject=Page 5943;
                       Image=ServiceOrderSetup }
       { 75      ;2   ;Action    ;
                       CaptionML=[DEU=R&eparaturstatus Einrichtung;
                                  ENU=&Repair Status Setup];
+                      ToolTipML=[DEU=Die verschiedenen Reparaturstatusoptionen, die Serviceartikeln zugewiesen werden können, anzeigen oder bearbeiten. Sie können den Reparaturstatus verwenden, um den Reparatur- und Wartungsverlauf der Serviceartikel zu identifizieren.;
+                                 ENU=View or edit the different repair status options that you can assign to service items. You can use repair status to identify the progress of repair and maintenance of service items.];
+                      ApplicationArea=#Service;
                       RunObject=Page 5941;
                       Image=ServiceSetup }
       { 77      ;2   ;Action    ;
                       CaptionML=[DEU=&Änderungsprotokoll Einrichtung;
                                  ENU=C&hange Log Setup];
+                      ToolTipML=[DEU=Definieren Sie, welche Vertragsänderungen protokolliert werden.;
+                                 ENU=Define which contract changes are logged.];
+                      ApplicationArea=#Advanced;
                       RunObject=Page 592;
                       Image=LogSetup }
       { 78      ;2   ;Action    ;
                       CaptionML=[DEU=Map&Point-Einrichtung;
                                  ENU=&MapPoint Setup];
+                      ToolTipML=[DEU=Konfigurieren Sie Online Map-Dienste zur Anzeige von Adressen auf einer Karte.;
+                                 ENU=Configure an online map service to show addresses on a map.];
+                      ApplicationArea=#Advanced;
                       RunObject=Page 800;
                       Image=MapSetup }
       { 79      ;2   ;Action    ;
                       CaptionML=[DEU=SMTP-Mail-Einric&htung;
                                  ENU=SMTP Mai&l Setup];
+                      ToolTipML=[DEU=Richten Sie die Integration und Sicherheit des E-Mail-Servers an Ihrem Standort ein.;
+                                 ENU=Set up the integration and security of the mail server at your site that handles email.];
+                      ApplicationArea=#Advanced;
                       RunObject=Page 409;
                       Image=MailSetup }
       { 81      ;2   ;Action    ;
                       CaptionML=[DEU=Prof&ilbefragung Einrichtung;
                                  ENU=Profile Quest&ionnaire Setup];
+                      ToolTipML=[DEU=Profilfragebögen einrichten, die zum Erfassen der Informationen für die Kontaktprofile verwendet werden sollen. In jedem Fragebogen können Sie verschiedene Fragen definieren, die Sie Ihren Kontakten stellen möchten. Darüber hinaus können Sie festlegen, dass die Fragen automatisch anhand der Kontakt-, Debitoren- oder Kreditorendaten beantwortet werden.;
+                                 ENU=Set up profile questionnaires that you want to use when entering information about your contacts' profiles. Within each questionnaire, you can set up the different questions you intend to ask your contacts. You can also run the questionnaire to answer some of the questions based on contact, customer, or vendor data automatically.];
+                      ApplicationArea=#Advanced;
                       RunObject=Page 5110;
                       Image=QuestionaireSetup }
       { 82      ;1   ;ActionGroup;
@@ -355,49 +534,77 @@
       { 83      ;2   ;Action    ;
                       CaptionML=[DEU=Berichtsauswahl - Bank&konto;
                                  ENU=Report Selection - &Bank Account];
+                      ToolTipML=[DEU=Die Liste der Berichte anzeigen oder bearbeiten, die bei der Arbeit mit Bankkonten gedruckt werden können.;
+                                 ENU=View or edit the list of reports that can be printed when you work with bank accounts.];
+                      ApplicationArea=#Advanced;
                       RunObject=Page 385;
                       Image=SelectReport }
       { 85      ;2   ;Action    ;
                       CaptionML=[DEU=&Berichtsauswahl - Mahnung && Zinsrechnung;
                                  ENU=Report Selection - &Reminder && Finance Charge];
+                      ToolTipML=[DEU=Die Liste der Berichte anzeigen oder bearbeiten, die bei der Arbeit mit Mahnungen und Zinsrechnungen gedruckt werden können.;
+                                 ENU=View or edit the list of reports that can be printed when you work with reminders and finance charges.];
+                      ApplicationArea=#Advanced;
                       RunObject=Page 524;
                       Image=SelectReport }
       { 86      ;2   ;Action    ;
                       CaptionML=[DEU=Berichtsaus&wahl - Verkauf;
                                  ENU=Report Selection - &Sales];
+                      ToolTipML=[DEU=Die Liste der Berichte anzeigen oder bearbeiten, die bei der Arbeit mit Verkäufen gedruckt werden können.;
+                                 ENU=View or edit the list of reports that can be printed when you work with sales.];
+                      ApplicationArea=#Advanced;
                       RunObject=Page 306;
                       Image=SelectReport }
       { 87      ;2   ;Action    ;
                       CaptionML=[DEU=Berichtsauswahl - &Einkauf;
                                  ENU=Report Selection - &Purchase];
+                      ToolTipML=[DEU=Die Liste der Berichte anzeigen oder bearbeiten, die bei der Arbeit mit Einkäufen gedruckt werden können.;
+                                 ENU=View or edit the list of reports that can be printed when you work with purchasing.];
+                      ApplicationArea=#Advanced;
                       RunObject=Page 347;
                       Image=SelectReport }
       { 88      ;2   ;Action    ;
                       CaptionML=[DEU=Berichtsauswahl - &Lager;
                                  ENU=Report Selection - &Inventory];
+                      ToolTipML=[DEU=Die Liste der Berichte anzeigen oder bearbeiten, die bei der Arbeit mit dem Bestand gedruckt werden können.;
+                                 ENU=View or edit the list of reports that can be printed when you work with inventory.];
+                      ApplicationArea=#Advanced;
                       RunObject=Page 5754;
                       Image=SelectReport }
       { 1140002 ;2   ;Action    ;
                       CaptionML=[DEU=Berichtsauswahl - Intrastat;
                                  ENU=Report Selection - Intrastat];
+                      ToolTipML=[DEU=Die Liste der Berichte anzeigen, die zum Drucken von Intrastat-Belegen verwendet werden.;
+                                 ENU=View the list of reports that are used to print Intrastat documents.];
                       RunObject=Page 26100 }
       { 1140003 ;2   ;Action    ;
                       CaptionML=[DEU=Berichtsauswahl - MwSt.;
                                  ENU=Report Selection - VAT];
+                      ToolTipML=[DEU=Die Liste der Berichte anzeigen, die zum Drucken von MwSt.-Belegen verwendet werden.;
+                                 ENU=View the list of reports that are used to print VAT documents.];
                       RunObject=Page 26101 }
       { 89      ;2   ;Action    ;
                       CaptionML=[DEU=Berichtsauswahl - &FA;
                                  ENU=Report Selection - Prod. &Order];
+                      ToolTipML=[DEU=Die Liste der Berichte anzeigen oder bearbeiten, die bei der Arbeit mit der Fertigung gedruckt werden können.;
+                                 ENU=View or edit the list of reports that can be printed when you work with manufacturing.];
+                      ApplicationArea=#Manufacturing;
                       RunObject=Page 99000917;
                       Image=SelectReport }
       { 91      ;2   ;Action    ;
                       CaptionML=[DEU=Berichtsauswahl - &Service;
                                  ENU=Report Selection - S&ervice];
+                      ToolTipML=[DEU=Die Liste der Berichte anzeigen oder bearbeiten, die bei der Arbeit mit der Serviceverwaltung gedruckt werden können.;
+                                 ENU=View or edit the list of reports that can be printed when you work with service management.];
+                      ApplicationArea=#Service;
                       RunObject=Page 5932;
                       Image=SelectReport }
       { 1       ;2   ;Action    ;
                       CaptionML=[DEU=Berichtsauswahl - Cashflow;
                                  ENU=Report Selection - Cash Flow];
+                      ToolTipML=[DEU=Die Liste der Berichte anzeigen oder bearbeiten, die bei der Arbeit mit dem Cashflow gedruckt werden können.;
+                                 ENU=View or edit the list of reports that can be printed when you work with cash flow.];
+                      ApplicationArea=#Advanced;
                       RunObject=Page 865;
                       Image=SelectReport }
       { 93      ;1   ;ActionGroup;
@@ -407,56 +614,89 @@
       { 94      ;2   ;Action    ;
                       CaptionML=[DEU=Datu&mskomprimierung Fibuposten;
                                  ENU=Date Compress &G/L Entries];
+                      ToolTipML=[DEU=Speicherplatz in der Datenbank sparen, indem zusammengehörige Posten in einem neuen Posten zusammengefasst werden. Nur Posten von abgeschlossenen Geschäftsjahren können komprimiert werden.;
+                                 ENU=Save database space by combining related entries in one new entry. You can compress entries from closed fiscal years only.];
+                      ApplicationArea=#Advanced;
                       RunObject=Report 98;
                       Image=GeneralLedger }
       { 95      ;2   ;Action    ;
                       CaptionML=[DEU=Datumskomprimierung M&wSt.-Posten;
                                  ENU=Date Compress &VAT Entries];
+                      ToolTipML=[DEU=Speicherplatz in der Datenbank sparen, indem zusammengehörige Posten in einem neuen Posten zusammengefasst werden. Nur Posten von abgeschlossenen Geschäftsjahren können komprimiert werden.;
+                                 ENU=Save database space by combining related entries in one new entry. You can compress entries from closed fiscal years only.];
+                      ApplicationArea=#Advanced;
                       RunObject=Report 95;
                       Image=VATStatement }
       { 96      ;2   ;Action    ;
                       CaptionML=[DEU=Datumskomprimierung &Bankposten;
                                  ENU=Date Compress Bank &Account Ledger Entries];
+                      ToolTipML=[DEU=Speicherplatz in der Datenbank sparen, indem zusammengehörige Posten in einem neuen Posten zusammengefasst werden. Nur Posten von abgeschlossenen Geschäftsjahren können komprimiert werden.;
+                                 ENU=Save database space by combining related entries in one new entry. You can compress entries from closed fiscal years only.];
+                      ApplicationArea=#Advanced;
                       RunObject=Report 1498;
                       Image=BankAccount }
       { 97      ;2   ;Action    ;
                       CaptionML=[DEU=Datumskomprimierung &Finanzbudgetposten;
                                  ENU=Date Compress G/L &Budget Entries];
+                      ToolTipML=[DEU=Speicherplatz in der Datenbank sparen, indem zusammengehörige Posten in einem neuen Posten zusammengefasst werden. Nur Posten von abgeschlossenen Geschäftsjahren können komprimiert werden.;
+                                 ENU=Save database space by combining related entries in one new entry. You can compress entries from closed fiscal years only.];
+                      ApplicationArea=#Advanced;
                       RunObject=Report 97;
                       Image=LedgerBudget }
       { 98      ;2   ;Action    ;
                       CaptionML=[DEU=Datumskomprimierung &Debitorenposten;
                                  ENU=Date Compress &Customer Ledger Entries];
+                      ToolTipML=[DEU=Speicherplatz in der Datenbank sparen, indem zusammengehörige Posten in einem neuen Posten zusammengefasst werden. Nur Posten von abgeschlossenen Geschäftsjahren können komprimiert werden.;
+                                 ENU=Save database space by combining related entries in one new entry. You can compress entries from closed fiscal years only.];
+                      ApplicationArea=#Advanced;
                       RunObject=Report 198;
                       Image=Customer }
       { 99      ;2   ;Action    ;
                       CaptionML=[DEU=Dat&umskomprimierung Kreditorenposten;
                                  ENU=Date Compress V&endor Ledger Entries];
+                      ToolTipML=[DEU=Speicherplatz in der Datenbank sparen, indem zusammengehörige Posten in einem neuen Posten zusammengefasst werden. Nur Posten von abgeschlossenen Geschäftsjahren können komprimiert werden.;
+                                 ENU=Save database space by combining related entries in one new entry. You can compress entries from closed fiscal years only.];
+                      ApplicationArea=#Advanced;
                       RunObject=Report 398;
                       Image=Vendor }
       { 90      ;2   ;Action    ;
                       CaptionML=[DEU=Datumskomprimierung Ressourcenposte&n;
                                  ENU=Date Compress &Resource Ledger Entries];
+                      ToolTipML=[DEU=Speicherplatz in der Datenbank sparen, indem zusammengehörige Posten in einem neuen Posten zusammengefasst werden. Nur Posten von abgeschlossenen Geschäftsjahren können komprimiert werden.;
+                                 ENU=Save database space by combining related entries in one new entry. You can compress entries from closed fiscal years only.];
+                      ApplicationArea=#Advanced;
                       RunObject=Report 1198;
                       Image=Resource }
       { 102     ;2   ;Action    ;
                       CaptionML=[DEU=D&atumskomprimierung Anlagenposten;
                                  ENU=Date Compress &FA Ledger Entries];
+                      ToolTipML=[DEU=Speicherplatz in der Datenbank sparen, indem zusammengehörige Posten in einem neuen Posten zusammengefasst werden. Nur Posten von abgeschlossenen Geschäftsjahren können komprimiert werden.;
+                                 ENU=Save database space by combining related entries in one new entry. You can compress entries from closed fiscal years only.];
+                      ApplicationArea=#Advanced;
                       RunObject=Report 5696;
                       Image=FixedAssets }
       { 103     ;2   ;Action    ;
                       CaptionML=[DEU=Datumskomprimierung Wartun&gsposten;
                                  ENU=Date Compress &Maintenance Ledger Entries];
+                      ToolTipML=[DEU=Speicherplatz in der Datenbank sparen, indem zusammengehörige Posten in einem neuen Posten zusammengefasst werden. Nur Posten von abgeschlossenen Geschäftsjahren können komprimiert werden.;
+                                 ENU=Save database space by combining related entries in one new entry. You can compress entries from closed fiscal years only.];
+                      ApplicationArea=#Advanced;
                       RunObject=Report 5698;
                       Image=Tools }
       { 104     ;2   ;Action    ;
                       CaptionML=[DEU=Datumskomprimierung Versicherungs&posten;
                                  ENU=Date Compress &Insurance Ledger Entries];
+                      ToolTipML=[DEU=Speicherplatz in der Datenbank sparen, indem zusammengehörige Posten in einem neuen Posten zusammengefasst werden. Nur Posten von abgeschlossenen Geschäftsjahren können komprimiert werden.;
+                                 ENU=Save database space by combining related entries in one new entry. You can compress entries from closed fiscal years only.];
+                      ApplicationArea=#Advanced;
                       RunObject=Report 5697;
                       Image=Insurance }
       { 105     ;2   ;Action    ;
                       CaptionML=[DEU=Datums&komprimierung Lagerplatzposten;
                                  ENU=Date Compress &Warehouse Entries];
+                      ToolTipML=[DEU=Speicherplatz in der Datenbank sparen, indem zusammengehörige Posten in einem neuen Posten zusammengefasst werden. Nur Posten von abgeschlossenen Geschäftsjahren können komprimiert werden.;
+                                 ENU=Save database space by combining related entries in one new entry. You can compress entries from closed fiscal years only.];
+                      ApplicationArea=#Warehouse;
                       RunObject=Report 7398;
                       Image=Bin }
       { 264     ;1   ;Separator  }
@@ -467,27 +707,40 @@
       { 108     ;2   ;Action    ;
                       CaptionML=[DEU=Kontakte aus &Debitoren erstellen;
                                  ENU=Create Contacts from &Customer];
+                      ToolTipML=[DEU=Eine Kontaktkarte aus Informationen über die Kontaktperson des Debitors erstellen.;
+                                 ENU=Create a contact card from information about the customer's contact person.];
+                      ApplicationArea=#Advanced;
                       RunObject=Report 5195;
                       Image=CustomerContact }
       { 109     ;2   ;Action    ;
                       CaptionML=[DEU=Kontakte aus Kreditoren &erstellen;
                                  ENU=Create Contacts from &Vendor];
+                      ToolTipML=[DEU=Eine Kontaktkarte aus Informationen über die Kontaktperson des Kreditors erstellen.;
+                                 ENU=Create a contact card from information about the vendor's contact person.];
+                      ApplicationArea=#Advanced;
                       RunObject=Report 5194;
                       Image=VendorContact }
       { 110     ;2   ;Action    ;
                       CaptionML=[DEU=Kontakte aus Bankkonten erstel&len;
                                  ENU=Create Contacts from &Bank Account];
+                      ToolTipML=[DEU=Eine Kontaktkarte aus Informationen über das Bankkonto der Kontaktperson erstellen.;
+                                 ENU=Create a contact card from information about the bank account's contact person.];
+                      ApplicationArea=#Advanced;
                       RunObject=Report 5193;
                       Image=BankContact }
       { 37      ;2   ;Action    ;
                       CaptionML=[DEU=Aufgaben&aktivitäten;
-                                 ENU=To-do &Activities];
+                                 ENU=Task &Activities];
+                      ApplicationArea=#Advanced;
                       RunObject=Page 5101;
                       Image=TaskList }
       { 47      ;1   ;Separator  }
       { 48      ;1   ;Action    ;
                       CaptionML=[DEU=Lö&sungsanleitung Service;
                                  ENU=Service Trou&bleshooting];
+                      ToolTipML=[DEU=Zeigt Informationen über technische Probleme bei einem Serviceartikel an, oder ermöglicht deren Bearbeitung.;
+                                 ENU=View or edit information about technical problems with a service item.];
+                      ApplicationArea=#Service;
                       RunObject=Page 5990;
                       Image=Troubleshoot }
       { 114     ;1   ;ActionGroup;
@@ -497,16 +750,25 @@
       { 260     ;2   ;Action    ;
                       CaptionML=[DEU=IRIS in Bereichs-/Symptomcode impor&tieren;
                                  ENU=Import IRIS to &Area/Symptom Code];
+                      ToolTipML=[DEU=Das internationale Reparaturcodierungssystems importieren, um Bereichs-/Symptomcodes für Serviceartikel zu definieren.;
+                                 ENU=Import the International Repair Coding System to define area/symptom codes for service items.];
+                      ApplicationArea=#Service;
                       RunObject=XMLport 5900;
                       Image=Import }
       { 261     ;2   ;Action    ;
                       CaptionML=[DEU=IRIS in &Problemcodes imp.;
                                  ENU=Import IRIS to &Fault Codes];
+                      ToolTipML=[DEU=Das internationale Reparaturcodierungssystems importieren, um Fehlercodes für Serviceartikel zu definieren.;
+                                 ENU=Import the International Repair Coding System to define fault codes for service items.];
+                      ApplicationArea=#Service;
                       RunObject=XMLport 5901;
                       Image=Import }
       { 262     ;2   ;Action    ;
                       CaptionML=[DEU=IRIS in &Lösungscodes importieren;
                                  ENU=Import IRIS to &Resolution Codes];
+                      ToolTipML=[DEU=Das internationale Reparaturcodierungssystems importieren, um Lösungscodes für Serviceartikel zu definieren.;
+                                 ENU=Import the International Repair Coding System to define resolution codes for service items.];
+                      ApplicationArea=#Service;
                       RunObject=XMLport 5902;
                       Image=Import }
       { 263     ;1   ;Separator  }
@@ -518,6 +780,9 @@
                       Name=SalesAnalysisLineTmpl;
                       CaptionML=[DEU=Analysezeilenvorl&agen - Verkauf;
                                  ENU=Sales Analysis &Line Templates];
+                      ToolTipML=[DEU=Das Layout für die Ansichten zur Analyse die Entwicklung der Verkaufsvolumina definieren.;
+                                 ENU=Define the layout of your views to analyze the dynamics of your sales volumes.];
+                      ApplicationArea=#Advanced;
                       RunObject=Page 7112;
                       RunPageView=SORTING(Analysis Area,Name)
                                   WHERE(Analysis Area=CONST(Sales));
@@ -526,6 +791,9 @@
                       Name=SalesAnalysisColumnTmpl;
                       CaptionML=[DEU=Analysespaltenvo&rlagen - Verkauf;
                                  ENU=Sales Analysis &Column Templates];
+                      ToolTipML=[DEU=Das Layout für die Ansichten zur Analyse die Entwicklung der Verkaufsvolumina definieren.;
+                                 ENU=Define the layout of your views to analyze the dynamics of your sales volumes.];
+                      ApplicationArea=#Advanced;
                       RunObject=Page 7113;
                       RunPageView=SORTING(Analysis Area,Name)
                                   WHERE(Analysis Area=CONST(Sales));
@@ -538,6 +806,9 @@
                       Name=PurchaseAnalysisLineTmpl;
                       CaptionML=[DEU=Analysezeilenv&orlagen - Einkauf;
                                  ENU=Purchase &Analysis Line Templates];
+                      ToolTipML=[DEU=Das Layout für die Ansichten zur Analyse die Entwicklung der Einkaufsvolumina definieren.;
+                                 ENU=Define the layout of your views to analyze the dynamics of your purchase volumes.];
+                      ApplicationArea=#Advanced;
                       RunObject=Page 7112;
                       RunPageView=SORTING(Analysis Area,Name)
                                   WHERE(Analysis Area=CONST(Purchase));
@@ -546,6 +817,9 @@
                       Name=PurchaseAnalysisColumnTmpl;
                       CaptionML=[DEU=Analysespaltenvo&rlagen - Einkauf;
                                  ENU=Purchase Analysis &Column Templates];
+                      ToolTipML=[DEU=Das Layout für die Ansichten zur Analyse die Entwicklung der Einkaufsvolumina definieren.;
+                                 ENU=Define the layout of your views to analyze the dynamics of your purchase volumes.];
+                      ApplicationArea=#Advanced;
                       RunObject=Page 7113;
                       RunPageView=SORTING(Analysis Area,Name)
                                   WHERE(Analysis Area=CONST(Purchase));
@@ -560,15 +834,18 @@
     { 1900724808;1;Group   }
 
     { 1904484608;2;Part   ;
+                ApplicationArea=#Advanced;
                 PagePartID=Page9072;
                 PartType=Page }
 
     { 58  ;2   ;Part      ;
+                ApplicationArea=#Advanced;
                 PagePartID=Page5371;
                 Visible=false;
                 PartType=Page }
 
     { 52  ;2   ;Part      ;
+                ApplicationArea=#Advanced;
                 PagePartID=Page1278;
                 Visible=false;
                 PartType=Page }
@@ -576,19 +853,23 @@
     { 1900724708;1;Group   }
 
     { 36  ;2   ;Part      ;
+                ApplicationArea=#Advanced;
                 PagePartID=Page681;
                 PartType=Page }
 
     { 32  ;2   ;Part      ;
+                ApplicationArea=#Advanced;
                 PagePartID=Page675;
                 Visible=false;
                 PartType=Page }
 
     { 1903012608;2;Part   ;
+                ApplicationArea=#Advanced;
                 PagePartID=Page9175;
                 PartType=Page }
 
     { 1901377608;2;Part   ;
+                ApplicationArea=#Advanced;
                 PartType=System;
                 SystemPartID=MyNotes }
 

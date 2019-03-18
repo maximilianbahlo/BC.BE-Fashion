@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=04.08.17;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00.00.17972;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -179,27 +179,32 @@
     VAR
       DimMgt@1001 : Codeunit 408;
 
+    [External]
     PROCEDURE EmptyLine@1002() : Boolean;
     BEGIN
       EXIT(("Cash Flow Forecast No." = '') AND ("Cash Flow Account No." = ''));
     END;
 
+    [External]
     PROCEDURE ValidateShortcutDimCode@1004(FieldNumber@1000 : Integer;VAR ShortcutDimCode@1001 : Code[20]);
     BEGIN
       DimMgt.ValidateShortcutDimValues(FieldNumber,ShortcutDimCode,"Dimension Set ID");
     END;
 
+    [External]
     PROCEDURE LookupShortcutDimCode@1005(FieldNumber@1000 : Integer;VAR ShortcutDimCode@1001 : Code[20]);
     BEGIN
       DimMgt.LookupDimValueCode(FieldNumber,ShortcutDimCode);
       DimMgt.ValidateShortcutDimValues(FieldNumber,ShortcutDimCode,"Dimension Set ID");
     END;
 
+    [External]
     PROCEDURE ShowShortcutDimCode@1006(VAR ShortcutDimCode@1000 : ARRAY [8] OF Code[20]);
     BEGIN
       DimMgt.GetShortcutDimensions("Dimension Set ID",ShortcutDimCode);
     END;
 
+    [External]
     PROCEDURE ShowDimensions@1007();
     BEGIN
       "Dimension Set ID" :=
@@ -208,6 +213,7 @@
           "Shortcut Dimension 1 Code","Shortcut Dimension 2 Code");
     END;
 
+    [External]
     PROCEDURE MoveDefualtDimToJnlLineDim@2(TableID@1004 : Integer;No@1005 : Code[20];VAR DimensionSetID@1003 : Integer);
     VAR
       TableID2@1000 : ARRAY [10] OF Integer;
@@ -218,10 +224,11 @@
       No2[1] := No;
       Dimension := '';
       DimensionSetID :=
-        DimMgt.GetDefaultDimID(
-          TableID2,No2,'',Dimension,Dimension,0,0);
+        DimMgt.GetRecDefaultDimID(
+          Rec,CurrFieldNo,TableID2,No2,'',Dimension,Dimension,0,0);
     END;
 
+    [External]
     PROCEDURE CalculateCFAmountAndCFDate@4();
     VAR
       GeneralLedgerSetup@1004 : Record 98;
@@ -307,6 +314,7 @@
         "Cash Flow Date" := CALCDATE(PaymentTerms."Due Date Calculation","Document Date");
     END;
 
+    [Internal]
     PROCEDURE ShowSource@3();
     VAR
       CFManagement@1000 : Codeunit 841;
@@ -314,6 +322,7 @@
       CFManagement.ShowSource(Rec);
     END;
 
+    [External]
     PROCEDURE GetNumberOfSourceTypes@1() : Integer;
     BEGIN
       EXIT(16);

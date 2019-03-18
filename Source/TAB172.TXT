@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=15.09.15;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW19.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -60,6 +60,7 @@
   CODE
   {
 
+    [External]
     PROCEDURE CreateSalesInvoice@6(OrderDate@1000 : Date;PostingDate@1002 : Date);
     VAR
       SalesHeader@1001 : Record 36;
@@ -83,6 +84,7 @@
       ApplyStdCodesToSalesLines(SalesHeader,Rec);
     END;
 
+    [External]
     PROCEDURE InsertSalesLines@1(VAR SalesHeader@1000 : Record 36);
     VAR
       StdCustSalesCode@1001 : Record 172;
@@ -106,6 +108,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE ApplyStdCodesToSalesLines@2(VAR SalesHeader@1000 : Record 36;StdCustSalesCode@1004 : Record 172);
     VAR
       Currency@1006 : Record 4;

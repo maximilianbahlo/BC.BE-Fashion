@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -505,6 +505,7 @@
       EXIT('');
     END;
 
+    [Internal]
     PROCEDURE ImportLabels@2(VAR XBRLLinkbase@1000 : Record 400);
     VAR
       XBRLTaxonomyLine@1003 : Record 395;
@@ -624,6 +625,7 @@
         END;
     END;
 
+    [Internal]
     PROCEDURE ImportPresentation@4(VAR XBRLLinkbase@1000 : Record 400);
     VAR
       XBRLTaxonomyLine@1003 : Record 395;
@@ -774,6 +776,7 @@
       Window.CLOSE;
     END;
 
+    [Internal]
     PROCEDURE ImportCalculation@5(VAR XBRLLinkbase@1000 : Record 400);
     VAR
       XBRLTaxonomyLine@1003 : Record 395;
@@ -923,6 +926,7 @@
       Window.CLOSE;
     END;
 
+    [Internal]
     PROCEDURE ImportReference@8(VAR XBRLLinkbase@1000 : Record 400);
     VAR
       XBRLTaxonomyLine@1003 : Record 395;
@@ -1156,6 +1160,7 @@
       EXIT(Prefix);
     END;
 
+    [Internal]
     PROCEDURE ReadNamespaceFromSchema@13(VAR SchemaLocation@1003 : Text) : Text[1024];
     VAR
       TempBlob@1006 : Record 99008535;
@@ -1184,6 +1189,7 @@
       EXIT(GetAttribute('targetNamespace',TaxonomyNode));
     END;
 
+    [External]
     PROCEDURE SetFilesOnServer@19(NewFilesOnServer@1000 : Boolean);
     BEGIN
       // FilesOnServer is used when scripting this codeunit.

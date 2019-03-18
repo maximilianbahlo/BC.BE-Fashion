@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=07.09.12;
+    Date=21.12.17;
     Time=12:00:00;
-    Version List=NAVW17.00;
+    Version List=NAVW111.00.00.19846;
   }
   PROPERTIES
   {
@@ -31,6 +31,9 @@
       { 38      ;2   ;Action    ;
                       CaptionML=[DEU=Filter;
                                  ENU=Filter];
+                      ToolTipML=[DEU=Filter anwenden.;
+                                 ENU=Apply the filter.];
+                      ApplicationArea=#Suite;
                       RunObject=Page 557;
                       RunPageLink=Analysis View Code=FIELD(Code);
                       Image=Filter }
@@ -39,13 +42,20 @@
       { 7       ;1   ;Action    ;
                       CaptionML=[DEU=A&ktualisieren;
                                  ENU=&Update];
+                      ToolTipML=[DEU=Abrufen der aktuellen Einträge für die Analyseansicht;
+                                 ENU=Get the latest entries into the analysis view.];
+                      ApplicationArea=#Suite;
                       RunObject=Codeunit 410;
                       Promoted=Yes;
                       Image=Refresh;
-                      PromotedCategory=Process }
+                      PromotedCategory=Process;
+                      PromotedOnly=Yes }
       { 3       ;1   ;Action    ;
                       CaptionML=[DEU=Update bei Buchung aktivieren;
                                  ENU=Enable Update on Posting];
+                      ToolTipML=[DEU=Stellen Sie sicher, dass die Analyseansicht aktualisiert wird, wenn neue Posten gebucht werden.;
+                                 ENU=Ensure that the analysis view is updated when new ledger entries are posted.];
+                      ApplicationArea=#Advanced;
                       Image=Apply;
                       OnAction=BEGIN
                                  SetUpdateOnPosting(TRUE);
@@ -54,6 +64,9 @@
       { 5       ;1   ;Action    ;
                       CaptionML=[DEU=Update bei Buchung deaktivieren;
                                  ENU=Disable Update on Posting];
+                      ToolTipML=[DEU=Stellen Sie sicher, dass die Analyseansicht nicht aktualisiert wird, wenn neue Posten gebucht werden.;
+                                 ENU=Ensure that the analysis view is not updated when new ledger entries are posted.];
+                      ApplicationArea=#Advanced;
                       Image=UnApply;
                       OnAction=BEGIN
                                  SetUpdateOnPosting(FALSE);
@@ -71,12 +84,21 @@
                            ENU=General] }
 
     { 2   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Code für diese Karte an.;
+                           ENU=Specifies the code for this card.];
+                ApplicationArea=#Suite;
                 SourceExpr=Code }
 
     { 4   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Namen an.;
+                           ENU=Specifies the name.];
+                ApplicationArea=#Suite;
                 SourceExpr=Name }
 
     { 9   ;2   ;Field     ;
+                ToolTipML=[DEU="Gibt ein Konto an, das Sie zum Filtern der Anzeige im Fenster ""Analyse nach Dimensionen"" verwenden können. ";
+                           ENU="Specifies an account that you can use as a filter to define what is displayed in the Analysis by Dimensions window. "];
+                ApplicationArea=#Suite;
                 SourceExpr="Account Source";
                 OnValidate=BEGIN
                              SetGLAccountSource;
@@ -84,6 +106,9 @@
                             }
 
     { 8   ;2   ;Field     ;
+                ToolTipML=[DEU=Legt fest, welche Konten in der Analyseansicht angezeigt werden.;
+                           ENU=Specifies which accounts are shown in the analysis view.];
+                ApplicationArea=#Suite;
                 SourceExpr="Account Filter";
                 OnLookup=VAR
                            GLAccList@1002 : Page 18;
@@ -108,31 +133,55 @@
                           }
 
     { 24  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Periode an, für die Posten kombiniert werden, um einen einzigen Posten für diesen Zeitraum zu erhalten.;
+                           ENU=Specifies the period that the program will combine entries for, in order to create a single entry for that time period.];
+                ApplicationArea=#Suite;
                 SourceExpr="Date Compression" }
 
     { 12  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt das Startdatum der Kampagnenanalyse an.;
+                           ENU=Specifies the starting date of the campaign analysis.];
+                ApplicationArea=#Suite;
                 SourceExpr="Starting Date" }
 
     { 14  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt das Datum an, an dem die Analyseansicht zuletzt aktualisiert wurde.;
+                           ENU=Specifies the date on which the analysis view was last updated.];
+                ApplicationArea=#Suite;
                 SourceExpr="Last Date Updated";
                 Editable=FALSE }
 
     { 16  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Nummer des letzten Artikelpostens an, der vor der Aktualisierung der Analyseansicht gebucht wurde.;
+                           ENU=Specifies the number of the last item ledger entry you posted, prior to updating the analysis view.];
+                ApplicationArea=#Suite;
                 SourceExpr="Last Entry No.";
                 Editable=FALSE }
 
     { 18  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Nummer des letzten Artikelbudgetpostens an, der vor der Aktualisierung der Analyseansicht eingegeben wurde.;
+                           ENU=Specifies the number of the last item budget entry you entered prior to updating the analysis view.];
+                ApplicationArea=#Suite;
                 SourceExpr="Last Budget Entry No.";
                 Editable=FALSE }
 
     { 20  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt an, ob die Analyseansicht jedes Mal aktualisiert wird, wenn Sie einen Artikelposten buchen.;
+                           ENU=Specifies if the analysis view is updated every time that you post an item ledger entry.];
+                ApplicationArea=#Suite;
                 SourceExpr="Update on Posting" }
 
     { 39  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt an, ob beim Aktualisieren einer Analyseansicht eine Aktualisierung der Analyseansichtsbudgetposten eingeschlossen werden soll.;
+                           ENU=Specifies whether to include an update of analysis view budget entries, when updating an analysis view.];
+                ApplicationArea=#Suite;
                 SourceExpr="Include Budgets";
                 Editable=GLAccountSource }
 
     { 41  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt an, dass der dazugehörige Datensatz nicht in Transaktionen gebucht werden kann, weil er gesperrt ist, z. B. ein Debitor, der als zahlungsunfähig deklariert wurde, oder ein Artikel, der sich in Quarantäne befindet.;
+                           ENU=Specifies that the related record is blocked from being posted in transactions, for example a customer that is declared insolvent or an item that is placed in quarantine.];
+                ApplicationArea=#Suite;
                 SourceExpr=Blocked }
 
     { 1900309501;1;Group  ;
@@ -140,15 +189,27 @@
                            ENU=Dimensions] }
 
     { 26  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt eine der vier Dimensionen an, die Sie in eine Analyseansicht aufnehmen können.;
+                           ENU=Specifies one of the four dimensions that you can include in an analysis view.];
+                ApplicationArea=#Suite;
                 SourceExpr="Dimension 1 Code" }
 
     { 28  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt eine der vier Dimensionen an, die Sie in eine Analyseansicht aufnehmen können.;
+                           ENU=Specifies one of the four dimensions that you can include in an analysis view.];
+                ApplicationArea=#Suite;
                 SourceExpr="Dimension 2 Code" }
 
     { 30  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt eine der vier Dimensionen an, die Sie in eine Analyseansicht aufnehmen können.;
+                           ENU=Specifies one of the four dimensions that you can include in an analysis view.];
+                ApplicationArea=#Suite;
                 SourceExpr="Dimension 3 Code" }
 
     { 32  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt eine der vier Dimensionen an, die Sie in eine Analyseansicht aufnehmen können.;
+                           ENU=Specifies one of the four dimensions that you can include in an analysis view.];
+                ApplicationArea=#Suite;
                 SourceExpr="Dimension 4 Code" }
 
     { 1900000007;0;Container;

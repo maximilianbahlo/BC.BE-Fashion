@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -28,6 +28,7 @@
       NextLineNo@1002 : Integer;
       DoNotFillQtytoHandle@1004 : Boolean;
 
+    [External]
     PROCEDURE ReplenishBin@13(ToBinContent@1000 : Record 7302;AllowBreakBulk@1002 : Boolean);
     BEGIN
       WITH ToBinContent DO BEGIN
@@ -188,6 +189,7 @@
       NextLineNo := NextLineNo + 10000;
     END;
 
+    [External]
     PROCEDURE InsertWhseWkshLine@8() : Boolean;
     VAR
       WhseWkshLine@1000 : Record 7326;
@@ -250,6 +252,7 @@
         Bin.GET(LocationCode,BinCode);
     END;
 
+    [External]
     PROCEDURE SetWhseWorksheet@7(WhseWkshTemplateName2@1000 : Code[10];WhseWkshName2@1001 : Code[10];LocationCode2@1002 : Code[10];DoNotFillQtytoHandle2@1004 : Boolean);
     VAR
       WhseWkshLine@1003 : Record 7326;

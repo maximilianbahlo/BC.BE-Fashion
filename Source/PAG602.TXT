@@ -2,15 +2,15 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=15.09.04;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW14.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
     Editable=No;
-    CaptionML=[DEU=IC-Dimensionenübersicht;
-               ENU=IC Dimension List];
+    CaptionML=[DEU=Intercompanydimensionsliste;
+               ENU=Intercompany Dimension List];
     SourceTable=Table411;
     PageType=List;
     OnInit=BEGIN
@@ -27,9 +27,15 @@
                 GroupType=Repeater }
 
     { 2   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Intercompanydimensionscode an.;
+                           ENU=Specifies the intercompany dimension code.];
+                ApplicationArea=#Intercompany;
                 SourceExpr=Code }
 
     { 4   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Intercompanydimensionsnamen an.;
+                           ENU=Specifies the intercompany dimension name.];
+                ApplicationArea=#Intercompany;
                 SourceExpr=Name }
 
     { 1900000007;0;Container;

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=23.09.13;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW17.10;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -88,7 +88,7 @@
                                                               ENU=Interest Rate];
                                                    DecimalPlaces=0:5;
                                                    BlankZero=Yes }
-    { 18  ;   ;Gen. Prod. Posting Group;Code10    ;TableRelation="Gen. Product Posting Group";
+    { 18  ;   ;Gen. Prod. Posting Group;Code20    ;TableRelation="Gen. Product Posting Group";
                                                    CaptionML=[DEU=Produktbuchungsgruppe;
                                                               ENU=Gen. Prod. Posting Group] }
     { 19  ;   ;VAT %               ;Decimal       ;CaptionML=[DEU=MwSt. %;
@@ -103,16 +103,16 @@
                                                               ENU=VAT Amount];
                                                    AutoFormatType=1;
                                                    AutoFormatExpr=GetCurrencyCode }
-    { 22  ;   ;Tax Group Code      ;Code10        ;TableRelation="Tax Group";
+    { 22  ;   ;Tax Group Code      ;Code20        ;TableRelation="Tax Group";
                                                    CaptionML=[DEU=Steuergruppencode;
                                                               ENU=Tax Group Code] }
-    { 23  ;   ;VAT Prod. Posting Group;Code10     ;TableRelation="VAT Product Posting Group";
+    { 23  ;   ;VAT Prod. Posting Group;Code20     ;TableRelation="VAT Product Posting Group";
                                                    CaptionML=[DEU=MwSt.-Produktbuchungsgruppe;
                                                               ENU=VAT Prod. Posting Group] }
-    { 24  ;   ;VAT Identifier      ;Code10        ;CaptionML=[DEU=MwSt.-Kennzeichen;
+    { 24  ;   ;VAT Identifier      ;Code20        ;CaptionML=[DEU=MwSt.-Kennzeichen;
                                                               ENU=VAT Identifier];
                                                    Editable=No }
-    { 26  ;   ;VAT Clause Code     ;Code10        ;TableRelation="VAT Clause";
+    { 26  ;   ;VAT Clause Code     ;Code20        ;TableRelation="VAT Clause";
                                                    CaptionML=[DEU=MwSt.-Klauselcode;
                                                               ENU=VAT Clause Code] }
     { 101 ;   ;System-Created Entry;Boolean       ;CaptionML=[DEU=Systembuchung;
@@ -137,6 +137,7 @@
       IssuedFinChrgMemoHeader@1000 : Record 304;
       CustLedgEntry@1001 : Record 21;
 
+    [External]
     PROCEDURE GetCurrencyCode@1() : Code[10];
     VAR
       IssuedFinChrgMemoHeader@1000 : Record 304;

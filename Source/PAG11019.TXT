@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVDACH10.00;
+    Version List=NAVDACH11.00;
   }
   PROPERTIES
   {
@@ -58,8 +58,8 @@
                            ENU=Communication] }
 
     { 1140003;2;Field     ;
-                ToolTipML=[DEU=Gibt an, ob ein Proxyserver zur Kommunikation verwendet wird.;
-                           ENU=Specifies whether to use a proxy server to communicate.];
+                ToolTipML=[DEU=Gibt an, wie Sonderabschreibungen behandelt werden sollen.;
+                           ENU=Specifies how custom 1 depreciation must be handled.];
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr="Use Proxy Server" }
 

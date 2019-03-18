@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -30,6 +30,7 @@
                                  ENU=Dimensions-Single];
                       ToolTipML=[DEU=Zeigen Sie den für den ausgewählten Datensatz eingerichteten einzelnen Dimensionssatz an, oder bearbeiten Sie ihn.;
                                  ENU=View or edit the single set of dimensions that are set up for the selected record.];
+                      ApplicationArea=#Dimensions;
                       RunObject=Page 540;
                       RunPageLink=Table ID=CONST(5903),
                                   No.=FIELD(Code);
@@ -40,6 +41,7 @@
                                  ENU=Dimensions-&Multiple];
                       ToolTipML=[DEU=Zeigt oder bearbeitet Standarddimensionen für eine Gruppe von Datensätzen. Sie können Transaktionen Dimensionscodes zuweisen, um die Kosten zu verteilen und historische Informationen zu analysieren.;
                                  ENU=View or edit dimensions for a group of records. You can assign dimension codes to transactions to distribute costs and analyze historical information.];
+                      ApplicationArea=#Dimensions;
                       Image=DimensionSets;
                       OnAction=VAR
                                  ServiceOrderType@1001 : Record 5903;
@@ -63,11 +65,13 @@
     { 2   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt einen Code für die Serviceauftragsart an.;
                            ENU=Specifies a code for the service order type.];
+                ApplicationArea=#Service;
                 SourceExpr=Code }
 
     { 4   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt eine Beschreibung der Serviceauftragsart an.;
                            ENU=Specifies a description of the service order type.];
+                ApplicationArea=#Service;
                 SourceExpr=Description }
 
     { 1900000007;0;Container;

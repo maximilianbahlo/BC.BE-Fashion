@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.11.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00.00.14199;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -305,6 +305,7 @@
       HideValidationDialog@1008 : Boolean;
       Text005@1007 : TextConst 'DEU=Es gibt nichts zu bewegen.;ENU=Nothing to handle.';
 
+    [External]
     PROCEDURE SetUpNewLine@2(LastWhseInternalPickLine@1000 : Record 7334);
     VAR
       WhseInternalPickLine@1001 : Record 7334;
@@ -345,6 +346,7 @@
       WhseInternalPickHeader.TESTFIELD(Status,WhseInternalPickHeader.Status::Open);
     END;
 
+    [External]
     PROCEDURE CalcStatusPickLine@4() : Integer;
     BEGIN
       IF (Quantity <> 0) AND (Quantity = "Qty. Picked") THEN
@@ -354,6 +356,7 @@
       EXIT(Status::" ");
     END;
 
+    [External]
     PROCEDURE SetHideValidationDialog@8(NewHideValidationDialog@1000 : Boolean);
     BEGIN
       HideValidationDialog := NewHideValidationDialog;
@@ -383,6 +386,7 @@
       EXIT(TRUE);
     END;
 
+    [External]
     PROCEDURE CreatePickDoc@6(VAR WhseInternalPickLine@1000 : Record 7334;WhseInternalPickHeader2@1001 : Record 7333);
     VAR
       CreatePickFromWhseSource@1002 : Report 7305;
@@ -405,6 +409,7 @@
           MESSAGE(Text005);
     END;
 
+    [External]
     PROCEDURE OpenItemTrackingLines@6500();
     VAR
       WhseWorksheetLine@1001 : Record 7326;
@@ -427,6 +432,7 @@
       CLEAR(WhseItemTrackingLines);
     END;
 
+    [External]
     PROCEDURE CheckBin@9(CalcDeduction@1000 : Boolean);
     VAR
       Bin@1004 : Record 7354;

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=15.09.15;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW19.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -56,6 +56,18 @@
                                                    CaptionML=[DEU=Aktiviert;
                                                               ENU=Enabled];
                                                    Editable=No }
+    { 8   ;   ;External Client ID  ;GUID          ;FieldClass=FlowField;
+                                                   CalcFormula=Lookup("Workflow Webhook Subscription"."Client Id" WHERE (WF Definition Id=FIELD(Workflow Code),
+                                                                                                                         Enabled=CONST(Yes)));
+                                                   CaptionML=[DEU=ID des externen Clients;
+                                                              ENU=External Client ID];
+                                                   Editable=No }
+    { 9   ;   ;External Client Type;Text30        ;FieldClass=FlowField;
+                                                   CalcFormula=Lookup("Workflow Webhook Subscription"."Client Type" WHERE (WF Definition Id=FIELD(Workflow Code),
+                                                                                                                           Enabled=CONST(Yes)));
+                                                   CaptionML=[DEU=Typ des externen Clients;
+                                                              ENU=External Client Type];
+                                                   Editable=No }
   }
   KEYS
   {
@@ -81,11 +93,13 @@
         UNTIL Workflow.NEXT = 0;
     END;
 
+    [External]
     PROCEDURE InitBufferForWorkflows@2(VAR TempWorkflowBuffer@1000 : TEMPORARY Record 1500);
     BEGIN
       InitBuffer(TempWorkflowBuffer,FALSE);
     END;
 
+    [External]
     PROCEDURE InitBufferForTemplates@3(VAR TempWorkflowBuffer@1000 : TEMPORARY Record 1500);
     BEGIN
       InitBuffer(TempWorkflowBuffer,TRUE);
@@ -120,6 +134,7 @@
       IF TempWorkflowBuffer.INSERT THEN;
     END;
 
+    [External]
     PROCEDURE CopyWorkflow@7(WorkflowBuffer@1003 : Record 1500);
     VAR
       FromWorkflow@1000 : Record 1501;

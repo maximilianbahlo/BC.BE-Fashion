@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=21.12.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00.00.19846;
   }
   PROPERTIES
   {
@@ -128,8 +128,8 @@
                 SourceExpr="Vendor Phone No." }
 
     { 8   ;4   ;Field     ;
-                ToolTipML=[DEU=Gibt die Rechnungsnummer an, sofern der Beleg diese Nummer enthält. Das Feld wird möglicherweise automatisch ausgefüllt.;
-                           ENU=Specifies the invoice number, if the document contains that number. The field may be filled automatically.];
+                ToolTipML=[DEU=Gibt die Belegnummer des vom Kreditor erhaltenen Originalbelegs an. Sie können entscheiden, ob die Belegnummer für die Buchung erforderlich oder optional ist. Standardmäßig ist sie erforderlich, damit dieser Beleg auf das Original verweist. Optionale Belegnummern verkürzen den Buchungsvorgang um einen Schritt. Wenn Sie die ursprüngliche Rechnung beispielsweise als PDF-Datei anhängen, müssen Sie die Belegnummer nicht unbedingt eingeben. Wenn Sie angeben möchten, ob Belegnummern erforderlich sind, aktivieren Sie im Fenster "Kreditoren && Einkauf Einr." die Option "Ext. Belegnr. erforderlich" oder deaktivieren Sie sie.;
+                           ENU=Specifies the document number of the original document you received from the vendor. You can require the document number for posting, or let it be optional. By default, it's required, so that this document references the original. Making document numbers optional removes a step from the posting process. For example, if you attach the original invoice as a PDF, you might not need to enter the document number. To specify whether document numbers are required, in the Purchases & Payables Setup window, select or clear the Ext. Doc. No. Mandatory field.];
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr="Vendor Invoice No." }
 
@@ -172,8 +172,8 @@
                 SourceExpr="Amount Excl. VAT" }
 
     { 15  ;4   ;Field     ;
-                ToolTipML=[DEU=Gibt den gesamten MwSt.-Betrag auf dem Einkaufsbeleg an, der durch den Eingangsbelegdatensatz dargestellt wird.;
-                           ENU=Specifies the total VAT on the purchase document represented by the incoming document record.];
+                ToolTipML=[DEU=Gibt den MwSt.-Betrag an, der im Gesamtbetrag enthalten ist.;
+                           ENU=Specifies the amount of VAT that is included in the total amount.];
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr="VAT Amount" }
 

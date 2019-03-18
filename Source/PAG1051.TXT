@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -32,6 +32,9 @@
                 Name=ChargePerLine;
                 CaptionML=[DEU=Positionsgebühr;
                            ENU=Line Fee];
+                ToolTipML=[DEU=Gibt die Zusatzgebühren für die Zeile an.;
+                           ENU=Specifies the additional fee for the line.];
+                ApplicationArea=#Advanced;
                 SourceExpr=ChargePerLine;
                 Visible=ShowOptions;
                 OnValidate=BEGIN
@@ -43,8 +46,9 @@
                 Name=Currency;
                 CaptionML=[DEU=Währungscode;
                            ENU=Currency Code];
-                ToolTipML=[DEU=Gibt den Währungscode an, in dem die Beträge angezeigt werden.;
-                           ENU=Specifies the currency code that amounts are shown in.];
+                ToolTipML=[DEU=Gibt den Code für die Währung an, in der die Beträge angezeigt werden.;
+                           ENU=Specifies the code for the currency that amounts are shown in.];
+                ApplicationArea=#Advanced;
                 SourceExpr=Currency;
                 TableRelation=Currency.Code;
                 LookupPageID=Currencies;
@@ -59,6 +63,7 @@
                            ENU=Max. Remaining Amount];
                 ToolTipML=[DEU=Gibt den Höchstbetrag an, der im Diagramm als verbleibend angezeigt wird.;
                            ENU=Specifies the maximum amount that is displayed as remaining in the chart.];
+                ApplicationArea=#Advanced;
                 SourceExpr=MaxRemAmount;
                 MinValue=0;
                 OnValidate=BEGIN
@@ -89,6 +94,7 @@
       ShowOptions@1003 : Boolean;
       AddInIsReady@1010 : Boolean;
 
+    [External]
     PROCEDURE SetViewMode@1000(SetReminderLevel@1000 : Record 293;SetChargePerLine@1002 : Boolean;SetShowOptions@1003 : Boolean);
     BEGIN
       ReminderLevel := SetReminderLevel;
@@ -96,6 +102,7 @@
       ShowOptions := SetShowOptions;
     END;
 
+    [Internal]
     PROCEDURE UpdateData@1003();
     BEGIN
       IF NOT AddInIsReady THEN

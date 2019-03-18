@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=30.03.17;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00.00.16177;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -125,6 +125,7 @@
                                  ENU=Export to Excel];
                       ToolTipML=[DEU=Exportiert die Informationen im Analysebericht in Excel.;
                                  ENU=Export the information in the analysis report to Excel.];
+                      ApplicationArea=#Dimensions;
                       Image=ExportToExcel;
                       OnAction=VAR
                                  ItemAnalysisViewEntry@1000 : Record 7154;
@@ -155,12 +156,14 @@
     { 2   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Code des Datensatzes an.;
                            ENU=Specifies the code of the record.];
+                ApplicationArea=#Dimensions;
                 SourceExpr=Code;
                 StyleExpr='Strong' }
 
     { 4   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Namen des Datensatzes an.;
                            ENU=Specifies the name of the record.];
+                ApplicationArea=#Dimensions;
                 SourceExpr=Name;
                 StyleExpr='Strong' }
 
@@ -214,6 +217,7 @@
 
     { 13  ;2   ;Field     ;
                 Name=Field1;
+                ApplicationArea=#Dimensions;
                 BlankZero=Yes;
                 SourceExpr=MatrixData[1];
                 AutoFormatType=10;
@@ -229,6 +233,7 @@
 
     { 15  ;2   ;Field     ;
                 Name=Field2;
+                ApplicationArea=#Dimensions;
                 BlankZero=Yes;
                 SourceExpr=MatrixData[2];
                 AutoFormatType=10;
@@ -244,6 +249,7 @@
 
     { 17  ;2   ;Field     ;
                 Name=Field3;
+                ApplicationArea=#Dimensions;
                 BlankZero=Yes;
                 SourceExpr=MatrixData[3];
                 AutoFormatType=10;
@@ -259,6 +265,7 @@
 
     { 25  ;2   ;Field     ;
                 Name=Field4;
+                ApplicationArea=#Dimensions;
                 BlankZero=Yes;
                 SourceExpr=MatrixData[4];
                 AutoFormatType=10;
@@ -274,6 +281,7 @@
 
     { 23  ;2   ;Field     ;
                 Name=Field5;
+                ApplicationArea=#Dimensions;
                 BlankZero=Yes;
                 SourceExpr=MatrixData[5];
                 AutoFormatType=10;
@@ -289,6 +297,7 @@
 
     { 21  ;2   ;Field     ;
                 Name=Field6;
+                ApplicationArea=#Dimensions;
                 BlankZero=Yes;
                 SourceExpr=MatrixData[6];
                 AutoFormatType=10;
@@ -304,6 +313,7 @@
 
     { 19  ;2   ;Field     ;
                 Name=Field7;
+                ApplicationArea=#Dimensions;
                 BlankZero=Yes;
                 SourceExpr=MatrixData[7];
                 AutoFormatType=10;
@@ -319,6 +329,7 @@
 
     { 31  ;2   ;Field     ;
                 Name=Field8;
+                ApplicationArea=#Dimensions;
                 BlankZero=Yes;
                 SourceExpr=MatrixData[8];
                 AutoFormatType=10;
@@ -334,6 +345,7 @@
 
     { 39  ;2   ;Field     ;
                 Name=Field9;
+                ApplicationArea=#Dimensions;
                 BlankZero=Yes;
                 SourceExpr=MatrixData[9];
                 AutoFormatType=10;
@@ -349,6 +361,7 @@
 
     { 41  ;2   ;Field     ;
                 Name=Field10;
+                ApplicationArea=#Dimensions;
                 BlankZero=Yes;
                 SourceExpr=MatrixData[10];
                 AutoFormatType=10;
@@ -364,6 +377,7 @@
 
     { 45  ;2   ;Field     ;
                 Name=Field11;
+                ApplicationArea=#Dimensions;
                 BlankZero=Yes;
                 SourceExpr=MatrixData[11];
                 AutoFormatType=10;
@@ -379,6 +393,7 @@
 
     { 27  ;2   ;Field     ;
                 Name=Field12;
+                ApplicationArea=#Dimensions;
                 BlankZero=Yes;
                 SourceExpr=MatrixData[12];
                 AutoFormatType=10;
@@ -394,6 +409,7 @@
 
     { 29  ;2   ;Field     ;
                 Name=Field13;
+                ApplicationArea=#Dimensions;
                 BlankZero=Yes;
                 SourceExpr=MatrixData[13];
                 AutoFormatType=10;
@@ -409,6 +425,7 @@
 
     { 33  ;2   ;Field     ;
                 Name=Field14;
+                ApplicationArea=#Dimensions;
                 BlankZero=Yes;
                 SourceExpr=MatrixData[14];
                 AutoFormatType=10;
@@ -424,6 +441,7 @@
 
     { 35  ;2   ;Field     ;
                 Name=Field15;
+                ApplicationArea=#Dimensions;
                 BlankZero=Yes;
                 SourceExpr=MatrixData[15];
                 AutoFormatType=10;
@@ -439,6 +457,7 @@
 
     { 37  ;2   ;Field     ;
                 Name=Field16;
+                ApplicationArea=#Dimensions;
                 BlankZero=Yes;
                 SourceExpr=MatrixData[16];
                 AutoFormatType=10;
@@ -454,6 +473,7 @@
 
     { 43  ;2   ;Field     ;
                 Name=Field17;
+                ApplicationArea=#Dimensions;
                 BlankZero=Yes;
                 SourceExpr=MatrixData[17];
                 AutoFormatType=10;
@@ -469,6 +489,7 @@
 
     { 47  ;2   ;Field     ;
                 Name=Field18;
+                ApplicationArea=#Dimensions;
                 BlankZero=Yes;
                 SourceExpr=MatrixData[18];
                 AutoFormatType=10;
@@ -484,6 +505,7 @@
 
     { 49  ;2   ;Field     ;
                 Name=Field19;
+                ApplicationArea=#Dimensions;
                 BlankZero=Yes;
                 SourceExpr=MatrixData[19];
                 AutoFormatType=10;
@@ -499,6 +521,7 @@
 
     { 51  ;2   ;Field     ;
                 Name=Field20;
+                ApplicationArea=#Dimensions;
                 BlankZero=Yes;
                 SourceExpr=MatrixData[20];
                 AutoFormatType=10;
@@ -514,6 +537,7 @@
 
     { 53  ;2   ;Field     ;
                 Name=Field21;
+                ApplicationArea=#Dimensions;
                 BlankZero=Yes;
                 SourceExpr=MatrixData[21];
                 AutoFormatType=10;
@@ -529,6 +553,7 @@
 
     { 55  ;2   ;Field     ;
                 Name=Field22;
+                ApplicationArea=#Dimensions;
                 BlankZero=Yes;
                 SourceExpr=MatrixData[22];
                 AutoFormatType=10;
@@ -544,6 +569,7 @@
 
     { 57  ;2   ;Field     ;
                 Name=Field23;
+                ApplicationArea=#Dimensions;
                 BlankZero=Yes;
                 SourceExpr=MatrixData[23];
                 AutoFormatType=10;
@@ -559,6 +585,7 @@
 
     { 59  ;2   ;Field     ;
                 Name=Field24;
+                ApplicationArea=#Dimensions;
                 BlankZero=Yes;
                 SourceExpr=MatrixData[24];
                 AutoFormatType=10;
@@ -574,6 +601,7 @@
 
     { 61  ;2   ;Field     ;
                 Name=Field25;
+                ApplicationArea=#Dimensions;
                 BlankZero=Yes;
                 SourceExpr=MatrixData[25];
                 AutoFormatType=10;
@@ -589,6 +617,7 @@
 
     { 63  ;2   ;Field     ;
                 Name=Field26;
+                ApplicationArea=#Dimensions;
                 BlankZero=Yes;
                 SourceExpr=MatrixData[26];
                 AutoFormatType=10;
@@ -604,6 +633,7 @@
 
     { 65  ;2   ;Field     ;
                 Name=Field27;
+                ApplicationArea=#Dimensions;
                 BlankZero=Yes;
                 SourceExpr=MatrixData[27];
                 AutoFormatType=10;
@@ -619,6 +649,7 @@
 
     { 67  ;2   ;Field     ;
                 Name=Field28;
+                ApplicationArea=#Dimensions;
                 BlankZero=Yes;
                 SourceExpr=MatrixData[28];
                 AutoFormatType=10;
@@ -634,6 +665,7 @@
 
     { 69  ;2   ;Field     ;
                 Name=Field29;
+                ApplicationArea=#Dimensions;
                 BlankZero=Yes;
                 SourceExpr=MatrixData[29];
                 AutoFormatType=10;
@@ -649,6 +681,7 @@
 
     { 71  ;2   ;Field     ;
                 Name=Field30;
+                ApplicationArea=#Dimensions;
                 BlankZero=Yes;
                 SourceExpr=MatrixData[30];
                 AutoFormatType=10;
@@ -664,6 +697,7 @@
 
     { 73  ;2   ;Field     ;
                 Name=Field31;
+                ApplicationArea=#Dimensions;
                 BlankZero=Yes;
                 SourceExpr=MatrixData[31];
                 AutoFormatType=10;
@@ -679,6 +713,7 @@
 
     { 75  ;2   ;Field     ;
                 Name=Field32;
+                ApplicationArea=#Dimensions;
                 BlankZero=Yes;
                 SourceExpr=MatrixData[32];
                 AutoFormatType=10;
@@ -768,6 +803,7 @@
       Field32Visible@19017135 : Boolean INDATASET;
       Emphasize@1037 : Boolean;
 
+    [External]
     PROCEDURE LoadVariables@1(ItemAnalysisView1@1000 : Record 7152;CurrentItemAnalysisViewCode1@1005 : Code[10];CurrentAnalysisArea1@1003 : 'Sales,Purchase,Inventory';LineDimOption1@1010 : 'Item,Period,Location,Dimension 1,Dimension 2,Dimension 3';ColumnDimOption1@1002 : 'Item,Period,Location,Dimension 1,Dimension 2,Dimension 3';LineDimCode1@1016 : Text[30];ColumnDimCode1@1015 : Text[30];PeriodType1@1007 : 'Day,Week,Month,Quarter,Year,Accounting Period';ValueType1@1009 : 'Sales Amount,Inventory Value,Sales Quantity';RoundingFactor1@1011 : 'None,1,1000,1000000';ShowActualBudget1@1012 : 'Actual Amounts,Budgeted Amounts,Variance,Variance%,Index%';MatrixColumnCaptions1@1001 : ARRAY [32] OF Text[1024];ShowOppositeSign1@1006 : Boolean;PeriodInitialized1@1008 : Boolean;ShowColumnName1@1017 : Boolean;NoOfRecordsLocal@1018 : Integer);
     BEGIN
       CLEAR(MatrixColumnCaptions);
@@ -798,6 +834,7 @@
       RoundingFactorFormatString := MatrixMgt.GetFormatString(RoundingFactor,FALSE);
     END;
 
+    [External]
     PROCEDURE LoadFilters@2(ItemFilter1@1006 : Code[250];LocationFilter1@1005 : Code[250];Dim1Filter1@1004 : Code[250];Dim2Filter1@1003 : Code[250];Dim3Filter1@1002 : Code[250];DateFilter2@1001 : Text[30];BudgetFilter1@1000 : Code[250];InternalDateFilter1@1007 : Text[30]);
     BEGIN
       ItemFilter := ItemFilter1;
@@ -907,6 +944,7 @@
       Emphasize := "Show in Bold";
     END;
 
+    [External]
     PROCEDURE GetMatrixDimension@6() : Integer;
     BEGIN
       EXIT(ARRAYLEN(MatrixColumnCaptions));

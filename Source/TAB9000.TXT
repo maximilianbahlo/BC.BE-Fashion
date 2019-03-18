@@ -2,26 +2,32 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=27.10.17;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00.00.18976;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
     DataPerCompany=No;
     OnInsert=BEGIN
                TESTFIELD(Code);
+               Customized := TRUE;
+             END;
+
+    OnModify=BEGIN
+               Customized := TRUE;
              END;
 
     OnDelete=VAR
                UserGroupMember@1000 : Record 9001;
-               UserGroupPermissionSet@1001 : Record 9003;
              BEGIN
                UserGroupMember.SETRANGE("User Group Code",Code);
                IF NOT UserGroupMember.ISEMPTY THEN
                  ERROR(HasMembersErr);
-               UserGroupPermissionSet.SETRANGE("User Group Code",Code);
-               UserGroupPermissionSet.DELETEALL(TRUE);
+             END;
+
+    OnRename=BEGIN
+               Customized := TRUE;
              END;
 
     CaptionML=[DEU=Benutzergruppe;
@@ -35,7 +41,7 @@
                                                    NotBlank=Yes }
     { 2   ;   ;Name                ;Text50        ;CaptionML=[DEU=Name;
                                                               ENU=Name] }
-    { 3   ;   ;Default Profile ID  ;Code30        ;TableRelation=Profile;
+    { 3   ;   ;Default Profile ID  ;Code30        ;TableRelation="All Profile"."Profile ID";
                                                    CaptionML=[DEU=Standardprofil-ID;
                                                               ENU=Default Profile ID] }
     { 4   ;   ;Assign to All New Users;Boolean    ;OnValidate=VAR
@@ -60,6 +66,16 @@
 
                                                    CaptionML=[DEU=Allen neuen Benutzern zuweisen;
                                                               ENU=Assign to All New Users] }
+    { 5   ;   ;Customized          ;Boolean       ;CaptionML=[DEU=Benutzerdefiniert;
+                                                              ENU=Customized];
+                                                   Editable=No }
+    { 6   ;   ;Default Profile App ID;GUID        ;CaptionML=[DEU=Standardprofil-App-ID;
+                                                              ENU=Default Profile App ID] }
+    { 7   ;   ;Default Profile Scope;Option       ;CaptionML=[DEU=Standardprofil-Bereich;
+                                                              ENU=Default Profile Scope];
+                                                   OptionCaptionML=[DEU=System,Tenant;
+                                                                    ENU=System,Tenant];
+                                                   OptionString=System,Tenant }
   }
   KEYS
   {
@@ -74,6 +90,7 @@
       HasMembersErr@1002 : TextConst 'DEU=Sie können diese Benutzergruppe nicht löschen, da sie über Mitglieder verfügt.;ENU=You cannot delete this user group because it has members.';
       NewUsersCannotLoginQst@1000 : TextConst 'DEU=Sie haben keine Benutzergruppe angegeben, die neuen Benutzern automatisch zugewiesen wird. Wenn Benutzer keiner Benutzergruppe zugewiesen sind, können sie sich nicht anmelden. \\Möchten Sie fortfahren?;ENU=You have not specified a user group that will be assigned automatically to new users. If users are not assigned a user group, they cannot sign in. \\Do you want to continue?';
 
+    [External]
     PROCEDURE IsUserMember@14(VAR User@1001 : Record 2000000120;SelectedCompany@1000 : Text[30]) : Boolean;
     VAR
       UserGroupMember@1002 : Record 9001;
@@ -84,6 +101,7 @@
       EXIT(NOT UserGroupMember.ISEMPTY);
     END;
 
+    [External]
     PROCEDURE SetUserGroupMembership@7(VAR User@1001 : Record 2000000120;NewUserGroupMembership@1003 : Boolean;SelectedCompany@1000 : Text[30]);
     VAR
       UserGroupMember@1002 : Record 9001;
@@ -102,6 +120,7 @@
       UserGroupMember.INSERT(TRUE);
     END;
 
+    [Internal]
     PROCEDURE ExportUserGroups@1(FileName@1000 : Text) : Text;
     VAR
       TempBlob@1004 : Record 99008535;
@@ -119,6 +138,7 @@
       EXIT(FileManagement.BLOBExport(TempBlob,FileName,FALSE));
     END;
 
+    [Internal]
     PROCEDURE ImportUserGroups@2(FileName@1000 : Text);
     VAR
       TempBlob@1004 : Record 99008535;

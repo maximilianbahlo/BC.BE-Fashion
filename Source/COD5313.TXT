@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=07.09.12;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW17.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -17,6 +17,7 @@
     VAR
       Text001@1000 : TextConst 'DEU=Fehler bei der Synchronisierung, weil der Benutzer %1 keine Einheiten zum Synchronisieren aufweist. Wiederholen Sie den Vorgang zu einem späteren Zeitpunkt. Wenden Sie sich an den Systemadministrator, wenn das Problem weiterhin besteht.;ENU=The synchronization failed because the %1 user has no entities to synchronize. Try to synchronize again. If the problem continues, contact your system administrator.';
 
+    [Internal]
     PROCEDURE ExportSchema@3(VAR XMLMessage@1002 : Text);
     VAR
       OsynchExportSchema@1000 : Codeunit 5306;
@@ -25,6 +26,7 @@
       OsynchExportSchema.Export(USERID,XMLMessage);
     END;
 
+    [Internal]
     PROCEDURE BeginQuickSync@4(VAR XMLMessage@1000 : Text);
     VAR
       OsynchNAVMgt@1002 : Codeunit 5301;
@@ -33,6 +35,7 @@
       OsynchNAVMgt.StartSynchronization(USERID,XMLMessage,FALSE);
     END;
 
+    [Internal]
     PROCEDURE BeginFullSync@5(VAR XMLMessage@1000 : Text);
     VAR
       OsynchNAVMgt@1002 : Codeunit 5301;
@@ -41,6 +44,7 @@
       OsynchNAVMgt.StartSynchronization(USERID,XMLMessage,TRUE);
     END;
 
+    [Internal]
     PROCEDURE PostUpdate@6(VAR XMLMessage@1000 : Text);
     VAR
       OsynchProcessLinks@1002 : Codeunit 5309;
@@ -49,6 +53,7 @@
       OsynchProcessLinks.ProcessOutlookEntryIDResponse(USERID,XMLMessage);
     END;
 
+    [Internal]
     PROCEDURE ResolveConflicts@7(VAR XMLMessage@1000 : Text);
     VAR
       OsynchResolveConfl@1002 : Codeunit 5310;
@@ -57,6 +62,7 @@
       OsynchResolveConfl.Process(USERID,XMLMessage);
     END;
 
+    [Internal]
     PROCEDURE Finalize@8(VAR XMLMessage@1000 : Text);
     VAR
       OsynchFinalize@1002 : Codeunit 5311;
@@ -65,6 +71,7 @@
       OsynchFinalize.Finalize(USERID,XMLMessage);
     END;
 
+    [Internal]
     PROCEDURE CollectConflictedEntities@9(VAR XMLMessage@1000 : Text);
     VAR
       OsynchNAVMgt@1002 : Codeunit 5301;

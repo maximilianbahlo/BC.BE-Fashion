@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -102,7 +102,7 @@
     { 6   ;   ;Contact Company No. ;Code20        ;TableRelation=Contact WHERE (Type=CONST(Company));
                                                    CaptionML=[DEU=Kontaktunternehmensnummer;
                                                               ENU=Contact Company No.] }
-    { 7   ;   ;Salesperson Code    ;Code10        ;TableRelation=Salesperson/Purchaser;
+    { 7   ;   ;Salesperson Code    ;Code20        ;TableRelation=Salesperson/Purchaser;
                                                    CaptionML=[DEU=Verkäufercode;
                                                               ENU=Salesperson Code] }
     { 8   ;   ;Campaign No.        ;Code20        ;TableRelation=Campaign;
@@ -160,7 +160,7 @@
                                                    OptionString=[ ,1,2,3,4,5,6];
                                                    Editable=No }
     { 9502;   ;Cancel Old To Do    ;Boolean       ;CaptionML=[DEU=Alte Aufgabe stornieren;
-                                                              ENU=Cancel Old To Do] }
+                                                              ENU=Cancel Old Task] }
     { 9503;   ;Action Type         ;Option        ;CaptionML=[DEU=Aktionsart;
                                                               ENU=Action Type];
                                                    OptionCaptionML=[DEU=,Erster,Nächster,Vorheriger,Überspringen,Aktualisieren,Springen;
@@ -194,7 +194,6 @@
   {
     VAR
       Text000@1000 : TextConst 'DEU=Sie können aus dem Kontakt %1 erst einen Debitor erstellen, wenn Sie dem Kontakt eine Kontaktunternehmensnr. zugewiesen haben.;ENU=You can not create a Customer from contact %1 before you assign a Contact Company No. to the contact.';
-      ToDo@1016 : Record 5080;
       TempSalesCycleStageFirst@1010 : TEMPORARY Record 5091;
       TempSalesCycleStageNext@1009 : TEMPORARY Record 5091;
       TempSalesCycleStagePrevious@1008 : TEMPORARY Record 5091;
@@ -214,7 +213,8 @@
       Text012@1022 : TextConst 'DEU=Verkauf (MW) muss größer als 0 sein;ENU=Sales (LCY) must be greater than 0.';
       Text013@1021 : TextConst 'DEU=Sie müssen das Feld %1 ausfüllen.;ENU=You must fill in the %1 field.';
 
-    PROCEDURE InsertEntry@1(VAR OppEntry@1000 : Record 5093;CancelOldToDo@1001 : Boolean;CreateNewToDo@1002 : Boolean);
+    [Internal]
+    PROCEDURE InsertEntry@1(VAR OppEntry@1000 : Record 5093;CancelOldTask@1001 : Boolean;CreateNewTask@1002 : Boolean);
     VAR
       OppEntry2@1003 : Record 5093;
       EntryNo@1004 : Integer;
@@ -236,11 +236,12 @@
       OppEntry2 := OppEntry;
       OppEntry2."Entry No." := EntryNo + 1;
       OppEntry2.Active := TRUE;
-      OppEntry2.CreateToDo(CancelOldToDo,CreateNewToDo);
+      OppEntry2.CreateTask(CancelOldTask,CreateNewTask);
       OppEntry2.INSERT(TRUE);
       OppEntry := OppEntry2;
     END;
 
+    [Internal]
     PROCEDURE UpdateEstimates@2();
     VAR
       SalesCycle@1000 : Record 5090;
@@ -250,17 +251,19 @@
     BEGIN
       IF SalesCycleStage.GET("Sales Cycle Code","Sales Cycle Stage") THEN BEGIN
         SalesCycle.GET("Sales Cycle Code");
+        IF ("Chances of Success %" = 0) AND (SalesCycleStage."Chances of Success %" <> 0) THEN
+          "Chances of Success %" := SalesCycleStage."Chances of Success %";
+        "Completed %" := SalesCycleStage."Completed %";
         CASE SalesCycle."Probability Calculation" OF
           SalesCycle."Probability Calculation"::Multiply:
-            "Probability %" := "Chances of Success %" * SalesCycleStage."Completed %" / 100;
+            "Probability %" := "Chances of Success %" * "Completed %" / 100;
           SalesCycle."Probability Calculation"::Add:
-            "Probability %" := ("Chances of Success %" + SalesCycleStage."Completed %") / 2;
+            "Probability %" := ("Chances of Success %" + "Completed %") / 2;
           SalesCycle."Probability Calculation"::"Chances of Success %":
             "Probability %" := "Chances of Success %";
           SalesCycle."Probability Calculation"::"Completed %":
-            "Probability %" := SalesCycleStage."Completed %";
+            "Probability %" := "Completed %";
         END;
-        "Completed %" := SalesCycleStage."Completed %";
         "Calcd. Current Value (LCY)" := "Estimated Value (LCY)" * "Probability %" / 100;
         IF ("Estimated Close Date" = "Date of Change") OR ("Estimated Close Date" = 0D) THEN
           "Estimated Close Date" := CALCDATE(SalesCycleStage."Date Formula","Date of Change");
@@ -288,39 +291,41 @@
       MODIFY;
     END;
 
-    PROCEDURE CreateToDo@3(CancelOldToDo@1000 : Boolean;CreateNewToDo@1001 : Boolean);
+    [Internal]
+    PROCEDURE CreateTask@3(CancelOldTask@1000 : Boolean;CreateNewTask@1001 : Boolean);
     VAR
       SalesCycleStage@1002 : Record 5091;
-      ToDo@1003 : Record 5080;
+      Task@1003 : Record 5080;
       Opp@1004 : Record 5092;
-      RMCommentLine@1005 : TEMPORARY Record 5061;
+      TempRMCommentLine@1005 : TEMPORARY Record 5061;
       TempAttendee@1008 : TEMPORARY Record 5199;
-      TodoInteractionLanguageTemp@1007 : TEMPORARY Record 5196;
+      TempTaskInteractionLanguage@1007 : TEMPORARY Record 5196;
       TempAttachment@1006 : TEMPORARY Record 5062;
     BEGIN
-      IF CancelOldToDo THEN
-        ToDo.CancelOpenTodos("Opportunity No.");
+      IF CancelOldTask THEN
+        Task.CancelOpenTasks("Opportunity No.");
 
-      IF CreateNewToDo THEN
+      IF CreateNewTask THEN
         IF SalesCycleStage.GET("Sales Cycle Code","Sales Cycle Stage") THEN
           IF SalesCycleStage."Activity Code" <> '' THEN BEGIN
             Opp.GET("Opportunity No.");
-            ToDo."No." := '';
-            ToDo."Campaign No." := "Campaign No.";
-            ToDo."Segment No." := Opp."Segment No.";
-            ToDo."Salesperson Code" := "Salesperson Code";
-            ToDo.VALIDATE("Contact No.","Contact No.");
-            ToDo."Opportunity No." := "Opportunity No.";
-            ToDo."Opportunity Entry No." := "Entry No.";
-            ToDo.Date := "Date of Change";
-            ToDo.Duration := 1440 * 1000 * 60;
-            ToDo.InsertTodo(
-              ToDo,RMCommentLine,TempAttendee,
-              TodoInteractionLanguageTemp,TempAttachment,
+            Task."No." := '';
+            Task."Campaign No." := "Campaign No.";
+            Task."Segment No." := Opp."Segment No.";
+            Task."Salesperson Code" := "Salesperson Code";
+            Task.VALIDATE("Contact No.","Contact No.");
+            Task."Opportunity No." := "Opportunity No.";
+            Task."Opportunity Entry No." := "Entry No.";
+            Task.Date := "Date of Change";
+            Task.Duration := 1440 * 1000 * 60;
+            Task.InsertTask(
+              Task,TempRMCommentLine,TempAttendee,
+              TempTaskInteractionLanguage,TempAttachment,
               SalesCycleStage."Activity Code",FALSE);
           END;
     END;
 
+    [External]
     PROCEDURE GetSalesDocValue@4(SalesHeader@1000 : Record 36) : Decimal;
     VAR
       TotalSalesLine@1001 : Record 37;
@@ -356,6 +361,7 @@
         Cont.CreateCustomer('');
     END;
 
+    [External]
     PROCEDURE InitOpportunityEntry@6(Opp@1000 : Record 5092);
     BEGIN
       VALIDATE("Opportunity No.",Opp."No.");
@@ -366,6 +372,7 @@
       "Campaign No." := Opp."Campaign No.";
     END;
 
+    [External]
     PROCEDURE CloseOppFromOpp@30(VAR Opp@1000 : Record 5092);
     BEGIN
       Opp.TESTFIELD(Closed,FALSE);
@@ -387,6 +394,7 @@
       IF PAGE.RUNMODAL(PAGE::"Close Opportunity",Rec) = ACTION::OK THEN;
     END;
 
+    [External]
     PROCEDURE CheckStatus@16();
     BEGIN
       IF NOT ("Action Taken" IN ["Action Taken"::Won,"Action Taken"::Lost]) THEN
@@ -400,6 +408,7 @@
           ERROR(Text012);
     END;
 
+    [Internal]
     PROCEDURE FinishWizard@18();
     VAR
       OppEntry@1000 : Record 5093;
@@ -415,6 +424,7 @@
       ERROR(Text013,FieldName);
     END;
 
+    [External]
     PROCEDURE UpdateOppFromOpp@31(VAR Opp@1000 : Record 5092);
     BEGIN
       Opp.TESTFIELD(Closed,FALSE);
@@ -438,6 +448,7 @@
       IF PAGE.RUNMODAL(PAGE::"Update Opportunity",Rec) = ACTION::OK THEN;
     END;
 
+    [External]
     PROCEDURE CheckStatus2@11();
     BEGIN
       IF "Action Type" = "Action Type"::" " THEN
@@ -461,24 +472,28 @@
         ERROR(Text009);
     END;
 
+    [Internal]
     PROCEDURE FinishWizard2@8();
     VAR
-      CreateNewToDo@1000 : Boolean;
-      CancelOldToDo@1001 : Boolean;
+      CreateNewTask@1000 : Boolean;
+      CancelOldTask@1001 : Boolean;
     BEGIN
-      CancelOldToDo := "Cancel Old To Do";
-      CreateNewToDo := "Action Taken" <> "Action Taken"::Updated;
+      CancelOldTask := "Cancel Old To Do";
+      CreateNewTask := "Action Taken" <> "Action Taken"::Updated;
       "Wizard Step" := "Wizard Step"::" ";
       "Cancel Old To Do" := FALSE;
       UpdateEstimates;
       "Action Type" := "Action Type"::" ";
       "Sales Cycle Stage Description" := '';
       OppEntry := Rec;
-      InsertEntry(OppEntry,CancelOldToDo,CreateNewToDo);
+      InsertEntry(OppEntry,CancelOldTask,CreateNewTask);
       DELETE;
     END;
 
+    [External]
     PROCEDURE WizardActionTypeValidate2@32();
+    VAR
+      Task@1000 : Record 5080;
     BEGIN
       CASE "Action Type" OF
         "Action Type"::First:
@@ -526,14 +541,15 @@
             "Action Taken" := "Action Taken"::Jumped;
           END;
       END;
-      ToDo.RESET;
-      ToDo.SETCURRENTKEY("Opportunity No.");
-      ToDo.SETRANGE("Opportunity No.","Opportunity No.");
-      IF ToDo.FINDFIRST THEN
+      Task.RESET;
+      Task.SETCURRENTKEY("Opportunity No.");
+      Task.SETRANGE("Opportunity No.","Opportunity No.");
+      IF Task.FINDFIRST THEN
         "Cancel Old To Do" := FALSE;
       MODIFY;
     END;
 
+    [External]
     PROCEDURE WizardSalesCycleStageValidate2@12();
     BEGIN
       CASE "Action Type" OF
@@ -553,6 +569,7 @@
       ValidateStage;
     END;
 
+    [External]
     PROCEDURE CreateStageList@13();
     VAR
       Stop@1000 : Boolean;
@@ -679,6 +696,7 @@
         ERROR(Text005);
     END;
 
+    [External]
     PROCEDURE ValidateStage@17();
     BEGIN
       CASE "Action Type" OF
@@ -705,36 +723,43 @@
       END;
     END;
 
+    [External]
     PROCEDURE NoOfSalesCyclesFirst@22() : Integer;
     BEGIN
       EXIT(TempSalesCycleStageFirst.COUNT);
     END;
 
+    [External]
     PROCEDURE NoOfSalesCyclesNext@23() : Integer;
     BEGIN
       EXIT(TempSalesCycleStageNext.COUNT);
     END;
 
+    [External]
     PROCEDURE NoOfSalesCyclesPrev@24() : Integer;
     BEGIN
       EXIT(TempSalesCycleStagePrevious.COUNT);
     END;
 
+    [External]
     PROCEDURE NoOfSalesCyclesSkip@25() : Integer;
     BEGIN
       EXIT(TempSalesCycleStageSkip.COUNT);
     END;
 
+    [External]
     PROCEDURE NoOfSalesCyclesUpdate@26() : Integer;
     BEGIN
       EXIT(TempSalesCycleStageUpdate.COUNT);
     END;
 
+    [External]
     PROCEDURE NoOfSalesCyclesJump@27() : Integer;
     BEGIN
       EXIT(TempSalesCycleStageJump.COUNT);
     END;
 
+    [External]
     PROCEDURE ValidateSalesCycleStage@28();
     BEGIN
       CASE "Action Type" OF
@@ -764,6 +789,7 @@
         "Sales Cycle Stage Description" := SalesCycleStage.Description;
     END;
 
+    [External]
     PROCEDURE LookupSalesCycleStage@29();
     BEGIN
       CASE "Action Type" OF

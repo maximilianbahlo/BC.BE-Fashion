@@ -2,14 +2,14 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=07.09.12;
+    Date=21.12.17;
     Time=12:00:00;
-    Version List=NAVW17.00;
+    Version List=NAVW111.00.00.19846;
   }
   PROPERTIES
   {
-    CaptionML=[DEU=IC-Sachkontokarte;
-               ENU=IC G/L Account Card];
+    CaptionML=[DEU=Intercompany-Sachkontokarte;
+               ENU=Intercompany G/L Account Card];
     SourceTable=Table410;
     PageType=Card;
     ActionList=ACTIONS
@@ -24,8 +24,14 @@
                       ShortCutKey=Shift+Ctrl+L;
                       CaptionML=[DEU=Übersic&ht;
                                  ENU=&List];
+                      ToolTipML=[DEU=Anzeigen der Liste der Intercompanysachkonten.;
+                                 ENU=View the list of intercompany G/L accounts.];
+                      ApplicationArea=#Intercompany;
                       RunObject=Page 607;
-                      Image=OpportunitiesList }
+                      Promoted=Yes;
+                      Image=OpportunitiesList;
+                      PromotedCategory=Process;
+                      PromotedOnly=Yes }
     }
   }
   CONTROLS
@@ -38,21 +44,39 @@
                            ENU=General] }
 
     { 2   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Nummer des beteiligten Postens oder Datensatz entsprechend der festgelegten Nummernserie an.;
+                           ENU=Specifies the number of the involved entry or record, according to the specified number series.];
+                ApplicationArea=#Intercompany;
                 SourceExpr="No." }
 
     { 4   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Namen des Intercompanysachkontos an.;
+                           ENU=Specifies the name of the IC general ledger account.];
+                ApplicationArea=#Intercompany;
                 SourceExpr=Name }
 
     { 6   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Zweck des Kontos an. Summe: Wird verwendet, um eine Reihe von Salden für Konten aus unterschiedlichen Kontengruppen zu addieren. Um "Summe" verwenden zu können, lassen Sie dieses Feld leer. Von-Summe: Markiert den Beginn einer Reihe von zu addierenden Konten, die mit "Bis-Summe" endet. Bis-Summe: Die Summe einer Reihe von Konten, der mit dem in "Von-Summe" angegebeneen Konto beginnt. Die Summe wird im Feld "Zusammenzählung" definiert.;
+                           ENU=Specifies the purpose of the account. Total: Used to total a series of balances on accounts from many different account groupings. To use Total, leave this field blank. Begin-Total: A marker for the beginning of a series of accounts to be totaled that ends with an End-Total account. End-Total: A total of a series of accounts that starts with the preceding Begin-Total account. The total is defined in the Totaling field.];
+                ApplicationArea=#Intercompany;
                 SourceExpr="Account Type" }
 
     { 8   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt an, ob es sich bei dem Sachkonto um ein GuV-Konto oder ein Bilanzkonto handelt.;
+                           ENU=Specifies whether a general ledger account is an income statement account or a balance sheet account.];
+                ApplicationArea=#Intercompany;
                 SourceExpr="Income/Balance" }
 
     { 10  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt an, dass der dazugehörige Datensatz nicht in Transaktionen gebucht werden kann, weil er gesperrt ist, z. B. ein Debitor, der als zahlungsunfähig deklariert wurde, oder ein Artikel, der sich in Quarantäne befindet.;
+                           ENU=Specifies that the related record is blocked from being posted in transactions, for example a customer that is declared insolvent or an item that is placed in quarantine.];
+                ApplicationArea=#Intercompany;
                 SourceExpr=Blocked }
 
     { 12  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Nummer des Sachkontos in Ihrem Kontenplan an, das diesem Intercompanysachkonto entspricht.;
+                           ENU=Specifies the number of the G/L account in your chart of accounts that corresponds to this intercompany G/L account.];
+                ApplicationArea=#Intercompany;
                 SourceExpr="Map-to G/L Acc. No." }
 
     { 1900000007;0;Container;

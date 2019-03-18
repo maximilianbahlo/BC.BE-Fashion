@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -103,7 +103,7 @@
                                  ENU=Edit];
                       ToolTipML=[DEU=Bearbeiten Sie die ausgewählte Vorlage.;
                                  ENU=Edit the selected template.];
-                      ApplicationArea=#Basic,#Suite;
+                      ApplicationArea=#Basic,#Suite,#Invoicing;
                       Image=Edit;
                       Scope=Repeater;
                       OnAction=VAR
@@ -136,9 +136,9 @@
                       Name=Delete;
                       CaptionML=[DEU=Löschen;
                                  ENU=Delete];
-                      ToolTipML=[DEU=Löscht die ausgewählte Vorlage.;
-                                 ENU=Delete the selected template.];
-                      ApplicationArea=#Basic,#Suite;
+                      ToolTipML=[DEU=Löscht den Datensatz.;
+                                 ENU=Delete the record.];
+                      ApplicationArea=#Basic,#Suite,#Invoicing;
                       Image=Delete;
                       OnAction=BEGIN
                                  IF CONFIRM(STRSUBSTNO(DeleteQst,Code)) THEN
@@ -156,24 +156,17 @@
                 Name=Repeater;
                 GroupType=Repeater }
 
-    { 11  ;2   ;Field     ;
-                Name=Template;
-                ToolTipML=[DEU=Gibt die Konfigurationsvorlage an.;
-                           ENU=Specifies the configuration template.];
-                ApplicationArea=#Basic,#Suite;
-                SourceExpr=Code }
-
     { 4   ;2   ;Field     ;
                 Name=Template Name;
                 ToolTipML=[DEU=Gibt eine Beschreibung der Vorlage an.;
                            ENU=Specifies a description of the template.];
-                ApplicationArea=#Basic,#Suite;
+                ApplicationArea=#Basic,#Suite,#Invoicing;
                 SourceExpr=Description }
 
     { 12  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt an, ob die Vorlage für die Nutzung bereit ist;
                            ENU=Specifies if the template is ready to be used];
-                ApplicationArea=#Basic,#Suite;
+                ApplicationArea=#Basic,#Suite,#Invoicing;
                 SourceExpr=Enabled;
                 Visible=NOT NewMode }
 
@@ -281,6 +274,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE SetNewMode@5();
     BEGIN
       NewMode := TRUE;

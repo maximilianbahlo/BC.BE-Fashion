@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=28.05.17;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00,FN10.04;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -50,7 +50,7 @@
                                 }
       { 46      ;2   ;Action    ;
                       Name=Suspend;
-                      CaptionML=[DEU=Auf 'Abwarten' setzen;
+                      CaptionML=[DEU=Auf "Abwarten" setzen;
                                  ENU=Set On Hold];
                       ToolTipML=[DEU=Ändert den Status des ausgewählten Postens.;
                                  ENU=Change the status of the selected entry.];
@@ -91,24 +91,6 @@
                                  Restart;
                                END;
                                 }
-      { 5079200 ;2   ;Action    ;
-                      Name=Job Queue Entries Cockpit;
-                      CaptionML=[DEU=Aufgabenwarteschlangen Cockpit;
-                                 ENU=Job Queue Entries Cockpit];
-                      Promoted=Yes;
-                      PromotedIsBig=Yes;
-                      Image=CollapseDepositLines;
-                      PromotedCategory=Process;
-                      OnAction=VAR
-                                 JobQueueEntryCockpit_LP@72300 : Page 5079442;
-                               BEGIN
-                                 // Fashion BEDAV YB 21.02.2017...
-                                 CLEAR(JobQueueEntryCockpit_LP);
-                                 JobQueueEntryCockpit_LP.SetGUIDFilter(ID);
-                                 JobQueueEntryCockpit_LP.RUN;
-                                 // ...Fashion
-                               END;
-                                }
       { 17      ;    ;ActionContainer;
                       ActionContainerType=RelatedInformation }
       { 15      ;1   ;ActionGroup;
@@ -139,6 +121,18 @@
                                  LookupRecordToProcess;
                                END;
                                 }
+      { 13      ;2   ;Action    ;
+                      Name=RemoveError;
+                      CaptionML=[DEU=Fehlgeschlagene Elemente entfernen;
+                                 ENU=Remove Failed Entries];
+                      ToolTipML=[DEU=Löscht die Aufgabenwarteschlangenposten, die fehlgeschlagen sind.;
+                                 ENU=Deletes the job queue entries that have failed.];
+                      ApplicationArea=#Basic,#Suite;
+                      Image=Delete;
+                      OnAction=BEGIN
+                                 RemoveFailedJobs;
+                               END;
+                                }
     }
   }
   CONTROLS
@@ -156,9 +150,15 @@
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr=Status }
 
+    { 39  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt an, ob der Aufgabenwarteschlangenposten automatisch auf "Warten" gesetzt wird, wenn keine Aufgaben zu verarbeiten sind.;
+                           ENU=Specifies if the job queue entry is automatically set to On Hold when there are no jobs to process.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="On Hold Due to Inactivity" }
+
     { 2   ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt die Benutzer-ID des Benutzers an, der den Aufgabenwarteschlangenposten in die Warteschlange eingefügt hat.;
-                           ENU=Specifies the user ID of the user who has inserted the job queue entry in the queue.];
+                ToolTipML=[DEU=Gibt die ID des Benutzers an, der die Buchung des Postens vorgenommen hat (z. B. zur Verwendung im Änderungsprotokoll).;
+                           ENU=Specifies the ID of the user who posted the entry, to be used, for example, in the change log.];
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr="User ID";
                 Style=Unfavorable;
@@ -315,12 +315,22 @@
     VAR
       UserDoesNotExist@1000 : Boolean;
 
+    LOCAL PROCEDURE RemoveFailedJobs@1();
+    VAR
+      JobQueueEntry@1001 : Record 472;
+      FailedJobQueueEntry@1000 : Query 472;
     BEGIN
-    {
-      Fashion
+      // Don't remove jobs that have just failed (i.e. last 30 sec)
+      FailedJobQueueEntry.SETRANGE(End_Date_Time,0DT,CURRENTDATETIME - 30000);
+      FailedJobQueueEntry.OPEN;
 
-      BEDAV YB 21.02.2017 Neue Aktion für Aufgabenwarteschlangen Cockpit (Ticket 808)
-    }
+      WHILE FailedJobQueueEntry.READ DO BEGIN
+        IF JobQueueEntry.GET(FailedJobQueueEntry.ID) THEN
+          JobQueueEntry.DELETE(TRUE);
+      END;
+    END;
+
+    BEGIN
     END.
   }
 }

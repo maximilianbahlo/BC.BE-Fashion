@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -22,6 +22,7 @@
 
                  SETRANGE("Date Filter",0D,WORKDATE);
                  SETRANGE("Date Filter2",WORKDATE,WORKDATE);
+                 SETFILTER("User ID Filter",USERID);
 
                  LocationCode := GetEmployeeLocation(USERID);
                  SETFILTER("Location Filter",LocationCode);
@@ -42,11 +43,17 @@
                   { 7       ;0   ;Action    ;
                                   CaptionML=[DEU=Neuer Warenausgang;
                                              ENU=New Whse. Shipment];
+                                  ToolTipML=[DEU=Artikel gemäß einer erweiterten Lagerkonfiguration ausliefern.;
+                                             ENU=Ship items according to an advanced warehouse configuration.];
+                                  ApplicationArea=#Warehouse;
                                   RunObject=Page 7335;
                                   RunPageMode=Create }
                   { 1       ;0   ;Action    ;
                                   CaptionML=[DEU=Neuer Umlagerungsauftrag;
                                              ENU=New Transfer Order];
+                                  ToolTipML=[DEU=Artikel von einem Lagerort an einen anderen Lagerort verlagern.;
+                                             ENU=Move items from one warehouse location to another.];
+                                  ApplicationArea=#Advanced;
                                   RunObject=Page 5740;
                                   RunPageMode=Create }
                 }
@@ -55,24 +62,28 @@
     { 5   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Anzahl freigegebener Verkaufsaufträge an, die im Rollencenter im Lager-LOG-Stapel angezeigt werden. Die Belege werden nach dem heutigen Datum gefiltert.;
                            ENU=Specifies the number of released sales orders that are displayed in the Warehouse WMS Cue on the Role Center. The documents are filtered by today's date.];
+                ApplicationArea=#Warehouse;
                 SourceExpr="Released Sales Orders - Today";
                 DrillDownPageID=Sales Order List }
 
     { 9   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Anzahl der Lieferungen an, die im Rollencenter im Lager-LOG-Stapel angezeigt werden. Die Belege werden nach dem heutigen Datum gefiltert.;
                            ENU=Specifies the number of shipments that are displayed in the Warehouse WMS Cue on the Role Center. The documents are filtered by today's date.];
+                ApplicationArea=#Warehouse;
                 SourceExpr="Shipments - Today";
                 DrillDownPageID=Warehouse Shipment List }
 
     { 34  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Anzahl kommissionierter Lieferungen an, die im Rollencenter im Lager-LOG-Stapel angezeigt werden. Die Belege werden nach dem heutigen Datum gefiltert.;
                            ENU=Specifies the number of picked shipments that are displayed in the Warehouse WMS Cue on the Role Center. The documents are filtered by today's date.];
+                ApplicationArea=#Warehouse;
                 SourceExpr="Picked Shipments - Today";
                 DrillDownPageID=Warehouse Shipment List }
 
     { 11  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Anzahl gebuchter Lieferungen an, die im Rollencenter im Lager-LOG-Stapel angezeigt werden. Die Belege werden nach dem heutigen Datum gefiltert.;
                            ENU=Specifies the number of posted shipments that are displayed in the Warehouse WMS Cue on the Role Center. The documents are filtered by today's date.];
+                ApplicationArea=#Warehouse;
                 SourceExpr="Posted Shipments - Today";
                 DrillDownPageID=Posted Whse. Shipment List }
 
@@ -85,11 +96,17 @@
                   { 18      ;0   ;Action    ;
                                   CaptionML=[DEU=Neue Bestellung;
                                              ENU=New Purchase Order];
+                                  ToolTipML=[DEU=Kauft Waren oder Dienste von einem Kreditor.;
+                                             ENU=Purchase goods or services from a vendor.];
+                                  ApplicationArea=#Advanced;
                                   RunObject=Page 50;
                                   RunPageMode=Create }
                   { 19      ;0   ;Action    ;
                                   CaptionML=[DEU=Neuer Wareneingang;
                                              ENU=New Whse. Receipt];
+                                  ToolTipML=[DEU="Artikel gemäß einer erweiterten Lagerkonfiguration annehmen. ";
+                                             ENU="Receive items according to an advanced warehouse configuration. "];
+                                  ApplicationArea=#Warehouse;
                                   RunObject=Page 5768;
                                   RunPageMode=Create }
                 }
@@ -98,18 +115,21 @@
     { 16  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Anzahl erwarteter Bestellungen an, die im Rollencenter im Lager-LOG-Stapel angezeigt werden. Die Belege werden nach dem heutigen Datum gefiltert.;
                            ENU=Specifies the number of expected purchase orders that are displayed in the Warehouse WMS Cue on the Role Center. The documents are filtered by today's date.];
+                ApplicationArea=#Warehouse;
                 SourceExpr="Expected Purchase Orders";
                 DrillDownPageID=Purchase Order List }
 
     { 14  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Anzahl der Anlieferungen an, die im Rollencenter im Lager-LOG-Stapel angezeigt werden. Die Belege werden nach dem heutigen Datum gefiltert.;
                            ENU=Specifies the number of arrivals that are displayed in the Warehouse WMS Cue on the Role Center. The documents are filtered by today's date.];
+                ApplicationArea=#Warehouse;
                 SourceExpr=Arrivals;
                 DrillDownPageID=Warehouse Receipts }
 
     { 8   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Anzahl gebuchter Wareneingänge an, die im Rollencenter im Lager-LOG-Stapel angezeigt werden. Die Belege werden nach dem heutigen Datum gefiltert.;
                            ENU=Specifies the number of posted receipts that are displayed in the Warehouse WMS Cue on the Role Center. The documents are filtered by today's date.];
+                ApplicationArea=#Warehouse;
                 SourceExpr="Posted Receipts - Today";
                 DrillDownPageID=Posted Whse. Receipt List }
 
@@ -122,14 +142,23 @@
                   { 31      ;0   ;Action    ;
                                   CaptionML=[DEU=Einlagerungsvorschlag bearbeiten;
                                              ENU=Edit Put-away Worksheet];
+                                  ToolTipML=[DEU=Planung und Organisation der unterschiedlichen Arten von Einlagerungen, einschließlich Einlagerungen mit Zeilen aus verschiedenen Aufträgen. Sie können auch die geplanten Einlagerungen bestimmten Lagermitarbeitern zuweisen.;
+                                             ENU=Plan and organize different kinds of put-aways, including put-aways with lines from several orders. You can also assign the planned put-aways to particular warehouse employees.];
+                                  ApplicationArea=#Warehouse;
                                   RunObject=Page 7352 }
                   { 32      ;0   ;Action    ;
                                   CaptionML=[DEU=Kommissioniervorschlag bearbeiten;
                                              ENU=Edit Pick Worksheet];
+                                  ToolTipML=[DEU=Planung und Organisation der unterschiedlichen Arten von Kommissionierungen, einschließlich Kommissionierungen mit Zeilen aus verschiedenen Aufträgen oder Zuweisung von Kommissionierungen an bestimmte Mitarbeiter.;
+                                             ENU=Plan and organize different kinds of picks, including picks with lines from several orders or assignment of picks to particular employees.];
+                                  ApplicationArea=#Warehouse;
                                   RunObject=Page 7345 }
                   { 33      ;0   ;Action    ;
                                   CaptionML=[DEU=Lagerplatzumlagerungsvorschlag bearbeiten;
                                              ENU=Edit Movement Worksheet];
+                                  ToolTipML=[DEU=Bereitet das Verschieben von Artikeln zwischen Plätzen im Lager vor.;
+                                             ENU=Prepare to move items between bins within the warehouse.];
+                                  ApplicationArea=#Warehouse;
                                   RunObject=Page 7351 }
                 }
                  }
@@ -137,26 +166,45 @@
     { 29  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Anzahl der Kommissionierungen an, die im Rollencenter im Lager-LOG-Stapel angezeigt werden. Die Belege werden nach dem heutigen Datum gefiltert.;
                            ENU=Specifies the number of picks that are displayed in the Warehouse WMS Cue on the Role Center. The documents are filtered by today's date.];
+                ApplicationArea=#Warehouse;
                 SourceExpr="Picks - All";
                 DrillDownPageID=Warehouse Picks }
 
     { 27  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Anzahl der Einlagerungen an, die im Rollencenter im Lager-LOG-Stapel angezeigt werden. Die Belege werden nach dem heutigen Datum gefiltert.;
                            ENU=Specifies the number of put-always that are displayed in the Warehouse WMS Cue on the Role Center. The documents are filtered by today's date.];
+                ApplicationArea=#Warehouse;
                 SourceExpr="Put-aways - All";
                 DrillDownPageID=Warehouse Put-aways }
 
     { 25  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Anzahl der Umlagerungen an, die im Rollencenter im Lager-LOG-Stapel angezeigt werden. Die Belege werden nach dem heutigen Datum gefiltert.;
                            ENU=Specifies the number of movements that are displayed in the Warehouse WMS Cue on the Role Center. The documents are filtered by today's date.];
+                ApplicationArea=#Warehouse;
                 SourceExpr="Movements - All";
                 DrillDownPageID=Warehouse Movements }
 
     { 23  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Anzahl registrierter Kommissionierungen an, die im Rollencenter im Lager-LOG-Stapel angezeigt werden. Die Belege werden nach dem heutigen Datum gefiltert.;
                            ENU=Specifies the number of registered picks that are displayed in the Warehouse WMS Cue on the Role Center. The documents are filtered by today's date.];
+                ApplicationArea=#Warehouse;
                 SourceExpr="Registered Picks - Today";
                 DrillDownPageID=Registered Whse. Picks }
+
+    { 4   ;1   ;Group     ;
+                CaptionML=[DEU=Meine Benutzeraufgaben;
+                           ENU=My User Tasks];
+                GroupType=CueGroup }
+
+    { 2   ;2   ;Field     ;
+                CaptionML=[DEU=Ausstehende Benutzeraufgaben;
+                           ENU=Pending User Tasks];
+                ToolTipML=[DEU=Gibt die Anzahl der ausstehenden Aufgaben an, die Ihnen zugewiesen sind.;
+                           ENU=Specifies the number of pending tasks that are assigned to you.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Pending Tasks";
+                Image=Checklist;
+                DrillDownPageID=User Task List }
 
   }
   CODE

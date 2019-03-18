@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -303,6 +303,8 @@
           PartnerICDocDim.INSERT;
         UNTIL TempICDocDim.NEXT = 0;
 
+      OnICInboxTransactionCreated(PartnerInboxTransaction,CurrentPartner."Inbox Details");
+
       TempICInboxTransaction.DELETEALL;
       TempInboxPurchHeader.DELETEALL;
       TempInboxPurchLine.RESET;
@@ -452,6 +454,12 @@
           ICDocDim.INSERT;
           HandledICDocDim.DELETE;
         UNTIL HandledICDocDim.NEXT = 0;
+    END;
+
+    [Integration(TRUE)]
+    [External]
+    PROCEDURE OnICInboxTransactionCreated@2(VAR ICInboxTransaction@1000 : Record 418;PartnerCompanyName@1001 : Text);
+    BEGIN
     END;
 
     BEGIN

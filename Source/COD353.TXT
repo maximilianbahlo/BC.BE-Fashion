@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=28.05.17;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00.00.16996;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -54,9 +54,12 @@
             "Trans. Ord. Shipment (Qty.)",
             "Qty. in Transit",
             "Trans. Ord. Receipt (Qty.)");
+
+        OnAfterCalcItemPlanningFields(Item);
       END;
     END;
 
+    [External]
     PROCEDURE CalculateNeed@5(VAR Item@1004 : Record 27;VAR GrossRequirement@1003 : Decimal;VAR PlannedOrderReceipt@1002 : Decimal;VAR ScheduledReceipt@1001 : Decimal;VAR PlannedOrderReleases@1000 : Decimal);
     VAR
       TransOrdShipmentQty@1005 : Decimal;
@@ -99,6 +102,7 @@
           "Planned Order Release (Qty.)" +
           "Purch. Req. Release (Qty.)";
       END;
+      OnAfterCalculateNeed(Item,GrossRequirement,PlannedOrderReceipt,ScheduledReceipt,PlannedOrderReleases);
     END;
 
     LOCAL PROCEDURE CalcProjAvailableBalance@1(VAR Item@1000 : Record 27) : Decimal;
@@ -120,6 +124,7 @@
       EXIT(Inventory + PlannedOrderReceipt + ScheduledReceipt - GrossRequirement);
     END;
 
+    [External]
     PROCEDURE CalcAvailQuantities@14(VAR Item@1001 : Record 27;IsBalanceAtDate@1009 : Boolean;VAR GrossRequirement@1002 : Decimal;VAR PlannedOrderRcpt@1003 : Decimal;VAR ScheduledRcpt@1004 : Decimal;VAR PlannedOrderReleases@1005 : Decimal;VAR ProjAvailableBalance@1006 : Decimal;VAR ExpectedInventory@1007 : Decimal;VAR QtyAvailable@1008 : Decimal);
     VAR
       AvailableMgt@1000 : Codeunit 5400;
@@ -133,6 +138,7 @@
       ExpectedInventory := AvailableMgt.ExpectedQtyOnHand(Item,TRUE,0,QtyAvailable,DMY2DATE(31,12,9999));
     END;
 
+    [External]
     PROCEDURE ShowItemLedgerEntries@10(VAR Item@1002 : Record 27;NetChange@1001 : Boolean);
     VAR
       ItemLedgEntry@1000 : Record 32;
@@ -141,6 +147,7 @@
       PAGE.RUN(0,ItemLedgEntry);
     END;
 
+    [External]
     PROCEDURE ShowSalesLines@2(VAR Item@1001 : Record 27);
     VAR
       SalesLine@1000 : Record 37;
@@ -149,6 +156,7 @@
       PAGE.RUN(0,SalesLine);
     END;
 
+    [External]
     PROCEDURE ShowServLines@9(VAR Item@1001 : Record 27);
     VAR
       ServLine@1000 : Record 5902;
@@ -157,6 +165,7 @@
       PAGE.RUN(0,ServLine);
     END;
 
+    [External]
     PROCEDURE ShowJobPlanningLines@12(VAR Item@1001 : Record 27);
     VAR
       JobPlanningLine@1000 : Record 1003;
@@ -165,6 +174,7 @@
       PAGE.RUN(0,JobPlanningLine);
     END;
 
+    [External]
     PROCEDURE ShowPurchLines@3(VAR Item@1001 : Record 27);
     VAR
       PurchLine@1000 : Record 39;
@@ -173,6 +183,7 @@
       PAGE.RUN(0,PurchLine);
     END;
 
+    [External]
     PROCEDURE ShowSchedReceipt@7(VAR Item@1001 : Record 27);
     VAR
       ProdOrderLine@1000 : Record 5406;
@@ -181,6 +192,7 @@
       PAGE.RUN(0,ProdOrderLine);
     END;
 
+    [External]
     PROCEDURE ShowSchedNeed@8(VAR Item@1001 : Record 27);
     VAR
       ProdOrderComp@1000 : Record 5407;
@@ -189,6 +201,7 @@
       PAGE.RUN(0,ProdOrderComp);
     END;
 
+    [External]
     PROCEDURE ShowTransLines@6(VAR Item@1002 : Record 27;What@1000 : Integer);
     VAR
       TransLine@1001 : Record 5741;
@@ -203,6 +216,7 @@
       PAGE.RUN(0,TransLine);
     END;
 
+    [External]
     PROCEDURE ShowAsmOrders@16(VAR Item@1001 : Record 27);
     VAR
       AssemblyHeader@1000 : Record 900;
@@ -211,6 +225,7 @@
       PAGE.RUN(0,AssemblyHeader);
     END;
 
+    [External]
     PROCEDURE ShowAsmCompLines@15(VAR Item@1001 : Record 27);
     VAR
       AssemblyLine@1000 : Record 901;
@@ -219,6 +234,7 @@
       PAGE.RUN(0,AssemblyLine);
     END;
 
+    [External]
     PROCEDURE ShowItemAvailLineList@11(VAR Item@1002 : Record 27;What@1000 : Integer);
     VAR
       ItemCopy@1003 : Record 27;
@@ -230,6 +246,7 @@
       ItemAvailLineList.RUNMODAL;
     END;
 
+    [External]
     PROCEDURE ShowItemAvailFromItem@42(VAR Item@1004 : Record 27;AvailabilityType@1000 : 'Date,Variant,Location,Bin,Event,BOM');
     VAR
       NewDate@1006 : Date;
@@ -254,6 +271,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE ShowItemAvailFromSalesLine@17(VAR SalesLine@1004 : Record 37;AvailabilityType@1000 : 'Date,Variant,Location,Bin,Event,BOM');
     VAR
       Item@1005 : Record 27;
@@ -292,6 +310,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE ShowItemAvailFromPurchLine@22(VAR PurchLine@1004 : Record 39;AvailabilityType@1000 : 'Date,Variant,Location,Bin,Event,BOM');
     VAR
       Item@1005 : Record 27;
@@ -326,6 +345,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE ShowItemAvailFromReqLine@18(VAR ReqLine@1007 : Record 246;AvailabilityType@1005 : 'Date,Variant,Location,Bin,Event,BOM');
     VAR
       Item@1008 : Record 27;
@@ -367,6 +387,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE ShowItemAvailFromProdOrderLine@19(VAR ProdOrderLine@1005 : Record 5406;AvailabilityType@1003 : 'Date,Variant,Location,Bin,Event,BOM');
     VAR
       Item@1007 : Record 27;
@@ -400,6 +421,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE ShowItemAvailFromProdOrderComp@26(VAR ProdOrderComp@1005 : Record 5407;AvailabilityType@1003 : 'Date,Variant,Location,Bin,Event,BOM');
     VAR
       Item@1007 : Record 27;
@@ -433,6 +455,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE ShowItemAvailFromTransLine@27(VAR TransLine@1008 : Record 5741;AvailabilityType@1006 : 'Date,Variant,Location,Bin,Event,BOM');
     VAR
       Item@1004 : Record 27;
@@ -466,6 +489,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE ShowItemAvailFromWhseActivLine@28(VAR WhseActivLine@1005 : Record 5767;AvailabilityType@1003 : 'Date,Variant,Location,Bin,Event,BOM');
     VAR
       Item@1007 : Record 27;
@@ -494,6 +518,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE ShowItemAvailFromServLine@31(VAR ServLine@1005 : Record 5902;AvailabilityType@1003 : 'Date,Variant,Location,Bin,Event,BOM');
     VAR
       ServHeader@1007 : Record 5900;
@@ -527,6 +552,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE ShowItemAvailFromWhseRcptLine@29(VAR WhseRcptLine@1008 : Record 7317;AvailabilityType@1006 : 'Date,Variant,Location,Bin,Event,BOM');
     VAR
       Item@1004 : Record 27;
@@ -555,6 +581,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE ShowItemAvailFromItemJnlLine@30(VAR ItemJnlLine@1004 : Record 83;AvailabilityType@1000 : 'Date,Variant,Location,Bin,Event,BOM');
     VAR
       Item@1006 : Record 27;
@@ -588,6 +615,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE ShowItemAvailFromAsmHeader@33(VAR AsmHeader@1010 : Record 900;AvailabilityType@1008 : 'Date,Variant,Location,Bin,Event,BOM');
     VAR
       Item@1004 : Record 27;
@@ -621,6 +649,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE ShowItemAvailFromAsmLine@34(VAR AsmLine@1010 : Record 901;AvailabilityType@1008 : 'Date,Variant,Location,Bin,Event,BOM');
     VAR
       Item@1004 : Record 27;
@@ -655,6 +684,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE ShowItemAvailFromPlanningComp@35(VAR PlanningComp@1005 : Record 99000829;AvailabilityType@1000 : 'Date,Variant,Location,Bin,Event,BOM');
     VAR
       Item@1007 : Record 27;
@@ -809,29 +839,44 @@
       Item.SETRANGE("Location Filter",LocationCode);
     END;
 
+    [External]
     PROCEDURE ByEvent@36() : Integer;
     BEGIN
       EXIT(AvailabilityType::"Event");
     END;
 
+    [External]
     PROCEDURE ByLocation@37() : Integer;
     BEGIN
       EXIT(AvailabilityType::Location);
     END;
 
+    [External]
     PROCEDURE ByVariant@39() : Integer;
     BEGIN
       EXIT(AvailabilityType::Variant);
     END;
 
+    [External]
     PROCEDURE ByPeriod@40() : Integer;
     BEGIN
       EXIT(AvailabilityType::Date);
     END;
 
+    [External]
     PROCEDURE ByBOM@41() : Integer;
     BEGIN
       EXIT(AvailabilityType::BOM);
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterCalcItemPlanningFields@44(VAR Item@1000 : Record 27);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterCalculateNeed@45(VAR Item@1000 : Record 27;VAR GrossRequirement@1001 : Decimal;VAR PlannedOrderReceipt@1002 : Decimal;VAR ScheduledReceipt@1003 : Decimal;VAR PlannedOrderReleases@1004 : Decimal);
+    BEGIN
     END;
 
     BEGIN

@@ -2,20 +2,18 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=10.12.17;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00.00.16585,FN10.06;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
     TableNo=36;
     OnRun=VAR
             OfficeMgt@1000 : Codeunit 1630;
-            SalesOrder@1002 : Page 5079400;
+            SalesOrder@1002 : Page 42;
             OpenPage@1001 : Boolean;
           BEGIN
-            // Fashion Variable SalesOrder geändert auf Page Fashion Sales Order
-
             TESTFIELD("Document Type","Document Type"::Quote);
             IF GUIALLOWED THEN
               IF NOT CONFIRM(ConfirmConvertToOrderQst,FALSE) THEN
@@ -54,9 +52,6 @@
       SalesQuoteToOrder@1003 : Codeunit 86;
 
     BEGIN
-    {
-      Fashion
-    }
     END.
   }
 }

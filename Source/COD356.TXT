@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=15.09.04;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW14.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -21,6 +21,7 @@
       Date1@1003 : Date;
       Date2@1004 : Date;
 
+    [External]
     PROCEDURE GetDateFilter@1(Date@1000 : Date;DateComprReg@1001 : Record 87;CheckFiscYearEnd@1002 : Boolean) : Text[250];
     BEGIN
       IF (Date = 0D) OR (Date = CLOSINGDATE(Date)) THEN

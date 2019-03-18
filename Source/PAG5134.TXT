@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -15,11 +15,46 @@
     SourceTable=Table5085;
     DataCaptionFields=Contact No.;
     PageType=List;
-    OnAfterGetCurrRecord=BEGIN
-                           Cont.GET("Contact No.");
-                           Cont2.GET("Duplicate Contact No.");
-                         END;
-
+    ActionList=ACTIONS
+    {
+      { 3       ;    ;ActionContainer;
+                      ActionContainerType=ActionItems }
+      { 5       ;1   ;Action    ;
+                      Name=GenerateDuplicateSearchString;
+                      CaptionML=[DEU=Dublettensuchtexte erstellen;
+                                 ENU=Generate Duplicate Search String];
+                      ToolTipML=[DEU=Erstellen Sie einen Dublettensuchtext für Kontakte, der bei der Suche nach Kontaktdubletten verwendet.;
+                                 ENU=Create a duplicate search string for contacts to be used when searching for duplicate contact entries.];
+                      ApplicationArea=#RelationshipMgmt;
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=CompareContacts;
+                      PromotedCategory=Process;
+                      PromotedOnly=Yes;
+                      OnAction=BEGIN
+                                 REPORT.RUN(REPORT::"Generate Dupl. Search String");
+                               END;
+                                }
+      { 7       ;1   ;Action    ;
+                      Name=ContactDuplicateDetails;
+                      CaptionML=[DEU=Anzeigen;
+                                 ENU=View];
+                      ToolTipML=[DEU=Zeigen Sie Details der Kontakte an, die als Dubletten erkannt wurden.;
+                                 ENU=View details of the contacts that were detected as duplicates.];
+                      ApplicationArea=#RelationshipMgmt;
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=View;
+                      PromotedCategory=Process;
+                      PromotedOnly=Yes;
+                      OnAction=VAR
+                                 ContactDuplicateDetails@1000 : Page 5192;
+                               BEGIN
+                                 ContactDuplicateDetails.SetContactNo("Contact No.","Duplicate Contact No.");
+                                 ContactDuplicateDetails.RUN;
+                               END;
+                                }
+    }
   }
   CONTROLS
   {
@@ -66,121 +101,6 @@
                            END;
                             }
 
-    { 18  ;1   ;Group      }
-
-    { 1902205101;2;Group  ;
-                GroupType=FixedLayout }
-
-    { 1900206201;3;Group  ;
-                CaptionML=[DEU=Adresse;
-                           ENU=Address] }
-
-    { 19  ;4   ;Field     ;
-                CaptionML=[DEU=Kontakt;
-                           ENU=Contact];
-                ToolTipML=[DEU=Gibt den Kontakt an.;
-                           ENU=Specifies the contact.];
-                ApplicationArea=#RelationshipMgmt;
-                SourceExpr=Cont.Address;
-                Editable=FALSE }
-
-    { 21  ;4   ;Field     ;
-                CaptionML=[DEU=Dublette;
-                           ENU=Duplicate];
-                ToolTipML=[DEU=Gibt Informationen für die Dublette an.;
-                           ENU=Specifies information for the duplicate.];
-                ApplicationArea=#RelationshipMgmt;
-                SourceExpr=Cont2.Address;
-                Editable=FALSE }
-
-    { 1900545401;3;Group  ;
-                CaptionML=[DEU=PLZ-Code;
-                           ENU=Post Code] }
-
-    { 27  ;4   ;Field     ;
-                CaptionML=[DEU=PLZ-Code;
-                           ENU=Post Code];
-                ToolTipML=[DEU=Gibt die Postleitzahl der Kontaktdublette an.;
-                           ENU=Specifies the post code of the contact duplicate.];
-                ApplicationArea=#RelationshipMgmt;
-                SourceExpr=Cont."Post Code";
-                Editable=FALSE }
-
-    { 28  ;4   ;Field     ;
-                CaptionML=[DEU=PLZ-Code;
-                           ENU=Post Code];
-                ToolTipML=[DEU=Gibt die Postleitzahl der Kontaktdublette an.;
-                           ENU=Specifies the post code of the contact duplicate.];
-                ApplicationArea=#RelationshipMgmt;
-                SourceExpr=Cont2."Post Code";
-                Editable=FALSE }
-
-    { 1903098901;3;Group  ;
-                CaptionML=[DEU=Ort;
-                           ENU=City] }
-
-    { 36  ;4   ;Field     ;
-                CaptionML=[DEU=Ort;
-                           ENU=City];
-                ToolTipML=[DEU=Gibt den Ort der Kontaktdublette an.;
-                           ENU=Specifies the city of the contact duplicate.];
-                ApplicationArea=#RelationshipMgmt;
-                SourceExpr=Cont.City;
-                Editable=FALSE }
-
-    { 37  ;4   ;Field     ;
-                CaptionML=[DEU=Ort;
-                           ENU=City];
-                ToolTipML=[DEU=Gibt den Ort der Kontaktdublette an.;
-                           ENU=Specifies the city of the contact duplicate.];
-                ApplicationArea=#RelationshipMgmt;
-                SourceExpr=Cont2.City;
-                Editable=FALSE }
-
-    { 1901742201;3;Group  ;
-                CaptionML=[DEU=Telefonnr.;
-                           ENU=Phone No.] }
-
-    { 30  ;4   ;Field     ;
-                CaptionML=[DEU=Telefonnr.;
-                           ENU=Phone No.];
-                ToolTipML=[DEU=Gibt die Telefonnummer der Kontaktdublette an.;
-                           ENU=Specifies the phone number of the contact duplicate.];
-                ApplicationArea=#RelationshipMgmt;
-                SourceExpr=Cont."Phone No.";
-                Editable=FALSE }
-
-    { 31  ;4   ;Field     ;
-                CaptionML=[DEU=Telefonnr.;
-                           ENU=Phone No.];
-                ToolTipML=[DEU=Gibt die Telefonnummer der Kontaktdublette an.;
-                           ENU=Specifies the phone number of the contact duplicate.];
-                ApplicationArea=#RelationshipMgmt;
-                SourceExpr=Cont2."Phone No.";
-                Editable=FALSE }
-
-    { 1903867001;3;Group  ;
-                CaptionML=[DEU=USt-IdNr.;
-                           ENU=VAT Registration No.] }
-
-    { 22  ;4   ;Field     ;
-                CaptionML=[DEU=USt-IdNr.;
-                           ENU=VAT Registration No.];
-                ToolTipML=[DEU=Gibt die USt-IdNr. der Kontaktdublette an.;
-                           ENU=Specifies the VAT registration number of the contact duplicate.];
-                ApplicationArea=#RelationshipMgmt;
-                SourceExpr=Cont."VAT Registration No.";
-                Editable=FALSE }
-
-    { 32  ;4   ;Field     ;
-                CaptionML=[DEU=USt-IdNr.;
-                           ENU=VAT Registration No.];
-                ToolTipML=[DEU=Gibt die USt-IdNr. der Kontaktdublette an.;
-                           ENU=Specifies the VAT registration number of the contact duplicate.];
-                ApplicationArea=#RelationshipMgmt;
-                SourceExpr=Cont2."VAT Registration No.";
-                Editable=FALSE }
-
     { 1900000007;0;Container;
                 ContainerType=FactBoxArea }
 
@@ -197,9 +117,6 @@
   }
   CODE
   {
-    VAR
-      Cont@1000 : Record 5050;
-      Cont2@1001 : Record 5050;
 
     LOCAL PROCEDURE SeparateContactsOnAfterValidat@19026038();
     BEGIN

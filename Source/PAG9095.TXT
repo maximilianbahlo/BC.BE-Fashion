@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=21.12.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00.00.19846;
   }
   PROPERTIES
   {
@@ -19,29 +19,9 @@
     OnOpenPage=VAR
                  OfficeManagement@1000 : Codeunit 1630;
                BEGIN
-                 CalcNoOfBuyRecords;
-                 RegularFastTabVisible := CURRENTCLIENTTYPE = CLIENTTYPE::Windows;
+                 RegularFastTabVisible := ClientTypeManagement.GetCurrentClientType = CLIENTTYPE::Windows;
                  CuesVisible := (NOT RegularFastTabVisible) OR OfficeManagement.IsAvailable;
                END;
-
-    OnFindRecord=BEGIN
-                   NoOfQuotes := 0;
-                   NoOfBlanketOrders := 0;
-                   NoOfOrders := 0;
-                   NoOfInvoices := 0;
-                   NoOfReturnOrders := 0;
-                   NoOfCreditMemos := 0;
-                   NoOfPostedReturnShipments := 0;
-                   NoOfPostedReceipts := 0;
-                   NoOfPostedInvoices := 0;
-                   NoOfPostedCreditMemos := 0;
-
-                   EXIT(FIND(Which));
-                 END;
-
-    OnAfterGetRecord=BEGIN
-                       CalcNoOfBuyRecords;
-                     END;
 
   }
   CONTROLS
@@ -67,173 +47,99 @@
                 GroupType=Group }
 
     { 2   ;2   ;Field     ;
-                DrillDown=Yes;
                 CaptionML=[DEU=Angebote;
                            ENU=Quotes];
-                SourceExpr=NoOfQuotes;
-                Editable=TRUE;
-                OnDrillDown=VAR
-                              PurchHdr@1000 : Record 38;
-                            BEGIN
-                              PurchHdr.SETRANGE("Buy-from Vendor No.","No.");
-                              PAGE.RUN(PAGE::"Purchase Quotes",PurchHdr);
-                            END;
-                             }
+                ToolTipML=[DEU=Gibt die Anzahl der Einkaufsanfragen an, die für den Kreditor vorhanden sind.;
+                           ENU=Specifies the number of purchase quotes that exist for the vendor.];
+                ApplicationArea=#Advanced;
+                SourceExpr="No. of Quotes";
+                DrillDownPageID=Purchase Quotes }
 
     { 4   ;2   ;Field     ;
-                DrillDown=Yes;
                 CaptionML=[DEU=Rahmenbestellungen;
                            ENU=Blanket Orders];
-                SourceExpr=NoOfBlanketOrders;
-                Editable=TRUE;
-                OnDrillDown=VAR
-                              PurchHdr@1000 : Record 38;
-                            BEGIN
-                              PurchHdr.SETRANGE("Buy-from Vendor No.","No.");
-                              PAGE.RUN(PAGE::"Blanket Purchase Orders",PurchHdr);
-                            END;
-                             }
+                ToolTipML=[DEU=Gibt die Anzahl der Rahmenbestellungen an, die für den Kreditor vorhanden sind.;
+                           ENU=Specifies the number of purchase blanket orders that exist for the vendor.];
+                ApplicationArea=#Advanced;
+                SourceExpr="No. of Blanket Orders";
+                DrillDownPageID=Blanket Purchase Orders }
 
     { 6   ;2   ;Field     ;
-                DrillDown=Yes;
                 CaptionML=[DEU=Bestellungen;
                            ENU=Orders];
+                ToolTipML=[DEU=Gibt die Anzahl der Bestellungen an, die für den Kreditor vorhanden sind.;
+                           ENU=Specifies the number of purchase orders that exist for the vendor.];
                 ApplicationArea=#Suite;
-                SourceExpr=NoOfOrders;
-                Editable=TRUE;
-                OnDrillDown=VAR
-                              PurchHdr@1000 : Record 38;
-                            BEGIN
-                              PurchHdr.SETRANGE("Buy-from Vendor No.","No.");
-                              PAGE.RUN(PAGE::"Purchase Order List",PurchHdr);
-                            END;
-                             }
+                SourceExpr="No. of Orders";
+                DrillDownPageID=Purchase Order List }
 
     { 8   ;2   ;Field     ;
-                DrillDown=Yes;
                 CaptionML=[DEU=Rechnungen;
                            ENU=Invoices];
-                ToolTipML=[DEU=Gibt den Betrag an, der sich auf Rechnungen bezieht.;
-                           ENU=Specifies the amount that relates to invoices.];
+                ToolTipML=[DEU=Gibt die Anzahl nicht gebuchter Einkaufsrechnungen an, die für den Kreditor vorhanden sind.;
+                           ENU=Specifies the number of unposted purchase invoices that exist for the vendor.];
                 ApplicationArea=#Basic,#Suite;
-                SourceExpr=NoOfInvoices;
-                Editable=TRUE;
-                OnDrillDown=VAR
-                              PurchHdr@1000 : Record 38;
-                            BEGIN
-                              PurchHdr.SETRANGE("Buy-from Vendor No.","No.");
-                              PAGE.RUN(PAGE::"Purchase Invoices",PurchHdr);
-                            END;
-                             }
+                SourceExpr="No. of Invoices";
+                DrillDownPageID=Purchase Invoices }
 
     { 10  ;2   ;Field     ;
-                DrillDown=Yes;
                 CaptionML=[DEU=Reklamationen;
                            ENU=Return Orders];
-                SourceExpr=NoOfReturnOrders;
-                Editable=TRUE;
-                OnDrillDown=VAR
-                              PurchHdr@1000 : Record 38;
-                            BEGIN
-                              PurchHdr.SETRANGE("Buy-from Vendor No.","No.");
-                              PAGE.RUN(PAGE::"Purchase Return Order List",PurchHdr);
-                            END;
-                             }
+                ToolTipML=[DEU=Gibt die Anzahl der Einkaufsreklamationen an, die für den Kreditor vorhanden sind.;
+                           ENU=Specifies the number of purchase return orders that exist for the vendor.];
+                ApplicationArea=#Advanced;
+                SourceExpr="No. of Return Orders";
+                DrillDownPageID=Purchase Return Order List }
 
     { 12  ;2   ;Field     ;
-                DrillDown=Yes;
                 CaptionML=[DEU=Gutschriften;
                            ENU=Credit Memos];
-                ToolTipML=[DEU=Gibt den Betrag an, der sich auf Gutschriften bezieht.;
-                           ENU=Specifies the amount that relates to credit memos.];
+                ToolTipML=[DEU=Gibt die Anzahl nicht gebuchter Einkaufsgutschriften an, die für den Kreditor vorhanden sind.;
+                           ENU=Specifies the number of unposted purchase credit memos that exist for the vendor.];
                 ApplicationArea=#Basic,#Suite;
-                SourceExpr=NoOfCreditMemos;
-                Editable=TRUE;
-                OnDrillDown=VAR
-                              PurchHdr@1000 : Record 38;
-                            BEGIN
-                              PurchHdr.SETRANGE("Buy-from Vendor No.","No.");
-                              PAGE.RUN(PAGE::"Purchase Credit Memos",PurchHdr);
-                            END;
-                             }
+                SourceExpr="No. of Credit Memos";
+                DrillDownPageID=Purchase Credit Memos }
 
     { 14  ;2   ;Field     ;
-                DrillDown=Yes;
                 CaptionML=[DEU=Geb. Rücklieferungen;
                            ENU=Pstd. Return Shipments];
-                SourceExpr=NoOfPostedReturnShipments;
-                Editable=TRUE;
-                OnDrillDown=VAR
-                              PurchReturnShptHdr@1000 : Record 6650;
-                            BEGIN
-                              PurchReturnShptHdr.SETRANGE("Buy-from Vendor No.","No.");
-                              PAGE.RUN(PAGE::"Posted Return Shipments",PurchReturnShptHdr);
-                            END;
-                             }
+                ToolTipML=[DEU=Gibt die Anzahl der gebuchten Rücklieferungen an, die für den Kreditor vorhanden sind.;
+                           ENU=Specifies the number of posted return shipments that exist for the vendor.];
+                ApplicationArea=#Advanced;
+                SourceExpr="No. of Pstd. Return Shipments" }
 
     { 16  ;2   ;Field     ;
-                DrillDown=Yes;
                 CaptionML=[DEU=Geb. Wareneingänge;
                            ENU=Pstd. Receipts];
-                SourceExpr=NoOfPostedReceipts;
-                Editable=TRUE;
-                OnDrillDown=VAR
-                              PurchReceiptHdr@1000 : Record 120;
-                            BEGIN
-                              PurchReceiptHdr.SETRANGE("Buy-from Vendor No.","No.");
-                              PAGE.RUN(PAGE::"Posted Purchase Receipts",PurchReceiptHdr);
-                            END;
-                             }
+                ToolTipML=[DEU=Gibt die Anzahl der gebuchten Einkaufslieferungen an, die für den Kreditor vorhanden sind.;
+                           ENU=Specifies the number of posted purchase receipts that exist for the vendor.];
+                ApplicationArea=#Advanced;
+                SourceExpr="No. of Pstd. Receipts" }
 
     { 18  ;2   ;Field     ;
-                DrillDown=Yes;
                 CaptionML=[DEU=Geb. Rechnungen;
                            ENU=Pstd. Invoices];
-                ToolTipML=[DEU=Gibt den Betrag an, der sich auf Rechnungen bezieht.;
-                           ENU=Specifies the amount that relates to invoices.];
+                ToolTipML=[DEU=Gibt die Anzahl der gebuchten Einkaufsrechnungen an, die für den Kreditor vorhanden sind.;
+                           ENU=Specifies the number of posted purchase invoices that exist for the vendor.];
                 ApplicationArea=#Basic,#Suite;
-                SourceExpr=NoOfPostedInvoices;
-                Editable=TRUE;
-                OnDrillDown=VAR
-                              PurchInvHdr@1000 : Record 122;
-                            BEGIN
-                              PurchInvHdr.SETRANGE("Buy-from Vendor No.","No.");
-                              PAGE.RUN(PAGE::"Posted Purchase Invoices",PurchInvHdr);
-                            END;
-                             }
+                SourceExpr="No. of Pstd. Invoices" }
 
     { 20  ;2   ;Field     ;
-                DrillDown=Yes;
                 CaptionML=[DEU=Geb. Gutschriften;
                            ENU=Pstd. Credit Memos];
-                ToolTipML=[DEU=Gibt den Betrag an, der sich auf Gutschriften bezieht.;
-                           ENU=Specifies the amount that relates to credit memos.];
+                ToolTipML=[DEU=Gibt die Anzahl der gebuchten Einkaufsgutschriften an, die für den Kreditor vorhanden sind.;
+                           ENU=Specifies the number of posted purchase credit memos that exist for the vendor.];
                 ApplicationArea=#Basic,#Suite;
-                SourceExpr=NoOfPostedCreditMemos;
-                Editable=TRUE;
-                OnDrillDown=VAR
-                              PurchCrMemoHdr@1000 : Record 124;
-                            BEGIN
-                              PurchCrMemoHdr.SETRANGE("Buy-from Vendor No.","No.");
-                              PAGE.RUN(PAGE::"Posted Purchase Credit Memos",PurchCrMemoHdr);
-                            END;
-                             }
+                SourceExpr="No. of Pstd. Credit Memos" }
 
     { 25  ;2   ;Field     ;
                 Name=NoOfIncomingDocuments;
                 CaptionML=[DEU=Eingehende Belege;
                            ENU=Incoming Documents];
-                ToolTipML=[DEU=Legt den Betrag fest, der sich auf eingehende Belege bezieht.;
-                           ENU=Specifies the amount that relates to Incoming Documents.];
+                ToolTipML=[DEU=Gibt eingehende Belege an, z. B. Kreditorenrechnungen in PDF- oder als Bilddateien, damit Sie manuell oder automatisch in Datensätze umwandeln können, z. B. Einkaufsrechnungen. Die externen Dateien, die eingehende Belege darstellen, können in jeder Prozessphase angehängt werden, z. B. an gebuchte Belege und an die resultierenden Kreditoren-, Debitoren- und Sachposten.;
+                           ENU=Specifies incoming documents, such as vendor invoices in PDF or as image files, that you can manually or automatically convert to document records, such as purchase invoices. The external files that represent incoming documents can be attached at any process stage, including to posted documents and to the resulting vendor, customer, and general ledger entries.];
                 ApplicationArea=#Basic,#Suite;
-                SourceExpr=NoOfIncomingDocuments;
-                OnDrillDown=VAR
-                              IncomingDocument@1000 : Record 130;
-                            BEGIN
-                              IncomingDocument.SETRANGE("Vendor Name",Name);
-                              PAGE.RUN(PAGE::"Incoming Documents",IncomingDocument);
-                            END;
-                             }
+                SourceExpr="No. of Incoming Documents" }
 
     { 1   ;1   ;Group     ;
                 Visible=CuesVisible;
@@ -241,190 +147,116 @@
 
     { 22  ;2   ;Field     ;
                 Name=CueQuotes;
-                DrillDown=Yes;
                 CaptionML=[DEU=Angebote;
                            ENU=Quotes];
-                SourceExpr=NoOfQuotes;
-                OnDrillDown=VAR
-                              PurchHdr@1000 : Record 38;
-                            BEGIN
-                              PurchHdr.SETRANGE("Buy-from Vendor No.","No.");
-                              PAGE.RUN(PAGE::"Purchase Quotes",PurchHdr);
-                            END;
-                             }
+                ToolTipML=[DEU=Gibt die Anzahl der Einkaufsanfragen an, die für den Kreditor vorhanden sind.;
+                           ENU=Specifies the number of purchase quotes that exist for the vendor.];
+                ApplicationArea=#Advanced;
+                SourceExpr="No. of Quotes";
+                DrillDownPageID=Purchase Quotes }
 
     { 19  ;2   ;Field     ;
                 Name=CueBlanketOrders;
-                DrillDown=Yes;
                 CaptionML=[DEU=Rahmenbestellungen;
                            ENU=Blanket Orders];
-                SourceExpr=NoOfBlanketOrders;
-                OnDrillDown=VAR
-                              PurchHdr@1000 : Record 38;
-                            BEGIN
-                              PurchHdr.SETRANGE("Buy-from Vendor No.","No.");
-                              PAGE.RUN(PAGE::"Blanket Purchase Orders",PurchHdr);
-                            END;
-                             }
+                ToolTipML=[DEU=Gibt die Anzahl der Rahmenbestellungen an, die für den Kreditor vorhanden sind.;
+                           ENU=Specifies the number of purchase blanket orders that exist for the vendor.];
+                ApplicationArea=#Advanced;
+                SourceExpr="No. of Blanket Orders";
+                DrillDownPageID=Blanket Purchase Orders }
 
     { 17  ;2   ;Field     ;
                 Name=CueOrders;
-                DrillDown=Yes;
                 CaptionML=[DEU=Aufträge;
                            ENU=Orders];
+                ToolTipML=[DEU=Gibt die Anzahl der Bestellungen an, die für den Kreditor vorhanden sind.;
+                           ENU=Specifies the number of purchase orders that exist for the vendor.];
                 ApplicationArea=#Suite;
-                SourceExpr=NoOfOrders;
-                OnDrillDown=VAR
-                              PurchHdr@1000 : Record 38;
-                            BEGIN
-                              PurchHdr.SETRANGE("Buy-from Vendor No.","No.");
-                              PAGE.RUN(PAGE::"Purchase Order List",PurchHdr);
-                            END;
-                             }
+                SourceExpr="No. of Orders";
+                DrillDownPageID=Purchase Order List }
 
     { 15  ;2   ;Field     ;
                 Name=CueInvoices;
-                DrillDown=Yes;
                 CaptionML=[DEU=Rechnungen;
                            ENU=Invoices];
-                ToolTipML=[DEU=Gibt den Betrag an, der sich auf Rechnungen bezieht.;
-                           ENU=Specifies the amount that relates to invoices.];
+                ToolTipML=[DEU=Gibt die Anzahl nicht gebuchter Einkaufsrechnungen an, die für den Kreditor vorhanden sind.;
+                           ENU=Specifies the number of unposted purchase invoices that exist for the vendor.];
                 ApplicationArea=#Basic,#Suite;
-                SourceExpr=NoOfInvoices;
-                OnDrillDown=VAR
-                              PurchHdr@1000 : Record 38;
-                            BEGIN
-                              PurchHdr.SETRANGE("Buy-from Vendor No.","No.");
-                              PAGE.RUN(PAGE::"Purchase Invoices",PurchHdr);
-                            END;
-                             }
+                SourceExpr="No. of Invoices";
+                DrillDownPageID=Purchase Invoices }
 
     { 13  ;2   ;Field     ;
                 Name=CueReturnOrders;
-                DrillDown=Yes;
                 CaptionML=[DEU=Reklamationen;
                            ENU=Return Orders];
-                SourceExpr=NoOfReturnOrders;
-                OnDrillDown=VAR
-                              PurchHdr@1000 : Record 38;
-                            BEGIN
-                              PurchHdr.SETRANGE("Buy-from Vendor No.","No.");
-                              PAGE.RUN(PAGE::"Purchase Return Order List",PurchHdr);
-                            END;
-                             }
+                ToolTipML=[DEU=Gibt die Anzahl der Einkaufsreklamationen an, die für den Kreditor vorhanden sind.;
+                           ENU=Specifies the number of purchase return orders that exist for the vendor.];
+                ApplicationArea=#Advanced;
+                SourceExpr="No. of Return Orders";
+                DrillDownPageID=Purchase Return Order List }
 
     { 11  ;2   ;Field     ;
                 Name=CueCreditMemos;
-                DrillDown=Yes;
                 CaptionML=[DEU=Gutschriften;
                            ENU=Credit Memos];
-                ToolTipML=[DEU=Gibt den Betrag an, der sich auf Gutschriften bezieht.;
-                           ENU=Specifies the amount that relates to credit memos.];
+                ToolTipML=[DEU=Gibt die Anzahl nicht gebuchter Einkaufsgutschriften an, die für den Kreditor vorhanden sind.;
+                           ENU=Specifies the number of unposted purchase credit memos that exist for the vendor.];
                 ApplicationArea=#Basic,#Suite;
-                SourceExpr=NoOfCreditMemos;
-                OnDrillDown=VAR
-                              PurchHdr@1000 : Record 38;
-                            BEGIN
-                              PurchHdr.SETRANGE("Buy-from Vendor No.","No.");
-                              PAGE.RUN(PAGE::"Purchase Credit Memos",PurchHdr);
-                            END;
-                             }
+                SourceExpr="No. of Credit Memos";
+                DrillDownPageID=Purchase Credit Memos }
 
     { 9   ;2   ;Field     ;
                 Name=CuePostedRetShip;
-                DrillDown=Yes;
                 CaptionML=[DEU=Geb. Rücklieferungen;
                            ENU=Pstd. Return Shipments];
-                SourceExpr=NoOfPostedReturnShipments;
-                OnDrillDown=VAR
-                              PurchReturnShptHdr@1000 : Record 6650;
-                            BEGIN
-                              PurchReturnShptHdr.SETRANGE("Buy-from Vendor No.","No.");
-                              PAGE.RUN(PAGE::"Posted Return Shipments",PurchReturnShptHdr);
-                            END;
-                             }
+                ToolTipML=[DEU=Gibt die Anzahl der gebuchten Rücklieferungen an, die für den Kreditor vorhanden sind.;
+                           ENU=Specifies the number of posted return shipments that exist for the vendor.];
+                ApplicationArea=#Advanced;
+                SourceExpr="No. of Pstd. Return Shipments" }
 
     { 7   ;2   ;Field     ;
                 Name=CuePostedReceipts;
-                DrillDown=Yes;
                 CaptionML=[DEU=Geb. Wareneingänge;
                            ENU=Pstd. Receipts];
-                SourceExpr=NoOfPostedReceipts;
-                OnDrillDown=VAR
-                              PurchRcptHeader@1000 : Record 120;
-                            BEGIN
-                              PurchRcptHeader.SETRANGE("Buy-from Vendor No.","No.");
-                              PAGE.RUN(PAGE::"Posted Purchase Receipts",PurchRcptHeader);
-                            END;
-                             }
+                ToolTipML=[DEU=Gibt die Anzahl der gebuchten Einkaufslieferungen an, die für den Kreditor vorhanden sind.;
+                           ENU=Specifies the number of posted purchase receipts that exist for the vendor.];
+                ApplicationArea=#Advanced;
+                SourceExpr="No. of Pstd. Receipts" }
 
     { 5   ;2   ;Field     ;
                 Name=CuePostedInvoices;
-                DrillDown=Yes;
                 CaptionML=[DEU=Geb. Rechnungen;
                            ENU=Pstd. Invoices];
-                ToolTipML=[DEU=Gibt den Betrag an, der sich auf Rechnungen bezieht.;
-                           ENU=Specifies the amount that relates to invoices.];
+                ToolTipML=[DEU=Gibt die Anzahl der gebuchten Einkaufsrechnungen an, die für den Kreditor vorhanden sind.;
+                           ENU=Specifies the number of posted purchase invoices that exist for the vendor.];
                 ApplicationArea=#Basic,#Suite;
-                SourceExpr=NoOfPostedInvoices;
-                OnDrillDown=VAR
-                              PurchInvHdr@1000 : Record 122;
-                            BEGIN
-                              PurchInvHdr.SETRANGE("Buy-from Vendor No.","No.");
-                              PAGE.RUN(PAGE::"Posted Purchase Invoices",PurchInvHdr);
-                            END;
-                             }
+                SourceExpr="No. of Pstd. Invoices" }
 
     { 3   ;2   ;Field     ;
                 Name=CuePostedCreditMemos;
-                DrillDown=Yes;
                 CaptionML=[DEU=Geb. Gutschriften;
                            ENU=Pstd. Credit Memos];
-                ToolTipML=[DEU=Gibt den Betrag an, der sich auf Gutschriften bezieht.;
-                           ENU=Specifies the amount that relates to credit memos.];
+                ToolTipML=[DEU=Gibt die Anzahl der gebuchten Einkaufsgutschriften an, die für den Kreditor vorhanden sind.;
+                           ENU=Specifies the number of posted purchase credit memos that exist for the vendor.];
                 ApplicationArea=#Basic,#Suite;
-                SourceExpr=NoOfPostedCreditMemos;
-                OnDrillDown=VAR
-                              PurchCrMemoHdr@1000 : Record 124;
-                            BEGIN
-                              PurchCrMemoHdr.SETRANGE("Buy-from Vendor No.","No.");
-                              PAGE.RUN(PAGE::"Posted Purchase Credit Memos",PurchCrMemoHdr);
-                            END;
-                             }
+                SourceExpr="No. of Pstd. Credit Memos" }
 
     { 24  ;2   ;Field     ;
                 Name=CueIncomingDocuments;
                 CaptionML=[DEU=Eingehende Belege;
                            ENU=Incoming Documents];
-                ToolTipML=[DEU=Legt den Betrag fest, der sich auf eingehende Belege bezieht.;
-                           ENU=Specifies the amount that relates to Incoming Documents.];
+                ToolTipML=[DEU=Gibt eingehende Belege an, z. B. Kreditorenrechnungen in PDF- oder als Bilddateien, damit Sie manuell oder automatisch in Datensätze umwandeln können, z. B. Einkaufsrechnungen. Die externen Dateien, die eingehende Belege darstellen, können in jeder Prozessphase angehängt werden, z. B. an gebuchte Belege und an die resultierenden Kreditoren-, Debitoren- und Sachposten.;
+                           ENU=Specifies incoming documents, such as vendor invoices in PDF or as image files, that you can manually or automatically convert to document records, such as purchase invoices. The external files that represent incoming documents can be attached at any process stage, including to posted documents and to the resulting vendor, customer, and general ledger entries.];
                 ApplicationArea=#Basic,#Suite;
-                SourceExpr=NoOfIncomingDocuments;
-                OnDrillDown=VAR
-                              IncomingDocument@1000 : Record 130;
-                            BEGIN
-                              IncomingDocument.SETRANGE("Vendor Name",Name);
-                              PAGE.RUN(PAGE::"Incoming Documents",IncomingDocument);
-                            END;
-                             }
+                SourceExpr="No. of Incoming Documents" }
 
   }
   CODE
   {
     VAR
+      ClientTypeManagement@1077 : Codeunit 4;
       RegularFastTabVisible@1010 : Boolean;
       CuesVisible@1011 : Boolean;
-      NoOfQuotes@1006 : Integer;
-      NoOfBlanketOrders@1005 : Integer;
-      NoOfOrders@1007 : Integer;
-      NoOfInvoices@1004 : Integer;
-      NoOfReturnOrders@1008 : Integer;
-      NoOfCreditMemos@1003 : Integer;
-      NoOfPostedReturnShipments@1002 : Integer;
-      NoOfPostedReceipts@1009 : Integer;
-      NoOfPostedInvoices@1001 : Integer;
-      NoOfPostedCreditMemos@1000 : Integer;
-      NoOfIncomingDocuments@1013 : Integer;
       ShowVendorNo@1012 : Boolean;
 
     LOCAL PROCEDURE ShowDetails@1102601000();
@@ -432,66 +264,7 @@
       PAGE.RUN(PAGE::"Vendor Card",Rec);
     END;
 
-    LOCAL PROCEDURE CalcNoOfBuyRecords@3();
-    VAR
-      PurchHeader@1000 : Record 38;
-      PurchReturnShptHeader@1003 : Record 6650;
-      PurchInvHeader@1001 : Record 122;
-      PurchCrMemoHeader@1002 : Record 124;
-      PurchReceiptHeader@1004 : Record 120;
-      IncomingDocument@1005 : Record 130;
-    BEGIN
-      PurchHeader.RESET;
-      PurchHeader.SETRANGE("Document Type",PurchHeader."Document Type"::Quote);
-      PurchHeader.SETRANGE("Buy-from Vendor No.","No.");
-      NoOfQuotes := PurchHeader.COUNT;
-
-      PurchHeader.RESET;
-      PurchHeader.SETRANGE("Document Type",PurchHeader."Document Type"::"Blanket Order");
-      PurchHeader.SETRANGE("Buy-from Vendor No.","No.");
-      NoOfBlanketOrders := PurchHeader.COUNT;
-
-      PurchHeader.RESET;
-      PurchHeader.SETRANGE("Document Type",PurchHeader."Document Type"::Order);
-      PurchHeader.SETRANGE("Buy-from Vendor No.","No.");
-      NoOfOrders := PurchHeader.COUNT;
-
-      PurchHeader.RESET;
-      PurchHeader.SETRANGE("Document Type",PurchHeader."Document Type"::"Return Order");
-      PurchHeader.SETRANGE("Buy-from Vendor No.","No.");
-      NoOfReturnOrders := PurchHeader.COUNT;
-
-      PurchHeader.RESET;
-      PurchHeader.SETRANGE("Document Type",PurchHeader."Document Type"::Invoice);
-      PurchHeader.SETRANGE("Buy-from Vendor No.","No.");
-      NoOfInvoices := PurchHeader.COUNT;
-
-      PurchHeader.RESET;
-      PurchHeader.SETRANGE("Document Type",PurchHeader."Document Type"::"Credit Memo");
-      PurchHeader.SETRANGE("Buy-from Vendor No.","No.");
-      NoOfCreditMemos := PurchHeader.COUNT;
-
-      PurchReturnShptHeader.RESET;
-      PurchReturnShptHeader.SETRANGE("Buy-from Vendor No.","No.");
-      NoOfPostedReturnShipments := PurchReturnShptHeader.COUNT;
-
-      PurchInvHeader.RESET;
-      PurchInvHeader.SETRANGE("Buy-from Vendor No.","No.");
-      NoOfPostedInvoices := PurchInvHeader.COUNT;
-
-      PurchCrMemoHeader.RESET;
-      PurchCrMemoHeader.SETRANGE("Buy-from Vendor No.","No.");
-      NoOfPostedCreditMemos := PurchCrMemoHeader.COUNT;
-
-      PurchReceiptHeader.RESET;
-      PurchReceiptHeader.SETRANGE("Buy-from Vendor No.","No.");
-      NoOfPostedReceipts := PurchReceiptHeader.COUNT;
-
-      IncomingDocument.RESET;
-      IncomingDocument.SETRANGE("Vendor Name",Name);
-      NoOfIncomingDocuments := IncomingDocument.COUNT;
-    END;
-
+    [External]
     PROCEDURE SetVendorNoVisibility@1(Visible@1000 : Boolean);
     BEGIN
       ShowVendorNo := Visible;

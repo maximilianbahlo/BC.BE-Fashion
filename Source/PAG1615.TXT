@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -112,15 +112,15 @@
                 Editable=False }
 
     { 6   ;1   ;Field     ;
-                ToolTipML=[DEU=Gibt das zugehörige Projekt an.;
-                           ENU=Specifies the related job.];
+                ToolTipML=[DEU=Gibt die Nummer des zugehörigen Projekts an.;
+                           ENU=Specifies the number of the related job.];
                 ApplicationArea=#Jobs;
                 SourceExpr="Job No.";
                 Editable=False }
 
     { 7   ;1   ;Field     ;
-                ToolTipML=[DEU=Gibt die zugehörige Projektaufgabennummer an.;
-                           ENU=Specifies the related job task number.];
+                ToolTipML=[DEU=Gibt die Nummer der zugehörigen Projektaufgaben an.;
+                           ENU=Specifies the number of the related job task.];
                 ApplicationArea=#Jobs;
                 SourceExpr="Job Task No.";
                 Editable=False }
@@ -191,7 +191,7 @@
   {
     VAR
       JobPlanningLine@1011 : Record 1003;
-      DisplayQuantity@1002 : Integer;
+      DisplayQuantity@1002 : Decimal;
       IsEditable@1009 : Boolean;
       TemplateEditable@1008 : Boolean;
       BatchEditable@1000 : Boolean;

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -60,7 +60,7 @@
                 CaptionML=[DEU=Bild;
                            ENU=Image];
                 ApplicationArea=#Basic,#Suite;
-                SourceExpr=ImageO365GettingStartedPageData.Image;
+                SourceExpr=ImagPageDataMediaResources."Media Reference";
                 Editable=FALSE;
                 ShowCaption=No }
 
@@ -85,6 +85,7 @@
   {
     VAR
       ImageO365GettingStartedPageData@1003 : Record 1308;
+      ImagPageDataMediaResources@1004 : Record 2000000182;
       FirstPageVisible@1001 : Boolean;
       BodyText@1002 : BigText;
       CurrentPageID@1000 : Integer;
@@ -92,12 +93,21 @@
     LOCAL PROCEDURE LoadRecords@1();
     VAR
       TextO365GettingStartedPageData@1000 : Record 1308;
-      TextInstream@1001 : InStream;
+      MediaResourcesMgt@1001 : Codeunit 9755;
+      TempBodyText@1002 : Text;
     BEGIN
       ImageO365GettingStartedPageData.GetPageImage(ImageO365GettingStartedPageData,CurrentPageID,PAGE::"O365 Getting Started Device");
-      TextO365GettingStartedPageData.GetPageBodyText(TextO365GettingStartedPageData,CurrentPageID,PAGE::"O365 Getting Started Device");
-      TextO365GettingStartedPageData."Body Text".CREATEINSTREAM(TextInstream,TEXTENCODING::UTF8);
-      BodyText.READ(TextInstream);
+      IF ImagPageDataMediaResources.GET(ImageO365GettingStartedPageData."Media Resources Ref") THEN;
+
+      IF TextO365GettingStartedPageData.GetPageBodyText(
+           TextO365GettingStartedPageData,CurrentPageID,PAGE::"O365 Getting Started Device")
+      THEN BEGIN
+        TempBodyText := MediaResourcesMgt.ReadTextFromMediaResource(TextO365GettingStartedPageData."Media Resources Ref");
+        IF TempBodyText = '' THEN
+          EXIT;
+        CLEAR(BodyText);
+        BodyText.ADDTEXT(STRSUBSTNO(TempBodyText,PRODUCTNAME.MARKETING));
+      END;
     END;
 
     BEGIN

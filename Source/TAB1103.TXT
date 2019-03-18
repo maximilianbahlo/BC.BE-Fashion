@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=30.03.17;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00.00.16177;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -323,6 +323,7 @@
       "Modified By" := USERID;
     END;
 
+    [Internal]
     PROCEDURE LookupGLAccFilter@2(VAR Text@1000 : Text) : Boolean;
     VAR
       GLAccList@1001 : Page 18;
@@ -335,6 +336,7 @@
       EXIT(FALSE)
     END;
 
+    [Internal]
     PROCEDURE LookupCostTypeFilter@3(VAR Text@1000 : Text) : Boolean;
     VAR
       CostTypeList@1001 : Page 1124;

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=07.09.12;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW17.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -84,8 +84,11 @@
                   Name=DropDownForOrderAndInvoice;
                   CaptionML=[DEU=In Belegart;
                              ENU=To Document Type];
+                  ToolTipML=[DEU=Gibt an, zu welchem Belegtyp die negativen Verkaufszeilen verschoben werden sollen.;
+                             ENU=Specifies which document type you want to move the negative sales lines to.];
                   OptionCaptionML=[DEU=,,,,Reklamation,Gutschrift;
                                    ENU=,,,,Return Order,Credit Memo];
+                  ApplicationArea=#ItemCharges;
                   SourceExpr=ToDocType;
                   Editable=DropDownForOrderAndInvoiceEdit }
 
@@ -97,12 +100,16 @@
                   Name=DropDownForRetOrderAndCrMemo;
                   CaptionML=[DEU=In Belegart;
                              ENU=To Document Type];
+                  ToolTipML=[DEU=Gibt an, zu welchem Belegtyp die negativen Verkaufszeilen verschoben werden sollen.;
+                             ENU=Specifies which document type you want to move the negative sales lines to.];
                   OptionCaptionML=[DEU=,,Auftrag,Rechnung;
                                    ENU=,,Order,Invoice];
+                  ApplicationArea=#ItemCharges;
                   SourceExpr=ToDocType2;
                   Editable=DropDownForRetOrderAndCrMemoEd }
 
       { 4   ;2   ;Field     ;
+                  ApplicationArea=#Advanced;
                   CaptionClass=Text19037468;
                   MultiLine=Yes }
 

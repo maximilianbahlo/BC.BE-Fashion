@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=30.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00,FN7.01;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -40,7 +40,6 @@
                 TableData 455=rm,
                 TableData 456=rm,
                 TableData 457=rm,
-                TableData 829=rm,
                 TableData 910=rm,
                 TableData 1104=rm,
                 TableData 1105=rm,
@@ -77,11 +76,8 @@
       Text001@1002 : TextConst 'DEU=Sie sind im Begriff einen vorhandenen Benutzer umzubenennen. Dadurch werden auch alle zugehörigen Datensätze aktualisiert. Möchten Sie den Benutzer wirklich umbenennen?;ENU=You are renaming an existing user. This will also update all related records. Are you sure that you want to rename the user?';
       Text002@1001 : TextConst 'DEU=Das Konto %1 ist bereits vorhanden.;ENU=The account %1 already exists.';
       Text003@1003 : TextConst 'DEU=Sie besitzen keine Berechtigungen für diese Aktion.;ENU=You do not have permissions for this action.';
-      CompanyInformation_GT@5079202 : Record 79;
-      UserSetup_GT@5079203 : Record 91;
-      HasGotSalesUserSetup_G@5079201 : Boolean;
-      SalesUserRespCenter_G@5079200 : Code[10];
 
+    [External]
     PROCEDURE ValidateUserID@6(UserName@1000 : Code[50]);
     VAR
       User@1001 : Record 2000000120;
@@ -97,6 +93,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE LookupUserID@2(VAR UserName@1000 : Code[50]);
     VAR
       SID@1002 : GUID;
@@ -104,6 +101,7 @@
       LookupUser(UserName,SID);
     END;
 
+    [External]
     PROCEDURE LookupUser@3(VAR UserName@1000 : Code[50];VAR SID@1001 : GUID) : Boolean;
     VAR
       User@1002 : Record 2000000120;
@@ -121,6 +119,7 @@
       EXIT(FALSE);
     END;
 
+    [Internal]
     PROCEDURE ValidateUserName@4(NewUser@1007 : Record 2000000120;OldUser@1008 : Record 2000000120;WindowsUserName@1005 : Text);
     VAR
       User@1000 : Record 2000000120;
@@ -304,7 +303,9 @@
                   END;
                 UNTIL RecRef.NEXT = 0;
             END ELSE BEGIN
-              TableInformation.GET(Company.Name,Field.TableNo);
+              TableInformation.SETFILTER("Company Name",'%1|%2','',Company.Name);
+              TableInformation.SETRANGE("Table No.",Field.TableNo);
+              TableInformation.FINDFIRST;
               IF TableInformation."No. of Records" > 0 THEN
                 ERROR(Text003);
             END;
@@ -313,35 +314,8 @@
         UNTIL Field.NEXT = 0;
     END;
 
-    PROCEDURE GetSalesFilter_FN@5079200() : Code[10];
-    BEGIN
-      EXIT(GetSalesFilter2_FN(USERID));  // Fashion
-    END;
-
-    PROCEDURE GetSalesFilter2_FN@5079201(UserCode_P@5079200 : Code[50]) : Code[10];
-    VAR
-      FashionSetup_LT@5079201 : Record 5079200;
-      UserLocation_L@5079202 : Code[10];
-    BEGIN
-      // Fashion
-      IF NOT HasGotSalesUserSetup_G THEN BEGIN
-        CompanyInformation_GT.GET;
-        SalesUserRespCenter_G := CompanyInformation_GT."Responsibility Center";
-        FashionSetup_LT.GET;
-        IF FashionSetup_LT."Central Warehouse Whole Sale" <> '' THEN
-          UserLocation_L := FashionSetup_LT."Central Warehouse Whole Sale"
-        ELSE
-          UserLocation_L := CompanyInformation_GT."Location Code";
-        IF (UserCode_P <> '') THEN
-          IF UserSetup_GT.GET(UserCode_P) THEN
-            IF UserSetup_GT."Sales Resp. Ctr. Filter" <> '' THEN
-              SalesUserRespCenter_G := UserSetup_GT."Sales Resp. Ctr. Filter";
-        HasGotSalesUserSetup_G := TRUE;
-      END;
-      EXIT(SalesUserRespCenter_G);
-    END;
-
     [Integration]
+    [External]
     PROCEDURE OnAfterRenameRecord@1(VAR RecRef@1004 : RecordRef;TableNo@1003 : Integer;NumberOfPrimaryKeyFields@1002 : Integer;UserName@1001 : Code[50];Company@1000 : Text[30]);
     BEGIN
     END;

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=26.09.17;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00.00.18609;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -26,6 +26,7 @@
       JobTaskDateRangeFrom@1006 : Date;
       JobTaskDateRangeTo@1005 : Date;
 
+    [Internal]
     PROCEDURE CopyJob@1(SourceJob@1000 : Record 167;TargetJobNo@1003 : Code[20];TargetJobDescription@1002 : Text[50];TargetJobBillToCustomer@1001 : Code[20]);
     VAR
       TargetJob@1004 : Record 167;
@@ -51,6 +52,7 @@
       TargetJob.MODIFY;
     END;
 
+    [Internal]
     PROCEDURE CopyJobTasks@2(SourceJob@1000 : Record 167;TargetJob@1001 : Record 167);
     VAR
       SourceJobTask@1003 : Record 1001;
@@ -92,6 +94,7 @@
         UNTIL SourceJobTask.NEXT = 0;
     END;
 
+    [Internal]
     PROCEDURE CopyJobPlanningLines@3(SourceJobTask@1000 : Record 1001;TargetJobTask@1001 : Record 1001);
     VAR
       SourceJobPlanningLine@1002 : Record 1003;
@@ -334,16 +337,19 @@
       END;
     END;
 
+    [External]
     PROCEDURE SetCopyQuantity@11(CopyQuantity2@1000 : Boolean);
     BEGIN
       CopyQuantity := CopyQuantity2;
     END;
 
+    [External]
     PROCEDURE SetCopyJobPlanningLineType@13(JobPlanningLineType2@1000 : ' ,Budget,Billable');
     BEGIN
       JobPlanningLineType := JobPlanningLineType2;
     END;
 
+    [External]
     PROCEDURE SetCopyOptions@5(CopyPrices2@1002 : Boolean;CopyQuantity2@1001 : Boolean;CopyDimensions2@1000 : Boolean;JobPlanningLineSource2@1005 : 'Job Planning Lines,Job Ledger Entries';JobPlanningLineType2@1003 : ' ,Budget,Billable';JobLedgerEntryType2@1004 : ' ,Usage,Sale');
     BEGIN
       CopyPrices := CopyPrices2;
@@ -354,12 +360,14 @@
       JobLedgerEntryType := JobLedgerEntryType2;
     END;
 
+    [External]
     PROCEDURE SetJobTaskRange@8(JobTaskRangeFrom2@1000 : Code[20];JobTaskRangeTo2@1001 : Code[20]);
     BEGIN
       JobTaskRangeFrom := JobTaskRangeFrom2;
       JobTaskRangeTo := JobTaskRangeTo2;
     END;
 
+    [External]
     PROCEDURE SetJobTaskDateRange@9(JobTaskDateRangeFrom2@1000 : Date;JobTaskDateRangeTo2@1001 : Date);
     BEGIN
       JobTaskDateRangeFrom := JobTaskDateRangeFrom2;

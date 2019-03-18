@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -63,7 +63,7 @@
                ReqFilterFields=No.,Search Name,Vendor Posting Group,Currency Filter }
 
     { 3   ;1   ;Column  ;COMPANYNAME         ;
-               SourceExpr=COMPANYNAME }
+               SourceExpr=COMPANYPROPERTY.DISPLAYNAME }
 
     { 5   ;1   ;Column  ;CurrReport_PAGENO   ;
                SourceExpr=CurrReport.PAGENO }
@@ -314,17 +314,26 @@
       { 1   ;2   ;Field     ;
                   CaptionML=[DEU=Startdatum;
                              ENU=Starting Date];
+                  ToolTipML=[DEU=Gibt den Beginn der Periode an, die vom Bericht abgedeckt ist, der fällige Beträge auflistet, die jedem Kreditor geschuldet werden.;
+                             ENU=Specifies the beginning of the period covered by the report that lists payables owed to each vendor.];
+                  ApplicationArea=#Advanced;
                   NotBlank=Yes;
                   SourceExpr=PeriodStartDate[2] }
 
       { 2   ;2   ;Field     ;
                   CaptionML=[DEU=Periodenlänge;
                              ENU=Period Length];
+                  ToolTipML=[DEU=Gibt an, wie lang die einzelnen drei Perioden sind. Für einen Monat geben Sie beispielsweise "1M" ein.;
+                             ENU=Specifies the length of each of the three periods. For example, enter "1M" for one month.];
+                  ApplicationArea=#Advanced;
                   SourceExpr=PeriodLength }
 
       { 3   ;2   ;Field     ;
                   CaptionML=[DEU=Beträge in MW anzeigen;
                              ENU=Show Amounts in LCY];
+                  ToolTipML=[DEU=Gibt an, ob die Beträge im Bericht in MW angezeigt werden. Wird das Kontrollkästchen nicht aktiviert, werden die Beträge in Fremdwährungen angezeigt.;
+                             ENU=Specifies if amounts in the report are displayed in LCY. If you leave the check box blank, amounts are shown in foreign currencies.];
+                  ApplicationArea=#Advanced;
                   SourceExpr=PrintAmountsInLCY }
 
     }
@@ -371,7 +380,7 @@
   RDLDATA
   {
     <?xml version="1.0" encoding="utf-8"?>
-<Report xmlns:rd="http://schemas.microsoft.com/SQLServer/reporting/reportdesigner" xmlns="http://schemas.microsoft.com/sqlserver/reporting/2010/01/reportdefinition">
+<Report xmlns="http://schemas.microsoft.com/sqlserver/reporting/2016/01/reportdefinition" xmlns:rd="http://schemas.microsoft.com/SQLServer/reporting/reportdesigner">
   <AutoRefresh>0</AutoRefresh>
   <DataSources>
     <DataSource Name="DataSource">

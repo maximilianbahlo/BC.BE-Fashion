@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -132,13 +132,13 @@
                                                                     BEGIN
                                                                       WorkCenter.GET("No.");
                                                                       WorkCenter.TESTFIELD(Blocked,FALSE);
-                                                                      WorkCenterTransferfields;
+                                                                      WorkCenterTransferFields;
                                                                     END;
                                                                   Type::"Machine Center":
                                                                     BEGIN
                                                                       MachineCenter.GET("No.");
                                                                       MachineCenter.TESTFIELD(Blocked,FALSE);
-                                                                      MachineCtrTransferfields;
+                                                                      MachineCtrTransferFields;
                                                                     END;
                                                                 END;
                                                                 ModifyCapNeedEntries;
@@ -587,6 +587,7 @@
       Text009@1024 : TextConst 'DEU=Wenn Sie ''%1'' in ''%2'' ändern, wird die gesamte zugewiesene Kapazität gelöscht, und ''%1'' kann für den Arbeitsgang nicht mehr geändert werden.\\Möchten Sie den Vorgang wirklich fortsetzen?;ENU=If you change the %1 to %2, then all related allocated capacity will be deleted, and you will not be able to change the %1 of the operation again.\\Are you sure that you want to continue?';
       SkipUpdateOfCompBinCodes@1017 : Boolean;
 
+    [External]
     PROCEDURE Caption@12() : Text[100];
     VAR
       ProdOrder@1000 : Record 5405;
@@ -649,7 +650,7 @@
       ProdOrderCapNeed.DELETEALL;
     END;
 
-    LOCAL PROCEDURE WorkCenterTransferfields@2();
+    LOCAL PROCEDURE WorkCenterTransferFields@2();
     BEGIN
       "Work Center No." := WorkCenter."No.";
       "Work Center Group Code" := WorkCenter."Work Center Group Code";
@@ -665,12 +666,13 @@
       "Overhead Rate" := WorkCenter."Overhead Rate";
       "Unit Cost Calculation" := WorkCenter."Unit Cost Calculation";
       FillDefaultLocationAndBins;
+      OnAfterWorkCenterTransferFields(Rec,WorkCenter);
     END;
 
-    LOCAL PROCEDURE MachineCtrTransferfields@1();
+    LOCAL PROCEDURE MachineCtrTransferFields@1();
     BEGIN
       WorkCenter.GET(MachineCenter."Work Center No.");
-      WorkCenterTransferfields;
+      WorkCenterTransferFields;
 
       Description := MachineCenter.Name;
       "Setup Time" := MachineCenter."Setup Time";
@@ -693,8 +695,10 @@
       "Indirect Cost %" := MachineCenter."Indirect Cost %";
       "Overhead Rate" := MachineCenter."Overhead Rate";
       FillDefaultLocationAndBins;
+      OnAfterMachineCtrTransferFields(Rec,WorkCenter,MachineCenter);
     END;
 
+    [External]
     PROCEDURE FillDefaultLocationAndBins@8();
     BEGIN
       GetLine;
@@ -758,11 +762,13 @@
       ReservationCheckDateConfl.ProdOrderLineCheck(ProdOrderLine,TRUE);
     END;
 
+    [External]
     PROCEDURE SetRecalcStatus@5();
     BEGIN
       Recalculate := TRUE;
     END;
 
+    [External]
     PROCEDURE RunTimePer@7() : Decimal;
     BEGIN
       IF "Lot Size" = 0 THEN
@@ -918,6 +924,7 @@
         UNTIL ProdOrderComp.NEXT = 0;
     END;
 
+    [External]
     PROCEDURE UpdateDatetime@11();
     BEGIN
       IF ("Starting Date" <> 0D) AND ("Starting Time" <> 0T) THEN
@@ -931,6 +938,7 @@
         "Ending Date-Time" := 0DT;
     END;
 
+    [External]
     PROCEDURE CheckPreviousAndNext@18();
     VAR
       ProdOrderRtngLine@1001 : Record 5409;
@@ -987,6 +995,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE SetNextOperations@4(VAR RtngLine@1001 : Record 5409);
     VAR
       RtngLine2@1003 : Record 5409;
@@ -1035,6 +1044,7 @@
       EXIT(FALSE);
     END;
 
+    [External]
     PROCEDURE UpdateComponentsBin@16(FromTrigger@1000 : 'Insert,Modify,Delete');
     VAR
       TempProdOrderRtngLine@1001 : TEMPORARY Record 5409;
@@ -1097,9 +1107,20 @@
       END;
     END;
 
+    [External]
     PROCEDURE SetSkipUpdateOfCompBinCodes@21(Setting@1000 : Boolean);
     BEGIN
       SkipUpdateOfCompBinCodes := Setting;
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterWorkCenterTransferFields@22(VAR ProdOrderRoutingLine@1000 : Record 5409;WorkCenter@1001 : Record 99000754);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterMachineCtrTransferFields@23(VAR ProdOrderRoutingLine@1000 : Record 5409;WorkCenter@1001 : Record 99000754;MachineCenter@1002 : Record 99000758);
+    BEGIN
     END;
 
     BEGIN

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=30.06.17;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00.00.17501;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -206,12 +206,11 @@
       SelectResponseTxt@1000 : TextConst 'DEU=<Antwort auswählen>;ENU=<Select Response>';
       EventNotExistErr@1001 : TextConst '@@@="%1 = event description (e.g. The workflow event A general journal batch is does not exist.)";DEU=Das Workflowereignis %1 ist nicht vorhanden.;ENU=The workflow event %1 does not exist.';
       WhenMissingErr@1003 : TextConst 'DEU=Sie müssen erst eine Wann-Aussage auswählen.;ENU=You must select a When statement first.';
-      AlwaysTxt@1004 : TextConst 'DEU=<Immer>;ENU=<Always>';
       ResponseNotExistErr@1005 : TextConst '@@@="%1 = response description (e.g. The workflow response Remove record does not exist.)";DEU=Die Workflowreaktion %1 ist nicht vorhanden.;ENU=The workflow response %1 does not exist.';
       WhenNextStepDescTxt@1006 : TextConst 'DEU=Wenn "%1";ENU=Next when "%1"';
       ThenNextStepDescTxt@1007 : TextConst 'DEU=Dann "%1";ENU=Next then "%1"';
-      CombinedConditionTxt@1008 : TextConst '@@@={Locked};DEU="%1; %2";ENU="%1; %2"';
 
+    [Internal]
     PROCEDURE OpenEventConditions@7();
     VAR
       Workflow@1000 : Record 1501;
@@ -230,6 +229,7 @@
       UpdateCondition(WorkflowStep);
     END;
 
+    [Internal]
     PROCEDURE DeleteEventConditions@24();
     VAR
       WorkflowStep@1000 : Record 1502;
@@ -239,6 +239,7 @@
       UpdateCondition(WorkflowStep);
     END;
 
+    [External]
     PROCEDURE OpenEventResponses@12();
     VAR
       TempWorkflowStepBuffer@1000 : TEMPORARY Record 1507;
@@ -248,6 +249,7 @@
       UpdateThen;
     END;
 
+    [Internal]
     PROCEDURE PopulateTable@1(WorkflowCode@1000 : Code[20]);
     VAR
       OrderVar@1001 : Integer;
@@ -324,6 +326,7 @@
       EXIT("Event Step ID")
     END;
 
+    [External]
     PROCEDURE PopulateTableFromEvent@6(WorkflowCode@1000 : Code[20];WorkflowEventID@1001 : Integer);
     VAR
       OrderVar@1002 : Integer;
@@ -371,6 +374,7 @@
       INSERT;
     END;
 
+    [External]
     PROCEDURE ClearBuffer@9();
     VAR
       TempWorkflowStepBuffer@1000 : TEMPORARY Record 1507;
@@ -380,6 +384,7 @@
       TempWorkflowStepBuffer.DELETEALL;
     END;
 
+    [Internal]
     PROCEDURE PopulateLookupTable@29(WorkflowCode@1000 : Code[20]);
     VAR
       OrderVar@1001 : Integer;
@@ -420,6 +425,7 @@
       EXIT(-1);
     END;
 
+    [External]
     PROCEDURE UpdateResponseDescriptionStyle@15();
     BEGIN
       IF "Response Step ID" = MultipleResponseID THEN
@@ -448,6 +454,7 @@
       INSERT;
     END;
 
+    [External]
     PROCEDURE CalculateNewKey@11(BelowxRec@1000 : Boolean);
     VAR
       TempWorkflowStepBuffer@1001 : TEMPORARY Record 1507;
@@ -463,6 +470,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE CreateNewWhenThenLine@14(WorkflowCode@1001 : Code[20];BelowxRec@1000 : Boolean);
     BEGIN
       IF xRec.FIND THEN BEGIN
@@ -478,21 +486,13 @@
 
     LOCAL PROCEDURE UpdateCondition@18(WorkflowStep@1000 : Record 1502);
     VAR
-      RuleAsText@1001 : Text;
+      WorkflowMgt@1002 : Codeunit 1501;
     BEGIN
       WorkflowStep.FIND;
-      Condition := COPYSTR(WorkflowStep.GetConditionAsDisplayText,1,MAXSTRLEN(Condition));
-      RuleAsText := WorkflowStep.GetRuleAsDisplayText;
-      IF RuleAsText <> '' THEN
-        IF Condition = '' THEN
-          Condition := COPYSTR(RuleAsText,1,MAXSTRLEN(Condition))
-        ELSE
-          Condition := COPYSTR(STRSUBSTNO(CombinedConditionTxt,Condition,RuleAsText),1,MAXSTRLEN(Condition));
-
-      IF Condition = '' THEN
-        Condition := AlwaysTxt;
+      Condition := WorkflowMgt.BuildConditionDisplay(WorkflowStep);
     END;
 
+    [External]
     PROCEDURE SetxRec@16(TempWorkflowStepBuffer@1000 : TEMPORARY Record 1507);
     BEGIN
       xRec := TempWorkflowStepBuffer;
@@ -520,6 +520,7 @@
       UNTIL TempWorkflowStepBuffer.NEXT = 0;
     END;
 
+    [External]
     PROCEDURE MoveLeft@22();
     VAR
       TempSiblingWorkflowStepBuffer@1001 : TEMPORARY Record 1507;
@@ -552,6 +553,7 @@
       UpdateSequenceNo;
     END;
 
+    [External]
     PROCEDURE MoveRight@23();
     VAR
       TempSiblingWorkflowStepBuffer@1001 : TEMPORARY Record 1507;
@@ -675,6 +677,7 @@
         EXIT(RootWorkflowStep.GET(TempWorkflowStepBuffer."Workflow Code",TempWorkflowStepBuffer."Event Step ID"));
     END;
 
+    [External]
     PROCEDURE UpdateNextStepDescription@27();
     VAR
       NextStepWorkflowStep@1000 : Record 1502;
@@ -693,11 +696,13 @@
         "Next Step Description" := '';
     END;
 
+    [External]
     PROCEDURE GetWorkflowStep@28(VAR WorkflowStep@1000 : Record 1502) : Boolean;
     BEGIN
       EXIT(WorkflowStep.GET("Workflow Code","Event Step ID" + "Response Step ID"));
     END;
 
+    [Internal]
     PROCEDURE NextStepLookup@26() : Boolean;
     VAR
       WorkflowStep@1000 : Record 1502;
@@ -713,6 +718,7 @@
       EXIT(FALSE);
     END;
 
+    [External]
     PROCEDURE ResponseDescriptionLookup@21(ResponseFilter@1002 : Text;VAR WorkflowResponse@1003 : Record 1521) : Boolean;
     VAR
       WorkflowStep@1001 : Record 1502;
@@ -740,6 +746,7 @@
       EXIT(FALSE);
     END;
 
+    [External]
     PROCEDURE UpdateRecFromWorkflowStep@33();
     VAR
       WorkflowStep@1000 : Record 1502;

@@ -2,13 +2,13 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
-    CaptionML=[DEU=Arbeitszeittabelle - Benutzereinrichtungs-Subform;
+    CaptionML=[DEU=Arbeitszeitnachweis - Benutzereinrichtungs-Subform;
                ENU=Time Sheet User Setup Subform];
     SourceTable=Table91;
     PageType=ListPart;
@@ -26,8 +26,8 @@
                 GroupType=Repeater }
 
     { 2   ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt den Benutzer an.;
-                           ENU=Specifies the user.];
+                ToolTipML=[DEU=Gibt die ID des Benutzers an, der die Buchung des Postens vorgenommen hat (z. B. zur Verwendung im Änderungsprotokoll).;
+                           ENU=Specifies the ID of the user who posted the entry, to be used, for example, in the change log.];
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr="User ID" }
 
@@ -38,9 +38,9 @@
                 SourceExpr="Register Time" }
 
     { 3   ;2   ;Field     ;
-                CaptionML=[DEU=Arbeitszeittabellen-Administrator;
+                CaptionML=[DEU=Arbeitszeitnachweis-Administrator;
                            ENU=Time Sheet Administrator];
-                ToolTipML=[DEU=Gibt an, ob der Benutzer Arbeitszeittabellen bearbeiten, ändern und löschen kann.;
+                ToolTipML=[DEU=Gibt an, ob der Benutzer Arbeitszeitnachweise bearbeiten, ändern und löschen kann.;
                            ENU=Specifies if the user can edit, change, and delete time sheets.];
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr="Time Sheet Admin." }

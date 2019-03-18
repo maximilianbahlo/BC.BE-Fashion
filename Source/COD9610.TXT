@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=04.08.17;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00.00.17972;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -27,6 +27,7 @@
       ExtensionElementTypeTok@1000 : TextConst '@@@={Locked};DEU=Extension;ENU=Extension';
       CouldNotFindRelatedSchema@1003 : Boolean;
 
+    [Internal]
     PROCEDURE LoadSchema@1(VAR XMLSchema@1003 : Record 9600);
     BEGIN
       IF XMLSchema.Indentation = 0 THEN
@@ -81,6 +82,7 @@
       UpdateTargetNamespaceAliases(XMLSchema,NamespaceMgr);
     END;
 
+    [External]
     PROCEDURE ExtendSelectedElement@55(VAR XMLSchemaElement@1000 : Record 9610);
     VAR
       ChildXMLSchemaElement@1005 : Record 9610;
@@ -822,6 +824,7 @@
       CurrentID += 1;
     END;
 
+    [External]
     PROCEDURE ShowAll@13(VAR XMLSchemaElement@1000 : Record 9610);
     BEGIN
       XMLSchemaElement.MODIFYALL(Visible,TRUE);
@@ -840,6 +843,7 @@
       EXIT(FilePath);
     END;
 
+    [External]
     PROCEDURE SelectMandatory@11(XMLSchemaElement@1000 : Record 9610);
     BEGIN
       XMLSchemaElement.SETRANGE("XML Schema Code",XMLSchemaElement."XML Schema Code");
@@ -850,11 +854,13 @@
       END;
     END;
 
+    [External]
     PROCEDURE DeselectAll@7(VAR XMLSchemaElement@1000 : Record 9610);
     BEGIN
       XMLSchemaElement.MODIFYALL(Selected,FALSE);
     END;
 
+    [External]
     PROCEDURE HideNotMandatory@8(VAR XMLSchemaElement@1000 : Record 9610);
     VAR
       xXMLSchemaElementID@1003 : Integer;
@@ -877,6 +883,7 @@
       IF XMLSchemaElement.GET(XMLSchemaElement."XML Schema Code",xXMLSchemaElementID) THEN;
     END;
 
+    [External]
     PROCEDURE HideNotSelected@9(VAR XMLSchemaElement@1000 : Record 9610);
     BEGIN
       XMLSchemaElement.SETRANGE(Selected,TRUE);
@@ -935,6 +942,7 @@
       TempXMLSchemaRestriction.DELETEALL;
     END;
 
+    [Internal]
     PROCEDURE CreateXMLPortFile@2(VAR XMLSchemaElement@1001 : Record 9610;NewObjectNo@1000 : Integer;NewName@1010 : Text[30];ShowFileDialog@1002 : Boolean;ForImport@1014 : Boolean) : Text;
     VAR
       XMLSchema@1012 : Record 9600;
@@ -1043,6 +1051,7 @@
       EXIT(FileManagement.BLOBExport(TempBlob,NewFileName,ShowFileDialog));
     END;
 
+    [External]
     PROCEDURE CreateDataExchDefForCAMT@1060(VAR XMLSchemaElement@1001 : Record 9610);
     VAR
       XMLSchema@1012 : Record 9600;
@@ -1068,6 +1077,7 @@
       PAGE.RUNMODAL(PAGE::"Data Exch Def Card",DataExchDef);
     END;
 
+    [External]
     PROCEDURE CreateDataExchColumnDefinitions@28(XMLSchema@1000 : Record 9600;DataExchDef@1001 : Record 1222);
     VAR
       DataExchColumnDef@1007 : Record 1223;

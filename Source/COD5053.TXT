@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=04.08.17;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00.00.17972;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -18,17 +18,19 @@
       Text001@1001 : TextConst 'DEU=Es wurde kein Kontakt gefunden.;ENU=No Contact found.';
       Text002@1000 : TextConst 'DEU=Für diesen %1 wurden keine registrierten Telefonnummern gefunden.;ENU=No registered phone numbers have been found for this %1.';
 
+    [External]
     PROCEDURE Dial@1(PhoneNumber@1001 : Text[80]) : Boolean;
     BEGIN
       HYPERLINK(STRSUBSTNO('tel:%1',PhoneNumber));
       EXIT(TRUE);
     END;
 
+    [External]
     PROCEDURE DialContCustVendBank@5(TableNo@1000 : Integer;No@1001 : Code[20];PhoneNo@1002 : Text[30];ContAltAddrCode@1003 : Code[10]);
     VAR
       ContBusRel@1005 : Record 5054;
       Contact@1006 : Record 5050;
-      Todo@1008 : Record 5080;
+      Task@1008 : Record 5080;
       TempSegmentLine@1007 : TEMPORARY Record 5077;
     BEGIN
       CASE TableNo OF
@@ -36,9 +38,9 @@
           Contact.GET(No);
         DATABASE::"To-do":
           BEGIN
-            Todo.GET(No);
-            Todo.TESTFIELD("Contact No.");
-            Contact.GET(Todo."Contact No.");
+            Task.GET(No);
+            Task.TESTFIELD("Contact No.");
+            Contact.GET(Task."Contact No.");
           END;
         ELSE BEGIN
           ContBusRel.RESET;
@@ -60,9 +62,10 @@
       END;
 
       // Call Make Phone Call Wizard
-      TempSegmentLine.MakePhoneCallFromContact(Contact,Todo,TableNo,PhoneNo,ContAltAddrCode);
+      TempSegmentLine.MakePhoneCallFromContact(Contact,Task,TableNo,PhoneNo,ContAltAddrCode);
     END;
 
+    [External]
     PROCEDURE ShowNumbers@4(ContactNo@1000 : Code[20];ContAltAddrCode@1001 : Code[10]) : Text[260];
     VAR
       TempCommunicationMethod@1002 : TEMPORARY Record 5100;
@@ -106,24 +109,20 @@
     LOCAL PROCEDURE CreateCommMethod@2(Contact@1000 : Record 5050;VAR TempCommunicationMethod@1001 : TEMPORARY Record 5100;ContactNo@1002 : Code[20];ContAltAddrCode@1004 : Code[10]);
     VAR
       ContAltAddr@1005 : Record 5051;
-      I@1003 : Integer;
     BEGIN
-      I := TempCommunicationMethod.Key;
       WITH TempCommunicationMethod DO BEGIN
         INIT;
         "Contact No." := ContactNo;
         Name := Contact.Name;
         IF Contact."Phone No." <> '' THEN BEGIN
-          I := I + 1;
-          Key := I;
+          Key += 1;
           Description := COPYSTR(Contact.FIELDCAPTION("Phone No."),1,MAXSTRLEN(Description));
           Number := Contact."Phone No.";
           Type := Contact.Type;
           INSERT;
         END;
         IF Contact."Mobile Phone No." <> '' THEN BEGIN
-          I := I + 1;
-          Key := I;
+          Key += 1;
           Description := COPYSTR(Contact.FIELDCAPTION("Mobile Phone No."),1,MAXSTRLEN(Description));
           Number := Contact."Mobile Phone No.";
           Type := Contact.Type;
@@ -133,8 +132,7 @@
         // Alternative address
         IF ContAltAddr.GET(Contact."No.",ContAltAddrCode) THEN BEGIN
           IF ContAltAddr."Phone No." <> '' THEN BEGIN
-            I := I + 1;
-            Key := I;
+            Key += 1;
             Description :=
               COPYSTR(TrimCode(ContAltAddr.Code) + ' - ' + ContAltAddr.FIELDCAPTION("Phone No."),1,MAXSTRLEN(Description));
             Number := ContAltAddr."Phone No.";
@@ -142,8 +140,7 @@
             INSERT;
           END;
           IF ContAltAddr."Mobile Phone No." <> '' THEN BEGIN
-            I := I + 1;
-            Key := I;
+            Key += 1;
             Description :=
               COPYSTR(TrimCode(ContAltAddr.Code) + ' - ' + ContAltAddr.FIELDCAPTION("Mobile Phone No."),1,MAXSTRLEN(Description));
             Number := ContAltAddr."Mobile Phone No.";

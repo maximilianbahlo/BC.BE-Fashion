@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=30.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00,FN9.02,NOT;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -19,10 +19,8 @@
                 END;
 
     OnAfterGetCurrRecord=BEGIN
-                           IF NOT ((Status = Status::Error) OR (Status = Status::"On Hold")) THEN BEGIN
-                             IF "Earliest Start Date/Time" - CURRENTDATETIME < 2 * 60 * 1000 THEN
-                               MESSAGE(ChooseSetOnHoldMsg);
-                           END
+                           IF CurrPage.EDITABLE AND (Status <> Status::"On Hold") THEN
+                             ShowModifyOnlyWhenReadOnlyNotification;
                          END;
 
     ActionList=ACTIONS
@@ -47,7 +45,7 @@
                                END;
                                 }
       { 52      ;2   ;Action    ;
-                      CaptionML=[DEU=Auf 'Abwarten' setzen;
+                      CaptionML=[DEU=Auf "Abwarten" setzen;
                                  ENU=Set On Hold];
                       ToolTipML=[DEU=Ändert den Status des Postens.;
                                  ENU=Change the status of the entry.];
@@ -57,6 +55,7 @@
                       PromotedCategory=Process;
                       OnAction=BEGIN
                                  SetStatus(Status::"On Hold");
+                                 RecallModifyOnlyWhenReadOnlyNotification;
                                END;
                                 }
       { 7       ;2   ;Action    ;
@@ -140,7 +139,8 @@
 
     { 1   ;1   ;Group     ;
                 CaptionML=[DEU=Allgemein;
-                           ENU=General] }
+                           ENU=General];
+                Editable=Status = Status::"On Hold" }
 
     { 2   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Art des bzw. der für den Aufgabenwarteschlangenposten auszuführenden Objekts, Berichts oder Codeunit an. Nachdem Sie eine Art angegeben haben, wählen Sie eine Objekt-ID dieser Art im Feld "ID des auszuführenden Objekts" aus.;
@@ -184,8 +184,8 @@
                 Importance=Additional }
 
     { 8   ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt die Benutzer-ID des Benutzers an, der den Aufgabenwarteschlangenposten in die Warteschlange eingefügt hat.;
-                           ENU=Specifies the user ID of the user who has inserted the job queue entry in the queue.];
+                ToolTipML=[DEU=Gibt die ID des Benutzers an, der die Buchung des Postens vorgenommen hat (z. B. zur Verwendung im Änderungsprotokoll).;
+                           ENU=Specifies the ID of the user who posted the entry, to be used, for example, in the change log.];
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr="User ID";
                 Importance=Additional }
@@ -223,10 +223,17 @@
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr=Status }
 
+    { 9   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt an, ob der Aufgabenwarteschlangenposten automatisch auf "Warten" gesetzt wird, wenn keine Aufgaben zu verarbeiten sind.;
+                           ENU=Specifies if the job queue entry is automatically set to On Hold when there are no jobs to process.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="On Hold Due to Inactivity" }
+
     { 21  ;1   ;Group     ;
                 CaptionML=[DEU=Berichtsparameter;
                            ENU=Report Parameters];
                 Visible="Object Type to Run" = "Object Type to Run"::Report;
+                Editable=Status = Status::"On Hold";
                 GroupType=Group }
 
     { 23  ;2   ;Field     ;
@@ -245,11 +252,13 @@
     { 25  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Drucker an, auf dem der geplante Bericht gedruckt werden soll.;
                            ENU=Specifies the printer to use to print the scheduled report.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Printer Name" }
 
     { 1900576001;1;Group  ;
                 CaptionML=[DEU=Wiederholung;
-                           ENU=Recurrence] }
+                           ENU=Recurrence];
+                Editable=Status = Status::"On Hold" }
 
     { 26  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt an, ob der Aufgabenwarteschlangenposten wiederkehrend ist. Wenn das Kontrollkästchen "Wiederkehrende Aufgabe" aktiviert ist, handelt es sich um einen wiederkehrenden Aufgabenwarteschlangenposten. Ist das Kontrollkästchen deaktiviert, ist der Aufgabenwarteschlangenposten nicht wiederkehrend. Nachdem Sie angegeben haben, dass ein Aufgabenwarteschlangenposten wiederkehrend ist, müssen Sie die Wochentage festlegen, an denen er ausgeführt werden soll. Optional können Sie auch eine Uhrzeit für die Ausführung der Aufgabe und die Anzahl von Minuten zwischen Ausführungen angeben.;
@@ -324,29 +333,6 @@
                 Importance=Promoted;
                 Editable="Recurring Job" = TRUE }
 
-    { 5079208;2;Field     ;
-                SourceExpr="No. of Seconds between Runs" }
-
-    { 5079207;2;Field     ;
-                SourceExpr="Next Start Calculation" }
-
-    { 5079200;2;Field     ;
-                SourceExpr="Delete Date Formular Job Q. L." }
-
-    { 5079206;1;Group     ;
-                CaptionML=[DEU=Benachrichtigung;
-                           ENU=Notification];
-                GroupType=Group }
-
-    { 5079205;2;Field     ;
-                SourceExpr="Error Notification" }
-
-    { 5079204;2;Field     ;
-                SourceExpr="Notify On Success" }
-
-    { 5079203;2;Field     ;
-                SourceExpr="Success Notification" }
-
     { 1900000007;0;Container;
                 ContainerType=FactBoxArea }
 
@@ -365,16 +351,45 @@
   {
     VAR
       ChooseSetOnHoldMsg@1000 : TextConst 'DEU=Zum Bearbeiten des Aufgabenwarteschlangenpostens müssen Sie zunächst die Aktion "Auf ''Abwarten'' setzen" auswählen.;ENU=To edit the job queue entry, you must first choose the Set On Hold action.';
+      SetOnHoldLbl@1001 : TextConst 'DEU=Auf "Abwarten" setzen;ENU=Set On Hold';
+      ModifyOnlyWhenReadOnlyNotificationIdTxt@1002 : TextConst '@@@={Locked};DEU=509FD112-31EC-4CDC-AEBF-19B8FEBA526F;ENU=509FD112-31EC-4CDC-AEBF-19B8FEBA526F';
 
+    [External]
     PROCEDURE GetChooseSetOnHoldMsg@9() : Text;
     BEGIN
       EXIT(ChooseSetOnHoldMsg);
     END;
 
+    LOCAL PROCEDURE GetModifyOnlyWhenReadOnlyNotificationId@23() : GUID;
+    VAR
+      ModifyOnlyWhenReadOnlyNotificationId@1000 : GUID;
     BEGIN
-    {
-      Fashion NOT Benachrichtigung
-    }
+      EVALUATE(ModifyOnlyWhenReadOnlyNotificationId,ModifyOnlyWhenReadOnlyNotificationIdTxt);
+      EXIT(ModifyOnlyWhenReadOnlyNotificationId);
+    END;
+
+    LOCAL PROCEDURE RecallModifyOnlyWhenReadOnlyNotification@27();
+    VAR
+      ModifyOnlyWhenReadOnlyNotification@1000 : Notification;
+    BEGIN
+      ModifyOnlyWhenReadOnlyNotification.ID := GetModifyOnlyWhenReadOnlyNotificationId;
+      ModifyOnlyWhenReadOnlyNotification.RECALL;
+    END;
+
+    LOCAL PROCEDURE ShowModifyOnlyWhenReadOnlyNotification@20();
+    VAR
+      ModifyOnlyWhenReadOnlyNotification@1000 : Notification;
+    BEGIN
+      ModifyOnlyWhenReadOnlyNotification.ID := GetModifyOnlyWhenReadOnlyNotificationId;
+      ModifyOnlyWhenReadOnlyNotification.MESSAGE := GetChooseSetOnHoldMsg;
+      ModifyOnlyWhenReadOnlyNotification.SCOPE := NOTIFICATIONSCOPE::LocalScope;
+      ModifyOnlyWhenReadOnlyNotification.SETDATA(FIELDNAME(ID),ID);
+      ModifyOnlyWhenReadOnlyNotification.ADDACTION(SetOnHoldLbl,CODEUNIT::"Job Queue - Send Notification",
+        'SetJobQueueEntryStatusToOnHold');
+      ModifyOnlyWhenReadOnlyNotification.SEND;
+    END;
+
+    BEGIN
     END.
   }
 }

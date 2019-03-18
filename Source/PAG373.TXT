@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -22,8 +22,8 @@
                 GroupType=Repeater }
 
     { 2   ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt den Code für die Buchungsgruppe an.;
-                           ENU=Specifies the code for the posting group.];
+                ToolTipML=[DEU=Gibt den Code für das Sachkonto an, in das Banktransaktionen, wie z. B. Bankzahlungsabstimmungen, gebucht werden, wenn die Bankkontokarte diesen Code enthält.;
+                           ENU=Specifies the code for the G/L account that bank transactions, such as bank payment reconciliations, are posted to when the bank account card contains this code.];
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr=Code }
 

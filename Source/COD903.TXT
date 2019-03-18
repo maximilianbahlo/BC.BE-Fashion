@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=12.04.15;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW17.00,FN7.05;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -19,14 +19,7 @@
             IF Status = Status::Released THEN
               EXIT;
 
-            // Fashion...
-            IF "Unit Cost" = 0 THEN
-              UpdateUnitCost;
-
-            TESTFIELD("Unit Cost");
-
-            CheckAssemblyLinesUnitCost_FN(Rec);
-            // ...Fashion
+            OnBeforeReleaseAssemblyDoc(Rec);
 
             AssemblyLine.SETRANGE("Document Type","Document Type");
             AssemblyLine.SETRANGE("Document No.","No.");
@@ -34,6 +27,7 @@
             AssemblyLine.SETFILTER(Quantity,'<>0');
             IF NOT AssemblyLine.FIND('-') THEN
               ERROR(Text001,"Document Type","No.");
+
             InvtSetup.GET;
             IF InvtSetup."Location Mandatory" THEN BEGIN
               AssemblyLine.SETRANGE(Type,AssemblyLine.Type::Item);
@@ -48,6 +42,8 @@
 
             IF "Document Type" = "Document Type"::Order THEN
               WhseAssemblyRelease.Release(Rec);
+
+            OnAfterReleaseAssemblyDoc(Rec);
           END;
 
   }
@@ -56,6 +52,7 @@
     VAR
       Text001@1000 : TextConst '@@@="%1 = Document Type, %2 = No.";DEU=Für %1 %2 gibt es nichts freizugeben.;ENU=There is nothing to release for %1 %2.';
 
+    [External]
     PROCEDURE Reopen@1(VAR AssemblyHeader@1000 : Record 900);
     VAR
       WhseAssemblyRelease@1001 : Codeunit 904;
@@ -64,40 +61,39 @@
         IF Status = Status::Open THEN
           EXIT;
 
+        OnBeforeReopenAssemblyDoc(AssemblyHeader);
+
         Status := Status::Open;
         MODIFY(TRUE);
 
         IF "Document Type" = "Document Type"::Order THEN
           WhseAssemblyRelease.Reopen(AssemblyHeader);
+
+        OnAfterReopenAssemblyDoc(AssemblyHeader);
       END;
     END;
 
-    PROCEDURE "###Fashion###"@5079201();
+    [Integration]
+    LOCAL PROCEDURE OnAfterReleaseAssemblyDoc@2(VAR AssemblyHeader@1000 : Record 900);
     BEGIN
     END;
 
-    PROCEDURE CheckAssemblyLinesUnitCost_FN@5079202(AssemblyHeader@5079200 : Record 900);
-    VAR
-      AssemblyLine_LT@5079201 : Record 901;
-      Text001_L@5079202 : TextConst 'DEU=Im Montageauftragszeilen %1 existieren keine Einstandspreise (Artikel %2, Variante %3)!;ENU=In the assembly order lines %1 does not exist Unit Cost (Item %2, %3 Variant)!';
+    [Integration]
+    LOCAL PROCEDURE OnAfterReopenAssemblyDoc@5(VAR AssemblyHeader@1000 : Record 900);
     BEGIN
-      // Fashion...
-      AssemblyLine_LT.RESET;
-      AssemblyLine_LT.SETRANGE("Document Type",AssemblyHeader."Document Type");
-      AssemblyLine_LT.SETRANGE("Document No.",AssemblyHeader."No.");
-      AssemblyLine_LT.SETRANGE("Unit Cost",0);
-      IF NOT AssemblyLine_LT.ISEMPTY THEN BEGIN
-        AssemblyLine_LT.FINDFIRST;
-        ERROR(Text001_L,AssemblyLine_LT."Document No.",AssemblyLine_LT."No.",AssemblyLine_LT."Variant Code");
-      END;
-      // ...Fashion
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeReleaseAssemblyDoc@3(VAR AssemblyHeader@1000 : Record 900);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeReopenAssemblyDoc@4(VAR AssemblyHeader@1000 : Record 900);
+    BEGIN
     END;
 
     BEGIN
-    {
-      Fashion
-      BEDAV SF 20.03.15 EP Prüfung , new Fkt. CheckAssemblyLinesUnitCost_FN
-    }
     END.
   }
 }

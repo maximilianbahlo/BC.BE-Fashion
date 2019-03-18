@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=27.10.17;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00.00.18976;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -29,8 +29,8 @@
       InvDiscBaseAmountIsZeroErr@1000 : TextConst 'DEU=Es gibt keinen Betrag, auf den Sie einen Rechnungsrabatt anwenden können.;ENU=There is no amount that you can apply an invoice discount to.';
       InvDiscSetToZeroMsg@1001 : TextConst '@@@=%1 - Invoice discount amount, %2 Previous value of Invoice discount amount;DEU=Der aktuelle %1 beträgt %2.\\Der Wert wird auf Null gesetzt, weil sich die Summe geändert hat. Überprüfen Sie die neue Summe, und geben Sie dann den %1 ein.;ENU=The current %1 is %2.\\The value will be set to zero because the total has changed. Review the new total and then re-enter the %1.';
       AmountInvDiscErr@1002 : TextConst 'DEU=%1 (manuell) ist nicht zulässig.;ENU=Manual %1 is not allowed.';
-      DoNotCreateServiceCharge@1003 : Boolean;
 
+    [External]
     PROCEDURE ApplyDefaultInvoiceDiscount@5(InvoiceDiscountAmount@1000 : Decimal;VAR PurchHeader@1001 : Record 38);
     VAR
       AutoFormatManagement@1004 : Codeunit 45;
@@ -56,6 +56,7 @@
       ResetRecalculateInvoiceDisc(PurchHeader);
     END;
 
+    [External]
     PROCEDURE ApplyInvDiscBasedOnAmt@1(InvoiceDiscountAmount@1000 : Decimal;VAR PurchHeader@1004 : Record 38);
     VAR
       TempVATAmountLine@1001 : TEMPORARY Record 290;
@@ -93,19 +94,18 @@
     LOCAL PROCEDURE ApplyInvDiscBasedOnPct@6(VAR PurchHeader@1002 : Record 38);
     VAR
       PurchLine@1000 : Record 39;
-      PurchCalcDiscount@1001 : Codeunit 70;
     BEGIN
       WITH PurchHeader DO BEGIN
         PurchLine.SETRANGE("Document No.","No.");
         PurchLine.SETRANGE("Document Type","Document Type");
         IF PurchLine.FINDFIRST THEN BEGIN
-          PurchCalcDiscount.DoNotCreateServiceChargeLine(DoNotCreateServiceCharge);
-          PurchCalcDiscount.RUN(PurchLine);
+          CODEUNIT.RUN(CODEUNIT::"Purch.-Calc.Discount",PurchLine);
           GET("Document Type","No.");
         END;
       END;
     END;
 
+    [External]
     PROCEDURE GetVendInvoiceDiscountPct@7(PurchLine@1001 : Record 39) : Decimal;
     VAR
       PurchHeader@1000 : Record 38;
@@ -151,6 +151,7 @@
       EXIT(0);
     END;
 
+    [External]
     PROCEDURE ShouldRedistributeInvoiceDiscountAmount@101(PurchHeader@1001 : Record 38) : Boolean;
     VAR
       PurchPayablesSetup@1000 : Record 312;
@@ -176,6 +177,7 @@
       EXIT(TRUE);
     END;
 
+    [External]
     PROCEDURE ResetRecalculateInvoiceDisc@8(PurchHeader@1000 : Record 38);
     VAR
       PurchLine@1001 : Record 39;
@@ -183,6 +185,8 @@
       PurchLine.SETRANGE("Document Type",PurchHeader."Document Type");
       PurchLine.SETRANGE("Document No.",PurchHeader."No.");
       PurchLine.MODIFYALL("Recalculate Invoice Disc.",FALSE);
+
+      OnAfterResetRecalculateInvoiceDisc(PurchHeader);
     END;
 
     LOCAL PROCEDURE VendorInvDiscRecExists@4(InvDiscCode@1000 : Code[20]) : Boolean;
@@ -193,6 +197,7 @@
       EXIT(NOT VendorInvoiceDisc.ISEMPTY);
     END;
 
+    [External]
     PROCEDURE InvoiceDiscIsAllowed@2(InvDiscCode@1001 : Code[20]) : Boolean;
     VAR
       PurchasesPayablesSetup@1000 : Record 312;
@@ -203,9 +208,9 @@
             (PurchasesPayablesSetup."Calc. Inv. Discount" AND VendorInvDiscRecExists(InvDiscCode))));
     END;
 
-    PROCEDURE DoNotCreateServiceChargeLine@9(DontCreateServiceCharge@1000 : Boolean);
+    [Integration]
+    LOCAL PROCEDURE OnAfterResetRecalculateInvoiceDisc@3(VAR PurchaseHeader@1000 : Record 38);
     BEGIN
-      DoNotCreateServiceCharge := DontCreateServiceCharge;
     END;
 
     BEGIN

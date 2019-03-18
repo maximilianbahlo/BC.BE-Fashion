@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=31.05.17;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00.00.15601,FN6.02,EDI;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -88,6 +88,7 @@
                SalesLine@1000 : Record 37;
              BEGIN
                SalesLine.RenameNo(SalesLine.Type::Resource,xRec."No.","No.");
+
                "Last Date Modified" := TODAY;
              END;
 
@@ -387,7 +388,7 @@
     { 50  ;   ;Chargeable Filter   ;Boolean       ;FieldClass=FlowFilter;
                                                    CaptionML=[DEU=Fakturierbarfilter;
                                                               ENU=Chargeable Filter] }
-    { 51  ;   ;Gen. Prod. Posting Group;Code10    ;TableRelation="Gen. Product Posting Group";
+    { 51  ;   ;Gen. Prod. Posting Group;Code20    ;TableRelation="Gen. Product Posting Group";
                                                    OnValidate=BEGIN
                                                                 IF xRec."Gen. Prod. Posting Group" <> "Gen. Prod. Posting Group" THEN
                                                                   IF GenProdPostingGrp.ValidateVatProdPostingGroup(GenProdPostingGrp,"Gen. Prod. Posting Group") THEN
@@ -413,14 +414,14 @@
                                                               ENU=County] }
     { 55  ;   ;Automatic Ext. Texts;Boolean       ;CaptionML=[DEU=Automat. Textbaustein;
                                                               ENU=Automatic Ext. Texts] }
-    { 56  ;   ;No. Series          ;Code10        ;TableRelation="No. Series";
+    { 56  ;   ;No. Series          ;Code20        ;TableRelation="No. Series";
                                                    CaptionML=[DEU=Nummernserie;
                                                               ENU=No. Series];
                                                    Editable=No }
-    { 57  ;   ;Tax Group Code      ;Code10        ;TableRelation="Tax Group";
+    { 57  ;   ;Tax Group Code      ;Code20        ;TableRelation="Tax Group";
                                                    CaptionML=[DEU=Steuergruppencode;
                                                               ENU=Tax Group Code] }
-    { 58  ;   ;VAT Prod. Posting Group;Code10     ;TableRelation="VAT Product Posting Group";
+    { 58  ;   ;VAT Prod. Posting Group;Code20     ;TableRelation="VAT Product Posting Group";
                                                    CaptionML=[DEU=MwSt.-Produktbuchungsgruppe;
                                                               ENU=VAT Prod. Posting Group] }
     { 59  ;   ;Country/Region Code ;Code10        ;TableRelation=Country/Region;
@@ -447,7 +448,7 @@
                                                                     ERROR(Text005,FIELDCAPTION("Use Time Sheet"));
                                                               END;
 
-                                                   CaptionML=[DEU=Arbeitszeittabelle verwenden;
+                                                   CaptionML=[DEU=Arbeitszeitnachweis verwenden;
                                                               ENU=Use Time Sheet] }
     { 951 ;   ;Time Sheet Owner User ID;Code50    ;TableRelation="User Setup";
                                                    OnValidate=BEGIN
@@ -460,7 +461,7 @@
                                                                 END;
                                                               END;
 
-                                                   CaptionML=[DEU=Benutzer-ID des Arbeitszeittabellenbesitzers;
+                                                   CaptionML=[DEU=Benutzer-ID des Arbeitszeitnachweisbesitzers;
                                                               ENU=Time Sheet Owner User ID] }
     { 952 ;   ;Time Sheet Approver User ID;Code50 ;TableRelation="User Setup";
                                                    OnValidate=BEGIN
@@ -469,7 +470,7 @@
                                                                     ERROR(Text005,FIELDCAPTION("Time Sheet Approver User ID"));
                                                               END;
 
-                                                   CaptionML=[DEU=Benutzer-ID des Arbeitszeittabellengenehmigers;
+                                                   CaptionML=[DEU=Benutzer-ID des Arbeitszeitnachweisgenehmigers;
                                                               ENU=Time Sheet Approver User ID] }
     { 1700;   ;Default Deferral Template Code;Code10;
                                                    TableRelation="Deferral Template"."Deferral Code";
@@ -493,33 +494,6 @@
                                                    CaptionML=[DEU=Im Gebiet des Debitors;
                                                               ENU=In Customer Zone];
                                                    Editable=No }
-    { 5079200;;VAT Bus. Posting Gr. (Price);Code10;TableRelation="VAT Business Posting Group";
-                                                   OnValidate=BEGIN
-                                                                VALIDATE("Price/Profit Calculation");   // Fashion
-                                                              END;
-
-                                                   CaptionML=[DEU=MwSt.-Geschäftsbuch.-G.(Preis);
-                                                              ENU=VAT Bus. Posting Gr. (Price)];
-                                                   Description=FN }
-    { 5079201;;Unit Price Gross    ;Decimal       ;OnValidate=VAR
-                                                                GLSetup_LT@1117300000 : Record 98;
-                                                                VATPostingSetup_LT@1117300001 : Record 325;
-                                                              BEGIN
-                                                                // Fashion..
-                                                                GLSetup_LT.GET;
-                                                                VATPostingSetup_LT.GET("VAT Bus. Posting Gr. (Price)","VAT Prod. Posting Group");
-                                                                "Unit Price" := ROUND("Unit Price Gross" / (1 + VATPostingSetup_LT."VAT %" / 100),GLSetup_LT."Unit-Amount Rounding Precision");
-                                                                VALIDATE("Price/Profit Calculation");
-                                                                // ..Fashion
-                                                              END;
-
-                                                   CaptionML=[DEU=VK-Preis Brutto;
-                                                              ENU=Unit Price Gross];
-                                                   Description=FN }
-    { 5079202;;EDI Charge Sign Code;Code10        ;TableRelation="EDI Charge Sign ";
-                                                   CaptionML=[DEU=EDI Zu-/Abschlagskennzeichencode;
-                                                              ENU=EDI Charge Sign Code];
-                                                   Description=BEDAV BL FN 09.05.2016 }
   }
   KEYS
   {
@@ -560,12 +534,13 @@
       Text002@1019 : TextConst 'DEU=Sie können %1 nicht ändern, da für diese Ressource Posten vorhanden sind.;ENU=You cannot change %1 because there are ledger entries for this resource.';
       Text004@1022 : TextConst 'DEU=Bevor Sie Online Map verwenden können, müssen Sie die Felder des Fensters ''Online Map-Einrichtung'' ausfüllen.\Informationen hierzu finden Sie in der Hilfe zum Einrichten von Online Map.;ENU=Before you can use Online Map, you must fill in the Online Map Setup window.\See Setting Up Online Map in Help.';
       TimeSheetMgt@1023 : Codeunit 950;
-      Text005@1024 : TextConst 'DEU=''%1'' kann nicht geändert werden, da für diese Ressource nicht verarbeitete Arbeitszeittabellenzeilen vorhanden sind.;ENU=%1 cannot be changed since unprocessed time sheet lines exist for this resource.';
-      Text006@1025 : TextConst '@@@=You cannot delete Resource LIFT since unprocessed time sheet lines exist for this resource.;DEU=%1 ''%2'' kann nicht gelöscht werden, da für diese Ressource nicht verarbeitete Arbeitszeittabellenzeilen vorhanden sind.;ENU=You cannot delete %1 %2 because unprocessed time sheet lines exist for this resource.';
+      Text005@1024 : TextConst 'DEU=%1'' kann nicht geändert werden, da für diese Ressource nicht verarbeitete Arbeitszeitnachweiszeilen vorhanden sind.;ENU=%1 cannot be changed since unprocessed time sheet lines exist for this resource.';
+      Text006@1025 : TextConst '@@@=You cannot delete Resource LIFT since unprocessed time sheet lines exist for this resource.;DEU=%1 ''%2'' kann nicht gelöscht werden, da für diese Ressource nicht verarbeitete Arbeitszeitnachweiszeilen vorhanden sind.;ENU=You cannot delete %1 %2 because unprocessed time sheet lines exist for this resource.';
       BaseUnitOfMeasureQtyMustBeOneErr@1026 : TextConst '@@@="%1 Name of Unit of measure (e.g. BOX, PCS, KG...), %2 Qty. of %1 per base unit of measure ";DEU=Die Menge pro Basiseinheit muss 1 sein. %1 wird mit %2 pro Einheit eingerichtet.;ENU=The quantity per base unit of measure must be 1. %1 is set up with %2 per unit of measure.';
       CannotDeleteResourceErr@1027 : TextConst '@@@="%1 = Resource No.";DEU=Sie können die Ressource %1 nicht löschen, weil Sie in mindestens einer Projektplanzeile verwendet wird.;ENU=You cannot delete resource %1 because it is used in one or more job planning lines.';
       SalesDocumentExistsErr@1028 : TextConst '@@@="%1 = Resource No.";DEU=Sie können die Ressource %1 nicht löschen, da noch mindestens ein ausstehender %2 für diese Ressource vorhanden ist.;ENU=You cannot delete resource %1 because there are one or more outstanding %2 that include this resource.';
 
+    [External]
     PROCEDURE AssistEdit@2(OldRes@1000 : Record 156) : Boolean;
     BEGIN
       WITH Res DO BEGIN
@@ -589,6 +564,7 @@
       MODIFY;
     END;
 
+    [Internal]
     PROCEDURE DisplayMap@7();
     VAR
       MapPoint@1001 : Record 800;
@@ -600,6 +576,7 @@
         MESSAGE(Text004);
     END;
 
+    [External]
     PROCEDURE GetUnitOfMeasureFilter@1(No@1000 : Code[20];UnitofMeasureCode@1002 : Code[10]) Filter : Text;
     VAR
       ResourceUnitOfMeasure@1001 : Record 205;
@@ -637,6 +614,7 @@
       EXIT(FALSE);
     END;
 
+    [External]
     PROCEDURE CreateTimeSheets@3();
     VAR
       Resource@1000 : Record 156;
@@ -673,10 +651,6 @@
     END;
 
     BEGIN
-    {
-      Fashion EDI
-      BEDAV BL 09.05.2016 : neues Feld "EDI Charge Sign Code" - Steuerung Zu/Abschlagskennzeichen in EDI INVOIC
-    }
     END.
   }
 }

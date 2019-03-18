@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -16,20 +16,20 @@
   {
     { 1   ;   ;Primary Key         ;Code10        ;CaptionML=[DEU=Primärschlüssel;
                                                               ENU=Primary Key] }
-    { 2   ;   ;Contact Nos.        ;Code10        ;TableRelation="No. Series";
+    { 2   ;   ;Contact Nos.        ;Code20        ;TableRelation="No. Series";
                                                    CaptionML=[DEU=Kontaktnummern;
                                                               ENU=Contact Nos.] }
-    { 3   ;   ;Campaign Nos.       ;Code10        ;TableRelation="No. Series";
+    { 3   ;   ;Campaign Nos.       ;Code20        ;TableRelation="No. Series";
                                                    AccessByPermission=TableData 5071=R;
                                                    CaptionML=[DEU=Kampagnennummern;
                                                               ENU=Campaign Nos.] }
-    { 4   ;   ;Segment Nos.        ;Code10        ;TableRelation="No. Series";
+    { 4   ;   ;Segment Nos.        ;Code20        ;TableRelation="No. Series";
                                                    CaptionML=[DEU=Segmentnummern;
                                                               ENU=Segment Nos.] }
-    { 5   ;   ;To-do Nos.          ;Code10        ;TableRelation="No. Series";
-                                                   CaptionML=[DEU=Aufgabennummern;
-                                                              ENU=To-do Nos.] }
-    { 6   ;   ;Opportunity Nos.    ;Code10        ;TableRelation="No. Series";
+    { 5   ;   ;To-do Nos.          ;Code20        ;TableRelation="No. Series";
+                                                   CaptionML=[DEU=Aufgabennr.;
+                                                              ENU=Task Nos.] }
+    { 6   ;   ;Opportunity Nos.    ;Code20        ;TableRelation="No. Series";
                                                    AccessByPermission=TableData 5090=R;
                                                    CaptionML=[DEU=Verkaufschancennummern;
                                                               ENU=Opportunity Nos.] }
@@ -62,7 +62,7 @@
                                                    InitValue=Yes;
                                                    CaptionML=[DEU=Kommunikationsdetails übern.;
                                                               ENU=Inherit Communication Details] }
-    { 28  ;   ;Default Salesperson Code;Code10    ;TableRelation=Salesperson/Purchaser;
+    { 28  ;   ;Default Salesperson Code;Code20    ;TableRelation=Salesperson/Purchaser;
                                                    CaptionML=[DEU=Standardverkäufercode;
                                                               ENU=Default Salesperson Code] }
     { 29  ;   ;Default Territory Code;Code10      ;TableRelation=Territory;
@@ -87,7 +87,7 @@
     { 37  ;   ;Autosearch for Duplicates;Boolean  ;InitValue=Yes;
                                                    OnValidate=BEGIN
                                                                 IF "Autosearch for Duplicates" THEN
-                                                                  "Maintain Dupl. Search Strings" := TRUE;
+                                                                  VALIDATE("Maintain Dupl. Search Strings",TRUE);
                                                               END;
 
                                                    CaptionML=[DEU=Automatische Dublettenprüfung;
@@ -101,8 +101,10 @@
     { 39  ;   ;Maintain Dupl. Search Strings;Boolean;
                                                    InitValue=Yes;
                                                    OnValidate=BEGIN
-                                                                IF NOT "Maintain Dupl. Search Strings" THEN
-                                                                  "Autosearch for Duplicates" := FALSE;
+                                                                "Autosearch for Duplicates" := "Maintain Dupl. Search Strings";
+                                                                IF "Maintain Dupl. Search Strings" AND NOT xRec."Maintain Dupl. Search Strings" THEN
+                                                                  IF CONFIRM(DuplicateSearchQst) THEN
+                                                                    REPORT.RUN(REPORT::"Generate Dupl. Search String");
                                                               END;
 
                                                    CaptionML=[DEU=Index aktualisieren;
@@ -136,7 +138,7 @@
                                                               ENU=Storage Folder UID] }
     { 67  ;   ;Default To-do Date Calculation;DateFormula;
                                                    CaptionML=[DEU=Vorg.-Aufg.-Datumsberechnung;
-                                                              ENU=Default To-do Date Calculation] }
+                                                              ENU=Default Task Date Calculation] }
     { 69  ;   ;Autodiscovery E-Mail Address;Text250;
                                                    CaptionML=[DEU=AutoErmittlung für E-Mail-Adresse;
                                                               ENU=Autodiscovery Email Address] }
@@ -149,6 +151,28 @@
                                                               ENU=Exchange Account User Name] }
     { 73  ;   ;Exchange Account Password Key;GUID ;CaptionML=[DEU=Kennwortschlüssel Exchange-Konto;
                                                               ENU=Exchange Account Password Key] }
+    { 74  ;   ;Sync with Microsoft Graph;Boolean  ;OnValidate=VAR
+                                                                WebhookManagement@1002 : Codeunit 5377;
+                                                              BEGIN
+                                                                IF WebhookManagement.IsSyncAllowed AND "Sync with Microsoft Graph" THEN BEGIN
+                                                                  CODEUNIT.RUN(CODEUNIT::"Graph Data Setup");
+                                                                  "WebHook Run Notification As" := GetWebhookSubscriptionUser;
+                                                                  IF UserIsNotValidForWebhookSubscription("WebHook Run Notification As") THEN
+                                                                    IF CurrentUserHasPermissionsForWebhookSubscription THEN
+                                                                      TrySetWebhookSubscriptionUser(USERSECURITYID);
+                                                                END ELSE
+                                                                  "Sync with Microsoft Graph" := FALSE;
+                                                              END;
+
+                                                   CaptionML=[DEU=Sync mit Microsoft Graph;
+                                                              ENU=Sync with Microsoft Graph];
+                                                   Editable=No }
+    { 75  ;   ;WebHook Run Notification As;GUID   ;CaptionML=[DEU=WebHook "Benachrichtigung ausführen als";
+                                                              ENU=WebHook Run Notification As] }
+    { 76  ;   ;Cust. Template Company Code;Code10 ;CaptionML=[DEU=Deb.-Vorlage Mandantencode;
+                                                              ENU=Cust. Template Company Code] }
+    { 77  ;   ;Cust. Template Person Code;Code10  ;CaptionML=[DEU=Deb.-Vorlage Personencode;
+                                                              ENU=Cust. Template Person Code] }
   }
   KEYS
   {
@@ -162,7 +186,9 @@
     VAR
       Text010@1000 : TextConst 'DEU=Bei Ablage- und Speicherordner darf es sich nicht um den gleichen Ordner handeln. Wählen Sie einen anderen Ordner aus.;ENU=The queue and storage folders cannot be the same. Choose a different folder.';
       ExchangeAccountNotConfiguredErr@1001 : TextConst 'DEU=Sie müssen ein Exchange-Konto für die E-Mail-Protokollierung einrichten.;ENU=You must set up an Exchange account for email logging.';
+      DuplicateSearchQst@1002 : TextConst 'DEU=Möchten Sie Dublettensuchtext erstellen?;ENU=Do you want to generate duplicate search strings?';
 
+    [Internal]
     PROCEDURE SetQueueFolder@2(ExchangeFolder@1000 : Record 5320);
     VAR
       InStream@1001 : InStream;
@@ -181,6 +207,7 @@
       MODIFY;
     END;
 
+    [Internal]
     PROCEDURE SetStorageFolder@3(ExchangeFolder@1000 : Record 5320);
     VAR
       InStream@1001 : InStream;
@@ -199,6 +226,7 @@
       MODIFY;
     END;
 
+    [External]
     PROCEDURE GetQueueFolderUID@7() Return : Text;
     VAR
       Stream@1000 : InStream;
@@ -208,6 +236,7 @@
       Stream.READTEXT(Return);
     END;
 
+    [External]
     PROCEDURE GetStorageFolderUID@8() Return : Text;
     VAR
       Stream@1000 : InStream;
@@ -217,6 +246,7 @@
       Stream.READTEXT(Return);
     END;
 
+    [External]
     PROCEDURE SetExchangeAccountPassword@4(PasswordText@1001 : Text);
     VAR
       ServicePassword@1000 : Record 1261;
@@ -231,6 +261,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE CreateExchangeAccountCredentials@5(VAR WebCredentials@1000 : DotNet "'Microsoft.Exchange.WebServices, Version=15.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Exchange.WebServices.Data.WebCredentials");
     VAR
       ServicePassword@1001 : Record 1261;
@@ -241,6 +272,75 @@
         ERROR(ExchangeAccountNotConfiguredErr);
 
       WebCredentials := WebCredentials.WebCredentials("Exchange Account User Name",ServicePassword.GetPassword);
+    END;
+
+    [External]
+    PROCEDURE TrySetWebhookSubscriptionUser@24(UserSecurityID@1000 : GUID) : Boolean;
+    VAR
+      WebhookManagement@1002 : Codeunit 5377;
+    BEGIN
+      IF "WebHook Run Notification As" <> UserSecurityID THEN
+        IF WebhookManagement.IsValidNotificationRunAsUser(UserSecurityID) THEN BEGIN
+          "WebHook Run Notification As" := UserSecurityID;
+          EXIT(TRUE);
+        END;
+
+      EXIT(FALSE);
+    END;
+
+    [External]
+    PROCEDURE GetWebhookSubscriptionUser@23() : GUID;
+    VAR
+      MarketingSetup@1000 : Record 5079;
+    BEGIN
+      IF MarketingSetup.GET THEN
+        EXIT(MarketingSetup."WebHook Run Notification As");
+    END;
+
+    LOCAL PROCEDURE UserIsNotValidForWebhookSubscription@36(UserSecurityID@1000 : GUID) : Boolean;
+    VAR
+      WebhookManagement@1002 : Codeunit 5377;
+    BEGIN
+      EXIT(NOT WebhookManagement.IsValidNotificationRunAsUser(UserSecurityID));
+    END;
+
+    LOCAL PROCEDURE CurrentUserHasPermissionsForWebhookSubscription@6() : Boolean;
+    VAR
+      Contact@1004 : Record 5050;
+      Customer@1003 : Record 18;
+    BEGIN
+      EXIT(Customer.WRITEPERMISSION AND Contact.WRITEPERMISSION)
+    END;
+
+    [External]
+    PROCEDURE TrySetWebhookSubscriptionUserAsCurrentUser@32() : GUID;
+    VAR
+      MarketingSetup@1005 : Record 5079;
+    BEGIN
+      IF NOT MarketingSetup.GET THEN
+        MarketingSetup.INSERT(TRUE);
+
+      IF UserIsNotValidForWebhookSubscription(MarketingSetup."WebHook Run Notification As") THEN
+        IF CurrentUserHasPermissionsForWebhookSubscription THEN
+          IF MarketingSetup.TrySetWebhookSubscriptionUser(USERSECURITYID) THEN
+            MarketingSetup.MODIFY(TRUE);
+
+      EXIT(MarketingSetup."WebHook Run Notification As");
+    END;
+
+    [External]
+    PROCEDURE GetCustomerTemplate@1(ContactType@1000 : 'Company,Person') : Code[10];
+    VAR
+      MarketingSetup@1001 : Record 5079;
+    BEGIN
+      MarketingSetup.GET;
+
+      CASE ContactType OF
+        ContactType::Company:
+          EXIT(MarketingSetup."Cust. Template Company Code");
+        ContactType::Person:
+          EXIT(MarketingSetup."Cust. Template Person Code");
+      END
     END;
 
     BEGIN

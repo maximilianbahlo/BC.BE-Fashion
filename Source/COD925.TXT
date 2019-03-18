@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -36,6 +36,7 @@
       Text002@1019 : TextConst '@@@=starts with "Due Date";DEU=muss ausgefüllt sein, wenn eine Menge reserviert ist.;ENU=must be filled in when a quantity is reserved';
       Text003@1018 : TextConst '@@@=starts with some field name;DEU=darf nicht geändert werden, wenn eine Menge reserviert ist.;ENU=must not be changed when a quantity is reserved';
 
+    [External]
     PROCEDURE CreateReservation@1(VAR AssemblyHeader@1000 : Record 900;Description@1001 : Text[50];ExpectedReceiptDate@1002 : Date;Quantity@1006 : Decimal;QuantityBase@1003 : Decimal;ForSerialNo@1004 : Code[20];ForLotNo@1005 : Code[20]);
     VAR
       ShipmentDate@1007 : Date;
@@ -79,6 +80,13 @@
       SetFromType := 0;
     END;
 
+    [External]
+    PROCEDURE CreateReservation2@6(VAR AssemblyHeader@1000 : Record 900;Description@1001 : Text[50];ExpectedReceiptDate@1002 : Date;Quantity@1006 : Decimal;QuantityBase@1003 : Decimal);
+    BEGIN
+      CreateReservation(AssemblyHeader,Description,ExpectedReceiptDate,Quantity,QuantityBase,'','');
+    END;
+
+    [External]
     PROCEDURE CreateReservationSetFrom@9(TrackingSpecificationFrom@1000 : Record 336);
     BEGIN
       WITH TrackingSpecificationFrom DO BEGIN
@@ -104,26 +112,26 @@
       EXIT(1);
     END;
 
+    [External]
     PROCEDURE SetBinding@15(Binding@1000 : ' ,Order-to-Order');
     BEGIN
       CreateReservEntry.SetBinding(Binding);
     END;
 
+    [External]
     PROCEDURE SetDisallowCancellation@24(DisallowCancellation@1000 : Boolean);
     BEGIN
       CreateReservEntry.SetDisallowCancellation(DisallowCancellation);
     END;
 
+    [External]
     PROCEDURE FilterReservFor@12(VAR FilterReservEntry@1000 : Record 337;AssemblyHeader@1001 : Record 900);
     BEGIN
-      FilterReservEntry.SETRANGE("Source Type",DATABASE::"Assembly Header");
-      FilterReservEntry.SETRANGE("Source Subtype",AssemblyHeader."Document Type");
-      FilterReservEntry.SETRANGE("Source ID",AssemblyHeader."No.");
-      FilterReservEntry.SETRANGE("Source Batch Name",'');
-      FilterReservEntry.SETRANGE("Source Prod. Order Line",0);
-      FilterReservEntry.SETRANGE("Source Ref. No.",0);
+      FilterReservEntry.SetSourceFilter(DATABASE::"Assembly Header",AssemblyHeader."Document Type",AssemblyHeader."No.",0,FALSE);
+      FilterReservEntry.SetSourceFilter2('',0);
     END;
 
+    [External]
     PROCEDURE FindReservEntry@4(AssemblyHeader@1000 : Record 900;VAR ReservEntry@1001 : Record 337) : Boolean;
     BEGIN
       ReservEngineMgt.InitFilterAndSortingLookupFor(ReservEntry,FALSE);
@@ -144,6 +152,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE UpdatePlanningFlexibility@5(VAR AssemblyHeader@1000 : Record 900);
     VAR
       ReservEntry@1001 : Record 337;
@@ -152,6 +161,7 @@
         ReservEntry.MODIFYALL("Planning Flexibility",AssemblyHeader."Planning Flexibility");
     END;
 
+    [External]
     PROCEDURE ReservEntryExist@16(AssemblyHeader@1000 : Record 900) : Boolean;
     VAR
       ReservEntry@1002 : Record 337;
@@ -162,6 +172,7 @@
       EXIT(NOT ReservEntry.ISEMPTY);
     END;
 
+    [External]
     PROCEDURE DeleteLine@11(VAR AssemblyHeader@1000 : Record 900);
     BEGIN
       WITH AssemblyHeader DO BEGIN
@@ -175,6 +186,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE VerifyChange@59(VAR NewAssemblyHeader@1000 : Record 900;VAR OldAssemblyHeader@1001 : Record 900);
     VAR
       ReservEntry@1002 : Record 337;
@@ -233,6 +245,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE VerifyQuantity@13(VAR NewAssemblyHeader@1000 : Record 900;VAR OldAssemblyHeader@1001 : Record 900);
     BEGIN
       WITH NewAssemblyHeader DO BEGIN
@@ -249,12 +262,14 @@
       END;
     END;
 
+    [External]
     PROCEDURE Caption@30(AssemblyHeader@1001 : Record 900) CaptionText@1000 : Text[80];
     BEGIN
       CaptionText :=
         STRSUBSTNO('%1 %2',AssemblyHeader."Document Type",AssemblyHeader."No.");
     END;
 
+    [External]
     PROCEDURE CallItemTracking@2(VAR AssemblyHeader@1000 : Record 900);
     VAR
       TrackingSpecification@1001 : Record 336;
@@ -266,6 +281,7 @@
       ItemTrackingLines.RUNMODAL;
     END;
 
+    [External]
     PROCEDURE DeleteLineConfirm@3(VAR AssemblyHeader@1000 : Record 900) : Boolean;
     BEGIN
       WITH AssemblyHeader DO BEGIN
@@ -280,6 +296,7 @@
       EXIT(DeleteItemTracking);
     END;
 
+    [External]
     PROCEDURE UpdateItemTrackingAfterPosting@10(AssemblyHeader@1000 : Record 900);
     VAR
       ReservEntry@1003 : Record 337;
@@ -287,14 +304,13 @@
     BEGIN
       // Used for updating Quantity to Handle and Quantity to Invoice after posting
       ReservEngineMgt.InitFilterAndSortingLookupFor(ReservEntry,FALSE);
-      ReservEntry.SETRANGE("Source Type",DATABASE::"Assembly Header");
-      ReservEntry.SETRANGE("Source Subtype",AssemblyHeader."Document Type");
-      ReservEntry.SETRANGE("Source ID",AssemblyHeader."No.");
-      ReservEntry.SETRANGE("Source Batch Name",'');
-      ReservEntry.SETRANGE("Source Prod. Order Line",0);
+      ReservEntry.SetSourceFilter(
+        DATABASE::"Assembly Header",AssemblyHeader."Document Type",AssemblyHeader."No.",-1,FALSE);
+      ReservEntry.SetSourceFilter2('',0);
       CreateReservEntry.UpdateItemTrackingAfterPosting(ReservEntry);
     END;
 
+    [External]
     PROCEDURE TransferAsmHeaderToItemJnlLine@32(VAR AssemblyHeader@1000 : Record 900;VAR ItemJnlLine@1001 : Record 83;TransferQty@1002 : Decimal;CheckApplToItemEntry@1004 : Boolean) : Decimal;
     VAR
       OldReservEntry@1003 : Record 337;
@@ -305,17 +321,13 @@
       IF NOT FindReservEntry(AssemblyHeader,OldReservEntry) THEN
         EXIT(TransferQty);
 
-      ItemJnlLine.TESTFIELD("Item No.",AssemblyHeader."Item No.");
-      ItemJnlLine.TESTFIELD("Variant Code",AssemblyHeader."Variant Code");
-      ItemJnlLine.TESTFIELD("Location Code",AssemblyHeader."Location Code");
+      ItemJnlLine.TestItemFields(AssemblyHeader."Item No.",AssemblyHeader."Variant Code",AssemblyHeader."Location Code");
 
       OldReservEntry.Lock;
 
       IF ReservEngineMgt.InitRecordSet(OldReservEntry) THEN BEGIN
         REPEAT
-          OldReservEntry.TESTFIELD("Item No.",AssemblyHeader."Item No.");
-          OldReservEntry.TESTFIELD("Variant Code",AssemblyHeader."Variant Code");
-          OldReservEntry.TESTFIELD("Location Code",AssemblyHeader."Location Code");
+          OldReservEntry.TestItemFields(AssemblyHeader."Item No.",AssemblyHeader."Variant Code",AssemblyHeader."Location Code");
           IF CheckApplToItemEntry AND
              (OldReservEntry."Reservation Status" = OldReservEntry."Reservation Status"::Reservation)
           THEN BEGIN

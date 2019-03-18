@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00,NAVDACH10.00;
+    Version List=NAVW111.00,NAVDACH11.00;
   }
   PROPERTIES
   {
@@ -41,6 +41,7 @@
     { 113 ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Code an, der mit aus einem IC-Fibu-Buch.-Blatt gebuchten Posten verknüpft ist.;
                            ENU=Specifies the code linked to entries that are posted from an intercompany general journal.];
+                ApplicationArea=#Intercompany;
                 SourceExpr="IC General Journal" }
 
     { 4   ;2   ;Field     ;
@@ -118,6 +119,7 @@
     { 5   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Herkunftscode an, der Posten zugeordnet ist, die im Cashflowvorschlag gebucht werden.;
                            ENU=Specifies the source code assigned to entries that are posted from the cash flow worksheet.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Cash Flow Worksheet" }
 
     { 17  ;2   ;Field     ;
@@ -163,11 +165,13 @@
     { 69  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Code an, der mit Posten verknüpft ist, die aus einer Mahnung gebucht werden.;
                            ENU=Specifies the code linked to entries that are posted from a Reminder.];
+                ApplicationArea=#Advanced;
                 SourceExpr=Reminder }
 
     { 67  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Code an, der mit Posten verknüpft ist, die aus einer Zinsrechnung gebucht werden.;
                            ENU=Specifies the code linked to entries that are posted from a Finance Charge Memo.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Finance Charge Memo" }
 
     { 24  ;2   ;Field     ;
@@ -217,10 +221,27 @@
                 SourceExpr="Compress Vend. Ledger" }
 
     { 1140002;2;Field     ;
-                ToolTipML=[DEU=Gibt den Quellcode an, der mit Posten verknüpft ist, die aus einem Lieferanmahnungskopf gebucht werden.;
+                ToolTipML=[DEU=Gibt den Quellcode an, der mit Posten verknüpft ist, die aus einem Lieferbenachrichtigungskopf gebucht werden.;
                            ENU=Specifies the source code linked to entries that are posted from a Delivery Reminder Header.];
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr="Delivery Reminder" }
+
+    { 21  ;1   ;Group     ;
+                CaptionML=[DEU=Mitarbeiter;
+                           ENU=Employees];
+                GroupType=Group }
+
+    { 23  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Code an, der mit Posten verknüpft ist, die im Fenster "Mitarbeiterposten ausgleichen" gebucht werden.;
+                           ENU=Specifies the code linked to entries that are posted from the Apply Employee Entries window.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Employee Entry Application" }
+
+    { 19  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Code an, der den Posten zugeordnet ist, die im Fenster "Mitarbeiterpostenausgleich aufheben" gebucht werden.;
+                           ENU=Specifies the code assigned to entries that are posted from the Unapply Employee Entries window.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Unapplied Empl. Entry Appln." }
 
     { 1904162201;1;Group  ;
                 CaptionML=[DEU=Lager;
@@ -239,8 +260,9 @@
                 SourceExpr="Item Journal" }
 
     { 49  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt den Code an, der mit den aus einem Umlagerungs Buch.-Blatt gebuchten Posten verknüpft ist.;
-                           ENU=Specifies the code linked to entries that are posted from an Item Reclass. Journal.];
+                ToolTipML=[DEU=Gibt den Herkunftscode an, der in Buch.-Blättern zur Artikelumlage verwendet werden soll.;
+                           ENU=Specifies the source code to use in item reclassification journals.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Item Reclass. Journal" }
 
     { 51  ;2   ;Field     ;
@@ -282,6 +304,7 @@
     { 3   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Code an, der mit den Posten verknüpft ist, die aus Montageaufträgen gebucht werden.;
                            ENU=Specifies the code that is linked to entries that are posted with assembly orders.];
+                ApplicationArea=#Assembly;
                 SourceExpr=Assembly }
 
     { 1140004;2;Field     ;
@@ -405,6 +428,7 @@
     { 125 ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Code an, der mit den Posten verknüpft ist, die aus einem Produktions Buch.-Blatt gebucht werden.;
                            ENU=Specifies the code that is linked to the entries that are posted from a production journal.];
+                ApplicationArea=#Manufacturing;
                 SourceExpr="Production Journal" }
 
     { 1902138501;1;Group  ;
@@ -424,36 +448,43 @@
     { 111 ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Code für das Logistik Artikel Buch.-Blatt an.;
                            ENU=Specifies the code for the Warehouse Item Journal.];
+                ApplicationArea=#Warehouse;
                 SourceExpr="Whse. Item Journal" }
 
     { 97  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Code für das Logistik Umlag. Buch.-Blatt an.;
                            ENU=Specifies the code for the Whse. Reclassification Journal.];
+                ApplicationArea=#Warehouse;
                 SourceExpr="Whse. Reclassification Journal" }
 
     { 115 ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Code für das Logistik Inventur Buch.-Blatt an.;
                            ENU=Specifies the code for the Whse. Phys. Invt. Journal.];
+                ApplicationArea=#Warehouse;
                 SourceExpr="Whse. Phys. Invt. Journal" }
 
     { 95  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Code für die Einlagerung an.;
                            ENU=Specifies the code for the Warehouse Put-away.];
+                ApplicationArea=#Warehouse;
                 SourceExpr="Whse. Put-away" }
 
     { 99  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Code für die Kommissionierung an.;
                            ENU=Specifies the code for the Warehouse Pick.];
+                ApplicationArea=#Warehouse;
                 SourceExpr="Whse. Pick" }
 
     { 101 ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Code für die Lagerplatzumlagerung an.;
                            ENU=Specifies the code for the Warehouse movement.];
+                ApplicationArea=#Warehouse;
                 SourceExpr="Whse. Movement" }
 
     { 117 ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Code an, der mit den Posten verknüpft ist, die durch die Stapelverarbeitung "Datumskompr. Lagerplatzposten" gebucht werden.;
                            ENU=Specifies the code linked to entries that are posted using the Date Compress Whse. Entries batch job.];
+                ApplicationArea=#Warehouse;
                 SourceExpr="Compress Whse. Entries" }
 
     { 7   ;1   ;Group     ;

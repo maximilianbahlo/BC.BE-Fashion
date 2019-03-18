@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -250,6 +250,7 @@
       "Capacity (Effective)" := ROUND("Capacity (Total)" * Efficiency / 100,WorkCenter."Calendar Rounding Precision");
     END;
 
+    [External]
     PROCEDURE Caption@3() : Text[100];
     BEGIN
       IF "Capacity Type" = "Capacity Type"::"Machine Center" THEN BEGIN
@@ -272,6 +273,7 @@
       "Ending Date-Time" := CREATEDATETIME(Date,"Ending Time");
     END;
 
+    [External]
     PROCEDURE SetCapacityFilters@4(CapType@1000 : Option;CapNo@1001 : Code[20]);
     BEGIN
       RESET;

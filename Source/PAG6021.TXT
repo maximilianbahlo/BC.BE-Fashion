@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -24,21 +24,25 @@
     { 2   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Titel der Ressource im Servicegebiet an.;
                            ENU=Specifies the title of the resource located in the service zone.];
+                ApplicationArea=#Service;
                 SourceExpr="Resource No." }
 
     { 4   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Code für das Servicegebiet an, in dem sich die Ressource befindet. Eine Ressource kann sich in mehreren Servicegebieten gleichzeitig befinden.;
                            ENU=Specifies the code of the service zone where the resource will be located. A resource can be located in more than one zone at a time.];
+                ApplicationArea=#Service;
                 SourceExpr="Service Zone Code" }
 
     { 6   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt das Startdatum der Ressource im Servicegebiet an.;
                            ENU=Specifies the starting date when the resource is located in the service zone.];
+                ApplicationArea=#Service;
                 SourceExpr="Starting Date" }
 
     { 8   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt eine Beschreibung der Zuordnung der Ressource zum Servicegebiet an.;
                            ENU=Specifies a description of the resource's assignment to the service zone.];
+                ApplicationArea=#Service;
                 SourceExpr=Description }
 
     { 1900000007;0;Container;

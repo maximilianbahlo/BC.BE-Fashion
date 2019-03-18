@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=21.12.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00.00.19846;
   }
   PROPERTIES
   {
@@ -73,17 +73,22 @@
                 GroupType=Repeater }
 
     { 6   ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt eine Nummer für den Mitarbeiter an.;
-                           ENU=Specifies a number for the employee.];
+                ToolTipML=[DEU=Gibt die Nummer des beteiligten Postens oder Datensatz entsprechend der festgelegten Nummernserie an.;
+                           ENU=Specifies the number of the involved entry or record, according to the specified number series.];
+                ApplicationArea=#Advanced;
                 SourceExpr="No." }
 
     { 2   ;2   ;Field     ;
                 CaptionML=[DEU=Vollständiger Name;
                            ENU=Full Name];
+                ToolTipML=[DEU=Gibt den vollständigen Namen des Mitarbeiters für die registrierte Personalausstattung an (Fahrzeuge, Computer, Kreditkarten usw.).;
+                           ENU=Specifies the full name of the employee, relating to the miscellaneous articles (cars, computers, credit cards, and so on) that you have registered.];
+                ApplicationArea=#Advanced;
                 SourceExpr=FullName }
 
     { 1012;2   ;Field     ;
                 Name=Field1;
+                ApplicationArea=#Advanced;
                 BlankZero=Yes;
                 SourceExpr=MATRIX_CellData[1];
                 CaptionClass='3,' + MATRIX_CaptionSet[1];
@@ -95,6 +100,7 @@
 
     { 1013;2   ;Field     ;
                 Name=Field2;
+                ApplicationArea=#Advanced;
                 BlankZero=Yes;
                 SourceExpr=MATRIX_CellData[2];
                 CaptionClass='3,' + MATRIX_CaptionSet[2];
@@ -106,6 +112,7 @@
 
     { 1014;2   ;Field     ;
                 Name=Field3;
+                ApplicationArea=#Advanced;
                 BlankZero=Yes;
                 SourceExpr=MATRIX_CellData[3];
                 CaptionClass='3,' + MATRIX_CaptionSet[3];
@@ -117,6 +124,7 @@
 
     { 1015;2   ;Field     ;
                 Name=Field4;
+                ApplicationArea=#Advanced;
                 BlankZero=Yes;
                 SourceExpr=MATRIX_CellData[4];
                 CaptionClass='3,' + MATRIX_CaptionSet[4];
@@ -128,6 +136,7 @@
 
     { 1016;2   ;Field     ;
                 Name=Field5;
+                ApplicationArea=#Advanced;
                 BlankZero=Yes;
                 SourceExpr=MATRIX_CellData[5];
                 CaptionClass='3,' + MATRIX_CaptionSet[5];
@@ -139,6 +148,7 @@
 
     { 1017;2   ;Field     ;
                 Name=Field6;
+                ApplicationArea=#Advanced;
                 BlankZero=Yes;
                 SourceExpr=MATRIX_CellData[6];
                 CaptionClass='3,' + MATRIX_CaptionSet[6];
@@ -150,6 +160,7 @@
 
     { 1018;2   ;Field     ;
                 Name=Field7;
+                ApplicationArea=#Advanced;
                 BlankZero=Yes;
                 SourceExpr=MATRIX_CellData[7];
                 CaptionClass='3,' + MATRIX_CaptionSet[7];
@@ -161,6 +172,7 @@
 
     { 1019;2   ;Field     ;
                 Name=Field8;
+                ApplicationArea=#Advanced;
                 BlankZero=Yes;
                 SourceExpr=MATRIX_CellData[8];
                 CaptionClass='3,' + MATRIX_CaptionSet[8];
@@ -172,6 +184,7 @@
 
     { 1020;2   ;Field     ;
                 Name=Field9;
+                ApplicationArea=#Advanced;
                 BlankZero=Yes;
                 SourceExpr=MATRIX_CellData[9];
                 CaptionClass='3,' + MATRIX_CaptionSet[9];
@@ -183,6 +196,7 @@
 
     { 1021;2   ;Field     ;
                 Name=Field10;
+                ApplicationArea=#Advanced;
                 BlankZero=Yes;
                 SourceExpr=MATRIX_CellData[10];
                 CaptionClass='3,' + MATRIX_CaptionSet[10];
@@ -194,6 +208,7 @@
 
     { 1050;2   ;Field     ;
                 Name=Field11;
+                ApplicationArea=#Advanced;
                 BlankZero=Yes;
                 SourceExpr=MATRIX_CellData[11];
                 CaptionClass='3,' + MATRIX_CaptionSet[11];
@@ -205,6 +220,7 @@
 
     { 1052;2   ;Field     ;
                 Name=Field12;
+                ApplicationArea=#Advanced;
                 BlankZero=Yes;
                 SourceExpr=MATRIX_CellData[12];
                 CaptionClass='3,' + MATRIX_CaptionSet[12];
@@ -216,6 +232,7 @@
 
     { 1054;2   ;Field     ;
                 Name=Field13;
+                ApplicationArea=#Advanced;
                 BlankZero=Yes;
                 SourceExpr=MATRIX_CellData[13];
                 CaptionClass='3,' + MATRIX_CaptionSet[13];
@@ -227,6 +244,7 @@
 
     { 1056;2   ;Field     ;
                 Name=Field14;
+                ApplicationArea=#Advanced;
                 BlankZero=Yes;
                 SourceExpr=MATRIX_CellData[14];
                 CaptionClass='3,' + MATRIX_CaptionSet[14];
@@ -238,6 +256,7 @@
 
     { 1058;2   ;Field     ;
                 Name=Field15;
+                ApplicationArea=#Advanced;
                 BlankZero=Yes;
                 SourceExpr=MATRIX_CellData[15];
                 CaptionClass='3,' + MATRIX_CaptionSet[15];
@@ -249,6 +268,7 @@
 
     { 1060;2   ;Field     ;
                 Name=Field16;
+                ApplicationArea=#Advanced;
                 BlankZero=Yes;
                 SourceExpr=MATRIX_CellData[16];
                 CaptionClass='3,' + MATRIX_CaptionSet[16];
@@ -260,6 +280,7 @@
 
     { 1062;2   ;Field     ;
                 Name=Field17;
+                ApplicationArea=#Advanced;
                 BlankZero=Yes;
                 SourceExpr=MATRIX_CellData[17];
                 CaptionClass='3,' + MATRIX_CaptionSet[17];
@@ -271,6 +292,7 @@
 
     { 1064;2   ;Field     ;
                 Name=Field18;
+                ApplicationArea=#Advanced;
                 BlankZero=Yes;
                 SourceExpr=MATRIX_CellData[18];
                 CaptionClass='3,' + MATRIX_CaptionSet[18];
@@ -282,6 +304,7 @@
 
     { 1066;2   ;Field     ;
                 Name=Field19;
+                ApplicationArea=#Advanced;
                 BlankZero=Yes;
                 SourceExpr=MATRIX_CellData[19];
                 CaptionClass='3,' + MATRIX_CaptionSet[19];
@@ -293,6 +316,7 @@
 
     { 1068;2   ;Field     ;
                 Name=Field20;
+                ApplicationArea=#Advanced;
                 BlankZero=Yes;
                 SourceExpr=MATRIX_CellData[20];
                 CaptionClass='3,' + MATRIX_CaptionSet[20];
@@ -304,6 +328,7 @@
 
     { 1070;2   ;Field     ;
                 Name=Field21;
+                ApplicationArea=#Advanced;
                 BlankZero=Yes;
                 SourceExpr=MATRIX_CellData[21];
                 CaptionClass='3,' + MATRIX_CaptionSet[21];
@@ -315,6 +340,7 @@
 
     { 1072;2   ;Field     ;
                 Name=Field22;
+                ApplicationArea=#Advanced;
                 BlankZero=Yes;
                 SourceExpr=MATRIX_CellData[22];
                 CaptionClass='3,' + MATRIX_CaptionSet[22];
@@ -326,6 +352,7 @@
 
     { 1074;2   ;Field     ;
                 Name=Field23;
+                ApplicationArea=#Advanced;
                 BlankZero=Yes;
                 SourceExpr=MATRIX_CellData[23];
                 CaptionClass='3,' + MATRIX_CaptionSet[23];
@@ -337,6 +364,7 @@
 
     { 1076;2   ;Field     ;
                 Name=Field24;
+                ApplicationArea=#Advanced;
                 BlankZero=Yes;
                 SourceExpr=MATRIX_CellData[24];
                 CaptionClass='3,' + MATRIX_CaptionSet[24];
@@ -348,6 +376,7 @@
 
     { 1078;2   ;Field     ;
                 Name=Field25;
+                ApplicationArea=#Advanced;
                 BlankZero=Yes;
                 SourceExpr=MATRIX_CellData[25];
                 CaptionClass='3,' + MATRIX_CaptionSet[25];
@@ -359,6 +388,7 @@
 
     { 1080;2   ;Field     ;
                 Name=Field26;
+                ApplicationArea=#Advanced;
                 BlankZero=Yes;
                 SourceExpr=MATRIX_CellData[26];
                 CaptionClass='3,' + MATRIX_CaptionSet[26];
@@ -370,6 +400,7 @@
 
     { 1082;2   ;Field     ;
                 Name=Field27;
+                ApplicationArea=#Advanced;
                 BlankZero=Yes;
                 SourceExpr=MATRIX_CellData[27];
                 CaptionClass='3,' + MATRIX_CaptionSet[27];
@@ -381,6 +412,7 @@
 
     { 1084;2   ;Field     ;
                 Name=Field28;
+                ApplicationArea=#Advanced;
                 BlankZero=Yes;
                 SourceExpr=MATRIX_CellData[28];
                 CaptionClass='3,' + MATRIX_CaptionSet[28];
@@ -392,6 +424,7 @@
 
     { 1086;2   ;Field     ;
                 Name=Field29;
+                ApplicationArea=#Advanced;
                 BlankZero=Yes;
                 SourceExpr=MATRIX_CellData[29];
                 CaptionClass='3,' + MATRIX_CaptionSet[29];
@@ -403,6 +436,7 @@
 
     { 1088;2   ;Field     ;
                 Name=Field30;
+                ApplicationArea=#Advanced;
                 BlankZero=Yes;
                 SourceExpr=MATRIX_CellData[30];
                 CaptionClass='3,' + MATRIX_CaptionSet[30];
@@ -414,6 +448,7 @@
 
     { 1090;2   ;Field     ;
                 Name=Field31;
+                ApplicationArea=#Advanced;
                 BlankZero=Yes;
                 SourceExpr=MATRIX_CellData[31];
                 CaptionClass='3,' + MATRIX_CaptionSet[31];
@@ -425,6 +460,7 @@
 
     { 1092;2   ;Field     ;
                 Name=Field32;
+                ApplicationArea=#Advanced;
                 BlankZero=Yes;
                 SourceExpr=MATRIX_CellData[32];
                 CaptionClass='3,' + MATRIX_CaptionSet[32];
@@ -442,7 +478,7 @@
       MiscArticleInformation@1001 : Record 5214;
       MATRIX_CurrentNoOfMatrixColumn@1036 : Integer;
       MATRIX_CellData@1037 : ARRAY [32] OF Boolean;
-      MATRIX_CaptionSet@1038 : ARRAY [32] OF Text[1024];
+      MATRIX_CaptionSet@1038 : ARRAY [32] OF Text[80];
       HasInfo@1000 : Boolean;
       Field1Visible@19069335 : Boolean INDATASET;
       Field2Visible@19014807 : Boolean INDATASET;
@@ -477,6 +513,7 @@
       Field31Visible@19056564 : Boolean INDATASET;
       Field32Visible@19017135 : Boolean INDATASET;
 
+    [External]
     PROCEDURE Load@1039(MatrixColumns1@1005 : ARRAY [32] OF Text[1024];VAR MatrixRecords1@1006 : ARRAY [32] OF Record 5213;CurrentNoOfMatrixColumns@1007 : Integer);
     BEGIN
       COPYARRAY(MATRIX_CaptionSet,MatrixColumns1,1);
@@ -503,6 +540,7 @@
       MATRIX_CellData[MATRIX_ColumnOrdinal] := HasInfo;
     END;
 
+    [External]
     PROCEDURE SetColumnVisibility@2();
     BEGIN
       Field1Visible := MATRIX_CurrentNoOfMatrixColumn >= 1;

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=23.11.17;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00.00.19421;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -52,7 +52,7 @@
                SourceExpr=FORMAT(TODAY,0,4) }
 
     { 6   ;1   ;Column  ;CompanyName         ;
-               SourceExpr=COMPANYNAME }
+               SourceExpr=COMPANYPROPERTY.DISPLAYNAME }
 
     { 8   ;1   ;Column  ;ItemTableCaptItemFilter;
                SourceExpr=TABLECAPTION + ': ' + ItemFilter }
@@ -258,6 +258,9 @@
                   Name=EndingDate;
                   CaptionML=[DEU=Enddatum;
                              ENU=Ending Date];
+                  ToolTipML=[DEU=Gibt das Enddatum für den Bericht an. Der Bericht rechnet von diesem Datum aus rückwärts und richtet drei Perioden der Länge ein, die im Feld "Periodenlänge" festgelegt wurde.;
+                             ENU=Specifies the end date of the report. The report calculates backwards from this date and sets up three periods of the length specified in the Period Length field.];
+                  ApplicationArea=#Advanced;
                   SourceExpr=PeriodStartDate[5];
                   OnValidate=BEGIN
                                IF PeriodStartDate[5] = 0D THEN
@@ -269,6 +272,9 @@
                   Name=PeriodLength;
                   CaptionML=[DEU=Periodenlänge;
                              ENU=Period Length];
+                  ToolTipML=[DEU=Gibt die Länge der drei Perioden im Bericht an.;
+                             ENU=Specifies the length of the three periods in the report.];
+                  ApplicationArea=#Advanced;
                   SourceExpr=PeriodLength;
                   OnValidate=BEGIN
                                IF FORMAT(PeriodLength) = '' THEN
@@ -363,7 +369,7 @@
   RDLDATA
   {
     <?xml version="1.0" encoding="utf-8"?>
-<Report xmlns:rd="http://schemas.microsoft.com/SQLServer/reporting/reportdesigner" xmlns="http://schemas.microsoft.com/sqlserver/reporting/2010/01/reportdefinition">
+<Report xmlns="http://schemas.microsoft.com/sqlserver/reporting/2016/01/reportdefinition" xmlns:rd="http://schemas.microsoft.com/SQLServer/reporting/reportdesigner">
   <AutoRefresh>0</AutoRefresh>
   <DataSources>
     <DataSource Name="DataSource">

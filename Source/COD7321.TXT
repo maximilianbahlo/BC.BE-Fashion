@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.11.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00.00.14199;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -180,7 +180,7 @@
         FindNextLineNo;
 
         REPEAT
-          IF NOT FindPutAwayLine(DATABASE::"Purchase Line","Document Type","Document No.","Line No.",0) THEN BEGIN
+          IF NOT NewWhseActivLine.ActivityExists(DATABASE::"Purchase Line","Document Type","Document No.","Line No.",0,0) THEN BEGIN
             IF "Document Type" = "Document Type"::Order THEN
               RemQtyToPutAway := "Qty. to Receive"
             ELSE
@@ -196,10 +196,7 @@
               NewWhseActivLine."Activity Type" := WhseActivHeader.Type;
               NewWhseActivLine."No." := WhseActivHeader."No.";
               NewWhseActivLine."Line No." := NextLineNo;
-              NewWhseActivLine."Source Type" := DATABASE::"Purchase Line";
-              NewWhseActivLine."Source Subtype" := "Document Type";
-              NewWhseActivLine."Source No." := "Document No.";
-              NewWhseActivLine."Source Line No." := "Line No.";
+              NewWhseActivLine.SetSource(DATABASE::"Purchase Line","Document Type","Document No.","Line No.",0);
               NewWhseActivLine."Location Code" := "Location Code";
               IF "Bin Code" = '' THEN
                 NewWhseActivLine."Bin Code" := GetDefaultBinCode("No.","Variant Code","Location Code")
@@ -232,6 +229,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE SetFilterPurchLine@17(VAR PurchLine@1000 : Record 39;PurchHeader@1001 : Record 38) : Boolean;
     BEGIN
       WITH PurchLine DO BEGIN
@@ -266,7 +264,7 @@
         FindNextLineNo;
 
         REPEAT
-          IF NOT FindPutAwayLine(DATABASE::"Sales Line","Document Type","Document No.","Line No.",0) THEN BEGIN
+          IF NOT NewWhseActivLine.ActivityExists(DATABASE::"Sales Line","Document Type","Document No.","Line No.",0,0) THEN BEGIN
             IF "Document Type" = "Document Type"::Order THEN
               RemQtyToPutAway := -"Qty. to Ship"
             ELSE
@@ -282,10 +280,7 @@
               NewWhseActivLine."Activity Type" := WhseActivHeader.Type;
               NewWhseActivLine."No." := WhseActivHeader."No.";
               NewWhseActivLine."Line No." := NextLineNo;
-              NewWhseActivLine."Source Type" := DATABASE::"Sales Line";
-              NewWhseActivLine."Source Subtype" := "Document Type";
-              NewWhseActivLine."Source No." := "Document No.";
-              NewWhseActivLine."Source Line No." := "Line No.";
+              NewWhseActivLine.SetSource(DATABASE::"Sales Line","Document Type","Document No.","Line No.",0);
               NewWhseActivLine."Location Code" := "Location Code";
               IF "Bin Code" = '' THEN
                 NewWhseActivLine."Bin Code" := GetDefaultBinCode("No.","Variant Code","Location Code")
@@ -318,6 +313,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE SetFilterSalesLine@21(VAR SalesLine@1000 : Record 37;SalesHeader@1001 : Record 36) : Boolean;
     BEGIN
       WITH SalesLine DO BEGIN
@@ -352,7 +348,7 @@
         FindNextLineNo;
 
         REPEAT
-          IF NOT FindPutAwayLine(DATABASE::"Transfer Line",1,"Document No.","Line No.",0) THEN BEGIN
+          IF NOT NewWhseActivLine.ActivityExists(DATABASE::"Transfer Line",1,"Document No.","Line No.",0,0) THEN BEGIN
             RemQtyToPutAway := "Qty. to Receive";
 
             ItemTrackingMgt.CheckWhseItemTrkgSetup("Item No.",SNRequired,LNRequired,FALSE);
@@ -365,10 +361,7 @@
               NewWhseActivLine."Activity Type" := WhseActivHeader.Type;
               NewWhseActivLine."No." := WhseActivHeader."No.";
               NewWhseActivLine."Line No." := NextLineNo;
-              NewWhseActivLine."Source Type" := DATABASE::"Transfer Line";
-              NewWhseActivLine."Source Subtype" := 1;
-              NewWhseActivLine."Source No." := "Document No.";
-              NewWhseActivLine."Source Line No." := "Line No.";
+              NewWhseActivLine.SetSource(DATABASE::"Transfer Line",1,"Document No.","Line No.",0);
               NewWhseActivLine."Source Document" := NewWhseActivLine."Source Document"::"Inbound Transfer";
               NewWhseActivLine."Location Code" := "Transfer-to Code";
               IF "Transfer-To Bin Code" = '' THEN
@@ -397,6 +390,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE SetFilterTransferLine@22(VAR TransferLine@1000 : Record 5741;TransferHeader@1001 : Record 5740) : Boolean;
     BEGIN
       WITH TransferLine DO BEGIN
@@ -425,7 +419,7 @@
         FindNextLineNo;
 
         REPEAT
-          IF NOT FindPutAwayLine(DATABASE::"Prod. Order Line",Status,"Prod. Order No.","Line No.",0) THEN BEGIN
+          IF NOT NewWhseActivLine.ActivityExists(DATABASE::"Prod. Order Line",Status,"Prod. Order No.","Line No.",0,0) THEN BEGIN
             RemQtyToPutAway := "Remaining Quantity";
 
             ItemTrackingMgt.CheckWhseItemTrkgSetup("Item No.",SNRequired,LNRequired,FALSE);
@@ -438,10 +432,7 @@
               NewWhseActivLine."Activity Type" := WhseActivHeader.Type;
               NewWhseActivLine."No." := WhseActivHeader."No.";
               NewWhseActivLine."Line No." := NextLineNo;
-              NewWhseActivLine."Source Type" := DATABASE::"Prod. Order Line";
-              NewWhseActivLine."Source Subtype" := Status;
-              NewWhseActivLine."Source No." := "Prod. Order No.";
-              NewWhseActivLine."Source Line No." := "Line No.";
+              NewWhseActivLine.SetSource(DATABASE::"Prod. Order Line",Status,"Prod. Order No.","Line No.",0);
               NewWhseActivLine."Location Code" := "Location Code";
               IF "Bin Code" = '' THEN
                 NewWhseActivLine."Bin Code" := GetDefaultBinCode("Item No.","Variant Code","Location Code")
@@ -471,6 +462,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE SetFilterProdOrderLine@15(VAR ProdOrderLine@1000 : Record 5406;ProdOrder@1001 : Record 5405) : Boolean;
     BEGIN
       WITH ProdOrderLine DO BEGIN
@@ -499,8 +491,10 @@
         FindNextLineNo;
 
         REPEAT
-          IF NOT FindPutAwayLine(DATABASE::"Prod. Order Component",Status,"Prod. Order No.","Prod. Order Line No.","Line No.") THEN
-            BEGIN
+          IF NOT
+             NewWhseActivLine.ActivityExists(
+               DATABASE::"Prod. Order Component",Status,"Prod. Order No.","Prod. Order Line No.","Line No.",0)
+          THEN BEGIN
             RemQtyToPutAway := -"Remaining Quantity";
 
             ItemTrackingMgt.CheckWhseItemTrkgSetup("Item No.",SNRequired,LNRequired,FALSE);
@@ -512,11 +506,7 @@
               NewWhseActivLine.INIT;
               NewWhseActivLine."Activity Type" := WhseActivHeader.Type;
               NewWhseActivLine."No." := WhseActivHeader."No.";
-              NewWhseActivLine."Source Type" := DATABASE::"Prod. Order Component";
-              NewWhseActivLine."Source Subtype" := Status;
-              NewWhseActivLine."Source No." := "Prod. Order No.";
-              NewWhseActivLine."Source Line No." := "Prod. Order Line No.";
-              NewWhseActivLine."Source Subline No." := "Line No.";
+              NewWhseActivLine.SetSource(DATABASE::"Prod. Order Component",Status,"Prod. Order No.","Prod. Order Line No.","Line No.");
               NewWhseActivLine."Location Code" := "Location Code";
               NewWhseActivLine."Item No." := "Item No.";
               NewWhseActivLine."Variant Code" := "Variant Code";
@@ -559,21 +549,6 @@
       END;
     END;
 
-    LOCAL PROCEDURE FindPutAwayLine@23(SourceType@1000 : Option;SourceSubType@1001 : Option;SourceNo@1002 : Code[20];SourceLineNo@1003 : Integer;SourceSubLineNo@1005 : Integer) : Boolean;
-    VAR
-      WhseActivLine@1004 : Record 5767;
-    BEGIN
-      WITH WhseActivLine DO BEGIN
-        SETCURRENTKEY("Source Type","Source Subtype","Source No.","Source Line No.","Source Subline No.");
-        SETRANGE("Source Type",SourceType);
-        SETRANGE("Source Subtype",SourceSubType);
-        SETRANGE("Source No.",SourceNo);
-        SETRANGE("Source Line No.",SourceLineNo);
-        SETRANGE("Source Subline No.",SourceSubLineNo);
-        EXIT(NOT ISEMPTY);
-      END;
-    END;
-
     LOCAL PROCEDURE FindNextLineNo@24();
     VAR
       WhseActivLine@1000 : Record 5767;
@@ -594,16 +569,11 @@
       ItemTrackMgt@1000 : Codeunit 6500;
     BEGIN
       WITH ReservEntry DO BEGIN
-        SETCURRENTKEY(
-          "Source ID","Source Ref. No.","Source Type","Source Subtype",
-          "Source Batch Name","Source Prod. Order Line");
-        SETRANGE("Source ID",DocNo);
-        SETRANGE("Source Type",SourceType);
-        SETRANGE("Source Subtype",DocType);
-        IF SourceType IN [DATABASE::"Prod. Order Line",DATABASE::"Transfer Line"] THEN
+        IF SourceType IN [DATABASE::"Prod. Order Line",DATABASE::"Transfer Line"] THEN BEGIN
+          SetSourceFilter(SourceType,DocType,DocNo,-1,TRUE);
           SETRANGE("Source Prod. Order Line",DocLineNo)
-        ELSE
-          SETRANGE("Source Ref. No.",DocLineNo);
+        END ELSE
+          SetSourceFilter(SourceType,DocType,DocNo,DocLineNo,TRUE);
         IF SNRequired THEN
           SETFILTER("Serial No.",'<>%1','');
         IF LNRequired THEN
@@ -623,16 +593,12 @@
         "Serial No." := '';
         "Expiration Date" := 0D;
         IF ReservationFound THEN BEGIN
-          "Serial No." := TempTrackingSpecification."Serial No.";
-          "Lot No." := TempTrackingSpecification."Lot No.";
-          "Expiration Date" := TempTrackingSpecification."Expiration Date";
+          CopyTrackingFromSpec(TempTrackingSpecification);
           VALIDATE(Quantity,CalcQty(TempTrackingSpecification."Qty. to Handle (Base)"));
           ReservationFound := FALSE;
         END ELSE
           IF (SNRequired OR LNRequired) AND (TempTrackingSpecification.NEXT <> 0) THEN BEGIN
-            "Serial No." := TempTrackingSpecification."Serial No.";
-            "Lot No." := TempTrackingSpecification."Lot No.";
-            "Expiration Date" := TempTrackingSpecification."Expiration Date";
+            CopyTrackingFromSpec(TempTrackingSpecification);
             VALIDATE(Quantity,CalcQty(TempTrackingSpecification."Qty. to Handle (Base)"));
           END ELSE
             VALIDATE(Quantity,PutAwayQty);
@@ -687,6 +653,7 @@
         Item.GET(ItemNo);
     END;
 
+    [External]
     PROCEDURE SetWhseRequest@5(NewWhseRequest@1000 : Record 5765;SetHideDialog@1001 : Boolean);
     BEGIN
       WhseRequest := NewWhseRequest;
@@ -694,6 +661,7 @@
       LineCreated := FALSE;
     END;
 
+    [External]
     PROCEDURE CheckSourceDoc@13(NewWhseRequest@1000 : Record 5765) : Boolean;
     VAR
       PurchLine@1001 : Record 39;
@@ -728,6 +696,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE AutoCreatePutAway@14(VAR WhseActivHeaderNew@1000 : Record 5766);
     BEGIN
       WhseActivHeader := WhseActivHeaderNew;

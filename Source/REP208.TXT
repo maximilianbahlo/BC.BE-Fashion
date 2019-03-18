@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.08.17;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00.00.18197;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -230,6 +230,18 @@
 
     { 36  ;3   ;Column  ;SelltoCustNo_SalesShptHeaderCaption;
                SourceExpr="Sales Shipment Header".FIELDCAPTION("Sell-to Customer No.") }
+
+    { 47  ;3   ;Column  ;OrderNoCaption_SalesShptHeader;
+               SourceExpr='Our Document No.' }
+
+    { 48  ;3   ;Column  ;OrderNo_SalesShptHeader;
+               SourceExpr="Sales Shipment Header"."Order No." }
+
+    { 49  ;3   ;Column  ;ExternalDocumentNoCaption_SalesShptHeader;
+               SourceExpr='Purchase Order No.' }
+
+    { 50  ;3   ;Column  ;ExternalDocumentNo_SalesShptHeader;
+               SourceExpr="Sales Shipment Header"."External Document No." }
 
     { 7574;3   ;DataItem;DimensionLoop1      ;
                DataItemTable=Table2000000026;
@@ -601,17 +613,26 @@
       { 1   ;2   ;Field     ;
                   CaptionML=[DEU=Anzahl Kopien;
                              ENU=No. of Copies];
+                  ToolTipML=[DEU=Gibt an, wie viele Kopien des Belegs gedruckt werden sollen.;
+                             ENU=Specifies how many copies of the document to print.];
+                  ApplicationArea=#Advanced;
                   SourceExpr=NoOfCopies }
 
       { 2   ;2   ;Field     ;
                   CaptionML=[DEU=Interne Informationen anzeigen;
                              ENU=Show Internal Information];
+                  ToolTipML=[DEU=Gibt an, ob der Beleg interne Informationen anzeigt.;
+                             ENU=Specifies if the document shows internal information.];
+                  ApplicationArea=#Advanced;
                   SourceExpr=ShowInternalInfo }
 
       { 4   ;2   ;Field     ;
                   Name=LogInteraction;
                   CaptionML=[DEU=Aktivität protokollieren;
                              ENU=Log Interaction];
+                  ToolTipML=[DEU=Gibt an, ob die Berichte erfasst werden sollen, die Sie als Aktivitäten drucken.;
+                             ENU=Specifies if you want to record the reports that you print as interactions.];
+                  ApplicationArea=#Advanced;
                   SourceExpr=LogInteraction;
                   Enabled=LogInteractionEnable }
 
@@ -619,17 +640,26 @@
                   Name=Show Correction Lines;
                   CaptionML=[DEU=Korrekturzeilen anzeigen;
                              ENU=Show Correction Lines];
+                  ToolTipML=[DEU=Gibt an, ob die Korrekturzeilen bei einer rückgängig gemachten Mengenbuchung im Bericht angezeigt werden.;
+                             ENU=Specifies if the correction lines of an undoing of quantity posting will be shown on the report.];
+                  ApplicationArea=#Advanced;
                   SourceExpr=ShowCorrectionLines }
 
       { 9   ;2   ;Field     ;
                   CaptionML=[DEU=Chargennr./Seriennr. Anhang anzeigen;
                              ENU=Show Serial/Lot Number Appendix];
+                  ToolTipML=[DEU=Gibt an, ob ein Anhang zum Verkaufslieferbericht gedruckt werden soll, der die Chargen- und Seriennummern der Lieferung anzeigt.;
+                             ENU=Specifies if you want to print an appendix to the sales shipment report showing the lot and serial numbers in the shipment.];
+                  ApplicationArea=#Advanced;
                   SourceExpr=ShowLotSN }
 
       { 3   ;2   ;Field     ;
                   Name=DisplayAsmInfo;
                   CaptionML=[DEU=Montagekomponenten anzeigen;
                              ENU=Show Assembly Components];
+                  ToolTipML=[DEU=Gibt an, ob der Bericht Informationen zu Komponenten enthalten soll, die in verknüpften Montageaufträgen verwendet wurden, die den/die verkauften Artikel bereitstellten.;
+                             ENU=Specifies if you want the report to include information about components that were used in linked assembly orders that supplied the item(s) being sold.];
+                  ApplicationArea=#Assembly;
                   SourceExpr=DisplayAssemblyInformation }
 
     }
@@ -758,7 +788,7 @@
   RDLDATA
   {
     <?xml version="1.0" encoding="utf-8"?>
-<Report xmlns:rd="http://schemas.microsoft.com/SQLServer/reporting/reportdesigner" xmlns:cl="http://schemas.microsoft.com/sqlserver/reporting/2010/01/componentdefinition" xmlns="http://schemas.microsoft.com/sqlserver/reporting/2010/01/reportdefinition">
+<Report xmlns="http://schemas.microsoft.com/sqlserver/reporting/2016/01/reportdefinition" xmlns:rd="http://schemas.microsoft.com/SQLServer/reporting/reportdesigner">
   <AutoRefresh>0</AutoRefresh>
   <DataSources>
     <DataSource Name="DataSource">
@@ -766,6 +796,7 @@
         <DataProvider>SQL</DataProvider>
         <ConnectString />
       </ConnectionProperties>
+      <rd:SecurityType>None</rd:SecurityType>
       <rd:DataSourceID>8d337ddc-36b3-41b9-8684-915a7e63de22</rd:DataSourceID>
     </DataSource>
   </DataSources>
@@ -919,6 +950,18 @@
         </Field>
         <Field Name="SelltoCustNo_SalesShptHeaderCaption">
           <DataField>SelltoCustNo_SalesShptHeaderCaption</DataField>
+        </Field>
+        <Field Name="OrderNoCaption_SalesShptHeader">
+          <DataField>OrderNoCaption_SalesShptHeader</DataField>
+        </Field>
+        <Field Name="OrderNo_SalesShptHeader">
+          <DataField>OrderNo_SalesShptHeader</DataField>
+        </Field>
+        <Field Name="ExternalDocumentNoCaption_SalesShptHeader">
+          <DataField>ExternalDocumentNoCaption_SalesShptHeader</DataField>
+        </Field>
+        <Field Name="ExternalDocumentNo_SalesShptHeader">
+          <DataField>ExternalDocumentNo_SalesShptHeader</DataField>
         </Field>
         <Field Name="DimText">
           <DataField>DimText</DataField>
@@ -4781,7 +4824,7 @@ Cstr(Fields!PageCaption.Value)
                 </Paragraph>
               </Paragraphs>
               <Top>5.41894cm</Top>
-              <Left>11.46387cm</Left>
+              <Left>11.46388cm</Left>
               <Height>11pt</Height>
               <Width>6.67244cm</Width>
               <ZIndex>11</ZIndex>
@@ -4809,7 +4852,7 @@ Cstr(Fields!PageCaption.Value)
                 </Paragraph>
               </Paragraphs>
               <Top>5.00686cm</Top>
-              <Left>11.46387cm</Left>
+              <Left>11.46388cm</Left>
               <Height>11pt</Height>
               <Width>6.67244cm</Width>
               <ZIndex>12</ZIndex>
@@ -4837,9 +4880,9 @@ Cstr(Fields!PageCaption.Value)
                 </Paragraph>
               </Paragraphs>
               <Top>4.61881cm</Top>
-              <Left>11.48658cm</Left>
+              <Left>11.46388cm</Left>
               <Height>11pt</Height>
-              <Width>6.64973cm</Width>
+              <Width>6.67244cm</Width>
               <ZIndex>13</ZIndex>
               <Style>
                 <VerticalAlign>Middle</VerticalAlign>
@@ -4865,7 +4908,7 @@ Cstr(Fields!PageCaption.Value)
                 </Paragraph>
               </Paragraphs>
               <Top>4.21345cm</Top>
-              <Left>11.46387cm</Left>
+              <Left>11.46388cm</Left>
               <Height>11pt</Height>
               <Width>6.67244cm</Width>
               <ZIndex>14</ZIndex>
@@ -4893,7 +4936,7 @@ Cstr(Fields!PageCaption.Value)
                 </Paragraph>
               </Paragraphs>
               <Top>3.8222cm</Top>
-              <Left>11.46387cm</Left>
+              <Left>11.46388cm</Left>
               <Height>11pt</Height>
               <Width>6.67244cm</Width>
               <ZIndex>15</ZIndex>
@@ -4921,7 +4964,7 @@ Cstr(Fields!PageCaption.Value)
                 </Paragraph>
               </Paragraphs>
               <Top>3.42003cm</Top>
-              <Left>11.46386cm</Left>
+              <Left>11.46387cm</Left>
               <Height>11pt</Height>
               <Width>6.67245cm</Width>
               <ZIndex>16</ZIndex>
@@ -4949,7 +4992,7 @@ Cstr(Fields!PageCaption.Value)
                 </Paragraph>
               </Paragraphs>
               <Top>2.64174cm</Top>
-              <Left>11.46386cm</Left>
+              <Left>11.46387cm</Left>
               <Height>11pt</Height>
               <Width>6.67245cm</Width>
               <ZIndex>17</ZIndex>
@@ -4972,10 +5015,10 @@ Cstr(Fields!PageCaption.Value)
                   <Style />
                 </Paragraph>
               </Paragraphs>
-              <Top>8.23196cm</Top>
-              <Left>11.48658cm</Left>
-              <Height>11pt</Height>
-              <Width>2.63119cm</Width>
+              <Top>8.19668cm</Top>
+              <Left>11.49561cm</Left>
+              <Height>12.00019pt</Height>
+              <Width>2.62217cm</Width>
               <ZIndex>18</ZIndex>
               <Style>
                 <VerticalAlign>Middle</VerticalAlign>
@@ -4998,10 +5041,10 @@ Cstr(Fields!PageCaption.Value)
                   <Style />
                 </Paragraph>
               </Paragraphs>
-              <Top>7.80862cm</Top>
-              <Left>11.48658cm</Left>
-              <Height>11pt</Height>
-              <Width>2.63119cm</Width>
+              <Top>7.77688cm</Top>
+              <Left>11.49561cm</Left>
+              <Height>11.89972pt</Height>
+              <Width>2.62217cm</Width>
               <ZIndex>19</ZIndex>
               <Style>
                 <VerticalAlign>Middle</VerticalAlign>
@@ -5025,9 +5068,9 @@ Cstr(Fields!PageCaption.Value)
                 </Paragraph>
               </Paragraphs>
               <Top>7.38882cm</Top>
-              <Left>11.48658cm</Left>
-              <Height>11pt</Height>
-              <Width>2.63119cm</Width>
+              <Left>11.49561cm</Left>
+              <Height>11.00013pt</Height>
+              <Width>2.62217cm</Width>
               <ZIndex>20</ZIndex>
               <Style>
                 <VerticalAlign>Middle</VerticalAlign>
@@ -5051,9 +5094,9 @@ Cstr(Fields!PageCaption.Value)
                 </Paragraph>
               </Paragraphs>
               <Top>7.00429cm</Top>
-              <Left>11.48658cm</Left>
+              <Left>11.49561cm</Left>
               <Height>11pt</Height>
-              <Width>2.63119cm</Width>
+              <Width>2.62217cm</Width>
               <ZIndex>21</ZIndex>
               <Style>
                 <VerticalAlign>Middle</VerticalAlign>
@@ -5077,9 +5120,9 @@ Cstr(Fields!PageCaption.Value)
                 </Paragraph>
               </Paragraphs>
               <Top>5.807cm</Top>
-              <Left>11.46386cm</Left>
+              <Left>11.49561cm</Left>
               <Height>11pt</Height>
-              <Width>2.65391cm</Width>
+              <Width>2.62217cm</Width>
               <ZIndex>22</ZIndex>
               <Style>
                 <VerticalAlign>Middle</VerticalAlign>
@@ -5105,7 +5148,7 @@ Cstr(Fields!PageCaption.Value)
                 </Paragraph>
               </Paragraphs>
               <Top>8.23196cm</Top>
-              <Left>14.11777cm</Left>
+              <Left>14.11778cm</Left>
               <Height>11pt</Height>
               <Width>4.06254cm</Width>
               <ZIndex>23</ZIndex>
@@ -5133,7 +5176,7 @@ Cstr(Fields!PageCaption.Value)
                 </Paragraph>
               </Paragraphs>
               <Top>7.80862cm</Top>
-              <Left>14.11777cm</Left>
+              <Left>14.11778cm</Left>
               <Height>11pt</Height>
               <Width>4.06254cm</Width>
               <ZIndex>24</ZIndex>
@@ -5161,7 +5204,7 @@ Cstr(Fields!PageCaption.Value)
                 </Paragraph>
               </Paragraphs>
               <Top>7.38882cm</Top>
-              <Left>14.11777cm</Left>
+              <Left>14.11778cm</Left>
               <Height>11pt</Height>
               <Width>4.06254cm</Width>
               <ZIndex>25</ZIndex>
@@ -5189,7 +5232,7 @@ Cstr(Fields!PageCaption.Value)
                 </Paragraph>
               </Paragraphs>
               <Top>7.00429cm</Top>
-              <Left>14.11777cm</Left>
+              <Left>14.11778cm</Left>
               <Height>11pt</Height>
               <Width>4.01854cm</Width>
               <ZIndex>26</ZIndex>
@@ -5217,7 +5260,7 @@ Cstr(Fields!PageCaption.Value)
                 </Paragraph>
               </Paragraphs>
               <Top>6.20735cm</Top>
-              <Left>14.11777cm</Left>
+              <Left>14.11778cm</Left>
               <Height>11pt</Height>
               <Width>4.06254cm</Width>
               <ZIndex>27</ZIndex>
@@ -5245,7 +5288,7 @@ Cstr(Fields!PageCaption.Value)
                 </Paragraph>
               </Paragraphs>
               <Top>5.807cm</Top>
-              <Left>14.11777cm</Left>
+              <Left>14.11778cm</Left>
               <Height>11pt</Height>
               <Width>4.01854cm</Width>
               <ZIndex>28</ZIndex>
@@ -5301,9 +5344,9 @@ Cstr(Fields!PageCaption.Value)
                 </Paragraph>
               </Paragraphs>
               <Top>9.06452cm</Top>
-              <Left>14.14952cm</Left>
+              <Left>14.11778cm</Left>
               <Height>11pt</Height>
-              <Width>3.98679cm</Width>
+              <Width>4.01854cm</Width>
               <ZIndex>30</ZIndex>
               <Style>
                 <VerticalAlign>Middle</VerticalAlign>
@@ -5329,7 +5372,7 @@ Cstr(Fields!PageCaption.Value)
               <Top>9.06452cm</Top>
               <Left>4.52583in</Left>
               <Height>11pt</Height>
-              <Width>2.6539cm</Width>
+              <Width>2.62217cm</Width>
               <ZIndex>31</ZIndex>
               <Style>
                 <VerticalAlign>Middle</VerticalAlign>
@@ -5355,9 +5398,9 @@ Cstr(Fields!PageCaption.Value)
                 </Paragraph>
               </Paragraphs>
               <Top>8.64824cm</Top>
-              <Left>14.14952cm</Left>
+              <Left>14.11778cm</Left>
               <Height>11pt</Height>
-              <Width>4.01854cm</Width>
+              <Width>4.05029cm</Width>
               <ZIndex>32</ZIndex>
               <Style>
                 <VerticalAlign>Middle</VerticalAlign>
@@ -5381,9 +5424,9 @@ Cstr(Fields!PageCaption.Value)
                 </Paragraph>
               </Paragraphs>
               <Top>8.64824cm</Top>
-              <Left>4.52227in</Left>
+              <Left>4.52583in</Left>
               <Height>11pt</Height>
-              <Width>2.65391cm</Width>
+              <Width>2.62217cm</Width>
               <ZIndex>33</ZIndex>
               <Style>
                 <VerticalAlign>Middle</VerticalAlign>
@@ -5434,9 +5477,9 @@ Cstr(Fields!PageCaption.Value)
                 </Paragraph>
               </Paragraphs>
               <Top>6.20735cm</Top>
-              <Left>3.71255cm</Left>
+              <Left>3.71256cm</Left>
               <Height>11pt</Height>
-              <Width>7.75132cm</Width>
+              <Width>7.77402cm</Width>
               <ZIndex>35</ZIndex>
               <Style>
                 <VerticalAlign>Middle</VerticalAlign>
@@ -5463,9 +5506,9 @@ Cstr(Fields!PageCaption.Value)
                 </Paragraph>
               </Paragraphs>
               <Top>6.60918cm</Top>
-              <Left>3.71255cm</Left>
+              <Left>3.71256cm</Left>
               <Height>11pt</Height>
-              <Width>7.75131cm</Width>
+              <Width>7.77403cm</Width>
               <ZIndex>36</ZIndex>
               <Style>
                 <VerticalAlign>Middle</VerticalAlign>
@@ -5489,7 +5532,7 @@ Cstr(Fields!PageCaption.Value)
                 </Paragraph>
               </Paragraphs>
               <Top>7.38882cm</Top>
-              <Left>3.74784cm</Left>
+              <Left>3.71256cm</Left>
               <Height>11pt</Height>
               <Width>7.77402cm</Width>
               <ZIndex>37</ZIndex>
@@ -5541,9 +5584,9 @@ Cstr(Fields!PageCaption.Value)
                 </Paragraph>
               </Paragraphs>
               <Top>7.00429cm</Top>
-              <Left>3.71255cm</Left>
+              <Left>3.71256cm</Left>
               <Height>11pt</Height>
-              <Width>7.77402cm</Width>
+              <Width>7.77403cm</Width>
               <ZIndex>39</ZIndex>
               <Style>
                 <VerticalAlign>Middle</VerticalAlign>
@@ -5568,7 +5611,7 @@ Cstr(Fields!PageCaption.Value)
               </Paragraphs>
               <Top>7.00429cm</Top>
               <Height>11pt</Height>
-              <Width>3.67727cm</Width>
+              <Width>3.71255cm</Width>
               <ZIndex>40</ZIndex>
               <Style>
                 <Border />
@@ -5595,7 +5638,7 @@ Cstr(Fields!PageCaption.Value)
                 </Paragraph>
               </Paragraphs>
               <Top>6.60918cm</Top>
-              <Left>14.11777cm</Left>
+              <Left>14.11778cm</Left>
               <Height>11pt</Height>
               <Width>4.01854cm</Width>
               <ZIndex>41</ZIndex>
@@ -5620,7 +5663,7 @@ Cstr(Fields!PageCaption.Value)
               <rd:DefaultName>Textbox4</rd:DefaultName>
               <Top>5.807cm</Top>
               <Height>10pt</Height>
-              <Width>11.46386cm</Width>
+              <Width>11.48657cm</Width>
               <ZIndex>42</ZIndex>
               <Style>
                 <Border>
@@ -5644,7 +5687,7 @@ Cstr(Fields!PageCaption.Value)
               </Paragraphs>
               <rd:DefaultName>Textbox4</rd:DefaultName>
               <Top>3.03332cm</Top>
-              <Left>11.46386cm</Left>
+              <Left>11.46387cm</Left>
               <Height>10pt</Height>
               <Width>6.71645cm</Width>
               <ZIndex>43</ZIndex>
@@ -5674,9 +5717,9 @@ Cstr(Fields!PageCaption.Value)
                 </Paragraph>
               </Paragraphs>
               <Top>6.20735cm</Top>
-              <Left>11.48658cm</Left>
+              <Left>11.49561cm</Left>
               <Height>11pt</Height>
-              <Width>2.65391cm</Width>
+              <Width>2.62217cm</Width>
               <ZIndex>44</ZIndex>
               <Style>
                 <Border>
@@ -5704,9 +5747,9 @@ Cstr(Fields!PageCaption.Value)
                 </Paragraph>
               </Paragraphs>
               <Top>6.60918cm</Top>
-              <Left>11.46386cm</Left>
+              <Left>11.49561cm</Left>
               <Height>11pt</Height>
-              <Width>2.65391cm</Width>
+              <Width>2.62217cm</Width>
               <ZIndex>45</ZIndex>
               <Style>
                 <Border>
@@ -5740,6 +5783,122 @@ Cstr(Fields!PageCaption.Value)
                 <Border>
                   <Style>None</Style>
                 </Border>
+              </Style>
+            </Textbox>
+            <Textbox Name="ExternalDocumentNoCaption_SalesShptHeader">
+              <CanGrow>true</CanGrow>
+              <KeepTogether>true</KeepTogether>
+              <Paragraphs>
+                <Paragraph>
+                  <TextRuns>
+                    <TextRun>
+                      <Value>=Fields!ExternalDocumentNoCaption_SalesShptHeader.Value</Value>
+                      <Style>
+                        <FontFamily>Segoe UI</FontFamily>
+                        <FontSize>8pt</FontSize>
+                      </Style>
+                    </TextRun>
+                  </TextRuns>
+                  <Style />
+                </Paragraph>
+              </Paragraphs>
+              <Top>7.77688cm</Top>
+              <Left>0cm</Left>
+              <Height>0.4198cm</Height>
+              <Width>3.71257cm</Width>
+              <ZIndex>47</ZIndex>
+              <Style>
+                <Border>
+                  <Style>None</Style>
+                </Border>
+                <VerticalAlign>Middle</VerticalAlign>
+              </Style>
+            </Textbox>
+            <Textbox Name="ExternalDocumentNo_SalesShptHeader">
+              <CanGrow>true</CanGrow>
+              <KeepTogether>true</KeepTogether>
+              <Paragraphs>
+                <Paragraph>
+                  <TextRuns>
+                    <TextRun>
+                      <Value>=Fields!ExternalDocumentNo_SalesShptHeader.Value</Value>
+                      <Style>
+                        <FontFamily>Segoe UI</FontFamily>
+                        <FontSize>8pt</FontSize>
+                      </Style>
+                    </TextRun>
+                  </TextRuns>
+                  <Style />
+                </Paragraph>
+              </Paragraphs>
+              <Top>7.77688cm</Top>
+              <Left>3.71256cm</Left>
+              <Height>0.4198cm</Height>
+              <Width>7.77403cm</Width>
+              <ZIndex>48</ZIndex>
+              <Style>
+                <Border>
+                  <Style>None</Style>
+                </Border>
+                <VerticalAlign>Middle</VerticalAlign>
+              </Style>
+            </Textbox>
+            <Textbox Name="OrderNo_SalesShptHeader">
+              <CanGrow>true</CanGrow>
+              <KeepTogether>true</KeepTogether>
+              <Paragraphs>
+                <Paragraph>
+                  <TextRuns>
+                    <TextRun>
+                      <Value>=Fields!OrderNo_SalesShptHeader.Value</Value>
+                      <Style>
+                        <FontFamily>Segoe UI</FontFamily>
+                        <FontSize>8pt</FontSize>
+                      </Style>
+                    </TextRun>
+                  </TextRuns>
+                  <Style />
+                </Paragraph>
+              </Paragraphs>
+              <Top>8.19668cm</Top>
+              <Left>3.71256cm</Left>
+              <Height>0.42334cm</Height>
+              <Width>7.77403cm</Width>
+              <ZIndex>49</ZIndex>
+              <Style>
+                <Border>
+                  <Style>None</Style>
+                </Border>
+                <VerticalAlign>Middle</VerticalAlign>
+              </Style>
+            </Textbox>
+            <Textbox Name="OrderNoCaption_SalesShptHeader">
+              <CanGrow>true</CanGrow>
+              <KeepTogether>true</KeepTogether>
+              <Paragraphs>
+                <Paragraph>
+                  <TextRuns>
+                    <TextRun>
+                      <Value>=Fields!OrderNoCaption_SalesShptHeader.Value</Value>
+                      <Style>
+                        <FontFamily>Segoe UI</FontFamily>
+                        <FontSize>8pt</FontSize>
+                      </Style>
+                    </TextRun>
+                  </TextRuns>
+                  <Style />
+                </Paragraph>
+              </Paragraphs>
+              <Top>8.19668cm</Top>
+              <Left>0.00001cm</Left>
+              <Height>0.42334cm</Height>
+              <Width>3.71256cm</Width>
+              <ZIndex>50</ZIndex>
+              <Style>
+                <Border>
+                  <Style>None</Style>
+                </Border>
+                <VerticalAlign>Middle</VerticalAlign>
               </Style>
             </Textbox>
           </ReportItems>

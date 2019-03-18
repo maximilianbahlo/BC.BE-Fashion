@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -22,6 +22,7 @@
                                  ENU=&Setup];
                       ToolTipML=[DEU=Richtet die Analyseart ein.;
                                  ENU=Set up the analysis type.];
+                      ApplicationArea=#SalesAnalysis,#PurchaseAnalysis;
                       RunObject=Page 7110;
                       Promoted=Yes;
                       Image=Setup;
@@ -39,16 +40,19 @@
     { 2   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Code der Analyseart an.;
                            ENU=Specifies the code of the analysis type.];
+                ApplicationArea=#SalesAnalysis,#PurchaseAnalysis;
                 SourceExpr=Code }
 
     { 4   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt eine Beschreibung der Analyseart an.;
                            ENU=Specifies a description of the analysis type.];
+                ApplicationArea=#SalesAnalysis,#PurchaseAnalysis;
                 SourceExpr=Name }
 
     { 6   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Wertart an, auf der die Analyseart basiert.;
                            ENU=Specifies the value type that the analysis type is based on.];
+                ApplicationArea=#SalesAnalysis,#PurchaseAnalysis;
                 SourceExpr="Value Type" }
 
     { 1900000007;0;Container;

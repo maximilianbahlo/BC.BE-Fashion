@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=23.01.17;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00.00.15052;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -37,6 +37,7 @@
         UNTIL (Opportunity.NEXT = 0) OR (I = 5);
     END;
 
+    [External]
     PROCEDURE DrillDown@31(VAR BusinessChartBuffer@1000 : Record 485;VAR TempOpportunity@1003 : TEMPORARY Record 5092);
     VAR
       Opportunity@1002 : Record 5092;
@@ -48,6 +49,7 @@
       END;
     END;
 
+    [Internal]
     PROCEDURE UpdateData@3(VAR BusinessChartBuffer@1000 : Record 485;VAR TempOpportunity@1005 : TEMPORARY Record 5092);
     VAR
       I@1002 : Integer;

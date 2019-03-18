@@ -2,14 +2,13 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=15.09.15;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW19.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
-    Permissions=TableData 5914=rimd,
-                TableData 5931=rimd;
+    Permissions=TableData 5914=rimd;
     OnRun=BEGIN
           END;
 
@@ -25,6 +24,7 @@
       Text005@1005 : TextConst 'DEU=Möchten Sie das Leihgerät %1 zurücknehmen?;ENU=Do you want to receive loaner %1?';
       Text006@1006 : TextConst 'DEU=Es ist kein Servicelieferungskopf im Filter vorhanden.\Filter: Auftragsnr.: %1\Möchten Sie das Leihgerät trotzdem annehmen?;ENU=There is no service shipment header within the filter.\Filters: order no.: %1\Do you want to receive the loaner anyway?';
 
+    [External]
     PROCEDURE LendLoaner@10(ServItemLine@1000 : Record 5901);
     VAR
       Loaner@1001 : Record 5913;
@@ -61,6 +61,7 @@
         ERROR(Text000,ServItemLine.FIELDCAPTION("Loaner No."));
     END;
 
+    [External]
     PROCEDURE ReceiveLoaner@11(VAR ServItemLine@1000 : Record 5901);
     VAR
       Loaner@1001 : Record 5913;
@@ -94,6 +95,7 @@
         ERROR(Text003,Loaner.TABLECAPTION);
     END;
 
+    [External]
     PROCEDURE ReceiveLoanerShipment@2(ServShipmentItemLine@1000 : Record 5989);
     VAR
       LoanerEntry@1002 : Record 5914;
@@ -156,6 +158,7 @@
         UNTIL ServShptHeader.NEXT = 0;
     END;
 
+    [External]
     PROCEDURE Receive@3(VAR Loaner@1000 : Record 5913);
     VAR
       ServItemLine@1002 : Record 5901;

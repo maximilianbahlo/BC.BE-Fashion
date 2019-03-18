@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=26.09.17;
+    Date=21.12.17;
     Time=12:00:00;
-    Version List=NAVW110.00.00.18609,OPP10.00;
+    Version List=NAVW111.00.00.19846;
   }
   PROPERTIES
   {
@@ -18,6 +18,7 @@
                  Contact@1001 : Record 5050;
                BEGIN
                  ContactActionVisible := Contact.READPERMISSION;
+                 SetNoFieldVisible;
                END;
 
     OnAfterGetRecord=BEGIN
@@ -38,25 +39,6 @@
                       CaptionML=[DEU=Bank&konto;
                                  ENU=&Bank Acc.];
                       Image=Bank }
-      { 5157802 ;2   ;Action    ;
-                      Name=OPplus;
-                      ShortCutKey=Ctrl+S;
-                      CaptionML=[DEU=OPplu&s;
-                                 ENU=OPplu&s];
-                      Promoted=Yes;
-                      PromotedIsBig=Yes;
-                      Image=ExtendedDataEntry;
-                      PromotedCategory=Process;
-                      OnAction=VAR
-                                 OPPTriggerMgt@5157804 : Codeunit 5158001;
-                                 RecRef@5157805 : RecordRef;
-                               BEGIN
-                                 // gbedv OPP ------------------------------------------------- BEGIN
-                                 RecRef.GETTABLE(Rec);
-                                 OPPTriggerMgt.OnOpenOPplusPage(RecRef);
-                                 // gbedv OPP ------------------------------------------------- END
-                               END;
-                                }
       { 42      ;2   ;Action    ;
                       ShortCutKey=F7;
                       CaptionML=[DEU=Statistik;
@@ -77,6 +59,9 @@
       { 43      ;2   ;Action    ;
                       CaptionML=[DEU=Be&merkungen;
                                  ENU=Co&mments];
+                      ToolTipML=[DEU=Zeigen Sie Bemerkungen an, oder fügen Sie sie dem Datensatz hinzu.;
+                                 ENU=View or add comments for the record.];
+                      ApplicationArea=#Advanced;
                       RunObject=Page 124;
                       RunPageLink=Table Name=CONST(Bank Account),
                                   No.=FIELD(No.);
@@ -85,8 +70,8 @@
                       ShortCutKey=Shift+Ctrl+D;
                       CaptionML=[DEU=Dimensionen;
                                  ENU=Dimensions];
-                      ToolTipML=[DEU=Zeigt Dimensionen an oder bearbeitet sie, wie etwa einen Bereich, ein Projekt oder eine Abteilung, die Sie Verkaufs- oder Einkaufsbelegen zuweisen können, um die Kosten zu verteilen und den Transaktionsverlauf zu analysieren.;
-                                 ENU=View or edits dimensions, such as area, project, or department, that you can assign to sales and purchase documents to distribute costs and analyze transaction history.];
+                      ToolTipML=[DEU=Zeigt Dimensionen an oder bearbeitet Dimensionen, wie etwa eines Bereichs, eines Projekts oder einer Abteilung, die Sie Verkaufs- oder Einkaufsbelegen zuweisen können, um die Kosten zu verteilen und den Transaktionsverlauf zu analysieren.;
+                                 ENU=View or edit dimensions, such as area, project, or department, that you can assign to sales and purchase documents to distribute costs and analyze transaction history.];
                       ApplicationArea=#Suite;
                       RunObject=Page 540;
                       RunPageLink=Table ID=CONST(270),
@@ -98,8 +83,8 @@
       { 52      ;2   ;Action    ;
                       CaptionML=[DEU=Saldo;
                                  ENU=Balance];
-                      ToolTipML=[DEU=Zeigen Sie eine nach verschiedenen Perioden aufgeschlüsselte Zusammenfassung des Bankkontosaldos an.;
-                                 ENU=View a summary of the bank account balance at different periods.];
+                      ToolTipML=[DEU=Zeigt eine nach verschiedenen Perioden aufgeschlüsselte Zusammenfassung des Bankkontosaldos an.;
+                                 ENU=View a summary of the bank account balance in different periods.];
                       ApplicationArea=#Basic,#Suite;
                       RunObject=Page 377;
                       RunPageLink=No.=FIELD(No.),
@@ -150,8 +135,8 @@
       { 56      ;2   ;Action    ;
                       CaptionML=[DEU=Ko&ntakt;
                                  ENU=C&ontact];
-                      ToolTipML=[DEU=Öffnen Sie die Liste der Geschäftskontakte.;
-                                 ENU=Open the list of business contacts.];
+                      ToolTipML=[DEU=Zeigt detaillierte Informationen über die Kontaktperson bei der Bank an, oder ermöglicht deren Bearbeitung.;
+                                 ENU=View or edit detailed information about the contact person at the bank.];
                       ApplicationArea=#All;
                       Visible=ContactActionVisible;
                       Image=ContactPerson;
@@ -198,8 +183,9 @@
       { 1906306803;1 ;Action    ;
                       CaptionML=[DEU=Liquidität;
                                  ENU=Receivables-Payables];
-                      ToolTipML=[DEU=Zeigen Sie eine Zusammenfassung der Forderungen gegenüber Debitoren und Verbindlichkeiten gegenüber Kreditoren an.;
-                                 ENU=View a summary of receivables for customers and payables for vendors.];
+                      ToolTipML=[DEU=Zeigt eine Übersicht über die Forderungen und Verbindlichkeiten für das Konto an, einschließlich fälliger Debitorensaldo- und Kreditorensaldobeträge.;
+                                 ENU=View a summary of the receivables and payables for the account, including customer and vendor balance due amounts.];
+                      ApplicationArea=#Advanced;
                       RunObject=Page 355;
                       Promoted=Yes;
                       Image=ReceivablesPayables;
@@ -270,8 +256,8 @@
       { 1906045504;1 ;Action    ;
                       CaptionML=[DEU=Zlg.-Ausg. Buch.-Blätter;
                                  ENU=Payment Journals];
-                      ToolTipML=[DEU=Erstellt eine Zahlungs-Buch.-Blattzeile für das Bankkonto, beispielsweise zum Buchen einer Zahlung.;
-                                 ENU=Create a payment journal line for the bank account, for example, to post a payment.];
+                      ToolTipML=[DEU=Öffnet die Liste der Zahlungsausgangs Buch.-Blätter, in denen Sie Zahlungen an Kreditoren registrieren können.;
+                                 ENU=Open the list of payment journals where you can register payments to vendors.];
                       ApplicationArea=#Basic,#Suite;
                       RunObject=Page 256;
                       Promoted=Yes;
@@ -298,7 +284,7 @@
                                  ENU=List];
                       ToolTipML=[DEU=Zeigt eine Liste allgemeiner Informationen zu Bankkonten wie Buchungsgruppe, Währungscode, Mindestsaldo und Saldo an.;
                                  ENU=View a list of general information about bank accounts, such as posting group, currency code, minimum balance, and balance.];
-                      ApplicationArea=#Basic,#Suite;
+                      ApplicationArea=#Advanced;
                       RunObject=Report 1402;
                       Promoted=Yes;
                       Image=Report;
@@ -309,7 +295,7 @@
                                  ENU=Detail Trial Balance];
                       ToolTipML=[DEU=Zeigt ein detailliertes Kontoblatt für ausgewählte Schecks an.;
                                  ENU=View a detailed trial balance for selected checks.];
-                      ApplicationArea=#Basic,#Suite;
+                      ApplicationArea=#Advanced;
                       RunObject=Report 1404;
                       Promoted=Yes;
                       Image=Report;
@@ -318,9 +304,9 @@
       { 1906306806;1 ;Action    ;
                       CaptionML=[DEU=Liquidität;
                                  ENU=Receivables-Payables];
-                      ToolTipML=[DEU=Zeigen Sie eine Zusammenfassung der Forderungen gegenüber Debitoren und Verbindlichkeiten gegenüber Kreditoren an.;
-                                 ENU=View a summary of receivables for customers and payables for vendors.];
-                      ApplicationArea=#Basic,#Suite;
+                      ToolTipML=[DEU=Zeigt eine Übersicht über die Forderungen und Verbindlichkeiten für das Konto an, einschließlich fälliger Debitorensaldo- und Kreditorensaldobeträge.;
+                                 ENU=View a summary of the receivables and payables for the account, including customer and vendor balance due amounts.];
+                      ApplicationArea=#Advanced;
                       RunObject=Report 5;
                       Image=Report;
                       PromotedCategory=Report }
@@ -329,7 +315,7 @@
                                  ENU=Check Details];
                       ToolTipML=[DEU=Zeigt ein detailliertes Kontoblatt für ausgewählte Schecks an.;
                                  ENU=View a detailed trial balance for selected checks.];
-                      ApplicationArea=#Basic,#Suite;
+                      ApplicationArea=#Advanced;
                       RunObject=Report 1406;
                       Promoted=Yes;
                       Image=Report;
@@ -348,11 +334,12 @@
                            ENU=General] }
 
     { 2   ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt die Nummer des Bankkontos an.;
-                           ENU=Specifies the number of the bank account.];
-                ApplicationArea=#Basic,#Suite;
+                ToolTipML=[DEU=Gibt die Nummer des beteiligten Postens oder Datensatz entsprechend der festgelegten Nummernserie an.;
+                           ENU=Specifies the number of the involved entry or record, according to the specified number series.];
+                ApplicationArea=#All;
                 SourceExpr="No.";
-                Importance=Promoted;
+                Importance=Additional;
+                Visible=NoFieldVisible;
                 OnAssistEdit=BEGIN
                                IF AssistEdit(xRec) THEN
                                  CurrPage.UPDATE;
@@ -384,8 +371,8 @@
                 Importance=Promoted }
 
     { 20  ;2   ;Field     ;
-                ToolTipML=[DEU=Legt einen Suchnamen für das Bankkonto fest.;
-                           ENU=Specifies a search name for the bank account.];
+                ToolTipML=[DEU=Gibt einen alternativen Namen an, den Sie zur Suche nach dem fraglichen Datensatz verwenden können, wenn Sie sich nicht an den Wert im Feld "Name" erinnern können.;
+                           ENU=Specifies an alternate name that you can use to search for the record in question when you cannot remember the value in the Name field.];
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr="Search Name";
                 Visible=FALSE }
@@ -419,8 +406,8 @@
                 Importance=Additional }
 
     { 28  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt an, dass Transaktionen mit dem Bankkonto nicht gebucht werden können.;
-                           ENU=Specifies that transactions with the bank account cannot be posted.];
+                ToolTipML=[DEU=Gibt an, dass der dazugehörige Datensatz nicht in Transaktionen gebucht werden kann, weil er gesperrt ist, z. B. ein Debitor, der als zahlungsunfähig deklariert wurde, oder ein Artikel, der sich in Quarantäne befindet.;
+                           ENU=Specifies that the related record is blocked from being posted in transactions, for example a customer that is declared insolvent or an item that is placed in quarantine.];
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr=Blocked }
 
@@ -584,6 +571,7 @@
                 SourceExpr="Fax No." }
 
     { 68  ;2   ;Field     ;
+                ExtendedDatatype=E-Mail;
                 ToolTipML=[DEU=Gibt die mit dem Bankkonto verbundene E-Mail-Adresse an.;
                            ENU=Specifies the email address associated with the bank account.];
                 ApplicationArea=#Basic,#Suite;
@@ -591,8 +579,8 @@
                 Importance=Promoted }
 
     { 70  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt die mit dem Bankkonto verbundene Homepage an.;
-                           ENU=Specifies the home page address associated with the bank account.];
+                ToolTipML=[DEU=Gibt die Website der Bank an.;
+                           ENU=Specifies the bank web site.];
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr="Home Page" }
 
@@ -743,19 +731,17 @@
       Linked@1004 : Boolean;
       OnlineBankAccountLinkingErr@1003 : TextConst 'DEU=Das Bankkonto muss mit einem Onlinebankkonto verknüpft werden.\\Wählen Sie den Link zur Onlinebankkontoaktion.;ENU=You must link the bank account to an online bank account.\\Choose the Link to Online Bank Account action.';
       ShowBankLinkingActions@1005 : Boolean;
+      NoFieldVisible@1007 : Boolean;
       OnlineFeedStatementStatus@1006 : 'Not Linked,Linked,Linked and Auto. Bank Statement Enabled';
 
+    LOCAL PROCEDURE SetNoFieldVisible@13();
+    VAR
+      DocumentNoVisibility@1000 : Codeunit 1400;
     BEGIN
-    {
-      -----------------------------------------------------
-      (c) gbedv, OPplus, All rights reserved
+      NoFieldVisible := DocumentNoVisibility.BankAccountNoIsVisible;
+    END;
 
-      No.  Date       changed
-      -----------------------------------------------------
-      OPP  01.11.16   OPplus Modules
-                      - New Action added
-      -----------------------------------------------------
-    }
+    BEGIN
     END.
   }
 }

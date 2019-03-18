@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=23.02.17;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00.00.15601;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -25,6 +25,7 @@
       MultiLevel@1005 : Boolean;
       NextWhereUsedEntryNo@1006 : Integer;
 
+    [External]
     PROCEDURE FindRecord@2(Which@1000 : Text[30];VAR WhereUsedList2@1001 : Record 99000790) : Boolean;
     BEGIN
       WhereUsedList.COPY(WhereUsedList2);
@@ -35,6 +36,7 @@
       EXIT(TRUE);
     END;
 
+    [External]
     PROCEDURE NextRecord@3(Steps@1000 : Integer;VAR WhereUsedList2@1001 : Record 99000790) : Integer;
     VAR
       CurrentSteps@1002 : Integer;
@@ -47,6 +49,7 @@
       EXIT(CurrentSteps);
     END;
 
+    [External]
     PROCEDURE WhereUsedFromItem@4(Item@1000 : Record 27;CalcDate@1001 : Date;NewMultiLevel@1002 : Boolean);
     BEGIN
       WhereUsedList.DELETEALL;
@@ -56,6 +59,7 @@
       BuildWhereUsedList(1,Item."No.",CalcDate,1,1);
     END;
 
+    [External]
     PROCEDURE WhereUsedFromProdBOM@5(ProdBOM@1000 : Record 99000771;CalcDate@1001 : Date;NewMultiLevel@1002 : Boolean);
     BEGIN
       WhereUsedList.DELETEALL;

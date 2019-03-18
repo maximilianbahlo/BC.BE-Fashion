@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=21.12.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00.00.19846;
   }
   PROPERTIES
   {
@@ -22,18 +22,21 @@
                 GroupType=Repeater }
 
     { 2   ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt die Zollposition für den Artikel an.;
-                           ENU=Specifies the tariff number for the item.];
+                ToolTipML=[DEU=Gibt die Nummer des beteiligten Postens oder Datensatz entsprechend der festgelegten Nummernserie an.;
+                           ENU=Specifies the number of the involved entry or record, according to the specified number series.];
+                ApplicationArea=#Basic,#Suite,#Advanced;
                 SourceExpr="No." }
 
     { 4   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt eine Beschreibung des Artikels an.;
                            ENU=Specifies a description of the item.];
+                ApplicationArea=#Basic,#Suite,#Advanced;
                 SourceExpr=Description }
 
     { 6   ;2   ;Field     ;
                 ToolTipML=[DEU=Legt fest, ob die Zollbehörden Angaben zu besonderen Mengen und Maßeinheiten für den Artikel verlangen.;
                            ENU=Specifies whether the customs and tax authorities require information about quantity and unit of measure for this item.];
+                ApplicationArea=#Basic,#Suite,#Advanced;
                 SourceExpr="Supplementary Units" }
 
     { 1900000007;0;Container;

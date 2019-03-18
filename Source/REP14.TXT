@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -154,7 +154,7 @@
                                  }
 
     { 6   ;2   ;Column  ;COMPANYNAME         ;
-               SourceExpr=COMPANYNAME }
+               SourceExpr=COMPANYPROPERTY.DISPLAYNAME }
 
     { 3   ;2   ;Column  ;STRSUBSTNO_Text009_ConsolidStartDate_ConsolidEndDate_;
                SourceExpr=STRSUBSTNO(Text009,ConsolidStartDate,ConsolidEndDate) }
@@ -398,6 +398,9 @@
                   Name=StartingDate;
                   CaptionML=[DEU=Startdatum;
                              ENU=Starting Date];
+                  ToolTipML=[DEU=Gibt das erste Datum in der Periode an, ab dem die Posten der Konzernmandanten getestet werden sollen. Gilt für ein Konzernmandant ein anderes Geschäftsjahr als für den konsolidierten Mandant, müssen dessen Start- und Enddatumsangaben in der Tabelle "Konzernmandant" eingegeben werden.;
+                             ENU=Specifies the first date in the period from which the business units' entries will be tested. If a business unit has a different fiscal year than the consolidated company, its starting and ending dates must be entered in the Business Unit table.];
+                  ApplicationArea=#Suite;
                   ClosingDates=Yes;
                   SourceExpr=ConsolidStartDate }
 
@@ -405,6 +408,9 @@
                   Name=EndingDate;
                   CaptionML=[DEU=Enddatum;
                              ENU=Ending Date];
+                  ToolTipML=[DEU=Gibt das letzte Datum der Periode an, bis zu dem die Posten des Konzernmandanten getestet werden sollen.;
+                             ENU=Specifies the last date in the period from which the business units' entries will be tested.];
+                  ApplicationArea=#Suite;
                   ClosingDates=Yes;
                   SourceExpr=ConsolidEndDate }
 
@@ -416,8 +422,9 @@
                   Name=CopyDimensions;
                   CaptionML=[DEU=Dimensionen kopieren;
                              ENU=Copy Dimensions];
-                  ToolTipML=[DEU=Legt Dimensionen fest, die kopiert werden können.;
-                             ENU=Specifies dimensions, which be copied.];
+                  ToolTipML=[DEU=Gibt die Dimensionen an, die kopiert werden sollen.;
+                             ENU=Specifies dimensions that are to be copied.];
+                  ApplicationArea=#Suite;
                   SourceExpr=ColumnDim;
                   Editable=FALSE;
                   OnAssistEdit=BEGIN
@@ -467,7 +474,7 @@
       GLEntryAddedToDataset@1001 : Boolean;
       ErrorText@1047 : ARRAY [100] OF Text[250];
       Text020@1037 : TextConst 'DEU=%1 für diese %2 ist auf %3 gesetzt, aber in %2 ist kein %4 eingerichtet.;ENU=%1 for this %2 is set to %3, but there is no %4 set up in the %2.';
-      Text021@1040 : TextConst 'DEU=Innerhalb der Niederlassung (%5) gibt es zwei Sachkonten %1 und %4, die sich auf denselben %2 beziehen, aber einen anderen %3 haben.;ENU="Within the Subsidiary (%5), there are two G/L Accounts: %1 and %4; which refer to the same %2, but with a different %3."';
+      Text021@1040 : TextConst 'DEU=Innerhalb der Niederlassung (%5) gibt es zwei Sachkonten (%1 und %4), die sich dasselbe %2 beziehen, aber eine andere %3 haben.;ENU="Within the Subsidiary (%5), there are two G/L Accounts: %1 and %4; which refer to the same %2, but with a different %3."';
       Text022@1039 : TextConst 'DEU=%1 %2, referenziert durch Niederlassung (%5) %3 %4, ist nicht in der konsolidierten Tabelle %3 vorhanden.;ENU=%1 %2, referenced by Subsidiary (%5) %3 %4, does not exist in the Consolidated %3 table.';
       Text023@1038 : TextConst 'DEU=Niederlassung (%7) %1 %2 muss denselben %3 als konsolidierten %1%4 haben.  (%5 <> %6);ENU=Subsidiary (%7) %1 %2 must have the same %3 as Consolidated %1 %4.  (%5 <> %6)';
       Text031@1049 : TextConst 'DEU=%1 darf nicht leer sein, wenn %2 nicht leer ist (in Mandant %3).;ENU=%1 must not be empty when %2 is not empty, in company %3.';
@@ -478,6 +485,7 @@
       Selected_dimensions_will_be_copied_CaptionLbl@6666 : TextConst 'DEU=Ausgewählte Dimensionen werden kopiert.;ENU=Selected dimensions will be copied.';
       Errors_in_Business_Unit_CaptionLbl@4945 : TextConst 'DEU=Fehler in Konzernmandant:;ENU=Errors in Business Unit:';
       Errors_in_this_G_L_Account_CaptionLbl@7882 : TextConst 'DEU=Fehler in diesem Sachkonto:;ENU=Errors in this G/L Account:';
+      AccountDoesNotExistTxt@1002 : TextConst '@@@=%1 is G/L Account, %2 is G/L Account No., %3 Business Unit;DEU=%1 %2, referenziert durch Niederlassung (%3), ist nicht in der konsolidierten Tabelle %1 vorhanden.;ENU=%1 %2 referenced by Subsidiary (%3) does not exist in the Consolidated %1 table.';
 
     LOCAL PROCEDURE AddError@7(Text@1000 : Text[250]);
     BEGIN
@@ -524,36 +532,51 @@
         "G/L Account".FIND('=');
       END;
       // Then, test for conflicts between subsidiary and parent (consolidated)
-      IF "G/L Account"."Consol. Debit Acc." <> '' THEN
+      IF "G/L Account"."Consol. Debit Acc." <> '' THEN BEGIN
         IF NOT ConsolidGLAcc.GET("G/L Account"."Consol. Debit Acc.") THEN
           AddError(STRSUBSTNO(
               Text022,
               "G/L Account".FIELDCAPTION("Consol. Debit Acc."),"G/L Account"."Consol. Debit Acc.",
               "G/L Account".TABLECAPTION,"G/L Account"."No.","Business Unit".TABLECAPTION))
         ELSE
-          IF "G/L Account"."Consol. Translation Method" <> ConsolidGLAcc."Consol. Translation Method" THEN
-            AddError(STRSUBSTNO(
-                Text023,
-                "G/L Account".TABLECAPTION,"G/L Account"."No.",
-                "G/L Account".FIELDCAPTION("Consol. Translation Method"),ConsolidGLAcc."No.",
-                "G/L Account"."Consol. Translation Method",ConsolidGLAcc."Consol. Translation Method",
-                "Business Unit".TABLECAPTION));
+          CheckConsolTranslationMethod;
+      END ELSE
+        IF NOT ConsolidGLAcc.GET(AccountToTest."No.") THEN
+          AddError(STRSUBSTNO(
+              AccountDoesNotExistTxt,
+              "G/L Account".TABLECAPTION,"G/L Account"."No.","Business Unit".TABLECAPTION))
+        ELSE
+          CheckConsolTranslationMethod;
+
       IF "G/L Account"."Consol. Debit Acc." = "G/L Account"."Consol. Credit Acc." THEN
         EXIT;
-      IF "G/L Account"."Consol. Credit Acc." <> '' THEN
+
+      IF "G/L Account"."Consol. Credit Acc." <> '' THEN BEGIN
         IF NOT ConsolidGLAcc.GET("G/L Account"."Consol. Credit Acc.") THEN
           AddError(STRSUBSTNO(
               Text022,
               "G/L Account".FIELDCAPTION("Consol. Credit Acc."),"G/L Account"."Consol. Credit Acc.",
               "G/L Account".TABLECAPTION,"G/L Account"."No.","Business Unit".TABLECAPTION))
         ELSE
-          IF "G/L Account"."Consol. Translation Method" <> ConsolidGLAcc."Consol. Translation Method" THEN
-            AddError(STRSUBSTNO(
-                Text023,
-                "G/L Account".TABLECAPTION,"G/L Account"."No.",
-                "G/L Account".FIELDCAPTION("Consol. Translation Method"),ConsolidGLAcc."No.",
-                "G/L Account"."Consol. Translation Method",ConsolidGLAcc."Consol. Translation Method",
-                "Business Unit".TABLECAPTION));
+          CheckConsolTranslationMethod;
+      END ELSE
+        IF NOT ConsolidGLAcc.GET(AccountToTest."No.") THEN
+          AddError(STRSUBSTNO(
+              AccountDoesNotExistTxt,
+              "G/L Account".TABLECAPTION,"G/L Account"."No.","Business Unit".TABLECAPTION))
+        ELSE
+          CheckConsolTranslationMethod;
+    END;
+
+    LOCAL PROCEDURE CheckConsolTranslationMethod@3();
+    BEGIN
+      IF "G/L Account"."Consol. Translation Method" <> ConsolidGLAcc."Consol. Translation Method" THEN
+        AddError(STRSUBSTNO(
+            Text023,
+            "G/L Account".TABLECAPTION,"G/L Account"."No.",
+            "G/L Account".FIELDCAPTION("Consol. Translation Method"),ConsolidGLAcc."No.",
+            "G/L Account"."Consol. Translation Method",ConsolidGLAcc."Consol. Translation Method",
+            "Business Unit".TABLECAPTION));
     END;
 
     BEGIN
@@ -562,7 +585,7 @@
   RDLDATA
   {
     <?xml version="1.0" encoding="utf-8"?>
-<Report xmlns:rd="http://schemas.microsoft.com/SQLServer/reporting/reportdesigner" xmlns="http://schemas.microsoft.com/sqlserver/reporting/2010/01/reportdefinition">
+<Report xmlns="http://schemas.microsoft.com/sqlserver/reporting/2016/01/reportdefinition" xmlns:rd="http://schemas.microsoft.com/SQLServer/reporting/reportdesigner">
   <AutoRefresh>0</AutoRefresh>
   <DataSources>
     <DataSource Name="DataSource">

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -24,7 +24,6 @@
       O365GettingStarted@1001 : Record 1309;
       CompanyInformationMgt@1002 : Codeunit 1306;
       PermissionManager@1003 : Codeunit 9002;
-      SessionID@1000 : Integer;
     BEGIN
       IF NOT GUIALLOWED THEN
         EXIT;
@@ -35,9 +34,13 @@
       IF NOT PermissionManager.SoftwareAsAService THEN
         EXIT;
 
-      SessionID := 0;
-      IF O365GettingStarted.ISEMPTY THEN
-        STARTSESSION(SessionID,CODEUNIT::"Sys. Warmup Test Runner");
+      IF NOT O365GettingStarted.ISEMPTY THEN
+        EXIT;
+
+      IF NOT TASKSCHEDULER.CANCREATETASK THEN
+        EXIT;
+
+      TASKSCHEDULER.CREATETASK(CODEUNIT::"Sys. Warmup Test Runner",0,TRUE,COMPANYNAME,CURRENTDATETIME + 10000); // Add 10s
     END;
 
     BEGIN

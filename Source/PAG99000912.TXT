@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=21.12.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00.00.19846;
   }
   PROPERTIES
   {
@@ -25,6 +25,9 @@
       { 23      ;2   ;Action    ;
                       CaptionML=[DEU=Be&merkungen;
                                  ENU=Co&mments];
+                      ToolTipML=[DEU=Zeigen Sie Bemerkungen an, oder fügen Sie sie dem Datensatz hinzu.;
+                                 ENU=View or add comments for the record.];
+                      ApplicationArea=#Manufacturing;
                       RunObject=Page 99000838;
                       RunPageLink=Status=FIELD(Status),
                                   Prod. Order No.=FIELD(No.);
@@ -36,17 +39,20 @@
                                  ENU=Dimensions];
                       ToolTipML=[DEU=Anzeigen oder Bearbeiten von Dimensionen, wie etwa eines Bereichs, eines Projekts oder einer Abteilung, die Sie Verkaufs- oder Einkaufsbelegen zuweisen können, um die Kosten zu verteilen und den Transaktionsverlauf zu analysieren.;
                                  ENU=View or edit dimensions, such as area, project, or department, that you can assign to sales and purchase documents to distribute costs and analyze transaction history.];
+                      ApplicationArea=#Dimensions;
                       Image=Dimensions;
                       OnAction=BEGIN
                                  ShowDocDim;
                                  CurrPage.SAVERECORD;
                                END;
                                 }
-      { 27      ;2   ;Separator  }
       { 46      ;2   ;Action    ;
                       ShortCutKey=F7;
                       CaptionML=[DEU=Statistik;
                                  ENU=Statistics];
+                      ToolTipML=[DEU=Zeigt statistische Informationen für den Datensatz an, wie etwa den Wert der gebuchten Posten.;
+                                 ENU=View statistical information, such as the value of posted entries, for the record.];
+                      ApplicationArea=#Manufacturing;
                       RunObject=Page 99000816;
                       RunPageLink=Status=FIELD(Status),
                                   No.=FIELD(No.),
@@ -64,6 +70,9 @@
                       Ellipsis=Yes;
                       CaptionML=[DEU=Ak&tualisieren;
                                  ENU=Re&fresh];
+                      ToolTipML=[DEU=Änderungen am Fertigungsauftragskopf berechnen, ohne einzelne Stücklistenebenen zu berücksichtigen. Mithilfe der Funktion werden die Werte der Komponentenzeilen und Arbeitsgänge berechnet und initiiert, die auf den definierten Stammdaten in der zugehörigen Fertigungsstückliste und im zugehörigen Arbeitsplan basieren und der Auftragsmenge und dem Fälligkeitsdatum im Kopf des Fertigungsauftrags entsprechen.;
+                                 ENU=Calculate changes made to the production order header without involving production BOM levels. The function calculates and initiates the values of the component lines and routing lines based on the master data defined in the assigned production BOM and routing, according to the order quantity and due date on the production order's header.];
+                      ApplicationArea=#Manufacturing;
                       Promoted=Yes;
                       Image=Refresh;
                       PromotedCategory=Process;
@@ -79,6 +88,9 @@
                       Ellipsis=Yes;
                       CaptionML=[DEU=&Neu planen;
                                  ENU=Re&plan];
+                      ToolTipML=[DEU=Änderungen berechnen, die an Komponenten und Arbeitsgängen vorgenommen werden. Dabei werden Artikel auf niedrigeren Ebenen der Fertigungsstückliste berücksichtigt, für die ggf. neue Fertigungsaufträge erstellt werden.;
+                                 ENU=Calculate changes made to components and routings lines including items on lower production BOM levels for which it may generate new production orders.];
+                      ApplicationArea=#Planning;
                       Promoted=Yes;
                       Image=Replan;
                       PromotedCategory=Process;
@@ -90,10 +102,12 @@
                                  REPORT.RUNMODAL(REPORT::"Replan Production Order",TRUE,TRUE,ProdOrder);
                                END;
                                 }
-      { 7       ;2   ;Separator  }
       { 21      ;2   ;Action    ;
                       CaptionML=[DEU=S&tatus ändern;
                                  ENU=Change &Status];
+                      ToolTipML=[DEU=Den Status des Fertigungsauftrags ändern, z. B. "Freigegeben".;
+                                 ENU=Change the production order to another status, such as Released.];
+                      ApplicationArea=#Manufacturing;
                       Promoted=Yes;
                       Image=ChangeStatus;
                       PromotedCategory=Process;
@@ -106,6 +120,9 @@
                       Ellipsis=Yes;
                       CaptionML=[DEU=Einstan&dspreis aktualisieren;
                                  ENU=&Update Unit Cost];
+                      ToolTipML=[DEU=Aktualisiert die Kosten des übergeordneten Artikels mit den Änderungen der Fertigungsstückliste oder des Arbeitsplans.;
+                                 ENU=Update the cost of the parent item per changes to the production BOM or routing.];
+                      ApplicationArea=#Manufacturing;
                       Image=UpdateUnitCost;
                       OnAction=VAR
                                  ProdOrder@1001 : Record 5405;
@@ -116,11 +133,13 @@
                                  REPORT.RUNMODAL(REPORT::"Update Unit Cost",TRUE,TRUE,ProdOrder);
                                END;
                                 }
-      { 6       ;2   ;Separator  }
       { 62      ;2   ;Action    ;
                       Ellipsis=Yes;
                       CaptionML=[DEU=FA-Beleg &kopieren;
                                  ENU=C&opy Prod. Order Document];
+                      ToolTipML=[DEU=Informationen eines bestehenden Fertigungsauftrags in einen neuen Fertigungsauftrag kopieren. Dies kann unabhängig vom Status des Fertigungsauftrags erfolgen. Sie können zum Beispiel von einem freigegebenen Fertigungsauftrag in einen neuen geplanten Fertigungsauftrag kopieren. Beachten Sie, dass Sie vor dem Kopieren einen neuen Datensatz erstellen müssen.;
+                                 ENU=Copy information from an existing production order record to a new one. This can be done regardless of the status type of the production order. You can, for example, copy from a released production order to a new planned production order. Note that before you start to copy, you have to create the new record.];
+                      ApplicationArea=#Manufacturing;
                       Image=CopyDocument;
                       OnAction=BEGIN
                                  CopyProdOrderDoc.SetProdOrder(Rec);
@@ -141,8 +160,9 @@
 
     { 2   ;2   ;Field     ;
                 Lookup=No;
-                ToolTipML=[DEU=Gibt die Nummer des Fertigungsauftrags an.;
-                           ENU=Specifies the number of the production order.];
+                ToolTipML=[DEU=Gibt die Nummer des beteiligten Postens oder Datensatz entsprechend der festgelegten Nummernserie an.;
+                           ENU=Specifies the number of the involved entry or record, according to the specified number series.];
+                ApplicationArea=#Manufacturing;
                 SourceExpr="No.";
                 Importance=Promoted;
                 OnAssistEdit=BEGIN
@@ -154,17 +174,20 @@
     { 10  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Beschreibung des Fertigungsauftrags an.;
                            ENU=Specifies the description of the production order.];
+                ApplicationArea=#Manufacturing;
                 SourceExpr=Description;
                 Importance=Promoted }
 
     { 14  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt einen zusätzlichen Teil der Beschreibung des Fertigungsauftrags an.;
                            ENU=Specifies an additional part of the production order description.];
+                ApplicationArea=#Manufacturing;
                 SourceExpr="Description 2" }
 
     { 4   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Herkunftsart des Fertigungsauftrags an.;
                            ENU=Specifies the source type of the production order.];
+                ApplicationArea=#Manufacturing;
                 SourceExpr="Source Type";
                 OnValidate=BEGIN
                              IF xRec."Source Type" <> "Source Type" THEN
@@ -173,40 +196,48 @@
                             }
 
     { 8   ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt die Herkunftsnummer des Fertigungsauftrags an.;
-                           ENU=Specifies the source number of the production order.];
+                ToolTipML=[DEU=Gibt die Nummer des Quellbelegs an, von dem der Posten stammt.;
+                           ENU=Specifies the number of the source document that the entry originates from.];
+                ApplicationArea=#Manufacturing;
                 SourceExpr="Source No." }
 
     { 12  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Suchbegriff an.;
                            ENU=Specifies the search description.];
+                ApplicationArea=#Manufacturing;
                 SourceExpr="Search Description" }
 
     { 68  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Anzahl der Artikeleinheiten oder Fertigungsfamilien an, die Sie produzieren möchten (Fertigungsmenge).;
                            ENU=Specifies how many units of the item or the family to produce (production quantity).];
+                ApplicationArea=#Manufacturing;
                 SourceExpr=Quantity;
                 Importance=Promoted }
 
     { 36  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt das Fälligkeitsdatum des Fertigungsauftrags an.;
                            ENU=Specifies the due date of the production order.];
+                ApplicationArea=#Manufacturing;
                 SourceExpr="Due Date" }
 
     { 57  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die ID des Benutzers an, der für den Beleg verantwortlich ist.;
                            ENU=Specifies the ID of the user who is responsible for the document.];
+                ApplicationArea=#Manufacturing;
                 SourceExpr="Assigned User ID" }
 
     { 58  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt an, wann die Fertigungsauftragskarte zuletzt geändert wurde.;
                            ENU=Specifies when the production order card was last modified.];
+                ApplicationArea=#Manufacturing;
                 SourceExpr="Last Date Modified" }
 
     { 26  ;1   ;Part      ;
                 Name=ProdOrderLines;
+                ApplicationArea=#Manufacturing;
                 SubPageLink=Prod. Order No.=FIELD(No.);
-                PagePartID=Page99000913 }
+                PagePartID=Page99000913;
+                PartType=Page }
 
     { 1907170701;1;Group  ;
                 CaptionML=[DEU=Plan;
@@ -215,24 +246,28 @@
     { 28  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Startzeit des Fertigungsauftrags an.;
                            ENU=Specifies the starting time of the production order.];
+                ApplicationArea=#Manufacturing;
                 SourceExpr="Starting Time";
                 Importance=Promoted }
 
     { 30  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt das Startdatum des Fertigungsauftrags an.;
                            ENU=Specifies the starting date of the production order.];
+                ApplicationArea=#Manufacturing;
                 SourceExpr="Starting Date";
                 Importance=Promoted }
 
     { 32  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Endzeit des Fertigungsauftrags an.;
                            ENU=Specifies the ending time of the production order.];
+                ApplicationArea=#Manufacturing;
                 SourceExpr="Ending Time";
                 Importance=Promoted }
 
     { 34  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt das Enddatum des Fertigungsauftrags an.;
                            ENU=Specifies the ending date of the production order.];
+                ApplicationArea=#Manufacturing;
                 SourceExpr="Ending Date";
                 Importance=Promoted }
 
@@ -241,24 +276,28 @@
                            ENU=Posting] }
 
     { 81  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt die Lagerbuchungsgruppe an, damit die WIP dem richtigen Sachkonto zugeordnet wird.;
-                           ENU=Specifies the inventory posting group in order to assign the WIP to the correct general ledger account.];
+                ToolTipML=[DEU=Gibt Verknüpfungen zwischen den Geschäftstransaktionen, die für den Artikel gebucht wurden, und einem Lagerkonto in der Finanzbuchhaltung an, um Beträge für diese Artikelart zu gruppieren.;
+                           ENU=Specifies links between business transactions made for the item and an inventory account in the general ledger, to group amounts for that item type.];
+                ApplicationArea=#Manufacturing;
                 SourceExpr="Inventory Posting Group";
                 Importance=Promoted }
 
     { 83  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt eine Produktbuchungsgruppe an, die den gefertigten Artikeln dieses Fertigungsauftrags zugeordnet ist.;
-                           ENU=Specifies a product posting group associated with manufactured items in this production order.];
+                ToolTipML=[DEU=Gibt den Produkttyp des Artikels an, um Transaktionen für diesen Artikel mit dem entsprechenden Sachkonto entsprechend der Buchungsmatrix Einrichtung zu verknüpfen.;
+                           ENU=Specifies the item's product type to link transactions made for this item with the appropriate general ledger account according to the general posting setup.];
+                ApplicationArea=#Manufacturing;
                 SourceExpr="Gen. Prod. Posting Group" }
 
     { 85  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt eine Geschäftsbuchungsgruppe an.;
-                           ENU=Specifies a business posting group.];
+                ToolTipML=[DEU=Gibt den Handelstyp des Kreditors oder Debitors an, um Transaktionen für diesen Geschäftspartner mit dem entsprechenden Sachkonto entsprechend der Buchungsmatrix Einrichtung zu verknüpfen.;
+                           ENU=Specifies the vendor's or customer's trade type to link transactions made for this business partner with the appropriate general ledger account according to the general posting setup.];
+                ApplicationArea=#Manufacturing;
                 SourceExpr="Gen. Bus. Posting Group" }
 
     { 38  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt den Code für die Dimension an, die mit dem Fertigungsauftrag verknüpft ist.;
-                           ENU=Specifies the code for the dimension associated with the production order.];
+                ToolTipML=[DEU=Gibt den Code für Shortcutdimension 1 an (einer der zwei globalen Dimensionscodes, die Sie im Fenster "Finanzbuchhaltung Einrichtung" eingerichtet haben).;
+                           ENU=Specifies the code for Shortcut Dimension 1, which is one of two global dimension codes that you set up in the General Ledger Setup window.];
+                ApplicationArea=#Dimensions;
                 SourceExpr="Shortcut Dimension 1 Code";
                 OnValidate=BEGIN
                              ShortcutDimension1CodeOnAfterV;
@@ -266,8 +305,9 @@
                             }
 
     { 40  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt den Code für die Dimension an, die mit dem Fertigungsauftrag verknüpft ist.;
-                           ENU=Specifies the code for the dimension associated with the production order.];
+                ToolTipML=[DEU=Gibt den Code für Shortcutdimension 2 an (einer der zwei globalen Dimensionscodes, die Sie im Fenster "Finanzbuchhaltung Einrichtung" eingerichtet haben).;
+                           ENU=Specifies the code for Shortcut Dimension 2, which is one of two global dimension codes that you set up in the General Ledger Setup window.];
+                ApplicationArea=#Dimensions;
                 SourceExpr="Shortcut Dimension 2 Code";
                 OnValidate=BEGIN
                              ShortcutDimension2CodeOnAfterV;
@@ -277,12 +317,14 @@
     { 42  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Code für den Lagerort an, an dem die zu produzierenden Artikel gelagert werden sollen.;
                            ENU=Specifies the location code to which you want to post the finished product from this production order.];
+                ApplicationArea=#Location;
                 SourceExpr="Location Code";
                 Importance=Promoted }
 
     { 49  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt einen Lagerplatzcode für die Buchung der fertig gestellten Artikel an.;
                            ENU=Specifies a bin to which you want to post the finished items.];
+                ApplicationArea=#Warehouse;
                 SourceExpr="Bin Code";
                 Importance=Promoted }
 

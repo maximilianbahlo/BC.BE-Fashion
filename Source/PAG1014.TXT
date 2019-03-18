@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -72,6 +72,7 @@
       JobJournalBatchName@1003 : Code[10];
       PostingDate@1000 : Date;
 
+    [External]
     PROCEDURE InitializeValues@14();
     VAR
       JobJnlTemplate@1000 : Record 209;
@@ -126,16 +127,19 @@
         JobJournalBatchName := JobJnlBatch.Name;
     END;
 
+    [External]
     PROCEDURE GetPostingDate@2() : Date;
     BEGIN
       EXIT(PostingDate);
     END;
 
+    [External]
     PROCEDURE GetJobJournalTemplateName@1() : Code[10];
     BEGIN
       EXIT(JobJournalTemplateName);
     END;
 
+    [External]
     PROCEDURE GetJobJournalBatchName@4() : Code[10];
     BEGIN
       EXIT(JobJournalBatchName);

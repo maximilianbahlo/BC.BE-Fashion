@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -41,7 +41,7 @@
                                  ENU=Open Related Record];
                       ToolTipML=[DEU=Öffnet den Datensatz, der dieser Aktivität zugeordnet ist.;
                                  ENU=Open the record that is associated with this activity.];
-                      ApplicationArea=#Suite;
+                      ApplicationArea=#Suite,#Invoicing;
                       Promoted=Yes;
                       PromotedIsBig=Yes;
                       Image=View;
@@ -60,7 +60,7 @@
                                  ENU=View Details];
                       ToolTipML=[DEU=Zeigt weitere Informationen zu dieser Aktivität an.;
                                  ENU=Show more information about this activity.];
-                      ApplicationArea=#Suite;
+                      ApplicationArea=#Suite,#Invoicing;
                       Promoted=Yes;
                       PromotedIsBig=Yes;
                       Image=GetSourceDoc;
@@ -83,37 +83,37 @@
     { 3   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Daten der Aktion an.;
                            ENU=Specifies the data of the activity.];
-                ApplicationArea=#Basic,#Suite;
+                ApplicationArea=#All;
                 SourceExpr="Activity Date" }
 
     { 4   ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt den Benutzer an, der die Aktion durchführt.;
-                           ENU=Specifies the user who performs the activity.];
-                ApplicationArea=#Basic,#Suite;
+                ToolTipML=[DEU=Gibt die ID des Benutzers an, der die Buchung des Postens vorgenommen hat (z. B. zur Verwendung im Änderungsprotokoll).;
+                           ENU=Specifies the ID of the user who posted the entry, to be used, for example, in the change log.];
+                ApplicationArea=#All;
                 SourceExpr="User ID" }
 
     { 10  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Kontext an, in dem die Aktion erfolgt ist.;
                            ENU=Specifies the context in which the activity occurred.];
-                ApplicationArea=#Basic,#Suite;
+                ApplicationArea=#All;
                 SourceExpr=Context }
 
     { 5   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Status der Aktion an.;
                            ENU=Specifies the status of the activity.];
-                ApplicationArea=#Basic,#Suite;
+                ApplicationArea=#All;
                 SourceExpr=Status }
 
     { 6   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Aktion an.;
                            ENU=Specifies the activity.];
-                ApplicationArea=#Basic,#Suite;
+                ApplicationArea=#All;
                 SourceExpr=Description }
 
     { 7   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Status oder die Fehlermeldung für die Aktion an.;
                            ENU=Specifies the status or error message for the activity.];
-                ApplicationArea=#Basic,#Suite;
+                ApplicationArea=#All;
                 SourceExpr="Activity Message" }
 
     { 11  ;2   ;Field     ;
@@ -121,7 +121,7 @@
                            ENU=Detailed Info Available];
                 ToolTipML=[DEU=Gibt an, ob ausführliche Aktionsprotokolldetails vorhanden sind. Wählen Sie die Aktion "Details anzeigen" aus, falls dies der Fall ist.;
                            ENU=Specifies if detailed activity log details exist. If so, choose the View Details action.];
-                ApplicationArea=#Basic,#Suite;
+                ApplicationArea=#All;
                 SourceExpr=HasDetailedInfo;
                 OnDrillDown=BEGIN
                               Export('',TRUE);

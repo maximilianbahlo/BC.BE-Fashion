@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -27,27 +27,32 @@
     { 2   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Versionscode des Arbeitsplans an.;
                            ENU=Specifies the version code of the routing.];
+                ApplicationArea=#Manufacturing;
                 SourceExpr="Version Code" }
 
     { 4   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt eine Beschreibung für die Arbeitsplanversion an.;
                            ENU=Specifies a description for the routing version.];
+                ApplicationArea=#Manufacturing;
                 SourceExpr=Description }
 
     { 6   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt das Startdatum für diese Arbeitsplanversion an.;
                            ENU=Specifies the starting date for this routing version.];
+                ApplicationArea=#Manufacturing;
                 SourceExpr="Starting Date" }
 
     { 1102601000;2;Field  ;
                 ToolTipML=[DEU=Gibt an, in welcher Reihenfolge Arbeitsgänge im Arbeitsplan ausgeführt werden.;
                            ENU=Specifies in which order operations in the routing are performed.];
+                ApplicationArea=#Manufacturing;
                 SourceExpr=Type;
                 Visible=FALSE }
 
     { 1102601002;2;Field  ;
                 ToolTipML=[DEU=Gibt den Status dieser Arbeitsplanversion an.;
                            ENU=Specifies the status of this routing version.];
+                ApplicationArea=#Manufacturing;
                 SourceExpr=Status;
                 Visible=FALSE }
 

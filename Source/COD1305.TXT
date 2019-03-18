@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -39,6 +39,8 @@
               SalesInvoiceHeader."Posting Date" := 0D;
               SalesInvoiceHeader.MODIFY;
             END;
+            UpdateEmailParameters(SalesInvoiceHeader);
+            UpdateCouponClaims(SalesInvoiceHeader);
 
             DELETELINKS;
             DELETE;
@@ -55,6 +57,7 @@
       SpecifyCustomerErr@1002 : TextConst 'DEU=Sie müssen einen Debitor auswählen, bevor Sie eine Anfrage in eine Rechnung übernehmen können.;ENU=You must select a customer before you can convert a quote to an invoice.';
       SpecifyBillToCustomerNoErr@1003 : TextConst '@@@=%1 is Bill-To Customer No.;DEU=Sie müssen %1 festlegen, bevor Sie eine Anfrage in eine Rechnung übernehmen können.;ENU=You must specify the %1 before you can convert a quote to an invoice.';
 
+    [External]
     PROCEDURE GetSalesInvoiceHeader@1(VAR SalesHeader2@1000 : Record 36);
     BEGIN
       SalesHeader2 := SalesInvoiceHeader;
@@ -77,6 +80,7 @@
         ELSE
           SalesInvoiceHeader."Posting Date" := WORKDATE;
         SalesInvoiceHeader.InitFromSalesHeader(SalesQuoteHeader);
+        OnBeforeInsertSalesInvoiceHeader(SalesInvoiceHeader,SalesQuoteHeader);
         SalesInvoiceHeader.MODIFY;
       END;
     END;
@@ -98,6 +102,7 @@
             SalesInvoiceLine."Document No." := SalesInvoiceHeader."No.";
             IF SalesInvoiceLine."No." <> '' THEN
               SalesInvoiceLine.DefaultDeferralCode;
+            OnBeforeInsertSalesInvoiceLine(SalesQuoteLine,SalesQuoteHeader,SalesInvoiceLine,SalesInvoiceHeader);
             SalesInvoiceLine.INSERT;
           UNTIL SalesQuoteLine.NEXT = 0;
 
@@ -109,27 +114,44 @@
 
     LOCAL PROCEDURE MoveLineCommentsToSalesInvoice@5(SalesInvoiceHeader@1001 : Record 36;SalesQuoteHeader@1000 : Record 36);
     VAR
-      OldSalesCommentLine@1002 : Record 44;
       SalesCommentLine@1003 : Record 44;
       RecordLinkManagement@1004 : Codeunit 447;
     BEGIN
-      WITH SalesQuoteHeader DO BEGIN
-        SalesCommentLine.SETRANGE("Document Type","Document Type");
-        SalesCommentLine.SETRANGE("No.","No.");
-        IF NOT SalesCommentLine.ISEMPTY THEN BEGIN
-          SalesCommentLine.LOCKTABLE;
-          IF SalesCommentLine.FINDSET THEN
-            REPEAT
-              OldSalesCommentLine := SalesCommentLine;
-              SalesCommentLine.DELETE;
-              SalesCommentLine."Document Type" := SalesInvoiceHeader."Document Type";
-              SalesCommentLine."No." := SalesInvoiceHeader."No.";
-              SalesCommentLine.INSERT;
-              SalesCommentLine := OldSalesCommentLine;
-            UNTIL SalesCommentLine.NEXT = 0;
-        END;
-        RecordLinkManagement.CopyLinks(SalesQuoteHeader,SalesInvoiceHeader);
-      END;
+      SalesCommentLine.CopyComments(
+        SalesQuoteHeader."Document Type",SalesInvoiceHeader."Document Type",SalesQuoteHeader."No.",SalesInvoiceHeader."No.");
+      RecordLinkManagement.CopyLinks(SalesQuoteHeader,SalesInvoiceHeader);
+    END;
+
+    LOCAL PROCEDURE UpdateEmailParameters@197(SalesHeader@1000 : Record 36);
+    VAR
+      EmailParameter@1001 : Record 9510;
+    BEGIN
+      EmailParameter.SETRANGE("Document No",SalesHeader."Quote No.");
+      EmailParameter.SETRANGE("Document Type",SalesHeader."Document Type"::Quote);
+      EmailParameter.DELETEALL;
+    END;
+
+    LOCAL PROCEDURE UpdateCouponClaims@2(SalesHeader@1000 : Record 36);
+    VAR
+      O365CouponClaimDocLink@1001 : Record 2116;
+    BEGIN
+      O365CouponClaimDocLink.SETRANGE("Document No.",SalesHeader."Quote No.");
+      O365CouponClaimDocLink.SETRANGE("Document Type",SalesHeader."Document Type"::Quote);
+      IF O365CouponClaimDocLink.FINDSET(TRUE,TRUE) THEN
+        REPEAT
+          O365CouponClaimDocLink.RENAME(
+            O365CouponClaimDocLink."Claim ID",O365CouponClaimDocLink."Graph Contact ID",SalesHeader."Document Type",SalesHeader."No.");
+        UNTIL O365CouponClaimDocLink.NEXT = 0;
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeInsertSalesInvoiceHeader@7(VAR SalesInvoiceHeader@1000 : Record 36;QuoteSalesHeader@1001 : Record 36);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeInsertSalesInvoiceLine@8(VAR SalesQuoteLine@1004 : Record 37;SalesQuoteHeader@1003 : Record 36;SalesInvoiceLine@1002 : Record 37;SalesInvoiceHeader@1001 : Record 36);
+    BEGIN
     END;
 
     BEGIN

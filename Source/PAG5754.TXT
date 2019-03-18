@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=30.10.16;
+    Date=21.12.17;
     Time=12:00:00;
-    Version List=NAVW110.00,FN8.02;
+    Version List=NAVW111.00.00.19846;
   }
   PROPERTIES
   {
@@ -12,7 +12,7 @@
                ENU=Report Selection - Inventory];
     SaveValues=Yes;
     SourceTable=Table77;
-    PageType=List;
+    PageType=Worksheet;
     OnOpenPage=BEGIN
                  SetUsageFilter(FALSE);
                END;
@@ -51,16 +51,16 @@
                 SourceExpr=Sequence }
 
     { 9   ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt die ID des Berichts an, der gedruckt wird.;
-                           ENU=Specifies the ID of the report that the program will print.];
+                ToolTipML=[DEU=Gibt die Objekt-ID des Berichts an.;
+                           ENU=Specifies the object ID of the report.];
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr="Report ID";
                 LookupPageID=Objects }
 
     { 4   ;2   ;Field     ;
                 DrillDown=No;
-                ToolTipML=[DEU=Gibt den Namen des Berichts an.;
-                           ENU=Specifies the name of the report.];
+                ToolTipML=[DEU=Gibt den Anzeigenamen des Berichts an.;
+                           ENU=Specifies the display name of the report.];
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr="Report Caption";
                 LookupPageID=Objects }
@@ -108,9 +108,6 @@
     END;
 
     BEGIN
-    {
-      Fashion FN FL 24.04.15 ListType von Worksheet auf Liste für Anzeige im Rollencenter
-    }
     END.
   }
 }

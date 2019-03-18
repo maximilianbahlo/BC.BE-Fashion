@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=30.06.17;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00.00.17501,MPS,FN10.00,PROV;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -20,6 +20,8 @@
     OnInit=BEGIN
              SalesSetup.GET;
              Currency.InitRoundingPrecision;
+             TempOptionLookupBuffer.FillBuffer(TempOptionLookupBuffer."Lookup Type"::Sales);
+             IsFoundation := ApplicationAreaSetup.IsFoundationEnabled;
            END;
 
     OnOpenPage=VAR
@@ -31,20 +33,21 @@
 
     OnAfterGetRecord=BEGIN
                        ShowShortcutDimCode(ShortcutDimCode);
+                       UpdateTypeText;
+                       SetItemChargeFieldsStyle;
                      END;
 
     OnNewRecord=BEGIN
-                  IF ApplicationAreaSetup.IsFoundationEnabled THEN
-                    Type := Type::Item
-                  ELSE
-                    InitType;
-                  CLEAR(ShortcutDimCode);
-                END;
+                  InitType;
 
-    OnInsertRecord=BEGIN
-                     IF ApplicationAreaSetup.IsFoundationEnabled THEN
-                       Type := Type::Item;
-                   END;
+                  // Default to Item for the first line and to previous line type for the others
+                  IF ApplicationAreaSetup.IsFoundationEnabled THEN
+                    IF xRec."Document No." = '' THEN
+                      Type := Type::Item;
+
+                  CLEAR(ShortcutDimCode);
+                  UpdateTypeText;
+                END;
 
     OnDeleteRecord=VAR
                      ReserveSalesLine@1000 : Codeunit 99000832;
@@ -60,6 +63,7 @@
     OnAfterGetCurrRecord=BEGIN
                            CalculateTotals;
                            UpdateEditableOnRow;
+                           SetItemChargeFieldsStyle;
                          END;
 
     ActionList=ACTIONS
@@ -79,6 +83,9 @@
                       Ellipsis=Yes;
                       CaptionML=[DEU=&Preis abrufen;
                                  ENU=Get &Price];
+                      ToolTipML=[DEU=Fügt den niedrigsten möglichen Preis im Feld "VK-Preis" ein, entsprechend irgendeines Sonderpreises, den Sie eingerichtet haben.;
+                                 ENU=Insert the lowest possible price in the Unit Price field according to any special price that you have set up.];
+                      ApplicationArea=#Advanced;
                       Image=Price;
                       OnAction=BEGIN
                                  ShowPrices
@@ -89,6 +96,9 @@
                       Ellipsis=Yes;
                       CaptionML=[DEU=Zeile&nrabatt abrufen;
                                  ENU=Get Li&ne Discount];
+                      ToolTipML=[DEU=Fügt den bestmöglichen Rabatt in das Feld "Zeilenrabatt" ein, entsprechend irgendeines Sonderrabatts, den Sie eingerichtet haben.;
+                                 ENU=Insert the best possible discount in the Line Discount field according to any special discounts that you have set up.];
+                      ApplicationArea=#Advanced;
                       Image=LineDiscount;
                       OnAction=BEGIN
                                  ShowLineDisc
@@ -98,6 +108,9 @@
                       AccessByPermission=TableData 90=R;
                       CaptionML=[DEU=St&ückliste entfalten;
                                  ENU=E&xplode BOM];
+                      ToolTipML=[DEU=Fügt neue Zeilen für die Komponenten der Stückliste ein, beispielsweise beim Verkauf des übergeordneten Artikels als Kitartikel. VORSICHT: Die Zeile für den übergeordneten Artikel wird gelöscht und nur durch eine Beschreibung dargestellt. Um die Änderungen rückgängig zu machen, müssen Sie die Komponentenzeilen löschen und erneut eine Zeile für den übergeordneten Artikel hinzufügen.;
+                                 ENU=Insert new lines for the components on the bill of materials, for example to sell the parent item as a kit. CAUTION: The line for the parent item will be deleted and represented by a description only. To undo, you must delete the component lines and add a line the parent item again.];
+                      ApplicationArea=#Suite;
                       Image=ExplodeBOM;
                       OnAction=BEGIN
                                  ExplodeBOM;
@@ -108,8 +121,8 @@
                       AccessByPermission=TableData 279=R;
                       CaptionML=[DEU=Textbausteine &einfügen;
                                  ENU=Insert &Ext. Texts];
-                      ToolTipML=[DEU=Fügen Sie die erweiterte Artikelbeschreibung ein, die für den Artikel in der Verkaufsbelegzeile eingerichtet ist.;
-                                 ENU=Insert the extended item description that is set up for the item on the sales document line.];
+                      ToolTipML=[DEU=Fügt die erweiterte Artikelbeschreibung ein, die für den Artikel eingerichtet ist, der in der Zeile verarbeitet wird.;
+                                 ENU=Insert the extended item description that is set up for the item that is being processed on the line.];
                       ApplicationArea=#Suite;
                       Image=Text;
                       Scope=Repeater;
@@ -123,6 +136,9 @@
                       Ellipsis=Yes;
                       CaptionML=[DEU=&Lieferzeilen abrufen;
                                  ENU=Get &Shipment Lines];
+                      ToolTipML=[DEU=Wählt mehrere Lieferungen an den gleichen Debitor aus, da diese auf einer Rechnung erscheinen sollen.;
+                                 ENU=Select multiple shipments to the same customer because you want to combine them on one invoice.];
+                      ApplicationArea=#Suite;
                       Image=Shipment;
                       OnAction=BEGIN
                                  GetShipment;
@@ -135,6 +151,9 @@
       { 5       ;3   ;Action    ;
                       CaptionML=[DEU=Ereignis;
                                  ENU=Event];
+                      ToolTipML=[DEU=Zeigt an, wie sich die tatsächliche und voraussichtliche verfügbare Menge eines Artikels im Laufe der Zeit gemäß den Angebots- und Nachfrageereignissen entwickelt.;
+                                 ENU=View how the actual and the projected available balance of an item will develop over time according to supply and demand events.];
+                      ApplicationArea=#Basic,#Suite;
                       Image=Event;
                       OnAction=BEGIN
                                  ItemAvailFormsMgt.ShowItemAvailFromSalesLine(Rec,ItemAvailFormsMgt.ByEvent)
@@ -143,6 +162,9 @@
       { 1900639404;3 ;Action    ;
                       CaptionML=[DEU=Periode;
                                  ENU=Period];
+                      ToolTipML=[DEU=Zeigt die voraussichtliche Menge des Artikels im Lauf der Zeit für Zeiträume an, wie etwa nach Tag, Woche oder Monat.;
+                                 ENU=Show the projected quantity of the item over time according to time periods, such as day, week, or month.];
+                      ApplicationArea=#Basic,#Suite;
                       Image=Period;
                       OnAction=BEGIN
                                  ItemAvailFormsMgt.ShowItemAvailFromSalesLine(Rec,ItemAvailFormsMgt.ByPeriod)
@@ -151,6 +173,9 @@
       { 1904974904;3 ;Action    ;
                       CaptionML=[DEU=Variante;
                                  ENU=Variant];
+                      ToolTipML=[DEU=Zeigt die Varianten des Artikels an, oder ermöglicht deren Bearbeitung. Anstatt jede Farbe eines Artikels als separaten Artikel anzulegen, können Sie die verschiedenen Farben als Varianten des Artikels einrichten.;
+                                 ENU=View or edit the item's variants. Instead of setting up each color of an item as a separate item, you can set up the various colors as variants of the item.];
+                      ApplicationArea=#Advanced;
                       Image=ItemVariant;
                       OnAction=BEGIN
                                  ItemAvailFormsMgt.ShowItemAvailFromSalesLine(Rec,ItemAvailFormsMgt.ByVariant)
@@ -160,14 +185,21 @@
                       AccessByPermission=TableData 14=R;
                       CaptionML=[DEU=Lagerort;
                                  ENU=Location];
+                      ToolTipML=[DEU=Zeigt die tatsächliche und die voraussichtliche Menge eines Artikels nach Lagerort an.;
+                                 ENU=View the actual and projected quantity of the item per location.];
+                      ApplicationArea=#Location;
                       Image=Warehouse;
                       OnAction=BEGIN
                                  ItemAvailFormsMgt.ShowItemAvailFromSalesLine(Rec,ItemAvailFormsMgt.ByLocation)
                                END;
                                 }
       { 3       ;3   ;Action    ;
+                      AccessByPermission=TableData 5870=R;
                       CaptionML=[DEU=Stücklistenebene;
                                  ENU=BOM Level];
+                      ToolTipML=[DEU=Zeigt die Verfügbarkeitszahlen für Stücklistenartikel an, die angeben, wie viele Einheiten eines übergeordneten Elements Sie auf Basis der Verfügbarkeit von untergeordneten Elementen erstellen können.;
+                                 ENU=View availability figures for items on bills of materials that show how many units of a parent item you can make based on the availability of child items.];
+                      ApplicationArea=#Assembly;
                       Image=BOMLevel;
                       OnAction=BEGIN
                                  ItemAvailFormsMgt.ShowItemAvailFromSalesLine(Rec,ItemAvailFormsMgt.ByBOM)
@@ -181,8 +213,8 @@
                       ShortCutKey=Shift+Ctrl+D;
                       CaptionML=[DEU=Dimensionen;
                                  ENU=Dimensions];
-                      ToolTipML=[DEU=Zeigt Dimensionen an oder bearbeitet sie, wie etwa einen Bereich, ein Projekt oder eine Abteilung, die Sie Verkaufs- oder Einkaufsbelegen zuweisen können, um die Kosten zu verteilen und den Transaktionsverlauf zu analysieren.;
-                                 ENU=View or edits dimensions, such as area, project, or department, that you can assign to sales and purchase documents to distribute costs and analyze transaction history.];
+                      ToolTipML=[DEU=Zeigt Dimensionen an oder bearbeitet Dimensionen, wie etwa eines Bereichs, eines Projekts oder einer Abteilung, die Sie Verkaufs- oder Einkaufsbelegen zuweisen können, um die Kosten zu verteilen und den Transaktionsverlauf zu analysieren.;
+                                 ENU=View or edit dimensions, such as area, project, or department, that you can assign to sales and purchase documents to distribute costs and analyze transaction history.];
                       ApplicationArea=#Suite;
                       Image=Dimensions;
                       Scope=Repeater;
@@ -193,6 +225,9 @@
       { 1900948904;3 ;Action    ;
                       CaptionML=[DEU=Be&merkungen;
                                  ENU=Co&mments];
+                      ToolTipML=[DEU=Zeigen Sie Bemerkungen an, oder fügen Sie sie dem Datensatz hinzu.;
+                                 ENU=View or add comments for the record.];
+                      ApplicationArea=#Advanced;
                       Image=ViewComments;
                       OnAction=BEGIN
                                  ShowLineComments;
@@ -202,32 +237,28 @@
                       AccessByPermission=TableData 5800=R;
                       CaptionML=[DEU=Artikel &Zu-/Abschlagszuweisung;
                                  ENU=Item Charge &Assignment];
+                      ToolTipML=[DEU=Weist dem Artikel oder der Zeile zusätzliche direkte Kosten zu, z. B. für Fracht.;
+                                 ENU=Assign additional direct costs, for example for freight, to the item on the line.];
+                      ApplicationArea=#ItemCharges;
                       Image=ItemCosts;
                       OnAction=BEGIN
                                  ShowItemChargeAssgnt;
+                                 SetItemChargeFieldsStyle;
                                END;
                                 }
       { 1905987604;3 ;Action    ;
                       ShortCutKey=Shift+Ctrl+I;
                       CaptionML=[DEU=Artikel&verfolgungszeilen;
                                  ENU=Item &Tracking Lines];
+                      ToolTipML=[DEU=Zeigt Seriennummern und Chargennummern, die dem Artikel im Beleg oder in der Buchungsblattzeile zugewiesen sind, an oder ermöglicht deren Bearbeitung.;
+                                 ENU=View or edit serial numbers and lot numbers that are assigned to the item on the document or journal line.];
+                      ApplicationArea=#ItemTracking;
                       Image=ItemTrackingLines;
                       OnAction=BEGIN
                                  OpenItemTrackingLines;
                                END;
                                 }
-      { 5079201 ;3   ;Action    ;
-                      Name=DocCommissionLines;
-                      CaptionML=[DEU=Provisionszeilen;
-                                 ENU=Commission Lines];
-                      Description=FN;
-                      RunObject=Page 5232630;
-                      RunPageLink=Type=CONST(Sale),
-                                  Document Type=FIELD(Document Type),
-                                  Document No.=FIELD(Document No.),
-                                  Document Line No.=FIELD(Line No.);
-                      RunPageMode=View }
-      { 17      ;2   ;Action    ;
+      { 17      ;3   ;Action    ;
                       Name=DeferralSchedule;
                       CaptionML=[DEU=Rechnungsabgrenzungsplan;
                                  ENU=Deferral Schedule];
@@ -254,12 +285,36 @@
     { 2   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Art der Einheit an, die für diese Verkaufszeile gebucht wird, wie Artikel, Ressource oder Sachkonto.;
                            ENU=Specifies the type of entity that will be posted for this sales line, such as Item, Resource, or G/L Account.];
+                ApplicationArea=#Advanced;
                 SourceExpr=Type;
                 OnValidate=BEGIN
                              NoOnAfterValidate;
+                             UpdateEditableOnRow;
 
                              IF xRec."No." <> '' THEN
                                RedistributeTotalsOnAfterValidate;
+
+                             UpdateTypeText;
+                           END;
+                            }
+
+    { 77  ;2   ;Field     ;
+                Name=FilteredTypeField;
+                CaptionML=[DEU=Typ;
+                           ENU=Type];
+                ToolTipML=[DEU=Gibt die Art der Einheit an, die für diese Verkaufszeile gebucht wird (z. B. Artikel oder Sachkonto).;
+                           ENU=Specifies the type of entity that will be posted for this sales line, such as Item,, or G/L Account.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr=TypeAsText;
+                TableRelation="Option Lookup Buffer"."Option Caption" WHERE (Lookup Type=CONST(Sales));
+                Visible=IsFoundation;
+                LookupPageID=Option Lookup List;
+                OnValidate=BEGIN
+                             IF TempOptionLookupBuffer.AutoCompleteOption(TypeAsText,TempOptionLookupBuffer."Lookup Type"::Sales) THEN
+                               VALIDATE(Type,TempOptionLookupBuffer.ID);
+                             TempOptionLookupBuffer.ValidateOption(TypeAsText);
+                             UpdateEditableOnRow;
+                             UpdateTypeText;
                            END;
                             }
 
@@ -274,11 +329,10 @@
                              ShowShortcutDimCode(ShortcutDimCode);
                              IF xRec."No." <> '' THEN
                                RedistributeTotalsOnAfterValidate;
+                             UpdateTypeText;
                            END;
-                            }
 
-    { 5079301;2;Field     ;
-                SourceExpr="No. 2" }
+                ShowMandatory=Type <> Type::" " }
 
     { 58  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die verbundene Artikelnummer an. Wenn Sie einen Querverweis zwischen Ihrer Artikelnummer und der Ihres Kreditors oder Debitors angeben, ersetzt diese Nummer die Standardartikelnummer, wenn Sie die Nummer des Querverweises auf einem Verkaufs- oder Einkaufsbeleg angeben.;
@@ -297,26 +351,30 @@
                           }
 
     { 74  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt den IC-Partnercode des Partners an, auf den Sie die Einnahmen der Verkaufszeile verteilen möchten.;
-                           ENU=Specifies the IC partner code of the partner to whom you want to distribute the revenue of the sales line.];
+                ToolTipML=[DEU=Gibt den Code des Intercompanypartners an, zu dem die Transaktion gehört, wenn der Posten aus einer Intercompanytransaktion erstellt wurde.;
+                           ENU=Specifies the code of the intercompany partner that the transaction is related to if the entry was created from an intercompany transaction.];
+                ApplicationArea=#Intercompany;
                 SourceExpr="IC Partner Code";
                 Visible=FALSE }
 
     { 46  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Artikel oder das Konto im IC-Partnerunternehmen an, der bzw. das dem Artikel oder dem Konto in der Zeile entspricht.;
                            ENU=Specifies the item or account in your IC partner's company that corresponds to the item or account on the line.];
+                ApplicationArea=#Intercompany;
                 SourceExpr="IC Partner Ref. Type";
                 Visible=FALSE }
 
     { 70  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt den Artikel oder das Konto im IC-Partnerunternehmen an, der bzw. das dem Artikel oder dem Konto in der Zeile entspricht.;
-                           ENU=Specifies the item or account in your IC partner's company that corresponds to the item or account on the line.];
+                ToolTipML=[DEU=Gibt den IC-Partner an. Wenn die Zeile an einen Ihrer Intercompanypartner gesendet wird, gibt dieses Feld zusammen mit dem Feld "IC-Partnerref.-Art" den Artikel oder das Konto im Partnerunternehmen an, das der Zeile entspricht.;
+                           ENU=Specifies the IC partner. If the line is being sent to one of your intercompany partners, this field is used together with the IC Partner Ref. Type field to indicate the item or account in your partner's company that corresponds to the line.];
+                ApplicationArea=#Intercompany;
                 SourceExpr="IC Partner Reference";
                 Visible=FALSE }
 
     { 30  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt einen Variantencode für den Artikel an.;
-                           ENU=Specifies a variant code for the item.];
+                ToolTipML=[DEU=Gibt die Variante des Artikels in der Zeile an.;
+                           ENU=Specifies the variant of the item on the line.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Variant Code";
                 Visible=FALSE }
 
@@ -328,8 +386,9 @@
                 Visible=FALSE }
 
     { 14  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt den Code für die MwSt.-Produktbuchungsgruppe des Artikels, der Ressource oder des Sachkontos in dieser Zeile an.;
-                           ENU=Specifies the code for the VAT product posting group of the item, resource, or general ledger account on this line.];
+                ToolTipML=[DEU=Gibt die MwSt.-Produktbuchungsgruppe an. Verknüpft Geschäftstransaktionen für den Artikel, die Ressource oder den Betrag im Hauptbuch mit der Finanzbuchhaltung, um die MwSt.-Beträge zu erfassen, die sich aus dem Handel mit dem betreffenden Datensatz ergeben.;
+                           ENU=Specifies the VAT product posting group. Links business transactions made for the item, resource, or G/L account with the general ledger, to account for VAT amounts resulting from trade with that record.];
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr="VAT Prod. Posting Group";
                 Visible=FALSE;
                 OnValidate=BEGIN
@@ -352,40 +411,31 @@
                              ShowShortcutDimCode(ShortcutDimCode);
                              IF xRec."No." <> '' THEN
                                RedistributeTotalsOnAfterValidate;
+                             UpdateTypeText;
                            END;
 
-                ShowMandatory=TRUE }
+                ShowMandatory=NOT IsCommentLine }
 
     { 50  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt einen Code an, der erklärt, warum der Artikel zurückgesendet wird.;
-                           ENU=Specifies a code that explains why the item is returned.];
+                ToolTipML=[DEU=Gibt den Code an, der erklärt, warum der Artikel zurückgesendet wurde.;
+                           ENU=Specifies the code explaining why the item was returned.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Return Reason Code";
                 Visible=FALSE }
-
-    { 5079302;2;Field     ;
-                SourceExpr="EAN-Code" }
-
-    { 5079303;2;Field     ;
-                SourceExpr=Colour }
-
-    { 5079304;2;Field     ;
-                SourceExpr="Colour Description" }
-
-    { 5079305;2;Field     ;
-                SourceExpr="Size Run" }
-
-    { 5079306;2;Field     ;
-                SourceExpr=Size }
 
     { 32  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Position innerhalb des Lagers an, von der die verkauften Artikel entnommen sollen und wo die Bestandsminderung erfasst werden soll.;
                            ENU=Specifies the inventory location from which the items sold should be picked and where the inventory decrease is registered.];
+                ApplicationArea=#Location;
                 SourceExpr="Location Code";
-                Visible=LocationCodeVisible }
+                Visible=LocationCodeVisible;
+                Enabled=NOT IsCommentLine;
+                Editable=NOT IsCommentLine }
 
     { 76  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt den Lagerplatz an, aus dem Artikel in der Verkaufsauftragszeile entnommen werden, um geliefert zu werden.;
-                           ENU=Specifies the bin from where items on the sales order line are taken from when they are shipped.];
+                ToolTipML=[DEU=Gibt den Lagerplatz an, an dem die Artikel kommissioniert oder eingelagert werden.;
+                           ENU=Specifies the bin where the items are picked or put away.];
+                ApplicationArea=#Warehouse;
                 SourceExpr="Bin Code";
                 Visible=FALSE }
 
@@ -395,18 +445,18 @@
                 ApplicationArea=#Basic,#Suite;
                 BlankZero=Yes;
                 SourceExpr=Quantity;
-                Enabled=NOT RowIsText;
-                Editable=NOT RowIsText;
+                Enabled=NOT IsCommentLine;
+                Editable=NOT IsCommentLine;
                 OnValidate=BEGIN
                              ValidateAutoReserve;
                              RedistributeTotalsOnAfterValidate;
                            END;
 
-                ShowMandatory="No." <> '' }
+                ShowMandatory=(NOT IsCommentLine) AND ("No." <> '') }
 
     { 34  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt die Einheit an, die zum Bestimmen des Werts im Feld "VK-Preis" in der Verkaufszeile verwendet wird.;
-                           ENU=Specifies the unit of measure that is used to determine the value in the Unit Price field on the sales line.];
+                ToolTipML=[DEU=Gibt an, wie eine Einheit des Artikels oder der Ressource gemessen wird (z. B. Stück oder Stunden). Standardmäßig wird der Wert im Feld "Basiseinheitencode" auf der Artikel- oder Ressourcenkarte eingefügt.;
+                           ENU=Specifies how each unit of the item or resource is measured, such as in pieces or hours. By default, the value in the Base Unit of Measure field on the item or resource card is inserted.];
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr="Unit of Measure Code";
                 Enabled=UnitofMeasureCodeIsChangeable;
@@ -420,6 +470,7 @@
     { 10  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Einheit für den Artikel oder die Ressource in der Verkaufszeile an.;
                            ENU=Specifies the unit of measure for the item or resource on the sales line.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Unit of Measure";
                 Visible=FALSE }
 
@@ -435,6 +486,7 @@
                            ENU=Sales Price Exists];
                 ToolTipML=[DEU=Zeigt an, dass es einen speziellen Preis für diesen Debitor gibt.;
                            ENU=Specifies that there is a specific price for this customer.];
+                ApplicationArea=#Advanced;
                 SourceExpr=PriceExists;
                 Visible=FALSE;
                 Editable=FALSE }
@@ -445,52 +497,54 @@
                 ApplicationArea=#Basic,#Suite;
                 BlankZero=Yes;
                 SourceExpr="Unit Price";
-                Enabled=NOT RowIsText;
-                Editable=NOT RowIsText;
+                Enabled=NOT IsCommentLine;
+                Editable=NOT IsCommentLine;
                 OnValidate=BEGIN
                              RedistributeTotalsOnAfterValidate;
                            END;
 
-                ShowMandatory="No." <> '' }
+                ShowMandatory=(NOT IsCommentLine) AND ("No." <> '') }
 
     { 16  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt den prozentualen Zeilenrabatt für die Artikelmenge in der Zeile an.;
-                           ENU=Specifies the line discount percentage that is valid for the item quantity on the line.];
+                ToolTipML=[DEU=Gibt den gewährten prozentualen Rabatt für den Artikel in der Zeile an.;
+                           ENU=Specifies the discount percentage that is granted for the item on the line.];
                 ApplicationArea=#Basic,#Suite;
                 BlankZero=Yes;
                 SourceExpr="Line Discount %";
-                Enabled=NOT RowIsText;
-                Editable=NOT RowIsText;
+                Enabled=NOT IsCommentLine;
+                Editable=NOT IsCommentLine;
                 OnValidate=BEGIN
                              RedistributeTotalsOnAfterValidate;
                            END;
                             }
 
     { 64  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt den Nettobetrag (vor Abzug des Rechnungsrabattbetrags) an, der für die Artikel in der Zeile gezahlt werden muss.;
-                           ENU=Specifies the net amount (before subtracting the invoice discount amount) that must be paid for the items on the line.];
+                ToolTipML=[DEU=Gibt den Nettobetrag (abzüglich des Rechnungsrabattbetrags) an, der für die Produkte in der Zeile gezahlt werden muss.;
+                           ENU=Specifies the net amount, excluding any invoice discount amount, that must be paid for products on the line.];
                 ApplicationArea=#Basic,#Suite;
                 BlankZero=Yes;
                 SourceExpr="Line Amount";
-                Enabled=NOT RowIsText;
-                Editable=NOT RowIsText;
+                Enabled=NOT IsCommentLine;
+                Editable=NOT IsCommentLine;
                 OnValidate=BEGIN
                              RedistributeTotalsOnAfterValidate;
                            END;
-                            }
+
+                ShowMandatory=(NOT IsCommentLine) AND ("No." <> '') }
 
     { 90  ;2   ;Field     ;
                 CaptionML=[DEU=VK-Zeilenrabatt vorhanden;
                            ENU=Sales Line Disc. Exists];
                 ToolTipML=[DEU=Zeigt an, dass es einen speziellen Rabatt für diesen Debitor gibt.;
                            ENU=Specifies that there is a specific discount for this customer.];
+                ApplicationArea=#Advanced;
                 SourceExpr=LineDiscExists;
                 Visible=FALSE;
                 Editable=FALSE }
 
     { 40  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt den Rabattbetrag an, der auf die Rechnungszeile gewährt wird.;
-                           ENU=Specifies the amount of the discount that will be given on the invoice line.];
+                ToolTipML=[DEU=Gibt den Rabattbetrag an, der für den Artikel auf der Zeile gewährt wird.;
+                           ENU=Specifies the discount amount that is granted for the item on the line.];
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr="Line Discount Amount";
                 Visible=FALSE;
@@ -501,7 +555,8 @@
 
     { 42  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt an, ob die Rechnungszeile bei der Berechnung des Rechnungsrabatts berücksichtigt wird.;
-                           ENU=Specifies whether the invoice line is included when the invoice discount is calculated.];
+                           ENU=Specifies if the invoice line is included when the invoice discount is calculated.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Allow Invoice Disc.";
                 Visible=FALSE }
 
@@ -515,15 +570,16 @@
     { 84  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt an, dass Sie dieser Zeile Artikelzuschläge/-abschläge zuordnen können.;
                            ENU=Specifies that you can assign item charges to this line.];
+                ApplicationArea=#ItemCharges;
                 SourceExpr="Allow Item Charge Assignment";
                 Visible=FALSE }
 
     { 36  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt die Menge des Artikelzuschlags/-abschlags an, der einem bestimmten Artikel beim Buchen dieser Verkaufszeile zugewiesen wird.;
-                           ENU=Specifies the quantity of the item charge that will be assigned to a specified item when you post this sales line.];
-                BlankZero=Yes;
+                ToolTipML=[DEU=Gibt die Anzahl der Einheiten des Artikelzuschlags/-abschlags an, die einer Zeile zugeordnet werden.;
+                           ENU=Specifies how many units of the item charge will be assigned to the line.];
+                ApplicationArea=#ItemCharges;
                 SourceExpr="Qty. to Assign";
-                Visible=FALSE;
+                StyleExpr=ItemChargeStyleExpression;
                 OnDrillDown=BEGIN
                               CurrPage.SAVERECORD;
                               ShowItemChargeAssgnt;
@@ -534,6 +590,7 @@
     { 82  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Menge des Artikelzuschlags/-abschlags an, der einem bestimmten Artikel beim Buchen dieser Verkaufszeile zugewiesen wurde.;
                            ENU=Specifies the quantity of the item charge that was assigned to a specified item when you posted this sales line.];
+                ApplicationArea=#ItemCharges;
                 BlankZero=Yes;
                 SourceExpr="Qty. Assigned";
                 Visible=FALSE;
@@ -545,8 +602,8 @@
                              }
 
     { 52  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt die Nummer des Projekts an, mit der die Verkaufszeile verknüpft ist.;
-                           ENU=Specifies the job number that the sales line is linked to.];
+                ToolTipML=[DEU=Gibt die Nummer des zugehörigen Projekts an. Wenn Sie dieses Feld und das Feld "Projektaufgabennr." ausfüllen, wird ein Artikelposten zusammen mit der Verkaufszeile gebucht.;
+                           ENU=Specifies the number of the related job. If you fill in this field and the Job Task No. field, then a job ledger entry will be posted together with the sales line.];
                 ApplicationArea=#Jobs;
                 SourceExpr="Job No.";
                 Visible=FALSE;
@@ -557,8 +614,8 @@
                             }
 
     { 18  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt die Nummer der Projektaufgabe an, mit der die Verkaufszeile verknüpft ist.;
-                           ENU=Specifies the number of the job task that the sales line is linked to.];
+                ToolTipML=[DEU=Gibt die Nummer der zugehörigen Projektaufgaben an.;
+                           ENU=Specifies the number of the related job task.];
                 ApplicationArea=#Jobs;
                 SourceExpr="Job Task No.";
                 Visible=FALSE;
@@ -580,77 +637,85 @@
                 Visible=FALSE }
 
     { 25  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt an, welcher Zusteller verwendet wird, um die Artikel im Verkaufsbeleg zum Debitor zu transportieren.;
-                           ENU=Specifies which shipping agent is used to transport the items on the sales document to the customer.];
+                ToolTipML=[DEU=Gibt den Code des Zustellers an, der diese Artikel befördert.;
+                           ENU=Specifies the code for the shipping agent who is transporting the items.];
                 ApplicationArea=#Suite;
                 SourceExpr="Shipping Agent Code";
                 Visible=FALSE }
 
     { 27  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt an, welche Zustellertransportart verwendet wird, um die Artikel im Verkaufsbeleg zum Debitor zu transportieren.;
-                           ENU=Specifies which shipping agent service is used to transport the items on the sales document to the customer.];
+                ToolTipML=[DEU=Gibt den Code für den Service an, wie etwa 24 St.-Lieferung, den der Zusteller anbietet.;
+                           ENU=Specifies the code for the service, such as a one-day delivery, that is offered by the shipping agent.];
                 ApplicationArea=#Suite;
                 SourceExpr="Shipping Agent Service Code";
                 Visible=FALSE }
 
     { 72  ;2   ;Field     ;
-                ToolTipML=[DEU=Gehört zum Anwendungsbereich "Projekte".;
-                           ENU=Belongs to the Job application area.];
+                ToolTipML=[DEU=Gibt an, zu welchem Arbeitstyp die Ressource gehört (sofern der Verkauf zu einem Projekt gehört).;
+                           ENU=Specifies which work type the resource applies to when the sale is related to a job.];
+                ApplicationArea=#Manufacturing;
                 SourceExpr="Work Type Code";
                 Visible=FALSE }
 
     { 54  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt die Belegnummer des Rahmenauftrags an, aus dem diese Verkaufszeile stammt.;
-                           ENU=Specifies the document number of the blanket order from which this sales line originates.];
+                ToolTipML=[DEU=Gibt die Nummer des Rahmenauftrags an, aus dem der Datensatz stammt.;
+                           ENU=Specifies the number of the blanket order that the record originates from.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Blanket Order No.";
                 Visible=FALSE }
 
     { 56  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt die Zeilennummer der Rahmenauftragszeile an, aus der diese Verkaufszeile stammt.;
-                           ENU=Specifies the line number of the blanket order line from which this sales line originates.];
+                ToolTipML=[DEU=Gibt die Nummer der Rahmenauftragszeile an, aus der der Datensatz stammt.;
+                           ENU=Specifies the number of the blanket order line that the record originates from.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Blanket Order Line No.";
                 Visible=FALSE }
 
     { 24  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt das Datum an, das als Anlagedatum in Anlagenposten verwendet wird.;
-                           ENU=Specifies the date that will be used as the FA posting date on FA ledger entries.];
+                ToolTipML=[DEU=Gibt das Datum an, das für verknüpfte Anlagenposten verwendet wird.;
+                           ENU=Specifies the date that will be used on related fixed asset ledger entries.];
+                ApplicationArea=#Advanced;
                 SourceExpr="FA Posting Date";
                 Visible=FALSE }
 
     { 44  ;2   ;Field     ;
-                ToolTipML=[DEU=Sie können dieses Feld verwenden, wenn Sie im Feld "Art" für diese Zeile "Anlage" ausgewählt haben.;
-                           ENU=You can use this field if you have selected Fixed Asset in the Type field for this line.];
+                ToolTipML=[DEU=Gibt an, ob bis zum Anlagedatum der Zeile AfA berechnet wurde.;
+                           ENU=Specifies if depreciation was calculated until the FA posting date of the line.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Depr. until FA Posting Date";
                 Visible=FALSE }
 
     { 28  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Code für das AfA-Buch an, in das die Zeile gebucht wird, wenn Sie im Feld "Art" für diese Zeile "Anlage" ausgewählt haben.;
                            ENU=Specifies the code for the depreciation book to which the line will be posted if you have selected Fixed Asset in the Type field for this line.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Depreciation Book Code";
                 Visible=FALSE }
 
     { 68  ;2   ;Field     ;
-                ToolTipML=[DEU=Sie können dieses Feld verwenden, wenn Sie im Feld "Art" für diese Zeile "Anlage" ausgewählt haben.;
-                           ENU=You can use this field if you have selected Fixed Asset in the Type field for this line.];
+                ToolTipML=[DEU="Gibt beim Typ ""Anlage"" an, dass die Informationen in der Zeile für alle definierten AfA-Bücher der Anlagen gebucht werden. ";
+                           ENU="Specifies, if the type is Fixed Asset, that information on the line is to be posted to all the assets defined depreciation books. "];
+                ApplicationArea=#Advanced;
                 SourceExpr="Use Duplication List";
                 Visible=FALSE }
 
     { 66  ;2   ;Field     ;
-                ToolTipML=[DEU=Sie können dieses Feld verwenden, wenn Sie im Feld "Art" für diese Zeile "Anlage" ausgewählt haben.;
-                           ENU=You can use this field if you have selected Fixed Asset in the Type field for this line.];
+                ToolTipML=[DEU=Gibt einen Abschreibungsbuchcode an, wenn die Buch.-Blattzeile in diesem Abschreibungsbuch gebucht werden soll, sowie in das Abschreibungsbuch im Feld "Abschreibungsbuchcode".;
+                           ENU=Specifies a depreciation book code if you want the journal line to be posted to that depreciation book, as well as to the depreciation book in the Depreciation Book Code field.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Duplicate in Depreciation Book";
                 Visible=FALSE }
 
     { 38  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt die Nummer des Artikelpostens an, von dem aus die Verkaufsgutschriftzeile ausgeglichen wird.;
-                           ENU=Specifies the number of the item ledger entry that the sales credit memo line is applied from.];
+                ToolTipML=[DEU=Gibt die Nummer des Artikelpostens an, von dem dieser Beleg oder diese Buch.-Blattzeile angewendet wird.;
+                           ENU=Specifies the number of the item ledger entry that the document or journal line is applied from.];
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr="Appl.-from Item Entry";
                 Visible=FALSE }
 
     { 48  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt die Nummer des Artikelpostens an, mit dem die Zeile ausgeglichen werden soll.;
-                           ENU=Specifies the item ledger entry number the line should be applied to.];
+                ToolTipML=[DEU=Gibt die Nummer des Artikelpostens an, auf den dieser Beleg oder diese Buch.-Blattzeile angewendet wird.;
+                           ENU=Specifies the number of the item ledger entry that the document or journal line is applied -to.];
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr="Appl.-to Item Entry";
                 Visible=FALSE }
@@ -664,20 +729,21 @@
                 Enabled=(Type <> Type::"Fixed Asset") AND (Type <> Type::" ") }
 
     { 20  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt den Code für die Shortcutdimension 1 an.;
-                           ENU=Specifies the code for Shortcut Dimension 1.];
+                ToolTipML=[DEU=Gibt den Code für Shortcutdimension 1 an (einer der zwei globalen Dimensionscodes, die Sie im Fenster "Finanzbuchhaltung Einrichtung" eingerichtet haben).;
+                           ENU=Specifies the code for Shortcut Dimension 1, which is one of two global dimension codes that you set up in the General Ledger Setup window.];
                 ApplicationArea=#Suite;
                 SourceExpr="Shortcut Dimension 1 Code";
                 Visible=FALSE }
 
     { 22  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt den Code für die Shortcutdimension 2 an.;
-                           ENU=Specifies the code for Shortcut Dimension 2.];
+                ToolTipML=[DEU=Gibt den Code für Shortcutdimension 2 an (einer der zwei globalen Dimensionscodes, die Sie im Fenster "Finanzbuchhaltung Einrichtung" eingerichtet haben).;
+                           ENU=Specifies the code for Shortcut Dimension 2, which is one of two global dimension codes that you set up in the General Ledger Setup window.];
                 ApplicationArea=#Suite;
                 SourceExpr="Shortcut Dimension 2 Code";
                 Visible=FALSE }
 
     { 300 ;2   ;Field     ;
+                ApplicationArea=#Suite;
                 SourceExpr=ShortcutDimCode[3];
                 CaptionClass='1,2,3';
                 TableRelation="Dimension Value".Code WHERE (Global Dimension No.=CONST(3),
@@ -690,6 +756,7 @@
                             }
 
     { 302 ;2   ;Field     ;
+                ApplicationArea=#Suite;
                 SourceExpr=ShortcutDimCode[4];
                 CaptionClass='1,2,4';
                 TableRelation="Dimension Value".Code WHERE (Global Dimension No.=CONST(4),
@@ -702,6 +769,7 @@
                             }
 
     { 304 ;2   ;Field     ;
+                ApplicationArea=#Suite;
                 SourceExpr=ShortcutDimCode[5];
                 CaptionClass='1,2,5';
                 TableRelation="Dimension Value".Code WHERE (Global Dimension No.=CONST(5),
@@ -714,6 +782,7 @@
                             }
 
     { 306 ;2   ;Field     ;
+                ApplicationArea=#Suite;
                 SourceExpr=ShortcutDimCode[6];
                 CaptionClass='1,2,6';
                 TableRelation="Dimension Value".Code WHERE (Global Dimension No.=CONST(6),
@@ -726,6 +795,7 @@
                             }
 
     { 308 ;2   ;Field     ;
+                ApplicationArea=#Suite;
                 SourceExpr=ShortcutDimCode[7];
                 CaptionClass='1,2,7';
                 TableRelation="Dimension Value".Code WHERE (Global Dimension No.=CONST(7),
@@ -738,6 +808,7 @@
                             }
 
     { 310 ;2   ;Field     ;
+                ApplicationArea=#Suite;
                 SourceExpr=ShortcutDimCode[8];
                 CaptionClass='1,2,8';
                 TableRelation="Dimension Value".Code WHERE (Global Dimension No.=CONST(8),
@@ -752,6 +823,7 @@
     { 104 ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Belegnummer an.;
                            ENU=Specifies the document number.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Document No.";
                 Visible=FALSE;
                 Editable=FALSE }
@@ -759,6 +831,7 @@
     { 106 ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Zeilennummer an.;
                            ENU=Specifies the line number.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Line No.";
                 Visible=FALSE;
                 Editable=FALSE }
@@ -866,6 +939,7 @@
       Currency@1024 : Record 4;
       SalesSetup@1010 : Record 311;
       ApplicationAreaSetup@1008 : Record 9178;
+      TempOptionLookupBuffer@1018 : TEMPORARY Record 1670;
       TransferExtendedText@1003 : Codeunit 378;
       SalesPriceCalcMgt@1005 : Codeunit 7000;
       ItemAvailFormsMgt@1001 : Codeunit 353;
@@ -879,9 +953,13 @@
       Text000@1006 : TextConst 'DEU=Diese Funktion kann im Ansichtsmodus nicht ausgeführt werden.;ENU=Unable to run this function while in View mode.';
       LocationCodeVisible@1007 : Boolean;
       InvDiscAmountEditable@1012 : Boolean;
-      RowIsText@1000 : Boolean;
+      IsCommentLine@1000 : Boolean;
       UnitofMeasureCodeIsChangeable@1011 : Boolean;
+      IsFoundation@1020 : Boolean;
+      ItemChargeStyleExpression@1022 : Text;
+      TypeAsText@1098 : Text[30];
 
+    [External]
     PROCEDURE ApproveCalcInvDisc@1();
     BEGIN
       CODEUNIT.RUN(CODEUNIT::"Sales-Disc. (Yes/No)",Rec);
@@ -896,21 +974,25 @@
       CurrPage.UPDATE(FALSE);
     END;
 
+    [External]
     PROCEDURE CalcInvDisc@8();
     BEGIN
       CODEUNIT.RUN(CODEUNIT::"Sales-Calc. Discount",Rec);
     END;
 
+    [External]
     PROCEDURE ExplodeBOM@3();
     BEGIN
       CODEUNIT.RUN(CODEUNIT::"Sales-Explode BOM",Rec);
     END;
 
+    [External]
     PROCEDURE GetShipment@4();
     BEGIN
       CODEUNIT.RUN(CODEUNIT::"Sales-Get Shipment",Rec);
     END;
 
+    [External]
     PROCEDURE InsertExtendedText@7(Unconditionally@1000 : Boolean);
     BEGIN
       IF TransferExtendedText.SalesCheckIfAnyExtText(Rec,Unconditionally) THEN BEGIN
@@ -922,11 +1004,13 @@
         UpdatePage(TRUE);
     END;
 
+    [External]
     PROCEDURE UpdatePage@12(SetSaveRecord@1000 : Boolean);
     BEGIN
       CurrPage.UPDATE(SetSaveRecord);
     END;
 
+    [Internal]
     PROCEDURE ShowPrices@15();
     BEGIN
       TotalSalesHeader.GET("Document Type","Document No.");
@@ -934,6 +1018,7 @@
       SalesPriceCalcMgt.GetSalesLinePrice(TotalSalesHeader,Rec);
     END;
 
+    [External]
     PROCEDURE ShowLineDisc@16();
     BEGIN
       TotalSalesHeader.GET("Document Type","Document No.");
@@ -941,11 +1026,13 @@
       SalesPriceCalcMgt.GetSalesLineLineDisc(TotalSalesHeader,Rec);
     END;
 
+    [External]
     PROCEDURE SetUpdateAllowed@5(UpdateAllowed@1000 : Boolean);
     BEGIN
       UpdateAllowedVar := UpdateAllowed;
     END;
 
+    [External]
     PROCEDURE UpdateAllowed@20() : Boolean;
     BEGIN
       IF UpdateAllowedVar = FALSE THEN BEGIN
@@ -956,20 +1043,8 @@
     END;
 
     LOCAL PROCEDURE NoOnAfterValidate@19066594();
-    VAR
-      CommissionMgt_LC@5079200 : Codeunit 5079326;
     BEGIN
-      IF ApplicationAreaSetup.IsFoundationEnabled THEN
-        TESTFIELD(Type,Type::Item);
       InsertExtendedText(FALSE);
-
-      // Fashion PROV ...
-      IF "Agent No." <> '' THEN BEGIN
-        CurrPage.SAVERECORD;
-        CLEAR(CommissionMgt_LC);
-        CommissionMgt_LC.CreateSalesCommissionLines(Rec);
-      END;
-      // ... Fashion PROV
 
       IF (Type = Type::"Charge (Item)") AND ("No." <> xRec."No.") AND (xRec."No." <> '') THEN
         CurrPage.SAVERECORD;
@@ -979,8 +1054,8 @@
     VAR
       SalesLine@1000 : Record 37;
     BEGIN
-      RowIsText := ("No." = '') AND (Description <> '');
-      IF NOT RowIsText THEN
+      IsCommentLine := NOT HasTypeToFillMandatoryFields;
+      IF NOT IsCommentLine THEN
         UnitofMeasureCodeIsChangeable := CanEditUnitOfMeasureCode
       ELSE
         UnitofMeasureCodeIsChangeable := FALSE;
@@ -1010,7 +1085,7 @@
         IF NOT Currency.GET(TotalSalesHeader."Currency Code") THEN BEGIN
           CLEAR(Currency);
           Currency.InitRoundingPrecision;
-        END;
+        END
     END;
 
     LOCAL PROCEDURE CalculateTotals@6();
@@ -1044,32 +1119,22 @@
       CurrPage.SAVERECORD;
     END;
 
-    PROCEDURE "###Fashion###"@5079250();
+    LOCAL PROCEDURE UpdateTypeText@18();
+    VAR
+      RecRef@1000 : RecordRef;
     BEGIN
+      RecRef.GETTABLE(Rec);
+      TypeAsText := TempOptionLookupBuffer.FormatOption(RecRef.FIELD(FIELDNO(Type)));
     END;
 
-    PROCEDURE FindLastRecord_FN@5079251();
+    LOCAL PROCEDURE SetItemChargeFieldsStyle@24();
     BEGIN
-      // Fashion...
-      CurrPage.SAVERECORD;
-      IF FINDLAST THEN;
-      CurrPage.UPDATE(FALSE);
-      // ...Fashion
+      ItemChargeStyleExpression := '';
+      IF AssignedItemCharge THEN
+        ItemChargeStyleExpression := 'Unfavorable';
     END;
 
     BEGIN
-    {
-      Fashion PROV
-      -----------------------------------------------------
-      (c) gbedv, OPplus, All rights reserved
-
-      No.  Date       changed
-      -----------------------------------------------------
-      MPS  01.12.06   Mixed Purchase/Sale
-                      - New Field:
-                        Gen. Posting Type
-      -----------------------------------------------------
-    }
     END.
   }
 }

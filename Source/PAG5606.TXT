@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=21.12.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00.00.19846;
   }
   PROPERTIES
   {
@@ -15,6 +15,24 @@
     DataCaptionFields=FA No.,Depreciation Book Code;
     PageType=List;
     SourceTableTemporary=Yes;
+    ActionList=ACTIONS
+    {
+      { 5       ;    ;ActionContainer;
+                      ActionContainerType=RelatedInformation }
+      { 7       ;1   ;Action    ;
+                      Name=SetDimensionFilter;
+                      Ellipsis=Yes;
+                      CaptionML=[DEU=Dimensionsfilter festlegen;
+                                 ENU=Set Dimension Filter];
+                      ToolTipML=[DEU=Beschränkt die Posten entsprechend den angegebenen Dimensionsfiltern.;
+                                 ENU=Limit the entries according to dimension filters that you specify.];
+                      ApplicationArea=#Suite;
+                      Image=Filter;
+                      OnAction=BEGIN
+                                 SETFILTER("Dimension Set ID",DimensionSetIDFilter.LookupFilter);
+                               END;
+                                }
+    }
   }
   CONTROLS
   {
@@ -25,8 +43,8 @@
                 GroupType=Repeater }
 
     { 8   ;2   ;Field     ;
-                ToolTipML=[DEU=Zeigt das Anlagen-Buchungsdatum des Postens an.;
-                           ENU=Specifies the entry's FA posting date.];
+                ToolTipML=[DEU=Gibt das Buchungsdatum der zugehörigen Anlagentransaktion an, beispielsweise eine Abschreibung.;
+                           ENU=Specifies the posting date of the related fixed asset transaction, such as a depreciation.];
                 ApplicationArea=#FixedAssets;
                 SourceExpr="FA Posting Date" }
 
@@ -43,14 +61,14 @@
                 SourceExpr="Document No." }
 
     { 6   ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt die Nummer der Anlage an, mit der der Posten verknüpft ist.;
-                           ENU=Specifies the number of the fixed asset the entry is linked to.];
+                ToolTipML=[DEU="Gibt die Nummer des zugehörigen Anlagenpostens an. ";
+                           ENU="Specifies the number of the related fixed asset. "];
                 ApplicationArea=#FixedAssets;
                 SourceExpr="FA No." }
 
     { 27  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt den Code für das beim Buchen des Postens verwendete Abschreibungsbuch an.;
-                           ENU=Specifies the code for the depreciation book used when the entry was posted.];
+                ToolTipML=[DEU=Gibt den Code für das AfA-Buch an, in das der Posten gebucht wird, wenn Sie im Feld "Art" für diesen Posten "Anlage" ausgewählt haben.;
+                           ENU=Specifies the code for the depreciation book to which the line will be posted if you have selected Fixed Asset in the Type field for this line.];
                 ApplicationArea=#FixedAssets;
                 SourceExpr="Depreciation Book Code" }
 
@@ -61,8 +79,8 @@
                 SourceExpr="FA Posting Category" }
 
     { 29  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt die Buchungsart der Anlage an, die bei der Buchung des Postens verwendet wurde.;
-                           ENU=Specifies the fixed asset posting type used when the entry was posted.];
+                ToolTipML=[DEU=Gibt die Buchungsart an, wenn Feld "Kontoart" den Eintrag "Anlage" enthält.;
+                           ENU=Specifies the posting type, if Account Type field contains Fixed Asset.];
                 ApplicationArea=#FixedAssets;
                 SourceExpr="FA Posting Type" }
 
@@ -73,15 +91,15 @@
                 SourceExpr=Description }
 
     { 52  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt den Dimensionswertcode an, mit dem der Posten verknüpft ist.;
-                           ENU=Specifies the dimension value code the entry is linked to.];
+                ToolTipML=[DEU=Gibt den Code für die globale Dimension an, die für Analysezwecke mit dem Datensatz oder Posten verknüpft ist. Zwei globale Dimensionen, in der Regel für die wichtigsten Aktivitäten des Unternehmens, sind auf allen Karten, Belegen, Berichten und Listen verfügbar.;
+                           ENU=Specifies the code for the global dimension that is linked to the record or entry for analysis purposes. Two global dimensions, typically for the company's most important activities, are available on all cards, documents, reports, and lists.];
                 ApplicationArea=#Suite;
                 SourceExpr="Global Dimension 1 Code";
                 Visible=FALSE }
 
     { 54  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt den Dimensionswertcode an, mit dem der Posten verknüpft ist.;
-                           ENU=Specifies the dimension value code the entry is linked to.];
+                ToolTipML=[DEU=Gibt den Code für die globale Dimension an, die für Analysezwecke mit dem Datensatz oder Posten verknüpft ist. Zwei globale Dimensionen, in der Regel für die wichtigsten Aktivitäten des Unternehmens, sind auf allen Karten, Belegen, Berichten und Listen verfügbar.;
+                           ENU=Specifies the code for the global dimension that is linked to the record or entry for analysis purposes. Two global dimensions, typically for the company's most important activities, are available on all cards, documents, reports, and lists.];
                 ApplicationArea=#Suite;
                 SourceExpr="Global Dimension 2 Code";
                 Visible=FALSE }
@@ -91,6 +109,20 @@
                            ENU=Specifies the entry amount in currency.];
                 ApplicationArea=#FixedAssets;
                 SourceExpr=Amount }
+
+    { 2   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Gesamtmenge der Posten an, die negative Beträge darstellen.;
+                           ENU=Specifies the total of the ledger entries that represent debits.];
+                ApplicationArea=#FixedAssets;
+                SourceExpr="Debit Amount";
+                Visible=FALSE }
+
+    { 3   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Gesamtmenge der Posten an, die positive Beträge darstellen.;
+                           ENU=Specifies the total of the ledger entries that represent credits.];
+                ApplicationArea=#FixedAssets;
+                SourceExpr="Credit Amount";
+                Visible=FALSE }
 
     { 30  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt an, ob der Posten erzeugt wurde, um die Anlage neu einzustufen, zum Beispiel bei der Änderung der mit der Anlage verbundenen Kostenstelle.;
@@ -112,36 +144,36 @@
                 SourceExpr="No. of Depreciation Days" }
 
     { 84  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt die für den Posten verwendete Gegenkontoart an: Sachkonto, Bankkonto oder Anlage.;
-                           ENU=Specifies the type of balancing account used in the entry: G/L Account, Bank Account, or Fixed Asset.];
+                ToolTipML=[DEU=Gibt die Art des Kontos an, auf das ein Gegenposten gebucht wird, z. B. BANK für ein Kassenkonto.;
+                           ENU=Specifies the type of account that a balancing entry is posted to, such as BANK for a cash account.];
                 ApplicationArea=#FixedAssets;
                 SourceExpr="Bal. Account Type";
                 Visible=FALSE }
 
     { 14  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt die Nummer des Gegenkontos an, die für den Posten verwendet wird.;
-                           ENU=Specifies the number of the balancing account used on the entry.];
+                ToolTipML=[DEU=Gibt die Nummer des Sach-, Debitor-, Kreditor- oder Bankkontos an, auf das der Gegenposten gebucht wird, z. B. ein Kassenkonto für Bareinkäufe.;
+                           ENU=Specifies the number of the general ledger, customer, vendor, or bank account that the balancing entry is posted to, such as a cash account for cash purchases.];
                 ApplicationArea=#FixedAssets;
                 SourceExpr="Bal. Account No.";
                 Visible=FALSE }
 
     { 60  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt die ID des Benutzers an, der mit dem Posten verknüpft ist.;
-                           ENU=Specifies the ID of the user associated with the entry.];
+                ToolTipML=[DEU=Gibt die ID des Benutzers an, der die Buchung des Postens vorgenommen hat (z. B. zur Verwendung im Änderungsprotokoll).;
+                           ENU=Specifies the ID of the user who posted the entry, to be used, for example, in the change log.];
                 ApplicationArea=#FixedAssets;
                 SourceExpr="User ID";
                 Visible=FALSE }
 
     { 78  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt den Herkunftscode an, der mit dem Posten verknüpft ist.;
-                           ENU=Specifies the source code linked to the entry.];
+                ToolTipML=[DEU=Gibt den Herkunftscode an, der angibt, wo der Posten erzeugt wurde.;
+                           ENU=Specifies the source code that specifies where the entry was created.];
                 ApplicationArea=#FixedAssets;
                 SourceExpr="Source Code";
                 Visible=FALSE }
 
     { 80  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt den Ursachencode des Postens an.;
-                           ENU=Specifies the reason code on the entry.];
+                ToolTipML=[DEU=Gibt den Ursachencode an, einen zusätzlichen Code, der Sie in die Lage versetzt, den Posten zu verfolgen.;
+                           ENU=Specifies the reason code, a supplementary source code that enables you to trace the entry.];
                 ApplicationArea=#FixedAssets;
                 SourceExpr="Reason Code";
                 Visible=FALSE }
@@ -173,10 +205,20 @@
                 ApplicationArea=#FixedAssets;
                 SourceExpr="Posting Date" }
 
+    { 4   ;2   ;Field     ;
+                ToolTipML=[DEU=Zeigt eine Referenz zu einer Kombination von Dimensionswerten an. Die Ist-Werte werden in der Tabelle "Dimensionssatzposten" gespeichert.;
+                           ENU=Specifies a reference to a combination of dimension values. The actual values are stored in the Dimension Set Entry table.];
+                ApplicationArea=#Suite;
+                SourceExpr="Dimension Set ID";
+                Visible=FALSE }
+
   }
   CODE
   {
+    VAR
+      DimensionSetIDFilter@1000 : Page 481;
 
+    [External]
     PROCEDURE Set@1(VAR TempFALedgerEntry@1000 : TEMPORARY Record 5601);
     BEGIN
       IF TempFALedgerEntry.FINDSET THEN

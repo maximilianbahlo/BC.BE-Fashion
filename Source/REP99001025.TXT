@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=15.09.15;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW19.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -123,6 +123,7 @@
                                       WhseOutputProdRelease.Release("Production Order");
                                   END;
 
+                                  OnAfterRefreshProdOrder("Production Order",ErrorOccured);
                                   IF ErrorOccured THEN
                                     MESSAGE(Text005,ProdOrder.TABLECAPTION,ProdOrderLine.FIELDCAPTION("Bin Code"));
                                 END;
@@ -153,8 +154,11 @@
       { 6   ;2   ;Field     ;
                   CaptionML=[DEU=Planungsrichtung;
                              ENU=Scheduling direction];
+                  ToolTipML=[DEU=Gibt an, ob die Planung vorwärts oder rückwärts aktualisiert werden soll.;
+                             ENU=Specifies whether you want the scheduling to be refreshed forward or backward.];
                   OptionCaptionML=[DEU=Vorwärts,Zurück;
                                    ENU=Forward,Back];
+                  ApplicationArea=#Manufacturing;
                   SourceExpr=Direction }
 
       { 3   ;2   ;Group     ;
@@ -164,6 +168,9 @@
       { 4   ;3   ;Field     ;
                   CaptionML=[DEU=Zeilen;
                              ENU=Lines];
+                  ToolTipML=[DEU=Gibt an, ob das Programm die Fertigungsauftragszeilen berechnen soll.;
+                             ENU=Specifies if you want the program to calculate the production order lines.];
+                  ApplicationArea=#Manufacturing;
                   SourceExpr=CalcLines;
                   OnValidate=BEGIN
                                IF CalcLines THEN BEGIN
@@ -176,6 +183,9 @@
       { 13  ;3   ;Field     ;
                   CaptionML=[DEU=Arbeitspläne;
                              ENU=Routings];
+                  ToolTipML=[DEU=Gibt an, ob das Programm den Arbeitsplan berechnen soll.;
+                             ENU=Specifies if you want the program to calculate the routing.];
+                  ApplicationArea=#Manufacturing;
                   SourceExpr=CalcRoutings;
                   OnValidate=BEGIN
                                IF NOT CalcRoutings THEN
@@ -187,6 +197,9 @@
       { 15  ;3   ;Field     ;
                   CaptionML=[DEU=Komponentenbedarf;
                              ENU=Component Need];
+                  ToolTipML=[DEU=Gibt an, ob der Komponentenbedarf des Fertigungsauftrags von der Anwendung berechnet werden soll.;
+                             ENU=Specifies if you want the program to calculate the component requirement.];
+                  ApplicationArea=#Manufacturing;
                   SourceExpr=CalcComponents;
                   OnValidate=BEGIN
                                IF NOT CalcComponents THEN
@@ -202,6 +215,9 @@
       { 18  ;3   ;Field     ;
                   CaptionML=[DEU=Lagereinlag.-Anford. erstellen;
                              ENU=Create Inbound Request];
+                  ToolTipML=[DEU=Gibt an, ob Sie bei der Berechnung und Aktualisierung eines Fertigungsauftrags eine Lagereinlagerungsanforderung erstellen möchten.;
+                             ENU=Specifies if you want to create an inbound request when calculating and updating a production order.];
+                  ApplicationArea=#Manufacturing;
                   SourceExpr=CreateInbRqst }
 
     }
@@ -332,6 +348,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE InitializeRequest@4(Direction2@1004 : 'Forward,Backward';CalcLines2@1003 : Boolean;CalcRoutings2@1002 : Boolean;CalcComponents2@1001 : Boolean;CreateInbRqst2@1000 : Boolean);
     BEGIN
       Direction := Direction2;
@@ -349,6 +366,11 @@
       ProdOrderComp.SETRANGE("Prod. Order No.",ProdOrder."No.");
       ProdOrderComp.SETFILTER("Qty. Picked",'<>0');
       EXIT(NOT ProdOrderComp.ISEMPTY);
+    END;
+
+    [Integration(DEFAULT,TRUE)]
+    LOCAL PROCEDURE OnAfterRefreshProdOrder@6(VAR ProductionOrder@1000 : Record 5405;ErrorOccured@1001 : Boolean);
+    BEGIN
     END;
 
     BEGIN

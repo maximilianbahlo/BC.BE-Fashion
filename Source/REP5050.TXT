@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -34,7 +34,7 @@
                ReqFilterFields=No.,Search Name,Type,Salesperson Code,Post Code,Country/Region Code }
 
     { 15  ;1   ;Column  ;COMPANYNAME         ;
-               SourceExpr=COMPANYNAME }
+               SourceExpr=COMPANYPROPERTY.DISPLAYNAME }
 
     { 16  ;1   ;Column  ;FORMAT_TODAY_0_4_   ;
                SourceExpr=FORMAT(TODAY,0,4) }
@@ -63,8 +63,8 @@
     { 54  ;1   ;Column  ;Contact__Duration__Min___;
                SourceExpr="Duration (Min.)" }
 
-    { 3   ;1   ;Column  ;Contact__Next_To_do_Date_;
-               SourceExpr=FORMAT("Next To-do Date") }
+    { 3   ;1   ;Column  ;Contact__Next_Task_Date_;
+               SourceExpr=FORMAT("Next Task Date") }
 
     { 7   ;1   ;Column  ;Contact_Type        ;
                SourceExpr=Type }
@@ -123,8 +123,8 @@
     { 55  ;1   ;Column  ;Contact__Duration__Min___Caption;
                SourceExpr=FIELDCAPTION("Duration (Min.)") }
 
-    { 6   ;1   ;Column  ;Contact__Next_To_do_Date_Caption;
-               SourceExpr=Contact__Next_To_do_Date_CaptionLbl }
+    { 6   ;1   ;Column  ;Contact__Next_Task_Date_Caption;
+               SourceExpr=Contact__Next_Task_Date_CaptionLbl }
 
   }
   REQUESTPAGE
@@ -150,7 +150,7 @@
       RecPerPageNum@1003 : Integer;
       Contact___ListCaptionLbl@2329 : TextConst 'DEU=Kontakt - Liste;ENU=Contact - List';
       PageCaptionLbl@6215 : TextConst 'DEU=Seite;ENU=Page';
-      Contact__Next_To_do_Date_CaptionLbl@6782 : TextConst 'DEU=Nächste Aufgabe am;ENU=Next To-do Date';
+      Contact__Next_Task_Date_CaptionLbl@6782 : TextConst 'DEU=Datum der nächsten Aufgabe;ENU=Next Task Date';
 
     BEGIN
     END.
@@ -158,7 +158,7 @@
   RDLDATA
   {
     <?xml version="1.0" encoding="utf-8"?>
-<Report xmlns:rd="http://schemas.microsoft.com/SQLServer/reporting/reportdesigner" xmlns="http://schemas.microsoft.com/sqlserver/reporting/2010/01/reportdefinition">
+<Report xmlns="http://schemas.microsoft.com/sqlserver/reporting/2016/01/reportdefinition" xmlns:rd="http://schemas.microsoft.com/SQLServer/reporting/reportdesigner">
   <AutoRefresh>0</AutoRefresh>
   <DataSources>
     <DataSource Name="DataSource">
@@ -219,8 +219,8 @@
         <Field Name="Contact__Duration__Min___Format">
           <DataField>Contact__Duration__Min___Format</DataField>
         </Field>
-        <Field Name="Contact__Next_To_do_Date_">
-          <DataField>Contact__Next_To_do_Date_</DataField>
+        <Field Name="Contact__Next_Task_Date_">
+          <DataField>Contact__Next_Task_Date_</DataField>
         </Field>
         <Field Name="Contact_Type">
           <DataField>Contact_Type</DataField>
@@ -279,8 +279,8 @@
         <Field Name="Contact__Duration__Min___Caption">
           <DataField>Contact__Duration__Min___Caption</DataField>
         </Field>
-        <Field Name="Contact__Next_To_do_Date_Caption">
-          <DataField>Contact__Next_To_do_Date_Caption</DataField>
+        <Field Name="Contact__Next_Task_Date_Caption">
+          <DataField>Contact__Next_Task_Date_Caption</DataField>
         </Field>
       </Fields>
       <rd:DataSetInfo>
@@ -928,14 +928,14 @@
                     </TablixCell>
                     <TablixCell>
                       <CellContents>
-                        <Textbox Name="Contact__Next_To_do_Date_Caption">
+                        <Textbox Name="Contact__Next_Task_Date_Caption">
                           <CanGrow>true</CanGrow>
                           <KeepTogether>true</KeepTogether>
                           <Paragraphs>
                             <Paragraph>
                               <TextRuns>
                                 <TextRun>
-                                  <Value>=First(Fields!Contact__Next_To_do_Date_Caption.Value)</Value>
+                                  <Value>=First(Fields!Contact__Next_Task_Date_Caption.Value)</Value>
                                   <Style>
                                     <FontSize>7pt</FontSize>
                                     <FontWeight>Bold</FontWeight>
@@ -1623,14 +1623,14 @@
                     </TablixCell>
                     <TablixCell>
                       <CellContents>
-                        <Textbox Name="Contact__Next_To_do_Date_">
+                        <Textbox Name="Contact__Next_Task_Date_">
                           <CanGrow>true</CanGrow>
                           <KeepTogether>true</KeepTogether>
                           <Paragraphs>
                             <Paragraph>
                               <TextRuns>
                                 <TextRun>
-                                  <Value>=Fields!Contact__Next_To_do_Date_.Value</Value>
+                                  <Value>=Fields!Contact__Next_Task_Date_.Value</Value>
                                   <Style>
                                     <FontSize>7pt</FontSize>
                                     <Format>d</Format>

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -25,6 +25,7 @@
                                  ENU=Lines];
                       ToolTipML=[DEU=Zeigt die XBRL-Zeilen an. Das Fenster "XBRL-Taxonomiezeilen" enthält alle Definitionen innerhalb einer gegebenen Taxonomie und Sie können jeder Zeile Daten zuweisen.;
                                  ENU=View the XBRL lines. The XBRL Taxonomies Lines window contains all definitions that exist within a given taxonomy and you can assign information to each line.];
+                      ApplicationArea=#XBRL;
                       RunObject=Page 583;
                       RunPageLink=XBRL Taxonomy Name=FIELD(Name);
                       Promoted=Yes;
@@ -37,6 +38,7 @@
                                  ENU=Schemas];
                       ToolTipML=[DEU=Zeigt die XBRL-Schemata an.;
                                  ENU=View the XBRL schemas.];
+                      ApplicationArea=#XBRL;
                       RunObject=Page 588;
                       RunPageLink=XBRL Taxonomy Name=FIELD(Name);
                       Promoted=Yes;
@@ -56,16 +58,19 @@
     { 2   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Namen der XBRL-Taxonomie an.;
                            ENU=Specifies the name of the XBRL taxonomy.];
+                ApplicationArea=#XBRL;
                 SourceExpr=Name }
 
     { 4   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt eine Beschreibung des XBRL-Taxonomienamens an.;
                            ENU=Specifies a description of the XBRL taxonomy name.];
+                ApplicationArea=#XBRL;
                 SourceExpr=Description }
 
     { 13  ;2   ;Field     ;
                 ToolTipML=[DEU=Legt den URI (Uniform Resource Identifier) für den Namespace fest, wenn ein allgemeiner targetNamespace für diese Taxonomie vorhanden ist.;
                            ENU=Specifies the uniform resource identifier (URI) for the namespace if there is an overall targetNamespace for this taxonomy.];
+                ApplicationArea=#XBRL;
                 SourceExpr=targetNamespace;
                 OnAssistEdit=VAR
                                XBRLImport@1001 : Codeunit 422;
@@ -85,11 +90,13 @@
     { 17  ;2   ;Field     ;
                 ToolTipML=[DEU=Legt den URI (Uniform Resource Identifier) der Schemadatei fest, wenn ein allgemeiner targetNamespace für diese Taxonomie vorhanden ist.;
                            ENU=Specifies the uniform resource identifier (URI) of the schema file if there is an overall targetNamespace for this taxonomy.];
+                ApplicationArea=#XBRL;
                 SourceExpr=schemaLocation }
 
     { 15  ;2   ;Field     ;
                 ToolTipML=[DEU=Legt den Uniform Resource Identifier (URI) für die Spezifikation fest.;
                            ENU=Specifies the uniform resource identifier (uri) for the version of the specification.];
+                ApplicationArea=#XBRL;
                 SourceExpr="xmlns:xbrli";
                 Visible=FALSE }
 

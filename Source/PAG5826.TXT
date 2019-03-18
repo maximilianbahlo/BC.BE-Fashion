@@ -2,16 +2,37 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
     CaptionML=[DEU=Lagerbuchung Einrichtung;
                ENU=Inventory Posting Setup];
     SourceTable=Table5813;
-    PageType=Worksheet;
+    PageType=List;
+    CardPageID=Inventory Posting Setup Card;
+    ActionList=ACTIONS
+    {
+      { 5       ;    ;ActionContainer;
+                      ActionContainerType=ActionItems }
+      { 7       ;1   ;Action    ;
+                      Name=SuggestAccounts;
+                      CaptionML=[DEU=Konten vorschlagen;
+                                 ENU=Suggest Accounts];
+                      ToolTipML=[DEU=Standardkonten festlegen;
+                                 ENU=Set Default Accounts];
+                      ApplicationArea=#Basic,#Suite;
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=Default;
+                      PromotedOnly=Yes;
+                      OnAction=BEGIN
+                                 SuggestSetupAccounts;
+                               END;
+                                }
+    }
   }
   CONTROLS
   {
@@ -24,19 +45,28 @@
     { 2   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Lagerortcode zur Einrichtung von Buchungsgruppen für Lagerbuchungen in der Finanzbuchhaltung an.;
                            ENU=Specifies the location code for setting up posting groups of inventory to general ledger.];
+                ApplicationArea=#Location;
                 SourceExpr="Location Code" }
 
     { 4   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Code der Lagerbuchungsgruppe in der Kombination von Lagerort und Lagerbuchungsgruppe an, die Sie einrichten.;
                            ENU=Specifies the code for the inventory posting group, in the combination of location and inventory posting group, that you are setting up.];
                 ApplicationArea=#Basic,#Suite;
-                SourceExpr="Invt. Posting Group Code" }
+                SourceExpr="Invt. Posting Group Code";
+                ShowMandatory=TRUE }
+
+    { 3   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt eine Beschreibung für die Kombination aus Lagerbuchungsgruppen und Lagerorten an.;
+                           ENU=Specifies a description of the combination of inventory posting groups and locations.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr=Description }
 
     { 6   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Nummer des Sachkontos an, auf das Artikeltransaktionen mit dieser Kombination von Lagerort und Lagerbuchungsgruppe gebucht werden.;
                            ENU=Specifies the number of the G/L account that item transactions with this combination of location and inventory posting group are posted to.];
                 ApplicationArea=#Basic,#Suite;
-                SourceExpr="Inventory Account" }
+                SourceExpr="Inventory Account";
+                ShowMandatory=TRUE }
 
     { 8   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Nummer des Sachkontos an, auf das Transaktionen mit den Soll-Kosten für Artikel in dieser Kombination gebucht werden sollen.;
@@ -53,49 +83,38 @@
     { 12  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Nummer des Sachkontos an, auf das Materialabweichungstransaktionen für Artikel in dieser Kombination gebucht werden sollen.;
                            ENU=Specifies the number of the general ledger account to which to post material variance transactions for items in this combination.];
-                ApplicationArea=#Basic,#Suite;
+                ApplicationArea=#Manufacturing;
                 SourceExpr="Material Variance Account" }
 
     { 14  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Nummer des Sachkontos an, auf das Kapazitätsabweichungstransaktionen für Artikel in dieser Kombination gebucht werden sollen.;
                            ENU=Specifies the number of the general ledger account to which to post capacity variance transactions for items in this combination.];
-                ApplicationArea=#Basic,#Suite;
+                ApplicationArea=#Manufacturing;
                 SourceExpr="Capacity Variance Account" }
 
     { 30  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Nummer des Sachkontos an, auf das Transaktionen für Fremdarbeitskostenabweichungen für Artikel in dieser Kombination gebucht werden sollen.;
                            ENU=Specifies the general ledger account number to which to post subcontracted variance transactions for items in this combination.];
-                ApplicationArea=#Basic,#Suite;
+                ApplicationArea=#Manufacturing;
                 SourceExpr="Subcontracted Variance Account" }
 
     { 18  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Nummer des Sachkontos an, auf das Transaktionen für Abweichung Kapazitätsgemeinkosten für Artikel in dieser Kombination gebucht werden sollen.;
                            ENU=Specifies the general ledger account number to which to post capacity overhead variance transactions for items in this combination.];
-                ApplicationArea=#Basic,#Suite;
+                ApplicationArea=#Manufacturing;
                 SourceExpr="Cap. Overhead Variance Account" }
 
     { 16  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Nummer des Sachkontos an, auf das Transaktionen für Produktionsgemeinkostenabweichungen für Artikel in dieser Kombination gebucht werden sollen.;
                            ENU=Specifies the general ledger account number to which to post manufacturing overhead variance transactions for items in this combination.];
-                ApplicationArea=#Basic,#Suite;
+                ApplicationArea=#Advanced;
                 SourceExpr="Mfg. Overhead Variance Account" }
 
-    { 23  ;1   ;Group      }
-
-    { 28  ;2   ;Field     ;
-                Name=Location Code2;
-                ToolTipML=[DEU=Gibt den Lagerortcode zur Einrichtung von Buchungsgruppen für Lagerbuchungen in der Finanzbuchhaltung an.;
-                           ENU=Specifies the location code for setting up posting groups of inventory to general ledger.];
-                SourceExpr="Location Code";
-                Editable=FALSE }
-
-    { 26  ;2   ;Field     ;
-                Name=Invt. Posting Group Code2;
-                ToolTipML=[DEU=Gibt den Code der Lagerbuchungsgruppe in der Kombination von Lagerort und Lagerbuchungsgruppe an, die Sie einrichten.;
-                           ENU=Specifies the code for the inventory posting group, in the combination of location and inventory posting group, that you are setting up.];
+    { 9   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Anzahl der Lagerposten mit dieser Buchungsgruppe an.;
+                           ENU=Specifies number of inventory ledger entries with this posting group.];
                 ApplicationArea=#Basic,#Suite;
-                SourceExpr="Invt. Posting Group Code";
-                Editable=FALSE }
+                SourceExpr="Used in Ledger Entries" }
 
     { 1900000007;0;Container;
                 ContainerType=FactBoxArea }

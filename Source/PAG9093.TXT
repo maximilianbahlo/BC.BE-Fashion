@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -27,8 +27,9 @@
       { 21      ;2   ;Action    ;
                       CaptionML=[DEU=Bemerkungen;
                                  ENU=Comments];
-                      ToolTipML=[DEU=Zeigt Bemerkungen an oder fügt diese hinzu.;
-                                 ENU=View or add comments.];
+                      ToolTipML=[DEU=Zeigt Kommentare für den Datensatz an oder fügt Kommentare zum Datensatz hinzu.;
+                                 ENU=View or add comments for the record.];
+                      ApplicationArea=#Advanced;
                       RunObject=Page 124;
                       RunPageLink=Table Name=CONST(Vendor),
                                   No.=FIELD(No.);
@@ -66,6 +67,7 @@
                 SourceExpr="Phone No." }
 
     { 5   ;1   ;Field     ;
+                ExtendedDatatype=E-Mail;
                 ToolTipML=[DEU=Gibt die E-Mail-Adresse des Kreditors an.;
                            ENU=Specifies the vendor's email address.];
                 ApplicationArea=#Basic,#Suite;
@@ -94,6 +96,7 @@
       PAGE.RUN(PAGE::"Vendor Card",Rec);
     END;
 
+    [External]
     PROCEDURE SetVendorNoVisibility@1(Visible@1000 : Boolean);
     BEGIN
       ShowVendorNo := Visible;

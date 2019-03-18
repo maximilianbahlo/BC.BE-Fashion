@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -56,7 +56,7 @@
                SourceExpr=Text000 + ' ' + CostTypeDateFilter }
 
     { 6   ;1   ;Column  ;CompanyName         ;
-               SourceExpr=COMPANYNAME }
+               SourceExpr=COMPANYPROPERTY.DISPLAYNAME }
 
     { 11  ;1   ;Column  ;PrintAllWithBalance ;
                SourceExpr=PrintAllWithBalance }
@@ -274,17 +274,26 @@
       { 3   ;2   ;Field     ;
                   CaptionML=[DEU=Neue Seite pro Kostenart;
                              ENU=New Page per Cost Type];
+                  ToolTipML=[DEU=Gibt an, dass unmittelbar nach jeder Kostenart eine neue Seite beginnen soll, wenn Sie das Diagramm der Kostenarten drucken.;
+                             ENU=Specifies that you want a new page to start immediately after each cost type, when you print the chart of cost types.];
+                  ApplicationArea=#CostAccounting;
                   SourceExpr=PrintOnlyOnePerPage }
 
       { 4   ;2   ;Field     ;
                   CaptionML=[DEU=Kostenarten mit Saldo bis Datum innerhalb der Periode verarbeiten;
                              ENU=Process Cost Types with Balance at Date Within the Period];
+                  ToolTipML=[DEU=Gibt an, dass der Saldo zum betreffenden Datum für jede Kostenart angezeigt werden soll.;
+                             ENU=Specifies that you want to show the balance at date for each cost type.];
+                  ApplicationArea=#CostAccounting;
                   SourceExpr=PrintAllWithBalance;
                   MultiLine=Yes }
 
       { 5   ;2   ;Field     ;
                   CaptionML=[DEU=Ultimobuchungen innerhalb der Periode einbeziehen;
                              ENU=Include Closing Entries within the Period];
+                  ToolTipML=[DEU=Gibt an, ob auch Ultimobuchungen innerhalb der Periode einbezogen werden sollen.;
+                             ENU=Specifies whether to include closing entries within the period.];
+                  ApplicationArea=#CostAccounting;
                   SourceExpr=PrintClosingEntries;
                   MultiLine=Yes }
 
@@ -292,6 +301,9 @@
                   Name=ShowAmountsInAddRepCurrency;
                   CaptionML=[DEU=Beträge in Berichtswährung anzeigen;
                              ENU=Show Amounts in Add. Reporting Currency];
+                  ToolTipML=[DEU=Gibt an, ob die ausgewerteten Beträge in der zusätzlichen Berichtswährung angezeigt werden.;
+                             ENU=Specifies if the reported amounts are shown in the additional reporting currency.];
+                  ApplicationArea=#CostAccounting;
                   SourceExpr=ShowAddCurr }
 
     }
@@ -340,7 +352,7 @@
   RDLDATA
   {
     <?xml version="1.0" encoding="utf-8"?>
-<Report xmlns:rd="http://schemas.microsoft.com/SQLServer/reporting/reportdesigner" xmlns="http://schemas.microsoft.com/sqlserver/reporting/2010/01/reportdefinition">
+<Report xmlns="http://schemas.microsoft.com/sqlserver/reporting/2016/01/reportdefinition" xmlns:rd="http://schemas.microsoft.com/SQLServer/reporting/reportdesigner">
   <AutoRefresh>0</AutoRefresh>
   <DataSources>
     <DataSource Name="DataSource">
@@ -2361,6 +2373,29 @@
       <Prompt>EntryNo_CostEntryCaption</Prompt>
     </ReportParameter>
   </ReportParameters>
+  <ReportParametersLayout>
+    <GridLayoutDefinition>
+      <NumberOfColumns>1</NumberOfColumns>
+      <NumberOfRows>3</NumberOfRows>
+      <CellDefinitions>
+        <CellDefinition>
+          <ColumnIndex>0</ColumnIndex>
+          <RowIndex>0</RowIndex>
+          <ParameterName>DocumentNo_CostEntryCaption</ParameterName>
+        </CellDefinition>
+        <CellDefinition>
+          <ColumnIndex>0</ColumnIndex>
+          <RowIndex>1</RowIndex>
+          <ParameterName>Text_CostEntryCaption</ParameterName>
+        </CellDefinition>
+        <CellDefinition>
+          <ColumnIndex>0</ColumnIndex>
+          <RowIndex>2</RowIndex>
+          <ParameterName>EntryNo_CostEntryCaption</ParameterName>
+        </CellDefinition>
+      </CellDefinitions>
+    </GridLayoutDefinition>
+  </ReportParametersLayout>
   <Code>Public Function BlankZero(ByVal Value As Decimal)
     if Value = 0 then
         Return ""

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=21.12.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00.00.19846;
   }
   PROPERTIES
   {
@@ -27,6 +27,7 @@
                                  ENU=E&ntries];
                       ToolTipML=[DEU=Zeigen Sie alle mit der Kampagne verknüpften Posten an. In diesem Fenster können keine neuen Kampagnenposten manuell erstellt werden.;
                                  ENU=View all the entries linked to the campaign. In this window, you cannot manually create new campaign entries.];
+                      ApplicationArea=#RelationshipMgmt;
                       RunObject=Page 5089;
                       RunPageView=SORTING(Campaign No.);
                       RunPageLink=Campaign No.=FIELD(No.);
@@ -34,8 +35,9 @@
       { 35      ;2   ;Action    ;
                       CaptionML=[DEU=Be&merkungen;
                                  ENU=Co&mments];
-                      ToolTipML=[DEU=Zeigt Bemerkungen an oder fügt diese hinzu.;
-                                 ENU=View or add comments.];
+                      ToolTipML=[DEU=Zeigen Sie Bemerkungen an, oder fügen Sie sie dem Datensatz hinzu.;
+                                 ENU=View or add comments for the record.];
+                      ApplicationArea=#RelationshipMgmt;
                       RunObject=Page 5072;
                       RunPageLink=Table Name=CONST(Campaign),
                                   No.=FIELD(No.),
@@ -47,6 +49,7 @@
                                  ENU=Statistics];
                       ToolTipML=[DEU=Zeigen Sie Kennzahlen für Ihre Kampagne an.;
                                  ENU=View key figures concerning your campaign.];
+                      ApplicationArea=#RelationshipMgmt;
                       RunObject=Page 5088;
                       RunPageLink=No.=FIELD(No.);
                       Promoted=Yes;
@@ -58,13 +61,17 @@
                                  ENU=Dimensions];
                       ToolTipML=[DEU=Anzeigen oder Bearbeiten von Dimensionen, wie etwa eines Bereichs, eines Projekts oder einer Abteilung, die Sie Verkaufs- oder Einkaufsbelegen zuweisen können, um die Kosten zu verteilen und den Transaktionsverlauf zu analysieren.;
                                  ENU=View or edit dimensions, such as area, project, or department, that you can assign to sales and purchase documents to distribute costs and analyze transaction history.];
+                      ApplicationArea=#RelationshipMgmt;
                       RunObject=Page 540;
                       RunPageLink=Table ID=CONST(5071),
                                   No.=FIELD(No.);
                       Image=Dimensions }
       { 38      ;2   ;Action    ;
-                      CaptionML=[DEU=Aufga&ben;
-                                 ENU=T&o-dos];
+                      CaptionML=[DEU=A&ufgaben;
+                                 ENU=T&asks];
+                      ToolTipML=[DEU=Zeigt die Aufgaben für die Kampagne an.;
+                                 ENU=View tasks for the campaign.];
+                      ApplicationArea=#RelationshipMgmt;
                       RunObject=Page 5096;
                       RunPageView=SORTING(Campaign No.);
                       RunPageLink=Campaign No.=FIELD(No.),
@@ -75,6 +82,7 @@
                                  ENU=S&egments];
                       ToolTipML=[DEU=Zeigen Sie eine Liste aller offenen Segmente an. Segmente sind offen, wenn ihre Aktivität noch nicht protokolliert wurde.;
                                  ENU=View a list of all the open segments. Open segments are those for which the interaction has not been logged yet.];
+                      ApplicationArea=#RelationshipMgmt;
                       RunObject=Page 5093;
                       RunPageView=SORTING(Campaign No.);
                       RunPageLink=Campaign No.=FIELD(No.);
@@ -82,15 +90,12 @@
                       PromotedIsBig=Yes;
                       Image=Segment;
                       PromotedCategory=Process }
-      { 31      ;2   ;ActionGroup;
+      { 40      ;2   ;Action    ;
                       CaptionML=[DEU=Verkaufs&chancen;
                                  ENU=Oppo&rtunities];
-                      Image=OpportunityList }
-      { 40      ;3   ;Action    ;
-                      CaptionML=[DEU=Übersicht;
-                                 ENU=List];
-                      ToolTipML=[DEU=Zeigen Sie Verkaufschancen an, die von Verkäufern bearbeitet werden.;
-                                 ENU=View sales opportunities handled by salespeople.];
+                      ToolTipML=[DEU=Zeigt die Verkaufschancen für die Kampagne an.;
+                                 ENU=View opportunities for the campaign.];
+                      ApplicationArea=#RelationshipMgmt;
                       RunObject=Page 5123;
                       RunPageView=SORTING(Campaign No.);
                       RunPageLink=Campaign No.=FIELD(No.);
@@ -98,6 +103,9 @@
       { 27      ;2   ;Action    ;
                       CaptionML=[DEU=&VK-Preise;
                                  ENU=Sales &Prices];
+                      ToolTipML=[DEU=Legt fest, wie Verkaufspreisvereinbarungen eingerichtet werden. Diese Verkaufspreise können für einen individuellen Debitor, für eine Gruppe von Debitoren, für alle Debitoren oder für eine Kampagne gelten.;
+                                 ENU=Define how to set up sales price agreements. These sales prices can be for individual customers, for a group of customers, for all customers, or for a campaign.];
+                      ApplicationArea=#RelationshipMgmt;
                       RunObject=Page 7002;
                       RunPageView=SORTING(Sales Type,Sales Code);
                       RunPageLink=Sales Type=CONST(Campaign),
@@ -106,6 +114,9 @@
       { 28      ;2   ;Action    ;
                       CaptionML=[DEU=VK-&Zeilenrabatte;
                                  ENU=Sales &Line Discounts];
+                      ToolTipML=[DEU=Zeigen Sie die verfügbaren VK-Zeilenrabatte an. Diese Rabattvereinbarungen können für einen individuellen Debitor, für eine Gruppe von Debitoren, für alle Debitoren oder für eine Kampagne gelten.;
+                                 ENU=View the sales line discounts that are available. These discount agreements can be for individual customers, for a group of customers, for all customers or for a campaign.];
+                      ApplicationArea=#RelationshipMgmt;
                       RunObject=Page 7004;
                       RunPageView=SORTING(Sales Type,Sales Code);
                       RunPageLink=Sales Type=CONST(Campaign),
@@ -124,6 +135,7 @@
                                  ENU=&Activate Sales Prices/Line Discounts];
                       ToolTipML=[DEU=Aktivieren Sie Rabatte, die der Kampagne zugeordnet sind.;
                                  ENU=Activate discounts that are associated with the campaign.];
+                      ApplicationArea=#RelationshipMgmt;
                       Promoted=Yes;
                       Image=ActivateDiscounts;
                       PromotedCategory=Process;
@@ -136,6 +148,7 @@
                                  ENU=&Deactivate Sales Prices/Line Discounts];
                       ToolTipML=[DEU=Deaktivieren Sie Rabatte, die der Kampagne zugeordnet sind.;
                                  ENU=Deactivate discounts that are associated with the campaign.];
+                      ApplicationArea=#RelationshipMgmt;
                       Promoted=Yes;
                       Image=DeactivateDiscounts;
                       PromotedCategory=Process;
@@ -150,6 +163,7 @@
                                  ENU=Campaign Details];
                       ToolTipML=[DEU=Zeigen Sie detaillierte Informationen über die Kampagne an.;
                                  ENU=Show detailed information about the campaign.];
+                      ApplicationArea=#RelationshipMgmt;
                       RunObject=Report 5060;
                       Promoted=Yes;
                       Image=Report;
@@ -166,8 +180,9 @@
                            ENU=General] }
 
     { 2   ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt die Kampagnennummer an.;
-                           ENU=Specifies the campaign number.];
+                ToolTipML=[DEU=Gibt die Nummer des beteiligten Postens oder Datensatz entsprechend der festgelegten Nummernserie an.;
+                           ENU=Specifies the number of the involved entry or record, according to the specified number series.];
+                ApplicationArea=#All;
                 SourceExpr="No.";
                 OnAssistEdit=BEGIN
                                IF AssistEdit(xRec) THEN
@@ -178,36 +193,43 @@
     { 4   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Beschreibung der Kampagne an.;
                            ENU=Specifies the description of the campaign.];
+                ApplicationArea=#All;
                 SourceExpr=Description }
 
     { 6   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Statuscode für die Kampagne an.;
                            ENU=Specifies the status code for the campaign.];
+                ApplicationArea=#RelationshipMgmt;
                 SourceExpr="Status Code" }
 
     { 8   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt das Datum an, an dem die Kampagne gültig ist. Bei der Eingabe von Datumsangaben müssen bestimmte Regeln beachtet werden.;
                            ENU=Specifies the date on which the campaign is valid. There are certain rules for how dates should be entered.];
+                ApplicationArea=#RelationshipMgmt;
                 SourceExpr="Starting Date" }
 
     { 10  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den letzten Tag an, an dem die Kampagne gültig ist.;
                            ENU=Specifies the last day on which this campaign is valid.];
+                ApplicationArea=#RelationshipMgmt;
                 SourceExpr="Ending Date" }
 
     { 12  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Code des für die Kampagne verantwortlichen Verkäufers an.;
                            ENU=Specifies the code of the salesperson responsible for the campaign.];
+                ApplicationArea=#RelationshipMgmt;
                 SourceExpr="Salesperson Code" }
 
     { 14  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt das Datum an, an dem die Kampagnenkarte zuletzt geändert wurde. Dieses Feld kann nicht bearbeitet werden.;
                            ENU=Specifies the date when the campaign card was last modified. This field is not editable.];
+                ApplicationArea=#RelationshipMgmt;
                 SourceExpr="Last Date Modified" }
 
     { 24  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt an, ob ein Verkaufszeilenpreisrabatt aktiviert wurde. Nach dem Einrichten einer Kampagne und dem Erstellen zugehöriger Segmente können Sie Rabatte für Zielgruppen erstellen.;
                            ENU=Specifies if a sales lines price discount has been activated. After you set up a campaign and create segments for it, you can create discounts for targeted audiences.];
+                ApplicationArea=#RelationshipMgmt;
                 SourceExpr=Activated }
 
     { 1905885101;1;Group  ;
@@ -215,13 +237,15 @@
                            ENU=Invoicing] }
 
     { 16  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt den Dimensionswertcode für die globale Dimension 1 an, die Sie der Kampagne zugeordnet haben.;
-                           ENU=Specifies the dimension value code for the global dimension 1 you have assigned to the campaign.];
+                ToolTipML=[DEU=Gibt den Code für die globale Dimension an, die für Analysezwecke mit dem Datensatz oder Posten verknüpft ist. Zwei globale Dimensionen, in der Regel für die wichtigsten Aktivitäten des Unternehmens, sind auf allen Karten, Belegen, Berichten und Listen verfügbar.;
+                           ENU=Specifies the code for the global dimension that is linked to the record or entry for analysis purposes. Two global dimensions, typically for the company's most important activities, are available on all cards, documents, reports, and lists.];
+                ApplicationArea=#RelationshipMgmt;
                 SourceExpr="Global Dimension 1 Code" }
 
     { 18  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt den Dimensionswertcode für die globale Dimension 2 an, die Sie der Kampagne zugeordnet haben.;
-                           ENU=Specifies the Dimension value code for the global dimension 2 you have assigned to the campaign.];
+                ToolTipML=[DEU=Gibt den Code für die globale Dimension an, die für Analysezwecke mit dem Datensatz oder Posten verknüpft ist. Zwei globale Dimensionen, in der Regel für die wichtigsten Aktivitäten des Unternehmens, sind auf allen Karten, Belegen, Berichten und Listen verfügbar.;
+                           ENU=Specifies the code for the global dimension that is linked to the record or entry for analysis purposes. Two global dimensions, typically for the company's most important activities, are available on all cards, documents, reports, and lists.];
+                ApplicationArea=#RelationshipMgmt;
                 SourceExpr="Global Dimension 2 Code" }
 
     { 1900000007;0;Container;

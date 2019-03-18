@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=27.10.17;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00.00.18976;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -64,9 +64,9 @@
                 GroupType=Group }
 
     { 6   ;3   ;Field     ;
-                ToolTipML=[DEU=Wird in der Tabelle "Transformationsregel" verwendet, um Regeln dafür anzugeben, wie aus einer externen Datei importierter Text in einen unterstützten Wert umgewandelt wird, der dem angegebenen Feld in Microsoft Dynamics NAV zugeordnet werden kann.;
-                           ENU=Used in the Transformation Rule table to specify rules for how text that was imported from an external file is transformed to a supported value that can be mapped to the specified field in Microsoft Dynamics NAV.];
-                ApplicationArea=#Basic,#Suite;
+                ToolTipML=[DEU=Gibt in der Tabelle "Transformationsregel" die Regeln dafür an, wie aus einer externen Datei importierter Text in einen unterstützten Wert umgewandelt wird, der dem angegebenen Feld in Microsoft Dynamics NAV zugeordnet werden kann.;
+                           ENU=Specifies in the Transformation Rule table the rules for how text that was imported from an external file is transformed to a supported value that can be mapped to the specified field in Microsoft Dynamics NAV.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Find Value";
                 ShowMandatory=FindValueVisibleExpr }
 
@@ -75,8 +75,9 @@
                 GroupType=Group }
 
     { 7   ;3   ;Field     ;
-                ToolTipML=[DEU=Wird in der Tabelle "Transformationsregel" verwendet, um Regeln dafür anzugeben, wie aus einer externen Datei importierter Text in einen unterstützten Wert umgewandelt wird, der dem angegebenen Feld in Microsoft Dynamics NAV zugeordnet werden kann.;
-                           ENU=Used in the Transformation Rule table to specify rules for how text that was imported from an external file is transformed to a supported value that can be mapped to the specified field in Microsoft Dynamics NAV.];
+                ToolTipML=[DEU=Gibt Regeln dafür an, wie aus einer externen Datei importierter Text in einen unterstützten Wert umgewandelt wird, der dem angegebenen Feld in Dynamics NAV zugeordnet werden kann.;
+                           ENU=Specifies rules for how text that was imported from an external file is transformed to a supported value that can be mapped to the specified field in Dynamics NAV.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Replace Value" }
 
     { 21  ;2   ;Group     ;
@@ -84,11 +85,15 @@
                 GroupType=Group }
 
     { 8   ;3   ;Field     ;
-                ToolTipML=[DEU=Wird in der Tabelle "Transformationsregel" verwendet, um Regeln dafür anzugeben, wie aus einer externen Datei importierter Text in einen unterstützten Wert umgewandelt wird, der dem angegebenen Feld in Microsoft Dynamics NAV zugeordnet werden kann.;
-                           ENU=Used in the Transformation Rule table to specify rules for how text that was imported from an external file is transformed to a supported value that can be mapped to the specified field in Microsoft Dynamics NAV.];
+                ToolTipML=[DEU=Gibt Regeln dafür an, wie aus einer externen Datei importierter Text in einen unterstützten Wert umgewandelt wird, der dem angegebenen Feld in Dynamics NAV zugeordnet werden kann.;
+                           ENU=Specifies rules for how text that was imported from an external file is transformed to a supported value that can be mapped to the specified field in Dynamics NAV.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Start Position" }
 
     { 12  ;3   ;Field     ;
+                ToolTipML=[DEU=Gibt den ersten Textteil an, der aus einer externen Datei zur Umwandlung in einen unterstützten Wert importiert wurde, indem dieser dem angegebenen Feld in Dynamics NAV zugeordnet wird.;
+                           ENU=Specifies the first part of text that was imported from an external file to be transformed to a supported value by mapping to the specified field in Dynamics NAV.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Starting Text" }
 
     { 22  ;2   ;Group     ;
@@ -96,11 +101,15 @@
                 GroupType=Group }
 
     { 9   ;3   ;Field     ;
-                ToolTipML=[DEU=Wird in der Tabelle "Transformationsregel" verwendet, um Regeln dafür anzugeben, wie aus einer externen Datei importierter Text in einen unterstützten Wert umgewandelt wird, der dem angegebenen Feld in Microsoft Dynamics NAV zugeordnet werden kann.;
-                           ENU=Used in the Transformation Rule table to specify rules for how text that was imported from an external file is transformed to a supported value that can be mapped to the specified field in Microsoft Dynamics NAV.];
+                ToolTipML=[DEU=Gibt die Länge einer Artikeleinheit im Rahmen der angegebenen Maßeinheit an.;
+                           ENU=Specifies the length of one item unit when measured in the specified unit of measure.];
+                ApplicationArea=#Advanced;
                 SourceExpr=Length }
 
     { 13  ;3   ;Field     ;
+                ToolTipML=[DEU=Gibt den letzten Textteil an, der aus einer externen Datei zur Umwandlung in einen unterstützten Wert importiert wurde, indem dieser dem angegebenen Feld in Dynamics NAV zugeordnet wird.;
+                           ENU=Specifies the last part of text that was imported from an external file to be transformed to a supported value by mapping to the specified field in Dynamics NAV.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Ending Text" }
 
     { 23  ;2   ;Group     ;
@@ -108,8 +117,9 @@
                 GroupType=Group }
 
     { 10  ;3   ;Field     ;
-                ToolTipML=[DEU=Wird in der Tabelle "Transformationsregel" verwendet, um Regeln dafür anzugeben, wie aus einer externen Datei importierter Text in einen unterstützten Wert umgewandelt wird, der dem angegebenen Feld in Microsoft Dynamics NAV zugeordnet werden kann.;
-                           ENU=Used in the Transformation Rule table to specify rules for how text that was imported from an external file is transformed to a supported value that can be mapped to the specified field in Microsoft Dynamics NAV.];
+                ToolTipML=[DEU=Gibt in der Tabelle "Transformationsregel" die Regeln dafür an, wie aus einer externen Datei importierter Text in einen unterstützten Wert umgewandelt wird, der dem angegebenen Feld in Microsoft Dynamics NAV zugeordnet werden kann.;
+                           ENU=Specifies in the Transformation Rule table the rules for how text that was imported from an external file is transformed to a supported value that can be mapped to the specified field in Microsoft Dynamics NAV.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Data Format" }
 
     { 24  ;2   ;Group     ;
@@ -117,8 +127,9 @@
                 GroupType=Group }
 
     { 11  ;3   ;Field     ;
-                ToolTipML=[DEU=Wird in der Tabelle "Transformationsregel" verwendet, um Regeln dafür anzugeben, wie aus einer externen Datei importierter Text in einen unterstützten Wert umgewandelt wird, der dem angegebenen Feld in Microsoft Dynamics NAV zugeordnet werden kann.;
-                           ENU=Used in the Transformation Rule table to specify rules for how text that was imported from an external file is transformed to a supported value that can be mapped to the specified field in Microsoft Dynamics NAV.];
+                ToolTipML=[DEU=Gibt in der Tabelle "Transformationsregel" die Regeln dafür an, wie aus einer externen Datei importierter Text in einen unterstützten Wert umgewandelt wird, der dem angegebenen Feld in Microsoft Dynamics NAV zugeordnet werden kann.;
+                           ENU=Specifies in the Transformation Rule table the rules for how text that was imported from an external file is transformed to a supported value that can be mapped to the specified field in Microsoft Dynamics NAV.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Data Formatting Culture" }
 
     { 14  ;1   ;Group     ;

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00,FN;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -13,8 +13,6 @@
     SourceTable=Table13;
     PageType=List;
     CardPageID=Salesperson/Purchaser Card;
-    PromotedActionCategoriesML=[DEU=Neu,Vorgang,Bericht,PDM;
-                                ENU=New,Process,Report,PDM];
     OnInit=VAR
              SegmentLine@1000 : Record 5077;
            BEGIN
@@ -45,6 +43,9 @@
       { 14      ;2   ;Action    ;
                       CaptionML=[DEU=&Teams;
                                  ENU=Tea&ms];
+                      ToolTipML=[DEU=Zeigt sämtliche Teams an oder ermöglicht deren Bearbeitung, von denen der Vertriebsmitarbeiter/Einkäufer ein Mitglied ist.;
+                                 ENU=View or edit any teams that the salesperson/purchaser is a member of.];
+                      ApplicationArea=#Advanced;
                       RunObject=Page 5107;
                       RunPageView=SORTING(Salesperson Code);
                       RunPageLink=Salesperson Code=FIELD(Code);
@@ -69,6 +70,7 @@
                                  ENU=Dimensions-Single];
                       ToolTipML=[DEU=Zeigen Sie den für den ausgewählten Datensatz eingerichteten einzelnen Dimensionssatz an, oder bearbeiten Sie ihn.;
                                  ENU=View or edit the single set of dimensions that are set up for the selected record.];
+                      ApplicationArea=#Dimensions;
                       RunObject=Page 540;
                       RunPageLink=Table ID=CONST(13),
                                   No.=FIELD(Code);
@@ -79,6 +81,7 @@
                                  ENU=Dimensions-&Multiple];
                       ToolTipML=[DEU=Zeigt oder bearbeitet Standarddimensionen für eine Gruppe von Datensätzen. Sie können Transaktionen Dimensionscodes zuweisen, um die Kosten zu verteilen und historische Informationen zu analysieren.;
                                  ENU=View or edit dimensions for a group of records. You can assign dimension codes to transactions to distribute costs and analyze historical information.];
+                      ApplicationArea=#Dimensions;
                       Image=DimensionSets;
                       OnAction=VAR
                                  SalespersonPurchaser@1001 : Record 13;
@@ -104,6 +107,9 @@
       { 20      ;2   ;Action    ;
                       CaptionML=[DEU=Ka&mpagnen;
                                  ENU=C&ampaigns];
+                      ToolTipML=[DEU=Zeigt sämtliche Kampagnen an oder ermöglicht deren Bearbeitung, denen der Vertriebsmitarbeiter/Einkäufer zugewiesen ist.;
+                                 ENU=View or edit any campaigns that the salesperson/purchaser is assigned to.];
+                      ApplicationArea=#Advanced;
                       RunObject=Page 5087;
                       RunPageView=SORTING(Salesperson Code);
                       RunPageLink=Salesperson Code=FIELD(Code);
@@ -143,67 +149,38 @@
                       RunPageLink=Salesperson Code=FIELD(Code);
                       Image=PostponedInteractions }
       { 24      ;2   ;Action    ;
-                      CaptionML=[DEU=Aufga&ben;
-                                 ENU=T&o-dos];
+                      CaptionML=[DEU=A&ufgaben;
+                                 ENU=T&asks];
+                      ToolTipML=[DEU=Zeigt Aufgaben für den Verkäufer/Einkäufer an.;
+                                 ENU=View tasks for the salesperson/purchaser.];
+                      ApplicationArea=#RelationshipMgmt;
                       RunObject=Page 5096;
                       RunPageView=SORTING(Salesperson Code);
                       RunPageLink=Salesperson Code=FIELD(Code),
                                   System To-do Type=FILTER(Organizer|Salesperson Attendee);
                       Image=TaskList }
-      { 30      ;2   ;ActionGroup;
+      { 25      ;2   ;Action    ;
                       CaptionML=[DEU=Verkaufs&chancen;
                                  ENU=Oppo&rtunities];
-                      Image=OpportunityList }
-      { 25      ;3   ;Action    ;
-                      CaptionML=[DEU=Übersicht;
-                                 ENU=List];
-                      ToolTipML=[DEU=Zeigt eine Liste aller Verkäufer/Einkäufer an.;
-                                 ENU=View a list of all salespeople/purchasers.];
+                      ToolTipML=[DEU=Zeigt Verkaufschancen für den Verkäufer/Einkäufer an.;
+                                 ENU=View opportunities for the salesperson/purchaser.];
                       ApplicationArea=#RelationshipMgmt;
                       RunObject=Page 5123;
                       RunPageView=SORTING(Salesperson Code);
                       RunPageLink=Salesperson Code=FIELD(Code);
                       Image=OpportunitiesList }
-      { 5079200 ;1   ;ActionGroup;
-                      CaptionML=[DEU=PDM;
-                                 ENU=PDM];
-                      Description=FN }
-      { 5079201 ;2   ;Action    ;
-                      CaptionML=[DEU=Kalender;
-                                 ENU=Calendar];
-                      Description=FN;
-                      RunObject=Page 5079447;
-                      Promoted=Yes;
-                      Image=Calendar;
-                      PromotedCategory=Category4 }
-      { 5079202 ;2   ;Action    ;
-                      CaptionML=[DEU=Mitarbeiter Aufgaben;
-                                 ENU=Employees To-Do List];
-                      Description=FN;
-                      RunObject=Page 5079439;
-                      Promoted=Yes;
-                      Image=Task;
-                      PromotedCategory=Category4 }
-      { 5079203 ;2   ;Action    ;
-                      CaptionML=[DEU=Vorgangsüberwachung Modelle;
-                                 ENU=Model Status Matrix];
-                      Description=FN;
-                      RunObject=Page 5138690;
-                      Promoted=Yes;
-                      Image=Status;
-                      PromotedCategory=Category4 }
       { 5       ;1   ;ActionGroup;
                       Name=ActionGroupCRM;
-                      CaptionML=[DEU=Dynamics CRM;
-                                 ENU=Dynamics CRM];
+                      CaptionML=[DEU=Dynamics 365 for Sales;
+                                 ENU=Dynamics 365 for Sales];
                       Visible=CRMIntegrationEnabled }
       { 9       ;2   ;Action    ;
                       Name=CRMGotoSystemUser;
                       CaptionML=[DEU=Benutzer;
                                  ENU=User];
-                      ToolTipML=[DEU=Öffnet den gekoppelten Microsoft Dynamics CRM-Systembenutzer.;
-                                 ENU=Open the coupled Microsoft Dynamics CRM system user.];
-                      ApplicationArea=#All;
+                      ToolTipML=[DEU=Öffnet den gekoppelten Dynamics 365 for Sales-Systembenutzer.;
+                                 ENU=Open the coupled Dynamics 365 for Sales system user.];
+                      ApplicationArea=#Suite;
                       Image=CoupledUser;
                       OnAction=VAR
                                  CRMIntegrationManagement@1000 : Codeunit 5330;
@@ -214,11 +191,11 @@
       { 16      ;2   ;Action    ;
                       Name=CRMSynchronizeNow;
                       AccessByPermission=TableData 5331=IM;
-                      CaptionML=[DEU=Jetzt synchronisieren;
-                                 ENU=Synchronize Now];
-                      ToolTipML=[DEU=Sendet aktualisierte Daten an Microsoft Dynamics CRM oder ruft diese ab.;
-                                 ENU=Send or get updated data to or from Microsoft Dynamics CRM.];
-                      ApplicationArea=#All;
+                      CaptionML=[DEU=Synchronisieren;
+                                 ENU=Synchronize];
+                      ToolTipML=[DEU=Sendet aktualisierte Daten an Dynamics 365 for Sales, oder ruft diese ab.;
+                                 ENU=Send or get updated data to or from Dynamics 365 for Sales.];
+                      ApplicationArea=#Suite;
                       Image=Refresh;
                       OnAction=VAR
                                  SalespersonPurchaser@1000 : Record 13;
@@ -241,17 +218,17 @@
                       CaptionML=[@@@=Coupling is a noun;
                                  DEU=Kopplung;
                                  ENU=Coupling];
-                      ToolTipML=[DEU=Erstellt, ändert oder löscht eine Kopplung zwischen dem Microsoft Dynamics NAV-Datensatz und einem Microsoft Dynamics CRM-Datensatz.;
-                                 ENU=Create, change, or delete a coupling between the Microsoft Dynamics NAV record and a Microsoft Dynamics CRM record.];
+                      ToolTipML=[DEU=Erstellt, ändert oder löscht eine Kopplung zwischen dem Microsoft Dynamics NAV-Datensatz und einem Dynamics 365 for Sales-Datensatz.;
+                                 ENU=Create, change, or delete a coupling between the Microsoft Dynamics NAV record and a Dynamics 365 for Sales record.];
                       Image=LinkAccount }
       { 10      ;3   ;Action    ;
                       Name=ManageCRMCoupling;
                       AccessByPermission=TableData 5331=IM;
                       CaptionML=[DEU=Kopplung einrichten;
                                  ENU=Set Up Coupling];
-                      ToolTipML=[DEU=Erstellt oder ändert die Kopplung mit einem Microsoft Dynamics CRM-Benutzer.;
-                                 ENU=Create or modify the coupling to a Microsoft Dynamics CRM user.];
-                      ApplicationArea=#All;
+                      ToolTipML=[DEU=Erstellt oder ändert die Kopplung mit einem Dynamics 365 for Sales-Benutzer.;
+                                 ENU=Create or modify the coupling to a Dynamics 365 for Sales user.];
+                      ApplicationArea=#Suite;
                       Image=LinkAccount;
                       OnAction=VAR
                                  CRMIntegrationManagement@1000 : Codeunit 5330;
@@ -264,15 +241,29 @@
                       AccessByPermission=TableData 5331=IM;
                       CaptionML=[DEU=Kopplung löschen;
                                  ENU=Delete Coupling];
-                      ToolTipML=[DEU=Löscht die Kopplung mit einem Microsoft Dynamics CRM-Benutzer.;
-                                 ENU=Delete the coupling to a Microsoft Dynamics CRM user.];
-                      ApplicationArea=#All;
+                      ToolTipML=[DEU=Löscht die Kopplung mit einem Dynamics 365 for Sales-Benutzer.;
+                                 ENU=Delete the coupling to a Dynamics 365 for Sales user.];
+                      ApplicationArea=#Suite;
                       Enabled=CRMIsCoupledToRecord;
                       Image=UnLinkAccount;
                       OnAction=VAR
                                  CRMCouplingManagement@1000 : Codeunit 5331;
                                BEGIN
                                  CRMCouplingManagement.RemoveCoupling(RECORDID);
+                               END;
+                                }
+      { 7       ;2   ;Action    ;
+                      Name=ShowLog;
+                      CaptionML=[DEU=Synchronisierungsprotokoll;
+                                 ENU=Synchronization Log];
+                      ToolTipML=[DEU=Zeigt die Integrationssynchronisierungsaufträge für die Tabelle "Verkäufer/Einkäufer" an.;
+                                 ENU=View integration synchronization jobs for the salesperson/purchaser table.];
+                      ApplicationArea=#Suite;
+                      Image=Log;
+                      OnAction=VAR
+                                 CRMIntegrationManagement@1000 : Codeunit 5330;
+                               BEGIN
+                                 CRMIntegrationManagement.ShowLog(RECORDID);
                                END;
                                 }
       { 1900000004;0 ;ActionContainer;

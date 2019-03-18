@@ -2,20 +2,20 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
     Editable=No;
-    CaptionML=[DEU=Dieser Monat;
-               ENU=This Month];
+    CaptionML=[DEU=Diesen Monat fakturiert;
+               ENU=Invoiced this Month];
     InsertAllowed=No;
     DeleteAllowed=No;
     ModifyAllowed=No;
     SourceTable=Table823;
-    PageType=Document;
+    PageType=Card;
     SourceTableTemporary=Yes;
     OnOpenPage=VAR
                  TypeHelper@1000 : Codeunit 10;
@@ -40,12 +40,12 @@
                 Name=Chart;
                 ToolTipML=[DEU=Legt ein Diagramm fest, das eine zusammenfassende Ansicht der Rechnungen für den Monat zeigt.;
                            ENU=Specifies a chart showing a summarized view of invoices for the month.];
-                ApplicationArea=#Basic,#Suite;
+                ApplicationArea=#Basic,#Suite,#Invoicing;
                 ControlAddIn=[Microsoft.Dynamics.Nav.Client.BusinessChart;PublicKeyToken=31bf3856ad364e35] }
 
     { 1   ;1   ;Part      ;
                 Name=O365MonthlyCustomerListpart;
-                ApplicationArea=#Basic,#Suite;
+                ApplicationArea=#Basic,#Suite,#Invoicing;
                 PagePartID=Page2105;
                 PartType=Page }
 
@@ -58,19 +58,15 @@
       SelectedMonth@1004 : Integer;
 
     LOCAL PROCEDURE ShowCustomers@3();
-    VAR
-      Customer@1000 : Record 18;
-      O365SalesStatistics@1001 : Codeunit 2100;
     BEGIN
-      IF O365SalesStatistics.GenerateMonthlyCustomers(SelectedMonth,Customer) THEN
-        CurrPage.O365MonthlyCustomerListpart.PAGE.InsertData(Customer);
+      CurrPage.O365MonthlyCustomerListpart.PAGE.InsertData(SelectedMonth);
     END;
 
-    EVENT Chart@-5::DataPointClicked@1(point@1000 : DotNet "'Microsoft.Dynamics.Nav.Client.BusinessChart.Model, Version=10.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.Client.BusinessChart.BusinessChartDataPoint");
+    EVENT Chart@-5::DataPointClicked@1(point@1000 : DotNet "'Microsoft.Dynamics.Nav.Client.BusinessChart.Model, Version=11.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.Client.BusinessChart.BusinessChartDataPoint");
     BEGIN
     END;
 
-    EVENT Chart@-5::DataPointDoubleClicked@2(point@1000 : DotNet "'Microsoft.Dynamics.Nav.Client.BusinessChart.Model, Version=10.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.Client.BusinessChart.BusinessChartDataPoint");
+    EVENT Chart@-5::DataPointDoubleClicked@2(point@1000 : DotNet "'Microsoft.Dynamics.Nav.Client.BusinessChart.Model, Version=11.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.Client.BusinessChart.BusinessChartDataPoint");
     BEGIN
     END;
 

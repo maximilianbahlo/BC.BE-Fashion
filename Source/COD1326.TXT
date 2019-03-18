@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -19,6 +19,7 @@
       SalesLCYYCaptionTxt@1001 : TextConst 'DEU=Verkauf (MW);ENU=Sales (LCY)';
       AllOtherCustomersTxt@1000 : TextConst 'DEU=Alle anderen Debitoren;ENU=All Other Customers';
 
+    [Internal]
     PROCEDURE UpdateChart@3(VAR BusChartBuf@1000 : Record 485);
     VAR
       ColumnIndex@1003 : Integer;
@@ -37,6 +38,7 @@
       END;
     END;
 
+    [Internal]
     PROCEDURE DrillDown@5(VAR BusChartBuf@1000 : Record 485);
     VAR
       CustomerName@1001 : Variant;

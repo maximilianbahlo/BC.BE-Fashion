@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=09.09.14;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW18.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -108,6 +108,7 @@
       Text002@1002 : TextConst 'DEU=1,5,,Dimensionswertcode 3;ENU=1,5,,Dimension 3 Value Code';
       ItemAnalysisView@1004 : Record 7152;
 
+    [External]
     PROCEDURE GetCaptionClass@7(AnalysisViewDimType@1000 : Integer) : Text[250];
     BEGIN
       IF (ItemAnalysisView."Analysis Area" <> "Analysis Area") OR

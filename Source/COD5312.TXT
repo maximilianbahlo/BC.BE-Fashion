@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -24,7 +24,6 @@
       OutlookSynchEntityElement@1025 : Record 5301;
       OutlookSynchDependency@1024 : Record 5311;
       OutlookSynchOptionCorrel@1027 : Record 5307;
-      OutlookSynchUserSetup@1029 : Record 5305;
       Field@1016 : Record 2000000041;
       OutlookSynchSetupMgt@1000 : Codeunit 5300;
       OutlookSynchTypeConv@1007 : Codeunit 5302;
@@ -32,14 +31,13 @@
       Text101@1014 : TextConst '@@@=%1 - product name;DEU=%1-Aufgaben;ENU=%1 Tasks';
       Text103@1013 : TextConst '@@@=%1 - product name;DEU=%1-Kontakte vom Typ "Unternehmen";ENU=%1 Contacts of the Company type';
       Text104@1012 : TextConst '@@@=%1 - product name;DEU=%1-Verkäufer;ENU=%1 Salespeople';
-      Text009@1030 : TextConst 'DEU=Sie können die %1-Einheit nicht auf die Standardwerte zurücksetzen, weil sie zur Synchronisierung verwendet wird. Entfernen Sie diese Einheit aus %2, und versuchen Sie es erneut.;ENU=You cannot reset the %1 entity to defaults because it is being used for synchronization. Remove this entity from %2 and try again.';
-      Text010@1028 : TextConst 'DEU=Die %1-Einheit verfügt über abhängige Sammlungen. Alle Abhängigkeiten werden jetzt gelöscht.\Möchten Sie den Vorgang trotzdem fortsetzen?;ENU=The %1 entity has collections that depend on it. All dependencies will be now deleted.\Do you want to proceed anyway?';
       Text110@1011 : TextConst '@@@={Locked};DEU=CONT_PERS;ENU=CONT_PERS';
       Text111@1010 : TextConst '@@@={Locked};DEU=CONT_COMP;ENU=CONT_COMP';
       Text112@1009 : TextConst '@@@={Locked};DEU=CONT_SP;ENU=CONT_SP';
       Text130@1020 : TextConst '@@@={Locked};DEU=APP;ENU=APP';
       Text131@1019 : TextConst '@@@={Locked};DEU=TASK;ENU=TASK';
 
+    [Internal]
     PROCEDURE ResetEntity@15(SynchEntityCode@1000 : Code[10]);
     VAR
       Window@1002 : Dialog;
@@ -55,36 +53,8 @@
         EXIT;
 
       OutlookSynchEntity.GET(SynchEntityCode);
-
-      OutlookSynchDependency.RESET;
-      OutlookSynchDependency.SETRANGE("Depend. Synch. Entity Code",SynchEntityCode);
-      IF OutlookSynchDependency.FINDFIRST THEN
-        IF NOT CONFIRM(STRSUBSTNO(Text010,SynchEntityCode)) THEN
-          EXIT;
-
-      OutlookSynchUserSetup.RESET;
-      OutlookSynchUserSetup.SETRANGE("Synch. Entity Code",SynchEntityCode);
-      IF OutlookSynchUserSetup.FINDFIRST THEN
-        ERROR(Text009,SynchEntityCode,OutlookSynchUserSetup.TABLECAPTION);
-
       Window.OPEN(Text012);
-
-      OutlookSynchDependency.DELETEALL(TRUE);
-      OutlookSynchUserSetup.DELETEALL(TRUE);
-
-      OutlookSynchEntityElement.RESET;
-      OutlookSynchEntityElement.SETRANGE("Synch. Entity Code",SynchEntityCode);
-      OutlookSynchEntityElement.DELETEALL(TRUE);
-
-      OutlookSynchField.RESET;
-      OutlookSynchField.SETRANGE("Synch. Entity Code",SynchEntityCode);
-      OutlookSynchField.DELETEALL(TRUE);
-
-      OutlookSynchFilter.RESET;
-      OutlookSynchFilter.SETRANGE("Record GUID",OutlookSynchEntity."Record GUID");
-      OutlookSynchFilter.DELETEALL;
-
-      OutlookSynchEntity.DELETE;
+      OutlookSynchEntity.DELETE(TRUE);
 
       CASE Selected OF
         1:
@@ -102,48 +72,34 @@
       Window.CLOSE;
     END;
 
+    [Internal]
     PROCEDURE InsertOSynchDefaults@2();
     VAR
       OutlookSynchEntity@1000 : Record 5300;
       WebService@1005 : Record 2000000076;
-      OutlookSynchTypeConv@1001 : Codeunit 5302;
       WebServiceManagement@1006 : Codeunit 9750;
-      OutlookSynchEntityRecordRef@1002 : RecordRef;
-      CodeFieldRef@1003 : FieldRef;
-      TempStr1@1004 : Text;
+      FieldLength@1007 : Integer;
     BEGIN
       IF NOT OutlookSynchEntity.ISEMPTY THEN
         EXIT;
 
-      OutlookSynchEntityRecordRef.OPEN(DATABASE::"Outlook Synch. Entity",TRUE);
-      CodeFieldRef := OutlookSynchEntityRecordRef.FIELD(OutlookSynchEntity.FIELDNO(Code));
+      FieldLength := MAXSTRLEN(OutlookSynchEntity.Code);
 
-      TempStr1 := Text110;
-      OutlookSynchTypeConv.TruncateString(TempStr1,CodeFieldRef.LENGTH);
-      CreateDefaultContPers(TempStr1);
+      CreateDefaultContPers(COPYSTR(Text110,1,FieldLength));
 
-      TempStr1 := Text111;
-      OutlookSynchTypeConv.TruncateString(TempStr1,CodeFieldRef.LENGTH);
-      CreateDefaultContComp(TempStr1);
+      CreateDefaultContComp(COPYSTR(Text111,1,FieldLength));
 
-      TempStr1 := Text112;
-      OutlookSynchTypeConv.TruncateString(TempStr1,CodeFieldRef.LENGTH);
-      CreateDefaultContSp(TempStr1);
+      CreateDefaultContSp(COPYSTR(Text112,1,FieldLength));
 
-      TempStr1 := Text130;
-      OutlookSynchTypeConv.TruncateString(TempStr1,CodeFieldRef.LENGTH);
-      CreateDefaultApp(TempStr1);
+      CreateDefaultApp(COPYSTR(Text130,1,FieldLength));
 
-      TempStr1 := Text131;
-      OutlookSynchTypeConv.TruncateString(TempStr1,CodeFieldRef.LENGTH);
-      CreateDefaultTask(TempStr1);
+      CreateDefaultTask(COPYSTR(Text131,1,FieldLength));
 
-      OutlookSynchEntityRecordRef.CLOSE;
-      WebServiceManagement.CreateWebService(WebService."Object Type"::Codeunit,
-        CODEUNIT::"Outlook Synch. Dispatcher",'DynamicsNAVsynchOutlook',FALSE);
+      WebServiceManagement.CreateWebService(
+        WebService."Object Type"::Codeunit,CODEUNIT::"Outlook Synch. Dispatcher",'DynamicsNAVsynchOutlook',FALSE);
     END;
 
-    LOCAL PROCEDURE CreateDefaultContPers@100(SynchEntityCodeIn@1002 : Text);
+    LOCAL PROCEDURE CreateDefaultContPers@100(SynchEntityCodeIn@1002 : Code[10]);
     VAR
       Contact@1000 : Record 5050;
       OptionCaption@1001 : Text;
@@ -151,10 +107,7 @@
       InsertOSynchEntity(SynchEntityCodeIn,STRSUBSTNO(Text102,PRODUCTNAME.FULL),5050,'ContactItem');
 
       WITH OutlookSynchEntity DO BEGIN
-        GET(SynchEntityCodeIn);
-        InsertOSynchConditionFilter("Record GUID","Table No.",5050,OutlookSynchFilter.Type::CONST,0,0,'1');
-        Condition := OutlookSynchSetupMgt.ComposeFilterExpression("Record GUID",0);
-        MODIFY;
+        InsertConstConditionFilter(SynchEntityCodeIn,'1');
 
         OptionCaption := OutlookSynchTypeConv.FieldOptionValueToText(Contact.Type::Person,"Table No.",Contact.FIELDNO(Type));
         InsertOutlookSynchField(Code,0,"Table No.","Outlook Item",'',FALSE,FALSE,0,Contact.FIELDNO(Type),OptionCaption,1);
@@ -185,16 +138,7 @@
         InsertOutlookSynchField(Code,0,"Table No.","Outlook Item",'BusinessAddressCountry',FALSE,FALSE,9,2,'',0);
       END;
 
-      WITH OutlookSynchField DO BEGIN
-        RESET;
-        SETRANGE("Synch. Entity Code",OutlookSynchEntity.Code);
-        SETRANGE("Element No.",0);
-        IF FINDLAST THEN BEGIN
-          InsertOSynchTableRelationFilter("Record GUID","Table No.",1,OutlookSynchFilter.Type::FIELD,"Master Table No.",35,'');
-          "Table Relation" := OutlookSynchSetupMgt.ComposeFilterExpression("Record GUID",1);
-          MODIFY;
-        END;
-      END;
+      InsertFieldTableRelationFilter(OutlookSynchEntity.Code,1,35);
 
       WITH OutlookSynchEntity DO BEGIN
         InsertOutlookSynchField(Code,0,"Table No.","Outlook Item",'BusinessTelephoneNumber',FALSE,FALSE,0,9,'',0);
@@ -213,7 +157,7 @@
       InsertDefaultDependency(OutlookSynchEntity,Text131,'Links');
     END;
 
-    LOCAL PROCEDURE CreateDefaultContComp@101(SynchEntityCodeIn@1002 : Text);
+    LOCAL PROCEDURE CreateDefaultContComp@101(SynchEntityCodeIn@1002 : Code[10]);
     VAR
       Contact@1000 : Record 5050;
       OptionCaption@1001 : Text;
@@ -221,10 +165,7 @@
       InsertOSynchEntity(SynchEntityCodeIn,STRSUBSTNO(Text103,PRODUCTNAME.FULL),5050,'ContactItem');
 
       WITH OutlookSynchEntity DO BEGIN
-        GET(SynchEntityCodeIn);
-        InsertOSynchConditionFilter("Record GUID","Table No.",5050,OutlookSynchFilter.Type::CONST,0,0,'0');
-        Condition := OutlookSynchSetupMgt.ComposeFilterExpression("Record GUID",0);
-        MODIFY;
+        InsertConstConditionFilter(SynchEntityCodeIn,'0');
 
         OptionCaption := OutlookSynchTypeConv.FieldOptionValueToText(Contact.Type::Company,"Table No.",Contact.FIELDNO(Type));
         InsertOutlookSynchField(Code,0,"Table No.","Outlook Item",'',FALSE,FALSE,0,Contact.FIELDNO(Type),OptionCaption,1);
@@ -233,38 +174,19 @@
       END;
 
       WITH OutlookSynchField DO BEGIN
-        RESET;
-        SETRANGE("Synch. Entity Code",OutlookSynchEntity.Code);
-        SETRANGE("Element No.",0);
-        IF FINDLAST THEN BEGIN
-          InsertOSynchTableRelationFilter("Record GUID","Table No.",2,OutlookSynchFilter.Type::FIELD,"Master Table No.",7,'');
-          "Table Relation" := OutlookSynchSetupMgt.ComposeFilterExpression("Record GUID",1);
-          MODIFY;
-        END;
+        InsertFieldTableRelationFilter(OutlookSynchEntity.Code,2,7);
 
         InsertOutlookSynchField(
           OutlookSynchEntity.Code,0,OutlookSynchEntity."Table No.",OutlookSynchEntity."Outlook Item",'BusinessAddressPostalCode',
           FALSE,FALSE,225,1,'',0);
-        RESET;
-        SETRANGE("Synch. Entity Code",OutlookSynchEntity.Code);
-        SETRANGE("Element No.",0);
-        IF FINDLAST THEN BEGIN
-          InsertOSynchTableRelationFilter("Record GUID","Table No.",1,OutlookSynchFilter.Type::FIELD,"Master Table No.",91,'');
-          "Table Relation" := OutlookSynchSetupMgt.ComposeFilterExpression("Record GUID",1);
-          MODIFY;
-        END;
+
+        InsertFieldTableRelationFilter(OutlookSynchEntity.Code,1,91);
 
         InsertOutlookSynchField(
           OutlookSynchEntity.Code,0,OutlookSynchEntity."Table No.",OutlookSynchEntity."Outlook Item",'BusinessAddressCountry',FALSE,
           FALSE,9,2,'',0);
-        RESET;
-        SETRANGE("Synch. Entity Code",OutlookSynchEntity.Code);
-        SETRANGE("Element No.",0);
-        IF FINDLAST THEN BEGIN
-          InsertOSynchTableRelationFilter("Record GUID","Table No.",1,OutlookSynchFilter.Type::FIELD,"Master Table No.",35,'');
-          "Table Relation" := OutlookSynchSetupMgt.ComposeFilterExpression("Record GUID",1);
-          MODIFY;
-        END;
+
+        InsertFieldTableRelationFilter(OutlookSynchEntity.Code,1,35);
       END;
 
       WITH OutlookSynchEntity DO BEGIN
@@ -285,7 +207,7 @@
       InsertDefaultDependency(OutlookSynchEntity,Text131,'Links');
     END;
 
-    LOCAL PROCEDURE CreateDefaultContSp@102(SynchEntityCodeIn@1002 : Text);
+    LOCAL PROCEDURE CreateDefaultContSp@102(SynchEntityCodeIn@1002 : Code[10]);
     BEGIN
       InsertOSynchEntity(SynchEntityCodeIn,STRSUBSTNO(Text104,PRODUCTNAME.FULL),13,'ContactItem');
 
@@ -303,7 +225,7 @@
       InsertDefaultDependency(OutlookSynchEntity,Text130,'Links');
     END;
 
-    LOCAL PROCEDURE CreateDefaultTask@103(SynchEntityCodeIn@1002 : Text);
+    LOCAL PROCEDURE CreateDefaultTask@103(SynchEntityCodeIn@1002 : Code[10]);
     VAR
       OutlookSynchEntity1@1000 : Record 5300;
     BEGIN
@@ -351,29 +273,12 @@
 
         InsertOutlookSynchField(
           OutlookSynchEntity.Code,0,OutlookSynchEntity."Table No.",OutlookSynchEntity."Outlook Item",'Owner',FALSE,FALSE,13,2,'',0);
-        RESET;
-        SETRANGE("Synch. Entity Code",OutlookSynchEntity.Code);
-        SETRANGE("Element No.",0);
-        IF FINDLAST THEN BEGIN
-          InsertOSynchTableRelationFilter(
-            "Record GUID","Table No.",1,OutlookSynchFilter.Type::FIELD,OutlookSynchEntity."Table No.",3,'');
-          "Table Relation" := OutlookSynchSetupMgt.ComposeFilterExpression("Record GUID",1);
-          MODIFY;
-        END;
+        InsertFieldTableRelationFilter(OutlookSynchEntity.Code,1,3);
       END;
 
       WITH OutlookSynchEntityElement DO BEGIN
         InsertOutlookSynchEntityElement(OutlookSynchEntity.Code,5080,'Links');
-        RESET;
-        SETRANGE("Synch. Entity Code",OutlookSynchEntity.Code);
-        IF FINDLAST THEN BEGIN
-          CALCFIELDS("Master Table No.");
-          InsertOSynchTableRelationFilter("Record GUID","Table No.",1,OutlookSynchFilter.Type::FIELD,"Master Table No.",1,'');
-          InsertOSynchTableRelationFilter("Record GUID","Table No.",5,OutlookSynchFilter.Type::FILTER,"Master Table No.",0,'<>''''');
-          "Table Relation" := OutlookSynchSetupMgt.ComposeFilterExpression("Record GUID",1);
-          MODIFY;
-        END;
-
+        InsertGroupTableRelationFilter(OutlookSynchEntity.Code,5,OutlookSynchFilter.Type::FILTER,'<>''''');
         InsertODependency("Synch. Entity Code","Element No.",Text110);
         OutlookSynchDependency.GET("Synch. Entity Code","Element No.",Text110);
         OutlookSynchEntity1.GET(OutlookSynchDependency."Depend. Synch. Entity Code");
@@ -409,9 +314,9 @@
       END;
     END;
 
-    LOCAL PROCEDURE CreateDefaultApp@104(SynchEntityCodeIn@1002 : Text);
+    LOCAL PROCEDURE CreateDefaultApp@104(SynchEntityCodeIn@1002 : Code[10]);
     VAR
-      ToDo@1001 : Record 5080;
+      Task@1001 : Record 5080;
       OptionCaption@1003 : Text;
     BEGIN
       WITH OutlookSynchEntity DO BEGIN
@@ -437,8 +342,8 @@
         Condition := OutlookSynchSetupMgt.ComposeFilterExpression("Record GUID",0);
         MODIFY;
 
-        OptionCaption := OutlookSynchTypeConv.FieldOptionValueToText(ToDo.Type::Meeting,"Table No.",ToDo.FIELDNO(Type));
-        InsertOutlookSynchField(Code,0,"Table No.","Outlook Item",'',FALSE,FALSE,0,ToDo.FIELDNO(Type),OptionCaption,1);
+        OptionCaption := OutlookSynchTypeConv.FieldOptionValueToText(Task.Type::Meeting,"Table No.",Task.FIELDNO(Type));
+        InsertOutlookSynchField(Code,0,"Table No.","Outlook Item",'',FALSE,FALSE,0,Task.FIELDNO(Type),OptionCaption,1);
         InsertOutlookSynchField(Code,0,"Table No.","Outlook Item",'Start',FALSE,FALSE,0,9,'',0);
         InsertOutlookSynchField(Code,0,"Table No.","Outlook Item",'Start',FALSE,FALSE,0,28,'',0);
         InsertOutlookSynchField(Code,0,"Table No.","Outlook Item",'Subject',FALSE,FALSE,0,12,'',0);
@@ -459,15 +364,7 @@
         InsertOutlookSynchField(
           OutlookSynchEntity.Code,0,OutlookSynchEntity."Table No.",OutlookSynchEntity."Outlook Item",'Organizer',FALSE,FALSE,13,2,'',
           2);
-        RESET;
-        SETRANGE("Synch. Entity Code",OutlookSynchEntity.Code);
-        SETRANGE("Element No.",0);
-        IF FINDLAST THEN BEGIN
-          InsertOSynchTableRelationFilter(
-            "Record GUID","Table No.",1,OutlookSynchFilter.Type::FIELD,OutlookSynchEntity."Table No.",3,'');
-          "Table Relation" := OutlookSynchSetupMgt.ComposeFilterExpression("Record GUID",1);
-          MODIFY;
-        END;
+        InsertFieldTableRelationFilter(OutlookSynchEntity.Code,1,3);
       END;
 
       WITH OutlookSynchEntityElement DO BEGIN
@@ -527,18 +424,7 @@
       END;
 
       InsertOutlookSynchEntityElement(OutlookSynchEntity.Code,5199,'Links');
-      WITH OutlookSynchEntityElement DO BEGIN
-        RESET;
-        SETRANGE("Synch. Entity Code",OutlookSynchEntity.Code);
-        IF FINDLAST THEN BEGIN
-          CALCFIELDS("Master Table No.");
-          InsertOSynchTableRelationFilter("Record GUID","Table No.",1,OutlookSynchFilter.Type::FIELD,"Master Table No.",1,'');
-          InsertOSynchTableRelationFilter("Record GUID","Table No.",7,OutlookSynchFilter.Type::CONST,"Master Table No.",0,'0');
-          "Table Relation" := OutlookSynchSetupMgt.ComposeFilterExpression("Record GUID",1);
-          MODIFY;
-        END;
-      END;
-
+      InsertGroupTableRelationFilter(OutlookSynchEntity.Code,7,OutlookSynchFilter.Type::CONST,'0');
       InsertOutlookSyncDependencies;
 
       InsertOutlookSynchField(
@@ -557,11 +443,11 @@
         OutlookSynchEntity.Code,OutlookSynchEntityElement."Element No.",OutlookSynchEntityElement,'1');
     END;
 
-    LOCAL PROCEDURE InsertOSynchEntity@200(SynchEntityCode@1000 : Text;DescriptionString@1001 : Text;TableID@1002 : Integer;OutlookItem@1003 : Text);
+    LOCAL PROCEDURE InsertOSynchEntity@200(SynchEntityCode@1000 : Code[10];DescriptionString@1001 : Text;TableID@1002 : Integer;OutlookItem@1003 : Text);
     BEGIN
       WITH OutlookSynchEntity DO BEGIN
         INIT;
-        Code := COPYSTR(SynchEntityCode,1,MAXSTRLEN(Code));
+        Code := SynchEntityCode;
         Description := COPYSTR(DescriptionString,1,MAXSTRLEN(Description));
         "Table No." := TableID;
         "Outlook Item" := COPYSTR(OutlookItem,1,MAXSTRLEN("Outlook Item"));
@@ -570,11 +456,11 @@
       END;
     END;
 
-    LOCAL PROCEDURE InsertOutlookSynchEntityElement@201(SynchEntityCode@1000 : Text;TableID@1001 : Integer;OutlookCollection@1002 : Text);
+    LOCAL PROCEDURE InsertOutlookSynchEntityElement@201(SynchEntityCode@1000 : Code[10];TableID@1001 : Integer;OutlookCollection@1002 : Text);
     BEGIN
       WITH OutlookSynchEntityElement DO BEGIN
         INIT;
-        "Synch. Entity Code" := COPYSTR(SynchEntityCode,1,MAXSTRLEN("Synch. Entity Code"));
+        "Synch. Entity Code" := SynchEntityCode;
         "Element No." := "Element No." + 10000;
         "Table No." := TableID;
         "Outlook Collection" := COPYSTR(OutlookCollection,1,MAXSTRLEN("Outlook Collection"));
@@ -583,7 +469,7 @@
       END;
     END;
 
-    LOCAL PROCEDURE InsertOSynchFilter@202(RecordGUID@1000 : GUID;FlterType@1001 : Integer;TableID@1002 : Integer;FieldID@1003 : Integer;CaseType@1004 : Integer;MasterTableID@1005 : Integer;MasterFieldID@1006 : Integer;ValueString@1007 : Text);
+    LOCAL PROCEDURE InsertOSynchFilter@202(RecordGUID@1000 : GUID;FlterType@1001 : Integer;TableID@1002 : Integer;FieldID@1003 : Integer;CaseType@1004 : Integer;MasterTableID@1005 : Integer;MasterFieldID@1006 : Integer;ValueString@1007 : Text[250]);
     BEGIN
       WITH OutlookSynchFilter DO BEGIN
         INIT;
@@ -606,7 +492,7 @@
       END;
     END;
 
-    PROCEDURE InsertOSynchTableRelationFilter@7(RecordGUID@1007 : GUID;TableID@1005 : Integer;FieldID@1004 : Integer;CaseType@1003 : Integer;MasterTableID@1002 : Integer;MasterFieldID@1001 : Integer;ValueString@1000 : Text);
+    LOCAL PROCEDURE InsertOSynchTableRelationFilter@7(RecordGUID@1007 : GUID;TableID@1005 : Integer;FieldID@1004 : Integer;CaseType@1003 : Integer;MasterTableID@1002 : Integer;MasterFieldID@1001 : Integer;ValueString@1000 : Text[250]);
     BEGIN
       InsertOSynchFilter(
         RecordGUID,
@@ -619,7 +505,7 @@
         ValueString);
     END;
 
-    LOCAL PROCEDURE InsertOSynchConditionFilter@4(RecordGUID@1000 : GUID;TableID@1002 : Integer;FieldID@1003 : Integer;CaseType@1001 : Integer;MasterTableID@1005 : Integer;MasterFieldID@1006 : Integer;ValueString@1007 : Text);
+    LOCAL PROCEDURE InsertOSynchConditionFilter@4(RecordGUID@1000 : GUID;TableID@1002 : Integer;FieldID@1003 : Integer;CaseType@1001 : Integer;MasterTableID@1005 : Integer;MasterFieldID@1006 : Integer;ValueString@1007 : Text[250]);
     BEGIN
       InsertOSynchFilter(
         RecordGUID,
@@ -639,7 +525,7 @@
       InsertOutlookSyncDependency(OutlookSynchDependency,Text112,'1');
     END;
 
-    LOCAL PROCEDURE InsertOutlookSyncDependency@6(VAR OutlookSynchDependency@1000 : Record 5311;DependentEntityCode@1001 : Code[10];FilterValueString@1002 : Text);
+    LOCAL PROCEDURE InsertOutlookSyncDependency@6(VAR OutlookSynchDependency@1000 : Record 5311;DependentEntityCode@1001 : Code[10];FilterValueString@1002 : Text[250]);
     VAR
       OutlookSynchEntity1@1003 : Record 5300;
     BEGIN
@@ -753,7 +639,7 @@
       END
     END;
 
-    LOCAL PROCEDURE UpdateOutlookSynchField@3(EntityCode@1000 : Code[10];ElementNo@1001 : Integer;OutlookSynchEntityElement@1002 : Record 5301;Value@1003 : Text);
+    LOCAL PROCEDURE UpdateOutlookSynchField@3(EntityCode@1000 : Code[10];ElementNo@1001 : Integer;OutlookSynchEntityElement@1002 : Record 5301;Value@1003 : Text[250]);
     BEGIN
       WITH OutlookSynchField DO BEGIN
         RESET;
@@ -765,6 +651,54 @@
           InsertOSynchConditionFilter("Record GUID",OutlookSynchEntityElement."Table No.",4,OutlookSynchFilter.Type::CONST,0,0,Value);
           "Table Relation" := OutlookSynchSetupMgt.ComposeFilterExpression("Record GUID",1);
           Condition := OutlookSynchSetupMgt.ComposeFilterExpression("Record GUID",0);
+          MODIFY;
+        END;
+      END;
+    END;
+
+    LOCAL PROCEDURE InsertFieldTableRelationFilter@5(OutlookSynchEntityCode@1000 : Code[10];FieldId@1001 : Integer;MasterFieldId@1002 : Integer);
+    VAR
+      OutlookSynchField@1003 : Record 5304;
+      OutlookSynchFilter@1004 : Record 5303;
+    BEGIN
+      WITH OutlookSynchField DO BEGIN
+        RESET;
+        SETRANGE("Synch. Entity Code",OutlookSynchEntityCode);
+        SETRANGE("Element No.",0);
+        IF FINDLAST THEN BEGIN
+          InsertOSynchTableRelationFilter(
+            "Record GUID","Table No.",FieldId,OutlookSynchFilter.Type::FIELD,"Master Table No.",MasterFieldId,'');
+          "Table Relation" := OutlookSynchSetupMgt.ComposeFilterExpression("Record GUID",1);
+          MODIFY;
+        END;
+      END;
+    END;
+
+    LOCAL PROCEDURE InsertConstConditionFilter@8(OutlookSynchEntityCode@1000 : Code[10];FilterValue@1001 : Text[250]);
+    BEGIN
+      WITH OutlookSynchEntity DO BEGIN
+        GET(OutlookSynchEntityCode);
+        InsertOSynchConditionFilter("Record GUID","Table No.",5050,OutlookSynchFilter.Type::CONST,0,0,FilterValue);
+        Condition := OutlookSynchSetupMgt.ComposeFilterExpression("Record GUID",0);
+        MODIFY;
+      END;
+    END;
+
+    LOCAL PROCEDURE InsertGroupTableRelationFilter@20(OutlookSynchEntityCode@1000 : Code[10];FieldId@1001 : Integer;FilterType@1005 : Option;FilterValue@1006 : Text[250]);
+    VAR
+      OutlookSynchEntityElement@1003 : Record 5301;
+      OutlookSynchFilter@1004 : Record 5303;
+    BEGIN
+      WITH OutlookSynchEntityElement DO BEGIN
+        RESET;
+        SETRANGE("Synch. Entity Code",OutlookSynchEntityCode);
+        IF FINDLAST THEN BEGIN
+          CALCFIELDS("Master Table No.");
+          InsertOSynchTableRelationFilter(
+            "Record GUID","Table No.",1,OutlookSynchFilter.Type::FIELD,"Master Table No.",1,'');
+          InsertOSynchTableRelationFilter(
+            "Record GUID","Table No.",FieldId,FilterType,"Master Table No.",0,FilterValue);
+          "Table Relation" := OutlookSynchSetupMgt.ComposeFilterExpression("Record GUID",1);
           MODIFY;
         END;
       END;

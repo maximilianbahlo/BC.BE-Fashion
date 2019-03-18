@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=07.09.12;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW17.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -84,8 +84,11 @@
                   Name=DropDownForOrderAndInvoice;
                   CaptionML=[DEU=In Belegart;
                              ENU=To Document Type];
+                  ToolTipML=[DEU=Gibt an, zu welchem Belegtyp die negativen Einkaufszeilen verschoben werden sollen.;
+                             ENU=Specifies which document type you want to move the negative purchase lines to.];
                   OptionCaptionML=[DEU=,,,,Reklamation,Gutschrift;
                                    ENU=,,,,Return Order,Credit Memo];
+                  ApplicationArea=#Advanced;
                   SourceExpr=ToDocType;
                   Editable=DropDownForOrderAndInvoiceEdit }
 
@@ -97,12 +100,16 @@
                   Name=DropDownForRetOrderAndCrMemo;
                   CaptionML=[DEU=In Belegart;
                              ENU=To Document Type];
+                  ToolTipML=[DEU=Gibt an, zu welchem Belegtyp die negativen Einkaufszeilen verschoben werden sollen.;
+                             ENU=Specifies which document type you want to move the negative purchase lines to.];
                   OptionCaptionML=[DEU=,,Auftrag,Rechnung;
                                    ENU=,,Order,Invoice];
+                  ApplicationArea=#Advanced;
                   SourceExpr=ToDocType2;
                   Editable=DropDownForRetOrderAndCrMemoEd }
 
       { 5   ;2   ;Field     ;
+                  ApplicationArea=#Advanced;
                   CaptionClass=Text19012737;
                   MultiLine=Yes }
 
@@ -125,11 +132,13 @@
       DropDownForOrderAndInvoiceEdit@19005123 : Boolean INDATASET;
       Text19012737@19067191 : TextConst 'DEU=Wenn Sie die Einkaufszeile mit negativer Menge in die von Ihnen gewählte Belegart übertragen, wird die Menge in der Zeile des ausgewählten Belegs positiv.;ENU=When you move a negative purchase line to your selected document type, the quantity of the line on the selected document will become positive.';
 
+    [External]
     PROCEDURE SetPurchHeader@1(VAR NewFromPurchHeader@1000 : Record 38);
     BEGIN
       FromPurchHeader := NewFromPurchHeader;
     END;
 
+    [External]
     PROCEDURE ShowDocument@2();
     BEGIN
       COMMIT;

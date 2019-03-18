@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -99,12 +99,14 @@
       StdJournalCreated@1003 : Boolean;
       NextLineNo@1010 : Integer;
 
+    [External]
     PROCEDURE Initialise@2(VAR SelectedGenJnlLines@1000 : Record 81;SelectedGenJnlBatch@1001 : Record 232);
     BEGIN
       GenJnlLine.COPY(SelectedGenJnlLines);
       GenJnlBatch := SelectedGenJnlBatch;
     END;
 
+    [External]
     PROCEDURE InitializeRequest@7(NewCode@1002 : Code[10];NewDescription@1001 : Text[50];NewSaveAmount@1000 : Boolean);
     BEGIN
       Code := NewCode;
@@ -188,6 +190,7 @@
       EXIT(StdGenJnl.FINDFIRST);
     END;
 
+    [External]
     PROCEDURE GetStdGeneralJournal@1(VAR StdGenJnl1@1000 : Record 750) : Boolean;
     BEGIN
       IF StdJournalCreated THEN

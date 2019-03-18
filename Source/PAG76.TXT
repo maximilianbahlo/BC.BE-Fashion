@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=30.10.16;
+    Date=21.12.17;
     Time=12:00:00;
-    Version List=NAVW110.00,FN10.00,EDI;
+    Version List=NAVW111.00.00.19846;
   }
   PROPERTIES
   {
@@ -13,16 +13,19 @@
     SourceTable=Table156;
     PageType=Card;
     RefreshOnActivate=Yes;
-    OnOpenPage=VAR
-                 CRMIntegrationManagement@1001 : Codeunit 5330;
-               BEGIN
+    OnOpenPage=BEGIN
                  CRMIntegrationEnabled := CRMIntegrationManagement.IsCRMIntegrationEnabled;
+                 SetNoFieldVisible;
                END;
 
     OnAfterGetCurrRecord=VAR
                            CRMCouplingManagement@1001 : Codeunit 5331;
                          BEGIN
-                           CRMIsCoupledToRecord := CRMIntegrationEnabled AND CRMCouplingManagement.IsRecordCoupledToCRM(RECORDID);
+                           IF CRMIntegrationEnabled THEN BEGIN
+                             CRMIsCoupledToRecord := CRMCouplingManagement.IsRecordCoupledToCRM(RECORDID);
+                             IF "No." <> xRec."No." THEN
+                               CRMIntegrationManagement.SendResultNotification(Rec);
+                           END;
                          END;
 
     ActionList=ACTIONS
@@ -52,8 +55,8 @@
                       ShortCutKey=Shift+Ctrl+D;
                       CaptionML=[DEU=Dimensionen;
                                  ENU=Dimensions];
-                      ToolTipML=[DEU=Zeigt Dimensionen an oder bearbeitet sie, wie etwa einen Bereich, ein Projekt oder eine Abteilung, die Sie Verkaufs- oder Einkaufsbelegen zuweisen können, um die Kosten zu verteilen und den Transaktionsverlauf zu analysieren.;
-                                 ENU=View or edits dimensions, such as area, project, or department, that you can assign to sales and purchase documents to distribute costs and analyze transaction history.];
+                      ToolTipML=[DEU=Zeigt Dimensionen an oder bearbeitet Dimensionen, wie etwa eines Bereichs, eines Projekts oder einer Abteilung, die Sie Verkaufs- oder Einkaufsbelegen zuweisen können, um die Kosten zu verteilen und den Transaktionsverlauf zu analysieren.;
+                                 ENU=View or edit dimensions, such as area, project, or department, that you can assign to sales and purchase documents to distribute costs and analyze transaction history.];
                       ApplicationArea=#Jobs;
                       RunObject=Page 540;
                       RunPageLink=Table ID=CONST(156),
@@ -63,7 +66,7 @@
                       CaptionML=[DEU=Bi&ld;
                                  ENU=&Picture];
                       ToolTipML=[DEU=Zeigt ein Bild der Ressource oder beispielsweise das Unternehmenslogo an oder fügt es hinzu.;
-                                 ENU=View or add a picture of the resource, or for example, the company's logo.];
+                                 ENU=View or add a picture of the resource or, for example, the company's logo.];
                       ApplicationArea=#Jobs;
                       RunObject=Page 407;
                       RunPageLink=No.=FIELD(No.);
@@ -93,7 +96,7 @@
                                  ENU=S&kills];
                       ToolTipML=[DEU=Zeigt die Zuweisung von Qualifikationen zur Ressource an. Sie können Qualifikationscodes verwenden, um den Serviceartikeln oder Artikeln, für deren Wartung spezielle Qualifikationen erforderlich sind, qualifizierte Ressourcen zuzuordnen.;
                                  ENU=View the assignment of skills to the resource. You can use skill codes to allocate skilled resources to service items or items that need special skills for servicing.];
-                      ApplicationArea=#Jobs;
+                      ApplicationArea=#Advanced;
                       RunObject=Page 6019;
                       RunPageLink=Type=CONST(Resource),
                                   No.=FIELD(No.);
@@ -104,6 +107,9 @@
       { 37      ;2   ;Action    ;
                       CaptionML=[DEU=&Ressourcenlagerorte;
                                  ENU=Resource L&ocations];
+                      ToolTipML=[DEU=Anzeigen, wo sich Ressourcen befinden, oder Ressourcen Lagerorten zuweisen.;
+                                 ENU=View where resources are located or assign resources to locations.];
+                      ApplicationArea=#Advanced;
                       RunObject=Page 6015;
                       RunPageView=SORTING(Resource No.);
                       RunPageLink=Resource No.=FIELD(No.);
@@ -111,6 +117,9 @@
       { 59      ;2   ;Action    ;
                       CaptionML=[DEU=Be&merkungen;
                                  ENU=Co&mments];
+                      ToolTipML=[DEU=Zeigen Sie Bemerkungen an, oder fügen Sie sie dem Datensatz hinzu.;
+                                 ENU=View or add comments for the record.];
+                      ApplicationArea=#Advanced;
                       RunObject=Page 124;
                       RunPageLink=Table Name=CONST(Resource),
                                   No.=FIELD(No.);
@@ -129,15 +138,16 @@
       { 69      ;2   ;Separator  }
       { 33      ;1   ;ActionGroup;
                       Name=ActionGroupCRM;
-                      CaptionML=[DEU=Dynamics CRM;
-                                 ENU=Dynamics CRM];
+                      CaptionML=[DEU=Dynamics 365 for Sales;
+                                 ENU=Dynamics 365 for Sales];
                       Visible=CRMIntegrationEnabled }
       { 31      ;2   ;Action    ;
                       Name=CRMGoToProduct;
                       CaptionML=[DEU=Produkt;
                                  ENU=Product];
-                      ToolTipML=[DEU=Öffnen Sie das gekoppelte Microsoft Dynamics CRM-Produkt.;
-                                 ENU=Open the coupled Microsoft Dynamics CRM product.];
+                      ToolTipML=[DEU=Öffnet das gekoppelte Dynamics 365 for Sales-Produkt.;
+                                 ENU=Open the coupled Dynamics 365 for Sales product.];
+                      ApplicationArea=#Suite;
                       Image=CoupledItem;
                       OnAction=VAR
                                  CRMIntegrationManagement@1000 : Codeunit 5330;
@@ -148,10 +158,11 @@
       { 29      ;2   ;Action    ;
                       Name=CRMSynchronizeNow;
                       AccessByPermission=TableData 5331=IM;
-                      CaptionML=[DEU=Jetzt synchronisieren;
-                                 ENU=Synchronize Now];
-                      ToolTipML=[DEU=Senden Sie die aktualisierten Daten an Microsoft Dynamics CRM.;
-                                 ENU=Send updated data to Microsoft Dynamics CRM.];
+                      CaptionML=[DEU=Synchronisieren;
+                                 ENU=Synchronize];
+                      ToolTipML=[DEU=Sendet aktualisierte Daten an Dynamics 365 for Sales.;
+                                 ENU=Send updated data to Dynamics 365 for Sales.];
+                      ApplicationArea=#Suite;
                       Image=Refresh;
                       OnAction=VAR
                                  CRMIntegrationManagement@1001 : Codeunit 5330;
@@ -164,16 +175,16 @@
                       CaptionML=[@@@=Coupling is a noun;
                                  DEU=Kopplung;
                                  ENU=Coupling];
-                      ToolTipML=[DEU=Erstellt, ändert oder löscht eine Kopplung zwischen dem Microsoft Dynamics NAV-Datensatz und einem Microsoft Dynamics CRM-Datensatz.;
-                                 ENU=Create, change, or delete a coupling between the Microsoft Dynamics NAV record and a Microsoft Dynamics CRM record.];
+                      ToolTipML=[DEU=Erstellt, ändert oder löscht eine Kopplung zwischen dem Microsoft Dynamics NAV-Datensatz und einem Dynamics 365 for Sales-Datensatz.;
+                                 ENU=Create, change, or delete a coupling between the Microsoft Dynamics NAV record and a Dynamics 365 for Sales record.];
                       Image=LinkAccount }
       { 25      ;3   ;Action    ;
                       Name=ManageCRMCoupling;
                       AccessByPermission=TableData 5331=IM;
                       CaptionML=[DEU=Kopplung einrichten;
                                  ENU=Set Up Coupling];
-                      ToolTipML=[DEU=Erstellen oder ändern Sie die Kopplung mit einem Microsoft Dynamics CRM-Produkt.;
-                                 ENU=Create or modify the coupling to a Microsoft Dynamics CRM product.];
+                      ToolTipML=[DEU=Erstellt oder ändert die Kopplung mit einem Dynamics 365 for Sales-Produkt.;
+                                 ENU=Create or modify the coupling to a Dynamics 365 for Sales product.];
                       ApplicationArea=#Suite;
                       Image=LinkAccount;
                       OnAction=VAR
@@ -187,8 +198,8 @@
                       AccessByPermission=TableData 5331=IM;
                       CaptionML=[DEU=Kopplung löschen;
                                  ENU=Delete Coupling];
-                      ToolTipML=[DEU=Löschen Sie die Kopplung mit einem Microsoft Dynamics CRM-Produkt.;
-                                 ENU=Delete the coupling to a Microsoft Dynamics CRM product.];
+                      ToolTipML=[DEU=Löscht die Kopplung mit einem Dynamics 365 for Sales-Produkt.;
+                                 ENU=Delete the coupling to a Dynamics 365 for Sales product.];
                       ApplicationArea=#Suite;
                       Enabled=CRMIsCoupledToRecord;
                       Image=UnLinkAccount;
@@ -196,6 +207,20 @@
                                  CRMCouplingManagement@1000 : Codeunit 5331;
                                BEGIN
                                  CRMCouplingManagement.RemoveCoupling(RECORDID);
+                               END;
+                                }
+      { 41      ;2   ;Action    ;
+                      Name=ShowLog;
+                      CaptionML=[DEU=Synchronisierungsprotokoll;
+                                 ENU=Synchronization Log];
+                      ToolTipML=[DEU=Zeigt die Integrationssynchronisierungsaufträge für die Ressourcentabelle an.;
+                                 ENU=View integration synchronization jobs for the resource table.];
+                      ApplicationArea=#Suite;
+                      Image=Log;
+                      OnAction=VAR
+                                 CRMIntegrationManagement@1000 : Codeunit 5330;
+                               BEGIN
+                                 CRMIntegrationManagement.ShowLog(RECORDID);
                                END;
                                 }
       { 51      ;1   ;ActionGroup;
@@ -253,7 +278,7 @@
                                  ENU=Resource Allocated per Service &Order];
                       ToolTipML=[DEU=Zeigt die Serviceauftragszuordnungen der Ressource an.;
                                  ENU=View the service order allocations of the resource.];
-                      ApplicationArea=#Jobs;
+                      ApplicationArea=#Advanced;
                       RunObject=Page 6008;
                       RunPageLink=Resource Filter=FIELD(No.);
                       Image=ViewServiceOrder }
@@ -277,7 +302,7 @@
                                  ENU=Service &Zones];
                       ToolTipML=[DEU=Zeigt die verschiedenen Servicegebiete an, die Sie den Debitoren und Ressourcen zuweisen können. Wenn Sie einer Serviceaufgabe, die beim Debitor vor Ort ausgeführt werden soll, eine Ressource zuordnen, können Sie eine Ressource auswählen, die sich im Servicegebiet des Debitors befindet.;
                                  ENU=View the different service zones that you can assign to customers and resources. When you allocate a resource to a service task that is to be performed at the customer site, you can select a resource that is located in the same service zone as the customer.];
-                      ApplicationArea=#Jobs;
+                      ApplicationArea=#Service;
                       RunObject=Page 6021;
                       RunPageLink=Resource No.=FIELD(No.);
                       Image=ServiceZone }
@@ -340,9 +365,9 @@
       { 9       ;2   ;Action    ;
                       Name=CreateTimeSheets;
                       Ellipsis=Yes;
-                      CaptionML=[DEU=Arbeitszeittabellen erstellen;
+                      CaptionML=[DEU=Arbeitszeitnachweise erstellen;
                                  ENU=Create Time Sheets];
-                      ToolTipML=[DEU=Erstellt neue Arbeitszeittabellen für die Ressource.;
+                      ToolTipML=[DEU=Erstellt neue Arbeitszeitnachweise für die Ressource.;
                                  ENU=Create new time sheets for the resource.];
                       ApplicationArea=#Jobs;
                       Image=NewTimesheet;
@@ -362,11 +387,12 @@
                            ENU=General] }
 
     { 2   ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt eine Nummer für die Ressource an.;
-                           ENU=Specifies a number for the resource.];
-                ApplicationArea=#Jobs;
+                ToolTipML=[DEU=Gibt die Nummer des beteiligten Postens oder Datensatz entsprechend der festgelegten Nummernserie an.;
+                           ENU=Specifies the number of the involved entry or record, according to the specified number series.];
+                ApplicationArea=#All;
                 SourceExpr="No.";
-                Importance=Promoted;
+                Importance=Additional;
+                Visible=NoFieldVisible;
                 OnAssistEdit=BEGIN
                                IF AssistEdit(xRec) THEN
                                  CurrPage.UPDATE;
@@ -394,8 +420,8 @@
                 Importance=Promoted }
 
     { 26  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt einen weiteren Namen für die Ressource für Suchvorgänge an.;
-                           ENU=Specifies an additional name for the resource for searching purposes.];
+                ToolTipML=[DEU=Gibt einen alternativen Namen an, den Sie zur Suche nach dem fraglichen Datensatz verwenden können, wenn Sie sich nicht an den Wert im Feld "Name" erinnern können.;
+                           ENU=Specifies an alternate name that you can use to search for the record in question when you cannot remember the value in the Name field.];
                 ApplicationArea=#Jobs;
                 SourceExpr="Search Name" }
 
@@ -407,8 +433,8 @@
                 Importance=Promoted }
 
     { 24  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt an, dass die Ressource für Buchungen gesperrt ist.;
-                           ENU=Specifies that the resource is blocked for posting.];
+                ToolTipML=[DEU=Gibt an, dass der dazugehörige Datensatz nicht in Transaktionen gebucht werden kann, weil er gesperrt ist, z. B. ein Debitor, der als zahlungsunfähig deklariert wurde, oder ein Artikel, der sich in Quarantäne befindet.;
+                           ENU=Specifies that the related record is blocked from being posted in transactions, for example a customer that is declared insolvent or an item that is placed in quarantine.];
                 ApplicationArea=#Jobs;
                 SourceExpr=Blocked }
 
@@ -419,46 +445,42 @@
                 SourceExpr="Last Date Modified" }
 
     { 3   ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt an, ob eine Ressource eine Arbeitszeittabelle verwendet, um die verschiedenen Aufgaben zugeordnete Zeit zu erfassen.;
+                ToolTipML=[DEU=Gibt an, ob eine Ressource einen Arbeitszeitnachweis verwendet, um die verschiedenen Aufgaben zugeordnete Zeit zu erfassen.;
                            ENU=Specifies if a resource uses a time sheet to record time allocated to various tasks.];
                 ApplicationArea=#Jobs;
                 SourceExpr="Use Time Sheet" }
 
     { 5   ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt den Namen des Besitzers der Arbeitszeittabelle an.;
+                ToolTipML=[DEU=Gibt den Namen des Besitzers des Arbeitszeitnachweises an.;
                            ENU=Specifies the name of the owner of the time sheet.];
                 ApplicationArea=#Jobs;
                 SourceExpr="Time Sheet Owner User ID" }
 
     { 7   ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt die ID des Genehmigers der Arbeitszeittabelle an.;
+                ToolTipML=[DEU=Gibt die ID des Genehmigers des Arbeitszeitnachweises an.;
                            ENU=Specifies the ID of the approver of the time sheet.];
                 ApplicationArea=#Jobs;
                 SourceExpr="Time Sheet Approver User ID" }
-
-    { 5079200;2;Field     ;
-                SourceExpr="EDI Charge Sign Code";
-                Importance=Additional }
 
     { 1905885101;1;Group  ;
                 CaptionML=[DEU=Fakturierung;
                            ENU=Invoicing] }
 
     { 38  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt die direkten Kosten der Ressource pro Einheit an.;
-                           ENU=Specifies the direct cost of the resource per unit of measurement.];
+                ToolTipML=[DEU=Gibt den Einkaufspreis einer Einheit des gewählten Artikels oder der Ressource an.;
+                           ENU=Specifies the cost of one unit of the selected item or resource.];
                 ApplicationArea=#Jobs;
                 SourceExpr="Direct Unit Cost" }
 
     { 40  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt einen zusätzlichen Prozentsatz an, um die Vergünstigungen und Verwaltungskosten abzudecken.;
-                           ENU=Specifies an additional percentage to cover benefits or administrative costs.];
+                ToolTipML=[DEU=Gibt den Prozentsatz des letzten Einkaufspreises des Artikels an, aus dem indirekte Kosten entstehen, wie Frachtkosten, die mit dem Kauf des Artikels verknüpft sind.;
+                           ENU=Specifies the percentage of the item's last purchase cost that includes indirect costs, such as freight that is associated with the purchase of the item.];
                 ApplicationArea=#Jobs;
                 SourceExpr="Indirect Cost %" }
 
     { 42  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt die Kosten einer Ressourceneinheit an.;
-                           ENU=Specifies the cost of one unit of the resource.];
+                ToolTipML=[DEU=Gibt den die Kosten einer Einheit des Artikels oder der Ressourcen in der Zeile an.;
+                           ENU=Specifies the cost of one unit of the item or resource on the line.];
                 ApplicationArea=#Jobs;
                 SourceExpr="Unit Cost" }
 
@@ -469,27 +491,27 @@
                 SourceExpr="Price/Profit Calculation" }
 
     { 44  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt den Prozentsatz an, der abhängig von der im Feld "VK-Preis/DB - Berechnung" ausgewählten Option berechnet wird.;
-                           ENU=Specifies the percentage that is calculated based on the calculation option that you select in the Price/Profit Calculation field.];
+                ToolTipML=[DEU=Gibt die Gewinnspanne an, mit der Sie die Ressource verkaufen möchten. Sie können einen Deckungsbeitrag in Prozent manuell eingeben oder ihn entsprechend dem Feld "VK-Preis/DB - Berechnung" eingeben lassen.;
+                           ENU=Specifies the profit margin that you want to sell the resource at. You can enter a profit percentage manually or have it entered according to the Price/Profit Calculation field];
                 ApplicationArea=#Jobs;
                 SourceExpr="Profit %" }
 
     { 48  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt entweder einen Betrag oder einen Wert an, der abhängig von der im Feld "VK-Preis/DB - Berechnung" ausgewählten Option berechnet wird.;
-                           ENU=Specifies either an amount or value that is calculated based on the calculation option you select in the Price/Profit Calculation field.];
+                ToolTipML=[DEU=Gibt den Preis einer Einheit des Artikels oder der Ressource an. Sie können einen Preis manuell eingeben oder ihn entsprechend dem Feld "VK-Preis/DB - Berechnung" auf der entsprechenden Karte eingeben lassen.;
+                           ENU=Specifies the price of one unit of the item or resource. You can enter a price manually or have it entered according to the Price/Profit Calculation field on the related card.];
                 ApplicationArea=#Jobs;
                 SourceExpr="Unit Price" }
 
     { 32  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt die Produktbuchungsgruppe der Ressource an. Verknüpft Geschäftstransaktionen für diese Ressource mit der Finanzbuchhaltung, um den Wert des Handels mit der Ressource zu erhalten.;
-                           ENU=Specifies the resource's general product posting group. It links business transactions made for this resource with the general ledger to account for the value of trade with the resource.];
+                ToolTipML=[DEU=Gibt den Produkttyp des Artikels an, um Transaktionen für diesen Artikel mit dem entsprechenden Sachkonto entsprechend der Buchungsmatrix Einrichtung zu verknüpfen.;
+                           ENU=Specifies the item's product type to link transactions made for this item with the appropriate general ledger account according to the general posting setup.];
                 ApplicationArea=#Jobs;
                 SourceExpr="Gen. Prod. Posting Group";
                 Importance=Promoted }
 
     { 74  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt die MwSt.-Produktbuchungsgruppe an, zu der diese Ressource gehört.;
-                           ENU=Specifies the VAT product posting group to which this resource belongs.];
+                ToolTipML=[DEU=Gibt die MwSt.-Angabe des beteiligten Artikels bzw. der Ressource an, um Transaktionen für diesen Datensatz mit dem entsprechenden Sachkonto entsprechend der MwSt.-Buchungsmatrix Einrichtung zu verknüpfen.;
+                           ENU=Specifies the VAT specification of the involved item or resource to link transactions made for this record with the appropriate general ledger account according to the VAT posting setup.];
                 ApplicationArea=#Jobs;
                 SourceExpr="VAT Prod. Posting Group";
                 Importance=Promoted }
@@ -531,14 +553,14 @@
                 SourceExpr=Address }
 
     { 23  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt eine zusätzliche Adresse oder einen zusätzlichen Standort der Ressource an, sofern zutreffend.;
-                           ENU=Specifies an additional address or location of the resource, if applicable.];
+                ToolTipML=[DEU=Gibt zusätzliche Adressinformationen an.;
+                           ENU=Specifies additional address information.];
                 ApplicationArea=#Jobs;
                 SourceExpr="Address 2" }
 
     { 11  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt die Postleitzahl der Adresse der Ressource an.;
-                           ENU=Specifies the postal code of the resource's address.];
+                ToolTipML=[DEU=Gibt die Postleitzahl an.;
+                           ENU=Specifies the postal code.];
                 ApplicationArea=#Jobs;
                 SourceExpr="Post Code" }
 
@@ -605,15 +627,19 @@
   CODE
   {
     VAR
+      CRMIntegrationManagement@1002 : Codeunit 5330;
       CRMIntegrationEnabled@1001 : Boolean;
       CRMIsCoupledToRecord@1000 : Boolean;
+      NoFieldVisible@1003 : Boolean;
+
+    LOCAL PROCEDURE SetNoFieldVisible@13();
+    VAR
+      DocumentNoVisibility@1000 : Codeunit 1400;
+    BEGIN
+      NoFieldVisible := DocumentNoVisibility.ResourceNoIsVisible;
+    END;
 
     BEGIN
-    {
-      Fashion EDI
-
-      BEDAV BL 09.05.2016 EDI Zu-/Abschlagskennzeichen
-    }
     END.
   }
 }

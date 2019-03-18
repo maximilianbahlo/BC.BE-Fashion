@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -19,6 +19,7 @@
       FileDialogFilterTxt@1001 : TextConst '@@@={Locked};DEU=Test Project file (*.xml)|*.xml|All Files (*.*)|*.*;ENU=Test Project file (*.xml)|*.xml|All Files (*.*)|*.*';
       XMLDOMMgt@1002 : Codeunit 6224;
 
+    [Internal]
     PROCEDURE Export@10(CALTestSuiteName@1007 : Code[10]) : Boolean;
     VAR
       CALTestSuite@1006 : Record 130400;
@@ -59,6 +60,7 @@
       EXIT(TRUE);
     END;
 
+    [Internal]
     PROCEDURE Import@1();
     VAR
       CALTestSuite@1004 : Record 130400;

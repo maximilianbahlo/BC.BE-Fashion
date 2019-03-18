@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -80,6 +80,7 @@
       FirstDate@1002 : Date;
       FirstTime@1003 : Time;
 
+    [External]
     PROCEDURE SumUp@1(VAR ActionMessageEntry@1000 : Record 99000849);
     VAR
       ActionMessageEntry2@1001 : Record 99000849;
@@ -91,13 +92,7 @@
       ActionMessageEntry2 := ActionMessageEntry;
 
       WITH ActionMessageEntry2 DO BEGIN
-        SETCURRENTKEY("Source Type","Source Subtype","Source ID","Source Batch Name","Source Prod. Order Line","Source Ref. No.");
-        SETRANGE("Source Type","Source Type");
-        SETRANGE("Source Subtype","Source Subtype");
-        SETRANGE("Source ID","Source ID");
-        SETRANGE("Source Batch Name","Source Batch Name");
-        SETRANGE("Source Prod. Order Line","Source Prod. Order Line");
-        SETRANGE("Source Ref. No.","Source Ref. No.");
+        SetSourceFilterFromActionEntry(Rec);
         SETRANGE("Location Code","Location Code");
         SETRANGE("Bin Code","Bin Code");
         SETRANGE("Variant Code","Variant Code");
@@ -105,19 +100,16 @@
         ActionMessageEntry."New Date" := 0D;
         ActionMessageEntry.Quantity := 0;
         ActionMessageEntry.Type := 0;
-
         IF FINDSET THEN
           REPEAT
             IF Quantity <> 0 THEN BEGIN
               ActionMessageEntry.Quantity += Quantity;
               TypeArray[2] := TRUE;
             END;
-
             IF "New Date" <> 0D THEN BEGIN
               ActionMessageEntry."New Date" := "New Date";
               TypeArray[3] := TRUE;
             END;
-
           UNTIL NEXT = 0;
 
         IF TypeArray[2] THEN
@@ -164,65 +156,128 @@
                   END;
             UNTIL ReservEntry.NEXT = 0;
         END;
-      END; // WITH
+      END;
     END;
 
+    [External]
     PROCEDURE TransferFromReservEntry@2(VAR ReservEntry@1000 : Record 337);
     BEGIN
       "Reservation Entry" := ReservEntry."Entry No.";
-      "Source Type" := ReservEntry."Source Type";
-      "Source Subtype" := ReservEntry."Source Subtype";
-      "Source ID" := ReservEntry."Source ID";
-      "Source Batch Name" := ReservEntry."Source Batch Name";
-      "Source Prod. Order Line" := ReservEntry."Source Prod. Order Line";
-      "Source Ref. No." := ReservEntry."Source Ref. No.";
+      SetSourceFromReservEntry(ReservEntry);
       "Location Code" := ReservEntry."Location Code";
       "Variant Code" := ReservEntry."Variant Code";
       "Item No." := ReservEntry."Item No.";
     END;
 
+    [External]
     PROCEDURE FilterFromReservEntry@3(VAR ReservEntry@1000 : Record 337);
     BEGIN
-      SETCURRENTKEY("Source Type","Source Subtype","Source ID","Source Batch Name","Source Prod. Order Line","Source Ref. No.");
-
-      SETRANGE("Source Type",ReservEntry."Source Type");
-      SETRANGE("Source Subtype",ReservEntry."Source Subtype");
-      SETRANGE("Source ID",ReservEntry."Source ID");
-      SETRANGE("Source Batch Name",ReservEntry."Source Batch Name");
-      SETRANGE("Source Prod. Order Line",ReservEntry."Source Prod. Order Line");
-      SETRANGE("Source Ref. No.",ReservEntry."Source Ref. No.");
+      SetSourceFilterFromReservEntry(ReservEntry);
       SETRANGE("Location Code",ReservEntry."Location Code");
       SETRANGE("Variant Code",ReservEntry."Variant Code");
       SETRANGE("Item No.",ReservEntry."Item No.");
     END;
 
+    [External]
     PROCEDURE FilterToReservEntry@7(VAR ReservEntry@1000 : Record 337);
     BEGIN
-      ReservEntry.SETCURRENTKEY(
-        "Source ID","Source Ref. No.","Source Type","Source Subtype",
-        "Source Batch Name","Source Prod. Order Line");
-
-      ReservEntry.SETRANGE("Source ID","Source ID");
-      ReservEntry.SETRANGE("Source Ref. No.","Source Ref. No.");
-      ReservEntry.SETRANGE("Source Type","Source Type");
-      ReservEntry.SETRANGE("Source Subtype","Source Subtype");
-      ReservEntry.SETRANGE("Source Batch Name","Source Batch Name");
-      ReservEntry.SETRANGE("Source Prod. Order Line","Source Prod. Order Line");
+      ReservEntry.SetSourceFilter("Source Type","Source Subtype","Source ID","Source Ref. No.",TRUE);
+      ReservEntry.SetSourceFilter2("Source Batch Name","Source Prod. Order Line");
     END;
 
+    [External]
     PROCEDURE BoundToComponent@6() : Boolean;
     BEGIN
       EXIT(ComponentBinding);
     END;
 
+    [External]
     PROCEDURE ComponentDueDate@4() : Date;
     BEGIN
       EXIT(FirstDate);
     END;
 
+    [External]
     PROCEDURE ComponentDueTime@5() : Time;
     BEGIN
       EXIT(FirstTime);
+    END;
+
+    [External]
+    PROCEDURE SetSource@22(SourceType@1000 : Integer;SourceSubtype@1001 : Integer;SourceID@1002 : Code[20];SourceRefNo@1003 : Integer;SourceBatchName@1004 : Code[10];SourceProdOrderLine@1005 : Integer);
+    BEGIN
+      "Source Type" := SourceType;
+      "Source Subtype" := SourceSubtype;
+      "Source ID" := SourceID;
+      "Source Ref. No." := SourceRefNo;
+      "Source Batch Name" := SourceBatchName;
+      "Source Prod. Order Line" := SourceProdOrderLine;
+    END;
+
+    [External]
+    PROCEDURE SetSourceFromReservEntry@21(ReservEntry@1000 : Record 337);
+    BEGIN
+      "Source Type" := ReservEntry."Source Type";
+      "Source Subtype" := ReservEntry."Source Subtype";
+      "Source ID" := ReservEntry."Source ID";
+      "Source Ref. No." := ReservEntry."Source Ref. No.";
+      "Source Batch Name" := ReservEntry."Source Batch Name";
+      "Source Prod. Order Line" := ReservEntry."Source Prod. Order Line";
+    END;
+
+    [External]
+    PROCEDURE SetSourceFilter@31(SourceType@1011 : Integer;SourceSubtype@1010 : Integer;SourceID@1009 : Code[20];SourceRefNo@1008 : Integer;SourceKey@1000 : Boolean);
+    BEGIN
+      IF SourceKey THEN
+        SETCURRENTKEY(
+          "Source ID","Source Type","Source Subtype","Source Batch Name",
+          "Source Prod. Order Line","Source Ref. No.");
+      SETRANGE("Source Type",SourceType);
+      IF SourceSubtype >= 0 THEN
+        SETRANGE("Source Subtype",SourceSubtype);
+      SETRANGE("Source ID",SourceID);
+      IF SourceRefNo >= 0 THEN
+        SETRANGE("Source Ref. No.",SourceRefNo);
+    END;
+
+    [External]
+    PROCEDURE SetSourceFilter2@33(SourceBatchName@1007 : Code[10];SourceProdOrderLine@1006 : Integer);
+    BEGIN
+      SETRANGE("Source Batch Name",SourceBatchName);
+      SETRANGE("Source Prod. Order Line",SourceProdOrderLine);
+    END;
+
+    [External]
+    PROCEDURE SetSourceFilterFromActionEntry@11(ActionMessageEntry@1000 : Record 99000849);
+    BEGIN
+      SETRANGE("Source Type",ActionMessageEntry."Source Type");
+      SETRANGE("Source Subtype",ActionMessageEntry."Source Subtype");
+      SETRANGE("Source ID",ActionMessageEntry."Source ID");
+      SETRANGE("Source Ref. No.",ActionMessageEntry."Source Ref. No.");
+      SETRANGE("Source Batch Name",ActionMessageEntry."Source Batch Name");
+      SETRANGE("Source Prod. Order Line",ActionMessageEntry."Source Prod. Order Line");
+    END;
+
+    [External]
+    PROCEDURE SetSourceFilterFromReservEntry@9(ReservEntry@1000 : Record 337);
+    BEGIN
+      SETRANGE("Source Type",ReservEntry."Source Type");
+      SETRANGE("Source Subtype",ReservEntry."Source Subtype");
+      SETRANGE("Source ID",ReservEntry."Source ID");
+      SETRANGE("Source Ref. No.",ReservEntry."Source Ref. No.");
+      SETRANGE("Source Batch Name",ReservEntry."Source Batch Name");
+      SETRANGE("Source Prod. Order Line",ReservEntry."Source Prod. Order Line");
+    END;
+
+    [External]
+    PROCEDURE ClearSourceFilter@8();
+    BEGIN
+      SETRANGE("Source Type");
+      SETRANGE("Source Subtype");
+      SETRANGE("Source ID");
+      SETRANGE("Source Batch Name");
+      SETRANGE("Source Prod. Order Line");
+      SETRANGE("Source Ref. No.");
     END;
 
     BEGIN

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -17,7 +17,7 @@
                                                               ENU=Table ID] }
     { 2   ;   ;Document Type       ;Option        ;CaptionML=[DEU=Belegart;
                                                               ENU=Document Type];
-                                                   OptionCaptionML=[DEU=Angebot,Auftrag,Rechnung,Gutschrift,Rahmenauftrag,Reklamation;
+                                                   OptionCaptionML=[DEU="Angebot,Auftrag,Rechnung,Gutschrift,Rahmenauftrag,Reklamation, ";
                                                                     ENU="Quote,Order,Invoice,Credit Memo,Blanket Order,Return Order, "];
                                                    OptionString=[Quote,Order,Invoice,Credit Memo,Blanket Order,Return Order, ] }
     { 3   ;   ;Document No.        ;Code20        ;TableRelation=IF (Table ID=CONST(36)) "Sales Header".No. WHERE (Document Type=FIELD(Document Type))
@@ -31,7 +31,13 @@
                                                               ENU=Sent Time] }
     { 6   ;   ;Sent Date           ;Date          ;CaptionML=[DEU=Sendedatum;
                                                               ENU=Sent Date] }
-    { 7   ;   ;E-Mail              ;Text100       ;ExtendedDatatype=E-Mail;
+    { 7   ;   ;E-Mail              ;Text100       ;OnValidate=VAR
+                                                                MailManagement@1000 : Codeunit 9520;
+                                                              BEGIN
+                                                                MailManagement.ValidateEmailAddressField("E-Mail");
+                                                              END;
+
+                                                   ExtendedDatatype=E-Mail;
                                                    CaptionML=[DEU=E-Mail;
                                                               ENU=Email] }
     { 8   ;   ;Sent to Name        ;Text30        ;CaptionML=[DEU=Name des Ziels;
@@ -77,6 +83,7 @@
   CODE
   {
 
+    [Internal]
     PROCEDURE ShowRecord@1();
     VAR
       PageManagement@1001 : Codeunit 700;

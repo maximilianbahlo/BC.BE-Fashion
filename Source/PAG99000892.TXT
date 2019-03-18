@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -53,17 +53,26 @@
     { 2   ;2   ;Field     ;
                 CaptionML=[DEU=Periodenanfang;
                            ENU=Period Start];
+                ToolTipML=[DEU=Gibt das Startdatum der Periode an, die Sie für eine Übersicht der Verfügbarkeit der aktuellen Arbeitsplatzgruppe anzeigen möchten.;
+                           ENU=Specifies the starting date of the period that you want to view, for an overview of availability at the current work center group.];
+                ApplicationArea=#Manufacturing;
                 SourceExpr="Period Start" }
 
     { 14  ;2   ;Field     ;
                 CaptionML=[DEU=Periodenname;
                            ENU=Period Name];
+                ToolTipML=[DEU=Gibt den Namen der in der Zeile aufgeführten Periode an.;
+                           ENU=Specifies the name of the period shown in the line.];
+                ApplicationArea=#Manufacturing;
                 SourceExpr="Period Name" }
 
     { 4   ;2   ;Field     ;
                 Name=Capacity;
                 CaptionML=[DEU=Kapazität;
                            ENU=Capacity];
+                ToolTipML=[DEU="Gibt die Menge der Arbeitszeit an, die in einer bestimmten Periode dieser Arbeitsplatzgruppe zur Verfügung steht. ";
+                           ENU="Specifies the amount of work that can be done in a specified time period at this work center group. "];
+                ApplicationArea=#Manufacturing;
                 DecimalPlaces=0:5;
                 SourceExpr=WorkCenterGroup."Capacity (Effective)";
                 OnDrillDown=VAR
@@ -79,6 +88,9 @@
     { 6   ;2   ;Field     ;
                 CaptionML=[DEU=Zugewiesene Kapazität;
                            ENU=Allocated Qty.];
+                ToolTipML=[DEU="Gibt die Kapazität an, die für eine gewünschte Produktion in einem bestimmten Zeitraum benötigt wird. ";
+                           ENU="Specifies the amount of capacity that is needed to produce a desired output in a given time period. "];
+                ApplicationArea=#Manufacturing;
                 DecimalPlaces=0:5;
                 SourceExpr=WorkCenterGroup."Prod. Order Need (Qty.)";
                 OnDrillDown=VAR
@@ -95,12 +107,18 @@
     { 8   ;2   ;Field     ;
                 CaptionML=[DEU=Rest n. Auftrag verfügbar;
                            ENU=Availability After Orders];
+                ToolTipML=[DEU=Gibt die verfügbare Kapazität der Arbeitsplatzgruppe an, die in einer bestimmten Periode nicht verwendet wird.;
+                           ENU=Specifies the available capacity of this work center group that is not used in the planning of a given time period.];
+                ApplicationArea=#Manufacturing;
                 DecimalPlaces=0:5;
                 SourceExpr=CapacityAvailable }
 
     { 10  ;2   ;Field     ;
                 CaptionML=[DEU=Auslastung;
                            ENU=Load];
+                ToolTipML=[DEU=Gibt die Summe der benötigten Zeiten für alle geplanten und aktuellen Aufträge ab, die auf der Arbeitsplatzgruppe in der Zeitperiode laufen sollen.;
+                           ENU=Specifies the sum of the required number of times that all the planned and actual orders are run on the work center group in a specified period.];
+                ApplicationArea=#Manufacturing;
                 DecimalPlaces=0:5;
                 SourceExpr=CapacityEfficiency }
 
@@ -117,6 +135,7 @@
       AmountType@1005 : 'Net Change,Balance at Date';
       CapacityUoM@1006 : Code[10];
 
+    [External]
     PROCEDURE Set@1(VAR NewWorkCenterGroup@1000 : Record 99000756;NewPeriodType@1001 : Integer;NewAmountType@1002 : 'Net Change,Balance at Date';NewCapUoM@1003 : Code[10]);
     BEGIN
       WorkCenterGroup.COPY(NewWorkCenterGroup);

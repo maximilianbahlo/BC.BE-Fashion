@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=21.12.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00.00.19846;
   }
   PROPERTIES
   {
@@ -33,53 +33,62 @@
                 Lookup=No;
                 ToolTipML=[DEU=Gibt die Nummer dieser Lieferung an.;
                            ENU=Specifies the number of this shipment.];
+                ApplicationArea=#Service;
                 SourceExpr="Document No.";
                 HideValue=DocumentNoHideValue;
                 Style=Strong;
                 StyleExpr=StyleIsStrong }
 
     { 50  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt die Nummer des Debitors an, an den Sie die Rechnung senden.;
-                           ENU=Specifies the number of the customer to whom you send the invoice.];
+                ToolTipML=[DEU=Gibt die Nummer des Debitors an, an den Sie die Rechnung oder Gutschrift senden oder gesendet haben.;
+                           ENU=Specifies the number of the customer that you send or sent the invoice or credit memo to.];
+                ApplicationArea=#Service;
                 SourceExpr="Bill-to Customer No.";
                 Visible=FALSE }
 
     { 4   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Nummer des Debitors an, dem die Artikel auf dem Serviceauftrag gehören.;
                            ENU=Specifies the number of the customer who owns the items on the service order.];
+                ApplicationArea=#Service;
                 SourceExpr="Customer No.";
                 Visible=FALSE }
 
     { 6   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Typ dieser Lieferzeile an.;
                            ENU=Specifies the type of this shipment line.];
+                ApplicationArea=#Service;
                 SourceExpr=Type }
 
     { 8   ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt die Nummer des Artikels, ein Sachkonto, einen Ressourcencode oder die Kosten in der Zeile an.;
-                           ENU=Specifies the number of the item, general ledger account, resource code, or cost on the line.];
+                ToolTipML=[DEU=Gibt die Nummer des beteiligten Postens oder Datensatz entsprechend der festgelegten Nummernserie an.;
+                           ENU=Specifies the number of the involved entry or record, according to the specified number series.];
+                ApplicationArea=#Service;
                 SourceExpr="No." }
 
     { 10  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt den Code für eine Variante an, die für den Artikel in der Servicezeile eingerichtet wurde.;
-                           ENU=Specifies the code for the variant set up for the item on the service line.];
+                ToolTipML=[DEU=Gibt die Variante des Artikels in der Zeile an.;
+                           ENU=Specifies the variant of the item on the line.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Variant Code";
                 Visible=FALSE }
 
     { 42  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt an, dass der Artikel in der Lieferzeile ein Katalogartikel ist.;
                            ENU=Specifies that the item on the shipment line is a nonstock item.];
+                ApplicationArea=#Service;
                 SourceExpr=Nonstock;
                 Visible=FALSE }
 
     { 12  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Beschreibung eines Artikels, einer Ressource, der Kosten oder des Standardtextes in der Servicezeile an.;
                            ENU=Specifies the description of an item, resource, cost, or a standard text on the service line.];
+                ApplicationArea=#Service;
                 SourceExpr=Description }
 
     { 44  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Code an, der erklärt, warum der Artikel zurückgesendet wurde.;
                            ENU=Specifies the code explaining why the item was returned.];
+                ApplicationArea=#Service;
                 SourceExpr="Return Reason Code";
                 Visible=FALSE }
 
@@ -88,64 +97,75 @@
                 DrillDown=No;
                 ToolTipML=[DEU=Gibt den Währungscode für verschiedene Beträge in der Lieferung an.;
                            ENU=Specifies the currency code for various amounts on the shipment.];
+                ApplicationArea=#Service;
                 SourceExpr="Currency Code";
                 Visible=FALSE }
 
     { 48  ;2   ;Field     ;
                 ToolTipML=[DEU=Legt den Lagerort fest, wie etwa Lager oder Vertriebsstelle, von dem die Artikel entnommen und wo sie erfasst werden sollen.;
                            ENU=Specifies the location, such as warehouse or distribution center, from which the items should be taken and where they should be registered.];
+                ApplicationArea=#Location;
                 SourceExpr="Location Code";
                 Visible=FALSE }
 
     { 54  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt den Code des Lagerplatzes an, von dem aus die Serviceartikel geliefert wurden.;
-                           ENU=Specifies the code of the bin from which the service items were shipped.];
+                ToolTipML=[DEU=Gibt den Lagerplatz an, an dem die Artikel kommissioniert oder eingelagert werden.;
+                           ENU=Specifies the bin where the items are picked or put away.];
+                ApplicationArea=#Warehouse;
                 SourceExpr="Bin Code";
                 Visible=FALSE }
 
     { 14  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt den Dimensionswertcode an, der dieser Lieferzeile zugeordnet ist.;
-                           ENU=Specifies the dimension value code assigned to this shipment line.];
+                ToolTipML=[DEU=Gibt den Code für Shortcutdimension 1 an (einer der zwei globalen Dimensionscodes, die Sie im Fenster "Finanzbuchhaltung Einrichtung" eingerichtet haben).;
+                           ENU=Specifies the code for Shortcut Dimension 1, which is one of two global dimension codes that you set up in the General Ledger Setup window.];
+                ApplicationArea=#Dimensions;
                 SourceExpr="Shortcut Dimension 1 Code";
                 Visible=FALSE }
 
     { 16  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt den Dimensionswertcode an, der dieser Lieferzeile zugeordnet ist.;
-                           ENU=Specifies the dimension value code assigned to this shipment line.];
+                ToolTipML=[DEU=Gibt den Code für Shortcutdimension 2 an (einer der zwei globalen Dimensionscodes, die Sie im Fenster "Finanzbuchhaltung Einrichtung" eingerichtet haben).;
+                           ENU=Specifies the code for Shortcut Dimension 2, which is one of two global dimension codes that you set up in the General Ledger Setup window.];
+                ApplicationArea=#Dimensions;
                 SourceExpr="Shortcut Dimension 2 Code";
                 Visible=FALSE }
 
     { 58  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt den Code einer Einheit des Artikels, der Ressourcenzeit, des Sachkontos oder der Kosten in der Lieferzeile an.;
-                           ENU=Specifies the code of one unit of measure of the item, resource time, general ledger account, or cost on the shipment line.];
+                ToolTipML=[DEU=Gibt an, wie eine Einheit des Artikels oder der Ressource gemessen wird (z. B. Stück oder Stunden). Standardmäßig wird der Wert im Feld "Basiseinheitencode" auf der Artikel- oder Ressourcenkarte eingefügt.;
+                           ENU=Specifies how each unit of the item or resource is measured, such as in pieces or hours. By default, the value in the Base Unit of Measure field on the item or resource card is inserted.];
+                ApplicationArea=#Service;
                 SourceExpr="Unit of Measure Code" }
 
     { 60  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Anzahl der Artikeleinheiten, Ressourcenstunden, Sachkontozahlungen oder Kosten an, die bereits an den Debitor ausgeliefert wurden.;
                            ENU=Specifies the number of item units, resource hours, general ledger account payments, or cost that have been shipped to the customer.];
+                ApplicationArea=#Service;
                 SourceExpr=Quantity }
 
     { 64  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt den Namen der Einheit für den Artikel, die Ressource oder die Kosten in der Servicezeile an.;
-                           ENU=Specifies the name of the unit of measure for the item, resource, or cost on the service line.];
+                ToolTipML=[DEU=Gibt den Namen der Basiseinheit für den Artikel oder die Ressource an, z. B. Stück oder Stunde.;
+                           ENU=Specifies the name of the item or resource's unit of measure, such as piece or hour.];
+                ApplicationArea=#Service;
                 SourceExpr="Unit of Measure";
                 Visible=FALSE }
 
     { 66  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt die Kosten pro Einheit des Artikels, Ressource oder der Kosten in dieser Lieferzeile an.;
-                           ENU=Specifies the cost per unit of item, resource, or cost on this shipment line.];
+                ToolTipML=[DEU=Gibt die Kosten einer Einheit des Artikels oder der Ressource in der Zeile in der Mandantenwährung an.;
+                           ENU=Specifies the cost, in LCY, of one unit of the item or resource on the line.];
+                ApplicationArea=#Service;
                 SourceExpr="Unit Cost (LCY)";
                 Visible=FALSE }
 
     { 68  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt den in dieser Lieferzeile bereitgestellten Rabattprozentsatz an.;
-                           ENU=Specifies the percentage of the discount provided on this shipment line.];
+                ToolTipML=[DEU=Gibt den gewährten prozentualen Rabatt für den Artikel in der Zeile an.;
+                           ENU=Specifies the discount percentage that is granted for the item on the line.];
+                ApplicationArea=#Service;
                 BlankZero=Yes;
                 SourceExpr="Line Discount %" }
 
     { 70  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt an, dass ein Rechnungsrabatt für diese Zeile berechnet wird.;
-                           ENU=Specifies that an invoice discount will be calculated for this line.];
+                ToolTipML=[DEU=Gibt an, ob die Rechnungszeile bei der Berechnung des Rechnungsrabatts berücksichtigt wird.;
+                           ENU=Specifies if the invoice line is included when the invoice discount is calculated.];
+                ApplicationArea=#Service;
                 SourceExpr="Allow Invoice Disc.";
                 Visible=FALSE }
 

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -71,8 +71,6 @@
                       Name=Install;
                       CaptionML=[DEU=Installieren;
                                  ENU=Install];
-                      ToolTipML=[DEU=Installieren Sie die Erweiterung für den aktuellen Tenant.;
-                                 ENU=Install the extension for the current tenant.];
                       ApplicationArea=#Basic,#Suite;
                       Visible=ReviewVisible;
                       InFooterBar=Yes;
@@ -141,16 +139,14 @@
                 Name=Language;
                 CaptionML=[DEU=Sprache;
                            ENU=Language];
-                ToolTipML=[DEU=Gibt die Sprache an, für die die Erweiterung installiert wird;
-                           ENU=Specifies the language that the Extension is installed for];
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr=LanguageName;
                 OnValidate=VAR
                              WinLanguagesTable@1000 : Record 2000000045;
                            BEGIN
                              WinLanguagesTable.SETRANGE(Name,LanguageName);
-                             WinLanguagesTable.SETFILTER("Globally Enabled",'Yes');
-                             WinLanguagesTable.SETFILTER("Localization Exist",'Yes');
+                             WinLanguagesTable.SETRANGE("Globally Enabled",TRUE);
+                             WinLanguagesTable.SETRANGE("Localization Exist",TRUE);
                              IF WinLanguagesTable.FINDFIRST THEN
                                LanguageID := WinLanguagesTable."Language ID"
                              ELSE
@@ -160,8 +156,8 @@
                 OnLookup=VAR
                            WinLanguagesTable@1000 : Record 2000000045;
                          BEGIN
-                           WinLanguagesTable.SETFILTER("Globally Enabled",'Yes');
-                           WinLanguagesTable.SETFILTER("Localization Exist",'Yes');
+                           WinLanguagesTable.SETRANGE("Globally Enabled",TRUE);
+                           WinLanguagesTable.SETRANGE("Localization Exist",TRUE);
                            IF PAGE.RUNMODAL(PAGE::"Windows Languages",WinLanguagesTable) = ACTION::LookupOK THEN BEGIN
                              LanguageID := WinLanguagesTable."Language ID";
                              LanguageName := WinLanguagesTable.Name;

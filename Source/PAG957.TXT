@@ -2,13 +2,13 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
-    CaptionML=[DEU=Arbeitszeittabellenstatus;
+    CaptionML=[DEU=Arbeitszeitnachweisstatus;
                ENU=Time Sheet Status];
     PageType=CardPart;
   }
@@ -20,12 +20,15 @@
     { 1   ;1   ;Field     ;
                 CaptionML=[DEU=Bemerkung;
                            ENU=Comment];
+                ToolTipML=[DEU=Gibt einen Kommentar an, der für den Arbeitszeitnachweisstatus gilt.;
+                           ENU=Specifies a comment that applies to the time sheet status.];
+                ApplicationArea=#Advanced;
                 SourceExpr=Comment }
 
     { 2   ;1   ;Field     ;
                 CaptionML=[DEU=Offen;
                            ENU=Open];
-                ToolTipML=[DEU=Gibt die Summe der Stunden in Arbeitszeittabellen für geöffnete Arbeitszeittabellen an.;
+                ToolTipML=[DEU=Gibt die Summe der Stunden in Arbeitszeitnachweisen für geöffnete Arbeitszeitnachweise an.;
                            ENU=Specifies the sum of time sheet hours for open time sheets.];
                 ApplicationArea=#Jobs;
                 SourceExpr=OpenQty;
@@ -34,7 +37,7 @@
     { 3   ;1   ;Field     ;
                 CaptionML=[DEU=Übermittelt;
                            ENU=Submitted];
-                ToolTipML=[DEU=Gibt die Summe der Stunden in Arbeitszeittabellen für eingereichte Arbeitszeittabellen an.;
+                ToolTipML=[DEU=Gibt die Summe der Stunden in Arbeitszeitnachweisen für eingereichte Arbeitszeitnachweise an.;
                            ENU=Specifies the sum of time sheet hours for submitted time sheets.];
                 ApplicationArea=#Jobs;
                 SourceExpr=SubmittedQty;
@@ -43,7 +46,7 @@
     { 5   ;1   ;Field     ;
                 CaptionML=[DEU=Abgelehnt;
                            ENU=Rejected];
-                ToolTipML=[DEU=Gibt die Summe der Stunden in Arbeitszeittabellen für abgelehnte Arbeitszeittabellen an.;
+                ToolTipML=[DEU=Gibt die Summe der Stunden in Arbeitszeitnachweisen für abgelehnte Arbeitszeitnachweise an.;
                            ENU=Specifies the sum of time sheet hours for rejected time sheets.];
                 ApplicationArea=#Jobs;
                 SourceExpr=RejectedQty;
@@ -52,7 +55,7 @@
     { 7   ;1   ;Field     ;
                 CaptionML=[DEU=Genehmigt;
                            ENU=Approved];
-                ToolTipML=[DEU=Gibt die Summe der Stunden in Arbeitszeittabellen für genehmigte Arbeitszeittabellen an.;
+                ToolTipML=[DEU=Gibt die Summe der Stunden in Arbeitszeitnachweisen für genehmigte Arbeitszeitnachweise an.;
                            ENU=Specifies the sum of time sheet hours for approved time sheets.];
                 ApplicationArea=#Jobs;
                 SourceExpr=ApprovedQty;
@@ -61,7 +64,7 @@
     { 9   ;1   ;Field     ;
                 CaptionML=[DEU=Gesamt;
                            ENU=Total];
-                ToolTipML=[DEU=Gibt die Summe der Stunden in Arbeitszeittabellen für alle Status an.;
+                ToolTipML=[DEU=Gibt die Summe der Stunden in Arbeitszeitnachweisen für alle Status an.;
                            ENU=Specifies the sum of time sheet hours for time sheets of all statuses.];
                 ApplicationArea=#Jobs;
                 SourceExpr=TotalQuantity;
@@ -72,7 +75,7 @@
     { 11  ;1   ;Field     ;
                 CaptionML=[DEU=Gebucht;
                            ENU=Posted];
-                ToolTipML=[DEU=Gibt die Summe der Stunden in Arbeitszeittabellen für gebuchte Arbeitszeittabellen an.;
+                ToolTipML=[DEU=Gibt die Summe der Stunden in Arbeitszeitnachweisen für gebuchte Arbeitszeitnachweise an.;
                            ENU=Specifies the sum of time sheet hours for posted time sheets.];
                 ApplicationArea=#Jobs;
                 SourceExpr=PostedQty;
@@ -91,6 +94,7 @@
       TotalQuantity@1004 : Decimal;
       Comment@1002 : Boolean;
 
+    [External]
     PROCEDURE UpdateData@1(TimeSheetHeader@1001 : Record 950);
     BEGIN
       TimeSheetMgt.CalcStatusFactBoxData(

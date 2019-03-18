@@ -2,14 +2,14 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
-    CaptionML=[DEU=Microsoft Dynamics CRM-Synchronisierungsauftragsstatus;
-               ENU=Microsoft Dynamics CRM Synch. Job Status];
+    CaptionML=[DEU=Microsoft Dynamics 365 for Sales-Synchronisierungsauftragsstatus;
+               ENU=Microsoft Dynamics 365 for Sales Synch. Job Status];
     SourceTable=Table5370;
     PageType=CardPart;
     OnOpenPage=BEGIN
@@ -31,8 +31,10 @@
                       Image=ViewDetails }
       { 4       ;1   ;Action    ;
                       Name=<Page CRM Connection Setup>;
-                      CaptionML=[DEU=Microsoft Dynamics CRM-Verbindungseinrichtung;
-                                 ENU=Microsoft Dynamics CRM Connection Setup];
+                      CaptionML=[DEU=Microsoft Dynamics 365 for Sales-Verbindungseinrichtung;
+                                 ENU=Microsoft Dynamics 365 for Sales Connection Setup];
+                      ToolTipML=[DEU="Gibt Informationen in Bezug auf die Dynamics 365 for Sales-Verbindung an. ";
+                                 ENU="Specifies information related to the Dynamics 365 for Sales connection. "];
                       ApplicationArea=#Suite;
                       RunObject=Page 5330;
                       Image=Setup }
@@ -59,8 +61,8 @@
                 GroupType=CueGroup }
 
     { 6   ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt die Anzahl fehlgeschlagener Microsoft Dynamics CRM-Synchronisierungsaufträge in der Aufgabenwarteschlange an.;
-                           ENU=Specifies the number of failed Microsoft Dynamics CRM synchronization jobs in the job queue.];
+                ToolTipML=[DEU=Gibt die Anzahl fehlgeschlagener Dynamics 365 for Sales-Synchronisierungsaufträge in der Aufgabenwarteschlange an.;
+                           ENU=Specifies the number of failed Dynamics 365 for Sales synchronization jobs in the job queue.];
                 ApplicationArea=#Suite;
                 SourceExpr="Failed Synch. Jobs";
                 Image=Checklist;

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -15,7 +15,7 @@
     PageType=StandardDialog;
     SourceTableTemporary=Yes;
     OnInit=BEGIN
-             SendToPrinterVisible := CURRENTCLIENTTYPE = CLIENTTYPE::Windows;
+             SendToPrinterVisible := ClientTypeManagement.GetCurrentClientType = CLIENTTYPE::Windows;
            END;
 
     OnOpenPage=BEGIN
@@ -27,10 +27,8 @@
                            DocumentSendingProfile@1001 : Record 60;
                          BEGIN
                            SendElectronicallyVisible := NOT ElectronicDocumentFormat.ISEMPTY AND "One Related Party Selected";
-                           IF DefaultCode = '' THEN
-                             DefaultCode := Code;
 
-                           IF DocumentSendingProfile.GET(DefaultCode) THEN
+                           IF DocumentSendingProfile.GET(Code) THEN
                              COPY(DocumentSendingProfile);
                          END;
 
@@ -145,6 +143,7 @@
     { 5   ;3   ;Field     ;
                 ToolTipML=[DEU=Legt fest, ob der Beleg als elektronischer Beleg gesendet wird, den der Debitor in sein System importieren kann, wenn Sie die Schaltfläche "Buchen und senden" wählen. Zur Verwendung dieser Option müssen Sie auch das Feld "Elektronisches Format" ausfüllen. Alternativ kann die Datei auf der Festplatte gespeichert werden.;
                            ENU=Specifies if the document is sent as an electronic document that the customer can import into their system when you choose the Post and Send button. To use this option, you must also fill the Electronic Format field. Alternatively, the file can be saved to disk.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Electronic Document";
                 OnValidate=BEGIN
                              VerifySelectedOptionsValid;
@@ -162,6 +161,7 @@
                            ENU=Format];
                 ToolTipML=[DEU=Legt fest, welches Format für das Senden elektronischer Belege verwendet wird. Füllen Sie dieses Feld aus, wenn Sie im Feld "Elektronischer Beleg" die Option "Lautlos" ausgewählt haben.;
                            ENU=Specifies which format to use for electronic document sending. You must fill this field if you selected the Silent option in the Electronic Document field.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Electronic Format";
                 OnValidate=BEGIN
                              SetSendMethodToCustom;
@@ -177,10 +177,10 @@
   CODE
   {
     VAR
+      ClientTypeManagement@1004 : Codeunit 4;
       SendElectronicallyVisible@1000 : Boolean INDATASET;
       CustomTxt@1003 : TextConst 'DEU=Benutzerdefiniert;ENU=Custom';
       SendToPrinterVisible@1002 : Boolean;
-      DefaultCode@1008 : Code[20];
       LastFormat@1001 : Code[20];
 
     LOCAL PROCEDURE SetSendMethodToCustom@15();

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -20,6 +20,7 @@
       TempDimEntryBuf@1001 : TEMPORARY Record 373;
       NextDimBufNo@1004 : Integer;
 
+    [External]
     PROCEDURE InsertDimensions@2(VAR DimBuf@1000 : Record 360) : Integer;
     VAR
       NewEntryNo@1001 : Integer;
@@ -36,6 +37,7 @@
       EXIT(0);
     END;
 
+    [External]
     PROCEDURE InsertDimensionsUsingEntryNo@6(VAR DimBuf@1000 : Record 360;EntryNo@1001 : Integer);
     VAR
       DimCount@1002 : Integer;
@@ -51,11 +53,13 @@
         UNTIL DimBuf.NEXT = 0;
     END;
 
+    [External]
     PROCEDURE FindDimensions@3(VAR DimBuf@1000 : Record 360) : Integer;
     BEGIN
       EXIT(FindDimensionsKnownDimBufCount(DimBuf,DimBuf.COUNT));
     END;
 
+    [External]
     PROCEDURE FindDimensionsKnownDimBufCount@14(VAR DimBuf@1000 : Record 360;DimBufCount@1002 : Integer) : Integer;
     VAR
       Found@1003 : Boolean;
@@ -105,6 +109,7 @@
       EXIT(0);
     END;
 
+    [External]
     PROCEDURE GetDimensions@4(EntryNo@1000 : Integer;VAR DimBuf@1001 : Record 360) : Boolean;
     BEGIN
       TempDimBuf.SETRANGE("Entry No.",EntryNo);
@@ -119,12 +124,14 @@
       EXIT(TRUE);
     END;
 
+    [External]
     PROCEDURE DeleteAllDimensions@5();
     BEGIN
       TempDimBuf.RESET;
       TempDimBuf.DELETEALL;
     END;
 
+    [External]
     PROCEDURE CollectDimEntryNo@1(VAR SelectedDim@1000 : Record 369;DimSetID@1001 : Integer;EntryNo@1002 : Integer;ForgetDimEntryNo@1003 : Integer;DoCollect@1004 : Boolean;VAR DimEntryNo@1005 : Integer);
     VAR
       TempDimBuf@1007 : TEMPORARY Record 360;
@@ -151,6 +158,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE FindFirstDimEntryNo@7(VAR DimEntryNo@1000 : Integer;VAR EntryNo@1001 : Integer) : Boolean;
     VAR
       Found@1002 : Boolean;
@@ -162,6 +170,7 @@
       EXIT(Found);
     END;
 
+    [External]
     PROCEDURE NextDimEntryNo@8(VAR DimEntryNo@1000 : Integer;VAR EntryNo@1001 : Integer) : Boolean;
     VAR
       Found@1002 : Boolean;
@@ -172,11 +181,13 @@
       EXIT(Found);
     END;
 
+    [External]
     PROCEDURE DeleteAllDimEntryNo@9();
     BEGIN
       TempDimEntryBuf.DELETEALL;
     END;
 
+    [External]
     PROCEDURE GetDimensionId@13(VAR Dimbuf@1000 : Record 360) : Integer;
     VAR
       NewDimensionComb@1001 : Boolean;
@@ -202,6 +213,7 @@
       EXIT(DimensionIDBuffer.ID);
     END;
 
+    [External]
     PROCEDURE RetrieveDimensions@12(DimId@1000 : Integer;VAR DimBuf@1001 : Record 360);
     BEGIN
       DimBuf.RESET;

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -99,6 +99,7 @@
       NoAccountsInFilterErr@1002 : TextConst '@@@="%1 = either ''Balance Sheet'' or ''Income Statement''";DEU=Es sind keine Sachkonten im Filter von Typ %1.;ENU=There are no G/L Accounts in the filter of type %1.';
       CategoryUsedOnAccountErr@1003 : TextConst '@@@="%1=account category table name, %2=category description, %3=g/l account table name, %4=g/l account number.";DEU=Sie können %1 %2 nicht löschen, da er in %3 %4 verwendet wird.;ENU=You cannot delete %1 %2 because it is used in %3 %4.';
 
+    [External]
     PROCEDURE UpdatePresentationOrder@4();
     VAR
       GLAccountCategory@1000 : Record 570;
@@ -134,11 +135,13 @@
       MODIFY;
     END;
 
+    [External]
     PROCEDURE InitializeDataSet@1();
     BEGIN
       CODEUNIT.RUN(CODEUNIT::"G/L Account Category Mgt.");
     END;
 
+    [External]
     PROCEDURE InsertRow@6() : Integer;
     VAR
       GLAccountCategoryMgt@1000 : Codeunit 570;
@@ -170,11 +173,13 @@
       UpdateDescendants(GLAccountCategory);
     END;
 
+    [External]
     PROCEDURE MoveUp@11();
     BEGIN
       Move(-1);
     END;
 
+    [External]
     PROCEDURE MoveDown@14();
     BEGIN
       Move(1);
@@ -220,16 +225,19 @@
         UNTIL GLAccountCategory.NEXT = 0;
     END;
 
+    [External]
     PROCEDURE MakeChildOfPreviousSibling@15();
     BEGIN
       ChangeAncestor(TRUE);
     END;
 
+    [External]
     PROCEDURE MakeSiblingOfParent@16();
     BEGIN
       ChangeAncestor(FALSE);
     END;
 
+    [External]
     PROCEDURE DeleteRow@9();
     BEGIN
       IF "Entry No." = 0 THEN
@@ -249,10 +257,12 @@
         UNTIL GLAccountCategory.NEXT = 0;
     END;
 
+    [External]
     PROCEDURE MapAccounts@8();
     BEGIN
     END;
 
+    [External]
     PROCEDURE ValidateTotaling@5(NewTotaling@1001 : Text);
     VAR
       GLAccount@1000 : Record 15;
@@ -270,6 +280,7 @@
       END;
     END;
 
+    [Internal]
     PROCEDURE LookupTotaling@22();
     VAR
       GLAccount@1001 : Record 15;
@@ -290,11 +301,13 @@
         ValidateTotaling(GLAccList.GetSelectionFilter);
     END;
 
+    [External]
     PROCEDURE PositiveNormalBalance@19() : Boolean;
     BEGIN
       EXIT("Account Category" IN ["Account Category"::Expense,"Account Category"::Assets,"Account Category"::"Cost of Goods Sold"]);
     END;
 
+    [External]
     PROCEDURE GetBalance@17() : Decimal;
     VAR
       GLEntry@1000 : Record 17;
@@ -318,6 +331,7 @@
       EXIT(Balance + GLEntry.Amount);
     END;
 
+    [Internal]
     PROCEDURE GetTotaling@2() : Text[250];
     VAR
       GLAccount@1000 : Record 15;

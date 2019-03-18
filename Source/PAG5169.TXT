@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -33,6 +33,8 @@
     { 8   ;2   ;Field     ;
                 CaptionML=[DEU=Auswählen;
                            ENU=Select];
+                ToolTipML=[DEU=Gibt an, dass die Profilfrage enthalten sein wird.;
+                           ENU=Specifies that the profile question will be included.];
                 ApplicationArea=#RelationshipMgmt;
                 SourceExpr=Set;
                 OnValidate=BEGIN
@@ -67,6 +69,7 @@
       Set@1000 : Boolean;
       StyleIsStrong@1002 : Boolean INDATASET;
 
+    [External]
     PROCEDURE SetProfileQnLine@1(VAR FromProfileQuestionnaireLine@1000 : Record 5088);
     BEGIN
       WITH FromProfileQuestionnaireLine DO BEGIN

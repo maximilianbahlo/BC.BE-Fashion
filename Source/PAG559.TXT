@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -27,33 +27,63 @@
                 GroupType=Repeater }
 
     { 2   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Analyseansicht an.;
+                           ENU=Specifies the analysis view.];
+                ApplicationArea=#Suite;
                 SourceExpr="Analysis View Code" }
 
     { 4   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Namen des Budgets an, dem die Analyseansichtsbudgetposten zugeordnet sind.;
+                           ENU=Specifies the name of the budget that the analysis view budget entries are linked to.];
+                ApplicationArea=#Suite;
                 SourceExpr="Budget Name" }
 
     { 6   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Code für den Konzernmandanten an, auf dem die Analyseansicht basiert.;
+                           ENU=Specifies the code for the business unit that the analysis view is based on.];
+                ApplicationArea=#Suite;
                 SourceExpr="Business Unit Code" }
 
     { 8   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Nummer des Kontos an, auf das der Posten gebucht wurde.;
+                           ENU=Specifies the number of the account that the entry has been posted to.];
+                ApplicationArea=#Suite;
                 SourceExpr="G/L Account No." }
 
     { 10  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Dimensionswert an, den Sie für die Analyseansichtsdimension ausgewählt haben, die auf der Analyseansichtskarte als Dimension 1 definiert wurde.;
+                           ENU=Specifies the dimension value you selected for the analysis view dimension that you defined as Dimension 1 on the analysis view card.];
+                ApplicationArea=#Suite;
                 SourceExpr="Dimension 1 Value Code" }
 
     { 12  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Dimensionswert an, den Sie für die Analyseansichtsdimension ausgewählt haben, die auf der Analyseansichtskarte als Dimension 2 definiert wurde.;
+                           ENU=Specifies the dimension value you selected for the analysis view dimension that you defined as Dimension 2 on the analysis view card.];
+                ApplicationArea=#Suite;
                 SourceExpr="Dimension 2 Value Code" }
 
     { 14  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Dimensionswert an, den Sie für die Analyseansichtsdimension ausgewählt haben, die auf der Analyseansichtskarte als Dimension 3 definiert wurde.;
+                           ENU=Specifies the dimension value you selected for the analysis view dimension that you defined as Dimension 3 on the analysis view card.];
+                ApplicationArea=#Suite;
                 SourceExpr="Dimension 3 Value Code" }
 
     { 16  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Dimensionswert an, den Sie für die Analyseansichtsdimension ausgewählt haben, die auf der Analyseansichtskarte als Dimension 4 definiert wurde.;
+                           ENU=Specifies the dimension value you selected for the analysis view dimension that you defined as Dimension 4 on the analysis view card.];
+                ApplicationArea=#Suite;
                 SourceExpr="Dimension 4 Value Code" }
 
     { 18  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt das Buchungsdatum des Postens an.;
+                           ENU=Specifies the entry's posting date.];
+                ApplicationArea=#Suite;
                 SourceExpr="Posting Date" }
 
     { 20  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Betrag des Analyseansicht-Budgetpostens an.;
+                           ENU=Specifies the amount of the analysis view budget entry.];
+                ApplicationArea=#Suite;
                 SourceExpr=Amount;
                 OnDrillDown=BEGIN
                               DrillDown;

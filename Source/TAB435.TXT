@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=09.09.14;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW18.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -133,20 +133,15 @@
   CODE
   {
 
+    [External]
     PROCEDURE ShowDimensions@1();
     VAR
       ICDocDim@1001 : Record 442;
-      ICDocDimensions@1000 : Page 652;
     BEGIN
       TESTFIELD("IC Transaction No.");
       TESTFIELD("Line No.");
-      ICDocDim.SETRANGE("Table ID",DATABASE::"IC Inbox Sales Line");
-      ICDocDim.SETRANGE("Transaction No.","IC Transaction No.");
-      ICDocDim.SETRANGE("IC Partner Code","IC Partner Code");
-      ICDocDim.SETRANGE("Transaction Source","Transaction Source");
-      ICDocDim.SETRANGE("Line No.","Line No.");
-      ICDocDimensions.SETTABLEVIEW(ICDocDim);
-      ICDocDimensions.RUNMODAL;
+      ICDocDim.ShowDimensions(
+        DATABASE::"IC Inbox Sales Line","IC Transaction No.","IC Partner Code","Transaction Source","Line No.");
     END;
 
     BEGIN

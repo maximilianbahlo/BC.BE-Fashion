@@ -2,17 +2,29 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=02.12.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW19.00,OPP9.00,FN6.02;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
+    OnInsert=BEGIN
+               "Last Modified Date Time" := CURRENTDATETIME;
+             END;
+
+    OnModify=BEGIN
+               "Last Modified Date Time" := CURRENTDATETIME;
+             END;
+
     OnDelete=VAR
                VATRegNoFormat@1000 : Record 381;
              BEGIN
                VATRegNoFormat.SETFILTER("Country/Region Code",Code);
                VATRegNoFormat.DELETEALL;
+             END;
+
+    OnRename=BEGIN
+               "Last Modified Date Time" := CURRENTDATETIME;
              END;
 
     CaptionML=[DEU=Land/Region;
@@ -44,33 +56,11 @@
                                                    OptionString=First,After Company Name,Last }
     { 10  ;   ;VAT Scheme          ;Code10        ;CaptionML=[DEU=MwSt.-Schema;
                                                               ENU=VAT Scheme] }
-    { 5079200;;ISO Code            ;Code3         ;OnValidate=VAR
-                                                                Text001_L@1117300000 : TextConst 'DEU=%1 %2 wird bereits für %3 %4 verwendet.;ENU=%1 %2 is already in use for %3 %4.';
-                                                                Country_LT@1117300001 : Record 9;
-                                                              BEGIN
-                                                                // Fashion ...
-                                                                IF "ISO Code" <> '' THEN BEGIN
-                                                                  Country_LT.RESET;
-                                                                  Country_LT.SETFILTER(Code,'<>%1',Code);
-                                                                  Country_LT.SETRANGE("ISO Code","ISO Code");
-                                                                  IF Country_LT.FINDFIRST THEN
-                                                                    ERROR(Text001_L,FIELDCAPTION("ISO Code"),"ISO Code",TABLECAPTION,Country_LT.Code);
-                                                                END;
-                                                                // ... Fashion
-                                                              END;
-
-                                                   CaptionML=[DEU=ISO Code;
-                                                              ENU=ISO Code];
-                                                   Description=FN }
-    { 5157892;;Default Length Branch Code;Integer ;CaptionML=[DEU=Vorgabe Länge Bankleitzahl;
-                                                              ENU=Default Length Branch Code];
-                                                   Description=PMT }
-    { 5157893;;Default Length Account No.;Integer ;CaptionML=[DEU=Vorgabe Länge Kontonummer;
-                                                              ENU=Default Length Account No.];
-                                                   Description=PMT }
-    { 5157894;;ISO Bank Code       ;Code3         ;CaptionML=[DEU=ISO Bank Code;
-                                                              ENU=ISO Bank Code];
-                                                   Description=PMT }
+    { 11  ;   ;Last Modified Date Time;DateTime   ;CaptionML=[DEU=Datum/Uhrzeit der letzten Änderung;
+                                                              ENU=Last Modified Date Time];
+                                                   Editable=No }
+    { 8000;   ;Id                  ;GUID          ;CaptionML=[DEU=ID;
+                                                              ENU=Id] }
   }
   KEYS
   {
@@ -85,18 +75,33 @@
   }
   CODE
   {
+    VAR
+      CountryRegionNotFilledErr@1000 : TextConst 'DEU=Sie müssen ein Land oder eine Region angeben.;ENU=You must specify a country or region.';
+
+    PROCEDURE IsEUCountry@74(CountryRegionCode@1000 : Code[10]) : Boolean;
+    VAR
+      CountryRegion@1003 : Record 9;
+    BEGIN
+      IF CountryRegionCode = '' THEN
+        ERROR(CountryRegionNotFilledErr);
+
+      IF NOT CountryRegion.GET(CountryRegionCode) THEN
+        ERROR(CountryRegionNotFilledErr);
+
+      EXIT(CountryRegion."EU Country/Region Code" <> '');
+    END;
+
+    PROCEDURE GetNameInCurrentLanguage@75() : Text[50];
+    VAR
+      CountryRegionTranslation@1001 : Record 11;
+      Language@1002 : Record 8;
+    BEGIN
+      IF CountryRegionTranslation.GET(Code,Language.GetUserLanguage) THEN
+        EXIT(CountryRegionTranslation.Name);
+      EXIT(Name);
+    END;
 
     BEGIN
-    {
-      -----------------------------------------------------
-      (c) gbedv, OPplus, All rights reserved
-
-      No.  Date       changed
-      -----------------------------------------------------
-      OPP  01.02.13   OPplus Granule
-                      - New Fields added
-      -----------------------------------------------------
-    }
     END.
   }
 }

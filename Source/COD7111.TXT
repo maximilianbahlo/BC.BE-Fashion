@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=07.09.12;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW17.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -15,6 +15,7 @@
   CODE
   {
 
+    [External]
     PROCEDURE InsertItems@12(VAR AnalysisLine@1000 : Record 7114);
     VAR
       Item@1001 : Record 27;
@@ -39,6 +40,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE InsertCust@42(VAR AnalysisLine@1000 : Record 7114);
     VAR
       Cust@1001 : Record 18;
@@ -63,6 +65,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE InsertVend@57(VAR AnalysisLine@1000 : Record 7114);
     VAR
       Vend@1001 : Record 23;
@@ -87,6 +90,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE InsertItemGrDim@56(VAR AnalysisLine@1000 : Record 7114);
     VAR
       InventorySetup@1005 : Record 313;
@@ -99,6 +103,7 @@
         AnalysisLine.Type::"Item Group");
     END;
 
+    [External]
     PROCEDURE InsertCustGrDim@58(VAR AnalysisLine@1000 : Record 7114);
     VAR
       SalesSetup@1001 : Record 311;
@@ -111,6 +116,7 @@
         AnalysisLine.Type::"Customer Group");
     END;
 
+    [External]
     PROCEDURE InsertSalespersonPurchaser@25(VAR AnalysisLine@1000 : Record 7114);
     VAR
       SalesSetup@1001 : Record 311;

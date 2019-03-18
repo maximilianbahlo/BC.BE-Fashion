@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -73,6 +73,7 @@
       RecordNameFormatTok@1003 : TextConst 'DEU=%1 b. %2;ENU=%1 to %2';
       RenameErr@1004 : TextConst 'DEU=Sie können den Datensatz nicht umbenennen, wenn Feldzuordnungszeilen vorhanden sind.;ENU=You cannot rename the record if one or more field mapping lines exist.';
 
+    [External]
     PROCEDURE InsertRec@1(DataExchDefCode@1002 : Code[20];DataExchLineDefCode@1006 : Code[20];TableId@1003 : Integer;NewName@1001 : Text[50];MappingCodeunit@1004 : Integer;DataExchNoFieldId@1000 : Integer;DataExchLineFieldId@1005 : Integer);
     BEGIN
       INIT;
@@ -86,6 +87,7 @@
       INSERT;
     END;
 
+    [External]
     PROCEDURE InsertRecForExport@2(DataExchDefCode@1002 : Code[20];DataExchLineDefCode@1006 : Code[20];TableId@1003 : Integer;NewName@1001 : Text[50];ProcessingCodeunit@1004 : Integer);
     BEGIN
       INIT;
@@ -97,6 +99,7 @@
       INSERT;
     END;
 
+    [External]
     PROCEDURE InsertRecForImport@3(DataExchDefCode@1002 : Code[20];DataExchLineDefCode@1006 : Code[20];TableId@1003 : Integer;NewName@1001 : Text[50];DataExchNoFieldId@1000 : Integer;DataExchLineFieldId@1005 : Integer);
     BEGIN
       INIT;
@@ -109,6 +112,7 @@
       INSERT;
     END;
 
+    [Internal]
     PROCEDURE CreateDataExchMapping@8(TableID@1000 : Integer;CodeunitID@1001 : Integer;DataExchNoFieldID@1002 : Integer;DataExchLineFieldID@1003 : Integer);
     BEGIN
       InsertRec("Data Exch. Def Code","Data Exch. Line Def Code",TableID,
@@ -134,6 +138,7 @@
       EXIT(NOT DataExchFieldMapping.ISEMPTY);
     END;
 
+    [External]
     PROCEDURE PositivePayUpdateCodeunits@4() : Boolean;
     VAR
       DataExchDef@1000 : Record 1222;

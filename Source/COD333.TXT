@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=26.09.17;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00.00.18609,FN6.02;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -43,6 +43,7 @@
       AccountingPeriod@1022 : Record 50;
       TempFailedReqLine@1054 : TEMPORARY Record 246;
       PurchasingCode@1046 : Record 5721;
+      TempDocumentEntry@1015 : TEMPORARY Record 265;
       ReqWkshMakeOrders@1053 : Codeunit 333;
       TransferExtendedText@1027 : Codeunit 378;
       ReserveReqLine@1025 : Codeunit 99000833;
@@ -83,6 +84,7 @@
       ReqLine2 := ReqLine;
     END;
 
+    [External]
     PROCEDURE Set@1(NewPurchOrderHeader@1000 : Record 38;NewEndingOrderDate@1001 : Date;NewPrintPurchOrder@1002 : Boolean);
     BEGIN
       PurchOrderHeader := NewPurchOrderHeader;
@@ -92,6 +94,7 @@
       PostingDateReq := PurchOrderHeader."Posting Date";
       ReceiveDateReq := PurchOrderHeader."Expected Receipt Date";
       ReferenceReq := PurchOrderHeader."Your Reference";
+      OnAfterSet(NewPurchOrderHeader);
     END;
 
     LOCAL PROCEDURE Code@8(VAR ReqLine@1001 : Record 246);
@@ -214,6 +217,11 @@
       END;
     END;
 
+    PROCEDURE SetCreatedDocumentBuffer@24(VAR TempDocumentEntryNew@1000 : TEMPORARY Record 265);
+    BEGIN
+      TempDocumentEntry.COPY(TempDocumentEntryNew,TRUE);
+    END;
+
     LOCAL PROCEDURE CheckReqWkshLine@2(VAR ReqLine2@1000 : Record 246);
     VAR
       SalesLine@1004 : Record 37;
@@ -289,6 +297,8 @@
                   SalesLine."Line No."));
           END;
       END;
+
+      OnAfterCheckReqWkshLine(ReqLine2);
     END;
 
     LOCAL PROCEDURE CarryOutReqLineAction@14(VAR ReqLine@1001 : Record 246);
@@ -345,7 +355,7 @@
               "Action Message"::New,"Action Message"::" ":
                 BEGIN
                   IF (PurchOrderHeader."Buy-from Vendor No." <> '') AND
-                     CheckInsertFinalizePurchaseOrderHeader(ReqLine,PurchOrderHeader)
+                     CheckInsertFinalizePurchaseOrderHeader(ReqLine,PurchOrderHeader,FALSE)
                   THEN BEGIN
                     FinalizeOrderHeader(PurchOrderHeader,ReqLine);
                     PurchOrderLine.RESET;
@@ -363,6 +373,8 @@
                 END;
             END;
         END;
+
+      OnAfterCarryOutReqLineAction(ReqLine,PurchOrderHeader);
     END;
 
     LOCAL PROCEDURE TryCarryOutReqLineAction@12(VAR ReqLine@1001 : Record 246) : Boolean;
@@ -378,7 +390,8 @@
           PrevLocationCode,
           OrderCounter,
           OrderLineCounter,
-          TempFailedReqLine);
+          TempFailedReqLine,
+          TempDocumentEntry);
         IF ReqWkshMakeOrders.RUN(ReqLine) THEN BEGIN
           ReqWkshMakeOrders.GetTryParam(
             PurchOrderHeader,
@@ -409,7 +422,7 @@
         IF ("No." = '') OR ("Vendor No." = '') OR (Quantity = 0) THEN
           EXIT;
 
-        IF CheckInsertFinalizePurchaseOrderHeader(ReqLine2,PurchOrderHeader) THEN BEGIN
+        IF CheckInsertFinalizePurchaseOrderHeader(ReqLine2,PurchOrderHeader,TRUE) THEN BEGIN
           InsertHeader(ReqLine2);
           LineCount := 0;
           NextLineNo := 0;
@@ -433,12 +446,7 @@
         PurchOrderLine."Line No." := NextLineNo;
         PurchOrderLine.VALIDATE(Type,Type);
         PurchOrderLine.VALIDATE("No.","No.");
-
-        // Fashion...
-        // statt: PurchOrderLine."Variant Code" := "Variant Code";
-        PurchOrderLine.VALIDATE("Variant Code","Variant Code");
-        // ...Fashion
-
+        PurchOrderLine."Variant Code" := "Variant Code";
         PurchOrderLine.VALIDATE("Location Code","Location Code");
         PurchOrderLine.VALIDATE("Unit of Measure Code","Unit of Measure Code");
         PurchOrderLine."Qty. per Unit of Measure" := "Qty. per Unit of Measure";
@@ -491,6 +499,9 @@
         PurchOrderLine."Dimension Set ID" :=
           DimMgt.GetCombinedDimensionSetID(
             DimensionSetIDArr,PurchOrderLine."Shortcut Dimension 1 Code",PurchOrderLine."Shortcut Dimension 2 Code");
+
+        OnBeforePurchOrderLineInsert(PurchOrderLine,ReqLine2);
+
         PurchOrderLine.INSERT;
 
         IF Reserve THEN
@@ -605,8 +616,15 @@
         IF SpecialOrder THEN
           IF Vendor.GET(PurchOrderHeader."Buy-from Vendor No.") THEN
             PurchOrderHeader."Shipment Method Code" := Vendor."Shipment Method Code";
+        OnAfterInsertPurchOrderHeader(ReqLine2,PurchOrderHeader);
         PurchOrderHeader.MODIFY;
         PurchOrderHeader.MARK(TRUE);
+        TempDocumentEntry.INIT;
+        TempDocumentEntry."Table ID" := DATABASE::"Purchase Header";
+        TempDocumentEntry."Document Type" := PurchOrderHeader."Document Type"::Order;
+        TempDocumentEntry."Document No." := PurchOrderHeader."No.";
+        TempDocumentEntry."Entry No." := TempDocumentEntry.COUNT + 1;
+        TempDocumentEntry.INSERT;
       END;
     END;
 
@@ -655,6 +673,7 @@
         ReqLine2.SETRANGE("Currency Code",PurchOrderHeader."Currency Code");
         ReqLine2.SETRANGE("Location Code",PrevLocationCode);
         ReqLine2.SETRANGE("Purchasing Code",PrevPurchCode);
+        ReqLine2.SETFILTER("Line No.",'..%1',ReqLine."Line No.");
         IF ReqLine2.FIND('-') THEN BEGIN
           ReqLine2.BlockDynamicTracking(TRUE);
           ReservEntry.SETCURRENTKEY(
@@ -680,7 +699,7 @@
     VAR
       DummyDateFormula@1001 : DateFormula;
     BEGIN
-      WITH ReqLine2 DO BEGIN
+      WITH ReqLine2 DO
         IF "No." <> '' THEN
           IF ReqTemplate.Recurring THEN BEGIN
             TESTFIELD("Recurring Method");
@@ -691,12 +710,11 @@
             TESTFIELD("Recurring Method",0);
             TESTFIELD("Recurring Frequency",DummyDateFormula);
           END;
-      END;
     END;
 
     LOCAL PROCEDURE MakeRecurringTexts@6(VAR ReqLine2@1000 : Record 246);
     BEGIN
-      WITH ReqLine2 DO BEGIN
+      WITH ReqLine2 DO
         IF ("No." <> '') AND ("Recurring Method" <> 0) AND ("Order Date" <> 0D) THEN BEGIN
           Day := DATE2DMY("Order Date",1);
           Week := DATE2DWY("Order Date",2);
@@ -713,7 +731,6 @@
               '>');
           MODIFY;
         END;
-      END;
     END;
 
     LOCAL PROCEDURE ReserveBindingOrderToPurch@7(VAR PurchLine@1005 : Record 39;VAR ReqLine@1000 : Record 246);
@@ -786,9 +803,12 @@
           END;
       END;
       PurchLine.MODIFY;
+
+      OnAfterReserveBindingOrderToPurch(PurchLine,ReqLine,ReservQty,ReservQtyBase);
     END;
 
-    PROCEDURE SetTryParam@11(TryReqTemplate@1006 : Record 244;TryLineCount@1005 : Integer;TryNextLineNo@1004 : Integer;TryPrevPurchCode@1003 : Code[10];TryPrevShipToCode@1000 : Code[10];TryPrevLocationCode@1009 : Code[10];TryOrderCounter@1007 : Integer;TryOrderLineCounter@1008 : Integer;VAR TryFailedReqLine@1001 : Record 246);
+    [External]
+    PROCEDURE SetTryParam@11(TryReqTemplate@1006 : Record 244;TryLineCount@1005 : Integer;TryNextLineNo@1004 : Integer;TryPrevPurchCode@1003 : Code[10];TryPrevShipToCode@1000 : Code[10];TryPrevLocationCode@1009 : Code[10];TryOrderCounter@1007 : Integer;TryOrderLineCounter@1008 : Integer;VAR TryFailedReqLine@1001 : Record 246;VAR TempDocumentEntryNew@1002 : TEMPORARY Record 265);
     BEGIN
       SetPlanningResiliency;
       ReqTemplate := TryReqTemplate;
@@ -799,6 +819,7 @@
       PrevLocationCode := TryPrevLocationCode;
       OrderCounter := TryOrderCounter;
       OrderLineCounter := TryOrderLineCounter;
+      TempDocumentEntry.COPY(TempDocumentEntryNew,TRUE);
       IF TryFailedReqLine.FIND('-') THEN
         REPEAT
           TempFailedReqLine := TryFailedReqLine;
@@ -806,6 +827,7 @@
         UNTIL TryFailedReqLine.NEXT = 0;
     END;
 
+    [External]
     PROCEDURE GetTryParam@9(VAR TryPurchOrderHeader@1001 : Record 38;VAR TryLineCount@1005 : Integer;VAR TryNextLineNo@1004 : Integer;VAR TryPrevPurchCode@1003 : Code[10];VAR TryPrevShipToCode@1000 : Code[10];VAR TryPrevLocationCode@1002 : Code[10];VAR TryOrderCounter@1007 : Integer;VAR TryOrderLineCounter@1008 : Integer);
     BEGIN
       TryPurchOrderHeader.COPY(PurchOrderHeader);
@@ -818,17 +840,20 @@
       TryOrderLineCounter := OrderLineCounter;
     END;
 
+    [External]
     PROCEDURE SetFailedReqLine@13(VAR TryFailedReqLine@1000 : Record 246);
     BEGIN
       TempFailedReqLine := TryFailedReqLine;
       TempFailedReqLine.INSERT;
     END;
 
+    [External]
     PROCEDURE SetPlanningResiliency@17();
     BEGIN
       PlanningResiliency := TRUE;
     END;
 
+    [External]
     PROCEDURE GetFailedCounter@19() : Integer;
     BEGIN
       EXIT(CounterFailed);
@@ -885,7 +910,7 @@
       PurchOrderHeader."Your Reference" := ReferenceReq;
     END;
 
-    LOCAL PROCEDURE CheckAddressDetails@100(SalesOrderNo@1002 : Code[20];SalesLineNo@1003 : Integer) Result : Boolean;
+    LOCAL PROCEDURE CheckAddressDetails@100(SalesOrderNo@1002 : Code[20];SalesLineNo@1003 : Integer;UpdateAddressDetails@1001 : Boolean) Result : Boolean;
     VAR
       SalesLine@1000 : Record 37;
       Purchasing@1004 : Record 5721;
@@ -895,7 +920,7 @@
           CASE TRUE OF
             Purchasing."Drop Shipment":
               Result :=
-                NOT CheckDropShptAddressDetails(SalesOrderNo);
+                NOT CheckDropShptAddressDetails(SalesOrderNo,UpdateAddressDetails);
             Purchasing."Special Order":
               Result :=
                 NOT CheckSpecOrderAddressDetails(SalesLine."Location Code");
@@ -911,7 +936,7 @@
         RequisitionLine.TESTFIELD("Location Code");
     END;
 
-    LOCAL PROCEDURE CheckInsertFinalizePurchaseOrderHeader@21(RequisitionLine@1000 : Record 246;VAR PurchOrderHeader@1002 : Record 38) Result : Boolean;
+    LOCAL PROCEDURE CheckInsertFinalizePurchaseOrderHeader@21(RequisitionLine@1000 : Record 246;VAR PurchOrderHeader@1002 : Record 38;UpdateAddressDetails@1001 : Boolean) Result : Boolean;
     BEGIN
       WITH RequisitionLine DO
         Result :=
@@ -922,10 +947,10 @@
           (PurchOrderHeader."Currency Code" <> "Currency Code") OR
           (PrevPurchCode <> "Purchasing Code") OR
           (PrevLocationCode <> "Location Code") OR
-          CheckAddressDetails("Sales Order No.","Sales Order Line No.");
+          CheckAddressDetails("Sales Order No.","Sales Order Line No.",UpdateAddressDetails);
     END;
 
-    LOCAL PROCEDURE CheckDropShptAddressDetails@79(SalesNo@1002 : Code[20]) : Boolean;
+    LOCAL PROCEDURE CheckDropShptAddressDetails@79(SalesNo@1002 : Code[20];UpdateAddressDetails@1003 : Boolean) : Boolean;
     VAR
       SalesHeader@1000 : Record 36;
       DropShptNameAddressDetails@1001 : Text;
@@ -938,7 +963,12 @@
         SalesHeader."Ship-to Contact";
       IF NameAddressDetails = '' THEN
         NameAddressDetails := DropShptNameAddressDetails;
-      EXIT(NameAddressDetails = DropShptNameAddressDetails);
+      IF NameAddressDetails = DropShptNameAddressDetails THEN
+        EXIT(TRUE);
+
+      IF UpdateAddressDetails THEN
+        NameAddressDetails := DropShptNameAddressDetails;
+      EXIT(FALSE);
     END;
 
     LOCAL PROCEDURE CheckSpecOrderAddressDetails@82(LocationCode@1000 : Code[10]) : Boolean;
@@ -972,6 +1002,36 @@
       PrevPurchCode := '';
       PrevLocationCode := '';
       NameAddressDetails := '';
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforePurchOrderLineInsert@26(VAR PurchOrderLine@1000 : Record 39;VAR ReqLine@1001 : Record 246);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterCarryOutReqLineAction@27(VAR RequisitionLine@1000 : Record 246;VAR PurchaseHeader@1001 : Record 38);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterReserveBindingOrderToPurch@28(VAR PurchaseLine@1000 : Record 39;VAR ReqLine@1001 : Record 246;ReservQty@1002 : Decimal;ReservQtyBase@1003 : Decimal);
+    BEGIN
+    END;
+
+    [Integration(DEFAULT,TRUE)]
+    LOCAL PROCEDURE OnAfterSet@29(NewPurchOrderHeader@1000 : Record 38);
+    BEGIN
+    END;
+
+    [Integration(DEFAULT,TRUE)]
+    LOCAL PROCEDURE OnAfterCheckReqWkshLine@30(VAR RequisitionLine@1000 : Record 246);
+    BEGIN
+    END;
+
+    [Integration(DEFAULT,TRUE)]
+    LOCAL PROCEDURE OnAfterInsertPurchOrderHeader@31(VAR RequisitionLine@1000 : Record 246;VAR PurchaseOrderHeader@1001 : Record 38);
+    BEGIN
     END;
 
     BEGIN

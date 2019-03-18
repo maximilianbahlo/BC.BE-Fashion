@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -188,14 +188,20 @@
                   Name=AnalysisArea;
                   CaptionML=[DEU=Analysebereich;
                              ENU=Analysis Area];
+                  ToolTipML=[DEU=Gibt den Analysebereich der Datumkomponente des Artikelbudgetpostens an.;
+                             ENU=Specifies the analysis area of the date component item budget entry.];
                   OptionCaptionML=[DEU=Verkauf,Einkauf;
                                    ENU=Sales,Purchase];
+                  ApplicationArea=#ItemBudget;
                   SourceExpr=AnalysisAreaSelection }
 
       { 1   ;2   ;Field     ;
                   Name=StartingDate;
                   CaptionML=[DEU=Startdatum;
                              ENU=Starting Date];
+                  ToolTipML=[DEU=Gibt das erste Datum an, das in der Datumskomprimierung enthalten sein soll.;
+                             ENU=Specifies the first date to be included in the date compression.];
+                  ApplicationArea=#ItemBudget;
                   ClosingDates=Yes;
                   SourceExpr=EntrdDateComprReg."Starting Date" }
 
@@ -203,6 +209,9 @@
                   Name=EndingDate;
                   CaptionML=[DEU=Enddatum;
                              ENU=Ending Date];
+                  ToolTipML=[DEU=Gibt das Enddatum an.;
+                             ENU=Specifies the end date.];
+                  ApplicationArea=#ItemBudget;
                   ClosingDates=Yes;
                   SourceExpr=EntrdDateComprReg."Ending Date" }
 
@@ -210,20 +219,29 @@
                   Name=PeriodLength;
                   CaptionML=[DEU=Periodenlänge;
                              ENU=Period Length];
+                  ToolTipML=[DEU=Gibt die Länge der Periode an, innerhalb der Posten zusammengefasst werden. Wählen Sie das Feld, um die Optionen anzuzeigen.;
+                             ENU=Specifies the length of the period whose entries will be combined. Choose the field to see the options.];
                   OptionCaptionML=[DEU=Tag,Woche,Monat,Quartal,Jahr,Periode;
                                    ENU=Day,Week,Month,Quarter,Year,Period];
+                  ApplicationArea=#ItemBudget;
                   SourceExpr=EntrdDateComprReg."Period Length" }
 
       { 4   ;2   ;Field     ;
                   Name=PostingDescription;
                   CaptionML=[DEU=Buchungsbeschreibung;
                              ENU=Posting Description];
+                  ToolTipML=[DEU=Gibt einen Text an, der die aus der Komprimierung resultierenden Posten begleitet. Die Standardbeschreibung lautet "Datumskomprimiert".;
+                             ENU=Specifies a text that will accompany the entries resulting from the compression. The default description is "Date Compressed."];
+                  ApplicationArea=#ItemBudget;
                   SourceExpr=EntrdItemBudgetEntry.Description }
 
       { 6   ;2   ;Field     ;
                   Name=RetainDimensions;
                   CaptionML=[DEU=Dimensionen behalten;
                              ENU=Retain Dimensions];
+                  ToolTipML=[DEU=Gibt die Felder an, deren Inhalt Sie behalten möchten, obwohl die Posten komprimiert werden. Je mehr Felder Sie auswählen, desto detaillierter werden die komprimierten Posten sein.;
+                             ENU=Specifies the fields you want to retain the contents of even though the entries will be compressed. The more fields you select, the more detailed the compressed entries will be.];
+                  ApplicationArea=#Dimensions;
                   SourceExpr=RetainDimText;
                   Editable=FALSE;
                   OnAssistEdit=BEGIN
@@ -375,6 +393,7 @@
       DimBufMgt.DeleteAllDimEntryNo;
     END;
 
+    [External]
     PROCEDURE InitNewEntry@7(VAR NewItemBudgetEntry@1000 : Record 7134);
     BEGIN
       LastEntryNo := LastEntryNo + 1;
@@ -420,6 +439,7 @@
       NewItemBudgetEntry.INSERT;
     END;
 
+    [External]
     PROCEDURE InitializeRequest@1(AnalAreaSelection@1000 : Option;StartDate@1001 : Date;EndDate@1002 : Date;PeriodLength@1003 : Option;Desc@1004 : Text[50]);
     BEGIN
       InitializeVariables;

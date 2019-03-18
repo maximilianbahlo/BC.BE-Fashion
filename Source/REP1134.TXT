@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=09.09.14;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW18.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -152,6 +152,9 @@
                   Lookup=Yes;
                   CaptionML=[DEU=Budgetname;
                              ENU=Budget Name];
+                  ToolTipML=[DEU=Gibt den Namen des Budgets an.;
+                             ENU=Specifies the name of the budget.];
+                  ApplicationArea=#CostAccounting;
                   SourceExpr=CostBudgetEntryReqForm."Budget Name";
                   TableRelation="Cost Budget Name" }
 
@@ -160,6 +163,9 @@
                   Lookup=Yes;
                   CaptionML=[DEU=Kostenartnr.;
                              ENU=Cost Type No.];
+                  ToolTipML=[DEU=Gibt die Kostenartnummer an.;
+                             ENU=Specifies the cost type number.];
+                  ApplicationArea=#CostAccounting;
                   SourceExpr=CostBudgetEntryReqForm."Cost Type No.";
                   TableRelation="Cost Type" }
 
@@ -168,6 +174,9 @@
                   Lookup=Yes;
                   CaptionML=[DEU=Kostenstellencode;
                              ENU=Cost Center Code];
+                  ToolTipML=[DEU=Gibt den geltenden Kostenstellencode an.;
+                             ENU=Specifies the cost center code that applies.];
+                  ApplicationArea=#CostAccounting;
                   SourceExpr=CostBudgetEntryReqForm."Cost Center Code";
                   TableRelation="Cost Center" }
 
@@ -176,6 +185,9 @@
                   Lookup=Yes;
                   CaptionML=[DEU=Kostenträgercode;
                              ENU=Cost Object Code];
+                  ToolTipML=[DEU=Gibt den Code des Kostenelements an.;
+                             ENU=Specifies the code of the cost element.];
+                  ApplicationArea=#CostAccounting;
                   SourceExpr=CostBudgetEntryReqForm."Cost Object Code";
                   TableRelation="Cost Object" }
 
@@ -183,18 +195,27 @@
                   Name=Amount multiplication factor;
                   CaptionML=[DEU=Multiplikationsfaktor für Betrag;
                              ENU=Amount multiplication factor];
+                  ToolTipML=[DEU=Gibt einen Korrekturfaktor an, mit dem die Beträge, die Sie kopieren möchten, multipliziert werden. Durch die Eingabe eines Korrekturfaktors können Sie die Beträge erhöhen oder verringern, die in das neue Budget kopiert werden.;
+                             ENU=Specifies an adjustment factor that multiplies the amounts you want to copy. By entering an adjustment factor, you can increase or decrease the amounts that are to be copied to the new budget.];
+                  ApplicationArea=#CostAccounting;
                   SourceExpr=Factor }
 
       { 8   ;2   ;Field     ;
                   Name=No. of Copies;
                   CaptionML=[DEU=Anzahl Kopien;
                              ENU=No. of Copies];
+                  ToolTipML=[DEU=Gibt an, wie oft das Kostenbudget kopiert wird.;
+                             ENU=Specifies how many times the cost budget is copied.];
+                  ApplicationArea=#CostAccounting;
                   SourceExpr=NoOfCopies }
 
       { 6   ;2   ;Field     ;
                   Name=Date Change Formula;
                   CaptionML=[DEU=Datumswechsel Formel;
                              ENU=Date Change Formula];
+                  ToolTipML=[DEU=Gibt an, wie die Datumsangaben der kopierten Posten geändert werden. Verwenden Sie hierzu eine Datumsformel. Wenn Sie beispielsweise das Budget der letzten Woche in die laufende Woche kopieren möchten, verwenden Sie die Formel 1W (eine Woche).;
+                             ENU="Specifies how the dates on the entries that are copied will be changed. Use a date formula; for example, to copy last week's budget to this week, use the formula 1W (one week)."];
+                  ApplicationArea=#CostAccounting;
                   DateFormula=Yes;
                   SourceExpr=DateChangeFormula }
 

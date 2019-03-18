@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=28.04.17;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00.00.16585;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -29,13 +29,14 @@
       Text010@1010 : TextConst 'DEU=Die Nummer %1 kann nicht mehr als 20 Zeichen umfassen.;ENU=The number %1 cannot be extended to more than 20 characters.';
       NoSeries@1011 : Record 308;
       LastNoSeriesLine@1012 : Record 309;
-      NoSeriesCode@1013 : Code[10];
-      WarningNoSeriesCode@1014 : Code[10];
-      TryNoSeriesCode@1015 : Code[10];
+      NoSeriesCode@1013 : Code[20];
+      WarningNoSeriesCode@1014 : Code[20];
+      TryNoSeriesCode@1015 : Code[20];
       TrySeriesDate@1016 : Date;
       TryNo@1017 : Code[20];
 
-    PROCEDURE TestManual@21(DefaultNoSeriesCode@1000 : Code[10]);
+    [External]
+    PROCEDURE TestManual@21(DefaultNoSeriesCode@1000 : Code[20]);
     BEGIN
       IF DefaultNoSeriesCode <> '' THEN BEGIN
         NoSeries.GET(DefaultNoSeriesCode);
@@ -47,7 +48,8 @@
       END;
     END;
 
-    PROCEDURE InitSeries@3(DefaultNoSeriesCode@1000 : Code[10];OldNoSeriesCode@1001 : Code[10];NewDate@1002 : Date;VAR NewNo@1003 : Code[20];VAR NewNoSeriesCode@1004 : Code[10]);
+    [External]
+    PROCEDURE InitSeries@3(DefaultNoSeriesCode@1000 : Code[20];OldNoSeriesCode@1001 : Code[20];NewDate@1002 : Date;VAR NewNo@1003 : Code[20];VAR NewNoSeriesCode@1004 : Code[20]);
     BEGIN
       IF NewNo = '' THEN BEGIN
         NoSeries.GET(DefaultNoSeriesCode);
@@ -69,7 +71,8 @@
         TestManual(DefaultNoSeriesCode);
     END;
 
-    PROCEDURE SetDefaultSeries@5(VAR NewNoSeriesCode@1000 : Code[10];NoSeriesCode@1001 : Code[10]);
+    [External]
+    PROCEDURE SetDefaultSeries@5(VAR NewNoSeriesCode@1000 : Code[20];NoSeriesCode@1001 : Code[20]);
     BEGIN
       IF NoSeriesCode <> '' THEN BEGIN
         NoSeries.GET(NoSeriesCode);
@@ -78,7 +81,8 @@
       END;
     END;
 
-    PROCEDURE SelectSeries@2(DefaultNoSeriesCode@1000 : Code[10];OldNoSeriesCode@1001 : Code[10];VAR NewNoSeriesCode@1002 : Code[10]) : Boolean;
+    [External]
+    PROCEDURE SelectSeries@2(DefaultNoSeriesCode@1000 : Code[20];OldNoSeriesCode@1001 : Code[20];VAR NewNoSeriesCode@1002 : Code[20]) : Boolean;
     BEGIN
       NoSeriesCode := DefaultNoSeriesCode;
       FilterSeries;
@@ -93,12 +97,14 @@
       END;
     END;
 
-    PROCEDURE LookupSeries@16(DefaultNoSeriesCode@1000 : Code[10];VAR NewNoSeriesCode@1001 : Code[10]) : Boolean;
+    [External]
+    PROCEDURE LookupSeries@16(DefaultNoSeriesCode@1000 : Code[20];VAR NewNoSeriesCode@1001 : Code[20]) : Boolean;
     BEGIN
       EXIT(SelectSeries(DefaultNoSeriesCode,NewNoSeriesCode,NewNoSeriesCode));
     END;
 
-    PROCEDURE TestSeries@8(DefaultNoSeriesCode@1000 : Code[10];NewNoSeriesCode@1001 : Code[10]);
+    [External]
+    PROCEDURE TestSeries@8(DefaultNoSeriesCode@1000 : Code[20];NewNoSeriesCode@1001 : Code[20]);
     BEGIN
       NoSeriesCode := DefaultNoSeriesCode;
       FilterSeries;
@@ -106,9 +112,10 @@
       NoSeries.FIND;
     END;
 
+    [External]
     PROCEDURE SetSeries@6(VAR NewNo@1000 : Code[20]);
     VAR
-      NoSeriesCode2@1001 : Code[10];
+      NoSeriesCode2@1001 : Code[20];
     BEGIN
       NoSeriesCode2 := NoSeries.Code;
       FilterSeries;
@@ -133,12 +140,14 @@
       NoSeries.MARKEDONLY := TRUE;
     END;
 
-    PROCEDURE GetNextNo@12(NoSeriesCode@1000 : Code[10];SeriesDate@1001 : Date;ModifySeries@1002 : Boolean) : Code[20];
+    [External]
+    PROCEDURE GetNextNo@12(NoSeriesCode@1000 : Code[20];SeriesDate@1001 : Date;ModifySeries@1002 : Boolean) : Code[20];
     BEGIN
       EXIT(GetNextNo3(NoSeriesCode,SeriesDate,ModifySeries,FALSE));
     END;
 
-    PROCEDURE GetNextNo3@22(NoSeriesCode@1000 : Code[10];SeriesDate@1001 : Date;ModifySeries@1002 : Boolean;NoErrorsOrWarnings@1004 : Boolean) : Code[20];
+    [External]
+    PROCEDURE GetNextNo3@22(NoSeriesCode@1000 : Code[20];SeriesDate@1001 : Date;ModifySeries@1002 : Boolean;NoErrorsOrWarnings@1004 : Boolean) : Code[20];
     VAR
       NoSeriesLine@1003 : Record 309;
     BEGIN
@@ -214,7 +223,8 @@
       EXIT(NoSeriesLine."Last No. Used");
     END;
 
-    PROCEDURE TryGetNextNo@10(NoSeriesCode@1000 : Code[10];SeriesDate@1001 : Date) : Code[20];
+    [External]
+    PROCEDURE TryGetNextNo@10(NoSeriesCode@1000 : Code[20];SeriesDate@1001 : Date) : Code[20];
     VAR
       NoSeriesMgt@1002 : Codeunit 396;
     BEGIN
@@ -223,24 +233,28 @@
         EXIT(NoSeriesMgt.GetNextNo2);
     END;
 
-    PROCEDURE GetNextNo1@19(NoSeriesCode@1000 : Code[10];SeriesDate@1001 : Date);
+    [External]
+    PROCEDURE GetNextNo1@19(NoSeriesCode@1000 : Code[20];SeriesDate@1001 : Date);
     BEGIN
       TryNoSeriesCode := NoSeriesCode;
       TrySeriesDate := SeriesDate;
     END;
 
+    [External]
     PROCEDURE GetNextNo2@17() : Code[20];
     BEGIN
       EXIT(TryNo);
     END;
 
+    [External]
     PROCEDURE SaveNoSeries@18();
     BEGIN
       IF LastNoSeriesLine."Series Code" <> '' THEN
         LastNoSeriesLine.MODIFY;
     END;
 
-    PROCEDURE SetNoSeriesLineFilter@11(VAR NoSeriesLine@1000 : Record 309;NoSeriesCode@1001 : Code[10];StartDate@1002 : Date);
+    [External]
+    PROCEDURE SetNoSeriesLineFilter@11(VAR NoSeriesLine@1000 : Record 309;NoSeriesCode@1001 : Code[20];StartDate@1002 : Date);
     BEGIN
       IF StartDate = 0D THEN
         StartDate := WORKDATE;
@@ -254,10 +268,11 @@
       END;
     END;
 
+    [External]
     PROCEDURE IncrementNoText@20(VAR No@1000 : Code[20];IncrementByNo@1001 : Decimal);
     VAR
-      BigIntNo@1002 : BigInteger;
-      BigIntIncByNo@1006 : BigInteger;
+      BigIntNo@1006 : BigInteger;
+      BigIntIncByNo@1002 : BigInteger;
       StartPos@1003 : Integer;
       EndPos@1004 : Integer;
       NewNo@1005 : Text[30];
@@ -269,6 +284,7 @@
       ReplaceNoText(No,NewNo,0,StartPos,EndPos);
     END;
 
+    [External]
     PROCEDURE UpdateNoSeriesLine@15(VAR NoSeriesLine@1000 : Record 309;NewNo@1001 : Code[20];NewFieldName@1002 : Text[100]);
     VAR
       NoSeriesLine2@1003 : Record 309;
@@ -385,38 +401,30 @@
       END;
     END;
 
-    PROCEDURE GetNoSeriesWithCheck@24(NewNoSeriesCode@1000 : Code[10];SelectNoSeriesAllowed@1001 : Boolean;CurrentNoSeriesCode@1002 : Code[10]) : Code[10];
-    VAR
-      CurrNoSeries@1003 : Record 308;
+    [External]
+    PROCEDURE GetNoSeriesWithCheck@24(NewNoSeriesCode@1000 : Code[20];SelectNoSeriesAllowed@1001 : Boolean;CurrentNoSeriesCode@1002 : Code[20]) : Code[20];
     BEGIN
       IF NOT SelectNoSeriesAllowed THEN
         EXIT(NewNoSeriesCode);
 
-      CurrNoSeries.GET(NewNoSeriesCode);
-      IF CurrNoSeries."Default Nos." THEN
+      NoSeries.GET(NewNoSeriesCode);
+      IF NoSeries."Default Nos." THEN
         EXIT(NewNoSeriesCode);
 
-      IF SeriesHasRelations(NewNoSeriesCode) THEN BEGIN
+      IF SeriesHasRelations(NewNoSeriesCode) THEN
         IF SelectSeries(NewNoSeriesCode,'',CurrentNoSeriesCode) THEN
           EXIT(CurrentNoSeriesCode);
-        CLEAR(NoSeries);
-      END;
-
       EXIT(NewNoSeriesCode);
     END;
 
-    PROCEDURE SeriesHasRelations@23(DefaultNoSeriesCode@1000 : Code[10]) : Boolean;
+    [External]
+    PROCEDURE SeriesHasRelations@23(DefaultNoSeriesCode@1000 : Code[20]) : Boolean;
     VAR
       NoSeriesRelationship@1001 : Record 310;
     BEGIN
       NoSeriesRelationship.RESET;
       NoSeriesRelationship.SETRANGE(Code,DefaultNoSeriesCode);
       EXIT(NOT NoSeriesRelationship.ISEMPTY);
-    END;
-
-    PROCEDURE IsSeriesSelected@25() : Boolean;
-    BEGIN
-      EXIT(NoSeries.Code <> '');
     END;
 
     BEGIN

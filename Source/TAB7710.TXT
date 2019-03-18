@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.09.17;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW17.00,FN10.05;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -22,8 +22,6 @@
 
     CaptionML=[DEU=MDE-Benutzer;
                ENU=ADCS User];
-    LookupPageID=Page7710;
-    DrillDownPageID=Page7710;
   }
   FIELDS
   {
@@ -51,6 +49,7 @@
     VAR
       RenameIsNotAllowed@1000 : TextConst 'DEU=Sie können den Datensatz nicht umbenennen.;ENU=You cannot rename the record.';
 
+    [Internal]
     PROCEDURE CalculatePassword@1(Input@1000 : Text[30]) HashedValue : Text[250];
     VAR
       Convert@1002 : DotNet "'mscorlib, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Convert";
@@ -64,11 +63,6 @@
     END;
 
     BEGIN
-    {
-      BE-Fashion
-
-      beterna USC 03.07.17 LookupPageID und DrillDownPageID ergänzt
-    }
     END.
   }
 }

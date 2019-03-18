@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=28.05.17;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00,FN10.04;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -15,7 +15,8 @@
                 TableData 51=rimd,
                 TableData 9150=rimd,
                 TableData 9151=rimd,
-                TableData 9152=rimd;
+                TableData 9152=rimd,
+                TableData 9153=rimd;
     OnRun=BEGIN
           END;
 
@@ -24,7 +25,7 @@
   {
     VAR
       PartnerAgreementNotAcceptedErr@1001 : TextConst 'DEU=Die Partnervereinbarung wurde nicht akzeptiert.;ENU=Partner Agreement has not been accepted.';
-      Text022@1007 : TextConst 'DEU=Sie müssen das Kennwort ändern, um fortfahren zu können.;ENU=You must change password before you can continue.';
+      PasswordChangeNeededErr@1007 : TextConst 'DEU=Sie müssen das Kennwort ändern, um fortfahren zu können.;ENU=You must change the password before you can continue.';
       GLSetup@1011 : Record 98;
       User@1003 : Record 2000000120 SECURITYFILTERING(Filtered);
       LogInWorkDate@1006 : Date;
@@ -32,18 +33,14 @@
       LogInTime@1004 : Time;
       GLSetupRead@1012 : Boolean;
 
+    [Internal]
     PROCEDURE CompanyOpen@1();
-    VAR
-      CRMConnectionSetup@1000 : Record 5330;
     BEGIN
       IF GUIALLOWED THEN
         LogInStart;
-
-      // Register all Microsoft Dynamics CRM connection strings
-      IF CRMConnectionSetup.GET THEN
-        CRMConnectionSetup.UpdateAllConnectionRegistrations;
     END;
 
+    [External]
     PROCEDURE CompanyClose@2();
     BEGIN
       IF GUIALLOWED THEN
@@ -58,10 +55,9 @@
       ApplicationManagement@1009 : Codeunit 1;
       IdentityManagement@1002 : Codeunit 9801;
       CompanyInformationMgt@1000 : Codeunit 1306;
-      FashionInitialize_LC@5079200 : Codeunit 5079200;
     BEGIN
-      IF LicenseAgreement.GET THEN
-        IF NOT CompanyInformationMgt.IsDemoCompany THEN
+      IF NOT CompanyInformationMgt.IsDemoCompany THEN
+        IF LicenseAgreement.GET THEN
           IF LicenseAgreement.GetActive AND NOT LicenseAgreement.Accepted THEN BEGIN
             PAGE.RUNMODAL(PAGE::"Additional Customer Terms");
             LicenseAgreement.GET;
@@ -80,37 +76,25 @@
       GLOBALLANGUAGE := Language."Language ID";
 
       // Check if the logged in user must change login before allowing access.
-      IF 0 <> User.COUNT THEN BEGIN
+      IF NOT User.ISEMPTY THEN BEGIN
         IF IdentityManagement.IsUserNamePasswordAuthentication THEN BEGIN
           User.SETRANGE("User Security ID",USERSECURITYID);
           User.FINDFIRST;
-          IF User."Change Password" THEN
+          IF User."Change Password" THEN BEGIN
             PAGE.RUNMODAL(PAGE::"Change Password");
-
-          SELECTLATESTVERSION;
-          User.FINDFIRST;
-          IF User."Change Password" THEN
-            ERROR(Text022);
+            SELECTLATESTVERSION;
+            User.FINDFIRST;
+            IF User."Change Password" THEN
+              ERROR(PasswordChangeNeededErr);
+          END;
         END;
+
         User.SETRANGE("User Security ID");
       END;
 
       InitializeCompany;
+      UpdateUserPersonalization;
       CreateProfiles;
-
-      //BE.Terna FN FL 20.03.17 - FN Ticket 509 ...
-      {
-      // ...BE.Terna FN FL 20.03.17 - FN Ticket 509
-
-      // Fashion...
-      FashionInitialize_LC.RUN;
-      COMMIT;
-      CLEAR(FashionInitialize_LC);
-      // ...Fashion
-
-      //BE.Terna FN FL 20.03.17 - FN Ticket 509 ...
-      }
-      // ...BE.Terna FN FL 20.03.17 - FN Ticket 509
 
       LogInDate := TODAY;
       LogInTime := TIME;
@@ -118,10 +102,7 @@
 
       WORKDATE := GetDefaultWorkDate;
 
-      SetupMyCustomer;
-      SetupMyItem;
-      SetupMyVendor;
-      SetupMyAccount;
+      SetupMyRecords;
 
       ApplicationAreaSetup.SetupApplicationArea;
 
@@ -173,12 +154,14 @@
       END;
     END;
 
+    [External]
     PROCEDURE InitializeCompany@10();
     BEGIN
       IF NOT GLSetup.GET THEN
         CODEUNIT.RUN(CODEUNIT::"Company-Initialize");
     END;
 
+    [External]
     PROCEDURE CreateProfiles@12();
     VAR
       Profile@1001 : Record 2000000072;
@@ -196,49 +179,57 @@
       EXIT(GLSetupRead);
     END;
 
+    [External]
     PROCEDURE GetDefaultWorkDate@6() : Date;
     VAR
       GLEntry@1000 : Record 17;
       CompanyInformationMgt@1002 : Codeunit 1306;
-      OK@1001 : Boolean;
     BEGIN
       IF CompanyInformationMgt.IsDemoCompany THEN
         IF GLEntry.READPERMISSION THEN BEGIN
-          GLEntry.SETCURRENTKEY("G/L Account No.","Posting Date");
-          OK := TRUE;
-          REPEAT
-            GLEntry.SETFILTER("G/L Account No.",'>%1',GLEntry."G/L Account No.");
-            GLEntry.SETFILTER("Posting Date",'>%1',GLEntry."Posting Date");
-            IF GLEntry.FINDFIRST THEN BEGIN
-              GLEntry.SETRANGE("G/L Account No.",GLEntry."G/L Account No.");
-              GLEntry.SETRANGE("Posting Date");
-              GLEntry.FINDLAST;
-            END ELSE
-              OK := FALSE
-          UNTIL NOT OK;
-          IF NOT (GLEntry."Posting Date" IN [0D,WORKDATE]) THEN BEGIN
-            LogInWorkDate := WORKDATE;
+          GLEntry.SETCURRENTKEY("Posting Date");
+          IF GLEntry.FINDLAST THEN BEGIN
+            LogInWorkDate := NORMALDATE(GLEntry."Posting Date");
             EXIT(NORMALDATE(GLEntry."Posting Date"));
           END;
         END;
+
       EXIT(WORKDATE);
     END;
 
-    LOCAL PROCEDURE SetupMyCustomer@7();
+    LOCAL PROCEDURE SetupMyRecords@17();
     VAR
-      Customer@1000 : Record 18;
-      MyCustomer@1001 : Record 9150;
-      CompanyInformationMgt@1004 : Codeunit 1306;
-      MaxCustomersToAdd@1002 : Integer;
-      I@1003 : Integer;
+      CompanyInformationMgt@1000 : Codeunit 1306;
     BEGIN
       IF NOT CompanyInformationMgt.IsDemoCompany THEN
         EXIT;
+
+      IF SetupMyCustomer THEN
+        EXIT;
+
+      IF SetupMyItem THEN
+        EXIT;
+
+      IF SetupMyVendor THEN
+        EXIT;
+
+      SetupMyAccount;
+    END;
+
+    LOCAL PROCEDURE SetupMyCustomer@7() : Boolean;
+    VAR
+      Customer@1000 : Record 18;
+      MyCustomer@1001 : Record 9150;
+      MaxCustomersToAdd@1002 : Integer;
+      I@1003 : Integer;
+    BEGIN
       IF NOT Customer.READPERMISSION THEN
         EXIT;
+
       MyCustomer.SETRANGE("User ID",USERID);
       IF NOT MyCustomer.ISEMPTY THEN
-        EXIT;
+        EXIT(TRUE);
+
       I := 0;
       MaxCustomersToAdd := 5;
       Customer.SETFILTER(Balance,'<>0');
@@ -251,21 +242,20 @@
         UNTIL (Customer.NEXT = 0) OR (I >= MaxCustomersToAdd);
     END;
 
-    LOCAL PROCEDURE SetupMyItem@8();
+    LOCAL PROCEDURE SetupMyItem@8() : Boolean;
     VAR
       Item@1000 : Record 27;
       MyItem@1001 : Record 9152;
-      CompanyInformationMgt@1004 : Codeunit 1306;
       MaxItemsToAdd@1002 : Integer;
       I@1003 : Integer;
     BEGIN
-      IF NOT CompanyInformationMgt.IsDemoCompany THEN
-        EXIT;
       IF NOT Item.READPERMISSION THEN
         EXIT;
+
       MyItem.SETRANGE("User ID",USERID);
       IF NOT MyItem.ISEMPTY THEN
-        EXIT;
+        EXIT(TRUE);
+
       I := 0;
       MaxItemsToAdd := 5;
 
@@ -279,21 +269,20 @@
         UNTIL (Item.NEXT = 0) OR (I >= MaxItemsToAdd);
     END;
 
-    LOCAL PROCEDURE SetupMyVendor@9();
+    LOCAL PROCEDURE SetupMyVendor@9() : Boolean;
     VAR
       Vendor@1000 : Record 23;
       MyVendor@1001 : Record 9151;
-      CompanyInformationMgt@1004 : Codeunit 1306;
       MaxVendorsToAdd@1002 : Integer;
       I@1003 : Integer;
     BEGIN
-      IF NOT CompanyInformationMgt.IsDemoCompany THEN
-        EXIT;
       IF NOT Vendor.READPERMISSION THEN
         EXIT;
+
       MyVendor.SETRANGE("User ID",USERID);
       IF NOT MyVendor.ISEMPTY THEN
-        EXIT;
+        EXIT(TRUE);
+
       I := 0;
       MaxVendorsToAdd := 5;
       Vendor.SETFILTER(Balance,'<>0');
@@ -306,21 +295,20 @@
         UNTIL (Vendor.NEXT = 0) OR (I >= MaxVendorsToAdd);
     END;
 
-    LOCAL PROCEDURE SetupMyAccount@11();
+    LOCAL PROCEDURE SetupMyAccount@11() : Boolean;
     VAR
       GLAccount@1000 : Record 15;
       MyAccount@1001 : Record 9153;
-      CompanyInformationMgt@1004 : Codeunit 1306;
       MaxAccountsToAdd@1002 : Integer;
       I@1003 : Integer;
     BEGIN
-      IF NOT CompanyInformationMgt.IsDemoCompany THEN
-        EXIT;
       IF NOT GLAccount.READPERMISSION THEN
         EXIT;
+
       MyAccount.SETRANGE("User ID",USERID);
       IF NOT MyAccount.ISEMPTY THEN
-        EXIT;
+        EXIT(TRUE);
+
       I := 0;
       MaxAccountsToAdd := 5;
       GLAccount.SETRANGE("Reconciliation Account",TRUE);
@@ -333,6 +321,7 @@
         UNTIL (GLAccount.NEXT = 0) OR (I >= MaxAccountsToAdd);
     END;
 
+    [External]
     PROCEDURE UserLogonExistsWithinPeriod@13(PeriodType@1000 : 'Day,Week,Month,Quarter,Year,Accounting Period';NoOfPeriods@1001 : Integer) : Boolean;
     VAR
       SessionEvent@1002 : Record 2000000111;
@@ -358,14 +347,52 @@
     END;
 
     [Integration]
+    [External]
     LOCAL PROCEDURE OnAfterLogInStart@16();
     BEGIN
     END;
 
+    LOCAL PROCEDURE UpdateUserPersonalization@15();
+    VAR
+      UserPersonalization@1001 : Record 2000000073;
+      Profile@1002 : Record 2000000178;
+      AllObjWithCaption@1003 : Record 2000000058;
+      PermissionManager@1004 : Codeunit 9002;
+      ProfileScope@1005 : 'System,Tenant';
+      AppID@1006 : GUID;
     BEGIN
-    {
-      BE.Terna FN FL 20.03.17 - FN Ticket 509 - Codeunit FashionInitialize soll nicht mit jeder User Anmeldung durchlaufen werden und ggf. unbewusst DS anlegen (#Unbewusst und #Performance)
-    }
+      IF NOT UserPersonalization.GET(USERSECURITYID) THEN
+        EXIT;
+
+      IF Profile.GET(UserPersonalization.Scope,UserPersonalization."App ID",UserPersonalization."Profile ID") THEN BEGIN
+        AllObjWithCaption.SETRANGE("Object Type",AllObjWithCaption."Object Type"::Page);
+        AllObjWithCaption.SETRANGE("Object Subtype",'RoleCenter');
+        AllObjWithCaption.SETRANGE("Object ID",Profile."Role Center ID");
+        IF AllObjWithCaption.ISEMPTY THEN BEGIN
+          UserPersonalization."Profile ID" := '';
+          UserPersonalization.MODIFY;
+          COMMIT;
+        END;
+      END ELSE
+        IF PermissionManager.SoftwareAsAService THEN BEGIN
+          Profile.RESET;
+          PermissionManager.GetDefaultProfileID(USERSECURITYID,Profile);
+
+          IF NOT Profile.ISEMPTY THEN BEGIN
+            UserPersonalization."Profile ID" := Profile."Profile ID";
+            UserPersonalization.Scope := Profile.Scope;
+            UserPersonalization."App ID" := Profile."App ID";
+            UserPersonalization.MODIFY;
+          END ELSE BEGIN
+            UserPersonalization."Profile ID" := '';
+            UserPersonalization.Scope := ProfileScope::System;
+            UserPersonalization."App ID" := AppID;
+            UserPersonalization.MODIFY;
+          END;
+        END;
+    END;
+
+    BEGIN
     END.
   }
 }

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=30.10.16;
+    Date=21.12.17;
     Time=12:00:00;
-    Version List=NAVW110.00,FN7.05;
+    Version List=NAVW111.00.00.19846;
   }
   PROPERTIES
   {
@@ -26,6 +26,9 @@
       { 10      ;2   ;Action    ;
                       CaptionML=[DEU=Be&merkungen;
                                  ENU=Co&mments];
+                      ToolTipML=[DEU=Zeigen Sie Bemerkungen an, oder fügen Sie sie dem Datensatz hinzu.;
+                                 ENU=View or add comments for the record.];
+                      ApplicationArea=#Manufacturing;
                       RunObject=Page 99000784;
                       RunPageLink=Table Name=CONST(Production BOM Header),
                                   No.=FIELD(No.);
@@ -33,6 +36,9 @@
       { 11      ;2   ;Action    ;
                       CaptionML=[DEU=Versionen;
                                  ENU=Versions];
+                      ToolTipML=[DEU=Alle alternativen Versionen der Fertigungsstückliste anzeigen.;
+                                 ENU=View any alternate versions of the production BOM.];
+                      ApplicationArea=#Manufacturing;
                       RunObject=Page 99000800;
                       RunPageLink=Production BOM No.=FIELD(No.);
                       Promoted=No;
@@ -41,6 +47,9 @@
       { 12      ;2   ;Action    ;
                       CaptionML=[DEU=Versionsmatri&x;
                                  ENU=Ma&trix per Version];
+                      ToolTipML=[DEU=Eine Liste aller Versionen, Artikel und der benötigten Menge je Artikel einer Fertigungsstückliste anzeigen. Mithilfe der Matrix können Sie verschiedene Versionen von Fertigungsstücklisten bezüglich der verwendeten Artikel vergleichen.;
+                                 ENU=View a list of all versions and items and the used quantity per item of a production BOM. You can use the matrix to compare different production BOM versions concerning the used items per version.];
+                      ApplicationArea=#Manufacturing;
                       Image=ProdBOMMatrixPerVersion;
                       OnAction=VAR
                                  BOMMatrixForm@1001 : Page 99000812;
@@ -53,6 +62,9 @@
       { 13      ;2   ;Action    ;
                       CaptionML=[DEU=Verwendung;
                                  ENU=Where-used];
+                      ToolTipML=[DEU=Zeigt eine Liste der Stücklisten an, in denen der Artikel verwendet wird.;
+                                 ENU=View a list of BOMs in which the item is used.];
+                      ApplicationArea=#Manufacturing;
                       Image=Where-Used;
                       OnAction=BEGIN
                                  ProdBOMWhereUsed.SetProdBOM(Rec,WORKDATE);
@@ -65,6 +77,9 @@
       { 1907995704;1 ;Action    ;
                       CaptionML=[DEU=Fertigungs-Stücklistenartikel ersetzen;
                                  ENU=Exchange Production BOM Item];
+                      ToolTipML=[DEU=Artikel ersetzen, die nicht mehr in Fertigungsstücklisten verwendet werden. Sie können einen Artikel an, z. B. mit einen neuen Artikel oder eine neue Fertigungsstückliste ersetzen. Sie können neue Versionen erstellen, beim Austausch der Artikel in der Fertigungsstückliste.;
+                                 ENU=Replace items that are no longer used in production BOMs. You can exchange an item, for example, with a new item or a new production BOM. You can create new versions while exchanging an item in the production BOMs.];
+                      ApplicationArea=#Manufacturing;
                       RunObject=Report 99001043;
                       Promoted=Yes;
                       Image=ExchProdBOMItem;
@@ -72,6 +87,9 @@
       { 1907829704;1 ;Action    ;
                       CaptionML=[DEU=Abgelaufene Komponenten löschen;
                                  ENU=Delete Expired Components];
+                      ToolTipML=[DEU=Stücklistenzeilen mit abgelaufenem Gültigkeitsdatum entfernen. Der Stücklistenkopf wird nicht geändert.;
+                                 ENU=Remove BOM lines that have expired ending dates. The BOM header will not be changed.];
+                      ApplicationArea=#Manufacturing;
                       RunObject=Report 99001041;
                       Promoted=Yes;
                       Image=DeleteExpiredComponents;
@@ -81,6 +99,9 @@
       { 1901845606;1 ;Action    ;
                       CaptionML=[DEU=Teileverwendung (Struktur);
                                  ENU=Where-Used (Top Level)];
+                      ToolTipML=[DEU=Zeigt an, wo und in welchen Mengen der Artikel in der Produktstruktur verwendet wird. Der Bericht zeigt nur Informationen für den Artikel der obersten Ebene an. Wenn zum Beispiel Artikel "A" verwendet wird, um Artikel "B" zu fertigen und "B" verwendet wird, um Artikel "C" zu fertigen, zeigt der Bericht Artikel "B" an, wenn Sie diesen Bericht für Artikel "A" ausführen. Wenn Sie den Bericht für Artikel "B" ausführen, wird Artikel "C" in der Verwendung angezeigt.;
+                                 ENU=View where and in what quantities the item is used in the product structure. The report only shows information for the top-level item. For example, if item "A" is used to produce item "B", and item "B" is used to produce item "C", the report will show item B if you run this report for item A. If you run this report for item B, then item C will be shown as where-used.];
+                      ApplicationArea=#Manufacturing;
                       RunObject=Report 99000757;
                       Promoted=Yes;
                       Image=Report;
@@ -88,6 +109,9 @@
       { 1907778006;1 ;Action    ;
                       CaptionML=[DEU=Strukturstückliste;
                                  ENU=Quantity Explosion of BOM];
+                      ToolTipML=[DEU=Zeigt eine eingerückte Stückliste für den oder die Artikel an, die Sie in den Filtern angeben. Die Fertigungsstückliste ist für alle Ebenen aufgelöst.;
+                                 ENU=View an indented BOM listing for the item or items that you specify in the filters. The production BOM is completely exploded for all levels.];
+                      ApplicationArea=#Manufacturing;
                       RunObject=Report 99000753;
                       Promoted=Yes;
                       Image=Report;
@@ -95,6 +119,9 @@
       { 1907846806;1 ;Action    ;
                       CaptionML=[DEU=Vergleichsliste;
                                  ENU=Compare List];
+                      ToolTipML=[DEU=Zeigt die Komponenten zweier Artikel im Vergleich an. Der Ausdruck vergleicht die Komponenten, deren Einstandspreis, Kostenanteil und Kosten je Komponente.;
+                                 ENU=View a comparison of components for two items. The printout compares the components, their unit cost, cost share and cost per component.];
+                      ApplicationArea=#Manufacturing;
                       RunObject=Report 99000758;
                       Promoted=No;
                       Image=Report;
@@ -110,77 +137,59 @@
                 GroupType=Repeater }
 
     { 2   ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt die Fertigungsstückliste an.;
-                           ENU=Specifies the BOM number.];
+                ToolTipML=[DEU=Gibt die Nummer des beteiligten Postens oder Datensatz entsprechend der festgelegten Nummernserie an.;
+                           ENU=Specifies the number of the involved entry or record, according to the specified number series.];
+                ApplicationArea=#Manufacturing;
                 SourceExpr="No." }
-
-    { 5079200;2;Field     ;
-                SourceExpr="Model No." }
-
-    { 5079205;2;Field     ;
-                SourceExpr="Model No. 2" }
 
     { 4   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt eine Beschreibung für die Fertigungsstückliste an.;
                            ENU=Specifies a description for the production BOM.];
+                ApplicationArea=#Manufacturing;
                 SourceExpr=Description }
 
     { 6   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt eine erweiterte Beschreibung der Stückliste an, falls im Feld "Beschreibung" nicht genügend Platz ist.;
                            ENU=Specifies an extended description for the BOM if there is not enough space in the Description field.];
+                ApplicationArea=#Manufacturing;
                 SourceExpr="Description 2";
                 Visible=FALSE }
-
-    { 5079203;2;Field     ;
-                SourceExpr=Season }
 
     { 16  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Status der Fertigungsstückliste an.;
                            ENU=Specifies the status of the production BOM.];
+                ApplicationArea=#Manufacturing;
                 SourceExpr=Status }
 
     { 8   ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt den Maßeinheitencode an, auf den sich die Stückliste bezieht.;
-                           ENU=Specifies the unit of measure code to which the BOM refers.];
+                ToolTipML=[DEU=Gibt an, wie eine Einheit des Artikels oder der Ressource gemessen wird (z. B. Stück oder Stunden). Standardmäßig wird der Wert im Feld "Basiseinheitencode" auf der Artikel- oder Ressourcenkarte eingefügt.;
+                           ENU=Specifies how each unit of the item or resource is measured, such as in pieces or hours. By default, the value in the Base Unit of Measure field on the item or resource card is inserted.];
+                ApplicationArea=#Manufacturing;
                 SourceExpr="Unit of Measure Code" }
 
     { 23  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt einen Suchbegriff an.;
-                           ENU=Specifies a search name.];
+                ToolTipML=[DEU=Gibt einen alternativen Namen an, den Sie zur Suche nach dem fraglichen Datensatz verwenden können, wenn Sie sich nicht an den Wert im Feld "Name" erinnern können.;
+                           ENU=Specifies an alternate name that you can use to search for the record in question when you cannot remember the value in the Name field.];
+                ApplicationArea=#Manufacturing;
                 SourceExpr="Search Name";
                 Visible=FALSE }
 
     { 1102601000;2;Field  ;
                 ToolTipML=[DEU=Gibt die Versionsnummernserie an, auf die sich die Fertigungsstücklistenversionen beziehen.;
                            ENU=Specifies the version number series that the production BOM versions refer to.];
+                ApplicationArea=#Manufacturing;
                 SourceExpr="Version Nos.";
                 Visible=FALSE }
 
     { 1102601002;2;Field  ;
                 ToolTipML=[DEU=Gibt das letzte Datum an, das geändert wurde.;
                            ENU=Specifies the last date that was modified.];
+                ApplicationArea=#Manufacturing;
                 SourceExpr="Last Date Modified";
                 Visible=FALSE }
 
     { 1900000007;0;Container;
                 ContainerType=FactBoxArea }
-
-    { 5079202;1;Part      ;
-                SubPageLink=No.=FIELD(Model No.);
-                PagePartID=Page5232583;
-                PartType=Page }
-
-    { 5079201;1;Part      ;
-                SubPageLink=Item No.=FIELD(Model No.);
-                PagePartID=Page5232579;
-                Visible=TRUE;
-                PartType=Page }
-
-    { 5079204;1;Part      ;
-                SubPageLink=No.=FIELD(Model No.);
-                PagePartID=Page5232577;
-                Visible=TRUE;
-                PartType=Page }
 
     { 1900383207;1;Part   ;
                 Visible=FALSE;

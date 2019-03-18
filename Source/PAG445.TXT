@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=21.12.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00.00.19846;
   }
   PROPERTIES
   {
@@ -27,31 +27,36 @@
                 GroupType=Repeater }
 
     { 2   ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt den Zinskonditionencode an, dem dieser Text zugeordnet ist.;
-                           ENU=Specifies the finance charge terms code this text applies to.];
+                ToolTipML=[DEU=Gibt den Code für die betreffenden Zinsen bei Zahlungsverzug an.;
+                           ENU=Specifies the code for the involved finance charges in case of late payment.];
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr="Fin. Charge Terms Code";
                 Visible=FALSE }
 
     { 8   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Positionierung des Zinsrechnungstextes als Vor- oder Nachtext an.;
                            ENU=Specifies whether the text will appear at the beginning or the end of the finance charge memo.];
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr=Position;
                 Visible=FALSE }
 
     { 10  ;2   ;Field     ;
                 ToolTipML=[DEU=Legt den Text fest, den Sie in die Zinsrechnung einfügen möchten.;
                            ENU=Specifies the text that you want to insert in the finance charge memo.];
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr=Text }
 
     { 1900000007;0;Container;
                 ContainerType=FactBoxArea }
 
     { 1900383207;1;Part   ;
+                ApplicationArea=#Basic,#Suite;
                 Visible=FALSE;
                 PartType=System;
                 SystemPartID=RecordLinks }
 
     { 1905767507;1;Part   ;
+                ApplicationArea=#Basic,#Suite;
                 Visible=FALSE;
                 PartType=System;
                 SystemPartID=Notes }

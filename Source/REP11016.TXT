@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=04.08.17;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVDACH10.00.00.17972;
+    Version List=NAVDACH11.00;
   }
   PROPERTIES
   {
@@ -92,6 +92,8 @@
                   Name=XMLFile;
                   CaptionML=[DEU=XML-Datei;
                              ENU=XML-File];
+                  ToolTipML=[DEU=Legt fest, ob Sie das XML-Dokument erstellen, das XML-Dokument erstellen und anzeigen oder das XML-Dokument erstellen und an das ELSTER-Portal senden möchten.;
+                             ENU=Specifies if you want to create the XML document, create and view the XML document, or create the XML document and transmit it to the ELSTER portal.];
                   OptionCaptionML=[DEU=Erstellen,Erstellen und anzeigen,Erstellen und übertragen;
                                    ENU=Create,Create and show,Create and transmit];
                   ApplicationArea=#Basic,#Suite;
@@ -250,7 +252,10 @@
 
       xmlNameSpace := 'http://www.elster.de/2002/XMLSchema';
 
-      Version := 'Navision ' + ApplicationMgt.ApplicationVersion + ' Build # ' + ApplicationMgt.ApplicationBuild;
+      Version :=
+        COPYSTR(
+          'Navision ' + ApplicationMgt.ApplicationVersion + ' Build # ' + ApplicationMgt.ApplicationBuild,
+          1,STRLEN(Version));
 
       IF "Sales VAT Advance Notification".Period = "Sales VAT Advance Notification".Period::Month THEN
         DateText := FORMAT("Sales VAT Advance Notification"."Starting Date",0,'<month,2>')

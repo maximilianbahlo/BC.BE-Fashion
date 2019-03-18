@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -400,7 +400,7 @@
                 Name=ContractProfitLCYItem;
                 CaptionML=[DEU=Fakturierbarer Gewinn MW (Artikel);
                            ENU=Billable Profit LCY (Item)];
-                ToolTipML=[DEU=Legt fakturierbare DB für die Projektaufgabe in der lokalen Währung fest, die mit Artikeln in Verbindung steht.;
+                ToolTipML=[DEU=Legt fakturierbare Gewinne für die Projektaufgabe in der lokalen Währung fest, die mit Artikeln in Verbindung steht.;
                            ENU=Specifies billable profits for the job task that are related to items, expressed in the local currency.];
                 ApplicationArea=#Jobs;
                 SourceExpr=PL[10] - CL[10];
@@ -587,7 +587,7 @@
                 Name=ContractProfitLCYGLAcc;
                 CaptionML=[DEU=Fakturierbarer Gewinn MW (Sachkonto);
                            ENU=Billable Profit LCY (G/L Acc.)];
-                ToolTipML=[DEU=Legt fakturierbare DB für die Projektaufgabe in der lokalen Währung fest, die mit Finanzbuchhaltungskonten in Verbindung steht.;
+                ToolTipML=[DEU=Legt fakturierbare Gewinne für die Projektaufgabe in der lokalen Währung fest, die mit Finanzbuchhaltungskonten in Verbindung steht.;
                            ENU=Specifies billable profits for the job task that are related to G/L accounts, expressed in the local currency.];
                 ApplicationArea=#Jobs;
                 SourceExpr=PL[11] - CL[11];
@@ -1159,7 +1159,7 @@
                 Name=ContractProfitItem;
                 CaptionML=[DEU=Fakturierbarer Gewinn (Artikel);
                            ENU=Billable Profit (Item)];
-                ToolTipML=[DEU=Legt fakturierbare DB für die Projektaufgabe fest, die mit Artikeln verknüpft sind.;
+                ToolTipML=[DEU=Legt fakturierbare Gewinne für die Projektaufgabe fest, die mit Artikeln verknüpft sind.;
                            ENU=Specifies billable profits for the job task that are related to items.];
                 ApplicationArea=#Jobs;
                 SourceExpr=P[10] - C[10];
@@ -1346,7 +1346,7 @@
                 Name=ContractProfitGLAcc;
                 CaptionML=[DEU=Fakturierbarer Gewinn (Sachkonto);
                            ENU=Billable Profit (G/L Acc.)];
-                ToolTipML=[DEU=Legt fakturierbare DB für die Projektaufgabe fest, die mit Finanzbuchhaltungskosten verknüpft sind.;
+                ToolTipML=[DEU=Legt fakturierbare Gewinne für die Projektaufgabe fest, die mit Finanzbuchhaltungskosten verknüpft sind.;
                            ENU=Specifies billable profits for the job task that are related to G/L accounts.];
                 ApplicationArea=#Jobs;
                 SourceExpr=P[11] - C[11];
@@ -1533,7 +1533,7 @@
                 Name=ContractProfitTotal;
                 CaptionML=[DEU=Fakturierbarer Gewinn (insgesamt);
                            ENU=Billable Profit (Total)];
-                ToolTipML=[DEU=Gibt alle fakturierbaren DB für die Projektaufgabe an.;
+                ToolTipML=[DEU=Gibt alle fakturierbaren Gewinne für die Projektaufgabe an.;
                            ENU=Specifies all billable profits for the job task.];
                 ApplicationArea=#Jobs;
                 SourceExpr=P[12] - C[12];

@@ -2,13 +2,13 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVDACH10.00;
+    Version List=NAVDACH11.00;
   }
   PROPERTIES
   {
-    CaptionML=[DEU=Lieferanmahnung;
+    CaptionML=[DEU=Lieferbenachrichtigung;
                ENU=Delivery Reminder];
     SourceTable=Table5005270;
     PageType=Document;
@@ -23,6 +23,8 @@
       { 1140032 ;2   ;Action    ;
                       CaptionML=[DEU=Kr&editor;
                                  ENU=V&endor];
+                      ToolTipML=[DEU=Detaillierte Informationen zum Kreditor anzeigen.;
+                                 ENU=View detailed information for the vendor.];
                       ApplicationArea=#Basic,#Suite;
                       RunObject=Page 27;
                       RunPageLink=No.=FIELD(Vendor No.);
@@ -30,6 +32,8 @@
       { 1140033 ;2   ;Action    ;
                       CaptionML=[DEU=Be&merkung;
                                  ENU=Co&mment];
+                      ToolTipML=[DEU=Kommentare zum Datensatz anzeigen oder hinzufügen.;
+                                 ENU=View or add comments for the record.];
                       ApplicationArea=#Basic,#Suite;
                       RunObject=Page 5005277;
                       RunPageView=SORTING(Document Type,No.,Line No.)
@@ -39,8 +43,10 @@
       { 1900000005;0 ;ActionContainer;
                       ActionContainerType=NewDocumentItems }
       { 1906099905;1 ;Action    ;
-                      CaptionML=[DEU=Lieferanmahnung;
+                      CaptionML=[DEU=Lieferbenachrichtigung;
                                  ENU=Delivery Reminder];
+                      ToolTipML=[DEU=Eine Mahnung zu einer verspäteten Lieferung für einen Kreditor erstellen.;
+                                 ENU=Create a reminder to a vendor about late delivery.];
                       ApplicationArea=#Basic,#Suite;
                       RunObject=Page 5005270;
                       Promoted=Yes;
@@ -56,8 +62,10 @@
       { 1140039 ;2   ;Action    ;
                       Name=CreateDeliveryReminder;
                       Ellipsis=Yes;
-                      CaptionML=[DEU=Lieferanma&hnungen erstellen;
+                      CaptionML=[DEU=&Lieferbenachrichtigung erstellen;
                                  ENU=&Create Delivery Reminder];
+                      ToolTipML=[DEU=Eine Mahnung zu einer verspäteten Lieferung für einen Kreditor erstellen.;
+                                 ENU=Create a reminder to a vendor about late delivery.];
                       ApplicationArea=#Basic,#Suite;
                       Promoted=Yes;
                       Image=CreateReminders;
@@ -70,6 +78,8 @@
                       Name=SuggestReminderLines;
                       CaptionML=[DEU=Mahnungszeilen vorschlagen;
                                  ENU=Suggest Reminder Lines];
+                      ToolTipML=[DEU=Basierend auf Informationen im Fenster "Lieferbenachrichtigung" Mahnungszeilen in vorhandenen Benachrichtigungen für überfällige Lieferungen erstellen.;
+                                 ENU=Create reminder lines in existing reminders for any late deliveries based on information in the Delivery Reminder window.];
                       ApplicationArea=#Basic,#Suite;
                       Image=SuggestReminderLines;
                       OnAction=BEGIN
@@ -80,6 +90,8 @@
       { 1140041 ;2   ;Action    ;
                       CaptionML=[DEU=Mahnungstext aktualisieren;
                                  ENU=Update Reminder Text];
+                      ToolTipML=[DEU=Vor- und Nachtext, der für die zugehörige Mahnstufe definiert wurde, durch den Text einer anderen Stufe ersetzen.;
+                                 ENU=Replace the beginning and ending text that has been defined for the related reminder level with those from a different level.];
                       ApplicationArea=#Basic,#Suite;
                       Promoted=Yes;
                       Image=RefreshText;
@@ -97,6 +109,8 @@
                       Ellipsis=Yes;
                       CaptionML=[DEU=Testbericht;
                                  ENU=Test Report];
+                      ToolTipML=[DEU=Testbericht anzeigen, damit Sie mögliche Fehler vor dem Buchen des Buch.-Blatts oder Belegs finden und korrigieren können.;
+                                 ENU=View a test report so that you can find and correct any errors before you perform the actual posting of the journal or document.];
                       ApplicationArea=#Basic,#Suite;
                       Image=TestReport;
                       OnAction=BEGIN
@@ -109,6 +123,8 @@
                       Ellipsis=Yes;
                       CaptionML=[DEU=Registrieren;
                                  ENU=Issue];
+                      ToolTipML=[DEU=Die angegebenen Mahnungsposten entsprechend Ihren Angaben im Fenster "Lieferbenachrichtigungsmethoden" buchen.;
+                                 ENU=Post the specified reminder entries according to your specifications in the Delivery Reminder Terms window.];
                       ApplicationArea=#Basic,#Suite;
                       Promoted=Yes;
                       Image=ReleaseDoc;
@@ -131,7 +147,7 @@
                            ENU=General] }
 
     { 1140007;2;Field     ;
-                ToolTipML=[DEU=Gibt die Nummer des Lieferanmahnungskopfes ein, den Sie erstellen.;
+                ToolTipML=[DEU=Gibt die Nummer des Lieferbenachrichtigungskopfes ein, den Sie erstellen.;
                            ENU=Specifies the number of the delivery reminder header you are setting up.];
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr="No.";
@@ -142,14 +158,14 @@
                               }
 
     { 1140002;2;Field     ;
-                ToolTipML=[DEU=Gibt die Nummer des Kreditors an, für den Sie eine Lieferanmahnung buchen möchten.;
+                ToolTipML=[DEU=Gibt die Nummer des Kreditors an, für den Sie eine Lieferbenachrichtigung buchen möchten.;
                            ENU=Specifies the number of the vendor who you want to post a delivery reminder for.];
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr="Vendor No.";
                 Importance=Promoted }
 
     { 1140004;2;Field     ;
-                ToolTipML=[DEU=Gibt den Namen des Kreditors an, für den die Lieferanmahnung bestimmt ist.;
+                ToolTipML=[DEU=Gibt den Namen des Kreditors an, für den die Lieferbenachrichtigung bestimmt ist.;
                            ENU=Specifies the name of the vendor who the delivery reminder is for.];
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr=Name }
@@ -193,27 +209,27 @@
                 SourceExpr="Posting Date" }
 
     { 1140018;2;Field     ;
-                ToolTipML=[DEU=Gibt das Datum an, an dem Sie die Lieferanmahnung erstellt haben.;
+                ToolTipML=[DEU=Gibt das Datum an, an dem Sie die Lieferbenachrichtigung erstellt haben.;
                            ENU=Specifies the date when you created the delivery reminder.];
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr="Document Date";
                 Importance=Promoted }
 
     { 1140022;2;Field     ;
-                ToolTipML=[DEU=Gibt die Stufe der Lieferanmahnung an.;
+                ToolTipML=[DEU=Gibt die Stufe der Lieferbenachrichtigung an.;
                            ENU=Specifies the delivery reminder's level.];
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr="Reminder Level";
                 Importance=Promoted }
 
     { 1140024;2;Field     ;
-                ToolTipML=[DEU=Gibt den Mahnmethodencode des Kreditors an.;
+                ToolTipML=[DEU=Gibt den Lieferbenachrichtigungscode des Kreditors an.;
                            ENU=Specifies the vendor's delivery reminder terms code.];
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr="Reminder Terms Code" }
 
     { 1140026;2;Field     ;
-                ToolTipML=[DEU=Gibt an, wann die Lieferanmahnung fällig ist.;
+                ToolTipML=[DEU=Gibt an, wann die Lieferbenachrichtigung fällig ist.;
                            ENU=Specifies when the delivery reminder is due.];
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr="Due Date" }

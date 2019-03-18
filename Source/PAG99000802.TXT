@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -24,16 +24,19 @@
     { 2   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Einheitencode an.;
                            ENU=Specifies the unit code.];
+                ApplicationArea=#Manufacturing;
                 SourceExpr=Code }
 
     { 6   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Art der Maßeinheit an.;
                            ENU=Specifies the type of unit of measure.];
+                ApplicationArea=#Manufacturing;
                 SourceExpr=Type }
 
     { 4   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Beschreibung der Maßeinheit an.;
                            ENU=Specifies the description of the unit of measure.];
+                ApplicationArea=#Manufacturing;
                 SourceExpr=Description }
 
     { 1900000007;0;Container;

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=15.09.15;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW19.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -138,7 +138,7 @@
     { 35  ;   ;Date Filter         ;Date          ;FieldClass=FlowFilter;
                                                    CaptionML=[DEU=Datumsfilter;
                                                               ENU=Date Filter] }
-    { 36  ;   ;No. Series          ;Code10        ;TableRelation="No. Series";
+    { 36  ;   ;No. Series          ;Code20        ;TableRelation="No. Series";
                                                    CaptionML=[DEU=Nummernserie;
                                                               ENU=No. Series];
                                                    Editable=No }
@@ -162,6 +162,7 @@
       FAMoveEntries@1004 : Codeunit 5623;
       DimMgt@1005 : Codeunit 408;
 
+    [External]
     PROCEDURE AssistEdit@2(OldInsurance@1000 : Record 5628) : Boolean;
     BEGIN
       WITH Insurance DO BEGIN

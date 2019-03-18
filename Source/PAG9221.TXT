@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=21.12.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00.00.19846;
   }
   PROPERTIES
   {
@@ -71,6 +71,9 @@
                       Name=Allocate;
                       CaptionML=[DEU=&Zuordnen;
                                  ENU=&Allocate];
+                      ToolTipML=[DEU=Legt die Ressourcengruppen fest, für die Zuordnungen verfügbar sind.;
+                                 ENU=Specifies the resource groups available to be allocated.];
+                      ApplicationArea=#Service;
                       Image=Allocate;
                       OnAction=BEGIN
                                  IF PeriodType <> PeriodType::Day THEN
@@ -97,6 +100,9 @@
                 Name=Qtytoallocate;
                 CaptionML=[DEU=Zuzuordnende Menge;
                            ENU=Qty. To Allocate];
+                ToolTipML=[DEU=Gibt die zuzuordnende Menge für die Ressourcengruppe an.;
+                           ENU=Specifies the quantity to allocate for the resource group.];
+                ApplicationArea=#Service;
                 SourceExpr=QtytoAllocate;
                 MinValue=0;
                 Enabled=QtytoallocateEnable }
@@ -105,6 +111,9 @@
                 Name=SelectDate;
                 CaptionML=[DEU=Ausgewählter Tag;
                            ENU=Selected Day];
+                ToolTipML=[DEU=Gibt das genaue ausgewählte Datum für die Verfügbarkeit der Ressourcengruppe an.;
+                           ENU=Specifies the exact date you select for the resource group availability.];
+                ApplicationArea=#Service;
                 SourceExpr=SelectedDate }
 
     { 1   ;1   ;Group     ;
@@ -113,18 +122,21 @@
 
     { 2   ;2   ;Field     ;
                 Name=No.;
-                ToolTipML=[DEU=Gibt eine Nummer für die Ressourcengruppe an.;
-                           ENU=Specifies a number for the resource group.];
+                ToolTipML=[DEU=Gibt die Nummer des beteiligten Postens oder Datensatz entsprechend der festgelegten Nummernserie an.;
+                           ENU=Specifies the number of the involved entry or record, according to the specified number series.];
+                ApplicationArea=#Service;
                 SourceExpr="No." }
 
     { 6   ;2   ;Field     ;
                 Name=Name;
                 ToolTipML=[DEU=Gibt eine kurze Beschreibung der Ressourcengruppe an.;
                            ENU=Specifies a short description of the resource group.];
+                ApplicationArea=#Service;
                 SourceExpr=Name }
 
     { 1011;2   ;Field     ;
                 Name=Field1;
+                ApplicationArea=#Service;
                 SourceExpr=MATRIX_CellData[1];
                 CaptionClass='3,' + MatrixColumnCaptions[1];
                 Visible=Field1Visible;
@@ -135,6 +147,7 @@
 
     { 1012;2   ;Field     ;
                 Name=Field2;
+                ApplicationArea=#Service;
                 SourceExpr=MATRIX_CellData[2];
                 CaptionClass='3,' + MatrixColumnCaptions[2];
                 Visible=Field2Visible;
@@ -145,6 +158,7 @@
 
     { 1013;2   ;Field     ;
                 Name=Field3;
+                ApplicationArea=#Service;
                 SourceExpr=MATRIX_CellData[3];
                 CaptionClass='3,' + MatrixColumnCaptions[3];
                 Visible=Field3Visible;
@@ -155,6 +169,7 @@
 
     { 1014;2   ;Field     ;
                 Name=Field4;
+                ApplicationArea=#Service;
                 SourceExpr=MATRIX_CellData[4];
                 CaptionClass='3,' + MatrixColumnCaptions[4];
                 Visible=Field4Visible;
@@ -165,6 +180,7 @@
 
     { 1015;2   ;Field     ;
                 Name=Field5;
+                ApplicationArea=#Service;
                 SourceExpr=MATRIX_CellData[5];
                 CaptionClass='3,' + MatrixColumnCaptions[5];
                 Visible=Field5Visible;
@@ -175,6 +191,7 @@
 
     { 1016;2   ;Field     ;
                 Name=Field6;
+                ApplicationArea=#Service;
                 SourceExpr=MATRIX_CellData[6];
                 CaptionClass='3,' + MatrixColumnCaptions[6];
                 Visible=Field6Visible;
@@ -185,6 +202,7 @@
 
     { 1017;2   ;Field     ;
                 Name=Field7;
+                ApplicationArea=#Service;
                 SourceExpr=MATRIX_CellData[7];
                 CaptionClass='3,' + MatrixColumnCaptions[7];
                 Visible=Field7Visible;
@@ -195,6 +213,7 @@
 
     { 1018;2   ;Field     ;
                 Name=Field8;
+                ApplicationArea=#Service;
                 SourceExpr=MATRIX_CellData[8];
                 CaptionClass='3,' + MatrixColumnCaptions[8];
                 Visible=Field8Visible;
@@ -205,6 +224,7 @@
 
     { 1019;2   ;Field     ;
                 Name=Field9;
+                ApplicationArea=#Service;
                 SourceExpr=MATRIX_CellData[9];
                 CaptionClass='3,' + MatrixColumnCaptions[9];
                 Visible=Field9Visible;
@@ -215,6 +235,7 @@
 
     { 1020;2   ;Field     ;
                 Name=Field10;
+                ApplicationArea=#Service;
                 SourceExpr=MATRIX_CellData[10];
                 CaptionClass='3,' + MatrixColumnCaptions[10];
                 Visible=Field10Visible;
@@ -225,6 +246,7 @@
 
     { 1021;2   ;Field     ;
                 Name=Field11;
+                ApplicationArea=#Service;
                 SourceExpr=MATRIX_CellData[11];
                 CaptionClass='3,' + MatrixColumnCaptions[11];
                 Visible=Field11Visible;
@@ -235,6 +257,7 @@
 
     { 1022;2   ;Field     ;
                 Name=Field12;
+                ApplicationArea=#Service;
                 SourceExpr=MATRIX_CellData[12];
                 CaptionClass='3,' + MatrixColumnCaptions[12];
                 Visible=Field12Visible;
@@ -245,6 +268,7 @@
 
     { 1023;2   ;Field     ;
                 Name=Field13;
+                ApplicationArea=#Service;
                 SourceExpr=MATRIX_CellData[13];
                 CaptionClass='3,' + MatrixColumnCaptions[13];
                 Visible=Field13Visible;
@@ -255,6 +279,7 @@
 
     { 1024;2   ;Field     ;
                 Name=Field14;
+                ApplicationArea=#Service;
                 SourceExpr=MATRIX_CellData[14];
                 CaptionClass='3,' + MatrixColumnCaptions[14];
                 Visible=Field14Visible;
@@ -265,6 +290,7 @@
 
     { 1025;2   ;Field     ;
                 Name=Field15;
+                ApplicationArea=#Service;
                 SourceExpr=MATRIX_CellData[15];
                 CaptionClass='3,' + MatrixColumnCaptions[15];
                 Visible=Field15Visible;
@@ -275,6 +301,7 @@
 
     { 1026;2   ;Field     ;
                 Name=Field16;
+                ApplicationArea=#Service;
                 SourceExpr=MATRIX_CellData[16];
                 CaptionClass='3,' + MatrixColumnCaptions[16];
                 Visible=Field16Visible;
@@ -285,6 +312,7 @@
 
     { 1027;2   ;Field     ;
                 Name=Field17;
+                ApplicationArea=#Service;
                 SourceExpr=MATRIX_CellData[17];
                 CaptionClass='3,' + MatrixColumnCaptions[17];
                 Visible=Field17Visible;
@@ -295,6 +323,7 @@
 
     { 1028;2   ;Field     ;
                 Name=Field18;
+                ApplicationArea=#Service;
                 SourceExpr=MATRIX_CellData[18];
                 CaptionClass='3,' + MatrixColumnCaptions[18];
                 Visible=Field18Visible;
@@ -305,6 +334,7 @@
 
     { 1029;2   ;Field     ;
                 Name=Field19;
+                ApplicationArea=#Service;
                 SourceExpr=MATRIX_CellData[19];
                 CaptionClass='3,' + MatrixColumnCaptions[19];
                 Visible=Field19Visible;
@@ -315,6 +345,7 @@
 
     { 1030;2   ;Field     ;
                 Name=Field20;
+                ApplicationArea=#Service;
                 SourceExpr=MATRIX_CellData[20];
                 CaptionClass='3,' + MatrixColumnCaptions[20];
                 Visible=Field20Visible;
@@ -325,6 +356,7 @@
 
     { 1031;2   ;Field     ;
                 Name=Field21;
+                ApplicationArea=#Service;
                 SourceExpr=MATRIX_CellData[21];
                 CaptionClass='3,' + MatrixColumnCaptions[21];
                 Visible=Field21Visible;
@@ -335,6 +367,7 @@
 
     { 1032;2   ;Field     ;
                 Name=Field22;
+                ApplicationArea=#Service;
                 SourceExpr=MATRIX_CellData[22];
                 CaptionClass='3,' + MatrixColumnCaptions[22];
                 Visible=Field22Visible;
@@ -345,6 +378,7 @@
 
     { 1033;2   ;Field     ;
                 Name=Field23;
+                ApplicationArea=#Service;
                 SourceExpr=MATRIX_CellData[23];
                 CaptionClass='3,' + MatrixColumnCaptions[23];
                 Visible=Field23Visible;
@@ -355,6 +389,7 @@
 
     { 1034;2   ;Field     ;
                 Name=Field24;
+                ApplicationArea=#Service;
                 SourceExpr=MATRIX_CellData[24];
                 CaptionClass='3,' + MatrixColumnCaptions[24];
                 Visible=Field24Visible;
@@ -365,6 +400,7 @@
 
     { 1035;2   ;Field     ;
                 Name=Field25;
+                ApplicationArea=#Service;
                 SourceExpr=MATRIX_CellData[25];
                 CaptionClass='3,' + MatrixColumnCaptions[25];
                 Visible=Field25Visible;
@@ -375,6 +411,7 @@
 
     { 1036;2   ;Field     ;
                 Name=Field26;
+                ApplicationArea=#Service;
                 SourceExpr=MATRIX_CellData[26];
                 CaptionClass='3,' + MatrixColumnCaptions[26];
                 Visible=Field26Visible;
@@ -385,6 +422,7 @@
 
     { 1037;2   ;Field     ;
                 Name=Field27;
+                ApplicationArea=#Service;
                 SourceExpr=MATRIX_CellData[27];
                 CaptionClass='3,' + MatrixColumnCaptions[27];
                 Visible=Field27Visible;
@@ -395,6 +433,7 @@
 
     { 1038;2   ;Field     ;
                 Name=Field28;
+                ApplicationArea=#Service;
                 SourceExpr=MATRIX_CellData[28];
                 CaptionClass='3,' + MatrixColumnCaptions[28];
                 Visible=Field28Visible;
@@ -405,6 +444,7 @@
 
     { 1039;2   ;Field     ;
                 Name=Field29;
+                ApplicationArea=#Service;
                 SourceExpr=MATRIX_CellData[29];
                 CaptionClass='3,' + MatrixColumnCaptions[29];
                 Visible=Field29Visible;
@@ -415,6 +455,7 @@
 
     { 1040;2   ;Field     ;
                 Name=Field30;
+                ApplicationArea=#Service;
                 SourceExpr=MATRIX_CellData[30];
                 CaptionClass='3,' + MatrixColumnCaptions[30];
                 Visible=Field30Visible;
@@ -425,6 +466,7 @@
 
     { 1041;2   ;Field     ;
                 Name=Field31;
+                ApplicationArea=#Service;
                 SourceExpr=MATRIX_CellData[31];
                 CaptionClass='3,' + MatrixColumnCaptions[31];
                 Visible=Field31Visible;
@@ -435,6 +477,7 @@
 
     { 1042;2   ;Field     ;
                 Name=Field32;
+                ApplicationArea=#Service;
                 SourceExpr=MATRIX_CellData[32];
                 CaptionClass='3,' + MatrixColumnCaptions[32];
                 Visible=Field32Visible;
@@ -495,6 +538,7 @@
       Field32Visible@19017135 : Boolean INDATASET;
       QtytoallocateEnable@19054467 : Boolean INDATASET;
 
+    [Internal]
     PROCEDURE SetData@1109(DocumentType@1003 : Integer;DocumentNo@1000 : Code[20];EntryNo@1002 : Integer;NewMatrixColumnCaptions@1004 : ARRAY [32] OF Text[100];VAR NewMatrixDateFilters@1006 : ARRAY [32] OF Record 2000000007;Period@1007 : 'Day,Week,Month,Quarter,Year,Accounting Period');
     BEGIN
       CurrentDocumentType := DocumentType;
@@ -545,6 +589,7 @@
       ResGrAvailOverview.RUNMODAL;
     END;
 
+    [External]
     PROCEDURE SetVisible@6();
     BEGIN
       Field1Visible := MatrixColumnCaptions[1] <> '';

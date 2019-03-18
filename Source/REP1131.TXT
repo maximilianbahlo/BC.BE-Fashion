@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=15.09.15;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW19.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -295,6 +295,9 @@
                   Name=From Alloc. Level;
                   CaptionML=[DEU=Von Verteilungsebene;
                              ENU=From Alloc. Level];
+                  ToolTipML=[DEU=Gibt eine Ebene an. Wenn Sie Kosten nicht auf allen Ebenen in einem Prozess zuordnen möchten, sollten Sie das Feld ausfüllen.;
+                             ENU=Specifies a level. If you do not want to perform the allocation of costs to all the levels in the same process, you should fill in the field.];
+                  ApplicationArea=#CostAccounting;
                   SourceExpr=FromLevel;
                   MinValue=1;
                   MaxValue=99 }
@@ -303,6 +306,9 @@
                   Name=To Alloc. Level;
                   CaptionML=[DEU=Bis Verteilungsebene;
                              ENU=To Alloc. Level];
+                  ToolTipML=[DEU=Gibt eine Ebene an. Wenn Kosten nicht allen Ebenen in einem Prozess zugeordnet werden sollen, sollten Sie das Feld ausfüllen.;
+                             ENU=Specifies a level. If you do not want to perform the allocation of costs to all the levels in the same process, you should fill in the field.];
+                  ApplicationArea=#CostAccounting;
                   SourceExpr=ToLevel;
                   MinValue=1;
                   MaxValue=99 }
@@ -311,12 +317,18 @@
                   Name=Allocation Date;
                   CaptionML=[DEU=Zuordnungsdatum;
                              ENU=Allocation Date];
+                  ToolTipML=[DEU=Gibt das Datum der Kostenzuteilung an.;
+                             ENU=Specifies the date of the cost allocation.];
+                  ApplicationArea=#CostAccounting;
                   SourceExpr=AllocDate }
 
       { 6   ;2   ;Field     ;
                   Name=Group;
                   CaptionML=[DEU=Gruppe;
                              ENU=Group];
+                  ToolTipML=[DEU=Gibt den Variantencode an, sofern dieser zu einer Zuordnung zugewiesen wurde. Lassen Sie das Feld leer, wenn Sie keine Variante verwenden.;
+                             ENU=Specifies the variant code if you have assigned it to an allocation. Leave it blank if you do not use variant.];
+                  ApplicationArea=#CostAccounting;
                   BlankZero=Yes;
                   SourceExpr=AllocVariant }
 
@@ -325,6 +337,9 @@
                   Lookup=Yes;
                   CaptionML=[DEU=Budgetname;
                              ENU=Budget Name];
+                  ToolTipML=[DEU=Gibt den Namen des Budgets an.;
+                             ENU=Specifies the name of the budget.];
+                  ApplicationArea=#CostAccounting;
                   BlankZero=Yes;
                   SourceExpr=CostBudgetName.Name;
                   TableRelation="Cost Budget Name" }

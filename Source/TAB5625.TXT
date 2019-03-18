@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -62,7 +62,7 @@
     { 18  ;   ;FA Location Code    ;Code10        ;TableRelation="FA Location";
                                                    CaptionML=[DEU=Anlagenstandortcode;
                                                               ENU=FA Location Code] }
-    { 19  ;   ;FA Posting Group    ;Code10        ;TableRelation="FA Posting Group";
+    { 19  ;   ;FA Posting Group    ;Code20        ;TableRelation="FA Posting Group";
                                                    CaptionML=[DEU=Anlagenbuchungsgruppe;
                                                               ENU=FA Posting Group] }
     { 20  ;   ;Global Dimension 1 Code;Code20     ;TableRelation="Dimension Value".Code WHERE (Global Dimension No.=CONST(1));
@@ -116,10 +116,10 @@
                                                    OptionCaptionML=[DEU=" ,Einkauf,Verkauf,Ausgleich";
                                                                     ENU=" ,Purchase,Sale,Settlement"];
                                                    OptionString=[ ,Purchase,Sale,Settlement] }
-    { 33  ;   ;Gen. Bus. Posting Group;Code10     ;TableRelation="Gen. Business Posting Group";
+    { 33  ;   ;Gen. Bus. Posting Group;Code20     ;TableRelation="Gen. Business Posting Group";
                                                    CaptionML=[DEU=Geschäftsbuchungsgruppe;
                                                               ENU=Gen. Bus. Posting Group] }
-    { 34  ;   ;Gen. Prod. Posting Group;Code10    ;TableRelation="Gen. Product Posting Group";
+    { 34  ;   ;Gen. Prod. Posting Group;Code20    ;TableRelation="Gen. Product Posting Group";
                                                    CaptionML=[DEU=Produktbuchungsgruppe;
                                                               ENU=Gen. Prod. Posting Group] }
     { 35  ;   ;FA Class Code       ;Code10        ;TableRelation="FA Class";
@@ -143,7 +143,7 @@
                                                               ENU=Index Entry] }
     { 42  ;   ;Automatic Entry     ;Boolean       ;CaptionML=[DEU=Autom. Posten;
                                                               ENU=Automatic Entry] }
-    { 43  ;   ;No. Series          ;Code10        ;TableRelation="No. Series";
+    { 43  ;   ;No. Series          ;Code20        ;TableRelation="No. Series";
                                                    CaptionML=[DEU=Nummernserie;
                                                               ENU=No. Series] }
     { 44  ;   ;Tax Area Code       ;Code20        ;TableRelation="Tax Area";
@@ -151,15 +151,15 @@
                                                               ENU=Tax Area Code] }
     { 45  ;   ;Tax Liable          ;Boolean       ;CaptionML=[DEU=Steuerpflichtig;
                                                               ENU=Tax Liable] }
-    { 46  ;   ;Tax Group Code      ;Code10        ;TableRelation="Tax Group";
+    { 46  ;   ;Tax Group Code      ;Code20        ;TableRelation="Tax Group";
                                                    CaptionML=[DEU=Steuergruppencode;
                                                               ENU=Tax Group Code] }
     { 47  ;   ;Use Tax             ;Boolean       ;CaptionML=[DEU=Verbrauchssteuer;
                                                               ENU=Use Tax] }
-    { 48  ;   ;VAT Bus. Posting Group;Code10      ;TableRelation="VAT Business Posting Group";
+    { 48  ;   ;VAT Bus. Posting Group;Code20      ;TableRelation="VAT Business Posting Group";
                                                    CaptionML=[DEU=MwSt.-Geschäftsbuchungsgruppe;
                                                               ENU=VAT Bus. Posting Group] }
-    { 49  ;   ;VAT Prod. Posting Group;Code10     ;TableRelation="VAT Product Posting Group";
+    { 49  ;   ;VAT Prod. Posting Group;Code20     ;TableRelation="VAT Product Posting Group";
                                                    CaptionML=[DEU=MwSt.-Produktbuchungsgruppe;
                                                               ENU=VAT Prod. Posting Group] }
     { 50  ;   ;Reversed            ;Boolean       ;CaptionML=[DEU=Storniert;
@@ -206,6 +206,7 @@
     VAR
       DimMgt@1000 : Codeunit 408;
 
+    [External]
     PROCEDURE ShowDimensions@1();
     BEGIN
       DimMgt.ShowDimensionSet("Dimension Set ID",STRSUBSTNO('%1 %2',TABLECAPTION,"Entry No."));

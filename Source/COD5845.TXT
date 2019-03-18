@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -823,6 +823,7 @@
       ValueEntry.SETFILTER("Location Code",InventoryReportEntry.GETFILTER("Location Filter"));
     END;
 
+    [External]
     PROCEDURE DrillDownDirectCostApplActual@54(VAR InvtReportEntry@1002 : Record 5846);
     BEGIN
       DrillDownInventoryReportEntryAmount(
@@ -850,6 +851,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE DrillDownOverheadAppliedActual@53(VAR InvtReportEntry@1001 : Record 5846);
     BEGIN
       DrillDownInventoryReportEntryAmount(
@@ -880,6 +882,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE DrillDownPurchaseVariance@52(VAR InvtReportEntry@1001 : Record 5846);
     BEGIN
       DrillDownInventoryReportEntryAmount(
@@ -895,6 +898,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE DrillDownInventoryAdjmt@51(VAR InvtReportEntry@1001 : Record 5846);
     BEGIN
       DrillDownInventoryReportEntryAmount(
@@ -937,6 +941,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE DrillDownInvtAccrualInterim@49(VAR InvtReportEntry@1001 : Record 5846);
     BEGIN
       DrillDownInventoryReportEntryAmount(
@@ -953,6 +958,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE DrillDownCOGS@48(VAR InvtReportEntry@1001 : Record 5846);
     BEGIN
       DrillDownInventoryReportEntryAmount(InvtReportEntry,InvtReportEntry.FIELDNO(COGS),ValueEntry.FIELDNO("Cost Amount (Actual)"));
@@ -968,6 +974,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE DrillDownCOGSInterim@47(VAR InvtReportEntry@1001 : Record 5846);
     BEGIN
       DrillDownInventoryReportEntryAmount(
@@ -984,6 +991,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE DrillDownWIPInventory@46(VAR InvtReportEntry@1001 : Record 5846);
     BEGIN
       DrillDownInventoryReportEntryAmount(
@@ -1022,6 +1030,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE DrillDownMaterialVariance@45(VAR InvtReportEntry@1001 : Record 5846);
     BEGIN
       DrillDownInventoryReportEntryAmount(
@@ -1040,6 +1049,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE DrillDownCapVariance@44(VAR InvtReportEntry@1001 : Record 5846);
     BEGIN
       DrillDownInventoryReportEntryAmount(
@@ -1058,6 +1068,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE DrillDownSubcontractedVariance@43(VAR InvtReportEntry@1001 : Record 5846);
     BEGIN
       DrillDownInventoryReportEntryAmount(
@@ -1076,6 +1087,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE DrillDownCapOverheadVariance@42(VAR InvtReportEntry@1001 : Record 5846);
     BEGIN
       DrillDownInventoryReportEntryAmount(
@@ -1094,6 +1106,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE DrillDownMfgOverheadVariance@41(VAR InvtReportEntry@1001 : Record 5846);
     BEGIN
       DrillDownInventoryReportEntryAmount(
@@ -1112,6 +1125,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE DrillDownInventoryInterim@40(VAR InvtReportEntry@1001 : Record 5846);
     BEGIN
       DrillDownInventoryReportEntryAmount(
@@ -1131,6 +1145,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE DrillDownOverheadAppliedToWIP@39(VAR InvtReportEntry@1001 : Record 5846);
     BEGIN
       DrillDownInventoryReportEntryAmount(
@@ -1148,6 +1163,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE DrillDownDirectCostApplToWIP@38(VAR InvtReportEntry@1001 : Record 5846);
     BEGIN
       DrillDownInventoryReportEntryAmount(
@@ -1165,6 +1181,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE DrillDownWIPToInvtInterim@37(VAR InvtReportEntry@1001 : Record 5846);
     BEGIN
       DrillDownInventoryReportEntryAmount(
@@ -1182,6 +1199,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE DrillDownInvtToWIP@36(VAR InvtReportEntry@1001 : Record 5846);
     BEGIN
       DrillDownInventoryReportEntryAmount(
@@ -1201,6 +1219,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE DrillDownInventory@35(VAR InvtReportEntry@1001 : Record 5846);
     BEGIN
       DrillDownInventoryReportEntryAmount(
@@ -1218,6 +1237,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE DrillDownDirectCostApplied@34(VAR InvtReportEntry@1001 : Record 5846);
     BEGIN
       DrillDownInventoryReportEntryAmount(
@@ -1236,6 +1256,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE DrillDownOverheadApplied@27(VAR InvtReportEntry@1001 : Record 5846);
     BEGIN
       DrillDownInventoryReportEntryAmount(
@@ -1316,6 +1337,7 @@
       PAGE.RUN(0,ValueEntry,ActiveFieldNo);
     END;
 
+    [External]
     PROCEDURE SetReportHeader@13(VAR InvtReportHeader2@1000 : Record 5845);
     BEGIN
       InvtReportHeader.COPY(InvtReportHeader2);

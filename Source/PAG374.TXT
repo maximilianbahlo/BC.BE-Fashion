@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=26.09.17;
+    Date=21.12.17;
     Time=12:00:00;
-    Version List=NAVW110.00.00.18609;
+    Version List=NAVW111.00.00.19846;
   }
   PROPERTIES
   {
@@ -18,6 +18,11 @@
                     ORDER(Descending);
     DataCaptionFields=Bank Account No.;
     PageType=List;
+    OnOpenPage=BEGIN
+                 IF GETFILTERS <> '' THEN
+                   IF FINDFIRST THEN;
+               END;
+
     ActionList=ACTIONS
     {
       { 1900000003;0 ;ActionContainer;
@@ -29,6 +34,8 @@
       { 36      ;2   ;Action    ;
                       CaptionML=[DEU=Scheck annullieren;
                                  ENU=Void Check];
+                      ToolTipML=[DEU=Machen Sie den Scheck ungültig, falls der Scheck beispielsweise von der Bank nicht eingelöst wird.;
+                                 ENU=Void the check if, for example, the check is not cashed by the bank.];
                       ApplicationArea=#Basic,#Suite;
                       Image=VoidCheck;
                       OnAction=VAR
@@ -42,6 +49,8 @@
       { 33      ;1   ;Action    ;
                       CaptionML=[DEU=&Navigate;
                                  ENU=&Navigate];
+                      ToolTipML=[DEU=Suchen Sie alle Einträge und Belege, die für die Belegnummer und das Buchungsdatum in dem ausgewählten Eintrag oder Beleg vorhanden sind.;
+                                 ENU=Find all entries and documents that exist for the document number and posting date on the selected entry or document.];
                       ApplicationArea=#Basic,#Suite;
                       Promoted=Yes;
                       Image=Navigate;
@@ -92,15 +101,15 @@
                 SourceExpr=Amount }
 
     { 16  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt die Art des im Posten verwendeten Gegenkontos an.;
-                           ENU=Specifies the type of balancing account used in the entry.];
+                ToolTipML=[DEU=Gibt die Art des Kontos an, auf das ein Gegenposten gebucht wird, z. B. BANK für ein Kassenkonto.;
+                           ENU=Specifies the type of account that a balancing entry is posted to, such as BANK for a cash account.];
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr="Bal. Account Type";
                 Visible=FALSE }
 
     { 18  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt die Nummer des im Posten verwendeten Gegenkontos an.;
-                           ENU=Specifies the number of the balancing account used in the entry.];
+                ToolTipML=[DEU=Gibt die Nummer des Sach-, Debitor-, Kreditor- oder Bankkontos an, auf das der Gegenposten gebucht wird, z. B. ein Kassenkonto für Bareinkäufe.;
+                           ENU=Specifies the number of the general ledger, customer, vendor, or bank account that the balancing entry is posted to, such as a cash account for cash purchases.];
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr="Bal. Account No.";
                 Visible=FALSE }
@@ -119,8 +128,8 @@
                 Visible=FALSE }
 
     { 6   ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt die Zahlungsart für den Posten an.;
-                           ENU=Specifies the payment type that applies to the entry.];
+                ToolTipML=[DEU=Gibt den Code für die Zahlungsart an, die für den Posten in der Buch.-Blattzeile verwendet werden soll.;
+                           ENU=Specifies the code for the payment type to be used for the entry on the journal line.];
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr="Bank Payment Type";
                 Visible=FALSE }
@@ -147,8 +156,8 @@
                 Visible=FALSE }
 
     { 31  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt die Postennummer an, die dem Scheckposten zugeordnet ist.;
-                           ENU=Specifies the entry number assigned the check ledger entry.];
+                ToolTipML=[DEU=Gibt die Nummer des Postens an, die ihm bei seiner Erstellung aus der angegebenen Nummernserie zugewiesen wurde.;
+                           ENU=Specifies the number of the entry, as assigned from the specified number series when the entry was created.];
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr="Entry No." }
 

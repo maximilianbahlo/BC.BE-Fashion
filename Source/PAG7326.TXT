@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=30.06.17;
+    Date=21.12.17;
     Time=12:00:00;
-    Version List=NAVW110.00.00.17501,FN7.03,WHS;
+    Version List=NAVW111.00.00.19846;
   }
   PROPERTIES
   {
@@ -57,6 +57,9 @@
                       ShortCutKey=Shift+F7;
                       CaptionML=[DEU=Karte;
                                  ENU=Card];
+                      ToolTipML=[DEU=Zeigt detaillierte Informationen über den in der Belegzeile oder Buchungsblattzeile befindlichen Datensatz an oder ändert diese.;
+                                 ENU=View or change detailed information about the record on the document or journal line.];
+                      ApplicationArea=#Warehouse;
                       RunObject=Page 30;
                       RunPageLink=No.=FIELD(Item No.);
                       Image=EditLines }
@@ -64,6 +67,9 @@
                       ShortCutKey=Ctrl+F7;
                       CaptionML=[DEU=Lagerplatzposten;
                                  ENU=Warehouse Entries];
+                      ToolTipML=[DEU=Zeigt abgeschlossene Lageraktivitäten für den Beleg an.;
+                                 ENU=View completed warehouse activities related to the document.];
+                      ApplicationArea=#Warehouse;
                       RunObject=Page 7318;
                       RunPageView=SORTING(Item No.,Location Code,Variant Code,Bin Type Code,Unit of Measure Code,Lot No.,Serial No.);
                       RunPageLink=Item No.=FIELD(Item No.),
@@ -73,6 +79,9 @@
       { 31      ;2   ;Action    ;
                       CaptionML=[DEU=&Posten;
                                  ENU=Ledger E&ntries];
+                      ToolTipML=[DEU=Zeigt die Historie der Transaktionen an, die für den ausgewählten Datensatz gebucht wurden.;
+                                 ENU=View the history of transactions that have been posted for the selected record.];
+                      ApplicationArea=#Warehouse;
                       RunObject=Page 38;
                       RunPageView=SORTING(Item No.);
                       RunPageLink=Item No.=FIELD(Item No.),
@@ -84,6 +93,9 @@
       { 44      ;2   ;Action    ;
                       CaptionML=[DEU=Lagerplatzinhalt;
                                  ENU=Bin Contents];
+                      ToolTipML=[DEU=Zeigt Artikel am Lagerplatz an, wenn die ausgewählte Zeile einen Lagerplatzcode enthält.;
+                                 ENU=View items in the bin if the selected line contains a bin code.];
+                      ApplicationArea=#Warehouse;
                       RunObject=Page 7305;
                       RunPageView=SORTING(Location Code,Item No.,Variant Code);
                       RunPageLink=Location Code=FIELD(Location Code),
@@ -100,6 +112,9 @@
                       Ellipsis=Yes;
                       CaptionML=[DEU=&Lagerbestand berechnen;
                                  ENU=Calculate &Inventory];
+                      ToolTipML=[DEU=Startet den Inventurprozess durch Auffüllen des Buch.-Blatts mit bekannten Mengen.;
+                                 ENU=Start the process of counting inventory by filling the journal with known quantities.];
+                      ApplicationArea=#Warehouse;
                       Promoted=Yes;
                       Image=CalculateInventory;
                       PromotedCategory=Process;
@@ -119,6 +134,9 @@
                       Ellipsis=Yes;
                       CaptionML=[DEU=&Inventurhäufigkeit berechnen;
                                  ENU=&Calculate Counting Period];
+                      ToolTipML=[DEU=Zeigen Sie alle Artikel an, denen eine Inventurhäufigkeit zugewiesen wurde, gemäß der Inventurhäufigkeit, der letzten Aktualisierung der Inventurhäufigkeit und dem aktuellen Arbeitsdatum.;
+                                 ENU=Show all items that a counting period has been assigned to, according to the counting period, the last counting period update, and the current work date.];
+                      ApplicationArea=#Warehouse;
                       Image=CalculateCalendar;
                       OnAction=VAR
                                  PhysInvtCountMgt@1000 : Codeunit 7380;
@@ -142,6 +160,9 @@
                       Ellipsis=Yes;
                       CaptionML=[DEU=D&rucken;
                                  ENU=&Print];
+                      ToolTipML=[DEU=Bereitet das Drucken des Belegs vor. Ein Berichtanforderungsfenster für den Beleg wird geöffnet, in dem Sie angeben können, was auf dem Ausdruck enthalten sein soll.;
+                                 ENU=Prepare to print the document. A report request window for the document opens where you can specify what to include on the print-out.];
+                      ApplicationArea=#Warehouse;
                       Promoted=Yes;
                       Image=Print;
                       PromotedCategory=Process;
@@ -164,6 +185,7 @@
                                  ENU=Test Report];
                       ToolTipML=[DEU=Zeigt einen Testbericht an, damit Sie mögliche Fehler vor dem Buchen des Buch.-Blatts oder Belegs finden und korrigieren können.;
                                  ENU=View a test report so that you can find and correct any errors before you perform the actual posting of the journal or document.];
+                      ApplicationArea=#Warehouse;
                       Image=TestReport;
                       OnAction=BEGIN
                                  ReportPrint.PrintWhseJnlLine(Rec);
@@ -173,6 +195,9 @@
                       ShortCutKey=F9;
                       CaptionML=[DEU=Registriere&n;
                                  ENU=&Register];
+                      ToolTipML=[DEU="Den betreffenden Lagerplatzposten registrieren, z. B. als Zugang. ";
+                                 ENU="Register the warehouse entry in question, such as a positive adjustment. "];
+                      ApplicationArea=#Warehouse;
                       Promoted=Yes;
                       Image=Confirm;
                       PromotedCategory=Process;
@@ -186,6 +211,9 @@
                       ShortCutKey=Shift+F9;
                       CaptionML=[DEU=Registrieren und d&rucken;
                                  ENU=Register and &Print];
+                      ToolTipML=[DEU="Die Anpassungen der Lagerplatzposten erfassen und eine Übersicht der Änderungen drucken. ";
+                                 ENU="Register the warehouse entry adjustments and print an overview of the changes. "];
+                      ApplicationArea=#Warehouse;
                       Promoted=Yes;
                       Image=ConfirmAndPrint;
                       PromotedCategory=Process;
@@ -206,6 +234,9 @@
                 Lookup=Yes;
                 CaptionML=[DEU=Buch.-Blattname;
                            ENU=Batch Name];
+                ToolTipML=[DEU=Gibt den Namen des Buch.-Blattnamens an, eines personalisierten Buch.-Blattlayouts, auf dem die Erfassung basiert.;
+                           ENU=Specifies the name of the journal batch, a personalized journal layout, that the journal is based on.];
+                ApplicationArea=#Warehouse;
                 SourceExpr=CurrentJnlBatchName;
                 OnValidate=BEGIN
                              CheckName(CurrentJnlBatchName,CurrentLocationCode,Rec);
@@ -223,6 +254,9 @@
                 Lookup=Yes;
                 CaptionML=[DEU=Lagerortcode;
                            ENU=Location Code];
+                ToolTipML=[DEU=Gibt den Code für den Lagerort an, an dem die Lageraktivität erfolgt.;
+                           ENU=Specifies the code for the location where the warehouse activity takes place.];
+                ApplicationArea=#Warehouse;
                 SourceExpr=CurrentLocationCode;
                 TableRelation=Location;
                 Editable=FALSE }
@@ -233,6 +267,7 @@
     { 27  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt das Datum an, an dem die Zeile registriert wurde.;
                            ENU=Specifies the date the line is registered.];
+                ApplicationArea=#Warehouse;
                 SourceExpr="Registering Date" }
 
     { 20  ;2   ;Field     ;
@@ -240,43 +275,36 @@
                            ENU=Whse. Document No.];
                 ToolTipML=[DEU=Gibt die Logistikbelegnummer der Buch.-Blattzeile an.;
                            ENU=Specifies the warehouse document number of the journal line.];
+                ApplicationArea=#Warehouse;
                 SourceExpr="Whse. Document No." }
 
     { 39  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Nummer des Artikels in der Buch.-Blattzeile an.;
                            ENU=Specifies the number of the item on the journal line.];
+                ApplicationArea=#Warehouse;
                 SourceExpr="Item No.";
                 OnValidate=BEGIN
                              GetItem("Item No.",ItemDescription);
                            END;
                             }
 
-    { 5232650;2;Field     ;
-                SourceExpr="Item No. 2" }
-
     { 63  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt den Code der Artikelvariante an.;
-                           ENU=Specifies the code of the item variant.];
+                ToolTipML=[DEU=Gibt die Variante des Artikels in der Zeile an.;
+                           ENU=Specifies the variant of the item on the line.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Variant Code";
                 Visible=FALSE }
-
-    { 5232651;2;Field     ;
-                SourceExpr=Colour }
-
-    { 5232652;2;Field     ;
-                SourceExpr="Size Run" }
-
-    { 5232653;2;Field     ;
-                SourceExpr=Size }
 
     { 10  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Beschreibung des Artikels an.;
                            ENU=Specifies the description of the item.];
+                ApplicationArea=#Warehouse;
                 SourceExpr=Description }
 
     { 46  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Inhalt für das Feld im Fenster "Artikel Buch.-Blatt" an.;
                            ENU=Specifies the same as for the field in the Item Journal window.];
+                ApplicationArea=#ItemTracking;
                 SourceExpr="Serial No.";
                 Visible=FALSE;
                 Editable=SerialNoEditable }
@@ -284,6 +312,7 @@
     { 48  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Inhalt für das Feld im Fenster "Artikel Buch.-Blatt" an.;
                            ENU=Specifies the same as for the field in the Item Journal window.];
+                ApplicationArea=#ItemTracking;
                 SourceExpr="Lot No.";
                 Visible=FALSE;
                 Editable=LotNoEditable }
@@ -291,43 +320,51 @@
     { 6   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Code der Zone an, in der sich der Lagerplatz dieser Zeile befindet.;
                            ENU=Specifies the zone code where the bin on this line is located.];
+                ApplicationArea=#ItemTracking;
                 SourceExpr="Zone Code" }
 
     { 14  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt den Code des Lagerplatzes an, an dem sich die Artikel in der Zeile befinden.;
-                           ENU=Specifies the code of the bin in which the items on the line are located.];
+                ToolTipML=[DEU=Gibt den Lagerplatz an, an dem die Artikel kommissioniert oder eingelagert werden.;
+                           ENU=Specifies the bin where the items are picked or put away.];
+                ApplicationArea=#Warehouse;
                 SourceExpr="Bin Code" }
 
     { 51  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Inhalt für das Feld im Fenster "Artikel Buch.-Blatt" an.;
                            ENU=Specifies the same as for the field in the Item Journal window.];
+                ApplicationArea=#Warehouse;
                 SourceExpr="Qty. (Calculated) (Base)";
                 Visible=FALSE }
 
     { 53  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Inhalt für das Feld im Fenster "Artikel Buch.-Blatt" an.;
                            ENU=Specifies the same as for the field in the Item Journal window.];
+                ApplicationArea=#Warehouse;
                 SourceExpr="Qty. (Phys. Inventory) (Base)";
                 Visible=FALSE }
 
     { 38  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Menge des Lagerplatzartikels an, der berechnet wird, wenn Sie die Funktion "Lagerbestand berechnen" aus dem Logistik Inventur Buch.-Blatt aufrufen.;
                            ENU=Specifies the quantity of the bin item that is calculated when you use the function, Calculate Inventory, in the Whse. Physical Inventory Journal.];
+                ApplicationArea=#Warehouse;
                 SourceExpr="Qty. (Calculated)" }
 
     { 42  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Menge der Artikel am Lagerplatz an, die Sie gezählt haben.;
                            ENU=Specifies the quantity of items in the bin that you have counted.];
+                ApplicationArea=#Warehouse;
                 SourceExpr="Qty. (Phys. Inventory)" }
 
     { 12  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Anzahl der Artikeleinheiten in der Ausgleichserfassung (positiv oder negativ) oder in der Umlagerung an.;
                            ENU=Specifies the number of units of the item in the adjustment (positive or negative) or the reclassification.];
+                ApplicationArea=#Warehouse;
                 SourceExpr=Quantity }
 
     { 67  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt den Code der Maßeinheit für diesen Artikel an.;
-                           ENU=Specifies the code of the unit of measure for this item.];
+                ToolTipML=[DEU=Gibt an, wie eine Einheit des Artikels oder der Ressource gemessen wird (z. B. Stück oder Stunden). Standardmäßig wird der Wert im Feld "Basiseinheitencode" auf der Artikel- oder Ressourcenkarte eingefügt.;
+                           ENU=Specifies how each unit of the item or resource is measured, such as in pieces or hours. By default, the value in the Base Unit of Measure field on the item or resource card is inserted.];
+                ApplicationArea=#Warehouse;
                 SourceExpr="Unit of Measure Code" }
 
     { 2   ;2   ;Field     ;
@@ -335,18 +372,21 @@
                            ENU=Reason Code];
                 ToolTipML=[DEU=Gibt den Ursachencode für die Logistik Buch.-Blattzeile an.;
                            ENU=Specifies the reason code for the warehouse journal line.];
+                ApplicationArea=#Warehouse;
                 SourceExpr="Reason Code";
                 Visible=FALSE }
 
     { 8   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt an, ob die Inventurhäufigkeit für einen Artikel oder für Lagerhaltungsdaten zugewiesen wurde.;
-                           ENU=Indicates whether the physical inventory counting period was assigned to a stockkeeping unit or an item.];
+                           ENU=Specifies whether the physical inventory counting period was assigned to a stockkeeping unit or an item.];
+                ApplicationArea=#Warehouse;
                 SourceExpr="Phys Invt Counting Period Type";
                 Visible=FALSE }
 
     { 19  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt einen Code für die Inventurhäufigkeit an, wenn bei der Erstellung der Zeile die Funktion für die Inventurhäufigkeit verwendet wurde.;
                            ENU=Specifies a code for the physical inventory counting period, if the counting period functionality was used when the line was created.];
+                ApplicationArea=#Warehouse;
                 SourceExpr="Phys Invt Counting Period Code";
                 Visible=FALSE }
 
@@ -360,6 +400,7 @@
                            ENU=Item Description] }
 
     { 23  ;4   ;Field     ;
+                ApplicationArea=#Warehouse;
                 SourceExpr=ItemDescription;
                 Editable=FALSE;
                 ShowCaption=No }
@@ -390,6 +431,7 @@
       SerialNoEditable@19056272 : Boolean INDATASET;
       LotNoEditable@19059315 : Boolean INDATASET;
 
+    [External]
     PROCEDURE SetControls@1();
     BEGIN
       SerialNoEditable := NOT "Phys. Inventory";
@@ -404,9 +446,6 @@
     END;
 
     BEGIN
-    {
-      Fashion WHS - Felder eingeblendet
-    }
     END.
   }
 }

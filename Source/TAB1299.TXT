@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -44,6 +44,7 @@
     VAR
       MultipleMessagesTxt@1000 : TextConst '@@@=Used to show users how many messages is present. Text will be followed by actual messages text. %1 is number of messages.;DEU=%1 Meldung(en);ENU=%1 message(s)';
 
+    [External]
     PROCEDURE MergeMessages@1(BankAccReconciliationLine@1000 : Record 274) : Text;
     VAR
       PaymentMatchingDetails@1001 : Record 1299;
@@ -64,6 +65,7 @@
       EXIT(Message2);
     END;
 
+    [External]
     PROCEDURE CreatePaymentMatchingDetail@2(BankAccReconciliationLine@1000 : Record 274;DetailMessage@1001 : Text[250]);
     BEGIN
       CLEAR(Rec);

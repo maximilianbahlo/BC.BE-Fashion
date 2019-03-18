@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.11.17;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00.00.17501,OPP11.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -89,9 +89,6 @@
                                                    CaptionML=[DEU=Zuordnung vorhanden;
                                                               ENU=Mapping Exists];
                                                    Editable=No }
-    { 5157802;;OPP_Preview         ;Boolean       ;CaptionML=[DEU=OPP_Vorschau;
-                                                              ENU=OPP_Preview];
-                                                   Description=EA }
   }
   KEYS
   {
@@ -176,24 +173,6 @@
     END;
 
     BEGIN
-    {
-      -----------------------------------------------------
-      (c) gbedv, OPplus, All rights reserved
-
-      No.  Date       changed
-      -----------------------------------------------------
-      EA   01.01.11   Extended Application
-                      - New Field
-      -----------------------------------------------------
-      -----------------------------------------------------
-      (c) gbedv, OPplus, All rights reserved
-
-      No.  Date       changed
-      -----------------------------------------------------
-      EA   01.01.11   Extended Application
-                      - Field deleted
-      -----------------------------------------------------
-    }
     END.
   }
 }

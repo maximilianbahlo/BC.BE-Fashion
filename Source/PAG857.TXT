@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=28.01.17;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00.00.15140;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -137,15 +137,15 @@
                 Enabled=EndingDateEnabled }
 
     { 1015;2   ;Field     ;
-                ToolTipML=[DEU=Gibt eine globale Dimension an. Globale Dimensionen sind die Dimensionen, die am häufigsten analysiert werden.;
-                           ENU=Specifies a global dimension. Global dimensions are the dimensions that you analyze most frequently.];
+                ToolTipML=[DEU=Gibt den Code für die globale Dimension an, die für Analysezwecke mit dem Datensatz oder Posten verknüpft ist. Zwei globale Dimensionen, in der Regel für die wichtigsten Aktivitäten des Unternehmens, sind auf allen Karten, Belegen, Berichten und Listen verfügbar.;
+                           ENU=Specifies the code for the global dimension that is linked to the record or entry for analysis purposes. Two global dimensions, typically for the company's most important activities, are available on all cards, documents, reports, and lists.];
                 ApplicationArea=#Suite;
                 SourceExpr="Global Dimension 1 Code";
                 Visible=FALSE }
 
     { 1017;2   ;Field     ;
-                ToolTipML=[DEU=Gibt eine globale Dimension an. Globale Dimensionen sind die Dimensionen, die am häufigsten analysiert werden.;
-                           ENU=Specifies a global dimension. Global dimensions are the dimensions that you analyze most frequently.];
+                ToolTipML=[DEU=Gibt den Code für die globale Dimension an, die für Analysezwecke mit dem Datensatz oder Posten verknüpft ist. Zwei globale Dimensionen, in der Regel für die wichtigsten Aktivitäten des Unternehmens, sind auf allen Karten, Belegen, Berichten und Listen verfügbar.;
+                           ENU=Specifies the code for the global dimension that is linked to the record or entry for analysis purposes. Two global dimensions, typically for the company's most important activities, are available on all cards, documents, reports, and lists.];
                 ApplicationArea=#Suite;
                 SourceExpr="Global Dimension 2 Code";
                 Visible=FALSE }

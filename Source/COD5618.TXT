@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=07.09.12;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW17.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -36,6 +36,7 @@
       Year365Days@1018 : Boolean;
       Text005@1019 : TextConst 'DEU=kann nicht %1 sein, wenn %2 in %4 %5 %3 ist.;ENU=cannot be %1 when %2 is %3 in %4 %5';
 
+    [External]
     PROCEDURE GetTablePercent@1(DeprBookCode@1000 : Code[10];DeprTableCode@1001 : Code[10];FirstUserDefinedDeprDate@1002 : Date;StartingDate@1003 : Date;EndingDate@1004 : Date) : Decimal;
     BEGIN
       CLEARALL;

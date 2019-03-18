@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=21.12.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00.00.19846;
   }
   PROPERTIES
   {
@@ -29,6 +29,9 @@
       { 1900206304;2 ;Action    ;
                       CaptionML=[DEU=Lagerplatzinhaltsübersicht;
                                  ENU=Bin Contents List];
+                      ToolTipML=[DEU=Zeigt den Inhalt des ausgewählten Lagerplatzes sowie die Parameter an, die definieren, wie Artikel im Lagerplatz weitergeleitet werden.;
+                                 ENU=View the contents of the selected bin and the parameters that define how items are routed through the bin.];
+                      ApplicationArea=#Warehouse;
                       Image=BinContent;
                       OnAction=BEGIN
                                  ShowBinContents;
@@ -47,65 +50,76 @@
     { 36  ;2   ;Field     ;
                 ToolTipML=[DEU=Legt die Aktionsart für die Lagerbestandsumlagerungszeile fest.;
                            ENU=Specifies the action type for the inventory movement line.];
+                ApplicationArea=#Warehouse;
                 SourceExpr="Action Type" }
 
     { 12  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt den Wert im Feld mit demselben Namen in der Tabelle "Reg. Lageraktivitätszeile" an.;
-                           ENU=Specifies the same as the field with the same name in the Registered Whse. Activity Line table.];
+                ToolTipML=[DEU=Gibt die Art des Belegs an, auf den sich diese Zeile bezieht.;
+                           ENU=Specifies the type of document that the line relates to.];
                 OptionCaptionML=[DEU=,,,,,,,,,,,FA-Verbrauch,,,,,,,,,Verbrauch für Montage;
                                  ENU=,,,,,,,,,,,Prod. Consumption,,,,,,,,,Assembly Consumption];
+                ApplicationArea=#Warehouse;
                 SourceExpr="Source Document";
                 Visible=FALSE }
 
     { 6   ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt den Wert im Feld mit demselben Namen in der Tabelle "Reg. Lageraktivitätszeile" an.;
-                           ENU=Specifies the same as the field with the same name in the Registered Whse. Activity Line table.];
+                ToolTipML=[DEU=Gibt die Nummer des Quellbelegs an, von dem der Posten stammt.;
+                           ENU=Specifies the number of the source document that the entry originates from.];
+                ApplicationArea=#Warehouse;
                 SourceExpr="Source No.";
                 Visible=FALSE }
 
     { 22  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Wert im Feld mit demselben Namen in der Tabelle "Reg. Lageraktivitätszeile" an.;
                            ENU=Specifies the same as the field with the same name in the Registered Whse. Activity Line table.];
+                ApplicationArea=#Warehouse;
                 SourceExpr="Item No." }
 
     { 2   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Variante des Artikels in der Zeile an.;
                            ENU=Specifies the variant of the item on the line.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Variant Code";
                 Visible=FALSE }
 
     { 30  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Wert im Feld mit demselben Namen in der Tabelle "Reg. Lageraktivitätszeile" an.;
                            ENU=Specifies the same as the field with the same name in the Registered Whse. Activity Line table.];
+                ApplicationArea=#Warehouse;
                 SourceExpr=Description }
 
     { 14  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Seriennummer des Artikels an, der umgelagert wurde.;
                            ENU=Specifies the serial number of the item that was moved.];
+                ApplicationArea=#ItemTracking;
                 SourceExpr="Serial No.";
                 Visible=FALSE }
 
     { 40  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Chargennummer des Artikels an, der umgelagert wurde.;
                            ENU=Specifies the lot number of the item that was moved.];
+                ApplicationArea=#ItemTracking;
                 SourceExpr="Lot No.";
                 Visible=FALSE }
 
     { 60  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt das Ablaufdatum der Seriennummer oder Chargennummer an, die umgelagert wurde.;
                            ENU=Specifies the expiration date of the serial number or lot number that was moved.];
+                ApplicationArea=#ItemTracking;
                 SourceExpr="Expiration Date";
                 Visible=FALSE }
 
     { 4   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Wert im Feld mit demselben Namen in der Tabelle "Reg. Lageraktivitätszeile" an.;
                            ENU=Specifies the same as the field with the same name in the Registered Whse. Activity Line table.];
+                ApplicationArea=#Warehouse;
                 SourceExpr="Location Code";
                 Visible=FALSE }
 
     { 46  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt den Wert im Feld mit demselben Namen in der Tabelle "Reg. Lageraktivitätszeile" an.;
-                           ENU=Specifies the same as the field with the same name in the Registered Whse. Activity Line table.];
+                ToolTipML=[DEU=Gibt den Lagerplatz an, an dem die Artikel kommissioniert oder eingelagert werden.;
+                           ENU=Specifies the bin where the items are picked or put away.];
+                ApplicationArea=#Warehouse;
                 SourceExpr="Bin Code";
                 OnValidate=BEGIN
                              BinCodeOnAfterValidate;
@@ -115,51 +129,60 @@
     { 8   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Regalnummer des Artikels zu Informationszwecken an.;
                            ENU=Specifies the shelf number of the item for informational use.];
+                ApplicationArea=#Warehouse;
                 SourceExpr="Shelf No.";
                 Visible=FALSE }
 
     { 34  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Wert im Feld mit demselben Namen in der Tabelle "Reg. Lageraktivitätszeile" an.;
                            ENU=Specifies the same as the field with the same name in the Registered Whse. Activity Line table.];
+                ApplicationArea=#Warehouse;
                 SourceExpr=Quantity }
 
     { 10  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Wert im Feld mit demselben Namen in der Tabelle "Reg. Lageraktivitätszeile" an.;
                            ENU=Specifies the same as the field with the same name in the Registered Whse. Activity Line table.];
+                ApplicationArea=#Warehouse;
                 SourceExpr="Qty. (Base)";
                 Visible=FALSE }
 
     { 62  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt den Wert im Feld mit demselben Namen in der Tabelle "Reg. Lageraktivitätskopf" an.;
-                           ENU=Specifies the same as the field with the same name in the Registered Whse. Activity Hdr. table.];
+                ToolTipML=[DEU=Gibt das Datum an, an dem die Lageraktivität abgeschlossen sein muss.;
+                           ENU=Specifies the date when the warehouse activity must be completed.];
+                ApplicationArea=#Warehouse;
                 SourceExpr="Due Date" }
 
     { 26  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt den Wert im Feld mit demselben Namen in der Tabelle "Reg. Lageraktivitätszeile" an.;
-                           ENU=Specifies the same as the field with the same name in the Registered Whse. Activity Line table.];
+                ToolTipML=[DEU=Gibt an, wie eine Einheit des Artikels oder der Ressource gemessen wird (z. B. Stück oder Stunden). Standardmäßig wird der Wert im Feld "Basiseinheitencode" auf der Artikel- oder Ressourcenkarte eingefügt.;
+                           ENU=Specifies how each unit of the item or resource is measured, such as in pieces or hours. By default, the value in the Base Unit of Measure field on the item or resource card is inserted.];
+                ApplicationArea=#Warehouse;
                 SourceExpr="Unit of Measure Code" }
 
     { 28  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Wert im Feld mit demselben Namen in der Tabelle "Reg. Lageraktivitätszeile" an.;
                            ENU=Specifies the same as the field with the same name in the Registered Whse. Activity Line table.];
+                ApplicationArea=#Warehouse;
                 SourceExpr="Qty. per Unit of Measure";
                 Visible=FALSE }
 
     { 16  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Art des Ziels an, das mit der registrierten Lagerbestandsumlagerungszeile verknüpft ist.;
                            ENU=Specifies the type of destination that is associated with the registered inventory movement line.];
+                ApplicationArea=#Warehouse;
                 SourceExpr="Destination Type";
                 Visible=FALSE }
 
     { 56  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Wert im Feld mit demselben Namen in der Tabelle "Reg. Lageraktivitätszeile" an.;
                            ENU=Specifies the same as the field with the same name in the Registered Whse. Activity Line table.];
+                ApplicationArea=#Warehouse;
                 SourceExpr="Destination No.";
                 Visible=FALSE }
 
     { 54  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Wert im Feld mit demselben Namen in der Tabelle "Reg. Lageraktivitätszeile" an.;
                            ENU=Specifies the same as the field with the same name in the Registered Whse. Activity Line table.];
+                ApplicationArea=#Warehouse;
                 SourceExpr="Special Equipment Code";
                 Visible=FALSE }
 

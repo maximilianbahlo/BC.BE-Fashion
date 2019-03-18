@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.11.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00.00.14199;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -183,7 +183,7 @@
 
     { 18  ;2   ;Field     ;
                 ApplicationArea=#Basic,#Suite;
-                SourceExpr=MediaRepositoryStandard.Image;
+                SourceExpr=MediaResourcesStandard."Media Reference";
                 Editable=FALSE;
                 ShowCaption=No }
 
@@ -194,7 +194,7 @@
 
     { 20  ;2   ;Field     ;
                 ApplicationArea=#Basic,#Suite;
-                SourceExpr=MediaRepositoryDone.Image;
+                SourceExpr=MediaResourcesDone."Media Reference";
                 Editable=FALSE;
                 ShowCaption=No }
 
@@ -483,9 +483,12 @@
     VAR
       MediaRepositoryStandard@1005 : Record 9400;
       MediaRepositoryDone@1004 : Record 9400;
+      MediaResourcesStandard@1026 : Record 2000000182;
+      MediaResourcesDone@1025 : Record 2000000182;
       TempTenantWebServiceColumns@1001 : TEMPORARY Record 6711;
       TempTenantWebServiceFilter@1003 : TEMPORARY Record 6712;
       AssistedSetup@1020 : Record 1803;
+      ClientTypeManagement@1077 : Codeunit 4;
       CurrentPage@1000 : Integer;
       PublishFlag@1002 : Boolean;
       TopBannerVisible@1006 : Boolean;
@@ -619,10 +622,13 @@
 
     LOCAL PROCEDURE LoadTopBanners@1();
     BEGIN
-      IF MediaRepositoryStandard.GET('AssistedSetup-NoText-400px.png',FORMAT(CURRENTCLIENTTYPE)) AND
-         MediaRepositoryDone.GET('AssistedSetupDone-NoText-400px.png',FORMAT(CURRENTCLIENTTYPE))
+      IF MediaRepositoryStandard.GET('AssistedSetup-NoText-400px.png',FORMAT(ClientTypeManagement.GetCurrentClientType)) AND
+         MediaRepositoryDone.GET('AssistedSetupDone-NoText-400px.png',FORMAT(ClientTypeManagement.GetCurrentClientType))
       THEN
-        TopBannerVisible := MediaRepositoryDone.Image.HASVALUE;
+        IF MediaResourcesStandard.GET(MediaRepositoryStandard."Media Resources Ref") AND
+           MediaResourcesDone.GET(MediaRepositoryDone."Media Resources Ref")
+        THEN
+          TopBannerVisible := MediaResourcesDone."Media Reference".HASVALUE;
     END;
 
     LOCAL PROCEDURE DisplayODataUrl@3() : Text;
@@ -645,12 +651,12 @@
       TenantWebService.VALIDATE(Published,TRUE);
       IF "Object Type" = "Object Type"::Query THEN BEGIN
         ODataServiceRootUrl := GETURL(CLIENTTYPE::ODataV4,COMPANYNAME,OBJECTTYPE::Query,"Object ID",TenantWebService);
-        ODataUrl := ODataUtility.GenerateUrl(ODataServiceRootUrl,TenantWebService."Service Name",ObjectTypeParam::Query);
+        ODataUrl := ODataUtility.GenerateODataV4Url(ODataServiceRootUrl,TenantWebService."Service Name",ObjectTypeParam::Query);
         EXIT(ODataUrl);
       END;
       IF "Object Type" = "Object Type"::Page THEN BEGIN
         ODataServiceRootUrl := GETURL(CLIENTTYPE::ODataV4,COMPANYNAME,OBJECTTYPE::Page,"Object ID",TenantWebService);
-        ODataUrl := ODataUtility.GenerateUrl(ODataServiceRootUrl,TenantWebService."Service Name",ObjectTypeParam::Page);
+        ODataUrl := ODataUtility.GenerateODataV4Url(ODataServiceRootUrl,TenantWebService."Service Name",ObjectTypeParam::Page);
         EXIT(ODataUrl);
       END;
     END;
@@ -665,7 +671,8 @@
       SourceTenantWebService@1008 : Record 2000000168;
       ODataUtility@1004 : Codeunit 6710;
       SelectText@1005 : Text;
-      FilterText@1006 : Text;
+      ODataV3FilterText@1006 : Text;
+      ODataV4FilterText@1009 : Text;
     BEGIN
       TenantWebService.INIT;
       TenantWebService.VALIDATE("Object Type",ObjectTypeLookup);
@@ -732,16 +739,20 @@
       THEN BEGIN
         TenantWebServiceOData.VALIDATE(TenantWebServiceID,TenantWebService.RECORDID);
         ODataUtility.GenerateSelectText(ServiceNameEdit,ObjectTypeLookup,SelectText);
-        ODataUtility.GenerateFilterText(ServiceNameEdit,ObjectTypeLookup,FilterText);
+        ODataUtility.GenerateODataV3FilterText(ServiceNameEdit,ObjectTypeLookup,ODataV3FilterText);
+        ODataUtility.GenerateODataV4FilterText(ServiceNameEdit,ObjectTypeLookup,ODataV4FilterText);
         TenantWebServiceOData.SetOdataSelectClause(SelectText);
-        TenantWebServiceOData.SetOdataFilterClause(FilterText);
+        TenantWebServiceOData.SetOdataFilterClause(ODataV3FilterText);
+        TenantWebServiceOData.SetOdataV4FilterClause(ODataV4FilterText);
         TenantWebServiceOData.INSERT(TRUE)
       END ELSE BEGIN
         TenantWebServiceOData.VALIDATE(TenantWebServiceID,TenantWebService.RECORDID);
         ODataUtility.GenerateSelectText(ServiceNameLookup,ObjectTypeLookup,SelectText);
-        ODataUtility.GenerateFilterText(ServiceNameLookup,ObjectTypeLookup,FilterText);
+        ODataUtility.GenerateODataV3FilterText(ServiceNameLookup,ObjectTypeLookup,ODataV3FilterText);
+        ODataUtility.GenerateODataV4FilterText(ServiceNameLookup,ObjectTypeLookup,ODataV4FilterText);
         TenantWebServiceOData.SetOdataSelectClause(SelectText);
-        TenantWebServiceOData.SetOdataFilterClause(FilterText);
+        TenantWebServiceOData.SetOdataFilterClause(ODataV3FilterText);
+        TenantWebServiceOData.SetOdataV4FilterClause(ODataV4FilterText);
         TenantWebServiceOData.MODIFY(TRUE);
       END;
     END;
@@ -830,9 +841,10 @@
         ERROR(PermissionsErr);
     END;
 
+    [External]
     PROCEDURE EditInExcelVisible@8();
     BEGIN
-      IF CURRENTCLIENTTYPE = CLIENTTYPE::Web THEN
+      IF ClientTypeManagement.GetCurrentClientType = CLIENTTYPE::Web THEN
         ExcelVisible := TRUE;
     END;
 

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=04.08.17;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00.00.17972;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -60,7 +60,7 @@
                       Name=PackageErrors;
                       CaptionML=[DEU=Fehler;
                                  ENU=Errors];
-                      ToolTipML=[DEU=Zeigt eine Liste der Fehler an, die bei der Datenmigration entstanden sind. Wenn Sie beispielsweise einen Debitor in Dynamics NAV importieren und diesem Debitor einen Verkäufer zuordnen, der sich nicht in der Datenbank befindet, wird Ihnen während der Migration ein Fehler ausgegeben. Sie können den Fehler korrigieren, indem Sie die falsche Verkäufer-ID entfernen oder die Informationen zum Verkäufer aktualisieren, sodass die Liste der Verkäufer korrekt und auf dem neuesten Stand ist.;
+                      ToolTipML=[DEU=Zeigt eine Liste der Fehler an, die bei der Datenmigration aufgetreten sind. Wenn Sie beispielsweise einen Debitor in Dynamics NAV importieren und diesem Debitor einen Verkäufer zuordnen, der sich nicht in der Datenbank befindet, wird während der Migration ein Fehler ausgegeben. Sie können den Fehler korrigieren, indem Sie die falsche Verkäufer-ID entfernen oder die Informationen zum Verkäufer aktualisieren, sodass die Liste der Verkäufer korrekt und auf dem neuesten Stand ist.;
                                  ENU=View a list of errors that resulted from the data migration. For example, if you are importing a customer into Dynamics NAV and assign to that customer a salesperson who is not in the database, you get an error during migration. You can fix the error by removing the incorrect salesperson ID or by updating the information about salespeople so that the list of salespeople is correct and up-to-date.];
                       ApplicationArea=#Basic,#Suite;
                       Image=ErrorLog;
@@ -114,7 +114,7 @@
                                  ENU=Get Related Tables];
                       ToolTipML=[DEU=Wählt Tabellen aus, die auf die vorhandenen ausgewählten Tabellen verweisen, die Sie auch dem Konfigurationspaket hinzufügen möchten.;
                                  ENU=Select tables that relate to existing selected tables that you also want to add to the configuration package.];
-                      ApplicationArea=#Basic,#Suite;
+                      ApplicationArea=#Advanced;
                       Image=GetLines;
                       OnAction=VAR
                                  ConfigPackageTable@1000 : Record 8613;
@@ -273,8 +273,8 @@
                 SourceExpr="Delete Recs Before Processing" }
 
     { 12  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt die Codeunit an, die eingerichtet wurde, um Daten zu verarbeiten, bevor Sie diese auf eine Microsoft Dynamics NAV-Datenbank anwenden. Standardmäßig verwendet Microsoft Dynamics NAV die Codeunit 8621.;
-                           ENU=Specifies the codeunit that has been set up to process data before you apply it to a Microsoft Dynamics NAV database. By default, Microsoft Dynamics NAV uses codeunit 8621.];
+                ToolTipML=[DEU=Gibt die Codeunit an, die eingerichtet wurde, um Daten zu verarbeiten, bevor Sie diese auf eine Dynamics NAV-Datenbank anwenden. Standardmäßig verwendet Dynamics NAV die Codeunit 8621.;
+                           ENU=Specifies the codeunit that has been set up to process data before you apply it to a Dynamics NAV database. By default, Dynamics NAV uses codeunit 8621.];
                 ApplicationArea=#Basic,#Suite;
                 BlankZero=Yes;
                 SourceExpr="Processing Report ID";
@@ -352,14 +352,15 @@
                 SourceExpr=Filtered }
 
     { 39  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt die ID der Seite an, die mit der Konfigurationstabelle verknüpft ist. Sie können eine ID aus der Liste im Fenster "Objekte" auswählen.;
-                           ENU=Specifies the ID of the page that is associated with the migration table. You can choose an ID from the list in the Objects window.];
+                ToolTipML=[DEU=Gibt die Nummer der Seite an, die verwendet wird, um das Buch.-Blatt oder Arbeitsblatt anzuzeigen, das die Vorlage verwendet.;
+                           ENU=Specifies the number of the page that is used to show the journal or worksheet that uses the template.];
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr="Page ID" }
 
     { 18  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt eine Bemerkung an, in der Sie eine Beschreibung angeben können.;
                            ENU=Specifies a comment in which you can provide a description];
+                ApplicationArea=#Advanced;
                 SourceExpr=Comments }
 
     { 22  ;2   ;Field     ;

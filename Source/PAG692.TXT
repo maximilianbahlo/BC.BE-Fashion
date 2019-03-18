@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=23.09.13;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW17.10;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -25,6 +25,7 @@
     { 5   ;2   ;Field     ;
                 CaptionML=[DEU=Formatvorlage;
                            ENU=Style Sheet];
+                ApplicationArea=#Advanced;
                 SourceExpr=FileName;
                 OnValidate=VAR
                              TempBlob@1001 : Record 99008535;
@@ -44,6 +45,7 @@
     { 2   ;2   ;Field     ;
                 CaptionML=[DEU=Name;
                            ENU=Name];
+                ApplicationArea=#Advanced;
                 SourceExpr=Description;
                 OnValidate=BEGIN
                              StyleSheet.Name := Description;
@@ -53,6 +55,7 @@
     { 8   ;2   ;Field     ;
                 CaptionML=[DEU=Zielprogramm;
                            ENU=Send-to Program];
+                ApplicationArea=#Advanced;
                 SourceExpr=ApplicationName;
                 OnValidate=BEGIN
                              FindApplication;
@@ -79,6 +82,7 @@
       Text001@1007 : TextConst 'DEU=%1 nicht gefunden.;ENU=No %1 found.';
       Text002@1008 : TextConst 'DEU=Die Datei %1 wurde nicht gefunden.;ENU=The file %1 could not be found.';
 
+    [External]
     PROCEDURE SetObjectID@2(NewObjectType@1000 : Integer;NewObjectID@1001 : Integer;NewApplicationID@1002 : GUID);
     BEGIN
       IF NOT SendToProgram.GET(NewApplicationID) THEN
@@ -96,6 +100,7 @@
       StyleSheet.Date := TODAY;
     END;
 
+    [Internal]
     PROCEDURE GetStyleSheet@1(VAR ReturnStyleSheet@1000 : Record 2000000066);
     BEGIN
       ReturnStyleSheet := StyleSheet;
@@ -127,7 +132,7 @@
         ApplicationName := SendToProgram.Name;
         EXIT;
       END;
-      SendToProgram.SETFILTER(Name,'*@' + ApplicationName + '*');
+      SendToProgram.SETFILTER(Name,'@*' + ApplicationName + '*');
       IF SendToProgram.FINDFIRST THEN BEGIN
         ApplicationName := SendToProgram.Name;
         EXIT;

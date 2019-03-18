@@ -2,15 +2,15 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
     Editable=No;
-    CaptionML=[DEU=Microsoft Dynamics CRM-Einheitengruppen;
-               ENU=Microsoft Dynamics CRM Unit Groups];
+    CaptionML=[DEU=Einheitengruppen - Microsoft Dynamics 365 for Sales;
+               ENU=Unit Groups - Microsoft Dynamics 365 for Sales];
     SourceTable=Table5362;
     SourceTableView=SORTING(Name);
     PageType=List;
@@ -57,20 +57,24 @@
     { 5   ;2   ;Field     ;
                 CaptionML=[DEU=Basiseinheitenname;
                            ENU=Base Unit Name];
-                ToolTipML=[DEU=Gibt die Basiseinheit des Dynamics CRM-Datensatzes an.;
-                           ENU=Specifies the base unit of measure of the Dynamics CRM record.];
+                ToolTipML=[DEU=Gibt die Basiseinheit des Dynamics 365 for Sales-Datensatzes an.;
+                           ENU=Specifies the base unit of measure of the Dynamics 365 for Sales record.];
                 ApplicationArea=#Suite;
                 SourceExpr=BaseUoMName }
 
     { 6   ;2   ;Field     ;
                 CaptionML=[DEU=Status;
                            ENU=Status];
+                ToolTipML=[DEU="Gibt Informationen in Bezug auf die Dynamics 365 for Sales-Verbindung an. ";
+                           ENU="Specifies information related to the Dynamics 365 for Sales connection. "];
                 ApplicationArea=#Suite;
                 SourceExpr=StateCode }
 
     { 7   ;2   ;Field     ;
                 CaptionML=[DEU=Statusgrund;
                            ENU=Status Reason];
+                ToolTipML=[DEU="Gibt Informationen in Bezug auf die Dynamics 365 for Sales-Verbindung an. ";
+                           ENU="Specifies information related to the Dynamics 365 for Sales connection. "];
                 ApplicationArea=#Suite;
                 SourceExpr=StatusCode }
 
@@ -78,8 +82,8 @@
                 Name=Coupled;
                 CaptionML=[DEU=Gekoppelt;
                            ENU=Coupled];
-                ToolTipML=[DEU=Gibt an, ob der Dynamics CRM-Datensatz mit Dynamics NAV gekoppelt ist.;
-                           ENU=Specifies if the Dynamics CRM record is coupled to Dynamics NAV.];
+                ToolTipML=[DEU=Gibt an, ob der Dynamics 365 for Sales-Datensatz an Dynamics NAV gekoppelt ist.;
+                           ENU=Specifies if the Dynamics 365 for Sales record is coupled to Dynamics NAV.];
                 ApplicationArea=#Suite;
                 SourceExpr=Coupled }
 
@@ -91,6 +95,7 @@
       Coupled@1001 : Text;
       FirstColumnStyle@1004 : Text;
 
+    [External]
     PROCEDURE SetCurrentlyCoupledCRMUomschedule@2(CRMUomschedule@1000 : Record 5362);
     BEGIN
       CurrentlyCoupledCRMUomschedule := CRMUomschedule;

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=30.06.17;
+    Date=21.12.17;
     Time=12:00:00;
-    Version List=NAVW110.00.00.17501,NAVDACH10.00.00.17501;
+    Version List=NAVW111.00.00.19846,NAVDACH11.00.00.19846;
   }
   PROPERTIES
   {
@@ -218,7 +218,9 @@
                                     CheckNoText := Text011;
                                 END;
 
-               OnPostDataItem=BEGIN
+               OnPostDataItem=VAR
+                                RecordRestrictionMgt@1000 : Codeunit 1550;
+                              BEGIN
                                 IF NOT TestPrint THEN BEGIN
                                   IF UseCheckNo <> GenJnlLine."Document No." THEN BEGIN
                                     GenJnlLine3.RESET;
@@ -241,6 +243,7 @@
                                     IF GenJnlLine2.FIND('-') THEN BEGIN
                                       HighestLineNo := GenJnlLine2."Line No.";
                                       REPEAT
+                                        RecordRestrictionMgt.CheckRecordHasUsageRestrictions(GenJnlLine2);
                                         IF GenJnlLine2."Line No." > HighestLineNo THEN
                                           HighestLineNo := GenJnlLine2."Line No.";
                                         GenJnlLine3 := GenJnlLine2;
@@ -284,6 +287,8 @@
                                     GenJnlLine3."Reason Code" := GenJnlLine."Reason Code";
                                     GenJnlLine3."Allow Zero-Amount Posting" := TRUE;
                                     GenJnlLine3.INSERT;
+                                    IF CheckGenJournalBatchAndLineIsApproved(GenJnlLine) THEN
+                                      RecordRestrictionMgt.AllowRecordUsage(GenJnlLine3);
                                   END;
                                 END;
 
@@ -980,6 +985,7 @@
       YourDocNoCaptionLbl@4226 : TextConst 'DEU=Ihre Belegnr.;ENU=Your Doc. No.';
       TransportCaptionLbl@2440 : TextConst 'DEU=Transport;ENU=Transport';
 
+    [External]
     PROCEDURE FormatNoText@1(VAR NoText@1000 : ARRAY [2] OF Text[80];No@1001 : Decimal;CurrencyCode@1002 : Code[10]);
     VAR
       PrintExponent@1003 : Boolean;
@@ -1031,6 +1037,7 @@
       NoText[NoTextIndex] := DELCHR(NoText[NoTextIndex] + '*' + AddText,'<');
     END;
 
+    [Internal]
     LOCAL PROCEDURE CustUpdateAmounts@3(VAR CustLedgEntry2@1000 : Record 21;RemainingAmount2@1001 : Decimal);
     VAR
       AmountToApply@1002 : Decimal;
@@ -1098,6 +1105,7 @@
       END;
     END;
 
+    [Internal]
     LOCAL PROCEDURE VendUpdateAmounts@4(VAR VendLedgEntry2@1000 : Record 25;RemainingAmount2@1001 : Decimal);
     VAR
       AmountToApply@1002 : Decimal;
@@ -1168,6 +1176,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE InitTextVariable@5();
     BEGIN
       OnesText[1] := Text032;
@@ -1206,6 +1215,7 @@
       ExponentText[4] := Text061;
     END;
 
+    [External]
     PROCEDURE InitializeRequest@6(BankAcc@1000 : Code[20];LastCheckNo@1001 : Code[20];NewOneCheckPrVend@1002 : Boolean;NewReprintChecks@1003 : Boolean;NewTestPrint@1004 : Boolean;NewPreprintedStub@1005 : Boolean);
     BEGIN
       IF BankAcc <> '' THEN
@@ -1218,6 +1228,7 @@
         END;
     END;
 
+    [Internal]
     LOCAL PROCEDURE ExchangeAmt@7(CurrencyCode@1001 : Code[10];CurrencyCode2@1003 : Code[10];Amount@1002 : Decimal) Amount2 : Decimal;
     BEGIN
       IF (CurrencyCode <> '')  AND (CurrencyCode2 = '') THEN
@@ -1243,6 +1254,7 @@
       EXIT(Decimal2);
     END;
 
+    [External]
     PROCEDURE InputBankAccount@8();
     BEGIN
       IF BankAcc2."No." <> '' THEN BEGIN
@@ -1265,13 +1277,37 @@
       EXIT(1 / Currency."Amount Rounding Precision");
     END;
 
+    LOCAL PROCEDURE CheckGenJournalBatchAndLineIsApproved@15(GenJournalLine@1000 : Record 81) : Boolean;
+    VAR
+      GenJournalBatch@1002 : Record 232;
+    BEGIN
+      GenJournalBatch.GET(GenJournalLine."Journal Template Name",GenJournalLine."Journal Batch Name");
+      EXIT(
+        VerifyRecordIdIsApproved(DATABASE::"Gen. Journal Batch",GenJournalBatch.RECORDID) OR
+        VerifyRecordIdIsApproved(DATABASE::"Gen. Journal Line",GenJournalLine.RECORDID));
+    END;
+
+    LOCAL PROCEDURE VerifyRecordIdIsApproved@19(TableNo@1000 : Integer;RecordId@1001 : RecordID) : Boolean;
+    VAR
+      ApprovalEntry@1002 : Record 454;
+      ApprovalsMgmt@1003 : Codeunit 1535;
+    BEGIN
+      ApprovalEntry.SETRANGE("Table ID",TableNo);
+      ApprovalEntry.SETRANGE("Record ID to Approve",RecordId);
+      ApprovalEntry.SETRANGE(Status,ApprovalEntry.Status::Approved);
+      ApprovalEntry.SETRANGE("Related to Change",FALSE);
+      IF ApprovalEntry.ISEMPTY THEN
+        EXIT(FALSE);
+      EXIT(NOT ApprovalsMgmt.HasOpenOrPendingApprovalEntries(RecordId));
+    END;
+
     BEGIN
     END.
   }
   RDLDATA
   {
     <?xml version="1.0" encoding="utf-8"?>
-<Report xmlns:rd="http://schemas.microsoft.com/SQLServer/reporting/reportdesigner" xmlns="http://schemas.microsoft.com/sqlserver/reporting/2010/01/reportdefinition">
+<Report xmlns="http://schemas.microsoft.com/sqlserver/reporting/2016/01/reportdefinition" xmlns:rd="http://schemas.microsoft.com/SQLServer/reporting/reportdesigner">
   <AutoRefresh>0</AutoRefresh>
   <DataSources>
     <DataSource Name="DataSource">
@@ -4154,7 +4190,7 @@
                                               <Paragraph>
                                                 <TextRuns>
                                                   <TextRun>
-                                                    <Value></Value>
+                                                    <Value />
                                                     <Style>
                                                       <FontSize>7pt</FontSize>
                                                       <Color>Red</Color>
@@ -4192,7 +4228,7 @@ Last(Fields!CompanyAddr8.Value), 1)</Hidden>
                                               <Paragraph>
                                                 <TextRuns>
                                                   <TextRun>
-                                                    <Value></Value>
+                                                    <Value />
                                                     <Style>
                                                       <FontSize>7pt</FontSize>
                                                       <Color>Red</Color>
@@ -4230,7 +4266,7 @@ Last(Fields!ChkToAddr5.Value), 2)</Hidden>
                                               <Paragraph>
                                                 <TextRuns>
                                                   <TextRun>
-                                                    <Value></Value>
+                                                    <Value />
                                                     <Style>
                                                       <FontSize>7pt</FontSize>
                                                       <Color>Red</Color>

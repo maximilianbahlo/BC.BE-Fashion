@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=26.09.17;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00.00.18609;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -14,6 +14,10 @@
     PageType=List;
     PromotedActionCategoriesML=[DEU=Neu,Verarbeiten,Bericht,Excel;
                                 ENU=New,Process,Report,Excel];
+    OnOpenPage=BEGIN
+                 CanRunDotNet := FileMgt.CanRunDotNetOnClient;
+               END;
+
     ActionList=ACTIONS
     {
       { 1900000003;  ;ActionContainer;
@@ -23,6 +27,7 @@
                                  ENU=&Questionnaire];
                       Image=Questionaire }
       { 11      ;2   ;Action    ;
+                      Name=ExportToExcel;
                       Ellipsis=Yes;
                       CaptionML=[DEU=In Excel e&xportieren;
                                  ENU=E&xport to Excel];
@@ -30,6 +35,7 @@
                                  ENU=Export data in the questionnaire to Excel.];
                       ApplicationArea=#Basic,#Suite;
                       Promoted=Yes;
+                      Visible=CanRunDotNet;
                       Image=ExportToExcel;
                       PromotedCategory=Category4;
                       OnAction=BEGIN
@@ -44,6 +50,7 @@
                                END;
                                 }
       { 10      ;2   ;Action    ;
+                      Name=ImportFromExcel;
                       Ellipsis=Yes;
                       CaptionML=[DEU=Aus Excel &importieren;
                                  ENU=&Import from Excel];
@@ -51,6 +58,7 @@
                                  ENU=Import information from Excel into the questionnaire.];
                       ApplicationArea=#Basic,#Suite;
                       Promoted=Yes;
+                      Visible=CanRunDotNet;
                       Image=ImportExcel;
                       PromotedCategory=Category4;
                       OnAction=BEGIN
@@ -183,6 +191,7 @@
       FileName@1005 : Text;
       Text004@1006 : TextConst 'DEU=Der Fragebogen wurde aktualisiert.;ENU=The questionnaire has been updated.';
       Text005@1010 : TextConst 'DEU=Die Antworten wurden übernommen.;ENU=Answers have been applied.';
+      CanRunDotNet@1007 : Boolean;
 
     BEGIN
     END.

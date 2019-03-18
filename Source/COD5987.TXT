@@ -2,15 +2,13 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=23.11.17;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00.00.19421;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
-    Permissions=TableData 49=imd,
-                TableData 356=imd,
-                TableData 357=imd;
+    Permissions=TableData 49=imd;
     OnRun=BEGIN
           END;
 
@@ -38,6 +36,7 @@
       ItemJnlRollRndg@1015 : Boolean;
       ServiceLinePostingDate@1020 : Date;
 
+    [External]
     PROCEDURE Initialize@9(VAR TempServHeader@1000 : Record 5900;TmpConsume@1003 : Boolean;TmpInvoice@1004 : Boolean);
     VAR
       SrcCodeSetup@1001 : Record 242;
@@ -53,6 +52,7 @@
       GenJnlLineExtDocNo := '';
     END;
 
+    [External]
     PROCEDURE Finalize@7();
     BEGIN
       CLEAR(GenJnlPostLine);
@@ -61,17 +61,20 @@
       CLEAR(ServLedgEntryPostSale);
     END;
 
+    [External]
     PROCEDURE SetPostingOptions@23(PassedConsume@1001 : Boolean;PassedInvoice@1002 : Boolean);
     BEGIN
       Consume := PassedConsume;
       Invoice := PassedInvoice;
     END;
 
+    [External]
     PROCEDURE SetItemJnlRollRndg@12(PassedItemJnlRollRndg@1000 : Boolean);
     BEGIN
       ItemJnlRollRndg := PassedItemJnlRollRndg;
     END;
 
+    [External]
     PROCEDURE SetGenJnlLineDocNos@21(DocNo@1001 : Code[20];ExtDocNo@1002 : Code[20]);
     BEGIN
       GenJnlLineDocNo := DocNo;
@@ -99,6 +102,7 @@
           Location.GET(LocationCode);
     END;
 
+    [Internal]
     PROCEDURE PostItemJnlLine@10(VAR ServiceLine@1000 : Record 5902;QtyToBeShipped@1001 : Decimal;QtyToBeShippedBase@1002 : Decimal;QtyToBeConsumed@1016 : Decimal;QtyToBeConsumedBase@1017 : Decimal;QtyToBeInvoiced@1003 : Decimal;QtyToBeInvoicedBase@1004 : Decimal;ItemLedgShptEntryNo@1005 : Integer;VAR TrackingSpecification@1009 : Record 336;VAR TempTrackingSpecificationInv@1024 : Record 336;VAR TempHandlingSpecification@1023 : Record 336;VAR TempTrackingSpecification@1008 : TEMPORARY Record 336;VAR ServShptHeader@1006 : Record 5990;ServShptLineDocNo@1022 : Code[20]) : Integer;
     VAR
       ItemJnlLine@1014 : Record 83;
@@ -121,8 +125,7 @@
         CopyFromServHeader(ServiceHeader);
         CopyFromServLine(ServiceLine);
 
-        "Serial No." := TrackingSpecification."Serial No.";
-        "Lot No." := TrackingSpecification."Lot No.";
+        CopyTrackingFromSpec(TrackingSpecification);
 
         IF QtyToBeShipped = 0 THEN BEGIN
           IF ServiceLine."Document Type" = ServiceLine."Document Type"::"Credit Memo" THEN
@@ -302,6 +305,7 @@
       END;
     END;
 
+    [Internal]
     PROCEDURE PostInvoicePostBufferLine@2(VAR InvoicePostBuffer@1002 : Record 49;DocType@1003 : Integer;DocNo@1004 : Code[20];ExtDocNo@1005 : Code[20]);
     VAR
       GenJnlLine@1000 : Record 81;
@@ -322,6 +326,7 @@
       END;
     END;
 
+    [Internal]
     PROCEDURE PostCustomerEntry@3(VAR TotalServiceLine@1004 : Record 5902;VAR TotalServiceLineLCY@1005 : Record 5902;DocType@1003 : Integer;DocNo@1002 : Code[20];ExtDocNo@1001 : Code[20]);
     VAR
       GenJnlLine@1000 : Record 81;
@@ -354,6 +359,7 @@
       END;
     END;
 
+    [Internal]
     PROCEDURE PostBalancingEntry@11(VAR TotalServiceLine@1002 : Record 5902;VAR TotalServiceLineLCY@1006 : Record 5902;DocType@1005 : Integer;DocNo@1004 : Code[20];ExtDocNo@1003 : Code[20]);
     VAR
       CustLedgEntry@1000 : Record 21;
@@ -403,6 +409,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE PostResJnlLineShip@8(VAR ServiceLine@1002 : Record 5902;DocNo@1003 : Code[20];ExtDocNo@1004 : Code[20]);
     VAR
       ResJnlLine@1000 : Record 207;
@@ -419,6 +426,7 @@
       TimeSheetMgt.CreateTSLineFromServiceLine(ServiceLine,GenJnlLineDocNo,TRUE);
     END;
 
+    [External]
     PROCEDURE PostResJnlLineUndoUsage@24(VAR ServiceLine@1002 : Record 5902;DocNo@1003 : Code[20];ExtDocNo@1004 : Code[20]);
     VAR
       ResJnlLine@1000 : Record 207;
@@ -430,6 +438,7 @@
         ServiceLine.Amount / ServiceLine."Qty. to Invoice",-ServiceLine.Amount);
     END;
 
+    [External]
     PROCEDURE PostResJnlLineSale@66(VAR ServiceLine@1002 : Record 5902;DocNo@1003 : Code[20];ExtDocNo@1004 : Code[20]);
     VAR
       ResJnlLine@1000 : Record 207;
@@ -440,6 +449,7 @@
         -ServiceLine.Amount / ServiceLine.Quantity,-ServiceLine.Amount);
     END;
 
+    [External]
     PROCEDURE PostResJnlLineConsume@22(VAR ServiceLine@1002 : Record 5902;VAR ServShptHeader@1005 : Record 5990);
     VAR
       ResJnlLine@1004 : Record 207;
@@ -455,7 +465,7 @@
       TimeSheetMgt.CreateTSLineFromServiceLine(ServiceLine,GenJnlLineDocNo,FALSE);
     END;
 
-    LOCAL PROCEDURE PostResJnlLine@4(ServiceHeader@1001 : Record 5900;ServiceLine@1010 : Record 5902;DocNo@1002 : Code[20];ExtDocNo@1003 : Code[35];SrcCode@1004 : Code[10];PostingNoSeries@1005 : Code[10];EntryType@1006 : Option;Qty@1007 : Decimal;UnitPrice@1008 : Decimal;TotalPrice@1009 : Decimal);
+    LOCAL PROCEDURE PostResJnlLine@4(ServiceHeader@1001 : Record 5900;ServiceLine@1010 : Record 5902;DocNo@1002 : Code[20];ExtDocNo@1003 : Code[35];SrcCode@1004 : Code[10];PostingNoSeries@1005 : Code[20];EntryType@1006 : Option;Qty@1007 : Decimal;UnitPrice@1008 : Decimal;TotalPrice@1009 : Decimal);
     VAR
       ResJnlLine@1000 : Record 207;
     BEGIN
@@ -476,33 +486,39 @@
       END;
     END;
 
+    [External]
     PROCEDURE InitServiceRegister@19(VAR NextServLedgerEntryNo@1000 : Integer;VAR NextWarrantyLedgerEntryNo@1001 : Integer);
     BEGIN
       ServLedgEntryPostSale.InitServiceRegister(NextServLedgerEntryNo,NextWarrantyLedgerEntryNo);
     END;
 
+    [External]
     PROCEDURE FinishServiceRegister@14(VAR nextServEntryNo@1000 : Integer;VAR nextWarrantyEntryNo@1001 : Integer);
     BEGIN
       ServLedgEntryPostSale.FinishServiceRegister(nextServEntryNo,nextWarrantyEntryNo);
     END;
 
+    [Internal]
     PROCEDURE InsertServLedgerEntry@6(VAR NextEntryNo@1002 : Integer;VAR ServiceHeader@1006 : Record 5900;VAR ServiceLine@1000 : Record 5902;VAR ServItemLine@1003 : Record 5901;Qty@1001 : Decimal;DocNo@1005 : Code[20]) : Integer;
     BEGIN
       EXIT(
         ServLedgEntryPostSale.InsertServLedgerEntry(NextEntryNo,ServiceHeader,ServiceLine,ServItemLine,Qty,DocNo));
     END;
 
+    [Internal]
     PROCEDURE InsertServLedgerEntrySale@16(VAR passedNextEntryNo@1005 : Integer;VAR ServHeader@1004 : Record 5900;VAR ServLine@1003 : Record 5902;VAR ServItemLine@1006 : Record 5901;Qty@1002 : Decimal;QtyToCharge@1001 : Decimal;GenJnlLineDocNo@1000 : Code[20];DocLineNo@1007 : Integer);
     BEGIN
       ServLedgEntryPostSale.InsertServLedgerEntrySale(
         passedNextEntryNo,ServHeader,ServLine,ServItemLine,Qty,QtyToCharge,GenJnlLineDocNo,DocLineNo);
     END;
 
+    [Internal]
     PROCEDURE CreateCreditEntry@20(VAR passedNextEntryNo@1003 : Integer;VAR ServHeader@1002 : Record 5900;VAR ServLine@1001 : Record 5902;GenJnlLineDocNo@1000 : Code[20]);
     BEGIN
       ServLedgEntryPostSale.CreateCreditEntry(passedNextEntryNo,ServHeader,ServLine,GenJnlLineDocNo);
     END;
 
+    [Internal]
     PROCEDURE InsertWarrantyLedgerEntry@1(VAR NextWarrantyEntryNo@1001 : Integer;VAR ServiceHeader@1002 : Record 5900;VAR ServiceLine@1000 : Record 5902;VAR ServItemLine@1003 : Record 5901;Qty@1006 : Decimal;GenJnlLineDocNo@1005 : Code[20]) : Integer;
     BEGIN
       EXIT(
@@ -510,11 +526,13 @@
           NextWarrantyEntryNo,ServiceHeader,ServiceLine,ServItemLine,Qty,GenJnlLineDocNo));
     END;
 
+    [External]
     PROCEDURE CalcSLEDivideAmount@18(Qty@1000 : Decimal;VAR passedServHeader@1001 : Record 5900;VAR passedTempServLine@1002 : Record 5902;VAR passedVATAmountLine@1003 : Record 290);
     BEGIN
       ServLedgEntryPostSale.CalcDivideAmount(Qty,passedServHeader,passedTempServLine,passedVATAmountLine);
     END;
 
+    [External]
     PROCEDURE TestSrvCostDirectPost@13(ServLineNo@1000 : Code[20]);
     VAR
       ServCost@1001 : Record 5905;
@@ -525,6 +543,7 @@
       GLAcc.TESTFIELD("Direct Posting",TRUE);
     END;
 
+    [External]
     PROCEDURE TestGLAccDirectPost@15(ServLineNo@1000 : Code[20]);
     VAR
       GLAcc@1001 : Record 15;
@@ -533,6 +552,7 @@
       GLAcc.TESTFIELD("Direct Posting",TRUE);
     END;
 
+    [External]
     PROCEDURE CollectValueEntryRelation@5(VAR PassedValueEntryRelation@1000 : Record 6508;RowId@1001 : Text[100]);
     BEGIN
       TempValueEntryRelation.RESET;
@@ -548,6 +568,7 @@
       TempValueEntryRelation.DELETEALL;
     END;
 
+    [Internal]
     PROCEDURE PostJobJnlLine@38(VAR ServHeader@1004 : Record 5900;ServLine@1012 : Record 5902;QtyToBeConsumed@1018 : Decimal) : Boolean;
     VAR
       JobJnlLine@1000 : Record 210;
@@ -661,6 +682,7 @@
       EXIT(TRUE);
     END;
 
+    [External]
     PROCEDURE SetPostingDate@39(PostingDate@1000 : Date);
     BEGIN
       ServiceLinePostingDate := PostingDate;

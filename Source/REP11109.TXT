@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVDACH10.00;
+    Version List=NAVDACH11.00;
   }
   PROPERTIES
   {
@@ -218,12 +218,16 @@
       { 1160000;2;Field     ;
                   CaptionML=[DEU=Startdatum;
                              ENU=Starting Date];
+                  ToolTipML=[DEU=Gibt das Datum an, ab dem Informationen für den Bericht oder die Stapelverarbeitung verarbeitet werden.;
+                             ENU=Specifies the date from which the report or batch job processes information.];
                   ApplicationArea=#Basic,#Suite;
                   SourceExpr=FromDate }
 
       { 1160002;2;Field     ;
                   CaptionML=[DEU=Enddatum;
                              ENU=Ending Date];
+                  ToolTipML=[DEU=Gibt das letzte Datum an, für das der Bericht Daten enthält.;
+                             ENU=Specifies the last date that the report includes data for.];
                   ApplicationArea=#Basic,#Suite;
                   SourceExpr=ToDate }
 
@@ -231,6 +235,8 @@
                   Name=FileName;
                   CaptionML=[DEU=Dateiname;
                              ENU=File Name];
+                  ToolTipML=[DEU=Gibt die Daten gemäß Paragraph 131 an.;
+                             ENU=Specifies data according to the Paragraph 131 requirements.];
                   ApplicationArea=#All;
                   SourceExpr=Filename;
                   Visible=FileNameVisible;
@@ -284,7 +290,7 @@
   RDLDATA
   {
     <?xml version="1.0" encoding="utf-8"?>
-<Report xmlns:rd="http://schemas.microsoft.com/SQLServer/reporting/reportdesigner" xmlns="http://schemas.microsoft.com/sqlserver/reporting/2010/01/reportdefinition">
+<Report xmlns="http://schemas.microsoft.com/sqlserver/reporting/2016/01/reportdefinition" xmlns:rd="http://schemas.microsoft.com/SQLServer/reporting/reportdesigner">
   <AutoRefresh>0</AutoRefresh>
   <DataSources>
     <DataSource Name="DataSource">

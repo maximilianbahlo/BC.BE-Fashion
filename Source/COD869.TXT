@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -23,6 +23,7 @@
       TextNegative@1014 : TextConst 'DEU=Negativ;ENU=Negative';
       Text001@1009 : TextConst 'DEU=Aktivieren Sie im Fenster ''Cashflowplanung'' das Kontrollkästchen ''In Diagramm im Rollencenter anzeigen'', um das Diagramm im Rollencenter anzuzeigen.;ENU=Select the "Show in Chart on Role Center" field in the Cash Flow Forecast window to display the chart on the Role Center.';
 
+    [External]
     PROCEDURE OnOpenPage@3(VAR CashFlowChartSetup@1000 : Record 869);
     BEGIN
       WITH CashFlowChartSetup DO
@@ -37,6 +38,7 @@
         END;
     END;
 
+    [Internal]
     PROCEDURE DrillDown@4(VAR BusChartBuf@1002 : Record 485);
     VAR
       ToDate@1003 : Date;
@@ -78,6 +80,7 @@
         END;
     END;
 
+    [Internal]
     PROCEDURE UpdateData@6(VAR BusChartBuf@1004 : Record 485) : Boolean;
     VAR
       BusChartMapColumn@1005 : Record 486;
@@ -194,6 +197,7 @@
       EXIT(CashFlowForecast.GetEntryDate(Which));
     END;
 
+    [Internal]
     PROCEDURE CollectSourceTypes@1(CashFlowForecast@1000 : Record 840;VAR BusChartBuf@1001 : Record 485) : Integer;
     VAR
       CFForecastEntry@1004 : Record 847;
@@ -224,6 +228,7 @@
       EXIT(Index);
     END;
 
+    [Internal]
     PROCEDURE CollectAccounts@11(CashFlowForecast@1000 : Record 840;VAR BusChartBuf@1001 : Record 485) : Integer;
     VAR
       CFForecastEntry@1004 : Record 847;
@@ -254,6 +259,7 @@
       EXIT(Index);
     END;
 
+    [Internal]
     PROCEDURE CollectPosNeg@10(CashFlowForecast@1000 : Record 840;VAR BusChartBuf@1009 : Record 485) : Integer;
     VAR
       CFForecastEntry@1004 : Record 847;

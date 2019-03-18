@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -28,7 +28,10 @@
                ReqFilterFields=No. }
 
     { 3   ;1   ;Column  ;COMPANYNAME         ;
-               SourceExpr=COMPANYNAME }
+               SourceExpr=COMPANYPROPERTY.DISPLAYNAME }
+
+    { 50  ;1   ;Column  ;ShowLines           ;
+               SourceExpr=ShowDetails }
 
     { 5   ;1   ;Column  ;CurrReport_PAGENO   ;
                SourceExpr=CurrReport.PAGENO }
@@ -98,9 +101,81 @@
                                CurrReport.CREATETOTALS(Amount);
                              END;
 
-               OnAfterGetRecord=BEGIN
+               OnAfterGetRecord=VAR
+                                  PurchInvLine@1006 : Record 123;
+                                  SalesInvoiceLine@1005 : Record 113;
+                                  PurchCrMemoLine@1004 : Record 125;
+                                  SalesCrMemoLine@1003 : Record 115;
+                                  PurchInvHeader@1002 : Record 122;
+                                  PurchCrMemoHdr@1007 : Record 124;
+                                  SalesInvoiceHeader@1008 : Record 112;
+                                  SalesCrMemoHeader@1009 : Record 114;
+                                  CurrancyFactor@1001 : Decimal;
+                                BEGIN
                                   IF NOT GLAcc.GET("G/L Account No.") THEN
                                     GLAcc.INIT;
+
+                                  DetailedVATAmount := "VAT Amount";
+
+                                  IF NOT ShowDetails THEN
+                                    EXIT;
+
+                                  "Purch. Inv. Line".DELETEALL;
+
+                                  PurchInvLine.SETRANGE("Document No.","Document No.");
+                                  PurchInvLine.SETRANGE("No.","G/L Account No.");
+                                  PurchInvLine.SETRANGE("VAT Prod. Posting Group","VAT Prod. Posting Group");
+                                  IF PurchInvLine.FINDSET THEN BEGIN
+                                    IF NOT PurchInvHeader.GET("Document No.") THEN
+                                      EXIT;
+                                    CurrancyFactor := SetCurrancyFactor(PurchInvHeader."Currency Factor");
+                                    Amount := 0;
+                                    REPEAT
+                                      PopulateRecFromPurchInvLine(PurchInvLine,CurrancyFactor,PurchInvHeader."Prices Including VAT");
+                                    UNTIL PurchInvLine.NEXT = 0;
+                                    EXIT;
+                                  END;
+
+                                  PurchCrMemoLine.SETRANGE("Document No.","Document No.");
+                                  PurchCrMemoLine.SETRANGE("No.","G/L Account No.");
+                                  PurchCrMemoLine.SETRANGE("VAT Prod. Posting Group","VAT Prod. Posting Group");
+                                  IF PurchCrMemoLine.FINDSET THEN BEGIN
+                                    IF NOT PurchCrMemoHdr.GET("Document No.") THEN
+                                      EXIT;
+                                    CurrancyFactor := SetCurrancyFactor(PurchCrMemoHdr."Currency Factor");
+                                    Amount := 0;
+                                    REPEAT
+                                      PopulateRecFromPurchCrMemoLine(PurchCrMemoLine,CurrancyFactor,PurchCrMemoHdr."Prices Including VAT");
+                                    UNTIL PurchCrMemoLine.NEXT = 0;
+                                    EXIT;
+                                  END;
+
+                                  SalesInvoiceLine.SETRANGE("Document No.","Document No.");
+                                  SalesInvoiceLine.SETRANGE("No.","G/L Account No.");
+                                  SalesInvoiceLine.SETRANGE("VAT Prod. Posting Group","VAT Prod. Posting Group");
+                                  IF SalesInvoiceLine.FINDSET THEN BEGIN
+                                    IF NOT SalesInvoiceHeader.GET("Document No.") THEN
+                                      EXIT;
+                                    CurrancyFactor := SetCurrancyFactor(SalesInvoiceHeader."Currency Factor");
+                                    Amount := 0;
+                                    REPEAT
+                                      PopulateRecFromSalesInvoiceLine(SalesInvoiceLine,CurrancyFactor,SalesInvoiceHeader."Prices Including VAT");
+                                    UNTIL SalesInvoiceLine.NEXT = 0;
+                                    EXIT;
+                                  END;
+
+                                  SalesCrMemoLine.SETRANGE("Document No.","Document No.");
+                                  SalesCrMemoLine.SETRANGE("No.","G/L Account No.");
+                                  SalesCrMemoLine.SETRANGE("VAT Prod. Posting Group","VAT Prod. Posting Group");
+                                  IF SalesCrMemoLine.FINDSET THEN BEGIN
+                                    IF NOT SalesCrMemoHeader.GET("Document No.") THEN
+                                      EXIT;
+                                    CurrancyFactor := SetCurrancyFactor(SalesCrMemoHeader."Currency Factor");
+                                    Amount := 0;
+                                    REPEAT
+                                      PopulateRecFromSalesCrMemoLine(SalesCrMemoLine,CurrancyFactor,SalesCrMemoHeader."Prices Including VAT");
+                                    UNTIL SalesCrMemoLine.NEXT = 0;
+                                  END;
                                 END;
                                  }
 
@@ -123,7 +198,8 @@
                SourceExpr=Description }
 
     { 34  ;2   ;Column  ;G_L_Entry__VAT_Amount_;
-               SourceExpr="VAT Amount" }
+               SourceExpr=DetailedVATAmount;
+               AutoCalcField=Yes }
 
     { 35  ;2   ;Column  ;G_L_Entry__Gen__Posting_Type_;
                SourceExpr="Gen. Posting Type" }
@@ -146,6 +222,31 @@
     { 40  ;2   ;Column  ;G_L_Entry_Amount_Control41Caption;
                SourceExpr=G_L_Entry_Amount_Control41CaptionLbl }
 
+    { 5707;2   ;DataItem;                    ;
+               DataItemTable=Table123;
+               OnAfterGetRecord=BEGIN
+                                  DetailedVATAmount := "Amount Including VAT" - "VAT Base Amount";
+                                END;
+
+               DataItemLink=Document No.=FIELD(Document No.),
+                            No.=FIELD(G/L Account No.);
+               Temporary=Yes }
+
+    { 49  ;3   ;Column  ;Purch__Inv__Line_Description;
+               SourceExpr=Description }
+
+    { 48  ;3   ;Column  ;Purch__Inv__Line_Amount;
+               SourceExpr=Amount }
+
+    { 47  ;3   ;Column  ;Purch__Inv__Line_Document_No_;
+               SourceExpr="Document No." }
+
+    { 46  ;3   ;Column  ;Purch__Inv__Line_Line_No_;
+               SourceExpr="Line No." }
+
+    { 45  ;3   ;Column  ;Purch__Inv__Line_No_;
+               SourceExpr="No." }
+
   }
   REQUESTPAGE
   {
@@ -154,6 +255,23 @@
     }
     CONTROLS
     {
+      { 1   ;    ;Container ;
+                  Name=Options;
+                  ContainerType=ContentArea }
+
+      { 3   ;1   ;Group     ;
+                  CaptionML=[DEU=Optionen;
+                             ENU=Options] }
+
+      { 2   ;2   ;Field     ;
+                  Name=ShowDetails;
+                  CaptionML=[DEU=Details anzeigen;
+                             ENU=Show details];
+                  ToolTipML=[DEU=Legt fest, ob der Bericht alle Positionen im Detail anzeigt.;
+                             ENU=Specifies if the report displays all lines in detail.];
+                  ApplicationArea=#Basic,#Suite;
+                  SourceExpr=ShowDetails }
+
     }
   }
   LABELS
@@ -175,6 +293,77 @@
       G_L_Register__No__CaptionLbl@3124 : TextConst 'DEU=Journalnr.;ENU=Register No.';
       TotalCaptionLbl@1909 : TextConst 'DEU=Gesamt;ENU=Total';
       G_L_Entry_Amount_Control41CaptionLbl@5122 : TextConst 'DEU=Gesamt;ENU=Total';
+      ShowDetails@1002 : Boolean;
+      DetailedVATAmount@1003 : Decimal;
+
+    LOCAL PROCEDURE PopulateRecFromPurchInvLine@24(PurchInvLine@1001 : Record 123;CurrancyFactor@1000 : Decimal;PricesInclVAT@1002 : Boolean);
+    BEGIN
+      IF PricesInclVAT THEN
+        PurchInvLine.Amount := ROUND(PurchInvLine."VAT Base Amount" / CurrancyFactor)
+      ELSE
+        PurchInvLine.Amount := ROUND(PurchInvLine."Line Amount" / CurrancyFactor);
+      "Purch. Inv. Line".INIT;
+      "Purch. Inv. Line".TRANSFERFIELDS(PurchInvLine);
+      "Purch. Inv. Line".INSERT;
+    END;
+
+    LOCAL PROCEDURE PopulateRecFromPurchCrMemoLine@31(PurchCrMemoLine@1001 : Record 125;CurrancyFactor@1000 : Decimal;PricesInclVAT@1002 : Boolean);
+    BEGIN
+      "Purch. Inv. Line".INIT;
+      IF PricesInclVAT THEN
+        PurchCrMemoLine.Amount := ROUND(PurchCrMemoLine."VAT Base Amount" / CurrancyFactor)
+      ELSE
+        PurchCrMemoLine.Amount := ROUND(PurchCrMemoLine."Line Amount" / CurrancyFactor);
+      "Purch. Inv. Line".Description := PurchCrMemoLine.Description;
+      "Purch. Inv. Line".Amount := -PurchCrMemoLine.Amount;
+      "Purch. Inv. Line"."Document No." := PurchCrMemoLine."Document No.";
+      "Purch. Inv. Line"."Line No." := PurchCrMemoLine."Line No.";
+      "Purch. Inv. Line"."No." := PurchCrMemoLine."No.";
+      "Purch. Inv. Line"."Amount Including VAT" := -PurchCrMemoLine."Amount Including VAT";
+      "Purch. Inv. Line"."VAT Base Amount" := -PurchCrMemoLine."VAT Base Amount";
+      "Purch. Inv. Line".INSERT;
+    END;
+
+    LOCAL PROCEDURE PopulateRecFromSalesInvoiceLine@33(SalesInvoiceLine@1001 : Record 113;CurrancyFactor@1000 : Decimal;PricesInclVAT@1002 : Boolean);
+    BEGIN
+      "Purch. Inv. Line".INIT;
+      IF PricesInclVAT THEN
+        SalesInvoiceLine.Amount := ROUND(SalesInvoiceLine."VAT Base Amount" / CurrancyFactor)
+      ELSE
+        SalesInvoiceLine.Amount := ROUND(SalesInvoiceLine."Line Amount" / CurrancyFactor);
+      "Purch. Inv. Line".Description := SalesInvoiceLine.Description;
+      "Purch. Inv. Line".Amount := -SalesInvoiceLine.Amount;
+      "Purch. Inv. Line"."Document No." := SalesInvoiceLine."Document No.";
+      "Purch. Inv. Line"."Line No." := SalesInvoiceLine."Line No.";
+      "Purch. Inv. Line"."No." := SalesInvoiceLine."No.";
+      "Purch. Inv. Line"."Amount Including VAT" := -SalesInvoiceLine."Amount Including VAT";
+      "Purch. Inv. Line"."VAT Base Amount" := -SalesInvoiceLine."VAT Base Amount";
+      "Purch. Inv. Line".INSERT;
+    END;
+
+    LOCAL PROCEDURE PopulateRecFromSalesCrMemoLine@34(SalesCrMemoLine@1001 : Record 115;CurrancyFactor@1000 : Decimal;PricesInclVAT@1002 : Boolean);
+    BEGIN
+      "Purch. Inv. Line".INIT;
+      IF PricesInclVAT THEN
+        SalesCrMemoLine.Amount := ROUND(SalesCrMemoLine."VAT Base Amount" / CurrancyFactor)
+      ELSE
+        SalesCrMemoLine.Amount := ROUND(SalesCrMemoLine."Line Amount" / CurrancyFactor);
+      "Purch. Inv. Line".Description := SalesCrMemoLine.Description;
+      "Purch. Inv. Line".Amount := SalesCrMemoLine.Amount;
+      "Purch. Inv. Line"."Document No." := SalesCrMemoLine."Document No.";
+      "Purch. Inv. Line"."Line No." := SalesCrMemoLine."Line No.";
+      "Purch. Inv. Line"."No." := SalesCrMemoLine."No.";
+      "Purch. Inv. Line"."Amount Including VAT" := SalesCrMemoLine."Amount Including VAT";
+      "Purch. Inv. Line"."VAT Base Amount" := SalesCrMemoLine."VAT Base Amount";
+      "Purch. Inv. Line".INSERT;
+    END;
+
+    LOCAL PROCEDURE SetCurrancyFactor@50(HeaderCurrancyFactor@1001 : Decimal) : Decimal;
+    BEGIN
+      IF HeaderCurrancyFactor = 0 THEN
+        EXIT(1);
+      EXIT(HeaderCurrancyFactor);
+    END;
 
     BEGIN
     END.
@@ -182,7 +371,7 @@
   RDLDATA
   {
     <?xml version="1.0" encoding="utf-8"?>
-<Report xmlns:rd="http://schemas.microsoft.com/SQLServer/reporting/reportdesigner" xmlns="http://schemas.microsoft.com/sqlserver/reporting/2010/01/reportdefinition">
+<Report xmlns="http://schemas.microsoft.com/sqlserver/reporting/2016/01/reportdefinition" xmlns:rd="http://schemas.microsoft.com/SQLServer/reporting/reportdesigner">
   <AutoRefresh>0</AutoRefresh>
   <DataSources>
     <DataSource Name="DataSource">
@@ -203,6 +392,9 @@
       <Fields>
         <Field Name="COMPANYNAME">
           <DataField>COMPANYNAME</DataField>
+        </Field>
+        <Field Name="ShowLines">
+          <DataField>ShowLines</DataField>
         </Field>
         <Field Name="CurrReport_PAGENO">
           <DataField>CurrReport_PAGENO</DataField>
@@ -315,6 +507,24 @@
         <Field Name="G_L_Entry_Amount_Control41Caption">
           <DataField>G_L_Entry_Amount_Control41Caption</DataField>
         </Field>
+        <Field Name="Purch__Inv__Line_Description">
+          <DataField>Purch__Inv__Line_Description</DataField>
+        </Field>
+        <Field Name="Purch__Inv__Line_Amount">
+          <DataField>Purch__Inv__Line_Amount</DataField>
+        </Field>
+        <Field Name="Purch__Inv__Line_AmountFormat">
+          <DataField>Purch__Inv__Line_AmountFormat</DataField>
+        </Field>
+        <Field Name="Purch__Inv__Line_Document_No_">
+          <DataField>Purch__Inv__Line_Document_No_</DataField>
+        </Field>
+        <Field Name="Purch__Inv__Line_Line_No_">
+          <DataField>Purch__Inv__Line_Line_No_</DataField>
+        </Field>
+        <Field Name="Purch__Inv__Line_No_">
+          <DataField>Purch__Inv__Line_No_</DataField>
+        </Field>
       </Fields>
       <rd:DataSetInfo>
         <rd:DataSetName>DataSet</rd:DataSetName>
@@ -327,49 +537,102 @@
     <ReportSection>
       <Body>
         <ReportItems>
+          <Textbox Name="GLRegFilter">
+            <KeepTogether>true</KeepTogether>
+            <Paragraphs>
+              <Paragraph>
+                <TextRuns>
+                  <TextRun>
+                    <Value>=First(Fields!GLRegFilter.Value)</Value>
+                    <Style>
+                      <FontSize>7pt</FontSize>
+                      <Color>Red</Color>
+                    </Style>
+                  </TextRun>
+                </TextRuns>
+                <Style />
+              </Paragraph>
+            </Paragraphs>
+            <Left>16.50794cm</Left>
+            <Height>0.423cm</Height>
+            <Width>0.31746cm</Width>
+            <Visibility>
+              <Hidden>true</Hidden>
+            </Visibility>
+            <Style>
+              <VerticalAlign>Middle</VerticalAlign>
+            </Style>
+          </Textbox>
+          <Textbox Name="G_L_Register__TABLECAPTION__________GLRegFilter">
+            <KeepTogether>true</KeepTogether>
+            <Paragraphs>
+              <Paragraph>
+                <TextRuns>
+                  <TextRun>
+                    <Value>=First(Fields!G_L_Register__TABLECAPTION__________GLRegFilter.Value)</Value>
+                    <Style>
+                      <FontSize>7pt</FontSize>
+                    </Style>
+                  </TextRun>
+                </TextRuns>
+                <Style />
+              </Paragraph>
+            </Paragraphs>
+            <Top>0.423cm</Top>
+            <Height>0.423cm</Height>
+            <Width>18.09524cm</Width>
+            <ZIndex>1</ZIndex>
+            <Visibility>
+              <Hidden>=iif(Fields!GLRegFilter.Value="",true,false)</Hidden>
+            </Visibility>
+            <DataElementOutput>NoOutput</DataElementOutput>
+            <Style>
+              <VerticalAlign>Middle</VerticalAlign>
+            </Style>
+          </Textbox>
           <Tablix Name="Table1">
             <TablixBody>
               <TablixColumns>
                 <TablixColumn>
-                  <Width>0.7874in</Width>
+                  <Width>2cm</Width>
                 </TablixColumn>
                 <TablixColumn>
-                  <Width>0.31496in</Width>
+                  <Width>0.8cm</Width>
                 </TablixColumn>
                 <TablixColumn>
-                  <Width>0.59055in</Width>
+                  <Width>1.5cm</Width>
                 </TablixColumn>
                 <TablixColumn>
-                  <Width>0.50141in</Width>
+                  <Width>1.27358cm</Width>
                 </TablixColumn>
                 <TablixColumn>
-                  <Width>0.88583in</Width>
+                  <Width>2.25001cm</Width>
                 </TablixColumn>
                 <TablixColumn>
-                  <Width>0.77008in</Width>
+                  <Width>1.956cm</Width>
                 </TablixColumn>
                 <TablixColumn>
-                  <Width>0.92282in</Width>
+                  <Width>2.34396cm</Width>
                 </TablixColumn>
                 <TablixColumn>
-                  <Width>0.41783in</Width>
+                  <Width>1.06129cm</Width>
                 </TablixColumn>
                 <TablixColumn>
-                  <Width>0.38428in</Width>
+                  <Width>0.97607cm</Width>
                 </TablixColumn>
                 <TablixColumn>
-                  <Width>0.41246in</Width>
+                  <Width>1.04765cm</Width>
                 </TablixColumn>
                 <TablixColumn>
-                  <Width>0.88582in</Width>
+                  <Width>2.24998cm</Width>
                 </TablixColumn>
                 <TablixColumn>
-                  <Width>0.52222in</Width>
+                  <Width>1.32644cm</Width>
                 </TablixColumn>
               </TablixColumns>
               <TablixRows>
                 <TablixRow>
-                  <Height>0.7071in</Height>
+                  <Height>1.79603cm</Height>
                   <TablixCells>
                     <TablixCell>
                       <CellContents>
@@ -736,7 +999,7 @@
                   </TablixCells>
                 </TablixRow>
                 <TablixRow>
-                  <Height>0.16654in</Height>
+                  <Height>0.42301cm</Height>
                   <TablixCells>
                     <TablixCell>
                       <CellContents>
@@ -1110,7 +1373,7 @@
                   </TablixCells>
                 </TablixRow>
                 <TablixRow>
-                  <Height>0.16654in</Height>
+                  <Height>0.42301cm</Height>
                   <TablixCells>
                     <TablixCell>
                       <CellContents>
@@ -1433,7 +1696,7 @@
                   </TablixCells>
                 </TablixRow>
                 <TablixRow>
-                  <Height>0.16654in</Height>
+                  <Height>0.42301cm</Height>
                   <TablixCells>
                     <TablixCell>
                       <CellContents>
@@ -1558,7 +1821,7 @@
                             <Paragraph>
                               <TextRuns>
                                 <TextRun>
-                                  <Value>=Fields!GLAcc_Name.Value</Value>
+                                  <Value>=iif(isnothing(Fields!Purch__Inv__Line_No_.Value),Fields!GLAcc_Name.Value,Fields!Purch__Inv__Line_Description.Value)</Value>
                                   <Style>
                                     <FontSize>7pt</FontSize>
                                   </Style>
@@ -1576,6 +1839,7 @@
                             <PaddingBottom>2pt</PaddingBottom>
                           </Style>
                         </Textbox>
+                        <rd:Selected>true</rd:Selected>
                       </CellContents>
                     </TablixCell>
                     <TablixCell>
@@ -1729,7 +1993,7 @@
                             <Paragraph>
                               <TextRuns>
                                 <TextRun>
-                                  <Value>=Fields!G_L_Entry_Amount.Value</Value>
+                                  <Value>=iif(isnothing(Fields!Purch__Inv__Line_No_.Value),Fields!G_L_Entry_Amount.Value,Fields!Purch__Inv__Line_Amount.Value)</Value>
                                   <Style>
                                     <FontSize>7pt</FontSize>
                                     <Format>=Fields!G_L_Entry_AmountFormat.Value</Format>
@@ -1780,7 +2044,7 @@
                   </TablixCells>
                 </TablixRow>
                 <TablixRow>
-                  <Height>0.16654in</Height>
+                  <Height>0.42301cm</Height>
                   <TablixCells>
                     <TablixCell>
                       <CellContents>
@@ -2055,7 +2319,7 @@
                             <Paragraph>
                               <TextRuns>
                                 <TextRun>
-                                  <Value>=Sum(Fields!G_L_Entry_Amount.Value)</Value>
+                                  <Value>=Sum(Fields!G_L_Entry_Amount.Value) + Sum(Fields!Purch__Inv__Line_Amount.Value)</Value>
                                   <Style>
                                     <FontSize>7pt</FontSize>
                                     <FontWeight>Bold</FontWeight>
@@ -2106,7 +2370,7 @@
                   </TablixCells>
                 </TablixRow>
                 <TablixRow>
-                  <Height>0.16654in</Height>
+                  <Height>0.42301cm</Height>
                   <TablixCells>
                     <TablixCell>
                       <CellContents>
@@ -2462,7 +2726,7 @@
                   </TablixCells>
                 </TablixRow>
                 <TablixRow>
-                  <Height>0.16654in</Height>
+                  <Height>0.42301cm</Height>
                   <TablixCells>
                     <TablixCell>
                       <CellContents>
@@ -2736,7 +3000,7 @@
                             <Paragraph>
                               <TextRuns>
                                 <TextRun>
-                                  <Value>=Sum(Fields!G_L_Entry_Amount.Value)</Value>
+                                  <Value>=Sum(Fields!G_L_Entry_Amount.Value) + Sum(Fields!Purch__Inv__Line_Amount.Value)</Value>
                                   <Style>
                                     <FontSize>7pt</FontSize>
                                     <FontWeight>Bold</FontWeight>
@@ -2840,7 +3104,7 @@
                     </TablixMember>
                     <TablixMember>
                       <Visibility>
-                        <Hidden>=iif(Sum(Fields!G_L_Entry_Amount.Value)=0,true,false)</Hidden>
+                        <Hidden>=iif((Sum(Fields!G_L_Entry_Amount.Value) + Sum(Fields!Purch__Inv__Line_Amount.Value))=0,true,false)</Hidden>
                       </Visibility>
                       <KeepWithGroup>Before</KeepWithGroup>
                       <KeepTogether>true</KeepTogether>
@@ -2853,7 +3117,7 @@
                 </TablixMember>
                 <TablixMember>
                   <Visibility>
-                    <Hidden>=iif(Sum(Fields!G_L_Entry_Amount.Value)=0,true,false)</Hidden>
+                    <Hidden>=iif((Sum(Fields!G_L_Entry_Amount.Value)+Sum(Fields!Purch__Inv__Line_Amount.Value))=0,true,false)</Hidden>
                   </Visibility>
                   <KeepWithGroup>Before</KeepWithGroup>
                   <KeepTogether>true</KeepTogether>
@@ -2861,70 +3125,18 @@
               </TablixMembers>
             </TablixRowHierarchy>
             <DataSetName>DataSet_Result</DataSetName>
-            <Top>1.269cm</Top>
-            <Height>4.3341cm</Height>
-            <Width>18.785cm</Width>
+            <Top>1.01732cm</Top>
+            <Left>0.03507in</Left>
+            <Height>4.33409cm</Height>
+            <Width>18.78498cm</Width>
+            <ZIndex>2</ZIndex>
             <Style />
           </Tablix>
-          <Textbox Name="GLRegFilter">
-            <KeepTogether>true</KeepTogether>
-            <Paragraphs>
-              <Paragraph>
-                <TextRuns>
-                  <TextRun>
-                    <Value>=First(Fields!GLRegFilter.Value)</Value>
-                    <Style>
-                      <FontSize>7pt</FontSize>
-                      <Color>Red</Color>
-                    </Style>
-                  </TextRun>
-                </TextRuns>
-                <Style />
-              </Paragraph>
-            </Paragraphs>
-            <Left>16.50794cm</Left>
-            <Height>0.423cm</Height>
-            <Width>0.31746cm</Width>
-            <ZIndex>1</ZIndex>
-            <Visibility>
-              <Hidden>true</Hidden>
-            </Visibility>
-            <Style>
-              <VerticalAlign>Middle</VerticalAlign>
-            </Style>
-          </Textbox>
-          <Textbox Name="G_L_Register__TABLECAPTION__________GLRegFilter">
-            <KeepTogether>true</KeepTogether>
-            <Paragraphs>
-              <Paragraph>
-                <TextRuns>
-                  <TextRun>
-                    <Value>=First(Fields!G_L_Register__TABLECAPTION__________GLRegFilter.Value)</Value>
-                    <Style>
-                      <FontSize>7pt</FontSize>
-                    </Style>
-                  </TextRun>
-                </TextRuns>
-                <Style />
-              </Paragraph>
-            </Paragraphs>
-            <Top>0.423cm</Top>
-            <Height>0.423cm</Height>
-            <Width>18.09524cm</Width>
-            <ZIndex>2</ZIndex>
-            <Visibility>
-              <Hidden>=iif(Fields!GLRegFilter.Value="",true,false)</Hidden>
-            </Visibility>
-            <DataElementOutput>NoOutput</DataElementOutput>
-            <Style>
-              <VerticalAlign>Middle</VerticalAlign>
-            </Style>
-          </Textbox>
         </ReportItems>
-        <Height>5.6031cm</Height>
+        <Height>5.65436cm</Height>
         <Style />
       </Body>
-      <Width>18.785cm</Width>
+      <Width>19.09541cm</Width>
       <Page>
         <PageHeader>
           <Height>1.269cm</Height>

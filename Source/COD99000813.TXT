@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=23.11.17;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00.00.19421;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -50,6 +50,7 @@
       LastTransHeader@1015 : Record 5740;
       TempTransHeaderToPrint@1017 : TEMPORARY Record 5740;
       ReservEntry@1009 : Record 337;
+      TempDocumentEntry@1006 : TEMPORARY Record 265;
       CarryOutAction@1014 : Codeunit 99000813;
       CalcProdOrder@1000 : Codeunit 99000773;
       ReservMgt@1001 : Codeunit 99000845;
@@ -67,6 +68,7 @@
       LineNo@1007 : Integer;
       CouldNotChangeSupplyTxt@1021 : TextConst '@@@=%1 - Production Order No. or Assembly Header No. or Purchase Header No., %2 - Production Order Line or Assembly Line No. or Purchase Line No.;DEU=Der Vorratstyp in Auftrag %1, Zeile %2 konnte nicht geändert werden.;ENU=The supply type could not be changed in order %1, order line %2.';
 
+    [External]
     PROCEDURE TryCarryOutAction@20(SourceType@1004 : 'Purchase,Transfer,Production,Assembly';VAR ReqLine@1003 : Record 246;Choice@1002 : Option;WkshTempl@1001 : Code[10];WkshName@1000 : Code[10]) : Boolean;
     BEGIN
       CarryOutAction.SetSplitTransferOrders(SplitTransferOrders);
@@ -74,6 +76,7 @@
       EXIT(CarryOutAction.RUN(ReqLine));
     END;
 
+    [External]
     PROCEDURE SetTryParameters@21(SourceType@1004 : 'Purchase,Transfer,Production,Assembly';Choice@1002 : Option;WkshTempl@1001 : Code[10];WkshName@1000 : Code[10]);
     BEGIN
       TrySourceType := SourceType;
@@ -82,6 +85,7 @@
       TryWkshName := WkshName;
     END;
 
+    [External]
     PROCEDURE CarryOutProdOrder@1(ReqLine@1000 : Record 246;ProdOrderChoice@1001 : ' ,Planned,Firm Planned,Firm Planned & Print,Copy to Req. Wksh';ProdWkshTempl@1003 : Code[10];ProdWkshName@1002 : Code[10]) : Boolean;
     BEGIN
       PrintOrder := ProdOrderChoice = ProdOrderChoice::"Firm Planned & Print";
@@ -101,6 +105,7 @@
       EXIT(TRUE);
     END;
 
+    [External]
     PROCEDURE CarryOutTransOrder@3(ReqLine@1000 : Record 246;TransOrderChoice@1001 : ' ,Make Trans. Orders,Make Trans. Orders & Print,Copy to Req. Wksh';TransWkshTempName@1002 : Code[10];TransJournalName@1003 : Code[10]);
     BEGIN
       PrintOrder := TransOrderChoice = TransOrderChoice::"Make Trans. Orders & Print";
@@ -141,6 +146,7 @@
       EXIT(TRUE);
     END;
 
+    [External]
     PROCEDURE CarryOutToReqWksh@6(ReqLine@1000 : Record 246;ReqWkshTempName@1001 : Code[10];ReqJournalName@1002 : Code[10]);
     VAR
       ReqLine2@1003 : Record 246;
@@ -231,6 +237,7 @@
         UNTIL ProdOrderCapNeed.NEXT = 0;
     END;
 
+    [External]
     PROCEDURE GetTransferOrdersToPrint@36(VAR TransferHeader@1000 : Record 5740);
     BEGIN
       IF TempTransHeaderToPrint.FINDSET THEN
@@ -240,6 +247,7 @@
         UNTIL TempTransHeaderToPrint.NEXT = 0;
     END;
 
+    [External]
     PROCEDURE ProdOrderChgAndReshedule@17(ReqLine@1000 : Record 246) : Boolean;
     VAR
       ProdOrderLine@1001 : Record 5406;
@@ -308,6 +316,7 @@
       EXIT(TRUE);
     END;
 
+    [External]
     PROCEDURE PurchOrderChgAndReshedule@22(ReqLine@1000 : Record 246);
     VAR
       PurchLine@1001 : Record 39;
@@ -337,6 +346,7 @@
         ERROR(STRSUBSTNO(CouldNotChangeSupplyTxt,ReqLine."Ref. Order No.",ReqLine."Ref. Line No."));
     END;
 
+    [External]
     PROCEDURE TransOrderChgAndReshedule@25(ReqLine@1000 : Record 246);
     VAR
       TransLine@1002 : Record 5741;
@@ -366,6 +376,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE AsmOrderChgAndReshedule@32(ReqLine@1000 : Record 246) : Boolean;
     VAR
       AsmHeader@1001 : Record 900;
@@ -414,6 +425,7 @@
       EXIT(TRUE);
     END;
 
+    [External]
     PROCEDURE DeleteOrderLines@4(ReqLine@1000 : Record 246);
     VAR
       ProdOrder@1001 : Record 5405;
@@ -476,6 +488,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE InsertProdOrder@8(ReqLine@1000 : Record 246;ProdOrderChoise@1001 : ' ,Planned,Firm Planned,Firm Planned & Print');
     VAR
       MfgSetup@1002 : Record 99000765;
@@ -530,12 +543,14 @@
         ProdOrder."Shortcut Dimension 2 Code" := ReqLine."Shortcut Dimension 2 Code";
         ProdOrder."Dimension Set ID" := ReqLine."Dimension Set ID";
         ProdOrder.UpdateDatetime;
+        OnInsertProdOrderWithReqLine(ProdOrder,ReqLine);
         ProdOrder.MODIFY;
         InsertTempProdOrder(ReqLine,ProdOrder);
       END;
       InsertProdOrderLine(ReqLine,ProdOrder,Item);
     END;
 
+    [External]
     PROCEDURE InsertProdOrderLine@9(ReqLine@1000 : Record 246;ProdOrder@1001 : Record 5405;Item@1002 : Record 27);
     VAR
       ProdOrderLine@1004 : Record 5406;
@@ -589,6 +604,7 @@
       ProdOrderLine."Shortcut Dimension 1 Code" := ReqLine."Shortcut Dimension 1 Code";
       ProdOrderLine."Shortcut Dimension 2 Code" := ReqLine."Shortcut Dimension 2 Code";
       ProdOrderLine."Dimension Set ID" := ReqLine."Dimension Set ID";
+      OnInsertProdOrderLineWithReqLine(ProdOrderLine,ReqLine);
       ProdOrderLine.INSERT;
 
       ReqLineReserve.TransferPlanningLineToPOLine(ReqLine,ProdOrderLine,ReqLine."Net Quantity (Base)",FALSE);
@@ -605,6 +621,9 @@
 
       IF ProdOrderLine."Planning Level Code" > 0 THEN
         UpdateComponentLink(ProdOrderLine);
+
+      OnAfterInsertProdOrderLine(ReqLine,ProdOrder,ProdOrderLine,Item);
+
       FinalizeOrderHeader(ProdOrder);
     END;
 
@@ -657,9 +676,18 @@
           AsmHeader.AddBOMLine(BOMComp);
         UNTIL BOMComp.NEXT = 0;
 
+      OnAfterInsertAsmHeader(ReqLine,AsmHeader);
+
       PrintAsmOrder(AsmHeader);
+      TempDocumentEntry.INIT;
+      TempDocumentEntry."Table ID" := DATABASE::"Assembly Header";
+      TempDocumentEntry."Document Type" := AsmHeader."Document Type"::Order;
+      TempDocumentEntry."Document No." := AsmHeader."No.";
+      TempDocumentEntry."Entry No." := TempDocumentEntry.COUNT + 1;
+      TempDocumentEntry.INSERT;
     END;
 
+    [External]
     PROCEDURE TransferAsmPlanningComp@27(ReqLine@1000 : Record 246;AsmHeader@1001 : Record 900);
     VAR
       AsmLine@1004 : Record 901;
@@ -704,6 +732,9 @@
 
           AsmLine."Shortcut Dimension 1 Code" := PlanningComponent."Shortcut Dimension 1 Code";
           AsmLine."Shortcut Dimension 2 Code" := PlanningComponent."Shortcut Dimension 2 Code";
+
+          OnAfterTransferAsmPlanningComp(PlanningComponent,AsmLine);
+
           AsmLine.INSERT;
 
           ReservePlanningComponent.TransferPlanningCompToAsmLine(PlanningComponent,AsmLine,0,TRUE);
@@ -713,6 +744,7 @@
         UNTIL PlanningComponent.NEXT = 0;
     END;
 
+    [External]
     PROCEDURE InsertTransHeader@23(ReqLine@1000 : Record 246;VAR TransHeader@1001 : Record 5740);
     VAR
       InvtSetup@1002 : Record 313;
@@ -733,6 +765,11 @@
         TransHeader."Shortcut Dimension 2 Code" := "Shortcut Dimension 2 Code";
         TransHeader."Dimension Set ID" := "Dimension Set ID";
         TransHeader.MODIFY;
+        TempDocumentEntry.INIT;
+        TempDocumentEntry."Table ID" := DATABASE::"Transfer Header";
+        TempDocumentEntry."Document No." := TransHeader."No.";
+        TempDocumentEntry."Entry No." := TempDocumentEntry.COUNT + 1;
+        TempDocumentEntry.INSERT;
       END;
 
       IF PrintOrder THEN BEGIN
@@ -741,6 +778,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE InsertTransLine@24(ReqLine@1000 : Record 246;VAR TransHeader@1001 : Record 5740);
     VAR
       TransLine@1002 : Record 5741;
@@ -775,6 +813,7 @@
       TransLine."Receipt Date" := ReqLine."Due Date";
       TransLine."Shipment Date" := ReqLine."Transfer Shipment Date";
       TransLine.VALIDATE("Planning Flexibility",ReqLine."Planning Flexibility");
+      OnInsertTransLineWithReqLine(TransLine,ReqLine);
       TransLine.INSERT;
 
       ReqLineReserve.TransferReqLineToTransLine(ReqLine,TransLine,ReqLine."Quantity (Base)",FALSE);
@@ -782,6 +821,7 @@
         ReserveBindingOrderToTrans(TransLine,ReqLine);
     END;
 
+    [External]
     PROCEDURE PrintTransferOrders@34();
     BEGIN
       CarryOutAction.GetTransferOrdersToPrint(TempTransHeaderToPrint);
@@ -795,6 +835,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE PrintTransferOrder@13(TransHeader@1003 : Record 5740);
     VAR
       ReportSelection@1001 : Record 77;
@@ -807,6 +848,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE PrintPurchaseOrder@19(PurchHeader@1000 : Record 38);
     VAR
       ReportSelection@1001 : Record 77;
@@ -829,6 +871,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE PrintAsmOrder@33(AsmHeader@1000 : Record 900);
     VAR
       ReportSelections@1005 : Record 77;
@@ -853,6 +896,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE TransferRouting@14(ReqLine@1000 : Record 246;ProdOrder@1001 : Record 5405;RoutingNo@1002 : Code[20];RoutingRefNo@1003 : Integer) : Boolean;
     VAR
       WorkCenter@1004 : Record 99000754;
@@ -945,6 +989,7 @@
                 FlushingMethod);
 
           ProdOrderRtngLine.UpdateDatetime;
+          OnAfterTransferPlanningRtngLine(PlanningRtngLine,ProdOrderRtngLine);
           ProdOrderRtngLine.INSERT;
           CalcProdOrder.TransferTaskInfo(ProdOrderRtngLine,ReqLine."Routing Version Code");
         UNTIL PlanningRtngLine.NEXT = 0;
@@ -952,6 +997,7 @@
       EXIT(NOT PlanningRtngLine.ISEMPTY);
     END;
 
+    [External]
     PROCEDURE TransferBOM@11(ReqLine@1000 : Record 246;ProdOrder@1001 : Record 5405;ProdOrderLineNo@1002 : Integer);
     VAR
       PlanningComponent@1004 : Record 99000829;
@@ -1015,6 +1061,7 @@
           ProdOrderComp2."Shortcut Dimension 2 Code" := PlanningComponent."Shortcut Dimension 2 Code";
           ProdOrderComp2."Dimension Set ID" := PlanningComponent."Dimension Set ID";
           ProdOrderComp2.UpdateDatetime;
+          OnAfterTransferPlanningComp(PlanningComponent,ProdOrderComp2);
           ProdOrderComp2.INSERT;
           ReservePlanningComponent.TransferPlanningCompToPOComp(PlanningComponent,ProdOrderComp2,0,TRUE);
           IF ProdOrderComp2.Status IN [ProdOrderComp2.Status::"Firm Planned",ProdOrderComp2.Status::Released] THEN
@@ -1025,6 +1072,7 @@
         UNTIL PlanningComponent.NEXT = 0;
     END;
 
+    [External]
     PROCEDURE TransferCapNeed@10(ReqLine@1000 : Record 246;ProdOrder@1001 : Record 5405;RoutingNo@1002 : Code[20];RoutingRefNo@1005 : Integer);
     VAR
       ProdOrderCapNeed@1003 : Record 5410;
@@ -1051,6 +1099,7 @@
         UNTIL ProdOrderCapNeed.NEXT = 0;
     END;
 
+    [External]
     PROCEDURE UpdateComponentLink@15(ProdOrderLine@1000 : Record 5406);
     VAR
       ProdOrderComp@1001 : Record 5407;
@@ -1066,10 +1115,23 @@
         UNTIL ProdOrderComp.NEXT = 0;
     END;
 
+    PROCEDURE SetCreatedDocumentBuffer@37(VAR TempDocumentEntryNew@1000 : TEMPORARY Record 265);
+    BEGIN
+      TempDocumentEntry.COPY(TempDocumentEntryNew,TRUE);
+    END;
+
     LOCAL PROCEDURE InsertTempProdOrder@5(VAR RequisitionLine@1000 : Record 246;VAR NewProdOrder@1001 : Record 5405);
     BEGIN
       IF TempProductionOrder.GET(NewProdOrder.Status,NewProdOrder."No.") THEN
         EXIT;
+
+      TempDocumentEntry.INIT;
+      TempDocumentEntry."Table ID" := DATABASE::"Production Order";
+      TempDocumentEntry."Document Type" := NewProdOrder.Status;
+      TempDocumentEntry."Document No." := NewProdOrder."No.";
+      TempDocumentEntry."Entry No." := TempDocumentEntry.COUNT + 1;
+      TempDocumentEntry.INSERT;
+
       TempProductionOrder := NewProdOrder;
       IF RequisitionLine."Ref. Order Status" = RequisitionLine."Ref. Order Status"::Planned THEN BEGIN
         TempProductionOrder."Planned Order No." := RequisitionLine."Ref. Order No.";
@@ -1085,16 +1147,19 @@
       END;
     END;
 
+    [External]
     PROCEDURE SetPrintOrder@18(OrderPrinting@1000 : Boolean);
     BEGIN
       PrintOrder := OrderPrinting;
     END;
 
+    [External]
     PROCEDURE SetSplitTransferOrders@31(Split@1000 : Boolean);
     BEGIN
       SplitTransferOrders := Split;
     END;
 
+    [External]
     PROCEDURE ReserveBindingOrderToProd@2(VAR ProdOrderLine@1005 : Record 5406;VAR ReqLine@1000 : Record 246);
     VAR
       SalesLine@1004 : Record 37;
@@ -1146,6 +1211,7 @@
       ProdOrderLine.MODIFY;
     END;
 
+    [External]
     PROCEDURE ReserveBindingOrderToTrans@7(VAR TransLine@1005 : Record 5741;VAR ReqLine@1000 : Record 246);
     VAR
       ProdOrderComp@1004 : Record 5407;
@@ -1195,6 +1261,7 @@
       TransLine.MODIFY;
     END;
 
+    [External]
     PROCEDURE ReserveBindingOrderToAsm@29(VAR AsmHeader@1005 : Record 900;VAR ReqLine@1000 : Record 246);
     VAR
       SalesLine@1004 : Record 37;
@@ -1246,6 +1313,7 @@
       AsmHeader.MODIFY;
     END;
 
+    [External]
     PROCEDURE ReserveBindingOrderToReqline@30(VAR DemandReqLine@1000 : Record 246;VAR SupplyReqLine@1001 : Record 246);
     VAR
       ProdOrderComp@1002 : Record 5407;
@@ -1281,6 +1349,46 @@
               ServiceLine,DemandReqLine,SupplyReqLine."Demand Quantity",SupplyReqLine."Demand Quantity (Base)");
           END;
       END;
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterInsertProdOrderLine@45(ReqLine@1000 : Record 246;ProdOrder@1001 : Record 5405;VAR ProdOrderLine@1002 : Record 5406;Item@1003 : Record 27);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterInsertAsmHeader@46(VAR ReqLine@1000 : Record 246;VAR AsmHeader@1001 : Record 900);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterTransferAsmPlanningComp@47(VAR PlanningComponent@1000 : Record 99000829;VAR AssemblyLine@1001 : Record 901);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterTransferPlanningRtngLine@48(VAR PlanningRtngLine@1000 : Record 99000830;VAR ProdOrderRtngLine@1001 : Record 5409);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterTransferPlanningComp@49(VAR PlanningComponent@1000 : Record 99000829;VAR ProdOrderComponent@1001 : Record 5407);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnInsertProdOrderWithReqLine@50(VAR ProductionOrder@1000 : Record 5405;VAR RequisitionLine@1001 : Record 246);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnInsertProdOrderLineWithReqLine@51(VAR ProdOrderLine@1000 : Record 5406;VAR RequisitionLine@1001 : Record 246);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnInsertTransLineWithReqLine@52(VAR TransferLine@1000 : Record 5741;VAR RequisitionLine@1001 : Record 246);
+    BEGIN
     END;
 
     BEGIN

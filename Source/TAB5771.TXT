@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=09.09.14;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW18.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -233,6 +233,7 @@
     VAR
       Text000@1000 : TextConst 'DEU=''%1'' muss ausgewählt werden.;ENU=%1 must be chosen.';
 
+    [External]
     PROCEDURE SetFilters@1(VAR GetSourceBatch@1000 : Report 5753;LocationCode@1001 : Code[10]);
     VAR
       WhseRequest@1002 : Record 5765;

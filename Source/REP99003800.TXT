@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=07.09.12;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW17.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -67,6 +67,9 @@
                   Name=StartingTime;
                   CaptionML=[DEU=Startzeit;
                              ENU=Starting Time];
+                  ToolTipML=[DEU=Gibt die Startzeit der Abwesenheit an, das heißt der Zeitpunkt, zu dem der Beschäftigte normalerweise die Arbeit aufnimmt oder die Maschine die Arbeit beginnt.;
+                             ENU=Specifies the starting time of the absence, that is, the time the employee normally starts work or the time the machine starts to operate.];
+                  ApplicationArea=#Manufacturing;
                   SourceExpr=StartingTime;
                   OnValidate=BEGIN
                                IF (EndingTime <> 0T) AND (StartingTime > EndingTime) THEN
@@ -78,6 +81,9 @@
                   Name=EndingTime;
                   CaptionML=[DEU=Endzeit;
                              ENU=Ending Time];
+                  ToolTipML=[DEU=Gibt die Endzeit der Abwesenheit an (der Zeitpunkt, zu dem der Beschäftigte normalerweise den Arbeitsplatz verlässt oder die Maschine die Arbeit beendet).;
+                             ENU=Specifies the ending time of the absence (the time the employee normally leaves, or the time the machine stops operating).];
+                  ApplicationArea=#Manufacturing;
                   SourceExpr=EndingTime;
                   OnValidate=BEGIN
                                IF StartingTime > EndingTime THEN
@@ -89,6 +95,9 @@
                   Name=StartingDate;
                   CaptionML=[DEU=Startdatum;
                              ENU=Starting Date];
+                  ToolTipML=[DEU=Gibt die Startzeit der Abwesenheit an, das heißt der Zeitpunkt, zu dem der Beschäftigte normalerweise die Arbeit aufnimmt oder die Maschine die Arbeit beginnt.;
+                             ENU=Specifies the starting time of the absence, that is, the time the employee normally starts to work or the time the machine starts to operate.];
+                  ApplicationArea=#Manufacturing;
                   SourceExpr=StartingDate;
                   OnValidate=BEGIN
                                IF (EndingDate <> 0D) AND (StartingDate > EndingDate) THEN
@@ -100,6 +109,9 @@
                   Name=EndingDate;
                   CaptionML=[DEU=Enddatum;
                              ENU=Ending Date];
+                  ToolTipML=[DEU=Gibt die Endzeit der Abwesenheit an (der Zeitpunkt, zu dem der Beschäftigte normalerweise den Arbeitsplatz verlässt oder die Maschine die Arbeit beendet).;
+                             ENU=Specifies the ending time of the absence, that is, the time the employee normally leaves, or the time the machine stops operating.];
+                  ApplicationArea=#Manufacturing;
                   SourceExpr=EndingDate;
                   OnValidate=BEGIN
                                IF StartingDate > EndingDate THEN
@@ -111,6 +123,9 @@
                   Name=Capacity;
                   CaptionML=[DEU=Kapazität;
                              ENU=Capacity];
+                  ToolTipML=[DEU=Gibt die Kapazität an, die während der Fehlzeit nicht verwendet werden kann.;
+                             ENU=Specifies the amount of capacity that cannot be used during the absence period.];
+                  ApplicationArea=#Manufacturing;
                   SourceExpr=Capacity2;
                   AutoFormatType=1;
                   MinValue=0 }
@@ -119,12 +134,18 @@
                   Name=Description;
                   CaptionML=[DEU=Beschreibung;
                              ENU=Description];
+                  ToolTipML=[DEU=Gibt eine kurze Beschreibung für die Ursache der Fehlzeit an.;
+                             ENU=Specifies a short description of the reason for the absence.];
+                  ApplicationArea=#Manufacturing;
                   SourceExpr=Description }
 
       { 14  ;2   ;Field     ;
                   Name=Overwrite;
                   CaptionML=[DEU=Überschreiben;
                              ENU=Overwrite];
+                  ToolTipML=[DEU=Gibt an, ob das Programm Posten für diesen speziellen Zeitpunkt dieses Arbeitsplatzes überschreibt.;
+                             ENU=Specifies if the program will overwrite entries on this particular date and time for this machine center.];
+                  ApplicationArea=#Manufacturing;
                   SourceExpr=Overwrite }
 
     }

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -22,9 +22,13 @@
                                                                     ENU=" ,Payment,Invoice,Credit Memo,Finance Charge Memo,Reminder,Refund"];
                                                    OptionString=[ ,Payment,Invoice,Credit Memo,Finance Charge Memo,Reminder,Refund] }
     { 3   ;   ;Amount              ;Decimal       ;CaptionML=[DEU=Betrag;
-                                                              ENU=Amount] }
+                                                              ENU=Amount];
+                                                   AutoFormatType=10;
+                                                   AutoFormatExpr='1' }
     { 4   ;   ;Date Received       ;Date          ;CaptionML=[DEU=Empfangsdatum;
                                                               ENU=Date Received] }
+    { 5   ;   ;Payment Method      ;Code10        ;CaptionML=[DEU=Zahlungsform;
+                                                              ENU=Payment Method] }
   }
   KEYS
   {
@@ -32,16 +36,18 @@
   }
   FIELDGROUPS
   {
-    { 1   ;Brick               ;Date Received,Type,Amount                }
+    { 1   ;Brick               ;Date Received,Type,Amount,Payment Method }
   }
   CODE
   {
     VAR
-      CanOnlyCancelPaymentsErr@1002 : TextConst 'DEU=Nur Zahlungen können als nicht bezahlt gekennzeichnet werden.;ENU=Only payments can be marked as unpaid.';
-      CanOnlyCancelLastPaymentErr@1001 : TextConst 'DEU=Nur die letzte Zahlung kann als nicht bezahlt gekennzeichnet werden.;ENU=Only the last payment can be marked as unpaid.';
+      CanOnlyCancelPaymentsErr@1002 : TextConst 'DEU=Nur Zahlungsregistrierungen können abgebrochen werden.;ENU=Only payment registrations can be canceled.';
+      CanOnlyCancelLastPaymentErr@1001 : TextConst 'DEU=Nur die letzte Zahlungsregistrierung kann abgebrochen werden.;ENU=Only the last payment registration can be canceled.';
       DevMsgNotTemporaryErr@1000 : TextConst 'DEU=Diese Funktion kann nur verwendet werden, wenn es sich um einen temporären Datensatz handelt.;ENU=This function can only be used when the record is temporary.';
       O365SalesInvoicePayment@1003 : Codeunit 2105;
+      MarkAsUnpaidConfirmQst@1004 : TextConst 'DEU=Diese Zahlungsregistrierung abbrechen?;ENU=Cancel this payment registration?';
 
+    [External]
     PROCEDURE FillPaymentHistory@1(SalesInvoiceDocumentNo@1000 : Code[20];IncludeSalesInvoice@1001 : Boolean);
     VAR
       InvoiceCustLedgerEntry@1002 : Record 21;
@@ -81,17 +87,26 @@
       IF Type = Type::Payment THEN
         Amount := -Amount;
       "Date Received" := CustLedgerEntry."Posting Date";
+      "Payment Method" := CustLedgerEntry."Payment Method Code";
       INSERT(TRUE);
     END;
 
-    PROCEDURE CancelPayment@2();
+    [Internal]
+    PROCEDURE CancelPayment@2() : Boolean;
+    VAR
+      TempO365PaymentHistoryBuffer@1000 : TEMPORARY Record 2105;
     BEGIN
       IF Type <> Type::Payment THEN
         ERROR(CanOnlyCancelPaymentsErr);
-      SETFILTER("Ledger Entry No.",'>%1',"Ledger Entry No.");
-      IF NOT ISEMPTY THEN
+      TempO365PaymentHistoryBuffer.COPY(Rec,TRUE);
+      TempO365PaymentHistoryBuffer.SETFILTER("Ledger Entry No.",'>%1',"Ledger Entry No.");
+      IF NOT TempO365PaymentHistoryBuffer.ISEMPTY THEN
         ERROR(CanOnlyCancelLastPaymentErr);
+      IF NOT CONFIRM(MarkAsUnpaidConfirmQst) THEN
+        EXIT(FALSE);
+
       O365SalesInvoicePayment.CancelCustLedgerEntry("Ledger Entry No.");
+      EXIT(TRUE);
     END;
 
     BEGIN

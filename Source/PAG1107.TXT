@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=07.09.12;
+    Date=21.12.17;
     Time=12:00:00;
-    Version List=NAVW17.00;
+    Version List=NAVW111.00.00.19846;
   }
   PROPERTIES
   {
@@ -24,6 +24,9 @@
       { 7       ;2   ;Action    ;
                       CaptionML=[DEU=Buch.-Blattnamen;
                                  ENU=Batches];
+                      ToolTipML=[DEU="Öffnet die Liste der Buch.-Blattnamen für die Buch.-Blattvorlage. ";
+                                 ENU="Open the list of journal batches for the journal template. "];
+                      ApplicationArea=#CostAccounting;
                       RunObject=Page 1135;
                       RunPageLink=Journal Template Name=FIELD(Name);
                       Promoted=No;
@@ -39,15 +42,27 @@
                 GroupType=Repeater }
 
     { 5   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Namen des Kostenbuchungsblattpostens an.;
+                           ENU=Specifies the name of the cost journal entry.];
+                ApplicationArea=#CostAccounting;
                 SourceExpr=Name }
 
     { 6   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt eine Beschreibung des Kostenbuchungsblattpostens an.;
+                           ENU=Specifies a description of the cost journal entry.];
+                ApplicationArea=#CostAccounting;
                 SourceExpr=Description }
 
     { 8   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Ursachencode an, einen zusätzlichen Code, der Sie in die Lage versetzt, den Posten zu verfolgen.;
+                           ENU=Specifies the reason code, a supplementary source code that enables you to trace the entry.];
+                ApplicationArea=#CostAccounting;
                 SourceExpr="Reason Code" }
 
     { 9   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Herkunftscode an, der angibt, wo der Posten erzeugt wurde.;
+                           ENU=Specifies the source code that specifies where the entry was created.];
+                ApplicationArea=#CostAccounting;
                 SourceExpr="Source Code" }
 
   }

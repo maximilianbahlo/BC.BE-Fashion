@@ -2,30 +2,38 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=15.09.15;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW19.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
-    OnInsert=BEGIN
-               TouchContact("Contact No.");
+    OnInsert=VAR
+               Contact@1000 : Record 5050;
+             BEGIN
+               Contact.TouchContact("Contact No.");
              END;
 
-    OnModify=BEGIN
-               TouchContact("Contact No.");
+    OnModify=VAR
+               Contact@1000 : Record 5050;
+             BEGIN
+               Contact.TouchContact("Contact No.");
              END;
 
-    OnDelete=BEGIN
-               TouchContact("Contact No.");
+    OnDelete=VAR
+               Contact@1000 : Record 5050;
+             BEGIN
+               Contact.TouchContact("Contact No.");
              END;
 
-    OnRename=BEGIN
+    OnRename=VAR
+               Contact@1000 : Record 5050;
+             BEGIN
                IF xRec."Contact No." = "Contact No." THEN
-                 TouchContact("Contact No.")
+                 Contact.TouchContact("Contact No.")
                ELSE BEGIN
-                 TouchContact("Contact No.");
-                 TouchContact(xRec."Contact No.");
+                 Contact.TouchContact("Contact No.");
+                 Contact.TouchContact(xRec."Contact No.");
                END;
              END;
 
@@ -64,16 +72,6 @@
   }
   CODE
   {
-    VAR
-      Cont@1000 : Record 5050;
-
-    LOCAL PROCEDURE TouchContact@1(ContactNo@1000 : Code[20]);
-    BEGIN
-      Cont.LOCKTABLE;
-      Cont.GET(ContactNo);
-      Cont."Last Date Modified" := TODAY;
-      Cont.MODIFY;
-    END;
 
     BEGIN
     END.

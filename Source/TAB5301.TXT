@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -216,6 +216,7 @@
       Text004@1006 : TextConst 'DEU=Diese Sammlung kann nicht geändert werden, weil sie mit Synchronisierung für den Benutzer %1 verwendet wird.;ENU=You cannot change this collection because it is used with synchronization for user %1.';
       Text005@1008 : TextConst 'DEU="Es ist bereits eine Sammlung von Outlook-Einträgen mit diesem Namen vorhanden.\Identifikationsfelder und -werte:\%1=''''%2'''',%3=''''%4''''.";ENU="An Outlook item collection with this name already exists.\Identification fields and values:\%1=''''%2'''',%3=''''%4''''."';
 
+    [External]
     PROCEDURE ShowElementFields@1();
     BEGIN
       TESTFIELD("Synch. Entity Code");
@@ -231,6 +232,7 @@
       PAGE.RUNMODAL(PAGE::"Outlook Synch. Fields",OSynchField);
     END;
 
+    [External]
     PROCEDURE ShowDependencies@3();
     BEGIN
       TESTFIELD("Synch. Entity Code");
@@ -247,6 +249,7 @@
       CALCFIELDS("No. of Dependencies");
     END;
 
+    [External]
     PROCEDURE CheckMasterTableNo@2();
     BEGIN
       CALCFIELDS("Master Table No.");
@@ -256,6 +259,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE CheckUserSetup@4();
     VAR
       OSynchUserSetup@1000 : Record 5305;
@@ -273,6 +277,7 @@
       UNTIL OSynchUserSetup.NEXT = 0;
     END;
 
+    [External]
     PROCEDURE CheckCollectionName@5();
     VAR
       OSynchEntityElement@1000 : Record 5301;

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVDACH10.00;
+    Version List=NAVDACH11.00;
   }
   PROPERTIES
   {
@@ -37,12 +37,16 @@
       { 3   ;2   ;Field     ;
                   CaptionML=[DEU=Erwartete Menge berechnen;
                              ENU=Calculate Qty. Expected];
+                  ToolTipML=[DEU=Gibt an, ob das Programm den Inhalt des Felds "Erwartete Menge" für die neu erstellten Inventurauftragszeilen berechnen und einfügen soll.;
+                             ENU=Specifies if you want the program to calculate and insert the contents of the field quantity expected for new created physical inventory order lines.];
                   ApplicationArea=#Basic,#Suite;
                   SourceExpr=CalcQtyExpected }
 
       { 1   ;2   ;Field     ;
                   CaptionML=[DEU=Artikel nicht auf Lager;
                              ENU=Items Not on Inventory];
+                  ToolTipML=[DEU=Gibt an, ob Buch.-Blattzeilen für Artikel erstellt werden sollen, die nicht am Lager sind, also für Artikel, deren Wert im Feld "Menge (berechnet)" 0 ist.;
+                             ENU=Specifies if journal lines should be created for items that are not on inventory, that is, items where the value in the Qty. (Calculated) field is 0.];
                   ApplicationArea=#Basic,#Suite;
                   SourceExpr=ZeroQty }
 

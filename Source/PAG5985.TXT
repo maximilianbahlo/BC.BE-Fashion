@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -42,30 +42,35 @@
     { 17  ;3   ;Field     ;
                 CaptionML=[DEU=Serviceartikelnr.;
                            ENU=Service Item No.];
+                ApplicationArea=#Service;
                 SourceExpr=ServItemNo;
                 Editable=FALSE }
 
     { 2   ;3   ;Field     ;
                 CaptionML=[DEU=Artikelnr.;
                            ENU=Item No.];
+                ApplicationArea=#Service;
                 SourceExpr=Item."No.";
                 Editable=FALSE }
 
     { 5   ;3   ;Field     ;
                 CaptionML=[DEU=Artikelbeschreibung;
                            ENU=Item Description];
+                ApplicationArea=#Service;
                 SourceExpr=Item.Description;
                 Editable=FALSE }
 
     { 25  ;3   ;Field     ;
                 CaptionML=[DEU=Variantencode;
                            ENU=Variant Code];
+                ApplicationArea=#Advanced;
                 SourceExpr=ServItemVariantCode;
                 Editable=FALSE }
 
     { 6   ;3   ;Field     ;
                 CaptionML=[DEU=Seriennr.;
                            ENU=Serial No.];
+                ApplicationArea=#ItemTracking;
                 SourceExpr=OldSerialNo;
                 Editable=FALSE }
 
@@ -76,18 +81,21 @@
     { 12  ;3   ;Field     ;
                 CaptionML=[DEU=Artikelnr.;
                            ENU=Item No.];
+                ApplicationArea=#Service;
                 SourceExpr=Item."No.";
                 Editable=FALSE }
 
     { 13  ;3   ;Field     ;
                 CaptionML=[DEU=Artikelbeschreibung;
                            ENU=Item Description];
+                ApplicationArea=#Service;
                 SourceExpr=Item.Description;
                 Editable=FALSE }
 
     { 23  ;3   ;Field     ;
                 CaptionML=[DEU=Variantencode;
                            ENU=Variant Code];
+                ApplicationArea=#Advanced;
                 SourceExpr=VariantCode;
                 OnValidate=BEGIN
                              IF VariantCode <> '' THEN BEGIN
@@ -112,6 +120,7 @@
     { 14  ;3   ;Field     ;
                 CaptionML=[DEU=Seriennr.;
                            ENU=Serial No.];
+                ApplicationArea=#ItemTracking;
                 SourceExpr=NewSerialNo;
                 OnAssistEdit=VAR
                                ItemLedgEntry@1000 : Record 32;
@@ -133,6 +142,7 @@
                            ENU=Copy Components From];
                 OptionCaptionML=[DEU=Kein,Artikelstückliste,Alter Serviceartikel,Alter Serviceartikel ohne Seriennr.;
                                  ENU=None,Item BOM,Old Service Item,Old Service Item w/o Serial No.];
+                ApplicationArea=#Service;
                 SourceExpr=CopyComponentsFrom;
                 Enabled=CopyComponentsEnable;
                 OnValidate=BEGIN
@@ -163,6 +173,7 @@
                            ENU=Replacement];
                 OptionCaptionML=[DEU=Temporär,Permanent;
                                  ENU=Temporary,Permanent];
+                ApplicationArea=#Service;
                 SourceExpr=Replacement }
 
   }
@@ -184,6 +195,7 @@
       Text002@1003 : TextConst '@@@=There is no Assembly BOM in the Item No. 1002;DEU=Kein %1 in %2 %3 %4.;ENU=There is no %1 in the %2 %3 %4.';
       CopyComponentsEnable@19054375 : Boolean INDATASET;
 
+    [External]
     PROCEDURE SetValues@1(ServItemNo2@1002 : Code[20];ItemNo2@1003 : Code[20];VariantCode2@1004 : Code[10]);
     BEGIN
       ServItemNo := ServItemNo2;
@@ -191,26 +203,31 @@
       VariantCode := VariantCode2;
     END;
 
+    [External]
     PROCEDURE ReturnSerialNo@2() : Text[20];
     BEGIN
       EXIT(NewSerialNo);
     END;
 
+    [External]
     PROCEDURE ReturnReplacement@4() : Integer;
     BEGIN
       EXIT(Replacement);
     END;
 
+    [External]
     PROCEDURE ReturnVariantCode@3() : Text[10];
     BEGIN
       EXIT(VariantCode);
     END;
 
+    [External]
     PROCEDURE ReturnCopyComponentsFrom@5() : Integer;
     BEGIN
       EXIT(CopyComponentsFrom);
     END;
 
+    [External]
     PROCEDURE SetParameters@6(VariantCodeFrom@1000 : Code[10];NewSerialNoFrom@1001 : Code[20];NewCopyComponentsFrom@1002 : Option;ReplacementFrom@1003 : Option);
     BEGIN
       VariantCode := VariantCodeFrom;

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -25,6 +25,9 @@
       { 22      ;2   ;Action    ;
                       CaptionML=[DEU=Be&merkungen;
                                  ENU=Co&mments];
+                      ToolTipML=[DEU=Zeigen Sie Bemerkungen an, oder fügen Sie sie dem Datensatz hinzu.;
+                                 ENU=View or add comments for the record.];
+                      ApplicationArea=#Advanced;
                       RunObject=Page 5222;
                       RunPageLink=Table Name=CONST(Employee Qualification),
                                   No.=FIELD(Employee No.),
@@ -34,6 +37,9 @@
       { 24      ;2   ;Action    ;
                       CaptionML=[DEU=Q&ualifikationsmatrix;
                                  ENU=Q&ualification Overview];
+                      ToolTipML=[DEU=Qualifikationen anzeigen, die für den Mitarbeiter registriert sind.;
+                                 ENU=View qualifications that are registered for the employee.];
+                      ApplicationArea=#Advanced;
                       RunObject=Page 5230;
                       Image=QualificationOverview }
     }
@@ -49,54 +55,64 @@
     { 2   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt einen Qualifikationscode für den Mitarbeiter an.;
                            ENU=Specifies a qualification code for the employee.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Qualification Code" }
 
     { 4   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt das Datum an, seit dem der Mitarbeiter versucht, diese Qualifikation zu erwerben.;
                            ENU=Specifies the date when the employee started working on obtaining this qualification.];
+                ApplicationArea=#Advanced;
                 SourceExpr="From Date" }
 
     { 6   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt das Datum an, an dem der Mitarbeiter diese Qualifikation erworben hat.;
                            ENU=Specifies the date when the employee is considered to have obtained this qualification.];
+                ApplicationArea=#Advanced;
                 SourceExpr="To Date" }
 
     { 8   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt an, wo die Qualifikation erworben wurde.;
                            ENU=Specifies a type for the qualification, which specifies where the qualification was obtained.];
+                ApplicationArea=#Advanced;
                 SourceExpr=Type }
 
     { 10  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt eine Beschreibung der Qualifikation an.;
                            ENU=Specifies a description of the qualification.];
+                ApplicationArea=#Advanced;
                 SourceExpr=Description }
 
     { 27  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt das Datum an, an dem die Qualifikation in dieser Zeile endet.;
                            ENU=Specifies the date when the qualification on this line expires.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Expiration Date";
                 Visible=FALSE }
 
     { 12  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Institution an, an der der Mitarbeiter die Qualifikation erworben hat.;
                            ENU=Specifies the institution from which the employee obtained the qualification.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Institution/Company" }
 
     { 14  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Kosten der Qualifikation an.;
                            ENU=Specifies the cost of the qualification.];
+                ApplicationArea=#Advanced;
                 SourceExpr=Cost;
                 Visible=FALSE }
 
     { 16  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Ausbildungsgrad an, den der Mitarbeiter für den Kurs für die in dieser Zeile angegebene Qualifikation erhalten hat.;
                            ENU=Specifies the grade that the employee received for the course, specified by the qualification on this line.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Course Grade";
                 Visible=FALSE }
 
     { 25  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt an, ob eine Bemerkung für diesen Posten eingegeben wurde.;
                            ENU=Specifies whether a comment was entered for this entry.];
+                ApplicationArea=#Advanced;
                 SourceExpr=Comment }
 
     { 1900000007;0;Container;

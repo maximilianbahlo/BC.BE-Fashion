@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -23,13 +23,13 @@
                                                                     CRMIntegrationRecord.AssertRecordIDCanBeCoupled("NAV Record ID","CRM ID");
                                                                   "CRM Name" := CalcCRMName;
                                                                 END ELSE
-                                                                  ERROR(STRSUBSTNO(NoSuchCRMRecordErr,"CRM Name"));
+                                                                  ERROR(NoSuchCRMRecordErr,"CRM Name",CRMProductName.SHORT);
                                                               END;
 
                                                    OnLookup=VAR
                                                               CRMIntegrationRecord@1001 : Record 5331;
                                                             BEGIN
-                                                              IF LookupCRMTables.Lookup("CRM Table ID","Saved CRM ID","CRM ID") THEN BEGIN
+                                                              IF LookupCRMTables.Lookup("CRM Table ID","NAV Table ID","Saved CRM ID","CRM ID") THEN BEGIN
                                                                 IF "Saved CRM ID" <> "CRM ID" THEN
                                                                   CRMIntegrationRecord.AssertRecordIDCanBeCoupled("NAV Record ID","CRM ID");
                                                                 "CRM Name" := CalcCRMName;
@@ -42,6 +42,7 @@
                                                                 IntegrationTableMapping@1000 : Record 5335;
                                                               BEGIN
                                                                 IntegrationTableMapping.SETRANGE("Table ID","NAV Table ID");
+                                                                IntegrationTableMapping.SETRANGE("Delete After Synchronization",FALSE);
                                                                 IF IntegrationTableMapping.FINDFIRST THEN
                                                                   "CRM Table Name" := IntegrationTableMapping.Name
                                                                 ELSE
@@ -104,10 +105,12 @@
   {
     VAR
       InitialSynchDisabledErr@1001 : TextConst 'DEU=Es wurde keine anfängliche Synchronisierungsrichtung angegeben, weil die anfängliche Synchronisierung deaktiviert wurde.;ENU=No initial synchronization direction was specified because initial synchronization was disabled.';
-      NoSuchCRMRecordErr@1000 : TextConst '@@@="%1 = The record name entered by the user";DEU=In Dynamics CRM ist kein Datensatz mit dem Namen %1 vorhanden.;ENU=A record with the name %1 does not exist in Dynamics CRM.';
+      NoSuchCRMRecordErr@1000 : TextConst '@@@="%1 = The record name entered by the user, %2 = CRM product name";DEU=In %2 ist kein Datensatz mit dem Namen %1 vorhanden.;ENU=A record with the name %1 does not exist in %2.';
       CRMSetupDefaults@1002 : Codeunit 5334;
       LookupCRMTables@1003 : Codeunit 5332;
+      CRMProductName@1004 : Codeunit 5344;
 
+    [External]
     PROCEDURE Initialize@1(NAVRecordID@1000 : RecordID);
     VAR
       IntegrationTableMapping@1004 : Record 5335;
@@ -177,6 +180,7 @@
       EXIT(CRMName);
     END;
 
+    [External]
     PROCEDURE GetInitialSynchronizationDirection@13() : Integer;
     VAR
       IntegrationTableMapping@1000 : Record 5335;
@@ -190,6 +194,7 @@
       EXIT(IntegrationTableMapping.Direction::FromIntegrationTable);
     END;
 
+    [External]
     PROCEDURE GetPerformInitialSynchronization@6() : Boolean;
     BEGIN
       EXIT("Sync Action" <> "Sync Action"::"Do Not Synchronize");

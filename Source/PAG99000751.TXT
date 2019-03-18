@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -23,12 +23,18 @@
       { 10      ;2   ;Action    ;
                       CaptionML=[DEU=Arbeitstage;
                                  ENU=Working Days];
+                      ToolTipML=[DEU=Die Kalendertage, die Arbeitstage sind, und Uhrzeit von Arbeitsbeginn und -ende anzeigen oder bearbeiten.;
+                                 ENU=View or edit the calendar days that are working days and at what time they start and end.];
+                      ApplicationArea=#Manufacturing;
                       RunObject=Page 99000752;
                       RunPageLink=Shop Calendar Code=FIELD(Code);
                       Image=Workdays }
       { 11      ;2   ;Action    ;
                       CaptionML=[DEU=Feiertage;
                                  ENU=Holidays];
+                      ToolTipML=[DEU="Tage, die als Feiertage registriert sind, anzeigen oder bearbeiten. ";
+                                 ENU="View or edit days that are registered as holidays. "];
+                      ApplicationArea=#Manufacturing;
                       RunObject=Page 99000753;
                       RunPageLink=Shop Calendar Code=FIELD(Code);
                       Image=Holiday }
@@ -45,11 +51,13 @@
     { 2   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt einen Code zur Identifikation dieses Betriebskalenders an.;
                            ENU=Specifies a code to identify for this shop calendar.];
+                ApplicationArea=#Manufacturing;
                 SourceExpr=Code }
 
     { 4   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Beschreibung des Betriebskalenders an.;
                            ENU=Specifies the description of the shop calendar.];
+                ApplicationArea=#Manufacturing;
                 SourceExpr=Description }
 
     { 1900000007;0;Container;

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -32,6 +32,9 @@
       { 1900545104;2 ;Action    ;
                       CaptionML=[DEU=&Bemerkungen;
                                  ENU=&Comments];
+                      ToolTipML=[DEU=Dient zum Anzeigen oder Erstellen eines Kommentars.;
+                                 ENU=View or create a comment.];
+                      ApplicationArea=#Service;
                       Image=ViewComments;
                       OnAction=BEGIN
                                  ShowComments;
@@ -50,6 +53,7 @@
     { 22  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Nummer des Serviceartikels an, der dem Servicevertrag unterliegt.;
                            ENU=Specifies the number of the service item that is subject to the service contract.];
+                ApplicationArea=#Service;
                 SourceExpr="Service Item No.";
                 OnLookup=VAR
                            ServContractMgt@1000 : Codeunit 5940;
@@ -61,23 +65,27 @@
     { 8   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Beschreibung des Serviceartikels an, der dem Vertrag unterliegt.;
                            ENU=Specifies the description of the service item that is subject to the contract.];
+                ApplicationArea=#Service;
                 SourceExpr=Description }
 
     { 28  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt den "Lief. an Code" für den Debitor an, der dem Servicevertrag oder dem Serviceartikel zugeordnet ist.;
-                           ENU=Specifies the ship-to code for the customer associated with the service contract or service item.];
+                ToolTipML=[DEU=Gibt einen Code für eine alternative Lieferadresse an, um zu einer anderen Adresse als der automatisch eingegebenen zu liefern. Dieses Feld wird auch im Falle von Direktlieferungen verwendet.;
+                           ENU=Specifies a code for an alternate shipment address if you want to ship to another address than the one that has been entered automatically. This field is also used in case of drop shipment.];
+                ApplicationArea=#Service;
                 SourceExpr="Ship-to Code";
                 Visible=FALSE;
                 Editable=FALSE }
 
     { 24  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt den Code für die Einheit an, die verwendet wurde, als dieser Serviceartikel verkauft wurde.;
-                           ENU=Specifies the code of the unit of measure used when the service item was sold.];
+                ToolTipML=[DEU=Gibt an, wie eine Einheit des Artikels oder der Ressource gemessen wird (z. B. Stück oder Stunden). Standardmäßig wird der Wert im Feld "Basiseinheitencode" auf der Artikel- oder Ressourcenkarte eingefügt.;
+                           ENU=Specifies how each unit of the item or resource is measured, such as in pieces or hours. By default, the value in the Base Unit of Measure field on the item or resource card is inserted.];
+                ApplicationArea=#Service;
                 SourceExpr="Unit of Measure Code" }
 
     { 2   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Seriennummer des Serviceartikels an, der dem Vertrag unterliegt.;
                            ENU=Specifies the serial number of the service item that is subject to the contract.];
+                ApplicationArea=#ItemTracking;
                 SourceExpr="Serial No.";
                 OnAssistEdit=BEGIN
                                CLEAR(ItemLedgerEntry);
@@ -91,63 +99,75 @@
     { 20  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Nummer des Artikels an, der mit diesem Serviceartikel im Servicevertrag verknüpft ist.;
                            ENU=Specifies the number of the item linked to the service item in the service contract.];
+                ApplicationArea=#Service;
                 SourceExpr="Item No." }
 
     { 4   ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt den Code an, der die Variante des Serviceartikels in der Zeile festlegt.;
-                           ENU=Specifies the code that specifies the variant of the service item on this line.];
+                ToolTipML=[DEU=Gibt die Variante des Artikels in der Zeile an.;
+                           ENU=Specifies the variant of the item on the line.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Variant Code";
                 Visible=FALSE }
 
     { 26  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Reaktionszeit für den Serviceartikel an, die dem Servicevertrag zugeordnet ist.;
                            ENU=Specifies the response time for the service item associated with the service contract.];
+                ApplicationArea=#Service;
                 SourceExpr="Response Time (Hours)" }
 
     { 30  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Zeileneinstandsbetrag der Serviceartikelzeile im Servicevertrag oder Vertragsangebot an.;
                            ENU=Specifies the calculated cost of the service item line in the service contract or contract quote.];
+                ApplicationArea=#Service;
                 SourceExpr="Line Cost" }
 
     { 12  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Wert der Serviceartikelzeile im Vertrag oder Vertragsangebot an.;
                            ENU=Specifies the value of the service item line in the contract or contract quote.];
+                ApplicationArea=#Service;
                 SourceExpr="Line Value" }
 
     { 14  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt den prozentualen Zeilenrabatt an, der in der Serviceartikelzeile angegeben wird.;
-                           ENU=Specifies the line discount percentage that will be provided on the service item line.];
+                ToolTipML=[DEU=Gibt den gewährten prozentualen Rabatt für den Artikel in der Zeile an.;
+                           ENU=Specifies the discount percentage that is granted for the item on the line.];
+                ApplicationArea=#Service;
                 SourceExpr="Line Discount %" }
 
     { 32  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt den Betrag des Rabatts an, der in der Servicevertragszeile angegeben wird.;
-                           ENU=Specifies the amount of the discount that will be provided on the service contract line.];
+                ToolTipML=[DEU=Gibt den Rabattbetrag an, der für den Artikel auf der Zeile gewährt wird.;
+                           ENU=Specifies the discount amount that is granted for the item on the line.];
+                ApplicationArea=#Service;
                 SourceExpr="Line Discount Amount";
                 Visible=FALSE }
 
     { 16  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt den Nettobetrag (vor Abzug des Rechnungsrabatts) der Serviceartikelzeile an.;
-                           ENU=Specifies the net amount (excluding the invoice discount amount) of the service item line.];
+                ToolTipML=[DEU=Gibt den Nettobetrag (abzüglich des Rechnungsrabattbetrags) an, der für die Produkte in der Zeile gezahlt werden muss.;
+                           ENU=Specifies the net amount, excluding any invoice discount amount, that must be paid for products on the line.];
+                ApplicationArea=#Service;
                 SourceExpr="Line Amount" }
 
     { 34  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Gewinn als Differenz zwischen den Feldern "Zeilenbetrag" und "Zeileneinstandspreis" der Servicevertragszeile an.;
                            ENU=Specifies the profit, expressed as the difference between the Line Amount and Line Cost fields on the service contract line.];
+                ApplicationArea=#Service;
                 SourceExpr=Profit }
 
     { 6   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt das Datum an, an dem der Serviceartikel zuletzt gepflegt wurde.;
                            ENU=Specifies the date when the service item on the line was last serviced.];
+                ApplicationArea=#Service;
                 SourceExpr="Last Service Date" }
 
     { 18  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Zeitraum an, der zwischen jedem Bearbeiten eines Artikels liegen muss.;
                            ENU=Specifies the period of time that must pass between each servicing of an item.];
+                ApplicationArea=#Service;
                 SourceExpr="Service Period" }
 
     { 10  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt das Datum des nächsten geplanten Service für den Artikel aus dem Vertrag an.;
                            ENU=Specifies the date of the next planned service on the item included in the contract.];
+                ApplicationArea=#Service;
                 SourceExpr="Next Planned Service Date" }
 
   }

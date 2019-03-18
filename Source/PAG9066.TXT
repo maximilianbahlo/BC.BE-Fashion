@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -22,6 +22,7 @@
 
                  SetRespCenterFilter;
                  SETRANGE("Date Filter",WORKDATE,WORKDATE);
+                 SETFILTER("User ID Filter",USERID);
                END;
 
   }
@@ -39,12 +40,18 @@
                   { 15      ;0   ;Action    ;
                                   CaptionML=[DEU=Neuer Serviceauftrag;
                                              ENU=New Service Order];
+                                  ToolTipML=[DEU="Einen Auftrag für bestimmte Servicearbeiten erstellen, die am Artikel eines Debitors auszuführen sind. ";
+                                             ENU="Create an order for specific service work to be performed on a customer's item. "];
+                                  ApplicationArea=#Service;
                                   RunObject=Page 5900;
                                   Image=Document;
                                   RunPageMode=Create }
                   { 16      ;0   ;Action    ;
                                   CaptionML=[DEU=Servicearbeitsschein;
                                              ENU=Service Item Worksheet];
+                                  ToolTipML=[DEU=Zeigen Sie ein Arbeitsblatt an, in dem Informationen über Serviceartikel aufgezeichnet werden (z. B. über den Reparaturstatus, über Problembemerkungen und -codes sowie Kosten), oder bearbeiten Sie es. In diesem Fenster können Sie die Informationen über die Artikel aktualisieren, wie etwa die Reparaturstatus- und Lösungscodes. Sie können auch neue Servicezeilen für Ressourcenstunden, für die Verwendung von Ersatzteilen und für bestimmte Servicekosten eingeben.;
+                                             ENU=View or edit a worksheet where you record information about service items, such as repair status, fault comments and codes, and cost. In this window, you can update information on the items such as repair status and fault and resolution codes. You can also enter new service lines for resource hours, for the use of spare parts and for specific service costs.];
+                                  ApplicationArea=#Service;
                                   RunObject=Report 5936;
                                   Image=ServiceItemWorksheet }
                 }
@@ -53,14 +60,31 @@
     { 11  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Anzahl von Serviceaufträgen an, die im Rollencenter im Servicestapel angezeigt werden. Die Belege werden nach dem heutigen Datum gefiltert.;
                            ENU=Specifies the number of in-service orders that are displayed in the Service Cue on the Role Center. The documents are filtered by today's date.];
+                ApplicationArea=#Service;
                 SourceExpr="Service Orders - Today";
                 DrillDownPageID=Service Orders }
 
     { 12  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Anzahl von zum Nachfassen markierten Serviceaufträgen an, die im Rollencenter im Servicestapel angezeigt werden. Die Belege werden nach dem heutigen Datum gefiltert.;
                            ENU=Specifies the number of service orders that have been marked for follow up that are displayed in the Service Cue on the Role Center. The documents are filtered by today's date.];
+                ApplicationArea=#Service;
                 SourceExpr="Service Orders - to Follow-up";
                 DrillDownPageID=Service Orders }
+
+    { 3   ;1   ;Group     ;
+                CaptionML=[DEU=Meine Benutzeraufgaben;
+                           ENU=My User Tasks];
+                GroupType=CueGroup }
+
+    { 1   ;2   ;Field     ;
+                CaptionML=[DEU=Ausstehende Benutzeraufgaben;
+                           ENU=Pending User Tasks];
+                ToolTipML=[DEU=Gibt die Anzahl der ausstehenden Aufgaben an, die Ihnen zugewiesen sind.;
+                           ENU=Specifies the number of pending tasks that are assigned to you.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Pending Tasks";
+                Image=Checklist;
+                DrillDownPageID=User Task List }
 
   }
   CODE

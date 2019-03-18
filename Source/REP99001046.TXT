@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=07.09.12;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW17.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -41,6 +41,8 @@
                                   Calendar.SETRANGE("No.","No.");
                                   Calendar.SETRANGE(Date,StartingDate,EndingDate);
                                   Calendar.DELETEALL;
+
+                                  OnAfterDeleteWorkCenterCalendarEntries("Work Center",StartingDate,EndingDate);
 
                                   IF "Consolidated Calendar" THEN BEGIN
                                     Calendar.SETRANGE("No.");
@@ -138,11 +140,17 @@
       { 3   ;2   ;Field     ;
                   CaptionML=[DEU=Startdatum;
                              ENU=Starting Date];
+                  ToolTipML=[DEU=Gibt das Datum an, ab dem neue Kalenderposten erstellt werden sollen.;
+                             ENU=Specifies the date that you will start creating new calendar entries.];
+                  ApplicationArea=#Manufacturing;
                   SourceExpr=StartingDate }
 
       { 6   ;2   ;Field     ;
                   CaptionML=[DEU=Enddatum;
                              ENU=Ending Date];
+                  ToolTipML=[DEU=Gibt das Enddatum an, bis zu dem neue Kalenderposten erstellt werden sollen.;
+                             ENU=Specifies the final date that you will create new calendar entries.];
+                  ApplicationArea=#Manufacturing;
                   SourceExpr=EndingDate }
 
     }
@@ -166,10 +174,16 @@
       EndingDate@1009 : Date;
       LastTime@1011 : Time;
 
+    [External]
     PROCEDURE InitializeRequest@1(NewStartingDate@1000 : Date;NewEndingDate@1001 : Date);
     BEGIN
       StartingDate := NewStartingDate;
       EndingDate := NewEndingDate;
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterDeleteWorkCenterCalendarEntries@1001(VAR WorkCenter@1000 : Record 99000754;StartingDate@1001 : Date;EndingDate@1002 : Date);
+    BEGIN
     END;
 
     BEGIN

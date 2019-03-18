@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=21.12.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00.00.19846;
   }
   PROPERTIES
   {
@@ -127,10 +127,24 @@
                                  ENU=Dimensions];
                       ToolTipML=[DEU=Anzeigen oder Bearbeiten von Dimensionen, wie etwa eines Bereichs, eines Projekts oder einer Abteilung, die Sie Verkaufs- oder Einkaufsbelegen zuweisen können, um die Kosten zu verteilen und den Transaktionsverlauf zu analysieren.;
                                  ENU=View or edit dimensions, such as area, project, or department, that you can assign to sales and purchase documents to distribute costs and analyze transaction history.];
+                      ApplicationArea=#Dimensions;
                       Image=Dimensions;
                       OnAction=BEGIN
                                  ShowDimensions;
                                  CurrPage.SAVERECORD;
+                               END;
+                                }
+      { 11      ;2   ;Action    ;
+                      Name=SetDimensionFilter;
+                      Ellipsis=Yes;
+                      CaptionML=[DEU=Dimensionsfilter festlegen;
+                                 ENU=Set Dimension Filter];
+                      ToolTipML=[DEU=Beschränkt die Posten entsprechend den angegebenen Dimensionsfiltern.;
+                                 ENU=Limit the entries according to dimension filters that you specify.];
+                      ApplicationArea=#Dimensions;
+                      Image=Filter;
+                      OnAction=BEGIN
+                                 SETFILTER("Dimension Set ID",DimensionSetIDFilter.LookupFilter);
                                END;
                                 }
     }
@@ -144,46 +158,54 @@
                 GroupType=Repeater }
 
     { 2   ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt den Namen des Artikelbudgets an, zu dem dieser Posten gehört.;
-                           ENU=Specifies the name of the item budget that this entry belongs to.];
+                ToolTipML=[DEU=Gibt den Namen des Artikelbudgets an, zu dem der Posten gehört.;
+                           ENU=Specifies the name of the item budget that the entry belongs to.];
+                ApplicationArea=#ItemBudget;
                 SourceExpr="Budget Name";
                 Editable=FALSE }
 
     { 4   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt das Datum dieses Artikelbudgetpostens an.;
                            ENU=Specifies the date of this item budget entry.];
+                ApplicationArea=#ItemBudget;
                 SourceExpr=Date }
 
     { 6   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Nummer des Artikels an, für den dieser Budgetposten gilt.;
                            ENU=Specifies the number of the item that this budget entry applies to.];
+                ApplicationArea=#ItemBudget;
                 SourceExpr="Item No." }
 
     { 8   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt eine Beschreibung des Budgetbetrags an.;
                            ENU=Specifies a description of the budget figure.];
+                ApplicationArea=#ItemBudget;
                 SourceExpr=Description }
 
     { 10  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Herkunftsart dieses Budgetpostens an.;
                            ENU=Specifies the source type of this budget entry.];
+                ApplicationArea=#ItemBudget;
                 SourceExpr="Source Type" }
 
     { 12  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt basierend auf der Herkunftsart im Feld "Herkunftsartenfilter" die Nummer des Debitors bzw. Kreditors an, auf den sich dieser Budgetposten bezieht.;
-                           ENU=Specifies the customer or vendor that this budget entry applies, to based on the source type in the Source Type Filter field.];
+                ToolTipML=[DEU=Gibt die Nummer des Quellbelegs an, von dem der Posten stammt.;
+                           ENU=Specifies the number of the source document that the entry originates from.];
+                ApplicationArea=#ItemBudget;
                 SourceExpr="Source No." }
 
     { 16  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt den Dimensionswertcode an, mit dem dieser Artikelbudgetposten verknüpft ist.;
-                           ENU=Specifies the dimension value code that this item budget entry is linked to.];
+                ToolTipML=[DEU=Gibt den Code für die globale Dimension an, die für Analysezwecke mit dem Datensatz oder Posten verknüpft ist. Zwei globale Dimensionen, in der Regel für die wichtigsten Aktivitäten des Unternehmens, sind auf allen Karten, Belegen, Berichten und Listen verfügbar.;
+                           ENU=Specifies the code for the global dimension that is linked to the record or entry for analysis purposes. Two global dimensions, typically for the company's most important activities, are available on all cards, documents, reports, and lists.];
+                ApplicationArea=#Dimensions;
                 SourceExpr="Global Dimension 1 Code";
                 Visible=GlobalDimension1CodeVisible;
                 Enabled=GlobalDimension1CodeEnable }
 
     { 18  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt den Dimensionswertcode an, mit dem dieser Artikelbudgetposten verknüpft ist.;
-                           ENU=Specifies the dimension value code that this item budget entry is linked to.];
+                ToolTipML=[DEU=Gibt den Code für die globale Dimension an, die für Analysezwecke mit dem Datensatz oder Posten verknüpft ist. Zwei globale Dimensionen, in der Regel für die wichtigsten Aktivitäten des Unternehmens, sind auf allen Karten, Belegen, Berichten und Listen verfügbar.;
+                           ENU=Specifies the code for the global dimension that is linked to the record or entry for analysis purposes. Two global dimensions, typically for the company's most important activities, are available on all cards, documents, reports, and lists.];
+                ApplicationArea=#Dimensions;
                 SourceExpr="Global Dimension 2 Code";
                 Visible=GlobalDimension2CodeVisible;
                 Enabled=GlobalDimension2CodeEnable }
@@ -191,6 +213,7 @@
     { 20  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Dimensionswertcode für den Budgetdimensionscode 1 an, mit dem dieser Artikelbudgetposten verknüpft ist.;
                            ENU=Specifies the dimension value code for the Budget Dimension 1 code that this item budget entry is linked to.];
+                ApplicationArea=#Dimensions;
                 SourceExpr="Budget Dimension 1 Code";
                 Visible=BudgetDimension1CodeVisible;
                 Enabled=BudgetDimension1CodeEnable }
@@ -198,6 +221,7 @@
     { 22  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Dimensionswertcode für den Budgetdimensionscode 2 an, mit dem dieser Artikelbudgetposten verknüpft ist.;
                            ENU=Specifies the dimension value code for the Budget Dimension 2 code that this item budget entry is linked to.];
+                ApplicationArea=#Dimensions;
                 SourceExpr="Budget Dimension 2 Code";
                 Visible=BudgetDimension2CodeVisible;
                 Enabled=BudgetDimension2CodeEnable }
@@ -205,6 +229,7 @@
     { 24  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Dimensionswertcode für den Budgetdimensionscode 3 an, mit dem dieser Artikelbudgetposten verknüpft ist.;
                            ENU=Specifies the dimension value code for the Budget Dimension 3 Code that this item budget entry is linked to.];
+                ApplicationArea=#Dimensions;
                 SourceExpr="Budget Dimension 3 Code";
                 Visible=BudgetDimension3CodeVisible;
                 Enabled=BudgetDimension3CodeEnable }
@@ -212,29 +237,41 @@
     { 14  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Code für den Lagerort an, mit dem der Artikelbudgetposten verknüpft ist.;
                            ENU=Specifies the code for the location that this item budget entry is linked to.];
+                ApplicationArea=#Location;
                 SourceExpr="Location Code";
                 Visible=FALSE }
 
     { 26  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Menge dieses Artikelbudgetpostens an.;
                            ENU=Specifies the quantity of this item budget entry.];
+                ApplicationArea=#ItemBudget;
                 SourceExpr=Quantity }
 
     { 28  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Einstandsbetrag dieses Artikelbudgetpostens an.;
                            ENU=Specifies the cost amount of this item budget entry.];
+                ApplicationArea=#ItemBudget;
                 SourceExpr="Cost Amount" }
 
     { 30  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Verkaufsbetrag dieses Artikelbudgetzeilen-Postens an.;
                            ENU=Specifies the sales amount of this item budget line entry.];
+                ApplicationArea=#ItemBudget;
                 SourceExpr="Sales Amount" }
 
     { 32  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt die Nummer dieses Artikelbudgetpostens an.;
-                           ENU=Specifies the number of this item budget entry.];
+                ToolTipML=[DEU=Gibt die Nummer des Postens an, die ihm bei seiner Erstellung aus der angegebenen Nummernserie zugewiesen wurde.;
+                           ENU=Specifies the number of the entry, as assigned from the specified number series when the entry was created.];
+                ApplicationArea=#ItemBudget;
                 SourceExpr="Entry No.";
                 Editable=FALSE }
+
+    { 9   ;2   ;Field     ;
+                ToolTipML=[DEU=Zeigt eine Referenz zu einer Kombination von Dimensionswerten an. Die Ist-Werte werden in der Tabelle "Dimensionssatzposten" gespeichert.;
+                           ENU=Specifies a reference to a combination of dimension values. The actual values are stored in the Dimension Set Entry table.];
+                ApplicationArea=#Dimensions;
+                SourceExpr="Dimension Set ID";
+                Visible=FALSE }
 
     { 1900000007;0;Container;
                 ContainerType=FactBoxArea }
@@ -255,6 +292,7 @@
     VAR
       GLSetup@1004 : Record 98;
       ItemBudgetName@1003 : Record 7132;
+      DimensionSetIDFilter@1001 : Page 481;
       LowestModifiedEntryNo@1000 : Integer;
       GlobalDimension1CodeVisible@19028123 : Boolean INDATASET;
       GlobalDimension2CodeVisible@19054752 : Boolean INDATASET;

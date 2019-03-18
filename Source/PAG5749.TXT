@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=21.12.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00.00.19846;
   }
   PROPERTIES
   {
@@ -25,6 +25,9 @@
                       ShortCutKey=Shift+F7;
                       CaptionML=[DEU=Beleg anzeigen;
                                  ENU=Show Document];
+                      ToolTipML=[DEU=Öffnet den Beleg, in dem die ausgewählte Zeile vorhanden ist.;
+                                 ENU=Open the document that the selected line exists on.];
+                      ApplicationArea=#Advanced;
                       Promoted=Yes;
                       PromotedIsBig=Yes;
                       Image=View;
@@ -47,38 +50,45 @@
                 GroupType=Repeater }
 
     { 2   ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt die Belegnummer der Zeile oder des Postens an.;
-                           ENU=Specifies the document number associated with the line or entry.];
+                ToolTipML=[DEU=Gibt die Belegnummer an, die der Zeile oder dem Postens zugeordnet ist.;
+                           ENU=Specifies the document number that is associated with the line or entry.];
+                ApplicationArea=#Location;
                 SourceExpr="Document No." }
 
     { 4   ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt die Nummer des Artikels an, der umgelagert werden soll.;
-                           ENU=Specifies the number of the item that will be transferred.];
+                ToolTipML=[DEU=Gibt die Nummer des Artikels an, der umgelagert wird.;
+                           ENU=Specifies the number of the item that is transferred.];
+                ApplicationArea=#Location;
                 SourceExpr="Item No." }
 
     { 6   ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt eine Beschreibung des Postens an.;
-                           ENU=Specifies a description of the entry.];
+                ToolTipML=[DEU=Gibt eine Beschreibung des Artikels an.;
+                           ENU=Specifies a description of the item.];
+                ApplicationArea=#Location;
                 SourceExpr=Description }
 
     { 17  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt das Warenausgangsdatum des Umlagerungsauftrags an.;
-                           ENU=Specifies the shipment date of the transfer order.];
+                ToolTipML=[DEU=Gibt an, wann die Artikel auf dem Beleg geliefert werden oder geliefert wurden. Ein Lieferdatum wird normalerweise über das gewünschte Datum plus der Beschaffungszeit berechnet.;
+                           ENU=Specifies when items on the document are shipped or were shipped. A shipment date is usually calculated from a requested delivery date plus lead time.];
+                ApplicationArea=#Location;
                 SourceExpr="Shipment Date" }
 
     { 8   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Menge des Artikels an, der gerade umgelagert wird.;
                            ENU=Specifies the quantity of the item that is in transit.];
+                ApplicationArea=#Location;
                 SourceExpr="Qty. in Transit" }
 
     { 10  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Menge der Artikel an, die noch ausgeliefert werden müssen.;
-                           ENU=Indicates the quantity of the items that remains to be shipped.];
+                           ENU=Specifies the quantity of the items that remains to be shipped.];
+                ApplicationArea=#Location;
                 SourceExpr="Outstanding Quantity" }
 
     { 12  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt den Maßeinheitencode des Artikels an.;
-                           ENU=Specifies the unit of measure code of the item.];
+                ToolTipML=[DEU=Gibt den Namen der Basiseinheit für den Artikel oder die Ressource an, z. B. Stück oder Stunde.;
+                           ENU=Specifies the name of the item or resource's unit of measure, such as piece or hour.];
+                ApplicationArea=#Location;
                 SourceExpr="Unit of Measure" }
 
     { 1900000007;0;Container;

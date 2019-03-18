@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -26,7 +26,6 @@
 
     CaptionML=[DEU=Verkaufsprozess-Stufe;
                ENU=Sales Cycle Stage];
-    LookupPageID=Page5073;
   }
   FIELDS
   {
@@ -100,6 +99,10 @@
                                                               ENU=Date Filter] }
     { 14  ;   ;Date Formula        ;DateFormula   ;CaptionML=[DEU=Datumsformel;
                                                               ENU=Date Formula] }
+    { 15  ;   ;Chances of Success %;Decimal       ;CaptionML=[DEU=Erfolgschancen %;
+                                                              ENU=Chances of Success %];
+                                                   MinValue=0;
+                                                   MaxValue=100 }
   }
   KEYS
   {

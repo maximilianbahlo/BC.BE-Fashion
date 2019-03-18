@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=07.09.12;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW17.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -44,6 +44,7 @@
   CODE
   {
 
+    [External]
     PROCEDURE SetUpNewLine@1();
     VAR
       ReminderCommentLine@1000 : Record 299;
@@ -53,6 +54,44 @@
       ReminderCommentLine.SETRANGE(Date,WORKDATE);
       IF NOT ReminderCommentLine.FINDFIRST THEN
         Date := WORKDATE;
+    END;
+
+    [External]
+    PROCEDURE CopyComments@22(FromType@1000 : Integer;ToType@1001 : Integer;FromNumber@1002 : Code[20];ToNumber@1003 : Code[20]);
+    VAR
+      ReminderCommentLine@1004 : Record 299;
+      ReminderCommentLine2@1005 : Record 299;
+    BEGIN
+      ReminderCommentLine.SETRANGE(Type,FromType);
+      ReminderCommentLine.SETRANGE("No.",FromNumber);
+      IF ReminderCommentLine.FINDSET THEN
+        REPEAT
+          ReminderCommentLine2 := ReminderCommentLine;
+          ReminderCommentLine2.Type := ToType;
+          ReminderCommentLine2."No." := ToNumber;
+          ReminderCommentLine2.INSERT;
+        UNTIL ReminderCommentLine.NEXT = 0;
+    END;
+
+    [External]
+    PROCEDURE DeleteComments@2(DocType@1000 : Option;DocNo@1001 : Code[20]);
+    BEGIN
+      SETRANGE(Type,DocType);
+      SETRANGE("No.",DocNo);
+      IF NOT ISEMPTY THEN
+        DELETEALL;
+    END;
+
+    PROCEDURE ShowComments@3(DocType@1001 : Option;DocNo@1002 : Code[20];DocLineNo@1003 : Integer);
+    VAR
+      ReminderCommentSheet@1000 : Page 442;
+    BEGIN
+      SETRANGE(Type,DocType);
+      SETRANGE("No.",DocNo);
+      SETRANGE("Line No.",DocLineNo);
+      CLEAR(ReminderCommentSheet);
+      ReminderCommentSheet.SETTABLEVIEW(Rec);
+      ReminderCommentSheet.RUNMODAL;
     END;
 
     BEGIN

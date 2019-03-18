@@ -2,33 +2,47 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=21.12.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00.00.19846;
   }
   PROPERTIES
   {
     Editable=Yes;
-    CaptionML=[DEU=Feld zu Seite hinzufügen;
+    CaptionML=[DEU=Feld der Seite hinzufügen;
                ENU=Add Field to Page];
     Description=Place fields by dragging from the list to a position on the page.;
+    InsertAllowed=No;
     DeleteAllowed=No;
     ModifyAllowed=No;
     SourceTable=Table2000000171;
     PageType=List;
-    CardPageID=Add Page Fields;
     InstructionalTextML=[DEU=Platziert Felder durch Ziehen aus der Liste an eine Position auf der Seite.;
                          ENU=Place fields by dragging from the list to a position on the page.];
-    OnOpenPage=VAR
-                 DesignerPageId@1000 : Codeunit 9621;
-               BEGIN
-                 DesignerPageId.SetPageId("Page ID");
-               END;
-
-    OnAfterGetRecord=BEGIN
+    OnAfterGetRecord=VAR
+                       DesignerPageId@1000 : Codeunit 9621;
+                     BEGIN
                        FieldPlaced := Status = 1;
+                       DesignerPageId.SetPageId("Page ID");
                      END;
 
+    ActionList=ACTIONS
+    {
+      { 9       ;    ;ActionContainer;
+                      ActionContainerType=ActionItems }
+      { 10      ;1   ;Action    ;
+                      ShortCutKey=Return;
+                      CaptionML=[DEU=Anzeigen;
+                                 ENU=View];
+                      ToolTipML=;
+                      ApplicationArea=#Basic,#Suite;
+                      OnAction=BEGIN
+                                 // Comment to indicate to the server that this action must be run
+                                 // This action is here to override the default behavior of opening the card page with this record
+                                 // which is not desired in this case.
+                               END;
+                                }
+    }
   }
   CONTROLS
   {
@@ -40,8 +54,8 @@
                 GroupType=Repeater }
 
     { 3   ;2   ;Field     ;
-                ToolTipML=[DEU=Legt die ID der Seite fest, in der das Feld platziert werden kann.;
-                           ENU=Specifies the ID of the page where the field can be placed.];
+                ToolTipML=[DEU=Gibt die Nummer der Seite an, die verwendet wird, um das Buch.-Blatt oder Arbeitsblatt anzuzeigen, das die Vorlage verwendet.;
+                           ENU=Specifies the number of the page that is used to show the journal or worksheet that uses the template.];
                 ApplicationArea=#All;
                 SourceExpr="Page ID" }
 

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.11.17;
+    Date=21.12.17;
     Time=12:00:00;
-    Version List=NAVW110.00,OPP11.00;
+    Version List=NAVW111.00.00.19846;
   }
   PROPERTIES
   {
@@ -74,9 +74,7 @@
                                NextTransactionNo := GLEntry2."Transaction No." + 1;
                                SETRANGE("Entry No.",0,LastEntryNo);
                                SETRANGE("Posting Date",EntrdDateComprReg."Starting Date",EntrdDateComprReg."Ending Date");
-                               // gbedv GLOE ------------------------------------------------ BEGIN
-                               SETRANGE(Open,FALSE);
-                               // gbedv GLOE ------------------------------------------------ END
+
                                InitRegisters;
                              END;
 
@@ -198,8 +196,8 @@
       { 3   ;2   ;Field     ;
                   CaptionML=[DEU=Periodenlänge;
                              ENU=Period Length];
-                  ToolTipML=[DEU=Gibt die Länge der einzelnen Perioden an. Geben Sie für einen Monat z. B. "1M" ein.;
-                             ENU=Specifies the length of each period, for example, enter "1M" for one month.];
+                  ToolTipML=[DEU=Gibt die Periode an, für die Daten im Bericht angezeigt werden. Geben Sie z. B. "1M" für einen Monat, "30D" für 30 Tage, "3Q" für drei Quartale oder "5Y" für fünf Jahre ein.;
+                             ENU=Specifies the period for which data is shown in the report. For example, enter "1M" for one month, "30D" for thirty days, "3Q" for three quarters, or "5Y" for five years.];
                   OptionCaptionML=[DEU=Tag,Woche,Monat,Quartal,Jahr,Periode;
                                    ENU=Day,Week,Month,Quarter,Year,Period];
                   ApplicationArea=#Suite;
@@ -244,6 +242,9 @@
       { 8   ;3   ;Field     ;
                   CaptionML=[DEU=Konzernmandantencode;
                              ENU=Business Unit Code];
+                  ToolTipML=[DEU=Gibt den Code für den Konzernmandanten in einer Unternehmensgruppenstruktur an.;
+                             ENU=Specifies the code for the business unit, in a company group structure.];
+                  ApplicationArea=#Advanced;
                   SourceExpr=Retain[4] }
 
       { 12  ;2   ;Field     ;
@@ -441,6 +442,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE ComprCollectedEntries@12();
     VAR
       GLEntry@1000 : Record 17;
@@ -467,6 +469,7 @@
       DimBufMgt.DeleteAllDimEntryNo;
     END;
 
+    [External]
     PROCEDURE InitNewEntry@7(VAR NewGLEntry@1000 : Record 17);
     BEGIN
       LastEntryNo := LastEntryNo + 1;
@@ -539,6 +542,7 @@
       RetainDimText := DimSelectionBuf.GetDimSelectionText(3,REPORT::"Date Compress General Ledger",'');
     END;
 
+    [External]
     PROCEDURE InitializeRequest@15(StartingDate@1007 : Date;EndingDate@1006 : Date;PeriodLength@1005 : Option;Description@1004 : Text[50];RetainDocumentType@1008 : Boolean;RetainDocumentNo@1003 : Boolean;RetainJobNo@1002 : Boolean;RetainBuisnessUnitCode@1001 : Boolean;RetainQuantity@1009 : Boolean;RetainDimensionText@1000 : Text[250]);
     BEGIN
       InitializeParameter;
@@ -555,15 +559,6 @@
     END;
 
     BEGIN
-    {
-      -----------------------------------------------------
-      (c) gbedv, OPplus, All rights reserved
-
-      No.  Date       changed
-      -----------------------------------------------------
-      GLOE 29.12.16   Gen. Ledger Open Entries
-      -----------------------------------------------------
-    }
     END.
   }
   RDLDATA

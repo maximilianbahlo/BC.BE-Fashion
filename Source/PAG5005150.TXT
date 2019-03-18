@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVDACH10.00;
+    Version List=NAVDACH11.00;
   }
   PROPERTIES
   {
@@ -53,54 +53,80 @@
                 GroupType=Repeater }
 
     { 1140001;2;Field     ;
+                ToolTipML=[DEU=Gibt die Art des Verkaufsbelegs an.;
+                           ENU=Specifies the type of sales document.];
                 ApplicationArea=#All;
                 SourceExpr="Document Type" }
 
     { 1140003;2;Field     ;
+                ToolTipML=[DEU=Gibt die Belegnummer an.;
+                           ENU=Specifies the document number.];
                 ApplicationArea=#All;
                 SourceExpr="Document No." }
 
     { 1140005;2;Field     ;
+                ToolTipML=[DEU=Gibt die Nummer des Debitors an, der die Produkte erhält und standardmäßig fakturiert wird.;
+                           ENU=Specifies the number of the customer who will receive the products and be billed by default.];
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr="Sell-to Customer No." }
 
     { 1140007;2;Field     ;
+                ToolTipML=[DEU=Gibt die Zeilennummer an.;
+                           ENU=Specifies the number of the line.];
                 SourceExpr="Line No.";
                 Visible=FALSE }
 
     { 1140009;2;Field     ;
+                ToolTipML=[DEU=Gibt die Postenart an.;
+                           ENU=Specifies the entry type.];
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr=Type }
 
     { 1140011;2;Field     ;
+                ToolTipML=[DEU=Gibt die Nummer der archivierten Verkaufszeile an.;
+                           ENU=Specifies the number of the archived sales line.];
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr="No." }
 
     { 1140013;2;Field     ;
+                ToolTipML=[DEU=Gibt die Variante des Artikels in der Zeile an.;
+                           ENU=Specifies the variant of the item on the line.];
                 SourceExpr="Variant Code";
                 Visible=FALSE }
 
     { 1140015;2;Field     ;
+                ToolTipML=[DEU=Gibt eine Beschreibung des Datensatzes an.;
+                           ENU=Specifies a description of the record.];
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr=Description }
 
     { 1140017;2;Field     ;
+                ToolTipML=[DEU=Gibt den Lagerort an, von dem Lagerartikel an den im Verkaufsbeleg genannten standardmäßig geliefert werden sollen.;
+                           ENU=Specifies the location from where inventory items to the customer on the sales document are to be shipped by default.];
                 SourceExpr="Location Code";
                 Visible=FALSE }
 
     { 1140019;2;Field     ;
+                ToolTipML=[DEU=Gibt die für den Artikel verwendete Einheit an, z. B. Flasche oder Stück.;
+                           ENU=Specifies the unit of measure used for the item, for example bottle or piece.];
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr="Unit of Measure" }
 
     { 1140021;2;Field     ;
+                ToolTipML=[DEU=Gibt Menge des Datensatzes an.;
+                           ENU=Specifies the quantity of the record.];
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr=Quantity }
 
     { 1140023;2;Field     ;
+                ToolTipML=[DEU=Gibt die Summe der Beträge im Feld "Zeilenbetrag" in den Verkaufszeilen an.;
+                           ENU=Specifies the sum of amounts in the Line Amount field on the sales lines.];
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr=Amount }
 
     { 1140025;2;Field     ;
+                ToolTipML=[DEU=Gibt den gesamten Nettobetrag, inkl. MwSt., für diese Zeile an.;
+                           ENU=Specifies the net amount, including VAT, for this line.];
                 SourceExpr="Amount Including VAT";
                 Visible=FALSE }
 

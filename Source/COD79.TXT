@@ -2,14 +2,17 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=23.02.17;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00.00.15601;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
     TableNo=36;
     OnRun=BEGIN
+            IF NOT FIND THEN
+              ERROR(NothingToPostErr);
+
             SalesHeader.COPY(Rec);
             Code;
             Rec := SalesHeader;
@@ -21,6 +24,7 @@
     VAR
       SalesHeader@1003 : Record 36;
       NotSupportedDocumentTypeErr@1012 : TextConst '@@@="%1=Document Type";DEU=Der Belegtyp %1 wird nicht unterstützt.;ENU=Document type %1 is not supported.';
+      NothingToPostErr@1000 : TextConst 'DEU=Es gibt nichts zu buchen.;ENU=There is nothing to post.';
 
     LOCAL PROCEDURE Code@2();
     VAR

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=21.12.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00.00.19846;
   }
   PROPERTIES
   {
@@ -19,17 +19,14 @@
                     ORDER(Descending);
     PageType=List;
     OnAfterGetRecord=VAR
-                       ReferenceRecordRef@1000 : RecordRef;
+                       RecID@1002 : RecordID;
                      BEGIN
-                       IF ReferenceRecordRef.GET("Source Record ID") THEN
-                         OpenSourcePageTxt := OpenPageTok
-                       ELSE
-                         OpenSourcePageTxt := '';
+                       RecID := "Source Record ID";
+                       OpenSourcePageTxt := GetPageLink(RecID);
 
-                       IF ReferenceRecordRef.GET("Destination Record ID") THEN
-                         OpenDestinationPageTxt := OpenPageTok
-                       ELSE
-                         OpenDestinationPageTxt := '';
+                       RecID := "Destination Record ID";
+                       OpenDestinationPageTxt := GetPageLink(RecID);
+
                        HasRecords := NOT ISEMPTY;
                      END;
 
@@ -41,6 +38,9 @@
                       Name=Delete7days;
                       CaptionML=[DEU=Posten löschen, die über 7 Tage alt sind;
                                  ENU=Delete Entries Older Than 7 Days];
+                      ToolTipML=[DEU=Löscht Fehlerprotokollinformationen für Aufgabenwarteschlangenposten, die älter sind als sieben Tage.;
+                                 ENU=Delete error log information for job queue entries that are older than seven days.];
+                      ApplicationArea=#Suite;
                       Promoted=Yes;
                       Enabled=HasRecords;
                       Image=ClearLog;
@@ -53,6 +53,9 @@
                       Name=Delete0days;
                       CaptionML=[DEU=Alle Posten löschen;
                                  ENU=Delete All Entries];
+                      ToolTipML=[DEU=Löscht alle Fehlerprotokollinformationen für Aufgabenwarteschlangenposten.;
+                                 ENU=Delete all error log information for job queue entries.];
+                      ApplicationArea=#Suite;
                       Promoted=Yes;
                       Enabled=HasRecords;
                       Image=Delete;
@@ -63,14 +66,15 @@
                                 }
       { 17      ;1   ;ActionGroup;
                       Name=ActionGroupCRM;
-                      CaptionML=[DEU=Dynamics CRM;
-                                 ENU=Dynamics CRM] }
+                      CaptionML=[DEU=Dynamics 365 for Sales;
+                                 ENU=Dynamics 365 for Sales] }
       { 15      ;2   ;Action    ;
                       Name=CRMSynchronizeNow;
-                      CaptionML=[DEU=Jetzt synchronisieren;
-                                 ENU=Synchronize Now];
-                      ToolTipML=[DEU=Sendet aktualisierte Daten an Microsoft Dynamics CRM oder ruft diese ab.;
-                                 ENU=Send or get updated data to or from Microsoft Dynamics CRM.];
+                      CaptionML=[DEU=Synchronisieren;
+                                 ENU=Synchronize];
+                      ToolTipML=[DEU=Sendet aktualisierte Daten an Dynamics 365 for Sales, oder ruft diese ab.;
+                                 ENU=Send or get updated data to or from Dynamics 365 for Sales.];
+                      ApplicationArea=#Suite;
                       Enabled=HasRecords;
                       Image=Refresh;
                       OnAction=VAR
@@ -89,15 +93,16 @@
                       CaptionML=[@@@=Coupling is a noun;
                                  DEU=Kopplung;
                                  ENU=Coupling];
-                      ToolTipML=[DEU=Erstellt, ändert oder löscht eine Kopplung zwischen dem Microsoft Dynamics NAV-Datensatz und einem Microsoft Dynamics CRM-Datensatz.;
-                                 ENU=Create, change, or delete a coupling between the Microsoft Dynamics NAV record and a Microsoft Dynamics CRM record.];
+                      ToolTipML=[DEU=Eine Kopplung zwischen dem Dynamics 365-Datensatz und einem Dynamics 365 for Sales-Datensatz erstellen, ändern oder löschen.;
+                                 ENU=Create, change, or delete a coupling between the Dynamics 365 record and a Dynamics 365 for Sales record.];
                       Image=LinkAccount }
       { 13      ;3   ;Action    ;
                       Name=ManageCRMCoupling;
                       CaptionML=[DEU=Kopplung einrichten;
                                  ENU=Set Up Coupling];
-                      ToolTipML=[DEU=Erstellt oder ändert die Kopplung mit einer Microsoft Dynamics CRM-Einheit.;
-                                 ENU=Create or modify the coupling to a Microsoft Dynamics CRM entity.];
+                      ToolTipML=[DEU=Erstellt oder ändert die Kopplung mit einer Dynamics 365 for Sales-Entität.;
+                                 ENU=Create or modify the coupling to a Dynamics 365 for Sales entity.];
+                      ApplicationArea=#Suite;
                       Enabled=HasRecords;
                       Image=LinkAccount;
                       OnAction=VAR
@@ -115,8 +120,9 @@
                       Name=DeleteCRMCoupling;
                       CaptionML=[DEU=Kopplung löschen;
                                  ENU=Delete Coupling];
-                      ToolTipML=[DEU=Löscht die Kopplung mit einer Microsoft Dynamics CRM-Einheit.;
-                                 ENU=Delete the coupling to a Microsoft Dynamics CRM entity.];
+                      ToolTipML=[DEU=Löscht die Kopplung mit einer Dynamics 365 for Sales-Entität.;
+                                 ENU=Delete the coupling to a Dynamics 365 for Sales entity.];
+                      ApplicationArea=#Suite;
                       Enabled=HasRecords;
                       Image=UnLinkAccount;
                       OnAction=VAR
@@ -142,8 +148,8 @@
                 GroupType=Repeater }
 
     { 5   ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt die fortlaufende Nummer an, die dem Synchronisierungsauftragsfehler zugeordnet ist.;
-                           ENU=Specifies the sequential number that is assigned to the synchronization job error.];
+                ToolTipML=[DEU=Gibt die Nummer des beteiligten Postens oder Datensatz entsprechend der festgelegten Nummernserie an.;
+                           ENU=Specifies the number of the involved entry or record, according to the specified number series.];
                 ApplicationArea=#Suite;
                 SourceExpr="No." }
 
@@ -256,6 +262,22 @@
       LocalRecordID := "Destination Record ID";
       IF LocalRecordID.TABLENO = 0 THEN
         ERROR(InvalidOrMissingDestinationErr);
+    END;
+
+    LOCAL PROCEDURE GetPageLink@7(VAR RecID@1000 : RecordID) : Text;
+    VAR
+      TableMetadata@1002 : Record 2000000136;
+      ReferenceRecordRef@1003 : RecordRef;
+    BEGIN
+      TableMetadata.SETRANGE(ID,RecID.TABLENO);
+      IF TableMetadata.FINDFIRST THEN
+        IF TableMetadata.TableType = TableMetadata.TableType::MicrosoftGraph THEN
+          EXIT('');
+
+      IF NOT ReferenceRecordRef.GET(RecID) THEN
+        EXIT('');
+
+      EXIT(OpenPageTok);
     END;
 
     BEGIN

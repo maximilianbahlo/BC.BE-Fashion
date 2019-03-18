@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -59,8 +59,8 @@
                 GroupType=Repeater }
 
     { 2   ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt eine Benutzer-ID an.;
-                           ENU=Specifies a user ID.];
+                ToolTipML=[DEU=Gibt die ID des Benutzers an, der die Buchung des Postens vorgenommen hat (z. B. zur Verwendung im Änderungsprotokoll).;
+                           ENU=Specifies the ID of the user who posted the entry, to be used, for example, in the change log.];
                 ApplicationArea=#Suite;
                 SourceExpr="User ID" }
 
@@ -119,6 +119,7 @@
                 SourceExpr=Substitute }
 
     { 33  ;2   ;Field     ;
+                ExtendedDatatype=E-Mail;
                 ToolTipML=[DEU=Gibt die E-Mail-Adresse des Genehmigers an, über die Sie E-Mail-Benachrichtigungen über Genehmigungen versenden können.;
                            ENU=Specifies the email address of the approver that you can use if you want to send approval mail notifications.];
                 ApplicationArea=#Suite;

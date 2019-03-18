@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=07.09.12;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW17.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -40,7 +40,7 @@
                                                               ENU=FA Entry No.] }
     { 9   ;   ;Automatic Entry     ;Boolean       ;CaptionML=[DEU=Autom. Posten;
                                                               ENU=Automatic Entry] }
-    { 10  ;   ;FA Posting Group    ;Code10        ;TableRelation="FA Posting Group";
+    { 10  ;   ;FA Posting Group    ;Code20        ;TableRelation="FA Posting Group";
                                                    CaptionML=[DEU=Anlagenbuchungsgruppe;
                                                               ENU=FA Posting Group] }
     { 11  ;   ;FA Allocation Type  ;Option        ;CaptionML=[DEU=Anlagenverteilungsart;

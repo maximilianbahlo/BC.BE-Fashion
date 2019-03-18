@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=21.12.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00.00.19846;
   }
   PROPERTIES
   {
@@ -26,73 +26,87 @@
     { 29  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Art des Belegs (Auftrag oder Angebot) an, über den der Zuordnungsposten erstellt wurde.;
                            ENU=Specifies the type of the document (Order or Quote) from which the allocation entry was created.];
+                ApplicationArea=#Service;
                 SourceExpr="Document Type" }
 
     { 2   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Nummer des Serviceauftrags an, der diesem Posten zugeordnet ist.;
                            ENU=Specifies the number of the service order associated with this entry.];
+                ApplicationArea=#Service;
                 SourceExpr="Document No." }
 
     { 22  ;2   ;Field     ;
                 ToolTipML=[DEU=Legt den Status des Postens fest, wie etwa aktiv, inaktiv oder storniert.;
                            ENU=Specifies the status of the entry, such as active, non-active, or cancelled.];
+                ApplicationArea=#Service;
                 SourceExpr=Status }
 
     { 10  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Nummer der Serviceartikelzeile an, die mit dieser Position verknüpft ist.;
                            ENU=Specifies the number of the service item line linked to this entry.];
+                ApplicationArea=#Service;
                 SourceExpr="Service Item Line No." }
 
     { 31  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Nummer des Serviceartikels an.;
                            ENU=Specifies the number of the service item.];
+                ApplicationArea=#Service;
                 SourceExpr="Service Item No.";
                 Visible=FALSE }
 
     { 4   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt das Datum an, an dem die Ressourcenzuordnung beginnen sollte.;
                            ENU=Specifies the date when the resource allocation should start.];
+                ApplicationArea=#Service;
                 SourceExpr="Allocation Date" }
 
     { 6   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Nummer der Ressource an, die der Serviceaufgabe in diesem Posten zugeordnet wurde.;
                            ENU=Specifies the number of the resource allocated to the service task in this entry.];
+                ApplicationArea=#Service;
                 SourceExpr="Resource No." }
 
     { 8   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Nummer der Ressourcengruppe an, die der Serviceaufgabe in diesem Posten zugeordnet wurde.;
                            ENU=Specifies the number of the resource group allocated to the service task in this entry.];
+                ApplicationArea=#Service;
                 SourceExpr="Resource Group No.";
                 Visible=FALSE }
 
     { 12  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die der Ressource oder der Ressourcengruppe zugeordneten Stunden für die Serviceaufgabe in diesem Posten an.;
                            ENU=Specifies the hours allocated to the resource or resource group for the service task in this entry.];
+                ApplicationArea=#Service;
                 SourceExpr="Allocated Hours" }
 
     { 14  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Zeit an, zu der die Zuordnung starten soll.;
                            ENU=Specifies the time when you want the allocation to start.];
+                ApplicationArea=#Service;
                 SourceExpr="Starting Time" }
 
     { 16  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Zeit an, zu der die Zuordnung enden soll.;
                            ENU=Specifies the time when you want the allocation to finish.];
+                ApplicationArea=#Service;
                 SourceExpr="Finishing Time" }
 
     { 20  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt den Ursachencode der Serviceauftragszuordnung an.;
-                           ENU=Specifies the reason code for the service order allocation entry.];
+                ToolTipML=[DEU=Gibt den Ursachencode an, einen zusätzlichen Code, der Sie in die Lage versetzt, den Posten zu verfolgen.;
+                           ENU=Specifies the reason code, a supplementary source code that enables you to trace the entry.];
+                ApplicationArea=#Service;
                 SourceExpr="Reason Code" }
 
     { 18  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt eine Beschreibung für die Serviceauftragszuordnung an.;
                            ENU=Specifies a description for the service order allocation.];
+                ApplicationArea=#Service;
                 SourceExpr=Description }
 
     { 24  ;2   ;Field     ;
-                ToolTipML=[DEU=Legt die diesem Posten zugewiesene Nummer fest.;
-                           ENU=Specifies the number assigned to this entry.];
+                ToolTipML=[DEU=Gibt die Nummer des Postens an, die ihm bei seiner Erstellung aus der angegebenen Nummernserie zugewiesen wurde.;
+                           ENU=Specifies the number of the entry, as assigned from the specified number series when the entry was created.];
+                ApplicationArea=#Service;
                 SourceExpr="Entry No.";
                 Visible=FALSE }
 

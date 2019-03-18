@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -25,6 +25,7 @@
       InsertProgramFailedMsg@1002 : TextConst '@@@=%1 is the name of an executable to which we send data, such as Excel, Word or Mail. %2 is the detailed error received from the server when attempting to register this program in the database. %3 - product name;DEU=Das Programm "%1" wurde im Fenster "Zielprogramme" aufgrund des folgenden Fehlers nicht registriert: "%2". %3 kann erst nach erfolgreicher Registrierung Daten an "%1" senden.;ENU=Program ''%1'' has not been successfully registered in the Send-To Programs window due to the following error: ''%2''. %3 cannot send data to ''%1'' until it has been successfully registered.';
       InsertStyleSheetFailedMsg@1004 : TextConst '@@@=%1 is a file name of a default or custom stylesheet, such as ''myStyleSheet.xslt''. %2 is the detailed error received from the server whilst importing the stylesheet data to the database.;DEU=Die Formatvorlage "%1" kann aufgrund des folgenden Fehlers nicht importiert werden: "%2". Sie können erst Daten senden, die auf "%1" basieren, wenn die Formatvorlage in das Fenster "Formatvorlagen verwalten" importiert wurden.;ENU=Cannot import the ''%1'' style sheet due to the following error: ''%2''. You cannot send data that is based on ''%1'' until the style sheet has been successfully imported in the Manage Style Sheets window.';
 
+    [Internal]
     PROCEDURE InsertStyleSheets@16();
     VAR
       WordID@1003 : Text[38];
@@ -48,6 +49,7 @@
     LOCAL PROCEDURE InsertSendToProgram@17(ProgID@1000 : Text[38];ExeName@1001 : Text[250];Param@1002 : Text[250];Name@1003 : Text[250]);
     VAR
       SendToProgram@1004 : Record 2000000065;
+      LogonManagement@1005 : Codeunit 9802;
     BEGIN
       IF SendToProgram.GET(ProgID) THEN
         EXIT;
@@ -57,13 +59,14 @@
       SendToProgram.Executable := ExeName;
       SendToProgram.Parameter := Param;
       SendToProgram.Name := Name;
-      IF NOT SendToProgram.INSERT THEN
+      IF (NOT SendToProgram.INSERT) AND (NOT LogonManagement.IsLogonInProgress) THEN
         MESSAGE(InsertProgramFailedMsg,ExeName,GETLASTERRORTEXT,PRODUCTNAME.FULL);
     END;
 
     LOCAL PROCEDURE InsertPageStyleSheet@27(ProgID@1000 : Text[38];Name@1001 : Text[250];FileName2@1002 : Text[100];PageID@1005 : Integer);
     VAR
       StyleSheet@1004 : Record 2000000066;
+      LogonManagement@1006 : Codeunit 9802;
       FileName@1003 : Text[250];
     BEGIN
       WITH StyleSheet DO BEGIN
@@ -88,11 +91,12 @@
         StyleSheet.Name := Name;
         StyleSheet.Date := TODAY;
         StyleSheet."Style Sheet".IMPORT(FileName);
-        IF NOT StyleSheet.INSERT THEN
+        IF (NOT StyleSheet.INSERT) AND (NOT LogonManagement.IsLogonInProgress) THEN
           MESSAGE(InsertStyleSheetFailedMsg,FileName,GETLASTERRORTEXT);
       END;
     END;
 
+    [Internal]
     PROCEDURE ExportStylesheet@2(VAR Stylesheet@1000 : Record 2000000066);
     VAR
       TempBlob@1003 : Record 99008535;
@@ -106,6 +110,7 @@
       FileMgt.BLOBExport(TempBlob,Stylesheet.Name + '.xslt',TRUE);
     END;
 
+    [External]
     PROCEDURE SetStyleSheetDirectory@1(NewStyleSheetDirectory@1000 : Text[250]);
     BEGIN
       StyleSheetDirectory := NewStyleSheetDirectory;

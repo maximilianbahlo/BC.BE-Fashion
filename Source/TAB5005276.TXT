@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=07.09.12;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVDACH7.00;
+    Version List=NAVDACH11.00;
   }
   PROPERTIES
   {
@@ -14,7 +14,7 @@
                DeliveryReminderLevel.DELETEALL(TRUE);
              END;
 
-    CaptionML=[DEU=Lieferanmahnungsmethode;
+    CaptionML=[DEU=Lieferbenachrichtigungsmethode;
                ENU=Delivery Reminder Term];
     LookupPageID=Page5005280;
     DrillDownPageID=Page5005280;
@@ -27,7 +27,7 @@
     { 2   ;   ;Description         ;Text30        ;CaptionML=[DEU=Beschreibung;
                                                               ENU=Description] }
     { 3   ;   ;Max. No. of Delivery Reminders;Integer;
-                                                   CaptionML=[DEU=Max. Anzahl Lieferanmahnungen;
+                                                   CaptionML=[DEU=Max. Anzahl Lieferbenachrichtigungen;
                                                               ENU=Max. No. of Delivery Reminders];
                                                    MinValue=0 }
   }

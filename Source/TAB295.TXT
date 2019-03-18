@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.11.17;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00.00.17972,OPP11.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -185,11 +185,11 @@
                                                    CaptionML=[DEU=Shortcutdimensionscode 2;
                                                               ENU=Shortcut Dimension 2 Code];
                                                    CaptionClass='1,2,2' }
-    { 17  ;   ;Customer Posting Group;Code10      ;TableRelation="Customer Posting Group";
+    { 17  ;   ;Customer Posting Group;Code20      ;TableRelation="Customer Posting Group";
                                                    CaptionML=[DEU=Debitorenbuchungsgruppe;
                                                               ENU=Customer Posting Group];
                                                    Editable=No }
-    { 18  ;   ;Gen. Bus. Posting Group;Code10     ;TableRelation="Gen. Business Posting Group";
+    { 18  ;   ;Gen. Bus. Posting Group;Code20     ;TableRelation="Gen. Business Posting Group";
                                                    OnValidate=BEGIN
                                                                 IF xRec."Gen. Bus. Posting Group" <> "Gen. Bus. Posting Group" THEN
                                                                   IF GenBusPostingGrp.ValidateVatBusPostingGroup(GenBusPostingGrp,"Gen. Bus. Posting Group") THEN
@@ -309,11 +309,11 @@
                                                    Editable=No;
                                                    AutoFormatType=1;
                                                    AutoFormatExpr="Currency Code" }
-    { 37  ;   ;No. Series          ;Code10        ;TableRelation="No. Series";
+    { 37  ;   ;No. Series          ;Code20        ;TableRelation="No. Series";
                                                    CaptionML=[DEU=Nummernserie;
                                                               ENU=No. Series];
                                                    Editable=No }
-    { 38  ;   ;Issuing No. Series  ;Code10        ;TableRelation="No. Series";
+    { 38  ;   ;Issuing No. Series  ;Code20        ;TableRelation="No. Series";
                                                    OnValidate=BEGIN
                                                                 IF "Issuing No. Series" <> '' THEN BEGIN
                                                                   SalesSetup.GET;
@@ -345,7 +345,7 @@
                                                               ENU=Tax Area Code] }
     { 42  ;   ;Tax Liable          ;Boolean       ;CaptionML=[DEU=Steuerpflichtig;
                                                               ENU=Tax Liable] }
-    { 43  ;   ;VAT Bus. Posting Group;Code10      ;TableRelation="VAT Business Posting Group";
+    { 43  ;   ;VAT Bus. Posting Group;Code20      ;TableRelation="VAT Business Posting Group";
                                                    CaptionML=[DEU=MwSt.-Geschäftsbuchungsgruppe;
                                                               ENU=VAT Bus. Posting Group] }
     { 44  ;   ;Use Header Level    ;Boolean       ;CaptionML=[DEU=Mahnstufe aus Kopf verwenden;
@@ -374,9 +374,6 @@
     { 9000;   ;Assigned User ID    ;Code50        ;TableRelation="User Setup";
                                                    CaptionML=[DEU=Zugewiesene Benutzer-ID;
                                                               ENU=Assigned User ID] }
-    { 5157840;;Salesperson Code    ;Code10        ;TableRelation=Salesperson/Purchaser;
-                                                   CaptionML=[DEU=Verkäufercode;
-                                                              ENU=Salesperson Code] }
   }
   KEYS
   {
@@ -420,6 +417,7 @@
       LineSpacing@1027 : Integer;
       ReminderTotal@1028 : Decimal;
 
+    [External]
     PROCEDURE AssistEdit@9(OldReminderHeader@1000 : Record 295) : Boolean;
     BEGIN
       WITH ReminderHeader DO BEGIN
@@ -494,8 +492,7 @@
           ReminderLine.Type := ReminderLine.Type::"G/L Account";
           TESTFIELD("Customer Posting Group");
           CustPostingGr.GET("Customer Posting Group");
-          CustPostingGr.TESTFIELD("Additional Fee Account");
-          ReminderLine.VALIDATE("No.",CustPostingGr."Additional Fee Account");
+          ReminderLine.VALIDATE("No.",CustPostingGr.GetAdditionalFeeAccount);
           ReminderLine.Description :=
             COPYSTR(
               CaptionManagement.GetTranslatedFieldCaption(
@@ -503,6 +500,7 @@
                 CurrencyForReminderLevel.FIELDNO("Additional Fee")),1,100);
           ReminderLine.VALIDATE(Amount,AdditionalFee);
           ReminderLine."Line Type" := ReminderLine."Line Type"::"Additional Fee";
+          OnBeforeInsertReminderLine(ReminderLine);
           ReminderLine.INSERT;
           IF TransferExtendedText.ReminderCheckIfAnyExtText(ReminderLine,FALSE) THEN
             TransferExtendedText.InsertReminderExtText(ReminderLine);
@@ -664,6 +662,7 @@
       ReminderLine.INSERT;
     END;
 
+    [External]
     PROCEDURE PrintRecords@1();
     VAR
       ReminderHeader@1000 : Record 295;
@@ -677,6 +676,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE ConfirmDeletion@2() : Boolean;
     BEGIN
       ReminderIssue.TestDeleteHeader(Rec,IssuedReminderHeader);
@@ -700,12 +700,13 @@
       SourceCodeSetup.GET;
       TableID[1] := Type1;
       No[1] := No1;
+      OnAfterCreateDimTableIDs(Rec,CurrFieldNo,TableID,No);
+
       "Shortcut Dimension 1 Code" := '';
       "Shortcut Dimension 2 Code" := '';
       "Dimension Set ID" :=
-        DimMgt.GetDefaultDimID(
-          TableID,No,SourceCodeSetup.Reminder,
-          "Shortcut Dimension 1 Code","Shortcut Dimension 2 Code",0,0);
+        DimMgt.GetRecDefaultDimID(
+          Rec,CurrFieldNo,TableID,No,SourceCodeSetup.Reminder,"Shortcut Dimension 1 Code","Shortcut Dimension 2 Code",0,0);
     END;
 
     LOCAL PROCEDURE ValidateShortcutDimCode@19(FieldNumber@1000 : Integer;VAR ShortcutDimCode@1001 : Code[20]);
@@ -717,7 +718,12 @@
     VAR
       TotalAmountInclVAT@1004 : Decimal;
       ReminderRoundingAmount@1000 : Decimal;
+      Handled@1002 : Boolean;
     BEGIN
+      OnBeforeReminderRounding(ReminderHeader,Handled);
+      IF Handled THEN
+        EXIT;
+
       GetCurrency(ReminderHeader);
       IF Currency."Invoice Rounding Precision" = 0 THEN
         EXIT;
@@ -740,14 +746,13 @@
           Currency."Amount Rounding Precision");
       IF ReminderRoundingAmount <> 0 THEN BEGIN
         CustPostingGr.GET(ReminderHeader."Customer Posting Group");
-        CustPostingGr.TESTFIELD("Invoice Rounding Account");
         WITH ReminderLine DO BEGIN
           INIT;
           VALIDATE("Line No.",GetNextLineNo(ReminderHeader."No."));
           VALIDATE("Reminder No.",ReminderHeader."No.");
           VALIDATE(Type,Type::"G/L Account");
           "System-Created Entry" := TRUE;
-          VALIDATE("No.",CustPostingGr."Invoice Rounding Account");
+          VALIDATE("No.",CustPostingGr.GetInvRoundingAccount);
           VALIDATE(
             Amount,
             ROUND(
@@ -771,6 +776,7 @@
         END;
     END;
 
+    [External]
     PROCEDURE UpdateReminderRounding@8(ReminderHeader@1000 : Record 295);
     VAR
       OldLineNo@1001 : Integer;
@@ -796,6 +802,7 @@
       ReminderRounding(ReminderHeader);
     END;
 
+    [External]
     PROCEDURE ShowDocDim@10();
     BEGIN
       "Dimension Set ID" :=
@@ -804,6 +811,7 @@
           "Shortcut Dimension 1 Code","Shortcut Dimension 2 Code");
     END;
 
+    [External]
     PROCEDURE CalculateLineFeeVATAmount@1000() : Decimal;
     VAR
       ReminderLine@1000 : Record 296;
@@ -832,23 +840,29 @@
           EXIT(GETRANGEMAX("Customer No."));
     END;
 
+    [External]
     PROCEDURE SetCustomerFromFilter@186();
     BEGIN
       IF GetFilterCustNo <> '' THEN
         VALIDATE("Customer No.",GetFilterCustNo);
     END;
 
+    [Integration]
+    LOCAL PROCEDURE OnAfterCreateDimTableIDs@164(VAR ReminderHeader@1000 : Record 295;FieldNo@1001 : Integer;TableID@1003 : ARRAY [10] OF Integer;No@1002 : ARRAY [10] OF Code[20]);
     BEGIN
-    {
-      -----------------------------------------------------
-      (c) gbedv, OPplus, All rights reserved
+    END;
 
-      No.  Date       changed
-      -----------------------------------------------------
-      VAL  24.11.17   Views and Lists
-                      - New Field added
-      -----------------------------------------------------
-    }
+    [Integration]
+    LOCAL PROCEDURE OnBeforeInsertReminderLine@165(VAR ReminderLine@1000 : Record 296);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeReminderRounding@14(VAR ReminderHeader@1000 : Record 295;VAR Handled@1001 : Boolean);
+    BEGIN
+    END;
+
+    BEGIN
     END.
   }
 }

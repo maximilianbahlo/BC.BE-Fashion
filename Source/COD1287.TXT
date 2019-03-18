@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -15,10 +15,12 @@
     OnRun=VAR
             TempPaymentFileTempBlob@1000 : TEMPORARY Record 99008535;
             FileMgt@1001 : Codeunit 419;
+            Extension@1002 : Text;
           BEGIN
             ConvertPaymentDataToFormat(TempPaymentFileTempBlob,Rec);
 
-            IF FileMgt.BLOBExport(TempPaymentFileTempBlob,"Data Exch. Def Code" + TxtExtTok,TRUE) = '' THEN
+            Extension := GetFileExtension;
+            IF FileMgt.BLOBExport(TempPaymentFileTempBlob,"Data Exch. Def Code" + Extension,TRUE) = '' THEN
               ERROR(DownloadFromStreamErr);
 
             GET("Entry No.");
@@ -41,8 +43,8 @@
       BankDataConvServSysErr@1001 : TextConst 'DEU=Der Bankdaten-Konvertierungsdienst hat folgende Fehlermeldung zurückgegeben:;ENU=The bank data conversion service has returned the following error message:';
       AddnlInfoTxt@1008 : TextConst 'DEU=Weitere Informationen finden Sie unter %1.;ENU=For more information, go to %1.';
       BankDataConvServMgt@1003 : Codeunit 1265;
-      TxtExtTok@1006 : TextConst '@@@={Locked};DEU=.txt;ENU=.txt';
 
+    [Internal]
     PROCEDURE ConvertPaymentDataToFormat@9(VAR TempPaymentFileTempBlob@1002 : TEMPORARY Record 99008535;DataExch@1000 : Record 1220);
     VAR
       TempRequestBodyTempBlob@1001 : TEMPORARY Record 99008535;

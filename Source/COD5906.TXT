@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=13.02.07;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW15.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -57,6 +57,7 @@
       Text039@1039 : TextConst 'DEU=Rechnung gelöscht;ENU=Invoice deleted';
       Text040@1040 : TextConst 'DEU=Gutschrift gelöscht;ENU=Credit memo deleted';
 
+    [External]
     PROCEDURE ServOrderEventDescription@19(EventNo@1000 : Integer) : Text[50];
     BEGIN
       CASE EventNo OF
@@ -113,8 +114,11 @@
       END;
     END;
 
+    [External]
     PROCEDURE ServItemEventDescription@25(EventNo@1000 : Integer) : Text[50];
     BEGIN
+      OnBeforeServItemEventDescription(EventNo);
+
       CASE EventNo OF
         1:
           EXIT(Text015);
@@ -157,6 +161,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE ServItemCreated@2(ServItem@1000 : Record 5940);
     VAR
       ServItemLog@1001 : Record 5942;
@@ -170,6 +175,7 @@
       ServItemLog.INSERT(TRUE);
     END;
 
+    [External]
     PROCEDURE ServItemAutoCreated@7(ServItem@1000 : Record 5940);
     VAR
       ServItemLog@1001 : Record 5942;
@@ -184,6 +190,7 @@
       ServItemLog.INSERT(TRUE);
     END;
 
+    [External]
     PROCEDURE ServItemAddToContract@1(ServContrLine@1000 : Record 5964);
     VAR
       ServItemLog@1001 : Record 5942;
@@ -199,6 +206,7 @@
       ServItemLog.INSERT(TRUE);
     END;
 
+    [External]
     PROCEDURE ServItemRemovedFromContract@3(ServContrLine@1000 : Record 5964);
     VAR
       ServItemLog@1001 : Record 5942;
@@ -214,6 +222,7 @@
       ServItemLog.INSERT(TRUE);
     END;
 
+    [External]
     PROCEDURE ServItemToServOrder@4(ServItemLine@1000 : Record 5901);
     VAR
       ServItemLog@1001 : Record 5942;
@@ -232,6 +241,7 @@
       ServItemLog.INSERT(TRUE);
     END;
 
+    [External]
     PROCEDURE ServItemOffServOrder@5(ServItemLine@1000 : Record 5901);
     VAR
       ServItemLog@1001 : Record 5942;
@@ -250,6 +260,7 @@
       ServItemLog.INSERT(TRUE);
     END;
 
+    [External]
     PROCEDURE ServItemComponentAdded@8(Component@1000 : Record 5941);
     VAR
       ServItemLog@1001 : Record 5942;
@@ -266,6 +277,7 @@
       ServItemLog.INSERT(TRUE);
     END;
 
+    [External]
     PROCEDURE ServItemComponentRemoved@6(Component@1000 : Record 5941);
     VAR
       ServItemLog@1001 : Record 5942;
@@ -282,6 +294,7 @@
       ServItemLog.INSERT(TRUE);
     END;
 
+    [External]
     PROCEDURE ServItemCustChange@9(ServItem@1000 : Record 5940;OldServItem@1001 : Record 5940);
     VAR
       ServItemLog@1002 : Record 5942;
@@ -297,6 +310,7 @@
       ServItemLog.INSERT(TRUE);
     END;
 
+    [External]
     PROCEDURE ServItemShipToCodeChange@16(ServItem@1000 : Record 5940;OldServItem@1001 : Record 5940);
     VAR
       ServItemLog@1002 : Record 5942;
@@ -309,6 +323,7 @@
       ServItemLog.INSERT(TRUE);
     END;
 
+    [External]
     PROCEDURE ServItemStatusChange@24(ServItem@1000 : Record 5940;OldServItem@1001 : Record 5940);
     VAR
       ServItemLog@1002 : Record 5942;
@@ -324,6 +339,7 @@
       ServItemLog.INSERT(TRUE);
     END;
 
+    [External]
     PROCEDURE ServItemSerialNoChange@13(ServItem@1000 : Record 5940;OldServItem@1001 : Record 5940);
     VAR
       ServItemLog@1002 : Record 5942;
@@ -339,6 +355,7 @@
       ServItemLog.INSERT(TRUE);
     END;
 
+    [External]
     PROCEDURE ServItemNoChange@32(ServItem@1000 : Record 5940;OldServItem@1001 : Record 5940);
     VAR
       ServItemLog@1002 : Record 5942;
@@ -354,6 +371,7 @@
       ServItemLog.INSERT(TRUE);
     END;
 
+    [External]
     PROCEDURE ServItemItemNoChange@18(ServItem@1000 : Record 5940;OldServItem@1001 : Record 5940);
     VAR
       ServItemLog@1002 : Record 5942;
@@ -369,6 +387,7 @@
       ServItemLog.INSERT(TRUE);
     END;
 
+    [External]
     PROCEDURE ServItemReplaced@30(ServItem@1000 : Record 5940;NewServItem@1001 : Record 5940);
     VAR
       ServItemLog@1002 : Record 5942;
@@ -383,6 +402,7 @@
       ServItemLog.INSERT(TRUE);
     END;
 
+    [External]
     PROCEDURE ServItemDeleted@33(ServItemNo@1000 : Code[20]);
     VAR
       ServItemLog@1001 : Record 5942;
@@ -391,6 +411,7 @@
       ServItemLog.DELETEALL;
     END;
 
+    [External]
     PROCEDURE ServHeaderStatusChange@10(ServHeader@1000 : Record 5900;OldServHeader@1001 : Record 5900);
     VAR
       ServOrderLog@1002 : Record 5912;
@@ -407,6 +428,7 @@
       ServOrderLog.INSERT(TRUE);
     END;
 
+    [External]
     PROCEDURE ServHeaderCustomerChange@11(ServHeader@1000 : Record 5900;OldServHeader@1001 : Record 5900);
     VAR
       ServOrderLog@1002 : Record 5912;
@@ -425,6 +447,7 @@
       ServOrderLog.INSERT(TRUE);
     END;
 
+    [External]
     PROCEDURE ServHeaderShiptoChange@22(ServHeader@1000 : Record 5900;OldServHeader@1001 : Record 5900);
     VAR
       ServOrderLog@1002 : Record 5912;
@@ -443,6 +466,7 @@
       ServOrderLog.INSERT(TRUE);
     END;
 
+    [External]
     PROCEDURE ServHeaderAllocation@12(ResourceNo@1000 : Code[20];DocumentType@1001 : Integer;DocumentNo@1004 : Code[20];ServItemLineNo@1002 : Integer);
     VAR
       ServOrderLog@1003 : Record 5912;
@@ -459,6 +483,7 @@
       ServOrderLog.INSERT(TRUE);
     END;
 
+    [External]
     PROCEDURE ServHeaderCancelAllocation@28(ResourceNo@1000 : Code[20];DocumentType@1004 : Integer;DocumentNo@1001 : Code[20];ServItemLineNo@1002 : Integer);
     VAR
       ServOrderLog@1003 : Record 5912;
@@ -475,6 +500,7 @@
       ServOrderLog.INSERT(TRUE);
     END;
 
+    [External]
     PROCEDURE ServHeaderReallocationNeeded@31(ResourceNo@1003 : Code[20];DocumentType@1002 : Integer;DocumentNo@1001 : Code[20];ServItemLineNo@1000 : Integer);
     VAR
       ServOrderLog@1004 : Record 5912;
@@ -492,6 +518,7 @@
       ServOrderLog.INSERT(TRUE);
     END;
 
+    [External]
     PROCEDURE ServHeaderCreate@17(ServHeader@1000 : Record 5900);
     VAR
       ServOrderLog@1001 : Record 5912;
@@ -515,6 +542,7 @@
       ServOrderLog.INSERT(TRUE);
     END;
 
+    [External]
     PROCEDURE ServOrderShipmentPost@21(ServOrderNo@1002 : Code[20];ShptNo@1000 : Code[20]);
     VAR
       ServOrderLog@1001 : Record 5912;
@@ -530,6 +558,7 @@
       ServOrderLog.INSERT(TRUE);
     END;
 
+    [External]
     PROCEDURE ServOrderInvoicePost@23(ServOrderNo@1000 : Code[20];InvoiceNo@1001 : Code[20]);
     VAR
       ServOrderLog@1002 : Record 5912;
@@ -545,6 +574,7 @@
       ServOrderLog.INSERT(TRUE);
     END;
 
+    [External]
     PROCEDURE ServInvoicePost@45(ServOrderNo@1000 : Code[20];InvoiceNo@1001 : Code[20]);
     VAR
       ServOrderLog@1002 : Record 5912;
@@ -560,6 +590,7 @@
       ServOrderLog.INSERT(TRUE);
     END;
 
+    [External]
     PROCEDURE ServCrMemoPost@37(ServOrderNo@1000 : Code[20];CrMemoNo@1001 : Code[20]);
     VAR
       ServOrderLog@1002 : Record 5912;
@@ -574,6 +605,7 @@
       ServOrderLog.INSERT(TRUE);
     END;
 
+    [External]
     PROCEDURE ServHeaderManualDelete@27(ServHeader@1000 : Record 5900);
     VAR
       ServOrderLog@1001 : Record 5912;
@@ -597,6 +629,7 @@
       ServOrderLog.INSERT(TRUE);
     END;
 
+    [External]
     PROCEDURE ServHeaderContractNoChanged@14(ServHeader@1000 : Record 5900;OldServHeader@1001 : Record 5900);
     VAR
       ServOrderLog@1002 : Record 5912;
@@ -613,6 +646,7 @@
       ServOrderLog.INSERT(TRUE);
     END;
 
+    [External]
     PROCEDURE ServOrderQuoteChanged@15(ServHeader@1000 : Record 5900;OldServHeader@1001 : Record 5900);
     VAR
       ServOrderLog@1002 : Record 5912;
@@ -635,6 +669,7 @@
       ServOrderLog.INSERT(TRUE);
     END;
 
+    [External]
     PROCEDURE ServHeaderRepairStatusChange@29(ServItemLine@1000 : Record 5901;OldServItemLine@1001 : Record 5901);
     VAR
       ServOrderLog@1002 : Record 5912;
@@ -652,6 +687,7 @@
       ServOrderLog.INSERT(TRUE);
     END;
 
+    [External]
     PROCEDURE LoanerLent@20(LoanerEntry@1000 : Record 5914);
     VAR
       ServOrderLog@1001 : Record 5912;
@@ -667,6 +703,7 @@
       ServOrderLog.INSERT(TRUE);
     END;
 
+    [External]
     PROCEDURE LoanerReceived@26(LoanerEntry@1000 : Record 5914);
     VAR
       ServOrderLog@1001 : Record 5912;
@@ -682,6 +719,7 @@
       ServOrderLog.INSERT(TRUE);
     END;
 
+    [External]
     PROCEDURE ServItemLineResponseDateChange@35(VAR ServItemLine@1000 : Record 5901;VAR OldServItemLine@1001 : Record 5901);
     VAR
       ServOrderLog@1002 : Record 5912;
@@ -699,6 +737,7 @@
       ServOrderLog.INSERT(TRUE);
     END;
 
+    [External]
     PROCEDURE ServItemLineResponseTimeChange@36(VAR ServItemLine@1001 : Record 5901;VAR OldServItemLine@1000 : Record 5901);
     VAR
       ServOrderLog@1002 : Record 5912;
@@ -714,6 +753,11 @@
       ServOrderLog.Before := FORMAT(OldServItemLine."Response Time");
       ServOrderLog."Event No." := 19;
       ServOrderLog.INSERT(TRUE);
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeServItemEventDescription@38(VAR EventNo@1000 : Integer);
+    BEGIN
     END;
 
     BEGIN

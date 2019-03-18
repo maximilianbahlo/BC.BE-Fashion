@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=15.09.15;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW19.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -28,7 +28,7 @@
                                                    OptionString=Resource,Item,G/L Account }
     { 4   ;   ;No.                 ;Code20        ;CaptionML=[DEU=Nr.;
                                                               ENU=No.] }
-    { 5   ;   ;Posting Group       ;Code10        ;TableRelation="Job Posting Group";
+    { 5   ;   ;Posting Group       ;Code20        ;TableRelation="Job Posting Group";
                                                    CaptionML=[DEU=Buchungsgruppe;
                                                               ENU=Posting Group] }
     { 6   ;   ;Global Dimension 1 Code;Code20     ;TableRelation="Dimension Value".Code WHERE (Global Dimension No.=CONST(1));
@@ -58,10 +58,10 @@
                                                    AutoFormatType=1 }
     { 24  ;   ;Applies-to ID       ;Code50        ;CaptionML=[DEU=Ausgleichs-ID;
                                                               ENU=Applies-to ID] }
-    { 25  ;   ;Gen. Bus. Posting Group;Code10     ;TableRelation="Gen. Business Posting Group";
+    { 25  ;   ;Gen. Bus. Posting Group;Code20     ;TableRelation="Gen. Business Posting Group";
                                                    CaptionML=[DEU=Geschäftsbuchungsgruppe;
                                                               ENU=Gen. Bus. Posting Group] }
-    { 26  ;   ;Gen. Prod. Posting Group;Code10    ;TableRelation="Gen. Product Posting Group";
+    { 26  ;   ;Gen. Prod. Posting Group;Code20    ;TableRelation="Gen. Product Posting Group";
                                                    CaptionML=[DEU=Produktbuchungsgruppe;
                                                               ENU=Gen. Prod. Posting Group] }
     { 27  ;   ;Additional-Currency Amount;Decimal ;CaptionML=[DEU=Betrag (BW);

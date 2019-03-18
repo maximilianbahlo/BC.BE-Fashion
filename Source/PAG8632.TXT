@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=26.09.17;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00.00.18609;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -184,7 +184,7 @@
       { 36      ;2   ;Action    ;
                       CaptionML=[DEU=Fehler;
                                  ENU=Errors];
-                      ToolTipML=[DEU=Zeigt eine Liste der Fehler an, die bei der Datenmigration entstanden sind. Wenn Sie beispielsweise einen Debitor in Dynamics NAV importieren und diesem Debitor einen Verkäufer zuordnen, der sich nicht in der Datenbank befindet, wird Ihnen während der Migration ein Fehler ausgegeben. Sie können den Fehler korrigieren, indem Sie die falsche Verkäufer-ID entfernen oder die Informationen zum Verkäufer aktualisieren, sodass die Liste der Verkäufer korrekt und auf dem neuesten Stand ist.;
+                      ToolTipML=[DEU=Zeigt eine Liste der Fehler an, die bei der Datenmigration aufgetreten sind. Wenn Sie beispielsweise einen Debitor in Dynamics NAV importieren und diesem Debitor einen Verkäufer zuordnen, der sich nicht in der Datenbank befindet, wird während der Migration ein Fehler ausgegeben. Sie können den Fehler korrigieren, indem Sie die falsche Verkäufer-ID entfernen oder die Informationen zum Verkäufer aktualisieren, sodass die Liste der Verkäufer korrekt und auf dem neuesten Stand ist.;
                                  ENU=View a list of errors that resulted from the data migration. For example, if you are importing a customer into Dynamics NAV and assign to that customer a salesperson who is not in the database, you get an error during migration. You can fix the error by removing the incorrect salesperson ID or by updating the information about salespeople so that the list of salespeople is correct and up-to-date.];
                       ApplicationArea=#Basic,#Suite;
                       Image=ErrorLog;
@@ -372,7 +372,7 @@
       { 3       ;2   ;Action    ;
                       CaptionML=[DEU=In Vorlage exportieren;
                                  ENU=Export to Template];
-                      ToolTipML=[DEU=Exportiert die Daten in eine Excel-Arbeitsmappe, die als Vorlage dient, die auf der Struktur einer vorhandenen Datenbanktabelle basiert. Sie können die Vorlage dann verwenden, um Debitorendaten in einem konsistenten Format für den späteren Import in Dynamics NAV zu erfassen.;
+                      ToolTipML=[DEU=Die Daten in eine Excel-Arbeitsmappe exportieren, die als Vorlage dient, die auf der Struktur einer vorhandenen Datenbanktabelle basiert. Sie können die Vorlage dann verwenden, um Debitorendaten in einem konsistenten Format für den späteren Import in Dynamics NAV zu erfassen.;
                                  ENU=Export the data to an Excel workbook to serve as a template that is based on the structure of an existing database table quickly. You can then use the template to gather together customer data in a consistent format for later import into Dynamics NAV.];
                       ApplicationArea=#Basic,#Suite;
                       Promoted=Yes;
@@ -414,6 +414,9 @@
       { 51      ;2   ;Action    ;
                       CaptionML=[DEU=Fibu Buch.-Blattzeilen erstellen;
                                  ENU=Create G/L Journal Lines];
+                      ToolTipML=[DEU=Die Fibu-Buch.-Blattzeilen für die Übertragung der alten Salden, die in den neuen Mandanten übertragen werden, erstellen.;
+                                 ENU=Create G/L journal lines for the legacy account balances that you will transfer to the new company.];
+                      ApplicationArea=#Advanced;
                       RunObject=Report 8610;
                       Image=Report }
       { 52      ;2   ;Action    ;
@@ -503,8 +506,8 @@
                 SourceExpr="Package Exists" }
 
     { 16  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt die ID des Microsoft Dynamics NAV-Benutzers an, der für den Konfigurationsvorschlag verantwortlich ist.;
-                           ENU=Specifies the ID of the Microsoft Dynamics NAV user who is responsible for the configuration worksheet.];
+                ToolTipML=[DEU=Gibt die ID des Dynamics NAV-Benutzers an, der für den Konfigurationsvorschlag verantwortlich ist.;
+                           ENU=Specifies the ID of the Dynamics NAV user who is responsible for the configuration worksheet.];
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr="Responsible ID" }
 
@@ -516,8 +519,8 @@
 
     { 11  ;2   ;Field     ;
                 AssistEdit=Yes;
-                ToolTipML=[DEU=Gibt die Nummer der Seite an, die mit der Tabelle verknüpft ist, die im Konfigurationsvorschlag angegeben ist.;
-                           ENU=Specifies the number of the page that is associated with the table that is specified on the configuration worksheet.];
+                ToolTipML=[DEU=Gibt die Nummer der Seite an, die verwendet wird, um das Buch.-Blatt oder Arbeitsblatt anzuzeigen, das die Vorlage verwendet.;
+                           ENU=Specifies the number of the page that is used to show the journal or worksheet that uses the template.];
                 ApplicationArea=#Basic,#Suite;
                 BlankZero=Yes;
                 SourceExpr="Page ID";
@@ -527,8 +530,8 @@
                               }
 
     { 13  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt den Namen der Seite an, die mit der Tabelle verknüpft ist, die im Konfigurationsvorschlag angegeben ist.;
-                           ENU=Specifies the name of the page that is associated with the table specified on the configuration worksheet.];
+                ToolTipML=[DEU=Gibt den angezeigten Namen des Buch.-Blatts oder Arbeitsblatts an, das diese Vorlage verwendet.;
+                           ENU=Specifies the displayed name of the journal or worksheet that uses the template.];
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr="Page Caption" }
 
@@ -563,6 +566,7 @@
     { 5   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Anzahl der Fragengruppen an, die im Konfigurationsfragebogen enthalten sind.;
                            ENU=Specifies the number of question groups that are contained on the configuration questionnaire.];
+                ApplicationArea=#Advanced;
                 BlankZero=Yes;
                 SourceExpr="No. of Question Groups";
                 Visible=FALSE }
@@ -612,6 +616,7 @@
     { 41  ;1   ;Part      ;
                 CaptionML=[DEU=Links;
                            ENU=Links];
+                ApplicationArea=#Advanced;
                 Visible=FALSE;
                 PartType=System;
                 SystemPartID=RecordLinks }

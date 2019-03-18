@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=23.01.17;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00.00.15052;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -40,7 +40,7 @@
                                  WHERE(Number=CONST(1)) }
 
     { 1   ;2   ;Column  ;CompanyName         ;
-               SourceExpr=COMPANYNAME }
+               SourceExpr=COMPANYPROPERTY.DISPLAYNAME }
 
     { 6   ;2   ;Column  ;TodayFormatted      ;
                SourceExpr=FORMAT(TODAY,0,4) }
@@ -315,6 +315,9 @@
                   Name=Breakbulk;
                   CaptionML=[DEU=Gebindeanbruchsfilter verw.;
                              ENU=Set Breakbulk Filter];
+                  ToolTipML=[DEU=Gibt an, ob die Zwischenzeilen nicht angezeigt werden sollen, die beim Ändern der Maßeinheit in Einlagerungsanweisungen erstellt werden.;
+                             ENU=Specifies if you do not want to view the intermediate lines that are created when the unit of measure is changed in put-away instructions.];
+                  ApplicationArea=#Warehouse;
                   SourceExpr=BreakbulkFilter;
                   Editable=BreakbulkEditable }
 
@@ -322,6 +325,9 @@
                   Name=SumUpLines;
                   CaptionML=[DEU=Zeilen zusammenzählen;
                              ENU=Sum up Lines];
+                  ToolTipML=[DEU=Gibt an, ob die Zeilen für jeden Artikel zusammengerechnet werden sollen, z. B. mehrere Einlagerungszeilen, die aus verschiedenen Herkunftsbelegen stammen, die denselben Artikel und dieselben Lagerplätze betreffen.;
+                             ENU=Specifies if you want the lines to be summed up for each item, such as several put-away lines that originate from different source documents that concern the same item and bins.];
+                  ApplicationArea=#Warehouse;
                   SourceExpr=SumUpLines;
                   Editable=SumUpLinesEditable }
 
@@ -329,6 +335,9 @@
                   Name=LotSerialNo;
                   CaptionML=[DEU=Seriennr./Chargennr. anzeigen;
                              ENU=Show Serial/Lot Number];
+                  ToolTipML=[DEU=Gibt an, ob Informationen zur Chargen- und Seriennummer für Artikel angezeigt werden sollen, die die Artikelverfolgung verwenden.;
+                             ENU=Specifies if you want to show lot and serial number information for items that use item tracking.];
+                  ApplicationArea=#Warehouse;
                   SourceExpr=ShowLotSN }
 
     }
@@ -417,7 +426,7 @@
   RDLDATA
   {
     <?xml version="1.0" encoding="utf-8"?>
-<Report xmlns:rd="http://schemas.microsoft.com/SQLServer/reporting/reportdesigner" xmlns="http://schemas.microsoft.com/sqlserver/reporting/2010/01/reportdefinition">
+<Report xmlns="http://schemas.microsoft.com/sqlserver/reporting/2016/01/reportdefinition" xmlns:rd="http://schemas.microsoft.com/SQLServer/reporting/reportdesigner">
   <AutoRefresh>0</AutoRefresh>
   <DataSources>
     <DataSource Name="DataSource">
@@ -15585,6 +15594,109 @@ and Fields!No1_WhseActivHeader.Value=previous(Fields!No1_WhseActivHeader.Value),
       <Prompt>WhseActLineSourceNoCaption</Prompt>
     </ReportParameter>
   </ReportParameters>
+  <ReportParametersLayout>
+    <GridLayoutDefinition>
+      <NumberOfColumns>1</NumberOfColumns>
+      <NumberOfRows>19</NumberOfRows>
+      <CellDefinitions>
+        <CellDefinition>
+          <ColumnIndex>0</ColumnIndex>
+          <RowIndex>0</RowIndex>
+          <ParameterName>No1_WhseActivHeaderCaption</ParameterName>
+        </CellDefinition>
+        <CellDefinition>
+          <ColumnIndex>0</ColumnIndex>
+          <RowIndex>1</RowIndex>
+          <ParameterName>LocCode_WhseActivHeaderCaption</ParameterName>
+        </CellDefinition>
+        <CellDefinition>
+          <ColumnIndex>0</ColumnIndex>
+          <RowIndex>2</RowIndex>
+          <ParameterName>AssgndUID_WhseActivHeaderCaption</ParameterName>
+        </CellDefinition>
+        <CellDefinition>
+          <ColumnIndex>0</ColumnIndex>
+          <RowIndex>3</RowIndex>
+          <ParameterName>SortingMthd_WhseActivHeaderCaption</ParameterName>
+        </CellDefinition>
+        <CellDefinition>
+          <ColumnIndex>0</ColumnIndex>
+          <RowIndex>4</RowIndex>
+          <ParameterName>SrcDoc_WhseActivHeaderCaption</ParameterName>
+        </CellDefinition>
+        <CellDefinition>
+          <ColumnIndex>0</ColumnIndex>
+          <RowIndex>5</RowIndex>
+          <ParameterName>ZoneCode_WhseActivLineCaption</ParameterName>
+        </CellDefinition>
+        <CellDefinition>
+          <ColumnIndex>0</ColumnIndex>
+          <RowIndex>6</RowIndex>
+          <ParameterName>BinCode_WhseActivLineCaption</ParameterName>
+        </CellDefinition>
+        <CellDefinition>
+          <ColumnIndex>0</ColumnIndex>
+          <RowIndex>7</RowIndex>
+          <ParameterName>ActionType_WhseActivLineCaption</ParameterName>
+        </CellDefinition>
+        <CellDefinition>
+          <ColumnIndex>0</ColumnIndex>
+          <RowIndex>8</RowIndex>
+          <ParameterName>LotNo1_WhseActivLineCaption</ParameterName>
+        </CellDefinition>
+        <CellDefinition>
+          <ColumnIndex>0</ColumnIndex>
+          <RowIndex>9</RowIndex>
+          <ParameterName>SerialNo_WhseActivLineCaption</ParameterName>
+        </CellDefinition>
+        <CellDefinition>
+          <ColumnIndex>0</ColumnIndex>
+          <RowIndex>10</RowIndex>
+          <ParameterName>WhseActLineItemNoCaption</ParameterName>
+        </CellDefinition>
+        <CellDefinition>
+          <ColumnIndex>0</ColumnIndex>
+          <RowIndex>11</RowIndex>
+          <ParameterName>WhseActLineDescriptionCaption</ParameterName>
+        </CellDefinition>
+        <CellDefinition>
+          <ColumnIndex>0</ColumnIndex>
+          <RowIndex>12</RowIndex>
+          <ParameterName>WhseActLineVariantCodeCaption</ParameterName>
+        </CellDefinition>
+        <CellDefinition>
+          <ColumnIndex>0</ColumnIndex>
+          <RowIndex>13</RowIndex>
+          <ParameterName>WhseActLineCrossDockInformationCaption</ParameterName>
+        </CellDefinition>
+        <CellDefinition>
+          <ColumnIndex>0</ColumnIndex>
+          <RowIndex>14</RowIndex>
+          <ParameterName>WhseActLineShelfNoCaption</ParameterName>
+        </CellDefinition>
+        <CellDefinition>
+          <ColumnIndex>0</ColumnIndex>
+          <RowIndex>15</RowIndex>
+          <ParameterName>WhseActLineQtyBaseCaption</ParameterName>
+        </CellDefinition>
+        <CellDefinition>
+          <ColumnIndex>0</ColumnIndex>
+          <RowIndex>16</RowIndex>
+          <ParameterName>WhseActLineQtytoHandleCaption</ParameterName>
+        </CellDefinition>
+        <CellDefinition>
+          <ColumnIndex>0</ColumnIndex>
+          <RowIndex>17</RowIndex>
+          <ParameterName>WhseActLineUnitofMeasureCodeCaption</ParameterName>
+        </CellDefinition>
+        <CellDefinition>
+          <ColumnIndex>0</ColumnIndex>
+          <RowIndex>18</RowIndex>
+          <ParameterName>WhseActLineSourceNoCaption</ParameterName>
+        </CellDefinition>
+      </CellDefinitions>
+    </GridLayoutDefinition>
+  </ReportParametersLayout>
   <Code>Public Function BlankZero(ByVal Value As Decimal)
     if Value = 0 then
         Return ""

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=15.09.15;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW19.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -43,6 +43,7 @@
   CODE
   {
 
+    [External]
     PROCEDURE InsertPurchLines@1(PurchHeader@1000 : Record 38);
     VAR
       StdVendPurchCode@1002 : Record 175;
@@ -66,6 +67,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE ApplyStdCodesToPurchaseLines@2(PurchHeader@1000 : Record 38;StdVendPurchCode@1005 : Record 175);
     VAR
       Currency@1007 : Record 4;

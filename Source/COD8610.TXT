@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -31,8 +31,8 @@
       XlApp@1015 : DotNet "'Microsoft.Office.Interop.Excel, Version=15.0.0.0, Culture=neutral, PublicKeyToken=71e9bce111e9429c'.Microsoft.Office.Interop.Excel.ApplicationClass" RUNONCLIENT;
       XlBook@1007 : DotNet "'Microsoft.Office.Interop.Excel, Version=15.0.0.0, Culture=neutral, PublicKeyToken=71e9bce111e9429c'.Microsoft.Office.Interop.Excel.WorkbookClass" RUNONCLIENT;
       XlSheet@1006 : DotNet "'Microsoft.Office.Interop.Excel, Version=15.0.0.0, Culture=neutral, PublicKeyToken=71e9bce111e9429c'.Microsoft.Office.Interop.Excel.WorksheetClass" RUNONCLIENT;
-      WrkBkWriter@1012 : DotNet "'Microsoft.Dynamics.Nav.OpenXml, Version=10.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.OpenXml.Spreadsheet.WorkbookWriter" RUNONCLIENT;
-      XlHelper@1001 : DotNet "'Microsoft.Dynamics.Nav.Integration.Office, Version=10.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.Integration.Office.Excel.ExcelHelper" RUNONCLIENT;
+      WrkBkWriter@1012 : DotNet "'Microsoft.Dynamics.Nav.OpenXml, Version=11.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.OpenXml.Spreadsheet.WorkbookWriter" RUNONCLIENT;
+      XlHelper@1001 : DotNet "'Microsoft.Dynamics.Nav.Integration.Office, Version=11.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.Integration.Office.Excel.ExcelHelper" RUNONCLIENT;
       ExportToExcel@1018 : Boolean;
       Text024@1020 : TextConst 'DEU=Herunterladen;ENU=Download';
       Text025@1021 : TextConst 'DEU=*.*|*.*;ENU=*.*|*.*';
@@ -41,6 +41,7 @@
       Text028@1019 : TextConst 'DEU=Datei importieren;ENU=Import File';
       Text029@1004 : TextConst '@@@="Only translate ''XML Files'' {Split=r""[\|\(]\*\.[^ |)]*[|) ]?""}";DEU=XML-Datei (*.xml)|*.xml;ENU=XML file (*.xml)|*.xml';
 
+    [Internal]
     PROCEDURE UpdateQuestions@1(ConfigQuestionArea@1000 : Record 8611);
     VAR
       ConfigQuestion@1002 : Record 8612;
@@ -92,6 +93,7 @@
       END;
     END;
 
+    [Internal]
     PROCEDURE UpdateQuestionnaire@3(ConfigQuestionnaire@1000 : Record 8610) : Boolean;
     VAR
       ConfigQuestionArea@1001 : Record 8611;
@@ -125,6 +127,7 @@
       EXIT(NOT ConfigQuestion2.ISEMPTY);
     END;
 
+    [Internal]
     PROCEDURE BuildAnswerOption@8(TableID@1007 : Integer;FieldID@1006 : Integer) : Text[250];
     VAR
       Field@1008 : Record 2000000041;
@@ -155,6 +158,7 @@
       END;
     END;
 
+    [Internal]
     PROCEDURE ApplyAnswers@30(ConfigQuestionnaire@1001 : Record 8610) : Boolean;
     VAR
       ConfigQuestionArea@1000 : Record 8611;
@@ -173,6 +177,7 @@
       EXIT(FALSE);
     END;
 
+    [Internal]
     PROCEDURE ApplyAnswer@7(ConfigQuestionArea@1001 : Record 8611);
     VAR
       RecRef@1000 : RecordRef;
@@ -245,6 +250,7 @@
       RecRef.MODIFY(TRUE);
     END;
 
+    [Internal]
     PROCEDURE ExportQuestionnaireAsXML@4(XMLDataFile@1000 : Text;VAR ConfigQuestionnaire@1001 : Record 8610) : Boolean;
     VAR
       QuestionnaireXML@1003 : DotNet "'System.Xml, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Xml.XmlDocument";
@@ -274,6 +280,7 @@
       EXIT(Exported);
     END;
 
+    [Internal]
     PROCEDURE GenerateQuestionnaireXMLDocument@1100(QuestionnaireXML@1000 : DotNet "'System.Xml, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Xml.XmlDocument";VAR ConfigQuestionnaire@1001 : Record 8610);
     VAR
       ConfigQuestionArea@1005 : Record 8611;
@@ -299,6 +306,7 @@
       END;
     END;
 
+    [Internal]
     PROCEDURE ImportQuestionnaireAsXMLFromClient@15() : Boolean;
     VAR
       ServerFileName@1000 : Text;
@@ -310,6 +318,7 @@
       EXIT(FALSE);
     END;
 
+    [Internal]
     PROCEDURE ImportQuestionnaireAsXML@5(XMLDataFile@1000 : Text) : Boolean;
     VAR
       QuestionnaireXML@1100 : DotNet "'System.Xml, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Xml.XmlDocument";
@@ -319,6 +328,7 @@
       EXIT(ImportQuestionnaireXMLDocument(QuestionnaireXML));
     END;
 
+    [Internal]
     PROCEDURE ImportQuestionnaireXMLDocument@1108(QuestionnaireXML@1104 : DotNet "'System.Xml, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Xml.XmlDocument") : Boolean;
     VAR
       ConfigQuestionnaire@1003 : Record 8610;
@@ -358,6 +368,7 @@
       EXIT(TRUE);
     END;
 
+    [Internal]
     PROCEDURE ExportQuestionnaireToExcel@9(ExcelFile@1001 : Text;VAR ConfigQuestionnaire@1000 : Record 8610) : Boolean;
     VAR
       ConfigQuestionnaire1@1019 : Record 8610;
@@ -552,6 +563,7 @@
       EXIT(TRUE);
     END;
 
+    [Internal]
     PROCEDURE ImportQuestionnaireFromExcel@24(XLSDataFile@1000 : Text) Imported : Boolean;
     VAR
       XmlMaps@1003 : DotNet "'Microsoft.Office.Interop.Excel, Version=15.0.0.0, Culture=neutral, PublicKeyToken=71e9bce111e9429c'.Microsoft.Office.Interop.Excel.XmlMaps" RUNONCLIENT;
@@ -620,6 +632,7 @@
         UNTIL ConfigQuestion.NEXT = 0;
     END;
 
+    [External]
     PROCEDURE GetElementName@22(NameIn@1000 : Text[250]) : Text[250];
     BEGIN
       NameIn := DELCHR(NameIn,'=','?''`');
@@ -743,6 +756,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE SetCalledFromCode@13();
     BEGIN
       CalledFromCode := TRUE;
@@ -802,6 +816,7 @@
       RecRef.MODIFY(TRUE);
     END;
 
+    [Internal]
     PROCEDURE ModifyConfigQuestionAnswer@23(VAR ConfigQuestion@1000 : Record 8612;Field@1001 : Record 2000000041);
     VAR
       DateFormula@1003 : DateFormula;

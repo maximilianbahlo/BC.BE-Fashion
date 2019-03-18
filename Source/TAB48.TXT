@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=07.09.12;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW17.00,NAVDACH7.00,NAVDE7.00;
+    Version List=NAVW111.00,NAVDE11.00;
   }
   PROPERTIES
   {
@@ -34,9 +34,9 @@
                                                               ENU=Account No.] }
     { 9   ;   ;Posting Date        ;Date          ;CaptionML=[DEU=Buchungsdatum;
                                                               ENU=Posting Date] }
-    { 10  ;   ;Gen. Bus. Posting Group;Code10     ;CaptionML=[DEU=Geschäftsbuchungsgruppe;
+    { 10  ;   ;Gen. Bus. Posting Group;Code20     ;CaptionML=[DEU=Geschäftsbuchungsgruppe;
                                                               ENU=Gen. Bus. Posting Group] }
-    { 11  ;   ;Gen. Prod. Posting Group;Code10    ;CaptionML=[DEU=Produktbuchungsgruppe;
+    { 11  ;   ;Gen. Prod. Posting Group;Code20    ;CaptionML=[DEU=Produktbuchungsgruppe;
                                                               ENU=Gen. Prod. Posting Group] }
     { 12  ;   ;Negative            ;Boolean       ;CaptionML=[DEU=Negativ;
                                                               ENU=Negative] }
@@ -65,6 +65,7 @@
   CODE
   {
 
+    [External]
     PROCEDURE UseInvtPostSetup@9() : Boolean;
     BEGIN
       EXIT(

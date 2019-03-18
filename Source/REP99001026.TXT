@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=04.08.17;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00.00.17972;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -132,6 +132,7 @@
 
                OnPostDataItem=BEGIN
                                 CalcProdOrder.CalculateProdOrderDates("Prod. Order Line",TRUE);
+                                OnAfterLastProdOrderRtngLine("Prod. Order Line");
                               END;
 
                DataItemLink=Status=FIELD(Status),
@@ -264,15 +265,21 @@
       { 6   ;2   ;Field     ;
                   CaptionML=[DEU=Planungsrichtung;
                              ENU=Scheduling Direction];
+                  ToolTipML=[DEU=Gibt an, ob die Planung erneut vorwärts oder rückwärts geplant werden soll.;
+                             ENU=Specifies if you want the scheduling to be replanned forward or backward.];
                   OptionCaptionML=[DEU=Vorwärts,Zurück;
                                    ENU=Forward,Back];
+                  ApplicationArea=#Manufacturing;
                   SourceExpr=Direction }
 
       { 1   ;2   ;Field     ;
                   CaptionML=[DEU=Planen;
                              ENU=Plan];
+                  ToolTipML=[DEU=Gibt an, ob die Planung über eine oder über alle Ebenen der Fertigungsstückliste erfolgen soll.;
+                             ENU=Specifies whether the planning is to take place over one or all levels of the production BOM.];
                   OptionCaptionML=[DEU=Keine Ebene,Eine Ebene,Alle Ebenen;
                                    ENU=No Levels,One Level,All Levels];
+                  ApplicationArea=#Manufacturing;
                   SourceExpr=CalcMethod }
 
     }
@@ -296,6 +303,7 @@
       CalcMethod@1012 : 'No Levels,One level,All levels';
       First@1013 : Boolean;
 
+    [External]
     PROCEDURE InitializeRequest@1(NewDirection@1000 : Option;NewCalcMethod@1001 : Option);
     BEGIN
       Direction := NewDirection;
@@ -378,6 +386,11 @@
               ReservedQtyBase += "Quantity (Base)";
           UNTIL NEXT = 0;
       END;
+    END;
+
+    [Integration(DEFAULT,TRUE)]
+    LOCAL PROCEDURE OnAfterLastProdOrderRtngLine@1001(VAR ProdOrderLine@1000 : Record 5406);
+    BEGIN
     END;
 
     BEGIN

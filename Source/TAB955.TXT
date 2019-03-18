@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=23.09.13;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW17.10;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -21,17 +21,17 @@
                TimeSheetCmtLineArchive.DELETEALL;
              END;
 
-    CaptionML=[DEU=Archiv für Arbeitszeittabellenzeile;
+    CaptionML=[DEU=Archiv für Arbeitszeitnachweiszeile;
                ENU=Time Sheet Line Archive];
   }
   FIELDS
   {
     { 1   ;   ;Time Sheet No.      ;Code20        ;TableRelation="Time Sheet Header Archive";
-                                                   CaptionML=[DEU=Arbeitszeittabelle - Nr.;
+                                                   CaptionML=[DEU=Arbeitszeitnachweis-Nr.;
                                                               ENU=Time Sheet No.] }
     { 2   ;   ;Line No.            ;Integer       ;CaptionML=[DEU=Zeilennr.;
                                                               ENU=Line No.] }
-    { 3   ;   ;Time Sheet Starting Date;Date      ;CaptionML=[DEU=Arbeitszeittabelle - Startdatum;
+    { 3   ;   ;Time Sheet Starting Date;Date      ;CaptionML=[DEU=Arbeitszeitnachweis - Startdatum;
                                                               ENU=Time Sheet Starting Date];
                                                    Editable=No }
     { 5   ;   ;Type                ;Option        ;CaptionML=[DEU=Art;

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -36,6 +36,7 @@
                            ENU=Date];
                 ToolTipML=[DEU=Gibt das Datum an, an dem eine Formatvorlage der Tabelle hinzugefügt wurde.;
                            ENU=Specifies the date that a style sheet was added to the table.];
+                ApplicationArea=#Advanced;
                 SourceExpr=Date;
                 Visible=FALSE }
 
@@ -60,6 +61,7 @@
       text001@1001 : TextConst 'DEU=%1 Formatvorlagen für %2;ENU=%1 Style Sheets for %2';
       SendToProgramName@1002 : Text[250];
 
+    [External]
     PROCEDURE SetParams@9(NewObjectID@1001 : Integer;NewSendToProgramName@1002 : Text[250]);
     BEGIN
       IF NOT AllObjWithCaption.GET(AllObjWithCaption."Object Type"::Page,NewObjectID) THEN

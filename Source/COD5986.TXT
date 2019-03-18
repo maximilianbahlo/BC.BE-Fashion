@@ -2,16 +2,15 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=30.03.17;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00.00.16177;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
     Permissions=TableData 49=imd,
                 TableData 252=imd,
                 TableData 290=imd,
-                TableData 357=imd,
                 TableData 360=imd,
                 TableData 5902=imd;
     OnRun=BEGIN
@@ -31,6 +30,7 @@
       RoundingLineIsInserted@1002 : Boolean;
       IsInitialized@1005 : Boolean;
 
+    [External]
     PROCEDURE Initialize@1(CurrencyCode@1000 : Code[10]);
     BEGIN
       RoundingLineIsInserted := FALSE;
@@ -39,16 +39,19 @@
       IsInitialized := TRUE;
     END;
 
+    [External]
     PROCEDURE GetDimensions@20(DimensionEntryNo@1000 : Integer;VAR TempDimBuf@1001 : Record 360);
     BEGIN
       DimBufMgt.GetDimensions(DimensionEntryNo,TempDimBuf);
     END;
 
+    [External]
     PROCEDURE Finalize@5();
     BEGIN
       IsInitialized := FALSE;
     END;
 
+    [External]
     PROCEDURE FillInvPostingBuffer@5804(VAR InvPostingBuffer@1002 : ARRAY [2] OF Record 49;VAR ServiceLine@1000 : Record 5902;VAR ServiceLineACY@1001 : Record 5902;ServiceHeader@1010 : Record 5900);
     VAR
       GenPostingSetup@1003 : Record 252;
@@ -74,23 +77,13 @@
       THEN
         IF ServiceLine."VAT Calculation Type" = ServiceLine."VAT Calculation Type"::"Reverse Charge VAT" THEN
           InvPostingBuffer[1].CalcDiscountNoVAT(
-            -ServiceLine."Inv. Discount Amount",
-            -ServiceLineACY."Inv. Discount Amount")
+            -ServiceLine."Inv. Discount Amount",-ServiceLineACY."Inv. Discount Amount")
         ELSE
           InvPostingBuffer[1].CalcDiscount(
-            ServiceHeader."Prices Including VAT",
-            -ServiceLine."Inv. Discount Amount",
-            -ServiceLineACY."Inv. Discount Amount");
-      IF (InvPostingBuffer[1].Amount <> 0) OR
-         (InvPostingBuffer[1]."Amount (ACY)" <> 0)
-      THEN BEGIN
-        GenPostingSetup.TESTFIELD("Sales Inv. Disc. Account");
+            ServiceHeader."Prices Including VAT",-ServiceLine."Inv. Discount Amount",-ServiceLineACY."Inv. Discount Amount");
+      IF (InvPostingBuffer[1].Amount <> 0) OR (InvPostingBuffer[1]."Amount (ACY)" <> 0) THEN BEGIN
         InvPostingBuffer[1].SetAccount(
-          GenPostingSetup."Sales Inv. Disc. Account",
-          TotalVAT,
-          TotalVATACY,
-          TotalAmount,
-          TotalAmountACY);
+          GenPostingSetup.GetSalesInvDiscAccount,TotalVAT,TotalVATACY,TotalAmount,TotalAmountACY);
         IF ServiceLine."Line Discount %" = 100 THEN BEGIN
           InvPostingBuffer[1]."VAT Base Amount" := 0;
           InvPostingBuffer[1]."VAT Base Amount (ACY)" := 0;
@@ -105,72 +98,34 @@
       THEN
         IF ServiceLine."VAT Calculation Type" = ServiceLine."VAT Calculation Type"::"Reverse Charge VAT" THEN
           InvPostingBuffer[1].CalcDiscountNoVAT(
-            -ServiceLine."Line Discount Amount",
-            -ServiceLineACY."Line Discount Amount")
+            -ServiceLine."Line Discount Amount",-ServiceLineACY."Line Discount Amount")
         ELSE
           InvPostingBuffer[1].CalcDiscount(
-            ServiceHeader."Prices Including VAT",
-            -ServiceLine."Line Discount Amount",
-            -ServiceLineACY."Line Discount Amount");
-      IF (InvPostingBuffer[1].Amount <> 0) OR
-         (InvPostingBuffer[1]."Amount (ACY)" <> 0)
-      THEN BEGIN
-        GenPostingSetup.TESTFIELD("Sales Line Disc. Account");
+            ServiceHeader."Prices Including VAT",-ServiceLine."Line Discount Amount",-ServiceLineACY."Line Discount Amount");
+      IF (InvPostingBuffer[1].Amount <> 0) OR (InvPostingBuffer[1]."Amount (ACY)" <> 0) THEN BEGIN
         InvPostingBuffer[1].SetAccount(
-          GenPostingSetup."Sales Line Disc. Account",
-          TotalVAT,
-          TotalVATACY,
-          TotalAmount,
-          TotalAmountACY);
+          GenPostingSetup.GetSalesLineDiscAccount,TotalVAT,TotalVATACY,TotalAmount,TotalAmountACY);
         UpdInvPostingBuffer(InvPostingBuffer,ServiceLine);
       END;
 
       InvPostingBuffer[1].SetAmounts(
-        TotalVAT,
-        TotalVATACY,
-        TotalAmount,
-        TotalAmountACY,
-        ServiceLine."VAT Difference",
-        TotalAmount,
-        TotalAmountACY);
+        TotalVAT,TotalVATACY,TotalAmount,TotalAmountACY,ServiceLine."VAT Difference",TotalAmount,TotalAmountACY);
 
       CASE ServiceLine.Type OF
         ServiceLine.Type::"G/L Account":
-          InvPostingBuffer[1].SetAccount(
-            ServiceLine."No.",
-            TotalVAT,
-            TotalVATACY,
-            TotalAmount,
-            TotalAmountACY)
-          ;
+          InvPostingBuffer[1].SetAccount(ServiceLine."No.",TotalVAT,TotalVATACY,TotalAmount,TotalAmountACY);
         ServiceLine.Type::Cost:
           BEGIN
             ServCost.GET(ServiceLine."No.");
-            InvPostingBuffer[1].SetAccount(
-              ServCost."Account No.",
-              TotalVAT,
-              TotalVATACY,
-              TotalAmount,
-              TotalAmountACY)
+            InvPostingBuffer[1].SetAccount(ServCost."Account No.",TotalVAT,TotalVATACY,TotalAmount,TotalAmountACY)
           END
         ELSE
-          IF ServiceLine."Document Type" = ServiceLine."Document Type"::"Credit Memo" THEN BEGIN
-            GenPostingSetup.TESTFIELD("Sales Credit Memo Account");
+          IF ServiceLine."Document Type" = ServiceLine."Document Type"::"Credit Memo" THEN
             InvPostingBuffer[1].SetAccount(
-              GenPostingSetup."Sales Credit Memo Account",
-              TotalVAT,
-              TotalVATACY,
-              TotalAmount,
-              TotalAmountACY);
-          END ELSE BEGIN
-            GenPostingSetup.TESTFIELD("Sales Account");
+              GenPostingSetup.GetSalesCrMemoAccount,TotalVAT,TotalVATACY,TotalAmount,TotalAmountACY)
+          ELSE
             InvPostingBuffer[1].SetAccount(
-              GenPostingSetup."Sales Account",
-              TotalVAT,
-              TotalVATACY,
-              TotalAmount,
-              TotalAmountACY);
-          END;
+              GenPostingSetup.GetSalesAccount,TotalVAT,TotalVATACY,TotalAmount,TotalAmountACY);
       END;
       UpdInvPostingBuffer(InvPostingBuffer,ServiceLine);
     END;
@@ -208,6 +163,7 @@
         InvPostingBuffer[1].INSERT;
     END;
 
+    [External]
     PROCEDURE DivideAmount@8(QtyType@1000 : 'General,Invoicing,Shipping';ServLineQty@1004 : Decimal;VAR ServiceHeader@1005 : Record 5900;VAR ServiceLine@1002 : Record 5902;VAR TempVATAmountLine@1003 : Record 290;VAR TempVATAmountLineRemainder@1001 : Record 290);
     VAR
       ChargeableQty@1006 : Decimal;
@@ -337,6 +293,7 @@
         END;
     END;
 
+    [External]
     PROCEDURE RoundAmount@9(ServLineQty@1009 : Decimal;VAR ServiceHeader@1006 : Record 5900;VAR ServiceLine@1002 : Record 5902;VAR TempServiceLine@1004 : Record 5902;VAR TotalServiceLine@1000 : Record 5902;VAR TotalServiceLineLCY@1003 : Record 5902;VAR ServiceLineACY@1005 : Record 5902);
     VAR
       CurrExchRate@1008 : Record 330;
@@ -412,6 +369,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE ReverseAmount@10(VAR ServiceLine@1000 : Record 5902);
     BEGIN
       WITH ServiceLine DO BEGIN
@@ -431,6 +389,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE InvoiceRounding@12(VAR ServiceHeader@1005 : Record 5900;VAR ServiceLine@1007 : Record 5902;VAR TotalServiceLine@1004 : Record 5902;VAR LastLineRetrieved@1008 : Boolean;UseTempData@1000 : Boolean;BiggestLineNo@1002 : Integer);
     VAR
       TempServiceLineForCalc@1003 : TEMPORARY Record 5902;
@@ -449,7 +408,6 @@
           Currency."Amount Rounding Precision");
       IF InvoiceRoundingAmount <> 0 THEN BEGIN
         CustPostingGr.GET(ServiceHeader."Customer Posting Group");
-        CustPostingGr.TESTFIELD("Invoice Rounding Account");
         WITH ServiceLine DO BEGIN
           INIT;
           BiggestLineNo := GetLastLineNo(ServiceLine) + 10000;
@@ -458,13 +416,13 @@
             "Line No." := 0;
             Type := Type::"G/L Account";
             TempServiceLineForCalc := ServiceLine;
-            TempServiceLineForCalc.VALIDATE("No.",CustPostingGr."Invoice Rounding Account");
+            TempServiceLineForCalc.VALIDATE("No.",CustPostingGr.GetInvRoundingAccount);
             ServiceLine := TempServiceLineForCalc;
           END ELSE BEGIN
             "Line No." := BiggestLineNo;
             RoundingServiceLine := ServiceLine;
             RoundingServiceLine.VALIDATE(Type,Type::"G/L Account");
-            RoundingServiceLine.VALIDATE("No.",CustPostingGr."Invoice Rounding Account");
+            RoundingServiceLine.VALIDATE("No.",CustPostingGr.GetInvRoundingAccount);
             ServiceLine := RoundingServiceLine;
           END;
           VALIDATE(Quantity,1);
@@ -509,16 +467,19 @@
       Number := Number + Number2;
     END;
 
+    [External]
     PROCEDURE RoundingLineInserted@2() : Boolean;
     BEGIN
       EXIT(RoundingLineIsInserted);
     END;
 
+    [External]
     PROCEDURE GetRoundingLineNo@4() : Integer;
     BEGIN
       EXIT(RoundingLineNo);
     END;
 
+    [External]
     PROCEDURE SumServiceLines@17(VAR NewServHeader@1000 : Record 5900;QtyType@1001 : 'General,Invoicing,Shipping,Consuming';VAR NewTotalServLine@1002 : Record 5902;VAR NewTotalServLineLCY@1003 : Record 5902;VAR VATAmount@1004 : Decimal;VAR VATAmountText@1005 : Text[30];VAR ProfitLCY@1006 : Decimal;VAR ProfitPct@1007 : Decimal;VAR TotalAdjCostLCY@1011 : Decimal);
     VAR
       OldServLine@1008 : Record 5902;
@@ -528,6 +489,7 @@
         VATAmount,VATAmountText,ProfitLCY,ProfitPct,TotalAdjCostLCY);
     END;
 
+    [External]
     PROCEDURE SumServiceLinesTemp@25(VAR NewServHeader@1000 : Record 5900;VAR OldServLine@1001 : Record 5902;QtyType@1002 : 'General,Invoicing,Shipping,Consuming';VAR NewTotalServLine@1003 : Record 5902;VAR NewTotalServLineLCY@1004 : Record 5902;VAR VATAmount@1005 : Decimal;VAR VATAmountText@1006 : Text[30];VAR ProfitLCY@1007 : Decimal;VAR ProfitPct@1008 : Decimal;VAR TotalAdjCostLCY@1015 : Decimal);
     VAR
       ServHeader@1013 : Record 5900;
@@ -685,6 +647,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE GetServiceLines@19(VAR NewServiceHeader@1000 : Record 5900;VAR NewServiceLine@1001 : Record 5902;QtyType@1002 : 'General,Invoicing,Shipping,Consuming');
     VAR
       OldServiceLine@1003 : Record 5902;
@@ -702,6 +665,7 @@
         QtyType,TRUE,FALSE,TotalAdjCostLCY);
     END;
 
+    [External]
     PROCEDURE MAX@55(number1@1000 : Integer;number2@1001 : Integer) : Integer;
     BEGIN
       IF number1 > number2 THEN
@@ -733,6 +697,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE GetLastLineNo@3(ServLine@1000 : Record 5902) : Integer;
     BEGIN
       WITH ServLine DO BEGIN

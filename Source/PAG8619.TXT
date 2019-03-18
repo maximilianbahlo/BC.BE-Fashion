@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -33,7 +33,11 @@
                 ToolTipML=[DEU=Gibt den Namen des Felds in der Datenvorlage an.;
                            ENU=Specifies the name of the field in the data template.];
                 ApplicationArea=#Basic,#Suite;
-                SourceExpr="Field Name" }
+                SourceExpr="Field Name";
+                OnAssistEdit=BEGIN
+                               SelectFieldName;
+                             END;
+                              }
 
     { 14  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Caption des Felds an, auf dem die Datenvorlage basiert. Die Caption wird aus der Eigenschaft "Caption" des Felds übernommen.;
@@ -68,7 +72,7 @@
 
     { 10  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt eine URL-Adresse an. Verwenden Sie dieses Feld, um eine URL-Adresse für einen Speicherort anzugeben, der zusätzliche Informationen über das Feld in der Datenvorlage angibt. Sie können z. B. die Adresse einer Seite mit Informationen über Einrichtungsüberlegungen angeben, die die Person, die die Lösung implementiert, berücksichtigen soll.;
-                           ENU=Specifies a url address. Use this field to provide a url address to a location that Specifies additional information about the field in the data template. For example, you could provide the address that Specifies information on setup considerations that the solution implementer should consider.];
+                           ENU=Specifies a url address. Use this field to provide a url address to a location that specifies additional information about the field in the data template. For example, you could provide the address that specifies information on setup considerations that the solution implementer should consider.];
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr=Reference }
 

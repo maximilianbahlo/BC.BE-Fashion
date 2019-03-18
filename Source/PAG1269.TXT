@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -25,7 +25,14 @@
                 ToolTipML=[DEU=Gibt an, für wie weit zurück Sie neue Banktransaktionen erhalten.;
                            ENU=Specifies how far back in time to get new bank transactions for.];
                 ApplicationArea=#Basic,#Suite;
-                SourceExpr="Transaction Import Timespan" }
+                SourceExpr="Transaction Import Timespan";
+                OnValidate=BEGIN
+                             IF NOT ("Transaction Import Timespan" IN [0..9999]) THEN BEGIN
+                               "Transaction Import Timespan" := xRec."Transaction Import Timespan";
+                               MESSAGE(TransactionImportTimespanMustBePositiveMsg);
+                             END;
+                           END;
+                            }
 
     { 6   ;1   ;Field     ;
                 CaptionML=[DEU=Aktiviert;
@@ -38,6 +45,8 @@
   }
   CODE
   {
+    VAR
+      TransactionImportTimespanMustBePositiveMsg@1000 : TextConst 'DEU=Der Wert im Feld "Anzahl der inbegriffenen Tage" muss eine positive Zahl unter 9999 sein.;ENU=The value in the Number of Days Included field must be a positive number not greater than 9999.';
 
     BEGIN
     END.

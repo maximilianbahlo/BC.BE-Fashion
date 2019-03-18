@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.08.17;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00.00.18197;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -103,9 +103,11 @@
       RMSetup@1015 : Record 5079;
       FileMgt@1000 : Codeunit 419;
       AttachmentMgt@1021 : Codeunit 5052;
+      ClientTypeManagement@1077 : Codeunit 4;
       AttachmentImportQst@1004 : TextConst 'DEU=Möchten Sie den Anhang importieren?;ENU=Do you want to import attachment?';
       AttachmentExportQst@1016 : TextConst 'DEU=Möchten Sie den Anhang exportieren, um ihn anzuzeigen oder extern zu bearbeiten?;ENU=Do you want to export attachment to view or edit it externaly?';
 
+    [Internal]
     PROCEDURE OpenAttachment@1(Caption@1000 : Text[260];IsTemporary@1001 : Boolean;LanguageCode@1100 : Code[10]);
     VAR
       SegmentLine@1003 : Record 5077;
@@ -126,7 +128,7 @@
           ERROR(Text002);
       END;
 
-      IF CURRENTCLIENTTYPE IN [CLIENTTYPE::Web,CLIENTTYPE::Tablet,CLIENTTYPE::Phone] THEN
+      IF ClientTypeManagement.GetCurrentClientType IN [CLIENTTYPE::Web,CLIENTTYPE::Tablet,CLIENTTYPE::Phone] THEN
         ProcessWebAttachment(Caption + '.' + "File Extension")
       ELSE BEGIN
         FileName := ConstFilename;
@@ -148,11 +150,13 @@
       END;
     END;
 
+    [Internal]
     PROCEDURE ShowAttachment@6(VAR SegLine@1000 : Record 5077;WordCaption@1001 : Text[260];IsTemporary@1002 : Boolean;Handler@1003 : Boolean);
     BEGIN
       RunAttachment(SegLine,WordCaption,IsTemporary,TRUE,Handler);
     END;
 
+    [Internal]
     PROCEDURE RunAttachment@26(VAR SegLine@1000 : Record 5077;WordCaption@1001 : Text[260];IsTemporary@1002 : Boolean;IsVisible@1004 : Boolean;Handler@1006 : Boolean);
     VAR
       WordManagement@1003 : Codeunit 5054;
@@ -166,23 +170,26 @@
       IF "Storage Type" = "Storage Type"::Embedded THEN
         CALCFIELDS("Attachment File");
 
-      IF CURRENTCLIENTTYPE IN [CLIENTTYPE::Web,CLIENTTYPE::Tablet,CLIENTTYPE::Phone] THEN
+      IF ClientTypeManagement.GetCurrentClientType IN [CLIENTTYPE::Web,CLIENTTYPE::Tablet,CLIENTTYPE::Phone] THEN
         ProcessWebAttachment(WordCaption + '.' + "File Extension")
       ELSE
-        IF WordManagement.IsWordDocumentExtension("File Extension") THEN
-          WordManagement.RunMergedDocument(SegLine,Rec,WordCaption,IsTemporary,IsVisible,Handler)
-        ELSE BEGIN
-          FileName := ConstFilename;
-          ExportAttachmentToClientFile(FileName);
-          HYPERLINK(FileName);
-          IF NOT "Read Only" THEN BEGIN
-            IF CONFIRM(Text004,TRUE) THEN
-              ImportAttachmentFromClientFile(FileName,IsTemporary,FALSE);
-            DeleteFile(FileName);
-          END ELSE
-            IF CONFIRM(Text016,TRUE) THEN
+        IF NOT WordManagement.CanRunWordApp THEN
+          ProcessWebAttachment(WordCaption + '.' + "File Extension")
+        ELSE
+          IF WordManagement.IsWordDocumentExtension("File Extension") THEN
+            WordManagement.RunMergedDocument(SegLine,Rec,WordCaption,IsTemporary,IsVisible,Handler)
+          ELSE BEGIN
+            FileName := ConstFilename;
+            ExportAttachmentToClientFile(FileName);
+            HYPERLINK(FileName);
+            IF NOT "Read Only" THEN BEGIN
+              IF CONFIRM(Text004,TRUE) THEN
+                ImportAttachmentFromClientFile(FileName,IsTemporary,FALSE);
               DeleteFile(FileName);
-        END;
+            END ELSE
+              IF CONFIRM(Text016,TRUE) THEN
+                DeleteFile(FileName);
+          END;
     END;
 
     LOCAL PROCEDURE PreviewHTMLContent@30(SegmentLine@1000 : Record 5077);
@@ -193,6 +200,7 @@
       ContentPreview.RUNMODAL;
     END;
 
+    [Internal]
     PROCEDURE ExportAttachmentToClientFile@2(VAR ExportToFile@1000 : Text) : Boolean;
     VAR
       FileFilter@1003 : Text;
@@ -219,6 +227,7 @@
       EXIT(Success);
     END;
 
+    [Internal]
     PROCEDURE ImportAttachmentFromClientFile@5(ImportFromFile@1000 : Text;IsTemporary@1001 : Boolean;IsInherited@1002 : Boolean) : Boolean;
     VAR
       FileName@1005 : Text;
@@ -274,6 +283,7 @@
       EXIT(FALSE);
     END;
 
+    [Internal]
     PROCEDURE ExportAttachmentToServerFile@20(VAR ExportToFile@1000 : Text) : Boolean;
     BEGIN
       // This function assumes that CALCFIELDS on the attachment field has been called before
@@ -305,6 +315,7 @@
       EXIT(FALSE);
     END;
 
+    [Internal]
     PROCEDURE ImportAttachmentFromServerFile@19(ImportFromFile@1000 : Text;IsTemporary@1002 : Boolean;Overwrite@1001 : Boolean) : Boolean;
     VAR
       FileExt@1003 : Text[250];
@@ -361,6 +372,7 @@
       "File Extension" := COPYSTR(UPPERCASE(FileMgt.GetExtension(ImportFromFile)),1,250);
     END;
 
+    [Internal]
     PROCEDURE RemoveAttachment@7(Prompt@1001 : Boolean) DeleteOK@1000 : Boolean;
     VAR
       DeleteYesNo@1002 : Boolean;
@@ -382,6 +394,7 @@
       END;
     END;
 
+    [Internal]
     PROCEDURE WizEmbeddAttachment@4(FromAttachment@1000 : Record 5062);
     BEGIN
       Rec := FromAttachment;
@@ -400,6 +413,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE WizSaveAttachment@8();
     VAR
       Attachment2@1000 : Record 5062;
@@ -444,16 +458,19 @@
       EXIT(NOT FileMgt.ClientFileExists(FileName));
     END;
 
+    [Internal]
     PROCEDURE ConstFilename@9() FileName@1000 : Text;
     BEGIN
       FileName := FileMgt.ClientTempFileName("File Extension");
     END;
 
+    [External]
     PROCEDURE ConstDiskFileName@3() DiskFileName@1000 : Text;
     BEGIN
       DiskFileName := "Storage Pointer" + '\' + FORMAT("No.") + '.' + "File Extension";
     END;
 
+    [External]
     PROCEDURE CheckCorrespondenceType@11(CorrespondenceType@1001 : ' ,Hard Copy,Email,Fax') : Text[80];
     BEGIN
       CASE CorrespondenceType OF
@@ -466,6 +483,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE LinkToMessage@12(MessageID@1006 : Text;EntryID@1000 : Text;RunTrigger@1001 : Boolean);
     BEGIN
       "Storage Type" := "Storage Type"::"Exchange Storage";
@@ -477,10 +495,11 @@
       MODIFY(RunTrigger);
     END;
 
+    [Internal]
     PROCEDURE DisplayInOutlook@13();
     VAR
-      OutlookHelper@1000 : DotNet "'Microsoft.Dynamics.Nav.Integration.Office, Version=10.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.Integration.Office.Outlook.OutlookHelper" RUNONCLIENT;
-      Status@1002 : DotNet "'Microsoft.Dynamics.Nav.Integration.Office, Version=10.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.Integration.Office.Outlook.OutlookStatusCode" RUNONCLIENT;
+      OutlookHelper@1000 : DotNet "'Microsoft.Dynamics.Nav.Integration.Office, Version=11.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.Integration.Office.Outlook.OutlookHelper" RUNONCLIENT;
+      Status@1002 : DotNet "'Microsoft.Dynamics.Nav.Integration.Office, Version=11.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.Integration.Office.Outlook.OutlookStatusCode" RUNONCLIENT;
     BEGIN
       Status := OutlookHelper.DisplayMailFromPublicFolder(GetEntryID);
 
@@ -503,6 +522,7 @@
           ERROR(UnspecifiedOutlookErr);
     END;
 
+    [External]
     PROCEDURE Checksum@14(MessageID@1000 : Text) ChecksumValue : Integer;
     VAR
       CharNo@1002 : Integer;
@@ -517,6 +537,7 @@
       ChecksumValue := DecValue;
     END;
 
+    [External]
     PROCEDURE GetMessageID@15() Return : Text;
     VAR
       Stream@1000 : InStream;
@@ -526,6 +547,7 @@
       Stream.READTEXT(Return);
     END;
 
+    [External]
     PROCEDURE SetMessageID@16(MessageID@1000 : Text);
     VAR
       Stream@1001 : OutStream;
@@ -544,6 +566,7 @@
       Stream.READTEXT(Return);
     END;
 
+    [External]
     PROCEDURE SetEntryID@18(EntryID@1000 : Text);
     VAR
       Stream@1001 : OutStream;
@@ -552,6 +575,7 @@
       Stream.WRITETEXT(EntryID);
     END;
 
+    [External]
     PROCEDURE Read@28() Result : Text;
     VAR
       DataStream@1000 : InStream;
@@ -565,6 +589,7 @@
       DataStream.READ(Result);
     END;
 
+    [External]
     PROCEDURE Write@29(SourceText@1000 : Text);
     VAR
       DataStream@1001 : OutStream;
@@ -573,6 +598,7 @@
       DataStream.WRITE(SourceText);
     END;
 
+    [External]
     PROCEDURE ReadHTMLCustomLayoutAttachment@37(VAR ContentBodyText@1002 : Text;VAR CustomLayoutCode@1003 : Code[20]) : Boolean;
     VAR
       DataText@1001 : Text;
@@ -581,6 +607,7 @@
       EXIT(ParseHTMLCustomLayoutAttachment(DataText,ContentBodyText,CustomLayoutCode));
     END;
 
+    [External]
     PROCEDURE WriteHTMLCustomLayoutAttachment@32(ContentBodyText@1001 : Text;CustomLayoutCode@1000 : Code[20]);
     VAR
       DataText@1002 : Text;
@@ -616,11 +643,13 @@
       EXIT(TRUE);
     END;
 
+    [External]
     PROCEDURE IsHTML@23() : Boolean;
     BEGIN
       EXIT(LOWERCASE("File Extension") = 'html');
     END;
 
+    [External]
     PROCEDURE IsHTMLReady@25() : Boolean;
     VAR
       DataText@1000 : Text;
@@ -642,6 +671,7 @@
       EXIT(LOWERCASE(COPYSTR(DataText,1,HTMLMaskLength)) = HTMLMask);
     END;
 
+    [External]
     PROCEDURE IsHTMLCustomLayout@24() : Boolean;
     VAR
       DataText@1002 : Text;

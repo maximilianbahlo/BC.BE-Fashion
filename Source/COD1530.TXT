@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.08.17;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00.00.18197;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -20,6 +20,32 @@
       XmlNodesNotFoundErr@1001 : TextConst 'DEU=Die XML-Knoten unter %1 wurden im XML-Beleg %2 nicht gefunden.;ENU=The XML Nodes at %1 cannot be found in the XML Document %2.';
       RepParamsWrongNumberFoundErr@1003 : TextConst 'DEU=XML enthält eine falsche Anzahl von <ReportParameters>-Knoten.;ENU=XML contains incorrect number of <ReportParameters> nodes.';
 
+    [Internal]
+    PROCEDURE ShowRequestPageAndGetFilters@1(VAR NewFilters@1002 : Text;ExistingFilters@1005 : Text;EntityName@1003 : Code[20];TableNum@1004 : Integer;PageCaption@1006 : Text) FiltersSet : Boolean;
+    VAR
+      RequestPageParametersHelper@1000 : Codeunit 1530;
+      FilterPageBuilder@1001 : FilterPageBuilder;
+    BEGIN
+      IF NOT RequestPageParametersHelper.BuildDynamicRequestPage(FilterPageBuilder,EntityName,TableNum) THEN
+        EXIT(FALSE);
+
+      IF ExistingFilters <> '' THEN
+        IF NOT RequestPageParametersHelper.SetViewOnDynamicRequestPage(
+             FilterPageBuilder,ExistingFilters,EntityName,TableNum)
+        THEN
+          EXIT(FALSE);
+
+      FilterPageBuilder.PAGECAPTION := PageCaption;
+      IF NOT FilterPageBuilder.RUNMODAL THEN
+        EXIT(FALSE);
+
+      NewFilters :=
+        RequestPageParametersHelper.GetViewFromDynamicRequestPage(FilterPageBuilder,EntityName,TableNum);
+
+      FiltersSet := TRUE;
+    END;
+
+    [Internal]
     PROCEDURE ConvertParametersToFilters@3(RecRef@1005 : RecordRef;TempBlob@1000 : Record 99008535) : Boolean;
     VAR
       TableMetadata@1003 : Record 2000000136;
@@ -93,6 +119,7 @@
       EXIT(TableMetadata.Name);
     END;
 
+    [External]
     PROCEDURE BuildDynamicRequestPage@6(VAR FilterPageBuilder@1000 : FilterPageBuilder;EntityName@1005 : Code[20];TableID@1001 : Integer) : Boolean;
     VAR
       TableList@1002 : DotNet "'mscorlib'.System.Collections.ArrayList";
@@ -143,6 +170,7 @@
         UNTIL DynamicRequestPageField.NEXT = 0;
     END;
 
+    [Internal]
     PROCEDURE SetViewOnDynamicRequestPage@5(VAR FilterPageBuilder@1000 : FilterPageBuilder;Filters@1001 : Text;EntityName@1007 : Code[20];TableID@1003 : Integer) : Boolean;
     VAR
       RecRef@1006 : RecordRef;
@@ -167,6 +195,7 @@
       EXIT(TRUE);
     END;
 
+    [Internal]
     PROCEDURE GetViewFromDynamicRequestPage@7(VAR FilterPageBuilder@1000 : FilterPageBuilder;EntityName@1005 : Code[20];TableID@1001 : Integer) : Text;
     VAR
       TableList@1002 : DotNet "'mscorlib'.System.Collections.ArrayList";
@@ -209,6 +238,7 @@
       EXIT(XmlDoc.InnerXml);
     END;
 
+    [Internal]
     PROCEDURE GetRequestPageOptionValue@13(OptionName@1004 : Text;Parameters@1002 : Text) : Text;
     VAR
       FoundXmlNodeList@1000 : DotNet "'System.Xml, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Xml.XmlNodeList";
@@ -225,6 +255,7 @@
       END;
     END;
 
+    [Internal]
     PROCEDURE GetReportID@12(RequestPageParameters@1004 : Text) : Text;
     VAR
       FoundXmlNodeList@1003 : DotNet "'System.Xml, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Xml.XmlNodeList";

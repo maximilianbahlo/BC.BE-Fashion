@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=21.12.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00.00.19846;
   }
   PROPERTIES
   {
@@ -25,18 +25,21 @@
                 GroupType=Repeater }
 
     { 2   ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt die Nummer der Lageraktivität an, für die die Bemerkung erstellt wird.;
-                           ENU=Specifies the number of the warehouse activity for which the comment is created.];
+                ToolTipML=[DEU=Gibt die Nummer des beteiligten Postens oder Datensatz entsprechend der festgelegten Nummernserie an.;
+                           ENU=Specifies the number of the involved entry or record, according to the specified number series.];
+                ApplicationArea=#Warehouse;
                 SourceExpr="No." }
 
     { 4   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt das Datum an, an dem die Bemerkung erstellt wurde.;
                            ENU=Specifies the date when the comment was created.];
+                ApplicationArea=#Warehouse;
                 SourceExpr=Date }
 
     { 6   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Bemerkung an.;
                            ENU=Specifies the comment.];
+                ApplicationArea=#Warehouse;
                 SourceExpr=Comment }
 
   }

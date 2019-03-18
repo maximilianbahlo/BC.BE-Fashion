@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -41,7 +41,6 @@
                       Name=ActionBack;
                       CaptionML=[DEU=Zurück;
                                  ENU=Back];
-                      ToolTipML=;
                       ApplicationArea=#Basic,#Suite;
                       Enabled=BackActionEnabled;
                       InFooterBar=Yes;
@@ -66,7 +65,6 @@
                       Name=ActionFinish;
                       CaptionML=[DEU=Fertig stellen;
                                  ENU=Finish];
-                      ToolTipML=;
                       ApplicationArea=#Basic,#Suite;
                       Enabled=FinishActionEnabled;
                       InFooterBar=Yes;
@@ -89,7 +87,7 @@
 
     { 7   ;2   ;Field     ;
                 ApplicationArea=#Basic,#Suite;
-                SourceExpr=MediaRepositoryStandard.Image;
+                SourceExpr=MediaResourcesStandard."Media Reference";
                 Editable=FALSE;
                 ShowCaption=No }
 
@@ -100,7 +98,7 @@
 
     { 9   ;2   ;Field     ;
                 ApplicationArea=#Basic,#Suite;
-                SourceExpr=MediaRepositoryDone.Image;
+                SourceExpr=MediaResourcesDone."Media Reference";
                 Editable=FALSE;
                 ShowCaption=No }
 
@@ -174,8 +172,9 @@
                 GroupType=Group }
 
     { 32  ;3   ;Group     ;
-                CaptionML=[DEU=Cortana Intelligence-Planungen können Ihnen dabei helfen, anstehenden Cashflow-Bedarf vorherzusehen und sich proaktiv damit zu befassen. Wenn Sie Dynamics 365 for Financials verwenden, werden die Azure Machine Learning-Anmeldedaten automatisch eingerichtet.;
-                           ENU=Cortana Intelligence forecasts can help you anticipate and proactively address upcoming cash flow needs. If you are using Dynamics 365 for Financials, Azure Machine Learning credentials are set automatically.];
+                Name=CortanaIntelligenceForecastsDescription;
+                CaptionML=[DEU=Cortana Intelligence-Planungen können Ihnen dabei helfen, anstehenden Cashflow-Bedarf vorherzusehen und sich proaktiv damit zu befassen. Wenn Sie Dynamics 365 for Finance and Operations, Business edition, verwenden, werden die Azure Machine Learning-Anmeldedaten automatisch eingerichtet.;
+                           ENU=Cortana Intelligence forecasts can help you anticipate and proactively address upcoming cash flow needs. If you are using Dynamics 365 for Finance and Operations, Business edition, Azure Machine Learning credentials are set automatically.];
                 GroupType=Group }
 
     { 33  ;4   ;Field     ;
@@ -314,7 +313,10 @@
     VAR
       MediaRepositoryStandard@1000 : Record 9400;
       MediaRepositoryDone@1001 : Record 9400;
+      MediaResourcesStandard@1025 : Record 2000000182;
+      MediaResourcesDone@1024 : Record 2000000182;
       DummyCashFlowSetup@1019 : Record 843;
+      ClientTypeManagement@1026 : Codeunit 4;
       Step@1002 : 'Start,Creation,Cortana,Tax,Finish';
       TopBannerVisible@1003 : Boolean;
       FirstStepVisible@1004 : Boolean;
@@ -453,10 +455,13 @@
 
     LOCAL PROCEDURE LoadTopBanners@8();
     BEGIN
-      IF MediaRepositoryStandard.GET('AssistedSetup-NoText-400px.png',FORMAT(CURRENTCLIENTTYPE)) AND
-         MediaRepositoryDone.GET('AssistedSetupDone-NoText-400px.png',FORMAT(CURRENTCLIENTTYPE))
+      IF MediaRepositoryStandard.GET('AssistedSetup-NoText-400px.png',FORMAT(ClientTypeManagement.GetCurrentClientType)) AND
+         MediaRepositoryDone.GET('AssistedSetupDone-NoText-400px.png',FORMAT(ClientTypeManagement.GetCurrentClientType))
       THEN
-        TopBannerVisible := MediaRepositoryDone.Image.HASVALUE;
+        IF MediaResourcesStandard.GET(MediaRepositoryStandard."Media Resources Ref") AND
+           MediaResourcesDone.GET(MediaRepositoryDone."Media Resources Ref")
+        THEN
+          TopBannerVisible := MediaResourcesDone."Media Reference".HASVALUE;
     END;
 
     LOCAL PROCEDURE GetLiquidFundsGLAccountFilter@9() : Code[250];

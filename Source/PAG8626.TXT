@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -1577,6 +1577,7 @@
       Field100Visible@19019556 : Boolean INDATASET;
       ShowDim@1011 : Boolean;
 
+    [External]
     PROCEDURE Load@1(NewMatrixColumnCaptions@1002 : ARRAY [1000] OF Text[100];FormCaptionIn@1000 : Text[1024];PackageCode1@1003 : Code[20];TableNo1@1001 : Integer;ShowDim1@1004 : Boolean);
     BEGIN
       COPYARRAY(MatrixColumnCaptions,NewMatrixColumnCaptions,1);

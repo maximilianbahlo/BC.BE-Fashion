@@ -2,66 +2,62 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
-    CaptionML=[DEU=Infobox Verkaufschancenstatistik;
-               ENU=Opportunity Statistics FactBox];
+    CaptionML=[DEU=Verkaufschancenstatistik;
+               ENU=Opportunity Statistics];
     InsertAllowed=No;
     DeleteAllowed=No;
     LinksAllowed=No;
     SourceTable=Table5092;
-    PageType=ListPart;
+    PageType=CardPart;
   }
   CONTROLS
   {
     { 1900000001;0;Container;
                 ContainerType=ContentArea }
 
-    { 1   ;1   ;Group     ;
-                CaptionML=[DEU=Allgemein;
-                           ENU=General] }
-
-    { 16  ;2   ;Field     ;
+    { 16  ;1   ;Field     ;
                 ToolTipML=[DEU=Gibt die Anzahl der mit dieser Verkaufschance verknüpften Aktivitäten an.;
                            ENU=Specifies the number of interactions linked to this opportunity.];
                 ApplicationArea=#RelationshipMgmt;
                 SourceExpr="No. of Interactions" }
 
-    { 2   ;2   ;Field     ;
+    { 2   ;1   ;Field     ;
                 ToolTipML=[DEU=Gibt die aktuelle Verkaufsprozessstufe der Verkaufschance an.;
                            ENU=Specifies the current sales cycle stage of the opportunity.];
                 ApplicationArea=#RelationshipMgmt;
                 SourceExpr="Current Sales Cycle Stage" }
 
-    { 4   ;2   ;Field     ;
+    { 4   ;1   ;Field     ;
                 ToolTipML=[DEU=Gibt den erwarteten Wert der Verkaufschance an.;
                            ENU=Specifies the estimated value of the opportunity.];
                 ApplicationArea=#RelationshipMgmt;
                 SourceExpr="Estimated Value (LCY)" }
 
-    { 6   ;2   ;Field     ;
+    { 6   ;1   ;Field     ;
                 ToolTipML=[DEU=Gibt die Erfolgschancen der Verkaufschance an.;
                            ENU=Specifies the chances of success of the opportunity.];
                 ApplicationArea=#RelationshipMgmt;
                 SourceExpr="Chances of Success %" }
 
-    { 8   ;2   ;Field     ;
+    { 8   ;1   ;Field     ;
                 ToolTipML=[DEU=Gibt den Prozentsatz des Verkaufsprozesses an, der für diese Verkaufschance abgeschlossen wurde.;
                            ENU=Specifies the percentage of the sales cycle that has been completed for this opportunity.];
                 ApplicationArea=#RelationshipMgmt;
                 SourceExpr="Completed %" }
 
-    { 10  ;2   ;Field     ;
+    { 10  ;1   ;Field     ;
                 ToolTipML=[DEU=Gibt die Wahrscheinlichkeit an, dass die Verkaufschance zu einem Verkauf führt.;
                            ENU=Specifies the probability of the opportunity resulting in a sale.];
                 ApplicationArea=#RelationshipMgmt;
                 SourceExpr="Probability %" }
 
-    { 12  ;2   ;Field     ;
+    { 12  ;1   ;Field     ;
                 ToolTipML=[DEU=Gibt den aktuellen errechneten Wert der Verkaufschance an.;
                            ENU=Specifies the current calculated value of the opportunity.];
                 ApplicationArea=#RelationshipMgmt;

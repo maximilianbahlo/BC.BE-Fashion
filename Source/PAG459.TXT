@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00,NAVDACH10.00;
+    Version List=NAVW111.00,NAVDACH11.00;
   }
   PROPERTIES
   {
@@ -102,6 +102,7 @@
                                  ENU=Finance Charge Terms];
                       ToolTipML=[DEU=Richten Sie die Zinskonditionen ein, die Sie auf den Debitorenkarten auswählen, um festzulegen, wie Zinsen im Fall einer verspäteten Zahlung durch den Debitor berechnet werden.;
                                  ENU=Set up the finance charge terms that you select from on customer cards to define how to calculate interest in case the customer's payment is late.];
+                      ApplicationArea=#Advanced;
                       RunObject=Page 6;
                       Promoted=Yes;
                       PromotedIsBig=Yes;
@@ -112,6 +113,7 @@
                                  ENU=Reminder Terms];
                       ToolTipML=[DEU=Richten Sie Mahnmethoden ein, die Sie auf Debitorenkarten auswählen, um festzulegen, wann und wie der Debitor an verspätete Zahlungen erinnert wird.;
                                  ENU=Set up reminder terms that you select from on customer cards to define when and how to remind the customer of late payments.];
+                      ApplicationArea=#Advanced;
                       RunObject=Page 431;
                       Promoted=Yes;
                       PromotedIsBig=Yes;
@@ -122,6 +124,7 @@
                                  ENU=Rounding Methods];
                       ToolTipML=[DEU=Definieren Sie, wie Beträge gerundet werden, wenn Sie mithilfe von Funktionen Artikelpreise oder Standardkosten regulieren oder vorschlagen.;
                                  ENU=Define how amounts are rounded when you use functions to adjust or suggest item prices or standard costs.];
+                      ApplicationArea=#Advanced;
                       RunObject=Page 65;
                       Promoted=Yes;
                       PromotedIsBig=Yes;
@@ -139,8 +142,8 @@
                            ENU=General] }
 
     { 18  ;2   ;Field     ;
-                ToolTipML=[DEU=Legt die Art der Verkaufsrabatte fest, die separat gebucht werden sollen.;
-                           ENU=Specifies the type of sales discounts to post separately.];
+                ToolTipML=[DEU=Gibt die Art der Verkaufsrabatte an, die separat gebucht werden sollen. Keine Rabatte: Rabatte werden nicht separat gebucht, sondern stattdessen wird der Rabatt vor der Buchung abgezogen. Rechnungsrabatte: Der Rechnungsrabatt und der Rechnungsbetrag werden gleichzeitig, basierend auf dem Feld "Verk.-Rechnungsrabattkonto" im Fenster "Buchungsmatrix Einrichtung". Zeilenrabatte: Der Zeilenrabatt und der Rechnungsbetrag werden gleichzeitig gebucht, basierend auf dem Feld "Verk.-Zeilenrabattkonto" im Fenster -"Buchungsmatrix Einrichtung". Alle Rabatte: Die Rechnung und Zeilenrabatte sowie der Rechnungsbetrag werden gleichzeitig gebucht, basierend auf dem Feld "Verk.-Rechnungsrabattkonto" und den Fenstern "Verk.-Zeilenrabattkonto" im Fenster "Buchungsmatrix Einrichtung".;
+                           ENU=Specifies the type of sales discounts to post separately. No Discounts: Discounts are not posted separately but instead will subtract the discount before posting. Invoice Discounts: The invoice discount and invoice amount are posted simultaneously, based on the Sales Inv. Disc. Account field in the General Posting Setup window. Line Discounts: The line discount and the invoice amount will be posted simultaneously, based on Sales Line Disc. Account field in the General Posting Setup window. All Discounts: The invoice and line discounts and the invoice amount will be posted simultaneously, based on the Sales Inv. Disc. Account field and Sales Line. Disc. Account fields in the General Posting Setup window.];
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr="Discount Posting" }
 
@@ -153,12 +156,12 @@
     { 20  ;2   ;Field     ;
                 ToolTipML=[DEU=Legt fest, ob eine Warnmeldung angezeigt wird, wenn Sie eine Menge auf einem Verkaufsbeleg eingeben, der zu einem Lagerbestand von unter Null führen würde.;
                            ENU=Specifies if a warning is displayed when you enter a quantity on a sales document that brings the item's inventory level below zero.];
-                ApplicationArea=#Basic,#Suite;
+                ApplicationArea=#Advanced;
                 SourceExpr="Stockout Warning" }
 
     { 1150000;2;Field     ;
-                ToolTipML=[DEU=Gibt an, dass ein Artikel bei negativem Lagerbestand nicht mehr verkauft werden kann.;
-                           ENU=Specifies that an item with negative inventory can no longer be sold.];
+                ToolTipML=[DEU=Gibt an, dass Sie keine Lieferungen buchen können, die dafür sorgen, dass der Lagerbestand des Artikels negativ wird. HINWEIS: Diese Einstellung gilt für alle Artikel und setzt den Wert im Feld "Negativen Lagerbestand verhindern" auf einzelnen Artikelkarten außer Kraft.;
+                           ENU=Specifies that you cannot post shipments that cause the item's inventory level to become negative. NOTE: This setting applies to all items and will overrule the value in the Prevent Negative Inventory field on individual item cards.];
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr="Block ship. when neg. invent." }
 
@@ -192,8 +195,8 @@
                 SourceExpr="Default Item Quantity" }
 
     { 41  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt an, ob das System vorschlägt, einen neuen Artikel zu erstellen, wenn kein Artikel mit der Beschreibung übereinstimmt.;
-                           ENU=Specifies whether the system will suggest to create a new item when no item matches the description.];
+                ToolTipML=[DEU=Gibt an, ob vom System vorgeschlagen wird, ein neues Element zu erstellen, wenn kein Element mit der Beschreibung übereinstimmt. HINWEIS: Wenn diese Einstellung aktiviert ist, können Sie ausschließlich transaktionale Textzeilen über das Feld "Beschreibung" hinzufügen.;
+                           ENU=Specifies whether the system will suggest to create a new item when no item matches the description. NOTE: With this setting, you cannot add a non-transactional text line by filling in the Description field only.];
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr="Create Item from Description" }
 
@@ -238,18 +241,21 @@
     { 36  ;2   ;Field     ;
                 ToolTipML=[DEU=Legt fest, ob Kommentare aus Rahmenaufträgen in Verkaufsaufträge kopiert werden sollen.;
                            ENU=Specifies whether to copy comments from blanket orders to sales orders.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Copy Comments Blanket to Order";
                 Importance=Additional }
 
     { 40  ;2   ;Field     ;
                 ToolTipML=[DEU=Legt fest, ob Kommentare aus Verkaufsaufträgen in Verkaufsrechnungen kopiert werden sollen.;
                            ENU=Specifies whether to copy comments from sales orders to sales invoices.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Copy Comments Order to Invoice";
                 Importance=Additional }
 
     { 42  ;2   ;Field     ;
                 ToolTipML=[DEU=Legt fest, ob Kommentare aus Verkaufsaufträgen in Lieferungen kopiert werden sollen.;
                            ENU=Specifies whether to copy comments from sales orders to shipments.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Copy Comments Order to Shpt.";
                 Importance=Additional }
 
@@ -274,16 +280,17 @@
                 SourceExpr="Allow VAT Difference" }
 
     { 22  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt an, ob der Rechnungsbetrag automatisch bei Verkaufsbelegen berechnet wird.;
+                ToolTipML=[DEU=Gibt an, ob der Rechnungsrabattbetrag automatisch bei Verkaufsbelegen berechnet wird.;
                            ENU=Specifies whether the invoice discount amount is automatically calculated with sales documents.];
-                ApplicationArea=#Basic,#Suite;
+                ApplicationArea=#Advanced;
                 SourceExpr="Calc. Inv. Discount" }
 
     { 52  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt an, dass der Rechnungsrabatt dem MwSt.-Kennzeichen entsprechend berechnet wird.;
                            ENU=Specifies that the invoice discount is calculated according to VAT Identifier.];
-                ApplicationArea=#Basic,#Suite;
-                SourceExpr="Calc. Inv. Disc. per VAT ID" }
+                ApplicationArea=#Advanced;
+                SourceExpr="Calc. Inv. Disc. per VAT ID";
+                Visible=FALSE }
 
     { 21  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt eine MwSt.-Geschäftsbuchungsgruppe für Debitoren an, denen Sie den auszugleichenden Artikelpreis einschließlich MwSt. zuweisen möchten.;
@@ -301,7 +308,7 @@
     { 71  ;2   ;Field     ;
                 ToolTipML=[DEU=Legt fest, dass Sie einen Auftrag mit nicht bezahltem Vorauszahlungsbetrag nicht liefern oder in Rechnung stellen können.;
                            ENU=Specifies that you cannot ship or invoice an order that has an unpaid prepayment amount.];
-                ApplicationArea=#Basic,#Suite;
+                ApplicationArea=#Prepayments;
                 SourceExpr="Check Prepmt. when Posting";
                 Importance=Additional }
 
@@ -319,11 +326,13 @@
     { 63  ;2   ;Field     ;
                 ToolTipML=[DEU=Legt den Dimensionscode für Debitorengruppen im Analysebericht fest.;
                            ENU=Specifies the dimension code for customer groups in your analysis report.];
+                ApplicationArea=#Dimensions;
                 SourceExpr="Customer Group Dimension Code" }
 
     { 14  ;2   ;Field     ;
                 ToolTipML=[DEU=Legt den Dimensionscode für Verkäufer im Analysebericht fest.;
                            ENU=Specifies the dimension code for salespeople in your analysis report];
+                ApplicationArea=#Dimensions;
                 SourceExpr="Salesperson Dimension Code" }
 
     { 1904569201;1;Group  ;
@@ -346,6 +355,7 @@
     { 38  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Code der Nummernserie an, die zum Zuweisen von Nummern zu Rahmenaufträgen verwendet wird.;
                            ENU=Specifies the code for the number series that will be used to assign numbers to blanket sales orders.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Blanket Order Nos." }
 
     { 26  ;2   ;Field     ;
@@ -357,6 +367,7 @@
     { 55  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Nummernserie an, die zum Zuweisen von Nummern zu neuen Verkaufsreklamationen verwendet wird.;
                            ENU=Specifies the number series that is used to assign numbers to new sales return orders.];
+                ApplicationArea=#SalesReturnOrder;
                 SourceExpr="Return Order Nos." }
 
     { 75  ;2   ;Field     ;
@@ -392,41 +403,49 @@
     { 50  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Code der Nummernserie an, die zum Zuweisen von Nummern zu gebuchten Rücksendungen verwendet wird.;
                            ENU=Specifies the code for the number series that will be used to assign numbers to posted return receipts.];
+                ApplicationArea=#SalesReturnOrder;
                 SourceExpr="Posted Return Receipt Nos." }
 
     { 6   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Code der Nummernserie an, die zum Zuweisen von Nummern zu Mahnungen verwendet wird.;
                            ENU=Specifies the code for the number series that will be used to assign numbers to reminders.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Reminder Nos." }
 
     { 10  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Code der Nummernserie an, die verwendet werden soll, um Mahnungen Nummern zuzuordnen, wenn sie ausgestellt werden.;
                            ENU=Specifies the code for the number series that will be used to assign numbers to reminders when they are issued.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Issued Reminder Nos." }
 
     { 34  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Code der Nummernserie an, die zum Zuweisen von Nummern zu Zinsrechnungen verwendet wird.;
                            ENU=Specifies the code for the number series that will be used to assign numbers to finance charge memos.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Fin. Chrg. Memo Nos." }
 
     { 12  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Code der Nummernserie an, die verwendet werden soll, um Zinsrechnungen Nummern zuzuordnen, wenn sie ausgestellt werden.;
                            ENU=Specifies the code for the number series that will be used to assign numbers to finance charge memos when they are issued.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Issued Fin. Chrg. M. Nos." }
 
     { 69  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Code der Nummernserie an, die zum Zuweisen von Nummern zu Vorauszahlungsrechnungen verwendet wird.;
                            ENU=Specifies the code for the number series that will be used to assign numbers to sales prepayment invoices.];
+                ApplicationArea=#Prepayments;
                 SourceExpr="Posted Prepmt. Inv. Nos." }
 
     { 67  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Code der Nummernserie an, die verwendet werden soll, um Vorauszahlungsgutschriften Nummern zuzuordnen, wenn sie gebucht werden.;
                            ENU=Specifies the code for the number series that is used to assign numbers to sales prepayment credit memos when they are posted.];
+                ApplicationArea=#Prepayments;
                 SourceExpr="Posted Prepmt. Cr. Memo Nos." }
 
     { 25  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Nummernserie für Lastschrift-Mandate an.;
                            ENU=Specifies the number series for direct-debit mandates.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Direct Debit Mandate Nos." }
 
     { 2   ;1   ;Group     ;
@@ -506,6 +525,23 @@
                            ENU=Specifies that you want to archive the documents, when you delete sales orders or return orders.];
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr="Arch. Orders and Ret. Orders" }
+
+    { 49  ;1   ;Group     ;
+                CaptionML=[DEU=Dynamics 365 for Sales;
+                           ENU=Dynamics 365 for Sales];
+                GroupType=Group }
+
+    { 58  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt an, welcher Verkaufszeilentyp für manuell einzutragende Produkte in Dynamics 365 for Sales verwendet wird.;
+                           ENU=Specifies the sales line type that will be used for write-in products in Dynamics 365 for Sales.];
+                ApplicationArea=#Suite;
+                SourceExpr="Write-in Product Type" }
+
+    { 56  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Nummer des Artikels oder der Ressource abhängig vom Typ des manuell einzutragenden Produkts an, die für Dynamics 365 for Sales verwendet wird.;
+                           ENU=Specifies the number of the item or resource depending on the write-in product type that will be used for Dynamics 365 for Sales.];
+                ApplicationArea=#Suite;
+                SourceExpr="Write-in Product No." }
 
     { 1900000007;0;Container;
                 ContainerType=FactBoxArea }

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -25,7 +25,7 @@
 
     OnOpenPage=BEGIN
                  WizardContactNameEditable := FALSE;
-                 IsOnMobile := CURRENTCLIENTTYPE = CLIENTTYPE::Phone;
+                 IsOnMobile := ClientTypeManagement.GetCurrentClientType = CLIENTTYPE::Phone;
 
                  IF SalesPurchPerson.GET(GETFILTER("Salesperson Code")) OR
                     Team.GET(GETFILTER("Team Code"))
@@ -96,7 +96,7 @@
                 CaptionML=[DEU=Aktionscode;
                            ENU=Activity Code];
                 ToolTipML=[DEU=Gibt einen Code für die Aufgabenaktion an.;
-                           ENU=Specifies a code for the to-do activity.];
+                           ENU=Specifies a code for the task activity.];
                 ApplicationArea=#RelationshipMgmt;
                 SourceExpr="Activity Code";
                 TableRelation=Activity.Code;
@@ -116,7 +116,7 @@
                 CaptionML=[DEU=Aktivitätenanfangsdatum;
                            ENU=Activity Start Date];
                 ToolTipML=[DEU=Gibt das Datum an, an dem die Aufgabe beginnen soll. Es gibt bestimmte Regeln für die Eingabe von Datumsangaben. Diese finden Sie unter "Vorgehensweise: Eingeben von Datums- und Uhrzeitwerten".;
-                           ENU=Specifies the date when the to-do should be started. There are certain rules for how dates should be entered found in How to: Enter Dates and Times.];
+                           ENU=Specifies the date when the task should be started. There are certain rules for how dates should be entered found in How to: Enter Dates and Times.];
                 ApplicationArea=#RelationshipMgmt;
                 SourceExpr=Date }
 
@@ -148,7 +148,7 @@
                 CaptionML=[DEU=Verkäufercode;
                            ENU=Salesperson Code];
                 ToolTipML=[DEU=Gibt den Code des Verkäufers an, der der Aufgabe zugewiesen ist.;
-                           ENU=Specifies the code of the salesperson assigned to the to-do.];
+                           ENU=Specifies the code of the salesperson assigned to the task.];
                 ApplicationArea=#Suite,#RelationshipMgmt;
                 SourceExpr="Salesperson Code";
                 Editable=SalespersonCodeEditable;
@@ -170,7 +170,8 @@
                 CaptionML=[DEU=Teamcode;
                            ENU=Team Code];
                 ToolTipML=[DEU=Gibt den Code des Teams an, dem die Aufgabe zugewiesen ist.;
-                           ENU=Specifies the code of the team to which the to-do is assigned.];
+                           ENU=Specifies the code of the team to which the task is assigned.];
+                ApplicationArea=#RelationshipMgmt;
                 SourceExpr="Team Code";
                 Editable=TeamCodeEditable;
                 OnValidate=BEGIN
@@ -190,7 +191,8 @@
                 CaptionML=[DEU=Organisator der Besprechung;
                            ENU=Meeting Organizer];
                 ToolTipML=[DEU=Gibt an, wer im Team der Organisator der Aufgabe ist. Sie können den Wert in diesem Feld mit dem entsprechenden Namen ändern, wenn die Aufgabe für ein Team ist.;
-                           ENU=Specifies who on the team is the organizer of the to-do. You can modify the value in this field with the appropriate name when the to-do is for a team.];
+                           ENU=Specifies who on the team is the organizer of the task. You can modify the value in this field with the appropriate name when the to-do is for a team.];
+                ApplicationArea=#RelationshipMgmt;
                 SourceExpr="Team Meeting Organizer";
                 Editable=TeamMeetingOrganizerEditable;
                 OnValidate=VAR
@@ -217,7 +219,8 @@
                 CaptionML=[DEU=Kampagne;
                            ENU=Campaign];
                 ToolTipML=[DEU=Gibt eine Beschreibung der Kampagne für die Aufgabe an. Die Beschreibung wird von der Kampagnenkarte übernommen.;
-                           ENU=Specifies a description of the campaign that is related to the to-do. The description is copied from the campaign card.];
+                           ENU=Specifies a description of the campaign that is related to the task. The description is copied from the campaign card.];
+                ApplicationArea=#RelationshipMgmt;
                 SourceExpr="Wizard Campaign Description";
                 TableRelation=Campaign;
                 Importance=Additional;
@@ -237,9 +240,10 @@
     { 21  ;2   ;Field     ;
                 Lookup=No;
                 CaptionML=[DEU=Aufgaben für Segment erstellen;
-                           ENU=Create To-dos for Segment];
+                           ENU=Create Tasks for Segment];
                 ToolTipML=[DEU=Gibt eine Beschreibung des Segments für die Aufgabe an. Die Beschreibung wird von der Segmentkarte übernommen.;
-                           ENU=Specifies a description of the segment related to the to-do. The description is copied from the segment card.];
+                           ENU=Specifies a description of the segment related to the task. The description is copied from the segment card.];
+                ApplicationArea=#RelationshipMgmt;
                 SourceExpr="Segment Description";
                 TableRelation="Segment Header";
                 Importance=Additional;
@@ -267,6 +271,7 @@
       SegHeader@1009 : Record 5076;
       Activity@1001 : Record 5081;
       Text005@1013 : TextConst 'DEU=(Mehrere);ENU=(Multiple)';
+      ClientTypeManagement@1003 : Codeunit 4;
       TeamMeetingOrganizerEditable@19012630 : Boolean INDATASET;
       WizardContactNameEditable@19024232 : Boolean INDATASET;
       SalespersonCodeEditable@19071610 : Boolean INDATASET;

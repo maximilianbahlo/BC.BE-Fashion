@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -33,6 +33,7 @@
       NoOfItems@1010 : Integer;
       ItemCounter@1011 : Integer;
 
+    [External]
     PROCEDURE Code@1(VAR ProdBOMHeader@1000 : Record 99000771;VersionCode@1001 : Code[20]);
     BEGIN
       ProdBOMHeader.TESTFIELD("Unit of Measure Code");
@@ -111,6 +112,7 @@
         UNTIL ProdBOMComponent.NEXT = 0;
     END;
 
+    [External]
     PROCEDURE ProdBOMLineCheck@3(ProdBOMNo@1001 : Code[20];VersionCode@1002 : Code[20]);
     VAR
       ProdBOMLine@1000 : Record 99000772;

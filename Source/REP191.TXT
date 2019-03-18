@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=23.09.13;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW17.10;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -103,12 +103,18 @@
       { 3   ;2   ;Field     ;
                   CaptionML=[DEU=Buchungsdatum;
                              ENU=Posting Date];
+                  ToolTipML=[DEU=Gibt das Datum an, das als Buchungsdatum im Kopf der Zinsrechnung erscheint, die von der Stapelverarbeitung erzeugt wird.;
+                             ENU=Specifies the date that will appear as the posting date on the header of the finance charge memo created by the batch job.];
+                  ApplicationArea=#Advanced;
                   SourceExpr=FinChrgMemoHeaderReq."Posting Date" }
 
       { 1   ;2   ;Field     ;
                   Name=DocumentDate;
                   CaptionML=[DEU=Belegdatum;
                              ENU=Document Date];
+                  ToolTipML=[DEU="Gibt ein Belegdatum für die Zinsrechnung an. Dieses Datum wird auch verwendet, um das Fälligkeitsdatum der Zinsrechnung zu bestimmen. ";
+                             ENU="Specifies a document date for the finance charge memo. This date is also used to determine the due date for the finance charge memo. "];
+                  ApplicationArea=#Advanced;
                   SourceExpr=FinChrgMemoHeaderReq."Document Date" }
 
     }

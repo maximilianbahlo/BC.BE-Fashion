@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.08.17;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00.00.18197;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -101,6 +101,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE OnBeforeTestRun@1102601000(CodeunitID@1102601000 : Integer;CodeunitName@1102601001 : Text[30];FunctionName@1102601002 : Text[128];FunctionTestPermissions@1102601003 : TestPermissions) : Boolean;
     BEGIN
       LibraryRandom.SetSeed(1);
@@ -142,6 +143,7 @@
       EXIT(CALTestMgt.ISTESTMODE);
     END;
 
+    [Internal]
     PROCEDURE OnAfterTestRun@1102601001(CodeunitID@1102601002 : Integer;CodeunitName@1102601001 : Text[30];FunctionName@1102601000 : Text[128];FunctionTestPermissions@1102601004 : TestPermissions;IsSuccess@1102601003 : Boolean);
     BEGIN
       IF (FunctionName <> '') AND (FunctionName <> 'OnRun') THEN
@@ -170,6 +172,7 @@
       CLEARLASTERROR;
     END;
 
+    [External]
     PROCEDURE AddTestMethod@4(FunctionName@1000 : Text[128]);
     BEGIN
       WITH CALTestLineFunction DO BEGIN
@@ -185,6 +188,7 @@
       MaxLineNo := MaxLineNo + 1;
     END;
 
+    [External]
     PROCEDURE InitCodeunitLine@11();
     BEGIN
       WITH CALTestLine DO BEGIN
@@ -195,6 +199,7 @@
       END;
     END;
 
+    [Internal]
     PROCEDURE UpdateCodeunitLine@5(IsSuccess@1001 : Boolean);
     BEGIN
       WITH CALTestLine DO BEGIN
@@ -213,6 +218,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE InitTestFunctionLine@8();
     BEGIN
       WITH CALTestLineFunction DO BEGIN
@@ -223,6 +229,7 @@
       END;
     END;
 
+    [Internal]
     PROCEDURE UpdateTestFunctionLine@6(IsSuccess@1001 : Boolean);
     VAR
       CALTestResult@1000 : Record 130405;
@@ -241,6 +248,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE TryFindTestFunctionInGroup@9(FunctionName@1000 : Text[128]) : Boolean;
     BEGIN
       WITH CALTestLineFunction DO BEGIN
@@ -258,6 +266,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE CountTestCodeunitsToRun@7(VAR CALTestLine@1000 : Record 130401) NoOfTestCodeunits : Integer;
     BEGIN
       IF NOT CALTestMgt.ISTESTMODE THEN
@@ -270,6 +279,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE UpdateTCM@1() : Boolean;
     BEGIN
       EXIT(CALTestMgt.ISTESTMODE AND CALTestSuite."Update Test Coverage Map");

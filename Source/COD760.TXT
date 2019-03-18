@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=15.09.15;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW19.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -18,6 +18,7 @@
       TrailingSalesOrdersSetup@1006 : Record 760;
       SalesHeader@1010 : Record 36;
 
+    [External]
     PROCEDURE OnOpenPage@3(VAR TrailingSalesOrdersSetup@1000 : Record 760);
     BEGIN
       WITH TrailingSalesOrdersSetup DO
@@ -32,6 +33,7 @@
         END;
     END;
 
+    [Internal]
     PROCEDURE DrillDown@4(VAR BusChartBuf@1003 : Record 485);
     VAR
       SalesHeader@1002 : Record 36;
@@ -53,6 +55,7 @@
       PAGE.RUN(PAGE::"Sales Order List",SalesHeader);
     END;
 
+    [Internal]
     PROCEDURE UpdateData@6(VAR BusChartBuf@1004 : Record 485);
     VAR
       ChartToStatusMap@1007 : ARRAY [4] OF Integer;
@@ -154,6 +157,7 @@
       EXIT(SalesHeader.COUNT);
     END;
 
+    [External]
     PROCEDURE CreateMap@5(VAR Map@1000 : ARRAY [4] OF Integer);
     VAR
       SalesHeader@1001 : Record 36;

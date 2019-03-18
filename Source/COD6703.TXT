@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=23.01.17;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00.00.15052;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -29,6 +29,7 @@
       ProcessExchangeContactsMsg@1005 : TextConst 'DEU=Kontakte aus Exchange werden verarbeitet...;ENU=Processing contacts from Exchange.';
       ProcessNavContactsMsg@1004 : TextConst 'DEU=Kontakte werden in Ihrem Unternehmen verarbeitet.;ENU=Processing contacts in your company.';
 
+    [External]
     PROCEDURE GetRequestParameters@2(VAR ExchangeSync@1000 : Record 6700) : Text;
     VAR
       LocalContact@1005 : Record 5050;
@@ -64,6 +65,7 @@
       EXIT(FilterText);
     END;
 
+    [External]
     PROCEDURE GetRequestParametersFullSync@23(VAR ExchangeSync@1000 : Record 6700);
     BEGIN
       SkipDateFilters := TRUE;
@@ -71,6 +73,7 @@
       GetRequestParameters(ExchangeSync);
     END;
 
+    [Internal]
     PROCEDURE SyncRecords@1(VAR ExchangeSync@1000 : Record 6700;FullSync@1001 : Boolean);
     BEGIN
       SkipDateFilters := FullSync;

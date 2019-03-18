@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=15.09.15;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW19.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -17,9 +17,21 @@
   {
     VAR
       ValidPathTxt@1002 : TextConst '@@@={Locked};DEU=descendant::vat:valid;ENU=descendant::vat:valid';
-      NamePathTxt@1001 : TextConst '@@@={Locked};DEU=descendant::vat:name;ENU=descendant::vat:name';
-      AddressPathTxt@1000 : TextConst '@@@={Locked};DEU=descendant::vat:address;ENU=descendant::vat:address';
+      NamePathTxt@1001 : TextConst '@@@={Locked};DEU=descendant::vat:traderName;ENU=descendant::vat:traderName';
+      AddressPathTxt@1000 : TextConst '@@@={Locked};DEU=descendant::vat:traderAddress;ENU=descendant::vat:traderAddress';
+      RequestIdPathTxt@1003 : TextConst '@@@={Locked};DEU=descendant::vat:requestIdentifier;ENU=descendant::vat:requestIdentifier';
+      PostcodePathTxt@1004 : TextConst '@@@={Locked};DEU=descendant::vat:traderPostcode;ENU=descendant::vat:traderPostcode';
+      StreetPathTxt@1005 : TextConst '@@@={Locked};DEU=descendant::vat:traderStreet;ENU=descendant::vat:traderStreet';
+      CityPathTxt@1006 : TextConst '@@@={Locked};DEU=descendant::vat:traderCity;ENU=descendant::vat:traderCity';
+      DataTypeManagement@1008 : Codeunit 701;
+      ValidVATNoQst@1011 : TextConst 'DEU=Die USt-IdNr. ist gültig. Möchten Sie Namen und Adresse aktualisieren lassen?;ENU=The VAT registration number is valid. Do you want us to update the name and address?';
+      ValidVATNoNoAddressQst@1013 : TextConst 'DEU=Die USt-IdNr. ist gültig. Möchten Sie den Namen von uns aktualisieren lassen?;ENU=The VAT registration number is valid. Do you want us to update the name?';
+      InvalidVatRegNoMsg@1010 : TextConst 'DEU=Für diese Nummer wurde keine Übereinstimmung gefunden. Stellen Sie sicher, dass Sie die richtige Nummer eingegeben haben.;ENU=We didn''t find a match for this number. Verify that you entered the correct number.';
+      NotVerifiedVATRegMsg@1009 : TextConst 'DEU=Die USt-IdNr. konnte nicht überprüft werden. Versuchen Sie es später erneut.;ENU=We couldn''t verify the VAT registration number. Try again later.';
+      VATSrvDisclaimerUrlTok@1007 : TextConst '@@@={Locked};DEU="https://go.microsoft.com/fwlink/?linkid=841741";ENU="https://go.microsoft.com/fwlink/?linkid=841741"';
+      DescriptionLbl@1012 : TextConst 'DEU=EU-USt-IdNr.-Überprüfungsdienst einrichten;ENU=EU VAT Reg. No. Validation Service Setup';
 
+    [External]
     PROCEDURE LogCustomer@1(Customer@1000 : Record 18);
     VAR
       VATRegistrationLog@1001 : Record 249;
@@ -33,6 +45,7 @@
         Customer."VAT Registration No.",CountryCode,VATRegistrationLog."Account Type"::Customer,Customer."No.");
     END;
 
+    [External]
     PROCEDURE LogVendor@2(Vendor@1002 : Record 23);
     VAR
       VATRegistrationLog@1001 : Record 249;
@@ -46,6 +59,7 @@
         Vendor."VAT Registration No.",CountryCode,VATRegistrationLog."Account Type"::Vendor,Vendor."No.");
     END;
 
+    [External]
     PROCEDURE LogContact@8(Contact@1000 : Record 5050);
     VAR
       VATRegistrationLog@1001 : Record 249;
@@ -59,6 +73,7 @@
         Contact."VAT Registration No.",CountryCode,VATRegistrationLog."Account Type"::Contact,Contact."No.");
     END;
 
+    [Internal]
     PROCEDURE LogVerification@3(VAR VATRegistrationLog@1000 : Record 249;XMLDoc@1001 : DotNet "'System.Xml, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Xml.XmlDocument";Namespace@1003 : Text);
     VAR
       XMLDOMMgt@1002 : Codeunit 6224;
@@ -75,12 +90,18 @@
             VATRegistrationLog."Verified Date" := CURRENTDATETIME;
             VATRegistrationLog."User ID" := USERID;
 
-            XMLDOMMgt.FindNodeWithNamespace(XMLDoc.DocumentElement,NamePathTxt,'vat',Namespace,FoundXmlNode);
-            VATRegistrationLog."Verified Name" :=
-              COPYSTR(FoundXmlNode.InnerText,1,MAXSTRLEN(VATRegistrationLog."Verified Name"));
-            XMLDOMMgt.FindNodeWithNamespace(XMLDoc.DocumentElement,AddressPathTxt,'vat',Namespace,FoundXmlNode);
-            VATRegistrationLog."Verified Address" :=
-              COPYSTR(FoundXmlNode.InnerText,1,MAXSTRLEN(VATRegistrationLog."Verified Address"));
+            VATRegistrationLog."Verified Name" := COPYSTR(ExtractValue(NamePathTxt,XMLDoc,Namespace),1,
+                MAXSTRLEN(VATRegistrationLog."Verified Name"));
+            VATRegistrationLog."Verified Address" := COPYSTR(ExtractValue(AddressPathTxt,XMLDoc,Namespace),1,
+                MAXSTRLEN(VATRegistrationLog."Verified Address"));
+            VATRegistrationLog."Request Identifier" := COPYSTR(ExtractValue(RequestIdPathTxt,XMLDoc,Namespace),1,
+                MAXSTRLEN(VATRegistrationLog."Request Identifier"));
+            VATRegistrationLog."Verified Postcode" := COPYSTR(ExtractValue(PostcodePathTxt,XMLDoc,Namespace),1,
+                MAXSTRLEN(VATRegistrationLog."Verified Postcode"));
+            VATRegistrationLog."Verified Street" := COPYSTR(ExtractValue(StreetPathTxt,XMLDoc,Namespace),1,
+                MAXSTRLEN(VATRegistrationLog."Verified Street"));
+            VATRegistrationLog."Verified City" := COPYSTR(ExtractValue(CityPathTxt,XMLDoc,Namespace),1,
+                MAXSTRLEN(VATRegistrationLog."Verified City"));
 
             VATRegistrationLog.INSERT(TRUE);
           END;
@@ -92,7 +113,10 @@
             VATRegistrationLog."User ID" := USERID;
             VATRegistrationLog."Verified Name" := '';
             VATRegistrationLog."Verified Address" := '';
-
+            VATRegistrationLog."Request Identifier" := '';
+            VATRegistrationLog."Verified Postcode" := '';
+            VATRegistrationLog."Verified Street" := '';
+            VATRegistrationLog."Verified City" := '';
             VATRegistrationLog.INSERT(TRUE);
           END;
       END;
@@ -147,6 +171,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE DeleteCustomerLog@4(Customer@1000 : Record 18);
     VAR
       VATRegistrationLog@1001 : Record 249;
@@ -158,6 +183,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE DeleteVendorLog@5(Vendor@1000 : Record 23);
     VAR
       VATRegistrationLog@1001 : Record 249;
@@ -169,6 +195,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE DeleteContactLog@9(Contact@1000 : Record 5050);
     VAR
       VATRegistrationLog@1001 : Record 249;
@@ -180,6 +207,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE AssistEditCustomerVATReg@7(Customer@1000 : Record 18);
     VAR
       VATRegistrationLog@1001 : Record 249;
@@ -193,6 +221,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE AssistEditVendorVATReg@6(Vendor@1001 : Record 23);
     VAR
       VATRegistrationLog@1000 : Record 249;
@@ -206,6 +235,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE AssistEditContactVATReg@11(Contact@1001 : Record 5050);
     VAR
       VATRegistrationLog@1000 : Record 249;
@@ -239,6 +269,169 @@
 
       CompanyInformation.GET;
       EXIT(CompanyInformation."Country/Region Code");
+    END;
+
+    LOCAL PROCEDURE ExtractValue@14(Xpath@1000 : Text;XMLDoc@1003 : DotNet "'System.Xml, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Xml.XmlDocument";Namespace@1004 : Text) : Text;
+    VAR
+      XMLDOMMgt@1002 : Codeunit 6224;
+      FoundXmlNode@1001 : DotNet "'System.Xml, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Xml.XmlNode";
+    BEGIN
+      IF NOT XMLDOMMgt.FindNodeWithNamespace(XMLDoc.DocumentElement,Xpath,'vat',Namespace,FoundXmlNode) THEN
+        EXIT('');
+      EXIT(FoundXmlNode.InnerText);
+    END;
+
+    PROCEDURE CheckVIESForVATNo@550(VAR RecordRef@1004 : RecordRef;VAR VATRegistrationLog@1040 : Record 249;RecordVariant@1001 : Variant;EntryNo@1010 : Code[20];CountryCode@1013 : Code[10];AccountType@1000 : Option);
+    VAR
+      Customer@1002 : Record 18;
+      VATRegNoSrvConfig@1007 : Record 248;
+      CountryRegion@1003 : Record 9;
+      VatRegNoFieldRef@1009 : FieldRef;
+      VATRegNo@1012 : Text[20];
+    BEGIN
+      RecordRef.GETTABLE(RecordVariant);
+      IF NOT CountryRegion.IsEUCountry(CountryCode) THEN
+        EXIT; // VAT Reg. check Srv. is only available for EU countries.
+
+      IF VATRegNoSrvConfig.VATRegNoSrvIsEnabled THEN BEGIN
+        DataTypeManagement.GetRecordRef(RecordVariant,RecordRef);
+        IF NOT DataTypeManagement.FindFieldByName(RecordRef,VatRegNoFieldRef,Customer.FIELDNAME("VAT Registration No.")) THEN
+          EXIT;
+        VATRegNo := VatRegNoFieldRef.VALUE;
+
+        VATRegistrationLog.InitVATRegLog(VATRegistrationLog,CountryCode,AccountType,EntryNo,VATRegNo);
+        CODEUNIT.RUN(CODEUNIT::"VAT Lookup Ext. Data Hndl",VATRegistrationLog);
+      END;
+    END;
+
+    PROCEDURE UpdateRecordFromVATRegLog@370(VAR RecordRef@1004 : RecordRef;RecordVariant@1001 : Variant;VATRegistrationLog@1040 : Record 249);
+    VAR
+      ConfirmQst@1000 : Text;
+    BEGIN
+      RecordRef.GETTABLE(RecordVariant);
+      CASE VATRegistrationLog.Status OF
+        VATRegistrationLog.Status::Valid:
+          BEGIN
+            IF HasAddress(VATRegistrationLog) THEN
+              ConfirmQst := ValidVATNoQst
+            ELSE
+              ConfirmQst := ValidVATNoNoAddressQst;
+
+            IF CONFIRM(ConfirmQst) THEN
+              PopulateFieldsFromVATRegLog(RecordRef,RecordVariant,VATRegistrationLog);
+          END;
+        VATRegistrationLog.Status::Invalid:
+          MESSAGE(InvalidVatRegNoMsg);
+        ELSE
+          MESSAGE(NotVerifiedVATRegMsg);
+      END;
+    END;
+
+    LOCAL PROCEDURE PopulateFieldsFromVATRegLog@26(VAR RecordRef@1004 : RecordRef;RecordVariant@1001 : Variant;VATRegistrationLog@1000 : Record 249);
+    VAR
+      Customer@1002 : Record 18;
+      FieldRef@1003 : FieldRef;
+    BEGIN
+      DataTypeManagement.GetRecordRef(RecordVariant,RecordRef);
+
+      IF DataTypeManagement.FindFieldByName(RecordRef,FieldRef,Customer.FIELDNAME(Name)) THEN
+        FieldRef.VALUE(COPYSTR(VATRegistrationLog."Verified Name",1,FieldRef.LENGTH));
+
+      IF VATRegistrationLog."Verified Postcode" <> '' THEN
+        IF DataTypeManagement.FindFieldByName(RecordRef,FieldRef,Customer.FIELDNAME("Post Code")) THEN
+          FieldRef.VALUE(COPYSTR(VATRegistrationLog."Verified Postcode",1,FieldRef.LENGTH));
+
+      IF VATRegistrationLog."Verified Street" <> '' THEN
+        IF DataTypeManagement.FindFieldByName(RecordRef,FieldRef,Customer.FIELDNAME(Address)) THEN
+          FieldRef.VALUE(COPYSTR(VATRegistrationLog."Verified Street",1,FieldRef.LENGTH));
+
+      IF VATRegistrationLog."Verified City" <> '' THEN
+        IF DataTypeManagement.FindFieldByName(RecordRef,FieldRef,Customer.FIELDNAME(City)) THEN
+          FieldRef.VALUE(COPYSTR(VATRegistrationLog."Verified City",1,FieldRef.LENGTH));
+    END;
+
+    PROCEDURE InitServiceSetup@22();
+    VAR
+      VATRegNoSrvConfig@1000 : Record 248;
+      VATLookupExtDataHndl@1001 : Codeunit 248;
+    BEGIN
+      IF NOT VATRegNoSrvConfig.FINDFIRST THEN BEGIN
+        VATRegNoSrvConfig.INIT;
+        VATRegNoSrvConfig.INSERT;
+      END;
+
+      VATRegNoSrvConfig."Service Endpoint" := VATLookupExtDataHndl.GetVATRegNrValidationWebServiceURL;
+      VATRegNoSrvConfig.Enabled := FALSE;
+      VATRegNoSrvConfig.MODIFY;
+    END;
+
+    PROCEDURE SetupService@18();
+    VAR
+      VATRegNoSrvConfig@1000 : Record 248;
+    BEGIN
+      IF VATRegNoSrvConfig.FINDFIRST THEN
+        EXIT;
+      InitServiceSetup;
+    END;
+
+    PROCEDURE EnableService@15();
+    VAR
+      VATRegNoSrvConfig@1000 : Record 248;
+    BEGIN
+      IF NOT VATRegNoSrvConfig.FINDFIRST THEN BEGIN
+        InitServiceSetup;
+        VATRegNoSrvConfig.FINDFIRST;
+      END;
+
+      VATRegNoSrvConfig.Enabled := TRUE;
+      VATRegNoSrvConfig.MODIFY;
+    END;
+
+    PROCEDURE ValidateVATRegNoWithVIES@560(VAR RecordRef@1004 : RecordRef;RecordVariant@1001 : Variant;EntryNo@1010 : Code[20];AccountType@1011 : Option;CountryCode@1013 : Code[10]);
+    VAR
+      VATRegistrationLog@1008 : Record 249;
+    BEGIN
+      CheckVIESForVATNo(RecordRef,VATRegistrationLog,RecordVariant,EntryNo,CountryCode,AccountType);
+
+      IF VATRegistrationLog.FIND THEN // Only update if the log was created
+        UpdateRecordFromVATRegLog(RecordRef,RecordVariant,VATRegistrationLog);
+    END;
+
+    PROCEDURE GetServiceDisclaimerUR@17() : Text;
+    BEGIN
+      EXIT(VATSrvDisclaimerUrlTok);
+    END;
+
+    [EventSubscriber(Table,1400,OnRegisterServiceConnection)]
+    [External]
+    PROCEDURE HandleViesRegisterServiceConnection@20(VAR ServiceConnection@1003 : Record 1400);
+    VAR
+      VATRegNoSrvConfig@1001 : Record 248;
+      RecRef@1002 : RecordRef;
+    BEGIN
+      SetupService;
+      VATRegNoSrvConfig.FINDFIRST;
+
+      RecRef.GETTABLE(VATRegNoSrvConfig);
+
+      IF VATRegNoSrvConfig.Enabled THEN
+        ServiceConnection.Status := ServiceConnection.Status::Enabled
+      ELSE
+        ServiceConnection.Status := ServiceConnection.Status::Disabled;
+      WITH VATRegNoSrvConfig DO
+        ServiceConnection.InsertServiceConnection(
+          ServiceConnection,RecRef.RECORDID,DescriptionLbl,"Service Endpoint",PAGE::"VAT Registration Config");
+    END;
+
+    LOCAL PROCEDURE HasAddress@21(VATRegistrationLog@1000 : Record 249) : Boolean;
+    BEGIN
+      IF (VATRegistrationLog."Verified Postcode" = '') AND
+         (VATRegistrationLog."Verified Street" = '') AND
+         (VATRegistrationLog."Verified City" = '')
+      THEN
+        EXIT(FALSE);
+
+      EXIT(TRUE);
     END;
 
     BEGIN

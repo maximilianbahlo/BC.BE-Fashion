@@ -2,13 +2,13 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
-    CaptionML=[DEU=Arbeitszeittabellenzuordnung;
+    CaptionML=[DEU=Arbeitszeitnachweiszuordnung;
                ENU=Time Sheet Allocation];
     PageType=StandardDialog;
     OnOpenPage=VAR
@@ -49,7 +49,7 @@
     { 10  ;3   ;Field     ;
                 CaptionML=[DEU=Gesamtmenge;
                            ENU=Total Quantity];
-                ToolTipML=[DEU=Gibt die Zuordnung gebuchter Zeilen in Arbeitszeittabellen an.;
+                ToolTipML=[DEU=Gibt die Zuordnung gebuchter Zeilen in Arbeitszeitnachweisen an.;
                            ENU=Specifies the allocation of posted time sheet lines.];
                 ApplicationArea=#Jobs;
                 SourceExpr=TotalQty;
@@ -58,14 +58,14 @@
     { 11  ;3   ;Field     ;
                 CaptionML=[DEU=Zugewiesene Kapazität;
                            ENU=Allocated Quantity];
-                ToolTipML=[DEU=Gibt die Summe der Stunden an, die in der Arbeitszeittabelle zugeordnet wurden. Die Anzahl der zugeordneten Stunden muss der Gesamtzahl der Stunden entsprechen.;
+                ToolTipML=[DEU=Gibt die Summe der Stunden an, die im Arbeitszeitnachweis zugeordnet wurden. Die Anzahl der zugeordneten Stunden muss der Gesamtzahl der Stunden entsprechen.;
                            ENU=Specifies the sum of the hours that have been allocated on the time sheet. The allocated number of hours must equal the total number of hours.];
                 ApplicationArea=#Jobs;
                 SourceExpr=AllocatedQty;
                 Editable=FALSE }
 
     { 12  ;1   ;Group     ;
-                CaptionML=[DEU=Arbeitszeittabellenperiode;
+                CaptionML=[DEU=Arbeitszeitnachweisperiode;
                            ENU=Time Sheet Period];
                 GroupType=GridLayout }
 
@@ -156,6 +156,7 @@
       AllocatedQty@1005 : Decimal;
       Text001@1008 : TextConst 'DEU=Die zugewiesene Kapazität muss der Gesamtmenge entsprechen.;ENU=Allocated quantity must be equal to total quantity.';
 
+    [External]
     PROCEDURE InitParameters@1(TimeSheetNo@1000 : Code[20];TimeSheetLineNo@1001 : Integer;QtyToAllocate@1002 : Decimal);
     BEGIN
       TimeSheetHeader.GET(TimeSheetNo);
@@ -173,6 +174,7 @@
         AllocatedQty += DateQuantity[i];
     END;
 
+    [External]
     PROCEDURE GetAllocation@6(VAR Quantity@1000 : ARRAY [7] OF Decimal);
     BEGIN
       COPYARRAY(Quantity,DateQuantity,1);

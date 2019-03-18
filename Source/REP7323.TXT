@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -177,12 +177,18 @@
                   Name=CreateInventorytPutAway;
                   CaptionML=[DEU=Lagereinlag. erst.;
                              ENU=Create Invt. Put-Away];
+                  ToolTipML=[DEU=Gibt an, ob Sie Lagereinlagerungsbelege für alle Herkunftsbelege erzeugen möchten, die vom Filter abgedeckt werden und für die ein Einlagerungsbeleg geeignet ist.;
+                             ENU=Specifies if you want to create inventory put-away documents for all source documents that are included in the filter and for which a put-away document is appropriate.];
+                  ApplicationArea=#Warehouse;
                   SourceExpr=CreatePutAway }
 
       { 3   ;2   ;Field     ;
                   Name=CInvtPick;
                   CaptionML=[DEU=Lagerkomm. erst.;
                              ENU=Create Invt. Pick];
+                  ToolTipML=[DEU=Gibt an, ob Sie Lagerkommissionierdokumente für alle Herkunftsbelege erzeugen möchten, die vom Filter abgedeckt werden und für die ein Lagerkommissionierdokument geeignet ist.;
+                             ENU=Specifies if you want to create inventory pick documents for all source documents that are included in the filter and for which a pick document is appropriate.];
+                  ApplicationArea=#Warehouse;
                   SourceExpr=CreatePick;
                   Enabled=CreatePickEditable;
                   Editable=CreatePickEditable;
@@ -197,6 +203,9 @@
                   Name=CInvtMvmt;
                   CaptionML=[DEU=Lagerbestandsumlagerung erstellen;
                              ENU=Create Invt. Movement];
+                  ToolTipML=[DEU=Gibt an, ob Sie Lagerbestandsumlagerungsdokumente für alle Herkunftsbelege erzeugen möchten, die vom Filter abgedeckt werden und für die ein Bestandsumlagerungsdokument geeignet ist.;
+                             ENU=Specifies if you want to create inventory movement documents for all source documents that are included in the filter and for which a movement document is appropriate.];
+                  ApplicationArea=#Warehouse;
                   SourceExpr=CreateMovement;
                   Enabled=CreateMovementEditable;
                   Editable=CreateMovementEditable;
@@ -210,11 +219,17 @@
       { 6   ;2   ;Field     ;
                   CaptionML=[DEU=Beleg drucken;
                              ENU=Print Document];
+                  ToolTipML=[DEU=Gibt an, ob das Dokument gedruckt werden soll.;
+                             ENU=Specifies if you want the document to be printed.];
+                  ApplicationArea=#Warehouse;
                   SourceExpr=PrintDocument }
 
       { 7   ;2   ;Field     ;
                   CaptionML=[DEU=Fehler anzeigen;
                              ENU=Show Error];
+                  ToolTipML=[DEU=Gibt an, ob im Bericht Fehlerinformationen angezeigt werden.;
+                             ENU=Specifies if the report shows error information.];
+                  ApplicationArea=#Warehouse;
                   SourceExpr=ShowError }
 
     }
@@ -322,6 +337,7 @@
         END;
     END;
 
+    [External]
     PROCEDURE InitializeRequest@4(NewCreateInvtPutAway@1000 : Boolean;NewCreateInvtPick@1001 : Boolean;NewCreateInvtMovement@1004 : Boolean;NewPrintDocument@1002 : Boolean;NewShowError@1003 : Boolean);
     BEGIN
       CreatePutAway := NewCreateInvtPutAway;
@@ -337,6 +353,7 @@
       CreateMovementEditable := NOT CreatePick;
     END;
 
+    [External]
     PROCEDURE SuppressMessages@6(NewState@1000 : Boolean);
     BEGIN
       SuppressMessagesState := NewState;
@@ -350,6 +367,7 @@
         OrigText := STRSUBSTNO(Text006,OrigText,Addendum);
     END;
 
+    [External]
     PROCEDURE GetMovementCounters@16(VAR MovementsCreated@1000 : Integer;VAR TotalMovementsToBeCreated@1001 : Integer);
     BEGIN
       MovementsCreated := MovementCounter;

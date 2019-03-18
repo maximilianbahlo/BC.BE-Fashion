@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=23.11.17;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00.00.19421,OPP10.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -169,15 +169,14 @@
       HideDialog@1030 : Boolean;
       UnrealizedVATReverseErr@1027 : TextConst 'DEU=Sie können %1 Nr. %2 nicht stornieren, da dem Posten ein Posten für unreal. MwSt.-Posten zugeordnet ist.;ENU=You cannot reverse %1 No. %2 because the entry has an associated Unrealized VAT Entry.';
       HideWarningDialogs@1029 : Boolean;
-      "+++OPplus+++"@5157803 : Integer;
-      OPPLicenseInfo@5157804 : Codeunit 5158000;
-      OPPGlTools@5157802 : Codeunit 5157852;
 
+    [External]
     PROCEDURE ReverseTransaction@8(TransactionNo@1000 : Integer);
     BEGIN
       ReverseEntries(TransactionNo,"Reversal Type"::Transaction);
     END;
 
+    [External]
     PROCEDURE ReverseRegister@9(RegisterNo@1000 : Integer);
     VAR
       GLReg@1001 : Record 45;
@@ -229,6 +228,7 @@
       IF TempReversalEntry.FIND('-') THEN;
     END;
 
+    [External]
     PROCEDURE CheckEntries@14();
     VAR
       GLAcc@1001 : Record 15;
@@ -308,10 +308,6 @@
       BalanceCheckAmount := BalanceCheckAmount + GLEntry.Amount;
       IF GLSetup."Additional Reporting Currency" <> '' THEN
         BalanceCheckAddCurrAmount := BalanceCheckAddCurrAmount + GLEntry."Additional-Currency Amount";
-      // gbedv GLOE -------------------------------------------------- BEGIN
-      IF OPPLicenseInfo.IsGLOE THEN
-        OPPGlTools.CheckDtldGLEntry(GLEntry);
-      // gbedv GLOE -------------------------------------------------- END
     END;
 
     LOCAL PROCEDURE CheckCust@16(CustLedgEntry@1001 : Record 21);
@@ -458,6 +454,7 @@
         ERROR(Text013,VendLedgEntry.TABLECAPTION,VendLedgEntry."Entry No.");
     END;
 
+    [External]
     PROCEDURE SetReverseFilter@1(Number@1001 : Integer;RevType@1000 : 'Transaction,Register');
     BEGIN
       IF RevType = RevType::Transaction THEN BEGIN
@@ -489,6 +486,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE CopyReverseFilters@15(VAR GLEntry2@1007 : Record 17;VAR CustLedgEntry2@1006 : Record 21;VAR VendLedgEntry2@1005 : Record 25;VAR BankAccLedgEntry2@1004 : Record 271;VAR VATEntry2@1003 : Record 254;VAR FALedgEntry2@1002 : Record 5601;VAR MaintenanceLedgEntry2@1001 : Record 5625);
     BEGIN
       GLEntry2.COPY(GLEntry);
@@ -500,41 +498,49 @@
       MaintenanceLedgEntry2.COPY(MaintenanceLedgEntry);
     END;
 
+    [External]
     PROCEDURE ShowGLEntries@22();
     BEGIN
       PAGE.RUN(0,GLEntry);
     END;
 
+    [External]
     PROCEDURE ShowCustLedgEntries@26();
     BEGIN
       PAGE.RUN(0,CustLedgEntry);
     END;
 
+    [External]
     PROCEDURE ShowVendLedgEntries@5();
     BEGIN
       PAGE.RUN(0,VendLedgEntry);
     END;
 
+    [External]
     PROCEDURE ShowBankAccLedgEntries@6();
     BEGIN
       PAGE.RUN(0,BankAccLedgEntry);
     END;
 
+    [External]
     PROCEDURE ShowFALedgEntries@10();
     BEGIN
       PAGE.RUN(0,FALedgEntry);
     END;
 
+    [External]
     PROCEDURE ShowMaintenanceLedgEntries@12();
     BEGIN
       PAGE.RUN(0,MaintenanceLedgEntry);
     END;
 
+    [External]
     PROCEDURE ShowVATEntries@11();
     BEGIN
       PAGE.RUN(0,VATEntry);
     END;
 
+    [External]
     PROCEDURE Caption@3() : Text[250];
     VAR
       GLAcc@1000 : Record 15;
@@ -617,16 +623,19 @@
         MaxPostingDate := FAPostingDate;
     END;
 
+    [External]
     PROCEDURE TestFieldError@4();
     BEGIN
       ERROR(Text004);
     END;
 
+    [External]
     PROCEDURE AlreadyReversedEntry@29(Caption@1000 : Text[50];EntryNo@1001 : Integer);
     BEGIN
       ERROR(Text011,Caption,EntryNo);
     END;
 
+    [Internal]
     PROCEDURE VerifyReversalEntries@25(VAR ReversalEntry2@1000 : Record 179;Number@1002 : Integer;RevType@1001 : 'Transaction,Register') : Boolean;
     BEGIN
       InsertReversalEntry(Number,RevType);
@@ -642,6 +651,7 @@
       EXIT(TempReversalEntry.NEXT = 0);
     END;
 
+    [External]
     PROCEDURE Equal@27(ReversalEntry2@1000 : Record 179) : Boolean;
     BEGIN
       EXIT(
@@ -649,16 +659,19 @@
         ("Entry No." = ReversalEntry2."Entry No."));
     END;
 
+    [External]
     PROCEDURE ReversalErrorForChangedEntry@31(TableName@1000 : Text[50];EntryNo@1001 : Integer) : Text[1024];
     BEGIN
       EXIT(STRSUBSTNO(Text000,TableName,EntryNo));
     END;
 
+    [External]
     PROCEDURE SetHideDialog@30(NewHideDialog@1000 : Boolean);
     BEGIN
       HideDialog := NewHideDialog;
     END;
 
+    [External]
     PROCEDURE SetHideWarningDialogs@41();
     BEGIN
       HideDialog := TRUE;
@@ -690,28 +703,10 @@
             TempReversalEntry."G/L Register No." := Number;
           TempReversalEntry."Reversal Type" := RevType;
           TempReversalEntry."Entry Type" := TempReversalEntry."Entry Type"::Customer;
-          TempReversalEntry."Entry No." := CustLedgEntry."Entry No.";
           Cust.GET(CustLedgEntry."Customer No.");
           TempReversalEntry."Account No." := Cust."No.";
           TempReversalEntry."Account Name" := Cust.Name;
-          TempReversalEntry."Posting Date" := CustLedgEntry."Posting Date";
-          TempReversalEntry."Source Code" := CustLedgEntry."Source Code";
-          TempReversalEntry."Journal Batch Name" := CustLedgEntry."Journal Batch Name";
-          TempReversalEntry."Transaction No." := CustLedgEntry."Transaction No.";
-          TempReversalEntry."Currency Code" := CustLedgEntry."Currency Code";
-          TempReversalEntry.Description := CustLedgEntry.Description;
-          CustLedgEntry.CALCFIELDS(Amount,"Debit Amount","Credit Amount",
-            "Amount (LCY)","Debit Amount (LCY)","Credit Amount (LCY)");
-          TempReversalEntry.Amount := CustLedgEntry.Amount;
-          TempReversalEntry."Debit Amount" := CustLedgEntry."Debit Amount";
-          TempReversalEntry."Credit Amount" := CustLedgEntry."Credit Amount";
-          TempReversalEntry."Amount (LCY)" := CustLedgEntry."Amount (LCY)";
-          TempReversalEntry."Debit Amount (LCY)" := CustLedgEntry."Debit Amount (LCY)";
-          TempReversalEntry."Credit Amount (LCY)" := CustLedgEntry."Credit Amount (LCY)";
-          TempReversalEntry."Document Type" := CustLedgEntry."Document Type";
-          TempReversalEntry."Document No." := CustLedgEntry."Document No.";
-          TempReversalEntry."Bal. Account Type" := CustLedgEntry."Bal. Account Type";
-          TempReversalEntry."Bal. Account No." := CustLedgEntry."Bal. Account No.";
+          TempReversalEntry.CopyFromCustLedgEntry(CustLedgEntry);
           TempReversalEntry."Line No." := NextLineNo;
           NextLineNo := NextLineNo + 1;
           TempReversalEntry.INSERT;
@@ -745,28 +740,10 @@
             TempReversalEntry."G/L Register No." := Number;
           TempReversalEntry."Reversal Type" := RevType;
           TempReversalEntry."Entry Type" := TempReversalEntry."Entry Type"::Vendor;
-          TempReversalEntry."Entry No." := VendLedgEntry."Entry No.";
           Vend.GET(VendLedgEntry."Vendor No.");
           TempReversalEntry."Account No." := Vend."No.";
           TempReversalEntry."Account Name" := Vend.Name;
-          TempReversalEntry."Posting Date" := VendLedgEntry."Posting Date";
-          TempReversalEntry."Source Code" := VendLedgEntry."Source Code";
-          TempReversalEntry."Journal Batch Name" := VendLedgEntry."Journal Batch Name";
-          TempReversalEntry."Transaction No." := VendLedgEntry."Transaction No.";
-          TempReversalEntry."Currency Code" := VendLedgEntry."Currency Code";
-          TempReversalEntry.Description := VendLedgEntry.Description;
-          VendLedgEntry.CALCFIELDS(Amount,"Debit Amount","Credit Amount",
-            "Amount (LCY)","Debit Amount (LCY)","Credit Amount (LCY)");
-          TempReversalEntry.Amount := VendLedgEntry.Amount;
-          TempReversalEntry."Debit Amount" := VendLedgEntry."Debit Amount";
-          TempReversalEntry."Credit Amount" := VendLedgEntry."Credit Amount";
-          TempReversalEntry."Amount (LCY)" := VendLedgEntry."Amount (LCY)";
-          TempReversalEntry."Debit Amount (LCY)" := VendLedgEntry."Debit Amount (LCY)";
-          TempReversalEntry."Credit Amount (LCY)" := VendLedgEntry."Credit Amount (LCY)";
-          TempReversalEntry."Document Type" := VendLedgEntry."Document Type";
-          TempReversalEntry."Document No." := VendLedgEntry."Document No.";
-          TempReversalEntry."Bal. Account Type" := VendLedgEntry."Bal. Account Type";
-          TempReversalEntry."Bal. Account No." := VendLedgEntry."Bal. Account No.";
+          TempReversalEntry.CopyFromVendLedgEntry(VendLedgEntry);
           TempReversalEntry."Line No." := NextLineNo;
           NextLineNo := NextLineNo + 1;
           TempReversalEntry.INSERT;
@@ -791,26 +768,10 @@
             TempReversalEntry."G/L Register No." := Number;
           TempReversalEntry."Reversal Type" := RevType;
           TempReversalEntry."Entry Type" := TempReversalEntry."Entry Type"::"Bank Account";
-          TempReversalEntry."Entry No." := BankAccLedgEntry."Entry No.";
           BankAcc.GET(BankAccLedgEntry."Bank Account No.");
           TempReversalEntry."Account No." := BankAcc."No.";
           TempReversalEntry."Account Name" := BankAcc.Name;
-          TempReversalEntry."Posting Date" := BankAccLedgEntry."Posting Date";
-          TempReversalEntry."Source Code" := BankAccLedgEntry."Source Code";
-          TempReversalEntry."Journal Batch Name" := BankAccLedgEntry."Journal Batch Name";
-          TempReversalEntry."Transaction No." := BankAccLedgEntry."Transaction No.";
-          TempReversalEntry."Currency Code" := BankAccLedgEntry."Currency Code";
-          TempReversalEntry.Description := BankAccLedgEntry.Description;
-          TempReversalEntry.Amount := BankAccLedgEntry.Amount;
-          TempReversalEntry."Debit Amount" := BankAccLedgEntry."Debit Amount";
-          TempReversalEntry."Credit Amount" := BankAccLedgEntry."Credit Amount";
-          TempReversalEntry."Amount (LCY)" := BankAccLedgEntry."Amount (LCY)";
-          TempReversalEntry."Debit Amount (LCY)" := BankAccLedgEntry."Debit Amount (LCY)";
-          TempReversalEntry."Credit Amount (LCY)" := BankAccLedgEntry."Credit Amount (LCY)";
-          TempReversalEntry."Document Type" := BankAccLedgEntry."Document Type";
-          TempReversalEntry."Document No." := BankAccLedgEntry."Document No.";
-          TempReversalEntry."Bal. Account Type" := BankAccLedgEntry."Bal. Account Type";
-          TempReversalEntry."Bal. Account No." := BankAccLedgEntry."Bal. Account No.";
+          TempReversalEntry.CopyFromBankAccLedgEntry(BankAccLedgEntry);
           TempReversalEntry."Line No." := NextLineNo;
           NextLineNo := NextLineNo + 1;
           TempReversalEntry.INSERT;
@@ -828,25 +789,10 @@
             TempReversalEntry."G/L Register No." := Number;
           TempReversalEntry."Reversal Type" := RevType;
           TempReversalEntry."Entry Type" := TempReversalEntry."Entry Type"::"Fixed Asset";
-          TempReversalEntry."Entry No." := FALedgEntry."Entry No.";
           FA.GET(FALedgEntry."FA No.");
           TempReversalEntry."Account No." := FA."No.";
           TempReversalEntry."Account Name" := FA.Description;
-          TempReversalEntry."Posting Date" := FALedgEntry."Posting Date";
-          TempReversalEntry."FA Posting Category" := FALedgEntry."FA Posting Category";
-          TempReversalEntry."FA Posting Type" := FALedgEntry."FA Posting Type" + 1;
-          TempReversalEntry."Source Code" := FALedgEntry."Source Code";
-          TempReversalEntry."Journal Batch Name" := FALedgEntry."Journal Batch Name";
-          TempReversalEntry."Transaction No." := FALedgEntry."Transaction No.";
-          TempReversalEntry.Description := FALedgEntry.Description;
-          TempReversalEntry."Amount (LCY)" := FALedgEntry.Amount;
-          TempReversalEntry."Debit Amount (LCY)" := FALedgEntry."Debit Amount";
-          TempReversalEntry."Credit Amount (LCY)" := FALedgEntry."Credit Amount";
-          TempReversalEntry."VAT Amount" := FALedgEntry."VAT Amount";
-          TempReversalEntry."Document Type" := FALedgEntry."Document Type";
-          TempReversalEntry."Document No." := FALedgEntry."Document No.";
-          TempReversalEntry."Bal. Account Type" := FALedgEntry."Bal. Account Type";
-          TempReversalEntry."Bal. Account No." := FALedgEntry."Bal. Account No.";
+          TempReversalEntry.CopyFromFALedgEntry(FALedgEntry);
           IF FALedgEntry."FA Posting Type" <> FALedgEntry."FA Posting Type"::"Salvage Value" THEN BEGIN
             TempReversalEntry."Line No." := NextLineNo;
             NextLineNo := NextLineNo + 1;
@@ -866,23 +812,10 @@
             TempReversalEntry."G/L Register No." := Number;
           TempReversalEntry."Reversal Type" := RevType;
           TempReversalEntry."Entry Type" := TempReversalEntry."Entry Type"::Maintenance;
-          TempReversalEntry."Entry No." := MaintenanceLedgEntry."Entry No.";
           FA.GET(MaintenanceLedgEntry."FA No.");
           TempReversalEntry."Account No." := FA."No.";
           TempReversalEntry."Account Name" := FA.Description;
-          TempReversalEntry."Posting Date" := MaintenanceLedgEntry."Posting Date";
-          TempReversalEntry."Source Code" := MaintenanceLedgEntry."Source Code";
-          TempReversalEntry."Journal Batch Name" := MaintenanceLedgEntry."Journal Batch Name";
-          TempReversalEntry."Transaction No." := MaintenanceLedgEntry."Transaction No.";
-          TempReversalEntry.Description := MaintenanceLedgEntry.Description;
-          TempReversalEntry."Amount (LCY)" := MaintenanceLedgEntry.Amount;
-          TempReversalEntry."Debit Amount (LCY)" := MaintenanceLedgEntry."Debit Amount";
-          TempReversalEntry."Credit Amount (LCY)" := MaintenanceLedgEntry."Credit Amount";
-          TempReversalEntry."VAT Amount" := MaintenanceLedgEntry."VAT Amount";
-          TempReversalEntry."Document Type" := MaintenanceLedgEntry."Document Type";
-          TempReversalEntry."Document No." := MaintenanceLedgEntry."Document No.";
-          TempReversalEntry."Bal. Account Type" := MaintenanceLedgEntry."Bal. Account Type";
-          TempReversalEntry."Bal. Account No." := MaintenanceLedgEntry."Bal. Account No.";
+          TempReversalEntry.CopyFromMaintenanceEntry(MaintenanceLedgEntry);
           TempReversalEntry."Line No." := NextLineNo;
           NextLineNo := NextLineNo + 1;
           TempReversalEntry.INSERT;
@@ -902,14 +835,7 @@
               TempReversalEntry."G/L Register No." := Number;
             TempReversalEntry."Reversal Type" := RevType;
             TempReversalEntry."Entry Type" := TempReversalEntry."Entry Type"::VAT;
-            TempReversalEntry."Entry No." := VATEntry."Entry No.";
-            TempReversalEntry."Posting Date" := VATEntry."Posting Date";
-            TempReversalEntry."Source Code" := VATEntry."Source Code";
-            TempReversalEntry."Transaction No." := VATEntry."Transaction No.";
-            TempReversalEntry.Amount := VATEntry.Amount;
-            TempReversalEntry."Amount (LCY)" := VATEntry.Amount;
-            TempReversalEntry."Document Type" := VATEntry."Document Type";
-            TempReversalEntry."Document No." := VATEntry."Document No.";
+            TempReversalEntry.CopyFromVATEntry(VATEntry);
             TempReversalEntry."Line No." := NextLineNo;
             NextLineNo := NextLineNo + 1;
             TempReversalEntry.INSERT;
@@ -932,31 +858,153 @@
               TempReversalEntry."G/L Register No." := Number;
             TempReversalEntry."Reversal Type" := RevType;
             TempReversalEntry."Entry Type" := TempReversalEntry."Entry Type"::"G/L Account";
-            TempReversalEntry."Entry No." := GLEntry."Entry No.";
             IF NOT GLAcc.GET(GLEntry."G/L Account No.") THEN
               ERROR(Text009,GLEntry.TABLECAPTION,GLAcc.TABLECAPTION);
             TempReversalEntry."Account No." := GLAcc."No.";
             TempReversalEntry."Account Name" := GLAcc.Name;
-            TempReversalEntry."Posting Date" := GLEntry."Posting Date";
-            TempReversalEntry."Source Code" := GLEntry."Source Code";
-            TempReversalEntry."Journal Batch Name" := GLEntry."Journal Batch Name";
-            TempReversalEntry."Transaction No." := GLEntry."Transaction No.";
-            TempReversalEntry."Source Type" := GLEntry."Source Type";
-            TempReversalEntry."Source No." := GLEntry."Source No.";
-            TempReversalEntry.Description := GLEntry.Description;
-            TempReversalEntry."Amount (LCY)" := GLEntry.Amount;
-            TempReversalEntry."Debit Amount (LCY)" := GLEntry."Debit Amount";
-            TempReversalEntry."Credit Amount (LCY)" := GLEntry."Credit Amount";
-            TempReversalEntry."VAT Amount" := GLEntry."VAT Amount";
-            TempReversalEntry."Document Type" := GLEntry."Document Type";
-            TempReversalEntry."Document No." := GLEntry."Document No.";
-            TempReversalEntry."Bal. Account Type" := GLEntry."Bal. Account Type";
-            TempReversalEntry."Bal. Account No." := GLEntry."Bal. Account No.";
+            TempReversalEntry.CopyFromGLEntry(GLEntry);
             TempReversalEntry."Line No." := NextLineNo;
             NextLineNo := NextLineNo + 1;
             TempReversalEntry.INSERT;
           UNTIL GLEntry.NEXT = 0;
       UNTIL TempRevertTransactionNo.NEXT = 0;
+    END;
+
+    PROCEDURE CopyFromCustLedgEntry@57(CustLedgEntry@1001 : Record 21);
+    BEGIN
+      "Entry No." := CustLedgEntry."Entry No.";
+      "Posting Date" := CustLedgEntry."Posting Date";
+      "Source Code" := CustLedgEntry."Source Code";
+      "Journal Batch Name" := CustLedgEntry."Journal Batch Name";
+      "Transaction No." := CustLedgEntry."Transaction No.";
+      "Currency Code" := CustLedgEntry."Currency Code";
+      Description := CustLedgEntry.Description;
+      CustLedgEntry.CALCFIELDS(Amount,"Debit Amount","Credit Amount",
+        "Amount (LCY)","Debit Amount (LCY)","Credit Amount (LCY)");
+      Amount := CustLedgEntry.Amount;
+      "Debit Amount" := CustLedgEntry."Debit Amount";
+      "Credit Amount" := CustLedgEntry."Credit Amount";
+      "Amount (LCY)" := CustLedgEntry."Amount (LCY)";
+      "Debit Amount (LCY)" := CustLedgEntry."Debit Amount (LCY)";
+      "Credit Amount (LCY)" := CustLedgEntry."Credit Amount (LCY)";
+      "Document Type" := CustLedgEntry."Document Type";
+      "Document No." := CustLedgEntry."Document No.";
+      "Bal. Account Type" := CustLedgEntry."Bal. Account Type";
+      "Bal. Account No." := CustLedgEntry."Bal. Account No.";
+    END;
+
+    PROCEDURE CopyFromBankAccLedgEntry@53(BankAccLedgEntry@1001 : Record 271);
+    BEGIN
+      "Entry No." := BankAccLedgEntry."Entry No.";
+      "Posting Date" := BankAccLedgEntry."Posting Date";
+      "Source Code" := BankAccLedgEntry."Source Code";
+      "Journal Batch Name" := BankAccLedgEntry."Journal Batch Name";
+      "Transaction No." := BankAccLedgEntry."Transaction No.";
+      "Currency Code" := BankAccLedgEntry."Currency Code";
+      Description := BankAccLedgEntry.Description;
+      Amount := BankAccLedgEntry.Amount;
+      "Debit Amount" := BankAccLedgEntry."Debit Amount";
+      "Credit Amount" := BankAccLedgEntry."Credit Amount";
+      "Amount (LCY)" := BankAccLedgEntry."Amount (LCY)";
+      "Debit Amount (LCY)" := BankAccLedgEntry."Debit Amount (LCY)";
+      "Credit Amount (LCY)" := BankAccLedgEntry."Credit Amount (LCY)";
+      "Document Type" := BankAccLedgEntry."Document Type";
+      "Document No." := BankAccLedgEntry."Document No.";
+      "Bal. Account Type" := BankAccLedgEntry."Bal. Account Type";
+      "Bal. Account No." := BankAccLedgEntry."Bal. Account No.";
+    END;
+
+    PROCEDURE CopyFromFALedgEntry@51(FALedgEntry@1001 : Record 5601);
+    BEGIN
+      "Entry No." := FALedgEntry."Entry No.";
+      "Posting Date" := FALedgEntry."Posting Date";
+      "FA Posting Category" := FALedgEntry."FA Posting Category";
+      "FA Posting Type" := FALedgEntry."FA Posting Type" + 1;
+      "Source Code" := FALedgEntry."Source Code";
+      "Journal Batch Name" := FALedgEntry."Journal Batch Name";
+      "Transaction No." := FALedgEntry."Transaction No.";
+      Description := FALedgEntry.Description;
+      "Amount (LCY)" := FALedgEntry.Amount;
+      "Debit Amount (LCY)" := FALedgEntry."Debit Amount";
+      "Credit Amount (LCY)" := FALedgEntry."Credit Amount";
+      "VAT Amount" := FALedgEntry."VAT Amount";
+      "Document Type" := FALedgEntry."Document Type";
+      "Document No." := FALedgEntry."Document No.";
+      "Bal. Account Type" := FALedgEntry."Bal. Account Type";
+      "Bal. Account No." := FALedgEntry."Bal. Account No.";
+    END;
+
+    PROCEDURE CopyFromGLEntry@42(GLEntry@1000 : Record 17);
+    BEGIN
+      "Entry No." := GLEntry."Entry No.";
+      "Posting Date" := GLEntry."Posting Date";
+      "Source Code" := GLEntry."Source Code";
+      "Journal Batch Name" := GLEntry."Journal Batch Name";
+      "Transaction No." := GLEntry."Transaction No.";
+      "Source Type" := GLEntry."Source Type";
+      "Source No." := GLEntry."Source No.";
+      Description := GLEntry.Description;
+      "Amount (LCY)" := GLEntry.Amount;
+      "Debit Amount (LCY)" := GLEntry."Debit Amount";
+      "Credit Amount (LCY)" := GLEntry."Credit Amount";
+      "VAT Amount" := GLEntry."VAT Amount";
+      "Document Type" := GLEntry."Document Type";
+      "Document No." := GLEntry."Document No.";
+      "Bal. Account Type" := GLEntry."Bal. Account Type";
+      "Bal. Account No." := GLEntry."Bal. Account No.";
+    END;
+
+    PROCEDURE CopyFromMaintenanceEntry@49(MaintenanceLedgEntry@1001 : Record 5625);
+    BEGIN
+      "Entry No." := MaintenanceLedgEntry."Entry No.";
+      "Posting Date" := MaintenanceLedgEntry."Posting Date";
+      "Source Code" := MaintenanceLedgEntry."Source Code";
+      "Journal Batch Name" := MaintenanceLedgEntry."Journal Batch Name";
+      "Transaction No." := MaintenanceLedgEntry."Transaction No.";
+      Description := MaintenanceLedgEntry.Description;
+      "Amount (LCY)" := MaintenanceLedgEntry.Amount;
+      "Debit Amount (LCY)" := MaintenanceLedgEntry."Debit Amount";
+      "Credit Amount (LCY)" := MaintenanceLedgEntry."Credit Amount";
+      "VAT Amount" := MaintenanceLedgEntry."VAT Amount";
+      "Document Type" := MaintenanceLedgEntry."Document Type";
+      "Document No." := MaintenanceLedgEntry."Document No.";
+      "Bal. Account Type" := MaintenanceLedgEntry."Bal. Account Type";
+      "Bal. Account No." := MaintenanceLedgEntry."Bal. Account No.";
+    END;
+
+    PROCEDURE CopyFromVATEntry@47(VATEntry@1001 : Record 254);
+    BEGIN
+      "Entry No." := VATEntry."Entry No.";
+      "Posting Date" := VATEntry."Posting Date";
+      "Source Code" := VATEntry."Source Code";
+      "Transaction No." := VATEntry."Transaction No.";
+      Amount := VATEntry.Amount;
+      "Amount (LCY)" := VATEntry.Amount;
+      "Document Type" := VATEntry."Document Type";
+      "Document No." := VATEntry."Document No.";
+    END;
+
+    PROCEDURE CopyFromVendLedgEntry@55(VendLedgEntry@1001 : Record 25);
+    BEGIN
+      "Entry No." := VendLedgEntry."Entry No.";
+      "Posting Date" := VendLedgEntry."Posting Date";
+      "Source Code" := VendLedgEntry."Source Code";
+      "Journal Batch Name" := VendLedgEntry."Journal Batch Name";
+      "Transaction No." := VendLedgEntry."Transaction No.";
+      "Currency Code" := VendLedgEntry."Currency Code";
+      Description := VendLedgEntry.Description;
+      VendLedgEntry.CALCFIELDS(Amount,"Debit Amount","Credit Amount",
+        "Amount (LCY)","Debit Amount (LCY)","Credit Amount (LCY)");
+      Amount := VendLedgEntry.Amount;
+      "Debit Amount" := VendLedgEntry."Debit Amount";
+      "Credit Amount" := VendLedgEntry."Credit Amount";
+      "Amount (LCY)" := VendLedgEntry."Amount (LCY)";
+      "Debit Amount (LCY)" := VendLedgEntry."Debit Amount (LCY)";
+      "Credit Amount (LCY)" := VendLedgEntry."Credit Amount (LCY)";
+      "Document Type" := VendLedgEntry."Document Type";
+      "Document No." := VendLedgEntry."Document No.";
+      "Bal. Account Type" := VendLedgEntry."Bal. Account Type";
+      "Bal. Account No." := VendLedgEntry."Bal. Account No.";
     END;
 
     LOCAL PROCEDURE InsertCustTempRevertTransNo@44(VAR TempRevertTransactionNo@1000 : TEMPORARY Record 2000000026;CustLedgEntryNo@1001 : Integer);
@@ -982,16 +1030,6 @@
     END;
 
     BEGIN
-    {
-      -----------------------------------------------------
-      (c) gbedv, OPplus, All rights reserved
-
-      No.  Date       changed
-      -----------------------------------------------------
-      GLOE 01.11.08   Gen. Ledger Open Entries
-                      - New Function added
-      -----------------------------------------------------
-    }
     END.
   }
 }

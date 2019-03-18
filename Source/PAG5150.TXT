@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -95,6 +95,8 @@
   }
   CODE
   {
+    VAR
+      ClientTypeManagement@1077 : Codeunit 4;
 
     LOCAL PROCEDURE GetCaption@1() Result : Text;
     VAR
@@ -106,7 +108,7 @@
       IF Contact.GET(GETFILTER("Contact No.")) THEN
         Result := STRSUBSTNO('%1 %2 %3',Result,Contact."No.",Contact.Name);
 
-      IF CURRENTCLIENTTYPE = CLIENTTYPE::Phone THEN
+      IF ClientTypeManagement.GetCurrentClientType = CLIENTTYPE::Phone THEN
         Result := STRSUBSTNO('%1 %2',CurrPage.CAPTION,Result);
     END;
 

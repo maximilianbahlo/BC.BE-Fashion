@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=21.12.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00.00.19846;
   }
   PROPERTIES
   {
@@ -40,11 +40,13 @@
                       CaptionML=[DEU=&Lieferung;
                                  ENU=&Shipment];
                       Image=Shipment }
-      { 12      ;2   ;Separator  }
       { 14      ;2   ;Action    ;
                       ShortCutKey=Ctrl+F7;
                       CaptionML=[DEU=Servicep&osten;
                                  ENU=Service Ledger E&ntries];
+                      ToolTipML=[DEU=Alle Posten für den Serviceartikel oder Serviceauftrag anzeigen, die sich aus dem Buchen von Transaktionen in Servicebelegen ergeben.;
+                                 ENU=View all the ledger entries for the service item or service order that result from posting transactions in service documents.];
+                      ApplicationArea=#Service;
                       RunObject=Page 5912;
                       RunPageLink=Document Type=CONST(Shipment),
                                   Document No.=FIELD(No.);
@@ -52,6 +54,9 @@
       { 15      ;2   ;Action    ;
                       CaptionML=[DEU=Gara&ntieposten;
                                  ENU=&Warranty Ledger Entries];
+                      ToolTipML=[DEU=Zeigt alle Posten für den Serviceartikel oder Serviceauftrag an, der sich aus dem Buchen von Transaktionen in Servicebelegen ergeben, die Garantievereinbarungen enthalten.;
+                                 ENU=View all the ledger entries for the service item or service order that result from posting transactions in service documents that contain warranty agreements.];
+                      ApplicationArea=#Service;
                       RunObject=Page 5913;
                       RunPageView=SORTING(Document No.,Posting Date);
                       RunPageLink=Document No.=FIELD(No.);
@@ -59,23 +64,30 @@
       { 27      ;2   ;Action    ;
                       CaptionML=[DEU=&Projektposten;
                                  ENU=&Job Ledger Entries];
+                      ToolTipML=[DEU=Zeigt alle Projektposten an, die sich aus dem Buchen von Transaktionen in Servicebelegen mit Aufträgen ergeben.;
+                                 ENU=View all the job ledger entries that result from posting transactions in the service document that involve a job.];
+                      ApplicationArea=#Jobs;
                       RunObject=Page 92;
                       RunPageLink=Document No.=FIELD(No.);
                       Image=JobLedger }
-      { 39      ;2   ;Separator  }
       { 149     ;2   ;Action    ;
                       CaptionML=[DEU=&Zuordnungen;
                                  ENU=&Allocations];
+                      ToolTipML=[DEU=Zeigt die Verteilung der Ressourcen, z. B. Techniker, für Serviceartikel in Serviceaufträgen ab.;
+                                 ENU=View allocation of resources, such as technicians, to service items in service orders.];
+                      ApplicationArea=#Service;
                       RunObject=Page 6001;
                       RunPageView=SORTING(Status,Document Type,Document No.,Service Item Line No.,Allocation Date,Starting Time,Posted);
                       RunPageLink=Document Type=CONST(Order),
                                   Document No.=FIELD(Order No.);
                       Image=Allocations }
-      { 147     ;2   ;Separator  }
       { 10      ;2   ;Action    ;
                       ShortCutKey=F7;
                       CaptionML=[DEU=S&tatistik;
                                  ENU=S&tatistics];
+                      ToolTipML=[DEU=Die Informationen zum physischen Inhalt der Lieferung anzeigen, z. B. die Menge der gelieferten Artikel, die Ressourcenstunden oder die Einstandspreise sowie das Gewicht und das Volumen der gelieferten Artikel.;
+                                 ENU=View information about the physical contents of the shipment, such as quantity of the shipped items, resource hours or costs, and weight and volume of the shipped items.];
+                      ApplicationArea=#Service;
                       RunObject=Page 6032;
                       RunPageLink=No.=FIELD(No.);
                       Promoted=Yes;
@@ -84,6 +96,9 @@
       { 78      ;2   ;Action    ;
                       CaptionML=[DEU=Be&merkungen;
                                  ENU=Co&mments];
+                      ToolTipML=[DEU=Zeigen Sie Bemerkungen an, oder fügen Sie sie dem Datensatz hinzu.;
+                                 ENU=View or add comments for the record.];
+                      ApplicationArea=#Service;
                       RunObject=Page 5911;
                       RunPageLink=No.=FIELD(No.),
                                   Table Name=CONST(Service Shipment Header),
@@ -96,41 +111,27 @@
                                  ENU=Dimensions];
                       ToolTipML=[DEU=Anzeigen oder Bearbeiten von Dimensionen, wie etwa eines Bereichs, eines Projekts oder einer Abteilung, die Sie Verkaufs- oder Einkaufsbelegen zuweisen können, um die Kosten zu verteilen und den Transaktionsverlauf zu analysieren.;
                                  ENU=View or edit dimensions, such as area, project, or department, that you can assign to sales and purchase documents to distribute costs and analyze transaction history.];
+                      ApplicationArea=#Dimensions;
                       Image=Dimensions;
                       OnAction=BEGIN
                                  ShowDimensions;
                                  CurrPage.SAVERECORD;
                                END;
                                 }
-      { 150     ;2   ;Separator  }
       { 151     ;2   ;Action    ;
                       CaptionML=[DEU=Servicebele&gprotokoll;
                                  ENU=Service Document Lo&g];
+                      ToolTipML=[DEU=Zeigt eine Übersicht der Servicebelegänderungen, die protokolliert wurden. Die Anwendung erstellt Posten im Fenster, wenn z. B. die Reaktionszeit oder der Serviceauftragsstatus geändert oder eine Ressource zugewiesen, ein Serviceauftrag ausgeliefert oder fakturiert wurde usw. Jede Zeile in diesem Fenster kennzeichnet das Ereignis, das für den Servicebeleg aufgetreten ist. Die Zeile enthält die Informationen zum geänderten Feld, seinen alten und neuen Wert, das Datum und die Uhrzeit der Änderung und die ID des Benutzers, der die Änderungen durchgeführt hat.;
+                                 ENU=View a list of the service document changes that have been logged. The program creates entries in the window when, for example, the response time or service order status changed, a resource was allocated, a service order was shipped or invoiced, and so on. Each line in this window identifies the event that occurred to the service document. The line contains the information about the field that was changed, its old and new value, the date and time when the change took place, and the ID of the user who actually made the changes.];
+                      ApplicationArea=#Service;
                       Image=Log;
                       OnAction=VAR
-                                 ServDocLog@1001 : Record 5912;
                                  TempServDocLog@1000 : TEMPORARY Record 5912;
                                BEGIN
                                  TempServDocLog.RESET;
                                  TempServDocLog.DELETEALL;
-
-                                 ServDocLog.RESET;
-                                 ServDocLog.SETRANGE("Document Type",ServDocLog."Document Type"::Shipment);
-                                 ServDocLog.SETRANGE("Document No.","No.");
-                                 IF ServDocLog.FINDSET THEN
-                                   REPEAT
-                                     TempServDocLog := ServDocLog;
-                                     TempServDocLog.INSERT;
-                                   UNTIL ServDocLog.NEXT = 0;
-
-                                 ServDocLog.RESET;
-                                 ServDocLog.SETRANGE("Document Type",ServDocLog."Document Type"::Order);
-                                 ServDocLog.SETRANGE("Document No.","Order No.");
-                                 IF ServDocLog.FINDSET THEN
-                                   REPEAT
-                                     TempServDocLog := ServDocLog;
-                                     TempServDocLog.INSERT;
-                                   UNTIL ServDocLog.NEXT = 0;
+                                 TempServDocLog.CopyServLog(TempServDocLog."Document Type"::Shipment,"No.");
+                                 TempServDocLog.CopyServLog(TempServDocLog."Document Type"::Order,"Order No.");
 
                                  TempServDocLog.RESET;
                                  TempServDocLog.SETCURRENTKEY("Change Date","Change Time");
@@ -142,6 +143,9 @@
       { 152     ;2   ;Action    ;
                       CaptionML=[DEU=Service-E-Mail-&Warteschlange;
                                  ENU=Service Email &Queue];
+                      ToolTipML=[DEU=Die E-Mail-Nachrichten anzeigen, die noch gesendet werden müssen, um Debitoren über die Verfügbarkeit ihrer Serviceartikel zu benachrichtigen.;
+                                 ENU=View the emails that are waiting to be sent to notify customers that their service item is ready.];
+                      ApplicationArea=#Service;
                       RunObject=Page 5961;
                       RunPageView=SORTING(Document Type,Document No.);
                       RunPageLink=Document Type=CONST(Service Order),
@@ -151,6 +155,9 @@
                       Name=CertificateOfSupplyDetails;
                       CaptionML=[DEU=Details der Gelangensbestätigung;
                                  ENU=Certificate of Supply Details];
+                      ToolTipML=[DEU=Zeigt die Gelangensbestätigung an, die Sie an den Debitor zur Unterschrift als Eingangsbestätigung senden müssen. Sie müssen eine Gelangensbestätigung ausdrucken, wenn bei der Lieferung eine Kombination aus MwSt.-Geschäftsbuchungsgruppe und MwSt.-Produktbuchungsgruppe verwendet wird, bei denen markiert wurde, dass sie eine Gelangensbestätigung im Fenster "MwSt.-Buchungsmatrix Einr." benötigen.;
+                                 ENU=View the certificate of supply that you must send to your customer for signature as confirmation of receipt. You must print a certificate of supply if the shipment uses a combination of VAT business posting group and VAT product posting group that have been marked to require a certificate of supply in the VAT Posting Setup window.];
+                      ApplicationArea=#Service;
                       RunObject=Page 780;
                       RunPageLink=Document Type=FILTER(Service Shipment),
                                   Document No.=FIELD(No.);
@@ -161,6 +168,9 @@
                       Name=PrintCertificateofSupply;
                       CaptionML=[DEU=Gelangensbestätigung drucken;
                                  ENU=Print Certificate of Supply];
+                      ToolTipML=[DEU=Druckt die Gelangensbestätigung aus, die Sie an den Debitor zur Unterschrift als Eingangsbestätigung senden müssen.;
+                                 ENU=Print the certificate of supply that you must send to your customer for signature as confirmation of receipt.];
+                      ApplicationArea=#Service;
                       Promoted=Yes;
                       Image=PrintReport;
                       PromotedCategory=Process;
@@ -178,6 +188,9 @@
                       Ellipsis=Yes;
                       CaptionML=[DEU=D&rucken;
                                  ENU=&Print];
+                      ToolTipML=[DEU=Bereitet das Drucken des Belegs vor. Ein Berichtanforderungsfenster für den Beleg wird geöffnet, in dem Sie angeben können, was auf dem Ausdruck enthalten sein soll.;
+                                 ENU=Prepare to print the document. A report request window for the document opens where you can specify what to include on the print-out.];
+                      ApplicationArea=#Service;
                       Promoted=Yes;
                       Image=Print;
                       PromotedCategory=Process;
@@ -189,6 +202,9 @@
       { 50      ;1   ;Action    ;
                       CaptionML=[DEU=&Navigate;
                                  ENU=&Navigate];
+                      ToolTipML=[DEU=Sucht alle Posten und Belege, die für die Belegnummer und das Buchungsdatum im ausgewählten Posten oder Beleg vorhanden sind.;
+                                 ENU=Find all entries and documents that exist for the document number and posting date on the selected entry or document.];
+                      ApplicationArea=#Advanced;
                       Promoted=Yes;
                       Image=Navigate;
                       PromotedCategory=Process;
@@ -208,8 +224,9 @@
                            ENU=General] }
 
     { 2   ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt die Nummer der Lieferung an.;
-                           ENU=Specifies the number of the shipment.];
+                ToolTipML=[DEU=Gibt die Nummer des beteiligten Postens oder Datensatz entsprechend der festgelegten Nummernserie an.;
+                           ENU=Specifies the number of the involved entry or record, according to the specified number series.];
+                ApplicationArea=#Service;
                 SourceExpr="No.";
                 Importance=Promoted;
                 Editable=FALSE }
@@ -217,12 +234,14 @@
     { 16  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt eine Beschreibung des Auftrags an, über den die Lieferung gebucht wurde.;
                            ENU=Specifies a description of the order from which the shipment was posted.];
+                ApplicationArea=#Service;
                 SourceExpr=Description;
                 Editable=FALSE }
 
     { 6   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Nummer des Debitors an, dem die Artikel auf dem Serviceauftrag gehören.;
                            ENU=Specifies the number of the customer who owns the items on the service order.];
+                ApplicationArea=#Service;
                 SourceExpr="Customer No.";
                 Importance=Promoted;
                 Editable=FALSE }
@@ -230,119 +249,140 @@
     { 44  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Nummer der Kontaktperson am Standort des Debitors an.;
                            ENU=Specifies the number of the contact person at the customer's site.];
+                ApplicationArea=#Service;
                 SourceExpr="Contact No.";
                 Editable=FALSE }
 
     { 52  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Namen des Debitors an.;
                            ENU=Specifies the name of the customer.];
+                ApplicationArea=#Service;
                 SourceExpr=Name;
                 Editable=FALSE }
 
     { 54  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Adresse des Debitors in der gebuchten Servicelieferung an.;
                            ENU=Specifies the address of the customer of the posted service shipment.];
+                ApplicationArea=#Service;
                 SourceExpr=Address;
                 Editable=FALSE }
 
     { 56  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt eine zusätzliche Zeile in der Adresse an.;
-                           ENU=Specifies an additional line in the address.];
+                ToolTipML=[DEU=Gibt zusätzliche Adressinformationen an.;
+                           ENU=Specifies additional address information.];
+                ApplicationArea=#Service;
                 SourceExpr="Address 2";
                 Editable=FALSE }
 
     { 8   ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt die Postleitzahl der Adresse an.;
-                           ENU=Specifies the postal code of the address.];
+                ToolTipML=[DEU=Gibt die Postleitzahl an.;
+                           ENU=Specifies the postal code.];
+                ApplicationArea=#Service;
                 SourceExpr="Post Code";
                 Editable=FALSE }
 
     { 60  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Namen der Kontaktperson beim Debitorenunternehmen an.;
                            ENU=Specifies the name of the contact person at the customer company.];
+                ApplicationArea=#Service;
                 SourceExpr="Contact Name";
                 Editable=FALSE }
 
     { 73  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Telefonnummer des Debitors an.;
                            ENU=Specifies the customer phone number.];
+                ApplicationArea=#Service;
                 SourceExpr="Phone No.";
                 Editable=FALSE }
 
     { 86  ;2   ;Field     ;
+                ExtendedDatatype=E-Mail;
                 ToolTipML=[DEU=Gibt die E-Mail-Adresse des Debitors an.;
                            ENU=Specifies the email address of the customer.];
+                ApplicationArea=#Service;
                 SourceExpr="E-Mail";
                 Editable=FALSE }
 
     { 58  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Ort der Adresse an.;
                            ENU=Specifies the city of the address.];
+                ApplicationArea=#Service;
                 SourceExpr=City;
                 Editable=FALSE }
 
     { 71  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt eine alternative Telefonnummer des Debitors an.;
-                           ENU=Specifies an alternate phone number of the customer.];
+                ToolTipML=[DEU=Gibt die alternative Telefonnummer Ihres Debitors an.;
+                           ENU=Specifies your customer's alternate phone number.];
+                ApplicationArea=#Service;
                 SourceExpr="Phone No. 2";
                 Editable=FALSE }
 
     { 89  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt an, auf welche Weise der Debitor die Benachrichtigungen über den Abschluss des Service erhalten möchte.;
                            ENU=Specifies in what way the customer wants to receive notifications about the service completed.];
+                ApplicationArea=#Service;
                 SourceExpr="Notify Customer";
                 Editable=FALSE }
 
     { 43  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Art des Serviceauftrags an, von dem aus die Lieferung gebucht wurde.;
                            ENU=Specifies the type of the service order from which the shipment was created.];
+                ApplicationArea=#Service;
                 SourceExpr="Service Order Type";
                 Editable=FALSE }
 
     { 91  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Nummer des Vertrags an, der dem Serviceauftrag zugeordnet ist.;
                            ENU=Specifies the number of the contract associated with the service order.];
+                ApplicationArea=#Service;
                 SourceExpr="Contract No.";
                 Editable=FALSE }
 
     { 95  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt das ungefähre Datum an, an dem die Arbeit am Serviceauftrag begann.;
                            ENU=Specifies the approximate date when work on the service order started.];
+                ApplicationArea=#Service;
                 SourceExpr="Response Date";
                 Editable=FALSE }
 
     { 96  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die ungefähre Uhrzeit an, zu der die Arbeit am Serviceauftrag begann.;
                            ENU=Specifies the approximate time when work on the service order started.];
+                ApplicationArea=#Service;
                 SourceExpr="Response Time";
                 Editable=FALSE }
 
     { 97  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Priorität des gebuchten Serviceauftrags an.;
                            ENU=Specifies the priority of the posted service order.];
+                ApplicationArea=#Service;
                 SourceExpr=Priority;
                 Editable=FALSE }
 
     { 4   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Nummer des Serviceauftrags an, von dem aus die Lieferung gebucht wurde.;
                            ENU=Specifies the number of the service order from which the shipment was created.];
+                ApplicationArea=#Service;
                 SourceExpr="Order No.";
                 Editable=FALSE }
 
     { 82  ;2   ;Field     ;
-                ToolTipML=[DEU=Legt den Code der Zuständigkeitseinheit fest (z. B. ein Verteilungszentrum), die dem Debitor zugewiesen oder dem Serviceauftrag zugeordnet ist.;
-                           ENU=Specifies the code of the responsibility center (for example, a distribution center) assigned to the customer or associated with the service order.];
+                ToolTipML=[DEU=Gibt den Code der Zuständigkeitseinheit (z. B. ein Logistikhub) an, die dem beteiligten Benutzer, Mandanten, Kreditor oder Debitor zugeordnet ist.;
+                           ENU=Specifies the code of the responsibility center, such as a distribution hub, that is associated with the involved user, company, customer, or vendor.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Responsibility Center";
                 Editable=FALSE }
 
     { 85  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt an, wie häufig die Lieferung gedruckt wurde.;
-                           ENU=Specifies how many times the shipment has been printed.];
+                ToolTipML=[DEU=Gibt an, wie häufig der Beleg gedruckt wurde.;
+                           ENU=Specifies how many times the document has been printed.];
+                ApplicationArea=#Service;
                 SourceExpr="No. Printed";
                 Editable=FALSE }
 
     { 46  ;1   ;Part      ;
                 Name=ServShipmentItemLines;
+                ApplicationArea=#Advanced;
                 SubPageLink=No.=FIELD(No.);
                 PagePartID=Page5976 }
 
@@ -351,82 +391,95 @@
                            ENU=Invoicing] }
 
     { 18  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt die Nummer des Debitors an, an den Sie die Rechnung senden.;
-                           ENU=Specifies the number of the customer to whom you send the invoice.];
+                ToolTipML=[DEU=Gibt die Nummer des Debitors an, an den Sie die Rechnung oder Gutschrift senden oder gesendet haben.;
+                           ENU=Specifies the number of the customer that you send or sent the invoice or credit memo to.];
+                ApplicationArea=#Service;
                 SourceExpr="Bill-to Customer No.";
                 Importance=Promoted;
                 Editable=FALSE }
 
     { 20  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt den Namen des Debitors an, an den Sie die Rechnung senden.;
-                           ENU=Specifies the name of the customer you will send the invoice to.];
+                ToolTipML=[DEU=Gibt den Namen des Debitors an, an den Sie die Rechnung oder Gutschrift senden oder gesendet haben.;
+                           ENU=Specifies the name of the customer that you send or sent the invoice or credit memo to.];
+                ApplicationArea=#Service;
                 SourceExpr="Bill-to Name";
                 Editable=FALSE }
 
     { 22  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt die Adresse an, an die Sie die Rechnung senden.;
-                           ENU=Specifies the address to which you will send the invoice.];
+                ToolTipML=[DEU=Gibt die Adresse des Debitors an, an den die Rechnung gesendet wird.;
+                           ENU=Specifies the address of the customer to whom you sent the invoice.];
+                ApplicationArea=#Service;
                 SourceExpr="Bill-to Address";
                 Editable=FALSE }
 
     { 24  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt eine zusätzliche Zeile der Adresse an.;
                            ENU=Specifies an additional line of the address.];
+                ApplicationArea=#Service;
                 SourceExpr="Bill-to Address 2";
                 Editable=FALSE }
 
     { 67  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt die Postleitzahl der Adresse an.;
-                           ENU=Specifies the postal code of the address.];
+                ToolTipML=[DEU=Gibt die PLZ der Rechnungsadresse des Debitors an.;
+                           ENU=Specifies the postal code of the customer's billing address.];
+                ApplicationArea=#Service;
                 SourceExpr="Bill-to Post Code";
                 Editable=FALSE }
 
     { 26  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt den Ort der Debitorenadresse an.;
-                           ENU=Specifies the city of the customer address.];
+                ToolTipML=[DEU=Gibt den Ort der Adresse an.;
+                           ENU=Specifies the city of the address.];
+                ApplicationArea=#Service;
                 SourceExpr="Bill-to City";
                 Editable=FALSE }
 
     { 28  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt den Namen der Kontaktperson an, an die Sie die Rechnung senden.;
-                           ENU=Specifies the name of the contact person to whom you send the invoice.];
+                ToolTipML=[DEU=Gibt den Namen der Kontaktperson des Debitors an der Rechnungsadresse an.;
+                           ENU=Specifies the name of the contact person at the customer's billing address.];
+                ApplicationArea=#Service;
                 SourceExpr="Bill-to Contact";
                 Editable=FALSE }
 
     { 105 ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt eine Referenz auf den Debitor an.;
                            ENU=Specifies a reference to the customer.];
+                ApplicationArea=#Service;
                 SourceExpr="Your Reference";
                 Editable=FALSE }
 
     { 104 ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Code des Verkäufers an, der dem Serviceauftrag zugewiesen ist.;
                            ENU=Specifies the code of the salesperson assigned to the service order.];
+                ApplicationArea=#Service;
                 SourceExpr="Salesperson Code";
                 Editable=FALSE }
 
     { 101 ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt das Datum an, an dem die Lieferung gebucht wurde.;
                            ENU=Specifies the date when the shipment was posted.];
+                ApplicationArea=#Service;
                 SourceExpr="Posting Date";
                 Importance=Promoted;
                 Editable=FALSE }
 
     { 102 ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt das Datum an, an dem der ursprüngliche Servicebeleg erstellt wurde.;
-                           ENU=Specifies the date when the original service document was created.];
+                ToolTipML=[DEU=Gibt das Datum an, an dem der zugehörige Beleg erstellt wurde.;
+                           ENU=Specifies the date when the related document was created.];
+                ApplicationArea=#Service;
                 SourceExpr="Document Date";
                 Editable=FALSE }
 
     { 9   ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt den Code der Shortcutdimension 1 an, die im Feld "Shortcutdimensionscode 1" im Fenster "Finanzbuchhaltung Einrichtung" definiert ist.;
-                           ENU=Specifies the code for the Shortcut Dimension 1, which is defined in the Shortcut Dimension 1 Code field in the General Ledger Setup window.];
+                ToolTipML=[DEU=Gibt den Code für Shortcutdimension 1 an (einer der zwei globalen Dimensionscodes, die Sie im Fenster "Finanzbuchhaltung Einrichtung" eingerichtet haben).;
+                           ENU=Specifies the code for Shortcut Dimension 1, which is one of two global dimension codes that you set up in the General Ledger Setup window.];
+                ApplicationArea=#Dimensions;
                 SourceExpr="Shortcut Dimension 1 Code";
                 Editable=FALSE }
 
     { 63  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt den Code der Shortcutdimension 2 an, die im Feld "Shortcutdimensionscode 2" im Fenster "Finanzbuchhaltung Einrichtung" definiert ist.;
-                           ENU=Specifies the code for the Shortcut Dimension 2, which is defined in the Shortcut Dimension 2 Code field in the General Ledger Setup window.];
+                ToolTipML=[DEU=Gibt den Code für Shortcutdimension 2 an (einer der zwei globalen Dimensionscodes, die Sie im Fenster "Finanzbuchhaltung Einrichtung" eingerichtet haben).;
+                           ENU=Specifies the code for Shortcut Dimension 2, which is one of two global dimension codes that you set up in the General Ledger Setup window.];
+                ApplicationArea=#Dimensions;
                 SourceExpr="Shortcut Dimension 2 Code";
                 Editable=FALSE }
 
@@ -435,46 +488,53 @@
                            ENU=Shipping] }
 
     { 30  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt den Code der Adresse des Debitors an.;
-                           ENU=Specifies the code of the customer' s address.];
+                ToolTipML=[DEU=Gibt einen Code für eine alternative Lieferadresse an, um zu einer anderen Adresse als der automatisch eingegebenen zu liefern. Dieses Feld wird auch im Falle von Direktlieferungen verwendet.;
+                           ENU=Specifies a code for an alternate shipment address if you want to ship to another address than the one that has been entered automatically. This field is also used in case of drop shipment.];
+                ApplicationArea=#Service;
                 SourceExpr="Ship-to Code";
                 Importance=Promoted;
                 Editable=FALSE }
 
     { 32  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt den Namen des Debitors an.;
-                           ENU=Specifies the name of the customer.];
+                ToolTipML=[DEU=Gibt den Namen des Debitors an der Adresse an, an den die Artikel geliefert werden.;
+                           ENU=Specifies the name of the customer at the address that the items are shipped to.];
+                ApplicationArea=#Service;
                 SourceExpr="Ship-to Name";
                 Editable=FALSE }
 
     { 34  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt die Adresse an, an die der Service geliefert wird.;
-                           ENU=Specifies the address where the service is shipped.];
+                ToolTipML=[DEU=Gibt die Lieferadresse für die Artikel an.;
+                           ENU=Specifies the address that the items are shipped to.];
+                ApplicationArea=#Service;
                 SourceExpr="Ship-to Address";
                 Editable=FALSE }
 
     { 36  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt eine zusätzliche Zeile der Adresse an.;
-                           ENU=Specifies an additional line of the address.];
+                ToolTipML=[DEU=Gibt einen zusätzlichen Text für die Lieferadresse an, falls es sich um eine lange Adresse handelt.;
+                           ENU=Specifies an additional part of the ship-to address, in case it is a long address.];
+                ApplicationArea=#Service;
                 SourceExpr="Ship-to Address 2";
                 Editable=FALSE }
 
     { 69  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt die Postleitzahl der Adresse an.;
-                           ENU=Specifies the postal code of the address.];
+                ToolTipML=[DEU=Gibt die Postleitzahl der Lieferadresse für die Artikel an.;
+                           ENU=Specifies the postal code of the address that the items are shipped to.];
+                ApplicationArea=#Service;
                 SourceExpr="Ship-to Post Code";
                 Importance=Promoted;
                 Editable=FALSE }
 
     { 38  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt den Ort der Adresse an.;
-                           ENU=Specifies the city of the address.];
+                ToolTipML=[DEU=Gibt die Stadt zur Lieferadresse für die Artikel an.;
+                           ENU=Specifies the city of the address that the items are shipped to.];
+                ApplicationArea=#Service;
                 SourceExpr="Ship-to City";
                 Editable=FALSE }
 
     { 40  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt den Namen der Kontaktperson am Standort an, an den der Service ausgeliefert wurde.;
-                           ENU=Specifies the name of the contact person at the site where the service has been shipped.];
+                ToolTipML=[DEU=Gibt den Namen der Kontaktperson an der Adresse an, an die die Artikel geliefert werden.;
+                           ENU=Specifies the name of the contact person at the address that the items are shipped to.];
+                ApplicationArea=#Service;
                 SourceExpr="Ship-to Contact";
                 Editable=FALSE }
 
@@ -483,24 +543,28 @@
                            ENU=Ship-to Phone/Phone 2];
                 ToolTipML=[DEU=Gibt die Telefonnummer des Debitors an.;
                            ENU=Specifies the customer phone number.];
+                ApplicationArea=#Service;
                 SourceExpr="Ship-to Phone";
                 Editable=FALSE }
 
     { 114 ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt eine alternative Telefonnummer des Debitors an.;
-                           ENU=Specifies an alternate phone number of the customer.];
+                ToolTipML=[DEU=Gibt eine zusätzliche Telefonnummer für die Lieferadresse der Artikel an.;
+                           ENU=Specifies an additional phone number at address that the items are shipped to.];
+                ApplicationArea=#Service;
                 SourceExpr="Ship-to Phone 2";
                 Editable=FALSE }
 
     { 110 ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt die E-Mail-Adresse des Debitors an.;
-                           ENU=Specifies the email address of the customer.];
+                ToolTipML=[DEU=Gibt die E-Mail-Adresse für die Lieferadresse der Artikel an.;
+                           ENU=Specifies the email address at the address that the items are shipped to.];
+                ApplicationArea=#Service;
                 SourceExpr="Ship-to E-Mail";
                 Editable=FALSE }
 
     { 65  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Lagerort an, wie etwa Lager oder Verteilungszentrum, von dem aus die Artikel auf dem Auftrag geliefert wurden.;
                            ENU=Specifies the location, such as warehouse or distribution center, from where the items on the order were shipped.];
+                ApplicationArea=#Location;
                 SourceExpr="Location Code";
                 Importance=Promoted;
                 Editable=FALSE }
@@ -512,6 +576,7 @@
     { 139 ;2   ;Field     ;
                 ToolTipML=[DEU=Legt den Warnstatus für die Reaktionszeit des ursprünglichen Serviceauftrags fest.;
                            ENU=Specifies the warning status for the response time on the original service order.];
+                ApplicationArea=#Service;
                 SourceExpr="Warning Status";
                 Importance=Promoted;
                 Editable=FALSE }
@@ -519,24 +584,28 @@
     { 135 ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Wert in diesem Feld aus dem Feld "Zuord. zu Serv.-Artikel notw." des Servicekopfs an.;
                            ENU=Specifies the value in this field from the Link Service to Service Item field on the service header.];
+                ApplicationArea=#Service;
                 SourceExpr="Link Service to Service Item";
                 Editable=FALSE }
 
     { 132 ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Anzahl der den Artikeln im gebuchten Serviceauftrag zugeordneten Stunden an.;
                            ENU=Specifies the number of hours allocated to the items within the posted service order.];
+                ApplicationArea=#Service;
                 SourceExpr="Allocated Hours";
                 Editable=FALSE }
 
     { 129 ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Servicegebietscode an, der dem Debitor zugewiesen ist.;
                            ENU=Specifies the service zone code assigned to the customer.];
+                ApplicationArea=#Service;
                 SourceExpr="Service Zone Code";
                 Editable=FALSE }
 
     { 141 ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt das Datum an, an dem der Serviceauftrag erstellt wurde.;
-                           ENU=Specifies the date when the service order was created.];
+                ToolTipML=[DEU=Gibt das Datum an, an dem der betreffende Auftrag erstellt wurde.;
+                           ENU=Specifies the date when the related order was created.];
+                ApplicationArea=#Service;
                 SourceExpr="Order Date";
                 Importance=Promoted;
                 Editable=FALSE }
@@ -544,48 +613,56 @@
     { 133 ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Uhrzeit an, zu der der Serviceauftrag erstellt wurde.;
                            ENU=Specifies the time when the service order was created.];
+                ApplicationArea=#Service;
                 SourceExpr="Order Time";
                 Editable=FALSE }
 
     { 130 ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt das erwartete Datum an, an dem der Auftrag erledigt sein soll.;
                            ENU=Specifies the date when service on the order is expected to be finished.];
+                ApplicationArea=#Service;
                 SourceExpr="Expected Finishing Date";
                 Editable=FALSE }
 
     { 127 ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt das Startdatum des Service in der Lieferung an.;
                            ENU=Specifies the starting date of the service on the shipment.];
+                ApplicationArea=#Service;
                 SourceExpr="Starting Date";
                 Editable=FALSE }
 
     { 125 ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Startuhrzeit des Service in der Lieferung an.;
                            ENU=Specifies the starting time of the service on the shipment.];
+                ApplicationArea=#Service;
                 SourceExpr="Starting Time";
                 Editable=FALSE }
 
     { 123 ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Stunden zwischen der Erstellung des Serviceauftrags und dem Zeitpunkt der Änderung des Auftragsstatus von "Offen" zu "In Bearbeitung" an.;
                            ENU=Specifies the hours since the creation of the service order, to the time when the order status was changed from Pending to In Process.];
+                ApplicationArea=#Service;
                 SourceExpr="Actual Response Time (Hours)";
                 Editable=FALSE }
 
     { 121 ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt das Datum an, an dem der Service erledigt ist.;
                            ENU=Specifies the date when the service is finished.];
+                ApplicationArea=#Service;
                 SourceExpr="Finishing Date";
                 Editable=FALSE }
 
     { 118 ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Uhrzeit an, zu der der Service erledigt ist.;
                            ENU=Specifies the time when the service is finished.];
+                ApplicationArea=#Service;
                 SourceExpr="Finishing Time";
                 Editable=FALSE }
 
     { 117 ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Gesamtzeit in Stunden an, die für den auf dem Serviceauftrag angegebenen Service verwendet wurde.;
                            ENU=Specifies the total time in hours that the service on the service order has taken.];
+                ApplicationArea=#Service;
                 SourceExpr="Service Time (Hours)";
                 Editable=FALSE }
 
@@ -596,12 +673,14 @@
     { 145 ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Währungscode für verschiedene Beträge in der Lieferung an.;
                            ENU=Specifies the currency code for various amounts on the shipment.];
+                ApplicationArea=#Service;
                 SourceExpr="Currency Code";
                 Editable=FALSE }
 
     { 143 ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt an, dass die Lieferung Teil eines EU-Dreiecksgeschäfts war.;
-                           ENU=Specifies that the shipment was a part of an EU 3-party trade transaction.];
+                ToolTipML=[DEU=Gibt an, ob die Transaktion mit einem Handel mit einem Dritten innerhalb der EU verknüpft ist.;
+                           ENU=Specifies if the transaction is related to trade with a third party within the EU.];
+                ApplicationArea=#Service;
                 SourceExpr="EU 3-Party Trade";
                 Editable=FALSE }
 

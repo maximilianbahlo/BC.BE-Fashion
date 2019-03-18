@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=15.09.15;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW19.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -159,6 +159,7 @@
       CannotChangeValueErr@1001 : TextConst '@@@={Locked};DEU=You cannot change the value of the OnRun.;ENU=You cannot change the value of the OnRun.';
       CALTestMgt@1003 : Codeunit 130401;
 
+    [External]
     PROCEDURE UpdateGroup@1(VAR CALTestLine@1000 : Record 130401);
     VAR
       CopyOfCALTestLine@1001 : Record 130401;
@@ -189,6 +190,7 @@
       CALTestLine.COPY(CopyOfCALTestLine);
     END;
 
+    [External]
     PROCEDURE UpdateChildren@2(VAR CALTestLine@1001 : Record 130401);
     VAR
       CopyOfCALTestLine@1003 : Record 130401;
@@ -208,6 +210,7 @@
       CALTestLine.COPY(CopyOfCALTestLine);
     END;
 
+    [External]
     PROCEDURE GetMinCodeunitLineNo@4() MinLineNo : Integer;
     VAR
       CALTestLine@1001 : Record 130401;
@@ -224,6 +227,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE GetMaxGroupLineNo@3() MaxLineNo : Integer;
     VAR
       CALTestLine@1000 : Record 130401;
@@ -239,6 +243,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE GetMaxCodeunitLineNo@7(VAR NoOfFunctions@1001 : Integer) MaxLineNo : Integer;
     VAR
       CALTestLine@1000 : Record 130401;
@@ -259,6 +264,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE DeleteChildren@5();
     VAR
       CopyOfCALTestLine@1000 : Record 130401;
@@ -271,6 +277,7 @@
       COPY(CopyOfCALTestLine);
     END;
 
+    [External]
     PROCEDURE CalcTestResults@6(VAR Success@1000 : Integer;VAR Fail@1001 : Integer;VAR Skipped@1002 : Integer;VAR NotExecuted@1004 : Integer);
     VAR
       CALTestLine@1003 : Record 130401;
@@ -304,6 +311,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE ShowTestResults@8();
     VAR
       CALTestResult@1000 : Record 130405;

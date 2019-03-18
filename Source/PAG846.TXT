@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -38,8 +38,8 @@
                       Name=Open Cortana Intelligence Gallery;
                       CaptionML=[DEU=Cortana Intelligence-Katalog öffnen;
                                  ENU=Open Cortana Intelligence Gallery];
-                      ToolTipML=[DEU=Erkunden Sie Modelle für Azure Machine Learning, und verwenden Sie Azure Machine Learning Studio, um das Forecasting Model for Microsoft Dynamics 365 for Financials bereitzustellen.;
-                                 ENU=Explore models for Azure Machine Learning, and use Azure Machine Learning Studio to build, test, and deploy the Forecasting Model for Microsoft Dynamics 365 for Financials.];
+                      ToolTipML=[DEU=Erkunden Sie Modelle für Azure Machine Learning, und verwenden Sie Azure Machine Learning Studio, um das Forecasting Model for Microsoft Dynamics NAV bereitzustellen.;
+                                 ENU=Explore models for Azure Machine Learning, and use Azure Machine Learning Studio to build, test, and deploy the Forecasting Model for Microsoft Dynamics NAV.];
                       ApplicationArea=#Basic,#Suite;
                       Promoted=Yes;
                       Image=LinkWeb;
@@ -91,21 +91,25 @@
     { 1013;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Dienstkontonummer an, die in Cashflowplanungen verwendet wird.;
                            ENU=Specifies the service account number that is used in cash flow forecasts.];
+                ApplicationArea=#Service;
                 SourceExpr="Service CF Account No." }
 
     { 1   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Einkaufsbestellungskontonummer an, die in Cashflowplanungen verwendet wird.;
                            ENU=Specifies the purchase order account number that is used in cash flow forecasts.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Purch. Order CF Account No." }
 
     { 1009;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Anlagenbudgetkontonummer an, die in Cashflowplanungen verwendet wird.;
                            ENU=Specifies the fixed asset budget account number that is used in cash flow forecasts.];
+                ApplicationArea=#Advanced;
                 SourceExpr="FA Budget CF Account No." }
 
     { 1011;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Anlagenabgangskontonummer an, die in Cashflowplanungen verwendet wird.;
                            ENU=Specifies the fixed asset disposal account number that is used in cash flow forecasts.];
+                ApplicationArea=#Advanced;
                 SourceExpr="FA Disposal CF Account No." }
 
     { 2   ;2   ;Field     ;
@@ -188,12 +192,6 @@
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr=Horizon }
 
-    { 16  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt die Anzahl der Sekunden an, bevor der Aufruf von AzureML abgebrochen wird.;
-                           ENU=Specifies the number of seconds to wait before canceling the call to AzureML.];
-                ApplicationArea=#Basic,#Suite;
-                SourceExpr=TimeOut }
-
     { 13  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den API-URI für die AzureML-Instanz an.;
                            ENU=Specifies the API URI to the AzureML instance.];
@@ -207,9 +205,15 @@
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr="API Key" }
 
+    { 16  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Zeitreihenmodell an, das zur Cashflowplanung verwendet werden soll.;
+                           ENU=Specifies the time series model to be used for the cash flow forecast.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Time Series Model" }
+
     { 15  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt den Status der Cortana Intelligence-Planung an.;
-                           ENU=Specifies status of Cortana Intelligence forecast.];
+                ToolTipML=[DEU=Gibt den Bereich der Abweichung - plus oder minus - an, den Sie in der Vorhersage akzeptieren. Niedrigere Prozentsätze stehen für genauere Vorhersagen und liegen normalerweise zwischen 20 und 40. Vorhersagen außerhalb dieses Bereichs werden als ungenau eingestuft und nicht angezeigt.;
+                           ENU=Specifies the range of deviation, plus or minus, that you'll accept in the forecast. Lower percentages represent more accurate forecasts, and are typically between 20 and 40. Forecasts outside the range are considered inaccurate, and do not display.];
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr="Variance %" }
 

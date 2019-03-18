@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=30.06.17;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00.00.17501;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -96,11 +96,13 @@
       AssemblyTxt@1076 : TextConst 'DEU=Montage;ENU=Assembly';
       DeleteItemReservationQst@1064 : TextConst '@@@="%1 = Document Type, %2 = Document No.";DEU=Für %1 %2 wurde eine Artikelreservierung eingerichtet. Möchten Sie den Löschvorgang trotzdem ausführen?;ENU=%1 %2 has item reservation. Do you want to delete it anyway?';
 
+    [External]
     PROCEDURE IsPositive@18() : Boolean;
     BEGIN
       EXIT(Positive);
     END;
 
+    [External]
     PROCEDURE FormatQty@22(Quantity@1000 : Decimal) : Decimal;
     BEGIN
       IF Positive THEN
@@ -109,17 +111,18 @@
       EXIT(-Quantity);
     END;
 
+    [External]
     PROCEDURE SetCalcReservEntry@70(TrackingSpecification@1000 : Record 336;VAR ReservEntry@1001 : Record 337);
     BEGIN
       // Late Binding
       CalcReservEntry.TRANSFERFIELDS(TrackingSpecification);
       SourceQuantity(CalcReservEntry,TRUE);
-      CalcReservEntry."Serial No." := TrackingSpecification."Serial No.";
-      CalcReservEntry."Lot No." := TrackingSpecification."Lot No.";
+      CalcReservEntry.CopyTrackingFromSpec(TrackingSpecification);
       ReservEntry := CalcReservEntry;
       HandleItemTracking := TRUE;
     END;
 
+    [External]
     PROCEDURE SetSalesLine@1(NewSalesLine@1000 : Record 37);
     BEGIN
       CLEARALL;
@@ -127,33 +130,20 @@
 
       ForSalesLine := NewSalesLine;
 
-      CalcReservEntry."Source Type" := DATABASE::"Sales Line";
-      CalcReservEntry."Source Subtype" := ForSalesLine."Document Type";
-      CalcReservEntry."Source ID" := NewSalesLine."Document No.";
-      CalcReservEntry."Source Ref. No." := NewSalesLine."Line No.";
-
-      IF NewSalesLine.Type = NewSalesLine.Type::Item THEN
-        CalcReservEntry."Item No." := NewSalesLine."No.";
-      CalcReservEntry."Variant Code" := NewSalesLine."Variant Code";
-      CalcReservEntry."Location Code" := NewSalesLine."Location Code";
-      CalcReservEntry."Serial No." := '';
-      CalcReservEntry."Lot No." := '';
-      CalcReservEntry."Qty. per Unit of Measure" := NewSalesLine."Qty. per Unit of Measure";
+      CalcReservEntry.SetSource(
+        DATABASE::"Sales Line",ForSalesLine."Document Type",NewSalesLine."Document No.",NewSalesLine."Line No.",'',0);
+      CalcReservEntry.SetItemData(
+        NewSalesLine."No.",NewSalesLine.Description,NewSalesLine."Location Code",NewSalesLine."Variant Code",
+        NewSalesLine."Qty. per Unit of Measure");
+      IF NewSalesLine.Type <> NewSalesLine.Type::Item THEN
+        CalcReservEntry."Item No." := '';
       CalcReservEntry."Expected Receipt Date" := NewSalesLine."Shipment Date";
       CalcReservEntry."Shipment Date" := NewSalesLine."Shipment Date";
-      CalcReservEntry.Description := NewSalesLine.Description;
-      CalcReservEntry2 := CalcReservEntry;
 
-      GetItemSetup(CalcReservEntry);
-
-      Positive :=
-        ((CreateReservEntry.SignFactor(CalcReservEntry) * ForSalesLine."Outstanding Qty. (Base)") <= 0);
-
-      SetPointerFilter(CalcReservEntry2);
-
-      CallCalcReservedQtyOnPick;
+      UpdateReservation((CreateReservEntry.SignFactor(CalcReservEntry) * ForSalesLine."Outstanding Qty. (Base)") <= 0);
     END;
 
+    [External]
     PROCEDURE SetReqLine@13(NewReqLine@1000 : Record 246);
     BEGIN
       CLEARALL;
@@ -161,34 +151,21 @@
 
       ForReqLine := NewReqLine;
 
-      CalcReservEntry."Source Type" := DATABASE::"Requisition Line";
-      CalcReservEntry."Source ID" := NewReqLine."Worksheet Template Name";
-      CalcReservEntry."Source Batch Name" := NewReqLine."Journal Batch Name";
-      CalcReservEntry."Source Ref. No." := NewReqLine."Line No.";
-
-      IF NewReqLine.Type = NewReqLine.Type::Item THEN
-        CalcReservEntry."Item No." := NewReqLine."No.";
-      CalcReservEntry."Variant Code" := NewReqLine."Variant Code";
-      CalcReservEntry."Location Code" := NewReqLine."Location Code";
-      CalcReservEntry."Serial No." := '';
-      CalcReservEntry."Lot No." := '';
-      CalcReservEntry."Qty. per Unit of Measure" := NewReqLine."Qty. per Unit of Measure";
+      CalcReservEntry.SetSource(
+        DATABASE::"Requisition Line",0,NewReqLine."Worksheet Template Name",NewReqLine."Line No.",NewReqLine."Journal Batch Name",0);
+      CalcReservEntry.SetItemData(
+        NewReqLine."No.",NewReqLine.Description,NewReqLine."Location Code",NewReqLine."Variant Code",
+        NewReqLine."Qty. per Unit of Measure");
+      IF NewReqLine.Type <> NewReqLine.Type::Item THEN
+        CalcReservEntry."Item No." := '';
       CalcReservEntry."Expected Receipt Date" := NewReqLine."Due Date";
       CalcReservEntry."Shipment Date" := NewReqLine."Due Date";
       CalcReservEntry."Planning Flexibility" := NewReqLine."Planning Flexibility";
-      CalcReservEntry.Description := NewReqLine.Description;
 
-      CalcReservEntry2 := CalcReservEntry;
-
-      Positive := ForReqLine."Net Quantity (Base)" < 0;
-
-      GetItemSetup(CalcReservEntry);
-
-      SetPointerFilter(CalcReservEntry2);
-
-      CallCalcReservedQtyOnPick;
+      UpdateReservation(ForReqLine."Net Quantity (Base)" < 0);
     END;
 
+    [External]
     PROCEDURE SetPurchLine@2(NewPurchLine@1000 : Record 39);
     BEGIN
       CLEARALL;
@@ -196,35 +173,21 @@
 
       ForPurchLine := NewPurchLine;
 
-      CalcReservEntry."Source Type" := DATABASE::"Purchase Line";
-      CalcReservEntry."Source Subtype" := ForPurchLine."Document Type";
-      CalcReservEntry."Source ID" := NewPurchLine."Document No.";
-      CalcReservEntry."Source Ref. No." := NewPurchLine."Line No.";
-
-      IF NewPurchLine.Type = NewPurchLine.Type::Item THEN
-        CalcReservEntry."Item No." := NewPurchLine."No.";
-      CalcReservEntry."Variant Code" := NewPurchLine."Variant Code";
-      CalcReservEntry."Location Code" := NewPurchLine."Location Code";
-      CalcReservEntry."Serial No." := '';
-      CalcReservEntry."Lot No." := '';
-      CalcReservEntry."Qty. per Unit of Measure" := NewPurchLine."Qty. per Unit of Measure";
+      CalcReservEntry.SetSource(
+        DATABASE::"Purchase Line",ForPurchLine."Document Type",NewPurchLine."Document No.",NewPurchLine."Line No.",'',0);
+      CalcReservEntry.SetItemData(
+        NewPurchLine."No.",NewPurchLine.Description,NewPurchLine."Location Code",NewPurchLine."Variant Code",
+        NewPurchLine."Qty. per Unit of Measure");
+      IF NewPurchLine.Type <> NewPurchLine.Type::Item THEN
+        CalcReservEntry."Item No." := '';
       CalcReservEntry."Expected Receipt Date" := NewPurchLine."Expected Receipt Date";
       CalcReservEntry."Shipment Date" := NewPurchLine."Expected Receipt Date";
       CalcReservEntry."Planning Flexibility" := NewPurchLine."Planning Flexibility";
-      CalcReservEntry.Description := NewPurchLine.Description;
 
-      CalcReservEntry2 := CalcReservEntry;
-
-      GetItemSetup(CalcReservEntry);
-
-      Positive :=
-        ((CreateReservEntry.SignFactor(CalcReservEntry) * ForPurchLine."Outstanding Qty. (Base)") < 0);
-
-      SetPointerFilter(CalcReservEntry2);
-
-      CallCalcReservedQtyOnPick;
+      UpdateReservation((CreateReservEntry.SignFactor(CalcReservEntry) * ForPurchLine."Outstanding Qty. (Base)") < 0);
     END;
 
+    [External]
     PROCEDURE SetItemJnlLine@3(NewItemJnlLine@1000 : Record 83);
     BEGIN
       CLEARALL;
@@ -232,34 +195,19 @@
 
       ForItemJnlLine := NewItemJnlLine;
 
-      CalcReservEntry."Source Type" := DATABASE::"Item Journal Line";
-      CalcReservEntry."Source Subtype" := ForItemJnlLine."Entry Type";
-      CalcReservEntry."Source ID" := NewItemJnlLine."Journal Template Name";
-      CalcReservEntry."Source Batch Name" := NewItemJnlLine."Journal Batch Name";
-      CalcReservEntry."Source Ref. No." := NewItemJnlLine."Line No.";
-
-      CalcReservEntry."Item No." := NewItemJnlLine."Item No.";
-      CalcReservEntry."Variant Code" := NewItemJnlLine."Variant Code";
-      CalcReservEntry."Location Code" := NewItemJnlLine."Location Code";
-      CalcReservEntry."Serial No." := '';
-      CalcReservEntry."Lot No." := '';
-      CalcReservEntry."Qty. per Unit of Measure" := NewItemJnlLine."Qty. per Unit of Measure";
+      CalcReservEntry.SetSource(
+        DATABASE::"Item Journal Line",ForItemJnlLine."Entry Type",NewItemJnlLine."Journal Template Name",
+        NewItemJnlLine."Line No.",NewItemJnlLine."Journal Batch Name",0);
+      CalcReservEntry.SetItemData(
+        NewItemJnlLine."Item No.",NewItemJnlLine.Description,NewItemJnlLine."Location Code",NewItemJnlLine."Variant Code",
+        NewItemJnlLine."Qty. per Unit of Measure");
       CalcReservEntry."Expected Receipt Date" := NewItemJnlLine."Posting Date";
       CalcReservEntry."Shipment Date" := NewItemJnlLine."Posting Date";
-      CalcReservEntry.Description := NewItemJnlLine.Description;
 
-      CalcReservEntry2 := CalcReservEntry;
-
-      GetItemSetup(CalcReservEntry);
-
-      Positive :=
-        ((CreateReservEntry.SignFactor(CalcReservEntry) * ForItemJnlLine."Quantity (Base)") < 0);
-
-      SetPointerFilter(CalcReservEntry2);
-
-      CallCalcReservedQtyOnPick;
+      UpdateReservation((CreateReservEntry.SignFactor(CalcReservEntry) * ForItemJnlLine."Quantity (Base)") < 0);
     END;
 
+    [External]
     PROCEDURE SetProdOrderLine@9(NewProdOrderLine@1000 : Record 5406);
     BEGIN
       CLEARALL;
@@ -267,33 +215,19 @@
 
       ForProdOrderLine := NewProdOrderLine;
 
-      CalcReservEntry."Source Type" := DATABASE::"Prod. Order Line";
-      CalcReservEntry."Source Subtype" := ForProdOrderLine.Status;
-      CalcReservEntry."Source ID" := ForProdOrderLine."Prod. Order No.";
-      CalcReservEntry."Source Prod. Order Line" := NewProdOrderLine."Line No.";
-
-      CalcReservEntry."Item No." := NewProdOrderLine."Item No.";
-      CalcReservEntry."Variant Code" := NewProdOrderLine."Variant Code";
-      CalcReservEntry."Location Code" := NewProdOrderLine."Location Code";
-      CalcReservEntry."Serial No." := '';
-      CalcReservEntry."Lot No." := '';
-      CalcReservEntry."Qty. per Unit of Measure" := NewProdOrderLine."Qty. per Unit of Measure";
+      CalcReservEntry.SetSource(
+        DATABASE::"Prod. Order Line",ForProdOrderLine.Status,ForProdOrderLine."Prod. Order No.",0,'',NewProdOrderLine."Line No.");
+      CalcReservEntry.SetItemData(
+        NewProdOrderLine."Item No.",NewProdOrderLine.Description,NewProdOrderLine."Location Code",NewProdOrderLine."Variant Code",
+        NewProdOrderLine."Qty. per Unit of Measure");
       CalcReservEntry."Expected Receipt Date" := NewProdOrderLine."Due Date";
       CalcReservEntry."Shipment Date" := NewProdOrderLine."Due Date";
       CalcReservEntry."Planning Flexibility" := NewProdOrderLine."Planning Flexibility";
-      CalcReservEntry.Description := NewProdOrderLine.Description;
 
-      CalcReservEntry2 := CalcReservEntry;
-
-      GetItemSetup(CalcReservEntry);
-
-      Positive := ForProdOrderLine."Remaining Qty. (Base)" < 0;
-
-      SetPointerFilter(CalcReservEntry2);
-
-      CallCalcReservedQtyOnPick;
+      UpdateReservation(ForProdOrderLine."Remaining Qty. (Base)" < 0);
     END;
 
+    [External]
     PROCEDURE SetProdOrderComponent@11(NewProdOrderComp@1000 : Record 5407);
     BEGIN
       CLEARALL;
@@ -301,33 +235,19 @@
 
       ForProdOrderComp := NewProdOrderComp;
 
-      CalcReservEntry."Source Type" := DATABASE::"Prod. Order Component";
-      CalcReservEntry."Source Subtype" := NewProdOrderComp.Status;
-      CalcReservEntry."Source ID" := NewProdOrderComp."Prod. Order No.";
-      CalcReservEntry."Source Prod. Order Line" := NewProdOrderComp."Prod. Order Line No.";
-      CalcReservEntry."Source Ref. No." := NewProdOrderComp."Line No.";
-
-      CalcReservEntry."Item No." := NewProdOrderComp."Item No.";
-      CalcReservEntry."Variant Code" := NewProdOrderComp."Variant Code";
-      CalcReservEntry."Location Code" := NewProdOrderComp."Location Code";
-      CalcReservEntry."Serial No." := '';
-      CalcReservEntry."Lot No." := '';
-      CalcReservEntry."Qty. per Unit of Measure" := NewProdOrderComp."Qty. per Unit of Measure";
+      CalcReservEntry.SetSource(
+        DATABASE::"Prod. Order Component",NewProdOrderComp.Status,NewProdOrderComp."Prod. Order No.",
+        NewProdOrderComp."Line No.",'',NewProdOrderComp."Prod. Order Line No.");
+      CalcReservEntry.SetItemData(
+        NewProdOrderComp."Item No.",NewProdOrderComp.Description,NewProdOrderComp."Location Code",NewProdOrderComp."Variant Code",
+        NewProdOrderComp."Qty. per Unit of Measure");
       CalcReservEntry."Expected Receipt Date" := NewProdOrderComp."Due Date";
       CalcReservEntry."Shipment Date" := NewProdOrderComp."Due Date";
-      CalcReservEntry.Description := NewProdOrderComp.Description;
 
-      CalcReservEntry2 := CalcReservEntry;
-
-      GetItemSetup(CalcReservEntry);
-
-      Positive := ForProdOrderComp."Remaining Qty. (Base)" > 0;
-
-      SetPointerFilter(CalcReservEntry2);
-
-      CallCalcReservedQtyOnPick;
+      UpdateReservation(ForProdOrderComp."Remaining Qty. (Base)" > 0);
     END;
 
+    [External]
     PROCEDURE SetAssemblyHeader@105(NewAssemblyHeader@1000 : Record 900);
     BEGIN
       CLEARALL;
@@ -335,32 +255,18 @@
 
       ForAssemblyHeader := NewAssemblyHeader;
 
-      CalcReservEntry."Source Type" := DATABASE::"Assembly Header";
-      CalcReservEntry."Source Subtype" := ForAssemblyHeader."Document Type";
-      CalcReservEntry."Source ID" := NewAssemblyHeader."No.";
-
-      CalcReservEntry."Item No." := NewAssemblyHeader."Item No.";
-      CalcReservEntry."Variant Code" := NewAssemblyHeader."Variant Code";
-      CalcReservEntry."Location Code" := NewAssemblyHeader."Location Code";
-      CalcReservEntry."Serial No." := '';
-      CalcReservEntry."Lot No." := '';
-      CalcReservEntry."Qty. per Unit of Measure" := NewAssemblyHeader."Qty. per Unit of Measure";
+      CalcReservEntry.SetSource(
+        DATABASE::"Assembly Header",ForAssemblyHeader."Document Type",NewAssemblyHeader."No.",0,'',0);
+      CalcReservEntry.SetItemData(
+        NewAssemblyHeader."Item No.",NewAssemblyHeader.Description,NewAssemblyHeader."Location Code",NewAssemblyHeader."Variant Code",
+        NewAssemblyHeader."Qty. per Unit of Measure");
       CalcReservEntry."Expected Receipt Date" := NewAssemblyHeader."Due Date";
       CalcReservEntry."Shipment Date" := NewAssemblyHeader."Due Date";
-      CalcReservEntry.Description := NewAssemblyHeader.Description;
 
-      CalcReservEntry2 := CalcReservEntry;
-
-      GetItemSetup(CalcReservEntry);
-
-      Positive :=
-        ((CreateReservEntry.SignFactor(CalcReservEntry) * ForAssemblyHeader."Remaining Quantity (Base)") < 0);
-
-      SetPointerFilter(CalcReservEntry2);
-
-      CallCalcReservedQtyOnPick;
+      UpdateReservation((CreateReservEntry.SignFactor(CalcReservEntry) * ForAssemblyHeader."Remaining Quantity (Base)") < 0);
     END;
 
+    [External]
     PROCEDURE SetAssemblyLine@106(NewAssemblyLine@1000 : Record 901);
     BEGIN
       CLEARALL;
@@ -368,34 +274,20 @@
 
       ForAssemblyLine := NewAssemblyLine;
 
-      CalcReservEntry."Source Type" := DATABASE::"Assembly Line";
-      CalcReservEntry."Source Subtype" := ForAssemblyLine."Document Type";
-      CalcReservEntry."Source ID" := NewAssemblyLine."Document No.";
-      CalcReservEntry."Source Ref. No." := NewAssemblyLine."Line No.";
-
-      IF NewAssemblyLine.Type = NewAssemblyLine.Type::Item THEN
-        CalcReservEntry."Item No." := NewAssemblyLine."No.";
-      CalcReservEntry."Variant Code" := NewAssemblyLine."Variant Code";
-      CalcReservEntry."Location Code" := NewAssemblyLine."Location Code";
-      CalcReservEntry."Serial No." := '';
-      CalcReservEntry."Lot No." := '';
-      CalcReservEntry."Qty. per Unit of Measure" := NewAssemblyLine."Qty. per Unit of Measure";
+      CalcReservEntry.SetSource(
+        DATABASE::"Assembly Line",ForAssemblyLine."Document Type",NewAssemblyLine."Document No.",NewAssemblyLine."Line No.",'',0);
+      CalcReservEntry.SetItemData(
+        NewAssemblyLine."No.",NewAssemblyLine.Description,NewAssemblyLine."Location Code",NewAssemblyLine."Variant Code",
+        NewAssemblyLine."Qty. per Unit of Measure");
+      IF NewAssemblyLine.Type <> NewAssemblyLine.Type::Item THEN
+        CalcReservEntry."Item No." := '';
       CalcReservEntry."Expected Receipt Date" := NewAssemblyLine."Due Date";
       CalcReservEntry."Shipment Date" := NewAssemblyLine."Due Date";
-      CalcReservEntry.Description := NewAssemblyLine.Description;
 
-      CalcReservEntry2 := CalcReservEntry;
-
-      GetItemSetup(CalcReservEntry);
-
-      Positive :=
-        ((CreateReservEntry.SignFactor(CalcReservEntry) * ForAssemblyLine."Remaining Quantity (Base)") < 0);
-
-      SetPointerFilter(CalcReservEntry2);
-
-      CallCalcReservedQtyOnPick;
+      UpdateReservation((CreateReservEntry.SignFactor(CalcReservEntry) * ForAssemblyLine."Remaining Quantity (Base)") < 0);
     END;
 
+    [External]
     PROCEDURE SetPlanningComponent@12(NewPlanningComponent@1000 : Record 99000829);
     BEGIN
       CLEARALL;
@@ -403,33 +295,19 @@
 
       ForPlanningComponent := NewPlanningComponent;
 
-      CalcReservEntry."Source Type" := DATABASE::"Planning Component";
-      CalcReservEntry."Source ID" := NewPlanningComponent."Worksheet Template Name";
-      CalcReservEntry."Source Batch Name" := NewPlanningComponent."Worksheet Batch Name";
-      CalcReservEntry."Source Prod. Order Line" := NewPlanningComponent."Worksheet Line No.";
-      CalcReservEntry."Source Ref. No." := NewPlanningComponent."Line No.";
-
-      CalcReservEntry."Item No." := NewPlanningComponent."Item No.";
-      CalcReservEntry."Variant Code" := NewPlanningComponent."Variant Code";
-      CalcReservEntry."Location Code" := NewPlanningComponent."Location Code";
-      CalcReservEntry."Serial No." := '';
-      CalcReservEntry."Lot No." := '';
-      CalcReservEntry."Qty. per Unit of Measure" := NewPlanningComponent."Qty. per Unit of Measure";
+      CalcReservEntry.SetSource(
+        DATABASE::"Planning Component",0,NewPlanningComponent."Worksheet Template Name",
+        NewPlanningComponent."Line No.",NewPlanningComponent."Worksheet Batch Name",NewPlanningComponent."Worksheet Line No.");
+      CalcReservEntry.SetItemData(
+        NewPlanningComponent."Item No.",NewPlanningComponent.Description,NewPlanningComponent."Location Code",
+        NewPlanningComponent."Variant Code",NewPlanningComponent."Qty. per Unit of Measure");
       CalcReservEntry."Expected Receipt Date" := NewPlanningComponent."Due Date";
       CalcReservEntry."Shipment Date" := NewPlanningComponent."Due Date";
-      CalcReservEntry.Description := NewPlanningComponent.Description;
 
-      CalcReservEntry2 := CalcReservEntry;
-
-      GetItemSetup(CalcReservEntry);
-
-      Positive := ForPlanningComponent."Net Quantity (Base)" > 0;
-
-      SetPointerFilter(CalcReservEntry2);
-
-      CallCalcReservedQtyOnPick;
+      UpdateReservation(ForPlanningComponent."Net Quantity (Base)" > 0);
     END;
 
+    [External]
     PROCEDURE SetItemLedgEntry@34(NewItemLedgEntry@1000 : Record 32);
     BEGIN
       CLEARALL;
@@ -437,18 +315,14 @@
 
       ForItemLedgEntry := NewItemLedgEntry;
 
-      CalcReservEntry."Source Type" := DATABASE::"Item Ledger Entry";
-      CalcReservEntry."Source Ref. No." := NewItemLedgEntry."Entry No.";
+      CalcReservEntry.SetSource(DATABASE::"Item Ledger Entry",0,'',NewItemLedgEntry."Entry No.",'',0);
 
-      CalcReservEntry."Item No." := NewItemLedgEntry."Item No.";
-      CalcReservEntry."Variant Code" := NewItemLedgEntry."Variant Code";
-      CalcReservEntry."Location Code" := NewItemLedgEntry."Location Code";
-      CalcReservEntry."Serial No." := NewItemLedgEntry."Serial No.";
-      CalcReservEntry."Lot No." := NewItemLedgEntry."Lot No.";
-      CalcReservEntry."Qty. per Unit of Measure" := NewItemLedgEntry."Qty. per Unit of Measure";
-      CalcReservEntry.Description := NewItemLedgEntry.Description;
+      CalcReservEntry.SetItemData(
+        NewItemLedgEntry."Item No.",NewItemLedgEntry.Description,NewItemLedgEntry."Location Code",NewItemLedgEntry."Variant Code",
+        NewItemLedgEntry."Qty. per Unit of Measure");
+      CalcReservEntry.CopyTrackingFromItemLedgEntry(NewItemLedgEntry);
+
       Positive := ForItemLedgEntry."Remaining Quantity" <= 0;
-
       IF Positive THEN BEGIN
         CalcReservEntry."Expected Receipt Date" := DMY2DATE(31,12,9999);
         CalcReservEntry."Shipment Date" := DMY2DATE(31,12,9999);
@@ -457,15 +331,10 @@
         CalcReservEntry."Shipment Date" := 0D;
       END;
 
-      CalcReservEntry2 := CalcReservEntry;
-
-      GetItemSetup(CalcReservEntry);
-
-      SetPointerFilter(CalcReservEntry2);
-
-      CallCalcReservedQtyOnPick;
+      UpdateReservation(Positive);
     END;
 
+    [External]
     PROCEDURE SetTransferLine@47(NewTransLine@1000 : Record 5741;Direction@1001 : 'Outbound,Inbound');
     BEGIN
       CLEARALL;
@@ -473,44 +342,31 @@
 
       ForTransLine := NewTransLine;
 
-      CalcReservEntry."Source Type" := DATABASE::"Transfer Line";
-      CalcReservEntry."Source Subtype" := Direction;
-      CalcReservEntry."Source ID" := NewTransLine."Document No.";
-      CalcReservEntry."Source Prod. Order Line" := NewTransLine."Derived From Line No.";
-      CalcReservEntry."Source Ref. No." := NewTransLine."Line No.";
+      CalcReservEntry.SetSource(
+        DATABASE::"Transfer Line",Direction,NewTransLine."Document No.",NewTransLine."Line No.",'',
+        NewTransLine."Derived From Line No.");
 
-      CalcReservEntry."Item No." := NewTransLine."Item No.";
-      CalcReservEntry."Variant Code" := NewTransLine."Variant Code";
       CASE Direction OF
         Direction::Outbound:
           BEGIN
-            CalcReservEntry."Location Code" := NewTransLine."Transfer-from Code";
+            CalcReservEntry.SetItemData(
+              NewTransLine."Item No.",NewTransLine.Description,NewTransLine."Transfer-from Code",NewTransLine."Variant Code",
+              NewTransLine."Qty. per Unit of Measure");
             CalcReservEntry."Shipment Date" := NewTransLine."Shipment Date";
           END;
         Direction::Inbound:
           BEGIN
-            CalcReservEntry."Location Code" := NewTransLine."Transfer-to Code";
+            CalcReservEntry.SetItemData(
+              NewTransLine."Item No.",NewTransLine.Description,NewTransLine."Transfer-to Code",NewTransLine."Variant Code",
+              NewTransLine."Qty. per Unit of Measure");
             CalcReservEntry."Expected Receipt Date" := NewTransLine."Receipt Date";
           END;
       END;
 
-      CalcReservEntry."Serial No." := '';
-      CalcReservEntry."Lot No." := '';
-      CalcReservEntry."Qty. per Unit of Measure" := NewTransLine."Qty. per Unit of Measure";
-      CalcReservEntry.Description := NewTransLine.Description;
-      CalcReservEntry2 := CalcReservEntry;
-
-      GetItemSetup(CalcReservEntry);
-
-      Positive :=
-        ((CreateReservEntry.SignFactor(CalcReservEntry) * ForTransLine."Outstanding Qty. (Base)") <= 0);
-      GetItemSetup(CalcReservEntry);
-
-      SetPointerFilter(CalcReservEntry2);
-
-      CallCalcReservedQtyOnPick;
+      UpdateReservation((CreateReservEntry.SignFactor(CalcReservEntry) * ForTransLine."Outstanding Qty. (Base)") <= 0);
     END;
 
+    [External]
     PROCEDURE SetServLine@48(NewServiceLine@1000 : Record 5902);
     BEGIN
       CLEARALL;
@@ -518,67 +374,38 @@
 
       ForServiceLine := NewServiceLine;
 
-      CalcReservEntry."Source Type" := DATABASE::"Service Line";
-      CalcReservEntry."Source Subtype" := ForServiceLine."Document Type";
-      CalcReservEntry."Source ID" := ForServiceLine."Document No.";
-      CalcReservEntry."Source Ref. No." := NewServiceLine."Line No.";
-
-      IF NewServiceLine.Type = NewServiceLine.Type::Item THEN
-        CalcReservEntry."Item No." := NewServiceLine."No.";
-      CalcReservEntry."Variant Code" := NewServiceLine."Variant Code";
-      CalcReservEntry."Location Code" := NewServiceLine."Location Code";
-      CalcReservEntry."Serial No." := '';
-      CalcReservEntry."Lot No." := '';
-      CalcReservEntry."Qty. per Unit of Measure" := NewServiceLine."Qty. per Unit of Measure";
+      CalcReservEntry.SetSource(
+        DATABASE::"Service Line",ForServiceLine."Document Type",ForServiceLine."Document No.",NewServiceLine."Line No.",'',0);
+      CalcReservEntry.SetItemData(
+        NewServiceLine."No.",NewServiceLine.Description,NewServiceLine."Location Code",NewServiceLine."Variant Code",
+        NewServiceLine."Qty. per Unit of Measure");
+      IF NewServiceLine.Type <> NewServiceLine.Type::Item THEN
+        CalcReservEntry."Item No." := '';
       CalcReservEntry."Expected Receipt Date" := NewServiceLine."Needed by Date";
       CalcReservEntry."Shipment Date" := NewServiceLine."Needed by Date";
-      CalcReservEntry.Description := NewServiceLine.Description;
-      CalcReservEntry2 := CalcReservEntry;
 
-      GetItemSetup(CalcReservEntry);
-
-      Positive :=
-        ((CreateReservEntry.SignFactor(CalcReservEntry) * ForServiceLine."Outstanding Qty. (Base)") <= 0);
-      GetItemSetup(CalcReservEntry);
-
-      SetPointerFilter(CalcReservEntry2);
-
-      CallCalcReservedQtyOnPick;
+      UpdateReservation((CreateReservEntry.SignFactor(CalcReservEntry) * ForServiceLine."Outstanding Qty. (Base)") <= 0);
     END;
 
+    [External]
     PROCEDURE SetJobJnlLine@20(NewJobJnlLine@1000 : Record 210);
     BEGIN
       CLEARALL;
       ForJobJnlLine := NewJobJnlLine;
 
-      CalcReservEntry."Source Type" := DATABASE::"Job Journal Line";
-      CalcReservEntry."Source Subtype" := ForJobJnlLine."Entry Type";
-      CalcReservEntry."Source ID" := NewJobJnlLine."Journal Template Name";
-      CalcReservEntry."Source Batch Name" := NewJobJnlLine."Journal Batch Name";
-      CalcReservEntry."Source Ref. No." := NewJobJnlLine."Line No.";
-
-      CalcReservEntry."Item No." := NewJobJnlLine."No.";
-      CalcReservEntry."Variant Code" := NewJobJnlLine."Variant Code";
-      CalcReservEntry."Location Code" := NewJobJnlLine."Location Code";
-      CalcReservEntry."Serial No." := '';
-      CalcReservEntry."Lot No." := '';
-      CalcReservEntry."Qty. per Unit of Measure" := NewJobJnlLine."Qty. per Unit of Measure";
+      CalcReservEntry.SetSource(
+        DATABASE::"Job Journal Line",ForJobJnlLine."Entry Type",NewJobJnlLine."Journal Template Name",NewJobJnlLine."Line No.",
+        NewJobJnlLine."Journal Batch Name",0);
+      CalcReservEntry.SetItemData(
+        NewJobJnlLine."No.",NewJobJnlLine.Description,NewJobJnlLine."Location Code",NewJobJnlLine."Variant Code",
+        NewJobJnlLine."Qty. per Unit of Measure");
       CalcReservEntry."Expected Receipt Date" := NewJobJnlLine."Posting Date";
       CalcReservEntry."Shipment Date" := NewJobJnlLine."Posting Date";
-      CalcReservEntry.Description := NewJobJnlLine.Description;
 
-      CalcReservEntry2 := CalcReservEntry;
-
-      GetItemSetup(CalcReservEntry);
-
-      Positive :=
-        ((CreateReservEntry.SignFactor(CalcReservEntry) * ForJobJnlLine."Quantity (Base)") < 0);
-
-      SetPointerFilter(CalcReservEntry2);
-
-      CallCalcReservedQtyOnPick;
+      UpdateReservation((CreateReservEntry.SignFactor(CalcReservEntry) * ForJobJnlLine."Quantity (Base)") < 0);
     END;
 
+    [External]
     PROCEDURE SetJobPlanningLine@71(NewJobPlanningLine@1000 : Record 1003);
     BEGIN
       CLEARALL;
@@ -586,33 +413,21 @@
 
       ForJobPlanningLine := NewJobPlanningLine;
 
-      CalcReservEntry."Source Type" := DATABASE::"Job Planning Line";
-      CalcReservEntry."Source Subtype" := ForJobPlanningLine.Status;
-      CalcReservEntry."Source ID" := NewJobPlanningLine."Job No.";
-      CalcReservEntry."Source Ref. No." := NewJobPlanningLine."Job Contract Entry No.";
-
-      IF NewJobPlanningLine.Type = NewJobPlanningLine.Type::Item THEN
-        CalcReservEntry."Item No." := NewJobPlanningLine."No.";
-      CalcReservEntry."Variant Code" := NewJobPlanningLine."Variant Code";
-      CalcReservEntry."Location Code" := NewJobPlanningLine."Location Code";
-      CalcReservEntry."Serial No." := '';
-      CalcReservEntry."Lot No." := '';
-      CalcReservEntry."Qty. per Unit of Measure" := NewJobPlanningLine."Qty. per Unit of Measure";
+      CalcReservEntry.SetSource(
+        DATABASE::"Job Planning Line",ForJobPlanningLine.Status,NewJobPlanningLine."Job No.",
+        NewJobPlanningLine."Job Contract Entry No.",'',0);
+      CalcReservEntry.SetItemData(
+        NewJobPlanningLine."No.",NewJobPlanningLine.Description,NewJobPlanningLine."Location Code",NewJobPlanningLine."Variant Code",
+        NewJobPlanningLine."Qty. per Unit of Measure");
+      IF NewJobPlanningLine.Type <> NewJobPlanningLine.Type::Item THEN
+        CalcReservEntry."Item No." := '';
       CalcReservEntry."Expected Receipt Date" := NewJobPlanningLine."Planning Date";
       CalcReservEntry."Shipment Date" := NewJobPlanningLine."Planning Date";
-      CalcReservEntry.Description := NewJobPlanningLine.Description;
-      CalcReservEntry2 := CalcReservEntry;
 
-      GetItemSetup(CalcReservEntry);
-
-      Positive :=
-        ((CreateReservEntry.SignFactor(CalcReservEntry) * ForJobPlanningLine."Remaining Qty. (Base)") <= 0);
-
-      SetPointerFilter(CalcReservEntry2);
-
-      CallCalcReservedQtyOnPick;
+      UpdateReservation((CreateReservEntry.SignFactor(CalcReservEntry) * ForJobPlanningLine."Remaining Qty. (Base)") <= 0);
     END;
 
+    [External]
     PROCEDURE SalesLineUpdateValues@54(VAR CurrentSalesLine@1000 : Record 37;VAR QtyToReserve@1003 : Decimal;VAR QtyToReserveBase@1001 : Decimal;VAR QtyReservedThisLine@1004 : Decimal;VAR QtyReservedThisLineBase@1002 : Decimal);
     BEGIN
       WITH CurrentSalesLine DO BEGIN
@@ -628,6 +443,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE ReqLineUpdateValues@56(VAR CurrentReqLine@1000 : Record 246;VAR QtyToReserve@1003 : Decimal;VAR QtyToReserveBase@1001 : Decimal;VAR QtyReservedThisLine@1004 : Decimal;VAR QtyReservedThisLineBase@1002 : Decimal);
     BEGIN
       WITH CurrentReqLine DO BEGIN
@@ -639,6 +455,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE PurchLineUpdateValues@44(VAR CurrentPurchLine@1000 : Record 39;VAR QtyToReserve@1003 : Decimal;VAR QtyToReserveBase@1001 : Decimal;VAR QtyReservedThisLine@1004 : Decimal;VAR QtyReservedThisLineBase@1002 : Decimal);
     BEGIN
       WITH CurrentPurchLine DO BEGIN
@@ -654,6 +471,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE ProdOrderLineUpdateValues@15(VAR CurrentProdOrderLine@1000 : Record 5406;VAR QtyToReserve@1003 : Decimal;VAR QtyToReserveBase@1001 : Decimal;VAR QtyReservedThisLine@1004 : Decimal;VAR QtyReservedThisLineBase@1002 : Decimal);
     BEGIN
       WITH CurrentProdOrderLine DO BEGIN
@@ -665,6 +483,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE ProdOrderCompUpdateValues@16(VAR CurrentProdOrderComp@1000 : Record 5407;VAR QtyToReserve@1003 : Decimal;VAR QtyToReserveBase@1001 : Decimal;VAR QtyReservedThisLine@1004 : Decimal;VAR QtyReservedThisLineBase@1002 : Decimal);
     BEGIN
       WITH CurrentProdOrderComp DO BEGIN
@@ -676,6 +495,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE AssemblyHeaderUpdateValues@108(VAR CurrentAssemblyHeader@1000 : Record 900;VAR QtyToReserve@1001 : Decimal;VAR QtyToReserveBase@1003 : Decimal;VAR QtyReservedThisLine@1002 : Decimal;VAR QtyReservedThisLineBase@1004 : Decimal);
     BEGIN
       WITH CurrentAssemblyHeader DO BEGIN
@@ -687,6 +507,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE AssemblyLineUpdateValues@107(VAR CurrentAssemblyLine@1000 : Record 901;VAR QtyToReserve@1001 : Decimal;VAR QtyToReserveBase@1003 : Decimal;VAR QtyReservedThisLine@1002 : Decimal;VAR QtyReservedThisLineBase@1004 : Decimal);
     BEGIN
       WITH CurrentAssemblyLine DO BEGIN
@@ -698,6 +519,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE PlanningComponentUpdateValues@19(VAR CurrentPlanningComponent@1000 : Record 99000829;VAR QtyToReserve@1003 : Decimal;VAR QtyToReserveBase@1001 : Decimal;VAR QtyReservedThisLine@1005 : Decimal;VAR QtyReservedThisLineBase@1002 : Decimal);
     BEGIN
       WITH CurrentPlanningComponent DO BEGIN
@@ -709,6 +531,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE ItemLedgEntryUpdateValues@55(VAR CurrentItemLedgEntry@1000 : Record 32;VAR QtyToReserve@1001 : Decimal;VAR QtyReservedThisLine@1002 : Decimal);
     BEGIN
       WITH CurrentItemLedgEntry DO BEGIN
@@ -718,6 +541,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE ServiceInvLineUpdateValues@50(VAR CurrentServiceInvLine@1000 : Record 5902;VAR QtyToReserve@1003 : Decimal;VAR QtyToReserveBase@1001 : Decimal;VAR QtyReservedThisLine@1004 : Decimal;VAR QtyReservedThisLineBase@1002 : Decimal);
     BEGIN
       WITH CurrentServiceInvLine DO BEGIN
@@ -729,6 +553,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE TransferLineUpdateValues@49(VAR CurrentTransLine@1000 : Record 5741;VAR QtyToReserve@1004 : Decimal;VAR QtyToReserveBase@1001 : Decimal;VAR QtyReservedThisLine@1005 : Decimal;VAR QtyReservedThisLineBase@1002 : Decimal;Direction@1003 : 'Outbound,Inbound');
     BEGIN
       WITH CurrentTransLine DO
@@ -752,6 +577,7 @@
         END;
     END;
 
+    [External]
     PROCEDURE JobPlanningLineUpdateValues@72(VAR CurrentJobPlanningLine@1000 : Record 1003;VAR QtyToReserve@1003 : Decimal;VAR QtyToReserveBase@1001 : Decimal;VAR QtyReservedThisLine@1004 : Decimal;VAR QtyReservedThisLineBase@1002 : Decimal);
     BEGIN
       WITH CurrentJobPlanningLine DO BEGIN
@@ -763,6 +589,16 @@
       END;
     END;
 
+    LOCAL PROCEDURE UpdateReservation@21(EntryIsPositive@1000 : Boolean);
+    BEGIN
+      CalcReservEntry2 := CalcReservEntry;
+      GetItemSetup(CalcReservEntry);
+      Positive := EntryIsPositive;
+      CalcReservEntry2.SetPointerFilter;
+      CallCalcReservedQtyOnPick;
+    END;
+
+    [External]
     PROCEDURE UpdateStatistics@7(VAR ReservSummEntry@1000 : Record 338;AvailabilityDate@1001 : Date;HandleItemTracking2@1006 : Boolean);
     VAR
       i@1002 : Integer;
@@ -1163,8 +999,7 @@
         ReservEntry.SETFILTER("Expected Receipt Date",'..%1',AvailabilityDate)
       ELSE
         ReservEntry.SETFILTER("Shipment Date",'>=%1',AvailabilityDate);
-      ReservEntry.SETRANGE("Serial No.",CalcReservEntry."Serial No.");
-      ReservEntry.SETRANGE("Lot No.",CalcReservEntry."Lot No.");
+      ReservEntry.SetTrackingFilterFromReservEntry(CalcReservEntry);
       ReservEntry.SETRANGE(Positive,Positive);
       IF ReservEntry.FINDSET THEN
         REPEAT
@@ -1183,7 +1018,7 @@
               ReservEntrySummary."Total Quantity" += ReservEntry."Quantity (Base)";
               IF ReservEntry."Reservation Status" = ReservEntry."Reservation Status"::Reservation THEN
                 ReservEntrySummary."Total Reserved Quantity" += ReservEntry."Quantity (Base)";
-              IF CreateReservEntry.HasSamePointer(ReservEntry,CalcReservEntry) THEN
+              IF CalcReservEntry.HasSamePointer(ReservEntry) THEN
                 ReservEntrySummary."Current Reserved Quantity" += ReservEntry."Quantity (Base)";
             UNTIL ReservEntry.NEXT = 0;
 
@@ -1195,6 +1030,7 @@
         UNTIL ReservEntry.NEXT = 0;
     END;
 
+    [External]
     PROCEDURE AutoReserve@5(VAR FullAutoReservation@1000 : Boolean;Description@1001 : Text[50];AvailabilityDate@1002 : Date;MaxQtyToReserve@1007 : Decimal;MaxQtyToReserveBase@1006 : Decimal);
     VAR
       RemainingQtyToReserve@1008 : Decimal;
@@ -1251,6 +1087,7 @@
       FullAutoReservation := (RemainingQtyToReserveBase = 0);
     END;
 
+    [External]
     PROCEDURE AutoReserveOneLine@4(ReservSummEntryNo@1018 : Integer;VAR RemainingQtyToReserve@1000 : Decimal;VAR RemainingQtyToReserveBase@1017 : Decimal;Description@1016 : Text[50];AvailabilityDate@1015 : Date);
     VAR
       Item@1004 : Record 27;
@@ -1392,6 +1229,8 @@
                 QtyThisLineBase := TotalAvailQty + QtyOnOutBound;
                 QtyThisLine := ROUND(QtyThisLineBase,0.00001);
               END;
+
+            OnAfterCalcReservation(CalcReservEntry,CalcItemLedgEntry,ReservSummEntryNo,QtyThisLine);
 
             CallTrackingSpecification.InitTrackingSpecification(
               DATABASE::"Item Ledger Entry",0,'','',0,CalcItemLedgEntry."Entry No.",
@@ -1739,9 +1578,12 @@
       END;
     END;
 
+    [External]
     PROCEDURE CreateReservation@39(Description@1000 : Text[50];ExpectedDate@1001 : Date;Quantity@1011 : Decimal;QuantityBase@1002 : Decimal;TrackingSpecification@1003 : Record 336);
     BEGIN
       CalcReservEntry.TESTFIELD("Source Type");
+
+      OnBeforeCreateReservation(TrackingSpecification,CalcReservEntry,CalcItemLedgEntry);
 
       CASE CalcReservEntry."Source Type" OF
         DATABASE::"Sales Line":
@@ -1845,6 +1687,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE DeleteReservEntries@30(DeleteAll@1000 : Boolean;DownToQuantity@1001 : Decimal);
     VAR
       CalcReservEntry4@1004 : Record 337;
@@ -1861,7 +1704,7 @@
       THEN BEGIN
         CalcReservEntry4 := CalcReservEntry;
         CalcReservEntry4."Source Subtype" := 1;
-        SetPointerFilter(CalcReservEntry4);
+        CalcReservEntry4.SetPointerFilter;
         DeleteReservEntries2(DeleteAll,DownToQuantity,CalcReservEntry4);
       END;
 
@@ -1893,6 +1736,7 @@
         END;
     END;
 
+    [External]
     PROCEDURE DeleteReservEntries2@31(DeleteAll@1000 : Boolean;DownToQuantity@1001 : Decimal;VAR ReservEntry@1002 : Record 337);
     VAR
       CalcReservEntry4@1003 : Record 337;
@@ -1938,10 +1782,7 @@
         HandleItemTracking2 := TRUE;
         CASE ItemTrackingHandling OF
           ItemTrackingHandling::None:
-            BEGIN
-              ReservEntry.SETRANGE("Serial No.",'');
-              ReservEntry.SETRANGE("Lot No.",'');
-            END;
+            ReservEntry.SetTrackingFilter('','');
           ItemTrackingHandling::Match:
             BEGIN
               IF NOT ((CurrentSerialNo = '') AND (CurrentLotNo = '')) THEN BEGIN
@@ -1949,8 +1790,7 @@
                 IF ABS(QtyToReleaseForLotSN) > ABS(CurrentQty) THEN
                   QtyToReleaseForLotSN := CurrentQty;
                 DownToQuantity := (QtyTracked - QtyToReleaseForLotSN) * SignFactor;
-                ReservEntry.SETRANGE("Serial No.",CurrentSerialNo);
-                ReservEntry.SETRANGE("Lot No.",CurrentLotNo);
+                ReservEntry.SetTrackingFilter(CurrentSerialNo,CurrentLotNo);
               END ELSE
                 DownToQuantity += CalcDownToQtySyncingToAssembly(ReservEntry);
             END;
@@ -2060,6 +1900,7 @@
         CheckQuantityIsCompletelyReleased(QtyToRelease,DeleteAll,CurrentSerialNo,CurrentLotNo,ReservEntry);
     END;
 
+    [External]
     PROCEDURE CalculateRemainingQty@52(VAR RemainingQty@1000 : Decimal;VAR RemainingQtyBase@1001 : Decimal);
     BEGIN
       CalcReservEntry.TESTFIELD("Source Type");
@@ -2150,6 +1991,7 @@
       EXIT(FieldFilterNeeded2(ReservEntry,Positive,Field));
     END;
 
+    [External]
     PROCEDURE FieldFilterNeeded2@42(VAR ReservEntry@1000 : Record 337;SearchForSupply@1001 : Boolean;Field@1002 : 'Lot No.,Serial No.') : Boolean;
     VAR
       ReservEntry2@1003 : Record 337;
@@ -2209,11 +2051,13 @@
       END;
     END;
 
+    [External]
     PROCEDURE GetFieldFilter@8() : Text[80];
     BEGIN
       EXIT(FieldFilter);
     END;
 
+    [External]
     PROCEDURE GetAvailabilityFilter@24(AvailabilityDate@1000 : Date) : Text[80];
     BEGIN
       EXIT(GetAvailabilityFilter2(AvailabilityDate,Positive));
@@ -2231,6 +2075,7 @@
       EXIT(ReservEntry2.GETFILTER("Expected Receipt Date"));
     END;
 
+    [External]
     PROCEDURE CopySign@14(FromValue@1000 : Decimal;VAR ToValue@1001 : Decimal);
     BEGIN
       IF FromValue * ToValue < 0 THEN
@@ -2494,33 +2339,18 @@
       END;
     END;
 
-    PROCEDURE SetPointerFilter@21(VAR ReservEntry@1000 : Record 337);
-    BEGIN
-      ReservEntry.SETCURRENTKEY(
-        "Source ID","Source Ref. No.","Source Type","Source Subtype",
-        "Source Batch Name","Source Prod. Order Line","Reservation Status",
-        "Shipment Date","Expected Receipt Date");
-      ReservEntry.SETRANGE("Source ID",ReservEntry."Source ID");
-      ReservEntry.SETRANGE("Source Ref. No.",ReservEntry."Source Ref. No.");
-      ReservEntry.SETRANGE("Source Type",ReservEntry."Source Type");
-      ReservEntry.SETRANGE("Source Subtype",ReservEntry."Source Subtype");
-      ReservEntry.SETRANGE("Source Batch Name",ReservEntry."Source Batch Name");
-      ReservEntry.SETRANGE("Source Prod. Order Line",ReservEntry."Source Prod. Order Line");
-    END;
-
+    [External]
     PROCEDURE ClearSurplus@36();
     VAR
       ReservEntry2@1000 : Record 337;
     BEGIN
       CalcReservEntry.TESTFIELD("Source Type");
       ReservEntry2 := CalcReservEntry;
-      SetPointerFilter(ReservEntry2);
+      ReservEntry2.SetPointerFilter;
       ReservEntry2.SETRANGE("Reservation Status",ReservEntry2."Reservation Status"::Surplus);
       // Item Tracking
-      IF ItemTrackingHandling = ItemTrackingHandling::None THEN BEGIN
-        ReservEntry2.SETRANGE("Serial No.",'');
-        ReservEntry2.SETRANGE("Lot No.",'');
-      END;
+      IF ItemTrackingHandling = ItemTrackingHandling::None THEN
+        ReservEntry2.SetTrackingFilter('','');
 
       IF Item."Order Tracking Policy" = Item."Order Tracking Policy"::"Tracking & Action Msg." THEN BEGIN
         ReservEntry2.Lock;
@@ -2545,7 +2375,7 @@
       QtyTracked@1004 : Decimal;
     BEGIN
       ReservEntry2 := ReservEntry;
-      SetPointerFilter(ReservEntry2);
+      ReservEntry2.SetPointerFilter;
       ReservEntry.COPYFILTER("Serial No.",ReservEntry2."Serial No.");
       ReservEntry.COPYFILTER("Lot No.",ReservEntry2."Lot No.");
       IF ReservEntry2.FINDFIRST THEN BEGIN
@@ -2562,9 +2392,8 @@
       QtyTracked@1004 : Decimal;
     BEGIN
       ReservEntry2 := ReservEntry;
-      SetPointerFilter(ReservEntry2);
-      ReservEntry2.SETRANGE("Serial No.",ReservEntry."Serial No.");
-      ReservEntry2.SETRANGE("Lot No.",ReservEntry."Lot No.");
+      ReservEntry2.SetPointerFilter;
+      ReservEntry2.SetTrackingFilterFromReservEntry(ReservEntry);
       ReservEntry2.SETRANGE("Reservation Status",
         ReservEntry2."Reservation Status"::Tracking,ReservEntry2."Reservation Status"::Prospect);
       IF NOT ReservEntry2.ISEMPTY THEN BEGIN
@@ -2574,6 +2403,7 @@
       EXIT(QtyTracked);
     END;
 
+    [External]
     PROCEDURE AutoTrack@27(TotalQty@1000 : Decimal);
     VAR
       SurplusEntry@1001 : Record 337;
@@ -2623,6 +2453,7 @@
         UpdateDating;
     END;
 
+    [External]
     PROCEDURE MatchSurplus@40(VAR ReservEntry@1000 : Record 337;VAR SurplusEntry@1001 : Record 337;QtyToTrack@1002 : Decimal;SearchForSupply@1003 : Boolean;VAR AvailabilityDate@1004 : Date;TrackingPolicy@1005 : 'None,Tracking Only,Tracking & Action Msg.') : Decimal;
     VAR
       ReservEntry2@1009 : Record 337;
@@ -2715,11 +2546,13 @@
         FromReservEntry.Description,ToReservEntry."Expected Receipt Date",ToReservEntry."Shipment Date",0,ReservationStatus);
     END;
 
+    [External]
     PROCEDURE ModifyUnitOfMeasure@29();
     BEGIN
       ReservEngineMgt.ModifyUnitOfMeasure(CalcReservEntry,CalcReservEntry."Qty. per Unit of Measure");
     END;
 
+    [External]
     PROCEDURE MakeRoomForReservation@66(VAR ReservEntry@1000 : Record 337);
     VAR
       ReservEntry2@1001 : Record 337;
@@ -2727,7 +2560,7 @@
     BEGIN
       TotalQuantity := SourceQuantity(ReservEntry,FALSE);
       ReservEntry2 := ReservEntry;
-      SetPointerFilter(ReservEntry2);
+      ReservEntry2.SetPointerFilter;
       ItemTrackingHandling := ItemTrackingHandling::Match;
       DeleteReservEntries2(FALSE,TotalQuantity - (ReservEntry."Quantity (Base)" * CreateReservEntry.SignFactor(ReservEntry)),
         ReservEntry2);
@@ -2740,8 +2573,7 @@
         EXIT;
       IF NOT ReservEntry.TrackingExists THEN
         EXIT;
-      TempTrackingSpecification.SETRANGE("Serial No.",ReservEntry."Serial No.");
-      TempTrackingSpecification.SETRANGE("Lot No.",ReservEntry."Lot No.");
+      TempTrackingSpecification.SetTrackingFilterFromReservEntry(ReservEntry);
       IF TempTrackingSpecification.FINDSET THEN BEGIN
         TempTrackingSpecification.VALIDATE("Quantity (Base)",
           TempTrackingSpecification."Quantity (Base)" + QtyReleased);
@@ -2754,6 +2586,7 @@
       TempTrackingSpecification.RESET;
     END;
 
+    [External]
     PROCEDURE CollectTrackingSpecification@64(VAR TargetTrackingSpecification@1001 : TEMPORARY Record 336) : Boolean;
     BEGIN
       // Used when creating reservations.
@@ -2773,11 +2606,13 @@
       EXIT(TRUE);
     END;
 
+    [External]
     PROCEDURE SourceQuantity@32(VAR ReservEntry@1000 : Record 337;SetAsCurrent@1001 : Boolean) : Decimal;
     BEGIN
       EXIT(GetSourceRecordValue(ReservEntry,SetAsCurrent,0));
     END;
 
+    [External]
     PROCEDURE GetSourceRecordValue@62(VAR ReservEntry@1000 : Record 337;SetAsCurrent@1001 : Boolean;ReturnOption@1012 : 'Net Qty. (Base),Gross Qty. (Base)') : Decimal;
     BEGIN
       WITH ReservEntry DO
@@ -3045,6 +2880,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE MarkReservConnection@35(VAR ReservEntry@1001 : Record 337;TargetReservEntry@1002 : Record 337) ReservedQuantity@1000 : Decimal;
     VAR
       ReservEntry2@1003 : Record 337;
@@ -3081,6 +2917,7 @@
       EXIT(FALSE);
     END;
 
+    [External]
     PROCEDURE IssueActionMessage@37(VAR SurplusEntry@1000 : Record 337;UseGlobalSettings@1001 : Boolean;AllDeletedEntry@1002 : Record 337);
     VAR
       ReservEntry@1003 : Record 337;
@@ -3152,7 +2989,7 @@
           SurplusEntry.Binding::"Order-to-Order":
             BEGIN
               ReservEntry3 := SurplusEntry;
-              SetPointerFilter(ReservEntry3);
+              ReservEntry3.SetPointerFilter;
               ReservEntry3.SETRANGE(
                 "Reservation Status",ReservEntry3."Reservation Status"::Reservation,ReservEntry3."Reservation Status"::Tracking);
               ReservEntry3.SETRANGE(Binding,ReservEntry3.Binding::"Order-to-Order");
@@ -3213,7 +3050,7 @@
         ActionMessageEntry."Reservation Entry" := SurplusEntry."Entry No.";
       END;
 
-      SetPointerFilter(ReservEntry2);
+      ReservEntry2.SetPointerFilter;
       ReservEntry2.SETRANGE(
         "Reservation Status",ReservEntry2."Reservation Status"::Reservation,ReservEntry2."Reservation Status"::Tracking);
 
@@ -3256,6 +3093,7 @@
         ActionMessageEntry."Entry No." += 1;
     END;
 
+    [External]
     PROCEDURE ModifyActionMessage@38(RelatedToEntryNo@1000 : Integer;Quantity@1001 : Decimal;Delete@1002 : Boolean);
     BEGIN
       ActionMessageEntry.RESET;
@@ -3277,6 +3115,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE FindDate@43(VAR ReservEntry@1000 : Record 337;Which@1001 : 'Earliest Shipment,Latest Receipt';ReturnRecord@1002 : Boolean) : Date;
     VAR
       ReservEntry2@1003 : Record 337;
@@ -3330,7 +3169,7 @@
           EXIT;
 
       FilterReservEntry := CalcReservEntry2;
-      SetPointerFilter(FilterReservEntry);
+      FilterReservEntry.SetPointerFilter;
 
       IF NOT FilterReservEntry.FINDFIRST THEN
         EXIT;
@@ -3352,6 +3191,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE ClearActionMessageReferences@46();
     VAR
       ActionMessageEntry2@1000 : Record 99000849;
@@ -3375,11 +3215,13 @@
         UNTIL ActionMessageEntry.NEXT = 0;
     END;
 
+    [External]
     PROCEDURE SetItemTrackingHandling@10(Mode@1000 : 'None,Allow deletion,Match');
     BEGIN
       ItemTrackingHandling := Mode;
     END;
 
+    [External]
     PROCEDURE DeleteItemTrackingConfirm@65() : Boolean;
     BEGIN
       IF NOT ItemTrackingExist(CalcReservEntry2) THEN
@@ -3400,12 +3242,14 @@
       EXIT(NOT ReservEntry2.ISEMPTY);
     END;
 
+    [External]
     PROCEDURE SetSerialLotNo@17(SerialNo@1001 : Code[20];LotNo@1000 : Code[20]);
     BEGIN
       CalcReservEntry."Serial No." := SerialNo;
       CalcReservEntry."Lot No." := LotNo;
     END;
 
+    [External]
     PROCEDURE SetMatchFilter@51(VAR ReservEntry@1000 : Record 337;VAR FilterReservEntry@1001 : Record 337;SearchForSupply@1002 : Boolean;AvailabilityDate@1003 : Date);
     BEGIN
       FilterReservEntry.RESET;
@@ -3428,6 +3272,7 @@
       FilterReservEntry.SETRANGE(Positive,SearchForSupply);
     END;
 
+    [External]
     PROCEDURE LookupLine@59(SourceType@1005 : Integer;SourceSubtype@1004 : Integer;SourceID@1003 : Code[20];SourceBatchName@1002 : Code[10];SourceProdOrderLine@1001 : Integer;SourceRefNo@1000 : Integer);
     VAR
       ItemLedgEntry@1020 : Record 32;
@@ -3542,6 +3387,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE LookupDocument@58(SourceType@1005 : Integer;SourceSubtype@1004 : Integer;SourceID@1003 : Code[20];SourceBatchName@1002 : Code[10];SourceProdOrderLine@1001 : Integer;SourceRefNo@1000 : Integer);
     VAR
       SalesHeader@1019 : Record 36;
@@ -3812,6 +3658,7 @@
       CreateReservEntry2.CreateRemainingReservEntry(SurplusEntry,QtyToSave,QtyToSaveBase);
     END;
 
+    [External]
     PROCEDURE CalcIsAvailTrackedQtyInBin@61(ItemNo@1000 : Code[20];BinCode@1001 : Code[20];LocationCode@1002 : Code[10];VariantCode@1015 : Code[10];SourceType@1013 : Integer;SourceSubtype@1012 : Integer;SourceID@1011 : Code[20];SourceBatchName@1010 : Code[10];SourceProdOrderLine@1009 : Integer;SourceRefNo@1008 : Integer) : Boolean;
     VAR
       ReservationEntry@1007 : Record 337;
@@ -3823,14 +3670,10 @@
       ItemTrackingMgt.CheckWhseItemTrkgSetup(ItemNo,WhseSNRequired,WhseLNRequired,FALSE);
       IF NOT (WhseSNRequired OR WhseLNRequired) OR (BinCode = '') THEN
         EXIT(TRUE);
-      ReservationEntry.SETRANGE("Source Type",SourceType);
-      ReservationEntry.SETRANGE("Source Subtype",SourceSubtype);
-      ReservationEntry.SETRANGE("Source ID",SourceID);
-      ReservationEntry.SETRANGE("Source Batch Name",SourceBatchName);
-      ReservationEntry.SETRANGE("Source Prod. Order Line",SourceProdOrderLine);
-      ReservationEntry.SETRANGE("Source Ref. No.",SourceRefNo);
-      ReservationEntry.SETRANGE(Positive,FALSE);
 
+      ReservationEntry.SetSourceFilter(SourceType,SourceSubtype,SourceID,SourceRefNo,FALSE);
+      ReservationEntry.SetSourceFilter2(SourceBatchName,SourceProdOrderLine);
+      ReservationEntry.SETRANGE(Positive,FALSE);
       IF ReservationEntry.FINDSET THEN
         REPEAT
           IF ReservEntryPositiveTypeIsItemLedgerEntry(ReservationEntry."Entry No.") THEN BEGIN
@@ -3898,10 +3741,7 @@
       WhseAvailMgt@1004 : Codeunit 7314;
     BEGIN
       WITH ReservEntry DO BEGIN
-        SETRANGE("Source Type",SourceType);
-        SETRANGE("Source Subtype",SourceSubtype);
-        SETRANGE("Source ID",SourceID);
-        SETRANGE("Source Ref. No.",SourceRefNo);
+        SetSourceFilter(SourceType,SourceSubtype,SourceID,SourceRefNo,FALSE);
         SETRANGE("Source Prod. Order Line",SourceProdOrderLine);
         SETRANGE("Reservation Status","Reservation Status"::Reservation);
         CALCSUMS("Quantity (Base)");
@@ -3940,6 +3780,7 @@
       EXIT(TRUE);
     END;
 
+    [External]
     PROCEDURE DeleteDocumentReservation@68(TableID@1002 : Integer;DocType@1003 : Option;DocNo@1004 : Code[20];HideValidationDialog@1005 : Boolean);
     VAR
       ReservEntry@1001 : Record 337;
@@ -3981,6 +3822,16 @@
             ReservEntry2.MODIFY;
           UNTIL NEXT = 0;
       END;
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterCalcReservation@128(VAR ReservEntry@1000 : Record 337;VAR ItemLedgEntry@1001 : Record 32;VAR ResSummEntryNo@1002 : Integer;VAR QtyThisLine@1003 : Decimal);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeCreateReservation@129(VAR TrkgSpec@1000 : Record 336;VAR ReservEntry@1001 : Record 337;VAR ItemLedgEntry@1002 : Record 32);
+    BEGIN
     END;
 
     BEGIN

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -125,7 +125,7 @@
                                                               ENU=Avg.Calcd. Current Value (LCY)];
                                                    Editable=No;
                                                    AutoFormatType=1 }
-    { 10  ;   ;Salesperson Filter  ;Code10        ;FieldClass=FlowFilter;
+    { 10  ;   ;Salesperson Filter  ;Code20        ;FieldClass=FlowFilter;
                                                    TableRelation=Salesperson/Purchaser;
                                                    CaptionML=[DEU=Verkäuferfilter;
                                                               ENU=Salesperson Filter] }
@@ -173,15 +173,15 @@
                                                    TableRelation=Contact WHERE (Type=CONST(Company));
                                                    CaptionML=[DEU=Filter Kontaktunternehmen;
                                                               ENU=Contact Company Filter] }
-    { 21  ;   ;To-do Status Filter ;Option        ;FieldClass=FlowFilter;
+    { 21  ;   ;Task Status Filter  ;Option        ;FieldClass=FlowFilter;
                                                    CaptionML=[DEU=Aufgabenstatusfilter;
-                                                              ENU=To-do Status Filter];
+                                                              ENU=Task Status Filter];
                                                    OptionCaptionML=[DEU=Nicht begonnen,In Bearbeitung,Erledigt,Warten,Zurückgestellt;
                                                                     ENU=Not Started,In Progress,Completed,Waiting,Postponed];
                                                    OptionString=Not Started,In Progress,Completed,Waiting,Postponed }
-    { 22  ;   ;To-do Closed Filter ;Boolean       ;FieldClass=FlowFilter;
-                                                   CaptionML=[DEU=Abgeschlossene Aufgaben Filter;
-                                                              ENU=To-do Closed Filter] }
+    { 22  ;   ;Task Closed Filter  ;Boolean       ;FieldClass=FlowFilter;
+                                                   CaptionML=[DEU=Filter für abgeschlossene Aufgabe;
+                                                              ENU=Task Closed Filter] }
     { 23  ;   ;Priority Filter     ;Option        ;FieldClass=FlowFilter;
                                                    CaptionML=[DEU=Prioritätenfilter;
                                                               ENU=Priority Filter];
@@ -192,19 +192,19 @@
                                                    TableRelation=Team;
                                                    CaptionML=[DEU=Teamfilter;
                                                               ENU=Team Filter] }
-    { 25  ;   ;No. of To-dos       ;Integer       ;FieldClass=FlowField;
+    { 25  ;   ;No. of Tasks        ;Integer       ;FieldClass=FlowField;
                                                    CalcFormula=Count(To-do WHERE (Date=FIELD(Date Filter),
                                                                                   Salesperson Code=FIELD(Salesperson Filter),
                                                                                   Team Code=FIELD(Team Filter),
                                                                                   Campaign No.=FIELD(Campaign Filter),
                                                                                   Contact No.=FIELD(Contact Filter),
                                                                                   Contact Company No.=FIELD(Contact Company Filter),
-                                                                                  Status=FIELD(To-do Status Filter),
-                                                                                  Closed=FIELD(To-do Closed Filter),
+                                                                                  Status=FIELD(Task Status Filter),
+                                                                                  Closed=FIELD(Task Closed Filter),
                                                                                   Priority=FIELD(Priority Filter),
-                                                                                  System To-do Type=FIELD(System To-do Type Filter)));
-                                                   CaptionML=[DEU=Anzahl Aufgaben;
-                                                              ENU=No. of To-dos];
+                                                                                  System To-do Type=FIELD(System Task Type Filter)));
+                                                   CaptionML=[DEU=Anzahl der Aufgaben;
+                                                              ENU=No. of Tasks];
                                                    Editable=No }
     { 26  ;   ;Estimated Value Filter;Decimal     ;FieldClass=FlowFilter;
                                                    CaptionML=[DEU=Erwarteter Wert Filter;
@@ -224,9 +224,9 @@
                                                    TableRelation="Close Opportunity Code";
                                                    CaptionML=[DEU=Verkaufschancenabschlussfilter;
                                                               ENU=Close Opportunity Filter] }
-    { 30  ;   ;System To-do Type Filter;Option    ;FieldClass=FlowFilter;
-                                                   CaptionML=[DEU=Systemaufgabenartfilter;
-                                                              ENU=System To-do Type Filter];
+    { 30  ;   ;System Task Type Filter;Option     ;FieldClass=FlowFilter;
+                                                   CaptionML=[DEU=Filter für Systemaufgabentyp;
+                                                              ENU=System Task Type Filter];
                                                    OptionCaptionML=[DEU=Organisator,Teilnehmer Verkäufer,Teilnehmer Kontakt,Team;
                                                                     ENU=Organizer,Salesperson Attendee,Contact Attendee,Team];
                                                    OptionString=Organizer,Salesperson Attendee,Contact Attendee,Team }

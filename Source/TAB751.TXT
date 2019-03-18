@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=04.08.17;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00.00.17972;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -61,9 +61,9 @@
 
                                                    CaptionML=[DEU=Kontoart;
                                                               ENU=Account Type];
-                                                   OptionCaptionML=[DEU=Sachkonto,Debitor,Kreditor,Bankkonto,Anlage,IC-Partner;
-                                                                    ENU=G/L Account,Customer,Vendor,Bank Account,Fixed Asset,IC Partner];
-                                                   OptionString=G/L Account,Customer,Vendor,Bank Account,Fixed Asset,IC Partner }
+                                                   OptionCaptionML=[DEU=Sachkonto,Debitor,Kreditor,Bankkonto,Anlage,IC-Partner,Mitarbeiter;
+                                                                    ENU=G/L Account,Customer,Vendor,Bank Account,Fixed Asset,IC Partner,Employee];
+                                                   OptionString=G/L Account,Customer,Vendor,Bank Account,Fixed Asset,IC Partner,Employee }
     { 4   ;   ;Account No.         ;Code20        ;TableRelation=IF (Account Type=CONST(G/L Account)) "G/L Account"
                                                                  ELSE IF (Account Type=CONST(Customer)) Customer
                                                                  ELSE IF (Account Type=CONST(Vendor)) Vendor
@@ -367,7 +367,7 @@
 
                                                    CaptionML=[DEU=Rech. an/Zahlung an Nr.;
                                                               ENU=Bill-to/Pay-to No.] }
-    { 23  ;   ;Posting Group       ;Code10        ;TableRelation=IF (Account Type=CONST(Customer)) "Customer Posting Group"
+    { 23  ;   ;Posting Group       ;Code20        ;TableRelation=IF (Account Type=CONST(Customer)) "Customer Posting Group"
                                                                  ELSE IF (Account Type=CONST(Vendor)) "Vendor Posting Group"
                                                                  ELSE IF (Account Type=CONST(Fixed Asset)) "FA Posting Group";
                                                    CaptionML=[DEU=Buchungsgruppe;
@@ -389,7 +389,7 @@
                                                    CaptionML=[DEU=Shortcutdimensionscode 2;
                                                               ENU=Shortcut Dimension 2 Code];
                                                    CaptionClass='1,2,2' }
-    { 26  ;   ;Salespers./Purch. Code;Code10      ;TableRelation=Salesperson/Purchaser;
+    { 26  ;   ;Salespers./Purch. Code;Code20      ;TableRelation=Salesperson/Purchaser;
                                                    OnValidate=BEGIN
                                                                 CreateDim(
                                                                   DATABASE::"Salesperson/Purchaser","Salespers./Purch. Code",
@@ -521,7 +521,7 @@
                                                    OptionCaptionML=[DEU=" ,Einkauf,Verkauf,Ausgleich";
                                                                     ENU=" ,Purchase,Sale,Settlement"];
                                                    OptionString=[ ,Purchase,Sale,Settlement] }
-    { 58  ;   ;Gen. Bus. Posting Group;Code10     ;TableRelation="Gen. Business Posting Group";
+    { 58  ;   ;Gen. Bus. Posting Group;Code20     ;TableRelation="Gen. Business Posting Group";
                                                    OnValidate=VAR
                                                                 GenBusPostingGrp@1000 : Record 250;
                                                               BEGIN
@@ -534,7 +534,7 @@
 
                                                    CaptionML=[DEU=Geschäftsbuchungsgruppe;
                                                               ENU=Gen. Bus. Posting Group] }
-    { 59  ;   ;Gen. Prod. Posting Group;Code10    ;TableRelation="Gen. Product Posting Group";
+    { 59  ;   ;Gen. Prod. Posting Group;Code20    ;TableRelation="Gen. Product Posting Group";
                                                    OnValidate=VAR
                                                                 GenProdPostingGrp@1000 : Record 251;
                                                               BEGIN
@@ -594,9 +594,9 @@
 
                                                    CaptionML=[DEU=Gegenkontoart;
                                                               ENU=Bal. Account Type];
-                                                   OptionCaptionML=[DEU=Sachkonto,Debitor,Kreditor,Bankkonto,Anlage,IC-Partner;
-                                                                    ENU=G/L Account,Customer,Vendor,Bank Account,Fixed Asset,IC Partner];
-                                                   OptionString=G/L Account,Customer,Vendor,Bank Account,Fixed Asset,IC Partner }
+                                                   OptionCaptionML=[DEU=Sachkonto,Debitor,Kreditor,Bankkonto,Anlage,IC-Partner,Mitarbeiter;
+                                                                    ENU=G/L Account,Customer,Vendor,Bank Account,Fixed Asset,IC Partner,Employee];
+                                                   OptionString=G/L Account,Customer,Vendor,Bank Account,Fixed Asset,IC Partner,Employee }
     { 64  ;   ;Bal. Gen. Posting Type;Option      ;OnValidate=BEGIN
                                                                 IF "Bal. Account Type" IN ["Bal. Account Type"::Customer,"Bal. Account Type"::Vendor,"Bal. Account Type"::"Bank Account"] THEN
                                                                   TESTFIELD("Bal. Gen. Posting Type","Bal. Gen. Posting Type"::" ");
@@ -611,7 +611,7 @@
                                                    OptionCaptionML=[DEU=" ,Einkauf,Verkauf,Ausgleich";
                                                                     ENU=" ,Purchase,Sale,Settlement"];
                                                    OptionString=[ ,Purchase,Sale,Settlement] }
-    { 65  ;   ;Bal. Gen. Bus. Posting Group;Code10;TableRelation="Gen. Business Posting Group";
+    { 65  ;   ;Bal. Gen. Bus. Posting Group;Code20;TableRelation="Gen. Business Posting Group";
                                                    OnValidate=VAR
                                                                 GenBusPostingGrp@1000 : Record 250;
                                                               BEGIN
@@ -624,7 +624,7 @@
 
                                                    CaptionML=[DEU=Gegenkonto Geschäftsbuchungsgr;
                                                               ENU=Bal. Gen. Bus. Posting Group] }
-    { 66  ;   ;Bal. Gen. Prod. Posting Group;Code10;
+    { 66  ;   ;Bal. Gen. Prod. Posting Group;Code20;
                                                    TableRelation="Gen. Product Posting Group";
                                                    OnValidate=VAR
                                                                 GenProdPostingGrp@1000 : Record 251;
@@ -865,7 +865,7 @@
 
                                                    CaptionML=[DEU=Herkunftsnr.;
                                                               ENU=Source No.] }
-    { 80  ;   ;Posting No. Series  ;Code10        ;TableRelation="No. Series";
+    { 80  ;   ;Posting No. Series  ;Code20        ;TableRelation="No. Series";
                                                    CaptionML=[DEU=Buchungsnr.-Serie;
                                                               ENU=Posting No. Series] }
     { 82  ;   ;Tax Area Code       ;Code20        ;TableRelation="Tax Area";
@@ -877,7 +877,7 @@
                                                               ENU=Tax Area Code] }
     { 83  ;   ;Tax Liable          ;Boolean       ;CaptionML=[DEU=Steuerpflichtig;
                                                               ENU=Tax Liable] }
-    { 84  ;   ;Tax Group Code      ;Code10        ;TableRelation="Tax Group";
+    { 84  ;   ;Tax Group Code      ;Code20        ;TableRelation="Tax Group";
                                                    OnValidate=BEGIN
                                                                 VALIDATE("VAT %");
                                                               END;
@@ -899,7 +899,7 @@
 
                                                    CaptionML=[DEU=Gegenkonto Steuerpflichtig;
                                                               ENU=Bal. Tax Liable] }
-    { 88  ;   ;Bal. Tax Group Code ;Code10        ;TableRelation="Tax Group";
+    { 88  ;   ;Bal. Tax Group Code ;Code20        ;TableRelation="Tax Group";
                                                    OnValidate=BEGIN
                                                                 VALIDATE("VAT %");
                                                               END;
@@ -913,7 +913,7 @@
 
                                                    CaptionML=[DEU=Gegenkonto Verbrauchssteuer;
                                                               ENU=Bal. Use Tax] }
-    { 90  ;   ;VAT Bus. Posting Group;Code10      ;TableRelation="VAT Business Posting Group";
+    { 90  ;   ;VAT Bus. Posting Group;Code20      ;TableRelation="VAT Business Posting Group";
                                                    OnValidate=BEGIN
                                                                 IF "Account Type" IN ["Account Type"::Customer,"Account Type"::Vendor,"Account Type"::"Bank Account"] THEN
                                                                   TESTFIELD("VAT Bus. Posting Group",'');
@@ -923,7 +923,7 @@
 
                                                    CaptionML=[DEU=MwSt.-Geschäftsbuchungsgruppe;
                                                               ENU=VAT Bus. Posting Group] }
-    { 91  ;   ;VAT Prod. Posting Group;Code10     ;TableRelation="VAT Product Posting Group";
+    { 91  ;   ;VAT Prod. Posting Group;Code20     ;TableRelation="VAT Product Posting Group";
                                                    OnValidate=BEGIN
                                                                 IF "Account Type" IN ["Account Type"::Customer,"Account Type"::Vendor,"Account Type"::"Bank Account"] THEN
                                                                   TESTFIELD("VAT Prod. Posting Group",'');
@@ -940,15 +940,9 @@
                                                                     "VAT Calculation Type"::"Full VAT":
                                                                       CASE "Gen. Posting Type" OF
                                                                         "Gen. Posting Type"::Sale:
-                                                                          BEGIN
-                                                                            VATPostingSetup.TESTFIELD("Sales VAT Account");
-                                                                            TESTFIELD("Account No.",VATPostingSetup."Sales VAT Account");
-                                                                          END;
+                                                                          TESTFIELD("Account No.",VATPostingSetup.GetSalesAccount(FALSE));
                                                                         "Gen. Posting Type"::Purchase:
-                                                                          BEGIN
-                                                                            VATPostingSetup.TESTFIELD("Purchase VAT Account");
-                                                                            TESTFIELD("Account No.",VATPostingSetup."Purchase VAT Account");
-                                                                          END;
+                                                                          TESTFIELD("Account No.",VATPostingSetup.GetPurchAccount(FALSE));
                                                                       END;
                                                                   END;
                                                                 END;
@@ -957,7 +951,7 @@
 
                                                    CaptionML=[DEU=MwSt.-Produktbuchungsgruppe;
                                                               ENU=VAT Prod. Posting Group] }
-    { 92  ;   ;Bal. VAT Bus. Posting Group;Code10 ;TableRelation="VAT Business Posting Group";
+    { 92  ;   ;Bal. VAT Bus. Posting Group;Code20 ;TableRelation="VAT Business Posting Group";
                                                    OnValidate=BEGIN
                                                                 IF "Bal. Account Type" IN
                                                                    ["Bal. Account Type"::Customer,"Bal. Account Type"::Vendor,"Bal. Account Type"::"Bank Account"]
@@ -969,7 +963,7 @@
 
                                                    CaptionML=[DEU=Gegenkto. MwSt.-Gesch.-Buch.-G;
                                                               ENU=Bal. VAT Bus. Posting Group] }
-    { 93  ;   ;Bal. VAT Prod. Posting Group;Code10;TableRelation="VAT Product Posting Group";
+    { 93  ;   ;Bal. VAT Prod. Posting Group;Code20;TableRelation="VAT Product Posting Group";
                                                    OnValidate=BEGIN
                                                                 IF "Bal. Account Type" IN
                                                                    ["Bal. Account Type"::Customer,"Bal. Account Type"::Vendor,"Bal. Account Type"::"Bank Account"]
@@ -988,15 +982,9 @@
                                                                     "Bal. VAT Calculation Type"::"Full VAT":
                                                                       CASE "Bal. Gen. Posting Type" OF
                                                                         "Bal. Gen. Posting Type"::Sale:
-                                                                          BEGIN
-                                                                            VATPostingSetup.TESTFIELD("Sales VAT Account");
-                                                                            TESTFIELD("Bal. Account No.",VATPostingSetup."Sales VAT Account");
-                                                                          END;
+                                                                          TESTFIELD("Bal. Account No.",VATPostingSetup.GetSalesAccount(FALSE));
                                                                         "Bal. Gen. Posting Type"::Purchase:
-                                                                          BEGIN
-                                                                            VATPostingSetup.TESTFIELD("Purchase VAT Account");
-                                                                            TESTFIELD("Bal. Account No.",VATPostingSetup."Purchase VAT Account");
-                                                                          END;
+                                                                          TESTFIELD("Bal. Account No.",VATPostingSetup.GetPurchAccount(FALSE));
                                                                       END;
                                                                   END;
                                                                 END;
@@ -1117,22 +1105,26 @@
         "Amount (LCY)" := Amount;
     END;
 
+    [External]
     PROCEDURE ValidateShortcutDimCode@14(FieldNumber@1000 : Integer;VAR ShortcutDimCode@1001 : Code[20]);
     BEGIN
       DimMgt.ValidateShortcutDimValues(FieldNumber,ShortcutDimCode,"Dimension Set ID");
     END;
 
+    [External]
     PROCEDURE LookupShortcutDimCode@18(FieldNumber@1000 : Integer;VAR ShortcutDimCode@1001 : Code[20]);
     BEGIN
       DimMgt.LookupDimValueCode(FieldNumber,ShortcutDimCode);
       DimMgt.ValidateShortcutDimValues(FieldNumber,ShortcutDimCode,"Dimension Set ID");
     END;
 
+    [External]
     PROCEDURE ShowShortcutDimCode@15(VAR ShortcutDimCode@1000 : ARRAY [8] OF Code[20]);
     BEGIN
       DimMgt.GetShortcutDimensions("Dimension Set ID",ShortcutDimCode);
     END;
 
+    [External]
     PROCEDURE ShowDimensions@1();
     BEGIN
       "Dimension Set ID" :=
@@ -1279,11 +1271,13 @@
       No[4] := No4;
       TableID[5] := Type5;
       No[5] := No5;
+      OnAfterCreateDimTableIDs(Rec,CurrFieldNo,TableID,No);
+
       "Shortcut Dimension 1 Code" := '';
       "Shortcut Dimension 2 Code" := '';
       "Dimension Set ID" :=
-        DimMgt.GetDefaultDimID(
-          TableID,No,"Source Code","Shortcut Dimension 1 Code","Shortcut Dimension 2 Code",0,0);
+        DimMgt.GetRecDefaultDimID(
+          Rec,CurrFieldNo,TableID,No,"Source Code","Shortcut Dimension 1 Code","Shortcut Dimension 2 Code",0,0);
     END;
 
     LOCAL PROCEDURE GetDefaultICPartnerGLAccNo@1058() : Code[20];
@@ -1612,6 +1606,11 @@
       "Bal. VAT Bus. Posting Group" := '';
       "Bal. VAT Prod. Posting Group" := '';
       "IC Partner Code" := "Bal. Account No.";
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterCreateDimTableIDs@138(VAR StandardGenJournalLine@1000 : Record 751;FieldNo@1001 : Integer;TableID@1003 : ARRAY [10] OF Integer;No@1002 : ARRAY [10] OF Code[20]);
+    BEGIN
     END;
 
     BEGIN

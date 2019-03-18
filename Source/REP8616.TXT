@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -106,6 +106,7 @@
       WithDataOnly@1005 : Boolean;
       Text001@1009 : TextConst 'DEU=Paket ist nicht festgelegt.;ENU=Package is not set.';
 
+    [External]
     PROCEDURE Set@2(NewPackageCode@1001 : Code[20]);
     BEGIN
       PackageCode := NewPackageCode;

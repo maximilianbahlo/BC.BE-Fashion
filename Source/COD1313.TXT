@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=28.04.17;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00.00.16585;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -85,6 +85,7 @@
       ErrorType@1024 : 'IsPaid,VendorBlocked,ItemBlocked,AccountBlocked,IsCorrected,IsCorrective,SerieNumInv,SerieNumCM,SerieNumPostCM,ItemIsReturned,FromOrder,PostingNotAllowed,LineFromOrder,WrongItemType,LineFromJob,DimErr,DimCombErr,DimCombHeaderErr,ExtDocErr,InventoryPostClosed';
       WrongDocumentTypeForCopyDocumentErr@1043 : TextConst 'DEU=Sie können diesen Belegtyp nicht korrigieren oder stornieren.;ENU=You cannot correct or cancel this type of document.';
 
+    [Internal]
     PROCEDURE CancelPostedInvoice@4(VAR PurchInvHeader@1000 : Record 122) : Boolean;
     BEGIN
       CancellingOnly := TRUE;
@@ -137,11 +138,13 @@
       CopyDocMgt.CopyPurchaseDocForInvoiceCancelling(PurchInvHeader."No.",PurchaseHeader);
     END;
 
+    [External]
     PROCEDURE CreateCreditMemoCopyDocument@11(VAR PurchInvHeader@1001 : Record 122;VAR PurchaseHeader@1000 : Record 38);
     BEGIN
       CreateCopyDocument(PurchInvHeader,PurchaseHeader,PurchaseHeader."Document Type"::"Credit Memo",FALSE);
     END;
 
+    [Internal]
     PROCEDURE CancelPostedInvoiceStartNewInvoice@1(VAR PurchInvHeader@1000 : Record 122;VAR PurchaseHeader@1002 : Record 38);
     BEGIN
       CancellingOnly := FALSE;
@@ -152,6 +155,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE TestCorrectInvoiceIsAllowed@5(VAR PurchInvHeader@1000 : Record 122;Cancelling@1001 : Boolean);
     BEGIN
       CancellingOnly := Cancelling;
@@ -234,9 +238,7 @@
                 ErrorHelperLine(ErrorType::LineFromOrder,PurchInvLine);
             END;
 
-            IF (NOT (PurchInvLine.Type IN [PurchInvLine.Type::" ",PurchInvLine.Type::Item])) AND
-               NotInvRndAccount(PurchInvHeader."Vendor Posting Group",PurchInvLine)
-            THEN
+            IF (NOT PurchInvLine.IsCancellationSupported) AND NotInvRndAccount(PurchInvHeader."Vendor Posting Group",PurchInvLine) THEN
               ErrorHelperLine(ErrorType::WrongItemType,PurchInvLine);
 
             IF PurchInvLine.Type = PurchInvLine.Type::Item THEN BEGIN
@@ -382,7 +384,7 @@
       END;
     END;
 
-    LOCAL PROCEDURE TestVendorPostingGroup@27(PurchInvLine@1000 : Record 123;VendorPostingGr@1002 : Code[10]);
+    LOCAL PROCEDURE TestVendorPostingGroup@27(PurchInvLine@1000 : Record 123;VendorPostingGr@1002 : Code[20]);
     VAR
       VendorPostingGroup@1001 : Record 93;
     BEGIN
@@ -431,7 +433,7 @@
       EXIT(PurchCrMemoHdr.ISEMPTY);
     END;
 
-    LOCAL PROCEDURE NotInvRndAccount@19(VendorPostingGroupCode@1000 : Code[10];PurchInvLine@1003 : Record 123) : Boolean;
+    LOCAL PROCEDURE NotInvRndAccount@19(VendorPostingGroupCode@1000 : Code[20];PurchInvLine@1003 : Record 123) : Boolean;
     VAR
       VendorPostingGroup@1001 : Record 93;
     BEGIN

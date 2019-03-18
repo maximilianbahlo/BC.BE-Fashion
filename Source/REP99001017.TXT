@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=27.10.17;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00.00.18976;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -116,6 +116,9 @@
                   Name=MPS;
                   CaptionML=[DEU=Prod.-Programmplanung;
                              ENU=MPS];
+                  ToolTipML=[DEU="Gibt an, ob ein Masterproduktionsplan (MPS), basierend auf unabhängiger Nachfrage, berechnet werden soll. ";
+                             ENU="Specifies whether to calculate a master production schedule (MPS) based on independent demand. "];
+                  ApplicationArea=#Planning;
                   SourceExpr=MPS;
                   OnValidate=BEGIN
                                IF NOT MfgSetup."Combined MPS/MRP Calculation" THEN
@@ -130,6 +133,9 @@
                   Name=MRP;
                   CaptionML=[DEU=Nettobedarf;
                              ENU=MRP];
+                  ToolTipML=[DEU=Gibt an, ob ein Nettobedarf berechnet werden soll, der unabhängige Nachfrage berechnet, die auf dem Masterproduktionsplan basiert.;
+                             ENU=Specifies whether to calculate an MRP, which will calculate dependent demand that is based on the MPS.];
+                  ApplicationArea=#Planning;
                   SourceExpr=MRP;
                   OnValidate=BEGIN
                                IF NOT MfgSetup."Combined MPS/MRP Calculation" THEN
@@ -144,33 +150,51 @@
                   Name=StartingDate;
                   CaptionML=[DEU=Startdatum;
                              ENU=Starting Date];
+                  ToolTipML=[DEU=Gibt das Datum an, das für neue Aufträge verwendet werden soll. Anhand dieses Datums wird der Lagerbestand bewertet.;
+                             ENU=Specifies the date to use for new orders. This date is used to evaluate the inventory.];
+                  ApplicationArea=#Planning;
                   SourceExpr=FromDate }
 
       { 3   ;2   ;Field     ;
                   Name=EndingDate;
                   CaptionML=[DEU=Enddatum;
                              ENU=Ending Date];
+                  ToolTipML=[DEU=Gibt das Datum an, an dem die Planungsperiode endet. Der Bedarf wird nach diesem Datum nicht einbezogen.;
+                             ENU=Specifies the date where the planning period ends. Demand is not included beyond this date.];
+                  ApplicationArea=#Planning;
                   SourceExpr=ToDate }
 
       { 16  ;2   ;Field     ;
                   CaptionML=[DEU=Abbrechen und ersten Fehler anzeigen;
                              ENU=Stop and Show First Error];
+                  ToolTipML=[DEU=Gibt an, ob der Planungslauf beendet wird, wenn ein Fehler auftritt. Wenn der Planungslauf beendet wird, wird eine Meldung mit Informationen über den ersten Fehler angezeigt.;
+                             ENU=Specifies whether to stop the planning run when it encounters an error. If the planning run stops, then a message is displayed with information about the first error.];
+                  ApplicationArea=#Planning;
                   SourceExpr=NoPlanningResiliency }
 
       { 5   ;2   ;Field     ;
                   CaptionML=[DEU=Planung verwenden;
                              ENU=Use Forecast];
+                  ToolTipML=[DEU=Gibt eine Planung an, die als Bedarf einbezogen werden soll, wenn die Planungsstapelverarbeitung ausgeführt wird.;
+                             ENU=Specifies a forecast that should be included as demand when running the planning batch job.];
+                  ApplicationArea=#Planning;
                   SourceExpr=UseForecast;
                   TableRelation="Production Forecast Name".Name }
 
       { 7   ;2   ;Field     ;
                   CaptionML=[DEU=Planung vorher ausschließen;
                              ENU=Exclude Forecast Before];
+                  ToolTipML=[DEU=Gibt an, wie viel der gewählten Planung in den Planungslauf einbezogen werden soll. Geben Sie ein Datum ein, vor dem kein Planungsbedarf einbezogen wird.;
+                             ENU=Specifies how much of the selected forecast to include in the planning run, by entering a date before which forecast demand is not included.];
+                  ApplicationArea=#Planning;
                   SourceExpr=ExcludeForecastBefore }
 
       { 2   ;2   ;Field     ;
                   CaptionML=[DEU=Planungsparameter für Ausnahmewarnungen berücksichtigen;
                              ENU=Respect Planning Parameters for Exception Warnings];
+                  ToolTipML=[DEU=Gibt an, ob die Planungszeilen mit Ausnahmewarnungen die Planungsparameter zum Artikel oder zur Lagerhaltungsdatenkarte berücksichtigen.;
+                             ENU=Specifies whether planning lines with Exception warnings will respect the planning parameters on the item or SKU card.];
+                  ApplicationArea=#Planning;
                   SourceExpr=RespectPlanningParm }
 
     }
@@ -208,6 +232,7 @@
       Text011@1000 : TextConst 'DEU=Nicht zu erkennender Fehler beim Planen von %1 %2. Berechnen Sie den Plan mit der Option "Abbruch und Fehler anzeigen" erneut.;ENU=An unidentified error occurred while planning %1 %2. Recalculate the plan with the option "Stop and Show Error".';
       RespectPlanningParm@1026 : Boolean;
 
+    [External]
     PROCEDURE SetTemplAndWorksheet@2(TemplateName@1000 : Code[10];WorksheetName@1001 : Code[10];Regenerative@1002 : Boolean);
     BEGIN
       CurrTemplateName := TemplateName;
@@ -215,6 +240,7 @@
       NetChange := NOT Regenerative;
     END;
 
+    [External]
     PROCEDURE InitializeRequest@3(NewFromDate@1001 : Date;NewToDate@1000 : Date;NewRespectPlanningParm@1002 : Boolean);
     BEGIN
       FromDate := NewFromDate;
@@ -227,8 +253,10 @@
         MRP := TRUE;
       END ELSE
         MRP := NOT MPS;
+      UseForecast := MfgSetup."Current Production Forecast";
     END;
 
+    [External]
     PROCEDURE OpenWindow@5();
     VAR
       Indentation@1000 : Integer;
@@ -249,6 +277,7 @@
         PADSTR(Item.FIELDCAPTION("No."),Indentation) + ' #3##########');
     END;
 
+    [External]
     PROCEDURE UpdateWindow@6();
     BEGIN
       Counter := Counter + 1;
@@ -257,6 +286,7 @@
       Window.UPDATE(3,Item."No.");
     END;
 
+    [External]
     PROCEDURE CloseWindow@1();
     BEGIN
       Window.CLOSE;

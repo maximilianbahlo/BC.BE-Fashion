@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -32,26 +32,31 @@
       AddingTestsBasedOnChurnMsg@1011 : TextConst '@@@={Locked};DEU=Adding %1 test codeunits based on churn @1@@@@@@@;ENU=Adding %1 test codeunits based on churn @1@@@@@@@';
       NoModifiedObjectsFoundMsg@1012 : TextConst '@@@={Locked};DEU=No modified objects found.;ENU=No modified objects found.';
 
+    [External]
     PROCEDURE SETPUBLISHMODE@1();
     BEGIN
       Mode := Mode::Publish;
     END;
 
+    [External]
     PROCEDURE SETTESTMODE@2();
     BEGIN
       Mode := Mode::Test;
     END;
 
+    [External]
     PROCEDURE ISPUBLISHMODE@3() : Boolean;
     BEGIN
       EXIT(Mode = Mode::Publish);
     END;
 
+    [External]
     PROCEDURE ISTESTMODE@4() : Boolean;
     BEGIN
       EXIT(Mode = Mode::Test);
     END;
 
+    [External]
     PROCEDURE DoesTestCodeunitExist@25(ID@1000 : Integer) : Boolean;
     VAR
       AllObjWithCaption@1001 : Record 2000000058;
@@ -63,6 +68,7 @@
       EXIT(NOT AllObjWithCaption.ISEMPTY);
     END;
 
+    [Internal]
     PROCEDURE GetTestCodeunitsSelection@11(CALTestSuite@1001 : Record 130400);
     VAR
       CALTestLine@1003 : Record 130401;
@@ -206,6 +212,7 @@
         LineNo := CALTestLine."Line No.";
     END;
 
+    [Internal]
     PROCEDURE CreateNewSuite@5(VAR NewSuiteName@1006 : Code[10]);
     VAR
       CALTestSuite@1001 : Record 130400;
@@ -240,6 +247,7 @@
       END;
     END;
 
+    [Internal]
     PROCEDURE AddTestCodeunits@10(CALTestSuite@1001 : Record 130400;VAR AllObjWithCaption@1000 : Record 2000000058);
     VAR
       TestLineNo@1002 : Integer;
@@ -256,6 +264,7 @@
       END;
     END;
 
+    [Internal]
     PROCEDURE AddMissingTestCodeunits@16(VAR TestCodeunitIds@1001 : Record 2000000026;TestSuiteName@1000 : Code[10]);
     VAR
       Object@1003 : Record 2000000001;
@@ -330,6 +339,7 @@
       EXIT(NOT CALTestLine.ISEMPTY);
     END;
 
+    [External]
     PROCEDURE ExtendTestCoverage@18(TestCodeunitId@1000 : Integer);
     VAR
       CodeCoverage@1001 : Record 2000000049;
@@ -373,6 +383,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE RunSelected@19(VAR CurrCALTestLine@1000 : Record 130401);
     VAR
       CALTestLine@1004 : Record 130401;
@@ -411,6 +422,7 @@
       RunSuite(CALTestLine,TRUE);
     END;
 
+    [External]
     PROCEDURE RunSuiteYesNo@9(VAR CurrCALTestLine@1003 : Record 130401);
     VAR
       CALTestLine@1001 : Record 130401;
@@ -434,6 +446,7 @@
       RunSuite(CALTestLine,TRUE);
     END;
 
+    [External]
     PROCEDURE RunSuite@8(VAR CALTestLine@1003 : Record 130401;IsTestMode@1004 : Boolean);
     VAR
       CALTestLine2@1002 : Record 130401;
@@ -474,6 +487,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE EnableTestToRun@26();
     VAR
       CALTestEnabledCodeunit@1001 : Record 130403;
@@ -490,6 +504,7 @@
         UNTIL AllObjWithCaption.NEXT = 0;
     END;
 
+    [Internal]
     PROCEDURE ExportTCM@24(FileName@1000 : Text);
     VAR
       CALTestCoverageMap@1003 : XMLport 130406;
@@ -511,6 +526,7 @@
       END;
     END;
 
+    [Internal]
     PROCEDURE ExportTestResults@27(FileName@1000 : Text;SkipPassed@1006 : Boolean;LastTestRun@1005 : Boolean);
     VAR
       CALExportTestResult@1003 : XMLport 130403;
@@ -533,6 +549,7 @@
       END;
     END;
 
+    [Internal]
     PROCEDURE ImportTestToRun@28(FileName@1001 : Text;Clean@1004 : Boolean);
     VAR
       CALTestEnabledCodeunit@1005 : Record 130403;

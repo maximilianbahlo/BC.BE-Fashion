@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=30.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00,FN7.02;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -23,7 +23,8 @@
       GLSetupRead@1004 : Boolean;
       SetOption@1006 : 'Initial,Previous,Same,Next,PreviousColumn,NextColumn';
 
-    PROCEDURE SetPeriodColumnSet@3(DateFilter@1012 : Text[1024];PeriodType@1013 : 'Day,Week,Month,Quarter,Year,Accounting Period';Direction@1010 : 'Backward,Forward';VAR FirstColumn@1009 : Date;VAR LastColumn@1007 : Date;NoOfColumns@1006 : Integer);
+    [Internal]
+    PROCEDURE SetPeriodColumnSet@3(DateFilter@1012 : Text;PeriodType@1013 : 'Day,Week,Month,Quarter,Year,Accounting Period';Direction@1010 : 'Backward,Forward';VAR FirstColumn@1009 : Date;VAR LastColumn@1007 : Date;NoOfColumns@1006 : Integer);
     VAR
       Period@1008 : Record 2000000007;
       PeriodFormMgt@1005 : Codeunit 359;
@@ -77,7 +78,8 @@
       END;
     END;
 
-    PROCEDURE SetDimColumnSet@17(DimensionCode@1003 : Code[20];DimFilter@1002 : Text;SetWanted@1008 : Option;VAR PKFirstRecInCurrSet@1010 : Text[1024];VAR FirstColumn@1007 : Text;VAR LastColumn@1006 : Text;NoOfColumns@1004 : Integer);
+    [External]
+    PROCEDURE SetDimColumnSet@17(DimensionCode@1003 : Code[20];DimFilter@1002 : Text;SetWanted@1008 : Option;VAR RecordPosition@1010 : Text;VAR FirstColumn@1007 : Text;VAR LastColumn@1006 : Text;NoOfColumns@1004 : Integer);
     VAR
       DimVal@1005 : Record 349;
       TmpFirstColumn@1001 : Text[1024];
@@ -92,7 +94,7 @@
         SetOption::Initial:
           BEGIN
             IF DimVal.FIND('-') THEN BEGIN
-              PKFirstRecInCurrSet := DimVal.GETPOSITION;
+              RecordPosition := DimVal.GETPOSITION;
               FirstColumn := DimVal.Code;
               TmpSteps := DimVal.NEXT(NoOfColumns - 1);
               LastColumn := DimVal.Code;
@@ -100,8 +102,8 @@
           END;
         SetOption::Same:
           BEGIN
-            IF PKFirstRecInCurrSet <> '' THEN BEGIN
-              DimVal.SETPOSITION(PKFirstRecInCurrSet);
+            IF RecordPosition <> '' THEN BEGIN
+              DimVal.SETPOSITION(RecordPosition);
               DimVal.FIND('=');
               FirstColumn := DimVal.Code;
               TmpSteps := DimVal.NEXT(NoOfColumns - 1);
@@ -110,11 +112,11 @@
           END;
         SetOption::Next:
           BEGIN
-            IF PKFirstRecInCurrSet <> '' THEN BEGIN
-              DimVal.SETPOSITION(PKFirstRecInCurrSet);
+            IF RecordPosition <> '' THEN BEGIN
+              DimVal.SETPOSITION(RecordPosition);
               DimVal.FIND('=');
               IF DimVal.NEXT(NoOfColumns) <> 0 THEN BEGIN
-                PKFirstRecInCurrSet := DimVal.GETPOSITION;
+                RecordPosition := DimVal.GETPOSITION;
                 TmpFirstColumn := DimVal.Code;
                 TmpSteps := DimVal.NEXT(NoOfColumns - 1);
                 TmpLastColumn := DimVal.Code;
@@ -123,34 +125,34 @@
                   LastColumn := TmpLastColumn;
                 END;
               END ELSE
-                SetDimColumnSet(DimensionCode,DimFilter,SetOption::Same,PKFirstRecInCurrSet,FirstColumn,LastColumn,NoOfColumns);
+                SetDimColumnSet(DimensionCode,DimFilter,SetOption::Same,RecordPosition,FirstColumn,LastColumn,NoOfColumns);
             END;
           END;
         SetOption::Previous:
           BEGIN
-            IF PKFirstRecInCurrSet <> '' THEN BEGIN
-              DimVal.SETPOSITION(PKFirstRecInCurrSet);
+            IF RecordPosition <> '' THEN BEGIN
+              DimVal.SETPOSITION(RecordPosition);
               DimVal.FIND('=');
               IF DimVal.NEXT(-1) <> 0 THEN BEGIN
                 TmpLastColumn := DimVal.Code;
                 TmpSteps := DimVal.NEXT(-NoOfColumns + 1);
-                PKFirstRecInCurrSet := DimVal.GETPOSITION;
+                RecordPosition := DimVal.GETPOSITION;
                 TmpFirstColumn := DimVal.Code;
                 IF TmpLastColumn <> FirstColumn THEN BEGIN
                   FirstColumn := TmpFirstColumn;
                   LastColumn := TmpLastColumn;
                 END;
               END ELSE
-                SetDimColumnSet(DimensionCode,DimFilter,SetOption::Same,PKFirstRecInCurrSet,FirstColumn,LastColumn,NoOfColumns);
+                SetDimColumnSet(DimensionCode,DimFilter,SetOption::Same,RecordPosition,FirstColumn,LastColumn,NoOfColumns);
             END;
           END;
         SetOption::NextColumn:
           BEGIN
-            IF PKFirstRecInCurrSet <> '' THEN BEGIN
-              DimVal.SETPOSITION(PKFirstRecInCurrSet);
+            IF RecordPosition <> '' THEN BEGIN
+              DimVal.SETPOSITION(RecordPosition);
               DimVal.FIND('=');
               IF DimVal.NEXT <> 0 THEN BEGIN
-                PKFirstRecInCurrSet := DimVal.GETPOSITION;
+                RecordPosition := DimVal.GETPOSITION;
                 TmpFirstColumn := DimVal.Code;
                 TmpSteps := DimVal.NEXT(NoOfColumns - 1);
                 TmpLastColumn := DimVal.Code;
@@ -159,16 +161,16 @@
                   LastColumn := TmpLastColumn;
                 END;
               END ELSE
-                SetDimColumnSet(DimensionCode,DimFilter,SetOption::Same,PKFirstRecInCurrSet,FirstColumn,LastColumn,NoOfColumns);
+                SetDimColumnSet(DimensionCode,DimFilter,SetOption::Same,RecordPosition,FirstColumn,LastColumn,NoOfColumns);
             END;
           END;
         SetOption::PreviousColumn:
           BEGIN
-            IF PKFirstRecInCurrSet <> '' THEN BEGIN
-              DimVal.SETPOSITION(PKFirstRecInCurrSet);
+            IF RecordPosition <> '' THEN BEGIN
+              DimVal.SETPOSITION(RecordPosition);
               DimVal.FIND('=');
               IF DimVal.NEXT(-1) <> 0 THEN BEGIN
-                PKFirstRecInCurrSet := DimVal.GETPOSITION;
+                RecordPosition := DimVal.GETPOSITION;
                 TmpFirstColumn := DimVal.Code;
                 TmpSteps := DimVal.NEXT(NoOfColumns - 1);
                 TmpLastColumn := DimVal.Code;
@@ -177,7 +179,7 @@
                   LastColumn := TmpLastColumn;
                 END;
               END ELSE
-                SetDimColumnSet(DimensionCode,DimFilter,SetOption::Same,PKFirstRecInCurrSet,FirstColumn,LastColumn,NoOfColumns);
+                SetDimColumnSet(DimensionCode,DimFilter,SetOption::Same,RecordPosition,FirstColumn,LastColumn,NoOfColumns);
             END;
           END;
       END;
@@ -186,7 +188,8 @@
         NoOfColumns := ABS(TmpSteps);
     END;
 
-    PROCEDURE DimToCaptions@9(VAR CaptionSet@1000 : ARRAY [32] OF Text[1024];VAR MatrixRecords@1007 : ARRAY [32] OF Record 367;DimensionCode@1001 : Text[30];FirstColumn@1003 : Text;LastColumn@1011 : Text;VAR NumberOfColumns@1006 : Integer;ShowColumnName@1008 : Boolean;VAR CaptionRange@1009 : Text[1024];DimensionValueFilter@1002 : Text);
+    [Internal]
+    PROCEDURE DimToCaptions@9(VAR CaptionSet@1000 : ARRAY [32] OF Text[80];VAR MatrixRecords@1007 : ARRAY [32] OF Record 367;DimensionCode@1001 : Code[20];FirstColumn@1003 : Text;LastColumn@1011 : Text;VAR NumberOfColumns@1006 : Integer;ShowColumnName@1008 : Boolean;VAR CaptionRange@1009 : Text;DimensionValueFilter@1002 : Text);
     VAR
       DimensionValue@1004 : Record 349;
       i@1005 : Integer;
@@ -219,16 +222,19 @@
         CaptionRange := CaptionSet[1];
     END;
 
-    PROCEDURE GenerateMatrixData@7(VAR RecRef@1000 : RecordRef;SetWanted@1008 : Option;MaximumSetLength@1001 : Integer;CaptionFieldNo@1002 : Integer;VAR PKFirstRecInCurrSet@1006 : Text[1024];VAR CaptionSet@1005 : ARRAY [32] OF Text[1024];VAR CaptionRange@1004 : Text[1024];VAR CurrSetLength@1007 : Integer);
+    [External]
+    PROCEDURE GenerateMatrixData@7(VAR RecRef@1000 : RecordRef;SetWanted@1008 : Option;MaximumSetLength@1001 : Integer;CaptionFieldNo@1002 : Integer;VAR RecordPosition@1006 : Text;VAR CaptionSet@1005 : ARRAY [32] OF Text[80];VAR CaptionRange@1004 : Text;VAR CurrSetLength@1007 : Integer);
     VAR
       Steps@1009 : Integer;
+      Caption@1003 : Text;
+      MaxCaptionLength@1010 : Integer;
     BEGIN
       CLEAR(CaptionSet);
       CaptionRange := '';
       CurrSetLength := 0;
 
       IF RecRef.ISEMPTY THEN BEGIN
-        PKFirstRecInCurrSet := '';
+        RecordPosition := '';
         EXIT;
       END;
 
@@ -237,7 +243,7 @@
           RecRef.FINDFIRST;
         SetOption::Previous:
           BEGIN
-            RecRef.SETPOSITION(PKFirstRecInCurrSet);
+            RecRef.SETPOSITION(RecordPosition);
             RecRef.GET(RecRef.RECORDID);
             Steps := RecRef.NEXT(-MaximumSetLength);
             IF NOT (Steps IN [-MaximumSetLength,0]) THEN
@@ -245,21 +251,21 @@
           END;
         SetOption::Same:
           BEGIN
-            RecRef.SETPOSITION(PKFirstRecInCurrSet);
+            RecRef.SETPOSITION(RecordPosition);
             RecRef.GET(RecRef.RECORDID);
           END;
         SetOption::Next:
           BEGIN
-            RecRef.SETPOSITION(PKFirstRecInCurrSet);
+            RecRef.SETPOSITION(RecordPosition);
             RecRef.GET(RecRef.RECORDID);
             IF NOT (RecRef.NEXT(MaximumSetLength) = MaximumSetLength) THEN BEGIN
-              RecRef.SETPOSITION(PKFirstRecInCurrSet);
+              RecRef.SETPOSITION(RecordPosition);
               RecRef.GET(RecRef.RECORDID);
             END;
           END;
         SetOption::PreviousColumn:
           BEGIN
-            RecRef.SETPOSITION(PKFirstRecInCurrSet);
+            RecRef.SETPOSITION(RecordPosition);
             RecRef.GET(RecRef.RECORDID);
             Steps := RecRef.NEXT(-1);
             IF NOT (Steps IN [-1,0]) THEN
@@ -267,20 +273,25 @@
           END;
         SetOption::NextColumn:
           BEGIN
-            RecRef.SETPOSITION(PKFirstRecInCurrSet);
+            RecRef.SETPOSITION(RecordPosition);
             RecRef.GET(RecRef.RECORDID);
             IF NOT (RecRef.NEXT(1) = 1) THEN BEGIN
-              RecRef.SETPOSITION(PKFirstRecInCurrSet);
+              RecRef.SETPOSITION(RecordPosition);
               RecRef.GET(RecRef.RECORDID);
             END;
           END;
       END;
 
-      PKFirstRecInCurrSet := RecRef.GETPOSITION;
+      RecordPosition := RecRef.GETPOSITION;
 
       REPEAT
         CurrSetLength := CurrSetLength + 1;
-        CaptionSet[CurrSetLength] := FORMAT(RecRef.FIELD(CaptionFieldNo).VALUE);
+        Caption := FORMAT(RecRef.FIELD(CaptionFieldNo).VALUE);
+        MaxCaptionLength := MAXSTRLEN(CaptionSet[CurrSetLength]);
+        IF STRLEN(Caption) <= MaxCaptionLength THEN
+          CaptionSet[CurrSetLength] := COPYSTR(Caption,1,MaxCaptionLength)
+        ELSE
+          CaptionSet[CurrSetLength] := COPYSTR(Caption,1,MaxCaptionLength - 3) + '...';
       UNTIL (CurrSetLength = MaximumSetLength) OR (RecRef.NEXT <> 1);
 
       IF CurrSetLength = 1 THEN
@@ -289,7 +300,8 @@
         CaptionRange := CaptionSet[1] + '..' + CaptionSet[CurrSetLength];
     END;
 
-    PROCEDURE GeneratePeriodMatrixData@1(SetWanted@1008 : Option;MaximumSetLength@1001 : Integer;UseNameForCaption@1002 : Boolean;PeriodType@1003 : 'Day,Week,Month,Quarter,Year,Accounting Period';DateFilter@1000 : Text;VAR PKFirstRecInCurrSet@1006 : Text[100];VAR CaptionSet@1005 : ARRAY [32] OF Text[200];VAR CaptionRange@1004 : Text[100];VAR CurrSetLength@1007 : Integer;VAR PeriodRecords@1011 : ARRAY [32] OF TEMPORARY Record 2000000007);
+    [External]
+    PROCEDURE GeneratePeriodMatrixData@1(SetWanted@1008 : Option;MaximumSetLength@1001 : Integer;UseNameForCaption@1002 : Boolean;PeriodType@1003 : 'Day,Week,Month,Quarter,Year,Accounting Period';DateFilter@1000 : Text;VAR RecordPosition@1006 : Text;VAR CaptionSet@1005 : ARRAY [32] OF Text[80];VAR CaptionRange@1004 : Text;VAR CurrSetLength@1007 : Integer;VAR PeriodRecords@1011 : ARRAY [32] OF TEMPORARY Record 2000000007);
     VAR
       Calendar@1010 : Record 2000000007;
       PeriodFormMgt@1012 : Codeunit 359;
@@ -305,7 +317,7 @@
       Calendar.SETFILTER("Period Start",PeriodFormMgt.GetFullPeriodDateFilter(PeriodType,DateFilter));
 
       IF NOT FindDate('-',Calendar,PeriodType,FALSE) THEN BEGIN
-        PKFirstRecInCurrSet := '';
+        RecordPosition := '';
         ERROR(Text003);
       END;
 
@@ -320,7 +332,7 @@
           END;
         SetOption::Previous:
           BEGIN
-            Calendar.SETPOSITION(PKFirstRecInCurrSet);
+            Calendar.SETPOSITION(RecordPosition);
             FindDate('=',Calendar,PeriodType,TRUE);
             Steps := PeriodFormMgt.NextDate(-MaximumSetLength,Calendar,PeriodType);
             IF NOT (Steps IN [-MaximumSetLength,0]) THEN
@@ -328,7 +340,7 @@
           END;
         SetOption::PreviousColumn:
           BEGIN
-            Calendar.SETPOSITION(PKFirstRecInCurrSet);
+            Calendar.SETPOSITION(RecordPosition);
             FindDate('=',Calendar,PeriodType,TRUE);
             Steps := PeriodFormMgt.NextDate(-1,Calendar,PeriodType);
             IF NOT (Steps IN [-1,0]) THEN
@@ -336,30 +348,30 @@
           END;
         SetOption::NextColumn:
           BEGIN
-            Calendar.SETPOSITION(PKFirstRecInCurrSet);
+            Calendar.SETPOSITION(RecordPosition);
             FindDate('=',Calendar,PeriodType,TRUE);
             IF NOT (PeriodFormMgt.NextDate(1,Calendar,PeriodType) = 1) THEN BEGIN
-              Calendar.SETPOSITION(PKFirstRecInCurrSet);
+              Calendar.SETPOSITION(RecordPosition);
               FindDate('=',Calendar,PeriodType,TRUE);
             END;
           END;
         SetOption::Same:
           BEGIN
-            Calendar.SETPOSITION(PKFirstRecInCurrSet);
+            Calendar.SETPOSITION(RecordPosition);
             FindDate('=',Calendar,PeriodType,TRUE)
           END;
         SetOption::Next:
           BEGIN
-            Calendar.SETPOSITION(PKFirstRecInCurrSet);
+            Calendar.SETPOSITION(RecordPosition);
             FindDate('=',Calendar,PeriodType,TRUE);
             IF NOT (PeriodFormMgt.NextDate(MaximumSetLength,Calendar,PeriodType) = MaximumSetLength) THEN BEGIN
-              Calendar.SETPOSITION(PKFirstRecInCurrSet);
+              Calendar.SETPOSITION(RecordPosition);
               FindDate('=',Calendar,PeriodType,TRUE);
             END;
           END;
       END;
 
-      PKFirstRecInCurrSet := Calendar.GETPOSITION;
+      RecordPosition := Calendar.GETPOSITION;
 
       REPEAT
         CurrSetLength := CurrSetLength + 1;
@@ -391,6 +403,7 @@
       EXIT(Found);
     END;
 
+    [External]
     PROCEDURE SetIndentation@8(VAR TextString@1000 : Text[1024];Indentation@1001 : Integer);
     VAR
       Substr@1002 : Text[1024];
@@ -399,36 +412,37 @@
       TextString := Substr + TextString;
     END;
 
-    PROCEDURE GetPKRange@11(VAR RecRef@1001 : RecordRef;PkFieldNo@1002 : Integer;MATRIX_PKFirstRecInCurrSet@1003 : Text[1024];MATRIX_CurrSetLength@1004 : Integer) PKRange : Text[100];
+    [Internal]
+    PROCEDURE GetPKRange@11(VAR RecRef@1001 : RecordRef;KeyFieldNo@1002 : Integer;RecordPosition@1003 : Text;CurrSetLength@1004 : Integer) PKRange : Text[100];
     VAR
       FieldRef@1000 : FieldRef;
       CurFilter@1006 : Text;
       RecCount@1005 : Integer;
     BEGIN
-      RecRef.SETPOSITION(MATRIX_PKFirstRecInCurrSet);
+      RecRef.SETPOSITION(RecordPosition);
       RecRef.GET(RecRef.RECORDID);
-      PKRange := FORMAT(RecRef.FIELD(PkFieldNo).VALUE);
-      IF MATRIX_CurrSetLength = 1 THEN
+      PKRange := FORMAT(RecRef.FIELD(KeyFieldNo).VALUE);
+      IF CurrSetLength = 1 THEN
         EXIT(PKRange);
-      RecRef.NEXT(MATRIX_CurrSetLength);
-      PKRange := PKRange + '..' + FORMAT(RecRef.FIELD(PkFieldNo).VALUE);
-      FieldRef := RecRef.FIELD(PkFieldNo);
+      RecRef.NEXT(CurrSetLength);
+      PKRange := PKRange + '..' + FORMAT(RecRef.FIELD(KeyFieldNo).VALUE);
+      FieldRef := RecRef.FIELD(KeyFieldNo);
       CurFilter := FieldRef.GETFILTER;
       IF CurFilter = '' THEN
         EXIT(PKRange);
       FieldRef.SETFILTER(PKRange);
       RecCount := RecRef.COUNT;
       FieldRef.SETFILTER(CurFilter);
-      IF MATRIX_CurrSetLength = RecCount THEN
+      IF CurrSetLength = RecCount THEN
         EXIT(PKRange);
       EXIT('');
     END;
 
-    PROCEDURE GenerateDimColumnCaption@12(DimensionCode@1006 : Code[20];DimFilter@1005 : Text;SetWanted@1004 : Option;VAR PKFirstRecInCurrSet@1003 : Text[1024];FirstColumn@1002 : Text;LastColumn@1001 : Text;VAR CaptionSet@1016 : ARRAY [32] OF Text[1024];VAR DimensionCodeBuffer@1015 : ARRAY [32] OF Record 367;VAR NumberOfColumns@1011 : Integer;ShowColumnName@1010 : Boolean;VAR CaptionRange@1009 : Text[1024]);
+    [Internal]
+    PROCEDURE GenerateDimColumnCaption@12(DimensionCode@1006 : Code[20];DimFilter@1005 : Text;SetWanted@1004 : Option;VAR RecordPosition@1003 : Text;FirstColumn@1002 : Text;LastColumn@1001 : Text;VAR CaptionSet@1016 : ARRAY [32] OF Text[80];VAR DimensionCodeBuffer@1015 : ARRAY [32] OF Record 367;VAR NumberOfColumns@1011 : Integer;ShowColumnName@1010 : Boolean;VAR CaptionRange@1009 : Text);
     BEGIN
       SetDimColumnSet(
-        DimensionCode,
-        DimFilter,SetWanted,PKFirstRecInCurrSet,FirstColumn,LastColumn,NumberOfColumns);
+        DimensionCode,DimFilter,SetWanted,RecordPosition,FirstColumn,LastColumn,NumberOfColumns);
       DimToCaptions(
         CaptionSet,DimensionCodeBuffer,DimensionCode,
         FirstColumn,LastColumn,NumberOfColumns,ShowColumnName,CaptionRange,DimFilter);
@@ -449,10 +463,7 @@
       END;
     END;
 
-    PROCEDURE "###Fashion###"@5079201();
-    BEGIN
-    END;
-
+    [External]
     PROCEDURE RoundValue@46(Value@1000 : Decimal;RoundingFactor@1001 : 'None,1,1000,1000000') : Decimal;
     BEGIN
       IF Value <> 0 THEN
@@ -468,6 +479,7 @@
       EXIT(Value);
     END;
 
+    [External]
     PROCEDURE FormatValue@24(Value@1004 : Decimal;RoundingFactor@1002 : 'None,1,1000,1000000';AddCurrency@1000 : Boolean) : Text[30];
     BEGIN
       Value := RoundValue(Value,RoundingFactor);
@@ -495,6 +507,7 @@
       EXIT(GeneralLedgerSetup."Amount Decimal Places");
     END;
 
+    [External]
     PROCEDURE GetFormatString@15(RoundingFactor@1001 : 'None,1,1000,1000000';AddCurrency@1000 : Boolean) : Text;
     VAR
       AmountDecimal@1002 : Text;
@@ -508,82 +521,6 @@
           AmountDecimal := FORMAT(1);
       END;
       EXIT(STRSUBSTNO(RoundingFormatTxt,AmountDecimal));
-    END;
-
-    PROCEDURE GenerateMatrixData_FN@5079200(VAR RecRef@5079208 : RecordRef;SetWanted@5079207 : 'Initial,Previous,Same,Next,PreviousColumn,NextColumn';MaximumSetLength@5079206 : Integer;FirstCaptionFieldNo@5079205 : Integer;SecondCaptionFieldNo@5079204 : Integer;VAR PKFirstRecInCurrSet@5079203 : Text[1024];VAR CaptionSet@5079202 : ARRAY [32] OF Text[1024];VAR CaptionRange@5079201 : Text[1024];VAR CurrSetLength@5079200 : Integer);
-    VAR
-      Steps@5079209 : Integer;
-    BEGIN
-      // Fashion...
-      // Kopie von GenerateMatrixData, erweitert um zweite CaptionFieldNo
-      CLEAR(CaptionSet);
-      CaptionRange := '';
-      CurrSetLength := 0;
-
-      IF RecRef.ISEMPTY THEN BEGIN
-        PKFirstRecInCurrSet := '';
-        EXIT;
-      END;
-
-      CASE SetWanted OF
-        SetWanted::Initial:
-          BEGIN
-            RecRef.FINDFIRST;
-          END;
-        SetWanted::Previous:
-          BEGIN
-            RecRef.SETPOSITION(PKFirstRecInCurrSet);
-            RecRef.FIND('=');
-            Steps := RecRef.NEXT(-MaximumSetLength);
-            IF NOT (Steps IN [-MaximumSetLength,0]) THEN
-              RecRef.FINDFIRST;
-          END;
-        SetWanted::Same:
-          BEGIN
-            RecRef.SETPOSITION(PKFirstRecInCurrSet);
-            RecRef.FIND('=')
-          END;
-        SetWanted::Next:
-          BEGIN
-            RecRef.SETPOSITION(PKFirstRecInCurrSet);
-            RecRef.FIND('=');
-            IF NOT (RecRef.NEXT(MaximumSetLength) = MaximumSetLength) THEN BEGIN
-              RecRef.SETPOSITION(PKFirstRecInCurrSet);
-              RecRef.FIND('=');
-            END;
-          END;
-        SetWanted::PreviousColumn:
-          BEGIN
-            RecRef.SETPOSITION(PKFirstRecInCurrSet);
-            RecRef.FIND('=');
-            Steps := RecRef.NEXT(-1);
-            IF NOT (Steps IN [-1,0]) THEN
-              ERROR(Text001);
-          END;
-        SetWanted::NextColumn:
-          BEGIN
-            RecRef.SETPOSITION(PKFirstRecInCurrSet);
-            RecRef.FIND('=');
-            IF NOT (RecRef.NEXT(1) = 1) THEN BEGIN
-              RecRef.SETPOSITION(PKFirstRecInCurrSet);
-              RecRef.FIND('=');
-            END;
-          END;
-      END;
-
-      PKFirstRecInCurrSet := RecRef.GETPOSITION;
-
-      REPEAT
-        CurrSetLength := CurrSetLength + 1;
-        CaptionSet[CurrSetLength] := FORMAT(RecRef.FIELD(FirstCaptionFieldNo).VALUE)
-                                     + ' '
-                                     + FORMAT(RecRef.FIELD(SecondCaptionFieldNo).VALUE);
-      UNTIL (CurrSetLength = MaximumSetLength) OR (RecRef.NEXT <> 1);
-
-      IF CurrSetLength = 1 THEN
-        CaptionRange := CaptionSet[1]
-      ELSE
-        CaptionRange := CaptionSet[1] + '..' + CaptionSet[CurrSetLength];
     END;
 
     BEGIN

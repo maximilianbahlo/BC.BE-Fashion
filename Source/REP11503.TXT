@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVDACH10.00;
+    Version List=NAVDACH11.00;
   }
   PROPERTIES
   {
@@ -203,7 +203,7 @@
                SourceExpr=FORMAT(TODAY,0,4) }
 
     { 6   ;1   ;Column  ;CompanyName         ;
-               SourceExpr=COMPANYNAME }
+               SourceExpr=COMPANYPROPERTY.DISPLAYNAME }
 
     { 7   ;1   ;Column  ;GetFilters          ;
                SourceExpr=Text010 + GETFILTERS }
@@ -363,6 +363,8 @@
                   Name=ValueInColumn1;
                   CaptionML=[DEU=Wert in Spalte 1;
                              ENU=Value in Column 1];
+                  ToolTipML=[DEU=Gibt die Schlüsselzahl an, die in der Hauptspalte angezeigt wird. Diese Zahl ist die Basis für die ABC-Analyse.;
+                             ENU=Specifies the key figure displayed in the main column. This is the basis for the ABC analysis.];
                   OptionCaptionML=[DEU=Lager,Lagerplatzumlagerung,Verkaufsmenge,Einkaufsmenge,Menge im EK,Menge im VK,Max. Auftrag,Min. Auftrag,Verkauf MW,Einkauf MW,VK-Preis,Einstandspreis,Einkaufspreis,Gewinn %,Gewicht,Budg. Menge,Budg. Betrag,<leer>;
                                    ENU=Stock,Movement,Sale Qty,Purch. Qty,Qty in Purch,Qty in Sale,Max Order,Min Order,Sale LCY,Purch LCY,Sale Price,Cost,Purch Price,Profit %,Weight,Bud Qty,Bud Amt.,<blank>];
                   ApplicationArea=#Basic,#Suite;
@@ -371,6 +373,8 @@
       { 15  ;2   ;Field     ;
                   CaptionML=[DEU=Wert in Spalte 2;
                              ENU=Value in Column 2];
+                  ToolTipML=[DEU=Gibt die Schlüsselzahl an, in einer zusätzlichen Spalte angezeigt wird. Wählen Sie <leer>, wenn nur eine Spalte relevant ist. Die zweite Spalte wird nicht sortiert und dient als zusätzliche Informationsquelle.;
+                             ENU=Specifies the key figure displayed in an additional column. Select <blank> if only one column is relevant. The second column is not sorted and serves as additional information.];
                   OptionCaptionML=[DEU=Lager,Lagerplatzumlagerung,Verkaufsmenge,Einkaufsmenge,Menge im EK,Menge im VK,Max. Auftrag,Min. Auftrag,Verkauf MW,Einkauf MW,VK-Preis,Einstandspreis,Einkaufspreis,Gewinn %,Gewicht,Budg. Menge,Budg. Betrag,<leer>;
                                    ENU=Stock,Movement,Sale Qty,Purch. Qty,Qty in Purch,Qty in Sale,Max Order,Min Order,Sale LCY,Purch LCY,Sale Price,Cost,Purch Price,Profit %,Weight,Bud Qty,Bud Amt.,<blank>];
                   ApplicationArea=#Basic,#Suite;
@@ -384,6 +388,8 @@
                   Name=RatioCatA;
                   CaptionML=[DEU=A;
                              ENU=A];
+                  ToolTipML=[DEU=Gibt Artikel mit kleiner Menge und hohem Wert an.;
+                             ENU=Specifies items with small volume and high value.];
                   ApplicationArea=#Basic,#Suite;
                   DecimalPlaces=0:0;
                   SourceExpr=Apct;
@@ -397,6 +403,8 @@
       { 3   ;3   ;Field     ;
                   CaptionML=[DEU=F;
                              ENU=B];
+                  ToolTipML=[DEU=Gibt Artikel mit mittlerer Menge und mittlerem Wert an.;
+                             ENU=Specifies items with the medium volume and medium value.];
                   ApplicationArea=#Basic,#Suite;
                   DecimalPlaces=0:0;
                   SourceExpr=Bpct;
@@ -410,6 +418,8 @@
       { 5   ;3   ;Field     ;
                   CaptionML=[DEU=C;
                              ENU=C];
+                  ToolTipML=[DEU=Gibt Artikel mit großer Menge und kleinem Wert an.;
+                             ENU=Specifies items with high volume and small value.];
                   ApplicationArea=#Basic,#Suite;
                   DecimalPlaces=0:0;
                   SourceExpr=Cpct;
@@ -424,24 +434,32 @@
                   Name=ShowCategoryA;
                   CaptionML=[DEU=Kategorie A anzeigen;
                              ENU=Show Category A];
+                  ToolTipML=[DEU="Gibt an, dass diese Artikelkategorie angezeigt wird. ";
+                             ENU="Specifies that this category of items are shown. "];
                   ApplicationArea=#Basic,#Suite;
                   SourceExpr=Aprint }
 
       { 9   ;2   ;Field     ;
                   CaptionML=[DEU=Kategorie B anzeigen;
                              ENU=Show Category B];
+                  ToolTipML=[DEU="Gibt an, dass diese Artikelkategorie angezeigt wird. ";
+                             ENU="Specifies that this category of items are shown. "];
                   ApplicationArea=#Basic,#Suite;
                   SourceExpr=Bprint }
 
       { 11  ;2   ;Field     ;
                   CaptionML=[DEU=Kategorie C anzeigen;
                              ENU=Show Category C];
+                  ToolTipML=[DEU="Gibt an, dass diese Artikelkategorie angezeigt wird. ";
+                             ENU="Specifies that this category of items are shown. "];
                   ApplicationArea=#Basic,#Suite;
                   SourceExpr=Cprint }
 
       { 13  ;2   ;Field     ;
                   CaptionML=[DEU=Zeilen mit 0 drucken;
                              ENU=Print Lines with 0];
+                  ToolTipML=[DEU=Gibt an, dass Zeilen ohne Bewertung berücksichtigt werden. Diese Zeilen werden oft aus der Analyse ausgeschlossen.;
+                             ENU=Specifies that lines with no valuation are included. These lines are often excluded from the analysis.];
                   ApplicationArea=#Basic,#Suite;
                   SourceExpr=PrintZero }
 
@@ -517,7 +535,7 @@
   RDLDATA
   {
     <?xml version="1.0" encoding="utf-8"?>
-<Report xmlns:rd="http://schemas.microsoft.com/SQLServer/reporting/reportdesigner" xmlns="http://schemas.microsoft.com/sqlserver/reporting/2010/01/reportdefinition">
+<Report xmlns="http://schemas.microsoft.com/sqlserver/reporting/2016/01/reportdefinition" xmlns:rd="http://schemas.microsoft.com/SQLServer/reporting/reportdesigner">
   <AutoRefresh>0</AutoRefresh>
   <DataSources>
     <DataSource Name="DataSource">

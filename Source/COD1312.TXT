@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -15,6 +15,7 @@
   CODE
   {
 
+    [External]
     PROCEDURE CalcAmountsOnPostedInvoices@1(VendNo@1000 : Code[20];VAR RecCount@1001 : Integer) : Decimal;
     VAR
       VendorLedgerEntry@1002 : Record 25;
@@ -22,6 +23,7 @@
       EXIT(CalcAmountsOnPostedDocs(VendNo,RecCount,VendorLedgerEntry."Document Type"::Invoice));
     END;
 
+    [External]
     PROCEDURE CalcAmountsOnPostedCrMemos@2(VendNo@1001 : Code[20];VAR RecCount@1000 : Integer) : Decimal;
     VAR
       VendorLedgerEntry@1002 : Record 25;
@@ -29,6 +31,7 @@
       EXIT(CalcAmountsOnPostedDocs(VendNo,RecCount,VendorLedgerEntry."Document Type"::"Credit Memo"));
     END;
 
+    [External]
     PROCEDURE CalcAmountsOnPostedOrders@3(VendNo@1001 : Code[20];VAR RecCount@1000 : Integer) : Decimal;
     VAR
       VendorLedgerEntry@1002 : Record 25;
@@ -36,6 +39,7 @@
       EXIT(CalcAmountsOnPostedDocs(VendNo,RecCount,VendorLedgerEntry."Document Type"::" "));
     END;
 
+    [External]
     PROCEDURE CalcAmountsOnUnpostedInvoices@4(VendNo@1001 : Code[20];VAR RecCount@1000 : Integer) : Decimal;
     VAR
       VendorLedgerEntry@1002 : Record 25;
@@ -43,6 +47,7 @@
       EXIT(CalcAmountsOnUnpostedDocs(VendNo,RecCount,VendorLedgerEntry."Document Type"::Invoice));
     END;
 
+    [External]
     PROCEDURE CalcAmountsOnUnpostedCrMemos@5(VendNo@1001 : Code[20];VAR RecCount@1000 : Integer) : Decimal;
     VAR
       VendorLedgerEntry@1002 : Record 25;
@@ -50,6 +55,7 @@
       EXIT(CalcAmountsOnUnpostedDocs(VendNo,RecCount,VendorLedgerEntry."Document Type"::"Credit Memo"));
     END;
 
+    [External]
     PROCEDURE DrillDownOnPostedInvoices@20(VendNo@1001 : Code[20]);
     VAR
       PurchInvHeader@1000 : Record 122;
@@ -62,6 +68,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE DrillDownOnPostedCrMemo@8(VendNo@1001 : Code[20]);
     VAR
       PurchCrMemoHdr@1000 : Record 124;
@@ -74,6 +81,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE DrillDownOnPostedOrders@19(VendNo@1001 : Code[20]);
     VAR
       PurchaseLine@1000 : Record 39;
@@ -87,6 +95,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE DrillDownOnOutstandingInvoices@15(VendNo@1001 : Code[20]);
     VAR
       PurchaseHeader@1000 : Record 38;
@@ -96,6 +105,7 @@
       PAGE.RUN(PAGE::"Purchase Invoices",PurchaseHeader);
     END;
 
+    [External]
     PROCEDURE DrillDownOnOutstandingCrMemos@14(VendNo@1001 : Code[20]);
     VAR
       PurchaseHeader@1000 : Record 38;
@@ -171,6 +181,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE GetCurrentYearFilter@10() : Text[30];
     VAR
       DateFilterCalc@1002 : Codeunit 358;

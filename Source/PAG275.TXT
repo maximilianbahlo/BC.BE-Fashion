@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=21.12.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00.00.19846;
   }
   PROPERTIES
   {
@@ -42,8 +42,8 @@
                 Visible=FALSE }
 
     { 8   ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt die Seitenzahl an, die angezeigt wird, wenn Sie dieses Buch.-Blatt auswählen.;
-                           ENU=Specifies the number of the page that the program displays when you select this journal.];
+                ToolTipML=[DEU=Gibt die Nummer der Seite an, die verwendet wird, um das Buch.-Blatt oder Arbeitsblatt anzuzeigen, das die Vorlage verwendet.;
+                           ENU=Specifies the number of the page that is used to show the journal or worksheet that uses the template.];
                 ApplicationArea=#Jobs;
                 SourceExpr="Page ID";
                 Visible=FALSE }
@@ -56,22 +56,22 @@
                 Visible=FALSE }
 
     { 12  ;2   ;Field     ;
-                ToolTipML=[DEU=Legt fest, ob bei jeder Buchung in diesem Buch.-Blatt automatisch ein Buchungsbericht gedruckt werden soll.;
-                           ENU=Specifies whether the program automatically prints a posting report, each time entries in this journal are posted.];
+                ToolTipML=[DEU=Gibt an, ob ein Bericht bei der Buchung automatisch gedruckt wird.;
+                           ENU=Specifies whether a report is printed automatically when you post.];
                 ApplicationArea=#Jobs;
                 SourceExpr="Force Posting Report";
                 Visible=FALSE }
 
     { 14  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt den Herkunftscode an, der mit der Projekt-Buchungsblattvorlage verknüpft ist.;
-                           ENU=Specifies the source code linked to the job journal template.];
+                ToolTipML=[DEU=Gibt den Herkunftscode an, der angibt, wo der Posten erzeugt wurde.;
+                           ENU=Specifies the source code that specifies where the entry was created.];
                 ApplicationArea=#Jobs;
                 SourceExpr="Source Code";
                 Visible=FALSE }
 
     { 16  ;2   ;Field     ;
-                ToolTipML=[DEU=Legt einen Ursachencode fest, der in die Projekt-Buchungsblattzeilen eingefügt werden soll. Die Anwendung fügt die Ursachencodes automatisch in Posten ein.;
-                           ENU=Specifies a reason code that will be inserted on the job journal lines. The program will automatically insert the reason codes on ledger entries.];
+                ToolTipML=[DEU=Gibt den Ursachencode an, einen zusätzlichen Code, der Sie in die Lage versetzt, den Posten zu verfolgen.;
+                           ENU=Specifies the reason code, a supplementary source code that enables you to trace the entry.];
                 ApplicationArea=#Jobs;
                 SourceExpr="Reason Code";
                 Visible=FALSE }
@@ -84,8 +84,8 @@
                 Visible=FALSE }
 
     { 22  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt den Namen des im Feld "Seiten-ID" ausgewählten Fensters an.;
-                           ENU=Specifies the name of the window that you selected in the Page ID field.];
+                ToolTipML=[DEU=Gibt den angezeigten Namen des Buch.-Blatts oder Arbeitsblatts an, das diese Vorlage verwendet.;
+                           ENU=Specifies the displayed name of the journal or worksheet that uses the template.];
                 ApplicationArea=#Jobs;
                 SourceExpr="Page Caption";
                 Visible=FALSE }

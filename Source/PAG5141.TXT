@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -36,8 +36,9 @@
                 SourceExpr=Description }
 
     { 6   ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt die ID des Benutzers an, der das Segmentkriterium gespeichert hat.;
-                           ENU=Specifies the ID of the user who saved the segment criteria.];
+                ToolTipML=[DEU=Gibt die ID des Benutzers an, der die Buchung des Postens vorgenommen hat (z. B. zur Verwendung im Änderungsprotokoll).;
+                           ENU=Specifies the ID of the user who posted the entry, to be used, for example, in the change log.];
+                ApplicationArea=#Advanced;
                 SourceExpr="User ID";
                 Visible=FALSE }
 
@@ -45,6 +46,7 @@
                 DrillDown=No;
                 ToolTipML=[DEU=Gibt die Anzahl der Aktionen an, aus denen die Segmentkriterien bestehen.;
                            ENU=Specifies the number of actions that make up the segment criteria.];
+                ApplicationArea=#Advanced;
                 SourceExpr="No. of Actions";
                 Visible=FALSE }
 

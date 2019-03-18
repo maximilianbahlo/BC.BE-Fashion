@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVDACH10.00;
+    Version List=NAVDACH11.00;
   }
   PROPERTIES
   {
@@ -448,7 +448,7 @@
                                                                 DepartmentCategory=Reports and Analysis }
     {                ;[{2AE27377-AB66-471F-8A76-73781D461FF9}] ;NextNodeID=[{5C3B4983-EFE0-4468-982B-4A0BF283EB6C}] }
     { MenuItem       ;[{08E62C63-9D50-480A-9179-7304B03EBC85}] ;Name=Delivery Reminder;
-                                                                CaptionML=[DEU=Lieferanmahnung;
+                                                                CaptionML=[DEU=Lieferbenachrichtigung;
                                                                            ENU=Delivery Reminder];
                                                                 ApplicationArea=#Basic,#Suite;
                                                                 MemberOfMenu=[{03134937-C76A-4D80-A8B2-FF6458E180EB}];
@@ -460,7 +460,7 @@
                                                                 DepartmentCategory=Lists }
     {                ;[{B96514C1-E8B2-4CC6-B4B1-1F1CE6AEF083}] ;NextNodeID=[{08E62C63-9D50-480A-9179-7304B03EBC85}] }
     { MenuItem       ;[{16FFD784-7068-46A5-8507-A2AC82F40A59}] ;Name=Issued Delivery Reminder;
-                                                                CaptionML=[DEU=Reg. Lieferanmahnung;
+                                                                CaptionML=[DEU=Reg. Lieferbenachrichtigung;
                                                                            ENU=Issued Delivery Reminder];
                                                                 ApplicationArea=#Basic,#Suite;
                                                                 MemberOfMenu=[{03134937-C76A-4D80-A8B2-FF6458E180EB}];
@@ -472,7 +472,7 @@
                                                                 DepartmentCategory=History }
     {                ;[{035B4B15-E221-4D1D-9A90-1AEB900FF883}] ;NextNodeID=[{E3EF914B-CD52-4500-83A8-3142FA0EA97D}] }
     { MenuItem       ;[{E3EF914B-CD52-4500-83A8-3142FA0EA97D}] ;Name=Delivery Reminder Terms;
-                                                                CaptionML=[DEU=Lieferanmahnungsmethodencode;
+                                                                CaptionML=[DEU=Lieferbenachrichtigungsmethoden;
                                                                            ENU=Delivery Reminder Terms];
                                                                 ApplicationArea=#Basic,#Suite;
                                                                 MemberOfMenu=[{03134937-C76A-4D80-A8B2-FF6458E180EB}];
@@ -483,7 +483,7 @@
                                                                 NextNodeID=[{88286E04-7EA7-42ED-BD96-8B155EAB4235}];
                                                                 DepartmentCategory=Lists }
     { MenuItem       ;[{8E2DF665-94B6-4FAE-8101-0E84F4746782}] ;Name=Delivery Reminder Terms;
-                                                                CaptionML=[DEU=Lieferanmahnungsmethodencode;
+                                                                CaptionML=[DEU=Lieferbenachrichtigungsmethoden;
                                                                            ENU=Delivery Reminder Terms];
                                                                 ApplicationArea=#Basic,#Suite;
                                                                 MemberOfMenu=[{19A352FE-D90D-424E-B85F-CF3B8E98CF0E}];
@@ -507,7 +507,7 @@
                                                                 DepartmentCategory=Lists }
     {                ;[{4B39FF20-275F-439E-968A-D8D588ADE11F}] ;NextNodeID=[{65E2DFB3-0C1B-4357-AF34-9D8C2F8695BF}] }
     { MenuItem       ;[{65E2DFB3-0C1B-4357-AF34-9D8C2F8695BF}] ;Name=Delivery Reminder - Test;
-                                                                CaptionML=[DEU=Lieferanmahnung - Test;
+                                                                CaptionML=[DEU=Lieferbenachrichtigung - Test;
                                                                            ENU=Delivery Reminder - Test];
                                                                 ApplicationArea=#Basic,#Suite;
                                                                 MemberOfMenu=[{03134937-C76A-4D80-A8B2-FF6458E180EB}];
@@ -518,7 +518,7 @@
                                                                 NextNodeID=[{404E62A3-BD1E-4CEA-A90D-D9D6A91F2229}];
                                                                 DepartmentCategory=Reports and Analysis }
     { MenuItem       ;[{06F5FE90-74F5-49B3-8781-AC53F6A867F9}] ;Name=Issued Delivery Reminder;
-                                                                CaptionML=[DEU=Lieferanmahnung;
+                                                                CaptionML=[DEU=Lieferbenachrichtigung;
                                                                            ENU=Delivery Reminder];
                                                                 ApplicationArea=#Basic,#Suite;
                                                                 MemberOfMenu=[{03134937-C76A-4D80-A8B2-FF6458E180EB}];
@@ -901,7 +901,7 @@
                                                                 Visible=Yes;
                                                                 DepartmentCategory=Administration }
     { MenuItem       ;[{F17F96B7-D5DF-4C82-B90E-D172A36E4942}] ;Name=Incoming Documents Setup;
-                                                                CaptionML=[DEU=Einrichtung für eingehende Dokumente;
+                                                                CaptionML=[DEU=Einrichtung für eingehende Belege;
                                                                            ENU=Incoming Documents Setup];
                                                                 ApplicationArea=#Basic,#Suite;
                                                                 RunObjectType=Page;

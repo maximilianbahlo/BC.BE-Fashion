@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=23.11.17;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00.00.19421;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -78,11 +78,13 @@
       PrintRegister@1009 : Boolean;
       HideDialog@1006 : Boolean;
 
+    [External]
     PROCEDURE SetPrint@1000(NewPrintRegister@1001 : Boolean);
     BEGIN
       PrintRegister := NewPrintRegister;
     END;
 
+    [External]
     PROCEDURE SetHideDialog@1(NewHideDialog@1000 : Boolean);
     BEGIN
       HideDialog := NewHideDialog;

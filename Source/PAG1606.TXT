@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -13,7 +13,6 @@
     InsertAllowed=No;
     DeleteAllowed=No;
     ModifyAllowed=No;
-    SourceTableTemporary=Yes;
     ShowFilter=No;
   }
   CONTROLS
@@ -25,8 +24,11 @@
     { 4   ;1   ;Field      }
 
     { 2   ;1   ;Field     ;
+                Name=DocumentCouldNotBeFound;
                 CaptionML=[DEU=Dieser Beleg wurde nicht gefunden. Über die folgenden Links können Sie Dokumentlisten durchsuchen oder nach einem bestimmten Beleg suchen.;
                            ENU=This document could not be found. You may use the links below to browse document lists or search for a specific document.];
+                ToolTipML=[DEU=Gibt an, ob der Beleg gefunden wurde.;
+                           ENU=Specifies whether the document was found.];
                 ApplicationArea=#Basic,#Suite;
                 Editable=FALSE;
                 HideValue=TRUE }

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -87,6 +87,7 @@
       NoRdlcLayoutErr@1000 : TextConst '@@@="%1=a report name";DEU=Bericht "%1" verfügt nicht über ein integriertes RDLC-Layout.;ENU=Report ''%1'' has no built-in RDLC layout.';
       NoWordLayoutErr@1001 : TextConst '@@@="%1=a report name";DEU=Bericht "%1" verfügt nicht über ein integriertes Word-Layout.;ENU=Report ''%1'' has no built-in Word layout.';
 
+    [External]
     PROCEDURE GetDefaultType@2(ReportID@1000 : Integer) : Integer;
     BEGIN
       IF REPORT.DEFAULTLAYOUT(ReportID) = DEFAULTLAYOUT::Word THEN
@@ -94,6 +95,7 @@
       EXIT(Type::"RDLC (built-in)");
     END;
 
+    [External]
     PROCEDURE IsProcessingOnly@20(ReportID@1000 : Integer) : Boolean;
     BEGIN
       EXIT(REPORT.DEFAULTLAYOUT(ReportID) = DEFAULTLAYOUT::None);
@@ -108,6 +110,7 @@
       EXIT(FALSE);
     END;
 
+    [External]
     PROCEDURE HasWordLayout@23(ReportID@1001 : Integer) : Boolean;
     VAR
       InStr@1000 : InStream;
@@ -117,6 +120,7 @@
       EXIT(FALSE);
     END;
 
+    [External]
     PROCEDURE HasCustomLayout@1(ReportID@1000 : Integer) : Integer;
     VAR
       CustomReportLayout@1001 : Record 9650;
@@ -152,6 +156,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE GetTempLayoutSelected@3() : Code[20];
     VAR
       DesignTimeReportSelection@1000 : Codeunit 9654;
@@ -159,6 +164,7 @@
       EXIT(DesignTimeReportSelection.GetSelectedCustomLayout);
     END;
 
+    [External]
     PROCEDURE SetTempLayoutSelected@4(NewTempSelectedLayoutCode@1001 : Code[20]);
     VAR
       DesignTimeReportSelection@1000 : Codeunit 9654;

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=04.08.17;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00.00.17972;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -17,6 +17,7 @@
     VAR
       FiscalYearTotals@1003 : Boolean;
 
+    [External]
     PROCEDURE AvgDaysToPay@2(CustNo@1000 : Code[20]) : Decimal;
     VAR
       CustLedgEntry@1015 : Record 21;
@@ -63,6 +64,7 @@
       TotalNoOfInv += 1;
     END;
 
+    [External]
     PROCEDURE CalculateStatistic@1(Customer@1022 : Record 18;VAR AdjmtCostLCY@1017 : Decimal;VAR AdjCustProfit@1015 : Decimal;VAR AdjProfitPct@1014 : Decimal;VAR CustInvDiscAmountLCY@1011 : Decimal;VAR CustPaymentsLCY@1004 : Decimal;VAR CustSalesLCY@1002 : Decimal;VAR CustProfit@1001 : Decimal);
     VAR
       CostCalcuMgt@1023 : Codeunit 5836;
@@ -90,6 +92,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE CalcAmountsOnPostedInvoices@4(CustNo@1002 : Code[20];VAR RecCount@1000 : Integer) : Decimal;
     VAR
       CustLedgEntry@1004 : Record 21;
@@ -97,6 +100,7 @@
       EXIT(CalcAmountsOnPostedDocs(CustNo,RecCount,CustLedgEntry."Document Type"::Invoice));
     END;
 
+    [External]
     PROCEDURE CalcAmountsOnPostedCrMemos@5(CustNo@1002 : Code[20];VAR RecCount@1000 : Integer) : Decimal;
     VAR
       CustLedgEntry@1004 : Record 21;
@@ -104,6 +108,7 @@
       EXIT(CalcAmountsOnPostedDocs(CustNo,RecCount,CustLedgEntry."Document Type"::"Credit Memo"));
     END;
 
+    [External]
     PROCEDURE CalcAmountsOnOrders@33(CustNo@1002 : Code[20];VAR RecCount@1000 : Integer) : Decimal;
     VAR
       SalesHeader@1004 : Record 36;
@@ -111,6 +116,7 @@
       EXIT(CalculateAmountsOnUnpostedDocs(CustNo,RecCount,SalesHeader."Document Type"::Order));
     END;
 
+    [External]
     PROCEDURE CalcAmountsOnQuotes@34(CustNo@1002 : Code[20];VAR RecCount@1000 : Integer) : Decimal;
     VAR
       SalesHeader@1004 : Record 36;
@@ -132,6 +138,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE CalculateAmountsWithVATOnUnpostedDocuments@16(CustNo@1000 : Code[20]) : Decimal;
     VAR
       SalesLine@1002 : Record 37;
@@ -155,6 +162,7 @@
       EXIT(Result);
     END;
 
+    [External]
     PROCEDURE CalculateAmountsOnUnpostedInvoices@8(CustNo@1001 : Code[20];VAR RecCount@1000 : Integer) : Decimal;
     VAR
       SalesLine@1002 : Record 37;
@@ -162,6 +170,7 @@
       EXIT(CalculateAmountsOnUnpostedDocs(CustNo,RecCount,SalesLine."Document Type"::Invoice));
     END;
 
+    [External]
     PROCEDURE CalculateAmountsOnUnpostedCrMemos@9(CustNo@1001 : Code[20];VAR RecCount@1000 : Integer) : Decimal;
     VAR
       SalesLine@1002 : Record 37;
@@ -205,6 +214,7 @@
       EXIT(ROUND(Result));
     END;
 
+    [External]
     PROCEDURE DrillDownOnPostedInvoices@20(CustNo@1001 : Code[20]);
     VAR
       SalesInvoiceHeader@1000 : Record 112;
@@ -217,6 +227,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE DrillDownOnPostedCrMemo@6(CustNo@1001 : Code[20]);
     VAR
       SalesCrMemoHeader@1000 : Record 114;
@@ -229,6 +240,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE DrillDownOnOrders@19(CustNo@1001 : Code[20]);
     VAR
       SalesHeader@1000 : Record 36;
@@ -241,6 +253,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE DrillDownOnQuotes@23(CustNo@1001 : Code[20]);
     VAR
       SalesHeader@1000 : Record 36;
@@ -253,14 +266,16 @@
       END;
     END;
 
+    [External]
     PROCEDURE DrillDownMoneyOwedExpected@17(CustNo@1000 : Code[20]);
     VAR
       SalesHeader@1001 : Record 36;
     BEGIN
       SetFilterForUnpostedDocs(SalesHeader,CustNo,-1);
-      PAGE.RUN(PAGE::"Sales Credit Memos",SalesHeader)
+      PAGE.RUN(PAGE::"Sales List",SalesHeader)
     END;
 
+    [External]
     PROCEDURE DrillDownOnUnpostedInvoices@15(CustNo@1001 : Code[20]);
     VAR
       SalesHeader@1000 : Record 36;
@@ -269,6 +284,7 @@
       PAGE.RUN(PAGE::"Sales Invoice List",SalesHeader)
     END;
 
+    [External]
     PROCEDURE DrillDownOnUnpostedCrMemos@14(CustNo@1001 : Code[20]);
     VAR
       SalesHeader@1000 : Record 36;
@@ -313,12 +329,18 @@
       END;
     END;
 
+    [External]
     PROCEDURE GetCurrentYearFilter@10() : Text[30];
     VAR
       DateFilterCalc@1002 : Codeunit 358;
       CustDateFilter@1001 : Text[30];
       CustDateName@1000 : Text[30];
+      SkipSetFilter@1003 : Boolean;
     BEGIN
+      SkipSettingFilter(SkipSetFilter);
+      IF SkipSetFilter THEN
+        EXIT(CustDateFilter);
+
       IF FiscalYearTotals THEN
         DateFilterCalc.CreateAccountingPeriodFilter(CustDateFilter,CustDateName,WORKDATE,0)
       ELSE
@@ -327,6 +349,7 @@
       EXIT(CustDateFilter);
     END;
 
+    [External]
     PROCEDURE GetTotalSales@24(CustNo@1013 : Code[20]) : Decimal;
     VAR
       Totals@1006 : Decimal;
@@ -349,6 +372,7 @@
       EXIT(Totals)
     END;
 
+    [External]
     PROCEDURE GetYTDSales@25(CustNo@1000 : Code[20]) : Decimal;
     VAR
       Totals@1001 : Decimal;
@@ -382,6 +406,11 @@
         ELSE
           BillToOptions := BillToOptions::"Another Customer";
       END;
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE SkipSettingFilter@18(VAR SkipSetFilter@1000 : Boolean);
+    BEGIN
     END;
 
     BEGIN

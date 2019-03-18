@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -84,6 +84,18 @@
                                                               ENU=Pmt. Discount Date] }
     { 15  ;   ;Limit Amount Received;Boolean      ;CaptionML=[DEU=Erhaltenen Betrag einschränken;
                                                               ENU=Limit Amount Received] }
+    { 16  ;   ;Payment Method Code ;Code10        ;TableRelation="Payment Method" WHERE (Use for Invoicing=CONST(Yes));
+                                                   CaptionML=[DEU=Zahlungsformcode;
+                                                              ENU=Payment Method Code] }
+    { 17  ;   ;Bal. Account Type   ;Option        ;CaptionML=[DEU=Gegenkontoart;
+                                                              ENU=Bal. Account Type];
+                                                   OptionCaptionML=[DEU=Sachkonto,Bankkonto;
+                                                                    ENU=G/L Account,Bank Account];
+                                                   OptionString=G/L Account,Bank Account }
+    { 18  ;   ;Bal. Account No.    ;Code20        ;TableRelation=IF (Bal. Account Type=CONST(G/L Account)) "G/L Account"
+                                                                 ELSE IF (Bal. Account Type=CONST(Bank Account)) "Bank Account";
+                                                   CaptionML=[DEU=Gegenkontonr.;
+                                                              ENU=Bal. Account No.] }
   }
   KEYS
   {
@@ -99,11 +111,16 @@
       DueDateMsg@1000 : TextConst 'DEU=Die Zahlung ist überfällig. Sie können Zinsen für verspätete Zahlungen von Debitoren berechnen, indem Sie auf die Schaltfläche ''Zinsrechnung'' klicken.;ENU=The payment is overdue. You can calculate interest for late payments from customers by choosing the Finance Charge Memo button.';
       PmtDiscMsg@1001 : TextConst 'DEU=Das Skontodatum liegt vor dem Empfangsdatum. Die Zahlung wird als Teilzahlung registriert.;ENU=Payment Discount Date is earlier than Date Received. Payment will be registered as partial payment.';
 
+    [External]
     PROCEDURE PopulateTable@1();
     VAR
       CustLedgerEntry@1000 : Record 21;
       Customer@1001 : Record 18;
+      PaymentRegistrationSetup@1002 : Record 980;
     BEGIN
+      PaymentRegistrationSetup.GET(USERID);
+      PaymentRegistrationSetup.TESTFIELD("Bal. Account No.");
+
       RESET;
       DELETEALL;
 
@@ -126,6 +143,9 @@
           "Original Remaining Amount" := CustLedgerEntry."Remaining Amount";
           "Pmt. Discount Date" := CustLedgerEntry."Pmt. Discount Date";
           "Rem. Amt. after Discount" := "Remaining Amount" - CustLedgerEntry."Remaining Pmt. Disc. Possible";
+          "Payment Method Code" := GetO365DefalutPaymentMethodCode;
+          "Bal. Account Type" := PaymentRegistrationSetup."Bal. Account Type";
+          "Bal. Account No." := PaymentRegistrationSetup."Bal. Account No.";
           INSERT;
         UNTIL CustLedgerEntry.NEXT = 0;
       END;
@@ -133,6 +153,7 @@
       IF FINDSET THEN;
     END;
 
+    [External]
     PROCEDURE Navigate@3();
     VAR
       CustLedgerEntry@1001 : Record 21;
@@ -143,6 +164,7 @@
       Navigate.RUN;
     END;
 
+    [External]
     PROCEDURE Reload@15();
     VAR
       TempDataSavePmtRegnBuf@1001 : TEMPORARY Record 981;
@@ -190,6 +212,7 @@
         UNTIL TempSavePmtRegnBuf.NEXT = 0;
     END;
 
+    [External]
     PROCEDURE GetPmtDiscStyle@5() : Text;
     BEGIN
       IF ("Pmt. Discount Date" < "Date Received") AND ("Remaining Amount" <> 0) AND ("Date Received" < "Due Date") THEN
@@ -197,6 +220,7 @@
       EXIT('');
     END;
 
+    [External]
     PROCEDURE GetDueDateStyle@8() : Text;
     BEGIN
       IF "Due Date" < "Date Received" THEN
@@ -204,6 +228,7 @@
       EXIT('');
     END;
 
+    [External]
     PROCEDURE GetWarning@6() : Text;
     BEGIN
       IF "Date Received" <= "Pmt. Discount Date" THEN
@@ -246,6 +271,14 @@
         EXIT("Rem. Amt. after Discount");
 
       EXIT("Original Remaining Amount");
+    END;
+
+    LOCAL PROCEDURE GetO365DefalutPaymentMethodCode@10() : Code[10];
+    VAR
+      O365SalesInitialSetup@1000 : Record 2110;
+    BEGIN
+      IF O365SalesInitialSetup.GET THEN
+        EXIT(O365SalesInitialSetup."Default Payment Method Code");
     END;
 
     LOCAL PROCEDURE UpdateRemainingAmount@7();

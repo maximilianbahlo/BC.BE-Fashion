@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -34,6 +34,7 @@
   CODE
   {
 
+    [External]
     PROCEDURE AddRecord@1(ConfigPackageRecord@1000 : Record 8614;ProcessingRuleNo@1001 : Integer);
     BEGIN
       INIT;
@@ -44,27 +45,35 @@
       INSERT;
     END;
 
+    [External]
     PROCEDURE FindConfigRecord@3(VAR ConfigPackageRecord@1000 : Record 8614) : Boolean;
     BEGIN
       EXIT(ConfigPackageRecord.GET("Package Code","Table ID","Record No."));
     END;
 
+    [External]
     PROCEDURE FindConfigRule@4(VAR ConfigTableProcessingRule@1000 : Record 8631) : Boolean;
     BEGIN
       CLEAR(ConfigTableProcessingRule);
       EXIT(ConfigTableProcessingRule.GET("Package Code","Table ID","Rule No."));
     END;
 
+    [External]
     PROCEDURE FindInsertedRecord@2(VAR RecRef@1000 : RecordRef) : Boolean;
     VAR
       ConfigPackageField@1003 : Record 8616;
       FieldRef@1004 : FieldRef;
+      FieldValue@1001 : Text;
     BEGIN
       RecRef.OPEN("Table ID");
       IF FindPrimaryKeyFields(ConfigPackageField) THEN
         REPEAT
           FieldRef := RecRef.FIELD(ConfigPackageField."Field ID");
-          FieldRef.SETFILTER(GetFieldValue(ConfigPackageField."Field ID"));
+          FieldValue := GetFieldValue(ConfigPackageField."Field ID");
+          IF FieldValue <> '' THEN
+            FieldRef.SETFILTER(FieldValue)
+          ELSE
+            FieldRef.SETFILTER('%1','');
         UNTIL ConfigPackageField.NEXT = 0;
       IF RecRef.HASFILTER THEN
         EXIT(RecRef.FINDFIRST);

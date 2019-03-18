@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=21.12.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00.00.19846;
   }
   PROPERTIES
   {
@@ -37,18 +37,21 @@
                            ENU=General] }
 
     { 4   ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt den Code des Lagerorts an, den Sie als Transitlagerort eingerichtet haben.;
-                           ENU=Specifies the code of the location set up to be used as an in-transit location.];
+                ToolTipML=[DEU=Gibt den In Transit Code für den Umlagerungsauftrag wie z. B. einen Zusteller an.;
+                           ENU=Specifies the in-transit code for the transfer order, such as a shipping agent.];
+                ApplicationArea=#Location;
                 SourceExpr="In-Transit Code" }
 
     { 9   ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt den Code für den Zusteller an, den Sie in der Regel für diese Umlagerungsroute in Anspruch nehmen.;
-                           ENU=Specifies the code for the shipping agent who you usually use for this transfer route.];
+                ToolTipML=[DEU=Gibt den Code des Zustellers an, der diese Artikel befördert.;
+                           ENU=Specifies the code for the shipping agent who is transporting the items.];
+                ApplicationArea=#Location;
                 SourceExpr="Shipping Agent Code" }
 
     { 11  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt den Code für die Zustellertransportart an, die Sie in der Regel für diese Umlagerungsroute in Anspruch nehmen.;
-                           ENU=Specifies the code for the shipping agent service you usually use for this transfer route.];
+                ToolTipML=[DEU=Gibt den Code für den Service an, wie etwa 24 St.-Lieferung, den der Zusteller anbietet.;
+                           ENU=Specifies the code for the service, such as a one-day delivery, that is offered by the shipping agent.];
+                ApplicationArea=#Location;
                 SourceExpr="Shipping Agent Service Code" }
 
     { 1900000007;0;Container;

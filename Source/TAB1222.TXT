@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.11.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00.00.14199;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -38,9 +38,9 @@
                                                               ENU=Name] }
     { 3   ;   ;Type                ;Option        ;CaptionML=[DEU=Art;
                                                               ENU=Type];
-                                                   OptionCaptionML=[DEU=Bankauszugimport,Zahlungsexport,Lohnimport,Generischer Import,Positive Pay-Export;
-                                                                    ENU=Bank Statement Import,Payment Export,Payroll Import,Generic Import,Positive Pay Export];
-                                                   OptionString=Bank Statement Import,Payment Export,Payroll Import,Generic Import,Positive Pay Export }
+                                                   OptionCaptionML=[DEU=Bankauszugimport,Zahlungsexport,Lohnimport,Generischer Import,Positive Pay-Export,Generischer Export;
+                                                                    ENU=Bank Statement Import,Payment Export,Payroll Import,Generic Import,Positive Pay Export,Generic Export];
+                                                   OptionString=Bank Statement Import,Payment Export,Payroll Import,Generic Import,Positive Pay Export,Generic Export }
     { 4   ;   ;Reading/Writing XMLport;Integer    ;TableRelation=AllObjWithCaption."Object ID" WHERE (Object Type=CONST(XMLport));
                                                    CaptionML=[DEU=Lese-/Schreibe-XMLport;
                                                               ENU=Reading/Writing XMLport] }
@@ -53,9 +53,9 @@
     { 10  ;   ;Column Separator    ;Option        ;InitValue=Comma;
                                                    CaptionML=[DEU=Spaltentrennzeichen;
                                                               ENU=Column Separator];
-                                                   OptionCaptionML=[DEU=,Tabulator,Semikolon,Komma,Leerzeichen;
-                                                                    ENU=,Tab,Semicolon,Comma,Space];
-                                                   OptionString=,Tab,Semicolon,Comma,Space }
+                                                   OptionCaptionML=[DEU=,Tabulator,Semikolon,Komma,Leerzeichen,Benutzerdefiniert;
+                                                                    ENU=,Tab,Semicolon,Comma,Space,Custom];
+                                                   OptionString=,Tab,Semicolon,Comma,Space,Custom }
     { 11  ;   ;File Encoding       ;Option        ;InitValue=WINDOWS;
                                                    CaptionML=[DEU=Dateiverschlüsselung;
                                                               ENU=File Encoding];
@@ -82,6 +82,8 @@
     { 18  ;   ;User Feedback Codeunit;Integer     ;TableRelation=AllObjWithCaption."Object ID" WHERE (Object Type=CONST(Codeunit));
                                                    CaptionML=[DEU=Benutzerfeedback-Codeunit;
                                                               ENU=User Feedback Codeunit] }
+    { 19  ;   ;Custom Column Separator;Text1      ;CaptionML=[DEU=Benutzerdefiniertes Spaltentrennzeichen;
+                                                              ENU=Custom Column Separator] }
   }
   KEYS
   {
@@ -97,6 +99,7 @@
       ColumnSeparatorMissingErr@1001 : TextConst 'DEU=Spaltentrennzeichen fehlt in der Definition.;ENU=Column separator is missing in the definition.';
       PositivePayFileTypeErr@1000 : TextConst 'DEU=Die zu exportierende Positive Pay-Datei muss vom Typ ''Fester Text'' oder ''Variabler Text'' sein.;ENU=The positive pay file that you are exporting must be of type Fixed Text or Variable Text.';
 
+    [External]
     PROCEDURE InsertRec@1(NewCode@1000 : Code[20];NewName@1001 : Text[100];NewType@1002 : Option;ProcessingXMLport@1003 : Integer;HeaderCount@1004 : Integer;HeaderTag@1005 : Text[250];FooterTag@1006 : Text[250]);
     BEGIN
       INIT;
@@ -110,6 +113,7 @@
       INSERT;
     END;
 
+    [External]
     PROCEDURE InsertRecForExport@4(NewCode@1000 : Code[20];NewName@1001 : Text[100];NewType@1002 : Option;ProcessingXMLport@1003 : Integer;FileType@1004 : Option);
     BEGIN
       INIT;
@@ -124,6 +128,7 @@
       INSERT;
     END;
 
+    [External]
     PROCEDURE ColumnSeparatorChar@3() : Text;
     VAR
       SeparatorChar@1000 : Text;
@@ -140,16 +145,24 @@
           EXIT(',');
         "Column Separator"::Space:
           EXIT(' ');
+        "Column Separator"::Custom:
+          BEGIN
+            IF "Custom Column Separator" <> '' THEN
+              EXIT("Custom Column Separator");
+            ERROR(ColumnSeparatorMissingErr);
+          END;
         ELSE
           ERROR(ColumnSeparatorMissingErr)
       END
     END;
 
+    [External]
     PROCEDURE CheckEnableDisableIsNonXMLFileType@9() : Boolean;
     BEGIN
       EXIT(NOT ("File Type" IN ["File Type"::Xml,"File Type"::Json]))
     END;
 
+    [External]
     PROCEDURE CheckEnableDisableIsImportType@18() : Boolean;
     BEGIN
       IF Type IN [Type::"Payment Export",Type::"Positive Pay Export"] THEN
@@ -157,16 +170,19 @@
       EXIT(NOT ("File Type" IN ["File Type"::Xml,"File Type"::Json]))
     END;
 
+    [External]
     PROCEDURE CheckEnableDisableIsBankStatementImportType@15() : Boolean;
     BEGIN
       EXIT(Type = Type::"Bank Statement Import");
     END;
 
+    [External]
     PROCEDURE CheckEnableDisableDelimitedFileType@8() : Boolean;
     BEGIN
       EXIT("File Type" = "File Type"::"Variable Text");
     END;
 
+    [External]
     PROCEDURE PositivePayUpdateCodeunits@2() : Boolean;
     BEGIN
       IF Type = Type::"Positive Pay Export" THEN BEGIN
@@ -185,6 +201,7 @@
       EXIT(Type = Type::"Positive Pay Export");
     END;
 
+    [External]
     PROCEDURE ProcessDataExchange@6(VAR DataExch@1000 : Record 1220);
     VAR
       DataExchLineDef@1003 : Record 1227;

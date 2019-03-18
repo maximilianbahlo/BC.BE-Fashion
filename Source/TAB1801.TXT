@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -33,6 +33,12 @@
                                                    Editable=No }
     { 4   ;   ;Selected            ;Boolean       ;CaptionML=[DEU=Ausgewählt;
                                                               ENU=Selected] }
+    { 5   ;   ;Balance             ;Decimal       ;CaptionML=[DEU=Saldo;
+                                                              ENU=Balance] }
+    { 6   ;   ;Post                ;Boolean       ;CaptionML=[DEU=Buchung;
+                                                              ENU=Post] }
+    { 7   ;   ;Posting Date        ;Date          ;CaptionML=[DEU=Buchungsdatum;
+                                                              ENU=Posting Date] }
   }
   KEYS
   {
@@ -44,15 +50,21 @@
   CODE
   {
 
+    [External]
     PROCEDURE InsertRecord@1(TableID@1000 : Integer;NoOfPackageRecords@1001 : Integer);
+    BEGIN
+      InsertRecordWithBalance(TableID,NoOfPackageRecords,0);
+    END;
+
+    [External]
+    PROCEDURE InsertRecordWithBalance@2(TableID@1000 : Integer;NoOfPackageRecords@1001 : Integer;BalanceValue@1002 : Decimal);
     BEGIN
       INIT;
       VALIDATE("Table ID",TableID);
-      "No. of Records" := NoOfPackageRecords;
-      IF NoOfPackageRecords > 0 THEN
-        Selected := TRUE
-      ELSE
-        Selected := FALSE;
+      VALIDATE("No. of Records",NoOfPackageRecords);
+      VALIDATE(Balance,BalanceValue);
+      VALIDATE(Selected,NoOfPackageRecords > 0);
+      VALIDATE("Posting Date",WORKDATE);
       INSERT;
     END;
 

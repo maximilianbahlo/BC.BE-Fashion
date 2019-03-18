@@ -18,6 +18,12 @@
                                                               ENU=Name] }
     { 2   ;   ;Evaluation Company  ;Boolean       ;CaptionML=[DEU=Bewertungsunternehmen;
                                                               ENU=Evaluation Company] }
+    { 3   ;   ;Display Name        ;Text250       ;CaptionML=[DEU=Anzeigename;
+                                                              ENU=Display Name] }
+    { 8000;   ;Id                  ;GUID          ;CaptionML=[DEU=ID;
+                                                              ENU=Id] }
+    { 8005;   ;Business Profile Id ;Text250       ;CaptionML=[DEU=Business-Profil-ID;
+                                                              ENU=Business Profile Id] }
   }
   KEYS
   {

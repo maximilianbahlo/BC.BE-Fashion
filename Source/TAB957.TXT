@@ -2,20 +2,20 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=07.09.12;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW17.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
-    CaptionML=[DEU=Bemerkungszeilenarchiv für Arbeitszeittabelle;
+    CaptionML=[DEU=Bemerkungszeilenarchiv für Arbeitszeitnachweis;
                ENU=Time Sheet Cmt. Line Archive];
   }
   FIELDS
   {
     { 1   ;   ;No.                 ;Code20        ;CaptionML=[DEU=Nr.;
                                                               ENU=No.] }
-    { 2   ;   ;Time Sheet Line No. ;Integer       ;CaptionML=[DEU=Arbeitszeittabelle - Zeilennr.;
+    { 2   ;   ;Time Sheet Line No. ;Integer       ;CaptionML=[DEU=Arbeitszeitnachweis - Zeilennr.;
                                                               ENU=Time Sheet Line No.] }
     { 3   ;   ;Line No.            ;Integer       ;CaptionML=[DEU=Zeilennr.;
                                                               ENU=Line No.] }

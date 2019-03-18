@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=28.05.17;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00.00.16996;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -22,6 +22,7 @@
       Text002@1005 : TextConst 'DEU=Sie können kein %1 löschen, das in einem oder mehreren Einrichtungsfenstern verwendet wird.\;ENU=You cannot delete a %1 that is used in one or more setup windows.\';
       Text003@1006 : TextConst 'DEU=Möchten Sie das Fenster Sachkontoverwendungsübersicht öffnen?;ENU=Do you want to open the G/L Account No. Where-Used List Window?';
 
+    [External]
     PROCEDURE ShowSetupForm@8(GLAccWhereUsed@1000 : Record 180);
     VAR
       Currency@1002 : Record 4;
@@ -146,6 +147,7 @@
         END;
     END;
 
+    [External]
     PROCEDURE DeleteGLNo@14(GLAccNo@1000 : Code[20]) : Boolean;
     VAR
       GLSetup@1001 : Record 98;
@@ -164,6 +166,7 @@
       EXIT(TRUE);
     END;
 
+    [External]
     PROCEDURE CheckGLAcc@5(GLAccNo@1000 : Code[20]);
     BEGIN
       CheckPostingGroups(GLAccNo);

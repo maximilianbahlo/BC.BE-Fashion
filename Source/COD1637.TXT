@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -18,19 +18,22 @@
   {
     VAR
       DocDoesNotExistMsg@1000 : TextConst '@@@="%1=The document number the hyperlink is attempting to open.";DEU=Kein Beleg mit der Nummer %1 gefunden.;ENU=Cannot find a document with the number %1.';
+      SuggestedItemsDisabledTxt@1001 : TextConst '@@@={Locked};DEU=The suggested line items page has been disabled by the user.;ENU=The suggested line items page has been disabled by the user.';
 
-    PROCEDURE RedirectToDocument@12(TempOfficeAddinContext@1005 : TEMPORARY Record 1600);
+    [External]
+    PROCEDURE RedirectToDocument@1012(TempOfficeAddinContext@1005 : TEMPORARY Record 1600);
     VAR
       TempOfficeDocumentSelection@1002 : TEMPORARY Record 1620;
-      DocMatch@1000 : Text;
-      DocNo@1001 : Code[20];
+      DocNos@1006 : DotNet "'mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.String";
+      Separator@1004 : DotNet "'mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.String";
+      DocNo@1000 : Code[20];
     BEGIN
-      DocMatch := TempOfficeAddinContext."Regular Expression Match" + '|';
-      REPEAT
-        TempOfficeAddinContext."Regular Expression Match" := COPYSTR(DocMatch,1,STRPOS(DocMatch,'|') - 1);
-        DocMatch := COPYSTR(DocMatch,STRPOS(DocMatch,'|') + 1);
+      Separator := '|';
+      DocNos := TempOfficeAddinContext."Regular Expression Match";
+      FOREACH DocNo IN DocNos.Split(Separator.ToCharArray) DO BEGIN
+        TempOfficeAddinContext."Regular Expression Match" := DocNo;
         CollectDocumentMatches(TempOfficeDocumentSelection,DocNo,TempOfficeAddinContext);
-      UNTIL STRPOS(DocMatch,'|') = 0;
+      END;
 
       CASE TempOfficeDocumentSelection.COUNT OF
         0:
@@ -45,7 +48,8 @@
       END;
     END;
 
-    PROCEDURE ShowDocumentSelection@1(DocSeries@1000 : Integer;DocType@1001 : Integer);
+    [External]
+    PROCEDURE ShowDocumentSelection@1001(DocSeries@1000 : Integer;DocType@1001 : Integer);
     VAR
       TempOfficeDocumentSelection@1002 : TEMPORARY Record 1620;
     BEGIN
@@ -59,10 +63,11 @@
       PAGE.RUN(PAGE::"Office Document Selection",TempOfficeDocumentSelection);
     END;
 
-    PROCEDURE HandleSalesCommand@49(Customer@1000 : Record 18;TempOfficeAddinContext@1003 : TEMPORARY Record 1600);
+    [External]
+    PROCEDURE HandleSalesCommand@1049(Customer@1000 : Record 18;TempOfficeAddinContext@1003 : TEMPORARY Record 1600);
     VAR
       OfficeMgt@1002 : Codeunit 1630;
-      OutlookCommand@1001 : DotNet "'Microsoft.Dynamics.Nav.ClientExtensions, Version=10.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.Client.Hosts.OutlookCommand";
+      OutlookCommand@1001 : DotNet "'Microsoft.Dynamics.Nav.ClientExtensions, Version=11.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.Client.Hosts.OutlookCommand";
     BEGIN
       CASE TempOfficeAddinContext.Command OF
         OutlookCommand.NewSalesCreditMemo:
@@ -77,9 +82,10 @@
       END;
     END;
 
-    PROCEDURE HandlePurchaseCommand@50(Vendor@1000 : Record 23;TempOfficeAddinContext@1003 : TEMPORARY Record 1600);
+    [External]
+    PROCEDURE HandlePurchaseCommand@1050(Vendor@1000 : Record 23;TempOfficeAddinContext@1003 : TEMPORARY Record 1600);
     VAR
-      OutlookCommand@1001 : DotNet "'Microsoft.Dynamics.Nav.ClientExtensions, Version=10.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.Client.Hosts.OutlookCommand";
+      OutlookCommand@1001 : DotNet "'Microsoft.Dynamics.Nav.ClientExtensions, Version=11.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.Client.Hosts.OutlookCommand";
     BEGIN
       CASE TempOfficeAddinContext.Command OF
         OutlookCommand.NewPurchaseCreditMemo:
@@ -91,7 +97,8 @@
       END;
     END;
 
-    PROCEDURE OpenIndividualDocument@26(TempOfficeAddinContext@1001 : TEMPORARY Record 1600;TempOfficeDocumentSelection@1000 : TEMPORARY Record 1620);
+    [External]
+    PROCEDURE OpenIndividualDocument@1026(TempOfficeAddinContext@1001 : TEMPORARY Record 1600;TempOfficeDocumentSelection@1000 : TEMPORARY Record 1620);
     BEGIN
       CASE TempOfficeDocumentSelection.Series OF
         TempOfficeDocumentSelection.Series::Sales:
@@ -101,7 +108,7 @@
       END;
     END;
 
-    LOCAL PROCEDURE CollectDocumentMatches@18(VAR TempOfficeDocumentSelection@1009 : TEMPORARY Record 1620;VAR DocNo@1010 : Code[20];TempOfficeAddinContext@1001 : TEMPORARY Record 1600);
+    LOCAL PROCEDURE CollectDocumentMatches@1018(VAR TempOfficeDocumentSelection@1009 : TEMPORARY Record 1620;VAR DocNo@1010 : Code[20];TempOfficeAddinContext@1001 : TEMPORARY Record 1600);
     VAR
       DocNos@1000 : DotNet "'mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.String";
       Separator@1002 : DotNet "'mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.String";
@@ -131,7 +138,7 @@
         END;
     END;
 
-    LOCAL PROCEDURE CreateDocumentMatchRecord@22(VAR TempOfficeDocumentSelection@1000 : TEMPORARY Record 1620;Series@1001 : Option;DocType@1002 : Option;DocNo@1003 : Code[20];Posted@1004 : Boolean;DocDate@1005 : Date);
+    LOCAL PROCEDURE CreateDocumentMatchRecord@1022(VAR TempOfficeDocumentSelection@1000 : TEMPORARY Record 1620;Series@1001 : Option;DocType@1002 : Option;DocNo@1003 : Code[20];Posted@1004 : Boolean;DocDate@1005 : Date);
     BEGIN
       TempOfficeDocumentSelection.INIT;
       TempOfficeDocumentSelection.VALIDATE("Document No.",DocNo);
@@ -142,12 +149,12 @@
       IF NOT TempOfficeDocumentSelection.INSERT THEN;
     END;
 
-    LOCAL PROCEDURE DocumentDoesNotExist@17(DocumentNo@1001 : Text[250]);
+    LOCAL PROCEDURE DocumentDoesNotExist@1017(DocumentNo@1001 : Text[250]);
     BEGIN
       MESSAGE(DocDoesNotExistMsg,DocumentNo);
     END;
 
-    LOCAL PROCEDURE ExpressionContainsKeyWords@25(Expression@1000 : Text[250];VAR DocNo@1001 : Code[20];VAR TempOfficeDocumentSelection@1004 : TEMPORARY Record 1620) : Boolean;
+    LOCAL PROCEDURE ExpressionContainsKeyWords@1025(Expression@1000 : Text[250];VAR DocNo@1001 : Code[20];VAR TempOfficeDocumentSelection@1004 : TEMPORARY Record 1620) : Boolean;
     VAR
       DummySalesHeader@1005 : Record 36;
       HyperlinkManifest@1002 : Codeunit 1643;
@@ -179,7 +186,7 @@
       EXIT(TRUE);
     END;
 
-    LOCAL PROCEDURE ExpressionContainsSeriesTitle@23(Expression@1000 : Text[250];VAR DocNo@1001 : Code[20];VAR TempOfficeDocumentSelection@1003 : TEMPORARY Record 1620) : Boolean;
+    LOCAL PROCEDURE ExpressionContainsSeriesTitle@1023(Expression@1000 : Text[250];VAR DocNo@1001 : Code[20];VAR TempOfficeDocumentSelection@1003 : TEMPORARY Record 1620) : Boolean;
     VAR
       HyperlinkManifest@1002 : Codeunit 1643;
     BEGIN
@@ -205,7 +212,7 @@
       EXIT(TRUE);
     END;
 
-    LOCAL PROCEDURE GetDocumentNumber@28(Expression@1001 : Text[250];Keyword@1002 : Text;VAR DocNo@1009 : Code[20]) IsMatch : Boolean;
+    LOCAL PROCEDURE GetDocumentNumber@1028(Expression@1001 : Text[250];Keyword@1002 : Text;VAR DocNo@1009 : Code[20]) IsMatch : Boolean;
     VAR
       HyperlinkManifest@1003 : Codeunit 1643;
       DocNoRegEx@1010 : DotNet "'System, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Text.RegularExpressions.Regex";
@@ -216,7 +223,7 @@
         DocNo := DocNoRegEx.Replace(Expression,'$2');
     END;
 
-    LOCAL PROCEDURE GetSalesDocuments@8(VAR TempOfficeDocumentSelection@1000 : TEMPORARY Record 1620;Series@1001 : Integer;DocType@1002 : Integer);
+    LOCAL PROCEDURE GetSalesDocuments@1008(VAR TempOfficeDocumentSelection@1000 : TEMPORARY Record 1620;Series@1001 : Integer;DocType@1002 : Integer);
     VAR
       SalesHeader@1005 : Record 36;
       SalesInvoiceHeader@1004 : Record 112;
@@ -247,7 +254,7 @@
           UNTIL SalesCrMemoHeader.NEXT = 0;
     END;
 
-    LOCAL PROCEDURE GetPurchaseDocuments@9(VAR TempOfficeDocumentSelection@1002 : TEMPORARY Record 1620;Series@1001 : Integer;DocType@1000 : Integer);
+    LOCAL PROCEDURE GetPurchaseDocuments@1009(VAR TempOfficeDocumentSelection@1002 : TEMPORARY Record 1620;Series@1001 : Integer;DocType@1000 : Integer);
     VAR
       PurchaseHeader@1005 : Record 38;
       PurchInvHeader@1004 : Record 122;
@@ -278,7 +285,7 @@
           UNTIL PurchCrMemoHdr.NEXT = 0;
     END;
 
-    LOCAL PROCEDURE OpenIndividualSalesDocument@13(TempOfficeAddinContext@1001 : TEMPORARY Record 1600;TempOfficeDocumentSelection@1000 : TEMPORARY Record 1620);
+    LOCAL PROCEDURE OpenIndividualSalesDocument@1013(TempOfficeAddinContext@1001 : TEMPORARY Record 1600;TempOfficeDocumentSelection@1000 : TEMPORARY Record 1620);
     VAR
       SalesHeader@1008 : Record 36;
       SalesInvoiceHeader@1007 : Record 112;
@@ -308,7 +315,7 @@
         END;
     END;
 
-    LOCAL PROCEDURE OpenIndividualPurchaseDocument@21(TempOfficeAddinContext@1001 : TEMPORARY Record 1600;TempOfficeDocumentSelection@1000 : TEMPORARY Record 1620);
+    LOCAL PROCEDURE OpenIndividualPurchaseDocument@1021(TempOfficeAddinContext@1001 : TEMPORARY Record 1600;TempOfficeDocumentSelection@1000 : TEMPORARY Record 1620);
     VAR
       PurchaseHeader@1005 : Record 38;
       PurchInvHeader@1004 : Record 122;
@@ -336,7 +343,7 @@
         END;
     END;
 
-    LOCAL PROCEDURE SetSalesDocumentMatchRecord@29(DocNo@1000 : Code[20];DocType@1003 : Integer;VAR TempOfficeDocumentSelection@1001 : TEMPORARY Record 1620);
+    LOCAL PROCEDURE SetSalesDocumentMatchRecord@1029(DocNo@1000 : Code[20];DocType@1003 : Integer;VAR TempOfficeDocumentSelection@1001 : TEMPORARY Record 1620);
     VAR
       SalesHeader@1002 : Record 36;
       SalesInvoiceHeader@1004 : Record 112;
@@ -352,7 +359,7 @@
       END;
     END;
 
-    LOCAL PROCEDURE SetPurchDocumentMatchRecord@6(DocNo@1001 : Code[20];DocType@1003 : Integer;VAR TempOfficeDocumentSelection@1000 : TEMPORARY Record 1620);
+    LOCAL PROCEDURE SetPurchDocumentMatchRecord@1006(DocNo@1001 : Code[20];DocType@1003 : Integer;VAR TempOfficeDocumentSelection@1000 : TEMPORARY Record 1620);
     VAR
       PurchaseHeader@1002 : Record 38;
       PurchInvHeader@1004 : Record 122;
@@ -369,7 +376,7 @@
     END;
 
     [EventSubscriber(Table,36,OnAfterInsertEvent)]
-    LOCAL PROCEDURE OnNewInvoice@7(VAR Rec@1000 : Record 36;RunTrigger@1001 : Boolean);
+    LOCAL PROCEDURE OnNewInvoice@1007(VAR Rec@1000 : Record 36;RunTrigger@1001 : Boolean);
     VAR
       TempOfficeAddinContext@1002 : TEMPORARY Record 1600;
       OfficeMgt@1004 : Codeunit 1630;
@@ -382,7 +389,7 @@
     END;
 
     [EventSubscriber(Table,112,OnAfterInsertEvent)]
-    LOCAL PROCEDURE OnPostInvoice@11(VAR Rec@1000 : Record 112;RunTrigger@1001 : Boolean);
+    LOCAL PROCEDURE OnPostInvoice@1011(VAR Rec@1000 : Record 112;RunTrigger@1001 : Boolean);
     VAR
       TempOfficeAddinContext@1002 : TEMPORARY Record 1600;
       OfficeMgt@1004 : Codeunit 1630;
@@ -395,7 +402,7 @@
     END;
 
     [EventSubscriber(Table,36,OnAfterDeleteEvent)]
-    LOCAL PROCEDURE OnDeleteInvoice@2(VAR Rec@1000 : Record 36;RunTrigger@1001 : Boolean);
+    LOCAL PROCEDURE OnDeleteInvoice@1002(VAR Rec@1000 : Record 36;RunTrigger@1001 : Boolean);
     VAR
       TempOfficeAddinContext@1002 : TEMPORARY Record 1600;
       OfficeInvoice@1003 : Record 1606;
@@ -410,16 +417,114 @@
       END;
     END;
 
-    LOCAL PROCEDURE CreateOfficeInvoiceRecord@5(ItemID@1003 : Text[250];DocNo@1001 : Code[20];Posted@1002 : Boolean);
+    LOCAL PROCEDURE CreateOfficeInvoiceRecord@1005(ItemID@1003 : Text[250];DocNo@1001 : Code[20];Posted@1002 : Boolean);
     VAR
       OfficeInvoice@1000 : Record 1606;
     BEGIN
+      IF ItemID = '' THEN
+        EXIT;
+
       OfficeInvoice.INIT;
       OfficeInvoice."Item ID" := ItemID;
       OfficeInvoice."Document No." := DocNo;
       OfficeInvoice.Posted := Posted;
       IF NOT OfficeInvoice.INSERT THEN
         OfficeInvoice.MODIFY;
+    END;
+
+    [EventSubscriber(Page,1637,OnDisableMessage)]
+    LOCAL PROCEDURE DisableSuggestedLinesOnDisableMessage@3();
+    VAR
+      InstructionMgt@1001 : Codeunit 1330;
+      OfficeMgt@1000 : Codeunit 1630;
+    BEGIN
+      InstructionMgt.DisableMessageForCurrentUser(InstructionMgt.AutomaticLineItemsDialogCode);
+      SENDTRACETAG('00001KG',OfficeMgt.TraceCategory,VERBOSITY::Verbose,SuggestedItemsDisabledTxt);
+    END;
+
+    [EventSubscriber(Table,38,OnAfterInsertEvent)]
+    LOCAL PROCEDURE GenerateLinesOnAfterInsertPurchaseHeader@5(VAR Rec@1000 : Record 38;RunTrigger@1001 : Boolean);
+    VAR
+      OfficeMgt@1002 : Codeunit 1630;
+      HeaderRecRef@1005 : RecordRef;
+    BEGIN
+      IF NOT OfficeMgt.IsAvailable THEN
+        EXIT;
+
+      HeaderRecRef.GETTABLE(Rec);
+      GenerateLinesForDocument(HeaderRecRef);
+    END;
+
+    [EventSubscriber(Table,36,OnAfterInsertEvent)]
+    LOCAL PROCEDURE GenerateLinesOnAfterInsertSalesHeader@4(VAR Rec@1000 : Record 36;RunTrigger@1001 : Boolean);
+    VAR
+      OfficeMgt@1002 : Codeunit 1630;
+      HeaderRecRef@1003 : RecordRef;
+    BEGIN
+      IF NOT OfficeMgt.IsAvailable THEN
+        EXIT;
+
+      // Do not generate lines if there was already a quote
+      IF Rec."Quote No." <> '' THEN
+        EXIT;
+
+      HeaderRecRef.GETTABLE(Rec);
+      GenerateLinesForDocument(HeaderRecRef);
+    END;
+
+    [EventSubscriber(Table,36,OnAfterDeleteEvent)]
+    LOCAL PROCEDURE UnlinkOfficeDocumentOnAfterDeleteSalesHeader@2(VAR Rec@1000 : Record 36;RunTrigger@1001 : Boolean);
+    VAR
+      OfficeInvoice@1002 : Record 1606;
+    BEGIN
+      OfficeInvoice.UnlinkDocument(Rec."No.",FALSE);
+    END;
+
+    [EventSubscriber(Table,38,OnAfterDeleteEvent)]
+    LOCAL PROCEDURE UnlinkOfficeDocumentOnAfterDeletePurchaseHeader@7(VAR Rec@1000 : Record 38;RunTrigger@1001 : Boolean);
+    VAR
+      OfficeInvoice@1002 : Record 1606;
+    BEGIN
+      OfficeInvoice.UnlinkDocument(Rec."No.",FALSE);
+    END;
+
+    LOCAL PROCEDURE GenerateLinesForDocument@8(VAR HeaderRecRef@1000 : RecordRef);
+    VAR
+      TempOfficeAddinContext@1002 : TEMPORARY Record 1600;
+      TempOfficeSuggestedLineItem@1007 : TEMPORARY Record 1637;
+      InstructionMgt@1005 : Codeunit 1330;
+      OfficeMgt@1001 : Codeunit 1630;
+      EmailBody@1006 : Text;
+    BEGIN
+      IF InstructionMgt.IsEnabled(InstructionMgt.AutomaticLineItemsDialogCode) THEN BEGIN
+        OfficeMgt.GetContext(TempOfficeAddinContext);
+        EmailBody := OfficeMgt.GetEmailBody(TempOfficeAddinContext);
+        OnGenerateLinesFromText(HeaderRecRef,TempOfficeSuggestedLineItem,EmailBody);
+        COMMIT;
+
+        ConvertSuggestedLinesToDocumentLines(TempOfficeSuggestedLineItem,HeaderRecRef);
+      END;
+    END;
+
+    LOCAL PROCEDURE ConvertSuggestedLinesToDocumentLines@1(VAR TempOfficeSuggestedLineItem@1000 : TEMPORARY Record 1637;VAR HeaderRecRef@1002 : RecordRef);
+    VAR
+      PageAction@1003 : Action;
+    BEGIN
+      IF TempOfficeSuggestedLineItem.ISEMPTY THEN
+        EXIT;
+
+      PageAction := PAGE.RUNMODAL(PAGE::"Office Suggested Line Items",TempOfficeSuggestedLineItem);
+      OnCloseSuggestedLineItemsPage(TempOfficeSuggestedLineItem,HeaderRecRef,PageAction);
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnCloseSuggestedLineItemsPage@6(VAR TempOfficeSuggestedLineItem@1000 : TEMPORARY Record 1637;VAR HeaderRecRef@1002 : RecordRef;PageCloseAction@1001 : Action);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnGenerateLinesFromText@35(VAR HeaderRecRef@1001 : RecordRef;VAR TempOfficeSuggestedLineItem@1000 : TEMPORARY Record 1637;EmailBody@1002 : Text);
+    BEGIN
     END;
 
     BEGIN

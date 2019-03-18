@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=23.02.17;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00.00.15601;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -228,8 +228,11 @@
                   Name=ExchangeType;
                   CaptionML=[DEU=Art;
                              ENU=Type];
+                  ToolTipML=[DEU=Gibt an, was hier ersetzt werden soll - Artikel oder Fertigungsstückliste.;
+                             ENU=Specifies what is to be exchanged here - Item or Production BOM.];
                   OptionCaptionML=[DEU=" ,Artikel,Phantomstückliste";
                                    ENU=" ,Item,Production BOM"];
+                  ApplicationArea=#Manufacturing;
                   SourceExpr=Type[1];
                   OnValidate=BEGIN
                                No[1] := '';
@@ -240,6 +243,9 @@
                   Name=ExchangeNo;
                   CaptionML=[DEU=Nr.;
                              ENU=No.];
+                  ToolTipML=[DEU=Gibt die Nummer des Artikels an.;
+                             ENU=Specifies the number of the item.];
+                  ApplicationArea=#Manufacturing;
                   SourceExpr=No[1];
                   OnValidate=BEGIN
                                IF Type[1] = Type::" " THEN
@@ -277,8 +283,11 @@
                   Name=WithType;
                   CaptionML=[DEU=Art;
                              ENU=Type];
+                  ToolTipML=[DEU=Gibt Ihre neue Auswahl an, die ersetzt, was Sie im Feld "Ersetze Art" ausgewählt haben - Artikel oder Fertigungsstückliste.;
+                             ENU=Specifies your new selection that will replace what you selected in the Exchange Type field - Item or Production BOM.];
                   OptionCaptionML=[DEU=" ,Artikel,Phantomstückliste";
                                    ENU=" ,Item,Production BOM"];
+                  ApplicationArea=#Manufacturing;
                   SourceExpr=Type[2];
                   OnValidate=BEGIN
                                No[2] := '';
@@ -289,6 +298,9 @@
                   Name=WithNo;
                   CaptionML=[DEU=Nr.;
                              ENU=No.];
+                  ToolTipML=[DEU=Gibt die Nummer des Artikels an.;
+                             ENU=Specifies the number of the item.];
+                  ApplicationArea=#Manufacturing;
                   SourceExpr=No[2];
                   OnValidate=BEGIN
                                IF Type[1] = Type::" " THEN
@@ -323,6 +335,9 @@
                   Name=Create New Version;
                   CaptionML=[DEU=Neue Version erstellen;
                              ENU=Create New Version];
+                  ToolTipML=[DEU=Gibt an, ob Sie den Austausch in einer neuen Version durchführen möchten.;
+                             ENU=Specifies if you want to make the exchange in a new version.];
+                  ApplicationArea=#Manufacturing;
                   SourceExpr=CreateNewVersion;
                   Editable=CreateNewVersionEditable;
                   OnValidate=BEGIN
@@ -334,6 +349,9 @@
                   Name=MultiplyQtyWith;
                   CaptionML=[DEU=Menge multiplizieren mit;
                              ENU=Multiply Qty. with];
+                  ToolTipML=[DEU=Gibt hier den Wert der Mengenänderung an. Wenn die Menge gleich bleiben soll, geben Sie hier "1" ein. Wenn Sie "2" eingeben, dann wird die neue Menge im Vergleich mit der ursprünglichen Menge verdoppelt.;
+                             ENU=Specifies the value of a quantity change here. If the quantity is to remain the same, enter 1 here. If you enter 2, the new quantities doubled in comparison with original quantity.];
+                  ApplicationArea=#Manufacturing;
                   DecimalPlaces=0:5;
                   SourceExpr=QtyMultiply }
 
@@ -341,24 +359,36 @@
                   Name=StartingDate;
                   CaptionML=[DEU=Startdatum;
                              ENU=Starting Date];
+                  ToolTipML=[DEU=Gibt das Datum an, ab dem diese Änderungen gültig werden.;
+                             ENU=Specifies the date from which these changes are to become valid.];
+                  ApplicationArea=#Manufacturing;
                   SourceExpr=StartingDate }
 
       { 19  ;2   ;Field     ;
                   Name=Recertify;
                   CaptionML=[DEU=Zertifizieren;
                              ENU=Recertify];
+                  ToolTipML=[DEU=Gibt an, ob Sie die Fertigungsstückliste nach der Änderung zertifiziert werden soll.;
+                             ENU=Specifies if you want the production BOM to be certified after the change.];
+                  ApplicationArea=#Manufacturing;
                   SourceExpr=Recertify }
 
       { 17  ;2   ;Field     ;
                   Name=CopyRoutingLink;
                   CaptionML=[DEU=Verbindung kopieren;
                              ENU=Copy Routing Link];
+                  ToolTipML=[DEU=Gibt an, ob der Verbindungscode kopiert werden soll.;
+                             ENU=Specifies whether or not you want the routing link copied.];
+                  ApplicationArea=#Manufacturing;
                   SourceExpr=CopyRoutingLink }
 
       { 21  ;2   ;Field     ;
                   Name=Delete Exchanged Component;
                   CaptionML=[DEU=Ausgetauschte Komp. löschen;
                              ENU=Delete Exchanged Component];
+                  ToolTipML=[DEU=Gibt an, dass die ausgetauschte Komponente gelöscht wird.;
+                             ENU=Specifies whether you want the exchanged component deleted.];
+                  ApplicationArea=#Manufacturing;
                   SourceExpr=DeleteExcComp;
                   Editable=DeleteExchangedComponentEditab;
                   OnValidate=BEGIN

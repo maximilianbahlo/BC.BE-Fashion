@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=21.12.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00.00.19846;
   }
   PROPERTIES
   {
@@ -39,8 +39,8 @@
                       ShortCutKey=Shift+Ctrl+D;
                       CaptionML=[DEU=Dimensionen;
                                  ENU=Dimensions];
-                      ToolTipML=[DEU=Zeigt Dimensionen an oder bearbeitet sie, wie etwa einen Bereich, ein Projekt oder eine Abteilung, die Sie Verkaufs- oder Einkaufsbelegen zuweisen können, um die Kosten zu verteilen und den Transaktionsverlauf zu analysieren.;
-                                 ENU=View or edits dimensions, such as area, project, or department, that you can assign to sales and purchase documents to distribute costs and analyze transaction history.];
+                      ToolTipML=[DEU=Zeigt Dimensionen an oder bearbeitet Dimensionen, wie etwa eines Bereichs, eines Projekts oder einer Abteilung, die Sie Verkaufs- oder Einkaufsbelegen zuweisen können, um die Kosten zu verteilen und den Transaktionsverlauf zu analysieren.;
+                                 ENU=View or edit dimensions, such as area, project, or department, that you can assign to sales and purchase documents to distribute costs and analyze transaction history.];
                       ApplicationArea=#Suite;
                       Image=Dimensions;
                       OnAction=BEGIN
@@ -72,6 +72,7 @@
     { 34  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Variante des Artikels in der Zeile an.;
                            ENU=Specifies the variant of the item on the line.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Variant Code";
                 Visible=FALSE }
 
@@ -82,18 +83,21 @@
                 SourceExpr=Description }
 
     { 28  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt den Dimensionswertcode an, mit dem die Artikel Buch.-Blattzeile verknüpft ist.;
-                           ENU=Specifies the dimension value code that the item journal line is linked to.];
+                ToolTipML=[DEU=Gibt den Code für Shortcutdimension 1 an (einer der zwei globalen Dimensionscodes, die Sie im Fenster "Finanzbuchhaltung Einrichtung" eingerichtet haben).;
+                           ENU=Specifies the code for Shortcut Dimension 1, which is one of two global dimension codes that you set up in the General Ledger Setup window.];
+                ApplicationArea=#Dimensions;
                 SourceExpr="Shortcut Dimension 1 Code";
                 Visible=FALSE }
 
     { 30  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt den Dimensionswertcode an, mit dem die Artikel Buch.-Blattzeile verknüpft ist.;
-                           ENU=Specifies the dimension value code that the item journal line is linked to.];
+                ToolTipML=[DEU=Gibt den Code für Shortcutdimension 2 an (einer der zwei globalen Dimensionscodes, die Sie im Fenster "Finanzbuchhaltung Einrichtung" eingerichtet haben).;
+                           ENU=Specifies the code for Shortcut Dimension 2, which is one of two global dimension codes that you set up in the General Ledger Setup window.];
+                ApplicationArea=#Dimensions;
                 SourceExpr="Shortcut Dimension 2 Code";
                 Visible=FALSE }
 
     { 18  ;2   ;Field     ;
+                ApplicationArea=#Dimensions;
                 SourceExpr=ShortcutDimCode[3];
                 CaptionClass='1,2,3';
                 TableRelation="Dimension Value".Code WHERE (Global Dimension No.=CONST(3),
@@ -106,6 +110,7 @@
                             }
 
     { 20  ;2   ;Field     ;
+                ApplicationArea=#Dimensions;
                 SourceExpr=ShortcutDimCode[4];
                 CaptionClass='1,2,4';
                 TableRelation="Dimension Value".Code WHERE (Global Dimension No.=CONST(4),
@@ -118,6 +123,7 @@
                             }
 
     { 22  ;2   ;Field     ;
+                ApplicationArea=#Dimensions;
                 SourceExpr=ShortcutDimCode[5];
                 CaptionClass='1,2,5';
                 TableRelation="Dimension Value".Code WHERE (Global Dimension No.=CONST(5),
@@ -130,6 +136,7 @@
                             }
 
     { 24  ;2   ;Field     ;
+                ApplicationArea=#Dimensions;
                 SourceExpr=ShortcutDimCode[6];
                 CaptionClass='1,2,6';
                 TableRelation="Dimension Value".Code WHERE (Global Dimension No.=CONST(6),
@@ -142,6 +149,7 @@
                             }
 
     { 26  ;2   ;Field     ;
+                ApplicationArea=#Dimensions;
                 SourceExpr=ShortcutDimCode[7];
                 CaptionClass='1,2,7';
                 TableRelation="Dimension Value".Code WHERE (Global Dimension No.=CONST(7),
@@ -154,6 +162,7 @@
                             }
 
     { 32  ;2   ;Field     ;
+                ApplicationArea=#Dimensions;
                 SourceExpr=ShortcutDimCode[8];
                 CaptionClass='1,2,8';
                 TableRelation="Dimension Value".Code WHERE (Global Dimension No.=CONST(8),
@@ -168,29 +177,34 @@
     { 36  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Lagerortcode für den Artikel in der Zeile an.;
                            ENU=Specifies the location code for the item on the line.];
+                ApplicationArea=#Location;
                 SourceExpr="Location Code" }
 
     { 38  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt den Lagerplatzcode für die Artikel in der Zeile an.;
-                           ENU=Specifies the bin code for the items on the line.];
+                ToolTipML=[DEU=Gibt den Lagerplatz an, an dem die Artikel kommissioniert oder eingelagert werden.;
+                           ENU=Specifies the bin where the items are picked or put away.];
+                ApplicationArea=#Warehouse;
                 SourceExpr="Bin Code";
                 Visible=FALSE }
 
     { 40  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Code für den Einkäufer oder Verkäufer an, der mit dem Verkauf oder Einkauf in der Buch.-Blattzeile verknüpft ist.;
                            ENU=Specifies the code for the salesperson or purchaser who is linked to the sale or purchase on the journal line.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Salespers./Purch. Code";
                 Visible=FALSE }
 
     { 8   ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt die Buchungsgruppe des Masterdatensatzes in der Buch.-Blattzeile an.;
-                           ENU=Specifies the posting group of the master record on the journal line.];
+                ToolTipML=[DEU=Gibt den Handelstyp des Kreditors oder Debitors an, um Transaktionen für diesen Geschäftspartner mit dem entsprechenden Sachkonto entsprechend der Buchungsmatrix Einrichtung zu verknüpfen.;
+                           ENU=Specifies the vendor's or customer's trade type to link transactions made for this business partner with the appropriate general ledger account according to the general posting setup.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Gen. Bus. Posting Group";
                 Visible=FALSE }
 
     { 16  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt das Produktkonto in der Finanzbuchhaltung an, auf das Transaktionen mit dem Artikel gebucht werden.;
-                           ENU=Specifies the general product account in the general ledger to which transactions involving the item are posted.];
+                ToolTipML=[DEU=Gibt den Produkttyp des Artikels an, um Transaktionen für diesen Artikel mit dem entsprechenden Sachkonto entsprechend der Buchungsmatrix Einrichtung zu verknüpfen.;
+                           ENU=Specifies the item's product type to link transactions made for this item with the appropriate general ledger account according to the general posting setup.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Gen. Prod. Posting Group";
                 Visible=FALSE }
 
@@ -201,8 +215,8 @@
                 SourceExpr=Quantity }
 
     { 12  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt einen Einheitencode an, der in der Tabelle "Einheit" eingerichtet wurde.;
-                           ENU=Specifies a unit of measure code that has been set up in the Unit of Measure table.];
+                ToolTipML=[DEU=Gibt an, wie eine Einheit des Artikels oder der Ressource gemessen wird (z. B. Stück oder Stunden). Standardmäßig wird der Wert im Feld "Basiseinheitencode" auf der Artikel- oder Ressourcenkarte eingefügt.;
+                           ENU=Specifies how each unit of the item or resource is measured, such as in pieces or hours. By default, the value in the Base Unit of Measure field on the item or resource card is inserted.];
                 ApplicationArea=#Suite;
                 SourceExpr="Unit of Measure Code" }
 
@@ -219,38 +233,43 @@
                 SourceExpr=Amount }
 
     { 44  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt die indirekten Kosten des Artikels an.;
-                           ENU=Specifies the item indirect cost.];
+                ToolTipML=[DEU=Gibt den Prozentsatz des letzten Einkaufspreises des Artikels an, aus dem indirekte Kosten entstehen, wie Frachtkosten, die mit dem Kauf des Artikels verknüpft sind.;
+                           ENU=Specifies the percentage of the item's last purchase cost that includes indirect costs, such as freight that is associated with the purchase of the item.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Indirect Cost %";
                 Visible=FALSE }
 
     { 46  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt die Kosten der Einheit in der Zeile der Buch.-Blattzeile an.;
-                           ENU=Specifies the cost of the unit in the line of the journal line.];
+                ToolTipML=[DEU=Gibt den die Kosten einer Einheit des Artikels oder der Ressourcen in der Zeile an.;
+                           ENU=Specifies the cost of one unit of the item or resource on the line.];
                 ApplicationArea=#Suite;
                 SourceExpr="Unit Cost" }
 
     { 48  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt den Transaktionstyp der Artikel-Buch.-Blattzeile an.;
-                           ENU=Specifies the transaction type of the item journal line.];
+                ToolTipML=[DEU=Gibt den Transaktionstyp, den der Beleg darstellt, für INTRASTAT-Berichte an.;
+                           ENU=Specifies the type of transaction that the document represents, for the purpose of reporting to INTRASTAT.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Transaction Type";
                 Visible=FALSE }
 
     { 50  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt den Code für den Verkehrszweig an, der für den Artikel verwendet wird.;
-                           ENU=Specifies the code for the transport method used for the item.];
+                ToolTipML=[DEU=Gibt den Verkehrszweig für INTRASTAT-Berichte an.;
+                           ENU=Specifies the transport method, for the purpose of reporting to INTRASTAT.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Transport Method";
                 Visible=FALSE }
 
     { 52  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt den Länder-/Regionscode des Artikels an.;
-                           ENU=Specifies the country/region code of the item.];
+                ToolTipML=[DEU=Gibt das Land/die Region der Adresse an.;
+                           ENU=Specifies the country/region of the address.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Country/Region Code";
                 Visible=FALSE }
 
     { 54  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt die Vorlage an, aus der die Buch.-Blattzeile stammt.;
-                           ENU=Specifies the template that is the source of the journal line.];
+                ToolTipML=[DEU=Gibt den Ursachencode an, einen zusätzlichen Code, der Sie in die Lage versetzt, den Posten zu verfolgen.;
+                           ENU=Specifies the reason code, a supplementary source code that enables you to trace the entry.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Reason Code";
                 Visible=FALSE }
 

@@ -2,20 +2,19 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.11.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00,OPP10.00,FN8.01;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
     OnInsert=BEGIN
-               CheckCurrency_FN(Rec);  // Fashion BEDAV LT 20.04.15
+               "Last Modified Date Time" := CURRENTDATETIME;
              END;
 
     OnModify=BEGIN
-               CheckCurrency_FN(Rec);  // Fashion BEDAV LT 20.04.15
-
                "Last Date Modified" := TODAY;
+               "Last Modified Date Time" := CURRENTDATETIME;
              END;
 
     OnDelete=VAR
@@ -38,6 +37,7 @@
 
     OnRename=BEGIN
                "Last Date Modified" := TODAY;
+               "Last Modified Date Time" := CURRENTDATETIME;
              END;
 
     CaptionML=[DEU=Währung;
@@ -364,35 +364,15 @@
                                                    AutoFormatExpr=Code }
     { 56  ;   ;Symbol              ;Text10        ;CaptionML=[DEU=Symbol;
                                                               ENU=Symbol] }
-    { 5079200;;ISO Code            ;Code3         ;OnValidate=VAR
-                                                                Text001_L@5079200 : TextConst 'DEU=%1 %2 wird bereits für %3 %4 verwendet.;ENU=%1 %2 is already in use for %3 %4.';
-                                                                Currency_LT@5079201 : Record 4;
-                                                              BEGIN
-                                                                // Fashion ...
-                                                                IF "ISO Code" <> '' THEN BEGIN
-                                                                  Currency_LT.RESET;
-                                                                  Currency_LT.SETFILTER(Code,'<>%1',Code);
-                                                                  Currency_LT.SETRANGE("ISO Code","ISO Code");
-                                                                  IF Currency_LT.FINDFIRST THEN
-                                                                    ERROR(Text001_L,FIELDCAPTION("ISO Code"),"ISO Code",TABLECAPTION,Currency_LT.Code);
-                                                                END;
-                                                                // ... Fashion
-                                                              END;
-
-                                                   CaptionML=[DEU=ISO Code;
-                                                              ENU=ISO Code];
-                                                   Description=FN }
-    { 5157802;;ECB Import          ;Option        ;CaptionML=[DEU=EZB Import;
-                                                              ENU=ECB Import];
-                                                   OptionCaptionML=[DEU=Deaktiviert,Einfügen,Aktualisieren,Einfügen+Aktualisieren;
-                                                                    ENU=Deactivated,Insert,Update,Insert+Update];
-                                                   OptionString=Deactivated,Insert,Update,Insert+Update;
-                                                   Description=OPP }
+    { 57  ;   ;Last Modified Date Time;DateTime   ;CaptionML=[DEU=Datum/Uhrzeit der letzten Änderung;
+                                                              ENU=Last Modified Date Time];
+                                                   Editable=No }
+    { 8000;   ;Id                  ;GUID          ;CaptionML=[DEU=ID;
+                                                              ENU=Id] }
   }
   KEYS
   {
     {    ;Code                                    ;Clustered=Yes }
-    {    ;ISO Code                                 }
   }
   FIELDGROUPS
   {
@@ -407,7 +387,12 @@
       GLSetup@1003 : Record 98;
       Text002@1004 : TextConst '@@@=1 either customer or vendor ledger entry table 2 name co currency table 3 currencency code;DEU=In der Tabelle %1 ist mindestens ein geöffneter Posten mit %2 %3 vorhanden.;ENU=There is one or more opened entries in the %1 table using %2 %3.';
       IncorrectEntryTypeErr@1005 : TextConst 'DEU=Falscher Postentyp %1.;ENU=Incorrect Entry Type %1.';
+      EuroDescriptionTxt@1006 : TextConst '@@@=Currency Description;DEU=Euro;ENU=Euro';
+      CanadiandollarDescriptionTxt@1007 : TextConst '@@@=Currency Description;DEU=Kanadische Dollar;ENU=Canadian dollar';
+      BritishpoundDescriptionTxt@1008 : TextConst '@@@=Currency Description;DEU=Pfund Sterling;ENU=Pound Sterling';
+      USdollarDescriptionTxt@1009 : TextConst '@@@=Currency Description;DEU=US-Dollar;ENU=US dollar';
 
+    [External]
     PROCEDURE InitRoundingPrecision@2();
     BEGIN
       GLSetup.GET;
@@ -435,6 +420,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE VATRoundingDirection@3() : Text[1];
     BEGIN
       CASE "VAT Rounding Type" OF
@@ -447,6 +433,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE InvoiceRoundingDirection@4() : Text[1];
     BEGIN
       CASE "Invoice Rounding Type" OF
@@ -459,40 +446,101 @@
       END;
     END;
 
+    [External]
     PROCEDURE CheckAmountRoundingPrecision@5();
     BEGIN
       TESTFIELD("Unit-Amount Rounding Precision");
       TESTFIELD("Amount Rounding Precision");
     END;
 
+    [External]
     PROCEDURE GetGainLossAccount@6(DtldCVLedgEntryBuf@1000 : Record 383) : Code[20];
     BEGIN
       CASE DtldCVLedgEntryBuf."Entry Type" OF
         DtldCVLedgEntryBuf."Entry Type"::"Unrealized Loss":
-          BEGIN
-            TESTFIELD("Unrealized Losses Acc.");
-            EXIT("Unrealized Losses Acc.");
-          END;
+          EXIT(GetUnrealizedLossesAccount);
         DtldCVLedgEntryBuf."Entry Type"::"Unrealized Gain":
-          BEGIN
-            TESTFIELD("Unrealized Gains Acc.");
-            EXIT("Unrealized Gains Acc.");
-          END;
+          EXIT(GetUnrealizedGainsAccount);
         DtldCVLedgEntryBuf."Entry Type"::"Realized Loss":
-          BEGIN
-            TESTFIELD("Realized Losses Acc.");
-            EXIT("Realized Losses Acc.");
-          END;
+          EXIT(GetRealizedLossesAccount);
         DtldCVLedgEntryBuf."Entry Type"::"Realized Gain":
-          BEGIN
-            TESTFIELD("Realized Gains Acc.");
-            EXIT("Realized Gains Acc.");
-          END;
+          EXIT(GetRealizedGainsAccount);
         ELSE
           ERROR(IncorrectEntryTypeErr,DtldCVLedgEntryBuf."Entry Type");
       END;
     END;
 
+    [External]
+    PROCEDURE GetRealizedGainsAccount@12() : Code[20];
+    BEGIN
+      TESTFIELD("Realized Gains Acc.");
+      EXIT("Realized Gains Acc.");
+    END;
+
+    [External]
+    PROCEDURE GetRealizedLossesAccount@14() : Code[20];
+    BEGIN
+      TESTFIELD("Realized Losses Acc.");
+      EXIT("Realized Losses Acc.");
+    END;
+
+    [External]
+    PROCEDURE GetRealizedGLGainsAccount@18() : Code[20];
+    BEGIN
+      TESTFIELD("Realized G/L Gains Account");
+      EXIT("Realized G/L Gains Account");
+    END;
+
+    [External]
+    PROCEDURE GetRealizedGLLossesAccount@19() : Code[20];
+    BEGIN
+      TESTFIELD("Realized G/L Losses Account");
+      EXIT("Realized G/L Losses Account");
+    END;
+
+    [External]
+    PROCEDURE GetResidualGainsAccount@20() : Code[20];
+    BEGIN
+      TESTFIELD("Residual Gains Account");
+      EXIT("Residual Gains Account");
+    END;
+
+    [External]
+    PROCEDURE GetResidualLossesAccount@21() : Code[20];
+    BEGIN
+      TESTFIELD("Residual Losses Account");
+      EXIT("Residual Losses Account");
+    END;
+
+    [External]
+    PROCEDURE GetUnrealizedGainsAccount@16() : Code[20];
+    BEGIN
+      TESTFIELD("Unrealized Gains Acc.");
+      EXIT("Unrealized Gains Acc.");
+    END;
+
+    [External]
+    PROCEDURE GetUnrealizedLossesAccount@15() : Code[20];
+    BEGIN
+      TESTFIELD("Unrealized Losses Acc.");
+      EXIT("Unrealized Losses Acc.");
+    END;
+
+    [External]
+    PROCEDURE GetConvLCYRoundingDebitAccount@22() : Code[20];
+    BEGIN
+      TESTFIELD("Conv. LCY Rndg. Debit Acc.");
+      EXIT("Conv. LCY Rndg. Debit Acc.");
+    END;
+
+    [External]
+    PROCEDURE GetConvLCYRoundingCreditAccount@23() : Code[20];
+    BEGIN
+      TESTFIELD("Conv. LCY Rndg. Credit Acc.");
+      EXIT("Conv. LCY Rndg. Credit Acc.");
+    END;
+
+    [External]
     PROCEDURE GetCurrencySymbol@8() : Text[10];
     BEGIN
       IF Symbol <> '' THEN
@@ -501,6 +549,7 @@
       EXIT(Code);
     END;
 
+    [External]
     PROCEDURE ResolveCurrencySymbol@9(CurrencyCode@1000 : Code[10]) : Text[10];
     VAR
       Currency@1001 : Record 4;
@@ -532,6 +581,42 @@
       EXIT('');
     END;
 
+    [External]
+    PROCEDURE ResolveCurrencyDescription@10(CurrencyCode@1000 : Code[10]) : Text;
+    VAR
+      Currency@1001 : Record 4;
+    BEGIN
+      IF Currency.GET(CurrencyCode) THEN
+        IF Currency.Description <> '' THEN
+          EXIT(Currency.Description);
+
+      CASE CurrencyCode OF
+        'CAD':
+          EXIT(CanadiandollarDescriptionTxt);
+        'GBP':
+          EXIT(BritishpoundDescriptionTxt);
+        'USD':
+          EXIT(USdollarDescriptionTxt);
+        'EUR':
+          EXIT(EuroDescriptionTxt);
+      END;
+
+      EXIT('');
+    END;
+
+    [External]
+    PROCEDURE ResolveGLCurrencySymbol@11(CurrencyCode@1000 : Code[10]) : Text[10];
+    VAR
+      Currency@1001 : Record 4;
+    BEGIN
+      IF CurrencyCode <> '' THEN
+        EXIT(Currency.ResolveCurrencySymbol(CurrencyCode));
+
+      GLSetup.GET;
+      EXIT(GLSetup.GetCurrencySymbol);
+    END;
+
+    [External]
     PROCEDURE Initialize@7(CurrencyCode@1000 : Code[10]);
     BEGIN
       IF CurrencyCode <> '' THEN
@@ -540,40 +625,69 @@
         InitRoundingPrecision;
     END;
 
-    LOCAL PROCEDURE CheckCurrency_FN@5079200(Currency_PT@5079200 : Record 4);
+    [External]
+    PROCEDURE SuggestSetupAccounts@26();
     VAR
-      GeneralLedgerSetup_LT@5079201 : Record 98;
-      Text001_L@5079202 : TextConst 'DEU=%1 ist bereits Mandantenwährung und darf nicht als Währung eingetragen werden.;ENU=%1 is company currency.';
+      RecRef@1000 : RecordRef;
     BEGIN
-      // Fashion BEDAV LT 20.04.15...
-      GeneralLedgerSetup_LT.GET;
-      GeneralLedgerSetup_LT.TESTFIELD("LCY Code");
-      IF GeneralLedgerSetup_LT."LCY Code" = Currency_PT.Code THEN
-        ERROR(Text001_L,Currency_PT.Code);
-      // ...Fashion BEDAV LT 20.04.15
+      RecRef.GETTABLE(Rec);
+      SuggestGainLossAccounts(RecRef);
+      SuggestOtherAccounts(RecRef);
+      RecRef.MODIFY;
+    END;
+
+    LOCAL PROCEDURE SuggestGainLossAccounts@30(VAR RecRef@1000 : RecordRef);
+    BEGIN
+      IF "Unrealized Gains Acc." = '' THEN
+        SuggestAccount(RecRef,FIELDNO("Unrealized Gains Acc."));
+      IF "Realized Gains Acc." = '' THEN
+        SuggestAccount(RecRef,FIELDNO("Realized Gains Acc."));
+      IF "Unrealized Losses Acc." = '' THEN
+        SuggestAccount(RecRef,FIELDNO("Unrealized Losses Acc."));
+      IF "Realized Losses Acc." = '' THEN
+        SuggestAccount(RecRef,FIELDNO("Realized Losses Acc."));
+    END;
+
+    LOCAL PROCEDURE SuggestOtherAccounts@13(VAR RecRef@1000 : RecordRef);
+    BEGIN
+      IF "Realized G/L Gains Account" = '' THEN
+        SuggestAccount(RecRef,FIELDNO("Realized G/L Gains Account"));
+      IF "Realized G/L Losses Account" = '' THEN
+        SuggestAccount(RecRef,FIELDNO("Realized G/L Losses Account"));
+      IF "Residual Gains Account" = '' THEN
+        SuggestAccount(RecRef,FIELDNO("Residual Gains Account"));
+      IF "Residual Losses Account" = '' THEN
+        SuggestAccount(RecRef,FIELDNO("Residual Losses Account"));
+      IF "Conv. LCY Rndg. Debit Acc." = '' THEN
+        SuggestAccount(RecRef,FIELDNO("Conv. LCY Rndg. Debit Acc."));
+      IF "Conv. LCY Rndg. Credit Acc." = '' THEN
+        SuggestAccount(RecRef,FIELDNO("Conv. LCY Rndg. Credit Acc."));
+    END;
+
+    LOCAL PROCEDURE SuggestAccount@34(VAR RecRef@1000 : RecordRef;AccountFieldNo@1001 : Integer);
+    VAR
+      TempAccountUseBuffer@1002 : TEMPORARY Record 63;
+      RecFieldRef@1003 : FieldRef;
+      CurrencyRecRef@1005 : RecordRef;
+      CurrencyFieldRef@1006 : FieldRef;
+    BEGIN
+      CurrencyRecRef.OPEN(DATABASE::Currency);
+
+      CurrencyRecRef.RESET;
+      CurrencyFieldRef := CurrencyRecRef.FIELD(FIELDNO(Code));
+      CurrencyFieldRef.SETFILTER('<>%1',Code);
+      TempAccountUseBuffer.UpdateBuffer(CurrencyRecRef,AccountFieldNo);
+      CurrencyRecRef.CLOSE;
+
+      TempAccountUseBuffer.RESET;
+      TempAccountUseBuffer.SETCURRENTKEY("No. of Use");
+      IF TempAccountUseBuffer.FINDLAST THEN BEGIN
+        RecFieldRef := RecRef.FIELD(AccountFieldNo);
+        RecFieldRef.VALUE(TempAccountUseBuffer."Account No.");
+      END;
     END;
 
     BEGIN
-    {
-      Fashion Key: ISO Code
-      BEDAV LT 20.04.15 CheckCurrency_FN
-      -----------------------------------------------------
-      (c) gbedv, OPplus, All rights reserved
-
-      No.  Date       changed
-      -----------------------------------------------------
-      OPP  01.11.12   OPplus Basic
-                      - New Field
-      -----------------------------------------------------
-      -----------------------------------------------------
-      (c) gbedv, OPplus, All rights reserved
-
-      No.  Date       changed
-      -----------------------------------------------------
-      OPP  01.11.12   OPplus Basic
-                      - New Field
-      -----------------------------------------------------
-    }
     END.
   }
 }

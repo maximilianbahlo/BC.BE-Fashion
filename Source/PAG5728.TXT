@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -24,11 +24,13 @@
     { 2   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Code an, den Sie für den Hersteller verwenden möchten.;
                            ENU=Specifies the code you want to use for the manufacturer.];
+                ApplicationArea=#Advanced;
                 SourceExpr=Code }
 
     { 4   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Namen des Herstellers an.;
                            ENU=Specifies the name of the manufacturer.];
+                ApplicationArea=#Advanced;
                 SourceExpr=Name }
 
     { 1900000007;0;Container;

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -24,11 +24,10 @@
                        FinChrgMemoTotal := "Additional Fee" + "Interest Amount" + "VAT Amount";
                        IF "Customer No." <> '' THEN BEGIN
                          CustPostingGr.GET("Customer Posting Group");
-                         CustPostingGr.TESTFIELD("Interest Account");
-                         GLAcc.GET(CustPostingGr."Interest Account");
+                         GLAcc.GET(CustPostingGr.GetInterestAccount);
                          VATPostingSetup.GET("VAT Bus. Posting Group",GLAcc."VAT Prod. Posting Group");
                          VATInterest := VATPostingSetup."VAT %";
-                         GLAcc.GET(CustPostingGr."Additional Fee Account");
+                         GLAcc.GET(CustPostingGr.GetAdditionalFeeAccount);
                          VATPostingSetup.GET("VAT Bus. Posting Group",GLAcc."VAT Prod. Posting Group");
                          Interest := (FinChrgMemoTotal - "Additional Fee" * (VATPostingSetup."VAT %" / 100 + 1)) /
                            (VATInterest / 100 + 1);
@@ -59,23 +58,33 @@
                 DrillDown=No;
                 CaptionML=[DEU=Zinsbetrag;
                            ENU=Interest Amount];
+                ToolTipML=[DEU=Gibt den Zinsbetrag an, der in der Zinsrechnung berechnet wurde.;
+                           ENU=Specifies the interest amount that has been calculated on the finance charge memo.];
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr=Interest }
 
     { 1   ;2   ;Field     ;
                 DrillDown=No;
                 ToolTipML=[DEU=Legt die Summe der Zusatzgebühren der Zinsrechnungszeilen fest.;
                            ENU=Specifies the total of the additional fee amounts on the finance charge memo lines.];
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr="Additional Fee" }
 
     { 4   ;2   ;Field     ;
                 DrillDown=No;
                 CaptionML=[DEU=MwSt.-Betrag;
                            ENU=VAT Amount];
+                ToolTipML=[DEU=Gibt den MwSt.-Betrag an, der in der Zinsrechnung berechnet wurde.;
+                           ENU=Specifies the VAT amount that has been calculated on the finance charge memo.];
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr=VatAmount }
 
     { 6   ;2   ;Field     ;
                 CaptionML=[DEU=Gesamt;
                            ENU=Total];
+                ToolTipML=[DEU=Gibt den Gesamtbetrag an, der in der Zinsrechnung berechnet wurde.;
+                           ENU=Specifies the total amount that has been calculated on the finance charge memo.];
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr=FinChrgMemoTotal;
                 AutoFormatType=1;
                 AutoFormatExpr="Currency Code" }
@@ -87,12 +96,18 @@
     { 11  ;2   ;Field     ;
                 CaptionML=[DEU=Saldo (MW);
                            ENU=Balance (LCY)];
+                ToolTipML=[DEU=Gibt den Saldo auf dem Konto des Debitors in MW an.;
+                           ENU=Specifies the balance in LCY on the customer's account.];
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr=Cust."Balance (LCY)";
                 AutoFormatType=1 }
 
     { 8   ;2   ;Field     ;
                 CaptionML=[DEU=Kreditlimit (MW);
                            ENU=Credit Limit (LCY)];
+                ToolTipML=[DEU=Gibt das Kreditlimit auf dem Konto des Debitors in MW an.;
+                           ENU=Specifies the credit limit in LCY on the customer's account.];
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr=Cust."Credit Limit (LCY)";
                 AutoFormatType=1 }
 
@@ -102,6 +117,7 @@
                            ENU=Expended % of Credit Limit (LCY)];
                 ToolTipML=[DEU=Gibt den erweiterten Prozentsatz des Kreditlimits in MW an.;
                            ENU=Specifies the expended percentage of the credit limit in (LCY).];
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr=CreditLimitLCYExpendedPct }
 
   }

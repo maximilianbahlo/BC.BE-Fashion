@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=23.09.13;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW17.10;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -20,7 +20,7 @@
                TimeSheetCmtLineArchive.DELETEALL;
              END;
 
-    CaptionML=[DEU=Archiv für Arbeitszeittabellenkopf;
+    CaptionML=[DEU=Archiv für Arbeitszeitnachweiskopf;
                ENU=Time Sheet Header Archive];
   }
   FIELDS
@@ -95,6 +95,7 @@
     VAR
       TimeSheetMgt@1002 : Codeunit 950;
 
+    [External]
     PROCEDURE FindLastTimeSheetArchiveNo@27(FilterFieldNo@1002 : Integer) : Code[20];
     BEGIN
       RESET;

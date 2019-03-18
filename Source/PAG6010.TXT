@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=21.12.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00.00.19846;
   }
   PROPERTIES
   {
@@ -30,6 +30,9 @@
                       Name=ShowMatrix;
                       CaptionML=[DEU=&Matrix anzeigen;
                                  ENU=&Show Matrix];
+                      ToolTipML=[DEU=Zeigt die Datenübersicht entsprechend den ausgewählten Filtern und Optionen an.;
+                                 ENU=View the data overview according to the selected filters and options.];
+                      ApplicationArea=#Advanced;
                       Promoted=Yes;
                       PromotedIsBig=Yes;
                       Image=ShowMatrix;
@@ -44,30 +47,32 @@
                                  MatrixForm.RUNMODAL;
                                END;
                                 }
-      { 6       ;1   ;Action    ;
-                      CaptionML=[DEU=Nächster Satz;
-                                 ENU=Next Set];
-                      ToolTipML=[DEU=Wechselt zum nächsten Datensatz.;
-                                 ENU=Go to the next set of data.];
-                      Promoted=Yes;
-                      PromotedIsBig=Yes;
-                      Image=NextSet;
-                      PromotedCategory=Process;
-                      OnAction=BEGIN
-                                 SetColumns(SetWanted::Next);
-                               END;
-                                }
       { 3       ;1   ;Action    ;
                       CaptionML=[DEU=Vorheriger Satz;
                                  ENU=Previous Set];
                       ToolTipML=[DEU=Wechselt zum vorherigen Datensatz.;
                                  ENU=Go to the previous set of data.];
+                      ApplicationArea=#Advanced;
                       Promoted=Yes;
                       PromotedIsBig=Yes;
                       Image=PreviousSet;
                       PromotedCategory=Process;
                       OnAction=BEGIN
                                  SetColumns(SetWanted::Previous);
+                               END;
+                                }
+      { 6       ;1   ;Action    ;
+                      CaptionML=[DEU=Nächster Satz;
+                                 ENU=Next Set];
+                      ToolTipML=[DEU=Wechselt zum nächsten Datensatz.;
+                                 ENU=Go to the next set of data.];
+                      ApplicationArea=#Advanced;
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=NextSet;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 SetColumns(SetWanted::Next);
                                END;
                                 }
     }
@@ -88,6 +93,7 @@
                            ENU=Specifies by which period amounts are displayed.];
                 OptionCaptionML=[DEU=Tag,Woche,Monat,Quartal,Jahr,Buchhaltungsperiode;
                                  ENU=Day,Week,Month,Quarter,Year,Accounting Period];
+                ApplicationArea=#Advanced;
                 SourceExpr=PeriodType;
                 OnValidate=BEGIN
                              DateControl;
@@ -98,6 +104,9 @@
     { 5   ;2   ;Field     ;
                 CaptionML=[DEU=Datumsfilter;
                            ENU=Date Filter];
+                ToolTipML=[DEU=Gibt die Daten an, die zum Filtern der Beträge im Fenster verwendet werden.;
+                           ENU=Specifies the dates that will be used to filter the amounts in the window.];
+                ApplicationArea=#Advanced;
                 SourceExpr=DateFilter;
                 OnValidate=BEGIN
                              DateControl;
@@ -109,6 +118,9 @@
     { 2   ;2   ;Field     ;
                 CaptionML=[DEU=Spaltensatz;
                            ENU=Column set];
+                ToolTipML=[DEU=Gibt den Bereich der im Matrixfenster angezeigten Werte an (z. B. die Gesamtperiode). Wählen Sie zum Ändern des Feldinhalts "Nächster Satz" oder "Vorheriger Satz".;
+                           ENU=Specifies the range of values that are displayed in the matrix window, for example, the total period. To change the contents of the field, choose Next Set or Previous Set.];
+                ApplicationArea=#Advanced;
                 SourceExpr=ColumnsSet;
                 Editable=FALSE }
 
@@ -131,6 +143,7 @@
       ColumnsSet@1046 : Text[1024];
       CurrSetLength@1045 : Integer;
 
+    [External]
     PROCEDURE SetData@2(DocumentType@1003 : Integer;DocumentNo@1000 : Code[20];EntryNo@1002 : Integer);
     BEGIN
       CurrentDocumentType := DocumentType;
@@ -145,6 +158,7 @@
       DateFilter := ResRec2.GETFILTER("Date Filter");
     END;
 
+    [Internal]
     PROCEDURE SetColumns@11(SetWanted@1001 : 'Initial,Previous,Same,Next');
     VAR
       MatrixMgt@1000 : Codeunit 9200;

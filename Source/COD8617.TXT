@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=30.06.17;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00.00.17501;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -20,6 +20,7 @@
       Text003@1008 : TextConst 'DEU=%1 ist kein gültiger %2.;ENU=%1 is not a valid %2.';
       Text004@1011 : TextConst 'DEU=%1 ist keine gültige Option.\Gültige Optionen sind %2.;ENU=%1 is not a valid option.\Valid options are %2.';
 
+    [External]
     PROCEDURE ValidateFieldValue@16(VAR RecRef@1015 : RecordRef;VAR FieldRef@1000 : FieldRef;Value@1001 : Text;SkipValidation@1003 : Boolean;LanguageID@1006 : Integer);
     VAR
       Field@1014 : Record 2000000041;
@@ -67,6 +68,7 @@
       EXIT(TypeHelper.GetNumberOfOptions(OptionString));
     END;
 
+    [External]
     PROCEDURE OptionNoExists@7(VAR FieldRef@1000 : FieldRef;OptionValue@1006 : Text) : Boolean;
     VAR
       OptionNo@1004 : Integer;
@@ -77,6 +79,7 @@
       EXIT(FALSE);
     END;
 
+    [External]
     PROCEDURE GetOptionNo@20(Value@1007 : Text;OptionString@1006 : Text) : Integer;
     VAR
       TypeHelper@1000 : Codeunit 10;
@@ -84,6 +87,7 @@
       EXIT(TypeHelper.GetOptionNo(Value,OptionString));
     END;
 
+    [Internal]
     PROCEDURE GetRelationInfoByIDs@45(TableNo@1010 : Integer;FieldNo@1009 : Integer;VAR RelationTableNo@1000 : Integer;VAR RelationFieldNo@1001 : Integer) : Boolean;
     VAR
       Field@1008 : Record 2000000041;
@@ -119,6 +123,7 @@
       EXIT(TRUE);
     END;
 
+    [Internal]
     PROCEDURE GetRelationTableID@1(TableID@1001 : Integer;FieldID@1003 : Integer) : Integer;
     VAR
       RecRef@1002 : RecordRef;
@@ -131,6 +136,7 @@
       END;
     END;
 
+    [Internal]
     PROCEDURE IsRelationInKeyFields@2(TableNo@1000 : Integer;FieldNo@1001 : Integer) : Boolean;
     VAR
       RecRef@1004 : RecordRef;
@@ -148,6 +154,7 @@
       END;
     END;
 
+    [Internal]
     PROCEDURE ValidateFieldRefRelationAgainstCompanyData@44(FieldRef@1009 : FieldRef;VAR ConfigPackageFieldOrder@1001 : Record 8616) : Text[250];
     VAR
       ConfigTryValidate@1005 : Codeunit 8613;
@@ -189,11 +196,13 @@
         UNTIL ConfigPackageFieldOrder.NEXT = 0;
     END;
 
+    [Internal]
     PROCEDURE EvaluateValue@5(VAR FieldRef@1000 : FieldRef;Value@1002 : Text[250];XMLValue@1015 : Boolean) : Text[250];
     BEGIN
       EXIT(EvaluateValueBase(FieldRef,Value,XMLValue,FALSE));
     END;
 
+    [Internal]
     PROCEDURE EvaluateValueWithValidate@15(VAR FieldRef@1000 : FieldRef;Value@1002 : Text[250];XMLValue@1015 : Boolean) : Text[250];
     BEGIN
       EXIT(EvaluateValueBase(FieldRef,Value,XMLValue,TRUE));
@@ -462,11 +471,13 @@
       EXIT(UPPERCASE(FORMAT(FieldRef.CLASS)) = 'NORMAL');
     END;
 
+    [External]
     PROCEDURE XMLFormat@6() : Integer;
     BEGIN
       EXIT(9);
     END;
 
+    [Internal]
     PROCEDURE IsKeyField@30(TableID@1005 : Integer;FieldID@1006 : Integer) : Boolean;
     VAR
       RecRef@1003 : RecordRef;
@@ -485,6 +496,7 @@
       EXIT(FALSE);
     END;
 
+    [External]
     PROCEDURE EvaluateTextToFieldRef@28(InputText@1001 : Text[250];VAR FieldRef@1000 : FieldRef;ToValidate@1002 : Boolean) : Boolean;
     BEGIN
       IF (FORMAT(FieldRef.CLASS) = 'FlowField') OR (FORMAT(FieldRef.CLASS) = 'FlowFilter') THEN
@@ -756,6 +768,7 @@
       EXIT(TRUE);
     END;
 
+    [External]
     PROCEDURE CheckName@38(FieldName@1000 : Text[250]) : Text[250];
     VAR
       FirstChar@1002 : Text[1];
@@ -770,6 +783,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE AddComment@3(VAR FieldRef@1006 : FieldRef) RowComment : Text;
     VAR
       FieldBuffer@1000 : ARRAY [250] OF Text[250];
@@ -825,6 +839,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE LookupTable@62(VAR ObjectID@1000 : Integer);
     VAR
       Object@1001 : Record 2000000001;
@@ -832,6 +847,7 @@
       LookupObject(Object.Type::Table,ObjectID);
     END;
 
+    [External]
     PROCEDURE LookupPage@63(VAR ObjectID@1000 : Integer);
     VAR
       Object@1001 : Record 2000000001;
@@ -839,6 +855,7 @@
       LookupObject(Object.Type::Page,ObjectID);
     END;
 
+    [External]
     PROCEDURE TransferRecordDefaultValues@101(DataTemplateCode@1001 : Code[10];VAR RecRef@1004 : RecordRef;CurFieldNo@1007 : Integer;CurDefaultValue@1002 : Text);
     VAR
       ConfigTemplateLine@1005 : Record 8619;

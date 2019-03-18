@@ -2,7 +2,7 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.11.17;
+    Date=22.12.17;
     Time=12:00:00;
     Version List=;
   }
@@ -22,9 +22,16 @@
                                                    CalcFormula=Lookup(User."User Name" WHERE (User Security ID=FIELD(User SID)));
                                                    CaptionML=[DEU=Benutzer-ID;
                                                               ENU=User ID] }
-    { 9   ;   ;Profile ID          ;Code30        ;TableRelation=Profile."Profile ID";
+    { 9   ;   ;Profile ID          ;Code30        ;TableRelation="All Profile"."Profile ID";
                                                    CaptionML=[DEU=Profil-ID;
                                                               ENU=Profile ID] }
+    { 10  ;   ;App ID              ;GUID          ;CaptionML=[DEU=App-ID;
+                                                              ENU=App ID] }
+    { 11  ;   ;Scope               ;Option        ;CaptionML=[DEU=Bereich;
+                                                              ENU=Scope];
+                                                   OptionCaptionML=[DEU=System,Tenant;
+                                                                    ENU=System,Tenant];
+                                                   OptionString=System,Tenant }
     { 12  ;   ;Language ID         ;Integer       ;CaptionML=[DEU=Sprach-ID;
                                                               ENU=Language ID] }
     { 15  ;   ;Company             ;Text30        ;TableRelation=Company.Name;

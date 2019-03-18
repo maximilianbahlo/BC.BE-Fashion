@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=23.02.17;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00.00.15601;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -31,11 +31,13 @@
     { 2   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Namen für diesen Posten an.;
                            ENU=Specifies the name for this entry.];
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr=Name }
 
     { 4   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Menge für diesen Posten an.;
                            ENU=Specifies the quantity for this entry.];
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr=Quantity;
                 OnDrillDown=BEGIN
                               LookupEntries;
@@ -66,6 +68,7 @@
       AvailType@1015 : 'Gross Requirement,Planned Order Receipt,Scheduled Order Receipt,Planned Order Release,All';
       Sign@1016 : Integer;
 
+    [External]
     PROCEDURE Init@1(NewType@1000 : 'Gross Requirement,Planned Order Receipt,Scheduled Order Receipt,Planned Order Release,All';VAR NewItem@1001 : Record 27);
     BEGIN
       AvailType := NewType;
@@ -197,6 +200,7 @@
         MakeEntries
       ELSE BEGIN
         Item.SETRANGE("Date Filter",0D,Item.GETRANGEMAX("Date Filter"));
+        OnItemSetFilter(Item);
         Item.CALCFIELDS(
           "Qty. on Purch. Order",
           "Qty. on Sales Order",
@@ -220,6 +224,9 @@
           "Qty. on Asm. Component",
           "Qty. on Purch. Return",
           "Qty. on Sales Return");
+
+        OnItemCalcFields(Item);
+
         IF Item.Inventory <> 0 THEN BEGIN
           "Table No." := DATABASE::"Item Ledger Entry";
           QuerySource := Item.FIELDNO(Inventory);
@@ -252,6 +259,7 @@
             ItemLedgerEntry.SETFILTER("Location Code",Item.GETFILTER("Location Filter"));
             ItemLedgerEntry.SETFILTER("Global Dimension 1 Code",Item.GETFILTER("Global Dimension 1 Filter"));
             ItemLedgerEntry.SETFILTER("Global Dimension 2 Code",Item.GETFILTER("Global Dimension 2 Filter"));
+            OnItemLedgerEntrySetFilter(ItemLedgerEntry);
             PAGE.RUNMODAL(0,ItemLedgerEntry);
           END;
         DATABASE::"Sales Line":
@@ -374,6 +382,21 @@
       Name := COPYSTR(TableName,1,MAXSTRLEN(Name));
       Quantity := Qty * Sign;
       INSERT;
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnItemCalcFields@8(VAR Item@1000 : Record 27);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnItemSetFilter@6(VAR Item@1000 : Record 27);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnItemLedgerEntrySetFilter@9(VAR ItemLedgerEntry@1000 : Record 32);
+    BEGIN
     END;
 
     BEGIN

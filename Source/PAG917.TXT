@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -28,6 +28,9 @@
                 Name=Item No.;
                 CaptionML=[DEU=Artikelnr.;
                            ENU=Item No.];
+                ToolTipML=[DEU=Gibt die Nummer des Komponentenartikels an.;
+                           ENU=Specifies the number of the component item.];
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr=ShowNo;
                 OnDrillDown=BEGIN
                               AssemblyInfoPaneManagement.LookupItem(Rec);
@@ -38,6 +41,9 @@
                 Name=Required Quantity;
                 CaptionML=[DEU=Erforderliche Menge;
                            ENU=Required Quantity];
+                ToolTipML=[DEU=Gibt an, wie viele Einheiten der Komponente für einen bestimmten Serviceartikel benötigt werden.;
+                           ENU=Specifies how many units of the component are required for a particular service item.];
+                ApplicationArea=#Assembly;
                 DecimalPlaces=0:5;
                 BlankZero=Yes;
                 SourceExpr=ShowRequiredQty }
@@ -52,12 +58,18 @@
                 Name=Due Date;
                 CaptionML=[DEU=Fälligkeitsdatum;
                            ENU=Due Date];
+                ToolTipML=[DEU=Gibt das Fälligkeitsdatum für die betreffende Artikelnummer an.;
+                           ENU=Specifies the due date for the relevant item number.];
+                ApplicationArea=#Assembly;
                 SourceExpr=ShowDueDate }
 
     { 11  ;2   ;Field     ;
                 Name=Item Availability;
                 CaptionML=[DEU=Artikelverfügbarkeit;
                            ENU=Item Availability];
+                ToolTipML=[DEU=Gibt an, wie viele Einheiten des Artikels verfügbar sind.;
+                           ENU=Specifies how many units of the item are available.];
+                ApplicationArea=#Assembly;
                 DecimalPlaces=0:5;
                 BlankZero=Yes;
                 SourceExpr=AssemblyInfoPaneManagement.CalcAvailability(Rec);
@@ -71,6 +83,9 @@
                 Name=Available Inventory;
                 CaptionML=[DEU=Verfügbarer Lagerbestand;
                            ENU=Available Inventory];
+                ToolTipML=[DEU=Gibt die Menge des Artikels im Lager an, der nicht für einen anderen Bedarf reserviert ist.;
+                           ENU=Specifies the quantity of the item that is currently in inventory and not reserved for other demand.];
+                ApplicationArea=#Assembly;
                 DecimalPlaces=0:5;
                 BlankZero=Yes;
                 SourceExpr=AssemblyInfoPaneManagement.CalcAvailableInventory(Rec) }
@@ -79,6 +94,9 @@
                 Name=Scheduled Receipt;
                 CaptionML=[DEU=Geplanter Zugang;
                            ENU=Scheduled Receipt];
+                ToolTipML=[DEU=Gibt an, wie viele Einheiten der Komponente in Aufträgen eingegangen sind.;
+                           ENU=Specifies how many units of the component are inbound on orders.];
+                ApplicationArea=#Assembly;
                 DecimalPlaces=0:5;
                 BlankZero=Yes;
                 SourceExpr=AssemblyInfoPaneManagement.CalcScheduledReceipt(Rec) }
@@ -87,6 +105,9 @@
                 Name=Reserved Receipt;
                 CaptionML=[DEU=Reservierter Zugang;
                            ENU=Reserved Receipt];
+                ToolTipML=[DEU=Legt die Reservierungsmengen von Komponentenartikeln fest.;
+                           ENU=Specifies reservation quantities of component items.];
+                ApplicationArea=#Assembly;
                 DecimalPlaces=0:5;
                 BlankZero=Yes;
                 SourceExpr=AssemblyInfoPaneManagement.CalcReservedReceipt(Rec) }
@@ -95,6 +116,9 @@
                 Name=Gross Requirement;
                 CaptionML=[DEU=Bruttobedarf;
                            ENU=Gross Requirement];
+                ToolTipML=[DEU=Gibt den gesamten Bedarf des Artikels an.;
+                           ENU=Specifies the item's total demand.];
+                ApplicationArea=#Assembly;
                 DecimalPlaces=0:5;
                 BlankZero=Yes;
                 SourceExpr=AssemblyInfoPaneManagement.CalcGrossRequirement(Rec) }
@@ -103,6 +127,9 @@
                 Name=Reserved Requirement;
                 CaptionML=[DEU=Reservierter Bedarf;
                            ENU=Reserved Requirement];
+                ToolTipML=[DEU=Legt die Reservierungsmengen von Komponentenartikeln fest.;
+                           ENU=Specifies reservation quantities of component items.];
+                ApplicationArea=#Assembly;
                 DecimalPlaces=0:5;
                 BlankZero=Yes;
                 SourceExpr=AssemblyInfoPaneManagement.CalcReservedRequirement(Rec) }
@@ -117,18 +144,27 @@
                 Name=Base Unit of Measure;
                 CaptionML=[DEU=Basiseinheitencode;
                            ENU=Base Unit of Measure];
+                ToolTipML=[DEU=Gibt die Basismaßeinheit der Komponente an.;
+                           ENU=Specifies the base unit of measurement of the component.];
+                ApplicationArea=#Assembly;
                 SourceExpr=ShowBaseUoM }
 
     { 16  ;2   ;Field     ;
                 Name=Unit of Measure Code;
                 CaptionML=[DEU=Einheitencode;
                            ENU=Unit of Measure Code];
+                ToolTipML=[DEU=Gibt die Maßeinheit an, in der der Artikel angezeigt wird.;
+                           ENU=Specifies the unit of measure that the item is shown in.];
+                ApplicationArea=#Assembly;
                 SourceExpr=ShowUoM }
 
     { 17  ;2   ;Field     ;
                 Name=Qty. per Unit of Measure;
                 CaptionML=[DEU=Menge pro Einheit;
                            ENU=Qty. per Unit of Measure];
+                ToolTipML=[DEU=Gibt die Menge des Komponentenartikels pro Maßeinheit an.;
+                           ENU=Specifies the quantity per unit of measure of the component item.];
+                ApplicationArea=#Assembly;
                 BlankZero=Yes;
                 SourceExpr=ShowQtyPerUoM }
 
@@ -136,6 +172,9 @@
                 Name=Unit Price;
                 CaptionML=[DEU=VK-Preis;
                            ENU=Unit Price];
+                ToolTipML=[DEU=Gibt den VK-Preis des Artikels an.;
+                           ENU=Specifies the item's unit price.];
+                ApplicationArea=#Assembly;
                 BlankZero=Yes;
                 SourceExpr=Item."Unit Price" }
 
@@ -143,6 +182,9 @@
                 Name=Unit Cost;
                 CaptionML=[DEU=Einstandspreis;
                            ENU=Unit Cost];
+                ToolTipML=[DEU=Gibt den Einstandspreis für den Komponentenartikel an.;
+                           ENU=Specifies the unit cost for the component item.];
+                ApplicationArea=#Assembly;
                 BlankZero=Yes;
                 SourceExpr=Item."Unit Cost" }
 
@@ -150,6 +192,9 @@
                 Name=Standard Cost;
                 CaptionML=[DEU=Einstandspreis (fest);
                            ENU=Standard Cost];
+                ToolTipML=[DEU=Gibt den Standardpreis für den Komponentenartikel an.;
+                           ENU=Specifies the standard cost for the component item.];
+                ApplicationArea=#Assembly;
                 BlankZero=Yes;
                 SourceExpr=Item."Standard Cost" }
 
@@ -157,6 +202,9 @@
                 Name=No. of Substitutes;
                 CaptionML=[DEU=Anzahl Ersatzartikel;
                            ENU=No. of Substitutes];
+                ToolTipML=[DEU=Gibt die Anzahl der Ersatzartikel an, die für den Artikel registriert wurden.;
+                           ENU=Specifies the number of substitutions that have been registered for the item.];
+                ApplicationArea=#Assembly;
                 BlankZero=Yes;
                 SourceExpr=Item."No. of Substitutes" }
 
@@ -164,12 +212,18 @@
                 Name=Replenishment System;
                 CaptionML=[DEU=Beschaffungsmethode;
                            ENU=Replenishment System];
+                ToolTipML=[DEU=Gibt die Art des Beschaffungsauftrags an, der vom Planungssystem erstellt wird, wenn der Artikel aufgefüllt werden muss.;
+                           ENU=Specifies the type of supply order that is created by the planning system when the item needs to be replenished.];
+                ApplicationArea=#Assembly;
                 SourceExpr=ShowReplenishmentSystem }
 
     { 9   ;2   ;Field     ;
                 Name=Vendor No.;
                 CaptionML=[DEU=Kreditorennr.;
                            ENU=Vendor No.];
+                ToolTipML=[DEU=Gibt die Nummer des Kreditors für den Artikel an.;
+                           ENU=Specifies the number of the vendor for the item.];
+                ApplicationArea=#Assembly;
                 SourceExpr=ShowVendorNo }
 
   }

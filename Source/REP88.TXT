@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=28.01.17;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00.00.15140,NAVDE10.00.00.15140;
+    Version List=NAVW111.00,NAVDE11.00;
   }
   PROPERTIES
   {
@@ -132,6 +132,9 @@
       { 1   ;2   ;Field     ;
                   CaptionML=[DEU=Beträge in Berichtswährung ausgeben;
                              ENU=Show Amounts in Add. Reporting Currency];
+                  ToolTipML=[DEU=Gibt an, ob die ausgewerteten Beträge in der zusätzlichen Berichtswährung angezeigt werden.;
+                             ENU=Specifies if the reported amounts are shown in the additional reporting currency.];
+                  ApplicationArea=#Advanced;
                   SourceExpr=UseAmtsInAddCurr;
                   MultiLine=Yes }
 
@@ -222,11 +225,13 @@
       END;
     END;
 
+    [External]
     PROCEDURE GetFileName@6() : Text[1024];
     BEGIN
       EXIT(FileName);
     END;
 
+    [External]
     PROCEDURE InitializeRequest@5(NewHideFileDialog@1000 : Boolean);
     BEGIN
       HideFileDialog := NewHideFileDialog;

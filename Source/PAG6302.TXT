@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -70,10 +70,11 @@
       ResourceUrl@1000 : Text;
       AuthorizationTxt@1003 : TextConst 'DEU=Fehler beim Versuch des Autorisierens bei Azure Active Directory. Versuchen Sie es noch einmal, oder wenden Sie sich an den Systemadministrator, falls der Fehler weiter besteht.;ENU=Error occurred while trying to authorize with Azure Active Directory. Please try again or contact your system administrator if error persist.';
       ResourceFriendlyName@1004 : Text;
-      CloseWindowMsg@1005 : TextConst 'DEU=Autorisierung erfolgreich. Schließen Sie das Fenster, um fortzufahren.;ENU=Authorization sucessful. Close the window to proceed.';
+      CloseWindowMsg@1005 : TextConst 'DEU=Autorisierung erfolgreich. Schließen Sie das Fenster, um den Vorgang fortzusetzen.;ENU=Authorization sucessful. Close the window to proceed.';
       LinkNameTxt@1007 : TextConst 'DEU=Azure Services autorisieren;ENU=Authorize Azure Services';
-      LinkTooltipTxt@1008 : TextConst 'DEU=Sie werden zum Autorisierungsanbieter in einer anderen Browserinstanz weitergeleitet.;ENU=You will be redirected to the authorization provider in a different browser instance.';
+      LinkTooltipTxt@1008 : TextConst 'DEU=Sie werden in einer anderen Browserinstanz zum Autorisierungsanbieter weitergeleitet.;ENU=You will be redirected to the authorization provider in a different browser instance.';
 
+    [External]
     PROCEDURE GetAuthorizationCode@1(Resource@1000 : Text;ResourceName@1001 : Text) : Text;
     BEGIN
       ResourceUrl := Resource;
@@ -97,6 +98,11 @@
         ERROR(AuthorizationTxt)
     END;
 
+    [Integration]
+    PROCEDURE OnOAuthAccessDenied@2(description@1000 : Text;resourceFriendlyName@1001 : Text);
+    BEGIN
+    END;
+
     EVENT OAuthIntegration@-6::ControlAddInReady@1();
     BEGIN
       CurrPage.OAuthIntegration.Authorize(AzureAdMgt.GetAuthCodeUrl(ResourceUrl),LinkNameTxt,LinkTooltipTxt);
@@ -115,7 +121,13 @@
       ActivityLog@1002 : Record 710;
       AzureAdAppSetup@1003 : Record 6300;
     BEGIN
-      IF error <> 'access_denied' THEN BEGIN
+      // OnOAuthAccessDenied event is raised if Auth fails because access is denied
+      // Subcribe to this event if you want to respond to it
+      // description contains AADSTS65004 error code if user denied the request and AADSTS65005 if the client
+      // has not set up required permissions for the resource being requested
+      IF error = 'access_denied' THEN
+        OnOAuthAccessDenied(description,ResourceFriendlyName)
+      ELSE BEGIN
         IF NOT AzureAdAppSetup.ISEMPTY THEN BEGIN
           AzureAdAppSetup.FINDFIRST;
           ActivityLog.LogActivityForUser(

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -27,6 +27,7 @@
       LastJobJnlLine@1006 : Record 210;
       OpenFromBatch@1007 : Boolean;
 
+    [External]
     PROCEDURE TemplateSelection@1(PageID@1004 : Integer;RecurringJnl@1000 : Boolean;VAR JobJnlLine@1003 : Record 210;VAR JnlSelected@1002 : Boolean);
     VAR
       JobJnlTemplate@1001 : Record 209;
@@ -69,6 +70,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE TemplateSelectionFromBatch@10(VAR JobJnlBatch@1000 : Record 237);
     VAR
       JobJnlLine@1002 : Record 210;
@@ -88,6 +90,7 @@
       PAGE.RUN(JobJnlTemplate."Page ID",JobJnlLine);
     END;
 
+    [External]
     PROCEDURE OpenJnl@2(VAR CurrentJnlBatchName@1000 : Code[10];VAR JobJnlLine@1001 : Record 210);
     BEGIN
       CheckTemplateName(JobJnlLine.GETRANGEMAX("Journal Template Name"),CurrentJnlBatchName);
@@ -96,6 +99,7 @@
       JobJnlLine.FILTERGROUP := 0;
     END;
 
+    [External]
     PROCEDURE OpenJnlBatch@12(VAR JobJnlBatch@1000 : Record 237);
     VAR
       JobJnlTemplate@1002 : Record 209;
@@ -162,6 +166,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE CheckName@4(CurrentJnlBatchName@1000 : Code[10];VAR JobJnlLine@1001 : Record 210);
     VAR
       JobJnlBatch@1002 : Record 237;
@@ -169,6 +174,7 @@
       JobJnlBatch.GET(JobJnlLine.GETRANGEMAX("Journal Template Name"),CurrentJnlBatchName);
     END;
 
+    [External]
     PROCEDURE SetName@5(CurrentJnlBatchName@1000 : Code[10];VAR JobJnlLine@1001 : Record 210);
     BEGIN
       JobJnlLine.FILTERGROUP := 2;
@@ -177,6 +183,7 @@
       IF JobJnlLine.FIND('-') THEN;
     END;
 
+    [External]
     PROCEDURE LookupName@6(VAR CurrentJnlBatchName@1000 : Code[10];VAR JobJnlLine@1001 : Record 210);
     VAR
       JobJnlBatch@1002 : Record 237;
@@ -193,6 +200,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE GetNames@7(VAR JobJnlLine@1000 : Record 210;VAR JobDescription@1001 : Text[50];VAR AccName@1002 : Text[50]);
     VAR
       Job@1003 : Record 167;
@@ -229,6 +237,7 @@
       LastJobJnlLine := JobJnlLine;
     END;
 
+    [External]
     PROCEDURE GetNextEntryNo@8() : Integer;
     VAR
       JobEntryNo@1000 : Record 1015;

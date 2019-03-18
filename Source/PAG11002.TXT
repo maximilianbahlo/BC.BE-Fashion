@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVDACH10.00;
+    Version List=NAVDACH11.00;
   }
   PROPERTIES
   {
@@ -26,6 +26,8 @@
                       Name=Data Export Record Definition;
                       CaptionML=[DEU=Datensatzdefinitionen;
                                  ENU=Record Definitions];
+                      ToolTipML=[DEU=Dem Datenexport Datensatzdefinitionen hinzufügen. Jede Datensatzdefinition stellt eine Gruppe von Daten dar, die exportiert werden sollen.;
+                                 ENU=Add record definitions to the data export. Each record definition represents a set of data that will be exported.];
                       ApplicationArea=#Basic,#Suite;
                       RunObject=Page 11003;
                       RunPageView=SORTING(Data Export Code,Data Exp. Rec. Type Code);

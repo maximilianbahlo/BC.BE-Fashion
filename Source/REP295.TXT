@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -198,16 +198,25 @@
                   Name=PostingDate;
                   CaptionML=[DEU=Buchungsdatum;
                              ENU=Posting Date];
+                  ToolTipML=[DEU=Gibt das Buchungsdatum für die Rechnung(en) an, die von der Stapelverarbeitung erstellt werden. Dieses Feld muss ausgefüllt werden.;
+                             ENU=Specifies the posting date for the invoice(s) that the batch job creates. This field must be filled in.];
+                  ApplicationArea=#Advanced;
                   SourceExpr=PostingDateReq }
 
       { 4   ;2   ;Field     ;
                   CaptionML=[DEU=Belegdatum;
                              ENU=Document Date];
+                  ToolTipML=[DEU=Gibt das Belegdatum für die Rechnung(en) an, die die Stapelverarbeitung erstellt. Dieses Feld muss ausgefüllt werden.;
+                             ENU=Specifies the document date for the invoice(s) that the batch job creates. This field must be filled in.];
+                  ApplicationArea=#Advanced;
                   SourceExpr=DocDateReq }
 
       { 2   ;2   ;Field     ;
                   CaptionML=[DEU=Rechnungsrab. berechnen;
                              ENU=Calc. Inv. Discount];
+                  ToolTipML=[DEU=Gibt an, ob der Rechnungsrabattbetrag automatisch für die Lieferung berechnet wird.;
+                             ENU=Specifies if you want the invoice discount amount to be automatically calculated on the shipment.];
+                  ApplicationArea=#Advanced;
                   SourceExpr=CalcInvDisc;
                   OnValidate=BEGIN
                                SalesSetup.GET;
@@ -218,16 +227,25 @@
       { 3   ;2   ;Field     ;
                   CaptionML=[DEU=Rechnungen buchen;
                              ENU=Post Invoices];
+                  ToolTipML=[DEU=Gibt an, ob die Rechnungen sofort gebucht werden sollen.;
+                             ENU=Specifies if you want to have the invoices posted immediately.];
+                  ApplicationArea=#Advanced;
                   SourceExpr=PostInv }
 
       { 6   ;2   ;Field     ;
                   CaptionML=[DEU=Nur Std.-Zahlungsbedingungen;
                              ENU=Only Std. Payment Terms];
+                  ToolTipML=[DEU=Gibt an, ob Lieferungen mit Standardzahlungsbedingungen einbezogen werden sollen. Bei Auswahl dieser Option müssen alle anderen Lieferungen manuell fakturiert werden.;
+                             ENU=Specifies if you want to include shipments with standard payments terms. If you select this option, you must manually invoice all other shipments.];
+                  ApplicationArea=#Advanced;
                   SourceExpr=OnlyStdPmtTerms }
 
       { 8   ;2   ;Field     ;
                   CaptionML=[DEU=Textzeilen kopieren;
                              ENU=Copy Text Lines];
+                  ToolTipML=[DEU=Gibt an, ob Sie manuell einen Text für die Lieferungspositionen auf der Rechnung eingeben möchten.;
+                             ENU=Specifies if you want manually written text on the shipment lines to be copied to the invoice.];
+                  ApplicationArea=#Advanced;
                   SourceExpr=CopyTextLines }
 
     }

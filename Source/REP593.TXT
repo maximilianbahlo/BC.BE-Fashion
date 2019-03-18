@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -166,6 +166,22 @@
     PROPERTIES
     {
       SaveValues=Yes;
+      OnOpenPage=VAR
+                   IntrastatSetup@1000 : Record 247;
+                 BEGIN
+                   IF NOT IntrastatSetup.GET THEN
+                     EXIT;
+
+                   IF IntrastatSetup."Report Receipts" AND IntrastatSetup."Report Shipments" THEN
+                     EXIT;
+
+                   IF IntrastatSetup."Report Receipts" THEN
+                     "Intrastat Jnl. Line".SETRANGE(Type,"Intrastat Jnl. Line".Type::Receipt)
+                   ELSE
+                     IF IntrastatSetup."Report Shipments" THEN
+                       "Intrastat Jnl. Line".SETRANGE(Type,"Intrastat Jnl. Line".Type::Shipment)
+                 END;
+
     }
     CONTROLS
     {
@@ -221,11 +237,13 @@
       EXIT(PADSTR('',Length - STRLEN(Text),'0') + Text);
     END;
 
+    [External]
     PROCEDURE InitializeRequest@4(newServerFileName@1000 : Text);
     BEGIN
       ServerFileName := newServerFileName;
     END;
 
+    [Internal]
     PROCEDURE WriteGrTotalsToFile@3(TotalWeightAmt@1000 : Decimal;QuantityAmt@1001 : Decimal;StatisticalValueAmt@1002 : Decimal);
     BEGIN
       WITH IntrastatJnlLine2 DO BEGIN

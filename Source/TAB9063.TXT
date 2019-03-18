@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -68,6 +68,10 @@
                                                    CalcFormula=Count(Contact WHERE (Type=CONST(Person)));
                                                    CaptionML=[DEU=Kontakte - Personen;
                                                               ENU=Contacts - Persons] }
+    { 14  ;   ;Contacts - Duplicates;Integer      ;FieldClass=FlowField;
+                                                   CalcFormula=Count("Contact Duplicate");
+                                                   CaptionML=[DEU=Kontakte - Dubletten;
+                                                              ENU=Contacts - Duplicates] }
     { 18  ;   ;Due Date Filter     ;Date          ;FieldClass=FlowFilter;
                                                    CaptionML=[DEU=Fälligkeitsdatumsfilter;
                                                               ENU=Due Date Filter] }
@@ -84,6 +88,13 @@
                                                                                            Status=FILTER(Open)));
                                                    CaptionML=[DEU=Offene Verkaufsaufträge;
                                                               ENU=Open Sales Orders] }
+    { 22  ;   ;Active Campaigns    ;Integer       ;FieldClass=FlowField;
+                                                   CalcFormula=Count(Campaign WHERE (Activated=FILTER(Yes)));
+                                                   CaptionML=[DEU=Aktive Kampagnen;
+                                                              ENU=Active Campaigns] }
+    { 23  ;   ;Uninvoiced Bookings ;Integer       ;CaptionML=[DEU=Nicht fakturierte Bookings;
+                                                              ENU=Uninvoiced Bookings];
+                                                   Editable=No }
   }
   KEYS
   {

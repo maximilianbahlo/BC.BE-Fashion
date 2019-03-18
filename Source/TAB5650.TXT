@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -37,6 +37,7 @@
     VAR
       TempInsTotValueInsured@1000 : TEMPORARY Record 5650;
 
+    [External]
     PROCEDURE CreateInsTotValueInsured@4(FANo@1000 : Code[20]);
     VAR
       InsCoverageLedgEntry@1001 : Record 5629;
@@ -68,6 +69,7 @@
         UNTIL InsCoverageLedgEntry.NEXT = 0;
     END;
 
+    [External]
     PROCEDURE FindFirst@2(SearchString@1000 : Text[3]) : Boolean;
     BEGIN
       TempInsTotValueInsured := Rec;
@@ -77,6 +79,7 @@
       EXIT(TRUE);
     END;
 
+    [External]
     PROCEDURE FindNext@3(NextStep@1000 : Integer) : Integer;
     BEGIN
       TempInsTotValueInsured := Rec;

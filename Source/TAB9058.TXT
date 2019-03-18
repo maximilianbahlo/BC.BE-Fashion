@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=07.09.12;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW17.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -63,6 +63,11 @@
     { 23  ;   ;Location Filter     ;Code10        ;FieldClass=FlowFilter;
                                                    CaptionML=[DEU=Lagerortfilter;
                                                               ENU=Location Filter] }
+    { 24  ;   ;Pending Tasks       ;Integer       ;FieldClass=FlowField;
+                                                   CalcFormula=Count("User Task" WHERE (Assigned To User Name=FIELD(User ID Filter),
+                                                                                        Percent Complete=FILTER(<>100)));
+                                                   CaptionML=[DEU=Ausstehende Aufgaben;
+                                                              ENU=Pending Tasks] }
   }
   KEYS
   {

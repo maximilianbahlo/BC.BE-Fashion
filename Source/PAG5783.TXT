@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.11.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00.00.14199;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -44,6 +44,9 @@
       { 15      ;2   ;Action    ;
                       CaptionML=[DEU=&Herkunftsbelegzeile;
                                  ENU=Source &Document Line];
+                      ToolTipML=[DEU="Zeigt die Zeile für einen freigegebenen Herkunftsbeleg an, dem die Lageraktivität zugeordnet ist. ";
+                                 ENU="View the line on a released source document that the warehouse activity is for. "];
+                      ApplicationArea=#Advanced;
                       Image=SourceDocLine;
                       OnAction=VAR
                                  WMSMgt@1000 : Codeunit 7302;
@@ -61,6 +64,9 @@
       { 16      ;2   ;Action    ;
                       CaptionML=[DEU=&Zuordnungsmöglichkeiten berechnen;
                                  ENU=Refresh &Cross-Dock Opportunities];
+                      ToolTipML=[DEU=Die neuesten Informationen zu Zuordnungsmöglichkeiten abrufen.;
+                                 ENU=Get the latest information about cross-dock opportunities.];
+                      ApplicationArea=#Warehouse;
                       Promoted=Yes;
                       PromotedIsBig=Yes;
                       Image=Refresh;
@@ -81,6 +87,9 @@
       { 66      ;2   ;Action    ;
                       CaptionML=[DEU=Menge für Zuordnung autom. ausfüllen;
                                  ENU=Autofill Qty. to Cross-Dock];
+                      ToolTipML=[DEU=Die ausstehenden Mengen werden vom System im Feld "Menge für Zuordnung" angegeben.;
+                                 ENU=Have the system enter the outstanding quantity in the Qty. to Cross-Dock field.];
+                      ApplicationArea=#Warehouse;
                       Image=AutofillQtyToHandle;
                       OnAction=BEGIN
                                  AutoFillQtyToCrossDock(Rec);
@@ -90,6 +99,9 @@
       { 38      ;2   ;Action    ;
                       CaptionML=[DEU=Reservieren;
                                  ENU=Reserve];
+                      ToolTipML=[DEU=Artikel für die ausgewählte Position reservieren.;
+                                 ENU=Reserve items for the selected line.];
+                      ApplicationArea=#Advanced;
                       Image=Reserve;
                       OnAction=BEGIN
                                  ShowReservation;
@@ -109,28 +121,33 @@
     { 27  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Artikelnummer der Artikel an, die in Zuordnungen einbezogen werden können.;
                            ENU=Specifies the item number of the items that can be cross-docked.];
+                ApplicationArea=#Warehouse;
                 SourceExpr="Item No.";
                 Editable=FALSE }
 
     { 29  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt den Variantencode der Artikel an, die in Zuordnungen einbezogen werden können.;
-                           ENU=Specifies the variant code of the items that can be cross-docked.];
+                ToolTipML=[DEU=Gibt die Variante des Artikels in der Zeile an.;
+                           ENU=Specifies the variant of the item on the line.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Variant Code";
                 Editable=FALSE }
 
     { 25  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Code des Lagerorts der Wareneingangszeile an, die mit dieser Zuordnungsmöglichkeit verbunden ist.;
                            ENU=Specifies the code of the location on the warehouse receipt line related to this cross-dock opportunity.];
+                ApplicationArea=#Warehouse;
                 SourceExpr="Location Code" }
 
     { 41  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt den Einheitencode der Artikel an, die in Zuordnungen einbezogen werden können.;
-                           ENU=Specifies the unit of measure code of the items that can be cross-docked.];
+                ToolTipML=[DEU=Gibt an, wie eine Einheit des Artikels oder der Ressource gemessen wird (z. B. Stück oder Stunden). Standardmäßig wird der Wert im Feld "Basiseinheitencode" auf der Artikel- oder Ressourcenkarte eingefügt.;
+                           ENU=Specifies how each unit of the item or resource is measured, such as in pieces or hours. By default, the value in the Base Unit of Measure field on the item or resource card is inserted.];
+                ApplicationArea=#Warehouse;
                 SourceExpr="Unit of Measure Code" }
 
     { 39  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Anzahl der Basismaßeinheiten an, in denen der Wareneingang des Artikels erfolgte.;
                            ENU=Specifies the number of base units of measure in which the item has been received.];
+                ApplicationArea=#Warehouse;
                 SourceExpr="Qty. per Unit of Measure" }
 
     { 1   ;1   ;Group     ;
@@ -139,41 +156,48 @@
     { 4   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Art des Herkunftsbelegs an, für den die Zuordnungsmöglichkeitenzeile verwendet werden kann, wie etwa Auftrag.;
                            ENU=Specifies the type of source document for which the cross-dock opportunity can be used, such as sales order.];
+                ApplicationArea=#Warehouse;
                 SourceExpr="To Source Document";
                 Editable=FALSE }
 
     { 6   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Nummer des Herkunftsbelegs an, dem die Artikel zugeordnet werden können.;
                            ENU=Specifies the number of the source document for which items can be cross-docked.];
+                ApplicationArea=#Warehouse;
                 SourceExpr="To Source No." }
 
     { 44  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die noch benötigte Menge auf dem Beleg an, dem die Artikel zugeordnet werden können.;
                            ENU=Specifies the quantity that is still needed on the document for which the items can be cross-docked.];
+                ApplicationArea=#Warehouse;
                 SourceExpr="Qty. Needed";
                 Visible=TRUE }
 
     { 46  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die benötigte Menge in der Basiseinheit an, um die ausgehende Herkunftsbelegzeile zu vervollständigen.;
                            ENU=Specifies the quantity that is needed to complete the outbound source document line, in the base unit of measure.];
+                ApplicationArea=#Warehouse;
                 SourceExpr="Qty. Needed (Base)";
                 Visible=FALSE }
 
     { 18  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Menge des Artikels an, die sich für den ausgehenden Herkunftsbeleg in Kommissionieranweisungen befindet, die jedoch noch nicht als kommissioniert registriert wurde.;
                            ENU=Specifies the quantity of the item that is on pick instructions for the outbound source document, but that has not yet been registered as picked.];
+                ApplicationArea=#Warehouse;
                 SourceExpr="Pick Qty.";
                 Visible=FALSE }
 
     { 20  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Menge des Artikels an, die sich für den ausgehenden Herkunftsbeleg in Kommissionieranweisungen befindet, die jedoch noch nicht als kommissioniert registriert wurde.;
                            ENU=Specifies the quantity of the item that is on pick instructions for the outbound source document, but that has not yet been registered as picked.];
+                ApplicationArea=#Warehouse;
                 SourceExpr="Pick Qty. (Base)";
                 Visible=FALSE }
 
     { 53  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Menge an, die für die Zuordnung bereit ist.;
                            ENU=Specifies the quantity that is ready to cross-dock.];
+                ApplicationArea=#Warehouse;
                 SourceExpr="Qty. to Cross-Dock";
                 OnValidate=BEGIN
                              CalcValues;
@@ -184,30 +208,35 @@
     { 55  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Menge in Basismaßeinheiten an, die für die Zuordnung bereit ist.;
                            ENU=Specifies the quantity, in the base units of measure, that is ready to cross-dock.];
+                ApplicationArea=#Warehouse;
                 SourceExpr="Qty. to Cross-Dock (Base)";
                 Visible=FALSE }
 
     { 2   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Einheitencode der Herkunftsbelegzeile an, die den zugeordneten Artikel benötigt.;
                            ENU=Specifies the unit of measure code on the source document line that needs the cross-dock opportunity item.];
+                ApplicationArea=#Advanced;
                 SourceExpr="To-Src. Unit of Measure Code";
                 Visible=TRUE }
 
     { 8   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Menge der Basiseinheiten in der Herkunftsbelegzeile an, die die zugeordneten Artikel benötigt.;
                            ENU=Specifies the quantity of base units of measure, on the source document line, that needs the cross-dock opportunity items.];
+                ApplicationArea=#Advanced;
                 SourceExpr="To-Src. Qty. per Unit of Meas.";
                 Visible=FALSE }
 
     { 12  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt das Datum an, an dem die ausgehende Lageraktivität gestartet werden soll.;
                            ENU=Specifies the date when the outbound warehouse activity should be started.];
+                ApplicationArea=#Warehouse;
                 SourceExpr="Due Date" }
 
     { 34  ;2   ;Field     ;
                 Name=Unit of Measure Code2;
-                ToolTipML=[DEU=Gibt den Einheitencode der Artikel an, die in Zuordnungen einbezogen werden können.;
-                           ENU=Specifies the unit of measure code of the items that can be cross-docked.];
+                ToolTipML=[DEU=Gibt an, wie eine Einheit des Artikels oder der Ressource gemessen wird (z. B. Stück oder Stunden). Standardmäßig wird der Wert im Feld "Basiseinheitencode" auf der Artikel- oder Ressourcenkarte eingefügt.;
+                           ENU=Specifies how each unit of the item or resource is measured, such as in pieces or hours. By default, the value in the Base Unit of Measure field on the item or resource card is inserted.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Unit of Measure Code";
                 Visible=FALSE }
 
@@ -215,23 +244,29 @@
                 Name=Qty. per Unit of Measure2;
                 ToolTipML=[DEU=Gibt die Anzahl der Basismaßeinheiten an, in denen der Wareneingang des Artikels erfolgte.;
                            ENU=Specifies the number of base units of measure in which the item has been received.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Qty. per Unit of Measure";
                 Visible=FALSE }
 
     { 59  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Menge der Einheiten des Artikels in der Zeile an, die für die Herkunftsbelegzeile reserviert wurden.;
                            ENU=Specifies the number of units of the item on the line reserved for the source document line.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Reserved Quantity" }
 
     { 61  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Menge der Einheiten des Artikels in der Zeile an, die für die entsprechende Herkunftsbelegzeile reserviert wurden.;
                            ENU=Specifies the number of units of the item on the line reserved for the related source document line.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Reserved Qty. (Base)";
                 Visible=FALSE }
 
     { 10  ;2   ;Field     ;
                 CaptionML=[DEU=Restmenge für Zuordnung (Basis);
                            ENU=Rem. Qty. to Cross-Dock (Base)];
+                ToolTipML=[DEU=Gibt die verbleibende Basismenge in der Einlagerungsbelegzeile an, für die das Programm eine Einlagerung im Zuordnungslagerplatz vorschlägt.;
+                           ENU=Specifies the remaining base quantity that the program will suggest to put into the cross-dock bin on the put-away document line.];
+                ApplicationArea=#Warehouse;
                 DecimalPlaces=0:5;
                 SourceExpr="Qty. Needed (Base)" - "Qty. to Cross-Dock (Base)";
                 Editable=FALSE }
@@ -246,6 +281,7 @@
                            ENU=Total Qty. To Handle (Base)] }
 
     { 68  ;4   ;Field     ;
+                ApplicationArea=#Warehouse;
                 DecimalPlaces=0:5;
                 SourceExpr=QtyToHandleBase;
                 Editable=FALSE;
@@ -254,12 +290,18 @@
     { 31  ;4   ;Field     ;
                 CaptionML=[DEU=Mg. in Zuord.-Lagerpl. (Basis);
                            ENU=Qty. on Cross-Dock Bin (Base)];
+                ToolTipML=[DEU=Gibt die Menge an, die von der Anwendung im Einlagerungsbeleg, der bei der Buchung des Wareneingangs erstellt wird, zur Einlagerung in den Zuordnungslagerplatz vorgeschlagen wird.;
+                           ENU=Specifies the quantity that the program will suggest to put into the cross-dock bin on the put-away document that is created when the receipt is posted.];
+                ApplicationArea=#Warehouse;
                 SourceExpr=Text000;
                 Visible=FALSE }
 
     { 32  ;4   ;Field     ;
                 CaptionML=[DEU=Menge für Zuord. in der Wareneingangszeile;
                            ENU=Qty. to be Cross-Docked on Receipt Line];
+                ToolTipML=[DEU=Gibt die Summe aller ausgehenden Zeilen an, die den Artikel innerhalb der Zuordnungsfälligkeitsperiode anfordern, abzüglich der Menge der Artikel, die bereits im Zuordnungsbereich eingelagert wurden.;
+                           ENU=Specifies the sum of all the outbound lines requesting the item within the look-ahead period minus the quantity of the items that have already been placed in the cross-dock area.];
+                ApplicationArea=#Warehouse;
                 SourceExpr=Text000;
                 Visible=FALSE }
 
@@ -273,6 +315,7 @@
                            ENU=Total Qty. To Be Cross-Docked];
                 ToolTipML=[DEU=Gibt die Menge in Basismaßeinheiten an, für die die Zuordnung erfolgt ist.;
                            ENU=Specifies the quantity, in the base units of measure, that have been cross-docked.];
+                ApplicationArea=#Warehouse;
                 DecimalPlaces=0:5;
                 SourceExpr="Qty. Cross-Docked (Base)";
                 Editable=FALSE;
@@ -281,6 +324,9 @@
     { 17  ;4   ;Field     ;
                 CaptionML=[DEU=Bewegungsmenge (Basis);
                            ENU=Qty. To Handle (Base)];
+                ToolTipML=[DEU=Gibt die Menge der Artikel an, die in dieser Lageraktivität bearbeitet werden. Die bearbeiteten Elemente müssen in der Basiseinheit vorliegen. Die ausstehende Menge in diesem Feld wird vorgeschlagen, Sie können die Menge jedoch bei Bedarf ändern. Bei jeder Buchung einer Lageraktivitätszeile wird dieses Feld mit der neuen Restauftragsmenge aktualisiert.;
+                           ENU=Specifies the quantity of items to be handled in this warehouse activity. The items to be handled are in the base unit of measure. The outstanding quantity in this field is suggested, but you can change the quantity if you want to. Each time you post a warehouse activity line, this field is updated with the new outstanding quantity.];
+                ApplicationArea=#Warehouse;
                 DecimalPlaces=0:5;
                 SourceExpr=QtyOnCrossDockBase;
                 Editable=FALSE }
@@ -288,6 +334,9 @@
     { 22  ;4   ;Field     ;
                 CaptionML=[DEU=Bewegungsmenge (Basis);
                            ENU=Qty. To Handle (Base)];
+                ToolTipML=[DEU=Gibt die Menge der Artikel an, die in dieser Lageraktivität bearbeitet werden. Die bearbeiteten Elemente müssen in der Basiseinheit vorliegen. Die ausstehende Menge in diesem Feld wird vorgeschlagen, Sie können die Menge jedoch bei Bedarf ändern. Bei jeder Buchung einer Lageraktivitätszeile wird dieses Feld mit der neuen Restauftragsmenge aktualisiert.;
+                           ENU=Specifies the quantity of items to be handled in this warehouse activity. The items to be handled are in the base unit of measure. The outstanding quantity in this field is suggested, but you can change the quantity if you want to. Each time you post a warehouse activity line, this field is updated with the new outstanding quantity.];
+                ApplicationArea=#Warehouse;
                 DecimalPlaces=0:5;
                 SourceExpr=QtyToBeCrossDockedBase;
                 Editable=FALSE }
@@ -299,16 +348,21 @@
     { 72  ;4   ;Field     ;
                 CaptionML=[DEU=Gesamte Restmenge für Zuordnung (Basis);
                            ENU=Total Rem. Qty. to Cross-Dock (Base)];
+                ToolTipML=[DEU=Gibt die verbleibende Menge an, die von der Anwendung im Einlagerungsbeleg, der bei der Buchung des Wareneingangs erstellt wird, zur Einlagerung in den Zuordnungslagerplatz vorgeschlagen wird.;
+                           ENU=Specifies the remaining quantity that the program will suggest to put into the cross-dock bin on the put-away document that is created when the receipt is posted.];
+                ApplicationArea=#Warehouse;
                 DecimalPlaces=0:5;
                 SourceExpr="Total Qty. Needed (Base)" - "Qty. Cross-Docked (Base)";
                 Editable=FALSE;
                 MultiLine=Yes }
 
     { 43  ;4   ;Field     ;
+                ApplicationArea=#Advanced;
                 SourceExpr=Text000;
                 Visible=FALSE }
 
     { 51  ;4   ;Field     ;
+                ApplicationArea=#Advanced;
                 SourceExpr=Text000;
                 Visible=FALSE }
 
@@ -346,6 +400,7 @@
       QtyPerUOM2@1015 : Decimal;
       Text000@1016 : TextConst 'DEU=Platzhalter;ENU=Placeholder';
 
+    [External]
     PROCEDURE SetValues@1(ItemNo@1000 : Code[20];VariantCode@1001 : Code[10];LocationCode@1002 : Code[10];TemplateName@1003 : Code[10];NameNo@1004 : Code[20];LineNo@1005 : Integer;UOMCode@1006 : Code[10];QtyPerUOM@1007 : Decimal);
     BEGIN
       ItemNo2 := ItemNo;
@@ -383,6 +438,7 @@
       "Qty. per Unit of Measure" := QtyPerUOM2;
     END;
 
+    [External]
     PROCEDURE GetValues@4(VAR QtyToCrossDock@1000 : Decimal);
     BEGIN
       QtyToCrossDock := QtyToBeCrossDockedBase;

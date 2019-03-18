@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -30,7 +30,7 @@
                ReqFilterFields=No.,Salesperson Code,Post Code,Country/Region Code }
 
     { 1   ;1   ;Column  ;COMPANYNAME         ;
-               SourceExpr=COMPANYNAME }
+               SourceExpr=COMPANYPROPERTY.DISPLAYNAME }
 
     { 3   ;1   ;Column  ;FORMAT_TODAY_0_4_   ;
                SourceExpr=FORMAT(TODAY,0,4) }
@@ -103,38 +103,38 @@
                DataItemLink=Contact Company No.=FIELD(Company No.),
                             Contact No.=FIELD(No.) }
 
-    { 18  ;2   ;Column  ;To_do_Description   ;
+    { 18  ;2   ;Column  ;Task_Description    ;
                SourceExpr=Description }
 
-    { 20  ;2   ;Column  ;To_do_Date          ;
+    { 20  ;2   ;Column  ;Task_Date           ;
                SourceExpr=FORMAT(Date) }
 
-    { 22  ;2   ;Column  ;To_do_Status        ;
+    { 22  ;2   ;Column  ;Task_Status         ;
                SourceExpr=Status }
 
-    { 24  ;2   ;Column  ;To_do_Priority      ;
+    { 24  ;2   ;Column  ;Task_Priority       ;
                SourceExpr=Priority }
 
-    { 28  ;2   ;Column  ;To_do_Type          ;
+    { 28  ;2   ;Column  ;Task_Type           ;
                SourceExpr=Type }
 
-    { 30  ;2   ;Column  ;To_do__Team_Code_   ;
+    { 30  ;2   ;Column  ;Task__Team_Code_    ;
                SourceExpr="Team Code" }
 
-    { 32  ;2   ;Column  ;To_do__Salesperson_Code_;
+    { 32  ;2   ;Column  ;Task__Salesperson_Code_;
                SourceExpr="Salesperson Code" }
 
-    { 39  ;2   ;Column  ;To_do__Contact_No__ ;
+    { 39  ;2   ;Column  ;Task__Contact_No__  ;
                SourceExpr="Contact No." }
 
-    { 34  ;2   ;Column  ;To_do__No__         ;
+    { 34  ;2   ;Column  ;Task__No__          ;
                SourceExpr="No." }
 
     { 1000000001;2;Column;Format_Closed      ;
                SourceExpr=FORMAT(Closed) }
 
-    { 54  ;2   ;Column  ;To_dosCaption       ;
-               SourceExpr=To_dosCaptionLbl }
+    { 54  ;2   ;Column  ;TasksCaption        ;
+               SourceExpr=TasksCaptionLbl }
 
     { 85  ;2   ;Column  ;DateCaption         ;
                SourceExpr=DateCaptionLbl }
@@ -160,10 +160,10 @@
     { 84  ;2   ;Column  ;ClosedCaption       ;
                SourceExpr=ClosedCaptionLbl }
 
-    { 40  ;2   ;Column  ;To_do__Contact_No__Caption;
+    { 40  ;2   ;Column  ;Task__Contact_No__Caption;
                SourceExpr=FIELDCAPTION("Contact No.") }
 
-    { 37  ;2   ;Column  ;To_do__No__Caption  ;
+    { 37  ;2   ;Column  ;Task__No__Caption   ;
                SourceExpr=FIELDCAPTION("No.") }
 
     { 7926;1   ;DataItem;<Interaction Log Entry>;
@@ -189,7 +189,7 @@
     { 41  ;2   ;Column  ;Interaction_Log_Entry___Contact_No__;
                SourceExpr="Contact No." }
 
-    { 43  ;2   ;Column  ;Interaction_Log_Entry___To_do_No__;
+    { 43  ;2   ;Column  ;Interaction_Log_Entry___Task_No__;
                SourceExpr="To-do No." }
 
     { 38  ;2   ;Column  ;Interaction_Log_Entry___Entry_No__;
@@ -216,7 +216,7 @@
     { 42  ;2   ;Column  ;Interaction_Log_Entry___Contact_No__Caption;
                SourceExpr=FIELDCAPTION("Contact No.") }
 
-    { 44  ;2   ;Column  ;Interaction_Log_Entry___To_do_No__Caption;
+    { 44  ;2   ;Column  ;Interaction_Log_Entry___Task_No__Caption;
                SourceExpr=FIELDCAPTION("To-do No.") }
 
     { 45  ;2   ;Column  ;Interaction_Log_Entry___Entry_No__Caption;
@@ -247,7 +247,7 @@
       NoOfRecord@1000000000 : Integer;
       Contact___Person_SummaryCaptionLbl@6679 : TextConst 'DEU=Kontakt - Personenübersicht;ENU=Contact - Person Summary';
       CurrReport_PAGENOCaptionLbl@8565 : TextConst 'DEU=Seite;ENU=Page';
-      To_dosCaptionLbl@7890 : TextConst 'DEU=Aufgaben;ENU=To-dos';
+      TasksCaptionLbl@7890 : TextConst 'DEU=Aufgaben;ENU=Tasks';
       DateCaptionLbl@9135 : TextConst 'DEU=Datum;ENU=Date';
       DescriptionCaptionLbl@3701 : TextConst 'DEU=Beschreibung;ENU=Description';
       TypeCaptionLbl@7531 : TextConst 'DEU=Art;ENU=Type';
@@ -265,7 +265,7 @@
   RDLDATA
   {
     <?xml version="1.0" encoding="utf-8"?>
-<Report xmlns:rd="http://schemas.microsoft.com/SQLServer/reporting/reportdesigner" xmlns="http://schemas.microsoft.com/sqlserver/reporting/2010/01/reportdefinition">
+<Report xmlns="http://schemas.microsoft.com/sqlserver/reporting/2016/01/reportdefinition" xmlns:rd="http://schemas.microsoft.com/SQLServer/reporting/reportdesigner">
   <AutoRefresh>0</AutoRefresh>
   <DataSources>
     <DataSource Name="DataSource">
@@ -350,38 +350,38 @@
         <Field Name="Contact__E_Mail_Caption">
           <DataField>Contact__E_Mail_Caption</DataField>
         </Field>
-        <Field Name="To_do_Description">
-          <DataField>To_do_Description</DataField>
+        <Field Name="Task_Description">
+          <DataField>Task_Description</DataField>
         </Field>
-        <Field Name="To_do_Date">
-          <DataField>To_do_Date</DataField>
+        <Field Name="Task_Date">
+          <DataField>Task_Date</DataField>
         </Field>
-        <Field Name="To_do_Status">
-          <DataField>To_do_Status</DataField>
+        <Field Name="Task_Status">
+          <DataField>Task_Status</DataField>
         </Field>
-        <Field Name="To_do_Priority">
-          <DataField>To_do_Priority</DataField>
+        <Field Name="Task_Priority">
+          <DataField>Task_Priority</DataField>
         </Field>
-        <Field Name="To_do_Type">
-          <DataField>To_do_Type</DataField>
+        <Field Name="Task_Type">
+          <DataField>Task_Type</DataField>
         </Field>
-        <Field Name="To_do__Team_Code_">
-          <DataField>To_do__Team_Code_</DataField>
+        <Field Name="Task__Team_Code_">
+          <DataField>Task__Team_Code_</DataField>
         </Field>
-        <Field Name="To_do__Salesperson_Code_">
-          <DataField>To_do__Salesperson_Code_</DataField>
+        <Field Name="Task__Salesperson_Code_">
+          <DataField>Task__Salesperson_Code_</DataField>
         </Field>
-        <Field Name="To_do__Contact_No__">
-          <DataField>To_do__Contact_No__</DataField>
+        <Field Name="Task__Contact_No__">
+          <DataField>Task__Contact_No__</DataField>
         </Field>
-        <Field Name="To_do__No__">
-          <DataField>To_do__No__</DataField>
+        <Field Name="Task__No__">
+          <DataField>Task__No__</DataField>
         </Field>
         <Field Name="Format_Closed">
           <DataField>Format_Closed</DataField>
         </Field>
-        <Field Name="To_dosCaption">
-          <DataField>To_dosCaption</DataField>
+        <Field Name="TasksCaption">
+          <DataField>TasksCaption</DataField>
         </Field>
         <Field Name="DateCaption">
           <DataField>DateCaption</DataField>
@@ -407,11 +407,11 @@
         <Field Name="ClosedCaption">
           <DataField>ClosedCaption</DataField>
         </Field>
-        <Field Name="To_do__Contact_No__Caption">
-          <DataField>To_do__Contact_No__Caption</DataField>
+        <Field Name="Task__Contact_No__Caption">
+          <DataField>Task__Contact_No__Caption</DataField>
         </Field>
-        <Field Name="To_do__No__Caption">
-          <DataField>To_do__No__Caption</DataField>
+        <Field Name="Task__No__Caption">
+          <DataField>Task__No__Caption</DataField>
         </Field>
         <Field Name="Interaction_Log_Entry__Description">
           <DataField>Interaction_Log_Entry__Description</DataField>
@@ -428,8 +428,8 @@
         <Field Name="Interaction_Log_Entry___Contact_No__">
           <DataField>Interaction_Log_Entry___Contact_No__</DataField>
         </Field>
-        <Field Name="Interaction_Log_Entry___To_do_No__">
-          <DataField>Interaction_Log_Entry___To_do_No__</DataField>
+        <Field Name="Interaction_Log_Entry___Task_No__">
+          <DataField>Interaction_Log_Entry___Task_No__</DataField>
         </Field>
         <Field Name="Interaction_Log_Entry___Entry_No__">
           <DataField>Interaction_Log_Entry___Entry_No__</DataField>
@@ -455,8 +455,8 @@
         <Field Name="Interaction_Log_Entry___Contact_No__Caption">
           <DataField>Interaction_Log_Entry___Contact_No__Caption</DataField>
         </Field>
-        <Field Name="Interaction_Log_Entry___To_do_No__Caption">
-          <DataField>Interaction_Log_Entry___To_do_No__Caption</DataField>
+        <Field Name="Interaction_Log_Entry___Task_No__Caption">
+          <DataField>Interaction_Log_Entry___Task_No__Caption</DataField>
         </Field>
         <Field Name="Interaction_Log_Entry___Entry_No__Caption">
           <DataField>Interaction_Log_Entry___Entry_No__Caption</DataField>
@@ -5661,7 +5661,7 @@
                             <Paragraph>
                               <TextRuns>
                                 <TextRun>
-                                  <Value>=Fields!To_dosCaption.Value +chr(10)+Fields!To_do__No__Caption.Value</Value>
+                                  <Value>=Fields!TasksCaption.Value +chr(10)+Fields!Task__No__Caption.Value</Value>
                                   <Style>
                                     <FontSize>7pt</FontSize>
                                     <FontWeight>Bold</FontWeight>
@@ -5720,7 +5720,7 @@
                             <Paragraph>
                               <TextRuns>
                                 <TextRun>
-                                  <Value>=Fields!To_do__Contact_No__Caption.Value</Value>
+                                  <Value>=Fields!Task__Contact_No__Caption.Value</Value>
                                   <Style>
                                     <FontSize>7pt</FontSize>
                                     <FontWeight>Bold</FontWeight>
@@ -6969,7 +6969,7 @@
                             <Paragraph>
                               <TextRuns>
                                 <TextRun>
-                                  <Value>=Last(Fields!Interaction_Log_Entry___To_do_No__Caption.Value)</Value>
+                                  <Value>=Last(Fields!Interaction_Log_Entry___Task_No__Caption.Value)</Value>
                                   <Style>
                                     <FontSize>7pt</FontSize>
                                     <FontWeight>Bold</FontWeight>
@@ -7781,7 +7781,7 @@
                             <Paragraph>
                               <TextRuns>
                                 <TextRun>
-                                  <Value>=Fields!To_do__No__.Value</Value>
+                                  <Value>=Fields!Task__No__.Value</Value>
                                   <Style>
                                     <FontSize>7pt</FontSize>
                                   </Style>
@@ -7807,7 +7807,7 @@
                             <Paragraph>
                               <TextRuns>
                                 <TextRun>
-                                  <Value>=Fields!To_do_Description.Value</Value>
+                                  <Value>=Fields!Task_Description.Value</Value>
                                   <Style>
                                     <FontSize>7pt</FontSize>
                                   </Style>
@@ -7837,7 +7837,7 @@
                             <Paragraph>
                               <TextRuns>
                                 <TextRun>
-                                  <Value>=Fields!To_do__Contact_No__.Value</Value>
+                                  <Value>=Fields!Task__Contact_No__.Value</Value>
                                   <Style>
                                     <FontSize>7pt</FontSize>
                                   </Style>
@@ -7865,7 +7865,7 @@
                             <Paragraph>
                               <TextRuns>
                                 <TextRun>
-                                  <Value>=Fields!To_do_Date.Value</Value>
+                                  <Value>=Fields!Task_Date.Value</Value>
                                   <Style>
                                     <FontSize>7pt</FontSize>
                                     <Format>d</Format>
@@ -7894,7 +7894,7 @@
                             <Paragraph>
                               <TextRuns>
                                 <TextRun>
-                                  <Value>=Fields!To_do__Salesperson_Code_.Value</Value>
+                                  <Value>=Fields!Task__Salesperson_Code_.Value</Value>
                                   <Style>
                                     <FontSize>7pt</FontSize>
                                   </Style>
@@ -7920,7 +7920,7 @@
                             <Paragraph>
                               <TextRuns>
                                 <TextRun>
-                                  <Value>=Fields!To_do_Type.Value</Value>
+                                  <Value>=Fields!Task_Type.Value</Value>
                                   <Style>
                                     <FontSize>7pt</FontSize>
                                   </Style>
@@ -7950,7 +7950,7 @@
                             <Paragraph>
                               <TextRuns>
                                 <TextRun>
-                                  <Value>=Fields!To_do_Priority.Value</Value>
+                                  <Value>=Fields!Task_Priority.Value</Value>
                                   <Style>
                                     <FontSize>7pt</FontSize>
                                   </Style>
@@ -7978,7 +7978,7 @@
                             <Paragraph>
                               <TextRuns>
                                 <TextRun>
-                                  <Value>=Fields!To_do_Status.Value</Value>
+                                  <Value>=Fields!Task_Status.Value</Value>
                                   <Style>
                                     <FontSize>7pt</FontSize>
                                   </Style>
@@ -8007,7 +8007,7 @@
                             <Paragraph>
                               <TextRuns>
                                 <TextRun>
-                                  <Value>=Fields!To_do__Team_Code_.Value</Value>
+                                  <Value>=Fields!Task__Team_Code_.Value</Value>
                                   <Style>
                                     <FontSize>7pt</FontSize>
                                   </Style>
@@ -8228,7 +8228,7 @@
                             <Paragraph>
                               <TextRuns>
                                 <TextRun>
-                                  <Value>=Fields!Interaction_Log_Entry___To_do_No__.Value</Value>
+                                  <Value>=Fields!Interaction_Log_Entry___Task_No__.Value</Value>
                                   <Style>
                                     <FontSize>7pt</FontSize>
                                   </Style>
@@ -9010,13 +9010,13 @@
                     <TablixMember>
                       <Group Name="table2_Group3">
                         <GroupExpressions>
-                          <GroupExpression>=Fields!To_dosCaption.Value</GroupExpression>
+                          <GroupExpression>=Fields!TasksCaption.Value</GroupExpression>
                         </GroupExpressions>
                       </Group>
                       <TablixMembers>
                         <TablixMember>
                           <Visibility>
-                            <Hidden>=IIF(Fields!To_dosCaption.Value="",True,False)</Hidden>
+                            <Hidden>=IIF(Fields!TasksCaption.Value="",True,False)</Hidden>
                           </Visibility>
                           <KeepWithGroup>After</KeepWithGroup>
                           <RepeatOnNewPage>true</RepeatOnNewPage>
@@ -9024,7 +9024,7 @@
                         </TablixMember>
                         <TablixMember>
                           <Visibility>
-                            <Hidden>=IIF(Fields!To_dosCaption.Value="",True,False)</Hidden>
+                            <Hidden>=IIF(Fields!TasksCaption.Value="",True,False)</Hidden>
                           </Visibility>
                           <KeepWithGroup>After</KeepWithGroup>
                           <RepeatOnNewPage>true</RepeatOnNewPage>
@@ -9032,7 +9032,7 @@
                         </TablixMember>
                         <TablixMember>
                           <Visibility>
-                            <Hidden>=IIF(Fields!To_dosCaption.Value="",True,False)</Hidden>
+                            <Hidden>=IIF(Fields!TasksCaption.Value="",True,False)</Hidden>
                           </Visibility>
                           <KeepWithGroup>After</KeepWithGroup>
                           <RepeatOnNewPage>true</RepeatOnNewPage>
@@ -9085,7 +9085,7 @@
                               <TablixMembers>
                                 <TablixMember>
                                   <Visibility>
-                                    <Hidden>=IIF(Fields!To_do__No__.Value="",True,False)</Hidden>
+                                    <Hidden>=IIF(Fields!Task__No__.Value="",True,False)</Hidden>
                                   </Visibility>
                                 </TablixMember>
                                 <TablixMember>

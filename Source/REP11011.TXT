@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVDACH10.00;
+    Version List=NAVDACH11.00;
   }
   PROPERTIES
   {
@@ -184,7 +184,7 @@
                SourceExpr=MainHeadLineText }
 
     { 1140001;1;Column  ;COMPANYNAME         ;
-               SourceExpr=COMPANYNAME }
+               SourceExpr=COMPANYPROPERTY.DISPLAYNAME }
 
     { 1140002;1;Column  ;FORMAT_TODAY_0_4_   ;
                SourceExpr=FORMAT(TODAY,0,4) }
@@ -453,6 +453,8 @@
                   Lookup=Yes;
                   CaptionML=[DEU=AfA-Buch;
                              ENU=Depreciation Book];
+                  ToolTipML=[DEU=Gibt das Abschreibungsbuch an, das der Anlage zugeordnet ist.;
+                             ENU=Specifies the depreciation book that is assigned to the fixed asset.];
                   ApplicationArea=#FixedAssets;
                   SourceExpr=DeprBookCode;
                   TableRelation="Depreciation Book" }
@@ -461,6 +463,8 @@
                   Name=StartingDate;
                   CaptionML=[DEU=Startdatum;
                              ENU=Starting Date];
+                  ToolTipML=[DEU=Gibt das Datum an, ab dem Informationen für den Bericht oder die Stapelverarbeitung verarbeitet werden.;
+                             ENU=Specifies the date from which the report or batch job processes information.];
                   ApplicationArea=#FixedAssets;
                   SourceExpr=StartingDate }
 
@@ -468,6 +472,8 @@
                   Name=EndingDate;
                   CaptionML=[DEU=Enddatum;
                              ENU=Ending Date];
+                  ToolTipML=[DEU=Gibt das letzte Datum an, für das der Bericht Daten enthält.;
+                             ENU=Specifies the last date that the report includes data for.];
                   ApplicationArea=#FixedAssets;
                   SourceExpr=EndingDate }
 
@@ -475,6 +481,8 @@
                   Name=GroupTotals;
                   CaptionML=[DEU=Gruppensummen;
                              ENU=Group Totals];
+                  ToolTipML=[DEU=Gibt an, ob im Bericht Anlagen gruppiert und mithilfe der in diesem Feld definierten Kategorie Gesamtsummen gedruckt werden sollen. Wartungskosten für Anlagen können z. B. für jede Anlagenklasse angezeigt werden.;
+                             ENU=Specifies if you want the report to group fixed assets and print totals using the category defined in this field. For example, maintenance expenses for fixed assets can be shown for each fixed asset class.];
                   OptionCaptionML=[DEU=" ,Anl.-Klasse,Anl.-Sachgruppe,Anl.-Standort,Hauptanl.,Globale Dimension 1,Globale Dimension 2,Anlagenbuchungsgruppe";
                                    ENU=" ,FA Class,FA Subclass,FA Location,Main Asset,Global Dimension 1,Global Dimension 2,FA Posting Group"];
                   ApplicationArea=#FixedAssets;
@@ -488,6 +496,8 @@
                   Name=SubGroupTotals;
                   CaptionML=[DEU=Untergruppensummen;
                              ENU=Sub Group Totals];
+                  ToolTipML=[DEU=Gibt an, ob im Bericht Anlagen gruppiert und mithilfe der in diesem Feld definierten Unterkategorie Gesamtsummen gedruckt werden sollen. Wartungskosten für Anlagen können z. B. für jede Anlagenklasse angezeigt werden.;
+                             ENU=Specifies if you want the report to group fixed assets and print totals using the sub category defined in this field. For example, maintenance expenses for fixed assets can be shown for each fixed asset class.];
                   ApplicationArea=#FixedAssets;
                   SourceExpr=SubGroupTotals;
                   Enabled=EnableSubGroupTotals }
@@ -496,6 +506,8 @@
                   Name=PrintPerFixedAsset;
                   CaptionML=[DEU=Druck pro Anlage;
                              ENU=Print per Fixed Asset];
+                  ToolTipML=[DEU=Gibt an, dass die Informationen für jede Anlage separat angezeigt werden.;
+                             ENU=Specifies that the information is shown separately for each fixed asset.];
                   ApplicationArea=#FixedAssets;
                   SourceExpr=PrintDetails }
 
@@ -503,6 +515,8 @@
                   Name=BudgetReport;
                   CaptionML=[DEU=Planbericht;
                              ENU=Budget Report];
+                  ToolTipML=[DEU=Gibt an, dass kalkulierte zukünftige Abschreibungen und zukünftige kalkulierte Buchwerte berücksichtigt werden. Wenn Sie dieses Feld auswählen, werden in der Spalte "Abschreibung in Periode" sowohl gebuchte Abschreibungen als auch Abschreibungen, die bis zum Enddatum kalkuliert wurden, berücksichtigt. Wenn Sie das Feld nicht aktivieren, enthält die Spalte nur gebuchte Abschreibungen. In beiden Fällen sind "gebuchte Abschreibungen" diejenigen Abschreibungen, die in dem durch das Start- und Enddatum definierten Zeitraum, gebucht worden sind.;
+                             ENU=Specifies that the calculated future depreciation and future book value are included. If you select this field, the Depreciation in Period column will contain both posted depreciation and depreciation that has been calculated until the specified end date. If you do not select the field, the column will only contain posted depreciation. In both cases, posted depreciation refers to depreciation that is posted in the period defined by the start date and the end date.];
                   ApplicationArea=#Suite;
                   SourceExpr=BudgetReport }
 
@@ -783,7 +797,7 @@
   RDLDATA
   {
     <?xml version="1.0" encoding="utf-8"?>
-<Report xmlns:rd="http://schemas.microsoft.com/SQLServer/reporting/reportdesigner" xmlns:cl="http://schemas.microsoft.com/sqlserver/reporting/2010/01/componentdefinition" xmlns="http://schemas.microsoft.com/sqlserver/reporting/2010/01/reportdefinition">
+<Report xmlns="http://schemas.microsoft.com/sqlserver/reporting/2016/01/reportdefinition" xmlns:rd="http://schemas.microsoft.com/SQLServer/reporting/reportdesigner">
   <AutoRefresh>0</AutoRefresh>
   <DataSources>
     <DataSource Name="DataSource">
@@ -791,6 +805,7 @@
         <DataProvider>SQL</DataProvider>
         <ConnectString />
       </ConnectionProperties>
+      <rd:SecurityType>None</rd:SecurityType>
       <rd:DataSourceID>43b4cb11-a547-4fde-9165-ea4ce706c951</rd:DataSourceID>
     </DataSource>
   </DataSources>
@@ -1168,7 +1183,7 @@
                             <Paragraph>
                               <TextRuns>
                                 <TextRun>
-                                  <Value EvaluationMode="Auto">=First(Fields!Fixed_Asset__TABLECAPTION__________FAFilter.Value)</Value>
+                                  <Value>=First(Fields!Fixed_Asset__TABLECAPTION__________FAFilter.Value)</Value>
                                   <Style>
                                     <FontSize>7pt</FontSize>
                                   </Style>
@@ -1212,7 +1227,7 @@
                             <Paragraph>
                               <TextRuns>
                                 <TextRun>
-                                  <Value EvaluationMode="Auto">=Fields!MainHeadLineText.Value</Value>
+                                  <Value>=Fields!MainHeadLineText.Value</Value>
                                   <Style>
                                     <FontSize>7pt</FontSize>
                                     <Color>#ff0000</Color>
@@ -1244,7 +1259,7 @@
                             <Paragraph>
                               <TextRuns>
                                 <TextRun>
-                                  <Value EvaluationMode="Auto">=Fields!COMPANYNAME.Value</Value>
+                                  <Value>=Fields!COMPANYNAME.Value</Value>
                                   <Style>
                                     <FontSize>7pt</FontSize>
                                     <Color>#ff0000</Color>
@@ -1276,7 +1291,7 @@
                             <Paragraph>
                               <TextRuns>
                                 <TextRun>
-                                  <Value EvaluationMode="Auto">=Fields!DeprBookText.Value</Value>
+                                  <Value>=Fields!DeprBookText.Value</Value>
                                   <Style>
                                     <FontSize>7pt</FontSize>
                                     <Color>#ff0000</Color>
@@ -1308,7 +1323,7 @@
                             <Paragraph>
                               <TextRuns>
                                 <TextRun>
-                                  <Value EvaluationMode="Auto">=Fields!CurrReport_PAGENOCaption.Value</Value>
+                                  <Value>=Fields!CurrReport_PAGENOCaption.Value</Value>
                                   <Style>
                                     <FontSize>7pt</FontSize>
                                     <Color>#ff0000</Color>
@@ -1340,7 +1355,7 @@
                             <Paragraph>
                               <TextRuns>
                                 <TextRun>
-                                  <Value EvaluationMode="Auto">=First(Fields!PrintDetails.Value)</Value>
+                                  <Value>=First(Fields!PrintDetails.Value)</Value>
                                   <Style>
                                     <FontSize>7pt</FontSize>
                                     <Color>#ff0000</Color>
@@ -1372,7 +1387,7 @@
                             <Paragraph>
                               <TextRuns>
                                 <TextRun>
-                                  <Value EvaluationMode="Auto">=First(Fields!BudgetReport.Value)</Value>
+                                  <Value>=First(Fields!BudgetReport.Value)</Value>
                                   <Style>
                                     <FontSize>7pt</FontSize>
                                     <Color>#ff0000</Color>
@@ -1404,7 +1419,7 @@
                             <Paragraph>
                               <TextRuns>
                                 <TextRun>
-                                  <Value EvaluationMode="Auto">=First(Fields!GroupTotals.Value)</Value>
+                                  <Value>=First(Fields!GroupTotals.Value)</Value>
                                   <Style>
                                     <FontSize>7pt</FontSize>
                                     <Color>#ff0000</Color>
@@ -1436,7 +1451,7 @@
                             <Paragraph>
                               <TextRuns>
                                 <TextRun>
-                                  <Value EvaluationMode="Auto">=First(Fields!GroupHeadLine_Control1140059.Value)</Value>
+                                  <Value>=First(Fields!GroupHeadLine_Control1140059.Value)</Value>
                                   <Style>
                                     <FontSize>7pt</FontSize>
                                     <Color>#ff0000</Color>
@@ -1468,7 +1483,7 @@
                             <Paragraph>
                               <TextRuns>
                                 <TextRun>
-                                  <Value EvaluationMode="Auto">=Fields!FORMAT_TODAY_0_4_.Value</Value>
+                                  <Value>=Fields!FORMAT_TODAY_0_4_.Value</Value>
                                   <Style>
                                     <FontSize>7pt</FontSize>
                                     <Color>#ff0000</Color>
@@ -1499,7 +1514,7 @@
                             <Paragraph>
                               <TextRuns>
                                 <TextRun>
-                                  <Value EvaluationMode="Auto" />
+                                  <Value />
                                   <Style>
                                     <FontSize>7pt</FontSize>
                                   </Style>
@@ -1530,7 +1545,7 @@
                             <Paragraph>
                               <TextRuns>
                                 <TextRun>
-                                  <Value EvaluationMode="Auto" />
+                                  <Value />
                                   <Style>
                                     <FontSize>7pt</FontSize>
                                   </Style>
@@ -1561,7 +1576,7 @@
                             <Paragraph>
                               <TextRuns>
                                 <TextRun>
-                                  <Value EvaluationMode="Auto" />
+                                  <Value />
                                   <Style>
                                     <FontSize>7pt</FontSize>
                                   </Style>
@@ -1597,7 +1612,7 @@
                             <Paragraph>
                               <TextRuns>
                                 <TextRun>
-                                  <Value EvaluationMode="Auto">=First(Fields!GroupCodeName.Value)</Value>
+                                  <Value>=First(Fields!GroupCodeName.Value)</Value>
                                   <Style>
                                     <FontSize>7pt</FontSize>
                                   </Style>
@@ -1628,7 +1643,7 @@
                             <Paragraph>
                               <TextRuns>
                                 <TextRun>
-                                  <Value EvaluationMode="Auto" />
+                                  <Value />
                                   <Style>
                                     <FontSize>7pt</FontSize>
                                   </Style>
@@ -1656,7 +1671,7 @@
                             <Paragraph>
                               <TextRuns>
                                 <TextRun>
-                                  <Value EvaluationMode="Auto" />
+                                  <Value />
                                   <Style />
                                 </TextRun>
                               </TextRuns>
@@ -1682,7 +1697,7 @@
                             <Paragraph>
                               <TextRuns>
                                 <TextRun>
-                                  <Value EvaluationMode="Auto" />
+                                  <Value />
                                   <Style />
                                 </TextRun>
                               </TextRuns>
@@ -1708,7 +1723,7 @@
                             <Paragraph>
                               <TextRuns>
                                 <TextRun>
-                                  <Value EvaluationMode="Auto" />
+                                  <Value />
                                   <Style />
                                 </TextRun>
                               </TextRuns>
@@ -1734,7 +1749,7 @@
                             <Paragraph>
                               <TextRuns>
                                 <TextRun>
-                                  <Value EvaluationMode="Auto" />
+                                  <Value />
                                   <Style />
                                 </TextRun>
                               </TextRuns>
@@ -1760,7 +1775,7 @@
                             <Paragraph>
                               <TextRuns>
                                 <TextRun>
-                                  <Value EvaluationMode="Auto" />
+                                  <Value />
                                   <Style />
                                 </TextRun>
                               </TextRuns>
@@ -1786,7 +1801,7 @@
                             <Paragraph>
                               <TextRuns>
                                 <TextRun>
-                                  <Value EvaluationMode="Auto" />
+                                  <Value />
                                   <Style />
                                 </TextRun>
                               </TextRuns>
@@ -1812,7 +1827,7 @@
                             <Paragraph>
                               <TextRuns>
                                 <TextRun>
-                                  <Value EvaluationMode="Auto" />
+                                  <Value />
                                   <Style />
                                 </TextRun>
                               </TextRuns>
@@ -1838,7 +1853,7 @@
                             <Paragraph>
                               <TextRuns>
                                 <TextRun>
-                                  <Value EvaluationMode="Auto" />
+                                  <Value />
                                   <Style />
                                 </TextRun>
                               </TextRuns>
@@ -1869,7 +1884,7 @@
                             <Paragraph>
                               <TextRuns>
                                 <TextRun>
-                                  <Value EvaluationMode="Auto">=First(Fields!FANo.Value)</Value>
+                                  <Value>=First(Fields!FANo.Value)</Value>
                                   <Style>
                                     <FontSize>7pt</FontSize>
                                     <FontWeight>Bold</FontWeight>
@@ -1898,7 +1913,7 @@
                             <Paragraph>
                               <TextRuns>
                                 <TextRun>
-                                  <Value EvaluationMode="Auto">=First(Fields!FADescription.Value)</Value>
+                                  <Value>=First(Fields!FADescription.Value)</Value>
                                   <Style>
                                     <FontSize>7pt</FontSize>
                                     <FontWeight>Bold</FontWeight>
@@ -1927,7 +1942,7 @@
                             <Paragraph>
                               <TextRuns>
                                 <TextRun>
-                                  <Value EvaluationMode="Auto">=First(Fields!HeadLineText_1_.Value)</Value>
+                                  <Value>=First(Fields!HeadLineText_1_.Value)</Value>
                                   <Style>
                                     <FontSize>7pt</FontSize>
                                     <FontWeight>Bold</FontWeight>
@@ -1958,7 +1973,7 @@
                             <Paragraph>
                               <TextRuns>
                                 <TextRun>
-                                  <Value EvaluationMode="Auto">=First(Fields!HeadLineText_2_.Value)</Value>
+                                  <Value>=First(Fields!HeadLineText_2_.Value)</Value>
                                   <Style>
                                     <FontSize>7pt</FontSize>
                                     <FontWeight>Bold</FontWeight>
@@ -1989,7 +2004,7 @@
                             <Paragraph>
                               <TextRuns>
                                 <TextRun>
-                                  <Value EvaluationMode="Auto">=First(Fields!HeadLineText_3_.Value)</Value>
+                                  <Value>=First(Fields!HeadLineText_3_.Value)</Value>
                                   <Style>
                                     <FontSize>7pt</FontSize>
                                     <FontWeight>Bold</FontWeight>
@@ -2020,7 +2035,7 @@
                             <Paragraph>
                               <TextRuns>
                                 <TextRun>
-                                  <Value EvaluationMode="Auto">=First(Fields!HeadLineText_4_.Value)</Value>
+                                  <Value>=First(Fields!HeadLineText_4_.Value)</Value>
                                   <Style>
                                     <FontSize>7pt</FontSize>
                                     <FontWeight>Bold</FontWeight>
@@ -2051,7 +2066,7 @@
                             <Paragraph>
                               <TextRuns>
                                 <TextRun>
-                                  <Value EvaluationMode="Auto">=First(Fields!HeadLineText_5_.Value)</Value>
+                                  <Value>=First(Fields!HeadLineText_5_.Value)</Value>
                                   <Style>
                                     <FontSize>7pt</FontSize>
                                     <FontWeight>Bold</FontWeight>
@@ -2082,7 +2097,7 @@
                             <Paragraph>
                               <TextRuns>
                                 <TextRun>
-                                  <Value EvaluationMode="Auto">=First(Fields!HeadLineText_6_.Value)</Value>
+                                  <Value>=First(Fields!HeadLineText_6_.Value)</Value>
                                   <Style>
                                     <FontSize>7pt</FontSize>
                                     <FontWeight>Bold</FontWeight>
@@ -2113,7 +2128,7 @@
                             <Paragraph>
                               <TextRuns>
                                 <TextRun>
-                                  <Value EvaluationMode="Auto">=First(Fields!HeadLineText_7_.Value)</Value>
+                                  <Value>=First(Fields!HeadLineText_7_.Value)</Value>
                                   <Style>
                                     <FontSize>7pt</FontSize>
                                     <FontWeight>Bold</FontWeight>
@@ -2144,7 +2159,7 @@
                             <Paragraph>
                               <TextRuns>
                                 <TextRun>
-                                  <Value EvaluationMode="Auto">=First(Fields!HeadLineText_8_.Value)</Value>
+                                  <Value>=First(Fields!HeadLineText_8_.Value)</Value>
                                   <Style>
                                     <FontSize>7pt</FontSize>
                                     <FontWeight>Bold</FontWeight>
@@ -2175,7 +2190,7 @@
                             <Paragraph>
                               <TextRuns>
                                 <TextRun>
-                                  <Value EvaluationMode="Auto">=First(Fields!HeadLineText_9_.Value)</Value>
+                                  <Value>=First(Fields!HeadLineText_9_.Value)</Value>
                                   <Style>
                                     <FontSize>7pt</FontSize>
                                     <FontWeight>Bold</FontWeight>
@@ -2206,7 +2221,7 @@
                             <Paragraph>
                               <TextRuns>
                                 <TextRun>
-                                  <Value EvaluationMode="Auto">=First(Fields!HeadLineText_10_.Value)</Value>
+                                  <Value>=First(Fields!HeadLineText_10_.Value)</Value>
                                   <Style>
                                     <FontSize>7pt</FontSize>
                                     <FontWeight>Bold</FontWeight>
@@ -2242,7 +2257,7 @@
                             <Paragraph>
                               <TextRuns>
                                 <TextRun>
-                                  <Value EvaluationMode="Auto" />
+                                  <Value />
                                   <Style />
                                 </TextRun>
                               </TextRuns>
@@ -2268,7 +2283,7 @@
                             <Paragraph>
                               <TextRuns>
                                 <TextRun>
-                                  <Value EvaluationMode="Auto" />
+                                  <Value />
                                   <Style />
                                 </TextRun>
                               </TextRuns>
@@ -2294,7 +2309,7 @@
                             <Paragraph>
                               <TextRuns>
                                 <TextRun>
-                                  <Value EvaluationMode="Auto" />
+                                  <Value />
                                   <Style />
                                 </TextRun>
                               </TextRuns>
@@ -2320,7 +2335,7 @@
                             <Paragraph>
                               <TextRuns>
                                 <TextRun>
-                                  <Value EvaluationMode="Auto" />
+                                  <Value />
                                   <Style />
                                 </TextRun>
                               </TextRuns>
@@ -2346,7 +2361,7 @@
                             <Paragraph>
                               <TextRuns>
                                 <TextRun>
-                                  <Value EvaluationMode="Auto" />
+                                  <Value />
                                   <Style />
                                 </TextRun>
                               </TextRuns>
@@ -2372,7 +2387,7 @@
                             <Paragraph>
                               <TextRuns>
                                 <TextRun>
-                                  <Value EvaluationMode="Auto" />
+                                  <Value />
                                   <Style />
                                 </TextRun>
                               </TextRuns>
@@ -2398,7 +2413,7 @@
                             <Paragraph>
                               <TextRuns>
                                 <TextRun>
-                                  <Value EvaluationMode="Auto" />
+                                  <Value />
                                   <Style />
                                 </TextRun>
                               </TextRuns>
@@ -2424,7 +2439,7 @@
                             <Paragraph>
                               <TextRuns>
                                 <TextRun>
-                                  <Value EvaluationMode="Auto" />
+                                  <Value />
                                   <Style />
                                 </TextRun>
                               </TextRuns>
@@ -2450,7 +2465,7 @@
                             <Paragraph>
                               <TextRuns>
                                 <TextRun>
-                                  <Value EvaluationMode="Auto" />
+                                  <Value />
                                   <Style />
                                 </TextRun>
                               </TextRuns>
@@ -2476,7 +2491,7 @@
                             <Paragraph>
                               <TextRuns>
                                 <TextRun>
-                                  <Value EvaluationMode="Auto" />
+                                  <Value />
                                   <Style />
                                 </TextRun>
                               </TextRuns>
@@ -2502,7 +2517,7 @@
                             <Paragraph>
                               <TextRuns>
                                 <TextRun>
-                                  <Value EvaluationMode="Auto" />
+                                  <Value />
                                   <Style />
                                 </TextRun>
                               </TextRuns>
@@ -2528,7 +2543,7 @@
                             <Paragraph>
                               <TextRuns>
                                 <TextRun>
-                                  <Value EvaluationMode="Auto" />
+                                  <Value />
                                   <Style />
                                 </TextRun>
                               </TextRuns>
@@ -2559,7 +2574,7 @@
                             <Paragraph>
                               <TextRuns>
                                 <TextRun>
-                                  <Value EvaluationMode="Auto">=First(Fields!GroupHeadLine.Value)</Value>
+                                  <Value>=First(Fields!GroupHeadLine.Value)</Value>
                                   <Style>
                                     <FontSize>7pt</FontSize>
                                     <FontWeight>Bold</FontWeight>
@@ -2605,7 +2620,7 @@
                             <Paragraph>
                               <TextRuns>
                                 <TextRun>
-                                  <Value EvaluationMode="Auto">=First("  " &amp; Fields!SubGroupHeadLine.Value)</Value>
+                                  <Value>=First("  " &amp; Fields!SubGroupHeadLine.Value)</Value>
                                   <Style>
                                     <FontSize>7pt</FontSize>
                                     <FontWeight>Bold</FontWeight>
@@ -2653,7 +2668,7 @@
                             <Paragraph>
                               <TextRuns>
                                 <TextRun>
-                                  <Value EvaluationMode="Auto">="    " &amp; Fields!Fixed_Asset__No__.Value</Value>
+                                  <Value>="    " &amp; Fields!Fixed_Asset__No__.Value</Value>
                                   <Style>
                                     <FontSize>7pt</FontSize>
                                   </Style>
@@ -2684,7 +2699,7 @@
                             <Paragraph>
                               <TextRuns>
                                 <TextRun>
-                                  <Value EvaluationMode="Auto">=Fields!Fixed_Asset_Description.Value</Value>
+                                  <Value>=Fields!Fixed_Asset_Description.Value</Value>
                                   <Style>
                                     <FontSize>7pt</FontSize>
                                   </Style>
@@ -2712,7 +2727,7 @@
                             <Paragraph>
                               <TextRuns>
                                 <TextRun>
-                                  <Value EvaluationMode="Auto">=Fields!StartAmounts_1_.Value</Value>
+                                  <Value>=Fields!StartAmounts_1_.Value</Value>
                                   <Style>
                                     <FontSize>7pt</FontSize>
                                     <Format>=Fields!StartAmounts_1_Format.Value</Format>
@@ -2741,7 +2756,7 @@
                             <Paragraph>
                               <TextRuns>
                                 <TextRun>
-                                  <Value EvaluationMode="Auto">=Fields!NetChangeAmounts_1.Value</Value>
+                                  <Value>=Fields!NetChangeAmounts_1.Value</Value>
                                   <Style>
                                     <FontSize>7pt</FontSize>
                                     <Format>=Fields!NetChangeAmounts_1Format.Value</Format>
@@ -2770,7 +2785,7 @@
                             <Paragraph>
                               <TextRuns>
                                 <TextRun>
-                                  <Value EvaluationMode="Auto">=Fields!DisposalAmounts_1_.Value</Value>
+                                  <Value>=Fields!DisposalAmounts_1_.Value</Value>
                                   <Style>
                                     <FontSize>7pt</FontSize>
                                     <Format>=Fields!DisposalAmounts_1_Format.Value</Format>
@@ -2799,7 +2814,7 @@
                             <Paragraph>
                               <TextRuns>
                                 <TextRun>
-                                  <Value EvaluationMode="Auto">=Fields!ReclassAmount.Value</Value>
+                                  <Value>=Fields!ReclassAmount.Value</Value>
                                   <Style>
                                     <FontSize>7pt</FontSize>
                                     <Format>=Fields!ReclassAmountFormat.Value</Format>
@@ -2828,7 +2843,7 @@
                             <Paragraph>
                               <TextRuns>
                                 <TextRun>
-                                  <Value EvaluationMode="Auto">=Fields!NetChangeAmounts_4_.Value</Value>
+                                  <Value>=Fields!NetChangeAmounts_4_.Value</Value>
                                   <Style>
                                     <FontSize>7pt</FontSize>
                                     <Format>=Fields!NetChangeAmounts_4_Format.Value</Format>
@@ -2857,7 +2872,7 @@
                             <Paragraph>
                               <TextRuns>
                                 <TextRun>
-                                  <Value EvaluationMode="Auto">=Fields!StartAmounts_2_.Value</Value>
+                                  <Value>=Fields!StartAmounts_2_.Value</Value>
                                   <Style>
                                     <FontSize>7pt</FontSize>
                                     <Format>=Fields!StartAmounts_2_Format.Value</Format>
@@ -2886,7 +2901,7 @@
                             <Paragraph>
                               <TextRuns>
                                 <TextRun>
-                                  <Value EvaluationMode="Auto">=Fields!NetChangeAmounts_2_.Value</Value>
+                                  <Value>=Fields!NetChangeAmounts_2_.Value</Value>
                                   <Style>
                                     <FontSize>7pt</FontSize>
                                     <Format>=Fields!NetChangeAmounts_2_Format.Value</Format>
@@ -2915,7 +2930,7 @@
                             <Paragraph>
                               <TextRuns>
                                 <TextRun>
-                                  <Value EvaluationMode="Auto">=Fields!DisposalAmounts_2_.Value</Value>
+                                  <Value>=Fields!DisposalAmounts_2_.Value</Value>
                                   <Style>
                                     <FontSize>7pt</FontSize>
                                     <Format>=Fields!DisposalAmounts_2_Format.Value</Format>
@@ -2944,7 +2959,7 @@
                             <Paragraph>
                               <TextRuns>
                                 <TextRun>
-                                  <Value EvaluationMode="Auto">=Fields!BookValueAtStartingDate.Value</Value>
+                                  <Value>=Fields!BookValueAtStartingDate.Value</Value>
                                   <Style>
                                     <FontSize>7pt</FontSize>
                                     <Format>=Fields!BookValueAtStartingDateFormat.Value</Format>
@@ -2973,7 +2988,7 @@
                             <Paragraph>
                               <TextRuns>
                                 <TextRun>
-                                  <Value EvaluationMode="Auto">=Fields!BookValueAtEndingDate.Value</Value>
+                                  <Value>=Fields!BookValueAtEndingDate.Value</Value>
                                   <Style>
                                     <FontSize>7pt</FontSize>
                                     <Format>=Fields!BookValueAtEndingDateFormat.Value</Format>
@@ -3007,7 +3022,7 @@
                             <Paragraph>
                               <TextRuns>
                                 <TextRun>
-                                  <Value EvaluationMode="Auto">="  " &amp; First(Fields!SubGroupTotal.Value)</Value>
+                                  <Value>="  " &amp; First(Fields!SubGroupTotal.Value)</Value>
                                   <Style>
                                     <FontSize>7pt</FontSize>
                                     <FontWeight>Bold</FontWeight>
@@ -3040,7 +3055,7 @@
                             <Paragraph>
                               <TextRuns>
                                 <TextRun>
-                                  <Value EvaluationMode="Auto">=Sum(Fields!GroupStartAmounts_1_.Value)</Value>
+                                  <Value>=Sum(Fields!GroupStartAmounts_1_.Value)</Value>
                                   <Style>
                                     <FontSize>7pt</FontSize>
                                     <FontWeight>Bold</FontWeight>
@@ -3070,7 +3085,7 @@
                             <Paragraph>
                               <TextRuns>
                                 <TextRun>
-                                  <Value EvaluationMode="Auto">=Sum(Fields!GroupNetChangeAmounts_1.Value)</Value>
+                                  <Value>=Sum(Fields!GroupNetChangeAmounts_1.Value)</Value>
                                   <Style>
                                     <FontSize>7pt</FontSize>
                                     <FontWeight>Bold</FontWeight>
@@ -3100,7 +3115,7 @@
                             <Paragraph>
                               <TextRuns>
                                 <TextRun>
-                                  <Value EvaluationMode="Auto">=Sum(Fields!GroupDisposalAmounts_1_.Value)</Value>
+                                  <Value>=Sum(Fields!GroupDisposalAmounts_1_.Value)</Value>
                                   <Style>
                                     <FontSize>7pt</FontSize>
                                     <FontWeight>Bold</FontWeight>
@@ -3130,7 +3145,7 @@
                             <Paragraph>
                               <TextRuns>
                                 <TextRun>
-                                  <Value EvaluationMode="Auto">=Sum(Fields!GroupReclassAmount.Value)</Value>
+                                  <Value>=Sum(Fields!GroupReclassAmount.Value)</Value>
                                   <Style>
                                     <FontSize>7pt</FontSize>
                                     <FontWeight>Bold</FontWeight>
@@ -3160,7 +3175,7 @@
                             <Paragraph>
                               <TextRuns>
                                 <TextRun>
-                                  <Value EvaluationMode="Auto">=Sum(Fields!GroupNetChangeAmounts_4_.Value)</Value>
+                                  <Value>=Sum(Fields!GroupNetChangeAmounts_4_.Value)</Value>
                                   <Style>
                                     <FontSize>7pt</FontSize>
                                     <FontWeight>Bold</FontWeight>
@@ -3190,7 +3205,7 @@
                             <Paragraph>
                               <TextRuns>
                                 <TextRun>
-                                  <Value EvaluationMode="Auto">=Sum(Fields!GroupStartAmounts_2_.Value)</Value>
+                                  <Value>=Sum(Fields!GroupStartAmounts_2_.Value)</Value>
                                   <Style>
                                     <FontSize>7pt</FontSize>
                                     <FontWeight>Bold</FontWeight>
@@ -3220,7 +3235,7 @@
                             <Paragraph>
                               <TextRuns>
                                 <TextRun>
-                                  <Value EvaluationMode="Auto">=Sum(Fields!GroupNetChangeAmounts_2_.Value)</Value>
+                                  <Value>=Sum(Fields!GroupNetChangeAmounts_2_.Value)</Value>
                                   <Style>
                                     <FontSize>7pt</FontSize>
                                     <FontWeight>Bold</FontWeight>
@@ -3250,7 +3265,7 @@
                             <Paragraph>
                               <TextRuns>
                                 <TextRun>
-                                  <Value EvaluationMode="Auto">=Sum(Fields!GroupDisposalAmounts_2_.Value)</Value>
+                                  <Value>=Sum(Fields!GroupDisposalAmounts_2_.Value)</Value>
                                   <Style>
                                     <FontSize>7pt</FontSize>
                                     <FontWeight>Bold</FontWeight>
@@ -3280,7 +3295,7 @@
                             <Paragraph>
                               <TextRuns>
                                 <TextRun>
-                                  <Value EvaluationMode="Auto">=Sum(Fields!BookValueAtStartingDate.Value)</Value>
+                                  <Value>=Sum(Fields!BookValueAtStartingDate.Value)</Value>
                                   <Style>
                                     <FontSize>7pt</FontSize>
                                     <FontWeight>Bold</FontWeight>
@@ -3310,7 +3325,7 @@
                             <Paragraph>
                               <TextRuns>
                                 <TextRun>
-                                  <Value EvaluationMode="Auto">=Sum(Fields!BookValueAtEndingDate.Value)</Value>
+                                  <Value>=Sum(Fields!BookValueAtEndingDate.Value)</Value>
                                   <Style>
                                     <FontSize>7pt</FontSize>
                                     <FontWeight>Bold</FontWeight>
@@ -3345,7 +3360,7 @@
                             <Paragraph>
                               <TextRuns>
                                 <TextRun>
-                                  <Value EvaluationMode="Auto">=First(Fields!GroupTotal.Value)</Value>
+                                  <Value>=First(Fields!GroupTotal.Value)</Value>
                                   <Style>
                                     <FontSize>7pt</FontSize>
                                     <FontWeight>Bold</FontWeight>
@@ -3376,7 +3391,7 @@
                             <Paragraph>
                               <TextRuns>
                                 <TextRun>
-                                  <Value EvaluationMode="Auto">=Sum(Fields!GroupStartAmounts_1_.Value)</Value>
+                                  <Value>=Sum(Fields!GroupStartAmounts_1_.Value)</Value>
                                   <Style>
                                     <FontSize>7pt</FontSize>
                                     <FontWeight>Bold</FontWeight>
@@ -3406,7 +3421,7 @@
                             <Paragraph>
                               <TextRuns>
                                 <TextRun>
-                                  <Value EvaluationMode="Auto">=Sum(Fields!GroupNetChangeAmounts_1.Value)</Value>
+                                  <Value>=Sum(Fields!GroupNetChangeAmounts_1.Value)</Value>
                                   <Style>
                                     <FontSize>7pt</FontSize>
                                     <FontWeight>Bold</FontWeight>
@@ -3436,7 +3451,7 @@
                             <Paragraph>
                               <TextRuns>
                                 <TextRun>
-                                  <Value EvaluationMode="Auto">=Sum(Fields!GroupDisposalAmounts_1_.Value)</Value>
+                                  <Value>=Sum(Fields!GroupDisposalAmounts_1_.Value)</Value>
                                   <Style>
                                     <FontSize>7pt</FontSize>
                                     <FontWeight>Bold</FontWeight>
@@ -3466,7 +3481,7 @@
                             <Paragraph>
                               <TextRuns>
                                 <TextRun>
-                                  <Value EvaluationMode="Auto">=Sum(Fields!GroupReclassAmount.Value)</Value>
+                                  <Value>=Sum(Fields!GroupReclassAmount.Value)</Value>
                                   <Style>
                                     <FontSize>7pt</FontSize>
                                     <FontWeight>Bold</FontWeight>
@@ -3496,7 +3511,7 @@
                             <Paragraph>
                               <TextRuns>
                                 <TextRun>
-                                  <Value EvaluationMode="Auto">=Sum(Fields!GroupNetChangeAmounts_4_.Value)</Value>
+                                  <Value>=Sum(Fields!GroupNetChangeAmounts_4_.Value)</Value>
                                   <Style>
                                     <FontSize>7pt</FontSize>
                                     <FontWeight>Bold</FontWeight>
@@ -3526,7 +3541,7 @@
                             <Paragraph>
                               <TextRuns>
                                 <TextRun>
-                                  <Value EvaluationMode="Auto">=Sum(Fields!GroupStartAmounts_2_.Value)</Value>
+                                  <Value>=Sum(Fields!GroupStartAmounts_2_.Value)</Value>
                                   <Style>
                                     <FontSize>7pt</FontSize>
                                     <FontWeight>Bold</FontWeight>
@@ -3556,7 +3571,7 @@
                             <Paragraph>
                               <TextRuns>
                                 <TextRun>
-                                  <Value EvaluationMode="Auto">=Sum(Fields!GroupNetChangeAmounts_2_.Value)</Value>
+                                  <Value>=Sum(Fields!GroupNetChangeAmounts_2_.Value)</Value>
                                   <Style>
                                     <FontSize>7pt</FontSize>
                                     <FontWeight>Bold</FontWeight>
@@ -3586,7 +3601,7 @@
                             <Paragraph>
                               <TextRuns>
                                 <TextRun>
-                                  <Value EvaluationMode="Auto">=Sum(Fields!GroupDisposalAmounts_2_.Value)</Value>
+                                  <Value>=Sum(Fields!GroupDisposalAmounts_2_.Value)</Value>
                                   <Style>
                                     <FontSize>7pt</FontSize>
                                     <FontWeight>Bold</FontWeight>
@@ -3616,7 +3631,7 @@
                             <Paragraph>
                               <TextRuns>
                                 <TextRun>
-                                  <Value EvaluationMode="Auto">=Sum(Fields!BookValueAtStartingDate.Value)</Value>
+                                  <Value>=Sum(Fields!BookValueAtStartingDate.Value)</Value>
                                   <Style>
                                     <FontSize>7pt</FontSize>
                                     <FontWeight>Bold</FontWeight>
@@ -3646,7 +3661,7 @@
                             <Paragraph>
                               <TextRuns>
                                 <TextRun>
-                                  <Value EvaluationMode="Auto">=Sum(Fields!BookValueAtEndingDate.Value)</Value>
+                                  <Value>=Sum(Fields!BookValueAtEndingDate.Value)</Value>
                                   <Style>
                                     <FontSize>7pt</FontSize>
                                     <FontWeight>Bold</FontWeight>
@@ -3681,7 +3696,7 @@
                             <Paragraph>
                               <TextRuns>
                                 <TextRun>
-                                  <Value EvaluationMode="Auto" />
+                                  <Value />
                                   <Style>
                                     <FontSize>7pt</FontSize>
                                     <FontWeight>Bold</FontWeight>
@@ -3728,7 +3743,7 @@
                             <Paragraph>
                               <TextRuns>
                                 <TextRun>
-                                  <Value EvaluationMode="Auto">=First(Fields!TotalCaption.Value)</Value>
+                                  <Value>=First(Fields!TotalCaption.Value)</Value>
                                   <Style>
                                     <FontSize>7pt</FontSize>
                                     <FontWeight>Bold</FontWeight>
@@ -3757,7 +3772,7 @@
                             <Paragraph>
                               <TextRuns>
                                 <TextRun>
-                                  <Value EvaluationMode="Auto" />
+                                  <Value />
                                   <Style />
                                 </TextRun>
                               </TextRuns>
@@ -3784,7 +3799,7 @@
                             <Paragraph>
                               <TextRuns>
                                 <TextRun>
-                                  <Value EvaluationMode="Auto">=Last(Fields!TotalStartAmounts_1_.Value)</Value>
+                                  <Value>=Last(Fields!TotalStartAmounts_1_.Value)</Value>
                                   <Style>
                                     <FontSize>7pt</FontSize>
                                     <FontWeight>Bold</FontWeight>
@@ -3814,7 +3829,7 @@
                             <Paragraph>
                               <TextRuns>
                                 <TextRun>
-                                  <Value EvaluationMode="Auto">=Last(Fields!TotalNetChangeAmounts_1.Value)</Value>
+                                  <Value>=Last(Fields!TotalNetChangeAmounts_1.Value)</Value>
                                   <Style>
                                     <FontSize>7pt</FontSize>
                                     <FontWeight>Bold</FontWeight>
@@ -3844,7 +3859,7 @@
                             <Paragraph>
                               <TextRuns>
                                 <TextRun>
-                                  <Value EvaluationMode="Auto">=Last(Fields!TotalDisposalAmounts_1_.Value)</Value>
+                                  <Value>=Last(Fields!TotalDisposalAmounts_1_.Value)</Value>
                                   <Style>
                                     <FontSize>7pt</FontSize>
                                     <FontWeight>Bold</FontWeight>
@@ -3874,7 +3889,7 @@
                             <Paragraph>
                               <TextRuns>
                                 <TextRun>
-                                  <Value EvaluationMode="Auto">=Last(Fields!TotalReclassAmount.Value)</Value>
+                                  <Value>=Last(Fields!TotalReclassAmount.Value)</Value>
                                   <Style>
                                     <FontSize>7pt</FontSize>
                                     <FontWeight>Bold</FontWeight>
@@ -3904,7 +3919,7 @@
                             <Paragraph>
                               <TextRuns>
                                 <TextRun>
-                                  <Value EvaluationMode="Auto">=Last(Fields!TotalNetChangeAmounts_4_.Value)</Value>
+                                  <Value>=Last(Fields!TotalNetChangeAmounts_4_.Value)</Value>
                                   <Style>
                                     <FontSize>7pt</FontSize>
                                     <FontWeight>Bold</FontWeight>
@@ -3934,7 +3949,7 @@
                             <Paragraph>
                               <TextRuns>
                                 <TextRun>
-                                  <Value EvaluationMode="Auto">=Last(Fields!TotalStartAmounts_2_.Value)</Value>
+                                  <Value>=Last(Fields!TotalStartAmounts_2_.Value)</Value>
                                   <Style>
                                     <FontSize>7pt</FontSize>
                                     <FontWeight>Bold</FontWeight>
@@ -3964,7 +3979,7 @@
                             <Paragraph>
                               <TextRuns>
                                 <TextRun>
-                                  <Value EvaluationMode="Auto">=Last(Fields!TotalNetChangeAmounts_2_.Value)</Value>
+                                  <Value>=Last(Fields!TotalNetChangeAmounts_2_.Value)</Value>
                                   <Style>
                                     <FontSize>7pt</FontSize>
                                     <FontWeight>Bold</FontWeight>
@@ -3994,7 +4009,7 @@
                             <Paragraph>
                               <TextRuns>
                                 <TextRun>
-                                  <Value EvaluationMode="Auto">=Last(Fields!TotalDisposalAmounts_2_.Value)</Value>
+                                  <Value>=Last(Fields!TotalDisposalAmounts_2_.Value)</Value>
                                   <Style>
                                     <FontSize>7pt</FontSize>
                                     <FontWeight>Bold</FontWeight>
@@ -4024,7 +4039,7 @@
                             <Paragraph>
                               <TextRuns>
                                 <TextRun>
-                                  <Value EvaluationMode="Auto">=sum(Fields!BookValueAtStartingDate.Value)</Value>
+                                  <Value>=sum(Fields!BookValueAtStartingDate.Value)</Value>
                                   <Style>
                                     <FontSize>7pt</FontSize>
                                     <FontWeight>Bold</FontWeight>
@@ -4054,7 +4069,7 @@
                             <Paragraph>
                               <TextRuns>
                                 <TextRun>
-                                  <Value EvaluationMode="Auto">=Sum(Fields!BookValueAtEndingDate.Value)</Value>
+                                  <Value>=Sum(Fields!BookValueAtEndingDate.Value)</Value>
                                   <Style>
                                     <FontSize>7pt</FontSize>
                                     <FontWeight>Bold</FontWeight>
@@ -4222,7 +4237,7 @@ Fields!Fixed_Asset_FA_Posting_Group.Value)</GroupExpression>
                 <Paragraph>
                   <TextRuns>
                     <TextRun>
-                      <Value EvaluationMode="Auto">=ReportItems!CurrReport_PAGENOCaption.Value</Value>
+                      <Value>=ReportItems!CurrReport_PAGENOCaption.Value</Value>
                       <Style>
                         <FontSize>7pt</FontSize>
                       </Style>
@@ -4245,7 +4260,7 @@ Fields!Fixed_Asset_FA_Posting_Group.Value)</GroupExpression>
                 <Paragraph>
                   <TextRuns>
                     <TextRun>
-                      <Value EvaluationMode="Auto">=ReportItems!DeprBookText.Value</Value>
+                      <Value>=ReportItems!DeprBookText.Value</Value>
                       <Style>
                         <FontSize>7pt</FontSize>
                       </Style>
@@ -4268,7 +4283,7 @@ Fields!Fixed_Asset_FA_Posting_Group.Value)</GroupExpression>
                 <Paragraph>
                   <TextRuns>
                     <TextRun>
-                      <Value EvaluationMode="Auto">=ReportItems!COMPANYNAME.Value</Value>
+                      <Value>=ReportItems!COMPANYNAME.Value</Value>
                       <Style>
                         <FontSize>7pt</FontSize>
                       </Style>
@@ -4291,7 +4306,7 @@ Fields!Fixed_Asset_FA_Posting_Group.Value)</GroupExpression>
                 <Paragraph>
                   <TextRuns>
                     <TextRun>
-                      <Value EvaluationMode="Auto">=ReportItems!MainHeadLineText.Value</Value>
+                      <Value>=ReportItems!MainHeadLineText.Value</Value>
                       <Style>
                         <FontSize>8pt</FontSize>
                         <FontWeight>Bold</FontWeight>
@@ -4314,7 +4329,7 @@ Fields!Fixed_Asset_FA_Posting_Group.Value)</GroupExpression>
                 <Paragraph>
                   <TextRuns>
                     <TextRun>
-                      <Value EvaluationMode="Auto">=ReportItems!FORMAT_TODAY_0_4_Value.Value</Value>
+                      <Value>=ReportItems!FORMAT_TODAY_0_4_Value.Value</Value>
                       <Style>
                         <FontSize>7pt</FontSize>
                         <Format>g</Format>
@@ -4341,7 +4356,7 @@ Fields!Fixed_Asset_FA_Posting_Group.Value)</GroupExpression>
                 <Paragraph>
                   <TextRuns>
                     <TextRun>
-                      <Value EvaluationMode="Auto">=User!UserID</Value>
+                      <Value>=User!UserID</Value>
                       <Style>
                         <FontSize>7pt</FontSize>
                       </Style>
@@ -4367,7 +4382,7 @@ Fields!Fixed_Asset_FA_Posting_Group.Value)</GroupExpression>
                 <Paragraph>
                   <TextRuns>
                     <TextRun>
-                      <Value EvaluationMode="Auto">=Globals!PageNumber</Value>
+                      <Value>=Globals!PageNumber</Value>
                       <Style>
                         <FontSize>7pt</FontSize>
                       </Style>

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -36,6 +36,7 @@
       SetFromLotNo@1019 : Code[20];
       SetFromQtyPerUOM@1020 : Decimal;
 
+    [External]
     PROCEDURE CreateReservation@1(JobPlanningLine@1000 : Record 1003;Description@1001 : Text[50];ExpectedReceiptDate@1002 : Date;Quantity@1008 : Decimal;QuantityBase@1003 : Decimal;ForSerialNo@1005 : Code[20];ForLotNo@1004 : Code[20]);
     VAR
       PlanningDate@1007 : Date;
@@ -79,6 +80,12 @@
       SetFromType := 0;
     END;
 
+    LOCAL PROCEDURE CreateBindingReservation@10(JobPlanningLine@1000 : Record 1003;Description@1001 : Text[50];ExpectedReceiptDate@1002 : Date;Quantity@1008 : Decimal;QuantityBase@1003 : Decimal);
+    BEGIN
+      CreateReservation(JobPlanningLine,Description,ExpectedReceiptDate,Quantity,QuantityBase,'','');
+    END;
+
+    [External]
     PROCEDURE CreateReservationSetFrom@7(TrackingSpecificationFrom@1000 : Record 336);
     BEGIN
       WITH TrackingSpecificationFrom DO BEGIN
@@ -96,21 +103,21 @@
       END;
     END;
 
+    [External]
     PROCEDURE SetBinding@8(Binding@1000 : ' ,Order-to-Order');
     BEGIN
       CreateReservEntry.SetBinding(Binding);
     END;
 
+    [External]
     PROCEDURE FilterReservFor@12(VAR FilterReservEntry@1000 : Record 337;JobPlanningLine@1001 : Record 1003);
     BEGIN
-      FilterReservEntry.SETRANGE("Source Type",DATABASE::"Job Planning Line");
-      FilterReservEntry.SETRANGE("Source Subtype",JobPlanningLine.Status);
-      FilterReservEntry.SETRANGE("Source ID",JobPlanningLine."Job No.");
-      FilterReservEntry.SETRANGE("Source Batch Name",'');
-      FilterReservEntry.SETRANGE("Source Prod. Order Line",0);
-      FilterReservEntry.SETRANGE("Source Ref. No.",JobPlanningLine."Job Contract Entry No.");
+      FilterReservEntry.SetSourceFilter(
+        DATABASE::"Job Planning Line",JobPlanningLine.Status,JobPlanningLine."Job No.",JobPlanningLine."Job Contract Entry No.",FALSE);
+      FilterReservEntry.SetSourceFilter2('',0);
     END;
 
+    [External]
     PROCEDURE ReservQuantity@21(JobPlanningLine@1001 : Record 1003;VAR QtyToReserve@1003 : Decimal;VAR QtyToReserveBase@1002 : Decimal);
     BEGIN
       CASE JobPlanningLine.Status OF
@@ -125,12 +132,14 @@
       END;
     END;
 
+    [External]
     PROCEDURE Caption@30(JobPlanningLine@1001 : Record 1003) CaptionText@1000 : Text[80];
     BEGIN
       CaptionText :=
         STRSUBSTNO('%1 %2 %3',JobPlanningLine.Status,JobPlanningLine."Job No.",JobPlanningLine."No.");
     END;
 
+    [External]
     PROCEDURE FindReservEntry@4(JobPlanningLine@1000 : Record 1003;VAR ReservEntry@1001 : Record 337) : Boolean;
     BEGIN
       ReservEngineMgt.InitFilterAndSortingLookupFor(ReservEntry,FALSE);
@@ -138,6 +147,7 @@
       EXIT(ReservEntry.FINDLAST);
     END;
 
+    [External]
     PROCEDURE VerifyChange@59(VAR NewJobPlanningLine@1000 : Record 1003;VAR OldJobPlanningLine@1001 : Record 1003);
     VAR
       JobPlanningLine@1005 : Record 1003;
@@ -229,6 +239,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE VerifyQuantity@2(VAR NewJobPlanningLine@1000 : Record 1003;VAR OldJobPlanningLine@1001 : Record 1003);
     VAR
       JobPlanningLine@1002 : Record 1003;
@@ -256,6 +267,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE TransferJobLineToItemJnlLine@35(VAR JobPlanningLine@1000 : Record 1003;VAR NewItemJnlLine@1001 : Record 83;TransferQty@1002 : Decimal) : Decimal;
     VAR
       OldReservEntry@1003 : Record 337;
@@ -281,27 +293,21 @@
         IF NewItemJnlLine.TrackingExists THEN BEGIN
           CreateReservEntry.SetNewSerialLotNo(NewItemJnlLine."Serial No.",NewItemJnlLine."Lot No.");
           // Try to match against Item Tracking on the job planning line:
-          OldReservEntry.SETRANGE("Serial No.",NewItemJnlLine."Serial No.");
-          OldReservEntry.SETRANGE("Lot No.",NewItemJnlLine."Lot No.");
-          IF OldReservEntry.ISEMPTY THEN BEGIN
-            OldReservEntry.SETRANGE("Serial No.");
-            OldReservEntry.SETRANGE("Lot No.");
-          END ELSE
+          OldReservEntry.SetTrackingFilterFromItemJnlLine(NewItemJnlLine);
+          IF OldReservEntry.ISEMPTY THEN
+            OldReservEntry.ClearTrackingFilter
+          ELSE
             ItemTrackingFilterIsSet := TRUE;
         END;
 
-      NewItemJnlLine.TESTFIELD("Item No.",JobPlanningLine."No.");
-      NewItemJnlLine.TESTFIELD("Variant Code",JobPlanningLine."Variant Code");
-      NewItemJnlLine.TESTFIELD("Location Code",JobPlanningLine."Location Code");
+      NewItemJnlLine.TestItemFields(JobPlanningLine."No.",JobPlanningLine."Variant Code",JobPlanningLine."Location Code");
 
       IF TransferQty = 0 THEN
         EXIT;
 
       IF ReservEngineMgt.InitRecordSet2(OldReservEntry,NewItemJnlLine."Serial No.",NewItemJnlLine."Lot No.") THEN
         REPEAT
-          OldReservEntry.TESTFIELD("Item No.",JobPlanningLine."No.");
-          OldReservEntry.TESTFIELD("Variant Code",JobPlanningLine."Variant Code");
-          OldReservEntry.TESTFIELD("Location Code",JobPlanningLine."Location Code");
+          OldReservEntry.TestItemFields(JobPlanningLine."No.",JobPlanningLine."Variant Code",JobPlanningLine."Location Code");
 
           TransferQty :=
             CreateReservEntry.TransferReservEntry(DATABASE::"Item Journal Line",
@@ -310,8 +316,7 @@
 
           IF ReservEngineMgt.NEXTRecord(OldReservEntry) = 0 THEN
             IF ItemTrackingFilterIsSet THEN BEGIN
-              OldReservEntry.SETRANGE("Serial No.");
-              OldReservEntry.SETRANGE("Lot No.");
+              OldReservEntry.ClearTrackingFilter;
               ItemTrackingFilterIsSet := FALSE;
               EndLoop := NOT ReservEngineMgt.InitRecordSet(OldReservEntry);
             END ELSE
@@ -330,6 +335,7 @@
       EXIT(TransferQty);
     END;
 
+    [External]
     PROCEDURE DeleteLine@3(VAR JobPlanningLine@1000 : Record 1003);
     BEGIN
       WITH JobPlanningLine DO BEGIN
@@ -354,33 +360,33 @@
       END;
     END;
 
+    [External]
     PROCEDURE BindToPurchase@6(JobPlanningLine@1000 : Record 1003;PurchLine@1001 : Record 39;ReservQty@1002 : Decimal;ReservQtyBase@1003 : Decimal);
     VAR
       TrackingSpecification@1004 : Record 336;
       ReservationEntry@1005 : Record 337;
     BEGIN
       SetBinding(ReservationEntry.Binding::"Order-to-Order");
-      TrackingSpecification.InitTrackingSpecification(
+      TrackingSpecification.InitTrackingSpecification2(
         DATABASE::"Purchase Line",PurchLine."Document Type",PurchLine."Document No.",'',0,PurchLine."Line No.",
-        PurchLine."Variant Code",PurchLine."Location Code",'','',PurchLine."Qty. per Unit of Measure");
+        PurchLine."Variant Code",PurchLine."Location Code",PurchLine."Qty. per Unit of Measure");
       CreateReservationSetFrom(TrackingSpecification);
-      CreateReservation(
-        JobPlanningLine,PurchLine.Description,PurchLine."Expected Receipt Date",ReservQty,ReservQtyBase,'','');
+      CreateBindingReservation(JobPlanningLine,PurchLine.Description,PurchLine."Expected Receipt Date",ReservQty,ReservQtyBase);
     END;
 
+    [External]
     PROCEDURE BindToRequisition@9(JobPlanningLine@1003 : Record 1003;ReqLine@1002 : Record 246;ReservQty@1001 : Decimal;ReservQtyBase@1000 : Decimal);
     VAR
       TrackingSpecification@1005 : Record 336;
       ReservationEntry@1004 : Record 337;
     BEGIN
       SetBinding(ReservationEntry.Binding::"Order-to-Order");
-      TrackingSpecification.InitTrackingSpecification(
+      TrackingSpecification.InitTrackingSpecification2(
         DATABASE::"Requisition Line",
         0,ReqLine."Worksheet Template Name",ReqLine."Journal Batch Name",0,ReqLine."Line No.",
-        ReqLine."Variant Code",ReqLine."Location Code",'','',ReqLine."Qty. per Unit of Measure");
+        ReqLine."Variant Code",ReqLine."Location Code",ReqLine."Qty. per Unit of Measure");
       CreateReservationSetFrom(TrackingSpecification);
-      CreateReservation(
-        JobPlanningLine,ReqLine.Description,ReqLine."Due Date",ReservQty,ReservQtyBase,'','');
+      CreateBindingReservation(JobPlanningLine,ReqLine.Description,ReqLine."Due Date",ReservQty,ReservQtyBase);
     END;
 
     BEGIN

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -168,8 +168,8 @@
                 GroupType=Repeater }
 
     { 2   ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt einen Code für die Anlagenbuchungsgruppe an.;
-                           ENU=Specifies a fixed asset posting group code.];
+                ToolTipML=[DEU=Gibt den Code für das Sachkonto an, in dem Anlageausgaben und -kosten gebucht werden, wenn die Anlagenkarte diesen Code enthält.;
+                           ENU=Specifies the code for the G/L account that fixed asset expenses and costs are posted to when the fixed asset card contains this code.];
                 ApplicationArea=#FixedAssets;
                 SourceExpr=Code }
 
@@ -265,9 +265,6 @@
                 ApplicationArea=#FixedAssets;
                 SourceExpr="Losses Acc. on Disposal" }
 
-    { 5483221;2;Field     ;
-                SourceExpr="Losses Acc. on Scrapping" }
-
     { 32  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Sachkontonummer an, unter die Anwendung den Buchwert von Anlagen beim Verkauf von Anlagen als Gewinn auf den Buchwert buchen soll.;
                            ENU=Specifies the G/L account number you want the program to post assets' book value to when you dispose of fixed assets at a gain on book value.];
@@ -280,10 +277,6 @@
                            ENU=Specifies the G/L account number to which to post assets' book value, when you dispose of fixed assets at a loss on book value.];
                 ApplicationArea=#FixedAssets;
                 SourceExpr="Book Val. Acc. on Disp. (Loss)";
-                Visible=FALSE }
-
-    { 5483220;2;Field     ;
-                SourceExpr="Book Val. Acc. on Scrap (Loss)";
                 Visible=FALSE }
 
     { 34  ;2   ;Field     ;
@@ -462,15 +455,6 @@
   {
 
     BEGIN
-    {
-      -----------------------------------------------------
-      (c) gbedv, OPplus, All rights reserved
-
-      No.  Date       changed
-      -----------------------------------------------------
-      FA   01.01.17   Fixed Asset
-      -----------------------------------------------------
-    }
     END.
   }
 }

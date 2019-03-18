@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -99,8 +99,9 @@
                       ShortCutKey=Shift+F7;
                       CaptionML=[DEU=Karte;
                                  ENU=Card];
-                      ToolTipML=[DEU=Zeigt oder ändert detaillierte Informationen für die XBRL-Taxonomiezeile.;
-                                 ENU=View or change detailed information for the XBRL taxonomy line.];
+                      ToolTipML=[DEU=Zeigt detaillierte Informationen über den in der Belegzeile oder Buchungsblattzeile befindlichen Datensatz an oder ändert diese.;
+                                 ENU=View or change detailed information about the record on the document or journal line.];
+                      ApplicationArea=#XBRL;
                       RunObject=Page 584;
                       RunPageLink=XBRL Taxonomy Name=FIELD(XBRL Taxonomy Name),
                                   Line No.=FIELD(Line No.);
@@ -114,6 +115,7 @@
                                  ENU=Information];
                       ToolTipML=[DEU=Zeigt Informationen zu dieser Zeile in der Tabelle "Bemerkung". Die Information wurde beim Import der Taxonomie aus dem Merkmal Info importiert.;
                                  ENU=View information in the Comment table about this line. The information was imported from the info attribute when the taxonomy was imported.];
+                      ApplicationArea=#XBRL;
                       RunObject=Page 585;
                       RunPageLink=XBRL Taxonomy Name=FIELD(XBRL Taxonomy Name),
                                   XBRL Taxonomy Line No.=FIELD(Line No.),
@@ -126,6 +128,7 @@
                                  ENU=Re&ference];
                       ToolTipML=[DEU=Zeigt an, ob die Tabelle "Bemerkung" eine Referenz zu offiziellen Materialien enthält, die zu dieser Zeile zur Verfügung stehen. Die Referenz wurde beim Import der Taxonomie aus der Referenz-Linkbase importiert.;
                                  ENU=View if the Comment table contains a reference to official material that you can read about this line. The reference was imported from the reference linkbase when the taxonomy was imported.];
+                      ApplicationArea=#XBRL;
                       RunObject=Page 585;
                       RunPageLink=XBRL Taxonomy Name=FIELD(XBRL Taxonomy Name),
                                   XBRL Taxonomy Line No.=FIELD(Line No.),
@@ -137,6 +140,7 @@
                                  ENU=Rollups];
                       ToolTipML=[DEU=Zeigt an, wie die XBRL-Informationen aus anderen Zeilen berechnet wurden.;
                                  ENU=View how XBRL information is rolled up from other lines.];
+                      ApplicationArea=#XBRL;
                       RunObject=Page 587;
                       RunPageLink=XBRL Taxonomy Name=FIELD(XBRL Taxonomy Name),
                                   XBRL Taxonomy Line No.=FIELD(Line No.),
@@ -148,6 +152,7 @@
                                  ENU=Notes];
                       ToolTipML=[DEU=Zeigt sämtliche Notizen zu diesem Zeilenelement an, die in die Tabelle "Bemerkung" eingegeben wurden.;
                                  ENU=View any notes entered in the Comment table about this line element.];
+                      ApplicationArea=#XBRL;
                       RunObject=Page 585;
                       RunPageLink=XBRL Taxonomy Name=FIELD(XBRL Taxonomy Name),
                                   XBRL Taxonomy Line No.=FIELD(Line No.),
@@ -162,6 +167,7 @@
                                  ENU=G/L Map Lines];
                       ToolTipML=[DEU=Zeigt an, welche Sachkonten zur Berechnung des Betrages, der für diese Zeile exportiert wird, verwendet werden.;
                                  ENU=View which general ledger accounts will be used to calculate the amount that will be exported for this line.];
+                      ApplicationArea=#XBRL;
                       RunObject=Page 586;
                       RunPageLink=XBRL Taxonomy Name=FIELD(XBRL Taxonomy Name),
                                   XBRL Taxonomy Line No.=FIELD(Line No.),
@@ -175,6 +181,7 @@
                                  ENU=C&onstants];
                       ToolTipML=[DEU=Zeigt datumsspezifische Konstantenbeträge an, die exportiert werden sollen, oder erstellt diese.;
                                  ENU=View or create date-specific constant amounts to be exported.];
+                      ApplicationArea=#XBRL;
                       RunObject=Page 598;
                       RunPageLink=XBRL Taxonomy Name=FIELD(XBRL Taxonomy Name),
                                   XBRL Taxonomy Line No.=FIELD(Line No.),
@@ -195,6 +202,7 @@
                                  ENU=Copy XBRL Setup];
                       ToolTipML=[DEU=Kopiert die Einrichtung einer Taxonomie in eine andere. Die Einrichtung umfasst die Beschreibung, den Betrag der Konstante, Notizen und Finanzb.-Abbildungszeilen.;
                                  ENU=Copy the setup of one taxonomy to another. The setup includes description, constant amount, notes, and G/L map lines.];
+                      ApplicationArea=#XBRL;
                       Image=Copy;
                       OnAction=VAR
                                  XBRLCopySetup@1000 : Report 507;
@@ -219,6 +227,7 @@
                            ENU=Taxonomy Name];
                 ToolTipML=[DEU=Gibt den Namen der XBRL-Taxonomie an.;
                            ENU=Specifies the name of the XBRL taxonomy.];
+                ApplicationArea=#XBRL;
                 SourceExpr=CurrentTaxonomy;
                 TableRelation="XBRL Taxonomy";
                 Editable=false;
@@ -243,6 +252,7 @@
                            ENU=Show Only Presentation];
                 ToolTipML=[DEU=Legt fest, ob der XBRL-Inhalt nur mit dem Präsentationslayout angezeigt wird, das Informationen über die Struktur und die Beziehungen der Elemente in den Taxonomiezeilen bereitstellt.;
                            ENU=Specifies if the XBRL content is shown using the Presentation layout only, which provides information about the structure and relationships of elements on the taxonomy lines.];
+                ApplicationArea=#XBRL;
                 SourceExpr=OnlyShowPresentation;
                 OnValidate=BEGIN
                              SetFilters;
@@ -254,6 +264,7 @@
                            ENU=Label Language];
                 ToolTipML=[DEU=Legt die Sprache fest, in der Sie die Etiketten anzeigen möchten. Das Etikett ist ein vom Benutzer lesbares Element der Taxonomie.;
                            ENU=Specifies the language you want the labels to be shown in. The label is a user-readable element of the taxonomy.];
+                ApplicationArea=#XBRL;
                 SourceExpr=CurrentLang;
                 OnValidate=VAR
                              XBRLTaxonomyLabel@1000 : Record 401;
@@ -296,6 +307,7 @@
                 DrillDown=No;
                 ToolTipML=[DEU=Gibt die Beschriftung an, die dieser Zeile zugewiesen wurde. Bei der Beschriftung handelt es sich um ein für den Anwender lesbares Element der Taxonomie.;
                            ENU=Specifies the label that was assigned to this line. The label is a user-readable element of the taxonomy.];
+                ApplicationArea=#XBRL;
                 SourceExpr=Label;
                 Style=Strong;
                 StyleExpr=LabelEmphasize }
@@ -303,47 +315,56 @@
     { 4   ;2   ;Field     ;
                 ToolTipML=[DEU=Legt die Herkunft der Information für die zu exportierende Zeile fest. Pro Zeile können Sie nur eine Art von Informationen exportieren. Die Option "Tupel" bedeutet, dass die Zeile eine Anzahl dazu gehörender Zeilen darstellt. Die zugehörigen Zeile werden unterhalb dieser Zeile eingerückt aufgeführt.;
                            ENU=Specifies the source of the information for this line that you want to export. You can only export one type of information for each line. The Tuple option means that the line represents a number of related lines. The related lines are listed below this line and are indented.];
+                ApplicationArea=#XBRL;
                 SourceExpr="Source Type" }
 
     { 6   ;2   ;Field     ;
                 ToolTipML=[DEU=Legt den Betrag fest, der exportiert wird, wenn die Herkunftsart 'Konstante' ist.;
                            ENU=Specifies the amount that will be exported if the source type is Constant.];
+                ApplicationArea=#XBRL;
                 SourceExpr="Constant Amount" }
 
     { 10  ;2   ;Field     ;
                 ToolTipML=[DEU=Legt fest, ob Informationen zu dieser Zeile in der Tabelle "Bemerkung" sind. Die Information wurde beim Import der Taxonomie aus dem Merkmal Info importiert.;
                            ENU=Specifies if there is information in the Comment table about this line. The information was imported from the info attribute when the taxonomy was imported.];
+                ApplicationArea=#XBRL;
                 SourceExpr=Information }
 
     { 32  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt an, ob die Tabelle "Bemerkung" eine Referenz zu offiziellen Materialien enthält, die zu dieser Zeile zur Verfügung stehen. Die Referenz wurde beim Import der Taxonomie aus der Referenz-Linkbase importiert.;
                            ENU=Specifies if the Comment table contains a reference to official material that you can read about this line. The reference was imported from the reference linkbase when the taxonomy was imported.];
+                ApplicationArea=#XBRL;
                 SourceExpr=Reference }
 
     { 12  ;2   ;Field     ;
                 ToolTipML=[DEU=Legt fest, ob Notizen zu diesem Zeilenelement in die Tabelle "Bemerkung" eingegeben wurden.;
                            ENU=Specifies if there are notes entered in the Comment table about this line element.];
+                ApplicationArea=#XBRL;
                 SourceExpr=Notes }
 
     { 8   ;2   ;Field     ;
                 ToolTipML=[DEU=Legt fest, welche Sachkonten zur Berechnung des Betrages, der für diese Zeile exportiert wird, verwendet werden.;
                            ENU=Specifies which general ledger accounts will be used to calculate the amount that will be exported for this line.];
+                ApplicationArea=#XBRL;
                 SourceExpr="G/L Map Lines" }
 
     { 31  ;2   ;Field     ;
                 ToolTipML=[DEU=Legt fest, ob die Tabelle "Roll-up-Zeile" zu dieser Zeile Datensätze enthält. Diese Daten wurden beim Import der Taxonomie importiert.;
                            ENU=Specifies if there are records in the Rollup Line table about this line. This data was imported when the taxonomy was imported.];
+                ApplicationArea=#XBRL;
                 SourceExpr=Rollup;
                 Visible=FALSE }
 
     { 14  ;2   ;Field     ;
                 ToolTipML=[DEU=Legt den Text fest, der exportiert wird, wenn die Herkunftsart 'Beschreibung' ist. Sie können eine Beschreibungsformel mit Codes erstellen. Beispiele: %1: Ende der Finanzperiode - Monatstag (1 - 31) %2: Ende der Finanzperiode - Monatstag (01 - 31).;
                            ENU=Specifies the text that will be exported if the source type is Description. You can create a description formula using codes. Examples: %1: End of Financial Period - Day of Month (1 - 31) %2: End of Financial Period - Day of Month (01 - 31). See more codes the help topic for the Description field.];
+                ApplicationArea=#XBRL;
                 SourceExpr=Description }
 
     { 16  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Namen an, den die Anwendung dieser Zeile zugewiesen hat. Dieses Feld wird während des Imports der Taxonomie gefüllt.;
                            ENU=Specifies the name that the program assigned to this line. This field is populated during the import of the taxonomy.];
+                ApplicationArea=#XBRL;
                 SourceExpr=Name;
                 Visible=FALSE }
 
@@ -353,6 +374,7 @@
     { 9   ;1   ;Part      ;
                 CaptionML=[DEU=Referenz/Informationen;
                            ENU=Reference/Information];
+                ApplicationArea=#XBRL;
                 SubPageLink=XBRL Taxonomy Name=FIELD(XBRL Taxonomy Name),
                             XBRL Taxonomy Line No.=FIELD(Line No.),
                             Comment Type=FILTER(Information|Reference);
@@ -372,6 +394,7 @@
     { 11  ;1   ;Part      ;
                 CaptionML=[DEU=Finanzbuchhaltungsabbildung;
                            ENU=G/L Map];
+                ApplicationArea=#XBRL;
                 SubPageLink=XBRL Taxonomy Name=FIELD(XBRL Taxonomy Name),
                             XBRL Taxonomy Line No.=FIELD(Line No.),
                             Label Language Filter=FIELD(Label Language Filter);
@@ -381,6 +404,7 @@
     { 13  ;1   ;Part      ;
                 CaptionML=[DEU=Konstanten;
                            ENU=Constants];
+                ApplicationArea=#XBRL;
                 SubPageLink=XBRL Taxonomy Name=FIELD(XBRL Taxonomy Name),
                             XBRL Taxonomy Line No.=FIELD(Line No.),
                             Label Language Filter=FIELD(Label Language Filter);
@@ -400,6 +424,7 @@
       LabelEmphasize@19077489 : Boolean INDATASET;
       FiltersApplied@1005 : Boolean;
 
+    [External]
     PROCEDURE SetCurrentSchema@2(NewCurrentTaxonomy@1000 : Code[20]);
     BEGIN
       CurrentTaxonomy := NewCurrentTaxonomy;

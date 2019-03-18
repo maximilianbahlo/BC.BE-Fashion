@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=21.12.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00.00.19846;
   }
   PROPERTIES
   {
@@ -15,7 +15,12 @@
     DelayedInsert=Yes;
     PageType=Worksheet;
     AutoSplitKey=Yes;
-    OnOpenPage=BEGIN
+    PromotedActionCategoriesML=[DEU=Neu,Verarbeiten,Bericht,Seite;
+                                ENU=New,Process,Report,Page];
+    OnOpenPage=VAR
+                 ServerConfigSettingHandler@1000 : Codeunit 6723;
+               BEGIN
+                 IsSaasExcelAddinEnabled := ServerConfigSettingHandler.GetIsSaasExcelAddinEnabled;
                  DeleteErrors;
                END;
 
@@ -70,8 +75,8 @@
                       ShortCutKey=Shift+F7;
                       CaptionML=[DEU=Karte;
                                  ENU=Card];
-                      ToolTipML=[DEU="Zeigt oder bearbeitet detaillierte Informationen für die Cashflowplanung. ";
-                                 ENU="View or edit detailed information for the cash flow forecast. "];
+                      ToolTipML=[DEU=Zeigt detaillierte Informationen über den in der Belegzeile oder Buchungsblattzeile befindlichen Datensatz an oder ändert diese.;
+                                 ENU=View or change detailed information about the record on the document or journal line.];
                       ApplicationArea=#Basic,#Suite;
                       RunObject=Page 847;
                       RunPageLink=No.=FIELD(Cash Flow Forecast No.);
@@ -80,6 +85,8 @@
                       ShortCutKey=Ctrl+F7;
                       CaptionML=[DEU=Posten;
                                  ENU=Entries];
+                      ToolTipML=[DEU="Zeigen Sie die Einträge an, die für das Cashflowkonto vorhanden sind. ";
+                                 ENU="View the entries that exist for the cash flow account. "];
                       ApplicationArea=#Basic,#Suite;
                       RunObject=Page 850;
                       RunPageView=SORTING(Cash Flow Forecast No.,Cash Flow Date);
@@ -119,6 +126,8 @@
                       ShortCutKey=F9;
                       CaptionML=[DEU=Registrieren;
                                  ENU=Register];
+                      ToolTipML=[DEU="Aktualisieren Sie negative oder positive Beträge der eingehenden und ausgehenden Cashflows für das Cashflowkonto, indem Sie die Vorschlagszeilen registrieren. ";
+                                 ENU="Update negative or positive amounts of cash inflows and outflows for the cash flow account by registering the worksheet lines. "];
                       ApplicationArea=#Basic,#Suite;
                       Promoted=Yes;
                       PromotedIsBig=Yes;
@@ -140,9 +149,30 @@
                       PromotedIsBig=Yes;
                       Image=View;
                       PromotedCategory=Process;
-                      RunPageMode=View;
                       OnAction=BEGIN
                                  ShowSource;
+                               END;
+                                }
+      { 4       ;1   ;ActionGroup;
+                      CaptionML=[DEU=Seite;
+                                 ENU=Page] }
+      { 3       ;2   ;Action    ;
+                      Name=EditInExcel;
+                      CaptionML=[DEU=In Excel bearbeiten;
+                                 ENU=Edit in Excel];
+                      ToolTipML=[DEU=Sendet die Daten im Buch.-Blatt zur Analyse oder Bearbeitung an eine Excel-Datei.;
+                                 ENU=Send the data in the journal to an Excel file for analysis or editing.];
+                      ApplicationArea=#Basic,#Suite;
+                      Promoted=Yes;
+                      Visible=IsSaasExcelAddinEnabled;
+                      PromotedIsBig=Yes;
+                      Image=Excel;
+                      PromotedCategory=Category4;
+                      PromotedOnly=Yes;
+                      OnAction=VAR
+                                 ODataUtility@1000 : Codeunit 6710;
+                               BEGIN
+                                 ODataUtility.EditWorksheetInExcel(CurrPage.CAPTION,CurrPage.OBJECTID(FALSE),'');
                                END;
                                 }
     }
@@ -162,6 +192,8 @@
                 SourceExpr="Cash Flow Date" }
 
     { 1   ;2   ;Field     ;
+                ToolTipML=[DEU="Gibt an, ob sich der Eintrag auf eine überfällige Zahlung bezieht. ";
+                           ENU="Specifies if the entry is related to an overdue payment. "];
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr=Overdue }
 
@@ -194,8 +226,8 @@
                 SourceExpr="Source Type" }
 
     { 1015;2   ;Field     ;
-                ToolTipML=[DEU=Gibt die Herkunft des Postens an.;
-                           ENU=Specifies where the entry originated.];
+                ToolTipML=[DEU=Gibt die Nummer des Quellbelegs an, von dem der Posten stammt.;
+                           ENU=Specifies the number of the source document that the entry originates from.];
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr="Source No.";
                 Enabled=SourceNumEnabled }
@@ -217,15 +249,15 @@
                 SourceExpr="Amount (LCY)" }
 
     { 1025;2   ;Field     ;
-                ToolTipML=[DEU=Gibt den Code für die Shortcutdimension 1 an.;
-                           ENU=Specifies the code for Shortcut Dimension 1.];
+                ToolTipML=[DEU=Gibt den Code für Shortcutdimension 1 an (einer der zwei globalen Dimensionscodes, die Sie im Fenster "Finanzbuchhaltung Einrichtung" eingerichtet haben).;
+                           ENU=Specifies the code for Shortcut Dimension 1, which is one of two global dimension codes that you set up in the General Ledger Setup window.];
                 ApplicationArea=#Suite;
                 SourceExpr="Shortcut Dimension 1 Code";
                 Visible=FALSE }
 
     { 1027;2   ;Field     ;
-                ToolTipML=[DEU=Gibt den Code für die Shortcutdimension 2 an.;
-                           ENU=Specifies the code for Shortcut Dimension 2.];
+                ToolTipML=[DEU=Gibt den Code für Shortcutdimension 2 an (einer der zwei globalen Dimensionscodes, die Sie im Fenster "Finanzbuchhaltung Einrichtung" eingerichtet haben).;
+                           ENU=Specifies the code for Shortcut Dimension 2, which is one of two global dimension codes that you set up in the General Ledger Setup window.];
                 ApplicationArea=#Suite;
                 SourceExpr="Shortcut Dimension 2 Code";
                 Visible=FALSE }
@@ -327,6 +359,8 @@
                 GroupType=Group }
 
     { 1047;4   ;Field     ;
+                ToolTipML=[DEU=Gibt den Cashflowkontonamen im Cashflowvorschlag an.;
+                           ENU=Specifies the cash flow account name on the cash flow worksheet.];
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr=CFName;
                 Editable=FALSE;
@@ -355,6 +389,7 @@
       CFName@1006 : Text[50];
       CFAccName@1007 : Text[50];
       SourceNumEnabled@1001 : Boolean;
+      IsSaasExcelAddinEnabled@1002 : Boolean;
 
     LOCAL PROCEDURE ShowErrors@2();
     VAR

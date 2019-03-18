@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=07.09.12;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW17.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -22,6 +22,7 @@
       FADeprBook@1002 : Record 5612;
       DepreciationCalc@1003 : Codeunit 5616;
 
+    [External]
     PROCEDURE CalcGainLoss@2(FANo@1000 : Code[20];DeprBookCode@1001 : Code[10];VAR EntryAmounts@1002 : ARRAY [14] OF Decimal);
     VAR
       EntryAmounts2@1003 : ARRAY [4] OF Decimal;
@@ -60,6 +61,7 @@
         EntryAmounts[2] := GainLoss;
     END;
 
+    [External]
     PROCEDURE CalcSecondGainLoss@7(FANo@1000 : Code[20];DeprBookCode@1001 : Code[10];LastDisposalPrice@1002 : Decimal;VAR EntryAmounts@1003 : ARRAY [14] OF Decimal);
     VAR
       NewGainLoss@1004 : Decimal;
@@ -86,6 +88,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE CalcReverseAmounts@6(FANo@1000 : Code[20];DeprBookCode@1001 : Code[10];VAR EntryAmounts@1002 : ARRAY [4] OF Decimal);
     VAR
       FAPostingTypeSetup@1003 : Record 5604;
@@ -123,6 +126,7 @@
       END;
     END;
 
+    [Internal]
     PROCEDURE GetDisposalType@4(FANo@1000 : Code[20];DeprBookCode@1001 : Code[10];ErrorNo@1002 : Integer;VAR DisposalType@1003 : 'FirstDisposal,SecondDisposal,ErrorDisposal,LastErrorDisposal';VAR DisposalMethod@1004 : ' ,Net,Gross';VAR MaxDisposalNo@1005 : Integer;VAR SalesEntryNo@1006 : Integer);
     VAR
       FALedgEntry@1007 : Record 5601;
@@ -157,6 +161,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE GetErrorDisposal@11(FANo@1000 : Code[20];DeprBookCode@1001 : Code[10];OnlyGainLoss@1002 : Boolean;MaxDisposalNo@1006 : Integer;VAR EntryAmounts@1003 : ARRAY [14] OF Decimal;VAR EntryNumbers@1004 : ARRAY [14] OF Integer);
     VAR
       FALedgEntry@1005 : Record 5601;
@@ -197,6 +202,7 @@
       EXIT(((A <= 0) AND (B <= 0)) OR ((A >= 0) AND (B >= 0)) );
     END;
 
+    [External]
     PROCEDURE SetFAPostingType@5(i@1000 : Integer) : Integer;
     VAR
       FALedgEntry@1001 : Record 5601;
@@ -226,6 +232,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE SetFAPostingCategory@3(i@1000 : Integer) : Integer;
     VAR
       FALedgEntry@1001 : Record 5601;
@@ -243,6 +250,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE SetReverseType@8(i@1000 : Integer) : Integer;
     VAR
       FALedgEntry@1001 : Record 5601;

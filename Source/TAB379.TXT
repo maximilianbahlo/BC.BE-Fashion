@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.11.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00,OPP10.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -100,18 +100,18 @@
     { 22  ;   ;Initial Entry Global Dim. 2;Code20 ;TableRelation="Dimension Value".Code WHERE (Global Dimension No.=CONST(2));
                                                    CaptionML=[DEU=Urspr. Posten Globale Dim. 2;
                                                               ENU=Initial Entry Global Dim. 2] }
-    { 24  ;   ;Gen. Bus. Posting Group;Code10     ;TableRelation="Gen. Business Posting Group";
+    { 24  ;   ;Gen. Bus. Posting Group;Code20     ;TableRelation="Gen. Business Posting Group";
                                                    CaptionML=[DEU=Geschäftsbuchungsgruppe;
                                                               ENU=Gen. Bus. Posting Group] }
-    { 25  ;   ;Gen. Prod. Posting Group;Code10    ;TableRelation="Gen. Product Posting Group";
+    { 25  ;   ;Gen. Prod. Posting Group;Code20    ;TableRelation="Gen. Product Posting Group";
                                                    CaptionML=[DEU=Produktbuchungsgruppe;
                                                               ENU=Gen. Prod. Posting Group] }
     { 29  ;   ;Use Tax             ;Boolean       ;CaptionML=[DEU=Verbrauchssteuer;
                                                               ENU=Use Tax] }
-    { 30  ;   ;VAT Bus. Posting Group;Code10      ;TableRelation="VAT Business Posting Group";
+    { 30  ;   ;VAT Bus. Posting Group;Code20      ;TableRelation="VAT Business Posting Group";
                                                    CaptionML=[DEU=MwSt.-Geschäftsbuchungsgruppe;
                                                               ENU=VAT Bus. Posting Group] }
-    { 31  ;   ;VAT Prod. Posting Group;Code10     ;TableRelation="VAT Product Posting Group";
+    { 31  ;   ;VAT Prod. Posting Group;Code20     ;TableRelation="VAT Product Posting Group";
                                                    CaptionML=[DEU=MwSt.-Produktbuchungsgruppe;
                                                               ENU=VAT Prod. Posting Group] }
     { 35  ;   ;Initial Document Type;Option       ;CaptionML=[DEU=Urspr. Belegart;
@@ -146,36 +146,6 @@
     { 43  ;   ;Ledger Entry Amount ;Boolean       ;CaptionML=[DEU=Postenbetrag;
                                                               ENU=Ledger Entry Amount];
                                                    Editable=No }
-    { 5157802;;VAT Entry Global Dim. 1;Code20     ;CaptionML=[DEU=MwSt. Global Dim. 1;
-                                                              ENU=VAT Entry Global Dim. 1];
-                                                   Description=EA }
-    { 5157803;;VAT Entry Global Dim. 2;Code20     ;CaptionML=[DEU=MwSt. Global Dim. 2;
-                                                              ENU=VAT Entry Global Dim. 2];
-                                                   Description=EA }
-    { 5157804;;VAT Entry No.       ;Integer       ;CaptionML=[DEU=MwSt. Posten Lfd. Nr.;
-                                                              ENU=VAT Entry No.];
-                                                   Description=EA }
-    { 5157805;;Dimension Set ID    ;Integer       ;TableRelation="Dimension Set Entry";
-                                                   OnLookup=VAR
-                                                              "+++OPplus+++"@5157802 : Integer;
-                                                              DimMgt@5157803 : Codeunit 408;
-                                                            BEGIN
-                                                              // gbedv EA --------------------------------------------------- BEGIN
-                                                              DimMgt.ShowDimensionSet("Dimension Set ID",STRSUBSTNO('%1 %2',TABLECAPTION,"Entry No."));
-                                                              // gbedv EA --------------------------------------------------- END
-                                                            END;
-
-                                                   CaptionML=[DEU=Dimensionssatz-ID;
-                                                              ENU=Dimension Set ID];
-                                                   Description=EA;
-                                                   Editable=No }
-    { 5157806;;Unapply this Block  ;Boolean       ;CaptionML=[DEU=Ausgleich für Block aufheben;
-                                                              ENU=Unapply this block];
-                                                   Description=EA }
-    { 5157807;;Single Application unapplied;Boolean;
-                                                   CaptionML=[DEU=Ausgleich einzeln aufgehoben;
-                                                              ENU=Single Application unapplied];
-                                                   Description=EA }
   }
   KEYS
   {
@@ -197,6 +167,8 @@
     {    ;Applied Cust. Ledger Entry No.,Entry Type }
     {    ;Transaction No.,Customer No.,Entry Type  }
     {    ;Application No.,Customer No.,Entry Type  }
+    {    ;Customer No.,Entry Type,Posting Date,Initial Document Type;
+                                                   SumIndexFields=Amount,Amount (LCY) }
   }
   FIELDGROUPS
   {
@@ -205,6 +177,7 @@
   CODE
   {
 
+    [External]
     PROCEDURE UpdateDebitCredit@19(Correction@1000 : Boolean);
     BEGIN
       IF ((Amount > 0) OR ("Amount (LCY)" > 0)) AND NOT Correction OR
@@ -222,6 +195,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE SetZeroTransNo@87(TransactionNo@1000 : Integer);
     VAR
       DtldCustLedgEntry@1001 : Record 379;
@@ -245,6 +219,7 @@
         NOT (("Entry Type" = "Entry Type"::Application) OR ("Entry Type" = "Entry Type"::"Appln. Rounding"));
     END;
 
+    [External]
     PROCEDURE GetUnrealizedGainLossAmount@2(EntryNo@1000 : Integer) : Decimal;
     BEGIN
       SETCURRENTKEY("Cust. Ledger Entry No.","Entry Type");
@@ -255,16 +230,6 @@
     END;
 
     BEGIN
-    {
-      -----------------------------------------------------
-      (c) gbedv, OPplus, All rights reserved
-
-      No.  Date       changed
-      -----------------------------------------------------
-      EA   01.11.08   Extended Application
-                      - New Fields added
-      -----------------------------------------------------
-    }
     END.
   }
 }

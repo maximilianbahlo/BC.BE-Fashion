@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.08.17;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00.00.18197;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -16,6 +16,10 @@
     DataCaptionExpr=FormCaption;
     SourceTableView=SORTING(Package Code,Table ID,Processing Order);
     PageType=List;
+    OnInit=BEGIN
+             SetActionVisibility;
+           END;
+
     OnAfterGetRecord=BEGIN
                        IncludedEnabled := NOT "Primary Key";
                        ValidateEnabled := NOT "Primary Key";
@@ -39,7 +43,7 @@
                                  ENU=Set Included];
                       ToolTipML=[DEU=Legt fest, dass das Feld im Paket enthalten ist.;
                                  ENU=Specify that the field is included in the package.];
-                      ApplicationArea=#Basic,#Suite;
+                      ApplicationArea=#Advanced;
                       Promoted=Yes;
                       Image=Completed;
                       PromotedCategory=Process;
@@ -56,7 +60,7 @@
                                  ENU=Clear Included];
                       ToolTipML=[DEU=Deaktiviert die enthaltenen Felder. Zum Einfügen aller Felder wählen Sie die Aktion "Eingeschlossene festlegen".;
                                  ENU=Deselect the included fields. To include all fields, choose the Set Included action.];
-                      ApplicationArea=#Basic,#Suite;
+                      ApplicationArea=#Advanced;
                       Promoted=Yes;
                       Image=ResetStatus;
                       PromotedCategory=Process;
@@ -72,7 +76,7 @@
                       Ellipsis=Yes;
                       CaptionML=[DEU=Zuordnung;
                                  ENU=Mapping];
-                      ToolTipML=[DEU=Zeigt während der Migration von Daten die Zuordnung von Werten aus einem vorhandenen ERP-System in die Dynamics NAV-Implementierung an.;
+                      ToolTipML=[DEU=Während der Migration von Daten die Zuordnung von Werten aus einem vorhandenen ERP-System zur Dynamics NAV-Implementierung anzeigen.;
                                  ENU=View the mapping of values from an existing ERP system into the Dynamics NAV implementation during the migration of data.];
                       ApplicationArea=#Basic,#Suite;
                       Promoted=Yes;
@@ -161,11 +165,13 @@
                 ContainerType=ContentArea }
 
     { 1   ;1   ;Group     ;
+                Editable=ActionVisible;
                 GroupType=Repeater }
 
     { 2   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die ID für die Tabelle an, die Teil des Migrationsprozesses ist.;
                            ENU=Specifies the ID for the table that is part of the migration process.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Table ID";
                 Visible=FALSE;
                 Editable=FALSE }
@@ -194,6 +200,7 @@
     { 8   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Caption des Felds für die Tabelle an, die Teil des Migrationsprozesses ist. Die Caption wird aus der Eigenschaft "Caption" für das Feld übernommen.;
                            ENU=Specifies the caption of the field for the table that is part of the migration process. The caption comes from the Caption property for the field.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Field Caption";
                 Visible=FALSE;
                 Editable=FALSE }
@@ -223,12 +230,14 @@
     { 18  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt an, ob das Feld Teil der Definition des Primärschlüssels für die Tabelle ist.;
                            ENU=Specifies whether the field is part of the definition of the primary key for the table.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Primary Key";
                 Visible=FALSE }
 
     { 19  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt an, ob das Feld lokalisiert werden soll.;
                            ENU=Specifies whether the field is to be localized.];
+                ApplicationArea=#Advanced;
                 BlankZero=Yes;
                 SourceExpr="Localize Field";
                 Visible=FALSE }
@@ -247,8 +256,8 @@
                 SourceExpr="Relation Table Caption" }
 
     { 21  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt an, ob Sie während des Konfigurationsmigrationsprozesses zusätzliche Werte in der Datenbank erstellen können. Aktivieren Sie das Kontrollkästchen, um anzugeben, dass diesem Feld in Microsoft Dynamics NAV beim Import von Daten aus Excel zusätzliche Codes hinzugefügt werden können.;
-                           ENU=Specifies whether you can create additional values in the database during the configuration migration process. Select the check box to indicate that additional codes can be added to that field in Microsoft Dynamics NAV during the import of data from Excel.];
+                ToolTipML=[DEU=Gibt an, ob während des Konfigurationsmigrationsprozesses zusätzliche Werte in der Datenbank erstellt werden können. Aktivieren Sie das Kontrollkästchen, um anzugeben, dass diesem Feld in Dynamics NAV beim Import von Daten aus Excel zusätzliche Codes hinzugefügt werden können.;
+                           ENU=Specifies whether you can create additional values in the database during the configuration migration process. Select the check box to indicate that additional codes can be added to that field in Dynamics NAV during the import of data from Excel.];
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr="Create Missing Codes" }
 
@@ -284,7 +293,8 @@
     VAR
       IncludedEnabled@1001 : Boolean;
       ValidateEnabled@1002 : Boolean;
-      ChangeTableRelationEnabled@1000 : Boolean;
+      ChangeTableRelationEnabled@1003 : Boolean;
+      ActionVisible@1000 : Boolean;
 
     LOCAL PROCEDURE FormCaption@1() : Text[1024];
     VAR
@@ -308,6 +318,13 @@
       ConfigPackageField2."Processing Order" := ProcessingOrder;
       ConfigPackageField1.MODIFY;
       ConfigPackageField2.MODIFY;
+    END;
+
+    LOCAL PROCEDURE SetActionVisibility@2();
+    VAR
+      ApplicationAreaSetup@1000 : Record 9178;
+    BEGIN
+      ActionVisible := NOT ApplicationAreaSetup.IsFoundationEnabled; // Only hide for Basic and Suite
     END;
 
     BEGIN

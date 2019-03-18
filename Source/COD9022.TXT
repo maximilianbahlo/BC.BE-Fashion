@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -21,10 +21,12 @@
   }
   CODE
   {
+    VAR
+      ClientTypeManagement@1000 : Codeunit 4;
 
     LOCAL PROCEDURE OpenList@2();
     BEGIN
-      IF CURRENTCLIENTTYPE = CLIENTTYPE::Phone THEN
+      IF ClientTypeManagement.GetCurrentClientType = CLIENTTYPE::Phone THEN
         PAGE.RUN(PAGE::"Pmt. Rec. Journals Overview")
       ELSE
         PAGE.RUN(PAGE::"Pmt. Reconciliation Journals");
@@ -39,7 +41,7 @@
       BankAccReconciliationLine.SETRANGE("Statement Type",BankAccReconciliation."Statement Type");
       BankAccReconciliationLine.SETRANGE("Statement No.",BankAccReconciliation."Statement No.");
 
-      IF CURRENTCLIENTTYPE = CLIENTTYPE::Phone THEN
+      IF ClientTypeManagement.GetCurrentClientType = CLIENTTYPE::Phone THEN
         PAGE.RUN(PAGE::"Pmt. Recon. Journal Overview",BankAccReconciliationLine)
       ELSE
         PAGE.RUN(PAGE::"Payment Reconciliation Journal",BankAccReconciliationLine);

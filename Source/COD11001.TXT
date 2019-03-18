@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=04.08.17;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVDACH10.00.00.17972;
+    Version List=NAVDACH11.00;
   }
   PROPERTIES
   {
@@ -15,7 +15,7 @@
             XMLSubDoc@1140001 : DotNet "'System.Xml, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Xml.XmlDocument";
             XMLRespDoc@1140002 : DotNet "'System.Xml, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Xml.XmlDocument";
             TransferDoc@1140006 : DotNet "'System.Xml, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Xml.XmlDocument";
-            ElsterTransferHandlerNavision@1140003 : DotNet "'Microsoft.Dynamics.ElsterTransferHandler, Version=10.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.ElsterTransferHandler.ExternalCommunication";
+            ElsterTransferHandlerNavision@1140003 : DotNet "'Microsoft.Dynamics.ElsterTransferHandler, Version=11.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.ElsterTransferHandler.ExternalCommunication";
             ConfigNode@1140007 : DotNet "'System.Xml, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Xml.XmlNode";
             XMLInStream@1140004 : InStream;
             inpfxStream@1140011 : InStream;

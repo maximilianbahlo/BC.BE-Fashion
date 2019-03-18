@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=23.02.17;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00.00.15601;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -238,6 +238,7 @@
       Apply(AmountToApply,FALSE);
     END;
 
+    [External]
     PROCEDURE GetAppliedPaymentEntry@3(VAR AppliedPaymentEntry@1000 : Record 1294) : Boolean;
     BEGIN
       EXIT(
@@ -256,6 +257,7 @@
       TRANSFERFIELDS(TempAppliedPmtEntry);
     END;
 
+    [External]
     PROCEDURE TransferFromBankAccReconLine@14(BankAccReconLine@1000 : Record 274);
     BEGIN
       "Statement Type" := BankAccReconLine."Statement Type";
@@ -264,6 +266,7 @@
       "Statement Line No." := BankAccReconLine."Statement Line No.";
     END;
 
+    [External]
     PROCEDURE CreateFromAppliedPaymentEntry@2(AppliedPaymentEntry@1000 : Record 1294);
     VAR
       BankAccount@1001 : Record 270;
@@ -285,6 +288,7 @@
       INSERT(TRUE);
     END;
 
+    [External]
     PROCEDURE CreateFromBankStmtMacthingBuffer@10(TempBankStmtMatchingBuffer@1001 : TEMPORARY Record 1250;BankAccReconciliationLine@1003 : Record 274;BankAccount@1002 : Record 270);
     VAR
       BankPmtApplRule@1000 : Record 1252;
@@ -355,6 +359,7 @@
         MESSAGE(STRSUBSTNO(TransactionDateIsBeforePostingDateMsg,BankAccReconciliationLine."Transaction Date","Posting Date"));
     END;
 
+    [External]
     PROCEDURE GetRemainingAmountAfterPostingValue@23() : Decimal;
     BEGIN
       IF "Applies-to Entry No." = 0 THEN
@@ -374,6 +379,7 @@
         TempAppliedPaymentEntry.GetAmtAppliedToOtherStmtLines);
     END;
 
+    [External]
     PROCEDURE RemoveApplications@9();
     VAR
       AppliedPaymentEntry@1000 : Record 1294;
@@ -396,6 +402,7 @@
       Rec := CurrentTempPaymentApplicationProposal;
     END;
 
+    [External]
     PROCEDURE AccountNameDrillDown@35();
     VAR
       Customer@1002 : Record 18;
@@ -431,6 +438,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE GetAccountName@11() : Text;
     VAR
       Customer@1002 : Record 18;
@@ -602,6 +610,7 @@
         ERROR(CannotChangeAppliedLineErr);
     END;
 
+    [External]
     PROCEDURE AppliesToEntryNoDrillDown@17();
     VAR
       CustLedgEntry@1005 : Record 21;

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -42,7 +42,7 @@
                SourceExpr=USERID }
 
     { 27  ;1   ;Column  ;COMPANYNAME         ;
-               SourceExpr=COMPANYNAME }
+               SourceExpr=COMPANYPROPERTY.DISPLAYNAME }
 
     { 7   ;1   ;Column  ;StartDate           ;
                SourceExpr=FORMAT(StartDate) }
@@ -198,12 +198,18 @@
       { 5   ;2   ;Field     ;
                   CaptionML=[DEU=Startdatum;
                              ENU=Starting Date];
+                  ToolTipML=[DEU=Gibt das Startdatum für die Periode ein, für die Serviceaufträge für Verträge erstellt werden soll. Der Bericht umfasst Verträge mit Serviceartikeln, deren nächste geplante Servicedaten am oder nach diesem Datum liegen.;
+                             ENU=Specifies the starting date for the period that you want to create contract service orders for. The report includes contracts with service items that have next planned service dates on or later than this date.];
+                  ApplicationArea=#Service;
                   SourceExpr=StartDate }
 
       { 1   ;2   ;Field     ;
                   Name=EndingDate;
                   CaptionML=[DEU=Enddatum;
                              ENU=Ending Date];
+                  ToolTipML=[DEU="Gibt das Enddatum für die Zeitspanne an, für die Sie Serviceaufträge für Verträge erstellen möchten. ";
+                             ENU="Specifies the ending date for the period that you want to create contract service orders for. "];
+                  ApplicationArea=#Service;
                   SourceExpr=EndDate;
                   OnValidate=BEGIN
                                IF EndDate < StartDate THEN
@@ -253,7 +259,7 @@
   RDLDATA
   {
     <?xml version="1.0" encoding="utf-8"?>
-<Report xmlns:rd="http://schemas.microsoft.com/SQLServer/reporting/reportdesigner" xmlns="http://schemas.microsoft.com/sqlserver/reporting/2010/01/reportdefinition">
+<Report xmlns="http://schemas.microsoft.com/sqlserver/reporting/2016/01/reportdefinition" xmlns:rd="http://schemas.microsoft.com/SQLServer/reporting/reportdesigner">
   <AutoRefresh>0</AutoRefresh>
   <DataSources>
     <DataSource Name="DataSource">

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=07.09.12;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVDACH7.00;
+    Version List=NAVDACH11.00;
   }
   PROPERTIES
   {
@@ -143,9 +143,9 @@
   {
     VAR
       Text1140000@1140000 : TextConst 'DEU=Es gibt nichts zu registrieren.;ENU=There is nothing to issue.';
-      Text1140001@1140001 : TextConst 'DEU=Lieferanmahnung       #1#########\\;ENU=Delivery Reminder  #1#########\\';
-      Text1140002@1140002 : TextConst 'DEU=Zeilen prüfen         #2######\;ENU=Checking lines        #2######\';
-      Text1140003@1140003 : TextConst 'DEU=Zeilen buchen         #3######\;ENU=Posting Lines         #3######\';
+      Text1140001@1140001 : TextConst 'DEU=Lieferbenachrichtigung  #1#########\\;ENU=Delivery Reminder  #1#########\\';
+      Text1140002@1140002 : TextConst 'DEU=Zeilen prüfen           #2######\;ENU=Checking lines        #2######\';
+      Text1140003@1140003 : TextConst 'DEU=Zeilen buchen           #3######\;ENU=Posting Lines         #3######\';
       DeliveryReminderHeader@1140004 : Record 5005270;
       DeliveryReminderLine@1140005 : Record 5005271;
       IssuedDeliveryReminderHeader@1140006 : Record 5005272;

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -66,6 +66,7 @@
                 Visible=NumberVisible }
 
     { 4   ;2   ;Field     ;
+                ExtendedDatatype=E-Mail;
                 ToolTipML=[DEU=Gibt die E-Mail-Adresse des Kontakts an.;
                            ENU=Specifies the contact's email address.];
                 ApplicationArea=#RelationshipMgmt;

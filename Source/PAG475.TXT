@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=21.12.17;
     Time=12:00:00;
-    Version List=NAVW110.00,NAVDACH10.00;
+    Version List=NAVW111.00.00.19846,NAVDACH11.00.00.19846;
   }
   PROPERTIES
   {
@@ -36,8 +36,8 @@
                 GroupType=Repeater }
 
     { 2   ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt eine Nummer an, die diese Zeile kennzeichnet.;
-                           ENU=Specifies a number that identifies this row.];
+                ToolTipML=[DEU=Gibt eine Nummer an, die die Position identifiziert.;
+                           ENU=Specifies a number that identifies the line.];
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr="Row No." }
 
@@ -60,26 +60,28 @@
                 SourceExpr="Amount Type" }
 
     { 6   ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt einen MwSt.-Geschäftsbuchungsgruppencode für die MwSt.-Abrechnung an.;
-                           ENU=Specifies a VAT business posting group code for the VAT statement.];
+                ToolTipML=[DEU=Gibt die MwSt.-Erklärung des beteiligten Debitors oder Kreditors an, um Transaktionen für diesen Datensatz mit dem entsprechenden Sachkonto entsprechend der MwSt.-Buchungsmatrix Einrichtung zu verknüpfen.;
+                           ENU=Specifies the VAT specification of the involved customer or vendor to link transactions made for this record with the appropriate general ledger account according to the VAT posting setup.];
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr="VAT Bus. Posting Group" }
 
     { 8   ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt einen MwSt.-Produktbuchungsgruppencode für die MwSt.-Abrechnung an.;
-                           ENU=Specifies a VAT product posting group code for the VAT Statement.];
+                ToolTipML=[DEU=Gibt die MwSt.-Angabe des beteiligten Artikels bzw. der Ressource an, um Transaktionen für diesen Datensatz mit dem entsprechenden Sachkonto entsprechend der MwSt.-Buchungsmatrix Einrichtung zu verknüpfen.;
+                           ENU=Specifies the VAT specification of the involved item or resource to link transactions made for this record with the appropriate general ledger account according to the VAT posting setup.];
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr="VAT Prod. Posting Group" }
 
     { 10  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt einen Steuerzuständigkeitscode für die Abrechnung an.;
                            ENU=Specifies a tax jurisdiction code for the statement.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Tax Jurisdiction Code";
                 Visible=FALSE }
 
     { 12  ;2   ;Field     ;
                 ToolTipML=[DEU=Legt fest, ob nur Posten aus der Tabelle "MwSt.-Posten", die als Verbrauchssteuer markiert sind, summiert werden sollen.;
                            ENU=Specifies whether to use only entries from the VAT Entry table that are marked as Use Tax to be totaled on this line.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Use Tax";
                 Visible=FALSE }
 
@@ -87,6 +89,8 @@
                 DrillDown=Yes;
                 CaptionML=[DEU=Betrag;
                            ENU=Amount];
+                ToolTipML=[DEU=Gibt den Betrag des Postens in der Zeile an.;
+                           ENU=Specifies the amount of the entry on the line.];
                 ApplicationArea=#Basic,#Suite;
                 BlankZero=Yes;
                 SourceExpr=TotalEmpty;
@@ -103,6 +107,8 @@
                 DrillDown=Yes;
                 CaptionML=[DEU=Bemessungsgrundlage;
                            ENU=Base Amount];
+                ToolTipML=[DEU=Gibt den Betrag an, die keine Mehrwertsteuer enthält.;
+                           ENU=Specifies the amount that does no represent VAT.];
                 ApplicationArea=#Basic,#Suite;
                 BlankZero=Yes;
                 SourceExpr=TotalBase;
@@ -116,6 +122,8 @@
                 DrillDown=Yes;
                 CaptionML=[DEU=MwSt.-Betrag;
                            ENU=VAT Amount];
+                ToolTipML=[DEU=Gibt den MwSt.-Gesamtbetrag an, der berechnet wurde.;
+                           ENU=Specifies the total VAT amount that has been calculated.];
                 ApplicationArea=#Basic,#Suite;
                 BlankZero=Yes;
                 SourceExpr=TotalAmount;
@@ -129,6 +137,8 @@
                 DrillDown=Yes;
                 CaptionML=[DEU=Unrealisierte Bemessungsgrundlage;
                            ENU=Unrealized Base Amount];
+                ToolTipML=[DEU=Gibt den unrealisierten Betrag an, wenn Sie "Unrealisierte MwSt." verwenden.;
+                           ENU=Specifies the unrealized amount if you use unrealized VAT.];
                 ApplicationArea=#Basic,#Suite;
                 BlankZero=Yes;
                 SourceExpr=TotalUnrealizedBase;
@@ -143,6 +153,8 @@
                 DrillDown=Yes;
                 CaptionML=[DEU=Unrealisierter MwSt.-Betrag;
                            ENU=Unrealized VAT Amount];
+                ToolTipML=[DEU=Gibt den unrealisierten Betrag an, wenn Sie "Unrealisierte MwSt." verwenden.;
+                           ENU=Specifies the unrealized amount if you use unrealized VAT.];
                 ApplicationArea=#Basic,#Suite;
                 BlankZero=Yes;
                 SourceExpr=TotalUnrealizedAmount;
@@ -169,6 +181,7 @@
       TotalUnrealizedAmount@1140004 : Decimal;
       TotalUnrealizedBase@1140005 : Decimal;
 
+    [External]
     PROCEDURE UpdateForm@1(VAR VATStmtName@1000 : Record 257;NewSelection@1001 : 'Open,Closed,Open and Closed';NewPeriodSelection@1002 : 'Before and Within Period,Within Period';NewUseAmtsInAddCurr@1003 : Boolean);
     BEGIN
       SETRANGE("Statement Template Name",VATStmtName."Statement Template Name");

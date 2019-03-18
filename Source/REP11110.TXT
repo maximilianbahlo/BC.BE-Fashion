@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=23.11.17;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVDACH10.00.00.19421;
+    Version List=NAVDACH11.00;
   }
   PROPERTIES
   {
@@ -125,15 +125,9 @@
                                   Position[71] := 0;
 
                                 FOR i := 1000 TO 1099 DO BEGIN
-                                  IF i IN [1012,1015,1017,1018,1019,1016,1020,1021] THEN
+                                  IF i IN [1011,1012,1015,1017,1018,1019,1016,1020,1021] THEN
                                     IF Position[i] < 0 THEN BEGIN
                                       Position[1000] := Position[1000] - Position[i];
-                                      Position[i] := 0;
-                                    END;
-                                  IF i = 1011 THEN
-                                    IF Position[i] < 0 THEN BEGIN
-                                      Position[1000] := Position[1000] - Position[i];
-                                      Position[1090] := Position[1090] + Position[i];
                                       Position[i] := 0;
                                     END;
                                   IF i IN [1060,1061,1083,1065,1066,1082,1087,1089,1064,1062,1063] THEN
@@ -190,6 +184,8 @@
                   Name=StartingDate;
                   CaptionML=[DEU=Startdatum;
                              ENU=Starting Date];
+                  ToolTipML=[DEU=Gibt das Datum an, ab dem Informationen für den Bericht oder die Stapelverarbeitung verarbeitet werden.;
+                             ENU=Specifies the date from which the report or batch job processes information.];
                   ApplicationArea=#Basic,#Suite;
                   SourceExpr=Startingdate;
                   OnValidate=VAR
@@ -222,6 +218,8 @@
                   Name=EndingDate;
                   CaptionML=[DEU=Enddatum;
                              ENU=Ending Date];
+                  ToolTipML=[DEU=Gibt das letzte Datum an, für das der Bericht Daten enthält.;
+                             ENU=Specifies the last date that the report includes data for.];
                   ApplicationArea=#Basic,#Suite;
                   SourceExpr=Endingdate;
                   OnValidate=VAR
@@ -254,6 +252,8 @@
                   Name=IncludeVATEntries;
                   CaptionML=[DEU=MwSt.-Posten einschließen;
                              ENU=Include VAT Entries];
+                  ToolTipML=[DEU=Gibt an, ob der Bericht MwSt.-Posten, die vor dem angegebenen Zeitraum angefallen sind, enthalten soll.;
+                             ENU=Specifies if you want to include VAT entries from before the specified time period in the report.];
                   OptionCaptionML=[DEU=Offen,Geschlossen,Offen und geschlossen;
                                    ENU=Open,Closed,Open and Closed];
                   ApplicationArea=#Basic,#Suite;
@@ -263,6 +263,8 @@
                   Name=PeriodSelection;
                   CaptionML=[DEU=MwSt.-Posten einschließen;
                              ENU=Include VAT Entries];
+                  ToolTipML=[DEU=Gibt an, ob der Bericht MwSt.-Posten, die vor dem angegebenen Zeitraum angefallen sind, enthalten soll.;
+                             ENU=Specifies if you want to include VAT entries from before the specified time period in the report.];
                   OptionCaptionML=[DEU=Vor und innerhalb Periode,Innerhalb Periode;
                                    ENU=Before and Within Period,Within Period];
                   ApplicationArea=#Basic,#Suite;
@@ -272,6 +274,8 @@
                   Name=ReportingType;
                   CaptionML=[DEU=Berichtstyp;
                              ENU=Reporting Type];
+                  ToolTipML=[DEU=Gibt an, ob diese MwSt.-Abrechnung den vierteljährlichen Bericht, den monatlichen Bericht oder einen Bericht zu einer anderen Periode darstellt.;
+                             ENU=Specifies if this VAT statement is the quarterly report, monthly report, or if it applies to another period.];
                   OptionCaptionML=[DEU=Quartal,Monat,Definierte Periode;
                                    ENU=Quarter,Month,Defined period];
                   ApplicationArea=#Basic,#Suite;
@@ -288,6 +292,8 @@
                   Name=CheckPositions;
                   CaptionML=[DEU=Positionen prüfen;
                              ENU=Check Positions];
+                  ToolTipML=[DEU=Gibt an, ob Sie die Positionen der MwSt.-Abrechnung während des Exports überprüfen möchten.;
+                             ENU=Specifies that you want to verify the positions of the VAT statement during the export.];
                   ApplicationArea=#Basic,#Suite;
                   SourceExpr=CheckPositions }
 
@@ -295,6 +301,8 @@
                   Name=RoundToWholeNumbers;
                   CaptionML=[DEU=Auf ganze Zahlen runden;
                              ENU=Round to Whole Numbers];
+                  ToolTipML=[DEU=Gibt an, ob die im Bericht enthaltenen Beträge auf ganze Zahlen gerundet werden sollen.;
+                             ENU=Specifies if you want the amounts in the report to be rounded to whole numbers.];
                   ApplicationArea=#Basic,#Suite;
                   SourceExpr=PrintInWholeNumbers }
 
@@ -302,6 +310,8 @@
                   Name=SurplusUsedToPayDues;
                   CaptionML=[DEU=Für Zahlung von Verbindlichkeiten genutzter Überschuss;
                              ENU=Surplus Used to Pay Dues];
+                  ToolTipML=[DEU=Gibt an, ob ein möglicher Überschuss zur Deckung anderer Verbindlichkeiten verwendet werden soll.;
+                             ENU=Specifies if you want to use a potential surplus to cover other charges.];
                   ApplicationArea=#Basic,#Suite;
                   SourceExpr=UseARE }
 
@@ -309,6 +319,8 @@
                   Name=AdditionalInvoicesSentViaMail;
                   CaptionML=[DEU=Weitere per Post geschickte Rechnungen;
                              ENU=Additional Invoices sent via Mail];
+                  ToolTipML=[DEU=Gibt an, ob Sie zusätzliche Informationen senden möchten.;
+                             ENU=Specifies if you want to send additional information.];
                   ApplicationArea=#Basic,#Suite;
                   SourceExpr=UseREPO }
 
@@ -316,6 +328,8 @@
                   Name=NumberPar6Abs1;
                   CaptionML=[DEU=Nummer Art. 6 Abs. 1;
                              ENU=Number Art. 6 Abs. 1];
+                  ToolTipML=[DEU="Gibt die Nummer gemäß ⌡15;6 Absatz 1 an, wenn Sie steuerfreie Einnahmen ohne Vorsteuerabzug (Position 020) geltend machen möchten.";
+                             ENU=Specifies the number according to 6 section 1 if you want to claim tax-free revenues without input tax reduction (position 020).];
                   ApplicationArea=#Basic,#Suite;
                   Numeric=Yes;
                   BlankZero=Yes;

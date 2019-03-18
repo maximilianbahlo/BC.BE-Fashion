@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.11.16;
+    Date=21.12.17;
     Time=12:00:00;
-    Version List=NAVW110.00.00.14199;
+    Version List=NAVW111.00.00.19846;
   }
   PROPERTIES
   {
@@ -296,18 +296,6 @@
                                                    CaptionML=[DEU=Version Number;
                                                               ENU=Version Number];
                                                    Description=Version number of the sales order detail. }
-    { 48  ;   ;OwningBusinessUnit  ;GUID          ;ExternalName=owningbusinessunit;
-                                                   ExternalType=Uniqueidentifier;
-                                                   ExternalAccess=Read;
-                                                   CaptionML=[DEU=Owning Business Unit;
-                                                              ENU=Owning Business Unit];
-                                                   Description=Unique identifier of the business unit that owns the order product. }
-    { 49  ;   ;OwningUser          ;GUID          ;ExternalName=owninguser;
-                                                   ExternalType=Uniqueidentifier;
-                                                   ExternalAccess=Read;
-                                                   CaptionML=[DEU=Owning User;
-                                                              ENU=Owning User];
-                                                   Description=Unique identifier of the user who owns the order product. }
     { 50  ;   ;SalesOrderIsPriceLocked;Boolean    ;ExternalName=salesorderispricelocked;
                                                    ExternalType=Boolean;
                                                    ExternalAccess=Read;

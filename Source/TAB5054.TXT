@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=15.09.15;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW19.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -13,46 +13,22 @@
                Cont@1001 : Record 5050;
              BEGIN
                IF "No." <> '' THEN BEGIN
-                 ContBusRel.SETRANGE("Contact No.","Contact No.");
-                 ContBusRel.SETRANGE("Link to Table","Link to Table");
-                 IF ContBusRel.FINDFIRST THEN
+                 IF ContBusRel.FindByContact("Link to Table","Contact No.") THEN
                    ERROR(
                      Text000,
                      Cont.TABLECAPTION,"Contact No.",TABLECAPTION,"Link to Table",ContBusRel."No.");
 
-                 ContBusRel.RESET;
-                 ContBusRel.SETCURRENTKEY("Link to Table","No.");
-                 ContBusRel.SETRANGE("Link to Table","Link to Table");
-                 ContBusRel.SETRANGE("No.","No.");
-                 IF ContBusRel.FINDFIRST THEN
-                   ERROR(
-                     Text000,
-                     "Link to Table","No.",TABLECAPTION,Cont.TABLECAPTION,ContBusRel."Contact No.");
+                 IF ContBusRel.FindByRelation("Link to Table","No.") THEN
+                   IF GetContactBusinessRelation(ContBusRel) THEN
+                     ERROR(
+                       Text000,
+                       "Link to Table","No.",TABLECAPTION,Cont.TABLECAPTION,ContBusRel."Contact No.");
 
                  ContBusRel.RESET;
                  ContBusRel.SETRANGE("Contact No.","Contact No.");
                  ContBusRel.SETRANGE("Business Relation Code","Business Relation Code");
                  ContBusRel.SETRANGE("No.",'');
                  ContBusRel.DELETEALL;
-               END;
-
-               TouchContact("Contact No.");
-             END;
-
-    OnModify=BEGIN
-               TouchContact("Contact No.");
-             END;
-
-    OnDelete=BEGIN
-               TouchContact("Contact No.");
-             END;
-
-    OnRename=BEGIN
-               IF xRec."Contact No." = "Contact No." THEN
-                 TouchContact("Contact No.")
-               ELSE BEGIN
-                 TouchContact("Contact No.");
-                 TouchContact(xRec."Contact No.");
                END;
              END;
 
@@ -141,12 +117,45 @@
       Text001@1001 : TextConst 'DEU=%1 %2 wird verwendet, wenn ein %3 mit einem %4 verknüpft wird.;ENU=%1 %2 is used when a %3 is linked with a %4.';
       Cont@1002 : Record 5050;
 
-    LOCAL PROCEDURE TouchContact@1(ContactNo@1000 : Code[20]);
+    LOCAL PROCEDURE GetContactBusinessRelation@2(ContactBusinessRelation@1000 : Record 5054) : Boolean;
+    VAR
+      Customer@1001 : Record 18;
+      Vendor@1002 : Record 23;
+      BankAccount@1003 : Record 270;
     BEGIN
-      Cont.LOCKTABLE;
-      Cont.GET(ContactNo);
-      Cont."Last Date Modified" := TODAY;
-      Cont.MODIFY;
+      CASE ContactBusinessRelation."Link to Table" OF
+        ContactBusinessRelation."Link to Table"::"Bank Account":
+          EXIT(BankAccount.GET(ContactBusinessRelation."No."));
+        ContactBusinessRelation."Link to Table"::Customer:
+          EXIT(Customer.GET(ContactBusinessRelation."No."));
+        ContactBusinessRelation."Link to Table"::Vendor:
+          EXIT(Vendor.GET(ContactBusinessRelation."No."));
+      END;
+    END;
+
+    PROCEDURE FindByContact@3(LinkType@1000 : Option;ContactNo@1001 : Code[20]) : Boolean;
+    BEGIN
+      RESET;
+      SETCURRENTKEY("Link to Table","Contact No.");
+      SETRANGE("Link to Table",LinkType);
+      SETRANGE("Contact No.",ContactNo);
+      EXIT(FINDFIRST);
+    END;
+
+    PROCEDURE FindByRelation@4(LinkType@1000 : Option;LinkNo@1001 : Code[20]) : Boolean;
+    BEGIN
+      RESET;
+      SETCURRENTKEY("Link to Table","No.");
+      SETRANGE("Link to Table",LinkType);
+      SETRANGE("No.",LinkNo);
+      EXIT(FINDFIRST);
+    END;
+
+    PROCEDURE GetContactNo@1(LinkType@1000 : Option;LinkNo@1001 : Code[20]) : Code[20];
+    BEGIN
+      IF FindByRelation(LinkType,LinkNo) THEN
+        EXIT("Contact No.");
+      EXIT('');
     END;
 
     BEGIN

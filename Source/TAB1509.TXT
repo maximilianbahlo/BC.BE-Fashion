@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=15.09.15;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW19.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -43,6 +43,7 @@
   CODE
   {
 
+    [External]
     PROCEDURE MakeEventResponseIndependent@8(Type@1003 : Option;FunctionName@1004 : Code[128]);
     VAR
       WorkflowEvent@1000 : Record 1520;

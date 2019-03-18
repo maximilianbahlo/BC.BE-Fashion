@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -34,14 +34,14 @@
                            ENU=Chart Name];
                 ToolTipML=[DEU=Gibt den Namen des Diagramms an.;
                            ENU=Specifies the name of the chart.];
-                ApplicationArea=#Basic,#Suite;
+                ApplicationArea=#Basic,#Suite,#Invoicing;
                 SourceExpr="Chart Name";
                 Editable=False }
 
     { 1   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt an, dass das Diagramm aktiviert ist.;
                            ENU=Specifies that the chart is enabled.];
-                ApplicationArea=#Basic,#Suite;
+                ApplicationArea=#Basic,#Suite,#Invoicing;
                 SourceExpr=Enabled }
 
   }

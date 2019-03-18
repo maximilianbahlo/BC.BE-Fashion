@@ -2,28 +2,30 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
     Editable=No;
-    CaptionML=[DEU=Unterstützte Einrichtung;
+    CaptionML=[DEU=Unterstütztes Setup;
                ENU=Assisted Setup];
     InsertAllowed=No;
     DeleteAllowed=No;
     ModifyAllowed=No;
     LinksAllowed=No;
-    SourceTable=Table1803;
-    SourceTableView=SORTING(Order,Visible)
-                    WHERE(Visible=FILTER(Yes),
+    SourceTable=Table1808;
+    SourceTableView=WHERE(Visible=FILTER(Yes),
                           Assisted Setup Page ID=FILTER(<>0));
     PageType=List;
+    SourceTableTemporary=Yes;
     RefreshOnActivate=Yes;
     ShowFilter=No;
     OnOpenPage=BEGIN
-                 Initialize;
+                 OnRegisterAssistedSetup(Rec);
+                 SETCURRENTKEY("External Assisted Setup",Order);
+                 ASCENDING(TRUE);
                END;
 
     OnAfterGetRecord=BEGIN
@@ -39,13 +41,13 @@
                       ShortCutKey=Return;
                       CaptionML=[DEU=Einrichtung starten;
                                  ENU=Start Setup];
-                      ToolTipML=[DEU=Beginnen Sie mit dem Einrichten der ausgewählten Funktion. Sie werden durch eine oder mehrere Seiten geleitet, auf denen Sie Informationen eingeben müssen, um Elemente einzurichten und auszuführen.;
-                                 ENU=Start setting up the selected functionality. You will be guided through one or more pages where you need to fill in information to get things up an running.];
+                      ToolTipML=[DEU=Startet das unterstützte Setup.;
+                                 ENU=Start the assisted setup guide.];
                       ApplicationArea=#Basic,#Suite;
                       Image=Setup;
                       Scope=Repeater;
                       OnAction=BEGIN
-                                 Run;
+                                 RunAssistedSetup;
                                END;
                                 }
     }
@@ -60,20 +62,24 @@
                 GroupType=Repeater }
 
     { 3   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Namen an.;
+                           ENU=Specifies the name.];
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr=Name;
                 OnLookup=BEGIN
-                           Run;
+                           RunAssistedSetup;
                            CurrPage.UPDATE(FALSE);
                          END;
                           }
 
     { 4   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt an, ob das Setup abgeschlossen ist.;
+                           ENU=Specifies if the setup is completed.];
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr=Status;
                 StyleExpr=StyleText;
                 OnLookup=BEGIN
-                           Run;
+                           RunAssistedSetup;
                            CurrPage.UPDATE(FALSE);
                          END;
                           }
@@ -87,8 +93,6 @@
     LOCAL PROCEDURE SetStyle@1();
     BEGIN
       CASE Status OF
-        Status::"Not Completed":
-          StyleText := 'Standard';
         Status::Completed:
           StyleText := 'Favorable';
         ELSE

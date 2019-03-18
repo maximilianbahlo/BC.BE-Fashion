@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -31,6 +31,7 @@
       MoveEntries@1005 : Codeunit 361;
       DocumentDeletionErr@1006 : TextConst '@@@=%1 - Posting Date;DEU=Sie können keine gebuchten Verkaufsbelege löschen, die nach dem %1 gebucht wurden. \\Das Datum wird anhand des Felds "Löschen des Belegs zulassen vor" im Fenster "Debitoren & Verkauf Einrichtung" definiert.;ENU=You cannot delete posted sales documents that are posted after %1. \\The date is defined by the Allow Document Deletion Before field in the Sales & Receivables Setup window.';
 
+    [External]
     PROCEDURE DeleteHeader@18(SalesHeader@1000 : Record 36;VAR SalesShptHeader@1001 : Record 110;VAR SalesInvHeader@1002 : Record 112;VAR SalesCrMemoHeader@1003 : Record 114;VAR ReturnRcptHeader@1004 : Record 6660;VAR SalesInvHeaderPrePmt@1006 : Record 112;VAR SalesCrMemoHeaderPrePmt@1005 : Record 114);
     VAR
       SalesInvLine@1007 : Record 113;
@@ -104,6 +105,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE DeleteSalesShptLines@1(SalesShptHeader@1000 : Record 110);
     BEGIN
       SalesShptLine.SETRANGE("Document No.",SalesShptHeader."No.");
@@ -118,6 +120,7 @@
       MoveEntries.MoveDocRelatedEntries(DATABASE::"Sales Shipment Header",SalesShptHeader."No.");
     END;
 
+    [External]
     PROCEDURE DeleteSalesInvLines@2(SalesInvHeader@1000 : Record 112);
     BEGIN
       SalesInvLine.SETRANGE("Document No.",SalesInvHeader."No.");
@@ -130,6 +133,7 @@
       MoveEntries.MoveDocRelatedEntries(DATABASE::"Sales Invoice Header",SalesInvHeader."No.");
     END;
 
+    [External]
     PROCEDURE DeleteSalesCrMemoLines@3(SalesCrMemoHeader@1000 : Record 114);
     BEGIN
       SalesCrMemoLine.SETRANGE("Document No.",SalesCrMemoHeader."No.");
@@ -143,6 +147,7 @@
       MoveEntries.MoveDocRelatedEntries(DATABASE::"Sales Cr.Memo Header",SalesCrMemoHeader."No.");
     END;
 
+    [External]
     PROCEDURE DeleteSalesRcptLines@5800(ReturnRcptHeader@1000 : Record 6660);
     BEGIN
       SalesRcptLine.SETRANGE("Document No.",ReturnRcptHeader."No.");
@@ -157,6 +162,7 @@
       MoveEntries.MoveDocRelatedEntries(DATABASE::"Return Receipt Header",ReturnRcptHeader."No.");
     END;
 
+    [External]
     PROCEDURE InitDeleteHeader@19(SalesHeader@1000 : Record 36;VAR SalesShptHeader@1001 : Record 110;VAR SalesInvHeader@1002 : Record 112;VAR SalesCrMemoHeader@1003 : Record 114;VAR ReturnRcptHeader@1004 : Record 6660;VAR SalesInvHeaderPrePmt@1006 : Record 112;VAR SalesCrMemoHeaderPrePmt@1005 : Record 114;SourceCode@1008 : Code[10]);
     VAR
       SalesSetup@1007 : Record 311;
@@ -251,6 +257,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE IsDocumentDeletionAllowed@4(PostingDate@1001 : Date);
     VAR
       SalesSetup@1000 : Record 311;

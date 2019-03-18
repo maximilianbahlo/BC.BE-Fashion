@@ -2,13 +2,13 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=21.12.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00.00.19846;
   }
   PROPERTIES
   {
-    CaptionML=[DEU=Arbeitszeittabelle für Manager - Archivübersicht;
+    CaptionML=[DEU=Arbeitszeitnachweis für Manager - Archivübersicht;
                ENU=Manager Time Sheet Arc. List];
     InsertAllowed=No;
     ModifyAllowed=No;
@@ -27,9 +27,9 @@
                       ActionContainerType=ActionItems }
       { 5       ;1   ;Action    ;
                       ShortCutKey=Return;
-                      CaptionML=[DEU=Arbeitszeittabelle an&zeigen;
+                      CaptionML=[DEU=&Arbeitszeitnachweis anzeigen;
                                  ENU=&View Time Sheet];
-                      ToolTipML=[DEU=Öffnet die Arbeitszeittabelle.;
+                      ToolTipML=[DEU=Öffnet den Arbeitszeitnachweis.;
                                  ENU=Open the time sheet.];
                       ApplicationArea=#Jobs;
                       Promoted=Yes;
@@ -43,12 +43,15 @@
       { 7       ;    ;ActionContainer;
                       ActionContainerType=RelatedInformation }
       { 8       ;1   ;ActionGroup;
-                      CaptionML=[DEU=Arbei&tszeittabelle;
+                      CaptionML=[DEU=&Arbeitszeitnachweis;
                                  ENU=&Time Sheet];
                       Image=Timesheet }
       { 9       ;2   ;Action    ;
                       CaptionML=[DEU=Be&merkungen;
                                  ENU=Co&mments];
+                      ToolTipML=[DEU=Zeigen Sie Bemerkungen an, oder fügen Sie sie dem Datensatz hinzu.;
+                                 ENU=View or add comments for the record.];
+                      ApplicationArea=#Advanced;
                       RunObject=Page 963;
                       RunPageLink=No.=FIELD(No.),
                                   Time Sheet Line No.=CONST(0);
@@ -73,25 +76,25 @@
                 GroupType=Repeater }
 
     { 11  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt die Nummer der archivierten Arbeitszeittabelle an.;
-                           ENU=Specifies the number of the archived time sheet.];
+                ToolTipML=[DEU=Gibt die Nummer des beteiligten Postens oder Datensatz entsprechend der festgelegten Nummernserie an.;
+                           ENU=Specifies the number of the involved entry or record, according to the specified number series.];
                 ApplicationArea=#Jobs;
                 SourceExpr="No." }
 
     { 2   ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt das Startdatum für die archivierte Arbeitszeittabelle an.;
+                ToolTipML=[DEU=Gibt das Startdatum für den archivierten Arbeitszeitnachweis an.;
                            ENU=Specifies the start date for the archived time sheet.];
                 ApplicationArea=#Jobs;
                 SourceExpr="Starting Date" }
 
     { 4   ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt das Enddatum für eine archivierte Arbeitszeittabelle an.;
+                ToolTipML=[DEU=Gibt das Enddatum für einen archivierten Arbeitszeitnachweis an.;
                            ENU=Specifies the end date for an archived time sheet.];
                 ApplicationArea=#Jobs;
                 SourceExpr="Ending Date" }
 
     { 6   ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt die Liste der Ressourcennummern an, die einer archivierten Arbeitszeittabelle zugeordnet sind.;
+                ToolTipML=[DEU=Gibt die Liste der Ressourcennummern an, die einem archivierten Arbeitszeitnachweis zugeordnet sind.;
                            ENU=Specifies the list of resource numbers associated with an archived time sheet.];
                 ApplicationArea=#Jobs;
                 SourceExpr="Resource No." }

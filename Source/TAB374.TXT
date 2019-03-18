@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=04.08.17;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00.00.17972;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -76,6 +76,16 @@
                                                    CaptionML=[DEU=Budgetierter Betrag;
                                                               ENU=Budgeted Amount];
                                                    AutoFormatType=1 }
+    { 14  ;   ;Income/Balance      ;Option        ;CaptionML=[DEU=GuV/Bilanz;
+                                                              ENU=Income/Balance];
+                                                   OptionCaptionML=[DEU=" ,GuV,Bilanz";
+                                                                    ENU=" ,Income Statement,Balance Sheet"];
+                                                   OptionString=[ ,Income Statement,Balance Sheet] }
+    { 15  ;   ;Account Category    ;Option        ;CaptionML=[DEU=Kontokategorie;
+                                                              ENU=Account Category];
+                                                   OptionCaptionML=[DEU=" ,Anlagen,Verbindlichkeiten,Eigenkapital,Einnahmen,Wareneinsatz,Ausgaben";
+                                                                    ENU=" ,Assets,Liabilities,Equity,Income,Cost of Goods Sold,Expense"];
+                                                   OptionString=[ ,Assets,Liabilities,Equity,Income,Cost of Goods Sold,Expense] }
   }
   KEYS
   {

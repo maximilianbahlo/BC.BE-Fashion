@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -21,16 +21,19 @@
       ExpectedValueErr@1004 : TextConst 'DEU=Der erwartete Wert muss eine Ganzzahl sein oder ein URL-Pfad, der %2 in %1 enthält.;ENU=Expected value should be an integer or url path containing %2 in %1.';
       RefreshTxt@1003 : TextConst 'DEU=Aktualisieren;ENU=refresh';
 
+    [External]
     PROCEDURE GetSignupURL@17() : Text[250];
     BEGIN
       EXIT('http://go.microsoft.com/fwlink/p/?LinkId=401462');
     END;
 
+    [External]
     PROCEDURE GetTermsOfUseURL@1() : Text[250];
     BEGIN
       EXIT('http://go.microsoft.com/fwlink/?LinkID=389042');
     END;
 
+    [External]
     PROCEDURE GetMSL_URL@5() : Text[250];
     VAR
       SocialListeningSetup@1000 : Record 870;
@@ -42,16 +45,19 @@
       END;
     END;
 
+    [External]
     PROCEDURE GetMSLAppURL@15() : Text[250];
     BEGIN
       EXIT(STRSUBSTNO('%1/app/%2/',GetMSL_URL,GetMSLSubscriptionID));
     END;
 
+    [External]
     PROCEDURE MSLUsersURL@16() : Text;
     BEGIN
       EXIT(STRSUBSTNO('%1/settings/%2/?locale=%3#page:users',GetMSL_URL,GetMSLSubscriptionID,GetLanguage));
     END;
 
+    [External]
     PROCEDURE MSLSearchItemsURL@2() : Text;
     BEGIN
       EXIT(STRSUBSTNO('%1/app/%2/?locale=%3#search:topics',GetMSL_URL,GetMSLSubscriptionID,GetLanguage));
@@ -62,11 +68,13 @@
       EXIT(STRSUBSTNO('%1/widgetapi/%2/authenticate.htm?lang=%3',GetMSL_URL,GetMSLSubscriptionID,GetLanguage));
     END;
 
+    [External]
     PROCEDURE MSLAuthenticationStatusURL@4() : Text;
     BEGIN
       EXIT(STRSUBSTNO('%1/widgetapi/%2/auth_status.htm?lang=%3',GetMSL_URL,GetMSLSubscriptionID,GetLanguage));
     END;
 
+    [External]
     PROCEDURE GetAuthenticationWidget@12(SearchTopic@1000 : Text) : Text;
     BEGIN
       EXIT(
@@ -110,16 +118,19 @@
       EXIT(FORMAT(TODAY,0,9));
     END;
 
+    [External]
     PROCEDURE GetAuthenticationConectionErrorMsg@10() : Text;
     BEGIN
       EXIT(STRSUBSTNO(FailedToConnectTxt,MslProductNameTxt,GetRefreshLink,PRODUCTNAME.FULL));
     END;
 
+    [External]
     PROCEDURE GetAuthenticationUserErrorMsg@11() : Text;
     BEGIN
       EXIT(STRSUBSTNO(HasNotBeenAuthenticatedTxt,MslProductNameTxt,GetAuthenticationLink,GetRefreshLink));
     END;
 
+    [External]
     PROCEDURE GetCustFactboxVisibility@7(Cust@1000 : Record 18;VAR MSLSetupVisibilty@1001 : Boolean;VAR MSLVisibility@1002 : Boolean);
     VAR
       SocialListeningSetup@1005 : Record 870;
@@ -132,6 +143,7 @@
         MSLVisibility := FindSearchTopic("Source Type"::Customer,Cust."No.") AND ("Search Topic" <> '') AND MSLSetupVisibilty;
     END;
 
+    [External]
     PROCEDURE GetVendFactboxVisibility@9(Vend@1000 : Record 23;VAR MSLSetupVisibilty@1001 : Boolean;VAR MSLVisibility@1002 : Boolean);
     VAR
       SocialListeningSetup@1005 : Record 870;
@@ -144,18 +156,25 @@
         MSLVisibility := FindSearchTopic("Source Type"::Vendor,Vend."No.") AND ("Search Topic" <> '') AND MSLSetupVisibilty;
     END;
 
+    [External]
     PROCEDURE GetItemFactboxVisibility@14(Item@1000 : Record 27;VAR MSLSetupVisibilty@1001 : Boolean;VAR MSLVisibility@1002 : Boolean);
     VAR
       SocialListeningSetup@1005 : Record 870;
       SocialListeningSearchTopic@1004 : Record 871;
     BEGIN
-      WITH SocialListeningSetup DO
-        MSLSetupVisibilty := GET AND "Show on Items" AND "Accept License Agreement" AND ("Solution ID" <> '');
+      IF NOT SocialListeningSetup.GET THEN
+        MSLSetupVisibilty := FALSE
+      ELSE
+        MSLSetupVisibilty := SocialListeningSetup."Show on Items" AND
+          SocialListeningSetup."Accept License Agreement" AND (SocialListeningSetup."Solution ID" <> '');
 
-      WITH SocialListeningSearchTopic DO
-        MSLVisibility := FindSearchTopic("Source Type"::Item,Item."No.") AND ("Search Topic" <> '') AND MSLSetupVisibilty;
+      IF NOT SocialListeningSearchTopic.FindSearchTopic(SocialListeningSearchTopic."Source Type"::Item,Item."No.") THEN
+        MSLVisibility := FALSE
+      ELSE
+        MSLVisibility := (SocialListeningSearchTopic."Search Topic" <> '') AND MSLSetupVisibilty;
     END;
 
+    [External]
     PROCEDURE ConvertURLToID@13(URL@1000 : Text;where@1006 : Text) : Text[250];
     VAR
       i@1001 : Integer;
@@ -188,6 +207,7 @@
     END;
 
     [EventSubscriber(Table,1400,OnRegisterServiceConnection)]
+    [External]
     PROCEDURE HandleMSERegisterServiceConnection@19(VAR ServiceConnection@1003 : Record 1400);
     VAR
       SocialListeningSetup@1001 : Record 870;
@@ -209,6 +229,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE CheckURLPath@20(URL@1000 : Text;where@1001 : Text);
     VAR
       IntegerValue@1002 : Integer;

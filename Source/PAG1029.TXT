@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.08.17;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00.00.18197;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -135,12 +135,14 @@
       DetailLevel@1001 : 'All,Per Job,Per Job Task,Per Job Planning Line';
       ShowDetails@1006 : Boolean;
 
+    [External]
     PROCEDURE SetPrJob@1(Job@1000 : Record 167);
     BEGIN
       DetailLevel := DetailLevel::"Per Job";
       JobNo := Job."No.";
     END;
 
+    [External]
     PROCEDURE SetPrJobTask@2(JobTask@1000 : Record 1001);
     BEGIN
       DetailLevel := DetailLevel::"Per Job Task";
@@ -148,6 +150,7 @@
       JobTaskNo := JobTask."Job Task No.";
     END;
 
+    [External]
     PROCEDURE SetPrJobPlanningLine@3(JobPlanningLine@1000 : Record 1003);
     BEGIN
       DetailLevel := DetailLevel::"Per Job Planning Line";

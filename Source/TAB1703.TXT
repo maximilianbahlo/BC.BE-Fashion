@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -23,22 +23,22 @@
                                                    CaptionML=[DEU=Sachkonto;
                                                               ENU=G/L Account];
                                                    NotBlank=Yes }
-    { 3   ;   ;Gen. Bus. Posting Group;Code10     ;TableRelation="Gen. Business Posting Group";
+    { 3   ;   ;Gen. Bus. Posting Group;Code20     ;TableRelation="Gen. Business Posting Group";
                                                    CaptionML=[DEU=Geschäftsbuchungsgruppe;
                                                               ENU=Gen. Bus. Posting Group] }
-    { 4   ;   ;Gen. Prod. Posting Group;Code10    ;TableRelation="Gen. Product Posting Group";
+    { 4   ;   ;Gen. Prod. Posting Group;Code20    ;TableRelation="Gen. Product Posting Group";
                                                    CaptionML=[DEU=Produktbuchungsgruppe;
                                                               ENU=Gen. Prod. Posting Group] }
-    { 5   ;   ;VAT Bus. Posting Group;Code10      ;TableRelation="VAT Business Posting Group";
+    { 5   ;   ;VAT Bus. Posting Group;Code20      ;TableRelation="VAT Business Posting Group";
                                                    CaptionML=[DEU=MwSt.-Geschäftsbuchungsgruppe;
                                                               ENU=VAT Bus. Posting Group] }
-    { 6   ;   ;VAT Prod. Posting Group;Code10     ;TableRelation="VAT Product Posting Group";
+    { 6   ;   ;VAT Prod. Posting Group;Code20     ;TableRelation="VAT Product Posting Group";
                                                    CaptionML=[DEU=MwSt.-Produktbuchungsgruppe;
                                                               ENU=VAT Prod. Posting Group] }
     { 7   ;   ;Tax Area Code       ;Code20        ;TableRelation="Tax Area";
                                                    CaptionML=[DEU=Steuergebietscode;
                                                               ENU=Tax Area Code] }
-    { 8   ;   ;Tax Group Code      ;Code10        ;TableRelation="Tax Group";
+    { 8   ;   ;Tax Group Code      ;Code20        ;TableRelation="Tax Group";
                                                    CaptionML=[DEU=Steuergruppencode;
                                                               ENU=Tax Group Code] }
     { 9   ;   ;Tax Liable          ;Boolean       ;CaptionML=[DEU=Steuerpflichtig;
@@ -109,6 +109,7 @@
   CODE
   {
 
+    [External]
     PROCEDURE PrepareSales@1(SalesLine@1000 : Record 37;DocumentNo@1001 : Code[20]);
     VAR
       DeferralUtilities@1002 : Codeunit 1720;
@@ -137,6 +138,7 @@
       "Document No." := DocumentNo;
     END;
 
+    [External]
     PROCEDURE ReverseAmounts@2();
     BEGIN
       Amount := -Amount;
@@ -145,6 +147,7 @@
       "Sales/Purch Amount (LCY)" := -"Sales/Purch Amount (LCY)";
     END;
 
+    [External]
     PROCEDURE PreparePurch@3(PurchLine@1000 : Record 39;DocumentNo@1001 : Code[20]);
     VAR
       DeferralUtilities@1002 : Codeunit 1720;

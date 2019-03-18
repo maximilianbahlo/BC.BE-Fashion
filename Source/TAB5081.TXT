@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=07.09.12;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW17.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -38,6 +38,7 @@
   CODE
   {
 
+    [External]
     PROCEDURE IncludesMeeting@1(ActivityCode@1000 : Code[10]) : Boolean;
     VAR
       ActivityStep@1001 : Record 5082;

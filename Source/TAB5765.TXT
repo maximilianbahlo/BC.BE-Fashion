@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=28.12.14;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW18.00,FN7.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -41,10 +41,9 @@
                                                    Editable=No }
     { 4   ;   ;Source Document     ;Option        ;CaptionML=[DEU=Herkunftsbeleg;
                                                               ENU=Source Document];
-                                                   OptionCaptionML=[DEU=,Auftrag,,,Verkaufsreklamation,Bestellung,,,Einkaufsreklamation,Eingeh. Umlagerung,Ausgeh. Umlagerung,FA-Verbrauch,FA-Istmeldung,Serviceauftrag,,,,,,,Verbrauch für Montage,Montageauftrag,,,,,Avis;
-                                                                    ENU=,Sales Order,,,Sales Return Order,Purchase Order,,,Purchase Return Order,Inbound Transfer,Outbound Transfer,Prod. Consumption,Prod. Output,Service Order,,,,,,,Assembly Consumption,Assembly Order,,,,,Advice];
-                                                   OptionString=,Sales Order,,,Sales Return Order,Purchase Order,,,Purchase Return Order,Inbound Transfer,Outbound Transfer,Prod. Consumption,Prod. Output,Service Order,,,,,,,Assembly Consumption,Assembly Order,,,,,Advice;
-                                                   Description=FN Option "Advice" added;
+                                                   OptionCaptionML=[DEU=,Auftrag,,,Verkaufsreklamation,Bestellung,,,Einkaufsreklamation,Eingeh. Umlagerung,Ausgeh. Umlagerung,FA-Verbrauch,FA-Istmeldung,Serviceauftrag,,,,,,,Verbrauch für Montage,Montageauftrag;
+                                                                    ENU=,Sales Order,,,Sales Return Order,Purchase Order,,,Purchase Return Order,Inbound Transfer,Outbound Transfer,Prod. Consumption,Prod. Output,Service Order,,,,,,,Assembly Consumption,Assembly Order];
+                                                   OptionString=,Sales Order,,,Sales Return Order,Purchase Order,,,Purchase Return Order,Inbound Transfer,Outbound Transfer,Prod. Consumption,Prod. Output,Service Order,,,,,,,Assembly Consumption,Assembly Order;
                                                    Editable=No }
     { 5   ;   ;Document Status     ;Option        ;CaptionML=[DEU=Belegstatus;
                                                               ENU=Document Status];
@@ -106,10 +105,6 @@
                                                    Editable=No }
     { 41  ;   ;Completely Handled  ;Boolean       ;CaptionML=[DEU=Vollständig durchgeführt;
                                                               ENU=Completely Handled] }
-    { 5079294;;Currency Code       ;Code10        ;TableRelation=Currency;
-                                                   CaptionML=[DEU=Währungscode;
-                                                              ENU=Currency Code];
-                                                   Description=FN }
   }
   KEYS
   {
@@ -125,6 +120,22 @@
   }
   CODE
   {
+
+    [External]
+    PROCEDURE DeleteRequest@2(SourceType@1002 : Integer;SourceSubtype@1001 : Integer;SourceNo@1000 : Code[20]);
+    BEGIN
+      SetSourceFilter(SourceType,SourceSubtype,SourceNo);
+      IF NOT ISEMPTY THEN
+        DELETEALL;
+    END;
+
+    [External]
+    PROCEDURE SetSourceFilter@1(SourceType@1000 : Integer;SourceSubtype@1001 : Integer;SourceNo@1002 : Code[20]);
+    BEGIN
+      SETRANGE("Source Type",SourceType);
+      SETRANGE("Source Subtype",SourceSubtype);
+      SETRANGE("Source No.",SourceNo);
+    END;
 
     BEGIN
     END.

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -23,6 +23,8 @@
     { 3   ;   ;User ID             ;Code50        ;TableRelation=User."User Name";
                                                    CaptionML=[DEU=Benutzer-ID;
                                                               ENU=User ID] }
+    { 40  ;   ;Invoicing           ;Boolean       ;CaptionML=[DEU=Fakturierung;
+                                                              ENU=Invoicing] }
     { 100 ;   ;Basic               ;Boolean       ;CaptionML=[DEU=Standard;
                                                               ENU=Basic] }
     { 200 ;   ;Suite               ;Boolean       ;CaptionML=[DEU=Suite;
@@ -33,6 +35,50 @@
                                                               ENU=Jobs] }
     { 500 ;   ;Fixed Assets        ;Boolean       ;CaptionML=[DEU=Anlagen;
                                                               ENU=Fixed Assets] }
+    { 600 ;   ;Location            ;Boolean       ;CaptionML=[DEU=Lagerort;
+                                                              ENU=Location] }
+    { 700 ;   ;BasicHR             ;Boolean       ;CaptionML=[DEU=BasicHR;
+                                                              ENU=BasicHR] }
+    { 800 ;   ;Assembly            ;Boolean       ;CaptionML=[DEU=Montage;
+                                                              ENU=Assembly] }
+    { 900 ;   ;Item Charges        ;Boolean       ;CaptionML=[DEU=Artikel Zu-/Abschläge;
+                                                              ENU=Item Charges] }
+    { 1000;   ;Advanced            ;Boolean       ;CaptionML=[DEU=Erweitert;
+                                                              ENU=Advanced] }
+    { 1100;   ;Warehouse           ;Boolean       ;CaptionML=[DEU=Logistik;
+                                                              ENU=Warehouse] }
+    { 1200;   ;Service             ;Boolean       ;CaptionML=[DEU=Dienst;
+                                                              ENU=Service] }
+    { 1300;   ;Manufacturing       ;Boolean       ;CaptionML=[DEU=Produktion;
+                                                              ENU=Manufacturing] }
+    { 1400;   ;Planning            ;Boolean       ;CaptionML=[DEU=Planung;
+                                                              ENU=Planning] }
+    { 1500;   ;Dimensions          ;Boolean       ;CaptionML=[DEU=Dimensionen;
+                                                              ENU=Dimensions] }
+    { 1600;   ;Item Tracking       ;Boolean       ;CaptionML=[DEU=Artikelverfolgung;
+                                                              ENU=Item Tracking] }
+    { 1700;   ;Intercompany        ;Boolean       ;CaptionML=[DEU=Intercompany;
+                                                              ENU=Intercompany] }
+    { 1800;   ;Sales Return Order  ;Boolean       ;CaptionML=[DEU=Verkaufsreklamation;
+                                                              ENU=Sales Return Order] }
+    { 1900;   ;Purch Return Order  ;Boolean       ;CaptionML=[DEU=Einkaufsreklamation;
+                                                              ENU=Purch Return Order] }
+    { 2000;   ;Prepayments         ;Boolean       ;CaptionML=[DEU=Vorauszahlungen;
+                                                              ENU=Prepayments] }
+    { 2100;   ;Cost Accounting     ;Boolean       ;CaptionML=[DEU=Kostenrechnung;
+                                                              ENU=Cost Accounting] }
+    { 2200;   ;Sales Budget        ;Boolean       ;CaptionML=[DEU=Verkaufsbudget;
+                                                              ENU=Sales Budget] }
+    { 2300;   ;Purchase Budget     ;Boolean       ;CaptionML=[DEU=Einkaufsbudget;
+                                                              ENU=Purchase Budget] }
+    { 2400;   ;Item Budget         ;Boolean       ;CaptionML=[DEU=Artikelbudget;
+                                                              ENU=Item Budget] }
+    { 2500;   ;Sales Analysis      ;Boolean       ;CaptionML=[DEU=Verkaufsanalyse;
+                                                              ENU=Sales Analysis] }
+    { 2600;   ;Purchase Analysis   ;Boolean       ;CaptionML=[DEU=Einkaufsanalyse;
+                                                              ENU=Purchase Analysis] }
+    { 2700;   ;XBRL                ;Boolean       ;CaptionML=[DEU=XBRL;
+                                                              ENU=XBRL] }
   }
   KEYS
   {
@@ -63,6 +109,7 @@
       EXIT(TRUE);
     END;
 
+    [Internal]
     PROCEDURE GetApplicationAreaSetup@66() ApplicationAreas : Text;
     VAR
       ApplicationAreaSetup@1003 : Record 9178;
@@ -86,6 +133,7 @@
       END;
     END;
 
+    [Internal]
     PROCEDURE GetApplicationAreaBuffer@2(VAR TempApplicationAreaBuffer@1000 : TEMPORARY Record 9179);
     VAR
       ApplicationAreaSetup@1003 : Record 9178;
@@ -96,7 +144,7 @@
       GetApplicationAreaSetupRec(ApplicationAreaSetup);
       RecRef.GETTABLE(ApplicationAreaSetup);
 
-      FOR FieldIndex := 1 TO RecRef.FIELDCOUNT DO BEGIN
+      FOR FieldIndex := GetFirstPublicAppAreaFieldIndex TO RecRef.FIELDCOUNT DO BEGIN
         FieldRef := RecRef.FIELDINDEX(FieldIndex);
         IF NOT IsInPrimaryKey(FieldRef) THEN BEGIN
           TempApplicationAreaBuffer.INIT;
@@ -108,6 +156,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE IsFoundationEnabled@4() : Boolean;
     VAR
       ApplicationAreaSetup@1000 : Record 9178;
@@ -118,6 +167,7 @@
       EXIT(ApplicationAreaSetup.Basic OR ApplicationAreaSetup.Suite);
     END;
 
+    [External]
     PROCEDURE IsBasicOnlyEnabled@14() : Boolean;
     VAR
       ApplicationAreaSetup@1000 : Record 9178;
@@ -125,14 +175,27 @@
       IF NOT GetApplicationAreaSetupRec(ApplicationAreaSetup) THEN
         EXIT(FALSE);
 
-      EXIT(ApplicationAreaSetup.Basic AND NOT ApplicationAreaSetup.Suite);
+      EXIT(ApplicationAreaSetup.Basic AND NOT ApplicationAreaSetup.Suite AND NOT ApplicationAreaSetup.Advanced);
     END;
 
+    [External]
     PROCEDURE IsAdvanced@6() : Boolean;
     BEGIN
       EXIT(NOT IsFoundationEnabled);
     END;
 
+    [External]
+    PROCEDURE IsFixedAssetEnabled@22() : Boolean;
+    VAR
+      ApplicationAreaSetup@1000 : Record 9178;
+    BEGIN
+      IF NOT GetApplicationAreaSetupRec(ApplicationAreaSetup) THEN
+        EXIT(FALSE);
+
+      EXIT(ApplicationAreaSetup."Fixed Assets");
+    END;
+
+    [External]
     PROCEDURE IsJobsEnabled@15() : Boolean;
     VAR
       ApplicationAreaSetup@1001 : Record 9178;
@@ -143,6 +206,203 @@
       EXIT(ApplicationAreaSetup.Jobs);
     END;
 
+    [External]
+    PROCEDURE IsBasicHREnabled@19() : Boolean;
+    VAR
+      ApplicationAreaSetup@1001 : Record 9178;
+    BEGIN
+      IF NOT GetApplicationAreaSetupRec(ApplicationAreaSetup) THEN
+        EXIT(FALSE);
+
+      EXIT(ApplicationAreaSetup.BasicHR);
+    END;
+
+    [External]
+    PROCEDURE IsDimensionEnabled@37() : Boolean;
+    VAR
+      ApplicationAreaSetup@1001 : Record 9178;
+    BEGIN
+      IF NOT GetApplicationAreaSetupRec(ApplicationAreaSetup) THEN
+        EXIT(FALSE);
+
+      EXIT(ApplicationAreaSetup.Dimensions);
+    END;
+
+    [External]
+    PROCEDURE IsLocationEnabled@18() : Boolean;
+    VAR
+      ApplicationAreaSetup@1001 : Record 9178;
+    BEGIN
+      IF NOT GetApplicationAreaSetupRec(ApplicationAreaSetup) THEN
+        EXIT(FALSE);
+
+      EXIT(ApplicationAreaSetup.Location);
+    END;
+
+    [External]
+    PROCEDURE IsAssemblyEnabled@27() : Boolean;
+    VAR
+      ApplicationAreaSetup@1001 : Record 9178;
+    BEGIN
+      IF NOT GetApplicationAreaSetupRec(ApplicationAreaSetup) THEN
+        EXIT(FALSE);
+
+      EXIT(ApplicationAreaSetup.Assembly);
+    END;
+
+    [External]
+    PROCEDURE IsItemChargesEnabled@28() : Boolean;
+    VAR
+      ApplicationAreaSetup@1001 : Record 9178;
+    BEGIN
+      IF NOT GetApplicationAreaSetupRec(ApplicationAreaSetup) THEN
+        EXIT(FALSE);
+
+      EXIT(ApplicationAreaSetup."Item Charges");
+    END;
+
+    [External]
+    PROCEDURE IsItemTrackingEnabled@36() : Boolean;
+    VAR
+      ApplicationAreaSetup@1000 : Record 9178;
+    BEGIN
+      IF NOT GetApplicationAreaSetupRec(ApplicationAreaSetup) THEN
+        EXIT(FALSE);
+
+      EXIT(ApplicationAreaSetup."Item Tracking");
+    END;
+
+    [External]
+    PROCEDURE IsIntercompanyEnabled@38() : Boolean;
+    VAR
+      ApplicationAreaSetup@1001 : Record 9178;
+    BEGIN
+      IF NOT GetApplicationAreaSetupRec(ApplicationAreaSetup) THEN
+        EXIT(FALSE);
+
+      EXIT(ApplicationAreaSetup.Intercompany);
+    END;
+
+    [External]
+    PROCEDURE IsSalesReturnOrderEnabled@31() : Boolean;
+    VAR
+      ApplicationAreaSetup@1000 : Record 9178;
+    BEGIN
+      IF NOT GetApplicationAreaSetupRec(ApplicationAreaSetup) THEN
+        EXIT(FALSE);
+
+      EXIT(ApplicationAreaSetup."Sales Return Order");
+    END;
+
+    [External]
+    PROCEDURE IsPurchaseReturnOrderEnabled@40() : Boolean;
+    VAR
+      ApplicationAreaSetup@1000 : Record 9178;
+    BEGIN
+      IF NOT GetApplicationAreaSetupRec(ApplicationAreaSetup) THEN
+        EXIT(FALSE);
+
+      EXIT(ApplicationAreaSetup."Purch Return Order");
+    END;
+
+    [External]
+    PROCEDURE IsCostAccountingEnabled@41() : Boolean;
+    VAR
+      ApplicationAreaSetup@1001 : Record 9178;
+    BEGIN
+      IF NOT GetApplicationAreaSetupRec(ApplicationAreaSetup) THEN
+        EXIT(FALSE);
+
+      EXIT(ApplicationAreaSetup."Cost Accounting");
+    END;
+
+    [External]
+    PROCEDURE IsInvoicingOnlyEnabled@29() : Boolean;
+    VAR
+      ApplicationAreaSetup@1001 : Record 9178;
+    BEGIN
+      IF NOT GetApplicationAreaSetupRec(ApplicationAreaSetup) THEN
+        EXIT(FALSE);
+
+      EXIT(
+        ApplicationAreaSetup.Invoicing AND
+        NOT ApplicationAreaSetup.Basic AND
+        NOT ApplicationAreaSetup.Suite AND
+        NOT ApplicationAreaSetup.Advanced AND
+        NOT ApplicationAreaSetup."Relationship Mgmt" AND
+        NOT ApplicationAreaSetup.Jobs AND
+        NOT ApplicationAreaSetup."Fixed Assets" AND
+        NOT ApplicationAreaSetup.Location AND
+        NOT ApplicationAreaSetup.BasicHR AND
+        NOT ApplicationAreaSetup.Assembly AND
+        NOT ApplicationAreaSetup.Dimensions AND
+        NOT ApplicationAreaSetup."Item Charges" AND
+        NOT ApplicationAreaSetup."Item Tracking" AND
+        NOT ApplicationAreaSetup."Cost Accounting" AND
+        NOT ApplicationAreaSetup.Manufacturing AND
+        NOT ApplicationAreaSetup.Planning AND
+        NOT ApplicationAreaSetup.Service AND
+        NOT ApplicationAreaSetup.Warehouse AND
+        NOT ApplicationAreaSetup.Intercompany AND
+        NOT ApplicationAreaSetup.Prepayments);
+    END;
+
+    [External]
+    PROCEDURE IsManufacturingEnabled@32() : Boolean;
+    VAR
+      ApplicationAreaSetup@1000 : Record 9178;
+    BEGIN
+      IF NOT GetApplicationAreaSetupRec(ApplicationAreaSetup) THEN
+        EXIT(FALSE);
+
+      EXIT(ApplicationAreaSetup.Manufacturing);
+    END;
+
+    [External]
+    PROCEDURE IsPlanningEnabled@33() : Boolean;
+    VAR
+      ApplicationAreaSetup@1000 : Record 9178;
+    BEGIN
+      IF NOT GetApplicationAreaSetupRec(ApplicationAreaSetup) THEN
+        EXIT(FALSE);
+
+      EXIT(ApplicationAreaSetup.Planning);
+    END;
+
+    [External]
+    PROCEDURE IsRelationshipMgmtEnabled@39() : Boolean;
+    VAR
+      ApplicationAreaSetup@1000 : Record 9178;
+    BEGIN
+      IF NOT GetApplicationAreaSetupRec(ApplicationAreaSetup) THEN
+        EXIT(FALSE);
+
+      EXIT(ApplicationAreaSetup."Relationship Mgmt");
+    END;
+
+    [External]
+    PROCEDURE IsServiceEnabled@34() : Boolean;
+    VAR
+      ApplicationAreaSetup@1000 : Record 9178;
+    BEGIN
+      IF NOT GetApplicationAreaSetupRec(ApplicationAreaSetup) THEN
+        EXIT(FALSE);
+
+      EXIT(ApplicationAreaSetup.Service);
+    END;
+
+    [External]
+    PROCEDURE IsWarehouseEnabled@35() : Boolean;
+    VAR
+      ApplicationAreaSetup@1000 : Record 9178;
+    BEGIN
+      IF NOT GetApplicationAreaSetupRec(ApplicationAreaSetup) THEN
+        EXIT(FALSE);
+
+      EXIT(ApplicationAreaSetup.Warehouse);
+    END;
+
+    [External]
     PROCEDURE IsSuiteEnabled@16() : Boolean;
     VAR
       ApplicationAreaSetup@1001 : Record 9178;
@@ -153,30 +413,38 @@
       EXIT(ApplicationAreaSetup.Suite);
     END;
 
+    [External]
     PROCEDURE IsAllDisabled@17() : Boolean;
     BEGIN
       EXIT(NOT IsAnyEnabled);
     END;
 
     LOCAL PROCEDURE IsAnyEnabled@21() : Boolean;
-    BEGIN
-      EXIT(SelectedAppAreaCount > 0);
-    END;
-
-    LOCAL PROCEDURE SelectedAppAreaCount@25() : Integer;
     VAR
       ApplicationAreaSetup@1000 : Record 9178;
+    BEGIN
+      IF NOT GetApplicationAreaSetupRec(ApplicationAreaSetup) THEN
+        EXIT(FALSE);
+      EXIT(SelectedAppAreaCount(ApplicationAreaSetup) > 0);
+    END;
+
+    PROCEDURE IsAdvancedSaaSEnabled@30() : Boolean;
+    VAR
+      PermissionManager@1001 : Codeunit 9002;
+    BEGIN
+      EXIT(PermissionManager.IsSandboxConfiguration);
+    END;
+
+    LOCAL PROCEDURE SelectedAppAreaCount@25(ApplicationAreaSetup@1000 : Record 9178) : Integer;
+    VAR
       RecRef@1003 : RecordRef;
       FieldRef@1002 : FieldRef;
       FieldIndex@1001 : Integer;
       Count@1004 : Integer;
     BEGIN
-      IF NOT GetApplicationAreaSetupRec(ApplicationAreaSetup) THEN
-        EXIT(0);
-
       RecRef.GETTABLE(ApplicationAreaSetup);
 
-      FOR FieldIndex := 1 TO RecRef.FIELDCOUNT DO BEGIN
+      FOR FieldIndex := GetFirstPublicAppAreaFieldIndex TO RecRef.FIELDCOUNT DO BEGIN
         FieldRef := RecRef.FIELDINDEX(FieldIndex);
         IF NOT IsInPrimaryKey(FieldRef) THEN
           IF FieldRef.VALUE THEN
@@ -226,6 +494,7 @@
       IsApplicationAreaChanged := OldApplicationArea <> APPLICATIONAREA;
     END;
 
+    [Internal]
     PROCEDURE TrySaveApplicationAreaCurrentCompany@11(VAR TempApplicationAreaBuffer@1000 : TEMPORARY Record 9179) IsApplicationAreaChanged : Boolean;
     VAR
       ApplicationAreaSetup@1003 : Record 9178;
@@ -240,20 +509,22 @@
         TrySaveApplicationArea(TempApplicationAreaBuffer,ApplicationAreaSetup,NoCompanyApplicationAreasExist);
     END;
 
+    [Internal]
     PROCEDURE TrySaveApplicationAreaCurrentUser@12(VAR TempApplicationAreaBuffer@1000 : TEMPORARY Record 9179) IsApplicationAreaChanged : Boolean;
     VAR
       ApplicationAreaSetup@1003 : Record 9178;
-      NoCompanyApplicationAreasExist@1002 : Boolean;
+      NoUserApplicationAreasExist@1002 : Boolean;
     BEGIN
       IF NOT ApplicationAreaSetup.GET('','',USERID) THEN BEGIN
         ApplicationAreaSetup."User ID" := USERID;
-        NoCompanyApplicationAreasExist := TRUE;
+        NoUserApplicationAreasExist := TRUE;
       END;
 
       IsApplicationAreaChanged :=
-        TrySaveApplicationArea(TempApplicationAreaBuffer,ApplicationAreaSetup,NoCompanyApplicationAreasExist);
+        TrySaveApplicationArea(TempApplicationAreaBuffer,ApplicationAreaSetup,NoUserApplicationAreasExist);
     END;
 
+    [Internal]
     PROCEDURE SetupApplicationArea@1();
     BEGIN
       APPLICATIONAREA(GetApplicationAreaSetup);
@@ -275,28 +546,38 @@
       EXIT(FALSE);
     END;
 
-    PROCEDURE GetExperienceTierCurrentCompany@9(VAR ExperienceTier@1000 : ',,,,,Basic,,,,,,,,,,Suite,,,,,Custom');
+    [External]
+    PROCEDURE GetExperienceTierCurrentCompany@9(VAR ExperienceTier@1000 : ',,,,,Basic,,,,,,,,,,Suite,,,,,Custom,,,,,Advanced');
     VAR
       ApplicationAreaSetup@1001 : Record 9178;
     BEGIN
       IF NOT GetApplicationAreaSetupRecFromCompany(ApplicationAreaSetup) THEN
         EXIT;
 
-      IF GetApplicationAreaSetup = '' THEN
+      IF GetApplicationAreaSetup = '' THEN BEGIN
+        IF IsAdvancedSaaSEnabled THEN
+          ExperienceTier := ExperienceTier::Advanced;
         EXIT;
+      END;
 
       WITH ApplicationAreaSetup DO
         CASE TRUE OF
-          (SelectedAppAreaCount = 5) AND Basic AND Suite AND "Relationship Mgmt" AND Jobs AND "Fixed Assets":
+          (SelectedAppAreaCount(ApplicationAreaSetup) = 15) AND
+          Basic AND Suite AND "Relationship Mgmt" AND Jobs AND "Fixed Assets" AND Location AND
+          BasicHR AND Assembly AND "Item Charges" AND Intercompany AND "Sales Return Order" AND
+          "Purch Return Order" AND Prepayments AND "Cost Accounting" AND "Item Tracking":
             ExperienceTier := ExperienceTier::Suite;
-          (SelectedAppAreaCount = 2) AND Basic AND "Relationship Mgmt":
+          (SelectedAppAreaCount(ApplicationAreaSetup) = 2) AND Basic AND "Relationship Mgmt":
             ExperienceTier := ExperienceTier::Basic;
+          Basic AND Suite AND Advanced:
+            ExperienceTier := ExperienceTier::Advanced;
           ELSE
             ExperienceTier := ExperienceTier::Custom;
         END;
     END;
 
-    PROCEDURE SetExperienceTierCurrentCompany@10(ExperienceTier@1000 : ',,,,,Basic,,,,,,,,,,Suite,,,,,Custom');
+    [External]
+    PROCEDURE SetExperienceTierCurrentCompany@10(ExperienceTier@1000 : ',,,,,Basic,,,,,,,,,,Suite,,,,,Custom,,,,,Advanced');
     VAR
       ApplicationAreaSetup@1001 : Record 9178;
     BEGIN
@@ -309,16 +590,71 @@
           INSERT;
         END;
 
-        Basic := TRUE;
-        "Relationship Mgmt" := TRUE;
-        Suite := ExperienceTier = ExperienceTier::Suite;
-        Jobs := ExperienceTier = ExperienceTier::Suite;
-        "Fixed Assets" := ExperienceTier = ExperienceTier::Suite;
-
+        SetExperienceTier(ExperienceTier);
         MODIFY;
       END;
 
       SetupApplicationArea;
+    END;
+
+    PROCEDURE SetExperienceTier@23(ExperienceTier@1000 : ' ,,,,,Basic,,,,,,,,,,Suite,,,,,Custom,,,,,Advanced');
+    BEGIN
+      IF ExperienceTier = ExperienceTier::Advanced THEN BEGIN
+        Basic := FALSE;
+        Suite := FALSE;
+        Advanced := FALSE;
+      END ELSE BEGIN
+        Basic := ExperienceTier <> ExperienceTier::" ";
+        Suite := ExperienceTier = ExperienceTier::Suite;
+        Advanced := FALSE;
+      END;
+      SetApplicationAreasMatchingCurrentExperienceTier;
+    END;
+
+    PROCEDURE GetFirstPublicAppAreaFieldIndex@20() : Integer;
+    VAR
+      RecRef@1000 : RecordRef;
+      FirstPublicAppAreaFieldRef@1001 : FieldRef;
+      i@1003 : Integer;
+    BEGIN
+      RecRef.GETTABLE(Rec);
+      FirstPublicAppAreaFieldRef := RecRef.FIELD(FIELDNO(Basic));
+      FOR i := 1 TO RecRef.FIELDCOUNT DO
+        IF RecRef.FIELDINDEX(i).NUMBER = FirstPublicAppAreaFieldRef.NUMBER THEN
+          EXIT(i);
+    END;
+
+    PROCEDURE SetApplicationAreasMatchingCurrentExperienceTier@26();
+    BEGIN
+      "Relationship Mgmt" := Basic;
+      Assembly := Suite;
+      Jobs := Suite;
+      "Fixed Assets" := Suite;
+      Location := Suite;
+      BasicHR := Suite;
+      "Item Charges" := Suite;
+      Intercompany := Suite;
+      "Sales Return Order" := Suite;
+      "Purch Return Order" := Suite;
+      Prepayments := Suite;
+      "Cost Accounting" := Suite;
+      "Item Tracking" := Suite;
+      Dimensions := Advanced;
+      Manufacturing := Advanced;
+      Planning := Advanced;
+      Service := Advanced;
+      Warehouse := Advanced;
+    END;
+
+    PROCEDURE ResetNonSelectableApplicationAreas@24();
+    VAR
+      ApplicationAreaSetup@1000 : Record 9178;
+    BEGIN
+      IF ApplicationAreaSetup.FINDSET(TRUE) THEN
+        REPEAT
+          ApplicationAreaSetup.SetApplicationAreasMatchingCurrentExperienceTier;
+          ApplicationAreaSetup.MODIFY;
+        UNTIL ApplicationAreaSetup.NEXT = 0;
     END;
 
     BEGIN

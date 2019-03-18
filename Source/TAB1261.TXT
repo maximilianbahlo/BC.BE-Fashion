@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=15.09.15;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW19.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -32,6 +32,7 @@
   CODE
   {
 
+    [External]
     PROCEDURE SavePassword@1(PasswordText@1000 : Text);
     VAR
       EncryptionManagement@1003 : Codeunit 1266;
@@ -43,6 +44,7 @@
       OutStream.WRITE(PasswordText);
     END;
 
+    [External]
     PROCEDURE GetPassword@2() : Text;
     VAR
       EncryptionManagement@1003 : Codeunit 1266;

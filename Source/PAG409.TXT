@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -56,6 +56,7 @@
                                        EXIT;
                                    SMTPMail.ApplyOffice365Smtp(Rec);
                                    AuthenticationOnAfterValidate;
+                                   SetCanSendTestMail;
                                    CurrPage.UPDATE;
                                  END
                                END;
@@ -95,6 +96,7 @@
                 SourceExpr="SMTP Server";
                 OnValidate=BEGIN
                              SetCanSendTestMail;
+                             CurrPage.UPDATE;
                            END;
                             }
 
@@ -123,8 +125,8 @@
                             }
 
     { 6   ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt die ID des Benutzers an.;
-                           ENU=Specifies the ID of the user.];
+                ToolTipML=[DEU=Gibt die ID des Benutzers an, der die Buchung des Postens vorgenommen hat (z. B. zur Verwendung im Änderungsprotokoll).;
+                           ENU=Specifies the ID of the user who posted the entry, to be used, for example, in the change log.];
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr="User ID";
                 Editable=UserIDEditable }

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.11.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00.00.14199;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -139,6 +139,7 @@
   CODE
   {
 
+    [External]
     PROCEDURE UpdateDatetime@11();
     BEGIN
       IF (Date <> 0D) AND ("Starting Time" <> 0T) THEN
@@ -152,6 +153,7 @@
         "Ending Date-Time" := 0DT;
     END;
 
+    [External]
     PROCEDURE SetFilters@1(Type2@1000 : Option;No2@1001 : Code[20]);
     BEGIN
       SETCURRENTKEY(Type,"No.","Ending Date-Time","Starting Date-Time");

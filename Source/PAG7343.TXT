@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -26,46 +26,56 @@
     { 2   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Art des Belegs an, aus dem die Kommissionierung stammte.;
                            ENU=Specifies the type of document from which the pick originated.];
+                ApplicationArea=#Warehouse;
                 SourceExpr="Document Type" }
 
     { 17  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Art des Belegs an, auf den sich die Kommissionieranforderung der Komponente bezieht, wie etwa "Freigegeben" und "Montage".;
-                           ENU=Indicates the type of document that the component pick request is related to, such as Released and Assembly.];
+                           ENU=Specifies the type of document that the component pick request is related to, such as Released and Assembly.];
+                ApplicationArea=#Warehouse;
                 SourceExpr="Document Subtype";
                 Visible=FALSE }
 
     { 4   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Nummer des Logistikbelegs an, für den eine Kommissionieranforderung eingegangen ist.;
                            ENU=Specifies the number of the warehouse document for which the program has received a pick request.];
+                ApplicationArea=#Warehouse;
                 SourceExpr="Document No." }
 
     { 6   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Code des Lagerorts an, für den die Anforderung erfolgt.;
                            ENU=Specifies the code of the location in which the request is occurring.];
+                ApplicationArea=#Warehouse;
                 SourceExpr="Location Code" }
 
     { 8   ;2   ;Field     ;
                 DrillDown=No;
-                ToolTipML=[DEU=Legt den Code der zu verwendenden Lieferbedingung fest.;
-                           ENU=Specifies the code of the shipment method to be used.];
+                ToolTipML=[DEU=Gibt die Lieferbedingungen der zugehörigen Lieferung an, z. B. "Frei an Bord" (FOB).;
+                           ENU=Specifies the delivery conditions of the related shipment, such as free on board (FOB).];
+                ApplicationArea=#Warehouse;
                 SourceExpr="Shipment Method Code" }
 
     { 10  ;2   ;Field     ;
                 DrillDown=No;
-                ToolTipML=[DEU=Gibt die Daten zum Zustellercode aus dem Logistikbelegkopf an.;
-                           ENU=Specifies the shipping agent code information on the warehouse document header.];
+                ToolTipML=[DEU=Gibt den Code des Zustellers an, der diese Artikel befördert.;
+                           ENU=Specifies the code for the shipping agent who is transporting the items.];
+                ApplicationArea=#Warehouse;
                 SourceExpr="Shipping Agent Code" }
 
     { 12  ;2   ;Field     ;
                 DrillDown=No;
-                ToolTipML=[DEU=Gibt den Zustellertransportartencode an, der von der Anwendung aus dem Logistikbelegkopf kopiert wurde.;
-                           ENU=Specifies the shipping agent service code that the program copies from the warehouse document header.];
+                ToolTipML=[DEU=Gibt den Code für den Service an, wie etwa 24 St.-Lieferung, den der Zusteller anbietet.;
+                           ENU=Specifies the code for the service, such as a one-day delivery, that is offered by the shipping agent.];
+                ApplicationArea=#Warehouse;
                 SourceExpr="Shipping Agent Service Code" }
 
     { 3   ;2   ;Field     ;
                 Name=AssembleToOrder;
                 CaptionML=[DEU=Auftragsmontage;
                            ENU=Assemble to Order];
+                ToolTipML=[DEU=Gibt den Montageartikel an, der bis zur Montage nicht physisch vorhanden ist.;
+                           ENU=Specifies the assembly item that are not physically present until they have been assembled.];
+                ApplicationArea=#Assembly;
                 SourceExpr=GetAsmToOrder;
                 Visible=FALSE;
                 Editable=FALSE }
@@ -87,6 +97,7 @@
   CODE
   {
 
+    [External]
     PROCEDURE GetResult@1(VAR WhsePickRqst@1000 : Record 7325);
     BEGIN
       CurrPage.SETSELECTIONFILTER(WhsePickRqst);

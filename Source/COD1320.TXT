@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -17,12 +17,14 @@
     VAR
       LinesMissingQuantityErr@1002 : TextConst 'DEU=Für mindestens eine Belegzeile mit einem Wert im Feld "Artikelnr." ist keine Menge angegeben.;ENU=One or more document lines with a value in the Item No. field do not have a quantity specified.';
 
+    [External]
     PROCEDURE SalesCheckAllLinesHaveQuantityAssigned@3(SalesHeader@1000 : Record 36);
     VAR
       SalesLine@1001 : Record 37;
     BEGIN
       SalesLine.SETRANGE("Document No.",SalesHeader."No.");
       SalesLine.SETRANGE("Document Type",SalesHeader."Document Type");
+      SalesLine.SETFILTER(Type,'<>%1',SalesLine.Type::" ");
 
       IF SalesLine.FINDSET THEN
         REPEAT
@@ -31,12 +33,14 @@
         UNTIL SalesLine.NEXT = 0;
     END;
 
+    [External]
     PROCEDURE PurchaseCheckAllLinesHaveQuantityAssigned@6(PurchaseHeader@1000 : Record 38);
     VAR
       PurchaseLine@1001 : Record 39;
     BEGIN
       PurchaseLine.SETRANGE("Document No.",PurchaseHeader."No.");
       PurchaseLine.SETRANGE("Document Type",PurchaseHeader."Document Type");
+      PurchaseLine.SETFILTER(Type,'<>%1',PurchaseLine.Type::" ");
 
       IF PurchaseLine.FINDSET THEN
         REPEAT

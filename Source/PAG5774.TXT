@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=30.10.16;
+    Date=21.12.17;
     Time=12:00:00;
-    Version List=NAVW110.00,FN7.03,WHS,MDE;
+    Version List=NAVW111.00.00.19846;
   }
   PROPERTIES
   {
@@ -41,6 +41,9 @@
                       ShortCutKey=Shift+F7;
                       CaptionML=[DEU=Karte;
                                  ENU=Card];
+                      ToolTipML=[DEU=Zeigt detaillierte Informationen über den in der Belegzeile oder Buchungsblattzeile befindlichen Datensatz an oder ändert diese.;
+                                 ENU=View or change detailed information about the record on the document or journal line.];
+                      ApplicationArea=#Warehouse;
                       Image=EditLines;
                       OnAction=BEGIN
                                  CASE Type OF
@@ -64,6 +67,9 @@
       { 1903358206;1 ;Action    ;
                       CaptionML=[DEU=Einlagerungsliste;
                                  ENU=Put-away List];
+                      ToolTipML=[DEU=Zeigt eine detaillierte Liste von Artikeln an, die eingelagert werden müssen, oder druckt diese.;
+                                 ENU=View or print a detailed list of items that must be put away.];
+                      ApplicationArea=#Warehouse;
                       RunObject=Report 5751;
                       Promoted=No;
                       Image=Report;
@@ -71,6 +77,9 @@
       { 1905733806;1 ;Action    ;
                       CaptionML=[DEU=Kommissionierliste;
                                  ENU=Picking List];
+                      ToolTipML=[DEU=Zeigt eine detaillierte Liste von Artikeln an, die kommissioniert werden müssen, oder druckt diese.;
+                                 ENU=View or print a detailed list of items that must be picked.];
+                      ApplicationArea=#Warehouse;
                       RunObject=Report 5752;
                       Promoted=No;
                       Image=Report;
@@ -78,6 +87,9 @@
       { 1906867906;1 ;Action    ;
                       CaptionML=[DEU=Lagerplatzumlagerungsübersicht;
                                  ENU=Warehouse Movement List];
+                      ToolTipML=[DEU=Zeigt eine detaillierte Liste von Artikeln an, die innerhalb des Lagerplatzes bewegt werden müssen.;
+                                 ENU=View or print a detailed list of items that must be moved within the warehouse.];
+                      ApplicationArea=#Warehouse;
                       RunObject=Report 7301;
                       Promoted=No;
                       Image=Report;
@@ -93,83 +105,73 @@
                 GroupType=Repeater }
 
     { 2   ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt die Nummer des Lagerkopfes an.;
-                           ENU=Specifies the number of the warehouse header.];
+                ToolTipML=[DEU=Gibt die Nummer des beteiligten Postens oder Datensatz entsprechend der festgelegten Nummernserie an.;
+                           ENU=Specifies the number of the involved entry or record, according to the specified number series.];
+                ApplicationArea=#Warehouse;
                 SourceExpr="No." }
 
     { 25  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt die Art des Belegs an, auf den sich die Zeile bezieht, einschließlich Verkaufsauftrag, Einkaufsbestellung oder Umlagerungsauftrag.;
-                           ENU=Specifies the type of document to which the line relates, including sales order, purchase order, or transfer order.];
+                ToolTipML=[DEU=Gibt die Art des Belegs an, auf den sich diese Zeile bezieht.;
+                           ENU=Specifies the type of document that the line relates to.];
+                ApplicationArea=#Warehouse;
                 SourceExpr="Source Document" }
 
     { 27  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt die Nummer des Quellbelegs an, von der die Aktivität stammte.;
-                           ENU=Specifies the number of the source document from which the activity originated.];
+                ToolTipML=[DEU=Gibt die Nummer des Quellbelegs an, von dem der Posten stammt.;
+                           ENU=Specifies the number of the source document that the entry originates from.];
+                ApplicationArea=#Warehouse;
                 SourceExpr="Source No." }
 
     { 15  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Art der Aktivität an, wie etwa Einlagerung, die das Lager für die Zeilen am Kopf ausführt.;
                            ENU=Specifies the type of activity, such as Put-away, that the warehouse performs on the lines that are attached to the header.];
+                ApplicationArea=#Warehouse;
                 SourceExpr=Type;
                 Visible=FALSE }
 
     { 4   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Code für den Lagerort an, an dem die Lageraktivität erfolgt.;
                            ENU=Specifies the code for the location where the warehouse activity takes place.];
+                ApplicationArea=#Warehouse;
                 SourceExpr="Location Code" }
 
     { 8   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt Informationen über die Art des Ziels (Debitor oder Kreditor) an, das mit dieser Lageraktivität verknüpft ist.;
                            ENU=Specifies information about the type of destination, such as customer or vendor, associated with the warehouse activity.];
+                ApplicationArea=#Warehouse;
                 SourceExpr="Destination Type" }
 
     { 10  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Nummer oder den Code des Debitors oder Kreditors an, mit dem diese Zeile verknüpft ist.;
                            ENU=Specifies the number or the code of the customer or vendor that the line is linked to.];
+                ApplicationArea=#Warehouse;
                 SourceExpr="Destination No." }
 
     { 23  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt die externe Belegnummer für den Herkunftsbeleg an, mit dem die Lageraktivität verknüpft ist.;
-                           ENU=Specifies the external document number for the source document to which the warehouse activity is related.];
+                ToolTipML=[DEU=Gibt eine Belegnummer an, die sich auf das vom Debitor bzw. Kreditor verwendete Nummerierungssystem bezieht.;
+                           ENU=Specifies a document number that refers to the customer's or vendor's numbering system.];
+                ApplicationArea=#Warehouse;
                 SourceExpr="External Document No." }
 
     { 19  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die ID des Benutzers an, der für den Beleg verantwortlich ist.;
                            ENU=Specifies the ID of the user who is responsible for the document.];
+                ApplicationArea=#Warehouse;
                 SourceExpr="Assigned User ID";
                 Visible=FALSE }
 
     { 21  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Anzahl der Zeilen im Lageraktivitätsbeleg an.;
                            ENU=Specifies the number of lines in the warehouse activity document.];
+                ApplicationArea=#Warehouse;
                 SourceExpr="No. of Lines" }
 
     { 6   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Methode an, nach der die Zeilen im Lagerkopf sortiert werden, z. B. nach Artikel oder Beleg.;
                            ENU=Specifies the method by which the lines are sorted on the warehouse header, such as Item or Document.];
+                ApplicationArea=#Warehouse;
                 SourceExpr="Sorting Method";
                 Visible=FALSE }
-
-    { 5232650;2;Field     ;
-                SourceExpr="Process Type" }
-
-    { 5232651;2;Field     ;
-                SourceExpr="Created Date";
-                Visible=False }
-
-    { 5232652;2;Field     ;
-                SourceExpr="Created Time";
-                Visible=False }
-
-    { 5232653;2;Field     ;
-                SourceExpr="Created by user";
-                Visible=False }
-
-    { 5079200;2;Field     ;
-                SourceExpr="Transport Medium" }
-
-    { 5079201;2;Field     ;
-                SourceExpr="Transport Medium Description" }
 
     { 1900000007;0;Container;
                 ContainerType=FactBoxArea }
@@ -217,10 +219,6 @@
     END;
 
     BEGIN
-    {
-      Fashion WHS - Felder eingeblendet
-      Fashion MDE BEDAV FL 09.02.16 Felder 5232654f
-    }
     END.
   }
 }

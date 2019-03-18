@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -51,6 +51,9 @@
                 Lookup=No;
                 CaptionML=[DEU=Nr.;
                            ENU=No.];
+                ToolTipML=[DEU=Gibt die Nummer des Felds an.;
+                           ENU=Specifies the number of the field.];
+                ApplicationArea=#Advanced;
                 SourceExpr="No.";
                 Editable=FALSE }
 
@@ -58,6 +61,9 @@
                 DrillDown=No;
                 CaptionML=[DEU=Feldbezeichnung;
                            ENU=Field Caption];
+                ToolTipML=[DEU=Gibt die Bezeichnung des Felds an (der Name, der in der Benutzeroberfläche angezeigt wird).;
+                           ENU=Specifies the caption of the field, that is, the name that will be shown in the user interface.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Field Caption";
                 Editable=FALSE }
 
@@ -65,6 +71,9 @@
                 Name=Log Insertion;
                 CaptionML=[DEU=Einfügen protokollieren;
                            ENU=Log Insertion];
+                ToolTipML=[DEU=Gibt an, ob das Einfügen der ausgewählten Position im Änderungsprotokoll protokolliert werden soll.;
+                           ENU=Specifies whether to log the insertion for the selected line on the change log.];
+                ApplicationArea=#Advanced;
                 SourceExpr=LogIns;
                 Visible=LogInsertionVisible;
                 OnValidate=BEGIN
@@ -80,6 +89,9 @@
                 Name=Log Modification;
                 CaptionML=[DEU=Bearbeiten protokollieren;
                            ENU=Log Modification];
+                ToolTipML=[DEU=Gibt an, ob die Änderung für die ausgewählte Position im Änderungsprotokoll protokolliert werden soll.;
+                           ENU=Specifies whether to log the modification for the selected line on the change log.];
+                ApplicationArea=#Advanced;
                 SourceExpr=LogMod;
                 Visible=LogModificationVisible;
                 OnValidate=BEGIN
@@ -95,6 +107,9 @@
                 Name=Log Deletion;
                 CaptionML=[DEU=Löschen protokollieren;
                            ENU=Log Deletion];
+                ToolTipML=[DEU=Gibt an, ob das Löschen für die ausgewählte Position im Änderungsprotokoll protokolliert werden soll.;
+                           ENU=Specifies whether to log the deletion for the selected line on the change log.];
+                ApplicationArea=#Advanced;
                 SourceExpr=LogDel;
                 Visible=LogDeletionVisible;
                 OnValidate=BEGIN
@@ -136,6 +151,7 @@
       LogDeletionVisible@19056880 : Boolean INDATASET;
       PageCaption@1002 : Text[250];
 
+    [External]
     PROCEDURE SelectColumn@1(NewInsVisible@1000 : Boolean;NewModVisible@1001 : Boolean;NewDelVisible@1002 : Boolean);
     BEGIN
       InsVisible := NewInsVisible;

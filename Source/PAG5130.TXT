@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -80,16 +80,20 @@
     { 12  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Code des Verkaufsprozesses an, mit dem die Verkaufschance verknüpft ist.;
                            ENU=Specifies the code of the sales cycle to which the opportunity is linked.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Sales Cycle Code";
                 Visible=FALSE }
 
     { 7   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt eine Beschreibung des Verkaufszyklus an, der zur Aufgabe gehört. Die Beschreibung wurde aus der Verkaufszykluskarte kopiert.;
+                           ENU=Specifies a description of the sales cycle that is related to the task. The description is copied from the sales cycle card.];
                 ApplicationArea=#RelationshipMgmt;
                 SourceExpr="Sales Cycle Stage Description" }
 
     { 16  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Verkaufsprozessstufe der Verkaufschance vor diesem Posten an.;
                            ENU=Specifies the sales cycle stage of the opportunity before this entry.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Previous Sales Cycle Stage";
                 Visible=FALSE }
 
@@ -122,6 +126,12 @@
                            ENU=Specifies the probability of the opportunity resulting in a sale.];
                 ApplicationArea=#RelationshipMgmt;
                 SourceExpr="Probability %" }
+
+    { 9   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Code für den Abschluss der Verkaufschance an.;
+                           ENU=Specifies the code for closing the opportunity.];
+                ApplicationArea=#RelationshipMgmt;
+                SourceExpr="Close Opportunity Code" }
 
     { 1900000007;0;Container;
                 ContainerType=FactBoxArea }

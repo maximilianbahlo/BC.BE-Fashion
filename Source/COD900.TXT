@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=31.05.17;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00.00.16585,FN7.05;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -15,9 +15,10 @@
     OnRun=VAR
             AssemblyHeader@1007 : Record 900;
           BEGIN
+            OnBeforeOnRun(AssemblyHeader);
+
             // Replace posting date if called from batch posting
-            IF PostingDateExists AND (ReplacePostingDate OR ("Posting Date" = 0D)) THEN
-              "Posting Date" := PostingDate;
+            ValidatePostingDate(Rec);
 
             CLEARALL;
             AssemblyHeader := Rec;
@@ -35,6 +36,8 @@
 
             Window.CLOSE;
             Rec := AssemblyHeader;
+
+            OnAfterOnRun(AssemblyHeader);
           END;
 
   }
@@ -75,6 +78,8 @@
       NoSeriesMgt@1001 : Codeunit 396;
       GenJnlPostPreview@1003 : Codeunit 19;
     BEGIN
+      OnBeforeInitPost(AssemblyHeader);
+
       WITH AssemblyHeader DO BEGIN
         TESTFIELD("Document Type");
         TESTFIELD("Posting Date");
@@ -92,7 +97,7 @@
             "Posting No." := NoSeriesMgt.GetNextNo("Posting No. Series","Posting Date",TRUE);
             IF NOT GenJnlPostPreview.IsActive THEN BEGIN
               MODIFY;
-              // Fashion: COMMIT;
+              COMMIT;
             END;
           END;
 
@@ -102,13 +107,15 @@
           Status := Status::Open;
           IF NOT GenJnlPostPreview.IsActive THEN BEGIN
             MODIFY;
-            // Fashion: COMMIT;
+            COMMIT;
           END;
           Status := Status::Released;
         END;
 
         GetSourceCode(IsAsmToOrder);
       END;
+
+      OnAfterInitPost(AssemblyHeader);
     END;
 
     LOCAL PROCEDURE Post@18(VAR AssemblyHeader@1000 : Record 900;VAR ItemJnlPostLine@1001 : Codeunit 22;VAR ResJnlPostLine@1002 : Codeunit 212;VAR WhseJnlRegisterLine@1003 : Codeunit 7301);
@@ -119,6 +126,8 @@
       AssemblyCommentLine@1008 : Record 906;
       RecordLinkManagement@1004 : Codeunit 447;
     BEGIN
+      OnBeforePost(AssemblyHeader);
+
       WITH AssemblyHeader DO BEGIN
         SuspendStatusCheck(TRUE);
         LockTables(AssemblyLine,AssemblyHeader);
@@ -149,6 +158,8 @@
         PostLines(AssemblyHeader,AssemblyLine,PostedAssemblyHeader,ItemJnlPostLine,ResJnlPostLine,WhseJnlRegisterLine);
         PostHeader(AssemblyHeader,PostedAssemblyHeader,ItemJnlPostLine,WhseJnlRegisterLine);
       END;
+
+      OnAfterPost(AssemblyHeader);
     END;
 
     LOCAL PROCEDURE FinalizePost@19(AssemblyHeader@1000 : Record 900);
@@ -157,6 +168,8 @@
       AssemblyCommentLine@1006 : Record 906;
       AssemblyLineReserve@1001 : Codeunit 926;
     BEGIN
+      OnBeforeFinalizePost(AssemblyHeader);
+
       MakeInvtAdjmt;
 
       WITH AssemblyHeader DO BEGIN
@@ -168,7 +181,6 @@
           IF HASLINKS THEN
             DELETELINKS;
           DeleteWhseRequest(AssemblyHeader);
-          DeleteWhsePickRequest(AssemblyHeader);
           DELETE;
           IF AssemblyLine.FIND('-') THEN
             REPEAT
@@ -185,6 +197,8 @@
             AssemblyCommentLine.DELETEALL;
         END;
       END;
+
+      OnAfterFinalizePost(AssemblyHeader);
     END;
 
     LOCAL PROCEDURE OpenWindow@20(DocType@1000 : Option);
@@ -200,11 +214,27 @@
       ShowProgress := TRUE;
     END;
 
+    [External]
     PROCEDURE SetPostingDate@1(NewReplacePostingDate@1000 : Boolean;NewPostingDate@1002 : Date);
     BEGIN
       PostingDateExists := TRUE;
       ReplacePostingDate := NewReplacePostingDate;
       PostingDate := NewPostingDate;
+    END;
+
+    LOCAL PROCEDURE ValidatePostingDate@49(VAR AssemblyHeader@1001 : Record 900);
+    VAR
+      BatchProcessingMgt@1000 : Codeunit 1380;
+      BatchPostParameterTypes@1002 : Codeunit 1370;
+    BEGIN
+      IF NOT PostingDateExists THEN
+        PostingDateExists :=
+          BatchProcessingMgt.GetParameterBoolean(
+            AssemblyHeader.RECORDID,BatchPostParameterTypes.ReplacePostingDate,ReplacePostingDate) AND
+          BatchProcessingMgt.GetParameterDate(AssemblyHeader.RECORDID,BatchPostParameterTypes.PostingDate,PostingDate);
+
+      IF PostingDateExists AND (ReplacePostingDate OR (AssemblyHeader."Posting Date" = 0D)) THEN
+        AssemblyHeader."Posting Date" := PostingDate;
     END;
 
     LOCAL PROCEDURE CheckDim@34(AssemblyHeader@1000 : Record 900);
@@ -464,7 +494,7 @@
       END;
     END;
 
-    LOCAL PROCEDURE PostItemConsumption@2(AssemblyHeader@1003 : Record 900;VAR AssemblyLine@1001 : Record 901;PostingNoSeries@1007 : Code[10];QtyToConsume@1004 : Decimal;QtyToConsumeBase@1005 : Decimal;VAR ItemJnlPostLine@1002 : Codeunit 22;VAR WhseJnlRegisterLine@1006 : Codeunit 7301;DocumentNo@1010 : Code[20];IsCorrection@1011 : Boolean;ApplyToEntryNo@1009 : Integer) : Integer;
+    LOCAL PROCEDURE PostItemConsumption@2(AssemblyHeader@1003 : Record 900;VAR AssemblyLine@1001 : Record 901;PostingNoSeries@1007 : Code[20];QtyToConsume@1004 : Decimal;QtyToConsumeBase@1005 : Decimal;VAR ItemJnlPostLine@1002 : Codeunit 22;VAR WhseJnlRegisterLine@1006 : Codeunit 7301;DocumentNo@1010 : Code[20];IsCorrection@1011 : Boolean;ApplyToEntryNo@1009 : Integer) : Integer;
     VAR
       ItemJnlLine@1000 : Record 83;
       AssemblyLineReserve@1008 : Codeunit 926;
@@ -491,10 +521,7 @@
         ItemJnlLine."Posting Date" := PostingDate;
         ItemJnlLine."Posting No. Series" := PostingNoSeries;
         ItemJnlLine.Type := ItemJnlLine.Type::" ";
-        // Fashion...
-        ItemJnlLine.VALIDATE("Item No.","No.");
-        //STATT:ItemJnlLine."Item No." := "No.";
-        // ...Fashion
+        ItemJnlLine."Item No." := "No.";
         ItemJnlLine."Gen. Prod. Posting Group" := "Gen. Prod. Posting Group";
         ItemJnlLine."Inventory Posting Group" := "Inventory Posting Group";
 
@@ -502,10 +529,7 @@
         ItemJnlLine."Qty. per Unit of Measure" := "Qty. per Unit of Measure";
         ItemJnlLine.Quantity := QtyToConsume;
         ItemJnlLine."Quantity (Base)" := QtyToConsumeBase;
-        // Fashion...
-        ItemJnlLine.VALIDATE("Variant Code" ,"Variant Code");
-        //STATT: ItemJnlLine."Variant Code" := "Variant Code";
-        // ...Fashion
+        ItemJnlLine."Variant Code" := "Variant Code";
         ItemJnlLine.Description := Description;
         ItemJnlLine.VALIDATE("Location Code","Location Code");
         ItemJnlLine."Bin Code" := "Bin Code";
@@ -526,7 +550,7 @@
       EXIT(ItemJnlLine."Item Shpt. Entry No.");
     END;
 
-    LOCAL PROCEDURE PostItemOutput@4(VAR AssemblyHeader@1001 : Record 900;PostingNoSeries@1007 : Code[10];QtyToOutput@1004 : Decimal;QtyToOutputBase@1005 : Decimal;VAR ItemJnlPostLine@1002 : Codeunit 22;VAR WhseJnlRegisterLine@1003 : Codeunit 7301;DocumentNo@1010 : Code[20];IsCorrection@1011 : Boolean;ApplyToEntryNo@1008 : Integer) : Integer;
+    LOCAL PROCEDURE PostItemOutput@4(VAR AssemblyHeader@1001 : Record 900;PostingNoSeries@1007 : Code[20];QtyToOutput@1004 : Decimal;QtyToOutputBase@1005 : Decimal;VAR ItemJnlPostLine@1002 : Codeunit 22;VAR WhseJnlRegisterLine@1003 : Codeunit 7301;DocumentNo@1010 : Code[20];IsCorrection@1011 : Boolean;ApplyToEntryNo@1008 : Integer) : Integer;
     VAR
       ItemJnlLine@1000 : Record 83;
       AssemblyHeaderReserve@1006 : Codeunit 925;
@@ -551,10 +575,7 @@
         ItemJnlLine."Posting Date" := PostingDate;
         ItemJnlLine."Posting No. Series" := PostingNoSeries;
         ItemJnlLine.Type := ItemJnlLine.Type::" ";
-        // Fashion...
-        ItemJnlLine.VALIDATE("Item No.","Item No.");
-        //STATT: ItemJnlLine."Item No." := "Item No.";
-        // ...Fashion
+        ItemJnlLine."Item No." := "Item No.";
         ItemJnlLine."Gen. Prod. Posting Group" := "Gen. Prod. Posting Group";
         ItemJnlLine."Inventory Posting Group" := "Inventory Posting Group";
 
@@ -564,10 +585,7 @@
         ItemJnlLine."Invoiced Quantity" := QtyToOutput;
         ItemJnlLine."Quantity (Base)" := QtyToOutputBase;
         ItemJnlLine."Invoiced Qty. (Base)" := QtyToOutputBase;
-        // Fashion...
-        ItemJnlLine.VALIDATE("Variant Code" ,"Variant Code");
-        //STATT:ItemJnlLine."Variant Code" := "Variant Code";
-        // ...Fashion
+        ItemJnlLine."Variant Code" := "Variant Code";
         ItemJnlLine.Description := Description;
         ItemJnlLine.VALIDATE("Location Code","Location Code");
         ItemJnlLine."Bin Code" := "Bin Code";
@@ -760,7 +778,7 @@
       WMSManagement.CheckWhseJnlLine(WhseJnlLine,0,0,FALSE);
     END;
 
-    LOCAL PROCEDURE PostResourceConsumption@6(AssemblyHeader@1006 : Record 900;VAR AssemblyLine@1002 : Record 901;PostingNoSeries@1005 : Code[10];QtyToConsume@1001 : Decimal;QtyToConsumeBase@1000 : Decimal;VAR ResJnlPostLine@1004 : Codeunit 212;VAR ItemJnlPostLine@1007 : Codeunit 22;DocumentNo@1010 : Code[20];IsCorrection@1011 : Boolean);
+    LOCAL PROCEDURE PostResourceConsumption@6(AssemblyHeader@1006 : Record 900;VAR AssemblyLine@1002 : Record 901;PostingNoSeries@1005 : Code[20];QtyToConsume@1001 : Decimal;QtyToConsumeBase@1000 : Decimal;VAR ResJnlPostLine@1004 : Codeunit 212;VAR ItemJnlPostLine@1007 : Codeunit 22;DocumentNo@1010 : Code[20];IsCorrection@1011 : Boolean);
     VAR
       ItemJnlLine@1003 : Record 83;
       ResJnlLine@1008 : Record 207;
@@ -870,6 +888,7 @@
         PostedAssemblyHeader."Item Rcpt. Entry No." := ItemLedgEntryNo;
     END;
 
+    [Internal]
     PROCEDURE Undo@21(VAR PostedAsmHeader@1000 : Record 910;RecreateAsmOrder@1001 : Boolean);
     BEGIN
       CLEARALL;
@@ -1266,36 +1285,42 @@
       END;
     END;
 
+    [External]
     PROCEDURE InitPostATO@12(VAR AssemblyHeader@1000 : Record 900);
     BEGIN
       IF AssemblyHeader.IsAsmToOrder THEN
         InitPost(AssemblyHeader);
     END;
 
+    [External]
     PROCEDURE PostATO@15(VAR AssemblyHeader@1000 : Record 900;VAR ItemJnlPostLine@1001 : Codeunit 22;VAR ResJnlPostLine@1002 : Codeunit 212;VAR WhseJnlRegisterLine@1003 : Codeunit 7301);
     BEGIN
       IF AssemblyHeader.IsAsmToOrder THEN
         Post(AssemblyHeader,ItemJnlPostLine,ResJnlPostLine,WhseJnlRegisterLine);
     END;
 
+    [External]
     PROCEDURE FinalizePostATO@16(VAR AssemblyHeader@1000 : Record 900);
     BEGIN
       IF AssemblyHeader.IsAsmToOrder THEN
         FinalizePost(AssemblyHeader);
     END;
 
+    [External]
     PROCEDURE UndoInitPostATO@42(VAR PostedAsmHeader@1000 : Record 910);
     BEGIN
       IF PostedAsmHeader.IsAsmToOrder THEN
         UndoInitPost(PostedAsmHeader);
     END;
 
+    [Internal]
     PROCEDURE UndoPostATO@41(VAR PostedAsmHeader@1000 : Record 910;VAR ItemJnlPostLine@1001 : Codeunit 22;VAR ResJnlPostLine@1002 : Codeunit 212;VAR WhseJnlRegisterLine@1003 : Codeunit 7301);
     BEGIN
       IF PostedAsmHeader.IsAsmToOrder THEN
         UndoPost(PostedAsmHeader,ItemJnlPostLine,ResJnlPostLine,WhseJnlRegisterLine);
     END;
 
+    [Internal]
     PROCEDURE UndoFinalizePostATO@40(VAR PostedAsmHeader@1000 : Record 910);
     BEGIN
       IF PostedAsmHeader.IsAsmToOrder THEN
@@ -1330,19 +1355,7 @@
       END;
     END;
 
-    LOCAL PROCEDURE DeleteWhsePickRequest@49(AssemblyHeader@1000 : Record 900);
-    VAR
-      WhsePickRequest@1001 : Record 7325;
-    BEGIN
-      WITH WhsePickRequest DO BEGIN
-        SETRANGE("Document Type","Document Type"::Assembly);
-        SETRANGE("Document Subtype",AssemblyHeader."Document Type");
-        SETRANGE("Document No.",AssemblyHeader."No.");
-        IF NOT ISEMPTY THEN
-          DELETEALL(TRUE);
-      END;
-    END;
-
+    [External]
     PROCEDURE UpdateBlanketATO@101(xBlanketOrderSalesLine@1001 : Record 37;BlanketOrderSalesLine@1002 : Record 37);
     VAR
       AsmHeader@1003 : Record 900;
@@ -1392,12 +1405,47 @@
       ItemJnlLine."Product Group Code" := Item."Product Group Code";
     END;
 
+    [Integration]
+    LOCAL PROCEDURE OnAfterFinalizePost@54(VAR AssemblyHeader@1000 : Record 900);
     BEGIN
-    {
-      Fashion
-      BEDAV SF 20.03.15 Validate ItemNo, VariantCode
-      BEDAV SF 26.03.15 Commit raus , Rollback!
-    }
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterInitPost@64(VAR AssemblyHeader@1000 : Record 900);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterOnRun@51(VAR AssemblyHeader@1000 : Record 900);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterPost@61(VAR AssemblyHeader@1000 : Record 900);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeFinalizePost@53(VAR AssemblyHeader@1000 : Record 900);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeInitPost@63(VAR AssemblyHeader@1000 : Record 900);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeOnRun@50(VAR AssemblyHeader@1000 : Record 900);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforePost@59(VAR AssemblyHeader@1000 : Record 900);
+    BEGIN
+    END;
+
+    BEGIN
     END.
   }
 }

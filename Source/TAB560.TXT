@@ -2,12 +2,20 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=23.09.13;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW17.10;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
+    OnInsert=BEGIN
+               SetLastModifiedDateTime;
+             END;
+
+    OnModify=BEGIN
+               SetLastModifiedDateTime;
+             END;
+
     OnDelete=VAR
                VATClauseTranslation@1000 : Record 561;
                VATPostingSetup@1001 : Record 325;
@@ -19,6 +27,10 @@
                VATPostingSetup.MODIFYALL("VAT Clause Code",'');
              END;
 
+    OnRename=BEGIN
+               SetLastModifiedDateTime;
+             END;
+
     CaptionML=[DEU=MwSt.-Klausel;
                ENU=VAT Clause];
     LookupPageID=Page747;
@@ -26,13 +38,18 @@
   }
   FIELDS
   {
-    { 1   ;   ;Code                ;Code10        ;CaptionML=[DEU=Code;
+    { 1   ;   ;Code                ;Code20        ;CaptionML=[DEU=Code;
                                                               ENU=Code];
                                                    NotBlank=Yes }
     { 2   ;   ;Description         ;Text250       ;CaptionML=[DEU=Beschreibung;
                                                               ENU=Description] }
     { 3   ;   ;Description 2       ;Text250       ;CaptionML=[DEU=Beschreibung 2;
                                                               ENU=Description 2] }
+    { 10  ;   ;Last Modified DateTime;DateTime    ;CaptionML=[DEU=Datum/Uhrzeit der letzten Änderung;
+                                                              ENU=Last Modified DateTime];
+                                                   Editable=No }
+    { 8000;   ;Id                  ;GUID          ;CaptionML=[DEU=ID;
+                                                              ENU=Id] }
   }
   KEYS
   {
@@ -44,6 +61,12 @@
   CODE
   {
 
+    LOCAL PROCEDURE SetLastModifiedDateTime@1165();
+    BEGIN
+      "Last Modified DateTime" := CURRENTDATETIME;
+    END;
+
+    [External]
     PROCEDURE TranslateDescription@1(Language@1001 : Code[10]);
     VAR
       VATClauseTranslation@1002 : Record 561;

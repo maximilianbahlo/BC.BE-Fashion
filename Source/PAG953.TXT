@@ -2,13 +2,13 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=21.12.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00.00.19846;
   }
   PROPERTIES
   {
-    CaptionML=[DEU=Arbeitszeittabelle für Manager - Übersicht;
+    CaptionML=[DEU=Arbeitszeitnachweis für Manager - Übersicht;
                ENU=Manager Time Sheet List];
     InsertAllowed=No;
     ModifyAllowed=No;
@@ -28,9 +28,9 @@
                       ActionContainerType=ActionItems }
       { 5       ;1   ;Action    ;
                       ShortCutKey=Return;
-                      CaptionML=[DEU=Arbeitszeittabelle b&earbeiten;
+                      CaptionML=[DEU=&Arbeitszeitnachweis bearbeiten;
                                  ENU=&Edit Time Sheet];
-                      ToolTipML=[DEU=Öffnet die Arbeitszeittabelle im Bearbeitungsmodus.;
+                      ToolTipML=[DEU=Öffnet den Arbeitszeitnachweis im Bearbeitungsmodus.;
                                  ENU=Open the time sheet in edit mode.];
                       ApplicationArea=#Jobs;
                       Promoted=Yes;
@@ -41,16 +41,30 @@
                                  EditTimeSheet;
                                END;
                                 }
+      { 18      ;1   ;Action    ;
+                      Name=MoveTimeSheetsToArchive;
+                      CaptionML=[DEU=Arbeitszeitnachweise in Archiv verschieben;
+                                 ENU=Move Time Sheets to Archive];
+                      ToolTipML=[DEU=Arbeitszeitnachweise archivieren.;
+                                 ENU=Archive time sheets.];
+                      ApplicationArea=#Jobs;
+                      RunObject=Report 953;
+                      Promoted=Yes;
+                      Image=Archive;
+                      PromotedCategory=Process }
       { 7       ;    ;ActionContainer;
                       ActionContainerType=RelatedInformation }
       { 8       ;1   ;ActionGroup;
-                      CaptionML=[DEU=Arbei&tszeittabelle;
+                      CaptionML=[DEU=&Arbeitszeitnachweis;
                                  ENU=&Time Sheet];
                       Image=Timesheet }
       { 9       ;2   ;Action    ;
                       Name=Comments;
                       CaptionML=[DEU=Be&merkungen;
                                  ENU=Co&mments];
+                      ToolTipML=[DEU=Zeigen Sie Bemerkungen an, oder fügen Sie sie dem Datensatz hinzu.;
+                                 ENU=View or add comments for the record.];
+                      ApplicationArea=#Advanced;
                       RunObject=Page 955;
                       RunPageLink=No.=FIELD(No.),
                                   Time Sheet Line No.=CONST(0);
@@ -76,60 +90,60 @@
                 GroupType=Repeater }
 
     { 11  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt die Nummer einer Arbeitszeittabelle an.;
-                           ENU=Specifies the number of a time sheet.];
+                ToolTipML=[DEU=Gibt die Nummer des beteiligten Postens oder Datensatz entsprechend der festgelegten Nummernserie an.;
+                           ENU=Specifies the number of the involved entry or record, according to the specified number series.];
                 ApplicationArea=#Jobs;
                 SourceExpr="No." }
 
     { 2   ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt das Startdatum für eine Arbeitszeittabelle an.;
+                ToolTipML=[DEU=Gibt das Startdatum für einen Arbeitszeitnachweis an.;
                            ENU=Specifies the starting date for a time sheet.];
                 ApplicationArea=#Jobs;
                 SourceExpr="Starting Date" }
 
     { 4   ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt das Enddatum für eine Arbeitszeittabelle an.;
+                ToolTipML=[DEU=Gibt das Enddatum für einen Arbeitszeitnachweis an.;
                            ENU=Specifies the ending date for a time sheet.];
                 ApplicationArea=#Jobs;
                 SourceExpr="Ending Date" }
 
     { 6   ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt die Nummer der Ressource für die Arbeitszeittabelle an.;
+                ToolTipML=[DEU=Gibt die Nummer der Ressource für den Arbeitszeitnachweis an.;
                            ENU=Specifies the number of the resource for the time sheet.];
                 ApplicationArea=#Jobs;
                 SourceExpr="Resource No." }
 
     { 10  ;2   ;Field     ;
                 DrillDown=No;
-                ToolTipML=[DEU=Gibt an, ob es Arbeitszeittabellenzeilen mit dem Status "Offen" gibt.;
+                ToolTipML=[DEU=Gibt an, ob es Arbeitszeitnachweiszeilen mit dem Status "Offen" gibt.;
                            ENU=Specifies if there are time sheet lines with the status Open.];
                 ApplicationArea=#Jobs;
                 SourceExpr="Open Exists" }
 
     { 12  ;2   ;Field     ;
                 DrillDown=No;
-                ToolTipML=[DEU=Gibt an, ob es Arbeitszeittabellenzeilen mit dem Status "Übermittelt" gibt.;
+                ToolTipML=[DEU=Gibt an, ob es Arbeitszeitnachweiszeilen mit dem Status "Übermittelt" gibt.;
                            ENU=Specifies if there are time sheet lines with the status Submitted.];
                 ApplicationArea=#Jobs;
                 SourceExpr="Submitted Exists" }
 
     { 13  ;2   ;Field     ;
                 DrillDown=No;
-                ToolTipML=[DEU=Gibt an, ob es Arbeitszeittabellenzeilen mit dem Status "Abgelehnt" gibt.;
+                ToolTipML=[DEU=Gibt an, ob es Arbeitszeitnachweiszeilen mit dem Status "Abgelehnt" gibt.;
                            ENU=Specifies whether there are time sheet lines with the status Rejected.];
                 ApplicationArea=#Jobs;
                 SourceExpr="Rejected Exists" }
 
     { 14  ;2   ;Field     ;
                 DrillDown=No;
-                ToolTipML=[DEU=Gibt an, ob es Arbeitszeittabellenzeilen mit dem Status "Genehmigt" gibt.;
+                ToolTipML=[DEU=Gibt an, ob es Arbeitszeitnachweiszeilen mit dem Status "Genehmigt" gibt.;
                            ENU=Specifies whether there are time sheet lines with the status Approved.];
                 ApplicationArea=#Jobs;
                 SourceExpr="Approved Exists" }
 
     { 15  ;2   ;Field     ;
                 DrillDown=No;
-                ToolTipML=[DEU=Gibt an, ob es Arbeitszeittabellenzeilen mit dem Status "Gebucht" gibt.;
+                ToolTipML=[DEU=Gibt an, ob es Arbeitszeitnachweiszeilen mit dem Status "Gebucht" gibt.;
                            ENU=Specifies whether there are time sheet lines with the status Posted.];
                 ApplicationArea=#Jobs;
                 SourceExpr="Posted Exists" }
@@ -138,6 +152,7 @@
                 DrillDown=No;
                 ToolTipML=[DEU=Gibt an, dass eine Bemerkung zu diesem Beleg eingegeben wurde.;
                            ENU=Specifies that a comment about this document has been entered.];
+                ApplicationArea=#Advanced;
                 SourceExpr=Comment }
 
   }

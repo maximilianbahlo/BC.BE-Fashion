@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -105,6 +105,7 @@
       CurrencyCode2@1009 : ARRAY [2] OF Code[10];
       Date2@1010 : ARRAY [2] OF Date;
 
+    [External]
     PROCEDURE ExchangeAmtLCYToFCY@1(Date@1000 : Date;CurrencyCode@1001 : Code[10];Amount@1002 : Decimal;Factor@1003 : Decimal) : Decimal;
     BEGIN
       IF CurrencyCode = '' THEN
@@ -152,6 +153,7 @@
       EXIT(Amount);
     END;
 
+    [External]
     PROCEDURE ExchangeAmtFCYToLCY@6(Date@1000 : Date;CurrencyCode@1001 : Code[10];Amount@1002 : Decimal;Factor@1003 : Decimal) : Decimal;
     BEGIN
       IF CurrencyCode = '' THEN
@@ -219,6 +221,7 @@
       EXIT(Amount);
     END;
 
+    [External]
     PROCEDURE ExchangeRate@2(Date@1000 : Date;CurrencyCode@1001 : Code[10]) : Decimal;
     BEGIN
       IF CurrencyCode = '' THEN
@@ -254,24 +257,28 @@
       EXIT(CurrencyFactor);
     END;
 
+    [External]
     PROCEDURE ExchangeAmtLCYToFCYOnlyFactor@3(Amount@1000 : Decimal;Factor@1001 : Decimal) : Decimal;
     BEGIN
       Amount := Factor * Amount;
       EXIT(Amount);
     END;
 
+    [External]
     PROCEDURE ExchangeAmtFCYToLCYAdjmt@5(Date@1000 : Date;CurrencyCode@1001 : Code[10];Amount@1002 : Decimal;Factor@1003 : Decimal) : Decimal;
     BEGIN
       UseAdjmtAmounts := TRUE;
       EXIT(ExchangeAmtFCYToLCY(Date,CurrencyCode,Amount,Factor));
     END;
 
+    [External]
     PROCEDURE ExchangeRateAdjmt@4(Date@1000 : Date;CurrencyCode@1001 : Code[10]) : Decimal;
     BEGIN
       UseAdjmtAmounts := TRUE;
       EXIT(ExchangeRate(Date,CurrencyCode));
     END;
 
+    [External]
     PROCEDURE ExchangeAmount@43(Amount@1000 : Decimal;FromCurrencyCode@1001 : Code[10];ToCurrencyCode@1002 : Code[10];UsePostingDate@1003 : Date) : Decimal;
     VAR
       ToCurrency@1004 : Record 4;
@@ -292,6 +299,7 @@
       EXIT(Amount);
     END;
 
+    [External]
     PROCEDURE FindCurrency@7(Date@1000 : Date;CurrencyCode@1001 : Code[10];CacheNo@1002 : Integer);
     BEGIN
       IF (CurrencyCode2[CacheNo] = CurrencyCode) AND (Date2[CacheNo] = Date) THEN
@@ -308,6 +316,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE ExchangeAmtFCYToFCY@8(Date@1000 : Date;FromCurrencyCode@1001 : Code[10];ToCurrencyCode@1002 : Code[10];Amount@1003 : Decimal) : Decimal;
     BEGIN
       IF FromCurrencyCode = ToCurrencyCode THEN
@@ -402,6 +411,7 @@
       CurrencyExchRate3[Number].TESTFIELD("Relational Exch. Rate Amount");
     END;
 
+    [External]
     PROCEDURE ApplnExchangeAmtFCYToFCY@13(Date@1000 : Date;FromCurrencyCode@1001 : Code[10];ToCurrencyCode@1002 : Code[10];Amount@1003 : Decimal;VAR ExchRateFound@1004 : Boolean) : Decimal;
     BEGIN
       IF FromCurrencyCode = ToCurrencyCode THEN
@@ -521,6 +531,7 @@
       EXIT(TRUE);
     END;
 
+    [External]
     PROCEDURE GetCurrentCurrencyFactor@14(CurrencyCode@1000 : Code[10]) : Decimal;
     BEGIN
       SETRANGE("Currency Code",CurrencyCode);
@@ -529,6 +540,7 @@
           EXIT("Exchange Rate Amount" / "Relational Exch. Rate Amount");
     END;
 
+    [External]
     PROCEDURE GetLastestExchangeRate@20(CurrencyCode@1000 : Code[10];VAR Date@1001 : Date;VAR Amt@1002 : Decimal);
     BEGIN
       Date := 0D;
@@ -541,6 +553,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE CurrencyExchangeRateExist@10(CurrencyCode@1000 : Code[10];Date@1001 : Date) : Boolean;
     VAR
       CurrencyExchangeRate@1002 : Record 330;
@@ -550,6 +563,7 @@
       EXIT(NOT CurrencyExchangeRate.ISEMPTY);
     END;
 
+    [External]
     PROCEDURE SetCurrentCurrencyFactor@15(CurrencyCode@1000 : Code[10];CurrencyFactor@1001 : Decimal);
     VAR
       RateForTodayExists@1002 : Boolean;

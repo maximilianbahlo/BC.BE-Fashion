@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=21.12.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00.00.19846;
   }
   PROPERTIES
   {
@@ -18,27 +18,46 @@
     PageType=ListPart;
     SourceTableTemporary=Yes;
     ShowFilter=No;
+    OnAfterGetRecord=BEGIN
+                       IF Type = Type::Payment THEN
+                         AmountStyleExpr := 'Favorable'
+                       ELSE BEGIN
+                         AmountStyleExpr := 'Strong';
+                         "Payment Method" := '';
+                       END;
+                     END;
+
     ActionList=ACTIONS
     {
       { 6       ;    ;ActionContainer;
                       ActionContainerType=ActionItems }
       { 8       ;1   ;Action    ;
                       Name=MarkAsUnpaid;
-                      CaptionML=[DEU=Als nicht bezahlt markieren;
-                                 ENU=Mark as unpaid];
-                      ToolTipML=[DEU=Markiert die Zahlung als nicht bezahlt.;
-                                 ENU=Mark the payment as unpaid.];
-                      ApplicationArea=#Basic,#Suite;
+                      CaptionML=[DEU=Zahlungsregistrierung abbrechen;
+                                 ENU=Cancel payment registration];
+                      ToolTipML=[DEU=Diese Zahlungsregistrierung abbrechen.;
+                                 ENU=Cancel this payment registration.];
+                      ApplicationArea=#Basic,#Suite,#Invoicing;
                       Promoted=Yes;
                       PromotedIsBig=Yes;
                       Image=Cancel;
                       Scope=Repeater;
                       OnAction=BEGIN
-                                 CancelPayment;
-                                 FillPaymentHistory(SalesInvoiceDocNo,TRUE);
+                                 MarkPaymentAsUnpaid;
                                END;
 
                       Gesture=RightSwipe }
+      { 9       ;1   ;Action    ;
+                      Name=Open;
+                      ShortCutKey=Return;
+                      ApplicationArea=#Basic,#Suite,#Invoicing;
+                      Visible=FALSE;
+                      Image=DocumentEdit;
+                      OnAction=BEGIN
+                                 PAGE.RUN(PAGE::"O365 Payment History Card",Rec);
+                                 FillPaymentHistory(SalesInvoiceDocNo,FALSE);
+                               END;
+                                }
     }
   }
   CONTROLS
@@ -53,32 +72,46 @@
     { 5   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Art des Postens an.;
                            ENU=Specifies the type of the entry.];
-                ApplicationArea=#Basic,#Suite;
+                ApplicationArea=#Basic,#Suite,#Invoicing;
                 SourceExpr=Type }
 
     { 3   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den erhaltenen Zahlungsbetrag an.;
                            ENU=Specifies the payment received.];
-                ApplicationArea=#Basic,#Suite;
-                SourceExpr=Amount }
+                ApplicationArea=#Basic,#Suite,#Invoicing;
+                SourceExpr=Amount;
+                StyleExpr=AmountStyleExpr }
 
     { 4   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt das Datum an, an dem die Zahlung eingegangen ist.;
                            ENU=Specifies the date the payment is received.];
-                ApplicationArea=#Basic,#Suite;
+                ApplicationArea=#Basic,#Suite,#Invoicing;
                 SourceExpr="Date Received" }
+
+    { 7   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt an, wie die Zahlung erfolgen soll, z. B. per Überweisung, Bargeld oder Scheck.;
+                           ENU=Specifies how to make payment, such as with bank transfer, cash,  or check.];
+                ApplicationArea=#Basic,#Suite,#Invoicing;
+                SourceExpr="Payment Method" }
 
   }
   CODE
   {
     VAR
       SalesInvoiceDocNo@1000 : Code[20];
+      AmountStyleExpr@1001 : Text;
 
     PROCEDURE ShowHistory@1(SalesInvoiceDocumentNo@1000 : Code[20]) : Boolean;
     BEGIN
       SalesInvoiceDocNo := SalesInvoiceDocumentNo;
       FillPaymentHistory(SalesInvoiceDocumentNo,FALSE);
       EXIT(NOT ISEMPTY)
+    END;
+
+    LOCAL PROCEDURE MarkPaymentAsUnpaid@2();
+    BEGIN
+      IF CancelPayment THEN
+        FillPaymentHistory(SalesInvoiceDocNo,FALSE);
     END;
 
     BEGIN

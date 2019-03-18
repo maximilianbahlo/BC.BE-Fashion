@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -242,18 +242,21 @@
       NoDuplicateLinesMsg@1006 : TextConst 'DEU=Es gibt keine doppelten Zeilen.;ENU=There are no duplicate lines.';
       NoOfDuplicateLinesDeletedMsg@1007 : TextConst 'DEU=%1 Zeile(n) wurde(n) gelöscht.;ENU=%1 line(s) were deleted.';
 
+    [External]
     PROCEDURE CheckBlocked@4();
     BEGIN
       IF Status = Status::Blocked THEN
         ERROR(Text004,"Table ID","Package Code");
     END;
 
+    [External]
     PROCEDURE ShowTableData@3();
     BEGIN
       IF ("Line Type" = "Line Type"::Table) AND ("Page ID" <> 0) THEN
         PAGE.RUN("Page ID");
     END;
 
+    [External]
     PROCEDURE ShowQuestions@10();
     VAR
       ConfigQuestionArea@1000 : Record 8611;
@@ -274,6 +277,7 @@
       CLEAR(ConfigQuestionAreaPage);
     END;
 
+    [External]
     PROCEDURE GetProgress@1() : Integer;
     VAR
       Total@1001 : Integer;
@@ -288,6 +292,7 @@
       EXIT(ROUND(100 * TotalStatusWeight / Total,1));
     END;
 
+    [External]
     PROCEDURE GetNoOfDirectChildrenTables@2() : Integer;
     VAR
       ConfigLine@1000 : Record 8622;
@@ -301,6 +306,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE GetDirectChildrenTablesStatusWeight@8() StatusWeight : Decimal;
     VAR
       ConfigLine@1000 : Record 8622;
@@ -317,6 +323,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE GetNoTables@7() Total : Integer;
     VAR
       ConfigLine@1001 : Record 8622;
@@ -393,6 +400,7 @@
         UNTIL ConfigRelatedField.NEXT = 0;
     END;
 
+    [External]
     PROCEDURE GetLineStatusWeight@6() : Decimal;
     BEGIN
       CASE Status OF
@@ -415,16 +423,19 @@
       EXIT(ConfigLine.COUNT);
     END;
 
+    [External]
     PROCEDURE SetHideValidationDialog@14(NewHideValidationDialog@1000 : Boolean);
     BEGIN
       HideValidationDialog := NewHideValidationDialog;
     END;
 
+    [Internal]
     PROCEDURE GetNoOfRecords@11() : Integer;
     BEGIN
       EXIT(GetNoOfDatabaseRecords("Table ID","Company Filter"));
     END;
 
+    [Internal]
     PROCEDURE GetNoOfRecordsSourceTable@12() : Integer;
     BEGIN
       EXIT(GetNoOfDatabaseRecords("Table ID","Company Filter (Source Table)"));
@@ -441,6 +452,7 @@
       EXIT(RecRef.COUNT);
     END;
 
+    [External]
     PROCEDURE DeleteDuplicateLines@16();
     VAR
       ConfigLine@1001 : Record 8622;

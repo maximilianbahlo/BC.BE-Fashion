@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=30.03.17;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00.00.16177;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -19,6 +19,7 @@
       OldRecordExists@1000 : Boolean;
       ReqShipDate@1006 : Date;
 
+    [External]
     PROCEDURE QtyAvailabletoPromise@1(VAR Item@1000 : Record 27;VAR GrossRequirement@1001 : Decimal;VAR ScheduledReceipt@1002 : Decimal;AvailabilityDate@1003 : Date;PeriodType@1004 : 'Day,Week,Month,Quarter,Year';LookaheadDateFormula@1005 : DateFormula) : Decimal;
     BEGIN
       ScheduledReceipt := CalcScheduledReceipt(Item);
@@ -32,18 +33,26 @@
             AvailabilityDate + 1,
             AdjustedEndingDate(CALCDATE(LookaheadDateFormula,AvailabilityDate),PeriodType));
 
+      OnBeforeCalcAvailableInventory(Item);
+
       EXIT(
         CalcAvailableInventory(Item) +
         (ScheduledReceipt - CalcReservedReceipt(Item)) -
         (GrossRequirement - CalcReservedRequirement(Item)));
     END;
 
+    [External]
     PROCEDURE CalcAvailableInventory@30(VAR Item@1000 : Record 27) : Decimal;
+    VAR
+      AvailableInventory@1001 : Decimal;
     BEGIN
       Item.CALCFIELDS(Inventory,"Reserved Qty. on Inventory");
-      EXIT(Item.Inventory - Item."Reserved Qty. on Inventory");
+      AvailableInventory := Item.Inventory - Item."Reserved Qty. on Inventory";
+      OnCalcAvailableInventory(Item,AvailableInventory);
+      EXIT(AvailableInventory);
     END;
 
+    [External]
     PROCEDURE CalcGrossRequirement@4(VAR Item@1000 : Record 27) : Decimal;
     BEGIN
       WITH Item DO BEGIN
@@ -58,6 +67,8 @@
           "Qty. on Asm. Component",
           "Qty. on Purch. Return");
 
+        OnBeforeExitCalcGrossRequirement(Item);
+
         EXIT(
           "Scheduled Need (Qty.)" +
           "Planning Issues (Qty.)" +
@@ -71,6 +82,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE CalcReservedRequirement@12(VAR Item@1000 : Record 27) : Decimal;
     BEGIN
       WITH Item DO BEGIN
@@ -94,6 +106,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE CalcScheduledReceipt@8(VAR Item@1000 : Record 27) : Decimal;
     BEGIN
       WITH Item DO BEGIN
@@ -106,6 +119,8 @@
           "Qty. on Assembly Order",
           "Qty. on Sales Return");
 
+        OnBeforeExitCalcScheduledReceipt(Item);
+
         EXIT(
           "Scheduled Receipt (Qty.)" +
           "Planned Order Receipt (Qty.)" +
@@ -117,6 +132,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE CalcReservedReceipt@13(VAR Item@1000 : Record 27) : Decimal;
     BEGIN
       WITH Item DO BEGIN
@@ -134,6 +150,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE EarliestAvailabilityDate@5(VAR Item@1000 : Record 27;NeededQty@1001 : Decimal;StartDate@1002 : Date;ExcludeQty@1003 : Decimal;ExcludeOnDate@1004 : Date;VAR AvailableQty@1005 : Decimal;PeriodType@1006 : 'Day,Week,Month,Quarter,Year';LookaheadDateFormula@1007 : DateFormula) : Date;
     VAR
       Date@1008 : Record 2000000007;
@@ -230,6 +247,7 @@
       EXIT(AvailableDate);
     END;
 
+    [External]
     PROCEDURE CalculateLookahead@3(VAR Item@1000 : Record 27;PeriodType@1001 : 'Day,Week,Month,Quarter,Year';StartDate@1002 : Date;EndDate@1003 : Date) : Decimal;
     VAR
       DummyItem@1004 : Record 27;
@@ -264,6 +282,7 @@
       EXIT(LookaheadQty);
     END;
 
+    [External]
     PROCEDURE CalculateAvailability@6(VAR Item@1002 : Record 27;VAR AvailabilityAtDate@1000 : Record 390);
     VAR
       Item2@1006 : Record 27;
@@ -292,15 +311,17 @@
       UpdateAsmOrderAvail(AvailabilityAtDate,Item);
       UpdateAsmCompAvail(AvailabilityAtDate,Item);
 
+      OnAfterCalculateAvailability(AvailabilityAtDate,Item);
+
       Item.COPYFILTERS(Item2);
     END;
 
-    LOCAL PROCEDURE UpdateScheduledReceipt@17(VAR AvailabilityAtDate@1000 : Record 390;ReceiptDate@1002 : Date;ScheduledReceipt@1003 : Decimal);
+    PROCEDURE UpdateScheduledReceipt@17(VAR AvailabilityAtDate@1000 : Record 390;ReceiptDate@1002 : Date;ScheduledReceipt@1003 : Decimal);
     BEGIN
       UpdateAvailability(AvailabilityAtDate,ReceiptDate,ScheduledReceipt,0);
     END;
 
-    LOCAL PROCEDURE UpdateGrossRequirement@16(VAR AvailabilityAtDate@1000 : Record 390;ShipmentDate@1002 : Date;GrossRequirement@1004 : Decimal);
+    PROCEDURE UpdateGrossRequirement@16(VAR AvailabilityAtDate@1000 : Record 390;ShipmentDate@1002 : Date;GrossRequirement@1004 : Decimal);
     BEGIN
       UpdateAvailability(AvailabilityAtDate,ShipmentDate,0,GrossRequirement);
     END;
@@ -365,6 +386,7 @@
         UNTIL AvailabilityAtDate.NEXT = 0;
     END;
 
+    [External]
     PROCEDURE AdjustedEndingDate@2(PeriodEnd@1000 : Date;PeriodType@1001 : 'Day,Week,Month,Quarter,Year') : Date;
     VAR
       Date@1002 : Record 2000000007;
@@ -378,6 +400,7 @@
       EXIT(NORMALDATE(Date."Period End"));
     END;
 
+    [External]
     PROCEDURE SetPromisingReqShipDate@9(OrderPromisingLine@1000 : Record 99000880);
     BEGIN
       ReqShipDate := OrderPromisingLine."Requested Shipment Date";
@@ -570,6 +593,31 @@
       EXIT((ChangedSalesLine."Document Type" = SalesLine."Document Type") AND
         (ChangedSalesLine."Document No." = SalesLine."Document No.") AND
         (ChangedSalesLine."Line No." = SalesLine."Line No."));
+    END;
+
+    [Integration(TRUE)]
+    LOCAL PROCEDURE OnAfterCalculateAvailability@42(VAR AvailabilityAtDate@1000 : Record 390;VAR Item@1001 : Record 27);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeCalcAvailableInventory@40(VAR Item@1000 : Record 27);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeExitCalcGrossRequirement@43(VAR Item@1000 : Record 27);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeExitCalcScheduledReceipt@44(VAR Item@1000 : Record 27);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnCalcAvailableInventory@41(VAR Item@1000 : Record 27;VAR AvailableInventory@1001 : Decimal);
+    BEGIN
     END;
 
     BEGIN

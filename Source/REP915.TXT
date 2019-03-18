@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -102,7 +102,7 @@
                SourceExpr=FORMAT(TODAY,0,4) }
 
     { 13  ;1   ;Column  ;COMPANYNAME         ;
-               SourceExpr=COMPANYNAME }
+               SourceExpr=COMPANYPROPERTY.DISPLAYNAME }
 
     { 27  ;1   ;Column  ;ItemTABLECAPTION_ItemFilter;
                SourceExpr=TABLECAPTION + ': ' + ItemFilters.GETFILTERS }
@@ -181,13 +181,19 @@
       { 3   ;2   ;Field     ;
                   CaptionML=[DEU=Montagedetails anzeigen;
                              ENU=Show Assembly Details];
+                  ToolTipML=[DEU=Gibt an, ob die Zeile "In Montage" erweitert werden soll, sodass dieselben Zahlen für jeden übergeordneten Artikel angezeigt werden, bei dem die Montagekomponente verkauft wurde.;
+                             ENU=Specifies if you want to expand the In Assembly row to show the same figures for each parent item where the assembly component was sold.];
+                  ApplicationArea=#Assembly;
                   SourceExpr=ShowAsmDetails }
 
       { 2   ;2   ;Field     ;
                   CaptionML=[DEU=Diagramm anzeigen als;
                              ENU=Show Chart as];
+                  ToolTipML=[DEU=Gibt an, welche Zahlen im Bericht grafisch angezeigt werden. Die folgenden Optionen sind vorhanden - "Menge", "Umsatz", oder "Gewinn in %".;
+                             ENU=Specifies which figures to show graphically in the report. The following options exist - Quantity, Sales, or Profit %.];
                   OptionCaptionML=[DEU=Menge,Verkauf,DB %;
                                    ENU=Quantity,Sales,Profit %];
+                  ApplicationArea=#Assembly;
                   SourceExpr=ShowChartAs }
 
     }
@@ -228,6 +234,7 @@
       ItemHasAsmDetails@1008 : Boolean;
       ShowChartAsTxt@1009 : TextConst 'DEU=Menge,Verkauf,DB %;ENU=Quantity,Sales,Profit %';
 
+    [External]
     PROCEDURE InitializeRequest@2(NewShowChartAs@1001 : Option;NewShowAsmDetails@1000 : Boolean);
     BEGIN
       ShowChartAs := NewShowChartAs;
@@ -301,7 +308,7 @@
   RDLDATA
   {
     <?xml version="1.0" encoding="utf-8"?>
-<Report xmlns:rd="http://schemas.microsoft.com/SQLServer/reporting/reportdesigner" xmlns="http://schemas.microsoft.com/sqlserver/reporting/2010/01/reportdefinition">
+<Report xmlns="http://schemas.microsoft.com/sqlserver/reporting/2016/01/reportdefinition" xmlns:rd="http://schemas.microsoft.com/SQLServer/reporting/reportdesigner">
   <AutoRefresh>0</AutoRefresh>
   <DataSources>
     <DataSource Name="DataSource">
@@ -3487,6 +3494,64 @@
       <Prompt>Description_Caption</Prompt>
     </ReportParameter>
   </ReportParameters>
+  <ReportParametersLayout>
+    <GridLayoutDefinition>
+      <NumberOfColumns>1</NumberOfColumns>
+      <NumberOfRows>10</NumberOfRows>
+      <CellDefinitions>
+        <CellDefinition>
+          <ColumnIndex>0</ColumnIndex>
+          <RowIndex>0</RowIndex>
+          <ParameterName>Report_Caption</ParameterName>
+        </CellDefinition>
+        <CellDefinition>
+          <ColumnIndex>0</ColumnIndex>
+          <RowIndex>1</RowIndex>
+          <ParameterName>PageNo_Caption</ParameterName>
+        </CellDefinition>
+        <CellDefinition>
+          <ColumnIndex>0</ColumnIndex>
+          <RowIndex>2</RowIndex>
+          <ParameterName>SoldQuantity_Caption</ParameterName>
+        </CellDefinition>
+        <CellDefinition>
+          <ColumnIndex>0</ColumnIndex>
+          <RowIndex>3</RowIndex>
+          <ParameterName>CostOfSale_Caption</ParameterName>
+        </CellDefinition>
+        <CellDefinition>
+          <ColumnIndex>0</ColumnIndex>
+          <RowIndex>4</RowIndex>
+          <ParameterName>SalesAmount_Caption</ParameterName>
+        </CellDefinition>
+        <CellDefinition>
+          <ColumnIndex>0</ColumnIndex>
+          <RowIndex>5</RowIndex>
+          <ParameterName>ProfitPct_Caption</ParameterName>
+        </CellDefinition>
+        <CellDefinition>
+          <ColumnIndex>0</ColumnIndex>
+          <RowIndex>6</RowIndex>
+          <ParameterName>ParentItemNo_Caption</ParameterName>
+        </CellDefinition>
+        <CellDefinition>
+          <ColumnIndex>0</ColumnIndex>
+          <RowIndex>7</RowIndex>
+          <ParameterName>Quantity_Caption</ParameterName>
+        </CellDefinition>
+        <CellDefinition>
+          <ColumnIndex>0</ColumnIndex>
+          <RowIndex>8</RowIndex>
+          <ParameterName>ItemNo_Caption</ParameterName>
+        </CellDefinition>
+        <CellDefinition>
+          <ColumnIndex>0</ColumnIndex>
+          <RowIndex>9</RowIndex>
+          <ParameterName>Description_Caption</ParameterName>
+        </CellDefinition>
+      </CellDefinitions>
+    </GridLayoutDefinition>
+  </ReportParametersLayout>
   <Code>Public Function BlankZero(ByVal Value As Decimal)
     if Value = 0 then
         Return ""

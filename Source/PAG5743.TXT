@@ -2,19 +2,20 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=30.10.16;
+    Date=21.12.17;
     Time=12:00:00;
-    Version List=NAVW110.00,FN7.04;
+    Version List=NAVW111.00.00.19846;
   }
   PROPERTIES
   {
     CaptionML=[DEU=Geb. Umlag.-Ausgang;
                ENU=Posted Transfer Shipment];
     InsertAllowed=No;
-    DeleteAllowed=No;
     SourceTable=Table5744;
     PageType=Document;
     RefreshOnActivate=Yes;
+    PromotedActionCategoriesML=[DEU=Neu,Verarbeiten,Bericht,Lieferung;
+                                ENU=New,Process,Report,Shipment];
     ActionList=ACTIONS
     {
       { 1900000003;0 ;ActionContainer;
@@ -27,14 +28,21 @@
                       ShortCutKey=F7;
                       CaptionML=[DEU=Statistik;
                                  ENU=Statistics];
+                      ToolTipML=[DEU=Zeigt statistische Informationen über den Umlagerungsauftrag an, wie z. B. die übertragene Menge und das Gesamtgewicht.;
+                                 ENU=View statistical information about the transfer order, such as the quantity and total weight transferred.];
+                      ApplicationArea=#Location;
                       RunObject=Page 5756;
                       RunPageLink=No.=FIELD(No.);
                       Promoted=Yes;
                       Image=Statistics;
-                      PromotedCategory=Process }
+                      PromotedCategory=Category4;
+                      PromotedOnly=Yes }
       { 57      ;2   ;Action    ;
                       CaptionML=[DEU=Be&merkungen;
                                  ENU=Co&mments];
+                      ToolTipML=[DEU=Zeigen Sie Bemerkungen an, oder fügen Sie sie dem Datensatz hinzu.;
+                                 ENU=View or add comments for the record.];
+                      ApplicationArea=#Advanced;
                       RunObject=Page 5750;
                       RunPageLink=Document Type=CONST(Posted Transfer Shipment),
                                   No.=FIELD(No.);
@@ -46,7 +54,11 @@
                                  ENU=Dimensions];
                       ToolTipML=[DEU=Anzeigen oder Bearbeiten von Dimensionen, wie etwa eines Bereichs, eines Projekts oder einer Abteilung, die Sie Verkaufs- oder Einkaufsbelegen zuweisen können, um die Kosten zu verteilen und den Transaktionsverlauf zu analysieren.;
                                  ENU=View or edit dimensions, such as area, project, or department, that you can assign to sales and purchase documents to distribute costs and analyze transaction history.];
+                      ApplicationArea=#Location;
+                      Promoted=Yes;
                       Image=Dimensions;
+                      PromotedCategory=Category4;
+                      PromotedOnly=Yes;
                       OnAction=BEGIN
                                  ShowDimensions;
                                END;
@@ -57,9 +69,13 @@
                       Ellipsis=Yes;
                       CaptionML=[DEU=D&rucken;
                                  ENU=&Print];
+                      ToolTipML=[DEU=Bereitet das Drucken des Belegs vor. Ein Berichtanforderungsfenster für den Beleg wird geöffnet, in dem Sie angeben können, was auf dem Ausdruck enthalten sein soll.;
+                                 ENU=Prepare to print the document. A report request window for the document opens where you can specify what to include on the print-out.];
+                      ApplicationArea=#Location;
                       Promoted=Yes;
                       Image=Print;
                       PromotedCategory=Process;
+                      PromotedOnly=Yes;
                       OnAction=VAR
                                  TransShptHeader@1001 : Record 5744;
                                BEGIN
@@ -70,6 +86,9 @@
       { 52      ;1   ;Action    ;
                       CaptionML=[DEU=&Navigate;
                                  ENU=&Navigate];
+                      ToolTipML=[DEU=Sucht alle Posten und Belege, die für die Belegnummer und das Buchungsdatum im ausgewählten Posten oder Beleg vorhanden sind.;
+                                 ENU=Find all entries and documents that exist for the document number and posting date on the selected entry or document.];
+                      ApplicationArea=#Advanced;
                       Promoted=Yes;
                       Image=Navigate;
                       PromotedCategory=Process;
@@ -89,139 +108,188 @@
                            ENU=General] }
 
     { 2   ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt die Nummer des Umlagerungsausgangs an.;
-                           ENU=Specifies the number of the transfer shipment.];
+                ToolTipML=[DEU=Gibt die Nummer des beteiligten Postens oder Datensatz entsprechend der festgelegten Nummernserie an.;
+                           ENU=Specifies the number of the involved entry or record, according to the specified number series.];
+                ApplicationArea=#Location;
                 SourceExpr="No.";
                 Importance=Promoted;
                 Editable=FALSE }
 
     { 4   ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt den Code des Lagerorts an, von dem Sie Artikel umlagern.;
-                           ENU=Specifies the code of the location that you are transferring items from.];
+                ToolTipML=[DEU=Gibt den Code des Lagerorts an, von dem aus die Artikel umgelagert werden.;
+                           ENU=Specifies the code of the location that items are transferred from.];
+                ApplicationArea=#Location;
                 SourceExpr="Transfer-from Code";
                 Importance=Promoted;
                 Editable=FALSE }
 
     { 6   ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt den Code des Lagerorts an, an den Sie Artikel umlagern.;
-                           ENU=Specifies the code of the location that you are transferring items to.];
+                ToolTipML=[DEU=Gibt den Code des Lagerorts an, zu dem die Artikel umgelagert werden.;
+                           ENU=Specifies the code of the location that the items are transferred to.];
+                ApplicationArea=#Location;
                 SourceExpr="Transfer-to Code";
                 Importance=Promoted;
                 Editable=FALSE }
 
+    { 3   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt an, dass die Umlagerung keinen Lagerort für Umlagerungen verwendet.;
+                           ENU=Specifies that the transfer does not use an in-transit location.];
+                ApplicationArea=#Location;
+                SourceExpr="Direct Transfer";
+                Editable=FALSE }
+
     { 31  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt den In Transit Code an, der für diese Umlagerung verwendet wird.;
-                           ENU=Specifies the in-transit code that is used for this transfer.];
+                ToolTipML=[DEU=Gibt den In Transit Code für den Umlagerungsauftrag wie z. B. einen Zusteller an.;
+                           ENU=Specifies the in-transit code for the transfer order, such as a shipping agent.];
+                ApplicationArea=#Location;
                 SourceExpr="In-Transit Code";
                 Editable=FALSE }
 
     { 53  ;2   ;Field     ;
                 Lookup=No;
-                ToolTipML=[DEU=Gibt die Nummer des Umlagerungsauftrags an, der die Grundlage der Umlagerungsauslieferung darstellt.;
-                           ENU=Specifies the number of the transfer order on which the transfer shipment was based.];
+                ToolTipML=[DEU=Gibt die Nummer des zugehörigen Umlagerungsauftrags an.;
+                           ENU=Specifies the number of the related transfer order.];
+                ApplicationArea=#Location;
                 SourceExpr="Transfer Order No.";
                 Importance=Promoted;
                 Editable=FALSE }
 
     { 8   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt das Datum an, an dem der Umlagerungsauftrag erstellt wurde.;
-                           ENU=Specifies the date on which the transfer order was created.];
+                           ENU=Specifies the date when the transfer order was created.];
+                ApplicationArea=#Location;
                 SourceExpr="Transfer Order Date";
                 Editable=FALSE }
 
     { 10  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt das Buchungsdatum für diesen Beleg an.;
                            ENU=Specifies the posting date for this document.];
+                ApplicationArea=#Location;
                 SourceExpr="Posting Date";
                 Editable=FALSE }
 
     { 12  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt den Dimensionswertcode für die Dimension an, die als Globale Dimension 1 ausgewählt wurde.;
-                           ENU=Specifies the dimension value code for the dimension that has been chosen as Global Dimension 1.];
+                ToolTipML=[DEU=Gibt den Code für Shortcutdimension 1 an (einer der zwei globalen Dimensionscodes, die Sie im Fenster "Finanzbuchhaltung Einrichtung" eingerichtet haben).;
+                           ENU=Specifies the code for Shortcut Dimension 1, which is one of two global dimension codes that you set up in the General Ledger Setup window.];
+                ApplicationArea=#Location;
                 SourceExpr="Shortcut Dimension 1 Code";
+                Importance=Additional;
                 Editable=FALSE }
 
     { 14  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt den Dimensionswertcode für die Dimension an, die als Globale Dimension 2 ausgewählt wurde.;
-                           ENU=Specifies the dimension value code for the dimension that has been chosen as Global Dimension 2.];
+                ToolTipML=[DEU=Gibt den Code für Shortcutdimension 2 an (einer der zwei globalen Dimensionscodes, die Sie im Fenster "Finanzbuchhaltung Einrichtung" eingerichtet haben).;
+                           ENU=Specifies the code for Shortcut Dimension 2, which is one of two global dimension codes that you set up in the General Ledger Setup window.];
+                ApplicationArea=#Location;
                 SourceExpr="Shortcut Dimension 2 Code";
+                Importance=Additional;
                 Editable=FALSE }
 
     { 49  ;1   ;Part      ;
                 Name=TransferShipmentLines;
+                ApplicationArea=#Location;
                 SubPageLink=Document No.=FIELD(No.);
-                PagePartID=Page5744 }
+                PagePartID=Page5744;
+                PartType=Page }
+
+    { 5   ;1   ;Group     ;
+                CaptionML=[DEU=Lieferung;
+                           ENU=Shipment];
+                GroupType=Group }
+
+    { 27  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt an, wann die Artikel auf dem Beleg geliefert werden oder geliefert wurden. Ein Lieferdatum wird normalerweise über das gewünschte Datum plus der Beschaffungszeit berechnet.;
+                           ENU=Specifies when items on the document are shipped or were shipped. A shipment date is usually calculated from a requested delivery date plus lead time.];
+                ApplicationArea=#Location;
+                SourceExpr="Shipment Date";
+                Editable=FALSE }
+
+    { 67  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Lieferbedingungen der zugehörigen Lieferung an, z. B. "Frei an Bord" (FOB).;
+                           ENU=Specifies the delivery conditions of the related shipment, such as free on board (FOB).];
+                ApplicationArea=#Location;
+                SourceExpr="Shipment Method Code";
+                Editable=FALSE }
+
+    { 69  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Code des Zustellers an, der diese Artikel befördert.;
+                           ENU=Specifies the code for the shipping agent who is transporting the items.];
+                ApplicationArea=#Location;
+                SourceExpr="Shipping Agent Code";
+                Editable=FALSE }
+
+    { 71  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Code für den Service an, wie etwa 24 St.-Lieferung, den der Zusteller anbietet.;
+                           ENU=Specifies the code for the service, such as a one-day delivery, that is offered by the shipping agent.];
+                ApplicationArea=#Location;
+                SourceExpr="Shipping Agent Service Code";
+                Importance=Promoted;
+                Editable=FALSE }
+
+    { 29  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt das Eingangsdatum des Umlagerungsauftrags an.;
+                           ENU=Specifies the receipt date of the transfer order.];
+                ApplicationArea=#Location;
+                SourceExpr="Receipt Date";
+                Importance=Promoted;
+                Editable=FALSE }
 
     { 1904655901;1;Group  ;
                 CaptionML=[DEU=Umlag. von;
                            ENU=Transfer-from] }
 
     { 16  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt den Namen des Lagerorts an, von dem Sie Artikel umlagern.;
-                           ENU=Specifies the name of the location that you are transferring items from.];
+                ToolTipML=[DEU=Gibt den Namen des Senders am Lagerort an, von dem aus die Artikel umgelagert werden.;
+                           ENU=Specifies the name of the sender at the location that the items are transferred from.];
+                ApplicationArea=#Location;
                 SourceExpr="Transfer-from Name";
                 Editable=FALSE }
 
     { 18  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt einen zusätzlichen Teil des Namens des Lagerorts an, von dem Sie Artikel umlagern.;
-                           ENU=Specifies an additional part of the name of the location that you are transferring items from.];
+                ToolTipML=[DEU=Gibt einen zusätzlichen Teil des Namens des Senders am Lagerort an, von dem aus die Artikel umgelagert werden.;
+                           ENU=Specifies an additional part of the name of the sender at the location that the items are transferred from.];
+                ApplicationArea=#Location;
                 SourceExpr="Transfer-from Name 2";
+                Importance=Additional;
                 Editable=FALSE }
 
     { 20  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt die Adresse des Lagerorts an, von dem Sie Artikel umlagern.;
-                           ENU=Specifies the address of the location that you are transferring items from.];
+                ToolTipML=[DEU=Gibt die Adresse des Lagerorts an, von dem aus die Artikel umgelagert werden.;
+                           ENU=Specifies the address of the location that the items are transferred from.];
+                ApplicationArea=#Location;
                 SourceExpr="Transfer-from Address";
+                Importance=Additional;
                 Editable=FALSE }
 
     { 22  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt einen zusätzlichen Teil der Adresse des Lagerorts an.;
-                           ENU=Specifies an additional part of the address of the location.];
+                ToolTipML=[DEU=Gibt einen zusätzlichen Teil der Adresse des Lagerorts an, von dem aus die Artikel umgelagert werden.;
+                           ENU=Specifies an additional part of the address of the location that items are transferred from.];
+                ApplicationArea=#Location;
                 SourceExpr="Transfer-from Address 2";
+                Importance=Additional;
                 Editable=FALSE }
 
     { 24  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt die Postleitzahl des Lagerorts an, von dem Sie Artikel umlagern.;
-                           ENU=Specifies the postal code of the location that you are transferring items from.];
+                ToolTipML=[DEU=Gibt die Postleitzahl des Lagerorts an, von dem aus die Artikel umgelagert werden.;
+                           ENU=Specifies the postal code of the location that the items are transferred from.];
+                ApplicationArea=#Location;
                 SourceExpr="Transfer-from Post Code";
+                Importance=Additional;
                 Editable=FALSE }
 
     { 26  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt den Ort des Lagerorts an, von dem Sie Artikel umlagern.;
-                           ENU=Specifies the city of the location that you are transferring items from.];
+                ToolTipML=[DEU=Gibt den Ort des Lagerorts an, von dem aus die Artikel umgelagert werden.;
+                           ENU=Specifies the city of the location that the items are transferred from.];
+                ApplicationArea=#Location;
                 SourceExpr="Transfer-from City";
+                Importance=Additional;
                 Editable=FALSE }
 
     { 44  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt den Namen der Kontaktperson am Umlag. von Lagerort an.;
-                           ENU=Specifies the name of the contact person at the transfer-from location.];
+                ToolTipML=[DEU=Gibt den Namen der Kontaktperson am Lagerort an, von dem aus die Artikel umgelagert werden.;
+                           ENU=Specifies the name of the contact person at the location that the items are transferred from.];
+                ApplicationArea=#Location;
                 SourceExpr="Transfer-from Contact";
-                Editable=FALSE }
-
-    { 27  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt das Warenausgangsdatum des Umlagerungsauftrags an.;
-                           ENU=Specifies the shipment date of the transfer order.];
-                SourceExpr="Shipment Date";
-                Importance=Promoted;
-                Editable=FALSE }
-
-    { 67  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt einen Code an, der für die Lieferbedingung steht.;
-                           ENU=Specifies a code that represents the shipment method.];
-                SourceExpr="Shipment Method Code";
-                Editable=FALSE }
-
-    { 69  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt den Code für den Zusteller an, den Sie für diese Umlagerungsauslieferung in Anspruch genommen haben.;
-                           ENU=Specifies the code for the shipping agent you have used for this transfer shipment.];
-                SourceExpr="Shipping Agent Code";
-                Editable=FALSE }
-
-    { 71  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt den Code für die Zustellertransportart an, die Sie für diese Umlagerungsauslieferung in Anspruch genommen haben.;
-                           ENU=Specifies the code for the shipping agent service you have used for this transfer shipment.];
-                SourceExpr="Shipping Agent Service Code";
-                Importance=Promoted;
+                Importance=Additional;
                 Editable=FALSE }
 
     { 1901454601;1;Group  ;
@@ -229,52 +297,58 @@
                            ENU=Transfer-to] }
 
     { 32  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt den Namen des Lagerorts an, an den Sie Artikel umlagern.;
-                           ENU=Specifies the name of the location that you are transferring items to.];
+                ToolTipML=[DEU=Gibt den Namen des Empfängers am Lagerort an, zu dem die Artikel umgelagert werden.;
+                           ENU=Specifies the name of the recipient at the location that the items are transferred to.];
+                ApplicationArea=#Location;
                 SourceExpr="Transfer-to Name";
                 Editable=FALSE }
 
     { 34  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt einen zusätzlichen Teil des Namens des Lagerorts an, an den Sie Artikel umlagern.;
-                           ENU=Specifies an additional part of the name of the location that you are transferring items to.];
+                ToolTipML=[DEU=Gibt einen zusätzlichen Teil des Namens des Empfängers am Lagerort an, von dem aus die Artikel umgelagert werden.;
+                           ENU=Specifies an additional part of the name of the recipient at the location that the items are transferred to.];
+                ApplicationArea=#Location;
                 SourceExpr="Transfer-to Name 2";
+                Importance=Additional;
                 Editable=FALSE }
 
     { 36  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt die Adresse des Lagerorts an, an den Sie Artikel umlagern.;
-                           ENU=Specifies the address of the location that you are transferring items to.];
+                ToolTipML=[DEU=Gibt die Adresse des Lagerorts an, zu dem die Artikel umgelagert werden.;
+                           ENU=Specifies the address of the location that the items are transferred to.];
+                ApplicationArea=#Location;
                 SourceExpr="Transfer-to Address";
+                Importance=Additional;
                 Editable=FALSE }
 
     { 38  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt einen zusätzlichen Teil der Adresse des Lagerorts an.;
-                           ENU=Specifies an additional part of the address of the location.];
+                ToolTipML=[DEU=Gibt einen zusätzlichen Teil der Adresse des Lagerorts an, zu dem die Artikel umgelagert werden.;
+                           ENU=Specifies an additional part of the address of the location that items are transferred to.];
+                ApplicationArea=#Location;
                 SourceExpr="Transfer-to Address 2";
+                Importance=Additional;
                 Editable=FALSE }
 
     { 40  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt die Postleitzahl des Lagerorts an.;
-                           ENU=Specifies the postal code of the location.];
+                ToolTipML=[DEU=Gibt die Postleitzahl des Lagerorts an, zu dem die Artikel umgelagert werden.;
+                           ENU=Specifies the postal code of the location that the items are transferred to.];
+                ApplicationArea=#Location;
                 SourceExpr="Transfer-to Post Code";
+                Importance=Additional;
                 Editable=FALSE }
 
     { 42  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt den Ort des Lagerorts an, an den die Artikel umgelagert werden.;
-                           ENU=Specifies the city of the location to which items are transferred.];
+                ToolTipML=[DEU=Gibt den Ort des Lagerorts an, zu dem die Artikel umgelagert werden.;
+                           ENU=Specifies the city of the location that items are transferred to.];
+                ApplicationArea=#Location;
                 SourceExpr="Transfer-to City";
+                Importance=Additional;
                 Editable=FALSE }
 
     { 46  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt den Namen der Kontaktperson am Umlag. nach Lagerort an.;
-                           ENU=Specifies the name of the contact person at the transfer-to location.];
+                ToolTipML=[DEU=Gibt den Namen der Kontaktperson am Lagerort an, zu dem die Artikel umgelagert werden.;
+                           ENU=Specifies the name of the contact person at the location that items are transferred to.];
+                ApplicationArea=#Location;
                 SourceExpr="Transfer-to Contact";
-                Editable=FALSE }
-
-    { 29  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt das Eingangsdatum des Umlagerungsauftrags an.;
-                           ENU=Specifies the receipt date of the transfer order.];
-                SourceExpr="Receipt Date";
-                Importance=Promoted;
+                Importance=Additional;
                 Editable=FALSE }
 
     { 1907468901;1;Group  ;
@@ -282,34 +356,39 @@
                            ENU=Foreign Trade] }
 
     { 63  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt den Transaktionstyp der Umlagerung an.;
-                           ENU=Specifies the transaction type of the transfer.];
+                ToolTipML=[DEU=Gibt den Transaktionstyp, den der Beleg darstellt, für INTRASTAT-Berichte an.;
+                           ENU=Specifies the type of transaction that the document represents, for the purpose of reporting to INTRASTAT.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Transaction Type";
                 Importance=Promoted;
                 Editable=FALSE }
 
     { 65  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt den Spezifikationscode für das Verfahren an, das bei der Umlagerung verwendet wurde.;
-                           ENU=Specifies the transaction specification code that was used in the transfer.];
+                ToolTipML=[DEU=Gibt eine Spezifikation für die Transaktion des Belegs für INTRASTAT-Berichte an.;
+                           ENU=Specifies a specification of the document's transaction, for the purpose of reporting to INTRASTAT.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Transaction Specification";
                 Editable=FALSE }
 
     { 74  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt den Code für den Verkehrszweig an, der für den Artikel in der Zeile verwendet wird.;
-                           ENU=Specifies the code for the transport method used for the item on this line.];
+                ToolTipML=[DEU=Gibt den Verkehrszweig für INTRASTAT-Berichte an.;
+                           ENU=Specifies the transport method, for the purpose of reporting to INTRASTAT.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Transport Method";
                 Importance=Promoted;
                 Editable=FALSE }
 
     { 76  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt den Code für einen Bereich beim Debitor oder Kreditor an, mit dem Sie die Artikel in der Zeile handeln.;
-                           ENU=Specifies the code for an area at the customer or vendor with which you are trading the items on the line.];
+                ToolTipML=[DEU=Gibt das Gebiet der Debitor- oder Kreditoradresse für INTRASTAT-Berichte an.;
+                           ENU=Specifies the area of the customer or vendor, for the purpose of reporting to INTRASTAT.];
+                ApplicationArea=#Advanced;
                 SourceExpr=Area;
                 Editable=FALSE }
 
     { 78  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Code des Entladehafens an, an dem die Artikel in Ihr Land/Ihre Region oder in den Einladehafen gekommen sind.;
                            ENU=Specifies the code of either the port of entry at which the items passed into your country/region, or the port of exit.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Entry/Exit Point";
                 Editable=FALSE }
 
@@ -322,7 +401,6 @@
                 SystemPartID=RecordLinks }
 
     { 1905767507;1;Part   ;
-                Visible=TRUE;
                 PartType=System;
                 SystemPartID=Notes }
 
@@ -331,9 +409,6 @@
   {
 
     BEGIN
-    {
-      Fashion BEDAV USC 28.01.15 DeleteAllowed NO
-    }
     END.
   }
 }

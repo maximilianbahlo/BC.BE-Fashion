@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -19,7 +19,7 @@
     PageType=Card;
     SourceTableTemporary=Yes;
     OnOpenPage=VAR
-                 OfficeHost@1000 : DotNet "'Microsoft.Dynamics.Nav.ClientExtensions, Version=10.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.Client.Hosts.OfficeHost" RUNONCLIENT;
+                 OfficeHost@1000 : DotNet "'Microsoft.Dynamics.Nav.ClientExtensions, Version=11.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.Client.Hosts.OfficeHost" RUNONCLIENT;
                BEGIN
                  IF OfficeHost.IsAvailable THEN BEGIN
                    OfficeHost := OfficeHost.Create;
@@ -27,13 +27,13 @@
                  END;
 
                  GetDetailsFromFilters;
-                 IF Email = 'donotreply@cronuscorp.net' THEN
+                 IF Email = 'donotreply@contoso.com' THEN
                    PAGE.RUN(PAGE::"Office Welcome Dlg")
                  ELSE
                    OfficeMgt.InitializeContext(Rec);
 
                  CurrPage.CLOSE;
-                 OfficeMgt.CurrPageCloseWorkaround;
+                 OfficeMgt.CloseEnginePage;
                END;
 
     ActionList=ACTIONS
@@ -53,6 +53,7 @@
                 GroupType=Repeater }
 
     { 2   ;2   ;Field     ;
+                ExtendedDatatype=E-Mail;
                 ToolTipML=[DEU=Gibt die E-Mail-Adresse des Outlook-Kontakts an.;
                            ENU=Specifies the email address of the Outlook contact.];
                 ApplicationArea=#Basic,#Suite;
@@ -82,7 +83,7 @@
     VAR
       OfficeMgt@1004 : Codeunit 1630;
 
-    LOCAL PROCEDURE GetDetailsFromFilters@1();
+    LOCAL PROCEDURE GetDetailsFromFilters@1001();
     VAR
       RecRef@1001 : RecordRef;
       i@1000 : Integer;
@@ -93,7 +94,7 @@
       RecRef.SETTABLE(Rec);
     END;
 
-    LOCAL PROCEDURE ParseFilter@14(FieldRef@1003 : FieldRef);
+    LOCAL PROCEDURE ParseFilter@1014(FieldRef@1003 : FieldRef);
     VAR
       FilterPrefixRegEx@1002 : DotNet "'System, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Text.RegularExpressions.Regex";
       SingleQuoteRegEx@1001 : DotNet "'System, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Text.RegularExpressions.Regex";

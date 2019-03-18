@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -103,6 +103,14 @@
                                                                                                  Closed=FILTER(No)));
                                                    CaptionML=[DEU=Überfällige Einkaufsrechnungen;
                                                               ENU=Overdue Purchase Invoices] }
+    { 33  ;   ;User ID Filter      ;Code50        ;FieldClass=FlowFilter;
+                                                   CaptionML=[DEU=Benutzer-ID-Filter;
+                                                              ENU=User ID Filter] }
+    { 34  ;   ;Pending Tasks       ;Integer       ;FieldClass=FlowField;
+                                                   CalcFormula=Count("User Task" WHERE (Assigned To User Name=FIELD(User ID Filter),
+                                                                                        Percent Complete=FILTER(<>100)));
+                                                   CaptionML=[DEU=Ausstehende Aufgaben;
+                                                              ENU=Pending Tasks] }
   }
   KEYS
   {
@@ -114,6 +122,7 @@
   CODE
   {
 
+    [External]
     PROCEDURE CountSalesOrdersShippedNotInvoiced@1() : Integer;
     VAR
       CountSalesOrders@1000 : Query 9060;
@@ -125,6 +134,7 @@
       EXIT(CountSalesOrders.Count_Orders);
     END;
 
+    [External]
     PROCEDURE ShowSalesOrdersShippedNotInvoiced@2();
     VAR
       SalesHeader@1000 : Record 36;

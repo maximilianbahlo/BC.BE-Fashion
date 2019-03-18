@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=21.12.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00.00.19846;
   }
   PROPERTIES
   {
@@ -25,24 +25,28 @@
     { 2   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die ID des Benutzers an, für den Sie Berechtigungen festlegen möchten.;
                            ENU=Specifies the ID of the user for whom you want to define permissions.];
+                ApplicationArea=#Advanced;
                 SourceExpr="User ID";
                 Visible=FALSE }
 
     { 11  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt den Bericht an, der mit einem bestimmten Benutzer und/oder Drucker verknüpft wird.;
-                           ENU=Specifies the report that will be linked to a particular user and/or printer.];
+                ToolTipML=[DEU=Gibt die Objekt-ID des Berichts an.;
+                           ENU=Specifies the object ID of the report.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Report ID";
                 LookupPageID=Objects }
 
     { 4   ;2   ;Field     ;
                 DrillDown=No;
-                ToolTipML=[DEU=Gibt den Namen des Berichts an.;
-                           ENU=Specifies the name of the report.];
+                ToolTipML=[DEU=Gibt den Anzeigenamen des Berichts an.;
+                           ENU=Specifies the display name of the report.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Report Caption" }
 
     { 6   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Drucker an, den der Benutzer verwenden kann bzw. auf dem der Bericht gedruckt wird.;
                            ENU=Specifies the printer that the user will be allowed to use or on which the report will be printed.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Printer Name";
                 LookupPageID=Printers }
 

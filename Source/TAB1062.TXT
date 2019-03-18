@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -28,6 +28,8 @@
                                                               ENU=Service URL] }
     { 30  ;   ;Language Code       ;Code10        ;CaptionML=[DEU=Sprachcode;
                                                               ENU=Language Code] }
+    { 35  ;   ;Payment Service ID  ;Integer       ;CaptionML=[DEU=Zahlungsverkehr-ID;
+                                                              ENU=Payment Service ID] }
   }
   KEYS
   {
@@ -38,7 +40,10 @@
   }
   CODE
   {
+    VAR
+      PaymentServiceID@1000 : ',PayPal,MS Wallet,WorldPay';
 
+    [External]
     PROCEDURE GetTargetURL@10() TargetURL : Text;
     VAR
       InStream@1000 : InStream;
@@ -50,6 +55,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE SetTargetURL@20(ServiceURL@1000 : Text);
     VAR
       WebRequestHelper@1002 : Codeunit 1299;
@@ -63,6 +69,7 @@
       MODIFY;
     END;
 
+    [External]
     PROCEDURE GetCurrencyCode@5(CurrencyCode@1000 : Code[10]) : Code[10];
     VAR
       GeneralLedgerSetup@1001 : Record 98;
@@ -73,6 +80,24 @@
       GeneralLedgerSetup.GET;
       GeneralLedgerSetup.GetCurrencyCode(CurrencyCode);
       EXIT(GeneralLedgerSetup."LCY Code");
+    END;
+
+    [External]
+    PROCEDURE GetPayPalServiceID@2() : Integer;
+    BEGIN
+      EXIT(PaymentServiceID::PayPal);
+    END;
+
+    [External]
+    PROCEDURE GetMSWalletServiceID@6() : Integer;
+    BEGIN
+      EXIT(PaymentServiceID::"MS Wallet");
+    END;
+
+    [External]
+    PROCEDURE GetWorldPayServiceID@8() : Integer;
+    BEGIN
+      EXIT(PaymentServiceID::WorldPay);
     END;
 
     BEGIN

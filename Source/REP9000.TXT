@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -141,6 +141,7 @@
       NoDestinationErr@1003 : TextConst 'DEU=Kein Zielberechtigungssatz festgelegt.;ENU=No destination permission set has been set.';
       NoSourceErr@1004 : TextConst 'DEU=Sie müssen einen Quellberechtigungssatz auswählen.;ENU=You must select a source permission set.';
 
+    [External]
     PROCEDURE SetDestination@3(NewDestination@1000 : Code[20]);
     BEGIN
       DestinationPermissionSet := NewDestination;

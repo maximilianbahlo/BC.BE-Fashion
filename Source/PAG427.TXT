@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=02.12.16;
+    Date=21.12.17;
     Time=12:00:00;
-    Version List=NAVW110.00,OPP10.00,FN9.02,SAL;
+    Version List=NAVW111.00.00.19846;
   }
   PROPERTIES
   {
@@ -12,30 +12,6 @@
                ENU=Payment Methods];
     SourceTable=Table289;
     PageType=List;
-    ActionList=ACTIONS
-    {
-      { 5157802 ;    ;ActionContainer;
-                      ActionContainerType=RelatedInformation }
-      { 5157803 ;1   ;Action    ;
-                      Name=OPplus;
-                      ShortCutKey=Ctrl+S;
-                      CaptionML=[DEU=OPplu&s;
-                                 ENU=OPplu&s];
-                      Promoted=Yes;
-                      PromotedIsBig=Yes;
-                      Image=ExtendedDataEntry;
-                      PromotedCategory=New;
-                      OnAction=VAR
-                                 OPPTriggerMgt@5157804 : Codeunit 5158001;
-                                 RecRef@5157805 : RecordRef;
-                               BEGIN
-                                 // gbedv OPP ------------------------------------------------- BEGIN
-                                 RecRef.GETTABLE(Rec);
-                                 OPPTriggerMgt.OnOpenOPplusPage(RecRef);
-                                 // gbedv OPP ------------------------------------------------- END
-                               END;
-                                }
-    }
   }
   CONTROLS
   {
@@ -58,22 +34,16 @@
                 SourceExpr=Description }
 
     { 8   ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt den Code für die Gegenkontoart an, die mit dieser Zahlungsform verwendet wird.;
-                           ENU=Specifies the code for the balancing account type that will be used with this payment method.];
+                ToolTipML=[DEU=Gibt die Art des Kontos an, auf das ein Gegenposten gebucht wird, z. B. BANK für ein Kassenkonto.;
+                           ENU=Specifies the type of account that a balancing entry is posted to, such as BANK for a cash account.];
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr="Bal. Account Type" }
 
     { 6   ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt die Nummer des Gegenkontos an, das in Verbindung mit dieser Zahlungsform verwendet werden soll.;
-                           ENU=Specifies the number of the balancing account that will be used in connection with this payment method.];
+                ToolTipML=[DEU=Gibt die Nummer des Sach-, Debitor-, Kreditor- oder Bankkontos an, auf das der Gegenposten gebucht wird, z. B. ein Kassenkonto für Bareinkäufe.;
+                           ENU=Specifies the number of the general ledger, customer, vendor, or bank account that the balancing entry is posted to, such as a cash account for cash purchases.];
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr="Bal. Account No." }
-
-    { 5079200;2;Field     ;
-                SourceExpr="Is COD" }
-
-    { 5079201;2;Field     ;
-                SourceExpr="COD Bank Account" }
 
     { 3   ;2   ;Field     ;
                 ToolTipML=[DEU=Legt fest, ob die Zahlungsform für Lastschriften verwendet wird.;
@@ -99,6 +69,12 @@
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr="Bank Data Conversion Pmt. Type" }
 
+    { 10  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt an, ob die Zahlungsbedingung für die Fakturierungsanwendung verwendet wird.;
+                           ENU=Specifies whether or not payment term is used for Invoicing app.];
+                ApplicationArea=#Invoicing;
+                SourceExpr="Use for Invoicing" }
+
     { 1900000007;0;Container;
                 ContainerType=FactBoxArea }
 
@@ -117,27 +93,6 @@
   {
 
     BEGIN
-    {
-      -----------------------------------------------------
-      (c) gbedv, OPplus, All rights reserved
-
-      No.  Date       changed
-      -----------------------------------------------------
-      OPP  01.11.16   OPplus Modules
-                      - New Action added
-      -----------------------------------------------------
-      Fashion SAL
-
-      BEDAV FL 01.04.16 Feld 5079201 "COD Bank Account"   --> Verwendung im Modul SAL --> Druck Paketetlabel mit Nachnahme
-      -----------------------------------------------------
-      (c) gbedv, OPplus, All rights reserved
-
-      No.  Date       changed
-      -----------------------------------------------------
-      OPP  01.11.16   OPplus Modules
-                      - New Action added
-      -----------------------------------------------------
-    }
     END.
   }
 }

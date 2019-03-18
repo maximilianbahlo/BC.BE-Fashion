@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=30.03.17;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00.00.16177;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -145,23 +145,35 @@
                   Name=StartingDate;
                   CaptionML=[DEU=Startdatum;
                              ENU=Starting Date];
+                  ToolTipML=[DEU=Gibt das Datum an, das für neue Aufträge verwendet werden soll. Anhand dieses Datums wird der Lagerbestand bewertet.;
+                             ENU=Specifies the date to use for new orders. This date is used to evaluate the inventory.];
+                  ApplicationArea=#Planning;
                   SourceExpr=FromDate }
 
       { 3   ;2   ;Field     ;
                   Name=EndingDate;
                   CaptionML=[DEU=Enddatum;
                              ENU=Ending Date];
+                  ToolTipML=[DEU=Gibt das Datum an, an dem die Planungsperiode endet. Der Bedarf wird nach diesem Datum nicht einbezogen.;
+                             ENU=Specifies the date where the planning period ends. Demand is not included beyond this date.];
+                  ApplicationArea=#Planning;
                   SourceExpr=ToDate }
 
       { 6   ;2   ;Field     ;
                   CaptionML=[DEU=Planung verwenden;
                              ENU=Use Forecast];
+                  ToolTipML=[DEU=Gibt eine Planung an, die als Bedarf einbezogen werden soll, wenn die Planungsstapelverarbeitung ausgeführt wird.;
+                             ENU=Specifies a forecast that should be included as demand when running the planning batch job.];
+                  ApplicationArea=#Planning;
                   SourceExpr=UseForecast;
                   TableRelation="Production Forecast Name".Name }
 
       { 7   ;2   ;Field     ;
                   CaptionML=[DEU=Planung vorher ausschließen;
                              ENU=Exclude Forecast Before];
+                  ToolTipML=[DEU=Gibt an, wie viel der gewählten Planung einbezogen werden soll, indem Sie ein Datum eingeben, vor dem kein Planungsbedarf einbezogen wird.;
+                             ENU=Specifies how much of the selected forecast to include, by entering a date before which forecast demand is not included.];
+                  ApplicationArea=#Planning;
                   SourceExpr=ExcludeForecastBefore }
 
       { 4   ;2   ;Field     ;
@@ -170,6 +182,7 @@
                              ENU=Respect Planning Parameters for Supply Triggered by Safety Stock];
                   ToolTipML=[DEU=Legt fest, dass die durch den Sicherheitsbestand ausgelösten Planungszeilen die folgenden Planungsparameter berücksichtigen: Minimalbestand, Bestellmenge und Maximalbestand sowie alle Auftragsmodifikatoren. Wenn Sie dieses Kontrollkästchen nicht aktivieren, decken durch den Sicherheitsbestand ausgelöste Planungspositionen nur die genaue Bedarfsmenge ab.;
                              ENU=Specifies that planning lines triggered by safety stock will respect the following planning parameters: Reorder Point, Reorder Quantity, Reorder Point, and Maximum Inventory in addition to all order modifiers. If you do not select this check box, planning lines triggered by safety stock will only cover the exact demand quantity.];
+                  ApplicationArea=#Planning;
                   SourceExpr=RespectPlanningParm }
 
     }

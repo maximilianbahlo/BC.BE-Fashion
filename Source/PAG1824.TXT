@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -59,7 +59,6 @@
                       ShortCutKey=Ctrl+B;
                       CaptionML=[DEU=Zurück;
                                  ENU=Back];
-                      ToolTipML=;
                       ApplicationArea=#Basic,#Suite;
                       Visible=NOT FinalStepVisible;
                       Enabled=BackActionEnabled;
@@ -102,7 +101,6 @@
                       ShortCutKey=Ctrl+F;
                       CaptionML=[DEU=Fertigstellen;
                                  ENU=Finish];
-                      ToolTipML=;
                       ApplicationArea=#Basic,#Suite;
                       Visible=FinalStepVisible;
                       Enabled=FinishActionEnabled;
@@ -126,7 +124,7 @@
 
     { 97  ;2   ;Field     ;
                 ApplicationArea=#Jobs;
-                SourceExpr=MediaRepositoryStandard.Image;
+                SourceExpr=MediaResourcesStandard."Media Reference";
                 Editable=FALSE;
                 ShowCaption=No }
 
@@ -137,7 +135,7 @@
 
     { 99  ;2   ;Field     ;
                 ApplicationArea=#Jobs;
-                SourceExpr=MediaRepositoryDone.Image;
+                SourceExpr=MediaResourcesDone."Media Reference";
                 Editable=FALSE;
                 ShowCaption=No }
 
@@ -150,7 +148,7 @@
                            ENU=Welcome to Jobs Setup];
                 Visible=WelcomeStepVisible;
                 GroupType=Group;
-                InstructionalTextML=[DEU=Sie können Projekte verwenden, um die Kosten wie z. B. in Arbeitszeittabellen nachzuverfolgen, die Sie dann zu Ihrem Debitor in Rechnung stellen. Wählen Sie zwischen verschiedenen Berichten, um die Rentabilität des Projekts nachzuverfolgen.;
+                InstructionalTextML=[DEU=Sie können Projekte verwenden, um die Kosten wie z. B. in Arbeitszeitnachweisen nachzuverfolgen, die Sie dann zu Ihrem Debitor in Rechnung stellen. Wählen Sie zwischen verschiedenen Berichten, um die Rentabilität des Projekts nachzuverfolgen.;
                                      ENU=You can use jobs to track costs such as time sheets that you can then charge to your customer. Choose between many reports to track your job's profitability.] }
 
     { 28  ;2   ;Group     ;
@@ -165,6 +163,7 @@
                 GroupType=Group }
 
     { 24  ;2   ;Group     ;
+                Name=NumberSeriesHelpMessage;
                 CaptionML=[DEU=Nummernserien dienen zum Gruppieren von Projekten mit fortlaufenden IDs. Geben Sie die Nummernserie an, denen Sie für die unterschiedlichen Arten von Projekten verwenden möchten.;
                            ENU=Number series are used to group jobs with consecutive IDs. Please specify the number series that you want to use for the different types of job.];
                 Visible=NoSeriesStepVisible;
@@ -199,7 +198,7 @@
                             }
 
     { 34  ;3   ;Field     ;
-                CaptionML=[DEU=Arbeitszeittabellen-Nummernserie:;
+                CaptionML=[DEU=Arbeitszeitnachweis-Nummernserie:;
                            ENU=Time Sheet No Series:];
                 ApplicationArea=#Jobs;
                 SourceExpr=NoSeriesTimeSheet;
@@ -281,7 +280,7 @@
                 GroupType=Group }
 
     { 23  ;2   ;Group     ;
-                CaptionML=[DEU=Möchten Sie Arbeitszeittabellen einrichten?;
+                CaptionML=[DEU=Möchten Sie Arbeitszeitnachweise einrichten?;
                            ENU=Do you want to set up time sheets?];
                 Visible=AskTimeSheetStepVisible;
                 GroupType=Group }
@@ -289,7 +288,7 @@
     { 41  ;3   ;Group     ;
                 Visible=AskTimeSheetStepVisible;
                 GroupType=Group;
-                InstructionalTextML=[DEU="Wählen Sie ""Ja"", um Arbeitszeittabellen einzurichten. Zuerst richten Sie mindestens einen Benutzer und eine Ressource ein. ";
+                InstructionalTextML=[DEU="Wählen Sie ""Ja"", um Arbeitszeitnachweise einzurichten. Zuerst richten Sie mindestens einen Benutzer und eine Ressource ein. ";
                                      ENU="To start setting up time sheets, choose Yes. First, you will set up at least one user and one resource. "] }
 
     { 21  ;4   ;Field     ;
@@ -309,7 +308,7 @@
     { 42  ;3   ;Group     ;
                 Visible=AskTimeSheetStepVisible;
                 GroupType=Group;
-                InstructionalTextML=[DEU=Wählen Sie "Nein", um dies abzuschließen. Sie können Arbeitszeittabellen später im Fenster zur Einrichtung von Arbeitszeittabellen einrichten.;
+                InstructionalTextML=[DEU=Wählen Sie "Nein", um dies abzuschließen. Sie können Arbeitszeitnachweise später im Fenster zur Einrichtung von Arbeitszeitnachweisen einrichten.;
                                      ENU=To finish, choose No. You can set up time sheets later in the Time Sheet Setup window.] }
 
     { 22  ;4   ;Field     ;
@@ -331,14 +330,14 @@
                 GroupType=Group }
 
     { 18  ;2   ;Group     ;
-                CaptionML=[DEU=Optionen für Arbeitszeittabellen einrichten;
+                CaptionML=[DEU=Optionen für Arbeitszeitnachweise einrichten;
                            ENU=Set up time sheet options];
                 Visible=ResourcesSetupStepVisible;
                 GroupType=Group }
 
     { 13  ;3   ;Field     ;
                 Name=FirstWeekday;
-                CaptionML=[DEU=Erster Wochentag für Arbeitszeittabelle;
+                CaptionML=[DEU=Erster Wochentag für Arbeitszeitnachweis;
                            ENU=Time Sheet First Weekday];
                 OptionCaptionML=[DEU=Montag,Dienstag,Mittwoch,Donnerstag,Freitag,Samstag,Sonntag;
                                  ENU=Monday,Tuesday,Wednesday,Thursday,Friday,Saturday,Sunday];
@@ -347,9 +346,9 @@
 
     { 36  ;3   ;Field     ;
                 Name=SuiteJobApproval;
-                CaptionML=[DEU=Arbeitszeittabelle nach Projektgenehmigung;
+                CaptionML=[DEU=Arbeitszeitnachweis nach Projektgenehmigung;
                            ENU=Time Sheet by Job Approval];
-                OptionCaptionML=[DEU=Benutzer-ID des Arbeitszeittabellen-Genehmigers,Nur Computer,Verantwortliche Person;
+                OptionCaptionML=[DEU=Benutzer-ID des Arbeitszeitnachweis-Genehmigers,Nur Computer,Verantwortliche Person;
                                  ENU=Time Sheet Approver User ID,Machine Only,Person Responsible];
                 ApplicationArea=#Jobs;
                 SourceExpr=SuiteJobApproval }
@@ -357,19 +356,19 @@
     { 2   ;2   ;Group     ;
                 Visible=ResourcesSetupStepVisible;
                 GroupType=Group;
-                InstructionalTextML=[DEU=Der Genehmiger der Arbeitszeittabelle, der für die Ressource angegeben ist, genehmigt Arbeitszeittabellen.;
+                InstructionalTextML=[DEU=Der Genehmiger des Arbeitszeitnachweises, der für die Ressource angegeben ist, genehmigt Arbeitszeitnachweise.;
                                      ENU=The time sheet approver that is specified for the resource will approve time sheets.] }
 
     { 30  ;2   ;Group     ;
                 Visible=ResourcesSetupStepVisible;
                 GroupType=Group;
-                InstructionalTextML=[DEU=Nur Computer - Für maschinelle Arbeitszeittabellen, die mit einem Projekt verknüpft sind, genehmigt die verantwortliche Person die Arbeitszeittabellen. Für maschinelle Arbeitszeittabellen, die mit einer Ressource verknüpft sind, werden die Arbeitszeittabellen vom festgelegten Genehmiger der Arbeitszeittabelle genehmigt.;
+                InstructionalTextML=[DEU=Nur Computer - Für maschinelle Arbeitszeitnachweise, die mit einem Projekt verknüpft sind, genehmigt die verantwortliche Person die Arbeitszeitnachweise. Für maschinelle Arbeitszeitnachweise, die mit einer Ressource verknüpft sind, werden die Arbeitszeitnachweise vom festgelegten Genehmiger des Arbeitszeitnachweises genehmigt.;
                                      ENU=Machine Only - For machine time sheets that are linked to a job, the responsible person for the job will approve the time sheets. For machine time sheets that are linked to a resource, the time sheets are approved by the specified time sheet approver.] }
 
     { 9   ;2   ;Group     ;
                 Visible=ResourcesSetupStepVisible;
                 GroupType=Group;
-                InstructionalTextML=[DEU=Die Person, die als verantwortliche Person für das Projekt angegeben ist, genehmigt Arbeitszeittabellen.;
+                InstructionalTextML=[DEU=Die Person, die als verantwortliche Person für das Projekt angegeben ist, genehmigt Arbeitszeitnachweise.;
                                      ENU=The person who is specified as the responsible person for the job will approve time sheets.] }
 
     { 20  ;1   ;Group     ;
@@ -384,7 +383,7 @@
                            ENU=Set up Users];
                 Visible=AddUsersVisible;
                 GroupType=Group;
-                InstructionalTextML=[DEU=Fügen Sie mindestens einen Benutzer hinzu, der Arbeitszeittabellen erstellen oder genehmigen kann. Sie können später weitere Benutzer hinzufügen.;
+                InstructionalTextML=[DEU=Fügen Sie mindestens einen Benutzer hinzu, der Arbeitszeitnachweise erstellen oder genehmigen kann. Sie können später weitere Benutzer hinzufügen.;
                                      ENU=Add one or more users that you want to be able to create or approve time sheets. You can add more later.] }
 
     { 45  ;3   ;Part      ;
@@ -406,7 +405,7 @@
                            ENU=Set up Resources];
                 Visible=AddResourcesVisible;
                 GroupType=Group;
-                InstructionalTextML=[DEU=Fügen Sie mindestens eine Ressource hinzu, die Arbeitszeittabellen verwenden kann. Weisen Sie auch Genehmiger für Arbeitszeittabellen zu. Sie können später weitere Genehmiger hinzufügen. Klicken Sie auf "Weiter", um nach dem Hinzufügen der Ressourcen fortzufahren.;
+                InstructionalTextML=[DEU=Fügen Sie mindestens eine Ressource hinzu, die Arbeitszeitnachweise verwenden kann. Weisen Sie auch Genehmiger für Arbeitszeitnachweise zu. Sie können später weitere Genehmiger hinzufügen. Klicken Sie auf "Weiter", um nach dem Hinzufügen der Ressourcen fortzufahren.;
                                      ENU=Add one or more resources that you want to be able to use time sheets. Assign time sheet approvers as well. You can add more later. Click Next to continue after adding resources.] }
 
     { 27  ;3   ;Field     ;
@@ -435,14 +434,14 @@
 
     { 48  ;3   ;Field     ;
                 Name=ResourceUseTimeSheet;
-                CaptionML=[DEU=Arbeitszeittabelle verwenden:;
+                CaptionML=[DEU=Arbeitszeitnachweis verwenden:;
                            ENU=Use Time Sheets:];
                 ApplicationArea=#Jobs;
                 SourceExpr=ResourceUseTimeSheet }
 
     { 49  ;3   ;Field     ;
                 Name=ResourceTimeSheetOwnerID;
-                CaptionML=[DEU=Benutzer-ID des Arbeitszeittabellen-Besitzers:;
+                CaptionML=[DEU=Benutzer-ID des Arbeitszeitnachweis-Besitzers:;
                            ENU=Time Sheet Owner User ID:];
                 ApplicationArea=#Jobs;
                 SourceExpr=ResourceTimeSheetOwnerID;
@@ -450,7 +449,7 @@
 
     { 50  ;3   ;Field     ;
                 Name=ResourceTimeSheetApproverID;
-                CaptionML=[DEU=Benutzer-ID des Arbeitszeittabellen-Genehmigers:;
+                CaptionML=[DEU=Benutzer-ID des Arbeitszeitnachweis-Genehmigers:;
                            ENU=Time Sheet Approver User ID:];
                 ApplicationArea=#Jobs;
                 SourceExpr=ResourceTimeSheetApproverID;
@@ -461,11 +460,11 @@
                 GroupType=Group }
 
     { 37  ;2   ;Group     ;
-                CaptionML=[DEU=Arbeitszeittabellen erstellen;
+                CaptionML=[DEU=Arbeitszeitnachweise erstellen;
                            ENU=Create Time Sheets];
                 Visible=DoTimeSheetStepVisible;
                 GroupType=Group;
-                InstructionalTextML=[DEU=Klicken Sie auf "Weiter", um Arbeitszeittabellen zu erstellen.;
+                InstructionalTextML=[DEU=Klicken Sie auf "Weiter", um Arbeitszeitnachweise zu erstellen.;
                                      ENU=Click Next to create time sheets.] }
 
     { 8   ;1   ;Group     ;
@@ -498,10 +497,13 @@
     VAR
       MediaRepositoryStandard@1040 : Record 9400;
       MediaRepositoryDone@1041 : Record 9400;
+      MediaResourcesStandard@1049 : Record 2000000182;
+      MediaResourcesDone@1048 : Record 2000000182;
       JobsSetup@1030 : Record 315;
       ResourcesSetup@1032 : Record 314;
       Resource@1038 : Record 156;
       NoSeries@1047 : Record 308;
+      ClientTypeManagement@1050 : Codeunit 4;
       NoSeriesJob@1001 : Code[10];
       NoSeriesResource@1003 : Code[10];
       NoSeriesTimeSheet@1004 : Code[10];
@@ -524,8 +526,8 @@
       AddResourcesActionEnabled@1043 : Boolean;
       CreateTimesheetYes@1022 : Boolean;
       CreateTimesheetNo@1021 : Boolean;
-      SelectYesNoMsg@1025 : TextConst 'DEU=Geben Sie an, ob Sie Arbeitszeittabellen einrichten möchten, um fortzufahren.;ENU=To continue, specify if you want to set up time sheets.';
-      DefaultJobPostingGroup@1010 : Code[10];
+      SelectYesNoMsg@1025 : TextConst 'DEU=Geben Sie an, ob Sie Arbeitszeitnachweise einrichten möchten, um fortzufahren.;ENU=To continue, specify if you want to set up time sheets.';
+      DefaultJobPostingGroup@1010 : Code[20];
       DefaultWIPMethod@1018 : Code[20];
       SelectGroupAndBatchMsg@1020 : TextConst 'DEU=Geben Sie eine standardmäßige Projektbuchungsgruppe und WIP-Methode an, um fortzufahren.;ENU=To continue, specify a default job posting group and WIP method.';
       ModifyRecord@1023 : Boolean;
@@ -743,10 +745,13 @@
 
     LOCAL PROCEDURE LoadTopBanners@40();
     BEGIN
-      IF MediaRepositoryStandard.GET('AssistedSetup-NoText-400px.png',FORMAT(CURRENTCLIENTTYPE)) AND
-         MediaRepositoryDone.GET('AssistedSetupDone-NoText-400px.png',FORMAT(CURRENTCLIENTTYPE))
+      IF MediaRepositoryStandard.GET('AssistedSetup-NoText-400px.png',FORMAT(ClientTypeManagement.GetCurrentClientType)) AND
+         MediaRepositoryDone.GET('AssistedSetupDone-NoText-400px.png',FORMAT(ClientTypeManagement.GetCurrentClientType))
       THEN
-        TopBannerVisible := MediaRepositoryDone.Image.HASVALUE;
+        IF MediaResourcesStandard.GET(MediaRepositoryStandard."Media Resources Ref") AND
+           MediaResourcesDone.GET(MediaRepositoryDone."Media Resources Ref")
+        THEN
+          TopBannerVisible := MediaResourcesDone."Media Reference".HASVALUE;
     END;
 
     LOCAL PROCEDURE SaveJobsSetup@13();

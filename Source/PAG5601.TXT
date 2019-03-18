@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=21.12.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00.00.19846;
   }
   PROPERTIES
   {
@@ -111,6 +111,9 @@
       { 40      ;2   ;Action    ;
                       CaptionML=[DEU=Be&merkungen;
                                  ENU=Co&mments];
+                      ToolTipML=[DEU=Zeigen Sie Bemerkungen an, oder fügen Sie sie dem Datensatz hinzu.;
+                                 ENU=View or add comments for the record.];
+                      ApplicationArea=#Advanced;
                       RunObject=Page 124;
                       RunPageLink=Table Name=CONST(Fixed Asset),
                                   No.=FIELD(No.);
@@ -148,8 +151,8 @@
                       ShortCutKey=Ctrl+F7;
                       CaptionML=[DEU=&Posten;
                                  ENU=Ledger E&ntries];
-                      ToolTipML=[DEU=Zeigt detaillierte Informationen zu für die Anlage getätigten Transaktionen an.;
-                                 ENU=View detailed information about transactions made for the fixed asset.];
+                      ToolTipML=[DEU=Zeigt die Historie der Transaktionen an, die für den ausgewählten Datensatz gebucht wurden.;
+                                 ENU=View the history of transactions that have been posted for the selected record.];
                       ApplicationArea=#FixedAssets;
                       RunObject=Page 5604;
                       RunPageView=SORTING(FA No.)
@@ -339,8 +342,8 @@
                 GroupType=Repeater }
 
     { 2   ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt eine Nummer für die Anlage an.;
-                           ENU=Specifies a number for the fixed asset.];
+                ToolTipML=[DEU=Gibt die Nummer des beteiligten Postens oder Datensatz entsprechend der festgelegten Nummernserie an.;
+                           ENU=Specifies the number of the involved entry or record, according to the specified number series.];
                 ApplicationArea=#FixedAssets;
                 SourceExpr="No." }
 
@@ -367,6 +370,7 @@
     { 35  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt an, welcher Mitarbeiter für die Anlage verantwortlich ist.;
                            ENU=Specifies which employee is responsible for the fixed asset.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Responsible Employee" }
 
     { 25  ;2   ;Field     ;
@@ -397,6 +401,7 @@
     { 8   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt einen Suchbegriff für die Anlage an.;
                            ENU=Specifies a search description for the fixed asset.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Search Description" }
 
     { 12  ;2   ;Field     ;

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=07.09.12;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW17.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -82,6 +82,9 @@
                   Lookup=Yes;
                   CaptionML=[DEU=Kreditorennr.;
                              ENU=Vendor No.];
+                  ToolTipML=[DEU=Gibt den Kreditor an. Geben Sie die Kreditorennummer ein, oder wählen Sie den Kreditor aus der Kreditorenliste aus. Zum Erstellen von kreditorenbezogenen Belegen müssen Sie die Kreditorennummer angeben.;
+                             ENU=Specifies the vendor. Enter the vendor number or select the vendor from the Vendor List. To create vendor-related documents, you must specify the vendor number.];
+                  ApplicationArea=#SalesReturnOrder;
                   SourceExpr=VendorNo;
                   OnValidate=BEGIN
                                IF VendorNo <> '' THEN
@@ -98,12 +101,18 @@
                   Name=CreatePurchRetOrder;
                   CaptionML=[DEU=Eink.-Reklamation erstellen;
                              ENU=Create Purch. Ret. Order];
+                  ToolTipML=[DEU=Gibt an, ob Artikel vom Kreditor bestellt werden müssen.;
+                             ENU=Specifies if an item needs to be ordered from the vendor.];
+                  ApplicationArea=#PurchReturnOrder;
                   SourceExpr=CreatePRO }
 
       { 4   ;3   ;Field     ;
                   Name=CreatePurchaseOrder;
                   CaptionML=[DEU=Bestellung erstellen;
                              ENU=Create Purchase Order];
+                  ToolTipML=[DEU=Gibt an, ob Artikel vom Kreditor bestellt werden müssen.;
+                             ENU=Specifies if an item needs to be ordered from the vendor.];
+                  ApplicationArea=#PurchReturnOrder;
                   SourceExpr=CreatePO }
 
       { 8   ;2   ;Group     ;
@@ -114,6 +123,9 @@
                   Name=CreateSalesOrder;
                   CaptionML=[DEU=Verkaufsauftrag erstellen;
                              ENU=Create Sales Order];
+                  ToolTipML=[DEU=Gibt an, ob ein Auftrag für eine Ersatzlieferung erstellt werden soll.;
+                             ENU=Specifies if a replacement sales order needs to be created.];
+                  ApplicationArea=#SalesReturnOrder;
                   SourceExpr=CreateSO }
 
     }

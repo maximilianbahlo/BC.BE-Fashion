@@ -2,12 +2,23 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=15.09.15;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW19.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
+    OnInsert=BEGIN
+               IF ISNULLGUID("Integration ID") THEN
+                 "Integration ID" := CREATEGUID;
+
+               "Modified On" := CURRENTDATETIME;
+             END;
+
+    OnModify=BEGIN
+               "Modified On" := CURRENTDATETIME;
+             END;
+
     CaptionML=[DEU=Integrationsdatensatz;
                ENU=Integration Record];
   }
@@ -39,6 +50,7 @@
   CODE
   {
 
+    [External]
     PROCEDURE FindByIntegrationId@11(IntegrationId@1000 : GUID) : Boolean;
     BEGIN
       IF ISNULLGUID(IntegrationId) THEN
@@ -49,6 +61,7 @@
       EXIT(FINDFIRST);
     END;
 
+    [External]
     PROCEDURE FindByRecordId@13(FindRecordId@1000 : RecordID) : Boolean;
     BEGIN
       IF FindRecordId.TABLENO = 0 THEN

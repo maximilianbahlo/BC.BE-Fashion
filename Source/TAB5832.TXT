@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=15.09.15;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW19.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -202,6 +202,7 @@
       EXIT(GLSetup."Additional Reporting Currency");
     END;
 
+    [External]
     PROCEDURE ShowDimensions@1();
     VAR
       DimMgt@1000 : Codeunit 408;

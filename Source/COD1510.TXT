@@ -2,14 +2,13 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
     Permissions=TableData 458=i,
-                TableData 1510=r,
                 TableData 1511=rimd;
     OnRun=BEGIN
           END;
@@ -36,6 +35,7 @@
       ActionApprovalRejectedTxt@1010 : TextConst '@@@=E.g. Sales Invoice 10000 approval request has been rejected.;DEU=Genehmigung wurde abgelehnt.;ENU=approval has been rejected.';
       ActionOverdueTxt@1009 : TextConst '@@@=E.g. Sales Invoice 10000 has a pending approval.;DEU=weist eine ausstehende Genehmigung auf.;ENU=has a pending approval.';
 
+    [External]
     PROCEDURE CreateOverdueNotifications@14(WorkflowStepArgument@1002 : Record 1523);
     VAR
       UserSetup@1006 : Record 91;
@@ -92,6 +92,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE CreateDefaultNotificationSetup@1(NotificationType@1000 : Option);
     VAR
       NotificationSetup@1001 : Record 1512;
@@ -114,6 +115,7 @@
       EXIT(NOT NotificationSetup.ISEMPTY)
     END;
 
+    [External]
     PROCEDURE MoveNotificationEntryToSentNotificationEntries@11(VAR NotificationEntry@1000 : Record 1511;NotificationBody@1001 : Text;AggregatedNotifications@1002 : Boolean;NotificationMethod@1005 : Option);
     VAR
       SentNotificationEntry@1003 : Record 1514;
@@ -135,6 +137,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE GetDocumentTypeAndNumber@3(VAR RecRef@1000 : RecordRef;VAR DocumentType@1001 : Text;VAR DocumentNo@1002 : Text);
     VAR
       FieldRef@1003 : FieldRef;
@@ -237,6 +240,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE GetActionTextFor@7(VAR NotificationEntry@1000 : Record 1511) : Text;
     VAR
       ApprovalEntry@1001 : Record 454;

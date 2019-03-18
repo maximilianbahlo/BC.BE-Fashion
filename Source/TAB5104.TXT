@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -251,6 +251,7 @@
       Text004@1001 : TextConst 'DEU=Einmalig;ENU=Unique';
       Text005@1005 : TextConst 'DEU=Sie haben das Feld %1 geändert.\\Möchten Sie die Segmentszeilen mit demselben Aktivitätenvorlagencode und Sprachencode aktualisieren?;ENU=You have modified %1.\\Do you want to update the segment lines with the same Interaction Template Code and Language Code?';
 
+    [Internal]
     PROCEDURE CreateAttachment@1();
     VAR
       SegInteractLanguage@1000 : Record 5104;
@@ -282,6 +283,7 @@
         ERROR(Text000);
     END;
 
+    [Internal]
     PROCEDURE OpenAttachment@2();
     VAR
       Attachment@1000 : Record 5062;
@@ -292,6 +294,7 @@
       Attachment.OpenAttachment("Segment No." + ' ' + Description,FALSE,"Language Code");
     END;
 
+    [Internal]
     PROCEDURE CopyFromAttachment@3();
     VAR
       SegInteractLanguage@1004 : Record 5104;
@@ -317,6 +320,7 @@
       END;
     END;
 
+    [Internal]
     PROCEDURE ImportAttachment@4();
     VAR
       Attachment@1003 : Record 5062;
@@ -335,6 +339,7 @@
         ERROR(Text002);
     END;
 
+    [Internal]
     PROCEDURE ExportAttachment@5();
     VAR
       Attachment@1000 : Record 5062;
@@ -347,6 +352,7 @@
       END;
     END;
 
+    [Internal]
     PROCEDURE RemoveAttachment@6(Prompt@1000 : Boolean);
     VAR
       Attachment@1002 : Record 5062;
@@ -384,6 +390,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE AttachmentText@9() : Text[30];
     BEGIN
       IF "Attachment No." = 0 THEN
@@ -395,6 +402,7 @@
       EXIT(Text004);
     END;
 
+    [External]
     PROCEDURE Caption@8() CaptionText@1002 : Text[260];
     VAR
       SegHeader@1003 : Record 5076;

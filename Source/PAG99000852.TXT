@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=30.10.16;
+    Date=21.12.17;
     Time=12:00:00;
-    Version List=NAVW110.00,FN7.02;
+    Version List=NAVW111.00.00.19846;
   }
   PROPERTIES
   {
@@ -72,6 +72,7 @@
                                  ENU=Dimensions];
                       ToolTipML=[DEU=Anzeigen oder Bearbeiten von Dimensionen, wie etwa eines Bereichs, eines Projekts oder einer Abteilung, die Sie Verkaufs- oder Einkaufsbelegen zuweisen können, um die Kosten zu verteilen und den Transaktionsverlauf zu analysieren.;
                                  ENU=View or edit dimensions, such as area, project, or department, that you can assign to sales and purchase documents to distribute costs and analyze transaction history.];
+                      ApplicationArea=#Dimensions;
                       Promoted=Yes;
                       Image=Dimensions;
                       PromotedCategory=Process;
@@ -84,6 +85,9 @@
                       ShortCutKey=Shift+Ctrl+I;
                       CaptionML=[DEU=Artikel&verfolgungszeilen;
                                  ENU=Item &Tracking Lines];
+                      ToolTipML=[DEU=Zeigt Seriennummern und Chargennummern, die dem Artikel im Beleg oder in der Buchungsblattzeile zugewiesen sind, an oder ermöglicht deren Bearbeitung.;
+                                 ENU=View or edit serial numbers and lot numbers that are assigned to the item on the document or journal line.];
+                      ApplicationArea=#ItemTracking;
                       Image=ItemTrackingLines;
                       OnAction=BEGIN
                                  OpenItemTrackingLines;
@@ -96,6 +100,9 @@
       { 53      ;2   ;Action    ;
                       CaptionML=[DEU=Komponenten;
                                  ENU=Components];
+                      ToolTipML=[DEU=Komponenten eines Fertigungsauftrags des übergeordneten Artikels in der Zeile anzeigen oder bearbeiten.;
+                                 ENU=View or edit the production order components of the parent item on the line.];
+                      ApplicationArea=#Planning;
                       RunObject=Page 99000862;
                       RunPageLink=Worksheet Template Name=FIELD(Worksheet Template Name),
                                   Worksheet Batch Name=FIELD(Journal Batch Name),
@@ -104,6 +111,9 @@
       { 54      ;2   ;Action    ;
                       CaptionML=[DEU=Arbeits&plan;
                                  ENU=Ro&uting];
+                      ToolTipML=[DEU=Arbeitsgangliste des übergeordneten Artikels in der Zeile anzeigen oder bearbeiten.;
+                                 ENU=View or edit the operations list of the parent item on the line.];
+                      ApplicationArea=#Planning;
                       RunObject=Page 99000863;
                       RunPageLink=Worksheet Template Name=FIELD(Worksheet Template Name),
                                   Worksheet Batch Name=FIELD(Journal Batch Name),
@@ -116,6 +126,9 @@
       { 5       ;3   ;Action    ;
                       CaptionML=[DEU=Ereignis;
                                  ENU=Event];
+                      ToolTipML=[DEU=Zeigt an, wie sich die tatsächliche und voraussichtliche verfügbare Menge eines Artikels im Laufe der Zeit gemäß den Angebots- und Nachfrageereignissen entwickelt.;
+                                 ENU=View how the actual and the projected available balance of an item will develop over time according to supply and demand events.];
+                      ApplicationArea=#Planning;
                       Image=Event;
                       OnAction=BEGIN
                                  ItemAvailFormsMgt.ShowItemAvailFromReqLine(Rec,ItemAvailFormsMgt.ByEvent)
@@ -124,6 +137,9 @@
       { 65      ;3   ;Action    ;
                       CaptionML=[DEU=Periode;
                                  ENU=Period];
+                      ToolTipML=[DEU=Zeigt die voraussichtliche Menge des Artikels im Lauf der Zeit für Zeiträume an, wie etwa nach Tag, Woche oder Monat.;
+                                 ENU=View the projected quantity of the item over time according to time periods, such as day, week, or month.];
+                      ApplicationArea=#Planning;
                       Image=Period;
                       OnAction=BEGIN
                                  ItemAvailFormsMgt.ShowItemAvailFromReqLine(Rec,ItemAvailFormsMgt.ByPeriod)
@@ -132,6 +148,9 @@
       { 66      ;3   ;Action    ;
                       CaptionML=[DEU=Variante;
                                  ENU=Variant];
+                      ToolTipML=[DEU=Zeigt die Varianten des Artikels an, oder ermöglicht deren Bearbeitung. Anstatt jede Farbe eines Artikels als separaten Artikel anzulegen, können Sie die verschiedenen Farben als Varianten des Artikels einrichten.;
+                                 ENU=View or edit the item's variants. Instead of setting up each color of an item as a separate item, you can set up the various colors as variants of the item.];
+                      ApplicationArea=#Advanced;
                       Image=ItemVariant;
                       OnAction=BEGIN
                                  ItemAvailFormsMgt.ShowItemAvailFromReqLine(Rec,ItemAvailFormsMgt.ByVariant)
@@ -141,6 +160,9 @@
                       AccessByPermission=TableData 14=R;
                       CaptionML=[DEU=Lagerort;
                                  ENU=Location];
+                      ToolTipML=[DEU=Zeigt die tatsächliche und die voraussichtliche Menge eines Artikels nach Lagerort an.;
+                                 ENU=View the actual and projected quantity of the item per location.];
+                      ApplicationArea=#Location;
                       Image=Warehouse;
                       OnAction=BEGIN
                                  ItemAvailFormsMgt.ShowItemAvailFromReqLine(Rec,ItemAvailFormsMgt.ByLocation)
@@ -149,6 +171,9 @@
       { 3       ;3   ;Action    ;
                       CaptionML=[DEU=Stücklistenebene;
                                  ENU=BOM Level];
+                      ToolTipML=[DEU=Zeigt die Verfügbarkeitszahlen für Stücklistenartikel an, die angeben, wie viele Einheiten eines übergeordneten Elements Sie auf Basis der Verfügbarkeit von untergeordneten Elementen erstellen können.;
+                                 ENU=View availability figures for items on bills of materials that show how many units of a parent item you can make based on the availability of child items.];
+                      ApplicationArea=#Assembly;
                       Image=BOMLevel;
                       OnAction=BEGIN
                                  ItemAvailFormsMgt.ShowItemAvailFromReqLine(Rec,ItemAvailFormsMgt.ByBOM)
@@ -157,6 +182,9 @@
       { 7       ;3   ;Action    ;
                       CaptionML=[DEU=Zeitachse;
                                  ENU=Timeline];
+                      ToolTipML=[DEU=Ruft eine grafische Ansicht des voraussichtlichen Lagerbestands eines Artikels auf Grundlage künftiger Angebots- und Nachfrageereignisse mit oder ohne Planungsvorschläge ab. Das Ergebnis ist eine grafische Darstellung des Lagerprofils.;
+                                 ENU=Get a graphical view of an item's projected inventory based on future supply and demand events, with or without planning suggestions. The result is a graphical representation of the inventory profile.];
+                      ApplicationArea=#Planning;
                       Image=Timeline;
                       OnAction=BEGIN
                                  ShowTimeline(Rec);
@@ -172,6 +200,9 @@
                       Ellipsis=Yes;
                       CaptionML=[DEU=Aktionsmeldungen &abrufen;
                                  ENU=Get &Action Messages];
+                      ToolTipML=[DEU=Die Auswirkungen von Planänderungen sofort darstellen, ohne eine Neuplanung oder Änderungsplanung durchzuführen. Diese Funktion dient als kurzfristiges Planungstool, das Ereignismeldungen ausgibt, um den Benutzer über alle Änderungen zu informieren, die seit der letzten Neuplanungs- oder Änderungsplanungsberechnung vorgenommen wurden.;
+                                 ENU=Obtain an immediate view of the effect of schedule changes, without running a regenerative or net change planning process. This function serves as a short-term planning tool by issuing action messages to alert the user of any modifications made since the last regenerative or net change plan was calculated.];
+                      ApplicationArea=#Planning;
                       Promoted=Yes;
                       Image=GetActionMessages;
                       PromotedCategory=Process;
@@ -189,6 +220,9 @@
                       Ellipsis=Yes;
                       CaptionML=[DEU=&Änderungsplanung berechnen;
                                  ENU=Calculate &Net Change Plan];
+                      ToolTipML=[DEU=Planung nur für Artikel, bei denen seit der letzten Planung die folgenden Arten von Änderungen am Bedarfssicherungsmodell vorgenommen wurden: 1) Änderung des Bedarfs für den Artikel, wie z. B. Planung, Verkauf oder Komponentenzeilen. 2) Änderung der Stammdaten oder des geplanten Vorrats für den Artikel, z. B. Änderung von Stückliste oder Arbeitsplan, Planungsparametern oder ungeplanten Lagerdifferenzen.;
+                                 ENU=Plan only for items that had the following types of changes to their demand-supply pattern since the last planning run: 1) Change in demand for the item, such as forecast, sales, or component lines. 2) Change in the master data or in the planned supply for the item, such as changes to the BOM or routing, changes to planning parameters, or unplanned inventory differences.];
+                      ApplicationArea=#Planning;
                       Image=CalculatePlanChange;
                       OnAction=VAR
                                  CalcPlan@1001 : Report 99001017;
@@ -207,6 +241,9 @@
                       Ellipsis=Yes;
                       CaptionML=[DEU=Neuplanung berechnen;
                                  ENU=Calculate Regenerative Plan];
+                      ToolTipML=[DEU=Alle Elemente ohne Berücksichtigung von Änderungen seit dem letzten Planungslauf planen. Bei Änderungen von Masterdaten oder Kapazität, wie z. B. Betriebskalender, die sich auf alle Elemente und daher den gesamten Beschaffungsplan auswirken, kann eine Neuplanung berechnet werden.;
+                                 ENU=Plan for all items, regardless of changes since the previous planning run. You calculate a regenerative plan when there are changes to master data or capacity, such as shop calendars, that affect all items and therefore the whole supply plan.];
+                      ApplicationArea=#Planning;
                       Promoted=Yes;
                       Image=CalculateRegenerativePlan;
                       PromotedCategory=Process;
@@ -227,6 +264,9 @@
                       Ellipsis=Yes;
                       CaptionML=[DEU=Planungszeile a&ktualisieren;
                                  ENU=Re&fresh Planning Line];
+                      ToolTipML=[DEU=Die ausgewählte Planungszeile mit vorgenommenen Änderungen aktualisieren, die seit der Erstellung die Planungszeile an Planungskomponenten und Arbeitsgängen vorgenommen wurden.;
+                                 ENU=Update the selected planning line with any changes that are made to planning components and routing lines since the planning line was created.];
+                      ApplicationArea=#Planning;
                       Promoted=Yes;
                       Image=RefreshPlanningLine;
                       PromotedCategory=Process;
@@ -244,6 +284,9 @@
       { 114     ;2   ;Action    ;
                       CaptionML=[DEU=&Fehlerprotokoll abrufen;
                                  ENU=&Get Error Log];
+                      ToolTipML=[DEU=Zeigt detaillierte Informationen zu Planungszeilen mit einem Wert im Feld "Warnung" an.;
+                                 ENU=View detailed information for planning lines with a value in the Warning field.];
+                      ApplicationArea=#Planning;
                       RunObject=Page 5430;
                       RunPageLink=Worksheet Template Name=FIELD(Worksheet Template Name),
                                   Journal Batch Name=FIELD(Journal Batch Name);
@@ -254,6 +297,9 @@
                       Ellipsis=Yes;
                       CaptionML=[DEU=Ereignismeldung durch&führen;
                                  ENU=Carry &Out Action Message];
+                      ToolTipML=[DEU=Verwendet eine Stapelverarbeitung, um aus den Bestellvorschlägen tatsächliche Beschaffungsaufträge zu erstellen.;
+                                 ENU=Use a batch job to help you create actual supply orders from the order proposals.];
+                      ApplicationArea=#Planning;
                       Promoted=Yes;
                       Image=CarryOutActionMessage;
                       PromotedCategory=Process;
@@ -268,6 +314,9 @@
       { 62      ;2   ;Action    ;
                       CaptionML=[DEU=Re&servieren;
                                  ENU=&Reserve];
+                      ToolTipML=[DEU=Reserviert die erforderliche Menge in der Belegzeile, für die Sie dieses Fenster geöffnet haben.;
+                                 ENU=Reserve the quantity that is required on the document line that you opened this window for.];
+                      ApplicationArea=#Planning;
                       Image=Reserve;
                       OnAction=BEGIN
                                  CurrPage.SAVERECORD;
@@ -278,6 +327,9 @@
                       Name=OrderTracking;
                       CaptionML=[DEU=&Bedarfsverursacher;
                                  ENU=Order &Tracking];
+                      ToolTipML=[DEU=Verfolgt die Verbindung eines Vorrats zum entsprechenden Bedarf. So können Sie den ursprünglichen Bedarf finden, anhand dessen ein spezifischer Fertigungsauftrag oder eine Bestellung erstellt wurde.;
+                                 ENU=Tracks the connection of a supply to its corresponding demand. This can help you find the original demand that created a specific production order or purchase order.];
+                      ApplicationArea=#Planning;
                       Promoted=Yes;
                       Image=OrderTracking;
                       PromotedCategory=Process;
@@ -300,6 +352,7 @@
                            ENU=Name];
                 ToolTipML=[DEU=Gibt den Buch.-Blattnamen des Planungsvorschlags an.;
                            ENU=Specifies the name of the journal batch of the planning worksheet.];
+                ApplicationArea=#Planning;
                 SourceExpr=CurrentWkshBatchName;
                 OnValidate=BEGIN
                              ReqJnlManagement.CheckName(CurrentWkshBatchName,Rec);
@@ -322,10 +375,11 @@
                 Name=Warning;
                 CaptionML=[DEU=Warnung;
                            ENU=Warning];
-                ToolTipML=[DEU=In jeder für eine ungewöhnliche Situation erstellten Planungszeile wird in diesem Feld eine Warnung angezeigt.;
-                           ENU=Any planning line created for an unusual situation will display a warning text in this field.];
+                ToolTipML=[DEU=Gibt einen Warntext für jede Planungszeile an, die für eine ungewöhnliche Situation erstellt wird.;
+                           ENU=Specifies a warning text for any planning line that is created for an unusual situation.];
                 OptionCaptionML=[DEU=" ,Notfall,Ausnahme,Achtung";
                                  ENU=" ,Emergency,Exception,Attention"];
+                ApplicationArea=#Planning;
                 SourceExpr=Warning;
                 Editable=False;
                 OnDrillDown=BEGIN
@@ -337,12 +391,14 @@
     { 40  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Art der Bestellvorschlagszeile an, die Sie erstellen.;
                            ENU=Specifies the type of requisition worksheet line you are creating.];
+                ApplicationArea=#Planning;
                 SourceExpr=Type;
                 Visible=FALSE }
 
     { 2   ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt die Nummer des Sachkontos oder Artikels an, die in der Zeile eingegeben wird.;
-                           ENU=Specifies the number of the general ledger account or item to be entered on the line.];
+                ToolTipML=[DEU=Gibt die Nummer des beteiligten Postens oder Datensatz entsprechend der festgelegten Nummernserie an.;
+                           ENU=Specifies the number of the involved entry or record, according to the specified number series.];
+                ApplicationArea=#Planning;
                 SourceExpr="No.";
                 OnValidate=BEGIN
                              PlanningWkshManagement.GetDescriptionAndRcptName(Rec,ItemDescription,RoutingDescription);
@@ -350,118 +406,128 @@
                             }
 
     { 29  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt einen Variantencode für den Artikel an.;
-                           ENU=Specifies a variant code for the item.];
+                ToolTipML=[DEU=Gibt die Variante des Artikels in der Zeile an.;
+                           ENU=Specifies the variant of the item on the line.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Variant Code";
                 Visible=FALSE }
-
-    { 5079204;2;Field     ;
-                SourceExpr=Colour }
-
-    { 5079200;2;Field     ;
-                SourceExpr="Size Run" }
-
-    { 5079202;2;Field     ;
-                SourceExpr=Size }
 
     { 96  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt eine Aktion an, die unternommen werden soll, um die Bedarfssituation auszugleichen.;
                            ENU=Specifies an action to take to rebalance the demand-supply situation.];
+                ApplicationArea=#Planning;
                 SourceExpr="Action Message" }
 
     { 98  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt an, ob die für die Zeile vorgeschlagene Ereignismeldung akzeptiert werden soll.;
                            ENU=Specifies whether to accept the action message proposed for the line.];
+                ApplicationArea=#Planning;
                 SourceExpr="Accept Action Message" }
 
     { 72  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt das im Fertigungsauftrag oder in der Bestellung angegebene Fälligkeitsdatum an, wenn eine Ereignismeldung eine Neuberechnung für einen Auftrag vorschlägt.;
                            ENU=Specifies the due date stated on the production or purchase order, when an action message proposes to reschedule an order.];
+                ApplicationArea=#Planning;
                 SourceExpr="Original Due Date" }
 
     { 82  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt das Bestelldatum an, das für die Bestellvorschlagszeile gilt.;
-                           ENU=Specifies the order date that will apply to the requisition worksheet line.];
+                ToolTipML=[DEU=Gibt das Datum an, an dem der betreffende Auftrag erstellt wurde.;
+                           ENU=Specifies the date when the related order was created.];
+                ApplicationArea=#Planning;
                 SourceExpr="Order Date";
                 Visible=FALSE }
 
     { 12  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt das erwartete Lieferdatum der Artikel an.;
                            ENU=Specifies the date when you can expect to receive the items.];
+                ApplicationArea=#Planning;
                 SourceExpr="Due Date" }
 
     { 115 ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt das Warenausgangsdatum des Umlagerungsauftragsentwurfs an.;
                            ENU=Specifies the shipment date of the transfer order proposal.];
+                ApplicationArea=#Location;
                 SourceExpr="Transfer Shipment Date";
                 Visible=FALSE }
 
     { 24  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt das Startdatum und die Startzeit zusammen in einem als "Startdatum + Zeit" bezeichnetem Format an.;
                            ENU=Specifies the starting date and the starting time, which are combined in a format called "starting date-time".];
+                ApplicationArea=#Planning;
                 SourceExpr="Starting Date-Time" }
 
     { 55  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Startzeit des Fertigungsprozesses an.;
                            ENU=Specifies the starting time of the manufacturing process.];
+                ApplicationArea=#Planning;
                 SourceExpr="Starting Time";
                 Visible=FALSE }
 
     { 6   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt das Startdatum des Fertigungsprozesses an, wenn es sich bei der geplanten Beschaffung um einen Fertigungsauftrag handelt.;
                            ENU=Specifies the starting date of the manufacturing process, if the planned supply is a production order.];
+                ApplicationArea=#Planning;
                 SourceExpr="Starting Date";
                 Visible=FALSE }
 
     { 107 ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt das Enddatum und die Endzeit zusammen in einem als "Enddatum + Zeit" bezeichneten Format an.;
                            ENU=Specifies the ending date and the ending time, which are combined in a format called "ending date-time".];
+                ApplicationArea=#Planning;
                 SourceExpr="Ending Date-Time" }
 
     { 8   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Endzeit für den Fertigungsprozess an.;
                            ENU=Specifies the ending time for the manufacturing process.];
+                ApplicationArea=#Planning;
                 SourceExpr="Ending Time";
                 Visible=FALSE }
 
     { 10  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt das Enddatum des Fertigungsprozesses an, wenn es sich bei dem geplanten Vorrat um einen Fertigungsauftrag handelt.;
                            ENU=Specifies the ending date of the manufacturing process, if the planned supply is a production order.];
+                ApplicationArea=#Planning;
                 SourceExpr="Ending Date";
                 Visible=FALSE }
 
     { 80  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Planungsebene der Artikelzeile im Planungsvorschlag an.;
                            ENU=Specifies the planning level of this item entry in the planning worksheet.];
+                ApplicationArea=#Planning;
                 SourceExpr="Low-Level Code";
                 Visible=FALSE }
 
     { 63  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt beschreibenden Text für den Posten an.;
                            ENU=Specifies text that describes the entry.];
+                ApplicationArea=#Planning;
                 SourceExpr=Description }
 
     { 74  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt zusätzlichen Text an, der den Posten oder die Bemerkung über die Bestellvorschlagszeile beschreibt.;
                            ENU=Specifies additional text describing the entry, or a remark about the requisition worksheet line.];
+                ApplicationArea=#Planning;
                 SourceExpr="Description 2";
                 Visible=FALSE }
 
     { 43  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die die Nummer der Fertigungsstückliste für diesen Fertigungsauftrag an.;
                            ENU=Specifies the production BOM number for this production order.];
+                ApplicationArea=#Assembly;
                 SourceExpr="Production BOM No.";
                 Visible=FALSE }
 
     { 14  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Versionscode der Stückliste an.;
                            ENU=Specifies the version code of the BOM.];
+                ApplicationArea=#Assembly;
                 SourceExpr="Production BOM Version Code";
                 Visible=FALSE }
 
     { 45  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Nummer des Arbeitsplans an.;
                            ENU=Specifies the routing number.];
+                ApplicationArea=#Planning;
                 SourceExpr="Routing No.";
                 Visible=FALSE;
                 OnValidate=BEGIN
@@ -472,90 +538,106 @@
     { 31  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Versionscode des Arbeitsplans an.;
                            ENU=Specifies the version code of the routing.];
+                ApplicationArea=#Planning;
                 SourceExpr="Routing Version Code";
                 Visible=FALSE }
 
     { 27  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt den Dimensionswertcode an, der mit der Bestellvorschlagszeile verknüpft werden soll.;
-                           ENU=Specifies the dimension value code to be linked to the requisition worksheet line.];
+                ToolTipML=[DEU=Gibt den Code für Shortcutdimension 1 an (einer der zwei globalen Dimensionscodes, die Sie im Fenster "Finanzbuchhaltung Einrichtung" eingerichtet haben).;
+                           ENU=Specifies the code for Shortcut Dimension 1, which is one of two global dimension codes that you set up in the General Ledger Setup window.];
+                ApplicationArea=#Dimensions;
                 SourceExpr="Shortcut Dimension 1 Code";
                 Visible=FALSE }
 
     { 25  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt den Dimensionswertcode an, der mit der Bestellvorschlagszeile verknüpft werden soll.;
-                           ENU=Specifies the dimension value code to be linked to the requisition worksheet line.];
+                ToolTipML=[DEU=Gibt den Code für Shortcutdimension 2 an (einer der zwei globalen Dimensionscodes, die Sie im Fenster "Finanzbuchhaltung Einrichtung" eingerichtet haben).;
+                           ENU=Specifies the code for Shortcut Dimension 2, which is one of two global dimension codes that you set up in the General Ledger Setup window.];
+                ApplicationArea=#Dimensions;
                 SourceExpr="Shortcut Dimension 2 Code";
                 Visible=FALSE }
 
     { 111 ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt den Code des Lagerorts an, von dem aus der Artikel umgelagert wird.;
-                           ENU=Specifies the code of the location that the item will be transferred from.];
+                ToolTipML=[DEU=Gibt den Code des Lagerorts an, von dem aus die Artikel umgelagert werden.;
+                           ENU=Specifies the code of the location that items are transferred from.];
+                ApplicationArea=#Location;
                 SourceExpr="Transfer-from Code";
                 Visible=FALSE }
 
     { 76  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt einen Code für den Lagerort an, an dem die bestellten Artikel registriert werden.;
                            ENU=Specifies a code for an inventory location where the items that are being ordered will be registered.];
+                ApplicationArea=#Location;
                 SourceExpr="Location Code";
                 Visible=FALSE }
 
     { 46  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die im Fertigungsauftrag oder in der Bestellung angegebene Menge an, wenn eine Ereignismeldung eine Mengenänderung für einen Auftrag vorschlägt.;
                            ENU=Specifies the quantity stated on the production or purchase order, when an action message proposes to change the quantity on an order.];
+                ApplicationArea=#Planning;
                 SourceExpr="Original Quantity" }
 
     { 21  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt an, ob die Bestellvorschlagszeile ein Prod.-Programmplanungsauftrag ist, d. h., ob sie entweder mit einem Absatzplan oder einem Verkaufsauftrag verbunden ist.;
                            ENU=Specifies whether the requisition worksheet line is an MPS order, that is, whether it is linked to a production forecast or a sales order.];
+                ApplicationArea=#Planning;
                 SourceExpr="MPS Order" }
 
     { 4   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Anzahl der Einheiten des Artikels an.;
                            ENU=Specifies the number of units of the item.];
+                ApplicationArea=#Planning;
                 SourceExpr=Quantity }
 
     { 16  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt den Einheitencode an, der zum Ermitteln des VK-Preises verwendet wird.;
-                           ENU=Specifies the unit of measure code used to determine the unit price.];
+                ToolTipML=[DEU=Gibt an, wie eine Einheit des Artikels oder der Ressource gemessen wird (z. B. Stück oder Stunden). Standardmäßig wird der Wert im Feld "Basiseinheitencode" auf der Artikel- oder Ressourcenkarte eingefügt.;
+                           ENU=Specifies how each unit of the item or resource is measured, such as in pieces or hours. By default, the value in the Base Unit of Measure field on the item or resource card is inserted.];
+                ApplicationArea=#Planning;
                 SourceExpr="Unit of Measure Code";
                 Visible=FALSE }
 
     { 88  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt an, welche Art Auftrag verwendet werden soll, um Ersatzaufträge und Auftragsvorschläge zu erstellen.;
                            ENU=Specifies which kind of order to use to create replenishment orders and order proposals.];
+                ApplicationArea=#Planning;
                 SourceExpr="Replenishment System";
                 Visible=FALSE }
 
     { 90  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt an, ob der Auftrag eine Bestellung, ein Fertigungsauftrag oder ein Umlagerungsauftrag ist.;
                            ENU=Specifies whether the order is a purchase order, a production order, or a transfer order.];
+                ApplicationArea=#Planning;
                 SourceExpr="Ref. Order Type" }
 
     { 84  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Nummer des relevanten Fertigungsauftrags oder der Bestellung an.;
                            ENU=Specifies the number of the relevant production or purchase order.];
+                ApplicationArea=#Planning;
                 SourceExpr="Ref. Order No." }
 
     { 92  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Status des Fertigungsauftrags an.;
                            ENU=Specifies the status of the production order.];
+                ApplicationArea=#Planning;
                 SourceExpr="Ref. Order Status" }
 
     { 94  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Nummer der Bestellzeile oder Fertigungsauftragszeile an.;
                            ENU=Specifies the number of the purchase or production order line.];
+                ApplicationArea=#Planning;
                 SourceExpr="Ref. Line No.";
                 Visible=FALSE }
 
     { 104 ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt an, ob das durch die Bestellvorschlagszeile dargestellte Angebot bei der Berechnung von Aktionsmeldungen durch das Planungssystem berücksichtigt wird.;
                            ENU=Specifies whether the supply, represented by the requisition worksheet line, is considered by the planning system, when calculating action messages.];
+                ApplicationArea=#Planning;
                 SourceExpr="Planning Flexibility";
                 Visible=FALSE }
 
     { 51  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt an, wie viele Einheiten dieses Artikels reserviert wurden.;
                            ENU=Specifies how many units of this item have been reserved.];
+                ApplicationArea=#Planning;
                 SourceExpr="Reserved Quantity";
                 Visible=FALSE;
                 OnDrillDown=BEGIN
@@ -564,32 +646,37 @@
                              }
 
     { 33  ;2   ;Field     ;
-                ToolTipML=[DEU=Legt den Code der Produktbuchungsgruppe fest, der bei der Weiterverarbeitung der Planungszeile verwendet wird.;
-                           ENU=Specifies the code of the general product posting group to be used for the item when you make orders from the planning worksheet.];
+                ToolTipML=[DEU=Gibt den Produkttyp des Artikels an, um Transaktionen für diesen Artikel mit dem entsprechenden Sachkonto entsprechend der Buchungsmatrix Einrichtung zu verknüpfen.;
+                           ENU=Specifies the item's product type to link transactions made for this item with the appropriate general ledger account according to the general posting setup.];
+                ApplicationArea=#Planning;
                 SourceExpr="Gen. Prod. Posting Group";
                 Visible=FALSE }
 
     { 86  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt den Einstandspreis für die Planungsvorschlagszeile an.;
-                           ENU=Specifies the unit costs for the planning worksheet line.];
+                ToolTipML=[DEU=Gibt den die Kosten einer Einheit des Artikels oder der Ressourcen in der Zeile an.;
+                           ENU=Specifies the cost of one unit of the item or resource on the line.];
+                ApplicationArea=#Planning;
                 SourceExpr="Unit Cost";
                 Visible=FALSE }
 
     { 35  ;2   ;Field     ;
                 ToolTipML=[DEU=Legt den Code der allgemeinen Geschäftsbuchungsgruppe fest, der bei der Buchung der Planungszeile verwendet wird.;
                            ENU=Specifies the code of the general business posting group to be used for the item when you post the planning worksheet.];
+                ApplicationArea=#Planning;
                 SourceExpr="Gen. Business Posting Group";
                 Visible=FALSE }
 
     { 37  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Einstandsbetrag der Bestellvorschlagszeile an.;
                            ENU=Specifies the total costs for the requisition worksheet line.];
+                ApplicationArea=#Planning;
                 SourceExpr="Cost Amount";
                 Visible=FALSE }
 
     { 78  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Nummer des Kreditors an, der die Artikel in der Bestellung liefern wird.;
                            ENU=Specifies the number of the vendor who will ship the items in the purchase order.];
+                ApplicationArea=#Planning;
                 SourceExpr="Vendor No.";
                 Visible=FALSE }
 
@@ -603,6 +690,7 @@
                            ENU=Item Description] }
 
     { 57  ;4   ;Field     ;
+                ApplicationArea=#Planning;
                 SourceExpr=ItemDescription;
                 Editable=FALSE;
                 ShowCaption=No }
@@ -616,6 +704,7 @@
                            ENU=Routing Description];
                 ToolTipML=[DEU=Gibt eine Beschreibung des Arbeitsplans für den Artikel an, der in der Zeile angegeben ist.;
                            ENU=Specifies a description of the routing for the item that is entered on the line.];
+                ApplicationArea=#Planning;
                 SourceExpr=RoutingDescription;
                 Editable=FALSE }
 
@@ -623,17 +712,20 @@
                 ContainerType=FactBoxArea }
 
     { 9   ;1   ;Part      ;
+                ApplicationArea=#Planning;
                 SubPageLink=No.=FIELD(No.);
                 PagePartID=Page9090;
                 Visible=FALSE;
                 PartType=Page }
 
     { 11  ;1   ;Part      ;
+                ApplicationArea=#Planning;
                 SubPageLink=No.=FIELD(No.);
                 PagePartID=Page9091;
                 PartType=Page }
 
     { 15  ;1   ;Part      ;
+                ApplicationArea=#Planning;
                 SubPageLink=Worksheet Template Name=FIELD(Worksheet Template Name),
                             Worksheet Batch Name=FIELD(Journal Batch Name),
                             Worksheet Line No.=FIELD(Line No.);
@@ -641,6 +733,7 @@
                 PartType=Page }
 
     { 13  ;1   ;Part      ;
+                ApplicationArea=#Planning;
                 SubPageLink=No.=FIELD(No.);
                 PagePartID=Page9109;
                 Visible=FALSE;
@@ -728,6 +821,7 @@
       PlanningWarningLevel;
     END;
 
+    [External]
     PROCEDURE OpenPlanningComponent@1(VAR PlanningComponent@1001 : Record 99000829);
     BEGIN
       PlanningComponent.SETRANGE("Worksheet Template Name",PlanningComponent."Worksheet Template Name");

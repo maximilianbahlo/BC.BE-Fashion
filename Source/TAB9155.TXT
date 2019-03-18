@@ -2,13 +2,13 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
-    CaptionML=[DEU=Eigene Arbeitszeittabellen;
+    CaptionML=[DEU=Eigene Arbeitszeitnachweise;
                ENU=My Time Sheets];
   }
   FIELDS
@@ -18,7 +18,7 @@
                                                    TestTableRelation=No;
                                                    CaptionML=[DEU=Benutzer-ID;
                                                               ENU=User ID] }
-    { 2   ;   ;Time Sheet No.      ;Code20        ;CaptionML=[DEU=Arbeitszeittabellen-Nr.;
+    { 2   ;   ;Time Sheet No.      ;Code20        ;CaptionML=[DEU=Arbeitszeitnachweis-Nr.;
                                                               ENU=Time Sheet No.];
                                                    Description=Specifies the number of the time sheet. }
     { 3   ;   ;Start Date          ;Date          ;CaptionML=[DEU=Startdatum;

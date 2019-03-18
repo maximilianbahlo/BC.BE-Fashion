@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=23.11.17;
+    Date=21.12.17;
     Time=12:00:00;
-    Version List=NAVW110.00.00.19421;
+    Version List=NAVW111.00.00.19846;
   }
   PROPERTIES
   {
@@ -102,6 +102,7 @@
                 Name=Balance Due (LCY);
                 CaptionML=[DEU=Fälliger Saldo (MW);
                            ENU=Balance Due (LCY)];
+                ApplicationArea=#Advanced;
                 SourceExpr=CalcOverDueBalance;
                 CaptionClass=FORMAT(STRSUBSTNO(Text000,FORMAT(WORKDATE)));
                 OnDrillDown=VAR
@@ -119,7 +120,9 @@
     { 1   ;1   ;Field     ;
                 CaptionML=[DEU=Fakturierter Vorauszahlungsbetrag (MW);
                            ENU=Invoiced Prepayment Amount (LCY)];
-                ApplicationArea=#Basic,#Suite;
+                ToolTipML=[DEU=Legt Ihre Zahlungen an den Kreditor auf Grundlage fakturierter Vorauszahlungen fest.;
+                           ENU=Specifies your payments to the vendor, based on invoiced prepayments.];
+                ApplicationArea=#Prepayments;
                 SourceExpr=GetInvoicedPrepmtAmountLCY;
                 HideValue=DateFilterSet }
 
@@ -137,6 +140,7 @@
       PAGE.RUN(PAGE::"Vendor Card",Rec);
     END;
 
+    [External]
     PROCEDURE SetVendorNoVisibility@2(Visible@1000 : Boolean);
     BEGIN
       ShowVendorNo := Visible;

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=21.12.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00.00.19846;
   }
   PROPERTIES
   {
@@ -70,8 +70,8 @@
                       ShortCutKey=Return;
                       CaptionML=[DEU=Öffnen;
                                  ENU=Open];
-                      ToolTipML=[DEU=Öffnen Sie einen Aktivitätenvorlagenanhang.;
-                                 ENU=Open an interaction template attachment.];
+                      ToolTipML=[DEU=Öffnet die Karte für den ausgewählten Datensatz.;
+                                 ENU=Open the card for the selected record.];
                       ApplicationArea=#RelationshipMgmt;
                       Image=Edit;
                       OnAction=VAR
@@ -222,8 +222,8 @@
                 AssistEdit=Yes;
                 CaptionML=[DEU=Dateianhang;
                            ENU=Attachment];
-                ToolTipML=[DEU=Gibt an, ob der mit der Segmentszeile verknüpfte Dateianhang übernommen wurde oder eindeutig ist.;
-                           ENU=Specifies if the attachment that is linked to the segment line is inherited or unique.];
+                ToolTipML=[DEU=Gibt an, ob der verknüpfte Anhang übernommen wurde oder eindeutig ist.;
+                           ENU=Specifies if the linked attachment is inherited or unique.];
                 ApplicationArea=#RelationshipMgmt;
                 SourceExpr="Attachment No." <> 0;
                 OnAssistEdit=VAR
@@ -252,14 +252,14 @@
                 SourceExpr="Ignore Contact Corres. Type" }
 
     { 39  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt an, wie der in der Aktivität enthaltene Dateianhang normalerweise an Kontakte weitergeleitet wird. Es sind drei Optionen verfügbar:;
-                           ENU=Specifies how the attachment contained in the interaction is usually communicated to contacts. There are three options:];
+                ToolTipML=[DEU=Gibt die bevorzugte Korrespondenzart für die Aktivität an. HINWEIS: Bei Verwendung des Webclients dürfen Sie nicht die Option "Brief" auswählen, da der Druck über den Webclient nicht möglich ist.;
+                           ENU=Specifies the preferred type of correspondence for the interaction. NOTE: If you use the Web client, you must not select the Hard Copy option because printing is not possible from the web client.];
                 ApplicationArea=#RelationshipMgmt;
                 SourceExpr="Correspondence Type (Default)" }
 
     { 8   ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt die üblichen Kosten für mit der Aktivitätenvorlage erstellte Aktivitäten an.;
-                           ENU=Specifies the usual cost for interactions created using the interaction template.];
+                ToolTipML=[DEU=Gibt die Kosten einer Einheit des Artikels oder der Ressource in der Zeile in der Mandantenwährung an.;
+                           ENU=Specifies the cost, in LCY, of one unit of the item or resource on the line.];
                 ApplicationArea=#RelationshipMgmt;
                 SourceExpr="Unit Cost (LCY)" }
 
@@ -284,16 +284,19 @@
     { 16  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Nummer der Kampagne an, für die die Aktivitätenvorlage erstellt wurde.;
                            ENU=Specifies the number of the campaign for which the interaction template has been created.];
+                ApplicationArea=#RelationshipMgmt;
                 SourceExpr="Campaign No." }
 
     { 18  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt an, dass der Kontakt in der Aktivität das Ziel einer Kampagne ist. Hiermit wird die Rücklaufrate einer Kampagne gemessen.;
                            ENU=Specifies that the contact who is involved in the interaction is the target of a campaign. This is used to measure the response rate of a campaign.];
+                ApplicationArea=#RelationshipMgmt;
                 SourceExpr="Campaign Target" }
 
     { 20  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt an, dass die Aktivitätenvorlage zum Erfassen von Aktivitäten verwendet wird, die eine Reaktion auf eine Kampagne darstellen. Dies können z. B. Coupons sein, die als Reaktion auf eine Kampagne eingesandt wurden.;
                            ENU=Specifies that the interaction template is being used to record interactions that are a response to a campaign. For example, coupons that are sent in as a response to a campaign.];
+                ApplicationArea=#RelationshipMgmt;
                 SourceExpr="Campaign Response" }
 
     { 1900000007;0;Container;

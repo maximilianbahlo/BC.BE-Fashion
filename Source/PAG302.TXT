@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -137,6 +137,7 @@
                            ENU=Reminder];
                 ToolTipML=[DEU=Legt den Betrag fest, der sich auf Mahnungen bezieht.;
                            ENU=Specifies the amount that relates to reminders.];
+                ApplicationArea=#Advanced;
                 SourceExpr=CustLedgEntry[5]."Posting Date" }
 
     { 69  ;4   ;Field     ;
@@ -144,6 +145,7 @@
                            ENU=Finance Charge Memo];
                 ToolTipML=[DEU=Legt den Betrag fest, der sich auf Zinsrechnungen bezieht.;
                            ENU=Specifies the amount that relates to finance charge memos.];
+                ApplicationArea=#Advanced;
                 SourceExpr=CustLedgEntry[4]."Posting Date" }
 
     { 9   ;4   ;Field     ;
@@ -432,6 +434,7 @@
                            ENU=Reminder];
                 ToolTipML=[DEU=Legt den Betrag fest, der sich auf Mahnungen bezieht.;
                            ENU=Specifies the amount that relates to reminders.];
+                ApplicationArea=#Advanced;
                 SourceExpr=NoOfDoc[1][5] }
 
     { 50  ;4   ;Field     ;
@@ -439,6 +442,7 @@
                            ENU=Finance Charge Memos];
                 ToolTipML=[DEU=Legt den Betrag fest, der sich auf Zinsrechnungen bezieht.;
                            ENU=Specifies the amount that relates to finance charge memos.];
+                ApplicationArea=#Advanced;
                 SourceExpr=NoOfDoc[1][4] }
 
     { 81  ;4   ;Field     ;
@@ -473,6 +477,7 @@
                            ENU=This Year] }
 
     { 86  ;4   ;Field     ;
+                ApplicationArea=#Advanced;
                 SourceExpr=Text000;
                 Visible=FALSE }
 
@@ -505,6 +510,7 @@
                            ENU=Reminder];
                 ToolTipML=[DEU=Legt den Betrag fest, der sich auf Mahnungen bezieht.;
                            ENU=Specifies the amount that relates to reminders.];
+                ApplicationArea=#Advanced;
                 SourceExpr=NoOfDoc[2][5] }
 
     { 51  ;4   ;Field     ;
@@ -512,6 +518,7 @@
                            ENU=Finance Charge Memos];
                 ToolTipML=[DEU=Legt den Betrag fest, der sich auf Zinsrechnungen bezieht.;
                            ENU=Specifies the amount that relates to finance charge memos.];
+                ApplicationArea=#Advanced;
                 SourceExpr=NoOfDoc[2][4] }
 
     { 83  ;4   ;Field     ;
@@ -546,6 +553,7 @@
                            ENU=Last Year] }
 
     { 87  ;4   ;Field     ;
+                ApplicationArea=#Advanced;
                 SourceExpr=Text000;
                 Visible=FALSE }
 
@@ -578,6 +586,7 @@
                            ENU=Reminder];
                 ToolTipML=[DEU=Legt den Betrag fest, der sich auf Mahnungen bezieht.;
                            ENU=Specifies the amount that relates to reminders.];
+                ApplicationArea=#Advanced;
                 SourceExpr=NoOfDoc[3][5] }
 
     { 52  ;4   ;Field     ;
@@ -585,6 +594,7 @@
                            ENU=Finance Charge Memos];
                 ToolTipML=[DEU=Legt den Betrag fest, der sich auf Zinsrechnungen bezieht.;
                            ENU=Specifies the amount that relates to finance charge memos.];
+                ApplicationArea=#Advanced;
                 SourceExpr=NoOfDoc[3][4] }
 
     { 84  ;4   ;Field     ;
@@ -619,6 +629,7 @@
                            ENU=Remaining Amt. (LCY)] }
 
     { 93  ;4   ;Field     ;
+                ApplicationArea=#Advanced;
                 SourceExpr=Text000;
                 Visible=FALSE }
 
@@ -677,10 +688,12 @@
                 AutoFormatType=1 }
 
     { 89  ;4   ;Field     ;
+                ApplicationArea=#Advanced;
                 SourceExpr=Text000;
                 Visible=FALSE }
 
     { 90  ;4   ;Field     ;
+                ApplicationArea=#Advanced;
                 SourceExpr=Text000;
                 Visible=FALSE }
 

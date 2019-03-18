@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -68,7 +68,7 @@
                SourceExpr=PeriodText }
 
     { 67  ;2   ;Column  ;CompanyName         ;
-               SourceExpr=COMPANYNAME }
+               SourceExpr=COMPANYPROPERTY.DISPLAYNAME }
 
     { 63  ;2   ;Column  ;TodayFormatted      ;
                SourceExpr=FORMAT(TODAY,0,4) }
@@ -424,9 +424,10 @@
                   CaptionML=[DEU=Analysebereich;
                              ENU=Analysis Area];
                   ToolTipML=[DEU=Legt fest, ob die Analysevorlage im Anwendungsbereich "Verkauf", "Einkauf" oder "Lager" eingerichtet wird.;
-                             ENU=Specifies is the analysis template is set up in the Sales, Purchasing, or Inventory application area.];
+                             ENU=Specifies if the analysis template is set up in the Sales, Purchasing, or Inventory application area.];
                   OptionCaptionML=[DEU=Verkauf,Einkauf,Lager;
                                    ENU=Sales,Purchase,Inventory];
+                  ApplicationArea=#Advanced;
                   SourceExpr=AnalysisArea;
                   OnValidate=BEGIN
                                AnalysisReportName := '';
@@ -444,6 +445,7 @@
                              ENU=Analysis Report Name];
                   ToolTipML=[DEU=Legt den Bericht fest, für den Analysezahlen angezeigt werden.;
                              ENU=Specifies the report for which analysis figures are shown.];
+                  ApplicationArea=#Advanced;
                   SourceExpr=AnalysisReportName;
                   OnValidate=BEGIN
                                "Analysis Line".SETRANGE("Analysis Area",AnalysisArea);
@@ -473,6 +475,7 @@
                              ENU=Analysis Line Name];
                   ToolTipML=[DEU=Legt die Zeile fest, für die Analysezahlen angezeigt werden.;
                              ENU=Specifies the line for which analysis figures are shown.];
+                  ApplicationArea=#Advanced;
                   SourceExpr=AnalysisLineTemplateName;
                   OnValidate=BEGIN
                                "Analysis Line".SETRANGE("Analysis Area",AnalysisArea);
@@ -500,6 +503,7 @@
                              ENU=Analysis Column Name];
                   ToolTipML=[DEU=Legt die Spalte fest, für die Analysezahlen angezeigt werden.;
                              ENU=Specifies the column for which analysis figures are shown.];
+                  ApplicationArea=#Advanced;
                   SourceExpr=AnalysisColumnTemplName;
                   OnValidate=BEGIN
                                AnalysisReportManagement.GetColumnTemplate(AnalysisArea,AnalysisColumnTemplName);
@@ -520,6 +524,7 @@
                              ENU=Date Filter];
                   ToolTipML=[DEU=Legt die Periode für die Zahlen des Analyseberichts fest, die auf Artikelposten, Wertposten und Analyseansichtsposten basieren.;
                              ENU=Specifies the period for which the analysis report will show figures based on item ledger entries, value entries, and analysis view entries.];
+                  ApplicationArea=#Advanced;
                   SourceExpr=DateFilter;
                   OnValidate=BEGIN
                                "Analysis Line".SETFILTER("Date Filter",DateFilter);
@@ -532,6 +537,7 @@
                              ENU=Item Budget Filter];
                   ToolTipML=[DEU=Legt die Artikelbudgets fest, für die Analysezahlen angezeigt werden.;
                              ENU=Specifies the item budget(s) for which analysis figures are shown.];
+                  ApplicationArea=#ItemBudget;
                   SourceExpr=ItemBudgetFilter;
                   OnValidate=BEGIN
                                "Analysis Line".SETFILTER("Item Budget Filter",ItemBudgetFilter);
@@ -556,6 +562,7 @@
                              ENU=Specifies if figures in the analysis report are filtered by item number, customer number, or vendor number.];
                   OptionCaptionML=[DEU=" ,Debitor,Kreditor,Artikel";
                                    ENU=" ,Customer,Vendor,Item"];
+                  ApplicationArea=#Advanced;
                   SourceExpr=SourceTypeFilter;
                   OnValidate=BEGIN
                                SourceNoFilter := '';
@@ -567,6 +574,7 @@
                              ENU=Source No. Filter];
                   ToolTipML=[DEU=Gibt Artikelnummern, Debitorennummern oder Kreditorennummern an, nach denen die Zahlen im Analysebericht gefiltert werden sollen.;
                              ENU=Specifies the item, customer, or vendor numbers that figures in the analysis report are filtered by.];
+                  ApplicationArea=#Advanced;
                   SourceExpr=SourceNoFilter;
                   OnLookup=BEGIN
                              AnalysisReportManagement.LookupSourceNo("Analysis Line",SourceTypeFilter,SourceNoFilter);
@@ -583,6 +591,7 @@
                              ENU=Dimension 1 Filter];
                   ToolTipML=[DEU=Gibt einen Filter für Dimensionswerte in einer Dimension an. Für den Filter wird die Dimension verwendet, die Sie für die im Feld "Analyseansichtscode" ausgewählte Analyseansicht als "Dimension 1" definiert haben.;
                              ENU=Specifies a filter for dimension values within a dimension. The filter uses the dimension you have defined as dimension 1 for the analysis view selected in the Analysis View Code field.];
+                  ApplicationArea=#Dimensions;
                   SourceExpr=Dim1Filter;
                   CaptionClass=FormGetCaptionClass(1);
                   Enabled=Dim1FilterEnable;
@@ -597,6 +606,7 @@
                              ENU=Dimension 2 Filter];
                   ToolTipML=[DEU=Gibt einen Filter für Dimensionswerte in einer Dimension an. Für den Filter wird die Dimension verwendet, die Sie für die im Feld "Analyseansichtscode" ausgewählte Analyseansicht als "Dimension 2" definiert haben.;
                              ENU=Specifies a filter for dimension values within a dimension. The filter uses the dimension you have defined as dimension 2 for the analysis view selected in the Analysis View Code field.];
+                  ApplicationArea=#Dimensions;
                   SourceExpr=Dim2Filter;
                   CaptionClass=FormGetCaptionClass(2);
                   Enabled=Dim2FilterEnable;
@@ -611,6 +621,7 @@
                              ENU=Dimension 3 Filter];
                   ToolTipML=[DEU=Gibt einen Filter für Dimensionswerte in einer Dimension an. Für den Filter wird die Dimension verwendet, die Sie für die im Feld "Analyseansichtscode" ausgewählte Analyseansicht als "Dimension 3" definiert haben.;
                              ENU=Specifies a filter for dimension values within a dimension. The filter uses the dimension you have defined as dimension 3 for the analysis view selected in the Analysis View Code field.];
+                  ApplicationArea=#Dimensions;
                   SourceExpr=Dim3Filter;
                   CaptionClass=FormGetCaptionClass(3);
                   Enabled=Dim3FilterEnable;
@@ -631,6 +642,7 @@
                              ENU=Specifies if the report shows error information.];
                   OptionCaptionML=[DEU=Keine,Nulldivision,Periodenfehler,Beide;
                                    ENU=None,Division by Zero,Period Error,Both];
+                  ApplicationArea=#Advanced;
                   SourceExpr=ShowError }
 
       { 7   ;3   ;Field     ;
@@ -638,6 +650,7 @@
                              ENU=Show Analysis Report Setup];
                   ToolTipML=[DEU=Legt fest, ob vor dem eigentlichen Bericht mit den Beträgen mindestens eine Seite eingefügt wird, die die Analyseberichtseinrichtung erläutert. Die ersten Berichtsseiten zeigen daher die Zeilen an, die im Fenster "Analysebericht" definiert wurden.;
                              ENU=Specifies if the actual report with the amounts will be preceded by one or more pages that describe the analysis report setup. That is, the first pages of the report show the lines that have been defined in the Analysis Report window.];
+                  ApplicationArea=#Advanced;
                   SourceExpr=ShowAnalysisReportSetup;
                   MultiLine=Yes }
 
@@ -714,6 +727,7 @@
       ItemAnalysisViewCodeCaptionLbl@1057 : TextConst 'DEU=Analyseansicht;ENU=Analysis View';
       ItemAnalysisViewDimension1CodeCaptionLbl@1058 : TextConst 'DEU=Dimensionscode;ENU=Dimension Code';
 
+    [External]
     PROCEDURE InitAnalysisLine@10();
     BEGIN
       AnalysisLineTemplate.SETRANGE("Analysis Area",AnalysisArea);
@@ -768,6 +782,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE SetParams@7(NewAnalysisArea@1000 : 'Sales,Purchase,Inventory';NewReportName@1003 : Code[10];NewLineTemplateName@1001 : Code[10];NewColumnTemplateName@1002 : Code[10]);
     BEGIN
       UseHiddenFilters := TRUE;
@@ -777,6 +792,7 @@
       AnalysisColumnTemplNameHidden := NewColumnTemplateName;
     END;
 
+    [External]
     PROCEDURE SetFilters@4(NewDateFilter@1000 : Text;NewItemBudgetFilter@1001 : Text;NewLocationFilter@1002 : Text;NewDim1Filter@1003 : Text;NewDim2Filter@1004 : Text;NewDim3Filter@1005 : Text;NewSourceTypeFilter@1006 : ' ,Customer,Vendor,Item';NewSourceNoFilter@1007 : Text);
     BEGIN
       DateFilterHidden := NewDateFilter;
@@ -904,7 +920,7 @@
   RDLDATA
   {
     <?xml version="1.0" encoding="utf-8"?>
-<Report xmlns:rd="http://schemas.microsoft.com/SQLServer/reporting/reportdesigner" xmlns="http://schemas.microsoft.com/sqlserver/reporting/2010/01/reportdefinition">
+<Report xmlns="http://schemas.microsoft.com/sqlserver/reporting/2016/01/reportdefinition" xmlns:rd="http://schemas.microsoft.com/SQLServer/reporting/reportdesigner">
   <AutoRefresh>0</AutoRefresh>
   <DataSources>
     <DataSource Name="DataSource">
@@ -7881,6 +7897,59 @@
       <Prompt>Desc_AnlysLineCaption</Prompt>
     </ReportParameter>
   </ReportParameters>
+  <ReportParametersLayout>
+    <GridLayoutDefinition>
+      <NumberOfColumns>1</NumberOfColumns>
+      <NumberOfRows>9</NumberOfRows>
+      <CellDefinitions>
+        <CellDefinition>
+          <ColumnIndex>0</ColumnIndex>
+          <RowIndex>0</RowIndex>
+          <ParameterName>SpecShowOppSign_AnlysLineCaption</ParameterName>
+        </CellDefinition>
+        <CellDefinition>
+          <ColumnIndex>0</ColumnIndex>
+          <RowIndex>1</RowIndex>
+          <ParameterName>SpecUnderline__AnlysLineCaption</ParameterName>
+        </CellDefinition>
+        <CellDefinition>
+          <ColumnIndex>0</ColumnIndex>
+          <RowIndex>2</RowIndex>
+          <ParameterName>SpecItalic_AnlysLineCaption</ParameterName>
+        </CellDefinition>
+        <CellDefinition>
+          <ColumnIndex>0</ColumnIndex>
+          <RowIndex>3</RowIndex>
+          <ParameterName>SpecBold_AnlysLineCaption</ParameterName>
+        </CellDefinition>
+        <CellDefinition>
+          <ColumnIndex>0</ColumnIndex>
+          <RowIndex>4</RowIndex>
+          <ParameterName>SpecShow_AnlysLineCaption</ParameterName>
+        </CellDefinition>
+        <CellDefinition>
+          <ColumnIndex>0</ColumnIndex>
+          <RowIndex>5</RowIndex>
+          <ParameterName>SpecNewPage_AnlysLineCaption</ParameterName>
+        </CellDefinition>
+        <CellDefinition>
+          <ColumnIndex>0</ColumnIndex>
+          <RowIndex>6</RowIndex>
+          <ParameterName>SpecDesc_AnlysLineCaption</ParameterName>
+        </CellDefinition>
+        <CellDefinition>
+          <ColumnIndex>0</ColumnIndex>
+          <RowIndex>7</RowIndex>
+          <ParameterName>SpecRowRefNo_AnlysLineCaption</ParameterName>
+        </CellDefinition>
+        <CellDefinition>
+          <ColumnIndex>0</ColumnIndex>
+          <RowIndex>8</RowIndex>
+          <ParameterName>Desc_AnlysLineCaption</ParameterName>
+        </CellDefinition>
+      </CellDefinitions>
+    </GridLayoutDefinition>
+  </ReportParametersLayout>
   <Code>Public Function BlankZero(ByVal Value As Decimal)
     if Value = 0 then
         Return ""

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=26.09.17;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00.00.18609;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -38,6 +38,7 @@
       PackageCount@1008 : Integer;
       MaxPortionSizeValue@1007 : Integer;
 
+    [External]
     PROCEDURE SyncMasterData@3(Resync@1000 : Boolean;Silent@1001 : Boolean) : Boolean;
     VAR
       LastSyncTime@1004 : DateTime;
@@ -68,6 +69,7 @@
       EXIT(TRUE);
     END;
 
+    [External]
     PROCEDURE ResetLastSyncTime@2();
     BEGIN
       IF NOT IsSyncEnabled THEN
@@ -80,6 +82,7 @@
       COMMIT;
     END;
 
+    [External]
     PROCEDURE IsSyncEnabled@1() : Boolean;
     VAR
       OCRServiceSetup@1000 : Record 1270;

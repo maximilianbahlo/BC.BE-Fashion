@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVDACH10.00;
+    Version List=NAVDACH11.00;
   }
   PROPERTIES
   {
@@ -31,6 +31,8 @@
                       Name=Data Export Record Source;
                       CaptionML=[DEU=Datensatzherkunft;
                                  ENU=Record Source];
+                      ToolTipML=[DEU=Informationen über die Tabellen für die Datenexport-Datensatzdefinition an.;
+                                 ENU=View information about the tables for the a data export record definition.];
                       ApplicationArea=#Basic,#Suite;
                       RunObject=Page 11004;
                       RunPageView=SORTING(Data Export Code,Data Exp. Rec. Type Code,Line No.);
@@ -42,6 +44,8 @@
       { 1140002 ;2   ;Action    ;
                       CaptionML=[DEU=Überprüfen;
                                  ENU=Validate];
+                      ToolTipML=[DEU=Die angegebenen Daten vor dem Export testen.;
+                                 ENU=Test the specified data before you export it.];
                       ApplicationArea=#Basic,#Suite;
                       Promoted=Yes;
                       Image=Approve;
@@ -56,6 +60,8 @@
       { 1140010 ;2   ;Action    ;
                       CaptionML=[DEU=Exportieren;
                                  ENU=Export];
+                      ToolTipML=[DEU=Die angegebenen Daten an eine Datei senden.;
+                                 ENU=Send the specified data to a file.];
                       ApplicationArea=#Basic,#Suite;
                       Promoted=Yes;
                       Image=ExportFile;
@@ -81,6 +87,8 @@
                       Name=Import;
                       CaptionML=[DEU=Importieren;
                                  ENU=Import];
+                      ToolTipML=[DEU="Eine Datei mit Finanz- und Steuerdaten dem GDPdU-Prozess für den Datenzugriff und die Prüfbarkeit digitaler Unterlagen entsprechend importieren. ";
+                                 ENU="Import a file with financial data and tax data according to the process for data access and testability of digital documents (GDPdU). "];
                       ApplicationArea=#Basic,#Suite;
                       Promoted=Yes;
                       PromotedIsBig=Yes;
@@ -95,6 +103,8 @@
                       Name=Export;
                       CaptionML=[DEU=Exportieren;
                                  ENU=Export];
+                      ToolTipML=[DEU=Die angegebenen Daten an eine Datei senden.;
+                                 ENU=Send the specified data to a file.];
                       ApplicationArea=#Basic,#Suite;
                       Promoted=Yes;
                       PromotedIsBig=Yes;

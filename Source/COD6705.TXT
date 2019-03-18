@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=23.01.17;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00.00.15052;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -30,6 +30,7 @@
       CreateNavItemTxt@1010 : TextConst 'DEU=Erstellt einen Serviceartikel.;ENU=Create service item.';
       O365SyncManagement@1000 : Codeunit 6700;
 
+    [Internal]
     PROCEDURE SyncRecords@1(VAR BookingSync@1000 : Record 6702);
     BEGIN
       O365SyncManagement.ShowProgress(RetrieveBookingServicesMsg);
@@ -47,6 +48,7 @@
       BookingSync.MODIFY(TRUE);
     END;
 
+    [External]
     PROCEDURE GetRequestParameters@4(VAR BookingSync@1000 : Record 6702) : Text;
     VAR
       LocalItem@1004 : Record 27;

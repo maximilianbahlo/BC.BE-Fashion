@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=15.09.15;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW19.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -106,6 +106,7 @@
 
     LOCAL PROCEDURE CheckSalesDocumentLine@2(SalesLine@1000 : Record 37);
     VAR
+      GeneralLedgerSetup@1005 : Record 98;
       VATPostingSetup@1004 : Record 325;
       PEPPOLMgt@1001 : Codeunit 1605;
       unitCode@1002 : Text;
@@ -119,13 +120,15 @@
           ERROR(MissingDescriptionErr);
 
         IF (Type <> Type::" ") AND ("No." <> '') THEN BEGIN // Not a description line
-          TESTFIELD("VAT Prod. Posting Group");
+          IF GeneralLedgerSetup.UseVat THEN
+            TESTFIELD("VAT Prod. Posting Group");
           VATPostingSetup.GET("VAT Bus. Posting Group","VAT Prod. Posting Group");
           VATPostingSetup.TESTFIELD("Tax Category");
         END;
       END;
     END;
 
+    [External]
     PROCEDURE CheckSalesInvoice@1(SalesInvoiceHeader@1000 : Record 112);
     VAR
       SalesInvoiceLine@1003 : Record 113;
@@ -144,6 +147,7 @@
         UNTIL SalesInvoiceLine.NEXT = 0;
     END;
 
+    [External]
     PROCEDURE CheckSalesCreditMemo@3(SalesCrMemoHeader@1000 : Record 114);
     VAR
       SalesCrMemoLine@1003 : Record 115;
@@ -162,6 +166,7 @@
         UNTIL SalesCrMemoLine.NEXT = 0;
     END;
 
+    [External]
     PROCEDURE CheckServiceHeader@7(ServiceHeader@1000 : Record 5900);
     VAR
       ServiceLine@1003 : Record 5902;
@@ -179,6 +184,7 @@
         UNTIL ServiceLine.NEXT = 0;
     END;
 
+    [External]
     PROCEDURE CheckServiceInvoice@5(ServiceInvoiceHeader@1000 : Record 5992);
     VAR
       ServiceInvoiceLine@1003 : Record 5993;
@@ -198,6 +204,7 @@
         UNTIL ServiceInvoiceLine.NEXT = 0;
     END;
 
+    [External]
     PROCEDURE CheckServiceCreditMemo@4(ServiceCrMemoHeader@1000 : Record 5994);
     VAR
       ServiceCrMemoLine@1003 : Record 5995;

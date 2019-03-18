@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=28.05.17;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00.00.16996;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -56,7 +56,7 @@
                                                               ENU=Created Date-Time] }
     { 4   ;   ;Created By User Name;Code50        ;CaptionML=[DEU=Erstellt von Benutzername;
                                                               ENU=Created By User Name] }
-    { 5   ;   ;Name                ;Text50        ;CaptionML=[DEU=Name;
+    { 5   ;   ;Name                ;Text250       ;CaptionML=[DEU=Name;
                                                               ENU=Name] }
     { 6   ;   ;Type                ;Option        ;CaptionML=[DEU=Art;
                                                               ENU=Type];
@@ -87,7 +87,8 @@
                                                    CaptionML=[DEU=Dateierweiterung;
                                                               ENU=File Extension] }
     { 8   ;   ;Content             ;BLOB          ;CaptionML=[DEU=Inhalt;
-                                                              ENU=Content] }
+                                                              ENU=Content];
+                                                   SubType=Bitmap }
     { 9   ;   ;Document No.        ;Code20        ;CaptionML=[DEU=Belegnr.;
                                                               ENU=Document No.] }
     { 10  ;   ;Posting Date        ;Date          ;CaptionML=[DEU=Buchungsdatum;
@@ -146,6 +147,8 @@
 
                                                    CaptionML=[DEU=Hauptanhang;
                                                               ENU=Main Attachment] }
+    { 8000;   ;Id                  ;GUID          ;CaptionML=[DEU=ID;
+                                                              ENU=Id] }
   }
   KEYS
   {
@@ -154,7 +157,7 @@
   }
   FIELDGROUPS
   {
-    { 1   ;Brick               ;Created Date-Time,Name,File Extension    }
+    { 1   ;Brick               ;Created Date-Time,Name,File Extension,Type }
   }
   CODE
   {
@@ -164,12 +167,14 @@
       MainAttachErr@1000 : TextConst 'DEU=Es kann lediglich einen Hauptanhang geben.;ENU=There can only be one main attachment.';
       MustBePdfOrPictureErr@1007 : TextConst '@@@=%1 and %2 are file types: PDF and Picture;DEU=Nur Dateien vom Typ %1 und %2 können für OCR verwendet werden.;ENU=Only files of type %1 and %2 can be used for OCR.';
 
+    [External]
     PROCEDURE NewAttachment@1();
     BEGIN
       IF NOT CODEUNIT.RUN(CODEUNIT::"Import Attachment - Inc. Doc.",Rec) THEN
         ERROR('');
     END;
 
+    [External]
     PROCEDURE NewAttachmentFromGenJnlLine@8(GenJournalLine@1000 : Record 81);
     BEGIN
       IF GenJournalLine."Line No." = 0 THEN
@@ -182,6 +187,7 @@
       NewAttachment;
     END;
 
+    [External]
     PROCEDURE NewAttachmentFromSalesDocument@15(SalesHeader@1000 : Record 36);
     BEGIN
       NewAttachmentFromDocument(
@@ -191,6 +197,7 @@
         SalesHeader."No.");
     END;
 
+    [External]
     PROCEDURE NewAttachmentFromPurchaseDocument@9(PurchaseHeader@1000 : Record 38);
     BEGIN
       NewAttachmentFromDocument(
@@ -200,6 +207,7 @@
         PurchaseHeader."No.");
     END;
 
+    [External]
     PROCEDURE NewAttachmentFromDocument@10(EntryNo@1003 : Integer;TableID@1002 : Integer;DocumentType@1001 : Option;DocumentNo@1000 : Code[20]);
     BEGIN
       SETRANGE("Incoming Document Entry No.",EntryNo);
@@ -209,6 +217,7 @@
       NewAttachment;
     END;
 
+    [External]
     PROCEDURE NewAttachmentFromPostedDocument@13(DocumentNo@1000 : Code[20];PostingDate@1001 : Date);
     BEGIN
       SETRANGE("Document No.",DocumentNo);
@@ -216,11 +225,13 @@
       NewAttachment;
     END;
 
+    [External]
     PROCEDURE Import@6() : Boolean;
     BEGIN
       EXIT(CODEUNIT.RUN(CODEUNIT::"Import Attachment - Inc. Doc.",Rec));
     END;
 
+    [Internal]
     PROCEDURE Export@3(DefaultFileName@1003 : Text;ShowFileDialog@1002 : Boolean) : Text;
     VAR
       TempBlob@1001 : Record 99008535;
@@ -241,6 +252,7 @@
       EXIT(FileMgt.BLOBExport(TempBlob,DefaultFileName,ShowFileDialog));
     END;
 
+    [External]
     PROCEDURE DeleteAttachment@2();
     VAR
       IncomingDocument@1000 : Record 130;
@@ -281,6 +293,7 @@
       IncomingDocumentAttachment.MODIFYALL(Default,FALSE);
     END;
 
+    [Internal]
     PROCEDURE SendToOCR@14();
     VAR
       IncomingDocument@1000 : Record 130;
@@ -306,17 +319,20 @@
         IncomingDocument.RECORDID);
     END;
 
+    [External]
     PROCEDURE GetFullName@4() : Text;
     BEGIN
       EXIT(STRSUBSTNO('%1.%2',Name,"File Extension"));
     END;
 
     [Integration(TRUE)]
+    [External]
     PROCEDURE OnAttachBinaryFile@16();
     BEGIN
     END;
 
     [Integration(TRUE)]
+    [External]
     LOCAL PROCEDURE OnGetBinaryContent@22(VAR TempBlob@1000 : Record 99008535);
     BEGIN
     END;
@@ -351,23 +367,34 @@
       ExtractHeaderFields(XMLRootNode,IncomingDocument);
     END;
 
+    [Internal]
     PROCEDURE ExtractHeaderFields@5(VAR XMLRootNode@1008 : DotNet "'System.Xml, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Xml.XmlNode";VAR IncomingDocument@1003 : Record 130);
+    VAR
+      TempFieldBuffer@1001 : TEMPORARY Record 8450;
     BEGIN
-      ExtractHeaderField(XMLRootNode,IncomingDocument,IncomingDocument.FIELDNO("Vendor Id"));
-      ExtractHeaderField(XMLRootNode,IncomingDocument,IncomingDocument.FIELDNO("Vendor Name"));
-      ExtractHeaderField(XMLRootNode,IncomingDocument,IncomingDocument.FIELDNO("Vendor Invoice No."));
-      ExtractHeaderField(XMLRootNode,IncomingDocument,IncomingDocument.FIELDNO("Order No."));
-      ExtractHeaderField(XMLRootNode,IncomingDocument,IncomingDocument.FIELDNO("Document Date"));
-      ExtractHeaderField(XMLRootNode,IncomingDocument,IncomingDocument.FIELDNO("Due Date"));
-      ExtractHeaderField(XMLRootNode,IncomingDocument,IncomingDocument.FIELDNO("Amount Excl. VAT"));
-      ExtractHeaderField(XMLRootNode,IncomingDocument,IncomingDocument.FIELDNO("Amount Incl. VAT"));
-      ExtractHeaderField(XMLRootNode,IncomingDocument,IncomingDocument.FIELDNO("VAT Amount"));
-      ExtractHeaderField(XMLRootNode,IncomingDocument,IncomingDocument.FIELDNO("Currency Code"));
-      ExtractHeaderField(XMLRootNode,IncomingDocument,IncomingDocument.FIELDNO("Vendor VAT Registration No."));
-      ExtractHeaderField(XMLRootNode,IncomingDocument,IncomingDocument.FIELDNO("Vendor IBAN"));
-      ExtractHeaderField(XMLRootNode,IncomingDocument,IncomingDocument.FIELDNO("Vendor Bank Branch No."));
-      ExtractHeaderField(XMLRootNode,IncomingDocument,IncomingDocument.FIELDNO("Vendor Bank Account No."));
-      ExtractHeaderField(XMLRootNode,IncomingDocument,IncomingDocument.FIELDNO("Vendor Phone No."));
+      AddFieldToFieldBuffer(TempFieldBuffer,IncomingDocument.FIELDNO("Vendor Id"));
+      AddFieldToFieldBuffer(TempFieldBuffer,IncomingDocument.FIELDNO("Vendor Name"));
+      AddFieldToFieldBuffer(TempFieldBuffer,IncomingDocument.FIELDNO("Vendor Invoice No."));
+      AddFieldToFieldBuffer(TempFieldBuffer,IncomingDocument.FIELDNO("Order No."));
+      AddFieldToFieldBuffer(TempFieldBuffer,IncomingDocument.FIELDNO("Document Date"));
+      AddFieldToFieldBuffer(TempFieldBuffer,IncomingDocument.FIELDNO("Due Date"));
+      AddFieldToFieldBuffer(TempFieldBuffer,IncomingDocument.FIELDNO("Amount Excl. VAT"));
+      AddFieldToFieldBuffer(TempFieldBuffer,IncomingDocument.FIELDNO("Amount Incl. VAT"));
+      AddFieldToFieldBuffer(TempFieldBuffer,IncomingDocument.FIELDNO("VAT Amount"));
+      AddFieldToFieldBuffer(TempFieldBuffer,IncomingDocument.FIELDNO("Currency Code"));
+      AddFieldToFieldBuffer(TempFieldBuffer,IncomingDocument.FIELDNO("Vendor VAT Registration No."));
+      AddFieldToFieldBuffer(TempFieldBuffer,IncomingDocument.FIELDNO("Vendor IBAN"));
+      AddFieldToFieldBuffer(TempFieldBuffer,IncomingDocument.FIELDNO("Vendor Bank Branch No."));
+      AddFieldToFieldBuffer(TempFieldBuffer,IncomingDocument.FIELDNO("Vendor Bank Account No."));
+      AddFieldToFieldBuffer(TempFieldBuffer,IncomingDocument.FIELDNO("Vendor Phone No."));
+
+      OnBeforeExtractHeaderFields(TempFieldBuffer,IncomingDocument);
+
+      TempFieldBuffer.RESET;
+      TempFieldBuffer.FINDSET;
+      REPEAT
+        ExtractHeaderField(XMLRootNode,IncomingDocument,TempFieldBuffer."Field ID");
+      UNTIL TempFieldBuffer.NEXT = 0;
     END;
 
     LOCAL PROCEDURE ExtractHeaderField@27(VAR XMLRootNode@1000 : DotNet "'System.Xml, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Xml.XmlNode";VAR IncomingDocument@1007 : Record 130;FieldNo@1006 : Integer);
@@ -461,6 +488,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE SetFiltersFromMainRecord@21(VAR MainRecordRef@1009 : RecordRef;VAR IncomingDocumentAttachment@1000 : Record 133);
     VAR
       SalesHeader@1001 : Record 36;
@@ -534,6 +562,21 @@
     LOCAL PROCEDURE LineIncrement@23() : Integer;
     BEGIN
       EXIT(10000);
+    END;
+
+    [External]
+    PROCEDURE AddFieldToFieldBuffer@28(VAR TempFieldBuffer@1000 : TEMPORARY Record 8450;FieldID@1001 : Integer);
+    BEGIN
+      TempFieldBuffer.INIT;
+      TempFieldBuffer.Order += 1;
+      TempFieldBuffer."Table ID" := DATABASE::"Incoming Document";
+      TempFieldBuffer."Field ID" := FieldID;
+      TempFieldBuffer.INSERT;
+    END;
+
+    [Integration]
+    PROCEDURE OnBeforeExtractHeaderFields@30(VAR TempFieldBuffer@1000 : TEMPORARY Record 8450;VAR IncomingDocument@1001 : Record 130);
+    BEGIN
     END;
 
     BEGIN

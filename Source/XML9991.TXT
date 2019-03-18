@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=15.09.15;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW19.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -36,8 +36,12 @@
                                                   SourceTable=Table2000000049;
                                                   SourceTableView=WHERE(Field4=CONST(3),
                                                                         Field6=FILTER(>0));
-                                                  Import::OnBeforeInsertRecord=BEGIN
+                                                  Import::OnBeforeInsertRecord=VAR
+                                                                                 ObjectMetadata@1000 : Record 2000000071;
+                                                                               BEGIN
                                                                                  "Code Coverage"."Line Type" := "Code Coverage"."Line Type"::Code;
+                                                                                 IF NOT ObjectMetadata.GET("Code Coverage"."Object Type","Code Coverage"."Object ID") THEN
+                                                                                   currXMLport.SKIP;
                                                                                END;
                                                                                 }
 

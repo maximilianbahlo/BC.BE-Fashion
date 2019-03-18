@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -137,10 +137,10 @@
     { 40  ;   ;Job No.             ;Code20        ;TableRelation=Job.No. WHERE (Bill-to Customer No.=FIELD(Bill-to Customer No.));
                                                    CaptionML=[DEU=Projektnr.;
                                                               ENU=Job No.] }
-    { 41  ;   ;Gen. Bus. Posting Group;Code10     ;TableRelation="Gen. Business Posting Group";
+    { 41  ;   ;Gen. Bus. Posting Group;Code20     ;TableRelation="Gen. Business Posting Group";
                                                    CaptionML=[DEU=Geschäftsbuchungsgruppe;
                                                               ENU=Gen. Bus. Posting Group] }
-    { 42  ;   ;Gen. Prod. Posting Group;Code10    ;TableRelation="Gen. Product Posting Group";
+    { 42  ;   ;Gen. Prod. Posting Group;Code20    ;TableRelation="Gen. Product Posting Group";
                                                    CaptionML=[DEU=Produktbuchungsgruppe;
                                                               ENU=Gen. Prod. Posting Group] }
     { 43  ;   ;Location Code       ;Code10        ;TableRelation=Location;
@@ -230,11 +230,13 @@
       ServOrderMgt@1001 : Codeunit 5900;
       DimMgt@1000 : Codeunit 408;
 
+    [External]
     PROCEDURE ShowDimensions@1();
     BEGIN
       DimMgt.ShowDimensionSet("Dimension Set ID",STRSUBSTNO('%1 %2',TABLECAPTION,"Entry No."));
     END;
 
+    [External]
     PROCEDURE CopyFromServHeader@4(ServHeader@1000 : Record 5900);
     BEGIN
       "Service Order Type" := ServHeader."Service Order Type";
@@ -244,6 +246,7 @@
       "Responsibility Center" := ServHeader."Responsibility Center";
     END;
 
+    [External]
     PROCEDURE CopyFromServLine@2(ServLine@1000 : Record 5902;DocNo@1002 : Code[20]);
     BEGIN
       CASE ServLine.Type OF
@@ -290,6 +293,7 @@
       "Variant Code" := ServLine."Variant Code";
     END;
 
+    [External]
     PROCEDURE CopyServicedInfo@3(ServiceItemNo@1000 : Code[20];ItemNo@1001 : Code[20];SerialNo@1002 : Code[20];VariantCode@1003 : Code[10]);
     BEGIN
       "Service Item No. (Serviced)" := ServiceItemNo;

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.11.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00.00.14199;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -37,9 +37,9 @@
       OldAnalysisLineFilters@1011 : Text;
       OldAnalysisColumnFilters@1010 : Text;
       OldAnalysisLineTemplate@1009 : Code[10];
-      Text005@1041 : TextConst 'DEU=M;ENU=M';
-      Text006@1040 : TextConst 'DEU=Q;ENU=Q';
-      Text007@1039 : TextConst 'DEU=J;ENU=Y';
+      Text005Tok@1041 : TextConst '@@@=Month;DEU=M;ENU=M';
+      Text006Tok@1040 : TextConst '@@@=Quarter;DEU=Q;ENU=Q';
+      Text007Tok@1039 : TextConst '@@@=Year;DEU=J;ENU=Y';
       Text021@1003 : TextConst 'DEU=Die Konvertierung des Dimensionssummenfilters %1 ergibt einen Filter mit Überlänge.;ENU=Conversion of dimension totaling filter %1 results in a filter that becomes too long.';
       Text022@1042 : TextConst 'DEU=Sie müssen einen %1 auf %2 %3 %4 angeben, der die Dimension %5 beinhaltet.;ENU=You must specify an %1 on %2 %3 %4 that includes the %5 dimension.';
       Text023@1020 : TextConst 'DEU=Spaltenformel: %1;ENU=Column formula: %1';
@@ -51,6 +51,7 @@
       ShowError@1005 : 'None,Division by Zero,Period Error,Invalid Formula,Cyclic Formula,All';
       SeparatorTok@1006 : TextConst '@@@={Locked};DEU=";";ENU=";"';
 
+    [External]
     PROCEDURE LookupReportName@1(CurrentAnalysisArea@1000 : 'Sales,Purchase,Inventory';VAR CurrentReportName@1001 : Code[10]) : Boolean;
     VAR
       AnalysisReportName@1002 : Record 7111;
@@ -66,6 +67,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE CheckReportName@69(CurrentReportName@1003 : Code[10];VAR AnalysisLine@1001 : Record 7114);
     VAR
       AnalysisReportName@1000 : Record 7111;
@@ -74,6 +76,7 @@
         AnalysisReportName.GET(AnalysisLine.GETRANGEMAX("Analysis Area"),CurrentReportName);
     END;
 
+    [External]
     PROCEDURE OpenAnalysisLines@2(VAR CurrentLineTemplate@1000 : Code[10];VAR AnalysisLine@1001 : Record 7114);
     BEGIN
       CheckAnalysisLineTemplName2(AnalysisLine.GETRANGEMAX("Analysis Area"),CurrentLineTemplate);
@@ -100,6 +103,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE CheckAnalysisLineTemplName@4(CurrentAnalysisLineTempl@1000 : Code[10];VAR AnalysisLine@1001 : Record 7114);
     VAR
       AnalysisLineTemplate@1002 : Record 7112;
@@ -107,6 +111,7 @@
       AnalysisLineTemplate.GET(AnalysisLine.GETRANGEMAX("Analysis Area"),CurrentAnalysisLineTempl);
     END;
 
+    [External]
     PROCEDURE SetAnalysisLineTemplName@5(CurrentAnalysisLineTempl@1001 : Code[10];VAR AnalysisLine@1000 : Record 7114);
     BEGIN
       AnalysisLine.FILTERGROUP := 2;
@@ -116,6 +121,7 @@
       IF AnalysisLine.FIND('-') THEN;
     END;
 
+    [External]
     PROCEDURE LookupAnalysisLineTemplName@6(VAR CurrentAnalysisLineTempl@1001 : Code[10];VAR AnalysisLine@1000 : Record 7114) : Boolean;
     VAR
       AnalysisLineTemplate@1002 : Record 7112;
@@ -135,6 +141,7 @@
       OpenAnalysisLines(CurrentAnalysisLineTempl,AnalysisLine);
     END;
 
+    [External]
     PROCEDURE OpenAnalysisLinesForm@7(VAR AnalysisLine2@1000 : Record 7114;CurrentAnalysisLineTempl@1001 : Code[10]);
     VAR
       AnalysisLine@1002 : Record 7114;
@@ -164,6 +171,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE OpenAnalysisColumnsForm@9(VAR AnalysisLine@1000 : Record 7114;CurrentColumnTempl@1002 : Code[10]);
     VAR
       AnalysisColumn@1001 : Record 7118;
@@ -179,6 +187,7 @@
       AnalysisColumns.RUNMODAL;
     END;
 
+    [External]
     PROCEDURE OpenColumns@16(VAR CurrentColumnTempl@1000 : Code[10];VAR AnalysisLine@1002 : Record 7114;VAR AnalysisColumn@1001 : Record 7118);
     BEGIN
       CheckColumnTemplate(AnalysisLine.GETRANGEMAX("Analysis Area"),CurrentColumnTempl);
@@ -188,6 +197,7 @@
       AnalysisColumn.FILTERGROUP := 0;
     END;
 
+    [External]
     PROCEDURE OpenColumns2@63(VAR CurrentColumnTempl@1000 : Code[10];VAR AnalysisColumn@1001 : Record 7118);
     BEGIN
       CheckColumnTemplate(AnalysisColumn.GETRANGEMAX("Analysis Area"),CurrentColumnTempl);
@@ -214,6 +224,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE GetColumnTemplate@14(CurrentAnalysisArea@1002 : 'Sale,Purchase,Inventory';CurrentColumnTemplate@1000 : Code[10]);
     VAR
       AnalysisColumnTemplate@1001 : Record 7116;
@@ -221,6 +232,7 @@
       AnalysisColumnTemplate.GET(CurrentAnalysisArea,CurrentColumnTemplate);
     END;
 
+    [External]
     PROCEDURE SetColumnName@13(CurrentAnalysisArea@1003 : 'Sale,Purchase,Inventory';CurrentColumnName@1000 : Code[10];VAR AnalysisColumn@1001 : Record 7118);
     BEGIN
       AnalysisColumn.FILTERGROUP := 2;
@@ -230,6 +242,7 @@
       IF AnalysisColumn.FIND('-') THEN;
     END;
 
+    [External]
     PROCEDURE CopyColumnsToTemp@21(VAR AnalysisLine@1003 : Record 7114;ColumnName@1000 : Code[10];VAR TempAnalysisColumn@1001 : Record 7118);
     VAR
       AnalysisColumn@1002 : Record 7118;
@@ -248,6 +261,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE LookupColumnName@11(CurrentAnalysisArea@1001 : Option;VAR CurrentColumnName@1000 : Code[10]) : Boolean;
     VAR
       AnalysisColumnTemplate@1002 : Record 7116;
@@ -263,6 +277,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE SetSourceType@76(VAR AnalysisLine@1001 : Record 7114;CurrentSourceTypeFilter@1002 : ' ,Customer,Vendor,Item');
     BEGIN
       IF CurrentSourceTypeFilter = CurrentSourceTypeFilter::" " THEN
@@ -271,11 +286,13 @@
       AnalysisLine.SETRANGE("Source Type Filter",CurrentSourceTypeFilter);
     END;
 
+    [External]
     PROCEDURE SetSourceNo@72(VAR AnalysisLine@1000 : Record 7114;CurrentSourceTypeNoFilter@1001 : Text);
     BEGIN
       AnalysisLine.SETFILTER("Source No. Filter",CurrentSourceTypeNoFilter);
     END;
 
+    [Internal]
     PROCEDURE LookupSourceNo@8(VAR AnalysisLine@1000 : Record 7114;CurrentSourceTypeFilter@1002 : ' ,Customer,Vendor,Item';VAR CurrentSourceTypeNoFilter@1001 : Text);
     VAR
       CustList@1005 : Page 22;
@@ -307,6 +324,7 @@
       SetSourceNo(AnalysisLine,CurrentSourceTypeNoFilter);
     END;
 
+    [External]
     PROCEDURE FindFiscalYear@67(BalanceDate@1000 : Date) : Date;
     VAR
       AccountingPeriod@1001 : Record 50;
@@ -437,6 +455,7 @@
         Date := AccountingPeriod."Starting Date";
     END;
 
+    [Internal]
     PROCEDURE CalcCell@29(VAR AnalysisLine@1000 : Record 7114;VAR AnalysisColumn@1001 : Record 7118;DrillDown@1004 : Boolean) : Decimal;
     VAR
       ErrorText@1002 : Text;
@@ -679,6 +698,7 @@
       EXIT(ColValue);
     END;
 
+    [External]
     PROCEDURE SetItemRowFilters@17(VAR ItemStatisticsBuf@1000 : Record 5821;VAR AnalysisLine@1001 : Record 7114);
     BEGIN
       WITH AnalysisLine DO BEGIN
@@ -723,6 +743,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE SetItemColumnFilters@20(VAR ItemStatisticsBuf@1000 : Record 5821;VAR AnalysisColumn@1001 : Record 7118);
     VAR
       FromDate@1002 : Date;
@@ -736,9 +757,9 @@
         IF (FORMAT("Comparison Date Formula") <> '0') AND (FORMAT("Comparison Date Formula") <> '') THEN BEGIN
           FromDate := CALCDATE("Comparison Date Formula",StartDate);
           IF (EndDate = CALCDATE('<CM>',EndDate)) AND
-             ((STRPOS(FORMAT("Comparison Date Formula"),Text005) > 0) OR
-              (STRPOS(FORMAT("Comparison Date Formula"),Text006) > 0) OR
-              (STRPOS(FORMAT("Comparison Date Formula"),Text007) > 0))
+             ((STRPOS(FORMAT("Comparison Date Formula"),Text005Tok) > 0) OR
+              (STRPOS(FORMAT("Comparison Date Formula"),Text006Tok) > 0) OR
+              (STRPOS(FORMAT("Comparison Date Formula"),Text007Tok) > 0))
           THEN
             ToDate := CALCDATE('<CM>',CALCDATE("Comparison Date Formula",EndDate))
           ELSE
@@ -916,26 +937,31 @@
       EXIT(Result);
     END;
 
+    [External]
     PROCEDURE GetDivisionError@18() : Boolean;
     BEGIN
       EXIT(DivisionError);
     END;
 
+    [External]
     PROCEDURE GetPeriodError@31() : Boolean;
     BEGIN
       EXIT(PeriodError);
     END;
 
+    [External]
     PROCEDURE GetFormulaError@54() : Boolean;
     BEGIN
       EXIT(FormulaError);
     END;
 
+    [External]
     PROCEDURE GetCyclicError@56() : Boolean;
     BEGIN
       EXIT(CyclicError);
     END;
 
+    [External]
     PROCEDURE SetAnalysisLineTemplate@22(VAR NewAnalysisLineTemplate@1000 : Record 7112);
     BEGIN
       AnalysisLineTemplate := NewAnalysisLineTemplate;
@@ -1694,6 +1720,7 @@
       InventorySetupRead := TRUE;
     END;
 
+    [External]
     PROCEDURE SetExpression@23(Expression@1000 : Text[250]);
     BEGIN
       TryExpression := Expression;
@@ -1709,6 +1736,7 @@
       EXIT(FALSE);
     END;
 
+    [External]
     PROCEDURE ValidateFilter@71(VAR Filter@1000 : Text;RecNo@1001 : Integer;FieldNumber@1002 : Integer;ConvertToNumbers@1003 : Boolean);
     VAR
       AnalysisColumn@1004 : Record 7118;

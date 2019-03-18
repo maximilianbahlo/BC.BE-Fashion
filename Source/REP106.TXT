@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=23.11.17;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00.00.19421;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -33,7 +33,7 @@
                SourceExpr=STRSUBSTNO(Text000,FORMAT(EndDate)) }
 
     { 6   ;1   ;Column  ;COMPANYNAME         ;
-               SourceExpr=COMPANYNAME }
+               SourceExpr=COMPANYPROPERTY.DISPLAYNAME }
 
     { 8   ;1   ;Column  ;Customer_TABLECAPTION_CustFilter;
                SourceExpr=TABLECAPTION + ': ' + CustFilter }
@@ -247,12 +247,18 @@
                   Name=Ending Date;
                   CaptionML=[DEU=Enddatum;
                              ENU=Ending Date];
+                  ToolTipML=[DEU=Gibt das Enddatum der vom Bericht abgedeckten Periode an (z. B. 31.12.2017).;
+                             ENU=Specifies the end of the period covered by the report (for example, 12/31/17).];
+                  ApplicationArea=#Advanced;
                   SourceExpr=EndDate }
 
       { 3   ;2   ;Field     ;
                   Name=ShowOpenEntriesOnly;
                   CaptionML=[DEU=Nur offene Posten anzeigen;
                              ENU=Show Open Entries Only];
+                  ToolTipML=[DEU=Gibt an, dass nur offene Posten angezeigt werden sollen, die sich auf die Liste der fälligen Salden der Debitoren beziehen.;
+                             ENU=Specifies that you want to only show open entries relating to the list of the customers' balances that are due.];
+                  ApplicationArea=#Advanced;
                   SourceExpr=OnlyOpen }
 
     }
@@ -295,7 +301,7 @@
   RDLDATA
   {
     <?xml version="1.0" encoding="utf-8"?>
-<Report xmlns:rd="http://schemas.microsoft.com/SQLServer/reporting/reportdesigner" xmlns="http://schemas.microsoft.com/sqlserver/reporting/2010/01/reportdefinition">
+<Report xmlns="http://schemas.microsoft.com/sqlserver/reporting/2016/01/reportdefinition" xmlns:rd="http://schemas.microsoft.com/SQLServer/reporting/reportdesigner">
   <AutoRefresh>0</AutoRefresh>
   <DataSources>
     <DataSource Name="DataSource">
@@ -3453,6 +3459,19 @@
       <Prompt>CustomerContactCaption</Prompt>
     </ReportParameter>
   </ReportParameters>
+  <ReportParametersLayout>
+    <GridLayoutDefinition>
+      <NumberOfColumns>1</NumberOfColumns>
+      <NumberOfRows>1</NumberOfRows>
+      <CellDefinitions>
+        <CellDefinition>
+          <ColumnIndex>0</ColumnIndex>
+          <RowIndex>0</RowIndex>
+          <ParameterName>CustomerContactCaption</ParameterName>
+        </CellDefinition>
+      </CellDefinitions>
+    </GridLayoutDefinition>
+  </ReportParametersLayout>
   <Code>Public Function BlankZero(ByVal Value As Decimal)
     if Value = 0 then
         Return ""

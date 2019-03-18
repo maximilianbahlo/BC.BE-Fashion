@@ -2,7 +2,7 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.11.17;
+    Date=22.12.17;
     Time=12:00:00;
     Version List=;
   }
@@ -20,9 +20,9 @@
     { 7   ;   ;Object Type         ;Option        ;InitValue=Page;
                                                    CaptionML=[DEU=Objektart;
                                                               ENU=Object Type];
-                                                   OptionCaptionML=[DEU=,Table,,Report,,Codeunit,XMLport,,Page,Query;
-                                                                    ENU=,Table,,Report,,Codeunit,XMLport,,Page,Query];
-                                                   OptionString=,Table,,Report,,Codeunit,XMLport,,Page,Query }
+                                                   OptionCaptionML=[DEU=,Table,,Report,,Codeunit,XMLport,,Page,Query,,,,,PageExtension;
+                                                                    ENU=,Table,,Report,,Codeunit,XMLport,,Page,Query,,,,,PageExtension];
+                                                   OptionString=,Table,,Report,,Codeunit,XMLport,,Page,Query,,,,,PageExtension }
     { 9   ;   ;Object ID           ;Integer       ;TableRelation=AllObjWithCaption."Object ID" WHERE (Object Type=FIELD(Object Type));
                                                    CaptionML=[DEU=Objekt-ID;
                                                               ENU=Object ID] }

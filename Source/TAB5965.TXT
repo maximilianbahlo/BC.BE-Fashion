@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=04.08.17;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00.00.17972;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -325,7 +325,7 @@
                                                               ENU=Contact Name] }
     { 14  ;   ;Your Reference      ;Text35        ;CaptionML=[DEU=Ihre Referenz;
                                                               ENU=Your Reference] }
-    { 15  ;   ;Salesperson Code    ;Code10        ;TableRelation=Salesperson/Purchaser;
+    { 15  ;   ;Salesperson Code    ;Code20        ;TableRelation=Salesperson/Purchaser;
                                                    OnValidate=BEGIN
                                                                 CheckChangeStatus;
                                                                 MODIFY;
@@ -1027,7 +1027,7 @@
 
                                                    CaptionML=[DEU=Währungscode;
                                                               ENU=Currency Code] }
-    { 82  ;   ;No. Series          ;Code10        ;TableRelation="No. Series";
+    { 82  ;   ;No. Series          ;Code20        ;TableRelation="No. Series";
                                                    CaptionML=[DEU=Nummernserie;
                                                               ENU=No. Series];
                                                    Editable=No }
@@ -1065,7 +1065,13 @@
                                                               ENU=Phone No.] }
     { 87  ;   ;Fax No.             ;Text30        ;CaptionML=[DEU=Faxnr.;
                                                               ENU=Fax No.] }
-    { 88  ;   ;E-Mail              ;Text80        ;ExtendedDatatype=E-Mail;
+    { 88  ;   ;E-Mail              ;Text80        ;OnValidate=VAR
+                                                                MailManagement@1000 : Codeunit 9520;
+                                                              BEGIN
+                                                                MailManagement.ValidateEmailAddressField("E-Mail");
+                                                              END;
+
+                                                   ExtendedDatatype=E-Mail;
                                                    CaptionML=[DEU=E-Mail;
                                                               ENU=Email] }
     { 89  ;   ;Bill-to County      ;Text30        ;FieldClass=FlowField;
@@ -1236,11 +1242,7 @@
 
                                                                 IF ("Customer No." <> '') AND ("Contact No." <> '') THEN BEGIN
                                                                   Cont.GET("Contact No.");
-                                                                  ContBusinessRelation.RESET;
-                                                                  ContBusinessRelation.SETCURRENTKEY("Link to Table","No.");
-                                                                  ContBusinessRelation.SETRANGE("Link to Table",ContBusinessRelation."Link to Table"::Customer);
-                                                                  ContBusinessRelation.SETRANGE("No.","Customer No.");
-                                                                  IF ContBusinessRelation.FINDFIRST THEN
+                                                                  IF ContBusinessRelation.FindByRelation(ContBusinessRelation."Link to Table"::Customer,"Customer No.") THEN
                                                                     IF ContBusinessRelation."Contact No." <> Cont."Company No." THEN
                                                                       ERROR(Text045,Cont."No.",Cont.Name,"Customer No.");
                                                                 END;
@@ -1256,14 +1258,10 @@
                                                                 Cont.SETRANGE("Company No.",Cont."Company No.")
                                                               ELSE
                                                                 IF "Customer No." <> '' THEN BEGIN
-                                                                  ContBusinessRelation.RESET;
-                                                                  ContBusinessRelation.SETCURRENTKEY("Link to Table","No.");
-                                                                  ContBusinessRelation.SETRANGE("Link to Table",ContBusinessRelation."Link to Table"::Customer);
-                                                                  ContBusinessRelation.SETRANGE("No.","Customer No.");
-                                                                  IF ContBusinessRelation.FINDFIRST THEN
+                                                                  IF ContBusinessRelation.FindByRelation(ContBusinessRelation."Link to Table"::Customer,"Customer No.") THEN
                                                                     Cont.SETRANGE("Company No.",ContBusinessRelation."Contact No.");
                                                                 END ELSE
-                                                                  Cont.SETFILTER("Company No.",'<>''''');
+                                                                  Cont.SETFILTER("Company No.",'<>%1','''');
 
                                                               IF "Contact No." <> '' THEN
                                                                 IF Cont.GET("Contact No.") THEN ;
@@ -1290,11 +1288,7 @@
 
                                                                 IF ("Bill-to Customer No." <> '') AND ("Bill-to Contact No." <> '') THEN BEGIN
                                                                   Cont.GET("Bill-to Contact No.");
-                                                                  ContBusinessRelation.RESET;
-                                                                  ContBusinessRelation.SETCURRENTKEY("Link to Table","No.");
-                                                                  ContBusinessRelation.SETRANGE("Link to Table",ContBusinessRelation."Link to Table"::Customer);
-                                                                  ContBusinessRelation.SETRANGE("No.","Bill-to Customer No.");
-                                                                  IF ContBusinessRelation.FINDFIRST THEN
+                                                                  IF ContBusinessRelation.FindByRelation(ContBusinessRelation."Link to Table"::Customer,"Bill-to Customer No.") THEN
                                                                     IF ContBusinessRelation."Contact No." <> Cont."Company No." THEN
                                                                       ERROR(Text045,Cont."No.",Cont.Name,"Bill-to Customer No.");
                                                                 END;
@@ -1310,14 +1304,10 @@
                                                                 Cont.SETRANGE("Company No.",Cont."Company No.")
                                                               ELSE
                                                                 IF Cust.GET("Bill-to Customer No.") THEN BEGIN
-                                                                  ContBusinessRelation.RESET;
-                                                                  ContBusinessRelation.SETCURRENTKEY("Link to Table","No.");
-                                                                  ContBusinessRelation.SETRANGE("Link to Table",ContBusinessRelation."Link to Table"::Customer);
-                                                                  ContBusinessRelation.SETRANGE("No.","Bill-to Customer No.");
-                                                                  IF ContBusinessRelation.FINDFIRST THEN
+                                                                  IF ContBusinessRelation.FindByRelation(ContBusinessRelation."Link to Table"::Customer,"Bill-to Customer No.") THEN
                                                                     Cont.SETRANGE("Company No.",ContBusinessRelation."Contact No.");
                                                                 END ELSE
-                                                                  Cont.SETFILTER("Company No.",'<>''''');
+                                                                  Cont.SETFILTER("Company No.",'<>%1','''');
 
                                                               IF "Bill-to Contact No." <> '' THEN
                                                                 IF Cont.GET("Bill-to Contact No.") THEN ;
@@ -1431,6 +1421,7 @@
       Text064@1103 : TextConst 'DEU=%1 kann nicht weniger als %2 sein.;ENU=%1 cannot be less than %2.';
       Text065@1104 : TextConst 'DEU=%1 kann nicht mehr als %2 sein.;ENU=%1 cannot be more than %2.';
 
+    [External]
     PROCEDURE UpdContractChangeLog@5(OldServContractHeader@1000 : Record 5965);
     BEGIN
       IF "Contract Type" <> OldServContractHeader."Contract Type" THEN
@@ -1645,6 +1636,7 @@
           '',0);
     END;
 
+    [External]
     PROCEDURE AssistEdit@1(OldServContract@1000 : Record 5965) : Boolean;
     BEGIN
       WITH ServContractHeader DO BEGIN
@@ -1659,6 +1651,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE ReturnNoOfPer@2(InvoicePeriod@1001 : 'Month,Two Months,Quarter,Half Year,Year') RetPer@1000 : Integer;
     BEGIN
       CASE InvoicePeriod OF
@@ -1717,6 +1710,7 @@
       EXIT(TempDate2);
     END;
 
+    [External]
     PROCEDURE UpdateServZone@4();
     BEGIN
       IF "Ship-to Code" <> '' THEN BEGIN
@@ -1738,6 +1732,7 @@
       EXIT(ServContractLine.FIND('-'));
     END;
 
+    [External]
     PROCEDURE UpdateShiptoCode@6();
     BEGIN
       IF "Ship-to Code" = '' THEN BEGIN
@@ -1752,12 +1747,14 @@
       END;
     END;
 
+    [External]
     PROCEDURE NextInvoicePeriod@8() : Text[250];
     BEGIN
       IF ("Next Invoice Period Start" <> 0D) AND ("Next Invoice Period End" <> 0D) THEN
         EXIT(STRSUBSTNO(Text027,"Next Invoice Period Start","Next Invoice Period End"));
     END;
 
+    [External]
     PROCEDURE ValidateNextInvoicePeriod@9();
     VAR
       InvFrom@1001 : Date;
@@ -1796,6 +1793,7 @@
       DimMgt.ValidateShortcutDimValues(FieldNumber,ShortcutDimCode,"Dimension Set ID");
     END;
 
+    [External]
     PROCEDURE CreateDim@16(Type1@1000 : Integer;No1@1001 : Code[20];Type2@1002 : Integer;No2@1003 : Code[20];Type3@1004 : Integer;No3@1005 : Code[20];Type4@1007 : Integer;No4@1006 : Code[20];Type5@1009 : Integer;No5@1008 : Code[20]);
     VAR
       SourceCodeSetup@1010 : Record 242;
@@ -1804,6 +1802,7 @@
     BEGIN
       IF "Change Status" <> "Change Status"::Open THEN
         EXIT;
+
       SourceCodeSetup.GET;
       TableID[1] := Type1;
       No[1] := No1;
@@ -1815,20 +1814,23 @@
       No[4] := No4;
       TableID[5] := Type5;
       No[5] := No5;
+      OnAfterCreateDimTableIDs(Rec,CurrFieldNo,TableID,No);
 
       "Shortcut Dimension 1 Code" := '';
       "Shortcut Dimension 2 Code" := '';
       "Dimension Set ID" :=
-        DimMgt.GetDefaultDimID(
-          TableID,No,SourceCodeSetup."Service Management",
+        DimMgt.GetRecDefaultDimID(
+          Rec,CurrFieldNo,TableID,No,SourceCodeSetup."Service Management",
           "Shortcut Dimension 1 Code","Shortcut Dimension 2 Code",0,0);
     END;
 
+    [External]
     PROCEDURE SuspendStatusCheck@11(StatCheckParameter@1000 : Boolean);
     BEGIN
       SuspendChangeStatus := StatCheckParameter;
     END;
 
+    [External]
     PROCEDURE UpdateCont@24(CustomerNo@1000 : Code[20]);
     VAR
       ContBusRel@1003 : Record 5054;
@@ -1846,14 +1848,9 @@
         END ELSE BEGIN
           IF Cust."Primary Contact No." <> '' THEN
             "Contact No." := Cust."Primary Contact No."
-          ELSE BEGIN
-            ContBusRel.RESET;
-            ContBusRel.SETCURRENTKEY("Link to Table","No.");
-            ContBusRel.SETRANGE("Link to Table",ContBusRel."Link to Table"::Customer);
-            ContBusRel.SETRANGE("No.","Customer No.");
-            IF ContBusRel.FINDFIRST THEN
+          ELSE
+            IF ContBusRel.FindByRelation(ContBusRel."Link to Table"::Customer,"Customer No.") THEN
               "Contact No." := ContBusRel."Contact No.";
-          END;
           "Contact Name" := Cust.Contact;
         END;
       END;
@@ -1874,19 +1871,15 @@
         END ELSE BEGIN
           IF Cust."Primary Contact No." <> '' THEN
             "Bill-to Contact No." := Cust."Primary Contact No."
-          ELSE BEGIN
-            ContBusRel.RESET;
-            ContBusRel.SETCURRENTKEY("Link to Table","No.");
-            ContBusRel.SETRANGE("Link to Table",ContBusRel."Link to Table"::Customer);
-            ContBusRel.SETRANGE("No.","Bill-to Customer No.");
-            IF ContBusRel.FINDFIRST THEN
+          ELSE
+            IF ContBusRel.FindByRelation(ContBusRel."Link to Table"::Customer,"Bill-to Customer No.") THEN
               "Bill-to Contact No." := ContBusRel."Contact No.";
-          END;
           "Bill-to Contact" := Cust.Contact;
         END;
       END;
     END;
 
+    [External]
     PROCEDURE UpdateCust@25(ContactNo@1002 : Code[20]);
     VAR
       ContBusinessRelation@1007 : Record 5054;
@@ -1911,11 +1904,7 @@
         EXIT;
       END;
 
-      ContBusinessRelation.RESET;
-      ContBusinessRelation.SETCURRENTKEY("Link to Table","No.");
-      ContBusinessRelation.SETRANGE("Link to Table",ContBusinessRelation."Link to Table"::Customer);
-      ContBusinessRelation.SETRANGE("Contact No.",Cont."Company No.");
-      IF ContBusinessRelation.FINDFIRST THEN BEGIN
+      IF ContBusinessRelation.FindByContact(ContBusinessRelation."Link to Table"::Customer,Cont."Company No.") THEN BEGIN
         IF ("Customer No." <> '') AND
            ("Customer No." <> ContBusinessRelation."No.")
         THEN
@@ -1954,11 +1943,7 @@
         EXIT;
       END;
 
-      ContBusinessRelation.RESET;
-      ContBusinessRelation.SETCURRENTKEY("Link to Table","No.");
-      ContBusinessRelation.SETRANGE("Link to Table",ContBusinessRelation."Link to Table"::Customer);
-      ContBusinessRelation.SETRANGE("Contact No.",Cont."Company No.");
-      IF ContBusinessRelation.FINDFIRST THEN BEGIN
+      IF ContBusinessRelation.FindByContact(ContBusinessRelation."Link to Table"::Customer,Cont."Company No.") THEN BEGIN
         IF "Bill-to Customer No." = '' THEN BEGIN
           SkipBillToContact := TRUE;
           VALIDATE("Bill-to Customer No.",ContBusinessRelation."No.");
@@ -2095,11 +2080,13 @@
       END;
     END;
 
+    [External]
     PROCEDURE SetHideValidationDialog@15(Hide@1000 : Boolean);
     BEGIN
       HideValidationDialog := Hide;
     END;
 
+    [External]
     PROCEDURE SetSecurityFilterOnRespCenter@42();
     BEGIN
       IF UserMgt.GetServiceFilter <> '' THEN BEGIN
@@ -2111,6 +2098,7 @@
       SETRANGE("Date Filter",0D,WORKDATE - 1);
     END;
 
+    [External]
     PROCEDURE ShowDocDim@18();
     BEGIN
       "Dimension Set ID" :=
@@ -2142,6 +2130,11 @@
          NOT SuspendChangeStatus
       THEN
         TESTFIELD("Change Status","Change Status"::Open);
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterCreateDimTableIDs@138(VAR ServiceContractHeader@1000 : Record 5965;FieldNo@1001 : Integer;TableID@1003 : ARRAY [10] OF Integer;No@1002 : ARRAY [10] OF Code[20]);
+    BEGIN
     END;
 
     BEGIN

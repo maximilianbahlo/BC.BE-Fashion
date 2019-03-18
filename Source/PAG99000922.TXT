@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=21.12.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00.00.19846;
   }
   PROPERTIES
   {
@@ -32,65 +32,76 @@
     { 2   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Namen des Absatzplans an, zu dem der Posten gehört.;
                            ENU=Specifies the name of the production forecast to which the entry belongs.];
+                ApplicationArea=#Manufacturing;
                 SourceExpr="Production Forecast Name";
                 Editable=FALSE }
 
     { 4   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Artikelnummer des Postens an.;
                            ENU=Specifies the item identification number of the entry.];
+                ApplicationArea=#Manufacturing;
                 SourceExpr="Item No.";
                 Editable=FALSE }
 
     { 29  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt eine kurze Beschreibung Ihrer Planung an.;
                            ENU=Specifies a brief description of your forecast.];
+                ApplicationArea=#Manufacturing;
                 SourceExpr=Description }
 
     { 14  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Menge des angegebenen Postens in Basiseinheiten an.;
                            ENU=Specifies the quantity of the entry stated, in base units of measure.];
+                ApplicationArea=#Manufacturing;
                 SourceExpr="Forecast Quantity (Base)";
                 Editable=FALSE }
 
     { 6   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt das Datum des Absatzplans an, zu dem der Posten gehört.;
                            ENU=Specifies the date of the production forecast to which the entry belongs.];
+                ApplicationArea=#Manufacturing;
                 SourceExpr="Forecast Date";
                 Editable=FALSE }
 
     { 8   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Mengen an, die Sie in den Produktionsplan in dem gewählten Zeitintervall eingegeben haben.;
                            ENU=Specifies the quantities you have entered in the production forecast within the selected time interval.];
+                ApplicationArea=#Manufacturing;
                 SourceExpr="Forecast Quantity";
                 Editable=FALSE }
 
     { 10  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt den Einheitencode an, der für den Absatzplanungsposten gilt.;
-                           ENU=Specifies the unit of measure code that is valid for the production forecast entry.];
+                ToolTipML=[DEU=Gibt an, wie eine Einheit des Artikels oder der Ressource gemessen wird (z. B. Stück oder Stunden). Standardmäßig wird der Wert im Feld "Basiseinheitencode" auf der Artikel- oder Ressourcenkarte eingefügt.;
+                           ENU=Specifies how each unit of the item or resource is measured, such as in pieces or hours. By default, the value in the Base Unit of Measure field on the item or resource card is inserted.];
+                ApplicationArea=#Manufacturing;
                 SourceExpr="Unit of Measure Code";
                 Editable=FALSE }
 
     { 12  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die derzeit gültige Anzahl von Einheiten an, die der Einheitencode für den Absatzplanungsposten darstellt.;
                            ENU=Specifies the valid number of units that the unit of measure code represents for the production forecast entry.];
+                ApplicationArea=#Manufacturing;
                 SourceExpr="Qty. per Unit of Measure";
                 Editable=FALSE }
 
     { 18  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Code des Lagerorts an, mit dem der Posten verknüpft ist.;
                            ENU=Specifies the code for the location that is linked to the entry.];
+                ApplicationArea=#Manufacturing;
                 SourceExpr="Location Code";
                 Editable=FALSE }
 
     { 22  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt an, dass der Absatzplanungsposten für einen Komponentenartikel gilt.;
                            ENU=Specifies that the forecast entry is for a component item.];
+                ApplicationArea=#Manufacturing;
                 SourceExpr="Component Forecast";
                 Editable=FALSE }
 
     { 24  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt die Lfd. Nr. der Absatzplanzeile an.;
-                           ENU=Specifies the entry number of the production forecast line.];
+                ToolTipML=[DEU=Gibt die Nummer des Postens an, die ihm bei seiner Erstellung aus der angegebenen Nummernserie zugewiesen wurde.;
+                           ENU=Specifies the number of the entry, as assigned from the specified number series when the entry was created.];
+                ApplicationArea=#Manufacturing;
                 SourceExpr="Entry No.";
                 Visible=FALSE;
                 Editable=FALSE }

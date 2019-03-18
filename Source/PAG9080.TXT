@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -15,7 +15,7 @@
     OnOpenPage=VAR
                  OfficeManagement@1000 : Codeunit 1630;
                BEGIN
-                 RegularFastTabVisible := CURRENTCLIENTTYPE = CLIENTTYPE::Windows;
+                 RegularFastTabVisible := ClientTypeManagement.GetCurrentClientType = CLIENTTYPE::Windows;
                  CuesVisible := (NOT RegularFastTabVisible) OR OfficeManagement.IsAvailable;
                END;
 
@@ -56,6 +56,7 @@
                            ENU=Ongoing Sales Blanket Orders];
                 ToolTipML=[DEU=Gibt die Anzahl der Rahmenaufträge an, die für den Debitor registriert wurden.;
                            ENU=Specifies the number of sales blanket orders that have been registered for the customer.];
+                ApplicationArea=#Advanced;
                 SourceExpr="No. of Blanket Orders";
                 DrillDownPageID=Blanket Sales Orders }
 
@@ -82,6 +83,7 @@
                            ENU=Ongoing Sales Return Orders];
                 ToolTipML=[DEU=Gibt die Anzahl der Verkaufsreklamationen an, die für den Debitor registriert wurden.;
                            ENU=Specifies the number of sales return orders that have been registered for the customer.];
+                ApplicationArea=#Advanced;
                 SourceExpr="No. of Return Orders";
                 DrillDownPageID=Sales Return Order List }
 
@@ -117,6 +119,7 @@
                            ENU=Posted Sales Return Receipts];
                 ToolTipML=[DEU=Gibt die Anzahl gebuchter Verkaufsrücksendungen an, die für den Debitor registriert wurden.;
                            ENU=Specifies the number of posted sales return receipts that have been registered for the customer.];
+                ApplicationArea=#Advanced;
                 SourceExpr="No. of Pstd. Return Receipts";
                 DrillDownPageID=Posted Return Receipts }
 
@@ -149,6 +152,7 @@
                            ENU=Ongoing Sales Blanket Orders];
                 ToolTipML=[DEU=Gibt die Anzahl der Rahmenaufträge an, die für den Debitor registriert wurden.;
                            ENU=Specifies the number of sales blanket orders that have been registered for the customer.];
+                ApplicationArea=#Advanced;
                 SourceExpr="No. of Blanket Orders";
                 DrillDownPageID=Blanket Sales Orders }
 
@@ -178,6 +182,7 @@
                            ENU=Ongoing Sales Return Orders];
                 ToolTipML=[DEU=Gibt die Anzahl der Verkaufsreklamationen an, die für den Debitor registriert wurden.;
                            ENU=Specifies the number of sales return orders that have been registered for the customer.];
+                ApplicationArea=#Advanced;
                 SourceExpr="No. of Return Orders";
                 DrillDownPageID=Sales Return Order List }
 
@@ -217,6 +222,7 @@
                            ENU=Posted Sales Return Receipts];
                 ToolTipML=[DEU=Gibt die Anzahl gebuchter Verkaufsrücksendungen an, die für den Debitor registriert wurden.;
                            ENU=Specifies the number of posted sales return receipts that have been registered for the customer.];
+                ApplicationArea=#Advanced;
                 SourceExpr="No. of Pstd. Return Receipts";
                 DrillDownPageID=Posted Return Receipts }
 
@@ -234,6 +240,7 @@
   CODE
   {
     VAR
+      ClientTypeManagement@1077 : Codeunit 4;
       ShowCustomerNo@1000 : Boolean;
       RegularFastTabVisible@1002 : Boolean;
       CuesVisible@1001 : Boolean;
@@ -243,6 +250,7 @@
       PAGE.RUN(PAGE::"Customer Card",Rec);
     END;
 
+    [External]
     PROCEDURE SetCustomerNoVisibility@1(Visible@1000 : Boolean);
     BEGIN
       ShowCustomerNo := Visible;

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -21,6 +21,7 @@
                  END;
 
                  SETFILTER("Due Date Filter",'<=%1',WORKDATE);
+                 SETFILTER("User ID Filter",USERID);
                END;
 
   }
@@ -77,6 +78,7 @@
     { 4   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Anzahl von Einkaufsreklamationen an, die im Rollencenter im Finanzstapel angezeigt werden. Die Belege werden nach dem heutigen Datum gefiltert.;
                            ENU=Specifies the number of purchase return orders that are displayed in the Finance Cue on the Role Center. The documents are filtered by today's date.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Purchase Return Orders";
                 DrillDownPageID=Purchase Return Order List }
 
@@ -95,8 +97,24 @@
     { 13  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Anzahl genehmigter Bestellungen an.;
                            ENU=Specifies the number of approved purchase orders.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Approved Purchase Orders";
                 DrillDownPageID=Purchase Order List }
+
+    { 3   ;1   ;Group     ;
+                CaptionML=[DEU=Meine Benutzeraufgaben;
+                           ENU=My User Tasks];
+                GroupType=CueGroup }
+
+    { 2   ;2   ;Field     ;
+                CaptionML=[DEU=Ausstehende Benutzeraufgaben;
+                           ENU=Pending User Tasks];
+                ToolTipML=[DEU=Gibt die Anzahl der ausstehenden Aufgaben an, die Ihnen zugewiesen sind.;
+                           ENU=Specifies the number of pending tasks that are assigned to you.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Pending Tasks";
+                Image=Checklist;
+                DrillDownPageID=User Task List }
 
   }
   CODE

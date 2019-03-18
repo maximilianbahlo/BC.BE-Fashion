@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -12,7 +12,6 @@
     CaptionML=[DEU=Ersatzartikelbedingungen;
                ENU=Sub. Conditions];
     SourceTable=Table5716;
-    DataCaptionFields=Field20;
     PageType=List;
     AutoSplitKey=Yes;
   }
@@ -27,6 +26,7 @@
     { 2   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Bedingung für den Ersatz der Artikel an.;
                            ENU=Specifies the condition for item substitution.];
+                ApplicationArea=#Advanced;
                 SourceExpr=Condition }
 
     { 1900000007;0;Container;

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -15,6 +15,7 @@
   CODE
   {
 
+    [External]
     PROCEDURE GetBOMVersion@1(BOMHeaderNo@1000 : Code[20];Date@1001 : Date;OnlyCertified@1002 : Boolean) : Code[20];
     VAR
       ProdBOMVersion@1003 : Record 99000779;
@@ -32,6 +33,7 @@
       EXIT(ProdBOMVersion."Version Code");
     END;
 
+    [External]
     PROCEDURE GetBOMUnitOfMeasure@3(BOMHeaderNo@1000 : Code[20];VersionCode@1001 : Code[20]) : Code[10];
     VAR
       ProdBOMHeader@1002 : Record 99000771;
@@ -49,6 +51,7 @@
       EXIT(ProdBOMVersion."Unit of Measure Code");
     END;
 
+    [External]
     PROCEDURE GetRtngVersion@2(RoutingNo@1000 : Code[20];Date@1001 : Date;OnlyCertified@1002 : Boolean) : Code[20];
     VAR
       RtngVersion@1003 : Record 99000786;

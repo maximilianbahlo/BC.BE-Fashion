@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=30.03.17;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00.00.16177;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -40,7 +40,7 @@
                                  WHERE(Number=CONST(1)) }
 
     { 1   ;2   ;Column  ;CompanyName         ;
-               SourceExpr=COMPANYNAME }
+               SourceExpr=COMPANYPROPERTY.DISPLAYNAME }
 
     { 6   ;2   ;Column  ;TodayFormatted      ;
                SourceExpr=FORMAT(TODAY,0,4) }
@@ -364,6 +364,9 @@
                   Name=Breakbulk;
                   CaptionML=[DEU=Gebindeanbruchsfilter verw.;
                              ENU=Set Breakbulk Filter];
+                  ToolTipML=[DEU=Gibt an, ob die Zwischenzeilen nicht angezeigt werden sollen, die beim Ändern der Maßeinheit in Kommissionieranweisungen erstellt werden.;
+                             ENU=Specifies if you do not want to view the intermediate lines that are created when the unit of measure is changed in pick instructions.];
+                  ApplicationArea=#Warehouse;
                   SourceExpr=BreakbulkFilter;
                   Editable=BreakbulkEditable }
 
@@ -371,6 +374,9 @@
                   Name=SumUpLines;
                   CaptionML=[DEU=Zeilen zusammenzählen;
                              ENU=Sum up Lines];
+                  ToolTipML=[DEU=Gibt an, ob die Zeilen für jeden Artikel zusammenrechnet werden sollen, z. B. mehrere Kommissionierzeilen, die aus verschiedenen Herkunftsbelegen stammen, die denselben Artikel und dieselben Lagerplätze betreffen.;
+                             ENU=Specifies if you want the lines to be summed up for each item, such as several pick lines that originate from different source documents that concern the same item and bins.];
+                  ApplicationArea=#Warehouse;
                   SourceExpr=SumUpLines;
                   Editable=SumUpLinesEditable }
 
@@ -378,6 +384,9 @@
                   Name=LotSerialNo;
                   CaptionML=[DEU=Seriennr./Chargennr. anzeigen;
                              ENU=Show Serial/Lot Number];
+                  ToolTipML=[DEU=Gibt an, ob Informationen zur Chargen- und Seriennummer für Artikel angezeigt werden sollen, die die Artikelverfolgung verwenden.;
+                             ENU=Specifies if you want to show lot and serial number information for items that use item tracking.];
+                  ApplicationArea=#Warehouse;
                   SourceExpr=ShowLotSN }
 
     }
@@ -430,7 +439,7 @@
   RDLDATA
   {
     <?xml version="1.0" encoding="utf-8"?>
-<Report xmlns:rd="http://schemas.microsoft.com/SQLServer/reporting/reportdesigner" xmlns="http://schemas.microsoft.com/sqlserver/reporting/2010/01/reportdefinition">
+<Report xmlns="http://schemas.microsoft.com/sqlserver/reporting/2016/01/reportdefinition" xmlns:rd="http://schemas.microsoft.com/SQLServer/reporting/reportdesigner">
   <AutoRefresh>0</AutoRefresh>
   <DataSources>
     <DataSource Name="DataSource">

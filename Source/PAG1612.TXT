@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -22,6 +22,14 @@
                  ShowQuestion;
                  EmailHostedInO365 := TRUE;
                END;
+
+    OnQueryClosePage=BEGIN
+                       IF (CloseAction = ACTION::OK) OR (CloseAction = ACTION::LookupOK) THEN BEGIN
+                         IF NOT GET THEN
+                           INSERT;
+                         SavePassword(PasswordText);
+                       END;
+                     END;
 
     ActionList=ACTIONS
     {
@@ -60,7 +68,7 @@
                       InFooterBar=Yes;
                       Image=Approve;
                       OnAction=BEGIN
-                                 IF (Email = '') OR (Password = '') OR (EmailHostedInO365 AND (Endpoint = '')) THEN
+                                 IF (Email = '') OR (PasswordText = '') OR (EmailHostedInO365 AND (Endpoint = '')) THEN
                                    ERROR(MissingCredentialErr);
 
                                  IF NOT INSERT(TRUE) THEN
@@ -88,8 +96,6 @@
                 DrillDown=Yes;
                 CaptionML=[DEU=Verwenden Sie ein Office 365-Postfach?;
                            ENU=Are you using an Office 365 mailbox?];
-                ToolTipML=[DEU=Gibt an, ob Sie Office 365 für Ihre E-Mails verwenden.;
-                           ENU=Specifies whether you use Office 365 for your email.];
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr=EmailHostedInO365 }
 
@@ -105,21 +111,24 @@
                 ExtendedDatatype=E-Mail;
                 CaptionML=[DEU=E-Mail-Adresse des Office 365-Administrators;
                            ENU=Office 365 admin email address];
-                ToolTipML=[DEU=Gibt die E-Mail-Adresse eines Benutzerkontos an, das zum Verwalten von Office-Add-Ins berechtigt ist. Beispielsweise verfügt dieses Konto in Office 365 über die Administratorrolle.;
-                           ENU=Specifies the email address of a user account that has permission to manage Office add-ins. For example, with Office 365, this account has the administrator role.];
                 ApplicationArea=#Basic,#Suite;
                 NotBlank=Yes;
                 SourceExpr=Email }
 
     { 13  ;2   ;Field     ;
                 Name=O365Password;
+                ExtendedDatatype=Masked;
                 CaptionML=[DEU=Kennwort des Office 365-Administrators;
                            ENU=Office 365 admin password];
-                ToolTipML=[DEU=Gibt das Kennwort eines Benutzerkontos an, das zum Verwalten von Office-Add-Ins berechtigt ist.;
-                           ENU=Specifies the password of a user account that has permission to manage Office add-ins.];
                 ApplicationArea=#Basic,#Suite;
                 NotBlank=Yes;
-                SourceExpr=Password }
+                SourceExpr=PasswordText;
+                OnValidate=BEGIN
+                             IF (PasswordText <> '') AND (NOT ENCRYPTIONENABLED) THEN
+                               IF CONFIRM(EncryptionManagement.GetEncryptionIsNotActivatedQst) THEN
+                                 PAGE.RUNMODAL(PAGE::"Data Encryption Management");
+                           END;
+                            }
 
     { 6   ;1   ;Group     ;
                 Name=OnPremCredential;
@@ -133,28 +142,29 @@
                 ExtendedDatatype=E-Mail;
                 CaptionML=[DEU=Benutzername des Exchange-Administrators;
                            ENU=Exchange admin username];
-                ToolTipML=[DEU=Gibt den Domänenbenutzernamen eines Benutzerkontos an, das zum Bereitstellen von Exchange berechtigt ist. Beispielsweise kann dieses Konto in Exchange über die Administratorrolle verfügen.;
-                           ENU=Specifies the domain username of a user account that has permission to deploy Exchange. For example, with Exchange, this account could have the administrator role.];
                 ApplicationArea=#Basic,#Suite;
                 NotBlank=Yes;
                 SourceExpr=Email }
 
     { 4   ;2   ;Field     ;
                 Name=OnPremPassword;
+                ExtendedDatatype=Masked;
                 CaptionML=[DEU=Kennwort des Exchange-Administrators;
                            ENU=Exchange admin password];
-                ToolTipML=[DEU=Gibt das Kennwort eines Benutzerkontos an, das zum Verwalten von Exchange Add-Ins berechtigt ist.;
-                           ENU=Specifies the password of a user account that has permission to manage Exchange add-ins.];
                 ApplicationArea=#Basic,#Suite;
                 NotBlank=Yes;
-                SourceExpr=Password }
+                SourceExpr=PasswordText;
+                OnValidate=BEGIN
+                             IF (PasswordText <> '') AND (NOT ENCRYPTIONENABLED) THEN
+                               IF CONFIRM(EncryptionManagement.GetEncryptionIsNotActivatedQst) THEN
+                                 PAGE.RUNMODAL(PAGE::"Data Encryption Management");
+                           END;
+                            }
 
     { 5   ;2   ;Field     ;
                 Name=Endpoint;
                 CaptionML=[DEU=Exchange PowerShell-Endpunkt;
                            ENU=Exchange PowerShell Endpoint];
-                ToolTipML=[DEU=Gibt den Exchange PowerShell-Remoteendpunkt für den Exchange Server an.;
-                           ENU=Specifies the Exchange remote PowerShell endpoint for your Exchange server.];
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr=Endpoint }
 
@@ -162,6 +172,7 @@
   CODE
   {
     VAR
+      EncryptionManagement@1011 : Codeunit 1266;
       Step@1005 : 'Question,O365Credential,OnPremCredential';
       EmailHostedInO365@1009 : Boolean;
       QuestionVisible@1006 : Boolean;
@@ -171,6 +182,7 @@
       NextEnabled@1003 : Boolean;
       FinishEnabled@1004 : Boolean;
       MissingCredentialErr@1000 : TextConst 'DEU=Sie müssen eine E-Mail-Adresse und ein Kennwort angeben.;ENU=You must specify both an email address and a password.';
+      PasswordText@1001 : Text;
 
     LOCAL PROCEDURE NextStep@1(Backwards@1000 : Boolean);
     BEGIN

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -438,6 +438,7 @@
       PlanningRoutingMgt@1010 : Codeunit 99000808;
       HasGLSetup@1020 : Boolean;
 
+    [External]
     PROCEDURE Caption@5() : Text[100];
     VAR
       ReqWkshName@1000 : Record 245;
@@ -479,6 +480,8 @@
       "Direct Unit Cost" := WorkCenter."Direct Unit Cost";
       "Indirect Cost %" := WorkCenter."Indirect Cost %";
       "Overhead Rate" := WorkCenter."Overhead Rate";
+
+      OnAfterWorkCenterTransferFields(Rec,WorkCenter);
     END;
 
     LOCAL PROCEDURE MachineCtrTransferfields@1();
@@ -503,13 +506,17 @@
       "Direct Unit Cost" := MachineCenter."Direct Unit Cost";
       "Indirect Cost %" := MachineCenter."Indirect Cost %";
       "Overhead Rate" := MachineCenter."Overhead Rate";
+
+      OnAfterMachineCtrTransferFields(Rec,WorkCenter,MachineCenter);
     END;
 
+    [External]
     PROCEDURE SetRecalcStatus@4();
     BEGIN
       Recalculate := TRUE;
     END;
 
+    [External]
     PROCEDURE RunTimePer@7() : Decimal;
     BEGIN
       IF "Lot Size" = 0 THEN
@@ -682,6 +689,7 @@
         UNTIL PlanningComponent.NEXT = 0;
     END;
 
+    [External]
     PROCEDURE TransferFromProdOrderRouting@3(VAR ProdOrderRoutingLine@1000 : Record 5409);
     BEGIN
       ProdOrderRoutingLine.TESTFIELD(Recalculate,FALSE);
@@ -725,14 +733,18 @@
       "Ending Date" := ProdOrderRoutingLine."Ending Date";
       UpdateDatetime;
       VALIDATE("Unit Cost per");
+
+      OnAfterTransferFromProdOrderRouting(Rec,ProdOrderRoutingLine);
     END;
 
+    [External]
     PROCEDURE UpdateDatetime@11();
     BEGIN
       "Starting Date-Time" := CREATEDATETIME("Starting Date","Starting Time");
       "Ending Date-Time" := CREATEDATETIME("Ending Date","Ending Time");
     END;
 
+    [External]
     PROCEDURE SetNextOperations@6();
     VAR
       PlanningRtngLine2@1003 : Record 99000830;
@@ -760,6 +772,21 @@
         HasGLSetup := TRUE;
         GLSetup.GET;
       END;
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterWorkCenterTransferFields@1023(VAR PlanningRoutingLine@1000 : Record 99000830;WorkCenter@1001 : Record 99000754);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterMachineCtrTransferFields@1024(VAR PlanningRoutingLine@1000 : Record 99000830;WorkCenter@1001 : Record 99000754;MachineCenter@1002 : Record 99000758);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterTransferFromProdOrderRouting@1025(VAR PlanningRoutingLine@1000 : Record 99000830;VAR ProdOrderRtngLine@1001 : Record 5409);
+    BEGIN
     END;
 
     BEGIN

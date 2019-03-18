@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -25,6 +25,7 @@
       LastReqLine@1005 : Record 246;
       OpenFromBatch@1006 : Boolean;
 
+    [External]
     PROCEDURE TemplateSelection@1(PageID@1006 : Integer;RecurringJnl@1000 : Boolean;Type@1001 : 'Req.,For. Labor,Planning';VAR ReqLine@1004 : Record 246;VAR JnlSelected@1003 : Boolean);
     VAR
       ReqWkshTmpl@1002 : Record 244;
@@ -69,6 +70,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE TemplateSelectionFromBatch@9(VAR ReqWkshName@1003 : Record 245);
     VAR
       ReqLine@1000 : Record 246;
@@ -88,6 +90,7 @@
       PAGE.RUN(ReqWkshTmpl."Page ID",ReqLine);
     END;
 
+    [External]
     PROCEDURE OpenJnl@2(VAR CurrentJnlBatchName@1000 : Code[10];VAR ReqLine@1001 : Record 246);
     BEGIN
       CheckTemplateName(ReqLine.GETRANGEMAX("Worksheet Template Name"),CurrentJnlBatchName);
@@ -96,6 +99,7 @@
       ReqLine.FILTERGROUP := 0;
     END;
 
+    [External]
     PROCEDURE OpenJnlBatch@10(VAR ReqWkshName@1002 : Record 245);
     VAR
       ReqWkshTmpl@1003 : Record 244;
@@ -168,6 +172,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE CheckName@4(CurrentJnlBatchName@1000 : Code[10];VAR ReqLine@1001 : Record 246);
     VAR
       ReqWkshName@1002 : Record 245;
@@ -175,6 +180,7 @@
       ReqWkshName.GET(ReqLine.GETRANGEMAX("Worksheet Template Name"),CurrentJnlBatchName);
     END;
 
+    [External]
     PROCEDURE SetName@5(CurrentJnlBatchName@1000 : Code[10];VAR ReqLine@1001 : Record 246);
     BEGIN
       ReqLine.FILTERGROUP := 2;
@@ -183,6 +189,7 @@
       IF ReqLine.FIND('-') THEN;
     END;
 
+    [External]
     PROCEDURE LookupName@8(VAR CurrentJnlBatchName@1000 : Code[10];VAR ReqLine@1001 : Record 246);
     VAR
       ReqWkshName@1002 : Record 245;
@@ -199,6 +206,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE GetDescriptionAndRcptName@6(VAR ReqLine@1000 : Record 246;VAR Description@1001 : Text[50];VAR BuyFromVendorName@1002 : Text[50]);
     VAR
       Vend@1003 : Record 23;
@@ -231,6 +239,7 @@
       LastReqLine := ReqLine;
     END;
 
+    [External]
     PROCEDURE SetUpNewLine@7(VAR ReqLine@1000 : Record 246;LastReqLine@1001 : Record 246);
     BEGIN
       ReqLine.Type := LastReqLine.Type;

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=05.11.08;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW16.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -45,30 +45,45 @@
     { 3   ;2   ;Field     ;
                 CaptionML=[DEU=Menge;
                            ENU=Quantity];
+                ToolTipML=[DEU=Gibt die Menge der Artikel für diesen Umlagerungsauftrag an.;
+                           ENU=Specifies the quantity of items for this transfer order.];
+                ApplicationArea=#Location;
                 DecimalPlaces=0:5;
                 SourceExpr=LineQty }
 
     { 13  ;2   ;Field     ;
                 CaptionML=[DEU=Pakete;
                            ENU=Parcels];
+                ToolTipML=[DEU=Gibt die Menge der Artikel in Paketen für diesen Umlagerungsauftrag an.;
+                           ENU=Specifies the quantity of items in parcels for this transfer order.];
+                ApplicationArea=#Location;
                 DecimalPlaces=0:5;
                 SourceExpr=TotalParcels }
 
     { 7   ;2   ;Field     ;
                 CaptionML=[DEU=Nettogewicht;
                            ENU=Net Weight];
+                ToolTipML=[DEU=Gibt das Nettogewicht der Artikel für diesen Umlagerungsauftrag an.;
+                           ENU=Specifies the net weight of items for this transfer order.];
+                ApplicationArea=#Location;
                 DecimalPlaces=0:5;
                 SourceExpr=TotalNetWeight }
 
     { 10  ;2   ;Field     ;
                 CaptionML=[DEU=Bruttogewicht;
                            ENU=Gross Weight];
+                ToolTipML=[DEU=Gibt das Bruttogewicht der Artikel für diesen Umlagerungsauftrag an.;
+                           ENU=Specifies the gross weight of items for this transfer order.];
+                ApplicationArea=#Location;
                 DecimalPlaces=0:5;
                 SourceExpr=TotalGrossWeight }
 
     { 17  ;2   ;Field     ;
                 CaptionML=[DEU=Volumen;
                            ENU=Volume];
+                ToolTipML=[DEU=Gibt die Gesamtvolumen der Artikel für diesen Umlagerungsauftrag an.;
+                           ENU=Specifies the volume of items for this transfer order.];
+                ApplicationArea=#Location;
                 DecimalPlaces=0:5;
                 SourceExpr=TotalVolume }
 

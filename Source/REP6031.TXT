@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -134,20 +134,29 @@
       { 1   ;2   ;Field     ;
                   CaptionML=[DEU=Aktualisierung bis Datum;
                              ENU=Update to Date];
+                  ToolTipML=[DEU=Gibt das Datum an, bis zu welchem die Preise aktualisiert werden sollen. Die Stapelverarbeitung umfasst Verträge mit den nächsten Preisaktualisierungsdaten an oder vor diesem Datum.;
+                             ENU=Specifies the date up to which you want to update prices. The batch job includes contracts with next price update dates on or before this date.];
+                  ApplicationArea=#Service;
                   SourceExpr=UpdateToDate }
 
       { 9   ;2   ;Field     ;
                   Name=Price Update %;
                   CaptionML=[DEU=Preisaktualisierung %;
                              ENU=Price Update %];
+                  ToolTipML=[DEU=Gibt die Preisaktualisierung für die Serviceartikel-Vertragswerte in Prozent an.;
+                             ENU=Specifies the price update for the service item contract values in percentages.];
+                  ApplicationArea=#Service;
                   DecimalPlaces=0:5;
                   SourceExpr=PriceUpdPct }
 
       { 3   ;2   ;Field     ;
                   CaptionML=[DEU=Aktion;
                              ENU=Action];
+                  ToolTipML=[DEU=Gibt die gewünschte Aktion zur Aktualisierung der Servicevertragspreise an.;
+                             ENU=Specifies the desired action relating to updating service contract prices.];
                   OptionCaptionML=[DEU=Vertragspreise aktualisieren,Nur Drucken;
                                    ENU=Update Contract Prices,Print Only];
+                  ApplicationArea=#Service;
                   SourceExpr=PerformUpd }
 
     }

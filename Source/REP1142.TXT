@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=15.09.15;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW19.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -190,21 +190,33 @@
       { 5   ;2   ;Field     ;
                   CaptionML=[DEU=Startdatum;
                              ENU=Start Date];
+                  ToolTipML=[DEU=Gibt das erste Datum an, das in dem nach Excel zu exportierenden Budget enthalten sein soll.;
+                             ENU=Specifies the first date to be included in the budget to be exported to Excel.];
+                  ApplicationArea=#CostAccounting;
                   SourceExpr=StartDate }
 
       { 3   ;2   ;Field     ;
                   CaptionML=[DEU=Anzahl Perioden;
                              ENU=No. of Periods];
+                  ToolTipML=[DEU=Gibt die Anzahl der Buchhaltungsperioden an, die nach Excel exportiert werden sollen.;
+                             ENU=Specifies the number of accounting periods to be exported to Excel.];
+                  ApplicationArea=#CostAccounting;
                   SourceExpr=NoOfPeriods }
 
       { 4   ;2   ;Field     ;
                   CaptionML=[DEU=Periodenlänge;
                              ENU=Period Length];
+                  ToolTipML=[DEU=Gibt die Länge der Buchhaltungsperioden für das Budget an, das nach Excel exportiert werden soll.;
+                             ENU=Specifies the length of the accounting periods for the budget to be exported to Excel.];
+                  ApplicationArea=#CostAccounting;
                   SourceExpr=PeriodLength }
 
       { 2   ;2   ;Field     ;
                   CaptionML=[DEU=Summenformeln übernehmen;
                              ENU=Include Totalling Formulas];
+                  ToolTipML=[DEU=Gibt an, wenn in Excel Summenformeln, basierend auf den Summenfeldern im Fenster "Kostenartenplan", erstellt werden sollen.;
+                             ENU=Specifies if you want sum formulas to be created in Excel based on the totaling fields used in the Chart of Cost Types window.];
+                  ApplicationArea=#CostAccounting;
                   SourceExpr=IncludeTotalingFormulas }
 
     }

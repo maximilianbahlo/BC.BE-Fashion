@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=28.01.17;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00.00.15140;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -20,41 +20,13 @@
                                  WHERE(Document Type=CONST(Credit Memo));
                ReqFilterHeadingML=[DEU=Einkaufsgutschrift;
                                    ENU=Purchase Credit Memo];
-               OnPreDataItem=BEGIN
-                               IF ReplacePostingDate AND (PostingDateReq = 0D) THEN
-                                 ERROR(Text000);
+               OnPreDataItem=VAR
+                               PurchaseBatchPostMgt@1001 : Codeunit 1372;
+                             BEGIN
+                               PurchaseBatchPostMgt.RunBatch("Purchase Header",ReplacePostingDate,PostingDateReq,ReplaceDocumentDate,CalcInvDisc,FALSE,FALSE);
 
-                               CounterTotal := COUNT;
-                               Window.OPEN(Text001);
+                               CurrReport.BREAK;
                              END;
-
-               OnAfterGetRecord=VAR
-                                  ApprovalsMgmt@1000 : Codeunit 1535;
-                                BEGIN
-                                  IF ApprovalsMgmt.IsPurchaseApprovalsWorkflowEnabled("Purchase Header") OR (Status = Status::"Pending Approval") THEN
-                                    CurrReport.SKIP;
-
-                                  IF CalcInvDisc THEN
-                                    CalculateInvoiceDiscount;
-
-                                  BatchConfirmUpdateDeferralDate(BatchConfirm,ReplacePostingDate,PostingDateReq);
-
-                                  Counter := Counter + 1;
-                                  Window.UPDATE(1,"No.");
-                                  Window.UPDATE(2,ROUND(Counter / CounterTotal * 10000,1));
-                                  CLEAR(PurchPost);
-                                  PurchPost.SetPostingDate(ReplacePostingDate,ReplaceDocumentDate,PostingDateReq);
-                                  IF PurchPost.RUN("Purchase Header") THEN BEGIN
-                                    CounterOK := CounterOK + 1;
-                                    IF MARKEDONLY THEN
-                                      MARK(FALSE);
-                                  END;
-                                END;
-
-               OnPostDataItem=BEGIN
-                                Window.CLOSE;
-                                MESSAGE(Text002,CounterOK,CounterTotal);
-                              END;
 
                ReqFilterFields=No.,Status }
 
@@ -64,9 +36,11 @@
     PROPERTIES
     {
       SaveValues=Yes;
-      OnOpenPage=BEGIN
-                   PurchSetup.GET;
-                   CalcInvDisc := PurchSetup."Calc. Inv. Discount";
+      OnOpenPage=VAR
+                   PurchasesPayablesSetup@1000 : Record 312;
+                 BEGIN
+                   PurchasesPayablesSetup.GET;
+                   CalcInvDisc := PurchasesPayablesSetup."Calc. Inv. Discount";
                  END;
 
     }
@@ -83,12 +57,18 @@
                   Name=PostingDate;
                   CaptionML=[DEU=Buchungsdatum;
                              ENU=Posting Date];
+                  ToolTipML=[DEU=Gibt das Datum an, das vom Programm als Beleg- und/oder Buchungsdatum verwendet wird, wenn Sie eines oder beide Felder unten aktivieren.;
+                             ENU=Specifies the date that the program will use as the document and/or posting date when you post, if you place a check mark in one or both of the fields below.];
+                  ApplicationArea=#Advanced;
                   SourceExpr=PostingDateReq }
 
       { 2   ;2   ;Field     ;
                   Name=ReplacePostingDate;
                   CaptionML=[DEU=Buchungsdatum ersetzen;
                              ENU=Replace Posting Date];
+                  ToolTipML=[DEU=Gibt an, ob das Buchungsdatum der Gutschrift durch das im Feld "Buchungs-/Belegdatum" eingegebene Datum ersetzt werden soll.;
+                             ENU=Specifies if you want to replace the posting date of the credit memo with the date entered in the Posting/Document Date field.];
+                  ApplicationArea=#Advanced;
                   SourceExpr=ReplacePostingDate;
                   OnValidate=BEGIN
                                IF ReplacePostingDate THEN
@@ -100,16 +80,24 @@
                   Name=ReplaceDocumentDate;
                   CaptionML=[DEU=Belegdatum ersetzen;
                              ENU=Replace Document Date];
+                  ToolTipML=[DEU=Gibt an, ob das Belegdatum der Gutschrift durch das Datum im Feld "Buchungs-/Belegdatum" ersetzt werden soll.;
+                             ENU=Specifies if you want to replace the document date of the credit memo with the date in the Posting/Document Date field.];
+                  ApplicationArea=#Advanced;
                   SourceExpr=ReplaceDocumentDate }
 
       { 5   ;2   ;Field     ;
                   Name=CalcInvDiscount;
                   CaptionML=[DEU=Rechnungsrab. berechnen;
                              ENU=Calc. Inv. Discount];
+                  ToolTipML=[DEU=Gibt an, ob der Lagerbestandrabatt berechnet werden soll.;
+                             ENU=Specifies whether the inventory discount should be calculated.];
+                  ApplicationArea=#Advanced;
                   SourceExpr=CalcInvDisc;
-                  OnValidate=BEGIN
-                               PurchSetup.GET;
-                               PurchSetup.TESTFIELD("Calc. Inv. Discount",FALSE);
+                  OnValidate=VAR
+                               PurchasesPayablesSetup@1000 : Record 312;
+                             BEGIN
+                               PurchasesPayablesSetup.GET;
+                               PurchasesPayablesSetup.TESTFIELD("Calc. Inv. Discount",FALSE);
                              END;
                               }
 
@@ -121,35 +109,11 @@
   CODE
   {
     VAR
-      Text000@1000 : TextConst 'DEU=Geben Sie das Buchungsdatum ein.;ENU=Enter the posting date.';
-      Text001@1001 : TextConst 'DEU=Gutschriften buchen  #1########## @2@@@@@@@@@@@@@;ENU=Posting credit memos  #1########## @2@@@@@@@@@@@@@';
-      Text002@1002 : TextConst 'DEU=%1 Gutschriften von insgesamt %2 wurden gebucht.;ENU=%1 credit memos out of a total of %2 have now been posted.';
-      PurchLine@1003 : Record 39;
-      PurchSetup@1004 : Record 312;
-      PurchCalcDisc@1005 : Codeunit 70;
-      PurchPost@1006 : Codeunit 90;
-      Window@1007 : Dialog;
+      Text003@1003 : TextConst 'DEU=Der mit dem neuen Buchungsdatum im Einkaufskopf verknüpfte Wechselkurs wird nicht auf die Einkaufszeilen angewendet.;ENU=The exchange rate associated with the new posting date on the purchase header will not apply to the purchase lines.';
       PostingDateReq@1008 : Date;
-      CounterTotal@1009 : Integer;
-      Counter@1010 : Integer;
-      CounterOK@1011 : Integer;
       ReplacePostingDate@1014 : Boolean;
       ReplaceDocumentDate@1015 : Boolean;
       CalcInvDisc@1016 : Boolean;
-      Text003@1012 : TextConst 'DEU=Der mit dem neuen Buchungsdatum im Einkaufskopf verknüpfte Wechselkurs wird nicht auf die Einkaufszeilen angewendet.;ENU=The exchange rate associated with the new posting date on the purchase header will not apply to the purchase lines.';
-      BatchConfirm@1013 : ' ,Skip,Update';
-
-    LOCAL PROCEDURE CalculateInvoiceDiscount@1();
-    BEGIN
-      PurchLine.RESET;
-      PurchLine.SETRANGE("Document Type","Purchase Header"."Document Type");
-      PurchLine.SETRANGE("Document No.","Purchase Header"."No.");
-      IF PurchLine.FINDFIRST THEN
-        IF PurchCalcDisc.RUN(PurchLine) THEN BEGIN
-          "Purchase Header".GET("Purchase Header"."Document Type","Purchase Header"."No.");
-          COMMIT;
-        END;
-    END;
 
     BEGIN
     END.

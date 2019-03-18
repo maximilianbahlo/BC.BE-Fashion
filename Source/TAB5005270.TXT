@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=07.09.12;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVDACH7.00;
+    Version List=NAVDACH11.00;
   }
   PROPERTIES
   {
@@ -48,7 +48,7 @@
                DeliveryReminderCommentLine.DELETEALL;
              END;
 
-    CaptionML=[DEU=Lieferanmahnungskopf;
+    CaptionML=[DEU=Lieferbenachrichtigungskopf;
                ENU=Delivery Reminder Header];
     LookupPageID=Page5005272;
     DrillDownPageID=Page5005272;
@@ -164,11 +164,11 @@
                                                    Editable=No }
     { 32  ;   ;User ID             ;Code50        ;CaptionML=[DEU=Benutzer-ID;
                                                               ENU=User ID] }
-    { 37  ;   ;No. Series          ;Code10        ;TableRelation="No. Series";
+    { 37  ;   ;No. Series          ;Code20        ;TableRelation="No. Series";
                                                    CaptionML=[DEU=Nummernserie;
                                                               ENU=No. Series];
                                                    Editable=No }
-    { 38  ;   ;Issuing No. Series  ;Code10        ;TableRelation="No. Series";
+    { 38  ;   ;Issuing No. Series  ;Code20        ;TableRelation="No. Series";
                                                    OnValidate=BEGIN
                                                                 IF "Issuing No. Series" <> '' THEN BEGIN
                                                                   PurchSetup.GET;

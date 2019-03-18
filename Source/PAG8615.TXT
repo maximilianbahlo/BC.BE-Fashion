@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -14,6 +14,45 @@
     SourceTable=Table8623;
     PageType=List;
     CardPageID=Config. Package Card;
+    PromotedActionCategoriesML=[DEU=Neu,Verarbeiten,Bericht,Verwalten,Paket;
+                                ENU=New,Process,Report,Manage,Package];
+    OnInit=BEGIN
+             SetActionVisibility;
+           END;
+
+    OnOpenPage=VAR
+                 PermissionManager@1001 : Codeunit 9002;
+                 OriginalFilterGroup@1000 : Integer;
+               BEGIN
+                 IF PermissionManager.SoftwareAsAService THEN BEGIN
+                   CheckSaaSPackage;
+                   OriginalFilterGroup := FILTERGROUP;
+                   FILTERGROUP(25);
+                   SETFILTER(Code,SaaSPackageCodeTxt);
+                   FILTERGROUP(OriginalFilterGroup);
+                 END;
+               END;
+
+    OnNewRecord=BEGIN
+                  IF NOT ActionVisible THEN
+                    ERROR(UnsupportedNewErr);
+                END;
+
+    OnInsertRecord=BEGIN
+                     IF NOT ActionVisible THEN
+                       ERROR(UnsupportedEditErr);
+                   END;
+
+    OnModifyRecord=BEGIN
+                     IF NOT ActionVisible THEN
+                       ERROR(UnsupportedEditErr);
+                   END;
+
+    OnDeleteRecord=BEGIN
+                     IF NOT ActionVisible THEN
+                       ERROR(UnsupportedDeleteErr);
+                   END;
+
     ActionList=ACTIONS
     {
       { 9       ;    ;ActionContainer;
@@ -27,7 +66,7 @@
                                  ENU=Export Package];
                       ToolTipML=[DEU=Erstellt eine .rapidstart-Datei, die die Paketinhalte in einem komprimierten Format liefert. Konfigurationsfragebögen, Konfigurationsvorlagen und das Konfigurationsarbeitsblatt werden dem Paket automatisch hinzugefügt, es sei denn, Sie entscheiden sich speziell dafür, sie auszuschließen.;
                                  ENU=Create a .rapidstart file that which delivers the package contents in a compressed format. Configuration questionnaires, configuration templates, and the configuration worksheet are added to the package automatically unless you specifically decide to exclude them.];
-                      ApplicationArea=#Basic,#Suite;
+                      ApplicationArea=#Advanced;
                       Promoted=Yes;
                       PromotedIsBig=Yes;
                       Image=Export;
@@ -43,7 +82,7 @@
                                  ENU=Import Package];
                       ToolTipML=[DEU=Importiert eine .rapidstart-Paketdatei.;
                                  ENU=Import a .rapidstart package file.];
-                      ApplicationArea=#Basic,#Suite;
+                      ApplicationArea=#Advanced;
                       Promoted=Yes;
                       PromotedIsBig=Yes;
                       Image=Import;
@@ -58,7 +97,9 @@
                       ToolTipML=[DEU=Exportiert die Daten im Paket in Excel.;
                                  ENU=Export the data in the package to Excel.];
                       ApplicationArea=#Basic,#Suite;
+                      Promoted=Yes;
                       Image=ExportToExcel;
+                      PromotedCategory=Category5;
                       OnAction=VAR
                                  ConfigPackageTable@1000 : Record 8613;
                                  ConfigExcelExchange@1001 : Codeunit 8618;
@@ -76,7 +117,9 @@
                       ToolTipML=[DEU=Beginnt die Migration der Stammdaten.;
                                  ENU=Begin the migration of legacy data.];
                       ApplicationArea=#Basic,#Suite;
+                      Promoted=Yes;
                       Image=ImportExcel;
+                      PromotedCategory=Category5;
                       OnAction=VAR
                                  ConfigExcelExchange@1000 : Codeunit 8618;
                                BEGIN
@@ -92,7 +135,7 @@
                                  ENU=Get Tables];
                       ToolTipML=[DEU=Wählt Tabellen aus, die Sie dem Konfigurationspaket hinzufügen möchten.;
                                  ENU=Select tables that you want to add to the configuration package.];
-                      ApplicationArea=#Basic,#Suite;
+                      ApplicationArea=#Advanced;
                       Promoted=Yes;
                       PromotedIsBig=Yes;
                       Image=GetLines;
@@ -132,7 +175,7 @@
                                  ENU=Copy Package];
                       ToolTipML=[DEU=Kopiert ein vorhandenes Konfigurationspaket, um ein neues Paket auf Grundlage desselben Inhalts zu erstellen.;
                                  ENU=Copy an existing configuration package to create a new package based on the same content.];
-                      ApplicationArea=#Basic,#Suite;
+                      ApplicationArea=#Advanced;
                       Image=CopyWorksheet;
                       OnAction=VAR
                                  CopyPackage@1000 : Report 8615;
@@ -198,6 +241,9 @@
       { 21      ;2   ;Action    ;
                       CaptionML=[DEU=In Übersetzung exportieren;
                                  ENU=Export to Translation];
+                      ToolTipML=[DEU=Die Daten in eine Datei, die sich zur Übersetzung eignet, exportieren.;
+                                 ENU=Export the data to a file that is suited translation.];
+                      ApplicationArea=#Advanced;
                       Visible=FALSE;
                       Image=Export;
                       OnAction=VAR
@@ -285,6 +331,62 @@
       ValidatingTableRelationsMsg@1004 : TextConst 'DEU=Tabellenrelationen werden überprüft;ENU=Validating table relations';
       ValidationCanceledMsg@1001 : TextConst 'DEU=Überprüfung abgebrochen.;ENU=Validation canceled.';
       BackgroundSessionId@1007 : Integer;
+      ActionVisible@1006 : Boolean;
+      UnsupportedNewErr@1008 : TextConst 'DEU=Sie können keine neuen Konfigurationspakete erstellen.;ENU=You cannot create new Config. Packages.';
+      UnsupportedEditErr@1009 : TextConst 'DEU=Sie können "Pakete konfigurieren" nicht bearbeiten.;ENU=You cannot edit Config. Packages.';
+      UnsupportedDeleteErr@1010 : TextConst 'DEU=Sie können "Pakete konfigurieren" nicht löschen.;ENU=You cannot delete Config. Packages.';
+      SaaSPackageCodeTxt@1011 : TextConst '@@@={Locked};DEU=DYNAMICS365;ENU=DYNAMICS365';
+      PackageUpdateQst@1013 : TextConst 'DEU=Das Dynamics NAV-Paket aktualisieren?;ENU=Update the Dynamics NAV Package?';
+      UpdateErrorMsg@1012 : TextConst 'DEU=Das Dynamics NAV-Paket kann nicht aktualisiert werden.;ENU=Unable to update the Dynamics NAV package.';
+      OldSaaSPackageCodeTxt@1014 : TextConst '@@@={Locked};DEU=D365;ENU=D365';
+
+    LOCAL PROCEDURE SetActionVisibility@1();
+    VAR
+      ApplicationAreaSetup@1001 : Record 9178;
+    BEGIN
+      ActionVisible := NOT ApplicationAreaSetup.IsFoundationEnabled;  // Only hide for Basic and Suite
+    END;
+
+    LOCAL PROCEDURE CheckSaaSPackage@2();
+    VAR
+      ConfigPackage@1001 : Record 8623;
+    BEGIN
+      IF NOT ConfigPackage.WRITEPERMISSION THEN
+        EXIT;
+
+      DeleteOldSaaSPackage;
+
+      IF NOT ConfigPackage.GET(SaaSPackageCodeTxt) THEN BEGIN
+        CODEUNIT.RUN(CODEUNIT::"Create D365 RapidStart Package");
+        EXIT;
+      END;
+
+      IF IsNewerSaaSPackage THEN
+        IF CONFIRM(PackageUpdateQst,FALSE) THEN
+          IF ConfigPackage.DELETE(TRUE) THEN
+            CODEUNIT.RUN(CODEUNIT::"Create D365 RapidStart Package")
+          ELSE
+            MESSAGE(UpdateErrorMsg);
+    END;
+
+    LOCAL PROCEDURE IsNewerSaaSPackage@3() : Boolean;
+    VAR
+      ConfigPackageField@1000 : Record 8616;
+    BEGIN
+      IF ConfigPackageField.GET(SaaSPackageCodeTxt,3,8) THEN
+        IF ConfigPackageField."Include Field" = FALSE THEN
+          EXIT(FALSE);
+
+      EXIT(TRUE);
+    END;
+
+    LOCAL PROCEDURE DeleteOldSaaSPackage@5();
+    VAR
+      ConfigPackage@1000 : Record 8623;
+    BEGIN
+      IF ConfigPackage.GET(OldSaaSPackageCodeTxt) THEN
+        ConfigPackage.DELETE(TRUE);
+    END;
 
     BEGIN
     END.

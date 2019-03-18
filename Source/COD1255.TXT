@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=28.04.17;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00.00.16585;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -48,6 +48,7 @@
       MustChooseAccountErr@1020 : TextConst 'DEU=Sie müssen ein Konto zur Überweisung der Differenz wählen.;ENU=You must choose an account to transfer the difference to.';
       LineSplitTxt@1021 : TextConst '@@@=%1 - Difference;DEU=Der Wert im Transaktionsbetragsfeld wurde um %1 reduziert. Eine neue Zeile mit %1 im Transaktionsbetragsfeld wurde erstellt.;ENU=The value in the Transaction Amount field has been reduced by %1. A new line with %1 in the Transaction Amount field has been created.';
 
+    [External]
     PROCEDURE Code@1(VAR BankAccReconciliationLine@1001 : Record 274);
     BEGIN
       IF BankAccReconciliationLine.ISEMPTY THEN
@@ -131,6 +132,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE RerunTextMapper@14(BankAccReconciliationLine@1000 : Record 274);
     VAR
       AppliedPaymentEntry@1001 : Record 1294;
@@ -164,6 +166,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE TransferDiffToAccount@50(BankAccReconciliationLine@1000 : Record 274;VAR TempGenJournalLine@1001 : TEMPORARY Record 81);
     VAR
       BankAccReconciliation@1002 : Record 273;
@@ -231,6 +234,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE MatchSingleLineCustomer@7(VAR BankPmtApplRule@1001 : Record 1252;BankAccReconciliationLine@1002 : Record 274;AppliesToEntryNo@1000 : Integer;VAR NoOfLedgerEntriesWithinTolerance@1003 : Integer;VAR NoOfLedgerEntriesOutsideTolerance@1004 : Integer);
     VAR
       MinAmount@1007 : Decimal;
@@ -257,6 +261,7 @@
           MinAmount,MaxAmount,BankAccReconciliationLine."Transaction Date",UsePaymentDiscounts);
     END;
 
+    [External]
     PROCEDURE MatchSingleLineVendor@19(VAR BankPmtApplRule@1001 : Record 1252;BankAccReconciliationLine@1002 : Record 274;AppliesToEntryNo@1000 : Integer;VAR NoOfLedgerEntriesWithinTolerance@1005 : Integer;VAR NoOfLedgerEntriesOutsideTolerance@1006 : Integer);
     VAR
       MinAmount@1004 : Decimal;
@@ -284,6 +289,7 @@
           MinAmount,MaxAmount,BankAccReconciliationLine."Transaction Date",UsePaymentDiscounts);
     END;
 
+    [External]
     PROCEDURE MatchSingleLineBankAccountLedgerEntry@48(VAR BankPmtApplRule@1001 : Record 1252;BankAccReconciliationLine@1002 : Record 274;AppliesToEntryNo@1000 : Integer;VAR NoOfLedgerEntriesWithinTolerance@1005 : Integer;VAR NoOfLedgerEntriesOutsideTolerance@1006 : Integer);
     VAR
       MinAmount@1004 : Decimal;
@@ -1060,6 +1066,7 @@
       EXIT(0.95 * GetNormalizingFactor);
     END;
 
+    [External]
     PROCEDURE GetCloseMatchTreshold@21() : Decimal;
     BEGIN
       EXIT(0.65 * GetNormalizingFactor);
@@ -1070,6 +1077,7 @@
       EXIT(4);
     END;
 
+    [External]
     PROCEDURE GetNormalizingFactor@1063() : Decimal;
     BEGIN
       EXIT(100);
@@ -1117,6 +1125,7 @@
       EXIT((Character IN ['0'..'9']) OR (Character IN ['A'..'Z']) OR (Character IN ['a'..'z']));
     END;
 
+    [External]
     PROCEDURE GetBankStatementMatchingBuffer@29(VAR TempBankStatementMatchingBuffer2@1000 : TEMPORARY Record 1250);
     BEGIN
       TempBankStatementMatchingBuffer2.COPY(TempBankStatementMatchingBuffer,TRUE);
@@ -1237,6 +1246,7 @@
           STRSUBSTNO(MultipleStatementLinesWithSameConfidenceFoundTxt,TempBankStatementMatchingBuffer.COUNT));
     END;
 
+    [External]
     PROCEDURE SetApplyEntries@45(NewApplyEntries@1000 : Boolean);
     BEGIN
       ApplyEntries := NewApplyEntries;
@@ -1260,6 +1270,7 @@
       EXIT(BankAccReconciliationLine."Statement Line No.");
     END;
 
+    [External]
     PROCEDURE UpdateType@55(VAR BankAccReconciliationLine@1000 : Record 274);
     VAR
       AppliedPaymentEntry@1001 : Record 1294;
@@ -1293,6 +1304,7 @@
         BankAccReconciliationLine.GetAppliesToID);
     END;
 
+    [External]
     PROCEDURE SetApplicationDataInCVLedgEntry@58(AccountType@1000 : Option;EntryNo@1001 : Integer;AppliesToID@1004 : Code[50]);
     VAR
       BankAccReconLine@1006 : Record 274;

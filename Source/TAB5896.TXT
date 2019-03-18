@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=23.01.17;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00.00.15052;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -115,6 +115,7 @@
       UnitAmtRndgPrec@1006 : Decimal;
       UnitAmtRndgPrecACY@1007 : Decimal;
 
+    [External]
     PROCEDURE RoundCosts@77(ShareOfTotalCost@1003 : Decimal);
     BEGIN
       GetRoundingPrecision(AmtRndgPrec,AmtRndgPrecACY);
@@ -149,6 +150,7 @@
       "Single-Lvl Mfg. Ovhd Cost(ACY)" := RoundCost("Single-Lvl Mfg. Ovhd Cost(ACY)",ShareOfTotalCost,RndResACY,RndPrecACY);
     END;
 
+    [External]
     PROCEDURE CalcOvhdCost@1(OutputQty@1001 : Decimal);
     BEGIN
       GetRoundingPrecision(AmtRndgPrec,AmtRndgPrecACY);
@@ -168,6 +170,7 @@
       "Single-Lvl Mfg. Ovhd Cost(ACY)" := ROUND("Single-Lvl Mfg. Ovhd Cost(ACY)",AmtRndgPrecACY);
     END;
 
+    [External]
     PROCEDURE GetCostsFromItem@2(OutputQty@1000 : Decimal);
     BEGIN
       GetUnroundedCostsFromItem;
@@ -175,6 +178,7 @@
       CalcCostFromCostShares;
     END;
 
+    [External]
     PROCEDURE GetUnitCostsFromItem@26();
     BEGIN
       GetUnroundedCostsFromItem;
@@ -182,6 +186,7 @@
       CalcCostFromCostShares;
     END;
 
+    [External]
     PROCEDURE GetUnitCostsFromProdOrderLine@28();
     BEGIN
       GetSingleLevelCosts;
@@ -252,6 +257,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE SetProdOrderLine@3(ProdOrderLine@1000 : Record 5406);
     BEGIN
       INIT;
@@ -271,11 +277,13 @@
       IF NOT INSERT THEN;
     END;
 
+    [External]
     PROCEDURE SetAsmOrder@13(AssemblyHeader@1000 : Record 900);
     BEGIN
       SetAssemblyDoc(AssemblyHeader."No.",AssemblyHeader."Item No.");
     END;
 
+    [External]
     PROCEDURE SetPostedAsmOrder@16(PostedAssemblyHeader@1000 : Record 910);
     BEGIN
       SetAssemblyDoc(PostedAssemblyHeader."Order No.",PostedAssemblyHeader."Item No.");
@@ -293,6 +301,7 @@
       IF NOT INSERT THEN;
     END;
 
+    [External]
     PROCEDURE CalcDirectCostFromCostShares@14();
     BEGIN
       "Direct Cost" :=
@@ -307,17 +316,20 @@
         "Single-Lvl Cap. Ovhd Cost(ACY)";
     END;
 
+    [External]
     PROCEDURE CalcIndirectCostFromCostShares@15();
     BEGIN
       "Indirect Cost" := "Single-Level Mfg. Ovhd Cost";
       "Indirect Cost (ACY)" := "Single-Lvl Mfg. Ovhd Cost(ACY)";
     END;
 
+    [External]
     PROCEDURE CalcUnitCost@4();
     BEGIN
       "Unit Cost" := "Direct Cost" + "Indirect Cost";
     END;
 
+    [External]
     PROCEDURE CalcDiff@7(VAR InvtAdjmtEntryOrder@1000 : Record 5896;OnlyCostShares@1001 : Boolean);
     BEGIN
       IF NOT OnlyCostShares THEN BEGIN
@@ -341,42 +353,49 @@
       "Single-Lvl Mfg. Ovhd Cost(ACY)" := InvtAdjmtEntryOrder."Single-Lvl Mfg. Ovhd Cost(ACY)" - "Single-Lvl Mfg. Ovhd Cost(ACY)";
     END;
 
+    [External]
     PROCEDURE AddDirectCost@5(CostAmtLCY@1000 : Decimal;CostAmtACY@1001 : Decimal);
     BEGIN
       "Direct Cost" += CostAmtLCY;
       "Direct Cost (ACY)" += CostAmtACY;
     END;
 
+    [External]
     PROCEDURE AddIndirectCost@6(CostAmtLCY@1001 : Decimal;CostAmtACY@1000 : Decimal);
     BEGIN
       "Indirect Cost" += CostAmtLCY;
       "Indirect Cost (ACY)" += CostAmtACY;
     END;
 
+    [External]
     PROCEDURE AddSingleLvlMaterialCost@8(CostAmtLCY@1001 : Decimal;CostAmtACY@1000 : Decimal);
     BEGIN
       "Single-Level Material Cost" += CostAmtLCY;
       "Single-Lvl Material Cost (ACY)" += CostAmtACY;
     END;
 
+    [External]
     PROCEDURE AddSingleLvlCapacityCost@9(CostAmtLCY@1001 : Decimal;CostAmtACY@1000 : Decimal);
     BEGIN
       "Single-Level Capacity Cost" += CostAmtLCY;
       "Single-Lvl Capacity Cost (ACY)" += CostAmtACY;
     END;
 
+    [External]
     PROCEDURE AddSingleLvlSubcontrdCost@10(CostAmtLCY@1001 : Decimal;CostAmtACY@1000 : Decimal);
     BEGIN
       "Single-Level Subcontrd. Cost" += CostAmtLCY;
       "Single-Lvl Subcontrd Cost(ACY)" += CostAmtACY;
     END;
 
+    [External]
     PROCEDURE AddSingleLvlCapOvhdCost@11(CostAmtLCY@1001 : Decimal;CostAmtACY@1000 : Decimal);
     BEGIN
       "Single-Level Cap. Ovhd Cost" += CostAmtLCY;
       "Single-Lvl Cap. Ovhd Cost(ACY)" += CostAmtACY;
     END;
 
+    [External]
     PROCEDURE AddSingleLvlMfgOvhdCost@12(CostAmtLCY@1001 : Decimal;CostAmtACY@1000 : Decimal);
     BEGIN
       "Single-Level Mfg. Ovhd Cost" += CostAmtLCY;

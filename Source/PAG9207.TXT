@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -92,6 +92,7 @@
     { 2   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt eine Zeilenreferenznummer für die Analysezeile an.;
                            ENU=Specifies a row reference number for the analysis line.];
+                ApplicationArea=#SalesAnalysis;
                 SourceExpr="Row Ref. No.";
                 Style=Strong;
                 StyleExpr=Emphasize }
@@ -99,12 +100,14 @@
     { 4   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt eine Beschreibung für die Analysezeile an.;
                            ENU=Specifies a description for the analysis line.];
+                ApplicationArea=#SalesAnalysis;
                 SourceExpr=Description;
                 Style=Strong;
                 StyleExpr=Emphasize }
 
     { 9   ;2   ;Field     ;
                 Name=Field1;
+                ApplicationArea=#SalesAnalysis;
                 BlankZero=Yes;
                 SourceExpr=MatrixData[1];
                 AutoFormatType=10;
@@ -119,6 +122,7 @@
 
     { 11  ;2   ;Field     ;
                 Name=Field2;
+                ApplicationArea=#SalesAnalysis;
                 BlankZero=Yes;
                 SourceExpr=MatrixData[2];
                 AutoFormatType=10;
@@ -133,6 +137,7 @@
 
     { 13  ;2   ;Field     ;
                 Name=Field3;
+                ApplicationArea=#SalesAnalysis;
                 BlankZero=Yes;
                 SourceExpr=MatrixData[3];
                 AutoFormatType=10;
@@ -147,6 +152,7 @@
 
     { 15  ;2   ;Field     ;
                 Name=Field4;
+                ApplicationArea=#SalesAnalysis;
                 BlankZero=Yes;
                 SourceExpr=MatrixData[4];
                 AutoFormatType=10;
@@ -161,6 +167,7 @@
 
     { 17  ;2   ;Field     ;
                 Name=Field5;
+                ApplicationArea=#SalesAnalysis;
                 BlankZero=Yes;
                 SourceExpr=MatrixData[5];
                 AutoFormatType=10;
@@ -175,6 +182,7 @@
 
     { 19  ;2   ;Field     ;
                 Name=Field6;
+                ApplicationArea=#SalesAnalysis;
                 BlankZero=Yes;
                 SourceExpr=MatrixData[6];
                 AutoFormatType=10;
@@ -189,6 +197,7 @@
 
     { 21  ;2   ;Field     ;
                 Name=Field7;
+                ApplicationArea=#SalesAnalysis;
                 BlankZero=Yes;
                 SourceExpr=MatrixData[7];
                 AutoFormatType=10;
@@ -203,6 +212,7 @@
 
     { 31  ;2   ;Field     ;
                 Name=Field8;
+                ApplicationArea=#SalesAnalysis;
                 BlankZero=Yes;
                 SourceExpr=MatrixData[8];
                 AutoFormatType=10;
@@ -217,6 +227,7 @@
 
     { 29  ;2   ;Field     ;
                 Name=Field9;
+                ApplicationArea=#SalesAnalysis;
                 BlankZero=Yes;
                 SourceExpr=MatrixData[9];
                 AutoFormatType=10;
@@ -231,6 +242,7 @@
 
     { 27  ;2   ;Field     ;
                 Name=Field10;
+                ApplicationArea=#SalesAnalysis;
                 BlankZero=Yes;
                 SourceExpr=MatrixData[10];
                 AutoFormatType=10;
@@ -245,6 +257,7 @@
 
     { 25  ;2   ;Field     ;
                 Name=Field11;
+                ApplicationArea=#SalesAnalysis;
                 BlankZero=Yes;
                 SourceExpr=MatrixData[11];
                 AutoFormatType=10;
@@ -259,6 +272,7 @@
 
     { 61  ;2   ;Field     ;
                 Name=Field12;
+                ApplicationArea=#SalesAnalysis;
                 BlankZero=Yes;
                 SourceExpr=MatrixData[12];
                 AutoFormatType=10;
@@ -273,6 +287,7 @@
 
     { 71  ;2   ;Field     ;
                 Name=Field13;
+                ApplicationArea=#SalesAnalysis;
                 BlankZero=Yes;
                 SourceExpr=MatrixData[13];
                 AutoFormatType=10;
@@ -287,6 +302,7 @@
 
     { 69  ;2   ;Field     ;
                 Name=Field14;
+                ApplicationArea=#SalesAnalysis;
                 BlankZero=Yes;
                 SourceExpr=MatrixData[14];
                 AutoFormatType=10;
@@ -301,6 +317,7 @@
 
     { 67  ;2   ;Field     ;
                 Name=Field15;
+                ApplicationArea=#SalesAnalysis;
                 BlankZero=Yes;
                 SourceExpr=MatrixData[15];
                 AutoFormatType=10;
@@ -315,6 +332,7 @@
 
     { 65  ;2   ;Field     ;
                 Name=Field16;
+                ApplicationArea=#SalesAnalysis;
                 BlankZero=Yes;
                 SourceExpr=MatrixData[16];
                 AutoFormatType=10;
@@ -329,6 +347,7 @@
 
     { 63  ;2   ;Field     ;
                 Name=Field17;
+                ApplicationArea=#SalesAnalysis;
                 BlankZero=Yes;
                 SourceExpr=MatrixData[17];
                 AutoFormatType=10;
@@ -343,6 +362,7 @@
 
     { 23  ;2   ;Field     ;
                 Name=Field18;
+                ApplicationArea=#SalesAnalysis;
                 BlankZero=Yes;
                 SourceExpr=MatrixData[18];
                 AutoFormatType=10;
@@ -357,6 +377,7 @@
 
     { 59  ;2   ;Field     ;
                 Name=Field19;
+                ApplicationArea=#SalesAnalysis;
                 BlankZero=Yes;
                 SourceExpr=MatrixData[19];
                 AutoFormatType=10;
@@ -371,6 +392,7 @@
 
     { 57  ;2   ;Field     ;
                 Name=Field20;
+                ApplicationArea=#SalesAnalysis;
                 BlankZero=Yes;
                 SourceExpr=MatrixData[20];
                 AutoFormatType=10;
@@ -385,6 +407,7 @@
 
     { 55  ;2   ;Field     ;
                 Name=Field21;
+                ApplicationArea=#SalesAnalysis;
                 BlankZero=Yes;
                 SourceExpr=MatrixData[21];
                 AutoFormatType=10;
@@ -399,6 +422,7 @@
 
     { 53  ;2   ;Field     ;
                 Name=Field22;
+                ApplicationArea=#SalesAnalysis;
                 BlankZero=Yes;
                 SourceExpr=MatrixData[22];
                 AutoFormatType=10;
@@ -413,6 +437,7 @@
 
     { 51  ;2   ;Field     ;
                 Name=Field23;
+                ApplicationArea=#SalesAnalysis;
                 BlankZero=Yes;
                 SourceExpr=MatrixData[23];
                 AutoFormatType=10;
@@ -427,6 +452,7 @@
 
     { 49  ;2   ;Field     ;
                 Name=Field24;
+                ApplicationArea=#SalesAnalysis;
                 BlankZero=Yes;
                 SourceExpr=MatrixData[24];
                 AutoFormatType=10;
@@ -441,6 +467,7 @@
 
     { 47  ;2   ;Field     ;
                 Name=Field25;
+                ApplicationArea=#SalesAnalysis;
                 BlankZero=Yes;
                 SourceExpr=MatrixData[25];
                 AutoFormatType=10;
@@ -455,6 +482,7 @@
 
     { 45  ;2   ;Field     ;
                 Name=Field26;
+                ApplicationArea=#SalesAnalysis;
                 BlankZero=Yes;
                 SourceExpr=MatrixData[26];
                 AutoFormatType=10;
@@ -469,6 +497,7 @@
 
     { 43  ;2   ;Field     ;
                 Name=Field27;
+                ApplicationArea=#SalesAnalysis;
                 BlankZero=Yes;
                 SourceExpr=MatrixData[27];
                 AutoFormatType=10;
@@ -483,6 +512,7 @@
 
     { 41  ;2   ;Field     ;
                 Name=Field28;
+                ApplicationArea=#SalesAnalysis;
                 BlankZero=Yes;
                 SourceExpr=MatrixData[28];
                 AutoFormatType=10;
@@ -497,6 +527,7 @@
 
     { 39  ;2   ;Field     ;
                 Name=Field29;
+                ApplicationArea=#SalesAnalysis;
                 BlankZero=Yes;
                 SourceExpr=MatrixData[29];
                 AutoFormatType=10;
@@ -511,6 +542,7 @@
 
     { 37  ;2   ;Field     ;
                 Name=Field30;
+                ApplicationArea=#SalesAnalysis;
                 BlankZero=Yes;
                 SourceExpr=MatrixData[30];
                 AutoFormatType=10;
@@ -525,6 +557,7 @@
 
     { 35  ;2   ;Field     ;
                 Name=Field31;
+                ApplicationArea=#SalesAnalysis;
                 BlankZero=Yes;
                 SourceExpr=MatrixData[31];
                 AutoFormatType=10;
@@ -539,6 +572,7 @@
 
     { 33  ;2   ;Field     ;
                 Name=Field32;
+                ApplicationArea=#SalesAnalysis;
                 BlankZero=Yes;
                 SourceExpr=MatrixData[32];
                 AutoFormatType=10;
@@ -632,6 +666,7 @@
       Field31Style@1051 : Text INDATASET;
       Field32Style@1050 : Text INDATASET;
 
+    [External]
     PROCEDURE Load@1(AnalysisColumn1@1000 : Record 7118;MatrixColumnCaptions1@1001 : ARRAY [32] OF Text[1024];FirstLineNo1@1005 : Integer;LastLineNo1@1004 : Integer);
     BEGIN
       AnalysisColumn.COPY(AnalysisColumn1);
@@ -672,6 +707,7 @@
       AnalysisReportMgt.CalcCell(Rec,AnalysisColumn2,TRUE);
     END;
 
+    [External]
     PROCEDURE SetVisible@8();
     BEGIN
       Field1Visible := MatrixColumnCaptions[1] <> '';
@@ -708,6 +744,7 @@
       Field32Visible := MatrixColumnCaptions[32] <> '';
     END;
 
+    [External]
     PROCEDURE GetMatrixDimension@5() : Integer;
     BEGIN
       EXIT(ARRAYLEN(MatrixColumnCaptions));

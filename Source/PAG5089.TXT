@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=21.12.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00.00.19846;
   }
   PROPERTIES
   {
@@ -28,6 +28,7 @@
                                  ENU=Interaction Log E&ntry];
                       ToolTipML=[DEU=Zeigt eine Liste der Aktivitäten an, die Sie protokolliert haben, z. B. wenn Sie eine Aktivität erstellen, ein Deckblatt oder einen Auftrag drucken usw.;
                                  ENU=View a list of the interactions that you have logged, for example, when you create an interaction, print a cover sheet, a sales order, and so on.];
+                      ApplicationArea=#Advanced;
                       RunObject=Page 5076;
                       RunPageView=SORTING(Campaign No.,Campaign Entry No.);
                       RunPageLink=Campaign No.=FIELD(Campaign No.),
@@ -44,6 +45,7 @@
                                  ENU=Switch Check&mark in Canceled];
                       ToolTipML=[DEU=Ändert Datensätze mit einem Kennzeichen in "Storniert".;
                                  ENU=Change records that have a checkmark in Canceled.];
+                      ApplicationArea=#Advanced;
                       Image=ReopenCancelled;
                       OnAction=BEGIN
                                  ToggleCanceledCheckmark;
@@ -60,38 +62,45 @@
                 GroupType=Repeater }
 
     { 6   ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt die Nummer des Postens an. Dieses Feld wird automatisch ausgefüllt, wenn ein neuer Posten erstellt wird.;
-                           ENU=Specifies the number of the entry. The program automatically fills in this field when a new entry is created.];
+                ToolTipML=[DEU=Gibt die Nummer des Postens an, die ihm bei seiner Erstellung aus der angegebenen Nummernserie zugewiesen wurde.;
+                           ENU=Specifies the number of the entry, as assigned from the specified number series when the entry was created.];
+                ApplicationArea=#RelationshipMgmt;
                 SourceExpr="Entry No." }
 
     { 21  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt an, dass der Posten storniert wurde.;
                            ENU=Specifies that the entry has been canceled.];
+                ApplicationArea=#RelationshipMgmt;
                 SourceExpr=Canceled }
 
     { 2   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt das Datum an, an dem der Kampagnenposten erfasst wurde. Dieses Feld kann nicht bearbeitet werden.;
                            ENU=Specifies the date the campaign entry was recorded. The field is not editable.];
+                ApplicationArea=#RelationshipMgmt;
                 SourceExpr=Date }
 
     { 4   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Beschreibung des Kampagnenpostens an.;
                            ENU=Specifies the description of the campaign entry.];
+                ApplicationArea=#RelationshipMgmt;
                 SourceExpr=Description }
 
     { 8   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Kosten des Kampagnenpostens an. Dieses Feld kann nicht bearbeitet werden.;
                            ENU=Specifies the cost of the campaign entry. The field is not editable.];
+                ApplicationArea=#RelationshipMgmt;
                 SourceExpr="Cost (LCY)" }
 
     { 10  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Dauer der Aktion an, die mit dem Kampagnenposten verbunden ist. Dieses Feld kann nicht bearbeitet werden.;
                            ENU=Specifies the duration of the action linked to the campaign entry. The field is not editable.];
+                ApplicationArea=#RelationshipMgmt;
                 SourceExpr="Duration (Min.)" }
 
     { 12  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Anzahl der Aktivitäten an, die innerhalb dieses Kampagnenpostens erstellt wurden. Dieses Feld kann nicht bearbeitet werden.;
                            ENU=Specifies the number of interactions created as part of the campaign entry. The field is not editable.];
+                ApplicationArea=#RelationshipMgmt;
                 SourceExpr="No. of Interactions" }
 
     { 1900000007;0;Container;

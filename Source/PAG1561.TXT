@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=27.10.17;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00.00.18976;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -77,6 +77,7 @@
     VAR
       ObjectOptions@1000 : Record 2000000196;
 
+    [Internal]
     PROCEDURE GetObjectOptions@11(VAR ObjectOptionsToReturn@1000 : Record 2000000196);
     BEGIN
       ObjectOptionsToReturn := ObjectOptions;

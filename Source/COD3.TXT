@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=15.09.15;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW19.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -36,6 +36,7 @@
       AccNo@1008 : ARRAY [10] OF Code[20];
       i@1009 : Integer;
 
+    [External]
     PROCEDURE Indent@1();
     BEGIN
       Window.OPEN(Text004);
@@ -50,7 +51,8 @@
                 ERROR(
                   Text005,
                   "No.");
-              Totaling := AccNo[i] + '..' + "No.";
+              IF Totaling = '' THEN
+                Totaling := AccNo[i] + '..' + "No.";
               i := i - 1;
             END;
 
@@ -66,6 +68,7 @@
       Window.CLOSE;
     END;
 
+    [External]
     PROCEDURE RunICAccountIndent@4();
     BEGIN
       IF NOT

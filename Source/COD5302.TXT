@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.08.17;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00.00.18197;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -37,6 +37,7 @@
       EXIT(Counter - 1);
     END;
 
+    [External]
     PROCEDURE GetSubStrByNo@24(Number@1000 : Integer;CommaString@1001 : Text) SelectedStr : Text;
     VAR
       SubStrQuantity@1002 : Integer;
@@ -62,6 +63,7 @@
       UNTIL Counter = Number;
     END;
 
+    [External]
     PROCEDURE EvaluateTextToFieldRef@12(InputText@1001 : Text;VAR FieldRef@1000 : FieldRef;ToValidate@1002 : Boolean) : Boolean;
     VAR
       GUIDVar@1006 : GUID;
@@ -231,6 +233,7 @@
       EXIT(TRUE);
     END;
 
+    [External]
     PROCEDURE TextToOptionValue@9(InputText@1000 : Text;OptionString@1001 : Text) : Integer;
     VAR
       IntVar@1003 : Integer;
@@ -255,26 +258,31 @@
       EXIT(IntVar);
     END;
 
+    [External]
     PROCEDURE TextToInteger@8(InputText@1000 : Text;VAR IntVar@1001 : Integer) IsConverted : Boolean;
     BEGIN
       IsConverted := EVALUATE(IntVar,InputText);
     END;
 
+    [External]
     PROCEDURE TextToBigInteger@22(InputText@1000 : Text;VAR BigIntVar@1001 : BigInteger) IsConverted : Boolean;
     BEGIN
       IsConverted := EVALUATE(BigIntVar,InputText);
     END;
 
+    [External]
     PROCEDURE TextToBoolean@18(InputText@1000 : Text;VAR BoolVar@1001 : Boolean) IsConverted : Boolean;
     BEGIN
       IsConverted := EVALUATE(BoolVar,InputText);
     END;
 
+    [External]
     PROCEDURE TextToGUID@21(InputText@1000 : Text;VAR GUIDVar@1001 : GUID) IsConverted : Boolean;
     BEGIN
       IsConverted := EVALUATE(GUIDVar,InputText);
     END;
 
+    [External]
     PROCEDURE TextToDecimal@10(InputText@1000 : Text;VAR DecVar@1004 : Decimal) IsConverted : Boolean;
     VAR
       PartArray@1003 : ARRAY [2] OF Text;
@@ -379,6 +387,7 @@
       TimeVar := DT2TIME(DateTimeVar);
     END;
 
+    [External]
     PROCEDURE TextToDateTime@16(InputText@1000 : Text;VAR DateTimeVar@1001 : DateTime) IsConverted : Boolean;
     VAR
       DateVar@1002 : Date;
@@ -400,6 +409,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE TextToDuration@20(InputText@1000 : Text;VAR DurationVar@1002 : Duration) IsConverted : Boolean;
     VAR
       Millisec@1001 : BigInteger;
@@ -412,17 +422,20 @@
       IsConverted := TRUE;
     END;
 
+    [External]
     PROCEDURE TextToDateFormula@27(InputText@1000 : Text;VAR DateFormulaVar@1001 : DateFormula) IsConverted : Boolean;
     BEGIN
       IsConverted := EVALUATE(DateFormulaVar,InputText);
     END;
 
+    [External]
     PROCEDURE OptionValueToText@11(InputInteger@1000 : Integer;OptionString@1001 : Text) OutputText : Text;
     BEGIN
       IF (InputInteger >= 0) AND (InputInteger <= GetOptionsQuantity(OptionString)) THEN
         OutputText := SELECTSTR(InputInteger + 1,OptionString);
     END;
 
+    [Internal]
     PROCEDURE FieldOptionValueToText@26(InputInteger@1000 : Integer;OptionRecordId@1001 : Integer;OptionFieldId@1002 : Integer) OutputText : Text;
     VAR
       OptionString@1003 : Text;
@@ -432,6 +445,7 @@
         OutputText := SELECTSTR(InputInteger + 1,OptionString);
     END;
 
+    [External]
     PROCEDURE EvaluateOptionField@3(FieldRef@1000 : FieldRef;VAR ValueToEvaluate@1002 : Text) : Boolean;
     VAR
       IntValue@1001 : Integer;
@@ -442,6 +456,7 @@
       EXIT(IntValue <> -1);
     END;
 
+    [External]
     PROCEDURE EvaluateFilterOptionField@2(FieldRef@1000 : FieldRef;VAR FilterValueToEvaluate@1002 : Text;ReplaceOptionsWithValues@1009 : Boolean) Asserted : Boolean;
     VAR
       AssertedOption@1004 : Text;
@@ -567,22 +582,26 @@
       END;
     END;
 
+    [External]
     PROCEDURE TruncateString@1(VAR InputString@1000 : Text;NewLength@1001 : Integer);
     BEGIN
       IF STRLEN(InputString) > NewLength THEN
         InputString := PADSTR(InputString,NewLength);
     END;
 
+    [External]
     PROCEDURE SetTimeFormat@4(InTime@1000 : Time) OutTime : Text;
     BEGIN
       OutTime := CONVERTSTR(FORMAT(InTime,0,'<Hours24,2>:<Minutes,2>:<Seconds,2>'),' ','0');
     END;
 
+    [External]
     PROCEDURE SetDateFormat@14(InDate@1000 : Date) OutDate : Text;
     BEGIN
       OutDate := FORMAT(InDate,0,'<Month,2>/<Day,2>/<Year4>');
     END;
 
+    [External]
     PROCEDURE SetDateTimeFormat@68(InDateTime@1000 : DateTime) OutDateTime : Text;
     BEGIN
       IF InDateTime = 0DT THEN
@@ -591,6 +610,7 @@
         OutDateTime := SetDateFormat(DT2DATE(InDateTime)) + ' ' + SetTimeFormat(DT2TIME(InDateTime));
     END;
 
+    [External]
     PROCEDURE SetDecimalFormat@46(InDecimal@1000 : Decimal) OutDecimal : Text;
     BEGIN
       OutDecimal := FORMAT(InDecimal,0,'<Sign>') + FORMAT(InDecimal,0,'<Integer>');
@@ -601,6 +621,7 @@
         OutDecimal := OutDecimal + '.0';
     END;
 
+    [External]
     PROCEDURE SetBoolFormat@17(InBoolean@1000 : Boolean) OutBoolean : Text;
     BEGIN
       IF InBoolean THEN
@@ -609,6 +630,7 @@
         OutBoolean := '0';
     END;
 
+    [Internal]
     PROCEDURE PrepareFieldValueForXML@5(FldRef@1000 : FieldRef) OutText : Text;
     VAR
       RecID@1003 : RecordID;
@@ -681,6 +703,7 @@
       END;
     END;
 
+    [Internal]
     PROCEDURE SetValueFormat@6(FormattedValue@1000 : Text;FldRef@1001 : FieldRef) OutText : Text;
     VAR
       RecID@1011 : RecordID;
@@ -737,6 +760,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE HandleFilterChars@36(InputText@1000 : Text;MaxLength@1001 : Integer) : Text;
     VAR
       Pos@1002 : Integer;
@@ -759,6 +783,7 @@
       EXIT(InputText);
     END;
 
+    [External]
     PROCEDURE ReplaceFilterChars@23(InputString@1000 : Text) Result : Text;
     BEGIN
       Result := CONVERTSTR(InputString,'@()<>&|="''','??????????');
@@ -767,6 +792,7 @@
       EXIT(Result);
     END;
 
+    [External]
     PROCEDURE LocalDT2UTC@39(LocalDT@1000 : DateTime) UTC : DateTime;
     BEGIN
       IF LocalDT <> 0DT THEN
@@ -775,7 +801,8 @@
         UTC := 0DT;
     END;
 
-    LOCAL PROCEDURE UTC2LocalDT@43(UTC@1000 : DateTime) LocalDT : DateTime;
+    [External]
+    PROCEDURE UTC2LocalDT@43(UTC@1000 : DateTime) LocalDT : DateTime;
     VAR
       UTCDifference@1019 : Duration;
     BEGIN
@@ -786,6 +813,7 @@
         LocalDT := 0DT;
     END;
 
+    [External]
     PROCEDURE UTCString2LocalDT@45(UTCString@1000 : Text) ResultDT : DateTime;
     VAR
       UTC@1018 : DateTime;

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -405,7 +405,7 @@
                                                    OptionCaptionML=[DEU=Manuell,Vorwärts,Rückwärts;
                                                                     ENU=Manual,Forward,Backward];
                                                    OptionString=Manual,Forward,Backward }
-    { 80  ;   ;No. Series          ;Code10        ;TableRelation="No. Series";
+    { 80  ;   ;No. Series          ;Code20        ;TableRelation="No. Series";
                                                    CaptionML=[DEU=Nummernserie;
                                                               ENU=No. Series];
                                                    Editable=No }
@@ -416,7 +416,7 @@
                                                    CaptionML=[DEU=Gemeinkostensatz;
                                                               ENU=Overhead Rate];
                                                    AutoFormatType=2 }
-    { 82  ;   ;Gen. Prod. Posting Group;Code10    ;TableRelation="Gen. Product Posting Group";
+    { 82  ;   ;Gen. Prod. Posting Group;Code20    ;TableRelation="Gen. Product Posting Group";
                                                    CaptionML=[DEU=Produktbuchungsgruppe;
                                                               ENU=Gen. Prod. Posting Group] }
     { 83  ;   ;County              ;Text30        ;CaptionML=[DEU=Bundesregion;
@@ -563,6 +563,7 @@
       Text010@1023 : TextConst '@@@="%1 = Table caption; %2 = Field Value; %3 = Table Caption";DEU=Sie können %1 %2 nicht löschen, da diesem mindestens eine %3 zugeordnet ist.;ENU=You cannot delete %1 %2 because there is at least one %3 associated with it.';
       Text011@1025 : TextConst 'DEU=Wenn Sie ''%1'' ändern, werden alle Lagerplatzcodes für ''%2'' und zugehörigen Elemente vom Typ ''%3'' entfernt. Möchten Sie den Vorgang wirklich fortsetzen?;ENU=If you change the %1, then all bin codes on the %2 and related %3 will be removed. Are you sure that you want to continue?';
 
+    [External]
     PROCEDURE AssistEdit@2(OldWorkCenter@1000 : Record 99000754) : Boolean;
     BEGIN
       WITH WorkCenter DO BEGIN
@@ -604,6 +605,7 @@
       EXIT(AutoUpdate);
     END;
 
+    [External]
     PROCEDURE GetBinCode@9(UseFlushingMethod@1000 : Boolean;FlushingMethod@1001 : 'Manual,Forward,Backward,Pick + Forward,Pick + Backward') : Code[20];
     BEGIN
       IF NOT UseFlushingMethod THEN

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -27,6 +27,7 @@
                                  ENU=Beginning Text];
                       ToolTipML=[DEU=Definieren Sie einen Vortext für jede Zinskondition. Der Text wird dann auf die Zinsrechnung gedruckt.;
                                  ENU=Define a beginning text for each finance charge term. The text will then be printed on the finance charge memo.];
+                      ApplicationArea=#Basic,#Suite;
                       RunObject=Page 445;
                       RunPageLink=Fin. Charge Terms Code=FIELD(Code),
                                   Position=CONST(Beginning);
@@ -37,6 +38,7 @@
                                  ENU=Ending Text];
                       ToolTipML=[DEU=Definieren Sie einen Nachtext für jede Zinskondition. Der Text wird dann auf die Zinsrechnung gedruckt.;
                                  ENU=Define an ending text for each finance charge term. The text will then be printed on the finance charge memo.];
+                      ApplicationArea=#Basic,#Suite;
                       RunObject=Page 445;
                       RunPageLink=Fin. Charge Terms Code=FIELD(Code),
                                   Position=CONST(Ending);
@@ -47,6 +49,7 @@
                                  ENU=C&urrencies];
                       ToolTipML=[DEU=Richten Sie Zinskonditionen in Fremdwährungen ein. Sie können mit dieser Tabelle z. B. Zinskonditionen mit einer zusätzlichen Gebühr von FRF 100 einrichten.;
                                  ENU=Set up finance charge terms in foreign currencies. For example, you can use this table to set up finance charge terms with an additional fee of FRF 100.];
+                      ApplicationArea=#Basic,#Suite;
                       RunObject=Page 477;
                       RunPageLink=Fin. Charge Terms Code=FIELD(Code);
                       Image=Currency }
@@ -63,82 +66,98 @@
     { 6   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt einen Code für die Zinskonditionen an.;
                            ENU=Specifies a code for the finance charge terms.];
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr=Code }
 
     { 8   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt eine Beschreibung für die Zinskonditionen an.;
                            ENU=Specifies a description of the finance charge terms.];
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr=Description }
 
     { 10  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt an, welche Posten in die Zinsberechnung von Zinsrechnungen aufgenommen werden sollen.;
                            ENU=Specifies which entries should be used in interest calculation on finance charge memos.];
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr="Interest Calculation" }
 
     { 32  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Zinsberechnungsmethode für diese Zinskonditionen an.;
                            ENU=Specifies the interest calculation method for this set of finance charge terms.];
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr="Interest Calculation Method" }
 
     { 12  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Prozentsatz an, der verwendet werden soll, um Zinsen für diesen Zinsrechnungscode zu berechnen.;
                            ENU=Specifies the percentage to use to calculate interest for this finance charge code.];
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr="Interest Rate" }
 
     { 14  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Periode an, für die der Zinssatz gelten soll. Geben Sie die Anzahl der Tage in der Periode ein.;
                            ENU=Specifies the period that the interest rate applies to. Enter the number of days in the period.];
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr="Interest Period (Days)" }
 
     { 16  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt einen Mindestbetrag für Zinsen in MW an.;
                            ENU=Specifies a minimum interest charge in LCY.];
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr="Minimum Amount (LCY)" }
 
     { 5   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt eine Gebühr in MW an.;
                            ENU=Specifies a fee amount in LCY.];
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr="Additional Fee (LCY)" }
 
     { 24  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Länge der Toleranzperiode für diese Zinskonditionen an.;
                            ENU=Specifies the grace period length for this set of finance charge terms.];
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr="Grace Period" }
 
     { 26  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt eine Formel an, die bestimmt, wie das Fälligkeitsdatum der Zinsrechnung berechnet werden soll.;
                            ENU=Specifies a formula that determines how to calculate the due date of the finance charge memo.];
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr="Due Date Calculation" }
 
     { 30  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt eine Beschreibung an, die in den Zinsrechnungszeilen im Feld "Beschreibung" verwendet werden soll.;
                            ENU=Specifies a description to be used in the Description field on the finance charge memo lines.];
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr="Line Description" }
 
     { 18  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt an, ob die auf der Zinsrechnung aufgeführten Zinsen bei deren Registrierung auf die Sach- und die Debitorenkonten gebucht werden sollen.;
                            ENU=Specifies whether or not interest listed on the finance charge memo should be posted to the general ledger and customer accounts when the finance charge memo is issued.];
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr="Post Interest" }
 
     { 28  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt an, ob auf der Zinsrechnung aufgeführte Gebühren bei deren Registrierung auf die Sach- und die Debitorenkonten gebucht werden sollen.;
                            ENU=Specifies whether or not any additional fee listed on the finance charge memo should be posted to the general ledger and customer accounts when the memo is issued.];
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr="Post Additional Fee" }
 
     { 1000;2   ;Field     ;
                 ToolTipML=[DEU=Gibt an, dass Gebühren in die Zinsberechnung einbezogen werden.;
                            ENU=Specifies that any additional fees are included in the interest calculation for the finance charge.];
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr="Add. Line Fee in Interest" }
 
     { 1900000007;0;Container;
                 ContainerType=FactBoxArea }
 
     { 1900383207;1;Part   ;
+                ApplicationArea=#Basic,#Suite;
                 Visible=FALSE;
                 PartType=System;
                 SystemPartID=RecordLinks }
 
     { 1905767507;1;Part   ;
+                ApplicationArea=#Basic,#Suite;
                 Visible=FALSE;
                 PartType=System;
                 SystemPartID=Notes }

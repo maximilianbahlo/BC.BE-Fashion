@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00,NAVDACH10.00;
+    Version List=NAVW111.00,NAVDACH11.00;
   }
   PROPERTIES
   {
@@ -28,6 +28,7 @@
       DepreciationCalc@1009 : Codeunit 5616;
       ExclReclEntries@1140000 : Boolean;
 
+    [External]
     PROCEDURE GetLastDate@2(FANo@1000 : Code[20];PostingType@1001 : Integer;EndingDate@1002 : Date;DeprBookCode@1003 : Code[10];GLEntry@1004 : Boolean) : Date;
     VAR
       FirstLast@1005 : Text[1];
@@ -89,6 +90,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE CalcFAPostedAmount@1(FANo@1000 : Code[20];PostingType@1001 : Integer;Period@1002 : 'Before Starting Date,Net Change,at Ending Date';StartingDate@1003 : Date;EndingDate@1004 : Date;DeprBookCode@1005 : Code[10];BeforeAmount@1006 : Decimal;UntilAmount@1007 : Decimal;OnlyReclassified@1008 : Boolean;OnlyBookValue@1009 : Boolean) : Decimal;
     BEGIN
       IF PostingType = 0 THEN
@@ -167,6 +169,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE CalcGLPostedAmount@5(FANo@1000 : Code[20];PostingType@1001 : Integer;Period@1002 : ' ,Disposal,Bal. Disposal';StartingDate@1003 : Date;EndingDate@1004 : Date;DeprBookCode@1005 : Code[10]) : Decimal;
     BEGIN
       CLEARALL;
@@ -207,6 +210,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE AppendFAPostingFilter@4(VAR FA@1000 : Record 5600;StartingDate@1001 : Date;EndingDate@1002 : Date);
     BEGIN
       IF (StartingDate = 0D) AND (EndingDate = 0D) THEN
@@ -220,6 +224,7 @@
           FA.SETFILTER("FA Posting Date Filter",'%1..%2',StartingDate,EndingDate);
     END;
 
+    [External]
     PROCEDURE AppendPostingDateFilter@7(VAR FAFilter@1000 : Text;StartingDate@1001 : Date;EndingDate@1002 : Date);
     VAR
       PostingDateFilter@1003 : Text[50];
@@ -231,6 +236,7 @@
         FAFilter := FAFilter + STRSUBSTNO('%1 %2',',',PostingDateFilter);
     END;
 
+    [External]
     PROCEDURE ValidateDates@3(StartingDate@1000 : Date;EndingDate@1001 : Date);
     BEGIN
       IF (EndingDate = 0D) OR (StartingDate <= 01010000D) THEN
@@ -243,6 +249,7 @@
         ERROR(Text003);
     END;
 
+    [External]
     PROCEDURE ValidateDeprDates@6(StartingDate@1000 : Date;EndingDate@1001 : Date);
     BEGIN
       IF (EndingDate = 0D) OR (StartingDate <= 01010000D) THEN
@@ -255,6 +262,7 @@
         ERROR(Text003);
     END;
 
+    [External]
     PROCEDURE SetFAPostingGroup@8(VAR FA2@1000 : Record 5600;DeprBookCode@1001 : Code[10]);
     VAR
       FA@1002 : Record 5600;

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.08.17;
+    Date=21.12.17;
     Time=12:00:00;
-    Version List=NAVW110.00.00.18197;
+    Version List=NAVW111.00.00.19846;
   }
   PROPERTIES
   {
@@ -18,6 +18,10 @@
     OnInit=BEGIN
              JobSimplificationAvailable := IsJobSimplificationAvailable;
            END;
+
+    OnOpenPage=BEGIN
+                 SetNoFieldVisible;
+               END;
 
     ActionList=ACTIONS
     {
@@ -35,7 +39,9 @@
                       ToolTipML=[DEU=Zeigt alle Planungszeilen für das Projekt an. Mithilfe dieses Fensters planen Sie, welche Artikel, Ressourcen und Aufwands-Finanzbuchhaltungsposten für ein Projekt verwendet werden sollen (Budget). Sie können aber auch angeben, was tatsächlich mit dem Debitor als für das Projekt zahlbar vereinbart wurde (Fakturierbar).;
                                  ENU=View all planning lines for the job. You use this window to plan what items, resources, and general ledger expenses that you expect to use on a job (Budget) or you can specify what you actually agreed with your customer that he should pay for the job (Billable).];
                       ApplicationArea=#Jobs;
+                      Promoted=Yes;
                       Image=JobLines;
+                      PromotedCategory=Process;
                       OnAction=VAR
                                  JobPlanningLine@1001 : Record 1003;
                                  JobPlanningLines@1000 : Page 1007;
@@ -54,8 +60,8 @@
                       ShortCutKey=Shift+Ctrl+D;
                       CaptionML=[DEU=&Dimensionen;
                                  ENU=&Dimensions];
-                      ToolTipML=[DEU=Zeigt die Vorgabedimensionen dieses Projekts an.;
-                                 ENU=View this job's default dimensions.];
+                      ToolTipML=[DEU=Zeigt Dimensionen an oder bearbeitet sie, wie etwa Bereich, Projekt oder Abteilung, die Sie Buch.-Blattzeilen zuweisen können, um die Kosten zu verteilen und die Transaktionshistorie zu analysieren.;
+                                 ENU=View or edit dimensions, such as area, project, or department, that you can assign to journal lines to distribute costs and analyze transaction history.];
                       ApplicationArea=#Jobs;
                       RunObject=Page 540;
                       RunPageLink=Table ID=CONST(167),
@@ -77,8 +83,9 @@
       { 62      ;2   ;Action    ;
                       CaptionML=[DEU=Be&merkungen;
                                  ENU=Co&mments];
-                      ToolTipML=[DEU=Zeigt die Bemerkungen für dieses Projekt an.;
-                                 ENU=View the comment sheet for this job.];
+                      ToolTipML=[DEU=Zeigen Sie Bemerkungen an, oder fügen Sie sie dem Datensatz hinzu.;
+                                 ENU=View or add comments for the record.];
+                      ApplicationArea=#Advanced;
                       RunObject=Page 124;
                       RunPageLink=Table Name=CONST(Job),
                                   No.=FIELD(No.);
@@ -366,10 +373,12 @@
                            ENU=General] }
 
     { 2   ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt die Nummer für das Projekt an. Sie können eine der folgenden Methoden zum Eingeben der Nummer verwenden:;
-                           ENU=Specifies the number for the job. You can use one of the following methods to fill in the number:];
-                ApplicationArea=#Jobs;
+                ToolTipML=[DEU=Gibt die Nummer des beteiligten Postens oder Datensatz entsprechend der festgelegten Nummernserie an.;
+                           ENU=Specifies the number of the involved entry or record, according to the specified number series.];
+                ApplicationArea=#All;
                 SourceExpr="No.";
+                Importance=Additional;
+                Visible=NoFieldVisible;
                 OnAssistEdit=BEGIN
                                IF AssistEdit(xRec) THEN
                                  CurrPage.UPDATE;
@@ -383,8 +392,8 @@
                 SourceExpr=Description }
 
     { 32  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt die Nummer des Debitors an, dem das Projekt in Rechnung gestellt werden soll.;
-                           ENU=Specifies the number of the customer that the job should be billed to.];
+                ToolTipML=[DEU=Gibt die Nummer des Debitors an, der für den Auftrag zahlt.;
+                           ENU=Specifies the number of the customer who pays for the job.];
                 ApplicationArea=#Jobs;
                 SourceExpr="Bill-to Customer No.";
                 Importance=Promoted;
@@ -395,77 +404,77 @@
                 ShowMandatory=TRUE }
 
     { 96  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt die Nummer des Kontakts an, an den die Rechnung gesendet wird.;
-                           ENU=Specifies the number of the contact that the invoice will be sent to.];
+                ToolTipML=[DEU=Gibt die Nummer der Kontaktperson des Debitors an der Rechnungsanschrift an.;
+                           ENU=Specifies the number of the contact person at the customer's billing address.];
                 ApplicationArea=#Jobs;
                 SourceExpr="Bill-to Contact No." }
 
     { 8   ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt den Namen des Debitors an, der dem aktuellen Projekt im Feld "Rech. an Deb.-Nr." zugewiesen wurde.;
-                           ENU=Specifies the name of the Bill-to Customer, which you assigned to the current job, in the Bill-to Customer No. field. field.];
+                ToolTipML=[DEU=Gibt den Namen des Debitors an, der für den Auftrag zahlt.;
+                           ENU=Specifies the name of the customer who pays for the job.];
                 ApplicationArea=#Jobs;
                 SourceExpr="Bill-to Name";
                 Importance=Promoted }
 
     { 45  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt die Adresse des Debitors an, der dem aktuellen Projekt im Feld "Rech. an Deb.-Nr." zugewiesen wurde.;
-                           ENU=Specifies the address of the Bill-to Customer, which you assigned to the current job, in the Bill-to Customer No. field. field.];
+                ToolTipML=[DEU=Gibt die Adresse des Debitors an, an den Sie die Rechnung senden.;
+                           ENU=Specifies the address of the customer to whom you will send the invoice.];
                 ApplicationArea=#Jobs;
                 SourceExpr="Bill-to Address";
                 Importance=Additional }
 
     { 47  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt die zusätzliche Adresse des Debitors an, der dem aktuellen Projekt im Feld "Rech. an Deb.-Nr." zugewiesen wurde.;
-                           ENU=Specifies the additional address of the Bill-to Customer, which you assigned to the current job, in the Bill-to Customer No. field. field.];
+                ToolTipML=[DEU=Gibt eine zusätzliche Zeile der Adresse an.;
+                           ENU=Specifies an additional line of the address.];
                 ApplicationArea=#Jobs;
                 SourceExpr="Bill-to Address 2";
                 Importance=Additional }
 
     { 55  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt die PLZ des Debitors an, der dem aktuellen Projekt im Feld "Rech. an Deb.-Nr." zugewiesen wurde.;
-                           ENU=Specifies the post code of the Bill-to Customer, which you assigned to the current job, in the Bill-to Customer No. field. field.];
+                ToolTipML=[DEU=Gibt die Postleitzahl des Debitors an, der für den Auftrag zahlt.;
+                           ENU=Specifies the postal code of the customer who pays for the job.];
                 ApplicationArea=#Jobs;
                 SourceExpr="Bill-to Post Code";
                 Importance=Additional }
 
     { 49  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt den Ort des Debitors an, der dem aktuellen Projekt im Feld "Rech. an Deb.-Nr." zugewiesen wurde.;
-                           ENU=Specifies the City of the Bill-to Customer, which you assigned to the current job, in the Bill-to Customer No. field. field.];
+                ToolTipML=[DEU=Gibt den Ort der Adresse an.;
+                           ENU=Specifies the city of the address.];
                 ApplicationArea=#Jobs;
                 SourceExpr="Bill-to City";
                 Importance=Additional }
 
     { 43  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt den Länder-/Regionscode des Debitors an, der dem aktuellen Projekt im Feld "Rech. an Deb.-Nr." zugewiesen wurde.;
-                           ENU=Specifies the country/region code of the Bill-to Customer, which you assigned to the current job, in the Bill-to Customer No. field. field.];
+                ToolTipML=[DEU=Gibt den Länder-/Regionscode der Rechnungsadresse des Debitors an.;
+                           ENU=Specifies the country/region code of the customer's billing address.];
                 ApplicationArea=#Jobs;
                 SourceExpr="Bill-to Country/Region Code";
                 Importance=Additional }
 
     { 51  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt den Namen der Kontaktperson an, die Sie im Feld "Rech. an Kontaktnr." eingegeben haben.;
-                           ENU=Specifies the name of the contact person that you entered in the Bill-to Contact No. field. field.];
+                ToolTipML=[DEU=Gibt den Namen der Kontaktperson beim Debitor an, der für den Auftrag zahlt.;
+                           ENU=Specifies the name of the contact person at the customer who pays for the job.];
                 ApplicationArea=#Jobs;
                 SourceExpr="Bill-to Contact";
                 Importance=Additional }
 
     { 10  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt den zusätzlichen Namen für das Projekt an. Das Feld wird für Suchvorgänge verwendet.;
-                           ENU=Specifies the additional name for the job. The field is used for searching purposes.];
-                ApplicationArea=#Jobs;
+                ToolTipML=[DEU=Gibt eine zusätzliche Beschreibung für den Auftrag für Suchvorgänge an.;
+                           ENU=Specifies an additional description of the job for searching purposes.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Search Description";
                 Importance=Additional }
 
     { 6   ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt den Namen des Projektverantwortlichen an. Sie können einen Namen aus der im Fenster "Ressourcenübersicht" verfügbaren Liste der Ressourcen auswählen. Der Name wird aus dem Feld "Nr." in der Tabelle "Ressource" übernommen. Sie können das Feld auswählen, um eine Ressourcenübersicht anzuzeigen.;
-                           ENU=Specifies the name of the person responsible for the job. You can select a name from the list of resources available in the Resource List window. The name is copied from the No. field in the Resource table. You can choose the field to see a list of resources.];
+                ToolTipML=[DEU=Gibt die Person in Ihrem Unternehmen an, die für den Auftrag verantwortlich ist.;
+                           ENU=Specifies the person at your company who is responsible for the job.];
                 ApplicationArea=#Jobs;
                 SourceExpr="Person Responsible";
                 Importance=Promoted }
 
     { 12  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt den Sperrstatus für mit dem Projekt verbundene Aktionen an.;
-                           ENU=Specifies the blocking status for actions related to the job.];
+                ToolTipML=[DEU=Gibt an, dass der dazugehörige Datensatz nicht in Transaktionen gebucht werden kann, weil er gesperrt ist, z. B. ein Debitor, der als zahlungsunfähig deklariert wurde, oder ein Artikel, der sich in Quarantäne befindet.;
+                           ENU=Specifies that the related record is blocked from being posted in transactions, for example a customer that is declared insolvent or an item that is placed in quarantine.];
                 ApplicationArea=#Jobs;
                 SourceExpr=Blocked }
 
@@ -476,8 +485,8 @@
                 SourceExpr="Last Date Modified" }
 
     { 42  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt die Person an, die diesem Projekt als Manager zugewiesen ist.;
-                           ENU=Specifies the person assigned as the manager for this job.];
+                ToolTipML=[DEU=Gibt die Person an, die diesem Projekt für die Verwaltung zugewiesen ist.;
+                           ENU=Specifies the person who is assigned to manage the job.];
                 ApplicationArea=#Jobs;
                 SourceExpr="Project Manager";
                 Visible=JobSimplificationAvailable }
@@ -498,8 +507,8 @@
                            ENU=Posting] }
 
     { 34  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt einen Status für das aktuelle Projekt an. Der Status des Projekts kann während der Verarbeitung geändert werden. Abschlussberechnungen können für abgeschlossene Projekte durchgeführt werden.;
-                           ENU=Specifies a status for the current job. You can change the status for the job as it progresses. Final calculations can be made on completed jobs.];
+                ToolTipML=[DEU=Gibt einen aktuellen Status für das Projekt an. Der Status des Projekts kann während der Verarbeitung geändert werden. Abschlussberechnungen können für abgeschlossene Projekte durchgeführt werden.;
+                           ENU=Specifies a current status of the job. You can change the status for the job as it progresses. Final calculations can be made on completed jobs.];
                 ApplicationArea=#Jobs;
                 SourceExpr=Status;
                 Importance=Promoted;
@@ -512,21 +521,21 @@
                             }
 
     { 38  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt einen Projektbuchungsgruppencode für ein Projekt an. Wählen Sie das Feld aus, um die verfügbaren Codes anzuzeigen.;
-                           ENU=Specifies a job posting group code to a job. To see the available codes, choose the field.];
+                ToolTipML=[DEU=Gibt die Buchungsgruppe an, die für das Projekt durchgeführte Transaktionen entsprechend der Buchungsmatrix-Einrichtung mit den passenden Sachkonten verknüpft.;
+                           ENU=Specifies the posting group that links transactions made for the job with the appropriate general ledger accounts according to the general posting setup.];
                 ApplicationArea=#Jobs;
                 SourceExpr="Job Posting Group" }
 
     { 106 ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt den Namen der WIP-Berechnungsmethode an, die mit einem Projekt verknüpft ist.;
-                           ENU=Specifies the name of the work in process (WIP) calculation method that is associated with a job.];
+                ToolTipML=[DEU=Gibt die Methode an, die zur Berechnung des Umlaufbestandwertes für das Projekt verwendet wird.;
+                           ENU=Specifies the method that is used to calculate the value of work in process for the job.];
                 ApplicationArea=#Jobs;
                 SourceExpr="WIP Method";
                 Importance=Additional }
 
     { 3   ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt an, ob die WIP-Buchungsmethode pro Projekt oder pro Projektposten gilt. Wenn Sie "Pro Projekt" auswählen, verwendet Microsoft Dynamics NAV die gesamten WIP-Kosten und den Verkauf zur WIP-Berechnung. Wenn Sie "Pro Projektposten" auswählen, verwendet Microsoft Dynamics NAV die akkumulierten Werte für WIP-Kosten und -Verkauf.;
-                           ENU=Specifies whether WIP Posting Method is per job or per job ledger entry. When you select Per Job, Microsoft Dynamics NAV uses total WIP costs and sales to calculate WIP. When you select Per Job Ledger Entry, Microsoft Dynamics NAV uses the accumulated values for WIP costs and sales.];
+                ToolTipML=[DEU=Gibt an, wie die WIP-Buchung ausgeführt wird. Pro Projekt: Die WIP-Berechnung wird über die WIP-Gesamtkosten und den Verkaufswert durchgeführt. Pro Projektposten: Die WIP-Berechnung wird über die kumulierten Werte für WIP-Kosten und Verkäufe durchgeführt.;
+                           ENU=Specifies how WIP posting is performed. Per Job: The total WIP costs and the sales value is used to calculate WIP. Per Job Ledger Entry: The accumulated values of WIP costs and sales are used to calculate WIP.];
                 ApplicationArea=#Jobs;
                 SourceExpr="WIP Posting Method";
                 Importance=Additional }
@@ -534,8 +543,8 @@
     { 89  ;2   ;Field     ;
                 CaptionML=[DEU=Budget-/Fakturierbare Zeilen zulassen;
                            ENU=Allow Budget/Billable Lines];
-                ToolTipML=[DEU=Gibt an, ob Sie Planungszeilen der Art "Budget und fakturierbar" zum Projekt hinzufügen können.;
-                           ENU=Specifies if you can add planning lines of type Both Budget and Billable to the job.];
+                ToolTipML=[DEU=Gibt an, ob Sie Planungszeilen vom Typ "Budget" und "Fakturierbar" zum Projekt hinzufügen können.;
+                           ENU=Specifies if you can add planning lines of both type Budget and type Billable to the job.];
                 ApplicationArea=#Jobs;
                 SourceExpr="Allow Schedule/Contract Lines";
                 Importance=Additional }
@@ -543,7 +552,7 @@
     { 70  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt an, ob Verbrauchsposten z. B. aus dem Projektbuchungsblatt oder der Einkaufszeile mit Projektplanungszeilen verknüpft sind. Aktivieren Sie dieses Kontrollkästchen, wenn Sie die Mengen und Beträge der restlichen Arbeiten zum Abschließen eines Projekts überwachen und eine Beziehung zwischen Bedarfsplanung, Verbrauch und Verkauf erstellen können möchten. Auf einer Projektkarte können Sie dieses Kontrollkästchen aktivieren, wenn keine gebuchten Projektplanungszeilen mit der Art "Budget" vorhanden sind. Der Verbrauchslink gilt nur für Projektplanungszeilen mit der Art "Budget".;
                            ENU=Specifies whether usage entries, from the job journal or purchase line, for example, are linked to job planning lines. Select this check box if you want to be able to track the quantities and amounts of the remaining work needed to complete a job and to create a relationship between demand planning, usage, and sales. On a job card, you can select this check box if there are no existing job planning lines that include type Budget that have been posted. The usage link only applies to job planning lines that include type Budget.];
-                ApplicationArea=#Jobs;
+                ApplicationArea=#Advanced;
                 SourceExpr="Apply Usage Link";
                 Importance=Additional }
 
@@ -609,8 +618,8 @@
                            ENU=Foreign Trade] }
 
     { 98  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt einen Währungscode für ein Projekt an. Standardmäßig ist der Währungscode leer. Wenn Sie einen ausländischen Währungscode eingeben, wird das Projekt in dieser Währung geplant und fakturiert.;
-                           ENU=Specifies the currency code for a job. By default, the currency code is empty. If you enter a foreign currency code, it results in the job being planned and invoiced in that currency.];
+                ToolTipML=[DEU=Gibt einen Währungscode für das Projekt an. Standardmäßig ist der Währungscode leer. Wenn Sie einen ausländischen Währungscode eingeben, wird das Projekt in dieser Währung geplant und fakturiert.;
+                           ENU=Specifies the currency code for the job. By default, the currency code is empty. If you enter a foreign currency code, it results in the job being planned and invoiced in that currency.];
                 ApplicationArea=#Suite;
                 SourceExpr="Currency Code";
                 Importance=Promoted }
@@ -622,14 +631,14 @@
                 SourceExpr="Invoice Currency Code" }
 
     { 102 ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt an, wie Projektkostenwerte berechnet werden sollen, wenn Sie das Feld "Währungsdatum" für eine Planungszeile manuell ändern, wenn Sie den Wechselkurs im Feld "Währungscode" einer Projektplanungszeile ändern oder wenn Sie die Stapelverarbeitung "Projekt-Planungszeilendaten ändern" ausführen, je nachdem, ob Sie ein Projekt durch Eingabe eines Codes im Feld "Währungscode" in einer Fremdwährung eingerichtet haben.;
-                           ENU=Specifies how job cost values should be calculated if you change the Currency Date field on a planning line manually, if you change the exchange rate in the Currency Code field on a Job Planning Line, or if you run the Change Job Planning Line Dates batch job -- this depends if you have set up a job in a foreign currency by entering a code in the Currency Code field.];
+                ToolTipML=[DEU=Gibt an, wie Projektkosten berechnet werden, wenn Sie die Felder "Währungsdatum" oder "Währungscode" einer Projektplanungszeile ändern oder die Stapelverarbeitung "Projekt-Planungszeilendaten ändern" ausführen. Option "MW fest": Die Projektkosten in der lokalen Währung sind fix. Eine Änderung des Währungswechselkurses ändert den Wert der Projektkosten in einer Fremdwährung. Option "FW fest": Die Projektkosten in der Fremdwährung sind fix. Eine Änderung des Währungswechselkurses ändert den Wert der Projektkosten in der lokalen Währung.;
+                           ENU=Specifies how job costs are calculated if you change the Currency Date or the Currency Code fields on a job planning Line or run the Change Job Planning Line Dates batch job. Fixed LCY option: The job costs in the local currency are fixed. Any change in the currency exchange rate will change the value of job costs in a foreign currency. Fixed FCY option: The job costs in a foreign currency are fixed. Any change in the currency exchange rate will change the value of job costs in the local currency.];
                 ApplicationArea=#Suite;
                 SourceExpr="Exch. Calculation (Cost)" }
 
     { 104 ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt an, wie Projektverkaufspreiswerte berechnet werden sollen, wenn Sie das Feld "Währungsdatum" für eine Planungszeile manuell ändern, wenn Sie den Wechselkurs im Feld "Währungscode" einer Projektplanungszeile ändern oder wenn Sie die Stapelverarbeitung "Projekt-Planungszeilendaten ändern" ausführen, je nachdem, ob Sie ein Projekt durch Eingabe eines Codes im Feld "Währungscode" in einer Fremdwährung eingerichtet haben. Folgende Optionen stehen zur Verfügung:;
-                           ENU=Specifies how job sales price values should be calculated if you change the Currency Date field on a planning line manually, if you change the exchange rate in the Currency Code field on a Job Planning Line, or if you run the Change Job Planning Line Dates batch job -- this depends if you have set up a job in a foreign currency by entering a code in the Currency Code field. The options are:];
+                ToolTipML=[DEU=Gibt an, wie Projektverkaufspreise berechnet werden, wenn Sie die Felder "Währungsdatum" oder "Währungscode" einer Projektplanungszeile ändern oder die Stapelverarbeitung "Projekt-Planungszeilendaten ändern" ausführen. Option "MW fest": Die Projektpreise in der lokalen Währung sind fix. Eine Änderung des Währungswechselkurses ändert den Wert der Projektpreise in der Fremdwährung. Option "FW fest": Die Projektpreise in einer Fremdwährung sind fix. Eine Änderung des Währungswechselkurses ändert den Wert der Projektpreise in der lokalen Währung.;
+                           ENU=Specifies how job sales prices are calculated if you change the Currency Date or the Currency Code fields on a job planning Line or run the Change Job Planning Line Dates batch job. Fixed LCY option: The job prices in the local currency are fixed. Any change in the currency exchange rate will change the value of job prices in a foreign currency. Fixed FCY option: The job prices in a foreign currency are fixed. Any change in the currency exchange rate will change the value of job prices in the local currency.];
                 ApplicationArea=#Suite;
                 SourceExpr="Exch. Calculation (Price)" }
 
@@ -649,21 +658,21 @@
                 SourceExpr="WIP Posting Date" }
 
     { 37  ;3   ;Field     ;
-                ToolTipML=[DEU=Gibt den gesamten WIP-Rechnungswert an, der zuletzt für das Projekt berechnet wurde. Bei dem WIP-Rechnungswert für das Projekt handelt es sich um den Wert der WIP-Projektposten für den WIP-Verkauf minus dem Wert der WIP-Projektposten für deaktivierte Verkäufe. Bei Projekten mit der WIP-Methode "Einstandswert" oder "Vertriebskosten" beträgt der WIP-Rechnungswert normalerweise 0.;
-                           ENU=Specifies the total WIP Sales amount that was last calculated for the job. The WIP Sales Amount for the job is the value WIP Sales Job WIP Entries less the value of the Recognized Sales Job WIP Entries. For jobs with WIP Methods of Cost Value or Cost of Sales, the WIP Sales Amount is normally 0.];
+                ToolTipML=[DEU=Gibt den gesamten WIP-Verkaufsbetrag an, der zuletzt für das Projekt berechnet wurde. Bei dem WIP-Verkaufsbetrag handelt es sich um den Wert im Fenster "WIP-Projektposten für den WIP-Verkauf" minus dem Wert im Fenster "WIP-Projektposten für deklarierte Verkäufe". Bei Projekten mit der WIP-Methode "Einstandswert" oder "Vertriebskosten" beträgt der WIP-Verkaufsbetrag normalerweise 0.;
+                           ENU=Specifies the total WIP sales amount that was last calculated for the job. The WIP sales amount is the value in the WIP Sales Job WIP Entries window minus the value of the Recognized Sales Job WIP Entries window. For jobs with the Cost Value or Cost of Sales WIP methods, the WIP sales amount is normally 0.];
                 ApplicationArea=#Jobs;
                 SourceExpr="Total WIP Sales Amount" }
 
     { 17  ;3   ;Field     ;
-                ToolTipML=[DEU=Gibt die Summe aller ausgeglichenen Verkäufe an, die mit dem ausgewählten Projekt in der Finanzbuchhaltung verbunden sind.;
-                           ENU=Specifies the sum of all applied sales that is related to the selected job in the general ledger.];
+                ToolTipML=[DEU=Gibt die Summe aller ausgeglichenen Verkäufe in der Finanzbuchhaltung an, die mit dem Projekt verbunden sind.;
+                           ENU=Specifies the sum of all applied sales in the general ledger that are related to the job.];
                 ApplicationArea=#Jobs;
                 SourceExpr="Applied Sales G/L Amount";
                 Visible=FALSE }
 
     { 110 ;3   ;Field     ;
-                ToolTipML=[DEU=Gibt den gesamten WIP-Einstandsbetrag an, der zuletzt für das Projekt berechnet wurde. Bei dem WIP-Einstandsbetrag für das Projekt handelt es sich um den Wert der WIP-Projektposten für WIP-Kosten minus dem Wert der WIP-Projektposten für deaktivierte Kosten. Bei Projekten mit der WIP-Methode "Verkaufswert" oder "Prozentsatz der Fertigung" beträgt der WIP-Einstandsbetrag normalerweise 0.;
-                           ENU=Specifies the total WIP cost amount that was last calculated for the job. The WIP Cost Amount for the job is the value WIP Cost Job WIP Entries less the value of the Recognized Cost Job WIP Entries. For jobs with WIP Methods of Sales Value or Percentage of Completion, the WIP Cost Amount is normally 0.];
+                ToolTipML=[DEU=Gibt den gesamten WIP-Einstandsbetrag an, der zuletzt für das Projekt berechnet wurde. Beim WIP-Einstandsbetrag handelt es sich um den Wert im Fenster "WIP-Projektposten für WIP-Kosten" minus dem Wert im Fenster "WIP-Projektposten für deaktivierte Kosten". Bei Projekten mit der WIP-Methode "Verkaufswert" oder "Prozentsatz der Fertigung" beträgt der WIP-Einstandsbetrag normalerweise 0.;
+                           ENU=Specifies the total WIP cost amount that was last calculated for the job. The WIP cost amount is the value in the WIP Cost Job WIP Entries window minus the value of the Recognized Cost Job WIP Entries window. For jobs with Sales Value or Percentage of Completion WIP methods, the WIP cost amount is normally 0.];
                 ApplicationArea=#Jobs;
                 SourceExpr="Total WIP Cost Amount" }
 
@@ -675,14 +684,14 @@
                 Visible=FALSE }
 
     { 16  ;3   ;Field     ;
-                ToolTipML=[DEU=Gibt den Betrag deklarierte Verkäufe an, der zuletzt für das Projekt berechnet wurde. Der deaktivierte Verkaufsbetrag für das Projekt ist die Summe der WIP-Projektposten für deaktivierte Verkäufe.;
-                           ENU=Specifies the recognized sales amount that was last calculated for the job. The Recog. Sales Amount for the job is the sum of the Recognized Sales Job WIP Entries.];
+                ToolTipML=[DEU=Gibt den Betrag deklarierte Verkäufe an, der zuletzt für das Projekt berechnet wurde. Der Wert setzt sich aus der Summe der WIP-Projektposten für deklarierte Verkäufe zusammen.;
+                           ENU=Specifies the recognized sales amount that was last calculated for the job, which is the sum of the Recognized Sales Job WIP Entries.];
                 ApplicationArea=#Jobs;
                 SourceExpr="Recog. Sales Amount" }
 
     { 18  ;3   ;Field     ;
-                ToolTipML=[DEU=Gibt den deaktivierten Einstandsbetrag an, der zuletzt für das Projekt berechnet wurde. Der deaktivierte Einstandsbetrag für das Projekt ist die Summe der WIP-Projektposten für deaktivierte Kosten.;
-                           ENU=Specifies the Recognized Cost amount that was last calculated for the job. The Recognized Cost Amount for the job is the sum of the Recognized Cost Job WIP Entries.];
+                ToolTipML=[DEU=Gibt den deklarierten Einstandsbetrag an, der zuletzt für das Projekt berechnet wurde. Der Wert setzt sich aus der Summe der Posten im Fenster "WIP-Projektposten für deklarierte Einstandsbeträge" zusammen.;
+                           ENU=Specifies the recognized cost amount that was last calculated for the job. The value is the sum of the entries in the Recognized Cost Job WIP Entries window.];
                 ApplicationArea=#Jobs;
                 SourceExpr="Recog. Costs Amount" }
 
@@ -725,15 +734,15 @@
                 Visible=FALSE }
 
     { 11  ;3   ;Field     ;
-                ToolTipML=[DEU=Gibt die Summe des Betrags deklarierte Verkäufe an, der mit Projektaufgaben verknüpft ist.;
-                           ENU=Specifies the sum of the recognized sales amount that is associated with job tasks.];
+                ToolTipML=[DEU=Gibt die Summe des deklarierten Verkaufsbetrags an, der mit Projektaufgaben für das Projekt verknüpft ist.;
+                           ENU=Specifies the sum of the recognized sales amount that is associated with job tasks for the job.];
                 ApplicationArea=#Jobs;
                 SourceExpr="Calc. Recog. Sales Amount";
                 Visible=FALSE }
 
     { 9   ;3   ;Field     ;
-                ToolTipML=[DEU=Gibt die Summe des Betrags deklarierte Kosten an, der mit Projektaufgaben verknüpft ist.;
-                           ENU=Specifies the sum of the recognized costs amount that is associated with job tasks.];
+                ToolTipML=[DEU=Gibt die Summe des deklarierten Einstandsbetrags an, der mit Projektaufgaben für das Projekt verknüpft ist.;
+                           ENU=Specifies the sum of the recognized costs amount that is associated with job tasks for the job.];
                 ApplicationArea=#Jobs;
                 SourceExpr="Calc. Recog. Costs Amount";
                 Visible=FALSE }
@@ -745,13 +754,13 @@
 
     { 116 ;3   ;Field     ;
                 ToolTipML=[DEU=Gibt das Buchungsdatum an, das bei der letzten Ausführung der Stapelverarbeitung "WIP auf Sachposten buchen Projekt" eingegeben wurde.;
-                           ENU=Specifies the posting date that was entered when the Job Post WIP to general ledger batch job was last run.];
+                           ENU=Specifies the posting date that was entered when the Job Post WIP to General Ledger batch job was last run.];
                 ApplicationArea=#Jobs;
                 SourceExpr="WIP G/L Posting Date" }
 
     { 41  ;3   ;Field     ;
-                ToolTipML=[DEU=Gibt den gesamten WIP-Rechnungswert an, der zuletzt für das Projekt in die Finanzbuchhaltung gebucht wurde. Bei dem WIP-Rechnungswert für das Projekt handelt es sich um den Wert der WIP-Projektsachposten für den WIP-Verkauf minus dem Wert der WIP-Projektsachposten für deaktivierte Verkäufe. Bei Projekten mit der WIP-Methode "Einstandswert" oder "Vertriebskosten" beträgt der WIP-Rechnungswert normalerweise 0.;
-                           ENU=Specifies the total WIP Sales amount that was last posted to the general ledger for the job. The WIP Sales Amount for the job is the value WIP Sales Job WIP G/L Entries less the value of the Recognized Sales Job WIP G/L Entries. For jobs with WIP Methods of Cost Value or Cost of Sales, the WIP Sales Amount is normally 0.];
+                ToolTipML=[DEU=Gibt den gesamten WIP-Verkaufsbetrag an, der zuletzt für das Projekt in der Finanzbuchhaltung gebucht wurde. Bei dem WIP-Verkaufsbetrag handelt es sich um den Wert im Fenster "WIP-Projektsachposten für den WIP-Verkauf" minus dem Wert im Fenster "WIP-Projektsachposten für deklarierte Verkäufe". Bei Projekten mit der WIP-Methode "Einstandswert" oder "Vertriebskosten" beträgt der WIP-Verkaufsbetrag normalerweise 0.;
+                           ENU=Specifies the total WIP sales amount that was last posted to the general ledger for the job. The WIP sales amount is the value in the WIP Sales Job WIP G/L Entries window minus the value in the Recognized Sales Job WIP G/L Entries window. For jobs with the Cost Value or Cost of Sales WIP methods, the WIP sales amount is normally 0.];
                 ApplicationArea=#Jobs;
                 SourceExpr="Total WIP Sales G/L Amount" }
 
@@ -762,8 +771,8 @@
                 SourceExpr="Total WIP Cost G/L Amount" }
 
     { 28  ;3   ;Field     ;
-                ToolTipML=[DEU=Gibt den gesamten deaktivierten Verkaufsbetrag an, der zuletzt für das Projekt in die Finanzbuchhaltung gebucht wurde. Bei dem deaktivierten Verkaufsbetrag in Sachposten für das Projekt handelt es sich um die Summe der WIP-Projektsachposten für deaktivierte Verkäufe.;
-                           ENU=Specifies the total Recognized Sales amount that was last posted to the general ledger for the job. The Recognized Sales G/L amount for the job is the sum of the Recognized Sales Job WIP G/L Entries.];
+                ToolTipML=[DEU=Gibt den gesamten deklarierten Verkaufsbetrag an, der zuletzt für das Projekt in der Finanzbuchhaltung gebucht wurde. Bei dem deklarierten Verkaufsbetrag in Sachposten für das Projekt handelt es sich um die Summe der Einträge im Fenster "WIP-Projektsachposten für deklarierte Verkäufe".;
+                           ENU=Specifies the total recognized sales amount that was last posted to the general ledger for the job. The recognized sales G/L amount for the job is the sum of the entries in the Recognized Sales Job WIP G/L Entries window.];
                 ApplicationArea=#Jobs;
                 SourceExpr="Recog. Sales G/L Amount" }
 
@@ -777,8 +786,8 @@
                 Name=Recog. Profit G/L Amount;
                 CaptionML=[DEU=Deaktivierter DB auf Sachkonten;
                            ENU=Recog. Profit G/L Amount];
-                ToolTipML=[DEU=Gibt den gesamten deaktivierten DB auf Sachkonten für dieses Projekt an.;
-                           ENU=Specifies the total recognized profit G/L amount for this job.];
+                ToolTipML=[DEU=Gibt den Deckungsbeitrag an, der für dieses Projekt in der Finanzbuchhaltung realisiert wird.;
+                           ENU=Specifies the profit amount that is recognized with the general ledger for the job.];
                 ApplicationArea=#Jobs;
                 SourceExpr=CalcRecognizedProfitGLAmount }
 
@@ -786,21 +795,21 @@
                 Name=Recog. Profit G/L %;
                 CaptionML=[DEU=Deaktivierter DB (Finanzbuchhaltung) %;
                            ENU=Recog. Profit G/L %];
-                ToolTipML=[DEU=Gibt den deaktivierten DB (Finanzbuchhaltung) % für dieses Projekt an.;
-                           ENU=Specifies the recognized profit G/L percentage for this job.];
+                ToolTipML=[DEU=Gibt den Deckungsbeitrag in Prozent an, der für dieses Projekt in der Finanzbuchhaltung realisiert wird.;
+                           ENU=Specifies the profit percentage that is recognized with the general ledger for the job.];
                 ApplicationArea=#Jobs;
                 SourceExpr=CalcRecognProfitGLPercentage }
 
     { 21  ;3   ;Field     ;
-                ToolTipML=[DEU=Gibt die Summe des deaktivierten Verkaufsbetrags in Sachposten an, der mit Projektaufgaben verknüpft ist.;
-                           ENU=Specifies the sum of the recognized sales general ledger amount that is associated with job tasks.];
+                ToolTipML=[DEU=Gibt die Summe der deklarierten Verkaufsbeträge aus der Finanzbuchhaltung an, die mit Projektaufgaben für dieses Projekt verknüpft sind.;
+                           ENU=Specifies the sum of the recognized sales general ledger amount that is associated with job tasks for the job.];
                 ApplicationArea=#Jobs;
                 SourceExpr="Calc. Recog. Sales G/L Amount";
                 Visible=FALSE }
 
     { 23  ;3   ;Field     ;
-                ToolTipML=[DEU=Gibt die Summe des deaktivierten Einstandsbetrags auf Sachposten an, der mit Projektaufgaben verknüpft ist.;
-                           ENU=Specifies the sum of the recognized costs general ledger amount that is associated with job tasks.];
+                ToolTipML=[DEU=Gibt die Summe der deklarierten Einstandsbeträge aus der Finanzbuchhaltung an, die mit Projektaufgaben für das Projekt verknüpft sind.;
+                           ENU=Specifies the sum of the recognized costs general ledger amount that is associated with job tasks for the job.];
                 ApplicationArea=#Jobs;
                 SourceExpr="Calc. Recog. Costs G/L Amount";
                 Visible=FALSE }
@@ -861,10 +870,18 @@
   {
     VAR
       JobSimplificationAvailable@1000 : Boolean;
+      NoFieldVisible@1001 : Boolean;
 
     LOCAL PROCEDURE BilltoCustomerNoOnAfterValidat@19044114();
     BEGIN
       CurrPage.UPDATE;
+    END;
+
+    LOCAL PROCEDURE SetNoFieldVisible@13();
+    VAR
+      DocumentNoVisibility@1000 : Codeunit 1400;
+    BEGIN
+      NoFieldVisible := DocumentNoVisibility.JobNoIsVisible;
     END;
 
     BEGIN

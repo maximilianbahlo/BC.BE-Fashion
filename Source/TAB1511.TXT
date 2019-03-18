@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=23.11.17;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00.00.19421;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -68,6 +68,7 @@
     VAR
       DataTypeManagement@1000 : Codeunit 701;
 
+    [External]
     PROCEDURE CreateNew@1(NewType@1003 : 'New Record,Approval,Overdue';NewUserID@1002 : Code[50];NewRecord@1000 : Variant;NewLinkTargetPage@1004 : Integer;NewCustomLink@1005 : Text[250]);
     VAR
       NotificationSchedule@1006 : Record 1513;
@@ -87,6 +88,7 @@
       NotificationSchedule.ScheduleNotification(Rec);
     END;
 
+    [External]
     PROCEDURE GetErrorMessage@3() : Text;
     VAR
       TextMgt@1000 : Codeunit 41;
@@ -94,6 +96,7 @@
       EXIT(TextMgt.GetRecordErrorMessage("Error Message","Error Message 2","Error Message 3","Error Message 4"));
     END;
 
+    [External]
     PROCEDURE SetErrorMessage@2(ErrorText@1000 : Text);
     VAR
       TextMgt@1001 : Codeunit 41;

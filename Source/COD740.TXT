@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=23.09.13;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW17.10,NAVDE7.10;
+    Version List=NAVW111.00,NAVDE11.00;
   }
   PROPERTIES
   {
@@ -18,6 +18,7 @@
       VATReportReleaseReopen@1000 : Codeunit 741;
       Text001@1002 : TextConst 'DEU=Mit dieser Aktion wird der Bericht auch als freigegeben gekennzeichnet. Sind Sie sicher, dass Sie fortfahren möchten?;ENU=This action will also mark the report as released. Are you sure you want to continue?';
 
+    [External]
     PROCEDURE GetLines@5(VATReportHeader@1001 : Record 740);
     BEGIN
       VATReportHeader.TESTFIELD(Status,VATReportHeader.Status::Open);
@@ -45,6 +46,7 @@
       CLEAR(VATReportLines);
     END;
 
+    [Internal]
     PROCEDURE Export@6(VATReportHeader@1001 : Record 740);
     VAR
       VATReportExport@1000 : Codeunit 743;
@@ -52,16 +54,19 @@
       VATReportExport.Export(VATReportHeader);
     END;
 
+    [External]
     PROCEDURE Release@8(VATReportHeader@1000 : Record 740);
     BEGIN
       VATReportReleaseReopen.Release(VATReportHeader);
     END;
 
+    [External]
     PROCEDURE Reopen@7(VATReportHeader@1000 : Record 740);
     BEGIN
       VATReportReleaseReopen.Reopen(VATReportHeader);
     END;
 
+    [External]
     PROCEDURE Print@1(VATReportHeader@1000 : Record 740);
     BEGIN
       CASE VATReportHeader.Status OF
@@ -91,6 +96,7 @@
       REPORT.RUNMODAL(REPORT::"VAT Report Print",FALSE,FALSE,VATReportHeader);
     END;
 
+    [External]
     PROCEDURE Submit@4(VATReportHeader@1000 : Record 740);
     BEGIN
       VATReportReleaseReopen.Submit(VATReportHeader);

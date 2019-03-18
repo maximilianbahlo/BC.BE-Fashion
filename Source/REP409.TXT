@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -78,6 +78,7 @@
                                     VALIDATE("Qty. to Receive",
                                       ROUND(LineQuantityOnHand / "Qty. per Unit of Measure",0.00001));
                                     MODIFY;
+                                    OnAfterPurchLineModify("Purchase Line");
                                   END;
 
                                   IF ClearDocumentStatus THEN BEGIN
@@ -132,7 +133,7 @@
                SourceExpr=FORMAT(TODAY,0,4) }
 
     { 3   ;1   ;Column  ;CompanyName         ;
-               SourceExpr=COMPANYNAME }
+               SourceExpr=COMPANYPROPERTY.DISPLAYNAME }
 
     { 25  ;1   ;Column  ;ShowPurchLines      ;
                SourceExpr=ShowPurchLines }
@@ -274,6 +275,9 @@
                   Name=ShowPurchLine;
                   CaptionML=[DEU=Einkaufszeilen anzeigen;
                              ENU=Show Purchase Lines];
+                  ToolTipML=[DEU=Gibt an, ob der Bericht eine Zeile für jede Einkaufszeile enthalten soll. Wenn Sie das Kontrollkästchen nicht aktivieren, umfasst der Bericht eine Zeile für jeden Beleg.;
+                             ENU=Specifies if you want the report to include a line for each purchase line. If you do not place a check mark in the check box, the report will include one line for each document.];
+                  ApplicationArea=#Advanced;
                   SourceExpr=ShowPurchLines;
                   OnValidate=BEGIN
                                IF NOT ShowPurchLines THEN
@@ -285,6 +289,9 @@
                   Name=ShowReservationEntries;
                   CaptionML=[DEU=Reservierungsposten anzeigen;
                              ENU=Show Reservation Entries];
+                  ToolTipML=[DEU=Gibt an, ob der Bericht Reservierungsposten enthalten soll. Der Reservierungsposten wird unter der Zeile ausgedruckt, für die die Artikel reserviert wurden. Sie können diese Option nur aktivieren, wenn Sie auch das Kontrollkästchen "Einkaufszeilen anzeigen" aktiviert haben.;
+                             ENU=Specifies if you want the report to include reservation entries. The reservation entry will be printed below the line for which the items have been reserved. You can only check this option if you have also placed a check mark in the Show Purchase Lines check box.];
+                  ApplicationArea=#Advanced;
                   SourceExpr=ShowReservationEntries;
                   OnValidate=BEGIN
                                IF ShowReservationEntries AND NOT ShowPurchLines THEN
@@ -296,6 +303,9 @@
                   Name=ModifyQtuantityToShip;
                   CaptionML=[DEU=Menge akt. Lief. in Best.-Zeilen ändern;
                              ENU=Modify Qty. to Receive in Order Lines];
+                  ToolTipML=[DEU=Gibt an, ob das Programm die zur Lieferung verfügbare Menge in das Feld "Menge akt. Lieferung" in den Einkaufszeilen eingeben soll. (Das Feld "Menge akt. Lieferung" enthält die zu liefernde Menge in Einkaufsgutschriften oder negativen Bestellzeilen.);
+                             ENU=Specifies if you want the program to enter the quantity that is available for shipment in the Qty. to Receive field on the purchase lines. (The Qty. to Receive field contains the quantity to ship on purchase credit memos or negative purchase order lines.)];
+                  ApplicationArea=#Advanced;
                   SourceExpr=ModifyQtyToShip;
                   MultiLine=Yes }
 
@@ -340,13 +350,18 @@
       ModifyQtyToShip := NewModifyQtyToShip;
     END;
 
+    [Integration]
+    LOCAL PROCEDURE OnAfterPurchLineModify@1001(VAR PurchLine@1000 : Record 39);
+    BEGIN
+    END;
+
     BEGIN
     END.
   }
   RDLDATA
   {
     <?xml version="1.0" encoding="utf-8"?>
-<Report xmlns:rd="http://schemas.microsoft.com/SQLServer/reporting/reportdesigner" xmlns="http://schemas.microsoft.com/sqlserver/reporting/2010/01/reportdefinition">
+<Report xmlns="http://schemas.microsoft.com/sqlserver/reporting/2016/01/reportdefinition" xmlns:rd="http://schemas.microsoft.com/SQLServer/reporting/reportdesigner">
   <AutoRefresh>0</AutoRefresh>
   <DataSources>
     <DataSource Name="DataSource">
@@ -2004,6 +2019,34 @@
       <Prompt>ReservQtyBase_PurchLineCaption</Prompt>
     </ReportParameter>
   </ReportParameters>
+  <ReportParametersLayout>
+    <GridLayoutDefinition>
+      <NumberOfColumns>1</NumberOfColumns>
+      <NumberOfRows>4</NumberOfRows>
+      <CellDefinitions>
+        <CellDefinition>
+          <ColumnIndex>0</ColumnIndex>
+          <RowIndex>0</RowIndex>
+          <ParameterName>No_PurchaseLineCaption</ParameterName>
+        </CellDefinition>
+        <CellDefinition>
+          <ColumnIndex>0</ColumnIndex>
+          <RowIndex>1</RowIndex>
+          <ParameterName>Desc_PurchLineCaption</ParameterName>
+        </CellDefinition>
+        <CellDefinition>
+          <ColumnIndex>0</ColumnIndex>
+          <RowIndex>2</RowIndex>
+          <ParameterName>OutstQtyBase_PurchLineCaption</ParameterName>
+        </CellDefinition>
+        <CellDefinition>
+          <ColumnIndex>0</ColumnIndex>
+          <RowIndex>3</RowIndex>
+          <ParameterName>ReservQtyBase_PurchLineCaption</ParameterName>
+        </CellDefinition>
+      </CellDefinitions>
+    </GridLayoutDefinition>
+  </ReportParametersLayout>
   <Code>Public Function BlankZero(ByVal Value As Decimal)
     if Value = 0 then
         Return ""

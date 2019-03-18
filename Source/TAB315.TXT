@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -15,7 +15,7 @@
   {
     { 1   ;   ;Primary Key         ;Code10        ;CaptionML=[DEU=Primärschlüssel;
                                                               ENU=Primary Key] }
-    { 2   ;   ;Job Nos.            ;Code10        ;TableRelation="No. Series";
+    { 2   ;   ;Job Nos.            ;Code20        ;TableRelation="No. Series";
                                                    CaptionML=[DEU=Projektnummern;
                                                               ENU=Job Nos.] }
     { 3   ;   ;Apply Usage Link by Default;Boolean;InitValue=Yes;
@@ -24,7 +24,7 @@
     { 4   ;   ;Default WIP Method  ;Code20        ;TableRelation="Job WIP Method".Code;
                                                    CaptionML=[DEU=WIP-Standardmethode;
                                                               ENU=Default WIP Method] }
-    { 5   ;   ;Default Job Posting Group;Code10   ;TableRelation="Job Posting Group".Code;
+    { 5   ;   ;Default Job Posting Group;Code20   ;TableRelation="Job Posting Group".Code;
                                                    CaptionML=[DEU=Standardmäßige Projektbuchungsgruppe;
                                                               ENU=Default Job Posting Group] }
     { 6   ;   ;Default WIP Posting Method;Option  ;CaptionML=[DEU=Standardmäßige WIP-Buchungsmethode;
@@ -41,7 +41,7 @@
                                                    OptionCaptionML=[DEU=Kein Logo,Links,Mitte,Rechts;
                                                                     ENU=No Logo,Left,Center,Right];
                                                    OptionString=No Logo,Left,Center,Right }
-    { 40  ;   ;Job WIP Nos.        ;Code10        ;TableRelation="No. Series";
+    { 40  ;   ;Job WIP Nos.        ;Code20        ;TableRelation="No. Series";
                                                    CaptionML=[DEU=Projekt-WIP-Nummern;
                                                               ENU=Job WIP Nos.] }
     { 1001;   ;Automatic Update Job Item Cost;Boolean;

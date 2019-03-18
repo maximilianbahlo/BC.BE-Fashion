@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=04.08.17;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00.00.17972;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -25,6 +25,7 @@
       CashFlowAbbreviationTxt@1006 : TextConst '@@@=Abbreviation of Cash Flow;DEU=CF;ENU=CF';
       UpdatingMsg@1008 : TextConst 'DEU=Cashflowplanung wird aktualisiert...;ENU=Updating Cash Flow Forecast...';
 
+    [Internal]
     PROCEDURE ShowSourceDocument@31(CFVariant@1001 : Variant);
     VAR
       CFRecordRef@1004 : RecordRef;
@@ -38,6 +39,7 @@
       END;
     END;
 
+    [Internal]
     PROCEDURE ShowSource@32(CFVariant@1000 : Variant);
     VAR
       CFRecordRef@1001 : RecordRef;
@@ -85,7 +87,7 @@
         CashFlowForecastEntry."Source Type",
         CashFlowForecastEntry."Source No.",
         CashFlowForecastEntry."G/L Budget Name",
-        CashFlowForecastEntry."Cash Flow Date",
+        CashFlowForecastEntry."Document Date",
         CashFlowForecastEntry."Document No.");
     END;
 
@@ -257,6 +259,7 @@
     BEGIN
     END;
 
+    [External]
     PROCEDURE CashFlowName@12(CashFlowNo@1001 : Code[20]) : Text[50];
     VAR
       CashFlowForecast@1000 : Record 840;
@@ -266,6 +269,7 @@
       EXIT('')
     END;
 
+    [External]
     PROCEDURE CashFlowAccountName@13(CashFlowAccountNo@1000 : Code[20]) : Text[50];
     VAR
       CashFlowAccount@1001 : Record 841;
@@ -326,6 +330,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE RecurrenceToRecurringFrequency@21(Recurrence@1000 : ' ,Daily,Weekly,Monthly,Quarterly,Yearly') RecurringFrequency : Text;
     BEGIN
       CASE Recurrence OF
@@ -344,6 +349,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE RecurringFrequencyToRecurrence@23(RecurringFrequency@1000 : DateFormula;VAR RecurrenceOut@1001 : ' ,Daily,Weekly,Monthly,Quarterly,Yearly');
     VAR
       Daily@1002 : DateFormula;
@@ -374,63 +380,32 @@
       END;
     END;
 
+    [External]
     PROCEDURE CreateAndStartJobQueueEntry@35(UpdateFrequency@1002 : 'Never,Daily,Weekly');
     VAR
       JobQueueEntry@1000 : Record 472;
+      JobQueueManagement@1003 : Codeunit 456;
     BEGIN
-      WITH JobQueueEntry DO BEGIN
-        SETRANGE("Object Type to Run","Object Type to Run"::Codeunit);
-        SETRANGE("Object ID to Run",CODEUNIT::"Cash Flow Forecast Update");
-        IF NOT ISEMPTY THEN
-          EXIT;
+      // Create a new job queue entry for Cash Flow Forecast
+      JobQueueEntry."No. of Minutes between Runs" := UpdateFrequencyToNoOfMinutes(UpdateFrequency);
+      JobQueueEntry."Object Type to Run" := JobQueueEntry."Object Type to Run"::Codeunit;
+      JobQueueEntry."Object ID to Run" := CODEUNIT::"Cash Flow Forecast Update";
+      JobQueueManagement.CreateJobQueueEntry(JobQueueEntry);
 
-        INIT;
-        VALIDATE("Object Type to Run","Object Type to Run"::Codeunit);
-        VALIDATE("Object ID to Run",CODEUNIT::"Cash Flow Forecast Update");
-        "Earliest Start Date/Time" := CURRENTDATETIME;
-        IF UpdateFrequency <> UpdateFrequency::Never THEN BEGIN
-          VALIDATE("Run on Mondays",TRUE);
-          VALIDATE("Run on Tuesdays",TRUE);
-          VALIDATE("Run on Wednesdays",TRUE);
-          VALIDATE("Run on Thursdays",TRUE);
-          VALIDATE("Run on Fridays",TRUE);
-          VALIDATE("Run on Saturdays",TRUE);
-          VALIDATE("Run on Sundays",TRUE);
-          CASE UpdateFrequency OF
-            UpdateFrequency::Daily:
-              "No. of Minutes between Runs" := 24 * 60;
-            UpdateFrequency::Weekly:
-              "No. of Minutes between Runs" := 24 * 60 * 7;
-          END;
-        END;
-        "Maximum No. of Attempts to Run" := 3;
-        Priority := 1000;
-        "Notify On Success" := TRUE;
-        Status := Status::"On Hold";
-        INSERT(TRUE);
-      END;
+      // Start it
       CODEUNIT.RUN(CODEUNIT::"Job Queue - Enqueue",JobQueueEntry);
     END;
 
+    [External]
     PROCEDURE DeleteJobQueueEntries@22();
     VAR
-      JobQueueEntry@1000 : Record 472;
+      JobQueueEntry@1011 : Record 472;
+      JobQueueManagement@1010 : Codeunit 456;
     BEGIN
-      WITH JobQueueEntry DO BEGIN
-        SETRANGE("Object Type to Run","Object Type to Run"::Codeunit);
-        SETRANGE("Object ID to Run",CODEUNIT::"Cash Flow Forecast Update");
-        IF FINDSET THEN
-          REPEAT
-            IF Status = Status::"In Process" THEN BEGIN
-              // Non-recurring jobs will be deleted after execution has completed.
-              "Recurring Job" := FALSE;
-              MODIFY;
-            END ELSE
-              DELETE;
-          UNTIL NEXT = 0;
-      END;
+      JobQueueManagement.DeleteJobQueueEntries(JobQueueEntry."Object Type to Run"::Codeunit,CODEUNIT::"Cash Flow Forecast Update");
     END;
 
+    [Internal]
     PROCEDURE GetCashAccountFilter@19() CashAccountFilter : Text;
     VAR
       GLAccountCategory@1000 : Record 570;
@@ -445,6 +420,7 @@
         CashAccountFilter += '|' + GLAccountCategory.GetTotaling;
     END;
 
+    [External]
     PROCEDURE SetupCashFlow@14(LiquidFundsGLAccountFilter@1000 : Code[250]);
     VAR
       CashFlowNoSeriesCode@1001 : Code[10];
@@ -470,6 +446,8 @@
       CashFlowManualExpense@1007 : Record 850;
       CashFlowReportSelection@1008 : Record 856;
       CashFlowChartSetup@1009 : Record 869;
+      JobQueueEntry@1011 : Record 472;
+      JobQueueManagement@1010 : Codeunit 456;
     BEGIN
       CashFlowForecast.DELETEALL;
       CashFlowAccount.DELETEALL;
@@ -481,7 +459,7 @@
       CashFlowManualExpense.DELETEALL;
       CashFlowReportSelection.DELETEALL;
       CashFlowChartSetup.DELETEALL;
-      DeleteJobQueueEntries;
+      JobQueueManagement.DeleteJobQueueEntries(JobQueueEntry."Object Type to Run"::Codeunit,CODEUNIT::"Cash Flow Forecast Update");
     END;
 
     LOCAL PROCEDURE CreateCashFlowAccounts@15(LiquidFundsGLAccountFilter@1001 : Code[250]);
@@ -609,6 +587,7 @@
       CashFlowReportSelection.INSERT;
     END;
 
+    [External]
     PROCEDURE UpdateCashFlowForecast@50(CortanaIntelligenceEnabled@1006 : Boolean);
     VAR
       CashFlowForecast@1003 : Record 840;
@@ -649,6 +628,19 @@
       CashFlowForecast.MODIFY;
     END;
 
+    LOCAL PROCEDURE UpdateFrequencyToNoOfMinutes@46(UpdateFrequency@1000 : 'Never,Daily,Weekly') : Integer;
+    BEGIN
+      CASE UpdateFrequency OF
+        UpdateFrequency::Never:
+          EXIT(0);
+        UpdateFrequency::Daily:
+          EXIT(60 * 24);
+        UpdateFrequency::Weekly:
+          EXIT(60 * 24 * 7);
+      END;
+    END;
+
+    [External]
     PROCEDURE SetViewOnPurchaseHeaderForTaxCalc@34(VAR PurchaseHeader@1000 : Record 38;TaxPaymentDueDate@1001 : Date);
     VAR
       CashFlowSetup@1002 : Record 843;
@@ -665,6 +657,7 @@
       PurchaseHeader.SETASCENDING("Document Date",TRUE);
     END;
 
+    [External]
     PROCEDURE SetViewOnSalesHeaderForTaxCalc@38(VAR SalesHeader@1000 : Record 36;TaxPaymentDueDate@1001 : Date);
     VAR
       CashFlowSetup@1002 : Record 843;
@@ -681,6 +674,7 @@
       SalesHeader.SETASCENDING("Document Date",TRUE);
     END;
 
+    [External]
     PROCEDURE SetViewOnVATEntryForTaxCalc@39(VAR VATEntry@1000 : Record 254;TaxPaymentDueDate@1001 : Date);
     VAR
       CashFlowSetup@1003 : Record 843;
@@ -699,6 +693,7 @@
       VATEntry.SETASCENDING("Document Date",TRUE);
     END;
 
+    [Internal]
     PROCEDURE GetTaxAmountFromSalesOrder@29(SalesHeader@1000 : Record 36) : Decimal;
     VAR
       NewSalesLine@1009 : Record 37;
@@ -716,6 +711,7 @@
       EXIT(-1 * VATAmount);
     END;
 
+    [Internal]
     PROCEDURE GetTaxAmountFromPurchaseOrder@30(PurchaseHeader@1000 : Record 38) : Decimal;
     VAR
       NewPurchLine@1006 : Record 39;
@@ -730,12 +726,14 @@
       EXIT(VATAmount);
     END;
 
+    [External]
     PROCEDURE GetTotalAmountFromSalesOrder@43(SalesHeader@1000 : Record 36) : Decimal;
     BEGIN
       SalesHeader.CALCFIELDS("Amount Including VAT");
       EXIT(SalesHeader."Amount Including VAT");
     END;
 
+    [External]
     PROCEDURE GetTotalAmountFromPurchaseOrder@42(PurchaseHeader@1000 : Record 38) : Decimal;
     BEGIN
       PurchaseHeader.CALCFIELDS("Amount Including VAT");

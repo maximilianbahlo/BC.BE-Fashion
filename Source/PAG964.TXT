@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -97,6 +97,7 @@
       PresenceQty@1003 : Decimal;
       AbsenceQty@1005 : Decimal;
 
+    [External]
     PROCEDURE UpdateData@1(TimeSheetHeaderArchive@1001 : Record 954);
     BEGIN
       TimeSheetMgt.CalcSummaryArcFactBoxData(TimeSheetHeaderArchive,DateDescription,DateQuantity,TotalQuantity,AbsenceQty);

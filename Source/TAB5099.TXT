@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=23.09.13;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW17.10;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -61,6 +61,7 @@
   CODE
   {
 
+    [External]
     PROCEDURE ActionTable@1() : Text[250];
     BEGIN
       CASE Type OF
@@ -74,6 +75,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE Filter@2() : Text[250];
     VAR
       SegCriteriaManagement@1000 : Codeunit 5062;

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -103,7 +103,7 @@
                                                    OptionCaptionML=[DEU=" ,Artikel,Regalnummer oder Lagerplatz,Fälligkeitsdatum";
                                                                     ENU=" ,Item,Shelf or Bin,Due Date"];
                                                    OptionString=[ ,Item,Shelf or Bin,Due Date] }
-    { 7   ;   ;No. Series          ;Code10        ;TableRelation="No. Series";
+    { 7   ;   ;No. Series          ;Code20        ;TableRelation="No. Series";
                                                    CaptionML=[DEU=Nummernserie;
                                                               ENU=No. Series] }
     { 11  ;   ;Comment             ;Boolean       ;FieldClass=FlowField;
@@ -206,6 +206,7 @@
       Text006@1012 : TextConst 'DEU=Sie haben das Feld %1 im %2 geändert, die vorhandenen internen Kommissionierzeilen wurden jedoch nicht geändert.\;ENU=You have changed %1 on the %2, but it has not been changed on the existing Warehouse Internal Pick Lines.\';
       Text007@1009 : TextConst 'DEU=Sie müssen die vorhandenen internen Kommissionierzeilen manuell aktualisieren.;ENU=You must update the existing Warehouse Internal Pick Lines manually.';
 
+    [External]
     PROCEDURE AssistEdit@8(OldWhseInternalPickHeader@1000 : Record 7333) : Boolean;
     VAR
       WhseInternalPickHeader@1001 : Record 7333;
@@ -257,6 +258,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE GetDocumentStatus@15(LineNo@1003 : Integer) : Integer;
     VAR
       WhseInternalPickLine@1001 : Record 7334;
@@ -306,6 +308,7 @@
           Location.GET(LocationCode);
     END;
 
+    [External]
     PROCEDURE LookupWhseInternalPickHeader@1(VAR WhseInternalPickHeader@1001 : Record 7333);
     BEGIN
       COMMIT;
@@ -321,6 +324,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE SetWhseLocationFilter@2();
     VAR
       WmsManagement@1000 : Codeunit 7302;
@@ -332,6 +336,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE LookupLocation@4(VAR WhseInternalPickHeader@1001 : Record 7333);
     VAR
       Location@1000 : Record 14;
@@ -344,11 +349,13 @@
       Location.FILTERGROUP := 0;
     END;
 
+    [External]
     PROCEDURE SetHideValidationDialog@14(NewHideValidationDialog@1000 : Boolean);
     BEGIN
       HideValidationDialog := NewHideValidationDialog;
     END;
 
+    [External]
     PROCEDURE DeleteRelatedLines@9();
     VAR
       WhseInternalPickLine@1003 : Record 7334;
@@ -372,6 +379,7 @@
         DATABASE::"Whse. Internal Pick Line",0,"No.",'',0,0,'',FALSE);
     END;
 
+    [External]
     PROCEDURE CheckPickRequired@5(LocationCode@1000 : Code[10]);
     BEGIN
       IF LocationCode = '' THEN BEGIN

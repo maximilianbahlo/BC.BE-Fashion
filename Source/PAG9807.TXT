@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.08.17;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00.00.18197;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -25,7 +25,9 @@
 
                  HideExternalUsers;
 
-                 IsWindowsClient := (CURRENTCLIENTTYPE = CLIENTTYPE::Windows);
+                 IsWindowsClient := (ClientTypeManagement.GetCurrentClientType = CLIENTTYPE::Windows);
+
+                 OnPremAskFirstUserToCreateSuper;
                END;
 
     OnAfterGetRecord=VAR
@@ -54,11 +56,9 @@
                        END;
                      END;
 
-    OnNewRecord=VAR
-                  PermissionManager@1001 : Codeunit 9002;
-                BEGIN
-                  IF PermissionManager.SoftwareAsAService THEN
-                    ERROR(CannotCreateUsersErr);
+    OnNewRecord=BEGIN
+                  IF NOT ManageUsersIsAllowed THEN
+                    ERROR('');
                   WindowsUserName := '';
                   Password := '';
                   "Change Password" := FALSE;
@@ -76,8 +76,8 @@
                    END;
 
     OnDeleteRecord=BEGIN
-                     IF SoftwareAsAService THEN
-                       ERROR(CannotDeleteUsersErr)
+                     IF NOT ManageUsersIsAllowed THEN
+                       ERROR('');
                    END;
 
     OnQueryClosePage=BEGIN
@@ -176,6 +176,7 @@
                            ENU=User Security ID];
                 ToolTipML=[DEU=Gibt eine ID an, mit der der Benutzer eindeutig identifiziert wird. Dieser Wert wird automatisch erzeugt und sollte nicht geändert werden.;
                            ENU=Specifies an ID that uniquely identifies the user. This value is generated automatically and should not be changed.];
+                ApplicationArea=#Advanced;
                 SourceExpr="User Security ID";
                 Visible=FALSE }
 
@@ -235,6 +236,7 @@
     { 12  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Windows-Sicherheitskennung des Benutzers an. Dies ist nur für die Windows-Authentifizierung relevant.;
                            ENU=Specifies the Windows Security ID of the user. This is only relevant for Windows authentication.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Windows Security ID";
                 Visible=FALSE }
 
@@ -270,7 +272,7 @@
                            END;
 
                 OnAssistEdit=VAR
-                               DSOP@1000 : DotNet "'Microsoft.Dynamics.Nav.Management.DSObjectPickerWrapper, Version=10.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.Management.DSObjectPicker.DSObjectPickerWrapper" RUNONCLIENT;
+                               DSOP@1000 : DotNet "'Microsoft.Dynamics.Nav.Management.DSObjectPickerWrapper, Version=11.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.Management.DSObjectPicker.DSObjectPickerWrapper" RUNONCLIENT;
                                result@1001 : Text;
                              BEGIN
                                DSOP := DSOP.DSObjectPickerWrapper;
@@ -434,7 +436,8 @@
                 ApplicationArea=#Basic,#Suite;
                 SubPageLink=User Security ID=FIELD(User Security ID);
                 PagePartID=Page9833;
-                PartType=Page }
+                PartType=Page;
+                UpdatePropagation=Both }
 
     { 14  ;1   ;Part      ;
                 Name=Permissions;
@@ -462,6 +465,7 @@
     VAR
       UserSecID@1007 : Record 2000000120;
       IdentityManagement@1011 : Codeunit 9801;
+      ClientTypeManagement@1077 : Codeunit 4;
       WindowsUserName@1000 : Text[208];
       Text001@1003 : TextConst 'DEU=Das Konto ''%1'' ist kein gültiges Windows-Konto.;ENU=The account %1 is not a valid Windows account.';
       Text002@1002 : TextConst 'DEU=Das Konto ''%1'' ist bereits vorhanden.;ENU=The account %1 already exists.';
@@ -480,11 +484,15 @@
       ConfirmRemoveExchangeIdentifierQst@1017 : TextConst 'DEU=Wenn Sie die Exchange-Bezeichner-Zuordnung löschen, wird der Benutzer nicht mehr automatisch angemeldet, wenn Exchange-Anwendungen verwendet werden.\Möchten Sie fortfahren?;ENU=If you delete the Exchange Identifier Mapping, the user will no longer automatically be signed in when they use Exchange applications.\Do you want to continue?';
       SoftwareAsAService@1018 : Boolean;
       ApplicationID@1019 : Text;
-      CannotCreateUsersErr@1020 : TextConst 'DEU=Sie können keine Benutzer auf dieser Seite hinzufügen. Administratoren können Benutzer im Office 365-Verwaltungsportal hinzufügen.;ENU=You cannot add users on this page. Administrators can add users in the Office 365 administration portal.';
+      CannotManageUsersQst@1029 : TextConst 'DEU=Sie können auf dieser Seite keine Benutzer hinzufügen oder löschen. Administratoren können Benutzer im Office 365-Administrationscenter verwalten.\\Möchten Sie zum Administrationscenter wechseln?;ENU=You cannot add or delete users on this page. Administrators can manage users in the Office 365 admin center.\\Do you want to go there now?';
       AllowChangeWebServiceAccessKey@1021 : Boolean;
       IsWindowsClient@1024 : Boolean;
-      CannotDeleteUsersErr@1022 : TextConst 'DEU=Sie können keine Benutzer auf dieser Seite löschen. Administratoren können Benutzer im Office 365-Verwaltungsportal löschen.;ENU=You cannot delete users on this page. Administrators can delete users in the Office 365 administration portal.';
       InitialState@1023 : Option;
+      CreateFirstUserQst@1025 : TextConst '@@@=USERID;DEU=Sie werden gesperrt, nachdem Sie den ersten Benutzer erstellt haben. Möchten Sie zunächst einen SUPER-User für %1 erstellen?;ENU=You will be locked out after creating first user. Would you first like to create a SUPER user for %1?';
+      CreateFirstUserYesMsg@1026 : TextConst 'DEU=Ja;ENU=Yes';
+      CreateFirstUserNoMsg@1027 : TextConst 'DEU=Nein;ENU=No';
+      OfficePortalTxt@1022 : TextConst '@@@={Locked};DEU="https://go.microsoft.com/fwlink/?linkid=844936";ENU="https://go.microsoft.com/fwlink/?linkid=844936"';
+      OfficePPEPortalTxt@1020 : TextConst '@@@={Locked};DEU="https://go.microsoft.com/fwlink/?linkid=844935";ENU="https://go.microsoft.com/fwlink/?linkid=844935"';
 
     LOCAL PROCEDURE ValidateSid@1();
     VAR
@@ -498,7 +506,7 @@
 
       User.SETFILTER("Windows Security ID","Windows Security ID");
       User.SETFILTER("User Security ID",'<>%1',"User Security ID");
-      IF User.FINDFIRST THEN
+      IF NOT User.ISEMPTY THEN
         ERROR(Text002,User."User Name");
     END;
 
@@ -589,6 +597,24 @@
         CurrPage.UPDATE;
     END;
 
+    [External]
+    PROCEDURE ManageUsersIsAllowed@11() : Boolean;
+    VAR
+      PermissionManager@1000 : Codeunit 9002;
+      EnvironmentMgt@1001 : Codeunit 9005;
+    BEGIN
+      IF NOT PermissionManager.SoftwareAsAService THEN
+        EXIT(TRUE);
+
+      IF CONFIRM(CannotManageUsersQst,TRUE) THEN
+        IF EnvironmentMgt.IsPPE THEN
+          HYPERLINK(OfficePPEPortalTxt)
+        ELSE
+          HYPERLINK(OfficePortalTxt);
+
+      EXIT(FALSE);
+    END;
+
     LOCAL PROCEDURE SetUserName@4();
     BEGIN
       "User Name" := WindowsUserName;
@@ -625,6 +651,25 @@
         END ELSE
           ERROR(Text001,WindowsUserName);
       END;
+    END;
+
+    LOCAL PROCEDURE OnPremAskFirstUserToCreateSuper@10();
+    VAR
+      User@1001 : Record 2000000120;
+      FormatedMessage@1002 : Text;
+    BEGIN
+      IF SoftwareAsAService THEN
+        EXIT;
+
+      // Users already exist
+      IF NOT User.ISEMPTY THEN
+        EXIT;
+
+      // Copy localized message to a variable to bypass
+      // Bug 195060: Argument size problem in CONFIRM function when using place holders in localized message
+      FormatedMessage := CreateFirstUserQst;
+      IF CONFIRM(FormatedMessage,TRUE,USERID,CreateFirstUserYesMsg,CreateFirstUserNoMsg) THEN
+        CODEUNIT.RUN(CODEUNIT::"Users - Create Super User");
     END;
 
     BEGIN

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -54,6 +54,7 @@
       StatusTxt@1000 : TextConst '@@@=<"Cash Flow Forecast No."> | <Show> | <"Start Date"> | <"Period Length"> | <"Group By">.  (Updated: <Time>);DEU=%1 | %2 | %3 | %4 | %5 (Aktualisiert: %6);ENU=%1 | %2 | %3 | %4 | %5 (Updated: %6)';
       CFSetup@1001 : Record 843;
 
+    [External]
     PROCEDURE GetCurrentSelectionText@3() : Text;
     BEGIN
       IF NOT CFSetup.GET THEN
@@ -61,6 +62,7 @@
       EXIT(STRSUBSTNO(StatusTxt,CFSetup."CF No. on Chart in Role Center",Show,"Start Date","Period Length","Group By",TIME));
     END;
 
+    [External]
     PROCEDURE GetStartDate@2() : Date;
     VAR
       CashFlowForecast@1001 : Record 840;
@@ -80,6 +82,7 @@
       EXIT(StartDate);
     END;
 
+    [External]
     PROCEDURE GetChartType@1() : Integer;
     VAR
       BusinessChartBuf@1000 : Record 485;
@@ -92,30 +95,35 @@
       END;
     END;
 
+    [External]
     PROCEDURE SetGroupBy@12(GroupBy@1000 : Option);
     BEGIN
       "Group By" := GroupBy;
       MODIFY;
     END;
 
+    [External]
     PROCEDURE SetShow@8(NewShow@1000 : Option);
     BEGIN
       Show := NewShow;
       MODIFY;
     END;
 
+    [External]
     PROCEDURE SetStartDate@6(StartDate@1000 : Option);
     BEGIN
       "Start Date" := StartDate;
       MODIFY;
     END;
 
+    [External]
     PROCEDURE SetPeriodLength@7(PeriodLength@1000 : Option);
     BEGIN
       "Period Length" := PeriodLength;
       MODIFY;
     END;
 
+    [External]
     PROCEDURE SetChartType@9(ChartType@1000 : Integer);
     BEGIN
       "Chart Type" := ChartType;

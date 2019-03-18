@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=26.09.17;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00.00.18609,FN9.01;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -186,6 +186,7 @@
                            ENU=Parcels];
                 ToolTipML=[DEU=Gibt die Gesamtanzahl der Pakete des Verkaufsbelegs an.;
                            ENU=Specifies the total number of parcels in the sales document.];
+                ApplicationArea=#Advanced;
                 DecimalPlaces=0:5;
                 SourceExpr=TotalSalesLine[1]."Units per Parcel";
                 Importance=Additional;
@@ -207,7 +208,7 @@
                            ENU=Gross Weight];
                 ToolTipML=[DEU=Gibt das Gesamtbruttogewicht der Artikel des Verkaufsbelegs an.;
                            ENU=Specifies the total gross weight of the items in the sales document.];
-                ApplicationArea=#Basic,#Suite;
+                ApplicationArea=#Advanced;
                 DecimalPlaces=0:5;
                 SourceExpr=TotalSalesLine[1]."Gross Weight";
                 Importance=Additional;
@@ -218,6 +219,7 @@
                            ENU=Volume];
                 ToolTipML=[DEU=Gibt das Gesamtvolumen der Artikel des Verkaufsbelegs an.;
                            ENU=Specifies the total volume of the items in the sales document.];
+                ApplicationArea=#Advanced;
                 DecimalPlaces=0:5;
                 SourceExpr=TotalSalesLine[1]."Unit Volume";
                 Importance=Additional;
@@ -260,25 +262,11 @@
                          END;
                           }
 
-    { 5079201;2;Field     ;
-                CaptionML=[DEU=Gesamtmenge (inkl. Storno);
-                           ENU=Total Quantity (Incl. Cancel)];
-                DecimalPlaces=0:2;
-                BlankZero=Yes;
-                SourceExpr=TotalSalesLine[1].Quantity+SumQtyCanceled_G;
-                Editable=FALSE }
-
-    { 5079202;2;Field     ;
-                CaptionML=[DEU=Gesamtwert (inkl. Storno);
-                           ENU=Total Amount (Incl. Cancel)];
-                SourceExpr=TotalAmount1[1]+SumAmountCanceled_G;
-                Editable=FALSE }
-
     { 119 ;2   ;Field     ;
                 Name=NoOfVATLines_General;
                 DrillDown=Yes;
-                CaptionML=[DEU=Anzahl MwSt.-Zeilen;
-                           ENU=No. of VAT Lines];
+                CaptionML=[DEU=Anzahl der Steuerzeilen;
+                           ENU=No. of Tax Lines];
                 ToolTipML=[DEU=Legt die Anzahl der Positionen auf der Verkaufsbestellung fest, die MwSt.-Beträge aufweisen.;
                            ENU=Specifies the number of lines on the sales order that have VAT amounts.];
                 ApplicationArea=#Basic,#Suite;
@@ -422,6 +410,7 @@
                            ENU=Parcels];
                 ToolTipML=[DEU=Gibt die Gesamtanzahl der Pakete des Verkaufsbelegs an.;
                            ENU=Specifies the total number of parcels in the sales document.];
+                ApplicationArea=#Advanced;
                 DecimalPlaces=0:5;
                 SourceExpr=TotalSalesLine[2]."Units per Parcel";
                 Importance=Additional;
@@ -443,7 +432,7 @@
                            ENU=Gross Weight];
                 ToolTipML=[DEU=Gibt das Gesamtbruttogewicht der Artikel des Verkaufsbelegs an.;
                            ENU=Specifies the total gross weight of the items in the sales document.];
-                ApplicationArea=#Basic,#Suite;
+                ApplicationArea=#Advanced;
                 DecimalPlaces=0:5;
                 SourceExpr=TotalSalesLine[2]."Gross Weight";
                 Importance=Additional;
@@ -454,6 +443,7 @@
                            ENU=Volume];
                 ToolTipML=[DEU=Gibt das Gesamtvolumen der Artikel des Verkaufsbelegs an.;
                            ENU=Specifies the total volume of the items in the sales document.];
+                ApplicationArea=#Advanced;
                 DecimalPlaces=0:5;
                 SourceExpr=TotalSalesLine[2]."Unit Volume";
                 Importance=Additional;
@@ -499,8 +489,8 @@
     { 125 ;2   ;Field     ;
                 Name=NoOfVATLines_Invoicing;
                 DrillDown=Yes;
-                CaptionML=[DEU=Anzahl MwSt.-Zeilen;
-                           ENU=No. of VAT Lines];
+                CaptionML=[DEU=Anzahl der Steuerzeilen;
+                           ENU=No. of Tax Lines];
                 ToolTipML=[DEU=Legt die Anzahl der Positionen auf der Verkaufsbestellung fest, die MwSt.-Beträge aufweisen.;
                            ENU=Specifies the number of lines on the sales order that have VAT amounts.];
                 ApplicationArea=#Basic,#Suite;
@@ -624,6 +614,7 @@
                            ENU=Parcels];
                 ToolTipML=[DEU=Gibt die Gesamtanzahl der Pakete des Verkaufsbelegs an.;
                            ENU=Specifies the total number of parcels in the sales document.];
+                ApplicationArea=#Advanced;
                 DecimalPlaces=0:5;
                 SourceExpr=TotalSalesLine[3]."Units per Parcel";
                 Importance=Additional;
@@ -645,7 +636,7 @@
                            ENU=Gross Weight];
                 ToolTipML=[DEU=Gibt das Gesamtbruttogewicht der Artikel des Verkaufsbelegs an.;
                            ENU=Specifies the total gross weight of the items in the sales document.];
-                ApplicationArea=#Basic,#Suite;
+                ApplicationArea=#Advanced;
                 DecimalPlaces=0:5;
                 SourceExpr=TotalSalesLine[3]."Gross Weight";
                 Importance=Additional;
@@ -656,6 +647,7 @@
                            ENU=Volume];
                 ToolTipML=[DEU=Gibt das Gesamtvolumen der Artikel des Verkaufsbelegs an.;
                            ENU=Specifies the total volume of the items in the sales document.];
+                ApplicationArea=#Advanced;
                 DecimalPlaces=0:5;
                 SourceExpr=TotalSalesLine[3]."Unit Volume";
                 Importance=Additional;
@@ -663,8 +655,8 @@
 
     { 127 ;2   ;Field     ;
                 DrillDown=Yes;
-                CaptionML=[DEU=Anzahl MwSt.-Zeilen;
-                           ENU=No. of VAT Lines];
+                CaptionML=[DEU=Anzahl der Steuerzeilen;
+                           ENU=No. of Tax Lines];
                 ToolTipML=[DEU=Legt die Anzahl der Positionen auf der Verkaufsbestellung fest, die MwSt.-Beträge aufweisen.;
                            ENU=Specifies the number of lines on the sales order that have VAT amounts.];
                 ApplicationArea=#Basic,#Suite;
@@ -680,6 +672,7 @@
                            ENU=Prepayment] }
 
     { 95  ;2   ;Field     ;
+                ApplicationArea=#Advanced;
                 SourceExpr=PrepmtTotalAmount;
                 AutoFormatType=1;
                 AutoFormatExpr="Currency Code";
@@ -694,6 +687,9 @@
     { 115 ;2   ;Field     ;
                 CaptionML=[DEU=Fakturierter Vorauszahlungsbetrag;
                            ENU=Prepayment Amount Invoiced];
+                ToolTipML=[DEU=Gibt an, wie viel als Vorauszahlung fakturiert wurde.;
+                           ENU=Specifies how much has been invoiced as prepayment.];
+                ApplicationArea=#Prepayments;
                 SourceExpr=PrepmtVATAmount;
                 AutoFormatType=1;
                 AutoFormatExpr="Currency Code";
@@ -701,6 +697,7 @@
                 Editable=FALSE }
 
     { 117 ;2   ;Field     ;
+                ApplicationArea=#Advanced;
                 SourceExpr=PrepmtTotalAmount2;
                 AutoFormatType=1;
                 AutoFormatExpr="Currency Code";
@@ -708,6 +705,7 @@
                 Editable=FALSE }
 
     { 109 ;2   ;Field     ;
+                ApplicationArea=#Advanced;
                 SourceExpr=TotalSalesLine[1]."Prepmt. Amt. Inv.";
                 AutoFormatType=1;
                 AutoFormatExpr="Currency Code";
@@ -718,11 +716,13 @@
                 ExtendedDatatype=Ratio;
                 CaptionML=[DEU=Vorauszahlungsbetrag % fakturiert;
                            ENU=Invoiced % of Prepayment Amt.];
-                ToolTipML=[DEU=Gibt Vorauszahlungsbetrag % fakturiert an.;
-                           ENU=Indicates Invoiced Percentage of Prepayment Amt.];
+                ToolTipML=[DEU=Gibt den Vorauszahlungsbetrag % fakturiert an.;
+                           ENU=Specifies Invoiced Percentage of Prepayment Amt.];
+                ApplicationArea=#Prepayments;
                 SourceExpr=PrepmtInvPct }
 
     { 107 ;2   ;Field     ;
+                ApplicationArea=#Advanced;
                 SourceExpr=TotalSalesLine[1]."Prepmt Amt Deducted";
                 AutoFormatType=1;
                 AutoFormatExpr="Currency Code";
@@ -735,9 +735,11 @@
                            ENU=Deducted % of Prepayment Amt. to Deduct];
                 ToolTipML=[DEU=Gibt den abgezogenen Prozentsatz des abzuziehenden Vorauszahlungsbetrags an.;
                            ENU=Specifies the deducted percentage of the prepayment amount to deduct.];
+                ApplicationArea=#Prepayments;
                 SourceExpr=PrepmtDeductedPct }
 
     { 96  ;2   ;Field     ;
+                ApplicationArea=#Advanced;
                 SourceExpr=TotalSalesLine[1]."Prepmt Amt to Deduct";
                 AutoFormatType=1;
                 AutoFormatExpr="Currency Code";
@@ -746,8 +748,11 @@
 
     { 130 ;2   ;Field     ;
                 DrillDown=Yes;
-                CaptionML=[DEU=Anzahl MwSt.-Zeilen;
-                           ENU=No. of VAT Lines];
+                CaptionML=[DEU=Anzahl der Steuerzeilen;
+                           ENU=No. of Tax Lines];
+                ToolTipML=[DEU=Legt die Anzahl der Positionen auf der Verkaufsbestellung fest, die MwSt.-Beträge aufweisen.;
+                           ENU=Specifies the number of lines on the sales order that have VAT amounts.];
+                ApplicationArea=#Advanced;
                 SourceExpr=TempVATAmountLine4.COUNT;
                 OnDrillDown=BEGIN
                               VATLinesDrillDown(TempVATAmountLine4,TRUE);
@@ -807,8 +812,6 @@
       SalesSetup@1012 : Record 311;
       SalesPost@1013 : Codeunit 80;
       VATLinesForm@1032 : Page 9401;
-      SumQtyCanceled_G@5079205 : Decimal;
-      SumAmountCanceled_G@5079206 : Decimal;
       TotalAmount1@1014 : ARRAY [3] OF Decimal;
       TotalAmount2@1015 : ARRAY [3] OF Decimal;
       VATAmount@1016 : ARRAY [3] OF Decimal;
@@ -930,11 +933,6 @@
       TempVATAmountLine4.MODIFYALL(Modified,FALSE);
 
       PrevTab := -1;
-      // Fashion...
-      CLEAR(SumQtyCanceled_G);
-      CLEAR(SumAmountCanceled_G);
-      CalcSumQtiesCanceled_FN(Rec,SumQtyCanceled_G,SumAmountCanceled_G);
-      // ...Fashion
 
       UpdateHeaderInfo(2,TempVATAmountLine2);
     END;
@@ -1190,29 +1188,6 @@
           "Inv. Discount Amount" := "Line Amount" - Amount;
       END;
       UpdateInvDiscAmount(1);
-    END;
-
-    PROCEDURE "###Fashion###"@5079210();
-    BEGIN
-    END;
-
-    PROCEDURE CalcSumQtiesCanceled_FN@5079211(SalesHeader_LP@5079200 : Record 36;VAR Quantity_LP@5079202 : Decimal;VAR Amount_LP@5079203 : Decimal);
-    VAR
-      SalesLine_LT@5079201 : Record 37;
-    BEGIN
-      // Fashion...
-      SalesLine_LT.SETCURRENTKEY("Document No.","Line No.","Document Type");
-      SalesLine_LT.RESET;
-      SalesLine_LT.SETRANGE("Document Type",SalesHeader_LP."Document Type");
-      SalesLine_LT.SETRANGE("Document No.",SalesHeader_LP."No.");
-      SalesLine_LT.SETRANGE(Canceled,TRUE);
-      IF SalesLine_LT.FIND('-') THEN BEGIN
-        REPEAT
-          Quantity_LP := Quantity_LP + SalesLine_LT."Canceled Quantity";
-          Amount_LP := Amount_LP + (SalesLine_LT."Unit Price" * SalesLine_LT."Canceled Quantity");
-        UNTIL SalesLine_LT.NEXT = 0;
-      END;
-      // ...Fashion
     END;
 
     BEGIN

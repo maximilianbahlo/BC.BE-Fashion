@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=15.09.15;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW19.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -33,6 +33,7 @@
                 Name=FirmPlannedStatus;
                 CaptionML=[DEU=Neuer Status;
                            ENU=New Status];
+                ApplicationArea=#Manufacturing;
                 SourceExpr=ProdOrderStatus.Status;
                 ValuesAllowed=[Firm Planned;Released;Finished];
                 OnValidate=BEGIN
@@ -50,11 +51,13 @@
     { 6   ;1   ;Field     ;
                 CaptionML=[DEU=Buchungsdatum;
                            ENU=Posting Date];
+                ApplicationArea=#Manufacturing;
                 SourceExpr=PostingDate }
 
     { 9   ;1   ;Field     ;
                 CaptionML=[DEU=Einstandspreis aktualisieren;
                            ENU=Update Unit Cost];
+                ApplicationArea=#Manufacturing;
                 SourceExpr=ReqUpdUnitCost }
 
   }
@@ -69,6 +72,7 @@
       FinishedStatusEditable@19021340 : Boolean INDATASET;
       Text666@19003950 : TextConst 'DEU=''%1'' ist keine gültige Auswahl.;ENU=%1 is not a valid selection.';
 
+    [External]
     PROCEDURE Set@1(ProdOrder@1000 : Record 5405);
     BEGIN
       IF ProdOrder.Status = ProdOrder.Status::Finished THEN
@@ -85,6 +89,7 @@
       PostingDate := WORKDATE;
     END;
 
+    [External]
     PROCEDURE ReturnPostingInfo@4(VAR Status@1000 : 'Simulated,Planned,Firm Planned,Released,Finished';VAR PostingDate2@1001 : Date;VAR UpdUnitCost@1002 : Boolean);
     BEGIN
       Status := ProdOrderStatus.Status;

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.08.17;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00.00.18197;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -56,10 +56,6 @@
                                NoOfLoops := ABS(NoOfCopies) + Cust."Invoice Copies" + 1;
                                IF NoOfLoops <= 0 THEN
                                  NoOfLoops := 1;
-                               // gbedv EDOC ------------------------------------------------- BEGIN
-                               IF OnlyOneCopy THEN
-                                 NoOfLoops := 1;
-                               // gbedv EDOC ------------------------------------------------- END
                                CopyText := '';
                                SETRANGE(Number,1,NoOfLoops);
                                OutputNo := 1;
@@ -71,10 +67,6 @@
                                     OutputNo += 1;
                                   END;
                                   CurrReport.PAGENO := 1;
-                                  // gbedv EDOC ------------------------------------------------- BEGIN
-                                  IF PrintCopyText THEN
-                                    CopyText := Text003;
-                                  // gbedv EDOC ------------------------------------------------- END
                                 END;
 
                OnPostDataItem=BEGIN
@@ -713,17 +705,26 @@
       { 1   ;2   ;Field     ;
                   CaptionML=[DEU=Anzahl Kopien;
                              ENU=No. of Copies];
+                  ToolTipML=[DEU=Gibt an, wie viele Kopien des Belegs gedruckt werden sollen.;
+                             ENU=Specifies how many copies of the document to print.];
+                  ApplicationArea=#Service;
                   SourceExpr=NoOfCopies }
 
       { 2   ;2   ;Field     ;
                   CaptionML=[DEU=Interne Informationen anzeigen;
                              ENU=Show Internal Information];
+                  ToolTipML=[DEU=Gibt an, ob der gedruckte Bericht Informationen anzeigen soll, die nur für die interne Verwendung sind.;
+                             ENU=Specifies if you want the printed report to show information that is only for internal use.];
+                  ApplicationArea=#Service;
                   SourceExpr=ShowInternalInfo }
 
       { 5   ;2   ;Field     ;
                   Name=DisplayAdditionalFeeNote;
                   CaptionML=[DEU=Hinweis zu zusätzlicher Gebühr anzeigen;
                              ENU=Show Additional Fee Note];
+                  ToolTipML=[DEU=Legt fest, ob Hinweise auf zusätzliche Gebühren auf dem Beleg angezeigt werden sollen.;
+                             ENU=Specifies if you want notes about additional fees to be shown on the document.];
+                  ApplicationArea=#Service;
                   SourceExpr=DisplayAdditionalFeeNote }
 
     }
@@ -734,7 +735,6 @@
   CODE
   {
     VAR
-      Text003@1003 : TextConst 'DEU=KOPIE;ENU=COPY';
       Text004@1004 : TextConst 'DEU=Service - Rechnung %1;ENU=Service - Invoice %1';
       Text005@1005 : TextConst 'DEU=Seite %1;ENU=Page %1';
       GLSetup@1007 : Record 98;
@@ -816,9 +816,6 @@
       ShiptoAddressCaptionLbl@8743 : TextConst 'DEU=Lief. an Adresse;ENU=Ship-to Address';
       InvDiscountAmountCaptionLbl@9792 : TextConst 'DEU=Rechnungsrab.-Betrag;ENU=Invoice Discount Amount';
       DisplayAdditionalFeeNote@1052 : Boolean;
-      "+++ OPplus +++"@5157804 : Integer;
-      OnlyOneCopy@5157803 : Boolean;
-      PrintCopyText@5157802 : Boolean;
 
     PROCEDURE FindPostedShipmentDate@6() : Date;
     VAR
@@ -1036,24 +1033,6 @@
       END;
     END;
 
-    PROCEDURE "++++ OPplus ++++"@5157804();
-    BEGIN
-    END;
-
-    PROCEDURE SetOnlyOneCopy@5157803();
-    BEGIN
-      // gbedv EDOC ------------------------------------------------- BEGIN
-      OnlyOneCopy := TRUE;
-      // gbedv EDOC ------------------------------------------------- END
-    END;
-
-    PROCEDURE SetPrintCopyText@5157802();
-    BEGIN
-      // gbedv EDOC ------------------------------------------------- BEGIN
-      PrintCopyText := TRUE;
-      // gbedv EDOC ------------------------------------------------- END
-    END;
-
     LOCAL PROCEDURE FormatAddressFields@1(VAR ServiceInvoiceHeader@1000 : Record 5992);
     BEGIN
       FormatAddr.GetCompanyAddr(ServiceInvoiceHeader."Responsibility Center",RespCenter,CompanyInfo,CompanyAddr);
@@ -1075,21 +1054,12 @@
     END;
 
     BEGIN
-    {
-      -----------------------------------------------------
-      (c) gbedv, OPplus, All rights reserved with ACP
-
-      No.  Date       changed
-      -----------------------------------------------------
-      EDOC 01.06.14   OPplus EDOC
-      -----------------------------------------------------
-    }
     END.
   }
   RDLDATA
   {
     <?xml version="1.0" encoding="utf-8"?>
-<Report xmlns:rd="http://schemas.microsoft.com/SQLServer/reporting/reportdesigner" xmlns="http://schemas.microsoft.com/sqlserver/reporting/2010/01/reportdefinition">
+<Report xmlns="http://schemas.microsoft.com/sqlserver/reporting/2016/01/reportdefinition" xmlns:rd="http://schemas.microsoft.com/SQLServer/reporting/reportdesigner">
   <AutoRefresh>0</AutoRefresh>
   <DataSources>
     <DataSource Name="DataSource">
@@ -1103,6 +1073,10 @@
   </DataSources>
   <DataSets>
     <DataSet Name="DataSet_Result">
+      <Query>
+        <DataSourceName>DataSource</DataSourceName>
+        <CommandText />
+      </Query>
       <Fields>
         <Field Name="No_ServiceInvHeader">
           <DataField>No_ServiceInvHeader</DataField>
@@ -1579,10 +1553,6 @@
           <DataField>LineFeeCaptionLbl</DataField>
         </Field>
       </Fields>
-      <Query>
-        <DataSourceName>DataSource</DataSourceName>
-        <CommandText />
-      </Query>
       <rd:DataSetInfo>
         <rd:DataSetName>DataSet</rd:DataSetName>
         <rd:SchemaPath>Report.xsd</rd:SchemaPath>
@@ -9204,7 +9174,7 @@
                                               <Paragraph>
                                                 <TextRuns>
                                                   <TextRun>
-                                                    <Value></Value>
+                                                    <Value />
                                                     <Style>
                                                       <Color>Red</Color>
                                                     </Style>

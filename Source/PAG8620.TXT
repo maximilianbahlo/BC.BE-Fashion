@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -41,6 +41,7 @@
     { 6   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die ID der Tabelle an, auf der die Datenvorlage basiert.;
                            ENU=Specifies the ID of the table on which the data template is based.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Table ID";
                 Visible=FALSE;
                 Editable=FALSE }
@@ -48,6 +49,7 @@
     { 8   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Namen der Tabelle an, auf der die Datenvorlage basiert.;
                            ENU=Specifies the name of the table on which the data template is based.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Table Name";
                 Visible=FALSE;
                 Editable=FALSE }

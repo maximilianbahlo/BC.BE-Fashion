@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -41,6 +41,7 @@
     { 2   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den ausführlichen Namen des Felds "Dimensionscode" an.;
                            ENU=Specifies the descriptive name of the Dimension Code field.];
+                ApplicationArea=#Dimensions;
                 SourceExpr="Dimension Name";
                 Visible=FALSE }
 
@@ -62,6 +63,7 @@
     VAR
       FormCaption@1000 : Text[250];
 
+    [External]
     PROCEDURE SetFormCaption@1(NewFormCaption@1000 : Text[250]);
     BEGIN
       FormCaption := COPYSTR(NewFormCaption + ' - ' + CurrPage.CAPTION,1,MAXSTRLEN(FormCaption));

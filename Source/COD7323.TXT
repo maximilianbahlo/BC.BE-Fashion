@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=07.09.12;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW17.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -28,30 +28,21 @@
       PrintDoc@1004 : Boolean;
 
     LOCAL PROCEDURE Code@1();
+    VAR
+      HideDialog@1000 : Boolean;
     BEGIN
+      HideDialog := FALSE;
+      OnBeforeConfirmPost(WhseActivLine,HideDialog);
+
       WITH WhseActivLine DO BEGIN
-        IF "Activity Type" = "Activity Type"::"Invt. Put-away" THEN BEGIN
-          IF ("Source Document" = "Source Document"::"Prod. Output") OR
-             ("Source Document" = "Source Document"::"Inbound Transfer") OR
-             ("Source Document" = "Source Document"::"Prod. Consumption")
-          THEN BEGIN
-            IF NOT CONFIRM(Text002,FALSE,"Activity Type","Source Document") THEN
-              EXIT;
-          END ELSE BEGIN
-            Selection := STRMENU(Text000,2);
-            IF Selection = 0 THEN
-              EXIT;
-          END;
-        END ELSE
-          IF ("Source Document" = "Source Document"::"Prod. Consumption") OR
-             ("Source Document" = "Source Document"::"Outbound Transfer")
-          THEN BEGIN
-            IF NOT CONFIRM(Text002,FALSE,"Activity Type","Source Document") THEN
-              EXIT;
-          END ELSE BEGIN
-            Selection := STRMENU(Text001,2);
-            IF Selection = 0 THEN
-              EXIT;
+        IF NOT HideDialog THEN
+          CASE "Activity Type" OF
+            "Activity Type"::"Invt. Put-away":
+              IF NOT SelectForPutAway THEN
+                EXIT;
+            ELSE
+              IF NOT SelectForOtherTypes THEN
+                EXIT;
           END;
 
         WhseActivityPost.SetInvoiceSourceDoc(Selection = 2);
@@ -61,9 +52,50 @@
       END;
     END;
 
+    [External]
     PROCEDURE PrintDocument@2(SetPrint@1000 : Boolean);
     BEGIN
       PrintDoc := SetPrint;
+    END;
+
+    LOCAL PROCEDURE SelectForPutAway@3() : Boolean;
+    BEGIN
+      WITH WhseActivLine DO
+        IF ("Source Document" = "Source Document"::"Prod. Output") OR
+           ("Source Document" = "Source Document"::"Inbound Transfer") OR
+           ("Source Document" = "Source Document"::"Prod. Consumption")
+        THEN BEGIN
+          IF NOT CONFIRM(Text002,FALSE,"Activity Type","Source Document") THEN
+            EXIT(FALSE);
+        END ELSE BEGIN
+          Selection := STRMENU(Text000,2);
+          IF Selection = 0 THEN
+            EXIT(FALSE);
+        END;
+
+      EXIT(TRUE);
+    END;
+
+    LOCAL PROCEDURE SelectForOtherTypes@4() : Boolean;
+    BEGIN
+      WITH WhseActivLine DO
+        IF ("Source Document" = "Source Document"::"Prod. Consumption") OR
+           ("Source Document" = "Source Document"::"Outbound Transfer")
+        THEN BEGIN
+          IF NOT CONFIRM(Text002,FALSE,"Activity Type","Source Document") THEN
+            EXIT(FALSE);
+        END ELSE BEGIN
+          Selection := STRMENU(Text001,2);
+          IF Selection = 0 THEN
+            EXIT(FALSE);
+        END;
+
+      EXIT(TRUE);
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeConfirmPost@7(VAR WhseActivLine@1000 : Record 5767;VAR HideDialog@1001 : Boolean);
+    BEGIN
     END;
 
     BEGIN

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -18,6 +18,7 @@
       Text000@1000 : TextConst 'DEU=Möchten Sie eine Zeile für das Gegenkonto einfügen, das mit den ausgewählten Zeilen verbunden ist?;ENU=Do you want to insert a line for the balancing account that is related to the selected lines?';
       FAInsertGLAcc@1001 : Codeunit 5601;
 
+    [External]
     PROCEDURE InsertAcc@1(VAR GenJnlLine@1000 : Record 81);
     BEGIN
       CLEARALL;
@@ -32,6 +33,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE InsertAccWithBalAccountInfo@2(VAR GenJnlLine@1000 : Record 81;BalAccountType@1001 : Option;BalAccountNo@1002 : Code[20]);
     BEGIN
       CLEARALL;

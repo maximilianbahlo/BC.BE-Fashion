@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -460,7 +460,7 @@
                                  }
 
     { 6   ;1   ;Column  ;CompanyName         ;
-               SourceExpr=COMPANYNAME }
+               SourceExpr=COMPANYPROPERTY.DISPLAYNAME }
 
     { 10  ;1   ;Column  ;TodayFormatted      ;
                SourceExpr=FORMAT(TODAY,0,4) }
@@ -563,6 +563,9 @@
                   DrillDown=Yes;
                   CaptionML=[DEU=Ausführlich;
                              ENU=Detailed];
+                  ToolTipML=[DEU=Gibt an, ob der Bericht eine detaillierte Übersicht der einzelnen Bedarfs- und Zugangspositionen anzeigt. Der Bericht zeigt stattdessen die Zusammenfassung der Bedarfs- und Zugangspositionen an.;
+                             ENU=Specifies whether you want the report to display a detailed list of each demand and supply entry. The report will instead show the total cumulative demand and supply.];
+                  ApplicationArea=#Manufacturing;
                   SourceExpr=Selection }
 
     }
@@ -654,7 +657,7 @@
   RDLDATA
   {
     <?xml version="1.0" encoding="utf-8"?>
-<Report xmlns:rd="http://schemas.microsoft.com/SQLServer/reporting/reportdesigner" xmlns="http://schemas.microsoft.com/sqlserver/reporting/2010/01/reportdefinition">
+<Report xmlns="http://schemas.microsoft.com/sqlserver/reporting/2016/01/reportdefinition" xmlns:rd="http://schemas.microsoft.com/SQLServer/reporting/reportdesigner">
   <AutoRefresh>0</AutoRefresh>
   <DataSources>
     <DataSource Name="DataSource">

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -109,18 +109,21 @@
     { 27  ;2   ;Field     ;
                 ToolTipML=[DEU=Legt fest, ob der Verkaufssteuerbetrag mit dem Prinzip "Steuer auf Steuer" berechnet wird.;
                            ENU=Specifies whether to calculate the sales tax amount with the tax on tax principle.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Calculate Tax on Tax";
                 Visible=FALSE }
 
     { 29  ;2   ;Field     ;
                 ToolTipML=[DEU=Legt fest, wie unrealisierte Steuer gehandhabt wird. Dabei handelt es sich um eine Steuer, die zwar berechnet wird, aber erst beim Zahlen der Rechnung fällig wird.;
                            ENU=Specifies how to handle unrealized tax, which is tax that is calculated but not due until the invoice is paid.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Unrealized VAT Type";
                 Visible=FALSE }
 
     { 31  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt an, ob Steuerbeträge neu berechnet werden sollen, wenn Sie Zahlungen buchen, die Skonti auslösen.;
                            ENU=Specifies whether to recalculate tax amounts when you post payments that trigger payment discounts.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Adjust for Payment Discount";
                 Visible=FALSE }
 
@@ -133,6 +136,7 @@
     { 19  ;2   ;Field     ;
                 ToolTipML=[DEU=Legt das Sachkonto fest, auf das die berechnete, unrealisierte MwSt. für Verkaufstransaktionen gebucht werden soll.;
                            ENU=Specifies the general ledger account you want to use for posting calculated unrealized tax on sales transactions.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Unreal. Tax Acc. (Sales)";
                 Visible=FALSE }
 
@@ -151,12 +155,14 @@
     { 21  ;2   ;Field     ;
                 ToolTipML=[DEU=Legt das Sachkonto fest, auf das die berechnete, unrealisierte MwSt. für Einkaufstransaktionen gebucht werden soll.;
                            ENU=Specifies the general ledger account you want to use for posting calculated unrealized tax on purchase transactions.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Unreal. Tax Acc. (Purchases)";
                 Visible=FALSE }
 
     { 25  ;2   ;Field     ;
                 ToolTipML=[DEU=Legt das Sachkonto fest, auf das die berechnete, unrealisierte Erwerbssteuer für Einkaufstransaktionen gebucht werden soll.;
                            ENU=Specifies the general ledger account you want to use for posting calculated unrealized reverse-charge tax on purchase transactions.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Unreal. Rev. Charge (Purch.)";
                 Visible=FALSE }
 

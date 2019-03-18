@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=23.02.17;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00.00.15601;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -52,6 +52,7 @@
       CannotResendErr@1031 : TextConst 'DEU=Sie können diesen elektronischen Beleg nicht senden, da er bereits zugestellt wurde oder ausgeführt wird.;ENU=You cannot send this electronic document because it is already delivered or in progress.';
       MalformedGuidErr@1032 : TextConst 'DEU=Der Belegaustauschdienst hat keine gültige Beleg-ID zurückgegeben.;ENU=The document exchange service did not return a valid document identifier.';
 
+    [External]
     PROCEDURE SetURLsToDefault@2(VAR DocExchServiceSetup@1000 : Record 1275);
     BEGIN
       WITH DocExchServiceSetup DO BEGIN
@@ -62,6 +63,7 @@
       END;
     END;
 
+    [Internal]
     PROCEDURE CheckConnection@10();
     VAR
       DocExchServiceSetup@1000 : Record 1275;
@@ -81,6 +83,7 @@
         Trace.LogStreamToTempFile(GLBResponseInStream,'checkstatus',TempTraceTempBlob);
     END;
 
+    [Internal]
     PROCEDURE SendUBLDocument@36(DocVariant@1003 : Variant;FileName@1000 : Text) : Text;
     VAR
       DocRecRef@1002 : RecordRef;
@@ -106,6 +109,7 @@
       EXIT(GLBLastUsedGUID);
     END;
 
+    [Internal]
     PROCEDURE SendDocument@20(DocVariant@1003 : Variant;FileName@1001 : Text) : Text;
     VAR
       DocRecRef@1002 : RecordRef;
@@ -169,6 +173,7 @@
       LogActivitySucceeded(DocRecRef.RECORDID,DispatchDocTxt,DocDispatchSuccessMsg);
     END;
 
+    [Internal]
     PROCEDURE GetDocumentStatus@18(DocRecordID@1000 : RecordID;DocIdentifier@1003 : Text[50];DocOrigIdentifier@1002 : Text[50]) : Text;
     VAR
       Errors@1005 : Text;
@@ -218,6 +223,7 @@
       EXIT(TRUE);
     END;
 
+    [Internal]
     PROCEDURE GetDocumentMetadata@19(DocRecordID@1000 : RecordID;DocIdentifier@1003 : Text[50];VAR NewStatus@1002 : Text) : Boolean;
     VAR
       XmlDoc@1004 : DotNet "'System.Xml, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Xml.XmlDocument";
@@ -245,6 +251,7 @@
       EXIT(TRUE);
     END;
 
+    [Internal]
     PROCEDURE ReceiveDocuments@9(ContextRecordID@1002 : RecordID);
     VAR
       XmlDoc@1001 : DotNet "'System.Xml, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Xml.XmlDocument";
@@ -373,9 +380,9 @@
     LOCAL PROCEDURE Initialize@3(URL@1002 : Text;Method@1001 : Text[6];BodyFilePath@1003 : Text);
     VAR
       DocExchServiceSetup@1000 : Record 1275;
-      OAuthAuthorization@1006 : DotNet "'Microsoft.Dynamics.Nav.OAuth, Version=10.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.OAuthHelper.OAuthAuthorization";
-      OAuthConsumer@1005 : DotNet "'Microsoft.Dynamics.Nav.OAuth, Version=10.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.OAuthHelper.Consumer";
-      OAuthToken@1004 : DotNet "'Microsoft.Dynamics.Nav.OAuth, Version=10.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.OAuthHelper.Token";
+      OAuthAuthorization@1006 : DotNet "'Microsoft.Dynamics.Nav.OAuth, Version=11.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.OAuthHelper.OAuthAuthorization";
+      OAuthConsumer@1005 : DotNet "'Microsoft.Dynamics.Nav.OAuth, Version=11.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.OAuthHelper.Consumer";
+      OAuthToken@1004 : DotNet "'Microsoft.Dynamics.Nav.OAuth, Version=11.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.OAuthHelper.Token";
     BEGIN
       CheckCredentials;
 
@@ -411,6 +418,7 @@
       HttpWebRequestMgt.SetTraceLogEnabled(DocExchServiceSetup."Log Web Requests");
     END;
 
+    [External]
     PROCEDURE CheckCredentials@4();
     VAR
       DocExchServiceSetup@1000 : Record 1275;
@@ -439,6 +447,7 @@
         HttpWebRequestMgt.ProcessFaultXMLResponse('',GetErrorXPath,GetPrefix,GetApiNamespace);
     END;
 
+    [External]
     PROCEDURE CheckServiceEnabled@6();
     VAR
       DocExchServiceSetup@1000 : Record 1275;
@@ -736,12 +745,14 @@
       COMMIT;
     END;
 
+    [External]
     PROCEDURE EnableTraceLog@8(NewTraceLogEnabled@1000 : Boolean);
     BEGIN
       GLBTraceLogEnabled := NewTraceLogEnabled;
     END;
 
     [EventSubscriber(Table,1400,OnRegisterServiceConnection)]
+    [External]
     PROCEDURE HandleVANRegisterServiceConnection@122(VAR ServiceConnection@1000 : Record 1400);
     VAR
       DocExchServiceSetup@1001 : Record 1275;
@@ -765,10 +776,12 @@
     END;
 
     [Integration(TRUE)]
+    [External]
     PROCEDURE OnAfterIncomingDocReceivedFromDocExch@32(VAR IncomingDocument@1000 : Record 130);
     BEGIN
     END;
 
+    [External]
     PROCEDURE GetExternalDocURL@7(DocID@1000 : Text) : Text;
     VAR
       URLPart@1001 : Text;
@@ -780,6 +793,7 @@
       EXIT(STRSUBSTNO('https://%1.tradeshift.com/app/Tradeshift.Migration#::conversation/view/%2::',URLPart,DocID));
     END;
 
+    [External]
     PROCEDURE VerifyPrerequisites@50(ShowFailure@1000 : Boolean) : Boolean;
     VAR
       DocExchServiceSetup@1001 : Record 1275;

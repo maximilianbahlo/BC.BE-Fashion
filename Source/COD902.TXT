@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=07.09.12;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW17.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -19,6 +19,7 @@
       ItemTrackingMgt@1000 : Codeunit 6500;
       MoveEntries@1001 : Codeunit 361;
 
+    [External]
     PROCEDURE DeleteLines@1(PostedAssemblyHeader@1000 : Record 910);
     VAR
       PostedAssemblyLine@1001 : Record 911;

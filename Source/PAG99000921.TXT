@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -20,6 +20,9 @@
                       ShortCutKey=Return;
                       CaptionML=[DEU=Absatzplanung bearbeiten;
                                  ENU=Edit Production Forecast];
+                      ToolTipML=[DEU=Öffnen Sie die zugehörige Absatzplanung.;
+                                 ENU=Open the related production forecast.];
+                      ApplicationArea=#Manufacturing;
                       Promoted=Yes;
                       Image=EditForecast;
                       PromotedCategory=Process;
@@ -43,11 +46,13 @@
     { 2   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Namen der Absatzplanung an.;
                            ENU=Specifies the name of the production forecast.];
+                ApplicationArea=#Manufacturing;
                 SourceExpr=Name }
 
     { 4   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt eine kurze Beschreibung der Absatzplanung an.;
                            ENU=Specifies a brief description of the production forecast.];
+                ApplicationArea=#Manufacturing;
                 SourceExpr=Description }
 
     { 1900000007;0;Container;

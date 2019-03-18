@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -37,6 +37,7 @@
       END;
     END;
 
+    [Internal]
     PROCEDURE ReplaceWorkflow@4(VAR Workflow@1000 : Record 1501;VAR TempBlob@1009 : Record 99008535);
     VAR
       FromWorkflow@1002 : Record 1501;

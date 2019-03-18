@@ -2,14 +2,14 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=15.09.15;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW19.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
-    CaptionML=[DEU=IC-Eing./-Ausg. Bu.Bl.Zl.-Dim.;
-               ENU=IC Inbox/Outbox Jnl. Line Dim.];
+    CaptionML=[DEU=Intercompanyeingang/-ausgang Bu.Bl.Zl.-Dim.;
+               ENU=Intercompany Inbox/Outbox Jnl. Line Dim.];
     SourceTable=Table423;
     DataCaptionExpr=GetCaption;
     DelayedInsert=Yes;
@@ -24,9 +24,15 @@
                 GroupType=Repeater }
 
     { 4   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Dimension an.;
+                           ENU=Specifies the dimension.];
+                ApplicationArea=#Intercompany;
                 SourceExpr="Dimension Code" }
 
     { 2   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Dimensionswert an.;
+                           ENU=Specifies the dimension value.];
+                ApplicationArea=#Intercompany;
                 SourceExpr="Dimension Value Code" }
 
     { 1900000007;0;Container;

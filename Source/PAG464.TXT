@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -12,10 +12,25 @@
                ENU=Tax Area];
     SourceTable=Table318;
     PageType=ListPlus;
+    OnOpenPage=VAR
+                 IdentityManagement@1000 : Codeunit 9801;
+               BEGIN
+                 ShowTaxDetails := NOT IdentityManagement.IsInvAppId;
+               END;
+
+    OnInsertRecord=BEGIN
+                     IF NOT ShowTaxDetails THEN
+                       IF Code <> '' THEN BEGIN
+                         CreateTaxArea(Code,'','');
+                         EXIT(FALSE);
+                       END;
+                     EXIT(TRUE);
+                   END;
+
     OnQueryClosePage=VAR
                        TaxAreaLine@1000 : Record 319;
                      BEGIN
-                       IF CloseAction IN [ACTION::OK,ACTION::LookupOK] THEN BEGIN
+                       IF ShowTaxDetails AND (CloseAction IN [ACTION::OK,ACTION::LookupOK]) THEN BEGIN
                          TaxAreaLine.SETRANGE("Tax Area",Code);
                          IF NOT TaxAreaLine.FINDFIRST THEN
                            IF NOT CONFIRM(TaxAreaNotSetupQst,FALSE) THEN
@@ -48,7 +63,9 @@
     { 7   ;1   ;Part      ;
                 ApplicationArea=#Basic,#Suite;
                 SubPageLink=Tax Area=FIELD(Code);
-                PagePartID=Page465 }
+                PagePartID=Page465;
+                Visible=ShowTaxDetails;
+                PartType=Page }
 
     { 1900000007;0;Container;
                 ContainerType=FactBoxArea }
@@ -68,6 +85,7 @@
   {
     VAR
       TaxAreaNotSetupQst@1000 : TextConst 'DEU=Die Steuergebiet-Funktion funktioniert nicht, weil das Feld mit den Zuständigkeiten nicht angegeben wurde.\\Möchten Sie fortfahren?;ENU=The Tax Area functionality does not work because you have not specified the Jurisdictions field.\\Do you want to continue?';
+      ShowTaxDetails@1001 : Boolean;
 
     BEGIN
     END.

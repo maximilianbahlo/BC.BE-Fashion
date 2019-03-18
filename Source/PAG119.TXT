@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.11.17;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00,OPP11.00,FN8.02,FDOC,MDE,MDM;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -26,13 +26,10 @@
                 GroupType=Repeater }
 
     { 2   ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt eine Benutzer-ID an.;
-                           ENU=Specifies a user ID.];
+                ToolTipML=[DEU=Gibt die ID des Benutzers an, der die Buchung des Postens vorgenommen hat (z. B. zur Verwendung im Änderungsprotokoll).;
+                           ENU=Specifies the ID of the user who posted the entry, to be used, for example, in the change log.];
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr="User ID" }
-
-    { 5079205;2;Field     ;
-                SourceExpr="E-Mail" }
 
     { 4   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt das früheste Datum an, ab dem der Benutzer Buchungen für das Unternehmen vornehmen darf.;
@@ -46,59 +43,48 @@
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr="Allow Posting To" }
 
-    { 5079201;2;Field     ;
-                SourceExpr="Unlimited Purchase Approval" }
-
     { 8   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt an, ob die Arbeitszeit des Benutzers protokolliert wird, d. h. die Zeit zwischen Anmeldung und Abmeldung des Benutzers.;
                            ENU=Specifies whether to register the user's time usage defined as the time spent from when the user logs in to when the user logs out.];
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr="Register Time" }
 
+    { 5   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Code für den Verkäufer oder Einkäufer für den Benutzer an.;
+                           ENU=Specifies the code for the salesperson or purchaser for the user.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Salespers./Purch. Code" }
+
     { 15  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Code für die Zuständigkeitseinheit an, der Sie den Anwender zuordnen möchten.;
                            ENU=Specifies the code for the responsibility center to which you want to assign the user.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Sales Resp. Ctr. Filter" }
 
     { 17  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Code für die Zuständigkeitseinheit an, der Sie den Anwender zuordnen möchten.;
                            ENU=Specifies the code for the responsibility center to which you want to assign the user.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Purchase Resp. Ctr. Filter" }
 
     { 21  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Code für die Zuständigkeitseinheit an, die Sie dem Benutzer zuordnen möchten. Der Benutzer kann dann nur Servicebelege für die im Feld eingegebene Zuständigkeitseinheit einsehen. Diese Zuständigkeitseinheit ist dann auch die Vorgabezuständigkeitseinheit, wenn der Benutzer neue Servicebelege erstellt.;
                            ENU=Specifies the code for the responsibility center you want to assign to the user. The user will only be able to see service documents for the responsibility center specified in the field. This responsibility center will also be the default responsibility center when the user creates new service documents.];
+                ApplicationArea=#Service;
                 SourceExpr="Service Resp. Ctr. Filter" }
 
     { 3   ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt an, ob ein Benutzer ein Arbeitszeittabellen-Administrator ist. Ein Arbeitszeittabellen-Administrator kann auf jede Arbeitszeittabelle zugreifen und diese dann bearbeiten, ändern oder löschen.;
+                ToolTipML=[DEU=Gibt an, ob ein Benutzer ein Arbeitszeitnachweis-Administrator ist. Ein Arbeitszeitnachweis-Administrator kann auf jeden Arbeitszeitnachweis zugreifen und diesen dann bearbeiten, ändern oder löschen.;
                            ENU=Specifies if a user is a time sheet administrator. A time sheet administrator can access any time sheet and then edit, change, or delete it.];
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr="Time Sheet Admin." }
 
-    { 5079204;2;Field     ;
-                SourceExpr="Hide Fashion Documents" }
-
-    { 5079200;2;Field     ;
-                SourceExpr="Photo Camera Path" }
-
-    { 5079202;2;Field     ;
-                SourceExpr="Finish Advice" }
-
-    { 5079203;2;Field     ;
-                SourceExpr="Start Item Correction" }
-
-    { 5079206;2;Field     ;
-                SourceExpr="Use Master Data Setup" }
-
-    { 5079207;2;Field     ;
-                SourceExpr="Whse. Pos. & Neg. Adj. allowed" }
-
-    { 5079208;2;Field     ;
-                SourceExpr="Allow Post Log. Correction" }
-
-    { 5157802;2;Field     ;
-                SourceExpr="Payment Release allowed" }
+    { 7   ;2   ;Field     ;
+                Name=Email;
+                ToolTipML=[DEU=Gibt die E-Mail-Adresse des Benutzers an.;
+                           ENU=Specifies the user's email address.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="E-Mail" }
 
     { 1900000007;0;Container;
                 ContainerType=FactBoxArea }
@@ -118,30 +104,6 @@
   {
 
     BEGIN
-    {
-      -----------------------------------------------------
-      (c) gbedv, OPplus, All rights reserved
-
-      No.  Date       changed
-      -----------------------------------------------------
-      PMT  12.05.12   OPplus Payment
-                      - New Field added
-      -----------------------------------------------------
-       Fashion FDOC,MDE,MDM
-
-      BEDAV DAN 15.04.2014 Anpassung für FDOC
-      BEDAV USC 01.07.2015 Feld "Use Master Data Setup" eingebaut
-      MDE BEDAV FL 09.02.16 Feld "Whse. Pos. & Neg. Adj. allowed"
-      BEDAV ASH 151026 Feld "Erlaube Buchung Korrekturbeleg"
-      -----------------------------------------------------
-      (c) gbedv, OPplus, All rights reserved
-
-      No.  Date       changed
-      -----------------------------------------------------
-      PMT  12.05.12   OPplus Payment
-                      - Field deleted
-      -----------------------------------------------------
-    }
     END.
   }
 }

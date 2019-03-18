@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=26.09.17;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00.00.18609;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -38,6 +38,7 @@
                                  ENU=Finance Charge Memo];
                       ToolTipML=[DEU=Erstellen Sie eine Zinsrechnung für den Debitor in der ausgewählten Zeile, z. B. zum Ausstellen einer Zinsrechnung aufgrund einer verspäteten Zahlung.;
                                  ENU=Create a finance charge memo for the customer on the selected line, for example, to issue a finance charge for late payment.];
+                      ApplicationArea=#Advanced;
                       RunObject=Page 446;
                       RunPageLink=Customer No.=FIELD(Source No.);
                       Promoted=Yes;
@@ -135,8 +136,8 @@
                 GroupType=Group }
 
     { 9   ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt das Datum an, an dem der Betrag im Beleg gezahlt werden muss, bevor Skonto gewährt wird.;
-                           ENU=Specifies the date on which the amount on the document must be paid before the payment discount is granted.];
+                ToolTipML=[DEU=Gibt das Datum an, an dem der Betrag in dem Posten gezahlt werden muss, damit ein Skonto gewährt wird.;
+                           ENU=Specifies the date on which the amount in the entry must be paid for a payment discount to be granted.];
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr="Pmt. Discount Date";
                 StyleExpr=PmtDiscStyle;

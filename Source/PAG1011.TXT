@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=21.12.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00.00.19846;
   }
   PROPERTIES
   {
@@ -22,8 +22,8 @@
                 GroupType=Repeater }
 
     { 2   ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt die Nummer des Projekts an, für das dieser Ressourcen-VK-Preis gilt.;
-                           ENU=Specifies the number of the job to which this resource price applies.];
+                ToolTipML=[DEU=Gibt die Nummer des zugehörigen Projekts an.;
+                           ENU=Specifies the number of the related job.];
                 ApplicationArea=#Jobs;
                 SourceExpr="Job No." }
 
@@ -58,8 +58,8 @@
                 SourceExpr="Currency Code" }
 
     { 12  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt den Verkaufspreis an, der für diese Zeile gilt. Dieser Preis wird in der Währung angegeben, die durch den Code im Feld "Währungscode" in dieser Zeile dargestellt wird.;
-                           ENU=Specifies the sales price that applies to this line. This price is in the currency represented by the code in the Currency Code field on this line.];
+                ToolTipML=[DEU=Gibt den Preis einer Einheit des Artikels oder der Ressource an. Sie können einen Preis manuell eingeben oder ihn entsprechend dem Feld "VK-Preis/DB - Berechnung" auf der entsprechenden Karte eingeben lassen.;
+                           ENU=Specifies the price of one unit of the item or resource. You can enter a price manually or have it entered according to the Price/Profit Calculation field on the related card.];
                 ApplicationArea=#Jobs;
                 SourceExpr="Unit Price" }
 

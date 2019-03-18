@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=21.12.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00.00.19846;
   }
   PROPERTIES
   {
@@ -16,6 +16,8 @@
     DataCaptionFields=Journal Template Name;
     PageType=Worksheet;
     AutoSplitKey=Yes;
+    PromotedActionCategoriesML=[DEU=Neu,Verarbeiten,Bericht,Seite;
+                                ENU=New,Process,Report,Page];
     OnInit=BEGIN
              BalanceVisible := TRUE;
              TotalBalanceVisible := TRUE;
@@ -23,8 +25,13 @@
            END;
 
     OnOpenPage=VAR
+                 ServerConfigSettingHandler@1001 : Codeunit 6723;
                  JnlSelected@1000 : Boolean;
                BEGIN
+                 IsSaasExcelAddinEnabled := ServerConfigSettingHandler.GetIsSaasExcelAddinEnabled;
+                 IF ClientTypeManagement.GetCurrentClientType = CLIENTTYPE::ODataV4 THEN
+                   EXIT;
+
                  IF IsOpenedFromBatch THEN BEGIN
                    CostJnlBatchName := "Journal Batch Name";
                    CostJnlMgt.OpenJnl(CostJnlBatchName,Rec);
@@ -63,6 +70,9 @@
                       ShortCutKey=F9;
                       CaptionML=[DEU=Bu&chen;
                                  ENU=P&ost];
+                      ToolTipML=[DEU=Buchen Sie Informationen im Buch.-Blatt im zugehörigen Kostenjournal, wie z. B. reine Kostenposten, interne Abgaben zwischen Kostenstellen, manuell zugeordnete und Korrekturposten zwischen Kostenarten, Kostenstellen und Kostenträgern.;
+                                 ENU=Post information in the journal to the related cost register, such as pure cost entries, internal charges between cost centers, manual allocations, and corrective entries between cost types, cost centers, and cost objects.];
+                      ApplicationArea=#CostAccounting;
                       Promoted=Yes;
                       PromotedIsBig=Yes;
                       Image=PostOrder;
@@ -79,6 +89,7 @@
                                  ENU=Test Report];
                       ToolTipML=[DEU=Zeigt einen Testbericht an, damit Sie mögliche Fehler vor dem Buchen des Buch.-Blatts oder Belegs finden und korrigieren können.;
                                  ENU=View a test report so that you can find and correct any errors before you perform the actual posting of the journal or document.];
+                      ApplicationArea=#CostAccounting;
                       Image=TestReport;
                       OnAction=BEGIN
                                  SETRANGE("Journal Template Name","Journal Template Name");
@@ -91,6 +102,9 @@
                       ShortCutKey=Shift+F9;
                       CaptionML=[DEU=Buchen und d&rucken;
                                  ENU=Post and &Print];
+                      ToolTipML=[DEU=Buchen oder drucken Sie Informationen im Buch.-Blatt im zugehörigen Kostenjournal, wie z. B. reine Kostenposten, interne Abgaben zwischen Kostenstellen, manuell zugeordnete und Korrekturposten zwischen Kostenarten, Kostenstellen und Kostenträgern.;
+                                 ENU=Post or print information in the journal to the related cost register, such as pure cost entries, internal charges between cost centers, manual allocations, and corrective entries between cost types, cost centers, and cost objects.];
+                      ApplicationArea=#CostAccounting;
                       Promoted=Yes;
                       PromotedIsBig=Yes;
                       Image=PostPrint;
@@ -99,6 +113,28 @@
                                  CODEUNIT.RUN(CODEUNIT::"CA Jnl.-Post+Print",Rec);
                                  CostJnlBatchName := GETRANGEMAX("Journal Batch Name");
                                  CurrPage.UPDATE(FALSE);
+                               END;
+                                }
+      { 35      ;1   ;ActionGroup;
+                      CaptionML=[DEU=Seite;
+                                 ENU=Page] }
+      { 34      ;2   ;Action    ;
+                      Name=EditInExcel;
+                      CaptionML=[DEU=In Excel bearbeiten;
+                                 ENU=Edit in Excel];
+                      ToolTipML=[DEU=Sendet die Daten im Buch.-Blatt zur Analyse oder Bearbeitung an eine Excel-Datei.;
+                                 ENU=Send the data in the journal to an Excel file for analysis or editing.];
+                      ApplicationArea=#CostAccounting;
+                      Promoted=Yes;
+                      Visible=IsSaasExcelAddinEnabled;
+                      PromotedIsBig=Yes;
+                      Image=Excel;
+                      PromotedCategory=Category4;
+                      PromotedOnly=Yes;
+                      OnAction=VAR
+                                 ODataUtility@1000 : Codeunit 6710;
+                               BEGIN
+                                 ODataUtility.EditJournalWorksheetInExcel(CurrPage.CAPTION,CurrPage.OBJECTID(FALSE),"Journal Batch Name","Journal Template Name");
                                END;
                                 }
     }
@@ -112,6 +148,9 @@
                 Lookup=Yes;
                 CaptionML=[DEU=Buch.-Blattname;
                            ENU=Batch Name];
+                ToolTipML=[DEU=Gibt den Namen des Buch.-Blattnamens an, eines personalisierten Buch.-Blattlayouts, auf dem die Erfassung basiert.;
+                           ENU=Specifies the name of the journal batch, a personalized journal layout, that the journal is based on.];
+                ApplicationArea=#CostAccounting;
                 SourceExpr=CostJnlBatchName;
                 OnValidate=BEGIN
                              CostJnlMgt.CheckName(CostJnlBatchName,Rec);
@@ -131,53 +170,98 @@
                 GroupType=Repeater }
 
     { 8   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt das Buchungsdatum des Postens an.;
+                           ENU=Specifies the entry's posting date.];
+                ApplicationArea=#CostAccounting;
                 SourceExpr="Posting Date" }
 
     { 9   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Nummer des zugehörigen Belegs an.;
+                           ENU=Specifies the number of the related document.];
+                ApplicationArea=#CostAccounting;
                 SourceExpr="Document No." }
 
     { 10  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Untertyp der Kostenstelle an. Dies ist ein Informationsfeld und wird nicht für andere Zwecke verwendet. Wählen Sie das Feld, um die Kostenunterart auszuwählen.;
+                           ENU=Specifies the subtype of the cost center. This is an information field and is not used for any other purposes. Choose the field to select the cost subtype.];
+                ApplicationArea=#CostAccounting;
                 SourceExpr="Cost Type No." }
 
     { 11  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Kostenstellencode an. Der Code dient als Standardwert für die Kostenbuchung, der zu einem späteren Zeitpunkt im Kosten-Buch.-Blatt erfasst wird.;
+                           ENU=Specifies the cost center code. The code serves as a default value for cost posting that is captured later in the cost journal.];
+                ApplicationArea=#CostAccounting;
                 SourceExpr="Cost Center Code" }
 
     { 12  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Kostenträgercode an. Der Code dient als Standardwert für die Kostenbuchung, der zu einem späteren Zeitpunkt im Kosten-Buch.-Blatt erfasst wird.;
+                           ENU=Specifies the cost object code. The code serves as a default value for cost posting that is captured later in the cost journal.];
+                ApplicationArea=#CostAccounting;
                 SourceExpr="Cost Object Code" }
 
     { 13  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt eine Beschreibung des Kostenbuchungsblattpostens an.;
+                           ENU=Specifies a description of the cost journal entry.];
+                ApplicationArea=#CostAccounting;
                 SourceExpr=Description }
 
     { 14  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Nettobetrag der Zeile im Kostenbuchungsblatt an.;
+                           ENU=Specifies the amount of the entry in the cost journal.];
+                ApplicationArea=#CostAccounting;
                 SourceExpr=Amount }
 
     { 31  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Gesamtmenge der Posten an, die negative Beträge darstellen.;
+                           ENU=Specifies the total of the ledger entries that represent debits.];
+                ApplicationArea=#CostAccounting;
                 SourceExpr="Debit Amount";
                 Visible=FALSE }
 
     { 32  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Gesamtmenge der Posten an, die positive Beträge darstellen.;
+                           ENU=Specifies the total of the ledger entries that represent credits.];
+                ApplicationArea=#CostAccounting;
                 SourceExpr="Credit Amount";
                 Visible=FALSE }
 
     { 15  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Nummer des Typs an, in dem ein Gegenposten für die Buch.-Blattzeile gebucht wird.;
+                           ENU=Specifies the number of the type that a balancing entry for the journal line is posted to.];
+                ApplicationArea=#CostAccounting;
                 SourceExpr="Bal. Cost Type No." }
 
     { 16  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Nummer der Kostenstelle an, in der ein Gegenposten für die Buch.-Blattzeile gebucht wird.;
+                           ENU=Specifies the number of the cost center that a balancing entry for the journal line is posted to.];
+                ApplicationArea=#CostAccounting;
                 SourceExpr="Bal. Cost Center Code" }
 
     { 17  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Nummer der Kostenstelle an, in der ein Gegenposten für die Buch.-Blattzeile gebucht wird.;
+                           ENU=Specifies the number of the cost center that a balancing entry for the journal line is posted to.];
+                ApplicationArea=#CostAccounting;
                 SourceExpr="Bal. Cost Object Code" }
 
     { 18  ;2   ;Field     ;
                 Name=LineBalance;
+                ToolTipML=[DEU=Gibt den Saldo der Kostenart an.;
+                           ENU=Specifies the balance of the cost type.];
+                ApplicationArea=#CostAccounting;
                 SourceExpr=Balance;
                 Visible=FALSE }
 
     { 19  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Postennummer des entsprechenden Sachpostens an, der diesem Kostenposten zugeordnet ist. Für kombinierte Posten wird die Postennummer des letzten Sachpostens in dem Feld gespeichert. Dies ist der Posten mit der höchsten Postennummer.;
+                           ENU=Specifies the entry number of the corresponding general ledger entry that is associated with this cost entry. For combined entries, the entry number of the last general ledger entry is saved in the field. This is the entry with the highest entry number.];
+                ApplicationArea=#CostAccounting;
                 SourceExpr="G/L Entry No.";
                 Visible=FALSE }
 
     { 20  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Herkunftscode an, der angibt, wo der Posten erzeugt wurde.;
+                           ENU=Specifies the source code that specifies where the entry was created.];
+                ApplicationArea=#CostAccounting;
                 SourceExpr="Source Code";
                 Visible=FALSE }
 
@@ -191,6 +275,7 @@
                            ENU=Cost Type Name] }
 
     { 24  ;4   ;Field     ;
+                ApplicationArea=#CostAccounting;
                 SourceExpr=CostTypeName;
                 Editable=FALSE;
                 ShowCaption=No }
@@ -202,6 +287,9 @@
     { 26  ;4   ;Field     ;
                 CaptionML=[DEU=Saldokostenartname;
                            ENU=Bal. Cost Type Name];
+                ToolTipML=[DEU=Gibt den Namen der Saldokostenart des Kostenbuchungsblatts an.;
+                           ENU=Specifies the name of the balance cost type on the cost journal.];
+                ApplicationArea=#CostAccounting;
                 SourceExpr=BalCostTypeName;
                 Editable=FALSE }
 
@@ -213,6 +301,9 @@
                 Name=Balance;
                 CaptionML=[DEU=Saldo;
                            ENU=Balance];
+                ToolTipML=[DEU=Gibt den Saldo in der Kostenbuchungsblattzeile an.;
+                           ENU=Specifies the balance on the cost journal line.];
+                ApplicationArea=#CostAccounting;
                 SourceExpr=LineBalance + Balance - xRec.Balance;
                 Visible=BalanceVisible;
                 Editable=FALSE }
@@ -225,6 +316,9 @@
                 Name=TotalBalance;
                 CaptionML=[DEU=Gesamtsaldo;
                            ENU=Total Balance];
+                ToolTipML=[DEU=Gibt den Gesamtsaldo im Kostenbuchungsblatt an.;
+                           ENU=Specifies the total balance on the cost journal.];
+                ApplicationArea=#CostAccounting;
                 SourceExpr=TotalBalance + Balance - xRec.Balance;
                 Visible=TotalBalanceVisible;
                 Editable=FALSE }
@@ -235,6 +329,7 @@
     VAR
       CostType@1001 : Record 1103;
       CostJnlMgt@1010 : Codeunit 1106;
+      ClientTypeManagement@1077 : Codeunit 4;
       CostJnlBatchName@1005 : Code[10];
       CostTypeName@1006 : Text[50];
       BalCostTypeName@1007 : Text[50];
@@ -244,6 +339,7 @@
       ShowTotalBalance@1002 : Boolean;
       BalanceVisible@1011 : Boolean INDATASET;
       TotalBalanceVisible@1004 : Boolean INDATASET;
+      IsSaasExcelAddinEnabled@1003 : Boolean;
 
     LOCAL PROCEDURE UpdateLineBalance@2();
     BEGIN

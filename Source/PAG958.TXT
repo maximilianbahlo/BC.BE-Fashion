@@ -2,14 +2,14 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=21.12.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00.00.19846;
   }
   PROPERTIES
   {
     Editable=No;
-    CaptionML=[DEU=Arbeitszeittabelle - Buchungsposten;
+    CaptionML=[DEU=Arbeitszeitnachweis - Buchungsposten;
                ENU=Time Sheet Posting Entries];
     SourceTable=Table958;
     DataCaptionFields=Time Sheet No.;
@@ -43,37 +43,37 @@
                 GroupType=Repeater }
 
     { 4   ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt die Nummer einer Arbeitszeittabelle an.;
+                ToolTipML=[DEU=Gibt die Nummer eines Arbeitszeitnachweises an.;
                            ENU=Specifies the number of a time sheet.];
                 ApplicationArea=#Jobs;
                 SourceExpr="Time Sheet No." }
 
     { 5   ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt die Nummer einer Arbeitszeittabellenzeile an.;
+                ToolTipML=[DEU=Gibt die Nummer einer Arbeitszeitnachweiszeile an.;
                            ENU=Specifies the number of a time sheet line.];
                 ApplicationArea=#Jobs;
                 SourceExpr="Time Sheet Line No." }
 
     { 6   ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt das Datum an, für das Zeitaufwandsinformationen in eine Arbeitszeittabelle eingegeben wurden.;
+                ToolTipML=[DEU=Gibt das Datum an, für das Zeitaufwandsinformationen in einen Arbeitszeitnachweis eingegeben wurden.;
                            ENU=Specifies the date for which time usage information was entered in a time sheet.];
                 ApplicationArea=#Jobs;
                 SourceExpr="Time Sheet Date" }
 
     { 12  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt die Beschreibung an, die in den Details zur Arbeitszeittabellenzeile enthalten ist.;
+                ToolTipML=[DEU=Gibt die Beschreibung an, die in den Details zur Arbeitszeitnachweiszeile enthalten ist.;
                            ENU=Specifies the description that is contained in the details about the time sheet line.];
                 ApplicationArea=#Jobs;
                 SourceExpr=Description }
 
     { 7   ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt die Anzahl der Stunden an, die für dieses Datum in der Arbeitszeittabelle gebucht wurden.;
+                ToolTipML=[DEU=Gibt die Anzahl der Stunden an, die für dieses Datum im Arbeitszeitnachweis gebucht wurden.;
                            ENU=Specifies the number of hours that have been posted for that date in the time sheet.];
                 ApplicationArea=#Jobs;
                 SourceExpr=Quantity }
 
     { 8   ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt die Belegnummer an, die für die Arbeitszeittabelle beim Buchen erzeugt oder erstellt wurde.;
+                ToolTipML=[DEU=Gibt die Belegnummer an, die für den Arbeitszeitnachweis beim Buchen erzeugt oder erstellt wurde.;
                            ENU=Specifies the document number that was generated or created for the time sheet during posting.];
                 ApplicationArea=#Jobs;
                 SourceExpr="Document No." }
@@ -85,8 +85,8 @@
                 SourceExpr="Posting Date" }
 
     { 3   ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt die Nummer des Buchungspostens für die Arbeitszeittabelle an.;
-                           ENU=Specifies the number of the time sheet posting entry.];
+                ToolTipML=[DEU=Gibt die Nummer des Postens an, die ihm bei seiner Erstellung aus der angegebenen Nummernserie zugewiesen wurde.;
+                           ENU=Specifies the number of the entry, as assigned from the specified number series when the entry was created.];
                 ApplicationArea=#Jobs;
                 SourceExpr="Entry No." }
 

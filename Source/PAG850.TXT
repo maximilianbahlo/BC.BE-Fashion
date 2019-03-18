@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=21.12.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00.00.19846;
   }
   PROPERTIES
   {
@@ -34,12 +34,25 @@
                       ShortCutKey=Shift+Ctrl+D;
                       CaptionML=[DEU=Dimensionen;
                                  ENU=Dimensions];
-                      ToolTipML=[DEU=Zeigt Dimensionen an oder bearbeitet sie, wie etwa einen Bereich, ein Projekt oder eine Abteilung, die Sie Verkaufs- oder Einkaufsbelegen zuweisen können, um die Kosten zu verteilen und den Transaktionsverlauf zu analysieren.;
-                                 ENU=View or edits dimensions, such as area, project, or department, that you can assign to sales and purchase documents to distribute costs and analyze transaction history.];
+                      ToolTipML=[DEU=Zeigt Dimensionen an oder bearbeitet Dimensionen, wie etwa eines Bereichs, eines Projekts oder einer Abteilung, die Sie Verkaufs- oder Einkaufsbelegen zuweisen können, um die Kosten zu verteilen und den Transaktionsverlauf zu analysieren.;
+                                 ENU=View or edit dimensions, such as area, project, or department, that you can assign to sales and purchase documents to distribute costs and analyze transaction history.];
                       ApplicationArea=#Suite;
                       Image=Dimensions;
                       OnAction=BEGIN
                                  ShowDimensions;
+                               END;
+                                }
+      { 4       ;2   ;Action    ;
+                      Name=SetDimensionFilter;
+                      Ellipsis=Yes;
+                      CaptionML=[DEU=Dimensionsfilter festlegen;
+                                 ENU=Set Dimension Filter];
+                      ToolTipML=[DEU=Beschränkt die Posten entsprechend den angegebenen Dimensionsfiltern.;
+                                 ENU=Limit the entries according to dimension filters that you specify.];
+                      ApplicationArea=#Suite;
+                      Image=Filter;
+                      OnAction=BEGIN
+                                 SETFILTER("Dimension Set ID",DimensionSetIDFilter.LookupFilter);
                                END;
                                 }
       { 1053    ;2   ;Action    ;
@@ -65,7 +78,6 @@
                       PromotedIsBig=Yes;
                       Image=View;
                       PromotedCategory=Process;
-                      RunPageMode=View;
                       OnAction=BEGIN
                                  ShowSource(FALSE);
                                END;
@@ -87,6 +99,8 @@
                 SourceExpr="Cash Flow Date" }
 
     { 2   ;2   ;Field     ;
+                ToolTipML=[DEU="Gibt an, ob sich der Eintrag auf eine überfällige Zahlung bezieht. ";
+                           ENU="Specifies if the entry is related to an overdue payment. "];
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr=Overdue }
 
@@ -125,8 +139,8 @@
                 SourceExpr="Source Type" }
 
     { 1017;2   ;Field     ;
-                ToolTipML=[DEU=Gibt die Herkunft des Postens an.;
-                           ENU=Specifies where the entry originated.];
+                ToolTipML=[DEU=Gibt die Nummer des Quellbelegs an, von dem der Posten stammt.;
+                           ENU=Specifies the number of the source document that the entry originates from.];
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr="Source No.";
                 OnDrillDown=BEGIN
@@ -141,8 +155,8 @@
                 SourceExpr="Payment Discount" }
 
     { 1027;2   ;Field     ;
-                ToolTipML=[DEU=Gibt eine globale Dimension an. Globale Dimensionen sind die Dimensionen, die am häufigsten analysiert werden.;
-                           ENU=Specifies a global dimension. Global dimensions are the dimensions that you analyze most frequently.];
+                ToolTipML=[DEU=Gibt den Code für die globale Dimension an, die für Analysezwecke mit dem Datensatz oder Posten verknüpft ist. Zwei globale Dimensionen, in der Regel für die wichtigsten Aktivitäten des Unternehmens, sind auf allen Karten, Belegen, Berichten und Listen verfügbar.;
+                           ENU=Specifies the code for the global dimension that is linked to the record or entry for analysis purposes. Two global dimensions, typically for the company's most important activities, are available on all cards, documents, reports, and lists.];
                 ApplicationArea=#Suite;
                 SourceExpr="Global Dimension 1 Code" }
 
@@ -153,21 +167,36 @@
                 SourceExpr="Amount (LCY)" }
 
     { 1033;2   ;Field     ;
-                ToolTipML=[DEU=Gibt eine globale Dimension an. Globale Dimensionen sind die Dimensionen, die am häufigsten analysiert werden.;
-                           ENU=Specifies a global dimension. Global dimensions are the dimensions that you analyze most frequently.];
+                ToolTipML=[DEU=Gibt den Code für die globale Dimension an, die für Analysezwecke mit dem Datensatz oder Posten verknüpft ist. Zwei globale Dimensionen, in der Regel für die wichtigsten Aktivitäten des Unternehmens, sind auf allen Karten, Belegen, Berichten und Listen verfügbar.;
+                           ENU=Specifies the code for the global dimension that is linked to the record or entry for analysis purposes. Two global dimensions, typically for the company's most important activities, are available on all cards, documents, reports, and lists.];
                 ApplicationArea=#Suite;
                 SourceExpr="Global Dimension 2 Code";
                 Visible=FALSE }
 
     { 1043;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die ID des Benutzers an, der die Buchung des Postens vorgenommen hat (z. B. zur Verwendung im Änderungsprotokoll).;
+                           ENU=Specifies the ID of the user who posted the entry, to be used, for example, in the change log.];
+                ApplicationArea=#Advanced;
                 SourceExpr="User ID" }
 
     { 1045;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Nummer des Postens an, die ihm bei seiner Erstellung aus der angegebenen Nummernserie zugewiesen wurde.;
+                           ENU=Specifies the number of the entry, as assigned from the specified number series when the entry was created.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Entry No." }
+
+    { 3   ;2   ;Field     ;
+                ToolTipML=[DEU=Zeigt eine Referenz zu einer Kombination von Dimensionswerten an. Die Ist-Werte werden in der Tabelle "Dimensionssatzposten" gespeichert.;
+                           ENU=Specifies a reference to a combination of dimension values. The actual values are stored in the Dimension Set Entry table.];
+                ApplicationArea=#Suite;
+                SourceExpr="Dimension Set ID";
+                Visible=FALSE }
 
   }
   CODE
   {
+    VAR
+      DimensionSetIDFilter@1000 : Page 481;
 
     BEGIN
     END.

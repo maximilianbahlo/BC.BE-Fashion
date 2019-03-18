@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -16,6 +16,7 @@
     PageType=Card;
     OnOpenPage=BEGIN
                  HideExternalUsers;
+                 ProfileID := "Profile ID";
                END;
 
     OnInsertRecord=BEGIN
@@ -60,8 +61,8 @@
       { 21      ;2   ;Action    ;
                       CaptionML=[DEU=Personalisierte Seiten &löschen;
                                  ENU=C&lear Personalized Pages];
-                      ToolTipML=[DEU=Löscht alle vom ausgewählten Benutzer vorgenommenen Anpassungen.;
-                                 ENU=Delete all personalizations made by the selected user.];
+                      ToolTipML=[DEU=Löscht alle Anpassungen, die vom angegebenen Benutzer für die Anzeigezeile vorgenommen wurden.;
+                                 ENU=Delete all personalizations made by the specified user across display targets.];
                       ApplicationArea=#Basic,#Suite;
                       Image=Cancel;
                       OnAction=BEGIN
@@ -83,7 +84,7 @@
                 DrillDown=No;
                 CaptionML=[DEU=Benutzer-ID;
                            ENU=User ID];
-                ToolTipML=[DEU=Gibt die Benutzer-ID eines Benutzers an, der sich mithilfe der Datenbankserver Authentifizierung bei Dynamics NAV anmeldet.;
+                ToolTipML=[DEU=Gibt die Benutzer-ID eines Benutzers an, der sich mithilfe der Datenbankserver-Authentifizierung bei Dynamics NAV anmeldet.;
                            ENU=Specifies the user ID of a user who is using Database Server Authentication to log on to Dynamics NAV.];
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr="User ID";
@@ -111,19 +112,37 @@
                               }
 
     { 6   ;2   ;Field     ;
+                DrillDown=No;
                 CaptionML=[DEU=Profil-ID;
                            ENU=Profile ID];
                 ToolTipML=[DEU=Gibt die ID des Profils an, das mit dem aktuellen Benutzer verknüpft ist.;
                            ENU=Specifies the ID of the profile that is associated with the current user.];
                 ApplicationArea=#Basic,#Suite;
-                SourceExpr="Profile ID";
-                LookupPageID=Profile List }
+                SourceExpr=ProfileID;
+                Editable=False;
+                LookupPageID=Profile List;
+                OnValidate=BEGIN
+                             SetExperienceToSuite("Profile ID");
+                           END;
+
+                OnAssistEdit=VAR
+                               AllProfileTable@1000 : Record 2000000178;
+                             BEGIN
+                               IF PAGE.RUNMODAL(PAGE::"Available Profiles",AllProfileTable) = ACTION::LookupOK THEN BEGIN
+                                 "Profile ID" := AllProfileTable."Profile ID";
+                                 "App ID" := AllProfileTable."App ID";
+                                 Scope := AllProfileTable.Scope;
+                                 ProfileID := "Profile ID";
+                               END
+                             END;
+                              }
 
     { 8   ;2   ;Field     ;
                 CaptionML=[DEU=Sprach-ID;
                            ENU=Language ID];
                 ToolTipML=[DEU=Gibt die ID der Sprache an, in der Microsoft Windows für den ausgewählten Benutzer eingerichtet wurde.;
                            ENU=Specifies the ID of the language that Microsoft Windows is set up to run for the selected user.];
+                ApplicationArea=#Advanced;
                 BlankZero=Yes;
                 SourceExpr="Language ID";
                 OnValidate=VAR
@@ -197,6 +216,11 @@
     VAR
       ConfPersMgt@1000 : Codeunit 9170;
       Text000@1008 : TextConst '@@@=User Personalization User1 already exists.;DEU=%1 %2 ist bereits vorhanden.;ENU=%1 %2 already exists.';
+      AccountantTxt@1002 : TextConst '@@@=Please translate all caps;DEU=BUCHHALTER;ENU=ACCOUNTANT';
+      ProjectManagerTxt@1003 : TextConst '@@@=Please translate all caps;DEU=PROJEKT-MANAGER;ENU=PROJECT MANAGER';
+      TeamMemberTxt@1001 : TextConst '@@@=Please translate all caps;DEU=TEAMMITGLIED;ENU=TEAM MEMBER';
+      ExperienceMsg@1004 : TextConst 'DEU=Sie wechseln zu einem Rollencenter, das mehr Funktionen bietet. Um die volle Funktionalität für diese Rolle anzuzeigen, wird Ihre Experience-Einstellung auf "Suite" eingestellt.;ENU=You are changing to a Role Center that has more functionality. To display the full functionality for this role, your Experience setting will be set to Suite.';
+      ProfileID@1005 : Code[30];
 
     LOCAL PROCEDURE HideExternalUsers@5();
     VAR
@@ -211,6 +235,26 @@
       CALCFIELDS("License Type");
       SETFILTER("License Type",'<>%1',"License Type"::"External User");
       FILTERGROUP := OriginalFilterGroup;
+    END;
+
+    PROCEDURE SetExperienceToSuite@8(SelectedProfileID@1003 : Text[30]);
+    VAR
+      ApplicationAreaSetup@1002 : Record 9178;
+      CompanyInformationMgt@1001 : Codeunit 1306;
+      ExperienceTier@1000 : ',,,,,Basic,,,,,,,,,,Suite,,,,,Custom,,,,,Advanced';
+    BEGIN
+      IF CompanyInformationMgt.IsDemoCompany THEN BEGIN
+        ApplicationAreaSetup.GetExperienceTierCurrentCompany(ExperienceTier);
+        IF ExperienceTier = ExperienceTier::Basic THEN
+          IF (SelectedProfileID = TeamMemberTxt) OR
+             (SelectedProfileID = AccountantTxt) OR
+             (SelectedProfileID = ProjectManagerTxt)
+          THEN BEGIN
+            MESSAGE(ExperienceMsg);
+            ExperienceTier := ExperienceTier::Suite;
+            ApplicationAreaSetup.SetExperienceTierCurrentCompany(ExperienceTier);
+          END;
+      END;
     END;
 
     BEGIN

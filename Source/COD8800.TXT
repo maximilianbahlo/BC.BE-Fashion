@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=27.10.17;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00.00.18976;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -20,6 +20,7 @@
       CustomReportSelection@1004 : Record 9657;
       ReportLayoutSelection@1010 : Record 9651;
       TempNameValueBuffer@1016 : TEMPORARY Record 823;
+      TempEmailNameValueBuffer@1022 : TEMPORARY Record 823;
       TempEraseFileNameValueBuffer@1020 : TEMPORARY Record 823;
       RequestPageParametersHelper@1119 : Codeunit 1530;
       FileManagement@1110 : Codeunit 419;
@@ -27,6 +28,8 @@
       IteratorRecordRef@1015 : RecordRef;
       ReportDataIteratorFieldRef@1112 : FieldRef;
       IteratorJoinFieldRef@1113 : FieldRef;
+      BalAcctTypeFieldRef@1024 : FieldRef;
+      AcctTypeFieldRef@1023 : FieldRef;
       OutputType@1001 : 'Print,Preview,PDF,Email,Excel,Word,XML';
       SaveFolderMsg@1003 : TextConst 'DEU=Wählen Sie einen Ordner aus, in den Berichte gespeichert werden sollen.;ENU=Select a folder to save reports to.';
       NotInitializedErr@1000 : TextConst 'DEU=Berichtdaten nicht initialisiert.;ENU=Report data not initialized.';
@@ -48,6 +51,7 @@
       NoOutputErr@1025 : TextConst 'DEU=Es sind keine Daten für den angegebenen Berichtsfilter vorhanden.;ENU=No data exists for the specified report filters.';
       AnyOutputExists@1026 : Boolean;
 
+    [External]
     PROCEDURE GetLayoutIteratorKeyFilter@22(VAR FilterRecordRef@1080 : RecordRef;VAR FilterRecordKeyFieldRef@1081 : FieldRef;CustomReportLayoutCode@1003 : Code[20]);
     VAR
       CustomReportSelection2@1058 : Record 9657;
@@ -71,6 +75,7 @@
       SetNextGroupFilter(FilterRecordRef,FilterRecordKeyFieldRef,Filter)
     END;
 
+    [Internal]
     PROCEDURE ProcessReport@43();
     VAR
       RequestPageParamsView@1000 : Text;
@@ -157,6 +162,7 @@
       END;
     END;
 
+    [Internal]
     PROCEDURE ProcessReportForData@27(ReportSelectionUsage@1005 : Integer;VAR DataRecordRef@1004 : RecordRef;SourceJoinFieldName@1003 : Text;DataRecordJoinTable@1002 : Integer;IteratorTableFieldName@1001 : Text;DataItemTableSameAsIterator@1000 : Boolean);
     BEGIN
       // Provides a single function to run initialization code, check for issues, and start report processing
@@ -263,6 +269,7 @@
           IteratorFilterGroup := SetNextGroupFilter(ReportDataRecordRef,ReportDataIteratorFieldRef,JoinValue);
           PrevRecordID := ReportDataRecordRef.RECORDID;
 
+          SetIteratorJoinFieldRef;
           // Find the 'join' value in the associated table, this helps us generate the name
           IteratorJoinFieldRef.SETRANGE(JoinValue);
           IteratorRecordRef.FINDFIRST;
@@ -327,11 +334,13 @@
       RunReportWithCustomReportSelection(DataRecRef,ReportID,NullCustomReportSelection,EmailPrintRemaining);
     END;
 
+    [External]
     PROCEDURE SetOutputOption@26(OutputOption@1000 : Integer);
     BEGIN
       OutputType := OutputOption;
     END;
 
+    [Internal]
     PROCEDURE GetOutputOption@1(ReportID@1002 : Integer) : Integer;
     VAR
       OptionText@1001 : Text;
@@ -345,36 +354,43 @@
       EXIT(-1); // Invalid output option, still a valid return code - signals no output
     END;
 
+    [External]
     PROCEDURE GetPrintOption@3() : Integer;
     BEGIN
       EXIT(OutputType::Print);
     END;
 
+    [External]
     PROCEDURE GetEmailOption@4() : Integer;
     BEGIN
       EXIT(OutputType::Email);
     END;
 
+    [External]
     PROCEDURE GetPreviewOption@5() : Integer;
     BEGIN
       EXIT(OutputType::Preview);
     END;
 
+    [External]
     PROCEDURE GetExcelOption@6() : Integer;
     BEGIN
       EXIT(OutputType::Excel);
     END;
 
+    [External]
     PROCEDURE GetPDFOption@8() : Integer;
     BEGIN
       EXIT(OutputType::PDF);
     END;
 
+    [External]
     PROCEDURE GetWordOption@13() : Integer;
     BEGIN
       EXIT(OutputType::Word);
     END;
 
+    [External]
     PROCEDURE GetXMLOption@30() : Integer;
     BEGIN
       EXIT(OutputType::XML);
@@ -452,7 +468,7 @@
       TempFilePath@1076 : Text;
       ReportSaved@1077 : Boolean;
     BEGIN
-      IF IsWebClient AND IsWordLayout(ReportID,CustomReportLayoutCode) THEN BEGIN
+      IF IsWebClient OR IsWordLayout(ReportID,CustomReportLayoutCode) THEN BEGIN
         TempFilePath := FileManagement.ServerTempFileName('.docx');
         FileName := GenerateFileNameForReportLayout(ReportID,'.docx','');
         File.CREATE(TempFilePath);
@@ -612,6 +628,7 @@
       EXIT(ReportCaption);
     END;
 
+    [External]
     PROCEDURE SetSavePath@29(SavePath@1000 : Text);
     BEGIN
       // This allows us to set the path ahead of setting request parameters if we know it or need to set it ahead of time
@@ -653,7 +670,7 @@
             REPORT.RUNMODAL(ReportSelections."Report ID",TRUE,FALSE,DataVariant);
             ERROR(''); // Exit early in an uninitialized state, prevents the full initialization flag from being set
           END;
-
+          COMMIT;
           TempReqParams := REPORT.RUNREQUESTPAGE(ReportSelections."Report ID");
           // If the user cancelled out of the request page - exclude this report ID from processing:
           IF TempReqParams = '' THEN BEGIN
@@ -714,6 +731,7 @@
       CustomReportSelection.SETRANGE(Usage,ReportSelectionUsage);
     END;
 
+    [External]
     PROCEDURE SetOutputSupression@14(SupressOutputFlag@1000 : Boolean);
     BEGIN
       SupressOutput := SupressOutputFlag;
@@ -764,7 +782,9 @@
       IF ZipFileName = '' THEN
         ZipFileName := FileManagement.CreateZipArchiveObject;
 
-      TempNameValueBuffer.AddNewEntry(COPYSTR(ClientFileName,1,250),COPYSTR(TempFileName,1,250));
+      TempNameValueBuffer.SETRANGE(Name,COPYSTR(ClientFileName,1,250));
+      IF NOT TempNameValueBuffer.FINDFIRST THEN
+        TempNameValueBuffer.AddNewEntry(COPYSTR(ClientFileName,1,250),COPYSTR(TempFileName,1,250));
 
       AnyOutputExists := TRUE;
     END;
@@ -836,7 +856,7 @@
       EXIT(FALSE);
     END;
 
-    LOCAL PROCEDURE IsWebClient@18() : Boolean;
+    PROCEDURE IsWebClient@18() : Boolean;
     BEGIN
       IF TestModeWebClient THEN
         EXIT(TRUE);
@@ -851,6 +871,7 @@
     END;
 
     [Normal]
+    [Internal]
     PROCEDURE SetTestMode@35(TestMode@1000 : Boolean);
     VAR
       TempBlob@1002 : Record 99008535;
@@ -858,8 +879,9 @@
     BEGIN
       // Sets test mode for this codeunit - enables unit test scenarios
       TempBlob.INIT;
+      TempBlob.RESET;
       TempBlob."Primary Key" := CODEUNIT::"Custom Layout Reporting";
-      IF TempBlob.FINDFIRST THEN
+      IF TempBlob.FIND THEN
         TempBlob.DELETE;
 
       TempBlob.Blob.CREATEOUTSTREAM(BlobOutStream);
@@ -918,6 +940,7 @@
       EXIT(''); // We haven't found any custom report layouts
     END;
 
+    [Internal]
     PROCEDURE InitializeData@49(ReportSelectionUsage@1005 : Integer;VAR DataRecordRef@1004 : RecordRef;SourceJoinFieldName@1003 : Text;DataRecordJoinTable@1002 : Integer;IteratorTableFieldName@1001 : Text;DataItemTableSameAsIterator@1000 : Boolean);
     BEGIN
       // Initialize parameters and request pages, but do not run the reports yet
@@ -926,6 +949,7 @@
       GetRequestParameters;
     END;
 
+    [External]
     PROCEDURE HasRequestParameterData@50(ReportID@1000 : Integer) : Boolean;
     BEGIN
       // Allows the caller to determine if valid request parameters XML is stored for the given report ID.
@@ -1068,25 +1092,79 @@
         REPORTFORMAT::Pdf:
           BEGIN
             TryCreateFileStream(File,ReportID,TempFilePath,FileName,FileStream,'pdf');
-            IF REPORT.SAVEAS(ReportID,GetRequestParametersText(ReportID),REPORTFORMAT::Pdf,FileStream,DataRecRef) THEN BEGIN
-              File.CLOSE;
-              EXIT(TempFilePath);
-            END;
+            TempEmailNameValueBuffer.SETRANGE(Name,FileName);
+            IF NOT TempEmailNameValueBuffer.FINDFIRST THEN
+              IF REPORT.SAVEAS(ReportID,GetRequestParametersText(ReportID),REPORTFORMAT::Pdf,FileStream,DataRecRef) THEN BEGIN
+                TempEmailNameValueBuffer.AddNewEntry(COPYSTR(FileName,1,250),COPYSTR(TempFilePath,1,250));
+                File.CLOSE;
+                EXIT(TempFilePath);
+              END;
             File.CLOSE;
             EXIT('');
           END;
         REPORTFORMAT::Html:
           BEGIN
             TryCreateFileStream(File,ReportID,TempFilePath,FileName,FileStream,'html');
-            IF REPORT.SAVEAS(ReportID,GetRequestParametersText(ReportID),REPORTFORMAT::Html,FileStream,DataRecRef) THEN BEGIN
-              File.CLOSE;
-              EXIT(TempFilePath);
-            END;
+            TempEmailNameValueBuffer.SETRANGE(Name,FileName);
+            IF NOT TempEmailNameValueBuffer.FINDFIRST THEN
+              IF REPORT.SAVEAS(ReportID,GetRequestParametersText(ReportID),REPORTFORMAT::Html,FileStream,DataRecRef) THEN BEGIN
+                TempEmailNameValueBuffer.AddNewEntry(COPYSTR(FileName,1,250),COPYSTR(TempFilePath,1,250));
+                File.CLOSE;
+                EXIT(TempFilePath);
+              END;
             File.CLOSE;
             EXIT('');
           END;
         ELSE
           ERROR(STRSUBSTNO(ReportFormatNotSupportedErr,ReportFormatType));
+      END;
+    END;
+
+    LOCAL PROCEDURE SetIteratorJoinFieldRef@44();
+    VAR
+      Vendor@1000 : Record 23;
+      Customer@1001 : Record 18;
+      GenJournalLine@1002 : Record 81;
+      IteratorTableFieldName@1003 : Text;
+      i@1004 : Integer;
+      DataRecordJoinTable@1005 : Integer;
+    BEGIN
+      BalAcctTypeFieldRef := ReportDataRecordRef.FIELD(63);
+      AcctTypeFieldRef := ReportDataRecordRef.FIELD(3);
+
+      CASE FORMAT(BalAcctTypeFieldRef.VALUE) OF
+        FORMAT(GenJournalLine."Bal. Account Type"::Vendor):
+          BEGIN
+            DataRecordJoinTable := DATABASE::Vendor;
+            IteratorTableFieldName := Vendor.FIELDNAME("No.");
+          END;
+        FORMAT(GenJournalLine."Bal. Account Type"::Customer):
+          BEGIN
+            DataRecordJoinTable := DATABASE::Customer;
+            IteratorTableFieldName := Customer.FIELDNAME("No.");
+          END;
+        FORMAT(GenJournalLine."Bal. Account Type"::"Bank Account"):
+          CASE FORMAT(AcctTypeFieldRef.VALUE) OF
+            FORMAT(GenJournalLine."Account Type"::Customer):
+              BEGIN
+                DataRecordJoinTable := DATABASE::Customer;
+                IteratorTableFieldName := Customer.FIELDNAME("No.");
+              END;
+            FORMAT(GenJournalLine."Account Type"::Vendor):
+              BEGIN
+                DataRecordJoinTable := DATABASE::Vendor;
+                IteratorTableFieldName := Vendor.FIELDNAME("No.");
+              END;
+          END;
+      END;
+      IF DataRecordJoinTable <> 0 THEN BEGIN
+        IteratorRecordRef.CLOSE;
+        IteratorRecordRef.OPEN(DataRecordJoinTable);
+        FOR i := 1 TO IteratorRecordRef.FIELDCOUNT DO
+          IF IteratorRecordRef.FIELD(i).NAME = IteratorTableFieldName THEN BEGIN
+            IteratorJoinFieldRef := IteratorRecordRef.FIELD(i);
+            BREAK;
+          END;
       END;
     END;
 

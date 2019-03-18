@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=09.09.14;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW18.00,NAVDE8.00;
+    Version List=NAVW111.00,NAVDE11.00;
   }
   PROPERTIES
   {
@@ -100,7 +100,7 @@
                                                    Editable=No }
     { 7   ;   ;VAT Registration No.;Code20        ;CaptionML=[DEU=USt-IdNr.;
                                                               ENU=VAT Registration No.] }
-    { 8   ;   ;No. Series          ;Code10        ;OnValidate=BEGIN
+    { 8   ;   ;No. Series          ;Code20        ;OnValidate=BEGIN
                                                                 CheckEditingAllowed;
                                                               END;
 
@@ -364,6 +364,7 @@
       Text012@1140000 : TextConst 'DEU=Löschen ist nicht möglich, weil der Bericht als %1 gekennzeichnet ist.;ENU=Deletion is not allowed because the report is marked as %1.';
       ReportTypeChangeErr@1140002 : TextConst 'DEU=Sie können dieses Feld nicht ändern, wenn der Bericht MwSt.-Erklärungspositionen aufweist.;ENU=You cannot change this field when the report has existing VAT Report lines.';
 
+    [External]
     PROCEDURE GetNoSeriesCode@1() : Code[10];
     BEGIN
       VATReportSetup.GET;
@@ -371,6 +372,7 @@
       EXIT(VATReportSetup."No. Series");
     END;
 
+    [External]
     PROCEDURE AssistEdit@2(OldVATReportHeader@1001 : Record 740) : Boolean;
     BEGIN
       IF NoSeriesMgt.SelectSeries(GetNoSeriesCode,OldVATReportHeader."No. Series","No. Series") THEN BEGIN
@@ -379,6 +381,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE InitRecord@3();
     BEGIN
       "VAT Report Config. Code" := "VAT Report Config. Code"::VIES;
@@ -389,6 +392,7 @@
       FillCompanyInfo;
     END;
 
+    [External]
     PROCEDURE CheckEditingAllowed@4();
     BEGIN
       VATReportSetup.GET;
@@ -411,6 +415,7 @@
         ERROR(ReportTypeChangeErr);
     END;
 
+    [External]
     PROCEDURE CheckDates@5();
     BEGIN
       TESTFIELD("Start Date");
@@ -418,17 +423,20 @@
       CheckEndDate;
     END;
 
+    [External]
     PROCEDURE CheckEndDate@6();
     BEGIN
       IF "End Date" < "Start Date" THEN
         ERROR(Text003,"End Date","Start Date");
     END;
 
+    [External]
     PROCEDURE CheckIfCanBeSubmitted@7();
     BEGIN
       TESTFIELD(Status,Status::Exported);
     END;
 
+    [External]
     PROCEDURE CheckIfCanBeReopened@8(VATReportHeader@1000 : Record 740);
     BEGIN
       CASE VATReportHeader.Status OF
@@ -441,6 +449,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE CheckIfCanBeReleased@9(VATReportHeader@1000 : Record 740);
     BEGIN
       VATReportHeader.TESTFIELD(Status,VATReportHeader.Status::Open);

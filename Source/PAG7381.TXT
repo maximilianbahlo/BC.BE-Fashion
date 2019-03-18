@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -24,16 +24,19 @@
     { 2   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt einen Code für die Inventurhäufigkeit an.;
                            ENU=Specifies a code for physical inventory counting period.];
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr=Code }
 
     { 4   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt eine Beschreibung für die Inventurhäufigkeit an.;
                            ENU=Specifies a description of the physical inventory counting period.];
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr=Description }
 
     { 6   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt an, wie oft der Artikel oder die Lagerhaltungsdaten pro Jahr gezählt werden sollen.;
                            ENU=Specifies the number of times you want the item or stockkeeping unit to be counted each year.];
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr="Count Frequency per Year" }
 
     { 1900000007;0;Container;

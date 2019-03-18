@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.08.17;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00.00.18197;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -26,9 +26,10 @@
       CannotScheduleDocumentTxt@1007 : TextConst '@@@=%1 Status of the document for example: New, Released, Posted, Created, Rejected...;DEU=Das Senden des Dokuments an den OCR-Dienst kann nicht geplant werden, da es den Status %1 aufweist.;ENU=The document cannot be scheduled for sending to the OCR service because its status is %1.';
       RemovedFromJobQueueTxt@1006 : TextConst 'DEU=Das Dokument wurde erfolgreich aus der Aufgabenwarteschlange entfernt.;ENU=The document was successfully removed from Job Queue.';
       DocumentHasBeenScheduledTxt@1008 : TextConst 'DEU=Das Senden des Dokuments an den OCR-Dienst wurde geplant.;ENU=The document has been scheduled for sending to the OCR service.';
-      DoYouWantToSetupOCRQst@1009 : TextConst 'DEU=Der OCR-Dienst ist nicht aktiviert.\\Möchten Sie das Setup-Fenster für den OCR-Dienst öffnen?;ENU=The OCR service is not enabled.\\Do you want to open the OCR Service Setup window?';
+      DoYouWantToSetupOCRQst@1009 : TextConst 'DEU=Der OCR-Dienst ist nicht aktiviert.\\Möchten Sie das Fenster "OCR-Dienst einrichten" öffnen?;ENU=The OCR service is not enabled.\\Do you want to open the OCR Service Setup window?';
       OCRServiceNotEnabledErr@1010 : TextConst 'DEU=Der OCR-Dienst ist nicht aktiviert.;ENU=The OCR service is not enabled.';
 
+    [Internal]
     PROCEDURE SendToJobQueue@55(VAR IncomingDocument@1002 : Record 130);
     BEGIN
       IF NOT VerifySendToOCR(IncomingDocument,CannotScheduleDocumentTxt) THEN
@@ -43,6 +44,7 @@
       OnAfterIncomingDocReadyForOCR(IncomingDocument);
     END;
 
+    [External]
     PROCEDURE RemoveFromJobQueue@41(VAR IncomingDocument@1000 : Record 130);
     VAR
       ReleaseIncomingDocument@1001 : Codeunit 132;
@@ -60,6 +62,7 @@
       END;
     END;
 
+    [Internal]
     PROCEDURE SendDocToOCR@31(VAR IncomingDocument@1001 : Record 130);
     VAR
       IncomingDocumentAttachment@1000 : Record 133;
@@ -106,6 +109,7 @@
       OnAfterIncomingDocSentToOCR(IncomingDocument);
     END;
 
+    [External]
     PROCEDURE ScheduleJobQueueReceive@12();
     VAR
       OCRServiceSetup@1002 : Record 1270;
@@ -113,6 +117,7 @@
       OCRServiceSetup.ScheduleJobQueueReceive;
     END;
 
+    [Internal]
     PROCEDURE RetrieveDocFromOCR@37(VAR IncomingDocument@1002 : Record 130);
     VAR
       IncomingDocumentAttachment@1001 : Record 133;
@@ -147,6 +152,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE SetStatusToReceived@6(VAR IncomingDocument@1000 : Record 130);
     BEGIN
       WITH IncomingDocument DO BEGIN
@@ -163,6 +169,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE SetStatusToFailed@8(VAR IncomingDocument@1000 : Record 130);
     BEGIN
       WITH IncomingDocument DO BEGIN
@@ -176,6 +183,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE SetStatusToVerify@9(VAR IncomingDocument@1000 : Record 130);
     BEGIN
       WITH IncomingDocument DO BEGIN
@@ -186,11 +194,13 @@
       END;
     END;
 
+    [External]
     PROCEDURE TrySendToOCR@10(VAR IncomingDocument@1000 : Record 130) : Boolean;
     BEGIN
       EXIT(CODEUNIT.RUN(CODEUNIT::"Send Incoming Document to OCR",IncomingDocument));
     END;
 
+    [External]
     PROCEDURE TryRetrieveFromOCR@13(VAR IncomingDocument@1002 : Record 130) : Boolean;
     BEGIN
       EXIT(CODEUNIT.RUN(CODEUNIT::"Retrieve Document From OCR",IncomingDocument));
@@ -246,6 +256,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE SetShowMessages@3(NewShowMessages@1000 : Boolean);
     BEGIN
       ShowMessages := NewShowMessages;
@@ -258,16 +269,19 @@
     END;
 
     [Integration]
+    [External]
     LOCAL PROCEDURE OnAfterIncomingDocReadyForOCR@4(VAR IncomingDocument@1000 : Record 130);
     BEGIN
     END;
 
     [Integration]
+    [External]
     LOCAL PROCEDURE OnAfterIncomingDocSentToOCR@1(VAR IncomingDocument@1000 : Record 130);
     BEGIN
     END;
 
     [Integration]
+    [External]
     LOCAL PROCEDURE OnAfterIncomingDocReceivedFromOCR@2(VAR IncomingDocument@1000 : Record 130);
     BEGIN
     END;

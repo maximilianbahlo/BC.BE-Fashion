@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=09.09.14;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW18.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -27,6 +27,7 @@
       MatchLengthTreshold@1061 : Integer;
       NormalizingFactor@1062 : Integer;
 
+    [External]
     PROCEDURE Code@1(TemplateName@1000 : Code[10];BatchName@1003 : Code[10]);
     VAR
       TempBankStatementMatchingBuffer@1004 : TEMPORARY Record 1250;
@@ -269,6 +270,7 @@
       GenJournalLine.MODIFY(TRUE);
     END;
 
+    [External]
     PROCEDURE PrepareCustLedgerEntryForApplication@4(VAR CustLedgerEntry@1000 : Record 21;VAR GenJournalLine@1001 : Record 81);
     BEGIN
       CustLedgerEntry.CALCFIELDS("Remaining Amount","Remaining Amt. (LCY)");
@@ -293,6 +295,7 @@
       CODEUNIT.RUN(CODEUNIT::"Vend. Entry-Edit",VendorLedgerEntry);
     END;
 
+    [External]
     PROCEDURE FillTempGenJournalLine@6(VAR GenJournalBatch@1000 : Record 232;VAR TempGenJournalLine@1001 : TEMPORARY Record 81);
     VAR
       GenJournalLine@1002 : Record 81;
@@ -393,21 +396,25 @@
       EXIT(Score)
     END;
 
+    [External]
     PROCEDURE SetMatchLengthThreshold@1060(NewMatchLengthThreshold@1060 : Integer);
     BEGIN
       MatchLengthTreshold := NewMatchLengthThreshold;
     END;
 
+    [External]
     PROCEDURE SetNormalizingFactor@15(NewNormalizingFactor@1061 : Integer);
     BEGIN
       NormalizingFactor := NewNormalizingFactor;
     END;
 
+    [External]
     PROCEDURE GetMatchLengthTreshold@1062() : Integer;
     BEGIN
       EXIT(MatchLengthTreshold);
     END;
 
+    [External]
     PROCEDURE GetNormalizingFactor@1063() : Integer;
     BEGIN
       EXIT(NormalizingFactor);

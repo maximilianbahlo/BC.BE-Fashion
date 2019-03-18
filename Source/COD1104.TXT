@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -40,6 +40,7 @@
       MESSAGE(Text002,NoCalculated);
     END;
 
+    [External]
     PROCEDURE CalcAllocationKeys@2() NoCalculated : Integer;
     VAR
       CostAllocationSource@1000 : Record 1106;
@@ -69,6 +70,7 @@
       EXIT(NoCalculated);
     END;
 
+    [External]
     PROCEDURE CalcAllocationKey@3(VAR CostAllocationSource@1000 : Record 1106);
     VAR
       CostAllocationTarget@1001 : Record 1107;
@@ -84,6 +86,7 @@
       CostAllocationTarget.VALIDATE(Share);
     END;
 
+    [External]
     PROCEDURE CalcLineShare@4(VAR CostAllocationTarget@1000 : Record 1107);
     BEGIN
       WITH CostAllocationTarget DO BEGIN
@@ -121,46 +124,34 @@
     LOCAL PROCEDURE CalcGLEntryShare@5(CostAllocationTarget@1000 : Record 1107);
     VAR
       GLEntry@1001 : Record 17;
-      DimFilterChunk@1002 : Text[1024];
+      DimFilter@1002 : Text;
     BEGIN
       GLEntry.SETCURRENTKEY("Posting Date","G/L Account No.","Dimension Set ID");
       GLEntry.SETRANGE("Posting Date",StartDate,EndDate);
       GLEntry.SETFILTER("G/L Account No.",CostAllocationTarget."No. Filter");
       IF SetCostAccDimFilters(CostAllocationTarget) THEN BEGIN
-        DimFilterChunk := NextDimFilterChunk;
-        WHILE DimFilterChunk <> '' DO BEGIN
-          GLEntry.SETFILTER("Dimension Set ID",DimFilterChunk);
-          GLEntry.CALCSUMS(Amount);
-          TotalShare += GLEntry.Amount;
-          DimFilterChunk := NextDimFilterChunk;
-        END;
-      END ELSE BEGIN
-        GLEntry.CALCSUMS(Amount);
-        TotalShare := GLEntry.Amount;
+        DimFilter := DimensionManagement.GetDimSetFilter;
+        GLEntry.SETFILTER("Dimension Set ID",DimFilter);
       END;
+      GLEntry.CALCSUMS(Amount);
+      TotalShare := GLEntry.Amount;
     END;
 
     LOCAL PROCEDURE CalcGLBudgetEntryShare@6(CostAllocationTarget@1000 : Record 1107);
     VAR
       GLBudgetEntry@1001 : Record 96;
-      DimFilterChunk@1002 : Text[1024];
+      DimFilter@1002 : Text;
     BEGIN
       GLBudgetEntry.SETCURRENTKEY("G/L Account No.",Date,"Budget Name","Dimension Set ID");
       GLBudgetEntry.SETFILTER("G/L Account No.",CostAllocationTarget."No. Filter");
       GLBudgetEntry.SETFILTER("Budget Name",CostAllocationTarget."Group Filter");
       GLBudgetEntry.SETRANGE(Date,StartDate,EndDate);
       IF SetCostAccDimFilters(CostAllocationTarget) THEN BEGIN
-        DimFilterChunk := NextDimFilterChunk;
-        WHILE DimFilterChunk <> '' DO BEGIN
-          GLBudgetEntry.SETFILTER("Dimension Set ID",DimFilterChunk);
-          GLBudgetEntry.CALCSUMS(Amount);
-          TotalShare += GLBudgetEntry.Amount;
-          DimFilterChunk := NextDimFilterChunk;
-        END;
-      END ELSE BEGIN
-        GLBudgetEntry.CALCSUMS(Amount);
-        TotalShare := GLBudgetEntry.Amount;
+        DimFilter := DimensionManagement.GetDimSetFilter;
+        GLBudgetEntry.SETFILTER("Dimension Set ID",DimFilter);
       END;
+      GLBudgetEntry.CALCSUMS(Amount);
+      TotalShare := GLBudgetEntry.Amount;
     END;
 
     LOCAL PROCEDURE CalcCostEntryShare@7(CostAllocationTarget@1000 : Record 1107);
@@ -232,7 +223,7 @@
     LOCAL PROCEDURE CalcItemShare@20(CostAllocationTarget@1000 : Record 1107;EntryType@1001 : Option;SumFieldNo@1002 : Integer);
     VAR
       ValueEntry@1003 : Record 5802;
-      DimFilterChunk@1004 : Text[1024];
+      DimFilter@1004 : Text;
     BEGIN
       ValueEntry.SETCURRENTKEY("Item Ledger Entry Type","Posting Date","Item No.","Inventory Posting Group","Dimension Set ID");
       ValueEntry.SETRANGE("Item Ledger Entry Type",EntryType);
@@ -240,14 +231,10 @@
       ValueEntry.SETFILTER("Item No.",CostAllocationTarget."No. Filter");
       ValueEntry.SETFILTER("Inventory Posting Group",CostAllocationTarget."Group Filter");
       IF SetCostAccDimFilters(CostAllocationTarget) THEN BEGIN
-        DimFilterChunk := NextDimFilterChunk;
-        WHILE DimFilterChunk <> '' DO BEGIN
-          ValueEntry.SETFILTER("Dimension Set ID",DimFilterChunk);
-          TotalShare += SumValueEntryField(ValueEntry,SumFieldNo);
-          DimFilterChunk := NextDimFilterChunk;
-        END;
-      END ELSE
-        TotalShare := SumValueEntryField(ValueEntry,SumFieldNo);
+        DimFilter := DimensionManagement.GetDimSetFilter;
+        ValueEntry.SETFILTER("Dimension Set ID",DimFilter);
+      END;
+      TotalShare := SumValueEntryField(ValueEntry,SumFieldNo);
     END;
 
     LOCAL PROCEDURE SumValueEntryField@21(VAR ValueEntry@1000 : Record 5802;SumFieldNo@1001 : Integer) : Decimal;
@@ -415,11 +402,7 @@
       END;
     END;
 
-    LOCAL PROCEDURE NextDimFilterChunk@19() DimFilterChunk : Text[1024];
-    BEGIN
-      DimFilterChunk := DimensionManagement.GetNextDimSetFilterChunk(MAXSTRLEN(DimFilterChunk));
-    END;
-
+    [External]
     PROCEDURE GetTotalShare@15(VAR ControlTotalShare@1000 : Decimal);
     BEGIN
       ControlTotalShare := TotalShare;

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=15.09.15;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW19.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -80,6 +80,7 @@
       Text000@1000 : TextConst 'DEU=Ein anderer Benutzer hat die ausgewählte Dimension für das Feld %1 verändert, nachdem Sie sie von der Datenbank abgerufen haben.\;ENU=Another user has modified the selected dimensions for the %1 field after you retrieved it from the database.\';
       Text002@1002 : TextConst 'DEU="Geben Sie Ihre Änderungen erneut in das Fenster Dimensionsauswahl ein, indem Sie auf die AssistButton im Feld %1 klicken. ";ENU="Enter your changes again in the Dimension Selection window by clicking the AssistButton on the %1 field. "';
 
+    [External]
     PROCEDURE SetDimSelectionMultiple@4(ObjectType@1000 : Integer;ObjectID@1001 : Integer;VAR SelectedDimText@1002 : Text[250]);
     VAR
       SelectedDim@1006 : Record 369;
@@ -101,6 +102,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE SetDimSelectionChange@1(ObjectType@1000 : Integer;ObjectID@1001 : Integer;VAR SelectedDimText@1002 : Text[250]);
     VAR
       SelectedDim@1006 : Record 369;
@@ -124,6 +126,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE CompareDimText@2(ObjectType@1000 : Integer;ObjectID@1001 : Integer;AnalysisViewCode@1002 : Code[10];SelectedDimText@1003 : Text[250];DimTextFieldName@1004 : Text[100]);
     VAR
       SelectedDim@1005 : Record 369;
@@ -156,6 +159,7 @@
             Text := STRSUBSTNO('%1;...',Text)
     END;
 
+    [External]
     PROCEDURE SetDimSelection@5(ObjectType@1000 : Integer;ObjectID@1001 : Integer;AnalysisViewCode@1002 : Code[10];VAR SelectedDimText@1003 : Text[250];VAR DimSelectionBuf@1004 : Record 368);
     VAR
       SelectedDim@1005 : Record 369;
@@ -181,6 +185,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE SetDimSelectionLevelGLAcc@40(ObjectType@1000 : Integer;ObjectID@1001 : Integer;AnalysisViewCode@1002 : Code[10];VAR SelectedDimText@1003 : Text[250]);
     VAR
       GLAcc@1007 : Record 15;
@@ -188,11 +193,81 @@
       SetDimSelectionLevel(ObjectType,ObjectID,AnalysisViewCode,SelectedDimText,GLAcc.TABLECAPTION);
     END;
 
+    [External]
+    PROCEDURE SetDimSelectionLevelGLAccAutoSet@9(ObjectType@1000 : Integer;ObjectID@1001 : Integer;AnalysisViewCode@1002 : Code[10];VAR SelectedDimText@1003 : Text[250]);
+    VAR
+      GLAcc@1007 : Record 15;
+      SelectedDim@1009 : Record 369;
+      AnalysisView@1008 : Record 363;
+      Dim@1006 : Record 348;
+      TempDimSelectionBuf@1005 : TEMPORARY Record 368;
+      DimSelectionLevel@1004 : Page 564;
+      SelectedDimLevel@1011 : Option;
+      GetSelectedDim@1010 : Boolean;
+    BEGIN
+      CLEAR(DimSelectionLevel);
+      IF AnalysisView.GET(AnalysisViewCode) THEN BEGIN
+        IF Dim.GET(AnalysisView."Dimension 1 Code") THEN BEGIN
+          GetSelectedDim := SelectedDim.GET(USERID,ObjectType,ObjectID,AnalysisViewCode,Dim.Code);
+          IF SelectedDim.Level <> SelectedDim.Level::" " THEN
+            SelectedDimLevel := SelectedDim.Level
+          ELSE BEGIN
+            SelectedDimLevel := SelectedDim.Level::"Level 2";
+            GetSelectedDim := TRUE;
+          END;
+          DimSelectionLevel.InsertDimSelBuf(
+            GetSelectedDim,
+            Dim.Code,Dim.GetMLName(GLOBALLANGUAGE),
+            SelectedDim."Dimension Value Filter",SelectedDimLevel);
+        END;
+
+        AddDimensions(Dim,SelectedDim,AnalysisView,ObjectType,ObjectID,AnalysisViewCode);
+
+        GetSelectedDim := SelectedDim.GET(USERID,ObjectType,ObjectID,AnalysisViewCode,GLAcc.TABLECAPTION);
+        IF SelectedDim.Level <> SelectedDim.Level::" " THEN
+          SelectedDimLevel := SelectedDim.Level
+        ELSE
+          SelectedDimLevel := SelectedDim.Level::"Level 1";
+
+        DimSelectionLevel.InsertDimSelBuf(
+          TRUE,
+          GLAcc.TABLECAPTION,GLAcc.TABLECAPTION,
+          SelectedDim."Dimension Value Filter",SelectedDimLevel);
+      END;
+
+      DimSelectionLevel.GetDimSelBuf(TempDimSelectionBuf);
+      SetDimSelection(ObjectType,ObjectID,AnalysisViewCode,SelectedDimText,TempDimSelectionBuf);
+    END;
+
+    [External]
     PROCEDURE SetDimSelectionLevelCFAcc@7(ObjectType@1000 : Integer;ObjectID@1001 : Integer;AnalysisViewCode@1002 : Code[10];VAR SelectedDimText@1003 : Text[250]);
     VAR
       CFAcc@1007 : Record 841;
     BEGIN
       SetDimSelectionLevel(ObjectType,ObjectID,AnalysisViewCode,SelectedDimText,CFAcc.TABLECAPTION);
+    END;
+
+    LOCAL PROCEDURE AddDimensions@19(Dim@1000 : Record 348;SelectedDim@1003 : Record 369;AnalysisView@1001 : Record 363;ObjectType@1006 : Integer;ObjectID@1005 : Integer;AnalysisViewCode@1004 : Code[10]);
+    VAR
+      DimSelectionLevel@1002 : Page 564;
+    BEGIN
+      IF Dim.GET(AnalysisView."Dimension 2 Code") THEN
+        DimSelectionLevel.InsertDimSelBuf(
+          SelectedDim.GET(USERID,ObjectType,ObjectID,AnalysisViewCode,Dim.Code),
+          Dim.Code,Dim.GetMLName(GLOBALLANGUAGE),
+          SelectedDim."Dimension Value Filter",SelectedDim.Level);
+
+      IF Dim.GET(AnalysisView."Dimension 3 Code") THEN
+        DimSelectionLevel.InsertDimSelBuf(
+          SelectedDim.GET(USERID,ObjectType,ObjectID,AnalysisViewCode,Dim.Code),
+          Dim.Code,Dim.GetMLName(GLOBALLANGUAGE),
+          SelectedDim."Dimension Value Filter",SelectedDim.Level);
+
+      IF Dim.GET(AnalysisView."Dimension 4 Code") THEN
+        DimSelectionLevel.InsertDimSelBuf(
+          SelectedDim.GET(USERID,ObjectType,ObjectID,AnalysisViewCode,Dim.Code),
+          Dim.Code,Dim.GetMLName(GLOBALLANGUAGE),
+          SelectedDim."Dimension Value Filter",SelectedDim.Level);
     END;
 
     LOCAL PROCEDURE SetDimSelectionLevel@8(ObjectType@1003 : Integer;ObjectID@1002 : Integer;AnalysisViewCode@1001 : Code[10];VAR SelectedDimText@1000 : Text[250];AccTableCaption@1009 : Text[30]);
@@ -211,23 +286,7 @@
             Dim.Code,Dim.GetMLName(GLOBALLANGUAGE),
             SelectedDim."Dimension Value Filter",SelectedDim.Level);
 
-        IF Dim.GET(AnalysisView."Dimension 2 Code") THEN
-          DimSelectionLevel.InsertDimSelBuf(
-            SelectedDim.GET(USERID,ObjectType,ObjectID,AnalysisViewCode,Dim.Code),
-            Dim.Code,Dim.GetMLName(GLOBALLANGUAGE),
-            SelectedDim."Dimension Value Filter",SelectedDim.Level);
-
-        IF Dim.GET(AnalysisView."Dimension 3 Code") THEN
-          DimSelectionLevel.InsertDimSelBuf(
-            SelectedDim.GET(USERID,ObjectType,ObjectID,AnalysisViewCode,Dim.Code),
-            Dim.Code,Dim.GetMLName(GLOBALLANGUAGE),
-            SelectedDim."Dimension Value Filter",SelectedDim.Level);
-
-        IF Dim.GET(AnalysisView."Dimension 4 Code") THEN
-          DimSelectionLevel.InsertDimSelBuf(
-            SelectedDim.GET(USERID,ObjectType,ObjectID,AnalysisViewCode,Dim.Code),
-            Dim.Code,Dim.GetMLName(GLOBALLANGUAGE),
-            SelectedDim."Dimension Value Filter",SelectedDim.Level);
+        AddDimensions(Dim,SelectedDim,AnalysisView,ObjectType,ObjectID,AnalysisViewCode);
 
         DimSelectionLevel.InsertDimSelBuf(
           SelectedDim.GET(USERID,ObjectType,ObjectID,AnalysisViewCode,AccTableCaption),
@@ -241,6 +300,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE GetDimSelectionText@6(ObjectType@1000 : Integer;ObjectID@1001 : Integer;AnalysisViewCode@1002 : Code[10]) : Text[250];
     VAR
       SelectedDim@1003 : Record 369;

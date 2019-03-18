@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=21.12.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00.00.19846;
   }
   PROPERTIES
   {
@@ -26,14 +26,13 @@
                       Name=Show;
                       CaptionML=[DEU=Zugehörige Po&sten anzeigen;
                                  ENU=&Show Related Entries];
-                      ToolTipML=[DEU=Zeigt Details zu anderen Posten an, die mit der Sachpostenbuchung verknüpft sind.;
-                                 ENU=Show details about other entries that are related to the general ledger posting.];
+                      ToolTipML=[DEU=Details zu anderen Posten anzeigen, die mit der Sachpostenbuchung verknüpft sind.;
+                                 ENU=View details about other entries that are related to the general ledger posting.];
                       ApplicationArea=#Basic,#Suite;
                       Promoted=Yes;
                       PromotedIsBig=Yes;
                       Image=ViewDocumentLine;
                       PromotedCategory=Process;
-                      RunPageMode=View;
                       OnAction=BEGIN
                                  PostingPreviewEventHandler.ShowEntries("Table ID");
                                END;
@@ -49,14 +48,16 @@
                 GroupType=Repeater }
 
     { 24  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt die Postennummer an. Dieses Feld ist nur zur internen Verwendung vorgesehen.;
-                           ENU=Specifies the entry number. This field is intended only for internal use.];
+                ToolTipML=[DEU=Gibt die Nummer des Postens an, die ihm bei seiner Erstellung aus der angegebenen Nummernserie zugewiesen wurde.;
+                           ENU=Specifies the number of the entry, as assigned from the specified number series when the entry was created.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Entry No.";
                 Visible=FALSE }
 
     { 22  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die ID an. Dieses Feld ist nur zur internen Verwendung vorgesehen.;
                            ENU=Specifies the ID. This field is intended only for internal use.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Table ID";
                 Visible=FALSE }
 
@@ -87,6 +88,7 @@
     VAR
       PostingPreviewEventHandler@1000 : Codeunit 20;
 
+    [External]
     PROCEDURE Set@1(VAR TempDocumentEntry@1000 : TEMPORARY Record 265;NewPostingPreviewEventHandler@1001 : Codeunit 20);
     BEGIN
       PostingPreviewEventHandler := NewPostingPreviewEventHandler;

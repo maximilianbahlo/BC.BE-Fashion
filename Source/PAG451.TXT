@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=21.12.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00.00.19846;
   }
   PROPERTIES
   {
@@ -27,59 +27,70 @@
     { 28  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Zeilenart an.;
                            ENU=Specifies the line type.];
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr=Type }
 
     { 30  ;2   ;Field     ;
-                ToolTipML=[DEU=Legt die Nummer des Sachkontos fest, für das diese Zinsrechnung vorgesehen ist.;
-                           ENU=Specifies the number of the general ledger account this finance charge memo line is for.];
+                ToolTipML=[DEU=Gibt die Nummer des beteiligten Postens oder Datensatz entsprechend der festgelegten Nummernserie an.;
+                           ENU=Specifies the number of the involved entry or record, according to the specified number series.];
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr="No." }
 
     { 2   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt das Buchungsdatum des Debitorenpostens an, für den diese Zinsrechnungszeile bestimmt ist.;
                            ENU=Specifies the posting date of the customer ledger entry that this finance charge memo line is for.];
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr="Posting Date";
                 Visible=FALSE }
 
     { 20  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt das Belegdatum des Debitorenpostens an, für den diese Zinsrechnungszeile bestimmt ist.;
-                           ENU=Specifies the document date of the customer ledger entry this finance charge memo line is for.];
+                ToolTipML=[DEU=Gibt das Datum an, an dem der zugehörige Beleg erstellt wurde.;
+                           ENU=Specifies the date when the related document was created.];
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr="Document Date";
                 Visible=FALSE }
 
     { 6   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Belegart des Debitorenpostens an, für den diese Zinsrechnungszeile bestimmt ist.;
                            ENU=Specifies the document type of the customer ledger entry this finance charge memo line is for.];
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr="Document Type" }
 
     { 8   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Belegnummer des Debitorenpostens an, für den diese Zinsrechnungszeile bestimmt ist.;
                            ENU=Specifies the document number of the customer ledger entry this finance charge memo line is for.];
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr="Document No." }
 
     { 22  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt das Fälligkeitsdatum des Debitorenpostens an, für den diese Zinsrechnungszeile bestimmt ist.;
                            ENU=Specifies the due date of the customer ledger entry this finance charge memo line is for.];
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr="Due Date" }
 
     { 10  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt eine Beschreibung des Postens an, die auf dem Inhalt des Felds "Art" basiert.;
                            ENU=Specifies an entry description, based on the contents of the Type field.];
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr=Description }
 
     { 14  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Ursprungsbetrag des Debitorenpostens an, für den diese Zinsrechnungszeile bestimmt ist.;
                            ENU=Specifies the original amount of the customer ledger entry that this finance charge memo line is for.];
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr="Original Amount";
                 Visible=FALSE }
 
     { 16  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Restbetrag des Debitorenpostens an, für den diese Zinsrechnungszeile bestimmt ist.;
                            ENU=Specifies the remaining amount of the customer ledger entry this finance charge memo line is for.];
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr="Remaining Amount" }
 
     { 18  ;2   ;Field     ;
                 ToolTipML=[DEU=Legt den Betrag in der Währung der Zinsrechnung fest.;
                            ENU=Specifies the amount in the currency of the finance charge memo.];
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr=Amount }
 
   }

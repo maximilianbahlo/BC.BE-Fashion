@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -41,6 +41,7 @@
 
                        CALCFIELDS(XML);
                        JobQueueEntry := Rec;
+                       CLEAR(JobQueueEntry.ID); // "Job Queue - Enqueue" defines it on the real record insert
                        JobQueueEntry."Run in User Session" := TRUE;
                        IF JobQueueEntry.Description = '' THEN
                          JobQueueEntry.Description := COPYSTR("Object Caption to Run",1,MAXSTRLEN(JobQueueEntry.Description));
@@ -113,6 +114,7 @@
     { 7   ;1   ;Field     ;
                 ToolTipML=[DEU=Gibt den Drucker an, auf dem der geplante Bericht gedruckt werden soll.;
                            ENU=Specifies the printer to use to print the scheduled report.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Printer Name";
                 Importance=Additional;
                 Enabled="Report Output Type" = "Report Output Type"::Print }
@@ -140,6 +142,7 @@
       OutPutEditable@1002 : Boolean;
       ReportScheduledMsg@1003 : TextConst 'DEU=Der Bericht wurde geplant. Er erscheint im Teil "Berichtseingang", wenn er fertig ist.;ENU=The report has been scheduled. It will appear in the Report Inbox part when it is completed.';
 
+    [External]
     PROCEDURE ScheduleAReport@1(ReportId@1000 : Integer;RequestPageXml@1001 : Text) : Boolean;
     VAR
       ScheduleAReport@1002 : Page 682;
@@ -148,6 +151,7 @@
       EXIT(ScheduleAReport.RUNMODAL = ACTION::OK);
     END;
 
+    [External]
     PROCEDURE SetParameters@2(ReportId@1000 : Integer;RequestPageXml@1001 : Text);
     BEGIN
       INIT;

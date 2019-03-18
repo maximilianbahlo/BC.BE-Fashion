@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00,NAVDACH10.00;
+    Version List=NAVW111.00,NAVDACH11.00;
   }
   PROPERTIES
   {
@@ -120,6 +120,8 @@
       { 1140000;2;Field     ;
                   CaptionML=[DEU=Belegnr.-Häufigkeit;
                              ENU=Doc. No. Occurrence];
+                  ToolTipML=[DEU=Gibt an, wie häufig das Feld "Nr." in der Nummernserie verwendet wurde.;
+                             ENU=Specifies the number of times the No. value has been used in the number series.];
                   ApplicationArea=#Basic,#Suite;
                   BlankZero=Yes;
                   SourceExpr=DocNoOccurrence;
@@ -128,6 +130,8 @@
       { 1140002;2;Field     ;
                   CaptionML=[DEU=Versionsnr.;
                              ENU=Version No.];
+                  ToolTipML=[DEU=Gibt die Versionsnummer des zu kopierenden Belegs an.;
+                             ENU=Specifies the version of the document to be copied.];
                   ApplicationArea=#Basic,#Suite;
                   BlankZero=Yes;
                   SourceExpr=DocVersionNo;
@@ -208,6 +212,7 @@
       DocNoOccurrence@1140001 : Integer;
       DocVersionNo@1140002 : Integer;
 
+    [External]
     PROCEDURE SetPurchHeader@2(VAR NewPurchHeader@1000 : Record 38);
     BEGIN
       NewPurchHeader.TESTFIELD("No.");

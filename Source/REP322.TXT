@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=23.11.17;
+    Date=21.12.17;
     Time=12:00:00;
-    Version List=NAVW110.00.00.19421;
+    Version List=NAVW111.00.00.19846;
   }
   PROPERTIES
   {
@@ -19,6 +19,9 @@
 
                   CalcDates;
                   CreateHeadings;
+
+                  TodayFormatted := TypeHelper.GetFormattedCurrentDateTimeInUserTimeZone('f');
+                  CompanyDisplayName := COMPANYPROPERTY.DISPLAYNAME;
                 END;
 
   }
@@ -46,10 +49,10 @@
                ReqFilterFields=No. }
 
     { 3   ;1   ;Column  ;TodayFormatted      ;
-               SourceExpr=TypeHelper.GetFormattedCurrentDateTimeInUserTimeZone('f') }
+               SourceExpr=TodayFormatted }
 
     { 4   ;1   ;Column  ;CompanyName         ;
-               SourceExpr=COMPANYNAME }
+               SourceExpr=CompanyDisplayName }
 
     { 132 ;1   ;Column  ;NewPagePerVendor    ;
                SourceExpr=NewPagePerVendor }
@@ -540,6 +543,8 @@
       OnOpenPage=BEGIN
                    IF EndingDate = 0D THEN
                      EndingDate := WORKDATE;
+                   IF FORMAT(PeriodLength) = '' THEN
+                     EVALUATE(PeriodLength,'<1M>');
                  END;
 
     }
@@ -575,8 +580,8 @@
                   Name=PeriodLength;
                   CaptionML=[DEU=Periodenlänge;
                              ENU=Period Length];
-                  ToolTipML=[DEU=Gibt die Länge der einzelnen Perioden an. Geben Sie für einen Monat z. B. "1M" ein.;
-                             ENU=Specifies the length of each period, for example, enter "1M" for one month.];
+                  ToolTipML=[DEU=Gibt die Periode an, für die Daten im Bericht angezeigt werden. Geben Sie z. B. "1M" für einen Monat, "30D" für 30 Tage, "3Q" für drei Quartale oder "5Y" für fünf Jahre ein.;
+                             ENU=Specifies the period for which data is shown in the report. For example, enter "1M" for one month, "30D" for thirty days, "3Q" for three quarters, or "5Y" for five years.];
                   ApplicationArea=#Basic,#Suite;
                   SourceExpr=PeriodLength }
 
@@ -658,7 +663,7 @@
       Text009@1031 : TextConst 'DEU=Fälligkeitsdatum,Buchungsdatum,Belegdatum;ENU=Due Date,Posting Date,Document Date';
       Text010@1032 : TextConst 'DEU=Die Datumsformel %1 kann nicht verwendet werden. Bitte korrigieren Sie Ihre Angabe, z. B. durch 1M+LM anstatt LM+1M.;ENU=The Date Formula %1 cannot be used. Try to restate it, for example, by using 1M+CM instead of CM+1M.';
       PageGroupNo@1033 : Integer;
-      EnterDateFormulaErr@1026 : TextConst 'DEU=Geben Sie im Feld ''Periodenlänge'' eine Datumsformel ein.;ENU=Enter a date formula in the Period Length field.';
+      EnterDateFormulaErr@1026 : TextConst 'DEU=Geben Sie im Feld "Periodenlänge" eine Datumsformel ein.;ENU=Enter a date formula in the Period Length field.';
       Text027@1049 : TextConst '@@@=Negating the period length: %1 is the period length;DEU=-%1;ENU=-%1';
       AgedAcctPayableCaptionLbl@4917 : TextConst 'DEU=Kreditor - Saldenrückblick;ENU=Aged Accounts Payable';
       CurrReportPageNoCaptionLbl@2595 : TextConst 'DEU=Seite;ENU=Page';
@@ -673,6 +678,8 @@
       CurrencyCaptionLbl@8050 : TextConst 'DEU=Währungscode;ENU=Currency Code';
       TotalLCYCaptionLbl@5808 : TextConst 'DEU=Gesamt (MW);ENU=Total (LCY)';
       CurrencySpecificationCaptionLbl@9777 : TextConst 'DEU=Währungsspezifikation;ENU=Currency Specification';
+      TodayFormatted@1036 : Text;
+      CompanyDisplayName@1037 : Text;
 
     LOCAL PROCEDURE CalcDates@5();
     VAR
@@ -813,7 +820,7 @@
   RDLDATA
   {
     <?xml version="1.0" encoding="utf-8"?>
-<Report xmlns:rd="http://schemas.microsoft.com/SQLServer/reporting/reportdesigner" xmlns="http://schemas.microsoft.com/sqlserver/reporting/2010/01/reportdefinition">
+<Report xmlns="http://schemas.microsoft.com/sqlserver/reporting/2016/01/reportdefinition" xmlns:rd="http://schemas.microsoft.com/SQLServer/reporting/reportdesigner">
   <AutoRefresh>0</AutoRefresh>
   <DataSources>
     <DataSource Name="DataSource">

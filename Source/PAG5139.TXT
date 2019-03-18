@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=21.12.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00.00.19846;
   }
   PROPERTIES
   {
@@ -35,6 +35,9 @@
       { 21      ;2   ;Action    ;
                       CaptionML=[DEU=&Kampagnenposten;
                                  ENU=&Campaign Entry];
+                      ToolTipML=[DEU=Zeigt alle unterschiedlichen Aktionen und Aktivitäten an, die mit einer Kampagne verknüpft sind. Beim Buchen eines Verkaufsauftrags oder einer neuen Bestellung, die mit einer Kampagne verknüpft ist, oder beim Erstellen einer Interaktion als Teil einer Kampagne wird dies im Fenster "Kampagnenposten" erfasst.;
+                                 ENU=View all the different actions and interactions that are linked to a campaign. When you post a sales or purchase order that is linked to a campaign or when you create an interaction as part of a campaign, it is recorded in the Campaign Entries window.];
+                      ApplicationArea=#RelationshipMgmt;
                       RunObject=Page 5089;
                       RunPageView=SORTING(Register No.);
                       RunPageLink=Register No.=FIELD(Entry No.);
@@ -89,8 +92,8 @@
                 SourceExpr=Canceled }
 
     { 2   ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt die Postennummer des protokollierten Segments an.;
-                           ENU=Specifies the entry number of the logged segment.];
+                ToolTipML=[DEU=Gibt die Nummer des Postens an, die ihm bei seiner Erstellung aus der angegebenen Nummernserie zugewiesen wurde.;
+                           ENU=Specifies the number of the entry, as assigned from the specified number series when the entry was created.];
                 ApplicationArea=#All;
                 SourceExpr="Entry No." }
 
@@ -127,6 +130,7 @@
     { 10  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Anzahl der Kampagnenposten an, die beim Protokollieren des Segments erfasst wurde. Klicken Sie auf das Feld, um eine Übersicht der erfassten Kampagnenposten anzuzeigen.;
                            ENU=Specifies the number of campaign entries that were recorded when you logged the segment. To see a list of the recorded campaign entries, click the field.];
+                ApplicationArea=#RelationshipMgmt;
                 SourceExpr="No. of Campaign Entries" }
 
     { 1900000007;0;Container;

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -22,12 +22,14 @@
       IncomingDocumentCodeTxt@1004 : TextConst '@@@={Locked};DEU=INCOMINGDOC;ENU=INCOMINGDOC';
       IncomingDocumentDescTxt@1005 : TextConst 'DEU=Eingehender Beleg;ENU=Incoming Document';
 
+    [External]
     PROCEDURE CreateEntitiesAndFields@1();
     BEGIN
       InsertRequestPageEntities;
       InsertRequestPageFields;
     END;
 
+    [External]
     PROCEDURE AssignEntitiesToWorkflowEvents@2();
     BEGIN
       AssignEntityToWorkflowEvent(DATABASE::"Purchase Header",PurchaseDocumentCodeTxt);
@@ -216,7 +218,7 @@
     BEGIN
       WorkflowEvent.SETRANGE("Table ID",TableID);
       IF NOT WorkflowEvent.ISEMPTY THEN
-        WorkflowEvent.MODIFYALL("Dynamic Req. Page Entity Name",DynamicReqPageEntityName,TRUE);
+        WorkflowEvent.MODIFYALL("Dynamic Req. Page Entity Name",DynamicReqPageEntityName);
     END;
 
     LOCAL PROCEDURE InsertVendorReqPageFields@17();

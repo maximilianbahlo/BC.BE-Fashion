@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=21.12.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00.00.19846;
   }
   PROPERTIES
   {
@@ -44,6 +44,9 @@
                       Name=BeginningText;
                       CaptionML=[DEU=Vortext;
                                  ENU=Beginning Text];
+                      ToolTipML=[DEU=Definiert einen Vortext für jede Mahnstufe. Der Text wird dann auf die Mahnung gedruckt.;
+                                 ENU=Define a beginning text for each reminder level. The text will then be printed on the reminder.];
+                      ApplicationArea=#Basic,#Suite;
                       RunObject=Page 433;
                       RunPageLink=Reminder Terms Code=FIELD(Reminder Terms Code),
                                   Reminder Level=FIELD(No.),
@@ -53,6 +56,9 @@
                       Name=EndingText;
                       CaptionML=[DEU=Nachtext;
                                  ENU=Ending Text];
+                      ToolTipML=[DEU=Definiert einen Nachtext für jede Mahnstufe. Der Text wird dann auf die Mahnung gedruckt.;
+                                 ENU=Define an ending text for each reminder level. The text will then be printed on the reminder.];
+                      ApplicationArea=#Basic,#Suite;
                       RunObject=Page 433;
                       RunPageLink=Reminder Terms Code=FIELD(Reminder Terms Code),
                                   Reminder Level=FIELD(No.),
@@ -62,6 +68,9 @@
       { 20      ;2   ;Action    ;
                       CaptionML=[DEU=Währungen;
                                  ENU=Currencies];
+                      ToolTipML=[DEU=Zeigt eine zusätzliche Zufuhr an zusätzlichen Währungen an, oder ermöglicht deren Bearbeitung.;
+                                 ENU=View or edit additional feed in additional currencies.];
+                      ApplicationArea=#Basic,#Suite;
                       RunObject=Page 478;
                       RunPageLink=Reminder Terms Code=FIELD(Reminder Terms Code),
                                   No.=FIELD(No.);
@@ -74,6 +83,9 @@
                       Name=Additional Fee;
                       CaptionML=[DEU=Zusätzliche Gebühr;
                                  ENU=Additional Fee];
+                      ToolTipML=[DEU=Zeigt die Gebühren an, die für verspätete Zahlungen gelten, oder ermöglicht deren Bearbeitung.;
+                                 ENU=View or edit the fees that apply to late payments.];
+                      ApplicationArea=#Basic,#Suite;
                       RunObject=Page 1050;
                       RunPageLink=Charge Per Line=CONST(No),
                                   Reminder Terms Code=FIELD(Reminder Terms Code),
@@ -86,6 +98,9 @@
                       Name=Additional Fee per Line;
                       CaptionML=[DEU=Zusätzliche Gebühr pro Position;
                                  ENU=Additional Fee per Line];
+                      ToolTipML=[DEU=Zeigt die Gebühren an, die für verspätete Zahlungen gelten, oder ermöglicht deren Bearbeitung.;
+                                 ENU=View or edit the fees that apply to late payments.];
+                      ApplicationArea=#Basic,#Suite;
                       RunObject=Page 1050;
                       RunPageLink=Charge Per Line=CONST(Yes),
                                   Reminder Terms Code=FIELD(Reminder Terms Code),
@@ -98,6 +113,9 @@
                       Name=View Additional Fee Chart;
                       CaptionML=[DEU=Zusätzliches Gebührendiagramm anzeigen;
                                  ENU=View Additional Fee Chart];
+                      ToolTipML=[DEU=Zeigt zusätzliche Gebühren in einem Diagramm an.;
+                                 ENU=View additional fees in a chart.];
+                      ApplicationArea=#Basic,#Suite;
                       Image=Forecast;
                       OnAction=VAR
                                  AddFeeChart@1000 : Page 1051;
@@ -122,40 +140,52 @@
     { 18  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Mahnmethodencode der Mahnung an.;
                            ENU=Specifies the reminder terms code for the reminder.];
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr="Reminder Terms Code";
                 Visible=ReminderTermsCodeVisible }
 
     { 4   ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt die Nummer dieser Mahnstufe an.;
-                           ENU=Specifies the number of this reminder level.];
+                ToolTipML=[DEU=Gibt die Nummer des beteiligten Postens oder Datensatz entsprechend der festgelegten Nummernserie an.;
+                           ENU=Specifies the number of the involved entry or record, according to the specified number series.];
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr="No." }
 
     { 6   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Länge der Toleranzperiode für diese Mahnstufe an.;
                            ENU=Specifies the length of the grace period for this reminder level.];
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr="Grace Period" }
 
     { 16  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt eine Formel an, die bestimmt, wie das Fälligkeitsdatum der Mahnung berechnet werden soll.;
                            ENU=Specifies a formula that determines how to calculate the due date on the reminder.];
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr="Due Date Calculation" }
 
     { 10  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt an, ob Zinsen in den Mahnungszeilen berechnet werden sollen.;
                            ENU=Specifies whether interest should be calculated on the reminder lines.];
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr="Calculate Interest" }
 
     { 8   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Betrag für eine Gebühr in Mandantenwährung an, die in der Mahnung hinzugefügt werden soll.;
                            ENU=Specifies the amount of the additional fee in LCY that will be added on the reminder.];
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr="Additional Fee (LCY)";
                 Enabled=AddFeeFieldsEnabled }
 
     { 23  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Zeilenbetrag der Zusatzgebühren an.;
+                           ENU=Specifies the line amount of the additional fee.];
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr="Add. Fee per Line Amount (LCY)";
                 Enabled=AddFeeFieldsEnabled }
 
     { 26  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt an, wie die Zusatzgebühren berechnet werden.;
+                           ENU=Specifies how the additional fees are calculated.];
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr="Add. Fee Calculation Type";
                 OnValidate=BEGIN
                              CheckAddFeeCalcType;
@@ -163,17 +193,22 @@
                             }
 
     { 22  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt eine Beschreibung für die Zusatzgebühren an.;
+                           ENU=Specifies a description of the additional fee.];
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr="Add. Fee per Line Description" }
 
     { 1900000007;0;Container;
                 ContainerType=FactBoxArea }
 
     { 1900383207;1;Part   ;
+                ApplicationArea=#Basic,#Suite;
                 Visible=FALSE;
                 PartType=System;
                 SystemPartID=RecordLinks }
 
     { 1905767507;1;Part   ;
+                ApplicationArea=#Basic,#Suite;
                 Visible=FALSE;
                 PartType=System;
                 SystemPartID=Notes }

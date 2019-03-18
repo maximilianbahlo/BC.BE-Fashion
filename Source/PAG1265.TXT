@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -68,8 +68,8 @@
                 Name=CaptionField;
                 CaptionML=[DEU=Caption;
                            ENU=Caption];
-                ToolTipML=[DEU=Gibt die Caption des Felds in Microsoft Dynamics NAV an, dem der Knoten in der Wechselkursdatei zugeordnet werden muss.;
-                           ENU=Specifies the caption of the field in Microsoft Dynamics NAV that the node in the currency exchange rate file must map to.];
+                ToolTipML=[DEU=Gibt die Beschriftung des Felds in Dynamics NAV an, dem der Knoten in der Wechselkursdatei zugeordnet werden muss.;
+                           ENU=Specifies the caption of the field in Dynamics NAV that the node in the currency exchange rate file must map to.];
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr=Caption;
                 Enabled=IsRecordOfTypeField;
@@ -117,6 +117,7 @@
       StyleTxt@1005 : Text;
       SourceMandatory@1002 : Boolean;
 
+    [External]
     PROCEDURE UpdateData@11();
     VAR
       DataExchDef@1003 : Record 1222;
@@ -133,11 +134,13 @@
       END;
     END;
 
+    [External]
     PROCEDURE SetDataExchDefCode@1(NewDataExchDefCode@1000 : Code[20]);
     BEGIN
       DataExchDefCode := NewDataExchDefCode;
     END;
 
+    [Internal]
     PROCEDURE SetSuggestedField@6(VAR TempNewSuggestedField@1000 : TEMPORARY Record 2000000041);
     BEGIN
       IF TempNewSuggestedField.FINDSET THEN BEGIN
@@ -150,6 +153,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE SetXMLDefinition@3(VAR XMLBuffer@1000 : Record 1235);
     BEGIN
       TempXMLBuffer.RESET;
@@ -172,6 +176,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE SetSourceToBeMandatory@4(NewSourceMandatory@1000 : Boolean);
     BEGIN
       SourceMandatory := NewSourceMandatory;

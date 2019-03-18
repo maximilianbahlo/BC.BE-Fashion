@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=09.09.14;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW18.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -141,34 +141,34 @@
     { 52  ;   ;Default Warranty Duration;DateFormula;
                                                    CaptionML=[DEU=Standardgarantiedauer;
                                                               ENU=Default Warranty Duration] }
-    { 54  ;   ;Service Invoice Nos.;Code10        ;TableRelation="No. Series";
+    { 54  ;   ;Service Invoice Nos.;Code20        ;TableRelation="No. Series";
                                                    CaptionML=[DEU=Servicerechnungsnummern;
                                                               ENU=Service Invoice Nos.] }
-    { 55  ;   ;Contract Invoice Nos.;Code10       ;TableRelation="No. Series";
+    { 55  ;   ;Contract Invoice Nos.;Code20       ;TableRelation="No. Series";
                                                    CaptionML=[DEU=Vertragsrechnungsnummern;
                                                               ENU=Contract Invoice Nos.] }
-    { 56  ;   ;Service Item Nos.   ;Code10        ;TableRelation="No. Series";
+    { 56  ;   ;Service Item Nos.   ;Code20        ;TableRelation="No. Series";
                                                    CaptionML=[DEU=Serviceartikelnummern;
                                                               ENU=Service Item Nos.] }
-    { 57  ;   ;Service Order Nos.  ;Code10        ;TableRelation="No. Series";
+    { 57  ;   ;Service Order Nos.  ;Code20        ;TableRelation="No. Series";
                                                    CaptionML=[DEU=Serviceauftragsnummern;
                                                               ENU=Service Order Nos.] }
-    { 58  ;   ;Service Contract Nos.;Code10       ;TableRelation="No. Series";
+    { 58  ;   ;Service Contract Nos.;Code20       ;TableRelation="No. Series";
                                                    AccessByPermission=TableData 5964=R;
                                                    CaptionML=[DEU=Servicevertragsnummern;
                                                               ENU=Service Contract Nos.] }
-    { 59  ;   ;Contract Template Nos.;Code10      ;TableRelation="No. Series";
+    { 59  ;   ;Contract Template Nos.;Code20      ;TableRelation="No. Series";
                                                    AccessByPermission=TableData 5964=R;
                                                    CaptionML=[DEU=Vertragsvorlagennummern;
                                                               ENU=Contract Template Nos.] }
-    { 60  ;   ;Troubleshooting Nos.;Code10        ;TableRelation="No. Series";
+    { 60  ;   ;Troubleshooting Nos.;Code20        ;TableRelation="No. Series";
                                                    CaptionML=[DEU=Lösungsanleitungsnummern;
                                                               ENU=Troubleshooting Nos.] }
-    { 61  ;   ;Prepaid Posting Document Nos.;Code10;
+    { 61  ;   ;Prepaid Posting Document Nos.;Code20;
                                                    TableRelation="No. Series";
                                                    CaptionML=[DEU=Vorausbez. Buch.-Belegnummern;
                                                               ENU=Prepaid Posting Document Nos.] }
-    { 62  ;   ;Loaner Nos.         ;Code10        ;TableRelation="No. Series";
+    { 62  ;   ;Loaner Nos.         ;Code20        ;TableRelation="No. Series";
                                                    CaptionML=[DEU=Leihgerätenummern;
                                                               ENU=Loaner Nos.] }
     { 63  ;   ;Serv. Job Responsibility Code;Code10;
@@ -185,17 +185,17 @@
                                                    DecimalPlaces=0:5;
                                                    MinValue=0;
                                                    MaxValue=100 }
-    { 66  ;   ;Service Quote Nos.  ;Code10        ;TableRelation="No. Series";
+    { 66  ;   ;Service Quote Nos.  ;Code20        ;TableRelation="No. Series";
                                                    CaptionML=[DEU=Serviceangebotsnummern;
                                                               ENU=Service Quote Nos.] }
-    { 68  ;   ;Posted Service Invoice Nos.;Code10 ;TableRelation="No. Series";
+    { 68  ;   ;Posted Service Invoice Nos.;Code20 ;TableRelation="No. Series";
                                                    CaptionML=[DEU=Gebuchte Servicerechnung Nr.;
                                                               ENU=Posted Service Invoice Nos.] }
-    { 69  ;   ;Posted Serv. Credit Memo Nos.;Code10;
+    { 69  ;   ;Posted Serv. Credit Memo Nos.;Code20;
                                                    TableRelation="No. Series";
                                                    CaptionML=[DEU=Gebuchte Servicegutschrift Nr.;
                                                               ENU=Posted Serv. Credit Memo Nos.] }
-    { 70  ;   ;Posted Service Shipment Nos.;Code10;TableRelation="No. Series";
+    { 70  ;   ;Posted Service Shipment Nos.;Code20;TableRelation="No. Series";
                                                    CaptionML=[DEU=Gebuchte Servicelieferung Nr.;
                                                               ENU=Posted Service Shipment Nos.] }
     { 76  ;   ;Shipment on Invoice ;Boolean       ;CaptionML=[DEU=Lieferschein b. VK-Rechnung;
@@ -208,15 +208,15 @@
                                                    InitValue=Yes;
                                                    CaptionML=[DEU=Bem. Auftrag in Lieferung kop.;
                                                               ENU=Copy Comments Order to Shpt.] }
-    { 85  ;   ;Service Credit Memo Nos.;Code10    ;TableRelation="No. Series";
+    { 85  ;   ;Service Credit Memo Nos.;Code20    ;TableRelation="No. Series";
                                                    CaptionML=[DEU=Servicegutschrift Nr.;
                                                               ENU=Service Credit Memo Nos.] }
-    { 950 ;   ;Copy Time Sheet to Order;Boolean   ;CaptionML=[DEU=Arbeitszeittabelle in Auftrag kopieren;
+    { 950 ;   ;Copy Time Sheet to Order;Boolean   ;CaptionML=[DEU=Arbeitszeitnachweis in Auftrag kopieren;
                                                               ENU=Copy Time Sheet to Order] }
     { 7600;   ;Base Calendar Code  ;Code10        ;TableRelation="Base Calendar";
                                                    CaptionML=[DEU=Basiskalendercode;
                                                               ENU=Base Calendar Code] }
-    { 7601;   ;Contract Credit Memo Nos.;Code10   ;TableRelation="No. Series";
+    { 7601;   ;Contract Credit Memo Nos.;Code20   ;TableRelation="No. Series";
                                                    AccessByPermission=TableData 5964=R;
                                                    CaptionML=[DEU=Vertragsgutschriftsnummern;
                                                               ENU=Contract Credit Memo Nos.] }

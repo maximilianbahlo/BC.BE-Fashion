@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -55,6 +55,7 @@
     VAR
       RuleDisplayTxt@1000 : TextConst '@@@="%1 = The field; %2 = type of operation; (Amount is Increased)";DEU=%1 ist gleich %2;ENU=%1 is %2';
 
+    [External]
     PROCEDURE EvaluateRule@3(RecRef@1000 : RecordRef;xRecRef@1004 : RecordRef) : Boolean;
     VAR
       FieldRef@1001 : FieldRef;
@@ -74,6 +75,7 @@
       EXIT(CompareValues(xValue,Value));
     END;
 
+    [External]
     PROCEDURE CompareValues@7(xValue@1000 : Variant;Value@1001 : Variant) : Boolean;
     BEGIN
       IF Value.ISINTEGER OR Value.ISBIGINTEGER OR Value.ISDECIMAL OR Value.ISDURATION THEN
@@ -146,6 +148,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE GetDisplayText@2() : Text;
     BEGIN
       CALCFIELDS("Field Caption");

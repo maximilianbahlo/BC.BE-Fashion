@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -45,6 +45,7 @@
   CODE
   {
 
+    [External]
     PROCEDURE Caption@5() : Text[100];
     VAR
       ReqWkshName@1000 : Record 245;
@@ -59,6 +60,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE SetJnlBatch@1(WkshTemplName@1000 : Code[10];JnlBatchName@1001 : Code[10];ItemNo@1002 : Code[20]);
     BEGIN
       SETRANGE("Worksheet Template Name",WkshTemplName);
@@ -69,6 +71,7 @@
       "Item No." := ItemNo;
     END;
 
+    [External]
     PROCEDURE SetError@40(TheError@1000 : Text[250];TheTableID@1002 : Integer;TheTablePosition@1003 : Text[250]);
     BEGIN
       "Entry No." := "Entry No." + 1;
@@ -78,6 +81,7 @@
       INSERT;
     END;
 
+    [External]
     PROCEDURE GetError@47(VAR PlanningErrorLog@1000 : Record 5430) : Boolean;
     BEGIN
       IF NOT FIND('-') THEN
@@ -93,6 +97,7 @@
       EXIT(TRUE);
     END;
 
+    [Internal]
     PROCEDURE ShowError@2();
     VAR
       NoSeries@1012 : Record 308;

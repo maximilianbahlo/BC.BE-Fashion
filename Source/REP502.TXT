@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -29,6 +29,9 @@
                              END;
 
                OnAfterGetRecord=BEGIN
+                                  ErrorMessage.SetContext("Intrastat Jnl. Batch");
+                                  ErrorMessage.ClearLog;
+
                                   CurrReport.PAGENO := 1;
                                   GLSetup.GET;
                                   IF "Amounts in Add. Currency" THEN BEGIN
@@ -51,10 +54,26 @@
     { 9905;1   ;DataItem;                    ;
                DataItemTable=Table263;
                DataItemTableView=SORTING(Type,Country/Region Code,Tariff No.,Transaction Type,Transport Method);
-               OnPreDataItem=BEGIN
+               OnPreDataItem=VAR
+                               IntrastatSetup@1000 : Record 247;
+                             BEGIN
                                CurrReport.CREATETOTALS("Statistical Value",Quantity);
                                IntrastatJnlLineTemp.DELETEALL;
                                NoOfRecordsRTC := 0;
+
+                               IF NOT IntrastatSetup.GET THEN
+                                 EXIT;
+
+                               IF IntrastatSetup."Report Receipts" AND IntrastatSetup."Report Shipments" THEN
+                                 SETRANGE(Type)
+                               ELSE
+                                 IF IntrastatSetup."Report Receipts" THEN
+                                   SETRANGE(Type,Type::Receipt)
+                                 ELSE
+                                   IF IntrastatSetup."Report Shipments" THEN
+                                     SETRANGE(Type,Type::Shipment)
+                                   ELSE
+                                     ERROR(NoValuesErr);
                              END;
 
                OnAfterGetRecord=BEGIN
@@ -66,14 +85,14 @@
                                   THEN
                                     CurrReport.SKIP;
 
-                                  TESTFIELD("Tariff No.");
-                                  TESTFIELD("Country/Region Code");
-                                  TESTFIELD("Transaction Type");
-                                  TESTFIELD("Transport Method");
-                                  TESTFIELD("Total Weight");
+                                  ErrorMessage.LogIfEmpty("Intrastat Jnl. Line",FIELDNO("Tariff No."),ErrorMessage."Message Type"::Error);
+                                  ErrorMessage.LogIfEmpty("Intrastat Jnl. Line",FIELDNO("Country/Region Code"),ErrorMessage."Message Type"::Error);
+                                  ErrorMessage.LogIfEmpty("Intrastat Jnl. Line",FIELDNO("Transaction Type"),ErrorMessage."Message Type"::Error);
+                                  ErrorMessage.LogIfEmpty("Intrastat Jnl. Line",FIELDNO("Total Weight"),ErrorMessage."Message Type"::Error);
                                   IF "Supplementary Units" THEN
-                                    TESTFIELD(Quantity);
-                                  Country.GET("Country/Region Code");
+                                    ErrorMessage.LogIfEmpty("Intrastat Jnl. Line",FIELDNO(Quantity),ErrorMessage."Message Type"::Error);
+
+                                  IF Country.GET("Country/Region Code") THEN;
                                   IntrastatJnlLineTemp.RESET;
                                   IntrastatJnlLineTemp.SETRANGE(Type,Type);
                                   IntrastatJnlLineTemp.SETRANGE("Tariff No.","Tariff No.");
@@ -116,7 +135,7 @@
                SourceExpr=STRSUBSTNO(Text001,"Intrastat Jnl. Batch"."Statistics Period") }
 
     { 6   ;2   ;Column  ;CompanyName         ;
-               SourceExpr=COMPANYNAME }
+               SourceExpr=COMPANYPROPERTY.DISPLAYNAME }
 
     { 9   ;2   ;Column  ;CompanyInfoVATRegNo ;
                SourceExpr=CompanyInfo."VAT Registration No." }
@@ -241,6 +260,9 @@
                   Name=ShowIntrastatJournalLines;
                   CaptionML=[DEU=Intrastat Buch.-Blattzeilen zeigen;
                              ENU=Show Intrastat Journal Lines];
+                  ToolTipML=[DEU=Gibt an, ob der Bericht detaillierte Informationen aus den Buchungsblattzeilen anzeigt. Wenn Sie dieses Feld nicht aktivieren, werden nur die Informationen angezeigt, die für die Steuerbehörden benötigt werden, nicht aber die Zeilen im Buch.-Blatt.;
+                             ENU=Specifies if the report will show detailed information from the journal lines. If you do not select this field, it shows only the information that must be reported to the tax authorities and not the lines in the journal.];
+                  ApplicationArea=#Advanced;
                   SourceExpr=PrintJnlLines;
                   MultiLine=Yes }
 
@@ -262,6 +284,7 @@
       GLSetup@1005 : Record 98;
       IntrastatJnlLineTemp@1012 : TEMPORARY Record 263;
       PrevIntrastatJnlLine@1013 : Record 263;
+      ErrorMessage@1008 : Record 700;
       NoOfRecords@1006 : Integer;
       NoOfRecordsRTC@1011 : Integer;
       PrintJnlLines@1007 : Boolean;
@@ -278,6 +301,7 @@
       TransactionMethodCaptionLbl@7385 : TextConst 'DEU=Verkehrszweig;ENU=Transport Method';
       NoOfEntriesCaptionLbl@1231 : TextConst 'DEU=Anzahl Posten;ENU=No. of Entries';
       TotalCaptionLbl@1909 : TextConst 'DEU=Gesamt;ENU=Total';
+      NoValuesErr@1016 : TextConst 'DEU=Es gibt gemäß der Intrastat-Einrichtung keine Werte für den Bericht.;ENU=There are no values to report as per Intrastat Setup.';
 
     BEGIN
     END.
@@ -285,7 +309,7 @@
   RDLDATA
   {
     <?xml version="1.0" encoding="utf-8"?>
-<Report xmlns:rd="http://schemas.microsoft.com/SQLServer/reporting/reportdesigner" xmlns="http://schemas.microsoft.com/sqlserver/reporting/2010/01/reportdefinition">
+<Report xmlns="http://schemas.microsoft.com/sqlserver/reporting/2016/01/reportdefinition" xmlns:rd="http://schemas.microsoft.com/SQLServer/reporting/reportdesigner">
   <Author>//</Author>
   <AutoRefresh>0</AutoRefresh>
   <DataSources>
@@ -3862,6 +3886,64 @@
       <Prompt>TotalWeightCaption</Prompt>
     </ReportParameter>
   </ReportParameters>
+  <ReportParametersLayout>
+    <GridLayoutDefinition>
+      <NumberOfColumns>1</NumberOfColumns>
+      <NumberOfRows>10</NumberOfRows>
+      <CellDefinitions>
+        <CellDefinition>
+          <ColumnIndex>0</ColumnIndex>
+          <RowIndex>0</RowIndex>
+          <ParameterName>IntrastatJnlLineTypeCaption</ParameterName>
+        </CellDefinition>
+        <CellDefinition>
+          <ColumnIndex>0</ColumnIndex>
+          <RowIndex>1</RowIndex>
+          <ParameterName>IntrastatJnlLineTariffNoCaption</ParameterName>
+        </CellDefinition>
+        <CellDefinition>
+          <ColumnIndex>0</ColumnIndex>
+          <RowIndex>2</RowIndex>
+          <ParameterName>IntrastatJnlLineTranTypeCaption</ParameterName>
+        </CellDefinition>
+        <CellDefinition>
+          <ColumnIndex>0</ColumnIndex>
+          <RowIndex>3</RowIndex>
+          <ParameterName>IntrastatJnlLinTranMethodCaption</ParameterName>
+        </CellDefinition>
+        <CellDefinition>
+          <ColumnIndex>0</ColumnIndex>
+          <RowIndex>4</RowIndex>
+          <ParameterName>IntrastatJnlLineItemDescCaption</ParameterName>
+        </CellDefinition>
+        <CellDefinition>
+          <ColumnIndex>0</ColumnIndex>
+          <RowIndex>5</RowIndex>
+          <ParameterName>IntrastatJnlLineTotalWtCaption</ParameterName>
+        </CellDefinition>
+        <CellDefinition>
+          <ColumnIndex>0</ColumnIndex>
+          <RowIndex>6</RowIndex>
+          <ParameterName>IntrastatJnlLineQtyCaption</ParameterName>
+        </CellDefinition>
+        <CellDefinition>
+          <ColumnIndex>0</ColumnIndex>
+          <RowIndex>7</RowIndex>
+          <ParameterName>IntrastatJnlLineStatValCaption</ParameterName>
+        </CellDefinition>
+        <CellDefinition>
+          <ColumnIndex>0</ColumnIndex>
+          <RowIndex>8</RowIndex>
+          <ParameterName>IntrastatJnlLinInterRefNoCaption</ParameterName>
+        </CellDefinition>
+        <CellDefinition>
+          <ColumnIndex>0</ColumnIndex>
+          <RowIndex>9</RowIndex>
+          <ParameterName>TotalWeightCaption</ParameterName>
+        </CellDefinition>
+      </CellDefinitions>
+    </GridLayoutDefinition>
+  </ReportParametersLayout>
   <Code>Public Function BlankZero(ByVal Value As Decimal)
     if Value = 0 then
         Return ""

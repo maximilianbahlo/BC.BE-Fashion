@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -126,7 +126,7 @@
 
     { 97  ;2   ;Field     ;
                 ApplicationArea=#Basic,#Suite;
-                SourceExpr=MediaRepositoryStandard.Image;
+                SourceExpr=MediaResourcesStandard."Media Reference";
                 Editable=FALSE;
                 ShowCaption=No }
 
@@ -137,7 +137,7 @@
 
     { 99  ;2   ;Field     ;
                 ApplicationArea=#Basic,#Suite;
-                SourceExpr=MediaRepositoryDone.Image;
+                SourceExpr=MediaResourcesDone."Media Reference";
                 Editable=FALSE;
                 ShowCaption=No }
 
@@ -175,6 +175,7 @@
 
     { 7   ;3   ;Field     ;
                 Name=Email;
+                ExtendedDatatype=E-Mail;
                 CaptionML=[DEU=E-Mail;
                            ENU=Email];
                 ApplicationArea=#RelationshipMgmt;
@@ -357,7 +358,10 @@
     VAR
       MediaRepositoryStandard@1040 : Record 9400;
       MediaRepositoryDone@1041 : Record 9400;
+      MediaResourcesStandard@1037 : Record 2000000182;
+      MediaResourcesDone@1036 : Record 2000000182;
       SetupEmailLogging@1015 : Codeunit 1641;
+      ClientTypeManagement@1039 : Codeunit 4;
       Window@1030 : Dialog;
       Step@1008 : 'Intro,LoginPass,PublicFolders,EmailRules,Done';
       Email@1000 : Text[80];
@@ -534,12 +538,16 @@
 
     LOCAL PROCEDURE LoadTopBanners@40();
     BEGIN
-      IF MediaRepositoryStandard.GET('AssistedSetup-NoText-400px.png',FORMAT(CURRENTCLIENTTYPE)) AND
-         MediaRepositoryDone.GET('AssistedSetupDone-NoText-400px.png',FORMAT(CURRENTCLIENTTYPE))
+      IF MediaRepositoryStandard.GET('AssistedSetup-NoText-400px.png',FORMAT(ClientTypeManagement.GetCurrentClientType)) AND
+         MediaRepositoryDone.GET('AssistedSetupDone-NoText-400px.png',FORMAT(ClientTypeManagement.GetCurrentClientType))
       THEN
-        TopBannerVisible := MediaRepositoryDone.Image.HASVALUE;
+        IF MediaResourcesStandard.GET(MediaRepositoryStandard."Media Resources Ref") AND
+           MediaResourcesDone.GET(MediaRepositoryDone."Media Resources Ref")
+        THEN
+          TopBannerVisible := MediaResourcesDone."Media Reference".HASVALUE;
     END;
 
+    [External]
     PROCEDURE SkipDeploymentToExchange@6(Skip@1000 : Boolean);
     BEGIN
       SkipDeployment := Skip;

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=09.09.14;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW18.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -153,6 +153,7 @@
       Text018@1036 : TextConst 'DEU=Sie können die Hauptanlage %1 erst verkaufen, nachdem die Unteranlagen verkauft wurden.;ENU=You cannot dispose Main Asset %1 until Components are disposed.';
       Text019Err@1037 : TextConst 'DEU=Sie können keine Abschreibung buchen, da die Berechnung verschiedene Geschäftsjahre umfasst, was nicht unterstützt wird.;ENU=You cannot post depreciation, because the calculation is across different fiscal year periods, which is not supported.';
 
+    [External]
     PROCEDURE CheckFAJnlLine@2(VAR FAJnlLine2@1000 : Record 5621);
     VAR
       TableID@1002 : ARRAY [10] OF Integer;

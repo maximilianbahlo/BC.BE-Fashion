@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -25,21 +25,25 @@
     { 2   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt einen Code für eine Einkaufsaktivität an.;
                            ENU=Specifies a code for a purchasing activity.];
+                ApplicationArea=#Advanced;
                 SourceExpr=Code }
 
     { 4   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt eine Beschreibung der Einkaufsaktivität an, die im Code festgelegt ist.;
                            ENU=Specifies a description of the purchasing activity specified by the code.];
+                ApplicationArea=#Advanced;
                 SourceExpr=Description }
 
     { 9   ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt an, dass die Einkaufsaktivität beinhaltet, dass eine Direktlieferung veranlasst wird.;
-                           ENU=Specifies that the purchasing activity includes arranging for a drop shipment.];
+                ToolTipML=[DEU=Gibt an, ob der Kreditor die Artikel direkt an den Debitor liefert.;
+                           ENU=Specifies if your vendor ships the items directly to your customer.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Drop Shipment" }
 
     { 11  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt an, dass diese Einkaufsaktivität beinhaltet, dass ein Spezialauftrag veranlasst wird.;
                            ENU=Specifies that this purchase activity includes arranging for a special order.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Special Order" }
 
     { 1900000007;0;Container;

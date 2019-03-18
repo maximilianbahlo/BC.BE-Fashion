@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.11.16;
+    Date=21.12.17;
     Time=12:00:00;
-    Version List=NAVW110.00,OPP10.00;
+    Version List=NAVW111.00.00.19846;
   }
   PROPERTIES
   {
@@ -16,14 +16,21 @@
     DataCaptionFields=Journal Batch Name;
     PageType=Worksheet;
     AutoSplitKey=Yes;
+    PromotedActionCategoriesML=[DEU=Neu,Verarbeiten,Bericht,Seite;
+                                ENU=New,Process,Report,Page];
     OnInit=BEGIN
              TotalBalanceVisible := TRUE;
              BalanceVisible := TRUE;
            END;
 
     OnOpenPage=VAR
+                 ServerConfigSettingHandler@1001 : Codeunit 6723;
                  JnlSelected@1000 : Boolean;
                BEGIN
+                 IsSaasExcelAddinEnabled := ServerConfigSettingHandler.GetIsSaasExcelAddinEnabled;
+                 IF ClientTypeManagement.GetCurrentClientType = CLIENTTYPE::ODataV4 THEN
+                   EXIT;
+
                  BalAccountName := '';
                  IF IsOpenedFromBatch THEN BEGIN
                    CurrentJnlBatchName := "Journal Batch Name";
@@ -42,6 +49,7 @@
 
     OnNewRecord=BEGIN
                   UpdateBalance;
+                  EnableApplyEntriesAction;
                   SetUpNewLine(xRec,Balance,BelowxRec);
                   CLEAR(ShortcutDimCode);
                 END;
@@ -49,6 +57,7 @@
     OnAfterGetCurrRecord=BEGIN
                            GenJnlManagement.GetAccounts(Rec,AccName,BalAccountName);
                            UpdateBalance;
+                           EnableApplyEntriesAction;
                          END;
 
     ActionList=ACTIONS
@@ -64,8 +73,8 @@
                       ShortCutKey=Shift+Ctrl+D;
                       CaptionML=[DEU=Dimensionen;
                                  ENU=Dimensions];
-                      ToolTipML=[DEU=Zeigt Dimensionen an oder bearbeitet sie, wie etwa einen Bereich, ein Projekt oder eine Abteilung, die Sie Verkaufs- oder Einkaufsbelegen zuweisen können, um die Kosten zu verteilen und den Transaktionsverlauf zu analysieren.;
-                                 ENU=View or edits dimensions, such as area, project, or department, that you can assign to sales and purchase documents to distribute costs and analyze transaction history.];
+                      ToolTipML=[DEU=Zeigt Dimensionen an oder bearbeitet Dimensionen, wie etwa eines Bereichs, eines Projekts oder einer Abteilung, die Sie Verkaufs- oder Einkaufsbelegen zuweisen können, um die Kosten zu verteilen und den Transaktionsverlauf zu analysieren.;
+                                 ENU=View or edit dimensions, such as area, project, or department, that you can assign to sales and purchase documents to distribute costs and analyze transaction history.];
                       ApplicationArea=#Suite;
                       Promoted=Yes;
                       Image=Dimensions;
@@ -73,17 +82,6 @@
                       OnAction=BEGIN
                                  ShowDimensions;
                                  CurrPage.SAVERECORD;
-                               END;
-                                }
-      { 5157802 ;2   ;Separator  }
-      { 5157803 ;2   ;Action    ;
-                      CaptionML=[DEU=Einzelzahlung Bankverbindung;
-                                 ENU=Single Pmt. Bank Account];
-                      Image=BankAccount;
-                      OnAction=VAR
-                                 PmtTools@5157802 : Codeunit 5157892;
-                               BEGIN
-                                 PmtTools.GetSinglePmtFromJnlLine(Rec);
                                END;
                                 }
       { 43      ;1   ;ActionGroup;
@@ -94,8 +92,8 @@
                       ShortCutKey=Shift+F7;
                       CaptionML=[DEU=Karte;
                                  ENU=Card];
-                      ToolTipML=[DEU=Zeigt detaillierte Informationen über die Anlage an oder bearbeitet diese.;
-                                 ENU=View or edit detailed information about the fixed asset.];
+                      ToolTipML=[DEU=Zeigt detaillierte Informationen über den in der Belegzeile oder Buchungsblattzeile befindlichen Datensatz an oder ändert diese.;
+                                 ENU=View or change detailed information about the record on the document or journal line.];
                       ApplicationArea=#FixedAssets;
                       RunObject=Codeunit 15;
                       Image=EditLines }
@@ -103,8 +101,8 @@
                       ShortCutKey=Ctrl+F7;
                       CaptionML=[DEU=&Posten;
                                  ENU=Ledger E&ntries];
-                      ToolTipML=[DEU=Zeigt die Posten für die ausgewählte Anlage an.;
-                                 ENU=View the ledger entries for the selected fixed asset.];
+                      ToolTipML=[DEU=Zeigt die Historie der Transaktionen an, die für den ausgewählten Datensatz gebucht wurden.;
+                                 ENU=View the history of transactions that have been posted for the selected record.];
                       ApplicationArea=#FixedAssets;
                       RunObject=Codeunit 14;
                       Promoted=No;
@@ -132,11 +130,12 @@
                       Ellipsis=Yes;
                       CaptionML=[DEU=Posten ausgleichen;
                                  ENU=Apply Entries];
-                      ToolTipML=[DEU=Gleicht offene Posten für die entsprechende Kontoart aus.;
-                                 ENU=Apply open entries for the relevant account type.];
+                      ToolTipML=[DEU=Wenden Sie den Zahlungsbetrag in einer Buch.-Blattzeile bei einem Verkaufs- oder Einkaufsbeleg an, der bereits für einen Debitor oder Kreditor gebucht wurde. Dadurch wird der Betrag des gebuchten Belegs aktualisiert, und das Dokument kann entweder teilweise bezahlt, als bezahlt geschlossen oder rückerstattet werden.;
+                                 ENU=Apply the payment amount on a journal line to a sales or purchase document that was already posted for a customer or vendor. This updates the amount on the posted document, and the document can either be partially paid, or closed as paid or refunded.];
                       ApplicationArea=#FixedAssets;
                       RunObject=Codeunit 225;
                       Promoted=Yes;
+                      Enabled=ApplyEntriesActionEnabled;
                       Image=ApplyEntries;
                       PromotedCategory=Process }
       { 107     ;2   ;Action    ;
@@ -198,7 +197,7 @@
                       ShortCutKey=F9;
                       CaptionML=[DEU=Bu&chen;
                                  ENU=P&ost];
-                      ToolTipML=[DEU=Schließt den Beleg oder das Buch.-Blatt durch Buchen der Beträge und Mengen auf den entsprechenden Konten in den Firmenbüchern ab.;
+                      ToolTipML=[DEU=Schließt den Beleg oder das Buch.-Blatt durch Buchen der Beträge und Mengen auf die entsprechenden Konten in den Firmenbüchern ab.;
                                  ENU=Finalize the document or journal by posting the amounts and quantities to the related accounts in your company books.];
                       ApplicationArea=#FixedAssets;
                       Promoted=Yes;
@@ -229,7 +228,7 @@
                       ShortCutKey=Shift+F9;
                       CaptionML=[DEU=Buchen und d&rucken;
                                  ENU=Post and &Print];
-                      ToolTipML=[DEU=Schließt den Beleg oder das Buch.-Blatt ab und bereitet das Drucken vor. Die Werte und Mengen werden auf den entsprechenden Konten gebucht. Ein Berichtanforderungsfenster wird geöffnet, in dem Sie angeben können, was auf dem Ausdruck enthalten sein soll.;
+                      ToolTipML=[DEU=Schließt den Beleg oder das Buch.-Blatt ab und bereitet das Drucken vor. Die Werte und Mengen werden auf die entsprechenden Konten gebucht. Ein Berichtanforderungsfenster wird geöffnet, in dem Sie angeben können, was auf dem Ausdruck enthalten sein soll.;
                                  ENU=Finalize and prepare to print the document or journal. The values and quantities are posted to the related accounts. A report request window where you can specify what to include on the print-out.];
                       ApplicationArea=#FixedAssets;
                       Promoted=Yes;
@@ -240,6 +239,28 @@
                                  CODEUNIT.RUN(CODEUNIT::"Gen. Jnl.-Post+Print",Rec);
                                  CurrentJnlBatchName := GETRANGEMAX("Journal Batch Name");
                                  CurrPage.UPDATE(FALSE);
+                               END;
+                                }
+      { 13      ;1   ;ActionGroup;
+                      CaptionML=[DEU=Seite;
+                                 ENU=Page] }
+      { 11      ;2   ;Action    ;
+                      Name=EditInExcel;
+                      CaptionML=[DEU=In Excel bearbeiten;
+                                 ENU=Edit in Excel];
+                      ToolTipML=[DEU=Sendet die Daten im Buch.-Blatt zur Analyse oder Bearbeitung an eine Excel-Datei.;
+                                 ENU=Send the data in the journal to an Excel file for analysis or editing.];
+                      ApplicationArea=#Basic,#Suite;
+                      Promoted=Yes;
+                      Visible=IsSaasExcelAddinEnabled;
+                      PromotedIsBig=Yes;
+                      Image=Excel;
+                      PromotedCategory=Category4;
+                      PromotedOnly=Yes;
+                      OnAction=VAR
+                                 ODataUtility@1000 : Codeunit 6710;
+                               BEGIN
+                                 ODataUtility.EditJournalWorksheetInExcel(CurrPage.CAPTION,CurrPage.OBJECTID(FALSE),"Journal Batch Name","Journal Template Name");
                                END;
                                 }
     }
@@ -253,8 +274,8 @@
                 Lookup=Yes;
                 CaptionML=[DEU=Buch.-Blattname;
                            ENU=Batch Name];
-                ToolTipML=[DEU=Gibt den Buch.-Blattnamen der verwendeten Finanzbuchhaltung an.;
-                           ENU=Specifies the name of the journal batch of the general journal.];
+                ToolTipML=[DEU=Gibt den Namen des Buch.-Blattnamens an, eines personalisierten Buch.-Blattlayouts, auf dem die Erfassung basiert.;
+                           ENU=Specifies the name of the journal batch, a personalized journal layout, that the journal is based on.];
                 ApplicationArea=#FixedAssets;
                 SourceExpr=CurrentJnlBatchName;
                 OnValidate=BEGIN
@@ -279,8 +300,8 @@
                 SourceExpr="Posting Date" }
 
     { 83  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt das Datum des Belegs an, der als Grundlage für den Posten in der Buch.-Blattzeile dient.;
-                           ENU=Specifies the date on the document that provides the basis for the entry on the journal line.];
+                ToolTipML=[DEU=Gibt das Datum an, an dem der zugehörige Beleg erstellt wurde.;
+                           ENU=Specifies the date when the related document was created.];
                 ApplicationArea=#FixedAssets;
                 SourceExpr="Document Date";
                 Visible=FALSE }
@@ -298,8 +319,8 @@
                 SourceExpr="Document No." }
 
     { 81  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt eine Belegnummer, die sich auf das Nummerierungssystem des Debitors oder Kreditors bezieht, mit dem Sie Artikel handeln, in dieser Buch.-Blattzeile an.;
-                           ENU=Specifies a document number referring to the customer or vendor numbering system with whom you are trading items on this journal line.];
+                ToolTipML=[DEU=Gibt eine Belegnummer an, die sich auf das vom Debitor bzw. Kreditor verwendete Nummerierungssystem bezieht.;
+                           ENU=Specifies a document number that refers to the customer's or vendor's numbering system.];
                 ApplicationArea=#FixedAssets;
                 SourceExpr="External Document No.";
                 Visible=FALSE }
@@ -311,6 +332,7 @@
                 SourceExpr="Account Type";
                 OnValidate=BEGIN
                              GenJnlManagement.GetAccounts(Rec,AccName,BalAccountName);
+                             EnableApplyEntriesAction;
                            END;
                             }
 
@@ -326,14 +348,14 @@
                             }
 
     { 87  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt den Code des Abschreibungsbuchs an, auf das diese Zeile gebucht wird.;
-                           ENU=Specifies the code for the depreciation book to which the line will be posted.];
+                ToolTipML=[DEU=Gibt den Code für das AfA-Buch an, in das der Posten gebucht wird, wenn Sie im Feld "Art" für diesen Posten "Anlage" ausgewählt haben.;
+                           ENU=Specifies the code for the depreciation book to which the line will be posted if you have selected Fixed Asset in the Type field for this line.];
                 ApplicationArea=#FixedAssets;
                 SourceExpr="Depreciation Book Code" }
 
     { 85  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt die entsprechende Buchungsart für den Betrag an, den Sie buchen möchten.;
-                           ENU=Specifies the appropriate posting type for the amount you want to post.];
+                ToolTipML=[DEU=Gibt die Buchungsart an, wenn Feld "Kontoart" den Eintrag "Anlage" enthält.;
+                           ENU=Specifies the posting type, if Account Type field contains Fixed Asset.];
                 ApplicationArea=#FixedAssets;
                 SourceExpr="FA Posting Type" }
 
@@ -362,6 +384,9 @@
                 SourceExpr=Description }
 
     { 71  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Code für den Konzernmandanten an, mit dem der Anlagenposten verknüpft ist.;
+                           ENU=Specifies the code for the business unit that the fixed asset entry is linked to.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Business Unit Code";
                 Visible=FALSE }
 
@@ -375,6 +400,7 @@
     { 46  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Nummer der Kampagne an, mit der die Buch.-Blattzeile verknüpft ist.;
                            ENU=Specifies the number of the campaign the journal line is linked to.];
+                ApplicationArea=#RelationshipMgmt;
                 SourceExpr="Campaign No.";
                 Visible=FALSE }
 
@@ -395,33 +421,33 @@
                               }
 
     { 14  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt die Buchungsart an, die bei der Buchung des Postens in dieser Buch.-Blattzeile verwendet wird.;
-                           ENU=Specifies the general posting type that will be used when you post the entry on this journal line.];
+                ToolTipML=[DEU=Gibt den Typ der Transaktion an.;
+                           ENU=Specifies the type of transaction.];
                 ApplicationArea=#FixedAssets;
                 SourceExpr="Gen. Posting Type" }
 
     { 77  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt die Geschäftsbuchungsgruppe an, die für den Posten gilt.;
-                           ENU=Specifies the general business posting group that applies to the entry.];
+                ToolTipML=[DEU=Gibt den Handelstyp des Kreditors oder Debitors an, um Transaktionen für diesen Geschäftspartner mit dem entsprechenden Sachkonto entsprechend der Buchungsmatrix Einrichtung zu verknüpfen.;
+                           ENU=Specifies the vendor's or customer's trade type to link transactions made for this business partner with the appropriate general ledger account according to the general posting setup.];
                 ApplicationArea=#FixedAssets;
                 SourceExpr="Gen. Bus. Posting Group" }
 
     { 16  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt die Produktbuchungsgruppe an, die bei der Buchung des Postens in der Buch.-Blattzeile verwendet wird.;
-                           ENU=Specifies the general product posting group that will be used when you post the entry on the journal line.];
+                ToolTipML=[DEU=Gibt den Produkttyp des Artikels an, um Transaktionen für diesen Artikel mit dem entsprechenden Sachkonto entsprechend der Buchungsmatrix Einrichtung zu verknüpfen.;
+                           ENU=Specifies the item's product type to link transactions made for this item with the appropriate general ledger account according to the general posting setup.];
                 ApplicationArea=#FixedAssets;
                 SourceExpr="Gen. Prod. Posting Group" }
 
     { 97  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt die MwSt.-Erklärung des Kreditors an, um Transaktionen für diesen Kreditor mit dem entsprechenden Sachkonto entsprechend der MwSt.-Buchungsmatrix Einrichtung zu verknüpfen.;
-                           ENU=Specifies the vendor's VAT specification to link transactions made for this vendor with the appropriate general ledger account according to the VAT posting setup.];
+                ToolTipML=[DEU=Gibt die MwSt.-Erklärung des beteiligten Debitors oder Kreditors an, um Transaktionen für diesen Datensatz mit dem entsprechenden Sachkonto entsprechend der MwSt.-Buchungsmatrix Einrichtung zu verknüpfen.;
+                           ENU=Specifies the VAT specification of the involved customer or vendor to link transactions made for this record with the appropriate general ledger account according to the VAT posting setup.];
                 ApplicationArea=#FixedAssets;
                 SourceExpr="VAT Bus. Posting Group";
                 Visible=FALSE }
 
     { 115 ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt einen MwSt.-Produktbuchungsgruppencode an.;
-                           ENU=Specifies a VAT product posting group code.];
+                ToolTipML=[DEU=Gibt die MwSt.-Angabe des beteiligten Artikels bzw. der Ressource an, um Transaktionen für diesen Datensatz mit dem entsprechenden Sachkonto entsprechend der MwSt.-Buchungsmatrix Einrichtung zu verknüpfen.;
+                           ENU=Specifies the VAT specification of the involved item or resource to link transactions made for this record with the appropriate general ledger account according to the VAT posting setup.];
                 ApplicationArea=#FixedAssets;
                 SourceExpr="VAT Prod. Posting Group";
                 Visible=FALSE }
@@ -432,16 +458,30 @@
                 ApplicationArea=#FixedAssets;
                 SourceExpr=Amount }
 
+    { 7   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Gesamtmenge der Posten an, die negative Beträge darstellen.;
+                           ENU=Specifies the total of the ledger entries that represent debits.];
+                ApplicationArea=#FixedAssets;
+                SourceExpr="Debit Amount";
+                Visible=FALSE }
+
+    { 9   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Gesamtmenge der Posten an, die positive Beträge darstellen.;
+                           ENU=Specifies the total of the ledger entries that represent credits.];
+                ApplicationArea=#FixedAssets;
+                SourceExpr="Credit Amount";
+                Visible=FALSE }
+
     { 126 ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den MwSt.-Betrag an, der im Gesamtbetrag enthalten ist.;
-                           ENU=Specifies the amount of VAT included in the total amount.];
+                           ENU=Specifies the amount of VAT that is included in the total amount.];
                 ApplicationArea=#FixedAssets;
                 SourceExpr="VAT Amount";
                 Visible=FALSE }
 
     { 130 ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt die Differenz zwischen dem berechneten MwSt.-Betrag und dem MwSt.-Betrag an, den Sie manuell eingegeben haben.;
-                           ENU=Specifies the difference between the calculate VAT amount and the VAT amount that you have entered manually.];
+                ToolTipML=[DEU=Gibt die Differenz zwischen dem berechneten MwSt.-Betrag und einem MwSt.-Betrag an, den Sie manuell eingegeben haben.;
+                           ENU=Specifies the difference between the calculated VAT amount and a VAT amount that you have entered manually.];
                 ApplicationArea=#FixedAssets;
                 SourceExpr="VAT Difference";
                 Visible=FALSE }
@@ -461,14 +501,18 @@
                 Visible=FALSE }
 
     { 53  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt die für den Posten verwendete Gegenkontoart an: Sachkonto, Bankkonto oder Anlage.;
-                           ENU=Specifies the type of balancing account used in the entry: G/L Account, Bank Account, or Fixed Asset.];
+                ToolTipML=[DEU=Gibt die Art des Kontos an, auf das ein Gegenposten gebucht wird, z. B. BANK für ein Kassenkonto.;
+                           ENU=Specifies the type of account that a balancing entry is posted to, such as BANK for a cash account.];
                 ApplicationArea=#FixedAssets;
-                SourceExpr="Bal. Account Type" }
+                SourceExpr="Bal. Account Type";
+                OnValidate=BEGIN
+                             EnableApplyEntriesAction;
+                           END;
+                            }
 
     { 55  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt die Nummer des Gegenkontos an, die für den Posten verwendet wird.;
-                           ENU=Specifies the number of the balancing account used on the entry.];
+                ToolTipML=[DEU=Gibt die Nummer des Sach-, Debitor-, Kreditor- oder Bankkontos an, auf das der Gegenposten gebucht wird, z. B. ein Kassenkonto für Bareinkäufe.;
+                           ENU=Specifies the number of the general ledger, customer, vendor, or bank account that the balancing entry is posted to, such as a cash account for cash purchases.];
                 ApplicationArea=#FixedAssets;
                 SourceExpr="Bal. Account No.";
                 OnValidate=BEGIN
@@ -490,15 +534,15 @@
                 SourceExpr="Bal. Gen. Prod. Posting Group" }
 
     { 117 ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt den Code der mit dem Gegenkonto verknüpften MwSt.-Geschäftsbuchungsgruppe an, die beim Buchen des Postens in der Buch.-Blattzeile verwendet wird.;
-                           ENU=Specifies the code of the VAT business posting group associated with the balancing account that will be used when you post the entry on the journal line.];
+                ToolTipML=[DEU=Gibt den Code der MwSt.-Geschäftsbuchungsgruppe an, der bei der Buchung des Postens in der Buch.-Blattzeile verwendet wird.;
+                           ENU=Specifies the code of the VAT business posting group that will be used when you post the entry on the journal line.];
                 ApplicationArea=#FixedAssets;
                 SourceExpr="Bal. VAT Bus. Posting Group";
                 Visible=FALSE }
 
     { 119 ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt den Code der mit dem Gegenkonto verknüpften MwSt.-Produktbuchungsgruppe an, die beim Buchen des Postens in der Buch.-Blattzeile verwendet wird.;
-                           ENU=Specifies the code of the VAT product posting group associated with the balancing account that will be used when you post the entry on the journal line.];
+                ToolTipML=[DEU=Gibt den Code der MwSt.-Produktbuchungsgruppe an, der bei der Buchung des Postens in der Buch.-Blattzeile verwendet wird.;
+                           ENU=Specifies the code of the VAT product posting group that will be used when you post the entry on the journal line.];
                 ApplicationArea=#FixedAssets;
                 SourceExpr="Bal. VAT Prod. Posting Group";
                 Visible=FALSE }
@@ -510,14 +554,11 @@
                 SourceExpr="Bal. Gen. Bus. Posting Group" }
 
     { 69  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt den Code für die Zahlungsbedingungen an, die für den Posten in der Buch.-Blattzeile gelten.;
-                           ENU=Specifies the code that represents the payment terms that apply to the entry on the journal line.];
+                ToolTipML=[DEU=Gibt eine Formel an, die das Fälligkeitsdatum, das Skontodatum und den Skontobetrag berechnet.;
+                           ENU=Specifies a formula that calculates the payment due date, payment discount date, and payment discount amount.];
                 ApplicationArea=#FixedAssets;
                 SourceExpr="Payment Terms Code";
                 Visible=FALSE }
-
-    { 5157801;2;Field     ;
-                SourceExpr="Payment Method Code" }
 
     { 24  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Art des gebuchten Belegs an, mit dem dieser Beleg oder die Buch.-Blattzeile beim Buchen ausgeglichen wird, z. B. zum Registrieren der Zahlung.;
@@ -541,50 +582,43 @@
                 Visible=FALSE }
 
     { 28  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt an, ob die Buch.-Blattzeile fakturiert wurde und Sie die Stapelverarbeitung "Zahlungsvorschlag" ausführen oder eine Zinsrechnung oder Mahnung erstellen.;
-                           ENU=Specifies if the journal line has been invoiced, and you execute the payment suggestions batch job, or you create a finance charge memo or reminder.];
+                ToolTipML=[DEU=Gibt an, dass der zugehörige Posten eine unbezahlte Rechnung darstellt, für die entweder ein Zahlungsvorschlag, eine Mahnung oder eine Zinsrechnung vorhanden ist.;
+                           ENU=Specifies that the related entry represents an unpaid invoice for which either a payment suggestion, a reminder, or a finance charge memo exists.];
                 ApplicationArea=#FixedAssets;
                 SourceExpr="On Hold";
                 Visible=FALSE }
 
     { 20  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt den Code für die Zahlungsart an, die für den Posten in der Zahlungs-Buch.-Blattzeile verwendet werden soll.;
-                           ENU=Specifies the code for the payment type to be used for the entry on the payment journal line.];
+                ToolTipML=[DEU=Gibt den Code für die Zahlungsart an, die für den Posten in der Buch.-Blattzeile verwendet werden soll.;
+                           ENU=Specifies the code for the payment type to be used for the entry on the journal line.];
                 ApplicationArea=#FixedAssets;
                 SourceExpr="Bank Payment Type";
                 Visible=FALSE }
 
-    { 5157804;2;Field     ;
-                SourceExpr="Recipient Bank Account";
-                Visible=FALSE }
-
-    { 5157805;2;Field     ;
-                SourceExpr="Mandate ID" }
-
     { 73  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt den Ursachencode an, der in die Buch.-Blattzeilen eingefügt wird.;
-                           ENU=Specifies the reason code that will be inserted on the journal lines.];
+                ToolTipML=[DEU=Gibt den Ursachencode an, einen zusätzlichen Code, der Sie in die Lage versetzt, den Posten zu verfolgen.;
+                           ENU=Specifies the reason code, a supplementary source code that enables you to trace the entry.];
                 ApplicationArea=#FixedAssets;
                 SourceExpr="Reason Code";
                 Visible=FALSE }
 
     { 41  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt das Datum an, das als Buchungsdatum in Anlagenposten verwendet wird.;
-                           ENU=Specifies the date that will be used as the posting date on FA ledger entries.];
+                ToolTipML=[DEU=Gibt das Buchungsdatum der zugehörigen Anlagentransaktion an, beispielsweise eine Abschreibung.;
+                           ENU=Specifies the posting date of the related fixed asset transaction, such as a depreciation.];
                 ApplicationArea=#FixedAssets;
                 SourceExpr="FA Posting Date";
                 Visible=FALSE }
 
     { 61  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt den Code für die Shortcutdimension 1 an.;
-                           ENU=Specifies the code for Shortcut Dimension 1.];
+                ToolTipML=[DEU=Gibt den Code für Shortcutdimension 1 an (einer der zwei globalen Dimensionscodes, die Sie im Fenster "Finanzbuchhaltung Einrichtung" eingerichtet haben).;
+                           ENU=Specifies the code for Shortcut Dimension 1, which is one of two global dimension codes that you set up in the General Ledger Setup window.];
                 ApplicationArea=#Suite;
                 SourceExpr="Shortcut Dimension 1 Code";
                 Visible=FALSE }
 
     { 63  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt den Code für die Shortcutdimension 2 an.;
-                           ENU=Specifies the code for Shortcut Dimension 2.];
+                ToolTipML=[DEU=Gibt den Code für Shortcutdimension 2 an (einer der zwei globalen Dimensionscodes, die Sie im Fenster "Finanzbuchhaltung Einrichtung" eingerichtet haben).;
+                           ENU=Specifies the code for Shortcut Dimension 2, which is one of two global dimension codes that you set up in the General Ledger Setup window.];
                 ApplicationArea=#Suite;
                 SourceExpr="Shortcut Dimension 2 Code";
                 Visible=FALSE }
@@ -693,14 +727,14 @@
                 SourceExpr="No. of Depreciation Days" }
 
     { 93  ;2   ;Field     ;
-                ToolTipML=[DEU=Legt fest, ob die Abschreibung der vorhandenen (alten) Anlage automatisch gebucht werden soll.;
-                           ENU=Specifies whether to automatically post depreciation of the existing (old) fixed asset.];
+                ToolTipML=[DEU=Gibt an, ob bis zum Anlagedatum der Zeile AfA berechnet wurde.;
+                           ENU=Specifies if depreciation was calculated until the FA posting date of the line.];
                 ApplicationArea=#FixedAssets;
                 SourceExpr="Depr. until FA Posting Date" }
 
     { 95  ;2   ;Field     ;
-                ToolTipML=[DEU=Legt fest, ob zusätzliche Anschaffungskosten und ein möglicher Restwert zu einer angeschafften Anlage gebucht werden sollen.;
-                           ENU=Specifies whether to post an additional acquisition cost and a possible salvage value to an acquired asset.];
+                ToolTipML=[DEU=Gibt an, ob bei der Buchung dieser Zeile bereits eine Abschreibung der zusätzlichen Anschaffungskosten erfolgte, die sich proportional zu dem Betrag verhält, um den die Anlage bereits abgeschrieben wurde.;
+                           ENU=Specifies if, when this line was posted, the additional acquisition cost posted on the line was depreciated in proportion to the amount by which the fixed asset had already been depreciated.];
                 ApplicationArea=#FixedAssets;
                 SourceExpr="Depr. Acquisition Cost" }
 
@@ -727,13 +761,13 @@
                             }
 
     { 105 ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt eine Anlagennummer an.;
-                           ENU=Specifies a fixed asset number.];
+                ToolTipML=[DEU=Gibt die Nummer einer Anlage mit aktiviertem Kontrollkästchen "Plananlage" an. Wenn Sie das Buch.-Blatt oder die Belegzeile buchen, wird ein zusätzlicher Posten für die budgetierte Anlage erstellt, bei der der Betrag das umgekehrte Vorzeichen hat.;
+                           ENU=Specifies the number of a fixed asset with the Budgeted Asset check box selected. When you post the journal or document line, an additional entry is created for the budgeted fixed asset where the amount has the opposite sign.];
                 ApplicationArea=#Suite;
                 SourceExpr="Budgeted FA No." }
 
     { 98  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt einen Abschreibungsbuchcode an, wenn die Buch.-Blattzeile in diesem Abschreibungsbuch gebucht werden sollen, sowie in das Abschreibungsbuch im Feld "Abschreibungsbuchcode".;
+                ToolTipML=[DEU=Gibt einen Abschreibungsbuchcode an, wenn die Buch.-Blattzeile in diesem Abschreibungsbuch gebucht werden soll, sowie in das Abschreibungsbuch im Feld "Abschreibungsbuchcode".;
                            ENU=Specifies a depreciation book code if you want the journal line to be posted to that depreciation book, as well as to the depreciation book in the Depreciation Book Code field.];
                 ApplicationArea=#FixedAssets;
                 SourceExpr="Duplicate in Depreciation Book";
@@ -838,6 +872,7 @@
       GLSetup@1000 : Record 98;
       GenJnlManagement@1003 : Codeunit 230;
       ReportPrint@1004 : Codeunit 228;
+      ClientTypeManagement@1077 : Codeunit 4;
       ChangeExchangeRate@1002 : Page 511;
       GLReconcile@1001 : Page 345;
       CurrentJnlBatchName@1005 : Code[10];
@@ -849,14 +884,23 @@
       ShowTotalBalance@1011 : Boolean;
       AddCurrCodeIsFound@1012 : Boolean;
       ShortcutDimCode@1013 : ARRAY [8] OF Code[20];
+      ApplyEntriesActionEnabled@1014 : Boolean;
       BalanceVisible@19073040 : Boolean INDATASET;
       TotalBalanceVisible@19063333 : Boolean INDATASET;
+      IsSaasExcelAddinEnabled@1015 : Boolean;
 
     LOCAL PROCEDURE UpdateBalance@1();
     BEGIN
       GenJnlManagement.CalcBalance(Rec,xRec,Balance,TotalBalance,ShowBalance,ShowTotalBalance);
       BalanceVisible := ShowBalance;
       TotalBalanceVisible := ShowTotalBalance;
+    END;
+
+    LOCAL PROCEDURE EnableApplyEntriesAction@3();
+    BEGIN
+      ApplyEntriesActionEnabled :=
+        ("Account Type" IN ["Account Type"::Customer,"Account Type"::Vendor]) OR
+        ("Bal. Account Type" IN ["Bal. Account Type"::Customer,"Bal. Account Type"::Vendor]);
     END;
 
     LOCAL PROCEDURE GetAddCurrCode@2() : Code[10];
@@ -876,17 +920,6 @@
     END;
 
     BEGIN
-    {
-      -----------------------------------------------------
-      (c) gbedv, OPplus, All rights reserved
-
-      No.  Date       changed
-      -----------------------------------------------------
-      PMT  01.11.08   OPplus Payment
-                      - New Field Payment Method Code
-                      - New MenuItem on Button Line (Single Payment)
-      -----------------------------------------------------
-    }
     END.
   }
 }

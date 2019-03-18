@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=28.05.17;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVDACH10.00.00.16996;
+    Version List=NAVDACH11.00;
   }
   PROPERTIES
   {
@@ -61,6 +61,8 @@
     { 1150027;1;Field     ;
                 CaptionML=[DEU=Name;
                            ENU=Name];
+                ToolTipML=[DEU=Gibt den Namen des Zahlungsempfängers an.;
+                           ENU=Specifies the name of the payment recipient.];
                 ApplicationArea=#All;
                 SourceExpr=AccName;
                 Editable=FALSE }
@@ -95,6 +97,8 @@
     { 1150023;1;Field     ;
                 CaptionML=[DEU=Rest nach Zahlung;
                            ENU=Remaining after Payment];
+                ToolTipML=[DEU=Gibt an, wie viel noch zu zahlen ist.;
+                           ENU=Specifies how much remains to be paid.];
                 ApplicationArea=#Basic,#Suite;
                 BlankZero=Yes;
                 SourceExpr=RemainAfterPayment;
@@ -265,7 +269,6 @@
       GenJnlLine.SETCURRENTKEY("Journal Template Name","Journal Batch Name","Account Type","Document Type");
       GenJnlLine.SETRANGE("Journal Template Name","Journal Template Name");
       GenJnlLine.SETRANGE("Journal Batch Name","Journal Batch Name");
-
       GenJnlLine.CALCSUMS("Balance (LCY)");
       TotalBalance := GenJnlLine."Balance (LCY)";
 

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -55,11 +55,13 @@
       Text001@1009 : TextConst 'DEU=Einige Servicevertragszeilen gehören zu einem oder mehreren Serviceaufträgen.\Diese Serviceaufträge müssen manuell aktualisiert werden.;ENU=Some service contract lines are part of a service order/s.\You have to update this service order/s manually.';
       Text002@1010 : TextConst 'DEU=Diese %1 gehört zu einem oder mehreren Serviceaufträgen.\Diese Serviceaufträge müssen manuell aktualisiert werden.;ENU=This %1 is part of a service order/s.\You have to update this service order/s manually.';
 
+    [External]
     PROCEDURE SetSelectionFilterNo@1(LinesSelected@1000 : Integer);
     BEGIN
       LinesToDelete := LinesSelected;
     END;
 
+    [External]
     PROCEDURE InitVariables@2();
     BEGIN
       ServItemLineExist := FALSE;

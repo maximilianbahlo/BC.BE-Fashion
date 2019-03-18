@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=21.12.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00.00.19846;
   }
   PROPERTIES
   {
@@ -42,32 +42,38 @@
     { 2   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Code der Servicepreiskorrekturgruppe an, der mit der gebuchten Servicezeile verknüpft ist.;
                            ENU=Specifies the code of the service price adjustment group that applies to the posted service line.];
+                ApplicationArea=#Service;
                 SourceExpr="Serv. Price Adjmt. Gr. Code";
                 Visible=ServPriceAdjmtGrCodeVisible }
 
     { 4   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Art für die zu regulierende Serviceartikelzeile an.;
                            ENU=Specifies the type for the service item line to be adjusted.];
+                ApplicationArea=#Service;
                 SourceExpr=Type }
 
     { 6   ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt die Nummer des Serviceartikels, der Ressource, der Ressourcengruppe oder der Servicekosten an, abhängig davon, welcher Wert im Feld "Art" ausgewählt ist.;
-                           ENU=Specifies the number of the service item, resource, resource group, or service cost, depending on the value selected in the Type field.];
+                ToolTipML=[DEU=Gibt die Nummer des beteiligten Postens oder Datensatz entsprechend der festgelegten Nummernserie an.;
+                           ENU=Specifies the number of the involved entry or record, according to the specified number series.];
+                ApplicationArea=#Service;
                 SourceExpr="No." }
 
     { 8   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Arbeitstyp der Ressource an.;
                            ENU=Specifies the work type of the resource.];
+                ApplicationArea=#Service;
                 SourceExpr="Work Type" }
 
     { 10  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt den Code der Produktbuchungsgruppe an, die dem Artikel oder der Ressource in der Zeile zugeordnet ist.;
-                           ENU=Specifies the code of the general product posting group associated with the item or resource on the line.];
+                ToolTipML=[DEU=Gibt den Produkttyp des Artikels an, um Transaktionen für diesen Artikel mit dem entsprechenden Sachkonto entsprechend der Buchungsmatrix Einrichtung zu verknüpfen.;
+                           ENU=Specifies the item's product type to link transactions made for this item with the appropriate general ledger account according to the general posting setup.];
+                ApplicationArea=#Service;
                 SourceExpr="Gen. Prod. Posting Group" }
 
     { 25  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Serviceartikel, die Ressource, die Ressourcengruppe oder die Servicekosten an, deren Preis basierend auf dem Wert im Feld "Art" reguliert wird.;
                            ENU=Specifies the service item, resource, resource group, or service cost, of which the price will be adjusted, based on the value selected in the Type field.];
+                ApplicationArea=#Service;
                 SourceExpr=Description }
 
     { 1900000007;0;Container;

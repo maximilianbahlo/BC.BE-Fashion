@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -24,18 +24,21 @@
                 GroupType=Repeater }
 
     { 2   ;2   ;Field     ;
-                ToolTipML=[DEU=Kennzeichnet einen Standardservicecode.;
-                           ENU=Identifies a standard service code.];
+                ToolTipML=[DEU=Gibt einen Standardservicecode an.;
+                           ENU=Specifies a standard service code.];
+                ApplicationArea=#Service;
                 SourceExpr=Code }
 
     { 4   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt eine Beschreibung des Service an, den der Standardverkaufscode repräsentiert.;
                            ENU=Specifies a description of the service the standard service code represents.];
+                ApplicationArea=#Service;
                 SourceExpr=Description }
 
     { 6   ;2   ;Field     ;
-                ToolTipML=[DEU=Kennzeichnet die Währung in den Standardservicezeilen, die mit dem Standardservicecode verknüpft ist.;
-                           ENU=Identifies the currency on the standard service lines linked to the standard service code.];
+                ToolTipML=[DEU=Gibt die Währung in den Standardservicezeilen an, die mit dem Standardservicecode verknüpft ist.;
+                           ENU=Specifies the currency on the standard service lines linked to the standard service code.];
+                ApplicationArea=#Service;
                 SourceExpr="Currency Code";
                 Visible=FALSE }
 

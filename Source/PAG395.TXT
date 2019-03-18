@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.08.17;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00.00.18197;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -13,10 +13,31 @@
     SourceTable=Table252;
     DataCaptionFields=Gen. Bus. Posting Group,Gen. Prod. Posting Group;
     PageType=Card;
+    OnOpenPage=BEGIN
+                 SetAccountsVisibility(
+                   PmtToleranceVisible,PmtDiscountVisible,SalesInvDiscVisible,SalesLineDiscVisible,PurchInvDiscVisible,PurchLineDiscVisible);
+               END;
+
     ActionList=ACTIONS
     {
       { 1900000004;0 ;ActionContainer;
                       ActionContainerType=ActionItems }
+      { 9       ;1   ;Action    ;
+                      Name=SuggestAccounts;
+                      CaptionML=[DEU=Konten vorschlagen;
+                                 ENU=Suggest Accounts];
+                      ToolTipML=[DEU=Sachkonten für die ausgewählte Einrichtung vorschlagen.;
+                                 ENU=Suggest G/L Accounts for selected setup.];
+                      ApplicationArea=#Basic,#Suite;
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=Default;
+                      PromotedCategory=Process;
+                      PromotedOnly=Yes;
+                      OnAction=BEGIN
+                                 SuggestSetupAccounts;
+                               END;
+                                }
       { 57      ;1   ;Action    ;
                       Name=Copy;
                       Ellipsis=Yes;
@@ -48,16 +69,22 @@
                            ENU=General] }
 
     { 2   ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt die Geschäftsbuchungsgruppe an, die für den Posten gilt.;
-                           ENU=Specifies the general business posting group that applies to the entry.];
+                ToolTipML=[DEU=Gibt den Handelstyp des Kreditors oder Debitors an, um Transaktionen für diesen Geschäftspartner mit dem entsprechenden Sachkonto entsprechend der Buchungsmatrix Einrichtung zu verknüpfen.;
+                           ENU=Specifies the vendor's or customer's trade type to link transactions made for this business partner with the appropriate general ledger account according to the general posting setup.];
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr="Gen. Bus. Posting Group" }
 
     { 4   ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt eine Produktbuchungsgruppe an.;
-                           ENU=Specifies a general product posting group.];
+                ToolTipML=[DEU=Gibt den Produkttyp des Artikels an, um Transaktionen für diesen Artikel mit dem entsprechenden Sachkonto entsprechend der Buchungsmatrix Einrichtung zu verknüpfen.;
+                           ENU=Specifies the item's product type to link transactions made for this item with the appropriate general ledger account according to the general posting setup.];
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr="Gen. Prod. Posting Group" }
+
+    { 3   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt eine Beschreibung der Buchungsmatrix-Einrichtung an.;
+                           ENU=Specifies a description of the general posting setup.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr=Description }
 
     { 1904305601;1;Group  ;
                 CaptionML=[DEU=Verkauf;
@@ -79,43 +106,56 @@
                 ToolTipML=[DEU=Legt die Nummer des Sachkontos fest, auf das für diese Kombination aus Geschäfts- und Produktbuchungsgruppe beim Buchen von Verkaufstransaktionen die Zeilenrabatte (Mengen- bzw. Debitoren-/Artikelrabatte) gebucht werden sollen.;
                            ENU=Specifies the general ledger account number to post customer/item and quantity discounts when you post sales transactions with this particular combination of business group and product group.];
                 ApplicationArea=#Basic,#Suite;
-                SourceExpr="Sales Line Disc. Account" }
+                SourceExpr="Sales Line Disc. Account";
+                Importance=Additional;
+                Visible=SalesLineDiscVisible }
 
     { 12  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Nummer des Sachkontos an, auf das für diese Kombination aus Geschäfts- und Produktgruppe beim Buchen von Verkaufstransaktionen Rechnungsrabattbeträge gebucht werden sollen.;
                            ENU=Specifies the general ledger account number to which to post sales invoice discount amounts when you post sales transactions for this particular combination of business group and product group.];
                 ApplicationArea=#Basic,#Suite;
-                SourceExpr="Sales Inv. Disc. Account" }
+                SourceExpr="Sales Inv. Disc. Account";
+                Importance=Additional;
+                Visible=SalesInvDiscVisible }
 
     { 14  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Nummer des Sachkontos an, auf das für diese Kombination aus Geschäfts- und Produktbuchungsgruppe beim Buchen von Zahlungseingängen gewährte Skontobeträge gebucht werden sollen.;
                            ENU=Specifies the general ledger account number to post granted sales payment discount amounts when you post payments for sales with this particular combination of business group and product group.];
                 ApplicationArea=#Basic,#Suite;
-                SourceExpr="Sales Pmt. Disc. Debit Acc." }
+                SourceExpr="Sales Pmt. Disc. Debit Acc.";
+                Importance=Additional;
+                Visible=PmtDiscountVisible }
 
     { 36  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Nummer des Sachkontos an, auf das für diese Kombination aus Geschäfts- und Produktbuchungsgruppe beim Buchen von Erstattungen Verminderungen von Skontobeträgen gebucht werden sollen.;
                            ENU=Specifies the general ledger account number to which to post reductions in sales payment discount amounts when you post payments for sales with this particular combination of business group and product group.];
                 ApplicationArea=#Basic,#Suite;
-                SourceExpr="Sales Pmt. Disc. Credit Acc." }
+                SourceExpr="Sales Pmt. Disc. Credit Acc.";
+                Importance=Additional;
+                Visible=PmtDiscountVisible }
 
     { 63  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Nummer des Sachkontos an, auf das die Zahlungstoleranz für Einkäufe mit dieser Kombination gebucht werden soll.;
                            ENU=Specifies the number of the G/L account to which you want the program to post payment tolerance for purchases with this combination.];
                 ApplicationArea=#Basic,#Suite;
-                SourceExpr="Sales Pmt. Tol. Debit Acc." }
+                SourceExpr="Sales Pmt. Tol. Debit Acc.";
+                Importance=Additional;
+                Visible=PmtToleranceVisible }
 
     { 40  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Nummer des Sachkontos an, auf das die Zahlungstoleranz für Einkäufe mit dieser Kombination gebucht werden soll.;
                            ENU=Specifies the number of the G/L account to which you want the program to post payment tolerance for purchases with this combination.];
                 ApplicationArea=#Basic,#Suite;
-                SourceExpr="Sales Pmt. Tol. Credit Acc." }
+                SourceExpr="Sales Pmt. Tol. Credit Acc.";
+                Importance=Additional;
+                Visible=PmtToleranceVisible }
 
     { 48  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Nummer des Sachkontos an, auf das für diese Kombination aus Geschäfts- und Produktbuchungsgruppe beim Buchen von Vorauszahlungsrechnungen aus einem Verkaufsauftrag Vorauszahlungsbeträge für Verkäufe gebucht werden sollen.;
                            ENU=Specifies the general ledger account number to which to post sales prepayment amounts when you post prepayment invoices from a sales order for this particular combination of business group and product group.];
-                ApplicationArea=#Basic,#Suite;
-                SourceExpr="Sales Prepayments Account" }
+                ApplicationArea=#Prepayments;
+                SourceExpr="Sales Prepayments Account";
+                Visible=FALSE }
 
     { 1907458401;1;Group  ;
                 CaptionML=[DEU=Einkauf;
@@ -137,49 +177,64 @@
                 ToolTipML=[DEU=Gibt die Nummer des Sachkontos an, auf das für diese Kombination aus Geschäfts- und Produktbuchungsgruppe beim Buchen von Einkaufstransaktionen die Zeilenrabatte (Mengenrabatt) gebucht werden sollen.;
                            ENU=Specifies the general ledger account number to which to post purchase line discount amounts with this particular combination of business group and product group.];
                 ApplicationArea=#Basic,#Suite;
-                SourceExpr="Purch. Line Disc. Account" }
+                SourceExpr="Purch. Line Disc. Account";
+                Importance=Additional;
+                Visible=PurchLineDiscVisible }
 
     { 20  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Nummer des Sachkontos an, auf das für diese Kombination aus Geschäfts- und Produktbuchungsgruppe beim Buchen von Einkaufstransaktionen die Rechnungsrabatte (Mengenrabatt) gebucht werden sollen.;
                            ENU=Specifies the general ledger account number to which to post purchase invoice discount amounts with this particular combination of business group and product group.];
                 ApplicationArea=#Basic,#Suite;
-                SourceExpr="Purch. Inv. Disc. Account" }
+                SourceExpr="Purch. Inv. Disc. Account";
+                Importance=Additional;
+                Visible=PurchInvDiscVisible }
 
     { 38  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Nummer des Sachkontos an, auf das für diese Kombination aus Geschäfts- und Produktbuchungsgruppe beim Buchen von Zahlungen Verminderungen von Skontobeträgen gebucht werden sollen.;
                            ENU=Specifies the general ledger account number to which to post reductions in purchase payment discount amounts when you post payments for purchases with this particular combination of business posting group and product posting group.];
                 ApplicationArea=#Basic,#Suite;
-                SourceExpr="Purch. Pmt. Disc. Debit Acc." }
+                SourceExpr="Purch. Pmt. Disc. Debit Acc.";
+                Importance=Additional;
+                Visible=PmtDiscountVisible }
 
     { 22  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Nummer des Sachkontos an, auf das für diese Kombination aus Geschäfts- und Produktbuchungsgruppe beim Buchen von Zahlungen von gewährten Skontobeträgen gebucht werden sollen.;
                            ENU=Specifies the general ledger account number to which to post received purchase payment discount amounts when you post payments for purchases with this particular combination of business posting group and product posting group.];
                 ApplicationArea=#Basic,#Suite;
-                SourceExpr="Purch. Pmt. Disc. Credit Acc." }
+                SourceExpr="Purch. Pmt. Disc. Credit Acc.";
+                Importance=Additional;
+                Visible=PmtDiscountVisible }
 
     { 30  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt das Konto an, auf das Zeilen- und Rechnungsrabatte gebucht werden, wenn Sie das Feld "Eink.-Rechnungsrabatt zulassen" ausgewählt haben.;
                            ENU=Specifies the account that the line and invoice discount will be posted to when the Subtract Disc. in Purch. Inv. field is check marked.];
-                ApplicationArea=#Basic,#Suite;
-                SourceExpr="Purch. FA Disc. Account" }
+                ApplicationArea=#Advanced;
+                SourceExpr="Purch. FA Disc. Account";
+                Importance=Additional;
+                Visible=FALSE }
 
     { 50  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Nummer des Sachkontos an, auf das die Zahlungstoleranz für Einkäufe mit dieser Kombination gebucht werden soll.;
                            ENU=Specifies the number of the G/L account to which you want the program to post payment tolerance for purchases with this combination.];
                 ApplicationArea=#Basic,#Suite;
-                SourceExpr="Purch. Pmt. Tol. Debit Acc." }
+                SourceExpr="Purch. Pmt. Tol. Debit Acc.";
+                Importance=Additional;
+                Visible=PmtToleranceVisible }
 
     { 53  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Nummer des Sachkontos an, auf das die Zahlungstoleranz für Einkäufe mit dieser Kombination gebucht werden soll.;
                            ENU=Specifies the number of the G/L account to which you want the program to post payment tolerance for purchases with this combination.];
                 ApplicationArea=#Basic,#Suite;
-                SourceExpr="Purch. Pmt. Tol. Credit Acc." }
+                SourceExpr="Purch. Pmt. Tol. Credit Acc.";
+                Importance=Additional;
+                Visible=PmtToleranceVisible }
 
     { 58  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Nummer des Sachkontos an, auf das für diese Kombination aus Geschäfts- und Produktbuchungsgruppe beim Buchen von Vorauszahlungsrechnungen aus einer Bestellung Vorauszahlungsbeträge für Einkäufe gebucht werden sollen.;
                            ENU=Specifies the general ledger account number to which to post purchase prepayment amounts when you post prepayment invoices from a purchase order for this particular combination of business group and product group.];
-                ApplicationArea=#Basic,#Suite;
-                SourceExpr="Purch. Prepayments Account" }
+                ApplicationArea=#Prepayments;
+                SourceExpr="Purch. Prepayments Account";
+                Visible=FALSE }
 
     { 1904162201;1;Group  ;
                 CaptionML=[DEU=Lager;
@@ -194,38 +249,58 @@
     { 31  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Nummer des temporären Sachkontos an, auf das der erwartete Lagerverbrauch gebucht werden soll.;
                            ENU=Specifies the interim G/L account number to which you want the program to post the expected cost of goods sold.];
-                ApplicationArea=#Basic,#Suite;
-                SourceExpr="COGS Account (Interim)" }
+                ApplicationArea=#Advanced;
+                SourceExpr="COGS Account (Interim)";
+                Importance=Additional;
+                Visible=FALSE }
 
     { 44  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Nummer des Sachkontos an, auf das für diese Kombination aus Geschäfts- und Produktbuchungsgruppe der Lagerverbrauch (positiv und negativ) gebucht werden soll.;
                            ENU=Specifies the general ledger account number to which to post inventory adjustments (positive and negative) with this particular combination of business posting group and product posting group.];
                 ApplicationArea=#Basic,#Suite;
-                SourceExpr="Inventory Adjmt. Account" }
+                SourceExpr="Inventory Adjmt. Account";
+                Importance=Additional }
 
     { 33  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Nummer des Sachkontos an, auf das erwartete Lagerregulierungen (positive und negative) gebucht werden sollen.;
                            ENU=Specifies the number of the G/L account to which you want the program to post expected inventory adjustments (positive and negative).];
-                ApplicationArea=#Basic,#Suite;
-                SourceExpr="Invt. Accrual Acc. (Interim)" }
+                ApplicationArea=#Advanced;
+                SourceExpr="Invt. Accrual Acc. (Interim)";
+                Importance=Additional;
+                Visible=FALSE }
 
     { 28  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Nummer des Sachkontos an, auf das für diese Kombination aus Geschäfts- und Produktbuchungsgruppe die direkt verrechneten Kosten gebucht werden sollen.;
                            ENU=Specifies the general ledger account number to post the direct cost applied with this particular combination of business posting group and product posting group.];
                 ApplicationArea=#Basic,#Suite;
-                SourceExpr="Direct Cost Applied Account" }
+                SourceExpr="Direct Cost Applied Account";
+                Importance=Additional }
 
     { 24  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Nummer des Sachkontos an, auf das für diese Kombination aus Geschäfts- und Produktbuchungsgruppe die direkt verrechneten Kosten gebucht werden sollen.;
                            ENU=Specifies the general ledger account number to post the direct cost applied with this particular combination of business posting group and product posting group.];
                 ApplicationArea=#Basic,#Suite;
-                SourceExpr="Overhead Applied Account" }
+                SourceExpr="Overhead Applied Account";
+                Importance=Additional }
 
     { 26  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Nummer des Sachkontos an, auf das für diese Kombination aus Geschäfts- und Produktbuchungsgruppe die direkt verrechneten Kosten gebucht werden sollen.;
                            ENU=Specifies the general ledger account number to post the direct cost applied with this particular combination of business posting group and product posting group.];
                 ApplicationArea=#Basic,#Suite;
-                SourceExpr="Purchase Variance Account" }
+                SourceExpr="Purchase Variance Account";
+                Importance=Additional }
+
+    { 5   ;1   ;Group     ;
+                CaptionML=[DEU=Verwendung;
+                           ENU=Usage];
+                GroupType=Group }
+
+    { 7   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt an, wie häufig diese Lagerbuchungseinrichtung in Posten verwendet wurde.;
+                           ENU=Specifies how many times this inventory posting setup has been used in Ledger Entries.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Used in Ledger Entries";
+                Importance=Additional }
 
     { 1900000007;0;Container;
                 ContainerType=FactBoxArea }
@@ -245,6 +320,12 @@
   {
     VAR
       CopyGenPostingSetup@1000 : Report 87;
+      PmtDiscountVisible@1002 : Boolean;
+      PmtToleranceVisible@1003 : Boolean;
+      SalesLineDiscVisible@1004 : Boolean;
+      SalesInvDiscVisible@1005 : Boolean;
+      PurchLineDiscVisible@1009 : Boolean;
+      PurchInvDiscVisible@1008 : Boolean;
 
     BEGIN
     END.

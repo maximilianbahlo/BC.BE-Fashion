@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -90,6 +90,7 @@
       NameIndent@1000 : Integer;
       NameEmphasize@1001 : Boolean;
 
+    [External]
     PROCEDURE Set@1(VAR TempConfigSelection@1000 : TEMPORARY Record 8621);
     BEGIN
       IF TempConfigSelection.FINDSET THEN
@@ -106,6 +107,7 @@
         UNTIL TempConfigSelection.NEXT = 0;
     END;
 
+    [External]
     PROCEDURE Get@2(VAR TempConfigSelection@1000 : TEMPORARY Record 8621) : Integer;
     VAR
       Counter@1001 : Integer;

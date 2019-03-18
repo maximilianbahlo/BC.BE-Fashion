@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -19,6 +19,9 @@
       { 9       ;1   ;Action    ;
                       CaptionML=[DEU=&Einrichtung;
                                  ENU=&Setup];
+                      ToolTipML=[DEU=Zeigt die Art und Weise an, wie Sie Servicepreise gruppieren, oder bearbeitet diese.;
+                                 ENU=View or edit how you group service prices.];
+                      ApplicationArea=#Service;
                       RunObject=Page 6081;
                       RunPageLink=Service Price Group Code=FIELD(Code);
                       Promoted=Yes;
@@ -37,11 +40,13 @@
     { 2   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt einen Code für die Servicepreisgruppe an.;
                            ENU=Specifies a code for the service price group.];
+                ApplicationArea=#Service;
                 SourceExpr=Code }
 
     { 4   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt eine Beschreibung der Servicepreisgruppe an.;
                            ENU=Specifies a description of the service price group.];
+                ApplicationArea=#Service;
                 SourceExpr=Description }
 
     { 1900000007;0;Container;

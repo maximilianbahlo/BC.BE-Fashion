@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=30.03.17;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00.00.16177;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -51,10 +51,16 @@
                              ENU=Options] }
 
       { 1   ;2   ;Field     ;
+                  ToolTipML=[DEU=Gibt an, ob die Maßeinheit einer Entnahmezeile oder einer Einlagerungszeile geändert werden soll.;
+                             ENU=Specifies if you want to change the unit of measure on a Take line or on a Place line.];
+                  ApplicationArea=#Warehouse;
                   SourceExpr="Action Type";
                   Editable=FALSE }
 
       { 5   ;2   ;Field     ;
+                  ToolTipML=[DEU=Gibt an, wie viele Einheiten in dieser Lageraktivität bearbeitet werden.;
+                             ENU=Specifies how many units to handle in this warehouse activity.];
+                  ApplicationArea=#Warehouse;
                   SourceExpr="Qty. to Handle";
                   Editable=FALSE }
 
@@ -63,6 +69,9 @@
                              ENU=From] }
 
       { 3   ;3   ;Field     ;
+                  ToolTipML=[DEU=Gibt für eine Lageraktivitätszeile, wie zum Beispiel eine Lagerkommissionierung, an, welche Einheit verwendet werden soll.;
+                             ENU=Specifies for a warehouse activity line, such as a warehouse pick, which unit of measure you want.];
+                  ApplicationArea=#Warehouse;
                   SourceExpr="Unit of Measure Code";
                   Editable=FALSE }
 
@@ -74,6 +83,9 @@
                   Name=UnitOfMeasureCode;
                   CaptionML=[DEU=Einheitencode;
                              ENU=Unit of Measure Code];
+                  ToolTipML=[DEU=Gibt die Maßeinheit für eine Lageraktivitätszeile an.;
+                             ENU=Specifies the unit of measure for a warehouse activity line.];
+                  ApplicationArea=#Warehouse;
                   SourceExpr=UOMCode;
                   TableRelation="Item Unit of Measure".Code;
                   OnValidate=BEGIN
@@ -100,6 +112,9 @@
       { 11  ;2   ;Field     ;
                   CaptionML=[DEU=Menge;
                              ENU=Quantity];
+                  ToolTipML=[DEU=Gibt die Menge an, die der Lageraktivitätszeile entspricht.;
+                             ENU=Specifies the quantity that corresponds to the warehouse activity line.];
+                  ApplicationArea=#Warehouse;
                   DecimalPlaces=0:5;
                   SourceExpr=WarehouseActivityLine.Quantity;
                   Editable=FALSE }
@@ -121,6 +136,7 @@
       ChangeUOM2@1001 : Boolean;
       Text001@1007 : TextConst 'DEU=Die %1 von %2 überschreitet die verfügbare Menge zur Kommissionierung von %3 des %4es.;ENU=The %1 %2 exceeds the Quantity available to pick %3 of the %4.';
 
+    [External]
     PROCEDURE DefWhseActLine@1(WhseActLine2@1000 : Record 5767);
     BEGIN
       WarehouseActivityLine.COPY(WhseActLine2);
@@ -164,6 +180,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE ChangeUOMCode@3(VAR WhseActLine@1000 : Record 5767) ChangeUOM@1001 : Boolean;
     BEGIN
       WhseActLine := WarehouseActivityLine;

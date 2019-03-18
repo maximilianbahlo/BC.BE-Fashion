@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=23.02.17;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00.00.15601;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -106,12 +106,14 @@
       SaveQuantity@1008 : Boolean;
       StdJournalCreated@1002 : Boolean;
 
+    [External]
     PROCEDURE Initialise@2(VAR SelectedItemJnlLines@1000 : Record 83;SelectedItemJnlBatch@1001 : Record 233);
     BEGIN
       ItemJnlLine.COPY(SelectedItemJnlLines);
       ItemJnlBatch := SelectedItemJnlBatch;
     END;
 
+    [External]
     PROCEDURE InitializeRequest@3(NewCode@1003 : Code[10];NewDescription@1002 : Text[50];NewSaveUnitAmount@1001 : Boolean;NewSaveQuantity@1000 : Boolean);
     BEGIN
       Code := NewCode;
@@ -178,6 +180,7 @@
       EXIT(StdItemJnl.FINDFIRST);
     END;
 
+    [External]
     PROCEDURE GetStdItemJournal@1(VAR StdItemJnl1@1000 : Record 752) : Boolean;
     BEGIN
       IF StdJournalCreated THEN

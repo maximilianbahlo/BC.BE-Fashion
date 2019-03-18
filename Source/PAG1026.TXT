@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -22,14 +22,14 @@
                 GroupType=Repeater }
 
     { 2   ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt die Nummer des Projekts an, das mit der WIP-Warnmeldung verknüpft ist.;
-                           ENU=Specifies the number of the job that is associated with the WIP warning message.];
+                ToolTipML=[DEU=Gibt die Nummer des zugehörigen Projekts an.;
+                           ENU=Specifies the number of the related job.];
                 ApplicationArea=#Jobs;
                 SourceExpr="Job No." }
 
     { 3   ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt die Nummer der Projektaufgabe an, die mit der WIP-Warnmeldung verknüpft ist.;
-                           ENU=Specifies the number of the job task associated with the WIP warning message.];
+                ToolTipML=[DEU=Gibt die Nummer der zugehörigen Projektaufgaben an.;
+                           ENU=Specifies the number of the related job task.];
                 ApplicationArea=#Jobs;
                 SourceExpr="Job Task No." }
 

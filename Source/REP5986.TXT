@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -52,7 +52,7 @@
                SourceExpr=FORMAT(TODAY,0,4) }
 
     { 3   ;1   ;Column  ;COMPANYNAME         ;
-               SourceExpr=COMPANYNAME }
+               SourceExpr=COMPANYPROPERTY.DISPLAYNAME }
 
     { 4   ;1   ;Column  ;CurrReport_PAGENO   ;
                SourceExpr=CurrReport.PAGENO }
@@ -160,11 +160,17 @@
       { 2   ;2   ;Field     ;
                   CaptionML=[DEU=Buchung bis Datum;
                              ENU=Post until Date];
+                  ToolTipML=[DEU=Gibt das Datum an, bis zu welchem die vorausbezahlten Posten gebucht werden sollen. Der Bericht umfasst Serviceposten mit Buchungsdaten an oder vor diesem Datum.;
+                             ENU=Specifies the date up to which you want to post prepaid entries. The report includes service ledger entries with posting dates on or before this date.];
+                  ApplicationArea=#Service;
                   SourceExpr=UntilDate }
 
       { 4   ;2   ;Field     ;
                   CaptionML=[DEU=Buchungsdatum;
                              ENU=Posting Date];
+                  ToolTipML=[DEU=Gibt das Datum an, das als Buchungsdatum für die Serviceposten verwendet werden soll.;
+                             ENU=Specifies the date that you want to use as the posting date on the service ledger entries.];
+                  ApplicationArea=#Service;
                   SourceExpr=PostingDate }
 
     }
@@ -210,7 +216,7 @@
   RDLDATA
   {
     <?xml version="1.0" encoding="utf-8"?>
-<Report xmlns:rd="http://schemas.microsoft.com/SQLServer/reporting/reportdesigner" xmlns="http://schemas.microsoft.com/sqlserver/reporting/2010/01/reportdefinition">
+<Report xmlns="http://schemas.microsoft.com/sqlserver/reporting/2016/01/reportdefinition" xmlns:rd="http://schemas.microsoft.com/SQLServer/reporting/reportdesigner">
   <AutoRefresh>0</AutoRefresh>
   <DataSources>
     <DataSource Name="DataSource">

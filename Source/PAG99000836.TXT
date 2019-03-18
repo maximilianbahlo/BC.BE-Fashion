@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=21.12.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00.00.19846;
   }
   PROPERTIES
   {
@@ -25,13 +25,15 @@
                 GroupType=Repeater }
 
     { 4   ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt eine Nummer an, um das Personal zu kennzeichnen. Sie können etwa eine Personalnummer eingeben.;
-                           ENU=Specifies a number to define the personnel, such as, the personnel number.];
+                ToolTipML=[DEU=Gibt die Nummer des beteiligten Postens oder Datensatz entsprechend der festgelegten Nummernserie an.;
+                           ENU=Specifies the number of the involved entry or record, according to the specified number series.];
+                ApplicationArea=#Manufacturing;
                 SourceExpr="No." }
 
     { 6   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Beschreibung des Personals an, wie Namen oder Berufe.;
                            ENU=Specifies the description of the personnel, such as the names or the professions.];
+                ApplicationArea=#Manufacturing;
                 SourceExpr=Description }
 
     { 1900000007;0;Container;

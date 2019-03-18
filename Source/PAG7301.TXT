@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=30.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00,FN9.02,WHS;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -25,6 +25,9 @@
       { 20      ;2   ;Action    ;
                       CaptionML=[DEU=&Lagerplätze;
                                  ENU=&Bins];
+                      ToolTipML=[DEU=Zeigt Informationen über Zonen an, oder ermöglicht deren Bearbeitung, die Sie in Ihrem Lager verwenden, um Artikel zu lagern.;
+                                 ENU=View or edit information about zones that you use in your warehouse to hold items.];
+                      ApplicationArea=#Warehouse;
                       RunObject=Page 7302;
                       RunPageLink=Location Code=FIELD(Location Code),
                                   Zone Code=FIELD(Code);
@@ -42,68 +45,51 @@
     { 2   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Lagerortcode für die Zone an.;
                            ENU=Specifies the location code of the zone.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Location Code";
                 Visible=FALSE }
 
     { 4   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Code für die Zone an.;
                            ENU=Specifies the code of the zone.];
+                ApplicationArea=#Warehouse;
                 SourceExpr=Code }
 
     { 6   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt eine Beschreibung für die Zone an.;
                            ENU=Specifies a description of the zone.];
+                ApplicationArea=#Warehouse;
                 SourceExpr=Description }
 
     { 8   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Lagerplatzartencode für die Zone an. Die Lagerplatzart bestimmt den eingehenden und ausgehenden Lagerdurchlaufprozess.;
                            ENU=Specifies the bin type code for the zone. The bin type determines the inbound and outbound flow of items.];
+                ApplicationArea=#Warehouse;
                 SourceExpr="Bin Type Code";
                 Visible=FALSE }
 
     { 10  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Lagerklassencode der Zone an. Artikel, die denselben Lagerklassencode haben, können in dieser Zone eingelagert werden.;
                            ENU=Specifies the warehouse class code of the zone. You can store items with the same warehouse class code in this zone.];
+                ApplicationArea=#Warehouse;
                 SourceExpr="Warehouse Class Code";
                 Visible=FALSE }
 
     { 12  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Code des Lagerhilfsmittels an, das bei der Arbeit in dieser Zone eingesetzt werden muss.;
                            ENU=Specifies the code of the special equipment to be used when you work in this zone.];
+                ApplicationArea=#Warehouse;
                 SourceExpr="Special Equipment Code";
                 Visible=FALSE }
-
-    { 5232650;2;Field     ;
-                SourceExpr=Fixed }
-
-    { 5232651;2;Field     ;
-                SourceExpr="Picking Zone" }
-
-    { 5232652;2;Field     ;
-                SourceExpr="Reserve Zone" }
-
-    { 5232653;2;Field     ;
-                SourceExpr="Short Name" }
 
     { 14  ;2   ;Field     ;
                 CaptionML=[DEU=Zonenpriorität;
                            ENU=Zone Ranking];
                 ToolTipML=[DEU=Gibt die Priorität der Zone an, die in alle Lagerplätze, die in dieser Zone erstellt werden, kopiert wird.;
                            ENU=Specifies the ranking of the zone, which is copied to all bins created within the zone.];
+                ApplicationArea=#Warehouse;
                 SourceExpr="Zone Ranking";
                 Visible=FALSE }
-
-    { 5079201;2;Field     ;
-                SourceExpr=Replenish }
-
-    { 5079202;2;Field     ;
-                SourceExpr="Replenish from Location" }
-
-    { 5079200;2;Field     ;
-                SourceExpr="Replenish from Zone" }
-
-    { 5079203;2;Field     ;
-                SourceExpr="2 Step Multip. Taget Zone" }
 
     { 1900000007;0;Container;
                 ContainerType=FactBoxArea }
@@ -123,9 +109,6 @@
   {
 
     BEGIN
-    {
-      Fashion WHS - Felder eingeblendet
-    }
     END.
   }
 }

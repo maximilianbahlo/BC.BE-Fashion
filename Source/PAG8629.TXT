@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=26.09.17;
+    Date=21.12.17;
     Time=12:00:00;
-    Version List=NAVW110.00.00.18609;
+    Version List=NAVW111.00.00.19846;
   }
   PROPERTIES
   {
@@ -29,10 +29,11 @@
                    "Package Code" := '';
                    MODIFY;
                  END;
+                 YourProfileCode := "Your Profile Code";
                END;
 
     OnClosePage=BEGIN
-                  SelectDefaultRoleCenter("Your Profile Code");
+                  SelectDefaultRoleCenter("Your Profile Code","Your Profile App ID","Your Profile Scope");
                 END;
 
     ActionList=ACTIONS
@@ -63,8 +64,8 @@
       { 12      ;2   ;Action    ;
                       CaptionML=[DEU=Konfigurationsvorschlag;
                                  ENU=Configuration Worksheet];
-                      ToolTipML=[DEU=Öffnen Sie das Fenster "Konfigurationsvorschlag".;
-                                 ENU=Open the Configuration Worksheet window.];
+                      ToolTipML=[DEU=Planen und konfigurieren, wie eine neue Lösung auf der Grundlage vorhandener Daten und Debitorenanforderungen initialisiert werden soll.;
+                                 ENU=Plan and configure how to initialize a new solution based on legacy data and the customers requirements.];
                       ApplicationArea=#Basic,#Suite;
                       RunObject=Page 8632;
                       Promoted=Yes;
@@ -78,6 +79,8 @@
       { 16      ;2   ;Action    ;
                       CaptionML=[DEU=Benutzer;
                                  ENU=Users];
+                      ToolTipML=[DEU=Öffnen Sie die Liste der Benutzer, die im System registriert sind.;
+                                 ENU=Open the list of users that are registered in the system.];
                       ApplicationArea=#Basic,#Suite;
                       RunObject=Page 9800;
                       Promoted=Yes;
@@ -87,6 +90,8 @@
       { 18      ;2   ;Action    ;
                       CaptionML=[DEU=Benutzeranpassung;
                                  ENU=Users Personalization];
+                      ToolTipML=[DEU=Öffnen Sie die Liste der personlisierten Benutzeroberflächen, die im System registriert sind.;
+                                 ENU=Open the list of personalized UIs that are registered in the system.];
                       ApplicationArea=#Basic,#Suite;
                       RunObject=Page 9173;
                       Promoted=Yes;
@@ -122,14 +127,14 @@
                 SourceExpr=Address }
 
     { 53  ;3   ;Field     ;
-                ToolTipML=[DEU=Gibt eine weitere Zeile an, in der Sie die Adresse des Mandanten, den Sie konfigurieren, eingeben können.;
-                           ENU=Specifies another line in which you can enter the address of the company that you are configuring.];
+                ToolTipML=[DEU=Gibt zusätzliche Adressinformationen an.;
+                           ENU=Specifies additional address information.];
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr="Address 2" }
 
     { 52  ;3   ;Field     ;
-                ToolTipML=[DEU=Gibt die PLZ für den Mandanten an, den Sie konfigurieren.;
-                           ENU=Specifies the post code for the company that you are configuring.];
+                ToolTipML=[DEU=Gibt die Postleitzahl an.;
+                           ENU=Specifies the postal code.];
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr="Post Code" }
 
@@ -140,8 +145,8 @@
                 SourceExpr=City }
 
     { 50  ;3   ;Field     ;
-                ToolTipML=[DEU=Gibt den Länder-/Regionscode für Ihren Mandanten an. Wählen Sie das Feld aus, um die Länder-/Regionscodes in der Tabelle "Land/Region" anzuzeigen.;
-                           ENU=Specifies the country/region code for your company. To see the country/region codes in the Country/Region table, choose the field.];
+                ToolTipML=[DEU=Gibt das Land/die Region der Adresse an.;
+                           ENU=Specifies the country/region of the address.];
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr="Country/Region Code" }
 
@@ -181,14 +186,15 @@
                 SourceExpr="Fax No." }
 
     { 42  ;2   ;Field     ;
+                ExtendedDatatype=E-Mail;
                 ToolTipML=[DEU=Gibt die E-Mail-Adresse des Mandanten an, den Sie konfigurieren.;
                            ENU=Specifies the email address of the company that you are configuring.];
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr="E-Mail" }
 
     { 41  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt die Internetadresse der Homepage des Mandanten an, den Sie konfigurieren. Sie können bis zu 80 Zeichen, sowohl Ziffern als auch Buchstaben, eingeben.;
-                           ENU=Specifies the Internet home page address of the company that you are configuring. You can enter a maximum of 80 characters, both numbers and letters.];
+                ToolTipML=[DEU=Gibt die Website Ihres Mandanten an.;
+                           ENU=Specifies your company's web site.];
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr="Home Page" }
 
@@ -297,11 +303,15 @@
     { 19  ;3   ;Field     ;
                 CaptionML=[DEU=Wählen Sie die Aktion 'Paket übernehmen', um die Daten aus der Konfiguration in Microsoft Dynamics NAV-Tabellen zu laden.;
                            ENU=Choose Apply Package action to load the data from the configuration to Microsoft Dynamics NAV tables.];
+                ToolTipML=[DEU=Gibt die Aktion an, die die Konfigurationsdaten lädt.;
+                           ENU=Specifies the action that loads the configuration data.];
                 ApplicationArea=#Basic,#Suite }
 
     { 20  ;3   ;Field     ;
                 CaptionML=[DEU=Wählen Sie 'Konfigurationsvorschlag' aus, falls Sie die übernommenen Daten bearbeiten möchten.;
                            ENU=Choose Configuration Worksheet if you want to edit and modify applied data.];
+                ToolTipML=[DEU=Gibt die Aktion an, die die Konfigurationsdaten lädt.;
+                           ENU=Specifies the action that loads the configuration data.];
                 ApplicationArea=#Basic,#Suite }
 
     { 15  ;1   ;Group     ;
@@ -319,20 +329,38 @@
                 Name=ProfileText;
                 CaptionML=[DEU=Falls Sie die Einrichtung Ihres Unternehmens abgeschlossen haben, wählen Sie das Profil aus, das Sie standardmäßig verwenden möchten, und klicken Sie auf die Schaltfläche 'OK', um den Assistenten zu schließen.;
                            ENU=If you are finished setting up your company, select the profile that you want to use as your default, and then choose the OK button to close the Wizard.];
+                ToolTipML=[DEU=Gibt die Aktion an, die die Konfigurationsdaten lädt.;
+                           ENU=Specifies the action that loads the configuration data.];
                 ApplicationArea=#Basic,#Suite }
 
     { 17  ;4   ;Field     ;
+                Name=Your Profile Code;
+                DrillDown=No;
                 CaptionML=[DEU=Wählen Sie nach dem Abschluss der Einrichtung das Profil aus, das Sie verwenden möchten.;
                            ENU=Select the profile that you want to use after the setup has completed.];
                 ToolTipML=[DEU=Gibt den Profilcode für die Konfigurationslösung und das Konfigurationspaket an.;
                            ENU=Specifies the profile code for your configuration solution and package.];
                 ApplicationArea=#Basic,#Suite;
-                SourceExpr="Your Profile Code";
-                ShowCaption=No }
+                SourceExpr=YourProfileCode;
+                Editable=False;
+                OnAssistEdit=VAR
+                               AllProfileTable@1000 : Record 2000000178;
+                             BEGIN
+                               IF PAGE.RUNMODAL(PAGE::"Available Profiles",AllProfileTable) = ACTION::LookupOK THEN BEGIN
+                                 YourProfileCode := AllProfileTable."Profile ID";
+                                 "Your Profile Code" := AllProfileTable."Profile ID";
+                                 "Your Profile App ID" := AllProfileTable."App ID";
+                                 "Your Profile Scope" := AllProfileTable.Scope;
+                               END;
+                             END;
+                              }
 
     { 3   ;3   ;Field     ;
+                Name=BeforeSetupCloseMessage;
                 CaptionML=[DEU=Falls Sie noch Einrichtungsdaten ändern müssen, ändern Sie das Profil nicht. Klicken Sie auf die Schaltfläche 'OK', um den Assistenten zu schließen, und verwenden Sie den Konfigurationsvorschlag, um die Einrichtung von Microsoft Dynamics NAV fortzusetzen.;
                            ENU=If you still need to change setup data, do not change the profile. Choose the OK button to close the wizard, and then use the configuration worksheet to continue setting up Microsoft Dynamics NAV.];
+                ToolTipML=[DEU=Gibt an, wie Microsoft Dynamics NAV eingerichtet wird;
+                           ENU=Specifies how to set up Microsoft Dynamics NAV];
                 ApplicationArea=#Basic,#Suite;
                 Style=Attention;
                 StyleExpr=TRUE }
@@ -343,6 +371,7 @@
     VAR
       Text003@1001 : TextConst 'DEU=Wählen Sie ein Paket aus, um die Funktion ''Paket übernehmen'' auszuführen.;ENU=Select a package to run the Apply Package function.';
       Text004@1000 : TextConst 'DEU=Wählen Sie eine Paketdatei aus.;ENU=Select a package file.';
+      YourProfileCode@1004 : Code[30];
       ApplyVisible@1002 : Boolean;
       ConfigVisible@1003 : Boolean;
       Text005@1005 : TextConst 'DEU=Paket ist bereits ausgewählt und übernommen.;ENU=A package has already been selected and applied.';

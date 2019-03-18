@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=21.12.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00.00.19846;
   }
   PROPERTIES
   {
@@ -195,8 +195,8 @@
       { 8   ;2   ;Field     ;
                   CaptionML=[DEU=Buch.-Blattname;
                              ENU=Batch Name];
-                  ToolTipML=[DEU=Gibt den Namen des Buch.-Blattnamens an.;
-                             ENU=Specifies the name of the journal batch.];
+                  ToolTipML=[DEU=Gibt den Namen des Buch.-Blattnamens an, eines personalisierten Buch.-Blattlayouts, auf dem die Erfassung basiert.;
+                             ENU=Specifies the name of the journal batch, a personalized journal layout, that the journal is based on.];
                   ApplicationArea=#Basic,#Suite;
                   SourceExpr=BatchName;
                   TableRelation="Gen. Journal Batch".Name;
@@ -226,7 +226,7 @@
                              ENU=Standard General Journal];
                   ToolTipML=[DEU=Gibt das Standard Fibu Buch.-Blatt an, das die Stapelverarbeitung verwendet.;
                              ENU=Specifies the standard general journal that the batch job uses.];
-                  ApplicationArea=#Basic,#Suite;
+                  ApplicationArea=#Suite;
                   SourceExpr=TemplateCode;
                   TableRelation="Standard General Journal".Code;
                   OnLookup=VAR
@@ -283,6 +283,7 @@
       EXIT(StdGenJounalLine.FINDFIRST)
     END;
 
+    [External]
     PROCEDURE Initialize@15(VAR StdGenJnl@1001 : Record 750;JnlBatchName@1000 : Code[10]);
     BEGIN
       GenJnlLine."Journal Template Name" := StdGenJnl."Journal Template Name";
@@ -335,6 +336,7 @@
       LastGenJnlLine := GenJnlLine;
     END;
 
+    [External]
     PROCEDURE InitializeRequest@2(DocumentTypesFrom@1000 : Option;PostingDateFrom@1001 : Date;DocumentDateFrom@1002 : Date);
     BEGIN
       DocumentTypes := DocumentTypesFrom;
@@ -342,6 +344,7 @@
       DocumentDate := DocumentDateFrom;
     END;
 
+    [External]
     PROCEDURE InitializeRequestTemplate@4(JournalTemplateFrom@1000 : Text[10];BatchNameFrom@1001 : Code[10];TemplateCodeFrom@1002 : Code[20]);
     BEGIN
       JournalTemplate := JournalTemplateFrom;

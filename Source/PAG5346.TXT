@@ -2,15 +2,15 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
     Editable=No;
-    CaptionML=[DEU=Microsoft Dynamics CRM-Preisliste;
-               ENU=Microsoft Dynamics CRM Price List];
+    CaptionML=[DEU=Preisliste - Microsoft Dynamics 365 for Sales;
+               ENU=Price List - Microsoft Dynamics 365 for Sales];
     SourceTable=Table5346;
     PageType=List;
     OnInit=BEGIN
@@ -57,12 +57,16 @@
     { 4   ;2   ;Field     ;
                 CaptionML=[DEU=Status;
                            ENU=Status];
+                ToolTipML=[DEU="Gibt Informationen in Bezug auf die Dynamics 365 for Sales-Verbindung an. ";
+                           ENU="Specifies information related to the Dynamics 365 for Sales connection. "];
                 ApplicationArea=#Suite;
                 SourceExpr=StateCode }
 
     { 5   ;2   ;Field     ;
                 CaptionML=[DEU=Statusgrund;
                            ENU=Status Reason];
+                ToolTipML=[DEU="Gibt Informationen in Bezug auf die Dynamics 365 for Sales-Verbindung an. ";
+                           ENU="Specifies information related to the Dynamics 365 for Sales connection. "];
                 ApplicationArea=#Suite;
                 SourceExpr=StatusCode }
 
@@ -99,6 +103,7 @@
       Coupled@1001 : Text;
       FirstColumnStyle@1000 : Text;
 
+    [External]
     PROCEDURE SetCurrentlyCoupledCRMPricelevel@1(CRMPricelevel@1000 : Record 5346);
     BEGIN
       CurrentlyCoupledCRMPricelevel := CRMPricelevel;

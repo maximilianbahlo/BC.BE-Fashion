@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=27.10.17;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00.00.18976;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -72,7 +72,8 @@
     { 3   ;   ;Currency Code       ;Code10        ;TableRelation=Currency.Code;
                                                    CaptionML=[DEU=Währungscode;
                                                               ENU=Currency Code] }
-    { 4   ;   ;Inbox Type          ;Option        ;OnValidate=VAR
+    { 4   ;   ;Inbox Type          ;Option        ;InitValue=Database;
+                                                   OnValidate=VAR
                                                                 Cust@1000 : Record 18;
                                                                 Vend@1001 : Record 23;
                                                               BEGIN
@@ -166,6 +167,8 @@
                                                    OptionString=Internal No.,Common Item No.,Cross Reference,Vendor Item No. }
     { 16  ;   ;Cost Distribution in LCY;Boolean   ;CaptionML=[DEU=Kostenverteilung in MW;
                                                               ENU=Cost Distribution in LCY] }
+    { 17  ;   ;Auto. Accept Transactions;Boolean  ;CaptionML=[DEU=Transaktionen autom. akzeptieren;
+                                                              ENU=Auto. Accept Transactions] }
   }
   KEYS
   {
@@ -185,15 +188,47 @@
       Text004@1006 : TextConst 'DEU=%1 %2 ist mit einem gesperrten IC-Partner verknüpft.;ENU=%1 %2 is linked to a blocked IC Partner.';
       Text005@1000 : TextConst 'DEU=Speicherort für IC-Dateien;ENU=File Location for IC files';
 
+    [External]
     PROCEDURE CheckICPartner@1();
     BEGIN
       TESTFIELD(Blocked,FALSE);
     END;
 
+    [External]
     PROCEDURE CheckICPartnerIndirect@2(AccountType@1000 : Text[250];AccountNo@1001 : Code[20]);
     BEGIN
       IF Blocked THEN
         ERROR(Text004,AccountType,AccountNo);
+    END;
+
+    PROCEDURE PropagateCustomerICPartner@25(PreviousCustomerNo@1000 : Code[20];NewCustomerNo@1001 : Code[20];ICPartnerCode@1002 : Code[20]);
+    VAR
+      Customer@1003 : Record 18;
+    BEGIN
+      IF (PreviousCustomerNo <> NewCustomerNo) AND Customer.GET(PreviousCustomerNo) THEN BEGIN
+        Customer.VALIDATE("IC Partner Code",'');
+        Customer.MODIFY;
+      END;
+
+      IF Customer.GET(NewCustomerNo) THEN BEGIN
+        Customer.VALIDATE("IC Partner Code",ICPartnerCode);
+        Customer.MODIFY;
+      END;
+    END;
+
+    PROCEDURE PropagateVendorICPartner@26(PreviousVendorNo@1002 : Code[20];NewVendorNo@1001 : Code[20];ICPartnerCode@1000 : Code[20]);
+    VAR
+      Vendor@1003 : Record 23;
+    BEGIN
+      IF (PreviousVendorNo <> NewVendorNo) AND Vendor.GET(PreviousVendorNo) THEN BEGIN
+        Vendor.VALIDATE("IC Partner Code",'');
+        Vendor.MODIFY;
+      END;
+
+      IF Vendor.GET(NewVendorNo) THEN BEGIN
+        Vendor.VALIDATE("IC Partner Code",ICPartnerCode);
+        Vendor.MODIFY;
+      END;
     END;
 
     BEGIN

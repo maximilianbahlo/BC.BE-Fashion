@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=23.09.13;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW17.10;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -17,6 +17,8 @@
             CheckBalAccountType(Rec);
             CheckBankAccount(Rec);
             CheckBalAccountNo(Rec);
+
+            OnPmtExportVendorLedgerCheck(Rec);
           END;
 
   }
@@ -67,14 +69,18 @@
     LOCAL PROCEDURE CheckEmptyPmtInfo@6(VAR VendLedgEntry@1000 : Record 25);
     VAR
       VendLedgEntry2@1001 : Record 25;
+      Handled@1213 : Boolean;
     BEGIN
       VendLedgEntry2.COPY(VendLedgEntry);
       VendLedgEntry2.SETRANGE("Recipient Bank Account",'');
       VendLedgEntry2.SETRANGE("Creditor No.",'');
 
-      IF NOT VendLedgEntry2.ISEMPTY THEN
-        ERROR(EmptyPaymentDetailsErr,
-          VendLedgEntry2.FIELDCAPTION("Recipient Bank Account"),VendLedgEntry2.FIELDCAPTION("Creditor No."));
+      OnCheckEmptyPmtInfoVendorLedgerEntry(VendLedgEntry2,Handled);
+
+      IF NOT Handled THEN
+        IF NOT VendLedgEntry2.ISEMPTY THEN
+          ERROR(EmptyPaymentDetailsErr,
+            VendLedgEntry2.FIELDCAPTION("Recipient Bank Account"),VendLedgEntry2.FIELDCAPTION("Creditor No."));
     END;
 
     LOCAL PROCEDURE CheckBalAccountType@2(VAR VendLedgEntry@1000 : Record 25);
@@ -108,6 +114,16 @@
     BEGIN
       BankAccount.GET(VendLedgEntry."Bal. Account No.");
       BankAccount.TESTFIELD("Payment Export Format");
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnPmtExportVendorLedgerCheck@1213(VAR VendorLedgerEntry@1300 : Record 25);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnCheckEmptyPmtInfoVendorLedgerEntry@1214(VAR VendorLedgerEntry@1213 : Record 25;VAR Handled@1214 : Boolean);
+    BEGIN
     END;
 
     BEGIN

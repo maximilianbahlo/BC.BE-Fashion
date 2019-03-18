@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -16,6 +16,7 @@
     ModifyAllowed=No;
     LinksAllowed=No;
     SourceTable=Table5338;
+    DataCaptionExpr="Integration Table Mapping Name";
     SourceTableView=SORTING(Start Date/Time,ID)
                     ORDER(Descending);
     PageType=List;
@@ -23,14 +24,15 @@
                        IntegrationTableMapping@1000 : Record 5335;
                        TableMetadata@1002 : Record 2000000136;
                      BEGIN
-                       IntegrationTableMapping.GET("Integration Table Mapping Name");
-                       TableMetadata.GET(IntegrationTableMapping."Table ID");
-                       IF "Synch. Direction" = "Synch. Direction"::ToIntegrationTable THEN
-                         SynchDirection := STRSUBSTNO(SynchDirectionTxt,TableMetadata.Caption,IntegrationTableMapping.GetExtendedIntegrationTableCaption)
-                       ELSE
-                         SynchDirection :=
-                           STRSUBSTNO(SynchDirectionTxt,IntegrationTableMapping.GetExtendedIntegrationTableCaption,TableMetadata.Caption);
-
+                       IF IntegrationTableMapping.GET("Integration Table Mapping Name") THEN BEGIN
+                         TableMetadata.GET(IntegrationTableMapping."Table ID");
+                         IF "Synch. Direction" = "Synch. Direction"::ToIntegrationTable THEN
+                           SynchDirection :=
+                             STRSUBSTNO(SynchDirectionTxt,TableMetadata.Caption,IntegrationTableMapping.GetExtendedIntegrationTableCaption)
+                         ELSE
+                           SynchDirection :=
+                             STRSUBSTNO(SynchDirectionTxt,IntegrationTableMapping.GetExtendedIntegrationTableCaption,TableMetadata.Caption);
+                       END;
                        DoHideDuration := "Finish Date/Time" < "Start Date/Time";
                        IF DoHideDuration THEN
                          CLEAR(Duration)
@@ -48,6 +50,9 @@
                       Name=Delete7days;
                       CaptionML=[DEU=Posten löschen, die über 7 Tage alt sind;
                                  ENU=Delete Entries Older Than 7 Days];
+                      ToolTipML=[DEU=Löscht Protokollinformationen für Aufgabenwarteschlangenposten, die älter sind als sieben Tage.;
+                                 ENU=Delete log information for job queue entries that are older than seven days.];
+                      ApplicationArea=#Suite;
                       Promoted=Yes;
                       Enabled=HasRecords;
                       Image=ClearLog;
@@ -60,6 +65,9 @@
                       Name=Delete0days;
                       CaptionML=[DEU=Alle Posten löschen;
                                  ENU=Delete All Entries];
+                      ToolTipML=[DEU=Löscht alle Fehlerprotokollinformationen für Aufgabenwarteschlangenposten.;
+                                 ENU=Delete all error log information for job queue entries.];
+                      ApplicationArea=#Suite;
                       Promoted=Yes;
                       Enabled=HasRecords;
                       Image=Delete;
@@ -109,20 +117,26 @@
                 Visible=false }
 
     { 7   ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt die Anzahl der neuen Datensätze an, die in der Zieldatenbanktabelle (z. B. der Microsoft Dynamics CRM-Einheit "Konto" oder der Microsoft Dynamics NAV-Tabelle "Debitor") vom Integrationssynchronisierungsauftrag erstellt wurden.;
-                           ENU=Specifies the number of new records that were created in the destination database table (such as the Microsoft Dynamics CRM Account entity or Microsoft Dynamics NAV Customer table) by the integration synchronization job.];
+                ToolTipML=[DEU=Gibt die Anzahl der neuen Datensätze an, die in der Zieldatenbanktabelle (z. B. der Dynamics 365 for Sales-Entität "Konto" oder der Dynamics NAV-Tabelle "Debitor") vom Integrationssynchronisierungsauftrag erstellt wurden.;
+                           ENU=Specifies the number of new records that were created in the destination database table (such as the Dynamics 365 for Sales Account entity or Dynamics NAV Customer table) by the integration synchronization job.];
                 ApplicationArea=#Suite;
                 SourceExpr=Inserted }
 
     { 8   ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt die Anzahl der Datensätze an, die in der Zieldatenbanktabelle (z. B. der Microsoft Dynamics CRM-Einheit "Konto" oder der Microsoft Dynamics NAV-Tabelle "Debitor") vom Integrationssynchronisierungsauftrag geändert wurden.;
-                           ENU=Specifies the number of records that were modified in the destination database table (such as the Microsoft Dynamics CRM Account entity or Microsoft Dynamics NAV Customer table) by the integration synchronization job.];
+                ToolTipML=[DEU=Gibt die Anzahl der Datensätze an, die in der Zieldatenbanktabelle (z. B. der Dynamics 365 for Sales-Entität "Konto" oder der Dynamics NAV-Tabelle "Debitor") vom Integrationssynchronisierungsauftrag bearbeitet wurden.;
+                           ENU=Specifies the number of records that were modified in the destination database table (such as the Dynamics 365 for Sales Account entity or Dynamics NAV Customer table) by the integration synchronization job.];
                 ApplicationArea=#Suite;
                 SourceExpr=Modified }
 
+    { 17  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt Posten an, die während der Synchronisierung von Dynamics 365 for Sales- und Dynamics NAV-Daten gelöscht wurden.;
+                           ENU=Specifies entries that were deleted when synchronizing Dynamics 365 for Sales data and Dynamics NAV data.];
+                ApplicationArea=#Suite;
+                SourceExpr=Deleted }
+
     { 9   ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt die Anzahl der Datensätze an, die in der Zieldatenbanktabelle (z. B. der Microsoft Dynamics CRM-Einheit "Konto" oder der Microsoft Dynamics NAV-Tabelle "Debitor") vom Integrationssynchronisierungsauftrag nicht geändert wurden.;
-                           ENU=Specifies the number of records that were not changed in the destination database table (such as the Microsoft Dynamics CRM Account entity or Microsoft Dynamics NAV Customer table) by the integration synchronization job.];
+                ToolTipML=[DEU=Gibt die Anzahl der Datensätze an, die in der Zieldatenbanktabelle (z. B. der Dynamics 365 for Sales-Entität "Konto" oder der Dynamics NAV-Tabelle "Debitor") vom Integrationssynchronisierungsauftrag nicht geändert wurden.;
+                           ENU=Specifies the number of records that were not changed in the destination database table (such as the Dynamics 365 for Sales Account entity or Dynamics NAV Customer table) by the integration synchronization job.];
                 ApplicationArea=#Suite;
                 SourceExpr=Unchanged }
 
@@ -145,6 +159,12 @@
                               PAGE.RUN(PAGE::"Integration Synch. Error List",IntegrationSynchJobErrors);
                             END;
                              }
+
+    { 10  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Anzahl der Datensätze an, die während des Integrationssynchronisierungsauftrags übersprungen wurden.;
+                           ENU=Specifies the number of records that were skipped during the integration synchronization job.];
+                ApplicationArea=#Suite;
+                SourceExpr=Skipped }
 
     { 16  ;2   ;Field     ;
                 Name=Direction;

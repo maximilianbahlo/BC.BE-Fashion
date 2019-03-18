@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -64,11 +64,13 @@
   {
     VAR
       AttachmentRecord@1003 : Record 5062;
+      ClientTypeManagement@1077 : Codeunit 4;
       Text000@1002 : TextConst 'DEU=Sie haben den Erstellungsprozess abgebrochen.;ENU=You have canceled the create process.';
       Text001@1001 : TextConst 'DEU=Möchten Sie den vorhandenen Dateianhang ersetzen?;ENU=Replace existing attachment?';
       Text002@1000 : TextConst 'DEU=Sie haben den Importvorgang abgebrochen.;ENU=You have canceled the import process.';
       Text005@1004 : TextConst 'DEU=Dateianhang exportieren;ENU=Export Attachment';
 
+    [Internal]
     PROCEDURE CreateAttachment@1();
     VAR
       Attachment@1000 : Record 5062;
@@ -84,7 +86,7 @@
       END;
 
       IF "Custom Layout Code" = '' THEN
-        IF CURRENTCLIENTTYPE IN [CLIENTTYPE::Web,CLIENTTYPE::Tablet,CLIENTTYPE::Phone] THEN BEGIN
+        IF ClientTypeManagement.GetCurrentClientType IN [CLIENTTYPE::Web,CLIENTTYPE::Tablet,CLIENTTYPE::Phone] THEN BEGIN
           IF Attachment.ImportAttachmentFromClientFile('',FALSE,FALSE) THEN
             NewAttachNo := Attachment."No.";
         END ELSE
@@ -105,6 +107,7 @@
         ERROR(Text000);
     END;
 
+    [External]
     PROCEDURE CreateHTMLCustomLayoutAttachment@8() : Integer;
     VAR
       Attachment@1000 : Record 5062;
@@ -117,6 +120,7 @@
       EXIT(Attachment."No.");
     END;
 
+    [Internal]
     PROCEDURE OpenAttachment@2();
     VAR
       Attachment@1000 : Record 5062;
@@ -127,6 +131,7 @@
       Attachment.OpenAttachment("Interaction Template Code" + ' ' + Description,FALSE,"Language Code");
     END;
 
+    [Internal]
     PROCEDURE CopyFromAttachment@3();
     VAR
       InteractTmplLanguage@1000 : Record 5103;
@@ -156,6 +161,7 @@
       END;
     END;
 
+    [Internal]
     PROCEDURE ImportAttachment@5();
     VAR
       Attachment@1000 : Record 5062;
@@ -174,6 +180,7 @@
         ERROR(Text002);
     END;
 
+    [Internal]
     PROCEDURE ExportAttachment@6();
     VAR
       TempBlob@1002 : Record 99008535;
@@ -212,6 +219,7 @@
       END;
     END;
 
+    [Internal]
     PROCEDURE RemoveAttachment@7(Prompt@1000 : Boolean);
     VAR
       Attachment@1001 : Record 5062;

@@ -2,13 +2,13 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
-    CaptionML=[DEU=Eigene Arbeitszeittabellen;
+    CaptionML=[DEU=Eigene Arbeitszeitnachweise;
                ENU=My Time Sheets];
     SourceTable=Table9155;
     PageType=ListPart;
@@ -32,11 +32,10 @@
                       ShortCutKey=Return;
                       CaptionML=[DEU=Öffnen;
                                  ENU=Open];
-                      ToolTipML=[DEU=Weitere Informationen zur angegebene Arbeitszeittabelle anzeigen;
-                                 ENU=See more information about the specified time sheet.];
+                      ToolTipML=[DEU=Öffnet die Karte für den ausgewählten Datensatz.;
+                                 ENU=Open the card for the selected record.];
                       ApplicationArea=#Basic,#Suite;
                       Image=ViewDetails;
-                      RunPageMode=View;
                       OnAction=BEGIN
                                  EditTimeSheet;
                                END;
@@ -54,7 +53,7 @@
     { 2   ;2   ;Field     ;
                 CaptionML=[DEU=Nr.;
                            ENU=No.];
-                ToolTipML=[DEU=Gibt die Nummer der Arbeitszeittabelle an.;
+                ToolTipML=[DEU=Gibt die Nummer des Arbeitszeitnachweises an.;
                            ENU=Specifies the number of the time sheet.];
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr="Time Sheet No." }

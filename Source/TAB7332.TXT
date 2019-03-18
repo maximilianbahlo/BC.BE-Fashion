@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.11.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00.00.14199;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -325,6 +325,7 @@
       Text005@1010 : TextConst 'DEU=Storniert.;ENU=Cancelled.';
       Text006@1011 : TextConst 'DEU=Es gibt nichts zu bewegen.;ENU=Nothing to handle.';
 
+    [External]
     PROCEDURE SetUpNewLine@3(LastWhseInternalPutAwayLine@1000 : Record 7332);
     VAR
       WhseInternalPutAwayLine@1001 : Record 7332;
@@ -355,6 +356,7 @@
       EXIT(ROUND(Qty * "Qty. per Unit of Measure",0.00001));
     END;
 
+    [External]
     PROCEDURE CalcStatusPutAwayLine@4() : Integer;
     BEGIN
       IF (Quantity <> 0) AND (Quantity = "Qty. Put Away") THEN
@@ -427,6 +429,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE SetHideValidationDialog@8(NewHideValidationDialog@1000 : Boolean);
     BEGIN
       HideValidationDialog := NewHideValidationDialog;
@@ -497,6 +500,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE CreatePutAwayDoc@11(VAR WhseInternalPutAwayLine@1000 : Record 7332);
     VAR
       CreatePutAwayFromWhseSource@1002 : Report 7305;
@@ -560,6 +564,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE OpenItemTrackingLines@6500();
     VAR
       TempWhseWorksheetLine@1001 : TEMPORARY Record 7326;
@@ -674,6 +679,7 @@
       EXIT(0);
     END;
 
+    [External]
     PROCEDURE SetItemTrackingLines@19(SerialNo@1000 : Code[20];LotNo@1001 : Code[20];ExpirationDate@1005 : Date;QtyToEmpty@1002 : Decimal);
     VAR
       TempWhseWorksheetLine@1004 : TEMPORARY Record 7326;
@@ -689,6 +695,7 @@
       WhseItemTrackingForm.InsertItemTrackingLine(TempWhseWorksheetLine,SerialNo,LotNo,ExpirationDate,QtyToEmpty);
     END;
 
+    [External]
     PROCEDURE CheckCurrentLineQty@25();
     VAR
       BinContent@1000 : Record 7302;

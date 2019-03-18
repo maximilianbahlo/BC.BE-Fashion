@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.08.17;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00.00.18197;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -67,6 +67,7 @@
       ApplyNewValuesTxt@1041 : TextConst 'DEU=Wendet die neuen Werte an.;ENU=Apply the new values.';
       DiscardNewValuesTxt@1001 : TextConst 'DEU=Verwirft die neuen Werte.;ENU=Discard the new values.';
 
+    [External]
     PROCEDURE CreateResponsesLibrary@25();
     BEGIN
       AddResponseToLibrary(DoNothingCode,0,DoNothingTxt,'GROUP 0');
@@ -240,15 +241,18 @@
     END;
 
     [Integration]
+    [External]
     LOCAL PROCEDURE OnAddWorkflowResponsesToLibrary@1();
     BEGIN
     END;
 
     [Integration]
+    [External]
     LOCAL PROCEDURE OnAddWorkflowResponsePredecessorsToLibrary@49(ResponseFunctionName@1000 : Code[128]);
     BEGIN
     END;
 
+    [Internal]
     PROCEDURE ExecuteResponse@2(VAR Variant@1000 : Variant;ResponseWorkflowStepInstance@1001 : Record 1504;xVariant@1004 : Variant);
     VAR
       WorkflowResponse@1002 : Record 1521;
@@ -332,170 +336,204 @@
     END;
 
     [Integration]
+    [External]
     LOCAL PROCEDURE OnExecuteWorkflowResponse@47(VAR ResponseExecuted@1000 : Boolean;Variant@1002 : Variant;xVariant@1003 : Variant;ResponseWorkflowStepInstance@1001 : Record 1504);
     BEGIN
     END;
 
+    [External]
     PROCEDURE DoNothingCode@30() : Code[128];
     BEGIN
       EXIT(UPPERCASE('DoNothing'));
     END;
 
+    [External]
     PROCEDURE CreateNotificationEntryCode@34() : Code[128];
     BEGIN
       EXIT(UPPERCASE('CreateNotificationEntry'));
     END;
 
+    [External]
     PROCEDURE ReleaseDocumentCode@35() : Code[128];
     BEGIN
       EXIT(UPPERCASE('ReleaseDocument'));
     END;
 
+    [External]
     PROCEDURE OpenDocumentCode@36() : Code[128];
     BEGIN
       EXIT(UPPERCASE('OpenDocument'));
     END;
 
+    [External]
     PROCEDURE SetStatusToPendingApprovalCode@24() : Code[128];
     BEGIN
       EXIT(UPPERCASE('SetStatusToPendingApproval'));
     END;
 
+    [External]
     PROCEDURE GetApprovalCommentCode@38() : Code[128];
     BEGIN
       EXIT(UPPERCASE('GetApprovalComment'));
     END;
 
+    [External]
     PROCEDURE CreateApprovalRequestsCode@39() : Code[128];
     BEGIN
       EXIT(UPPERCASE('CreateApprovalRequests'));
     END;
 
+    [External]
     PROCEDURE SendApprovalRequestForApprovalCode@40() : Code[128];
     BEGIN
       EXIT(UPPERCASE('SendApprovalRequestForApproval'));
     END;
 
+    [External]
     PROCEDURE ApproveAllApprovalRequestsCode@59() : Code[128];
     BEGIN
       EXIT(UPPERCASE('ApproveAllApprovalRequests'));
     END;
 
+    [External]
     PROCEDURE RejectAllApprovalRequestsCode@42() : Code[128];
     BEGIN
       EXIT(UPPERCASE('RejectAllApprovalRequests'));
     END;
 
+    [External]
     PROCEDURE CancelAllApprovalRequestsCode@43() : Code[128];
     BEGIN
       EXIT(UPPERCASE('CancelAllApprovalRequests'));
     END;
 
+    [External]
     PROCEDURE PostDocumentAsyncCode@44() : Code[128];
     BEGIN
       EXIT(UPPERCASE('BackgroundPostApprovedPurchaseDoc'));
     END;
 
+    [External]
     PROCEDURE PostDocumentCode@45() : Code[128];
     BEGIN
       EXIT(UPPERCASE('PostDocument'));
     END;
 
+    [External]
     PROCEDURE CreatePmtLineForPostedPurchaseDocAsyncCode@46() : Code[128];
     BEGIN
       EXIT(UPPERCASE('BackgroundCreatePmtLineForPostedDocument'));
     END;
 
+    [External]
     PROCEDURE CreatePmtLineForPostedPurchaseDocCode@22() : Code[128];
     BEGIN
       EXIT(UPPERCASE('CreatePmtLineForPostedDocument'));
     END;
 
+    [External]
     PROCEDURE CreateOverdueNotificationCode@16() : Code[128];
     BEGIN
       EXIT(UPPERCASE('CreateOverdueNotifications'));
     END;
 
+    [External]
     PROCEDURE CheckCustomerCreditLimitCode@20() : Code[128];
     BEGIN
       EXIT(UPPERCASE('CheckCustomerCreditLimit'));
     END;
 
+    [External]
     PROCEDURE CheckGeneralJournalBatchBalanceCode@50() : Code[128];
     BEGIN
       EXIT(UPPERCASE('CheckGeneralJournalBatchBalance'));
     END;
 
+    [External]
     PROCEDURE CreateAndApproveApprovalRequestAutomaticallyCode@21() : Code[128];
     BEGIN
       EXIT(UPPERCASE('CreateAndApproveApprovalRequestAutomatically'));
     END;
 
+    [External]
     PROCEDURE ShowMessageCode@52() : Code[128];
     BEGIN
       EXIT(UPPERCASE('ShowMessage'));
     END;
 
+    [External]
     PROCEDURE RestrictRecordUsageCode@58() : Code[128];
     BEGIN
       EXIT(UPPERCASE('RestrictRecordUsage'));
     END;
 
+    [External]
     PROCEDURE AllowRecordUsageCode@55() : Code[128];
     BEGIN
       EXIT(UPPERCASE('AllowRecordUsage'));
     END;
 
+    [External]
     PROCEDURE GetMarkReadyForOCRCode@41() : Code[128];
     BEGIN
       EXIT(UPPERCASE('MarkReadyForOCR'));
     END;
 
+    [External]
     PROCEDURE GetSendToOCRAsyncCode@68() : Code[128];
     BEGIN
       EXIT(UPPERCASE('BackgroundSendToOCR'));
     END;
 
+    [External]
     PROCEDURE GetSendToOCRCode@65() : Code[128];
     BEGIN
       EXIT(UPPERCASE('SendToOCR'));
     END;
 
+    [External]
     PROCEDURE GetReceiveFromOCRAsyncCode@69() : Code[128];
     BEGIN
       EXIT(UPPERCASE('BackgroundReceiveFromOCR'));
     END;
 
+    [External]
     PROCEDURE GetReceiveFromOCRCode@66() : Code[128];
     BEGIN
       EXIT(UPPERCASE('ReceiveFromOCR'));
     END;
 
+    [External]
     PROCEDURE GetCreateDocFromIncomingDocCode@83() : Code[128];
     BEGIN
       EXIT(UPPERCASE('CreateDocFromIncomingDoc'));
     END;
 
+    [External]
     PROCEDURE GetCreateReleasedDocFromIncomingDocCode@70() : Code[128];
     BEGIN
       EXIT(UPPERCASE('CreateReleasedDocFromIncomingDoc'));
     END;
 
+    [External]
     PROCEDURE GetCreateJournalFromIncomingDocCode@63() : Code[128];
     BEGIN
       EXIT(UPPERCASE('CreateJournalFromIncomingDoc'));
     END;
 
+    [External]
     PROCEDURE RevertValueForFieldCode@64() : Code[128];
     BEGIN
       EXIT(UPPERCASE('RevertValueForField'));
     END;
 
+    [External]
     PROCEDURE ApplyNewValuesCode@32() : Code[128];
     BEGIN
       EXIT(UPPERCASE('ApplyNewValues'));
     END;
 
+    [External]
     PROCEDURE DiscardNewValuesCode@18() : Code[128];
     BEGIN
       EXIT(UPPERCASE('DiscardNewValues'));
@@ -519,6 +557,7 @@
     LOCAL PROCEDURE ReleaseDocument@5(VAR Variant@1001 : Variant);
     VAR
       ApprovalEntry@1000 : Record 454;
+      WorkflowWebhookEntry@1007 : Record 467;
       ReleasePurchaseDocument@1006 : Codeunit 415;
       ReleaseSalesDocument@1005 : Codeunit 414;
       ReleaseIncomingDocument@1009 : Codeunit 132;
@@ -532,6 +571,13 @@
           BEGIN
             ApprovalEntry := Variant;
             TargetRecRef.GET(ApprovalEntry."Record ID to Approve");
+            Variant := TargetRecRef;
+            ReleaseDocument(Variant);
+          END;
+        DATABASE::"Workflow Webhook Entry":
+          BEGIN
+            WorkflowWebhookEntry := Variant;
+            TargetRecRef.GET(WorkflowWebhookEntry."Record ID");
             Variant := TargetRecRef;
             ReleaseDocument(Variant);
           END;
@@ -549,6 +595,7 @@
     LOCAL PROCEDURE OpenDocument@6(VAR Variant@1000 : Variant);
     VAR
       ApprovalEntry@1005 : Record 454;
+      WorkflowWebhookEntry@1009 : Record 467;
       ReleasePurchaseDocument@1001 : Codeunit 415;
       ReleaseSalesDocument@1006 : Codeunit 414;
       ReleaseIncomingDocument@1008 : Codeunit 132;
@@ -565,6 +612,13 @@
             Variant := TargetRecRef;
             OpenDocument(Variant);
           END;
+        DATABASE::"Workflow Webhook Entry":
+          BEGIN
+            WorkflowWebhookEntry := Variant;
+            TargetRecRef.GET(WorkflowWebhookEntry."Record ID");
+            Variant := TargetRecRef;
+            OpenDocument(Variant);
+          END;
         DATABASE::"Purchase Header":
           ReleasePurchaseDocument.Reopen(Variant);
         DATABASE::"Sales Header":
@@ -576,6 +630,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE SetStatusToPendingApproval@31(VAR Variant@1000 : Variant);
     VAR
       ApprovalsMgmt@1001 : Codeunit 1535;
@@ -826,7 +881,10 @@
     LOCAL PROCEDURE AllowRecordUsage@57(Variant@1000 : Variant);
     VAR
       ApprovalEntry@1004 : Record 454;
+      WorkflowWebhookEntry@1007 : Record 467;
       GenJournalBatch@1003 : Record 232;
+      ItemJournalBatch@1005 : Record 233;
+      FAJournalBatch@1006 : Record 5620;
       RecordRestrictionMgt@1002 : Codeunit 1550;
       RecRef@1001 : RecordRef;
     BEGIN
@@ -840,26 +898,47 @@
             RecRef.GET(ApprovalEntry."Record ID to Approve");
             AllowRecordUsage(RecRef);
           END;
+        DATABASE::"Workflow Webhook Entry":
+          BEGIN
+            RecRef.SETTABLE(WorkflowWebhookEntry);
+            RecRef.GET(WorkflowWebhookEntry."Record ID");
+            AllowRecordUsage(RecRef);
+          END;
         DATABASE::"Gen. Journal Batch":
           BEGIN
             RecRef.SETTABLE(GenJournalBatch);
             RecordRestrictionMgt.AllowGenJournalBatchUsage(GenJournalBatch);
+          END;
+        DATABASE::"Item Journal Batch":
+          BEGIN
+            RecRef.SETTABLE(ItemJournalBatch);
+            RecordRestrictionMgt.AllowItemJournalBatchUsage(ItemJournalBatch);
+          END;
+        DATABASE::"FA Journal Batch":
+          BEGIN
+            RecRef.SETTABLE(FAJournalBatch);
+            RecordRestrictionMgt.AllowFAJournalBatchUsage(FAJournalBatch);
           END
         ELSE
           RecordRestrictionMgt.AllowRecordUsage(Variant);
       END;
     END;
 
+    [External]
     PROCEDURE AddResponseToLibrary@26(FunctionName@1002 : Code[128];TableID@1001 : Integer;Description@1000 : Text[250];ResponseOptionGroup@1004 : Code[20]);
     VAR
       WorkflowResponse@1003 : Record 1521;
+      LogonManagement@1005 : Codeunit 9802;
     BEGIN
       IF WorkflowResponse.GET(FunctionName) THEN
         EXIT;
 
       WorkflowResponse.SETRANGE(Description,Description);
-      IF NOT WorkflowResponse.ISEMPTY THEN
+      IF NOT WorkflowResponse.ISEMPTY THEN BEGIN
+        IF LogonManagement.IsLogonInProgress THEN
+          EXIT;
         ERROR(ResponseAlreadyExistErr,Description);
+      END;
 
       WorkflowResponse.INIT;
       WorkflowResponse."Function Name" := FunctionName;
@@ -871,6 +950,7 @@
       AddResponsePredecessors(WorkflowResponse."Function Name");
     END;
 
+    [External]
     PROCEDURE AddResponsePredecessor@61(FunctionName@1000 : Code[128];PredecessorFunctionName@1001 : Code[128]);
     VAR
       WFEventResponseCombination@1002 : Record 1509;
@@ -883,6 +963,7 @@
       IF WFEventResponseCombination.INSERT THEN;
     END;
 
+    [External]
     PROCEDURE GetDescription@28(WorkflowStepArgument@1000 : Record 1523) : Text[250];
     VAR
       WorkflowResponse@1001 : Record 1521;
@@ -927,6 +1008,7 @@
       EXIT(TokenValue);
     END;
 
+    [External]
     PROCEDURE IsArgumentMandatory@10(ResponseFunctionName@1000 : Code[128]) : Boolean;
     BEGIN
       IF ResponseFunctionName IN
@@ -938,6 +1020,7 @@
       EXIT(FALSE);
     END;
 
+    [External]
     PROCEDURE HasRequiredArguments@19(WorkflowStep@1001 : Record 1502) : Boolean;
     VAR
       WorkflowStepArgument@1000 : Record 1523;

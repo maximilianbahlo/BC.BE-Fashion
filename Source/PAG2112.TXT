@@ -2,16 +2,15 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=21.12.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00.00.19846;
   }
   PROPERTIES
   {
-    Editable=Yes;
-    CaptionML=[DEU=Artikelübersicht;
-               ENU=Item List];
-    ModifyAllowed=Yes;
+    Editable=No;
+    CaptionML=[DEU=Preisliste;
+               ENU=Price List];
     SourceTable=Table27;
     SourceTableView=SORTING(Description);
     PageType=List;
@@ -29,54 +28,23 @@
                 ContainerType=ContentArea }
 
     { 2   ;1   ;Group     ;
-                CaptionML=[DEU=Artikel;
-                           ENU=Item];
+                CaptionML=[DEU=Preis;
+                           ENU=Price];
                 GroupType=Repeater }
 
-    { 3   ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt die Nummer des Artikels an.;
-                           ENU=Specifies the number of the item.];
-                ApplicationArea=#Basic,#Suite;
-                SourceExpr="No." }
-
     { 4   ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt eine Beschreibung des Artikels an. Sie können bis zu 30 Zeichen (Ziffern oder Buchstaben) eingeben.;
-                           ENU=Specifies a description of the item. You can enter a maximum of 30 characters, both numbers and letters.];
-                ApplicationArea=#Basic,#Suite;
+                ToolTipML=[DEU=Gibt eine Beschreibung dessen, was Sie verkaufen an. Sie können bis zu 30 Zeichen, sowohl Ziffern als auch Buchstaben, eingeben.;
+                           ENU=Specifies what you are selling. You can enter a maximum of 30 characters, both numbers and letters.];
+                ApplicationArea=#Basic,#Suite,#Invoicing;
                 SourceExpr=Description }
 
-    { 5   ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt die Einheit an, in der der Artikel im Lager geführt wird.;
-                           ENU=Specifies the unit in which the item is held in inventory.];
-                ApplicationArea=#Basic,#Suite;
-                SourceExpr="Base Unit of Measure";
-                Visible=FALSE }
-
-    { 6   ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt an, ob die Artikelkarte einen physischen Artikel (Lagerbestand) oder einen Dienst (Service) darstellt.;
-                           ENU=Specifies if the item card represents a physical item (Inventory) or a service (Service).];
-                ApplicationArea=#Basic,#Suite;
-                SourceExpr=Type;
-                Visible=FALSE }
-
     { 7   ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt den Preis einer Einheit des Artikels in MW an.;
-                           ENU=Specifies the price for one unit of the item, in LCY.];
-                ApplicationArea=#Basic,#Suite;
-                SourceExpr="Unit Price" }
-
-    { 8   ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt an, wie viele Einheiten (z. B. Stück, Schachteln oder Dosen) eines Artikels im Lager vorhanden sind.;
-                           ENU=Specifies how many units, such as pieces, boxes, or cans, of the item are in inventory.];
-                ApplicationArea=#Basic,#Suite;
-                SourceExpr=Inventory;
-                Visible=FALSE }
-
-    { 9   ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt das Artikelbild an.;
-                           ENU=Specifies the item picture.];
-                ApplicationArea=#Basic,#Suite;
-                SourceExpr=Picture }
+                ToolTipML=[DEU=Gibt den Preis einer Einheit des Artikels oder der Ressource an. Sie können einen Preis manuell eingeben oder ihn entsprechend dem Feld "VK-Preis/DB - Berechnung" auf der entsprechenden Karte eingeben lassen.;
+                           ENU=Specifies the price of one unit of the item or resource. You can enter a price manually or have it entered according to the Price/Profit Calculation field on the related card.];
+                ApplicationArea=#Basic,#Suite,#Invoicing;
+                SourceExpr="Unit Price";
+                AutoFormatType=10;
+                AutoFormatExpr='2' }
 
   }
   CODE

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=31.05.17;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00.00.16996,FN8.02;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -31,7 +31,7 @@
       VATPerCent@1012 : Decimal;
       PricesInclVAT@1008 : Boolean;
       VATCalcType@1004 : 'Normal VAT,Reverse Charge VAT,Full VAT,Sales Tax';
-      VATBusPostingGr@1003 : Code[10];
+      VATBusPostingGr@1003 : Code[20];
       QtyPerUOM@1016 : Decimal;
       PricesInCurrency@1014 : Boolean;
       CurrencyFactor@1013 : Decimal;
@@ -41,10 +41,8 @@
       Text001@1025 : TextConst 'DEU=Der %1 in der Tabelle %2 muss dem aus der Tabelle %3 entsprechen.;ENU=The %1 in the %2 must be same as in the %3.';
       HideResUnitPriceMessage@1005 : Boolean;
       DateCaption@1001 : Text[30];
-      SalesLineCampaignNo_G@5079200 : Code[20];
-      SalesHeaderSource_GT@5079201 : Record 36;
-      ShipmentDateFromSalesLine_G@5079202 : Date;
 
+    [External]
     PROCEDURE FindSalesLinePrice@2(SalesHeader@1001 : Record 36;VAR SalesLine@1000 : Record 37;CalledByFieldNo@1002 : Integer);
     BEGIN
       WITH SalesLine DO BEGIN
@@ -72,7 +70,6 @@
                 "Allow Line Disc." := TempSalesPrice."Allow Line Disc.";
                 "Allow Invoice Disc." := TempSalesPrice."Allow Invoice Disc.";
                 "Unit Price" := TempSalesPrice."Unit Price";
-                "Suggested Retail Price" := TempSalesPrice."Suggested Retail Price";  // Fashion
               END;
               IF NOT "Allow Line Disc." THEN
                 "Line Discount %" := 0;
@@ -87,12 +84,12 @@
               "Unit Price" := ResPrice."Unit Price" * "Qty. per Unit of Measure";
             END;
         END;
+        OnAfterFindSalesLinePrice(SalesLine,SalesHeader,TempSalesPrice,ResPrice,CalledByFieldNo);
       END;
     END;
 
+    [External]
     PROCEDURE FindItemJnlLinePrice@3(VAR ItemJnlLine@1000 : Record 83;CalledByFieldNo@1001 : Integer);
-    VAR
-      FashionSetup_LT@5079200 : Record 5079200;
     BEGIN
       WITH ItemJnlLine DO BEGIN
         SetCurrency('',0,0D);
@@ -101,41 +98,20 @@
         TESTFIELD("Qty. per Unit of Measure");
         Item.GET("Item No.");
 
-        // Fashion...
-        FashionSetup_LT.GET;
-        IF FashionSetup_LT."Retail Price Group" <> '' THEN
-          FindSalesPrice(TempSalesPrice,'','',FashionSetup_LT."Retail Price Group",'',
-                         "Item No.","Variant Code","Unit of Measure Code",'',"Posting Date",FALSE)
-        ELSE
-          FindSalesPrice(TempSalesPrice,'','','','',
-                         "Item No.","Variant Code","Unit of Measure Code",'',"Posting Date",FALSE);
-        // statt:
-        // FindSalesPrice(
-          // TempSalesPrice,'','','','',"Item No.","Variant Code",
-          // "Unit of Measure Code",'',"Posting Date",FALSE);
-        // ...Fashion
-
+        FindSalesPrice(
+          TempSalesPrice,'','','','',"Item No.","Variant Code",
+          "Unit of Measure Code",'',"Posting Date",FALSE);
         CalcBestUnitPrice(TempSalesPrice);
         IF FoundSalesPrice OR
            NOT ((CalledByFieldNo = FIELDNO(Quantity)) OR
                 (CalledByFieldNo = FIELDNO("Variant Code")))
         THEN
-        BEGIN   // Fashion
-          IF ItemJnlLine."Entry Type" = ItemJnlLine."Entry Type"::Sale THEN BEGIN // Fashion Preis bei Verkauf übergeben
-            VALIDATE("Unit Amount",TempSalesPrice."Unit Price");
-          END;  // Fashion
-
-        // Fashion...
-          IF TempSalesPrice."Price Includes VAT" AND
-             (TempSalesPrice."Currency Code" = '') THEN BEGIN
-            VALIDATE("Gross Sales Price (LCY)",TempSalesPrice."Origin Price incl. VAT");
-            VALIDATE("Realized Gross Sales Price (L.",TempSalesPrice."Origin Price incl. VAT");
-          END;
-        END;
-        // ...Fashion
+          VALIDATE("Unit Amount",TempSalesPrice."Unit Price");
+        OnAfterFindItemJnlLinePrice(ItemJnlLine,TempSalesPrice,CalledByFieldNo);
       END;
     END;
 
+    [External]
     PROCEDURE FindServLinePrice@10(ServHeader@1004 : Record 5900;VAR ServLine@1000 : Record 5902;CalledByFieldNo@1001 : Integer);
     VAR
       ServCost@1002 : Record 5905;
@@ -206,9 +182,11 @@
               "Unit Price" := ServCost."Default Unit Price";
             END;
         END;
+        OnAfterFindServLinePrice(ServLine,ServHeader,TempSalesPrice,ResPrice,ServCost,CalledByFieldNo);
       END;
     END;
 
+    [External]
     PROCEDURE FindSalesLineLineDisc@14(SalesHeader@1001 : Record 36;VAR SalesLine@1000 : Record 37);
     BEGIN
       WITH SalesLine DO BEGIN
@@ -223,12 +201,14 @@
 
           "Line Discount %" := TempSalesLineDisc."Line Discount %";
         END;
+        OnAfterFindSalesLineLineDisc(SalesLine,SalesHeader,TempSalesLineDisc);
       END;
     END;
 
-    PROCEDURE FindServLineDisc@24(ServHeader@1001 : Record 5900;VAR ServInvLine@1000 : Record 5902);
+    [External]
+    PROCEDURE FindServLineDisc@24(ServHeader@1001 : Record 5900;VAR ServLine@1000 : Record 5902);
     BEGIN
-      WITH ServInvLine DO BEGIN
+      WITH ServLine DO BEGIN
         SetCurrency(ServHeader."Currency Code",0,0D);
         SetUoM(ABS(Quantity),"Qty. per Unit of Measure");
 
@@ -252,9 +232,11 @@
           "Inv. Discount Amount" := 0;
           "Inv. Disc. Amount to Invoice" := 0;
         END;
+        OnAfterFindServLineDisc(ServLine,ServHeader,TempSalesLineDisc);
       END;
     END;
 
+    [External]
     PROCEDURE FindStdItemJnlLinePrice@36(VAR StdItemJnlLine@1000 : Record 753;CalledByFieldNo@1001 : Integer);
     BEGIN
       WITH StdItemJnlLine DO BEGIN
@@ -273,9 +255,11 @@
                 (CalledByFieldNo = FIELDNO("Variant Code")))
         THEN
           VALIDATE("Unit Amount",TempSalesPrice."Unit Price");
+        OnAfterFindStdItemJnlLinePrice(StdItemJnlLine,TempSalesPrice,CalledByFieldNo);
       END;
     END;
 
+    [External]
     PROCEDURE FindAnalysisReportPrice@30(ItemNo@1000 : Code[20];Date@1001 : Date) : Decimal;
     BEGIN
       SetCurrency('',0,0D);
@@ -295,25 +279,10 @@
       BestSalesPrice@1002 : Record 7002;
     BEGIN
       WITH SalesPrice DO BEGIN
-        // Fashion...
-        IF SalesLineCampaignNo_G <> '' THEN BEGIN
-          SETRANGE("Sales Type",SalesPrice."Sales Type"::Campaign);
-          SETRANGE("Sales Code",SalesLineCampaignNo_G);
-        END;
-        // ...Fashion
-
         FoundSalesPrice := FINDSET;
         IF FoundSalesPrice THEN
           REPEAT
             IF IsInMinQty("Unit of Measure Code","Minimum Quantity") THEN BEGIN
-              // Fashion...
-              IF SalesPrice."Price Includes VAT" THEN BEGIN
-                "Origin Price incl. VAT" := "Unit Price";
-                ConvertPriceToUoM("Unit of Measure Code","Origin Price incl. VAT");
-                ConvertPriceLCYToFCY("Currency Code","Origin Price incl. VAT");
-              END;
-              // ...Fashion
-
               ConvertPriceToVAT(
                 "Price Includes VAT",Item."VAT Prod. Posting Group",
                 "VAT Bus. Posting Gr. (Price)","Unit Price");
@@ -357,12 +326,6 @@
       BestSalesLineDisc@1002 : Record 7004;
     BEGIN
       WITH SalesLineDisc DO BEGIN
-        // Fashion...
-        IF SalesLineCampaignNo_G <> '' THEN BEGIN
-          SETRANGE("Sales Type",SalesLineDisc."Sales Type"::Campaign);
-          SETRANGE("Sales Code",SalesLineCampaignNo_G);
-        END;
-        // ...Fashion
         IF FINDSET THEN
           REPEAT
             IF IsInMinQty("Unit of Measure Code","Minimum Quantity") THEN
@@ -381,6 +344,7 @@
       SalesLineDisc := BestSalesLineDisc;
     END;
 
+    [External]
     PROCEDURE FindSalesPrice@16(VAR ToSalesPrice@1003 : Record 7002;CustNo@1000 : Code[20];ContNo@1006 : Code[20];CustPriceGrCode@1001 : Code[10];CampaignNo@1007 : Code[20];ItemNo@1012 : Code[20];VariantCode@1011 : Code[10];UOM@1010 : Code[10];CurrencyCode@1009 : Code[10];StartingDate@1008 : Date;ShowAll@1004 : Boolean);
     VAR
       FromSalesPrice@1002 : Record 7002;
@@ -423,16 +387,11 @@
               SETRANGE("Sales Code",TempTargetCampaignGr."Campaign No.");
               CopySalesPriceToSalesPrice(FromSalesPrice,ToSalesPrice);
             UNTIL TempTargetCampaignGr.NEXT = 0;
-            // Fashion...
-            IF SalesLineCampaignNo_G <> '' THEN BEGIN
-              SETRANGE("Sales Code",SalesLineCampaignNo_G);
-              CopySalesPriceToSalesPrice(FromSalesPrice,ToSalesPrice);
-            END;
-            // ...Fashion
         END;
       END;
     END;
 
+    [External]
     PROCEDURE FindSalesLineDisc@12(VAR ToSalesLineDisc@1006 : Record 7004;CustNo@1003 : Code[20];ContNo@1001 : Code[20];CustDiscGrCode@1002 : Code[20];CampaignNo@1010 : Code[20];ItemNo@1004 : Code[20];ItemDiscGrCode@1005 : Code[20];VariantCode@1014 : Code[10];UOM@1013 : Code[10];CurrencyCode@1012 : Code[10];StartingDate@1011 : Date;ShowAll@1000 : Boolean);
     VAR
       FromSalesLineDisc@1007 : Record 7004;
@@ -472,10 +431,6 @@
                 BEGIN
                   InclCampaigns := ActivatedCampaignExists(TempCampaignTargetGr,CustNo,ContNo,CampaignNo);
                   SETRANGE("Sales Code",TempCampaignTargetGr."Campaign No.");
-                  // Fashion...
-                  IF SalesLineCampaignNo_G <> '' THEN
-                    SETRANGE("Sales Code",SalesLineCampaignNo_G);
-                  // ...Fashion
                 END;
             END;
 
@@ -499,6 +454,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE CopySalesPrice@32(VAR SalesPrice@1000 : Record 7002);
     BEGIN
       SalesPrice.DELETEALL;
@@ -529,6 +485,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE SetResPrice@28(Code2@1006 : Code[20];WorkTypeCode@1005 : Code[10];CurrencyCode@1003 : Code[10]);
     BEGIN
       WITH ResPrice DO BEGIN
@@ -551,7 +508,7 @@
         GLSetup.GET;
     END;
 
-    LOCAL PROCEDURE SetVAT@22(PriceInclVAT2@1003 : Boolean;VATPerCent2@1002 : Decimal;VATCalcType2@1001 : Option;VATBusPostingGr2@1000 : Code[10]);
+    LOCAL PROCEDURE SetVAT@22(PriceInclVAT2@1003 : Boolean;VATPerCent2@1002 : Decimal;VATCalcType2@1001 : Option;VATBusPostingGr2@1000 : Code[20]);
     BEGIN
       PricesInclVAT := PriceInclVAT2;
       VATPerCent := VATPerCent2;
@@ -579,7 +536,7 @@
       EXIT(MinQty <= Qty);
     END;
 
-    LOCAL PROCEDURE ConvertPriceToVAT@4(FromPricesInclVAT@1006 : Boolean;FromVATProdPostingGr@1000 : Code[10];FromVATBusPostingGr@1002 : Code[10];VAR UnitPrice@1004 : Decimal);
+    LOCAL PROCEDURE ConvertPriceToVAT@4(FromPricesInclVAT@1006 : Boolean;FromVATProdPostingGr@1000 : Code[20];FromVATBusPostingGr@1002 : Code[20];VAR UnitPrice@1004 : Decimal);
     VAR
       VATPostingSetup@1007 : Record 325;
     BEGIN
@@ -643,11 +600,10 @@
       END;
     END;
 
+    [External]
     PROCEDURE GetSalesLinePrice@19(SalesHeader@1000 : Record 36;VAR SalesLine@1001 : Record 37);
     BEGIN
       SalesLinePriceExists(SalesHeader,SalesLine,TRUE);
-
-      ShipmentDateFromSalesLine_G := SalesLine."Shipment Date"; //BEDAV LT 17.04.15
 
       WITH SalesLine DO
         IF PAGE.RUNMODAL(PAGE::"Get Sales Price",TempSalesPrice) = ACTION::LookupOK THEN BEGIN
@@ -697,11 +653,10 @@
         END;
     END;
 
+    [External]
     PROCEDURE GetSalesLineLineDisc@20(SalesHeader@1000 : Record 36;VAR SalesLine@1001 : Record 37);
     BEGIN
       SalesLineLineDiscExists(SalesHeader,SalesLine,TRUE);
-
-      ShipmentDateFromSalesLine_G := SalesLine."Shipment Date"; //BEDAV LT 17.04.15
 
       WITH SalesLine DO
         IF PAGE.RUNMODAL(PAGE::"Get Sales Line Disc.",TempSalesLineDisc) = ACTION::LookupOK THEN
@@ -739,14 +694,13 @@
         END;
     END;
 
+    [External]
     PROCEDURE SalesLinePriceExists@45(SalesHeader@1001 : Record 36;VAR SalesLine@1000 : Record 37;ShowAll@1002 : Boolean) : Boolean;
     BEGIN
-      ShipmentDateFromSalesLine_G := SalesLine."Shipment Date"; //BEDAV LT 17.04.15
-
       WITH SalesLine DO
         IF (Type = Type::Item) AND Item.GET("No.") THEN BEGIN
           FindSalesPrice(
-            TempSalesPrice,"Bill-to Customer No.",SalesHeader."Bill-to Contact No.",
+            TempSalesPrice,GetCustNoForSalesHeader(SalesHeader),SalesHeader."Bill-to Contact No.",
             "Customer Price Group",'',"No.","Variant Code","Unit of Measure Code",
             SalesHeader."Currency Code",SalesHeaderStartDate(SalesHeader,DateCaption),ShowAll);
           EXIT(TempSalesPrice.FINDFIRST);
@@ -754,14 +708,13 @@
       EXIT(FALSE);
     END;
 
+    [External]
     PROCEDURE SalesLineLineDiscExists@44(SalesHeader@1001 : Record 36;VAR SalesLine@1000 : Record 37;ShowAll@1002 : Boolean) : Boolean;
     BEGIN
-      ShipmentDateFromSalesLine_G := SalesLine."Shipment Date"; //BEDAV LT 17.04.15
-
       WITH SalesLine DO
         IF (Type = Type::Item) AND Item.GET("No.") THEN BEGIN
           FindSalesLineDisc(
-            TempSalesLineDisc,"Bill-to Customer No.",SalesHeader."Bill-to Contact No.",
+            TempSalesLineDisc,GetCustNoForSalesHeader(SalesHeader),SalesHeader."Bill-to Contact No.",
             "Customer Disc. Group",'',"No.",Item."Item Disc. Group","Variant Code","Unit of Measure Code",
             SalesHeader."Currency Code",SalesHeaderStartDate(SalesHeader,DateCaption),ShowAll);
           EXIT(TempSalesLineDisc.FINDFIRST);
@@ -769,6 +722,7 @@
       EXIT(FALSE);
     END;
 
+    [External]
     PROCEDURE GetServLinePrice@34(ServHeader@1000 : Record 5900;VAR ServLine@1001 : Record 5902);
     BEGIN
       ServLinePriceExists(ServHeader,ServLine,TRUE);
@@ -822,6 +776,7 @@
         END;
     END;
 
+    [External]
     PROCEDURE GetServLineLineDisc@33(ServHeader@1000 : Record 5900;VAR ServLine@1001 : Record 5902);
     BEGIN
       ServLineLineDiscExists(ServHeader,ServLine,TRUE);
@@ -861,6 +816,15 @@
           VALIDATE("Line Discount %",TempSalesLineDisc."Line Discount %");
           ConfirmAdjPriceLineChange;
         END;
+    END;
+
+    LOCAL PROCEDURE GetCustNoForSalesHeader@52(SalesHeader@1000 : Record 36) : Code[20];
+    VAR
+      CustNo@1001 : Code[20];
+    BEGIN
+      CustNo := SalesHeader."Sell-to Customer No.";
+      OnGetCustNoForSalesHeader(SalesHeader,CustNo);
+      EXIT(CustNo);
     END;
 
     LOCAL PROCEDURE ServLinePriceExists@37(ServHeader@1001 : Record 5900;VAR ServLine@1000 : Record 5902;ShowAll@1002 : Boolean) : Boolean;
@@ -935,30 +899,14 @@
     END;
 
     LOCAL PROCEDURE SalesHeaderStartDate@31(SalesHeader@1000 : Record 36;VAR DateCaption@1001 : Text[30]) : Date;
-    VAR
-      FashionSetup_LT@5079200 : Record 5079200;
     BEGIN
       WITH SalesHeader DO
         IF "Document Type" IN ["Document Type"::Invoice,"Document Type"::"Credit Memo"] THEN BEGIN
           DateCaption := FIELDCAPTION("Posting Date");
           EXIT("Posting Date")
         END ELSE BEGIN
-          // Fashion...
-          FashionSetup_LT.GET;
-          IF FashionSetup_LT."Sales Price per Shipment Date" THEN BEGIN
-            DateCaption := FIELDCAPTION("Shipment Date");
-
-            //BEDAV LT 17.04.15...
-            IF ShipmentDateFromSalesLine_G <> 0D THEN
-              EXIT(ShipmentDateFromSalesLine_G);
-            //...BEDAV LT 17.04.15
-
-            EXIT("Shipment Date");
-          END ELSE BEGIN
-          // ...Fashion
-            DateCaption := FIELDCAPTION("Order Date");
-            EXIT("Order Date");
-          END;  // Fashion
+          DateCaption := FIELDCAPTION("Order Date");
+          EXIT("Order Date");
         END;
     END;
 
@@ -985,30 +933,35 @@
         END;
     END;
 
+    [External]
     PROCEDURE NoOfSalesLinePrice@27(SalesHeader@1001 : Record 36;VAR SalesLine@1000 : Record 37;ShowAll@1002 : Boolean) : Integer;
     BEGIN
       IF SalesLinePriceExists(SalesHeader,SalesLine,ShowAll) THEN
         EXIT(TempSalesPrice.COUNT);
     END;
 
+    [External]
     PROCEDURE NoOfSalesLineLineDisc@26(SalesHeader@1001 : Record 36;VAR SalesLine@1000 : Record 37;ShowAll@1002 : Boolean) : Integer;
     BEGIN
       IF SalesLineLineDiscExists(SalesHeader,SalesLine,ShowAll) THEN
         EXIT(TempSalesLineDisc.COUNT);
     END;
 
+    [External]
     PROCEDURE NoOfServLinePrice@41(ServHeader@1001 : Record 5900;VAR ServLine@1000 : Record 5902;ShowAll@1002 : Boolean) : Integer;
     BEGIN
       IF ServLinePriceExists(ServHeader,ServLine,ShowAll) THEN
         EXIT(TempSalesPrice.COUNT);
     END;
 
+    [External]
     PROCEDURE NoOfServLineLineDisc@40(ServHeader@1001 : Record 5900;VAR ServLine@1000 : Record 5902;ShowAll@1002 : Boolean) : Integer;
     BEGIN
       IF ServLineLineDiscExists(ServHeader,ServLine,ShowAll) THEN
         EXIT(TempSalesLineDisc.COUNT);
     END;
 
+    [External]
     PROCEDURE FindJobPlanningLinePrice@61(VAR JobPlanningLine@1000 : Record 1003;CalledByFieldNo@1001 : Integer);
     VAR
       Job@1002 : Record 167;
@@ -1052,6 +1005,7 @@
       JobPlanningLineFindJTPrice(JobPlanningLine);
     END;
 
+    [External]
     PROCEDURE JobPlanningLineFindJTPrice@64(VAR JobPlanningLine@1000 : Record 1003);
     VAR
       JobItemPrice@1001 : Record 1013;
@@ -1182,6 +1136,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE FindJobJnlLinePrice@60(VAR JobJnlLine@1000 : Record 210;CalledByFieldNo@1001 : Integer);
     VAR
       Job@1002 : Record 167;
@@ -1436,169 +1391,42 @@
       EXIT(JobResPrice.FINDFIRST);
     END;
 
-    PROCEDURE "####Fashion####"@5079210();
+    [Integration]
+    LOCAL PROCEDURE OnAfterFindItemJnlLinePrice@54(VAR ItemJournalLine@1000 : Record 83;SalesPrice@1001 : Record 7002;CalledByFieldNo@1002 : Integer);
     BEGIN
     END;
 
-    PROCEDURE FindPurchaseLinePrice_FN@5079200(VAR PurchaseLine_PT@5079201 : Record 39;CalledByFieldNo_P@5079200 : Integer);
+    [Integration]
+    LOCAL PROCEDURE OnAfterFindStdItemJnlLinePrice@69(VAR StdItemJnlLine@1001 : Record 753;SalesPrice@1002 : Record 7002;CalledByFieldNo@1000 : Integer);
     BEGIN
-      // Fashion...
-      WITH PurchaseLine_PT DO BEGIN
-        SetCurrency('',0,0D);
-        SetVAT(FALSE,0,0,'');
-        SetUoM(ABS(Quantity),"Qty. per Unit of Measure");
-        TESTFIELD("Qty. per Unit of Measure");
-        Item.GET("No.");
-
-        FindSalesPrice(
-          TempSalesPrice,'','','','',"No.","Variant Code",
-          "Unit of Measure Code",'',"Expected Receipt Date",FALSE);
-        CalcBestUnitPrice(TempSalesPrice);
-        IF FoundSalesPrice OR
-           NOT ((CalledByFieldNo_P = FIELDNO(Quantity)) OR
-                (CalledByFieldNo_P = FIELDNO("Variant Code")))
-        THEN
-          IF TempSalesPrice."Price Includes VAT" THEN
-            VALIDATE("Gross Sales Price (LCY)",TempSalesPrice."Origin Price incl. VAT")
-          ELSE
-            VALIDATE("Unit Price (LCY)",TempSalesPrice."Unit Price");
-      END;
-      // ...Fashion
     END;
 
-    PROCEDURE ExitSalesPrice_FN@5079201(VAR SalesPrice_PT@5079200 : Record 7002);
+    [Integration]
+    LOCAL PROCEDURE OnAfterFindSalesLinePrice@8(VAR SalesLine@1001 : Record 37;SalesHeader@1002 : Record 36;SalesPrice@1003 : Record 7002;ResourcePrice@1004 : Record 201;CalledByFieldNo@1000 : Integer);
     BEGIN
-      // Fashion...
-      SalesPrice_PT := TempSalesPrice;
     END;
 
-    PROCEDURE GetSalesPrice_FN@5079202(VAR SalesLine_PT@5079200 : Record 37;CustomerCode_P@5079201 : Code[20];ItemNo_P@5079202 : Code[20];ItemVariant_PT@5079203 : Record 5401;CurrencyCode_P@5079204 : Code[10];Season_P@5079205 : Code[10];PriceGroup_P@5079206 : Code[10];Date_P@5079207 : Date);
-    VAR
-      ColAss_LT@1140008 : Record 5079216;
-      SalesHeader_LTT@1140009 : TEMPORARY Record 36;
-      CustomerPriceGroup_LT@5079208 : Record 6;
-      Customer_LT@5079209 : Record 18;
+    [Integration]
+    LOCAL PROCEDURE OnAfterFindSalesLineLineDisc@9(VAR SalesLine@1001 : Record 37;SalesHeader@1000 : Record 36;SalesLineDiscount@1002 : Record 7004);
     BEGIN
-      // Fashion...
-      CLEAR(SalesLine_PT);
-      SalesLine_PT.RESET;
-
-      SalesLine_PT."Sell-to Customer No." := CustomerCode_P;
-      SalesLine_PT."Customer Price Group" := PriceGroup_P;
-      SalesLine_PT.Type := SalesLine_PT.Type::Item;
-      SalesLine_PT."No." := ItemNo_P;
-      SalesLine_PT."Variant Code" := ItemVariant_PT.Code;
-      SalesLine_PT."Size Run" := ItemVariant_PT."Size Run";
-      SalesLine_PT.Size := ItemVariant_PT.Size;
-      SalesLine_PT.Colour := ItemVariant_PT.Colour;
-      SalesLine_PT."Order Season" := Season_P;
-
-      ColAss_LT.RESET;
-      IF ItemVariant_PT."Item No." <> '' THEN BEGIN
-        IF ColAss_LT.GET(ItemVariant_PT."Item No.",ItemVariant_PT.Colour) THEN
-          SalesLine_PT."Statistic Colour Code" := ColAss_LT."Statistic Colour Code";  // BEDAV USC 16.10.15
-      END;
-
-      SalesHeader_LTT.RESET;
-      SalesHeader_LTT.SetIsCalledFromSalesPrice_FN(TRUE);  // Fashion BEDAV USC 24.07.15
-      SalesHeader_LTT."Document Type" := SalesHeader_LTT."Document Type"::Order;
-
-      SalesHeader_LTT."Posting Date" := Date_P;
-      SalesHeader_LTT."Shipment Date" := Date_P;
-      SalesHeader_LTT."Order Date" := Date_P;
-      SalesHeader_LTT."Document Date" := Date_P;
-
-      //BEDAV TK 07.08.2015 Ticket 28
-      IF (CustomerCode_P <> '') AND
-         (Customer_LT.GET(CustomerCode_P)) THEN BEGIN
-        SalesHeader_LTT."Prices Including VAT" := Customer_LT."Prices Including VAT";
-        SalesLine_PT."VAT Bus. Posting Group"  := Customer_LT."VAT Bus. Posting Group";
-      END ELSE BEGIN
-      //ENDE
-        IF PriceGroup_P <> '' THEN BEGIN
-          CustomerPriceGroup_LT.GET(PriceGroup_P);
-          SalesHeader_LTT."Prices Including VAT" := CustomerPriceGroup_LT."Price Includes VAT";
-          SalesLine_PT."VAT Bus. Posting Group"  := CustomerPriceGroup_LT."VAT Bus. Posting Gr. (Price)";
-        END;
-      END;
-
-      IF CustomerCode_P <> '' THEN
-        SalesHeader_LTT.VALIDATE("Sell-to Customer No.",CustomerCode_P);
-
-      SalesHeader_LTT.VALIDATE("Currency Code",CurrencyCode_P);
-
-      FindSalesLinePrice(SalesHeader_LTT,SalesLine_PT,0);
-      // ...Fashion
     END;
 
-    PROCEDURE SetSalesLineCampaignNo_FN@5079206(SalesLineCampaignNo_P@5079200 : Code[20]);
+    [Integration]
+    LOCAL PROCEDURE OnAfterFindServLinePrice@50(VAR ServiceLine@1000 : Record 5902;ServiceHeader@1001 : Record 5900;SalesPrice@1002 : Record 7002;ResourcePrice@1003 : Record 201;ServiceCost@1004 : Record 5905;CalledByFieldNo@1005 : Integer);
     BEGIN
-      SalesLineCampaignNo_G := SalesLineCampaignNo_P;  // Fashion
     END;
 
-    PROCEDURE SetSourceHeader_FN@5079207(SalesHeader_PT@5079200 : Record 36);
+    [Integration]
+    LOCAL PROCEDURE OnAfterFindServLineDisc@59(VAR ServiceLine@1001 : Record 5902;ServiceHeader@1000 : Record 5900;SalesLineDiscount@1002 : Record 7004);
     BEGIN
-      // Fashion
-      SalesHeaderSource_GT := SalesHeader_PT;
     END;
 
-    PROCEDURE GetGrossSalesPriceForLocation_FN@5079203(SourceType_P@5079209 : ' ,G/L Account,Item,Resource,Fixed Asset,Charge (Item)';SourceNo_P@5079203 : Code[20];ItemVariant_P@5079202 : Code[10];LocationCode_P@5079201 : Code[10];StartDate_P@5079200 : Date) : Decimal;
-    VAR
-      ItemVariant_LT@5079208 : Record 5401;
-      Location_LT@5079207 : Record 14;
-      CustomerPriceGroup_LT@5079206 : Record 6;
-      SalesLine_LT@5079205 : Record 37;
-      SalesPriceCalcMgt_LC@5079204 : Codeunit 7000;
+    [Integration]
+    LOCAL PROCEDURE OnGetCustNoForSalesHeader@53(SalesHeader@1000 : Record 36;VAR CustomerNo@1001 : Code[20]);
     BEGIN
-      // Fashion...
-      IF NOT (SourceType_P IN [SourceType_P::Item]) THEN
-        EXIT;
-
-      IF SourceNo_P = '' THEN
-        EXIT;
-
-      IF StartDate_P = 0D THEN
-        StartDate_P := WORKDATE;
-
-
-      CASE SourceType_P OF
-        SourceType_P::Item:
-          BEGIN
-            IF ItemVariant_P = '' THEN BEGIN
-              ItemVariant_LT.RESET;
-              ItemVariant_LT.SETRANGE("Item No.",SourceNo_P);
-              IF NOT ItemVariant_LT.ISEMPTY THEN  // --> KEIN Standardartikel
-                EXIT;
-            END;
-
-            IF NOT ItemVariant_LT.GET(SourceNo_P,ItemVariant_P) THEN
-              CLEAR(ItemVariant_LT);
-
-            IF NOT Location_LT.GET(LocationCode_P) THEN
-              CLEAR(Location_LT);
-
-            IF NOT CustomerPriceGroup_LT.GET(Location_LT."Location Price Group") THEN
-              CLEAR(CustomerPriceGroup_LT);
-
-            // Es dürfen nur Preisgruppen mit der Währung "leer" verwendet werden, wegen der Brutto VK-Preis (MW) Ermittlung in EK-Beleg
-            CustomerPriceGroup_LT.TESTFIELD("Currency Code",'');
-
-            CLEAR(SalesLine_LT);
-
-            SalesPriceCalcMgt_LC.GetSalesPrice_FN(SalesLine_LT,'',SourceNo_P,ItemVariant_LT,CustomerPriceGroup_LT."Currency Code",'',CustomerPriceGroup_LT.Code,StartDate_P);
-
-            EXIT(SalesLine_LT."Unit Price");
-          END;
-      END;
-      // ... Fashion
     END;
 
     BEGIN
-    {
-      BEDAV LT 17.04.15 Preisfindung abw. WA-Datum auf Zeile beachten
-      BEDAV USC 24.07.15 Änderung in Fkt. GetSalesPrice_FN (Fehler ID 446)
-      BEDAV USC 16.10.15 Anpassungen an neues Farbdatenmodell
-    }
     END.
   }
 }

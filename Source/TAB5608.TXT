@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -22,7 +22,7 @@
     { 3   ;   ;FA Class Code       ;Code10        ;TableRelation="FA Class";
                                                    CaptionML=[DEU=Anlagenklassencode;
                                                               ENU=FA Class Code] }
-    { 4   ;   ;Default FA Posting Group;Code10    ;TableRelation="FA Posting Group";
+    { 4   ;   ;Default FA Posting Group;Code20    ;TableRelation="FA Posting Group";
                                                    CaptionML=[DEU=Standardmäßige Anlagenbuchung;
                                                               ENU=Default FA Posting Group] }
   }

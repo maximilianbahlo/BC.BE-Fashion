@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -20,6 +20,8 @@
                                                               ENU=Display Target] }
     { 3   ;   ;Image               ;Media         ;CaptionML=[DEU=Bild;
                                                               ENU=Image] }
+    { 4   ;   ;Media Resources Ref ;Code50        ;CaptionML=[DEU=Medienressourcen-Ref.;
+                                                              ENU=Media Resources Ref] }
   }
   KEYS
   {
@@ -34,9 +36,12 @@
       FileManagement@1000 : Codeunit 419;
       FileDoesNotExistErr@1001 : TextConst '@@@="%1 = File Path";DEU=Die Datei %1 ist nicht vorhanden. Fehler beim Importieren.;ENU=The file %1 does not exist. Import failed.';
 
+    [Internal]
     PROCEDURE ImportMedia@1(FilePath@1000 : Text;DisplayTarget@1001 : Code[50]);
     VAR
+      MediaResourcesMgt@1003 : Codeunit 9755;
       FileName@1002 : Text[250];
+      MediaResourcesCode@1004 : Code[50];
     BEGIN
       IF FileManagement.ServerFileExists(FilePath) THEN BEGIN
         FileName := COPYSTR(FileManagement.GetFileName(FilePath),1,MAXSTRLEN(FileName));
@@ -46,10 +51,24 @@
           "Display Target" := DisplayTarget;
           INSERT(TRUE);
         END;
-        Image.IMPORTFILE(FilePath,FileName);
+        MediaResourcesCode := COPYSTR(FileName,1,MAXSTRLEN("Media Resources Ref"));
+        MediaResourcesMgt.InsertMediaFromFile(MediaResourcesCode,FilePath);
+        "Media Resources Ref" := MediaResourcesCode;
         MODIFY(TRUE);
       END ELSE
         ERROR(FileDoesNotExistErr,FilePath);
+    END;
+
+    [Internal]
+    PROCEDURE SetIconFromInstream@2(MediaResourceRef@1000 : Code[50];MediaInstream@1001 : InStream);
+    VAR
+      MediaResourcesMgt@1002 : Codeunit 9755;
+    BEGIN
+      IF NOT MediaResourcesMgt.InsertMediaFromInstream(MediaResourceRef,MediaInstream) THEN
+        EXIT;
+
+      VALIDATE("Media Resources Ref",MediaResourceRef);
+      MODIFY(TRUE);
     END;
 
     BEGIN

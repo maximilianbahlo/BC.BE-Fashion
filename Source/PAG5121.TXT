@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -37,8 +37,9 @@
       { 21      ;2   ;Action    ;
                       CaptionML=[DEU=Be&merkungen;
                                  ENU=Co&mments];
-                      ToolTipML=[DEU=Zeigt Bemerkungen an oder fügt diese hinzu.;
-                                 ENU=View or add comments.];
+                      ToolTipML=[DEU=Zeigen Sie Bemerkungen an, oder fügen Sie sie dem Datensatz hinzu.;
+                                 ENU=View or add comments for the record.];
+                      ApplicationArea=#Advanced;
                       RunObject=Page 5072;
                       RunPageLink=Table Name=CONST(Sales Cycle Stage),
                                   No.=FIELD(Sales Cycle Code),
@@ -72,6 +73,13 @@
                 ApplicationArea=#RelationshipMgmt;
                 SourceExpr="Completed %" }
 
+    { 7   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den erreichten Erfolg in Prozent an, wenn die Verkaufschance diese Stufe erreicht.;
+                           ENU=Specifies the percentage of success that has been achieved when the opportunity reaches this stage.];
+                ApplicationArea=#RelationshipMgmt;
+                DecimalPlaces=0:0;
+                SourceExpr="Chances of Success %" }
+
     { 8   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Code der Aktion an, die mit dieser Verkaufsprozessstufe verknüpft ist (wenn vorhanden).;
                            ENU=Specifies the code of the activity linked to this sales cycle stage (if there is one).];
@@ -99,6 +107,7 @@
     { 14  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt an, dass für diese Verkaufsprozessstufe Bemerkungen vorhanden sind.;
                            ENU=Specifies that comments exist for this sales cycle stage.];
+                ApplicationArea=#Advanced;
                 SourceExpr=Comment }
 
     { 1900000007;0;Container;

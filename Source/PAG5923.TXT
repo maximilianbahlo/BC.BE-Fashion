@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=21.12.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00.00.19846;
   }
   PROPERTIES
   {
@@ -25,6 +25,9 @@
       { 23      ;2   ;Action    ;
                       CaptionML=[DEU=Be&merkungen;
                                  ENU=Co&mments];
+                      ToolTipML=[DEU=Zeigen Sie Bemerkungen an, oder fügen Sie sie dem Datensatz hinzu.;
+                                 ENU=View or add comments for the record.];
+                      ApplicationArea=#Service;
                       RunObject=Page 5911;
                       RunPageLink=Table Name=CONST(Loaner),
                                   Table Subtype=CONST(0),
@@ -34,6 +37,9 @@
                       ShortCutKey=Ctrl+F7;
                       CaptionML=[DEU=&Leihgeräteposten;
                                  ENU=Loaner E&ntries];
+                      ToolTipML=[DEU=Historie des Leihgeräts anzeigen.;
+                                 ENU=View the history of the loaner.];
+                      ApplicationArea=#Service;
                       RunObject=Page 5924;
                       RunPageView=SORTING(Loaner No.)
                                   ORDER(Ascending);
@@ -44,6 +50,9 @@
       { 1906302005;1 ;Action    ;
                       CaptionML=[DEU=Neuer Serviceauftrag;
                                  ENU=New Service Order];
+                      ToolTipML=[DEU="Einen Auftrag für bestimmte Servicearbeiten erstellen, die am Artikel eines Debitors auszuführen sind. ";
+                                 ENU="Create an order for specific service work to be performed on a customer's item. "];
+                      ApplicationArea=#Service;
                       RunObject=Page 5900;
                       Promoted=Yes;
                       Image=Document;
@@ -58,6 +67,9 @@
       { 25      ;2   ;Action    ;
                       CaptionML=[DEU=Rücknahme;
                                  ENU=Receive];
+                      ToolTipML=[DEU=Registrieren, dass ein Leihgerät vom Servicekunden zurückgegeben wurde.;
+                                 ENU=Register that a loaner has been received back from the service customer.];
+                      ApplicationArea=#Service;
                       Image=ReceiveLoaner;
                       OnAction=VAR
                                  ServLoanerMgt@1003 : Codeunit 5901;
@@ -76,33 +88,39 @@
                 GroupType=Repeater }
 
     { 2   ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt die Nummer des Leihgeräts an.;
-                           ENU=Specifies the number of the loaner.];
+                ToolTipML=[DEU=Gibt die Nummer des beteiligten Postens oder Datensatz entsprechend der festgelegten Nummernserie an.;
+                           ENU=Specifies the number of the involved entry or record, according to the specified number series.];
+                ApplicationArea=#Service;
                 SourceExpr="No." }
 
     { 4   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt eine Beschreibung des Leihgeräts an.;
                            ENU=Specifies a description of the loaner.];
+                ApplicationArea=#Service;
                 SourceExpr=Description }
 
     { 8   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt eine zusätzliche Beschreibung des Leihgeräts an.;
                            ENU=Specifies an additional description of the loaner.];
+                ApplicationArea=#Service;
                 SourceExpr="Description 2" }
 
     { 6   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt an, dass das Leihgerät an einen Debitor verliehen wurde.;
                            ENU=Specifies that the loaner has been lent to a customer.];
+                ApplicationArea=#Service;
                 SourceExpr=Lent }
 
     { 15  ;2   ;Field     ;
                 ToolTipML=[DEU=Zeigt den Belegtyp des Leihgerätepostens an.;
                            ENU=Specifies the document type of the loaner entry.];
+                ApplicationArea=#Service;
                 SourceExpr="Document Type" }
 
     { 13  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Nummer des Servicebelegs für den verliehenen Serviceartikel an.;
                            ENU=Specifies the number of the service document for the service item that was lent.];
+                ApplicationArea=#Service;
                 SourceExpr="Document No." }
 
     { 1900000007;0;Container;

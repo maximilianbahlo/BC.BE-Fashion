@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=30.03.17;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00.00.16177;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -71,6 +71,7 @@
       ElectronicFormatErr@1004 : TextConst '@@@="%1=Specified Electronic Format";DEU=Das elektronische Format %1 existiert nicht.;ENU=The electronic format %1 does not exist.';
       FileManagement@1005 : Codeunit 419;
 
+    [Internal]
     PROCEDURE SendElectronically@1(VAR ServerFilePath@1008 : Text[250];VAR ClientFileName@1009 : Text[250];DocumentVariant@1000 : Variant;ElectronicFormat@1003 : Code[20]);
     VAR
       RecordExportBuffer@1002 : Record 62;
@@ -141,6 +142,7 @@
       RecordExportBuffer.DELETEALL;
     END;
 
+    [External]
     PROCEDURE ValidateElectronicServiceDocument@11(ServiceHeader@1000 : Record 5900;ElectronicFormat@1001 : Code[20]);
     VAR
       ElectronicDocumentFormat@1002 : Record 61;
@@ -151,6 +153,7 @@
       CODEUNIT.RUN(ElectronicDocumentFormat."Codeunit ID",ServiceHeader);
     END;
 
+    [External]
     PROCEDURE ValidateElectronicSalesDocument@3(SalesHeader@1000 : Record 36;ElectronicFormat@1001 : Code[20]);
     VAR
       ElectronicDocumentFormat@1002 : Record 61;
@@ -161,6 +164,7 @@
       CODEUNIT.RUN(ElectronicDocumentFormat."Codeunit ID",SalesHeader);
     END;
 
+    [External]
     PROCEDURE ValidateElectronicJobsDocument@6(Job@1000 : Record 167;ElectronicFormat@1001 : Code[20]);
     VAR
       ElectronicDocumentFormat@1002 : Record 61;
@@ -171,6 +175,7 @@
       CODEUNIT.RUN(ElectronicDocumentFormat."Codeunit ID",Job);
     END;
 
+    [External]
     PROCEDURE GetAttachmentFileName@30(DocumentNo@1003 : Code[20];DocumentType@1005 : Text;Extension@1001 : Code[3]) : Text[250];
     VAR
       FileMgt@1000 : Codeunit 419;
@@ -180,6 +185,7 @@
           STRSUBSTNO('%1 - %2 %3.%4',FileMgt.StripNotsupportChrInFileName(COMPANYNAME),DocumentType,DocumentNo,Extension),1,250));
     END;
 
+    [External]
     PROCEDURE GetDocumentUsage@4(VAR DocumentUsage@1000 : Option;DocumentVariant@1001 : Variant);
     VAR
       DocumentRecordRef@1003 : RecordRef;
@@ -205,6 +211,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE GetDocumentNo@7(DocumentVariant@1001 : Variant) : Code[20];
     VAR
       SalesInvoiceHeader@1000 : Record 112;
@@ -296,6 +303,7 @@
       AllObj.GET(AllObj."Object Type"::Codeunit,"Codeunit ID");
     END;
 
+    [External]
     PROCEDURE ValidateElectronicFormat@5(ElectronicFormat@1001 : Code[20]);
     VAR
       ElectronicDocumentFormat@1000 : Record 61;
@@ -340,6 +348,28 @@
               EXIT(FORMAT(DummySalesHeader."Document Type"::Quote));
           END;
       END;
+    END;
+
+    [External]
+    PROCEDURE InsertElectronicFormat@24(InsertElectronicFormatCode@1000 : Code[20];InsertElectronicFormatDescription@1001 : Text[250];CodeunitID@1002 : Integer;DeliveryCodeunitID@1005 : Integer;InsertElectronicFormatUsage@1004 : Option);
+    VAR
+      ElectronicDocumentFormat@1003 : Record 61;
+    BEGIN
+      IF ElectronicDocumentFormat.GET(InsertElectronicFormatCode,Usage) THEN
+        EXIT;
+
+      ElectronicDocumentFormat.INIT;
+      ElectronicDocumentFormat.Code := InsertElectronicFormatCode;
+      ElectronicDocumentFormat.Description := InsertElectronicFormatDescription;
+      ElectronicDocumentFormat."Codeunit ID" := CodeunitID;
+      ElectronicDocumentFormat."Delivery Codeunit ID" := DeliveryCodeunitID;
+      ElectronicDocumentFormat.Usage := InsertElectronicFormatUsage;
+      ElectronicDocumentFormat.INSERT;
+    END;
+
+    [Integration]
+    PROCEDURE OnDiscoverElectronicFormat@10();
+    BEGIN
     END;
 
     BEGIN

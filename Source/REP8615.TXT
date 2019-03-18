@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -136,6 +136,7 @@
       CopyData@1007 : Boolean;
       Text002@1014 : TextConst 'DEU=Paket %1 ist bereits vorhanden.;ENU=Package %1 already exists.';
 
+    [External]
     PROCEDURE Set@1(ConfigPackage2@1000 : Record 8623);
     BEGIN
       UseConfigPackage := ConfigPackage2;

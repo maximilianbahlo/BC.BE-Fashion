@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=30.06.17;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00.00.17501,NAVDACH10.00.00.17501,FN10.00;
+    Version List=NAVW111.00,NAVDACH11.00;
   }
   PROPERTIES
   {
@@ -18,6 +18,7 @@
       GLSetup@1000 : Record 98;
       i@1001 : Integer;
 
+    [External]
     PROCEDURE FormatAddr@1(VAR AddrArray@1000 : ARRAY [8] OF Text[90];Name@1001 : Text[90];Name2@1002 : Text[90];Contact@1003 : Text[90];Addr@1004 : Text[50];Addr2@1005 : Text[50];City@1006 : Text[50];PostCode@1007 : Code[20];County@1008 : Text[50];CountryCode@1009 : Code[10]);
     VAR
       Country@1010 : Record 9;
@@ -31,6 +32,7 @@
       PostCodeCityLineNo@1018 : Integer;
       CountyLineNo@1019 : Integer;
       CountryLineNo@1020 : Integer;
+      Handled@1021 : Boolean;
     BEGIN
       CLEAR(AddrArray);
 
@@ -40,7 +42,10 @@
         Country."Address Format" := GLSetup."Local Address Format";
         Country."Contact Address Format" := GLSetup."Local Cont. Addr. Format";
       END ELSE
-        Country.GET(CountryCode);
+        IF NOT Country.GET(CountryCode) THEN BEGIN
+          Country.INIT;
+          Country.Name := CountryCode;
+        END;
 
       CASE Country."Contact Address Format" OF
         Country."Contact Address Format"::First:
@@ -77,6 +82,12 @@
             CountryLineNo := 7;
           END;
       END;
+
+      OnBeforeFormatAddress(
+        Country,AddrArray,Name,Name2,Contact,Addr,Addr2,City,PostCode,County,CountryCode,NameLineNo,Name2LineNo,
+        AddrLineNo,Addr2LineNo,ContLineNo,PostCodeCityLineNo,CountyLineNo,CountryLineNo,Handled);
+      IF Handled THEN
+        EXIT;
 
       AddrArray[NameLineNo] := Name;
       AddrArray[Name2LineNo] := Name2;
@@ -120,6 +131,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE FormatPostCodeCity@30(VAR PostCodeCityText@1000 : Text[90];VAR CountyText@1001 : Text[50];City@1002 : Text[50];PostCode@1003 : Code[20];County@1004 : Text[50];CountryCode@1005 : Code[10]);
     VAR
       Country@1006 : Record 9;
@@ -190,6 +202,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE GetCompanyAddr@66(RespCenterCode@1000 : Code[10];VAR ResponsibilityCenter@1001 : Record 5714;VAR CompanyInfo@1002 : Record 79;VAR CompanyAddr@1003 : ARRAY [8] OF Text[50]);
     BEGIN
       IF ResponsibilityCenter.GET(RespCenterCode) THEN BEGIN
@@ -200,6 +213,7 @@
         Company(CompanyAddr,CompanyInfo);
     END;
 
+    [External]
     PROCEDURE Company@2(VAR AddrArray@1000 : ARRAY [8] OF Text[50];VAR CompanyInfo@1001 : Record 79);
     BEGIN
       WITH CompanyInfo DO
@@ -208,6 +222,7 @@
           City,"Post Code",County,'');
     END;
 
+    [External]
     PROCEDURE Customer@3(VAR AddrArray@1000 : ARRAY [8] OF Text[50];VAR Cust@1001 : Record 18);
     BEGIN
       WITH Cust DO
@@ -216,6 +231,7 @@
           City,"Post Code",County,"Country/Region Code");
     END;
 
+    [External]
     PROCEDURE Vendor@4(VAR AddrArray@1000 : ARRAY [8] OF Text[50];VAR Vend@1001 : Record 23);
     BEGIN
       WITH Vend DO
@@ -224,6 +240,7 @@
           City,"Post Code",County,"Country/Region Code");
     END;
 
+    [External]
     PROCEDURE BankAcc@5(VAR AddrArray@1000 : ARRAY [8] OF Text[50];VAR BankAcc@1001 : Record 270);
     BEGIN
       WITH BankAcc DO
@@ -232,6 +249,7 @@
           City,"Post Code",County,"Country/Region Code");
     END;
 
+    [External]
     PROCEDURE SalesHeaderSellTo@6(VAR AddrArray@1000 : ARRAY [8] OF Text[50];VAR SalesHeader@1001 : Record 36);
     BEGIN
       WITH SalesHeader DO
@@ -240,6 +258,7 @@
           "Sell-to City","Sell-to Post Code","Sell-to County","Sell-to Country/Region Code");
     END;
 
+    [External]
     PROCEDURE SalesHeaderBillTo@7(VAR AddrArray@1000 : ARRAY [8] OF Text[50];VAR SalesHeader@1001 : Record 36);
     BEGIN
       WITH SalesHeader DO
@@ -248,7 +267,8 @@
           "Bill-to City","Bill-to Post Code","Bill-to County","Bill-to Country/Region Code");
     END;
 
-    PROCEDURE SalesHeaderShipTo@8(VAR AddrArray@1000 : ARRAY [8] OF Text[50];CustAddr@1002 : ARRAY [8] OF Text[50];VAR SalesHeader@1001 : Record 36) ShowShippingAddr : Boolean;
+    [External]
+    PROCEDURE SalesHeaderShipTo@8(VAR AddrArray@1000 : ARRAY [8] OF Text[50];CustAddr@1002 : ARRAY [8] OF Text[50];VAR SalesHeader@1001 : Record 36) : Boolean;
     VAR
       CountryRegion@1003 : Record 9;
       SellToCountry@1004 : Code[50];
@@ -259,13 +279,16 @@
           "Ship-to City","Ship-to Post Code","Ship-to County","Ship-to Country/Region Code");
         IF CountryRegion.GET("Sell-to Country/Region Code") THEN
           SellToCountry := CountryRegion.Name;
-        ShowShippingAddr := "Sell-to Customer No." <> "Bill-to Customer No.";
+        IF "Sell-to Customer No." <> "Bill-to Customer No." THEN
+          EXIT(TRUE);
         FOR i := 1 TO ARRAYLEN(AddrArray) DO
           IF (AddrArray[i] <> CustAddr[i]) AND (AddrArray[i] <> '') AND (AddrArray[i] <> SellToCountry) THEN
-            ShowShippingAddr := TRUE;
+            EXIT(TRUE);
       END;
+      EXIT(FALSE);
     END;
 
+    [External]
     PROCEDURE PurchHeaderBuyFrom@9(VAR AddrArray@1000 : ARRAY [8] OF Text[50];VAR PurchHeader@1001 : Record 38);
     BEGIN
       WITH PurchHeader DO
@@ -274,6 +297,7 @@
           "Buy-from City","Buy-from Post Code","Buy-from County","Buy-from Country/Region Code");
     END;
 
+    [External]
     PROCEDURE PurchHeaderPayTo@10(VAR AddrArray@1000 : ARRAY [8] OF Text[50];VAR PurchHeader@1001 : Record 38);
     BEGIN
       WITH PurchHeader DO
@@ -282,6 +306,7 @@
           "Pay-to City","Pay-to Post Code","Pay-to County","Pay-to Country/Region Code");
     END;
 
+    [External]
     PROCEDURE PurchHeaderShipTo@11(VAR AddrArray@1000 : ARRAY [8] OF Text[50];VAR PurchHeader@1001 : Record 38);
     BEGIN
       WITH PurchHeader DO
@@ -290,6 +315,7 @@
           "Ship-to City","Ship-to Post Code","Ship-to County","Ship-to Country/Region Code");
     END;
 
+    [External]
     PROCEDURE SalesShptSellTo@12(VAR AddrArray@1000 : ARRAY [8] OF Text[50];VAR SalesShptHeader@1001 : Record 110);
     BEGIN
       WITH SalesShptHeader DO
@@ -298,19 +324,23 @@
           "Sell-to City","Sell-to Post Code","Sell-to County","Sell-to Country/Region Code");
     END;
 
-    PROCEDURE SalesShptBillTo@13(VAR AddrArray@1000 : ARRAY [8] OF Text[50];ShipToAddr@1002 : ARRAY [8] OF Text[50];VAR SalesShptHeader@1001 : Record 110) ShowCustAddr : Boolean;
+    [External]
+    PROCEDURE SalesShptBillTo@13(VAR AddrArray@1000 : ARRAY [8] OF Text[50];ShipToAddr@1002 : ARRAY [8] OF Text[50];VAR SalesShptHeader@1001 : Record 110) : Boolean;
     BEGIN
       WITH SalesShptHeader DO BEGIN
         FormatAddr(
           AddrArray,"Bill-to Name","Bill-to Name 2","Bill-to Contact","Bill-to Address","Bill-to Address 2",
           "Bill-to City","Bill-to Post Code","Bill-to County","Bill-to Country/Region Code");
-        ShowCustAddr := "Bill-to Customer No." <> "Sell-to Customer No.";
+        IF "Bill-to Customer No." <> "Sell-to Customer No." THEN
+          EXIT(TRUE);
         FOR i := 1 TO ARRAYLEN(AddrArray) DO
           IF ShipToAddr[i] <> AddrArray[i] THEN
-            ShowCustAddr := TRUE;
+            EXIT(TRUE);
       END;
+      EXIT(FALSE);
     END;
 
+    [External]
     PROCEDURE SalesShptShipTo@14(VAR AddrArray@1000 : ARRAY [8] OF Text[50];VAR SalesShptHeader@1001 : Record 110);
     BEGIN
       WITH SalesShptHeader DO
@@ -319,6 +349,7 @@
           "Ship-to City","Ship-to Post Code","Ship-to County","Ship-to Country/Region Code");
     END;
 
+    [External]
     PROCEDURE SalesInvSellTo@15(VAR AddrArray@1000 : ARRAY [8] OF Text[50];VAR SalesInvHeader@1001 : Record 112);
     BEGIN
       WITH SalesInvHeader DO
@@ -327,6 +358,7 @@
           "Sell-to City","Sell-to Post Code","Sell-to County","Sell-to Country/Region Code");
     END;
 
+    [External]
     PROCEDURE SalesInvBillTo@16(VAR AddrArray@1000 : ARRAY [8] OF Text[50];VAR SalesInvHeader@1001 : Record 112);
     BEGIN
       WITH SalesInvHeader DO
@@ -335,19 +367,23 @@
           "Bill-to City","Bill-to Post Code","Bill-to County","Bill-to Country/Region Code");
     END;
 
-    PROCEDURE SalesInvShipTo@17(VAR AddrArray@1000 : ARRAY [8] OF Text[50];CustAddr@1002 : ARRAY [8] OF Text[50];VAR SalesInvHeader@1001 : Record 112) ShowShippingAddr : Boolean;
+    [External]
+    PROCEDURE SalesInvShipTo@17(VAR AddrArray@1000 : ARRAY [8] OF Text[50];CustAddr@1002 : ARRAY [8] OF Text[50];VAR SalesInvHeader@1001 : Record 112) : Boolean;
     BEGIN
       WITH SalesInvHeader DO BEGIN
         FormatAddr(
           AddrArray,"Ship-to Name","Ship-to Name 2","Ship-to Contact","Ship-to Address","Ship-to Address 2",
           "Ship-to City","Ship-to Post Code","Ship-to County","Ship-to Country/Region Code");
-        ShowShippingAddr := "Sell-to Customer No." <> "Bill-to Customer No.";
+        IF "Sell-to Customer No." <> "Bill-to Customer No." THEN
+          EXIT(TRUE);
         FOR i := 1 TO ARRAYLEN(AddrArray) DO
           IF AddrArray[i] <> CustAddr[i] THEN
-            ShowShippingAddr := TRUE;
+            EXIT(TRUE);
       END;
+      EXIT(FALSE);
     END;
 
+    [External]
     PROCEDURE SalesCrMemoSellTo@18(VAR AddrArray@1000 : ARRAY [8] OF Text[50];VAR SalesCrMemoHeader@1001 : Record 114);
     BEGIN
       WITH SalesCrMemoHeader DO
@@ -356,6 +392,7 @@
           "Sell-to City","Sell-to Post Code","Sell-to County","Sell-to Country/Region Code");
     END;
 
+    [External]
     PROCEDURE SalesCrMemoBillTo@19(VAR AddrArray@1000 : ARRAY [8] OF Text[50];VAR SalesCrMemoHeader@1001 : Record 114);
     BEGIN
       WITH SalesCrMemoHeader DO
@@ -364,19 +401,23 @@
           "Bill-to City","Bill-to Post Code","Bill-to County","Bill-to Country/Region Code");
     END;
 
-    PROCEDURE SalesCrMemoShipTo@20(VAR AddrArray@1000 : ARRAY [8] OF Text[50];CustAddr@1002 : ARRAY [8] OF Text[50];VAR SalesCrMemoHeader@1001 : Record 114) ShowShippingAddr : Boolean;
+    [External]
+    PROCEDURE SalesCrMemoShipTo@20(VAR AddrArray@1000 : ARRAY [8] OF Text[50];CustAddr@1002 : ARRAY [8] OF Text[50];VAR SalesCrMemoHeader@1001 : Record 114) : Boolean;
     BEGIN
       WITH SalesCrMemoHeader DO BEGIN
         FormatAddr(
           AddrArray,"Ship-to Name","Ship-to Name 2","Ship-to Contact","Ship-to Address","Ship-to Address 2",
           "Ship-to City","Ship-to Post Code","Ship-to County","Ship-to Country/Region Code");
-        ShowShippingAddr := "Sell-to Customer No." <> "Bill-to Customer No.";
+        IF "Sell-to Customer No." <> "Bill-to Customer No." THEN
+          EXIT(TRUE);
         FOR i := 1 TO ARRAYLEN(AddrArray) DO
           IF AddrArray[i] <> CustAddr[i] THEN
-            ShowShippingAddr := TRUE;
+            EXIT(TRUE);
       END;
+      EXIT(FALSE);
     END;
 
+    [External]
     PROCEDURE SalesRcptSellTo@5803(VAR AddrArray@1000 : ARRAY [8] OF Text[50];VAR ReturnRcptHeader@1001 : Record 6660);
     BEGIN
       WITH ReturnRcptHeader DO
@@ -385,19 +426,23 @@
           "Sell-to City","Sell-to Post Code","Sell-to County","Sell-to Country/Region Code");
     END;
 
-    PROCEDURE SalesRcptBillTo@5804(VAR AddrArray@1000 : ARRAY [8] OF Text[50];ShipToAddr@1002 : ARRAY [8] OF Text[50];VAR ReturnRcptHeader@1001 : Record 6660) ShowCustAddr : Boolean;
+    [External]
+    PROCEDURE SalesRcptBillTo@5804(VAR AddrArray@1000 : ARRAY [8] OF Text[50];ShipToAddr@1002 : ARRAY [8] OF Text[50];VAR ReturnRcptHeader@1001 : Record 6660) : Boolean;
     BEGIN
       WITH ReturnRcptHeader DO BEGIN
         FormatAddr(
           AddrArray,"Bill-to Name","Bill-to Name 2","Bill-to Contact","Bill-to Address","Bill-to Address 2",
           "Bill-to City","Bill-to Post Code","Bill-to County","Bill-to Country/Region Code");
-        ShowCustAddr := "Bill-to Customer No." <> "Sell-to Customer No.";
+        IF "Bill-to Customer No." <> "Sell-to Customer No." THEN
+          EXIT(TRUE);
         FOR i := 1 TO ARRAYLEN(AddrArray) DO
           IF AddrArray[i] <> ShipToAddr[i] THEN
-            ShowCustAddr := TRUE;
+            EXIT(TRUE);
       END;
+      EXIT(FALSE);
     END;
 
+    [External]
     PROCEDURE SalesRcptShipTo@5805(VAR AddrArray@1000 : ARRAY [8] OF Text[50];VAR ReturnRcptHeader@1001 : Record 6660);
     BEGIN
       WITH ReturnRcptHeader DO
@@ -406,6 +451,7 @@
           "Ship-to City","Ship-to Post Code","Ship-to County","Ship-to Country/Region Code");
     END;
 
+    [External]
     PROCEDURE PurchRcptBuyFrom@21(VAR AddrArray@1000 : ARRAY [8] OF Text[50];VAR PurchRcptHeader@1001 : Record 120);
     BEGIN
       WITH PurchRcptHeader DO
@@ -414,6 +460,7 @@
           "Buy-from City","Buy-from Post Code","Buy-from County","Buy-from Country/Region Code");
     END;
 
+    [External]
     PROCEDURE PurchRcptPayTo@22(VAR AddrArray@1000 : ARRAY [8] OF Text[50];VAR PurchRcptHeader@1001 : Record 120);
     BEGIN
       WITH PurchRcptHeader DO
@@ -422,6 +469,7 @@
           "Pay-to City","Pay-to Post Code","Pay-to County","Pay-to Country/Region Code");
     END;
 
+    [External]
     PROCEDURE PurchRcptShipTo@23(VAR AddrArray@1000 : ARRAY [8] OF Text[50];VAR PurchRcptHeader@1001 : Record 120);
     BEGIN
       WITH PurchRcptHeader DO
@@ -430,6 +478,7 @@
           "Ship-to City","Ship-to Post Code","Ship-to County","Ship-to Country/Region Code");
     END;
 
+    [External]
     PROCEDURE PurchInvBuyFrom@24(VAR AddrArray@1000 : ARRAY [8] OF Text[50];VAR PurchInvHeader@1001 : Record 122);
     BEGIN
       WITH PurchInvHeader DO
@@ -438,6 +487,7 @@
           "Buy-from City","Buy-from Post Code","Buy-from County","Buy-from Country/Region Code");
     END;
 
+    [External]
     PROCEDURE PurchInvPayTo@25(VAR AddrArray@1000 : ARRAY [8] OF Text[50];VAR PurchInvHeader@1001 : Record 122);
     BEGIN
       WITH PurchInvHeader DO
@@ -446,6 +496,7 @@
           "Pay-to City","Pay-to Post Code","Pay-to County","Pay-to Country/Region Code");
     END;
 
+    [External]
     PROCEDURE PurchInvShipTo@26(VAR AddrArray@1000 : ARRAY [8] OF Text[50];VAR PurchInvHeader@1001 : Record 122);
     BEGIN
       WITH PurchInvHeader DO
@@ -454,6 +505,7 @@
           "Ship-to City","Ship-to Post Code","Ship-to County","Ship-to Country/Region Code");
     END;
 
+    [External]
     PROCEDURE PurchCrMemoBuyFrom@27(VAR AddrArray@1000 : ARRAY [8] OF Text[50];VAR PurchCrMemoHeader@1001 : Record 124);
     BEGIN
       WITH PurchCrMemoHeader DO
@@ -462,6 +514,7 @@
           "Buy-from City","Buy-from Post Code","Buy-from County","Buy-from Country/Region Code");
     END;
 
+    [External]
     PROCEDURE PurchCrMemoPayTo@28(VAR AddrArray@1000 : ARRAY [8] OF Text[50];VAR PurchCrMemoHeader@1001 : Record 124);
     BEGIN
       WITH PurchCrMemoHeader DO
@@ -470,6 +523,7 @@
           "Pay-to City","Pay-to Post Code","Pay-to County","Pay-to Country/Region Code");
     END;
 
+    [External]
     PROCEDURE PurchCrMemoShipTo@29(VAR AddrArray@1000 : ARRAY [8] OF Text[50];VAR PurchCrMemoHeader@1001 : Record 124);
     BEGIN
       WITH PurchCrMemoHeader DO
@@ -478,6 +532,7 @@
           "Ship-to City","Ship-to Post Code","Ship-to County","Ship-to Country/Region Code");
     END;
 
+    [External]
     PROCEDURE PurchShptBuyFrom@5800(VAR AddrArray@1000 : ARRAY [8] OF Text[50];VAR ReturnShptHeader@1001 : Record 6650);
     BEGIN
       WITH ReturnShptHeader DO
@@ -486,6 +541,7 @@
           "Buy-from City","Buy-from Post Code","Buy-from County","Buy-from Country/Region Code");
     END;
 
+    [External]
     PROCEDURE PurchShptPayTo@5801(VAR AddrArray@1000 : ARRAY [8] OF Text[50];VAR ReturnShptHeader@1001 : Record 6650);
     BEGIN
       WITH ReturnShptHeader DO
@@ -494,6 +550,7 @@
           "Pay-to City","Pay-to Post Code","Pay-to County","Pay-to Country/Region Code");
     END;
 
+    [External]
     PROCEDURE PurchShptShipTo@5802(VAR AddrArray@1000 : ARRAY [8] OF Text[50];VAR ReturnShptHeader@1001 : Record 6650);
     BEGIN
       WITH ReturnShptHeader DO
@@ -502,6 +559,7 @@
           "Ship-to City","Ship-to Post Code","Ship-to County","Ship-to Country/Region Code");
     END;
 
+    [External]
     PROCEDURE AltAddr@34(VAR AddrArray@1000 : ARRAY [8] OF Text[50];VAR Employee@1001 : Record 5200;VAR AlternativeAddr@1002 : Record 5201);
     BEGIN
       WITH AlternativeAddr DO
@@ -510,6 +568,7 @@
           "Address 2",City,"Post Code",County,"Country/Region Code");
     END;
 
+    [External]
     PROCEDURE Employee@33(VAR AddrArray@1000 : ARRAY [8] OF Text[50];VAR Employee@1001 : Record 5200);
     BEGIN
       WITH Employee DO
@@ -518,6 +577,7 @@
           City,"Post Code",County,"Country/Region Code");
     END;
 
+    [External]
     PROCEDURE EmployeeAltAddr@32(VAR AddrArray@1000 : ARRAY [8] OF Text[50];VAR Employee@1001 : Record 5200);
     VAR
       AlternativeAddr@1002 : Record 5201;
@@ -529,6 +589,7 @@
           "Address 2",City,"Post Code",County,"Country/Region Code");
     END;
 
+    [External]
     PROCEDURE VendBankAcc@37(VAR AddrArray@1000 : ARRAY [8] OF Text[50];VAR VendBankAcc@1001 : Record 288);
     BEGIN
       WITH VendBankAcc DO
@@ -537,6 +598,7 @@
           City,"Post Code",County,"Country/Region Code");
     END;
 
+    [External]
     PROCEDURE CustBankAcc@38(VAR AddrArray@1000 : ARRAY [8] OF Text[50];VAR CustBankAcc@1001 : Record 287);
     BEGIN
       WITH CustBankAcc DO
@@ -545,6 +607,7 @@
           City,"Post Code",County,"Country/Region Code");
     END;
 
+    [External]
     PROCEDURE RespCenter@40(VAR AddrArray@1000 : ARRAY [8] OF Text[50];VAR RespCenter@1001 : Record 5714);
     BEGIN
       WITH RespCenter DO
@@ -553,6 +616,7 @@
           City,"Post Code",County,"Country/Region Code");
     END;
 
+    [External]
     PROCEDURE TransferShptTransferFrom@35(VAR AddrArray@1000 : ARRAY [8] OF Text[50];VAR TransShptHeader@1001 : Record 5744);
     BEGIN
       WITH TransShptHeader DO
@@ -561,6 +625,7 @@
           "Transfer-from City","Transfer-from Post Code","Transfer-from County","Trsf.-from Country/Region Code");
     END;
 
+    [External]
     PROCEDURE TransferShptTransferTo@36(VAR AddrArray@1000 : ARRAY [8] OF Text[50];VAR TransShptHeader@1001 : Record 5744);
     BEGIN
       WITH TransShptHeader DO
@@ -569,6 +634,7 @@
           "Transfer-to City","Transfer-to Post Code","Transfer-to County","Trsf.-to Country/Region Code");
     END;
 
+    [External]
     PROCEDURE TransferRcptTransferFrom@41(VAR AddrArray@1000 : ARRAY [8] OF Text[50];VAR TransRcptHeader@1001 : Record 5746);
     BEGIN
       WITH TransRcptHeader DO
@@ -577,6 +643,7 @@
           "Transfer-from City","Transfer-from Post Code","Transfer-from County","Trsf.-from Country/Region Code");
     END;
 
+    [External]
     PROCEDURE TransferRcptTransferTo@39(VAR AddrArray@1000 : ARRAY [8] OF Text[50];VAR TransRcptHeader@1001 : Record 5746);
     BEGIN
       WITH TransRcptHeader DO
@@ -585,6 +652,7 @@
           "Transfer-to City","Transfer-to Post Code","Transfer-to County","Trsf.-to Country/Region Code");
     END;
 
+    [External]
     PROCEDURE TransferHeaderTransferFrom@43(VAR AddrArray@1000 : ARRAY [8] OF Text[50];VAR TransHeader@1001 : Record 5740);
     BEGIN
       WITH TransHeader DO
@@ -593,6 +661,7 @@
           "Transfer-from City","Transfer-from Post Code","Transfer-from County","Trsf.-from Country/Region Code");
     END;
 
+    [External]
     PROCEDURE TransferHeaderTransferTo@42(VAR AddrArray@1000 : ARRAY [8] OF Text[50];VAR TransHeader@1001 : Record 5740);
     BEGIN
       WITH TransHeader DO
@@ -601,11 +670,13 @@
           "Transfer-to City","Transfer-to Post Code","Transfer-to County","Trsf.-to Country/Region Code");
     END;
 
+    [External]
     PROCEDURE ContactAddr@45(VAR AddrArray@1000 : ARRAY [8] OF Text[50];VAR Cont@1001 : Record 5050);
     BEGIN
       ContactAddrAlt(AddrArray,Cont,Cont.ActiveAltAddress(WORKDATE),WORKDATE)
     END;
 
+    [External]
     PROCEDURE ContactAddrAlt@44(VAR AddrArray@1000 : ARRAY [8] OF Text[50];VAR Cont@1001 : Record 5050;AltAddressCode@1002 : Code[10];ActiveDate@1003 : Date);
     VAR
       RMSetup@1004 : Record 5079;
@@ -613,7 +684,12 @@
       ContAltAddr@1006 : Record 5051;
       CompanyAltAddressCode@1007 : Code[10];
       ContIdenticalAddress@1008 : Boolean;
+      Handled@1009 : Boolean;
     BEGIN
+      OnBeforeContactAddrAlt(AddrArray,Cont,AltAddressCode,ActiveDate,Handled);
+      IF Handled THEN
+        EXIT;
+
       RMSetup.GET;
 
       IF (Cont.Type = Cont.Type::Person) AND (Cont."Company No." <> '') THEN BEGIN
@@ -655,6 +731,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE ServiceOrderSellto@47(VAR AddrArray@1000 : ARRAY [8] OF Text[50];ServHeader@1001 : Record 5900);
     BEGIN
       WITH ServHeader DO
@@ -663,6 +740,7 @@
           City,"Post Code",County,"Country/Region Code");
     END;
 
+    [External]
     PROCEDURE ServiceOrderShipto@53(VAR AddrArray@1000 : ARRAY [8] OF Text[50];ServHeader@1001 : Record 5900);
     BEGIN
       WITH ServHeader DO
@@ -671,6 +749,7 @@
           "Ship-to City","Ship-to Post Code","Ship-to County","Ship-to Country/Region Code");
     END;
 
+    [External]
     PROCEDURE ServContractSellto@50(VAR AddrArray@1000 : ARRAY [8] OF Text[50];ServContract@1001 : Record 5965);
     BEGIN
       WITH ServContract DO BEGIN
@@ -681,6 +760,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE ServContractShipto@52(VAR AddrArray@1000 : ARRAY [8] OF Text[50];ServContract@1001 : Record 5965);
     BEGIN
       WITH ServContract DO BEGIN
@@ -693,6 +773,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE ServiceInvBillTo@49(VAR AddrArray@1000 : ARRAY [8] OF Text[50];VAR ServiceInvHeader@1001 : Record 5992);
     BEGIN
       WITH ServiceInvHeader DO
@@ -701,19 +782,23 @@
           "Bill-to City","Bill-to Post Code","Bill-to County","Bill-to Country/Region Code");
     END;
 
-    PROCEDURE ServiceInvShipTo@51(VAR AddrArray@1000 : ARRAY [8] OF Text[50];CustAddr@1002 : ARRAY [8] OF Text[50];VAR ServiceInvHeader@1001 : Record 5992) ShowShippingAddr : Boolean;
+    [External]
+    PROCEDURE ServiceInvShipTo@51(VAR AddrArray@1000 : ARRAY [8] OF Text[50];CustAddr@1002 : ARRAY [8] OF Text[50];VAR ServiceInvHeader@1001 : Record 5992) : Boolean;
     BEGIN
       WITH ServiceInvHeader DO BEGIN
         FormatAddr(
           AddrArray,"Ship-to Name","Ship-to Name 2","Ship-to Contact","Ship-to Address","Ship-to Address 2",
           "Ship-to City","Ship-to Post Code","Ship-to County","Ship-to Country/Region Code");
-        ShowShippingAddr := "Customer No." <> "Bill-to Customer No.";
+        IF "Customer No." <> "Bill-to Customer No." THEN
+          EXIT(TRUE);
         FOR i := 1 TO ARRAYLEN(AddrArray) DO
           IF AddrArray[i] <> CustAddr[i] THEN
-            ShowShippingAddr := TRUE;
+            EXIT(TRUE);
       END;
+      EXIT(FALSE);
     END;
 
+    [External]
     PROCEDURE ServiceShptShipTo@54(VAR AddrArray@1000 : ARRAY [8] OF Text[50];VAR ServiceShptHeader@1001 : Record 5990);
     BEGIN
       WITH ServiceShptHeader DO
@@ -722,6 +807,7 @@
           "Ship-to City","Ship-to Post Code","Ship-to County","Ship-to Country/Region Code");
     END;
 
+    [External]
     PROCEDURE ServiceShptSellTo@56(VAR AddrArray@1000 : ARRAY [8] OF Text[50];VAR ServiceShptHeader@1001 : Record 5990);
     BEGIN
       WITH ServiceShptHeader DO
@@ -730,19 +816,23 @@
           City,"Post Code",County,"Country/Region Code");
     END;
 
-    PROCEDURE ServiceShptBillTo@55(VAR AddrArray@1000 : ARRAY [8] OF Text[50];ShipToAddr@1002 : ARRAY [8] OF Text[50];VAR ServiceShptHeader@1001 : Record 5990) ShowCustAddr : Boolean;
+    [External]
+    PROCEDURE ServiceShptBillTo@55(VAR AddrArray@1000 : ARRAY [8] OF Text[50];ShipToAddr@1002 : ARRAY [8] OF Text[50];VAR ServiceShptHeader@1001 : Record 5990) : Boolean;
     BEGIN
       WITH ServiceShptHeader DO BEGIN
         FormatAddr(
           AddrArray,"Bill-to Name","Bill-to Name 2","Bill-to Contact","Bill-to Address","Bill-to Address 2",
           "Bill-to City","Bill-to Post Code","Bill-to County","Bill-to Country/Region Code");
-        ShowCustAddr := "Bill-to Customer No." <> "Customer No.";
+        IF "Bill-to Customer No." <> "Customer No." THEN
+          EXIT(TRUE);
         FOR i := 1 TO ARRAYLEN(AddrArray) DO
           IF ShipToAddr[i] <> AddrArray[i] THEN
-            ShowCustAddr := TRUE;
+            EXIT(TRUE);
       END;
+      EXIT(FALSE);
     END;
 
+    [External]
     PROCEDURE ServiceCrMemoBillTo@58(VAR AddrArray@1000 : ARRAY [8] OF Text[50];VAR ServiceCrMemoHeader@1001 : Record 5994);
     BEGIN
       WITH ServiceCrMemoHeader DO
@@ -751,19 +841,23 @@
           "Bill-to City","Bill-to Post Code","Bill-to County","Bill-to Country/Region Code");
     END;
 
-    PROCEDURE ServiceCrMemoShipTo@57(VAR AddrArray@1000 : ARRAY [8] OF Text[50];CustAddr@1002 : ARRAY [8] OF Text[50];VAR ServiceCrMemoHeader@1001 : Record 5994) ShowShippingAddr : Boolean;
+    [External]
+    PROCEDURE ServiceCrMemoShipTo@57(VAR AddrArray@1000 : ARRAY [8] OF Text[50];CustAddr@1002 : ARRAY [8] OF Text[50];VAR ServiceCrMemoHeader@1001 : Record 5994) : Boolean;
     BEGIN
       WITH ServiceCrMemoHeader DO BEGIN
         FormatAddr(
           AddrArray,"Ship-to Name","Ship-to Name 2","Ship-to Contact","Ship-to Address","Ship-to Address 2",
           "Ship-to City","Ship-to Post Code","Ship-to County","Ship-to Country/Region Code");
-        ShowShippingAddr := "Customer No." <> "Bill-to Customer No.";
+        IF "Customer No." <> "Bill-to Customer No." THEN
+          EXIT(TRUE);
         FOR i := 1 TO ARRAYLEN(AddrArray) DO
           IF AddrArray[i] <> CustAddr[i] THEN
-            ShowShippingAddr := TRUE;
+            EXIT(TRUE);
       END;
+      EXIT(FALSE);
     END;
 
+    [External]
     PROCEDURE ServiceHeaderSellTo@61(VAR AddrArray@1000 : ARRAY [8] OF Text[50];VAR ServiceHeader@1001 : Record 5900);
     BEGIN
       WITH ServiceHeader DO
@@ -772,6 +866,7 @@
           City,"Post Code",County,"Country/Region Code");
     END;
 
+    [External]
     PROCEDURE ServiceHeaderBillTo@60(VAR AddrArray@1000 : ARRAY [8] OF Text[50];VAR ServiceHeader@1001 : Record 5900);
     BEGIN
       WITH ServiceHeader DO
@@ -780,6 +875,7 @@
           "Bill-to City","Bill-to Post Code","Bill-to County","Bill-to Country/Region Code");
     END;
 
+    [External]
     PROCEDURE ServiceHeaderShipTo@59(VAR AddrArray@1000 : ARRAY [8] OF Text[50];VAR ServiceHeader@1001 : Record 5900);
     BEGIN
       WITH ServiceHeader DO
@@ -788,6 +884,7 @@
           "Ship-to City","Ship-to Post Code","Ship-to County","Ship-to Country/Region Code");
     END;
 
+    [External]
     PROCEDURE PostalBarCode@65(AddressType@1000 : Option) : Text[100];
     BEGIN
       IF AddressType = AddressType THEN
@@ -795,6 +892,7 @@
       EXIT('');
     END;
 
+    [External]
     PROCEDURE SalesHeaderArchBillTo@46(VAR AddrArray@1000 : ARRAY [8] OF Text[50];VAR SalesHeaderArch@1001 : Record 5107);
     BEGIN
       WITH SalesHeaderArch DO
@@ -803,7 +901,8 @@
           "Bill-to City","Bill-to Post Code","Bill-to County","Bill-to Country/Region Code");
     END;
 
-    PROCEDURE SalesHeaderArchShipTo@48(VAR AddrArray@1000 : ARRAY [8] OF Text[50];CustAddr@1002 : ARRAY [8] OF Text[50];VAR SalesHeaderArch@1001 : Record 5107) ShowShippingAddr : Boolean;
+    [External]
+    PROCEDURE SalesHeaderArchShipTo@48(VAR AddrArray@1000 : ARRAY [8] OF Text[50];CustAddr@1002 : ARRAY [8] OF Text[50];VAR SalesHeaderArch@1001 : Record 5107) : Boolean;
     VAR
       CountryRegion@1003 : Record 9;
       SellToCountry@1004 : Code[50];
@@ -812,15 +911,18 @@
         FormatAddr(
           AddrArray,"Ship-to Name","Ship-to Name 2","Ship-to Contact","Ship-to Address","Ship-to Address 2",
           "Ship-to City","Ship-to Post Code","Ship-to County","Ship-to Country/Region Code");
-        ShowShippingAddr := "Sell-to Customer No." <> "Bill-to Customer No.";
+        IF "Sell-to Customer No." <> "Bill-to Customer No." THEN
+          EXIT(TRUE);
         IF CountryRegion.GET("Sell-to Country/Region Code") THEN
           SellToCountry := CountryRegion.Name;
         FOR i := 1 TO ARRAYLEN(AddrArray) DO
           IF (AddrArray[i] <> CustAddr[i]) AND (AddrArray[i] <> '') AND (AddrArray[i] <> SellToCountry) THEN
-            ShowShippingAddr := TRUE;
+            EXIT(TRUE);
       END;
+      EXIT(FALSE);
     END;
 
+    [External]
     PROCEDURE PurchHeaderBuyFromArch@62(VAR AddrArray@1000 : ARRAY [8] OF Text[50];VAR PurchHeaderArch@1001 : Record 5109);
     BEGIN
       WITH PurchHeaderArch DO
@@ -829,6 +931,7 @@
           "Buy-from City","Buy-from Post Code","Buy-from County","Buy-from Country/Region Code");
     END;
 
+    [External]
     PROCEDURE PurchHeaderPayToArch@64(VAR AddrArray@1000 : ARRAY [8] OF Text[50];VAR PurchHeaderArch@1001 : Record 5109);
     BEGIN
       WITH PurchHeaderArch DO
@@ -837,6 +940,7 @@
           "Pay-to City","Pay-to Post Code","Pay-to County","Pay-to Country/Region Code");
     END;
 
+    [External]
     PROCEDURE PurchHeaderShipToArch@63(VAR AddrArray@1000 : ARRAY [8] OF Text[50];VAR PurchHeaderArch@1001 : Record 5109);
     BEGIN
       WITH PurchHeaderArch DO
@@ -853,74 +957,6 @@
           "Tax Office City","Tax Office Post Code","Tax Office County","Tax Office Country/Region Code");
     END;
 
-    PROCEDURE "####Fashion####"@5079200();
-    BEGIN
-    END;
-
-    PROCEDURE WhsShipmentAddr_FN@5079201(VAR AddrArray_P@5079200 : ARRAY [8] OF Text[50];WhsShipHeader_PT@5079201 : Record 7320;VAR CustAddrArray_P@1117300000 : ARRAY [8] OF Text[50]);
-    VAR
-      WhsShipLine_LT@5079202 : Record 7321;
-      SalesHeader_LT@5079203 : Record 36;
-      TransferHeader_LT@5079204 : Record 5740;
-    BEGIN
-      // Fashion...
-      CLEAR(AddrArray_P);
-      CLEAR(CustAddrArray_P);  //BEDAV CLI 29.08.16
-      WhsShipLine_LT.RESET;
-      WhsShipLine_LT.SETRANGE("No.",WhsShipHeader_PT."No.");
-      WhsShipLine_LT.SETFILTER("Source No.",'<>%1','');
-      IF WhsShipLine_LT.FINDFIRST THEN BEGIN
-        CASE WhsShipLine_LT."Source Document" OF
-          WhsShipLine_LT."Source Document"::"Sales Order" : BEGIN
-            SalesHeader_LT.GET(SalesHeader_LT."Document Type"::Order,WhsShipLine_LT."Source No.");
-
-            //BEDAV CLI 29.08.16 ...
-            //statt:
-            //SalesHeaderShipTo(AddrArray_P,SalesHeader_LT);
-            SalesHeaderShipTo(AddrArray_P,CustAddrArray_P,SalesHeader_LT);
-            //... BEDAV CLI 29.08.16
-
-          END;
-
-        //BEDAV SF 10.09.15...
-          WhsShipLine_LT."Source Document"::"Outbound Transfer" : BEGIN
-            TransferHeader_LT.GET(WhsShipLine_LT."Source No.");
-            TransferHeaderTransferTo(AddrArray_P,TransferHeader_LT);
-          END;
-        //...BEDAV SF 10.09.15
-        END;
-      END;
-      // ...Fashion
-    END;
-
-    PROCEDURE PackageShipToAddr_FN@5079202(VAR AddrArray@5079201 : ARRAY [8] OF Text[50];VAR PackageHeader_PT@5079200 : Record 5079415);
-    BEGIN
-      // Fashion...
-      WITH PackageHeader_PT DO
-        FormatAddr(
-          AddrArray,"Ship-to Name","Ship-to Name 2","Ship-to Contact","Ship-to Address","Ship-to Address 2",
-          "Ship-to City","Ship-to Post Code","Ship-to County","Ship-to Country/Region Code");
-      // ...Fashion
-    END;
-
-    PROCEDURE PostedWhseShipmentAddr_FN@5079203(VAR AddrArray@5079201 : ARRAY [8] OF Text[50];VAR PostedWhseShipmentHeader_PT@5079200 : Record 7322);
-    BEGIN
-      // Fashion ...
-      WITH PostedWhseShipmentHeader_PT DO
-        FormatAddr(
-          AddrArray,"Ship-to Name","Ship-to Name 2","Ship-to Contact","Ship-to Address","Ship-to Address 2",
-          "Ship-to City","Ship-to Post Code","Ship-to County","Ship-to Country/Region Code");
-      // ... Fashion
-    END;
-
-    PROCEDURE Location_FN@5079221(VAR AddrArray@5079200 : ARRAY [8] OF Text[50];VAR Location@5079201 : Record 14);
-    BEGIN
-      // Fashion BEDAV SF 25.05.16..
-      WITH Location DO
-        FormatAddr(AddrArray,Name,"Name 2",Contact,Address,"Address 2",City,"Post Code",County,"Country/Region Code");
-      // ...Fashion
-    END;
-
     LOCAL PROCEDURE SetCountyTextForDACH@1140001(VAR CountyText@1140000 : Text[50];County@1140001 : Text[50];CountryCode@1140002 : Code[10]);
     BEGIN
       CountyText := County;
@@ -928,6 +964,7 @@
         CountyText := '';
     END;
 
+    [External]
     PROCEDURE Reminder@67(VAR AddrArray@1000 : ARRAY [8] OF Text[50];VAR ReminderHeader@1001 : Record 295);
     BEGIN
       WITH ReminderHeader DO
@@ -935,6 +972,7 @@
           AddrArray,Name,"Name 2",Contact,Address,"Address 2",City,"Post Code",County,"Country/Region Code");
     END;
 
+    [External]
     PROCEDURE IssuedReminder@69(VAR AddrArray@1000 : ARRAY [8] OF Text[50];VAR IssuedReminderHeader@1001 : Record 297);
     BEGIN
       WITH IssuedReminderHeader DO
@@ -942,6 +980,7 @@
           AddrArray,Name,"Name 2",Contact,Address,"Address 2",City,"Post Code",County,"Country/Region Code");
     END;
 
+    [External]
     PROCEDURE FinanceChargeMemo@71(VAR AddrArray@1000 : ARRAY [8] OF Text[50];VAR FinanceChargeMemoHeader@1001 : Record 302);
     BEGIN
       WITH FinanceChargeMemoHeader DO
@@ -949,6 +988,7 @@
           AddrArray,Name,"Name 2",Contact,Address,"Address 2",City,"Post Code",County,"Country/Region Code");
     END;
 
+    [External]
     PROCEDURE IssuedFinanceChargeMemo@72(VAR AddrArray@1000 : ARRAY [8] OF Text[50];VAR IssuedFinChargeMemoHeader@1001 : Record 304);
     BEGIN
       WITH IssuedFinChargeMemoHeader DO
@@ -956,14 +996,17 @@
           AddrArray,Name,"Name 2",Contact,Address,"Address 2",City,"Post Code",County,"Country/Region Code");
     END;
 
+    [Integration]
+    LOCAL PROCEDURE OnBeforeContactAddrAlt@68(VAR AddrArray@1003 : ARRAY [8] OF Text[50];VAR Cont@1002 : Record 5050;AltAddressCode@1001 : Code[10];ActiveDate@1000 : Date;VAR Handled@1004 : Boolean);
     BEGIN
-    {
-      BEDAV SF 11.09.15 WhsShipmentAddr_FN --> Erw. um Transfers
-      BEDAV SF 25.05.16 Location_FN
-      BEDAV CLI 29.08.16 Fkt. WhsShipmentAddr_FN
-                         - Neue Variabale CustAddrArray_P
-                         - Funktionsaufruf SalesHeaderShipTo um Parameter CustAddrArray_P erweitert
-    }
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeFormatAddress@73(Country@1010 : Record 9;VAR AddrArray@1009 : ARRAY [8] OF Text[90];Name@1008 : Text[90];Name2@1007 : Text[90];Contact@1006 : Text[90];Addr@1005 : Text[50];Addr2@1004 : Text[50];City@1003 : Text[50];PostCode@1002 : Code[20];County@1001 : Text[50];CountryCode@1000 : Code[10];NameLineNo@1014 : Integer;Name2LineNo@1013 : Integer;AddrLineNo@1012 : Integer;Addr2LineNo@1011 : Integer;ContLineNo@1019 : Integer;PostCodeCityLineNo@1018 : Integer;CountyLineNo@1017 : Integer;CountryLineNo@1016 : Integer;VAR Handled@1015 : Boolean);
+    BEGIN
+    END;
+
+    BEGIN
     END.
   }
 }

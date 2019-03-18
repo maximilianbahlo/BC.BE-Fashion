@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=07.09.12;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW17.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -54,6 +54,7 @@
     VAR
       Text001@1000 : TextConst '@@@=The filter for the field <Field Number> <Field Name> already exists. Example: The filter for the field 15 Base Unit of Measure already exists.;DEU=Der Filter für das Feld ''%1 %2'' ist bereits vorhanden.;ENU=The filter for the field %1 %2 already exists.';
 
+    [External]
     PROCEDURE CheckDuplicateField@1(Field@1000 : Record 2000000041);
     VAR
       TableFilter@1001 : Record 9805;

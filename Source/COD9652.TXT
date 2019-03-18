@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=23.01.17;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00.00.15052;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -29,16 +29,13 @@
       RBFileName@1000 : Text;
       LoadModifiedDoc@1002 : Boolean;
     BEGIN
-      CustomReportLayout.CALCFIELDS(Layout);
-      CustomReportLayout.TESTFIELD(Layout);
+      CustomReportLayout.TestLayout;
 
       RBFileName := GetReportBuilderExe;
       IF RBFileName = '' THEN
         ERROR(NoReportBuilderPresentErr);
 
-      TempBlob.INIT;
-      TempBlob.Blob := CustomReportLayout.Layout;
-
+      CustomReportLayout.GetLayoutBlob(TempBlob);
       FileName := FileMgt.BLOBExport(TempBlob,'report.rdl',FALSE);
 
       Process := Process.Start(RBFileName,'"' + FileName + '"');
@@ -63,8 +60,11 @@
       FileName@1002 : Text;
       length@1001 : Integer;
       offset@1003 : Integer;
+      FileVersionMajor@1005 : Integer;
     BEGIN
       FileName := Registry.GetValue('HKEY_CLASSES_ROOT\MSReportBuilder_ReportFile_32\shell\Open\command','','');
+      IF (FileName = '') OR (FileName = 'null') THEN
+        ERROR(NoReportBuilderPresentErr);
       length := STRPOS(UPPERCASE(FileName),'.EXE');
       // Strip leading quotes if any
 
@@ -78,16 +78,23 @@
       END ELSE
         FileName := '';
 
-      FileVersion := FileVersion.GetVersionInfo(FileName);
-      IF FileVersion.ProductMajorPart >= 13 THEN BEGIN
+      IF FileName <> '' THEN BEGIN
+        FileVersion := FileVersion.GetVersionInfo(FileName);
+        FileVersionMajor := FileVersion.ProductMajorPart;
+      END ELSE
+        FileVersionMajor := 0;
+
+      // Report Builder 2016 (File version 14.*)
+      IF FileVersionMajor <> 14 THEN BEGIN
         FileName :=
-          Registry.GetValue('HKEY_LOCAL_MACHINE\SOFTWARE\WOW6432Node\Microsoft\Microsoft SQL Server\Report Builder 3.0','location','');
-        IF FileName <> '' THEN BEGIN
+          Registry.GetValue('HKEY_LOCAL_MACHINE\SOFTWARE\WOW6432Node\Microsoft\Microsoft SQL Server\Report Builder','location','');
+        IF (FileName <> '') OR (FileName <> 'null') THEN BEGIN
           FileName := FileName + '\MSReportBuilder.exe';
           FileVersion := FileVersion.GetVersionInfo(FileName);
-          IF FileVersion.ProductMajorPart >= 13 THEN
+          IF FileVersion.ProductMajorPart < 14 THEN
             FileName := '';
-        END;
+        END ELSE
+          FileName := '';
       END;
       EXIT(FileName);
     END;

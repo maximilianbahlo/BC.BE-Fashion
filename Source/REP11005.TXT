@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVDACH10.00;
+    Version List=NAVDACH11.00;
   }
   PROPERTIES
   {
@@ -112,7 +112,7 @@
                SourceExpr=Heading }
 
     { 1140006;2;Column  ;CompanyName         ;
-               SourceExpr=COMPANYNAME }
+               SourceExpr=COMPANYPROPERTY.DISPLAYNAME }
 
     { 1140012;2;Column  ;Heading2            ;
                SourceExpr=Heading2 }
@@ -243,6 +243,8 @@
       { 1140013;3;Field     ;
                   CaptionML=[DEU=Startdatum;
                              ENU=Starting Date];
+                  ToolTipML=[DEU=Gibt das Datum an, ab dem Informationen für den Bericht oder die Stapelverarbeitung verarbeitet werden.;
+                             ENU=Specifies the date from which the report or batch job processes information.];
                   ApplicationArea=#Basic,#Suite;
                   SourceExpr=StartDate }
 
@@ -250,6 +252,8 @@
                   Name=EndDateReq;
                   CaptionML=[DEU=Enddatum;
                              ENU=Ending Date];
+                  ToolTipML=[DEU=Gibt das letzte Datum an, für das der Bericht Daten enthält.;
+                             ENU=Specifies the last date that the report includes data for.];
                   ApplicationArea=#Basic,#Suite;
                   SourceExpr=EndDateReq }
 
@@ -257,6 +261,8 @@
                   Name=Selection;
                   CaptionML=[DEU=MwSt.-Posten einschließen;
                              ENU=Include VAT Entries];
+                  ToolTipML=[DEU=Gibt an, ob der Bericht MwSt.-Posten, die vor dem angegebenen Zeitraum angefallen sind, enthalten soll.;
+                             ENU=Specifies if you want to include VAT entries from before the specified time period in the report.];
                   OptionCaptionML=[DEU=Offen,Geschlossen,Offen und geschlossen;
                                    ENU=Open,Closed,Open and Closed];
                   ApplicationArea=#Basic,#Suite;
@@ -266,6 +272,8 @@
                   Name=PeriodSelection;
                   CaptionML=[DEU=MwSt.-Posten einschließen;
                              ENU=Include VAT Entries];
+                  ToolTipML=[DEU=Gibt an, ob der Bericht MwSt.-Posten, die vor dem angegebenen Zeitraum angefallen sind, enthalten soll.;
+                             ENU=Specifies if you want to include VAT entries from before the specified time period in the report.];
                   OptionCaptionML=[DEU=Vor und innerhalb Periode,Innerhalb Periode;
                                    ENU=Before and Within Period,Within Period];
                   ApplicationArea=#Basic,#Suite;
@@ -275,6 +283,8 @@
                   Name=PrintInIntegers;
                   CaptionML=[DEU=Auf ganze Zahlen runden;
                              ENU=Round to Whole Numbers];
+                  ToolTipML=[DEU=Gibt an, ob die im Bericht enthaltenen Beträge auf ganze Zahlen gerundet werden sollen.;
+                             ENU=Specifies if you want the amounts in the report to be rounded to whole numbers.];
                   ApplicationArea=#Basic,#Suite;
                   SourceExpr=PrintInIntegers }
 
@@ -282,6 +292,8 @@
                   Name=UseAmtsInAddCurr;
                   CaptionML=[DEU=Beträge in Berichtswährung ausgeben;
                              ENU=Show Amounts in Add. Reporting Currency];
+                  ToolTipML=[DEU=Gibt an, ob die Berichtsbeträge in der zusätzlichen Berichtswährung angezeigt werden sollen.;
+                             ENU=Specifies if you want report amounts to be shown in the additional reporting currency.];
                   ApplicationArea=#Basic,#Suite;
                   SourceExpr=UseAmtsInAddCurr;
                   MultiLine=Yes }
@@ -513,7 +525,7 @@
   RDLDATA
   {
     <?xml version="1.0" encoding="utf-8"?>
-<Report xmlns:rd="http://schemas.microsoft.com/SQLServer/reporting/reportdesigner" xmlns="http://schemas.microsoft.com/sqlserver/reporting/2010/01/reportdefinition">
+<Report xmlns="http://schemas.microsoft.com/sqlserver/reporting/2016/01/reportdefinition" xmlns:rd="http://schemas.microsoft.com/SQLServer/reporting/reportdesigner">
   <AutoRefresh>0</AutoRefresh>
   <DataSources>
     <DataSource Name="DataSource">

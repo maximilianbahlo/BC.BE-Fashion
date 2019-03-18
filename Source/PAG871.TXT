@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -31,6 +31,7 @@
                                      ENU=Create a search topic in Microsoft Social Engagement and paste the search topic ID or URL into the Search Topic ID field.] }
 
     { 4   ;3   ;Field     ;
+                ApplicationArea=#Advanced;
                 SourceExpr=SetupSearchTopicLbl;
                 Editable=FALSE;
                 OnDrillDown=BEGIN
@@ -42,6 +43,7 @@
     { 3   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Suchthema-ID an, die sich auf das in Microsoft Social Listening erstellte Suchthema bezieht.;
                            ENU=Specifies the Search Topic ID that refers to the search topic created in Microsoft Social Listening.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Search Topic" }
 
   }

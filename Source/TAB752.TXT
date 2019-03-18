@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=15.09.15;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW19.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -61,6 +61,7 @@
       NoOfJournalsCreated@1000 : Integer;
       Text000@1004 : TextConst 'DEU=Abrufen von Standard-Artikel Buchzeilen @1@@@@@@@;ENU=Getting Standard Item Journal Lines @1@@@@@@@';
 
+    [External]
     PROCEDURE Initialize@2(StdItemJnl@1000 : Record 752;JnlBatchName@1001 : Code[10]);
     BEGIN
       ItemJnlLine."Journal Template Name" := StdItemJnl."Journal Template Name";
@@ -74,6 +75,7 @@
       IF LastItemJnlLine.FINDLAST THEN;
     END;
 
+    [Internal]
     PROCEDURE CreateItemJnlFromStdJnl@1(StdItemJnl@1005 : Record 752;JnlBatchName@1003 : Code[10]);
     VAR
       StdItemJnlLine@1002 : Record 753;
@@ -116,6 +118,9 @@
 
       ItemJnlLine."Dimension Set ID" := StdItemJnlLine."Dimension Set ID";
       ItemJnlLine.INSERT(TRUE);
+
+      OnAfterCopyItemJnlFromStdJnl(ItemJnlLine);
+
       LastItemJnlLine := ItemJnlLine;
     END;
 
@@ -134,6 +139,11 @@
         WindowUpdateDateTime := CURRENTDATETIME;
         Window.UPDATE(1,ROUND(NoOfJournalsCreated / NoOfJournalsToBeCreated * 10000,1));
       END;
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterCopyItemJnlFromStdJnl@13(VAR ItemJournalLine@1000 : Record 83);
+    BEGIN
     END;
 
     BEGIN

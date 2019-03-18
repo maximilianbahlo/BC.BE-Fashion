@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -20,6 +20,7 @@
       ItemTrackingMgt@1001 : Codeunit 6500;
       Text001@1002 : TextConst 'DEU=%1 entspricht nicht der in der Artikelverfolgung definierten Menge.;ENU=The %1 does not match the quantity defined in item tracking.';
 
+    [External]
     PROCEDURE CheckTrackingSpecification@46(ServHeader@1002 : Record 5900;VAR ServLine@1019 : Record 5902);
     VAR
       ServLineToCheck@1000 : Record 5902;
@@ -38,7 +39,7 @@
       SNRequired@1011 : Boolean;
       LotRequired@1012 : Boolean;
       SNInfoRequired@1013 : Boolean;
-      LotInfoReguired@1014 : Boolean;
+      LotInfoRequired@1014 : Boolean;
       CheckServLine@1008 : Boolean;
     BEGIN
       // if a SalesLine is posted with ItemTracking then the whole quantity of
@@ -75,10 +76,10 @@
               SNRequired,
               LotRequired,
               SNInfoRequired,
-              LotInfoReguired);
-            CheckServLine := (SNRequired = FALSE) AND (LotRequired = FALSE);
+              LotInfoRequired);
+            CheckServLine := NOT SNRequired AND NOT LotRequired;
             IF CheckServLine THEN
-              CheckServLine := GetTrackingQuantities(ServLineToCheck,0,TrackingQtyToHandle,TrackingQtyHandled);
+              CheckServLine := CheckTrackingExists(ServLineToCheck);
           END ELSE
             CheckServLine := FALSE;
 
@@ -86,7 +87,7 @@
           TrackingQtyHandled := 0;
 
           IF CheckServLine THEN BEGIN
-            GetTrackingQuantities(ServLineToCheck,1,TrackingQtyToHandle,TrackingQtyHandled);
+            GetTrackingQuantities(ServLineToCheck,TrackingQtyToHandle,TrackingQtyHandled);
             TrackingQtyToHandle := TrackingQtyToHandle * SignFactor;
             TrackingQtyHandled := TrackingQtyHandled * SignFactor;
             ServLineQtyToHandle := ServLineToCheck."Qty. to Ship (Base)";
@@ -100,60 +101,52 @@
       END;
     END;
 
-    LOCAL PROCEDURE GetTrackingQuantities@47(ServLine@1000 : Record 5902;FunctionType@1002 : 'CheckTrackingExists,GetQty';VAR TrackingQtyToHandle@1003 : Decimal;VAR TrackingQtyHandled@1005 : Decimal) : Boolean;
+    LOCAL PROCEDURE CheckTrackingExists@7(ServLine@1000 : Record 5902) : Boolean;
     VAR
       TrackingSpecification@1004 : Record 336;
       ReservEntry@1001 : Record 337;
     BEGIN
-      WITH TrackingSpecification DO BEGIN
-        SETCURRENTKEY("Source ID","Source Type","Source Subtype","Source Batch Name",
-          "Source Prod. Order Line","Source Ref. No.");
-        SETRANGE("Source Type",DATABASE::"Service Line");
-        SETRANGE("Source Subtype",ServLine."Document Type");
-        SETRANGE("Source ID",ServLine."Document No.");
-        SETRANGE("Source Batch Name",'');
-        SETRANGE("Source Prod. Order Line",0);
-        SETRANGE("Source Ref. No.",ServLine."Line No.");
-      END;
-      WITH ReservEntry DO BEGIN
-        SETCURRENTKEY(
-          "Source ID","Source Ref. No.","Source Type","Source Subtype",
-          "Source Batch Name","Source Prod. Order Line");
-        SETRANGE("Source ID",ServLine."Document No.");
-        SETRANGE("Source Ref. No.",ServLine."Line No.");
-        SETRANGE("Source Type",DATABASE::"Service Line");
-        SETRANGE("Source Subtype",ServLine."Document Type");
-        SETRANGE("Source Batch Name",'');
-        SETRANGE("Source Prod. Order Line",0);
-      END;
+      TrackingSpecification.SetSourceFilter(
+        DATABASE::"Service Line",ServLine."Document Type",ServLine."Document No.",ServLine."Line No.",TRUE);
+      TrackingSpecification.SetSourceFilter2('',0);
+      ReservEntry.SetSourceFilter(
+        DATABASE::"Service Line",ServLine."Document Type",ServLine."Document No.",ServLine."Line No.",TRUE);
+      ReservEntry.SetSourceFilter2('',0);
 
-      CASE FunctionType OF
-        FunctionType::CheckTrackingExists:
-          BEGIN
-            TrackingSpecification.SETRANGE(Correction,FALSE);
-            IF NOT TrackingSpecification.ISEMPTY THEN
-              EXIT(TRUE);
-            ReservEntry.SETFILTER("Serial No.",'<>%1','');
-            IF NOT ReservEntry.ISEMPTY THEN
-              EXIT(TRUE);
-            ReservEntry.SETRANGE("Serial No.");
-            ReservEntry.SETFILTER("Lot No.",'<>%1','');
-            IF NOT ReservEntry.ISEMPTY THEN
-              EXIT(TRUE);
-          END;
-        FunctionType::GetQty:
-          BEGIN
-            TrackingSpecification.CALCSUMS("Quantity Handled (Base)");
-            TrackingQtyHandled := TrackingSpecification."Quantity Handled (Base)";
-            IF ReservEntry.FINDSET THEN
-              REPEAT
-                IF ReservEntry.TrackingExists THEN
-                  TrackingQtyToHandle := TrackingQtyToHandle + ReservEntry."Qty. to Handle (Base)";
-              UNTIL ReservEntry.NEXT = 0;
-          END;
-      END;
+      TrackingSpecification.SETRANGE(Correction,FALSE);
+      IF NOT TrackingSpecification.ISEMPTY THEN
+        EXIT(TRUE);
+      ReservEntry.SETFILTER("Serial No.",'<>%1','');
+      IF NOT ReservEntry.ISEMPTY THEN
+        EXIT(TRUE);
+      ReservEntry.SETRANGE("Serial No.");
+      ReservEntry.SETFILTER("Lot No.",'<>%1','');
+      IF NOT ReservEntry.ISEMPTY THEN
+        EXIT(TRUE);
     END;
 
+    LOCAL PROCEDURE GetTrackingQuantities@47(ServLine@1000 : Record 5902;VAR TrackingQtyToHandle@1003 : Decimal;VAR TrackingQtyHandled@1005 : Decimal);
+    VAR
+      TrackingSpecification@1004 : Record 336;
+      ReservEntry@1001 : Record 337;
+    BEGIN
+      TrackingSpecification.SetSourceFilter(
+        DATABASE::"Service Line",ServLine."Document Type",ServLine."Document No.",ServLine."Line No.",TRUE);
+      TrackingSpecification.SetSourceFilter2('',0);
+      TrackingSpecification.CALCSUMS("Quantity Handled (Base)");
+      TrackingQtyHandled := TrackingSpecification."Quantity Handled (Base)";
+
+      ReservEntry.SetSourceFilter(
+        DATABASE::"Service Line",ServLine."Document Type",ServLine."Document No.",ServLine."Line No.",TRUE);
+      ReservEntry.SetSourceFilter2('',0);
+      IF ReservEntry.FINDSET THEN
+        REPEAT
+          IF ReservEntry.TrackingExists THEN
+            TrackingQtyToHandle := TrackingQtyToHandle + ReservEntry."Qty. to Handle (Base)";
+        UNTIL ReservEntry.NEXT = 0;
+    END;
+
+    [External]
     PROCEDURE SaveInvoiceSpecification@24(VAR TempInvoicingSpecification@1000 : TEMPORARY Record 336;VAR TempTrackingSpecification@1001 : Record 336);
     BEGIN
       TempInvoicingSpecification.RESET;
@@ -168,6 +161,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE InsertTrackingSpecification@48(VAR ServHeader@1002 : Record 5900;VAR TempTrackingSpecification@1001 : Record 336);
     VAR
       TrackingSpecification@1000 : Record 336;
@@ -191,6 +185,7 @@
       ReserveServLine.UpdateItemTrackingAfterPosting(ServHeader);
     END;
 
+    [External]
     PROCEDURE InsertTempHandlngSpecification@5(SrcType@1005 : Integer;VAR ServLine@1003 : Record 5902;VAR TempHandlingSpecification@1000 : Record 336;VAR TempTrackingSpecification@1001 : Record 336;VAR TempTrackingSpecificationInv@1002 : Record 336;QtyToInvoiceNonZero@1004 : Boolean);
     BEGIN
       WITH ServLine DO BEGIN
@@ -212,16 +207,19 @@
       END;
     END;
 
+    [External]
     PROCEDURE RetrieveInvoiceSpecification@1(VAR ServLine@1000 : Record 5902;VAR TempInvoicingSpecification@1001 : Record 336;Consume@1002 : Boolean) Ok : Boolean;
     BEGIN
       Ok := ReserveServLine.RetrieveInvoiceSpecification(ServLine,TempInvoicingSpecification,Consume);
     END;
 
+    [External]
     PROCEDURE DeleteInvoiceSpecFromHeader@2(VAR ServHeader@1000 : Record 5900);
     BEGIN
       ReserveServLine.DeleteInvoiceSpecFromHeader(ServHeader);
     END;
 
+    [External]
     PROCEDURE InsertShptEntryRelation@38(VAR ServiceShptLine@1002 : Record 5991;VAR TempHandlingSpecification@1003 : Record 336;VAR TempTrackingSpecificationInv@1000 : Record 336;ItemLedgShptEntryNo@1004 : Integer) : Integer;
     VAR
       ItemEntryRelation@1001 : Record 6507;
@@ -238,10 +236,7 @@
       TempHandlingSpecification.RESET;
       IF TempHandlingSpecification.FIND('-') THEN BEGIN
         REPEAT
-          ItemEntryRelation.INIT;
-          ItemEntryRelation."Item Entry No." := TempHandlingSpecification."Entry No.";
-          ItemEntryRelation."Serial No." := TempHandlingSpecification."Serial No.";
-          ItemEntryRelation."Lot No." := TempHandlingSpecification."Lot No.";
+          ItemEntryRelation.InitFromTrackingSpec(TempHandlingSpecification);
           ItemEntryRelation.TransferFieldsServShptLine(ServiceShptLine);
           ItemEntryRelation.INSERT;
         UNTIL TempHandlingSpecification.NEXT = 0;
@@ -251,6 +246,7 @@
       EXIT(ItemLedgShptEntryNo);
     END;
 
+    [External]
     PROCEDURE InsertValueEntryRelation@40(VAR TempValueEntryRelation@1001 : Record 6508);
     VAR
       ValueEntryRelation@1000 : Record 6508;
@@ -265,11 +261,13 @@
       END;
     END;
 
+    [External]
     PROCEDURE TransServLineToItemJnlLine@3(VAR ServiceLine@1000 : Record 5902;VAR ItemJnlLine@1001 : Record 83;QtyToBeShippedBase@1002 : Decimal;VAR CheckApplFromItemEntry@1003 : Boolean);
     BEGIN
       ReserveServLine.TransServLineToItemJnlLine(ServiceLine,ItemJnlLine,QtyToBeShippedBase,CheckApplFromItemEntry);
     END;
 
+    [External]
     PROCEDURE TransferReservToItemJnlLine@32(VAR ServiceLine@1000 : Record 5902;VAR ItemJnlLine@1001 : Record 83;QtyToBeShippedBase@1002 : Decimal;VAR CheckApplFromItemEntry@1004 : Boolean);
     BEGIN
       IF QtyToBeShippedBase = 0 THEN
@@ -279,11 +277,13 @@
         ServiceLine,ItemJnlLine,QtyToBeShippedBase,CheckApplFromItemEntry)
     END;
 
+    [External]
     PROCEDURE SplitWhseJnlLine@4(VAR TempWhseJnlLine@1000 : Record 7311;VAR TempWhseJnlLine2@1001 : Record 7311;VAR TempTrackingSpecification@1002 : Record 336;ToTransfer@1003 : Boolean);
     BEGIN
       ItemTrackingMgt.SplitWhseJnlLine(TempWhseJnlLine,TempWhseJnlLine2,TempTrackingSpecification,ToTransfer);
     END;
 
+    [External]
     PROCEDURE AdjustQuantityRounding@6(RemQtyToBeInvoiced@1000 : Decimal;QtyToBeInvoiced@1001 : Decimal;RemQtyToBeInvoicedBase@1002 : Decimal;QtyToBeInvoicedBase@1003 : Decimal);
     BEGIN
       ItemTrackingMgt.AdjustQuantityRounding(

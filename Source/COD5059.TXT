@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=15.09.15;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW19.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -59,7 +59,8 @@
       END;
     END;
 
-    PROCEDURE GetQuestionnaire@2() : Code[10];
+    [External]
+    PROCEDURE GetQuestionnaire@2() : Code[20];
     VAR
       ProfileQuestnHeader@1000 : Record 5087;
     BEGIN
@@ -73,7 +74,8 @@
       EXIT(ProfileQuestnHeader.Code);
     END;
 
-    PROCEDURE ProfileQuestionnaireAllowed@4(Cont@1000 : Record 5050;ProfileQuestnHeaderCode@1001 : Code[10]) : Code[10];
+    [External]
+    PROCEDURE ProfileQuestionnaireAllowed@4(Cont@1000 : Record 5050;ProfileQuestnHeaderCode@1001 : Code[20]) : Code[20];
     BEGIN
       FindLegalProfileQuestionnaire(Cont);
 
@@ -85,7 +87,8 @@
       ERROR(Text001);
     END;
 
-    PROCEDURE ShowContactQuestionnaireCard@7(Cont@1000 : Record 5050;ProfileQuestnLineCode@1002 : Code[10];ProfileQuestnLineLineNo@1004 : Integer);
+    [External]
+    PROCEDURE ShowContactQuestionnaireCard@7(Cont@1000 : Record 5050;ProfileQuestnLineCode@1002 : Code[20];ProfileQuestnLineLineNo@1004 : Integer);
     VAR
       ProfileQuestnLine@1003 : Record 5088;
       ContProfileAnswers@1001 : Page 5114;
@@ -98,13 +101,15 @@
       ContProfileAnswers.RUNMODAL;
     END;
 
-    PROCEDURE CheckName@10(CurrentQuestionsChecklistCode@1000 : Code[10];VAR Cont@1001 : Record 5050);
+    [External]
+    PROCEDURE CheckName@10(CurrentQuestionsChecklistCode@1000 : Code[20];VAR Cont@1001 : Record 5050);
     BEGIN
       FindLegalProfileQuestionnaire(Cont);
       ProfileQuestnHeaderTemp.GET(CurrentQuestionsChecklistCode);
     END;
 
-    PROCEDURE SetName@6(ProfileQuestnHeaderCode@1000 : Code[10];VAR ProfileQuestnLine@1001 : Record 5088;ContactProfileAnswerLine@1002 : Integer);
+    [External]
+    PROCEDURE SetName@6(ProfileQuestnHeaderCode@1000 : Code[20];VAR ProfileQuestnLine@1001 : Record 5088;ContactProfileAnswerLine@1002 : Integer);
     BEGIN
       ProfileQuestnLine.FILTERGROUP := 2;
       ProfileQuestnLine.SETRANGE("Profile Questionnaire Code",ProfileQuestnHeaderCode);
@@ -113,7 +118,8 @@
         IF ProfileQuestnLine.FIND('-') THEN;
     END;
 
-    PROCEDURE LookupName@8(VAR ProfileQuestnHeaderCode@1000 : Code[10];VAR ProfileQuestnLine@1001 : Record 5088;VAR Cont@1002 : Record 5050);
+    [External]
+    PROCEDURE LookupName@8(VAR ProfileQuestnHeaderCode@1000 : Code[20];VAR ProfileQuestnLine@1001 : Record 5088;VAR Cont@1002 : Record 5050);
     BEGIN
       COMMIT;
       FindLegalProfileQuestionnaire(Cont);
@@ -126,6 +132,7 @@
       SetName(ProfileQuestnHeaderCode,ProfileQuestnLine,0);
     END;
 
+    [External]
     PROCEDURE ShowAnswerPoints@1(CurrProfileQuestnLine@1000 : Record 5088);
     BEGIN
       CurrProfileQuestnLine.SETRANGE("Profile Questionnaire Code",CurrProfileQuestnLine."Profile Questionnaire Code");

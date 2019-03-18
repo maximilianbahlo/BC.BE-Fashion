@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -32,8 +32,7 @@
       ItemTrackingMgt.RetrieveAppliedExpirationDate(TempItemLedgEntry);
       TempItemLedgEntry2 := TempItemLedgEntry;
       TempItemLedgEntry.RESET;
-      TempItemLedgEntry.SETRANGE("Serial No.",TempItemLedgEntry2."Serial No.");
-      TempItemLedgEntry.SETRANGE("Lot No.",TempItemLedgEntry2."Lot No.");
+      TempItemLedgEntry.SetTrackingFilter(TempItemLedgEntry2."Serial No.",TempItemLedgEntry2."Lot No.");
       TempItemLedgEntry.SETRANGE("Warranty Date",TempItemLedgEntry2."Warranty Date");
       TempItemLedgEntry.SETRANGE("Expiration Date",TempItemLedgEntry2."Expiration Date");
       IF TempItemLedgEntry.FINDFIRST THEN BEGIN
@@ -47,6 +46,7 @@
       TempItemLedgEntry.RESET;
     END;
 
+    [External]
     PROCEDURE CollectItemTrkgPerPostedDocLine@74(VAR TempReservEntry@1000 : TEMPORARY Record 337;VAR TempItemLedgEntry@1001 : TEMPORARY Record 32;FromPurchase@1002 : Boolean;DocNo@1003 : Code[20];LineNo@1004 : Integer);
     VAR
       ItemLedgEntry@1006 : Record 32;
@@ -76,6 +76,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE CopyItemLedgerEntriesToTemp@72(VAR TempItemLedgEntry@1000 : TEMPORARY Record 32;VAR FromItemLedgEntry@1003 : Record 32);
     BEGIN
       TempItemLedgEntry.RESET;
@@ -124,37 +125,14 @@
         UNTIL TempItemLedgEntry.NEXT = 0;
     END;
 
-    LOCAL PROCEDURE FilterReservEntries@68(VAR ReservEntry@1002 : Record 337;Type@1010 : Integer;Subtype@1009 : Integer;ID@1008 : Code[20];BatchName@1007 : Code[10];ProdOrderLine@1006 : Integer;RefNo@1005 : Integer);
-    BEGIN
-      ReservEntry.SETCURRENTKEY("Source ID","Source Ref. No.","Source Type","Source Subtype","Source Batch Name",
-        "Source Prod. Order Line","Reservation Status","Shipment Date","Expected Receipt Date");
-      ReservEntry.SETRANGE("Source ID",ID);
-      ReservEntry.SETRANGE("Source Ref. No.",RefNo);
-      ReservEntry.SETRANGE("Source Type",Type);
-      ReservEntry.SETRANGE("Source Subtype",Subtype);
-      ReservEntry.SETRANGE("Source Batch Name",BatchName);
-      ReservEntry.SETRANGE("Source Prod. Order Line",ProdOrderLine);
-    END;
-
-    LOCAL PROCEDURE FilterTrackingEntries@67(VAR TrackingSpec@1002 : Record 336;Type@1008 : Integer;Subtype@1007 : Integer;ID@1006 : Code[20];BatchName@1005 : Code[10];ProdOrderLine@1004 : Integer;RefNo@1003 : Integer);
-    BEGIN
-      TrackingSpec.SETCURRENTKEY("Source ID","Source Type","Source Subtype","Source Batch Name",
-        "Source Prod. Order Line","Source Ref. No.");
-      TrackingSpec.SETRANGE("Source ID",ID);
-      TrackingSpec.SETRANGE("Source Type",Type);
-      TrackingSpec.SETRANGE("Source Subtype",Subtype);
-      TrackingSpec.SETRANGE("Source Batch Name",BatchName);
-      TrackingSpec.SETRANGE("Source Prod. Order Line",ProdOrderLine);
-      TrackingSpec.SETRANGE("Source Ref. No.",RefNo);
-    END;
-
     LOCAL PROCEDURE FindReservEntries@62(VAR TempTrackingSpecBuffer@1002 : TEMPORARY Record 336;Type@1010 : Integer;Subtype@1009 : Integer;ID@1008 : Code[20];BatchName@1007 : Code[10];ProdOrderLine@1006 : Integer;RefNo@1005 : Integer;Description@1004 : Text[50]);
     VAR
       ReservEntry@1001 : Record 337;
     BEGIN
       // finds Item Tracking for Quote, Order, Invoice, Credit Memo, Return Order
 
-      FilterReservEntries(ReservEntry,Type,Subtype,ID,BatchName,ProdOrderLine,RefNo);
+      ReservEntry.SetSourceFilter(Type,Subtype,ID,RefNo,TRUE);
+      ReservEntry.SetSourceFilter2(BatchName,ProdOrderLine);
       IF ReservEntry.FINDSET THEN
         REPEAT
           IF ReservEntry.TrackingExists THEN
@@ -170,7 +148,8 @@
     BEGIN
       // finds Item Tracking for Quote, Order, Invoice, Credit Memo, Return Order when shipped/received
 
-      FilterTrackingEntries(TrackingSpec,Type,Subtype,ID,BatchName,ProdOrderLine,RefNo);
+      TrackingSpec.SetSourceFilter(Type,Subtype,ID,RefNo,TRUE);
+      TrackingSpec.SetSourceFilter2(BatchName,ProdOrderLine);
       IF TrackingSpec.FINDSET THEN
         REPEAT
           IF TrackingSpec.TrackingExists THEN
@@ -221,21 +200,12 @@
       TempTrackingSpecBuffer.Correction := Correction;
     END;
 
-    LOCAL PROCEDURE ItemTrackingExistsInBuffer@65(VAR TempTrackingSpecBuffer@1008 : TEMPORARY Record 336;Type@1006 : Integer;Subtype@1005 : Integer;ID@1004 : Code[20];BatchName@1003 : Code[10];ProdOrderLine@1002 : Integer;RefNo@1001 : Integer;LN@1000 : Code[20];SN@1007 : Code[20]) : Boolean;
+    LOCAL PROCEDURE ItemTrackingExistsInBuffer@65(VAR TempTrackingSpecBuffer@1008 : TEMPORARY Record 336;Type@1006 : Integer;Subtype@1005 : Integer;ID@1004 : Code[20];BatchName@1003 : Code[10];ProdOrderLine@1002 : Integer;RefNo@1001 : Integer;LotNo@1000 : Code[20];SerialNo@1007 : Code[20]) : Boolean;
     BEGIN
       // searches after existing record in TempTrackingSpecBuffer
-
-      TempTrackingSpecBuffer.SETCURRENTKEY("Source ID","Source Type","Source Subtype",
-        "Source Batch Name","Source Prod. Order Line","Source Ref. No.");
-      TempTrackingSpecBuffer.SETRANGE("Source ID",ID);
-      TempTrackingSpecBuffer.SETRANGE("Source Type",Type);
-      TempTrackingSpecBuffer.SETRANGE("Source Subtype",Subtype);
-      TempTrackingSpecBuffer.SETRANGE("Source Batch Name",BatchName);
-      TempTrackingSpecBuffer.SETRANGE("Source Prod. Order Line",ProdOrderLine);
-      TempTrackingSpecBuffer.SETRANGE("Source Ref. No.",RefNo);
-      TempTrackingSpecBuffer.SETRANGE("Serial No.",SN);
-      TempTrackingSpecBuffer.SETRANGE("Lot No.",LN);
-
+      TempTrackingSpecBuffer.SetSourceFilter(Type,Subtype,ID,RefNo,TRUE);
+      TempTrackingSpecBuffer.SetSourceFilter2(BatchName,ProdOrderLine);
+      TempTrackingSpecBuffer.SetTrackingFilter(SerialNo,LotNo);
       IF NOT TempTrackingSpecBuffer.ISEMPTY THEN BEGIN
         TempTrackingSpecBuffer.FINDFIRST;
         EXIT(TRUE);
@@ -243,12 +213,11 @@
       EXIT(FALSE);
     END;
 
+    [External]
     PROCEDURE RetrieveDocumentItemTracking@82(VAR TempTrackingSpecBuffer@1003 : TEMPORARY Record 336;SourceID@1000 : Code[20];SourceType@1001 : Integer;SourceSubType@1002 : Option) : Integer;
     BEGIN
       // retrieves Item Tracking for Purchase Header, Sales Header, Sales Shipment Header, Sales Invoice Header
-
       TempTrackingSpecBuffer.DELETEALL;
-
       CASE SourceType OF
         DATABASE::"Purchase Header":
           RetrieveTrackingPurchase(TempTrackingSpecBuffer,SourceID,SourceSubType);
@@ -267,7 +236,6 @@
         ELSE
           ERROR(TableNotSupportedErr,SourceType);
       END;
-
       TempTrackingSpecBuffer.RESET;
       EXIT(TempTrackingSpecBuffer.COUNT);
     END;
@@ -279,7 +247,6 @@
       SignFactor@1000 : Integer;
     BEGIN
       // retrieves a data set of Item Ledger Entries (Posted Shipments/Receipts)
-
       ItemEntryRelation.SETCURRENTKEY("Source ID","Source Type");
       ItemEntryRelation.SETRANGE("Source Type",Type);
       ItemEntryRelation.SETRANGE("Source Subtype",Subtype);
@@ -305,7 +272,6 @@
       SignFactor@1001 : Integer;
     BEGIN
       // retrieves a data set of Item Ledger Entries (Posted Invoices)
-
       ValueEntryRelation.SETCURRENTKEY("Source RowId");
       ValueEntryRelation.SETRANGE("Source RowId",InvoiceRowID);
       IF ValueEntryRelation.FIND('-') THEN BEGIN
@@ -503,11 +469,13 @@
       END;
     END;
 
+    [External]
     PROCEDURE SetRetrieveAsmItemTracking@103(RetrieveAsmItemTracking2@1000 : Boolean);
     BEGIN
       RetrieveAsmItemTracking := RetrieveAsmItemTracking2;
     END;
 
+    [External]
     PROCEDURE ShowItemTrackingForInvoiceLine@12(InvoiceRowID@1000 : Text[250]) : Boolean;
     VAR
       TempItemLedgEntry@1007 : TEMPORARY Record 32;
@@ -520,6 +488,7 @@
       EXIT(FALSE);
     END;
 
+    [External]
     PROCEDURE ShowItemTrackingForMasterData@25(SourceType@1001 : ' ,Customer,Vendor,Item';SourceNo@1002 : Code[20];ItemNo@1005 : Code[20];VariantCode@1009 : Code[20];SerialNo@1007 : Code[20];LotNo@1008 : Code[20];LocationCode@1010 : Code[10]);
     VAR
       ItemLedgEntry@1003 : Record 32;
@@ -563,6 +532,7 @@
       PAGE.RUNMODAL(PAGE::"Item Tracking Entries",TempItemLedgEntry);
     END;
 
+    [External]
     PROCEDURE ShowItemTrackingForProdOrderComp@39(Type@1009 : Integer;ID@1007 : Code[20];ProdOrderLine@1002 : Integer;RefNo@1001 : Integer) : Boolean;
     VAR
       ItemLedgEntry@1003 : Record 32;
@@ -604,6 +574,7 @@
       EXIT(TRUE);
     END;
 
+    [External]
     PROCEDURE ShowItemTrackingForShptRcptLine@10(Type@1005 : Integer;Subtype@1004 : Integer;ID@1003 : Code[20];BatchName@1002 : Code[10];ProdOrderLine@1001 : Integer;RefNo@1000 : Integer) : Boolean;
     VAR
       TempItemLedgEntry@1007 : TEMPORARY Record 32;

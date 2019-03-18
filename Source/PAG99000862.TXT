@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=21.12.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00.00.19846;
   }
   PROPERTIES
   {
@@ -31,6 +31,9 @@
       { 7       ;3   ;Action    ;
                       CaptionML=[DEU=Ereignis;
                                  ENU=Event];
+                      ToolTipML=[DEU=Zeigt an, wie sich die tatsächliche und voraussichtliche verfügbare Menge eines Artikels im Laufe der Zeit gemäß den Angebots- und Nachfrageereignissen entwickelt.;
+                                 ENU=View how the actual and the projected available balance of an item will develop over time according to supply and demand events.];
+                      ApplicationArea=#Advanced;
                       Image=Event;
                       OnAction=BEGIN
                                  ItemAvailFormsMgt.ShowItemAvailFromPlanningComp(Rec,ItemAvailFormsMgt.ByEvent);
@@ -39,6 +42,9 @@
       { 15      ;3   ;Action    ;
                       CaptionML=[DEU=&Periode;
                                  ENU=&Period];
+                      ToolTipML=[DEU=Anzeigen, wie sich tatsächlicher und voraussichtlicher Verfügbarkeitssaldo eines Artikels im Lauf der Zeit entwickeln.;
+                                 ENU=View how the actual and the projected available balance of an item will develop over time.];
+                      ApplicationArea=#Planning;
                       Image=Period;
                       OnAction=BEGIN
                                  ItemAvailFormsMgt.ShowItemAvailFromPlanningComp(Rec,ItemAvailFormsMgt.ByPeriod);
@@ -47,6 +53,9 @@
       { 20      ;3   ;Action    ;
                       CaptionML=[DEU=&Variante;
                                  ENU=&Variant];
+                      ToolTipML=[DEU=Alle ggf. vorhandenen Varianten eines Artikels anzeigen.;
+                                 ENU=View any variants that exist for the item.];
+                      ApplicationArea=#Advanced;
                       Image=ItemVariant;
                       OnAction=BEGIN
                                  ItemAvailFormsMgt.ShowItemAvailFromPlanningComp(Rec,ItemAvailFormsMgt.ByVariant);
@@ -56,6 +65,9 @@
                       AccessByPermission=TableData 14=R;
                       CaptionML=[DEU=&Lagerort;
                                  ENU=&Location];
+                      ToolTipML=[DEU=Zeigt detaillierte Informationen über den Lagerort, an dem die Komponente vorhanden ist.;
+                                 ENU=View detailed information about the location where the component exists.];
+                      ApplicationArea=#Location;
                       Image=Warehouse;
                       OnAction=BEGIN
                                  ItemAvailFormsMgt.ShowItemAvailFromPlanningComp(Rec,ItemAvailFormsMgt.ByLocation);
@@ -64,6 +76,9 @@
       { 9       ;3   ;Action    ;
                       CaptionML=[DEU=Stücklistenebene;
                                  ENU=BOM Level];
+                      ToolTipML=[DEU=Zeigt die Verfügbarkeitszahlen für Stücklistenartikel an, die angeben, wie viele Einheiten eines übergeordneten Elements Sie auf Basis der Verfügbarkeit von untergeordneten Elementen erstellen können.;
+                                 ENU=View availability figures for items on bills of materials that show how many units of a parent item you can make based on the availability of child items.];
+                      ApplicationArea=#Advanced;
                       Image=BOMLevel;
                       OnAction=BEGIN
                                  ItemAvailFormsMgt.ShowItemAvailFromPlanningComp(Rec,ItemAvailFormsMgt.ByBOM);
@@ -80,6 +95,7 @@
                                  ENU=Dimensions];
                       ToolTipML=[DEU=Anzeigen oder Bearbeiten von Dimensionen, wie etwa eines Bereichs, eines Projekts oder einer Abteilung, die Sie Verkaufs- oder Einkaufsbelegen zuweisen können, um die Kosten zu verteilen und den Transaktionsverlauf zu analysieren.;
                                  ENU=View or edit dimensions, such as area, project, or department, that you can assign to sales and purchase documents to distribute costs and analyze transaction history.];
+                      ApplicationArea=#Dimensions;
                       Image=Dimensions;
                       OnAction=BEGIN
                                  ShowDimensions;
@@ -90,6 +106,9 @@
                       ShortCutKey=Shift+Ctrl+I;
                       CaptionML=[DEU=Artikel&verfolgungszeilen;
                                  ENU=Item &Tracking Lines];
+                      ToolTipML=[DEU=Zeigt Seriennummern und Chargennummern, die dem Artikel im Beleg oder in der Buchungsblattzeile zugewiesen sind, an oder ermöglicht deren Bearbeitung.;
+                                 ENU=View or edit serial numbers and lot numbers that are assigned to the item on the document or journal line.];
+                      ApplicationArea=#ItemTracking;
                       Image=ItemTrackingLines;
                       OnAction=BEGIN
                                  OpenItemTrackingLines;
@@ -104,6 +123,9 @@
       { 4       ;2   ;Action    ;
                       CaptionML=[DEU=Re&servieren;
                                  ENU=&Reserve];
+                      ToolTipML=[DEU=Reserviert die erforderliche Menge in der Belegzeile, für die Sie dieses Fenster geöffnet haben.;
+                                 ENU=Reserve the quantity that is required on the document line that you opened this window for.];
+                      ApplicationArea=#Advanced;
                       Image=Reserve;
                       OnAction=BEGIN
                                  CurrPage.SAVERECORD;
@@ -114,6 +136,9 @@
                       Name=OrderTracking;
                       CaptionML=[DEU=&Bedarfsverursacher;
                                  ENU=Order &Tracking];
+                      ToolTipML=[DEU=Verfolgt die Verbindung eines Vorrats zum entsprechenden Bedarf. So können Sie den ursprünglichen Bedarf finden, anhand dessen ein spezifischer Fertigungsauftrag oder eine Bestellung erstellt wurde.;
+                                 ENU=Tracks the connection of a supply to its corresponding demand. This can help you find the original demand that created a specific production order or purchase order.];
+                      ApplicationArea=#ItemTracking;
                       Image=OrderTracking;
                       OnAction=VAR
                                  TrackingForm@1001 : Page 99000822;
@@ -135,84 +160,99 @@
     { 39  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Artikelnummer der Komponente an.;
                            ENU=Specifies the item number of the component.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Item No." }
 
     { 76  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt den Variantencode der Komponente an.;
-                           ENU=Specifies the variant code of the component.];
+                ToolTipML=[DEU=Gibt die Variante des Artikels in der Zeile an.;
+                           ENU=Specifies the variant of the item on the line.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Variant Code";
                 Visible=FALSE }
 
     { 5   ;2   ;Field     ;
-                ToolTipML=[DEU=Zeigt das Datum und die Uhrzeit der Fälligkeit zusammen in einem als "Fällkeitsdatum/-zeit" bezeichneten Format an.;
-                           ENU=Shows the due date and the due time, which are combined in a format called "due date-time".];
+                ToolTipML=[DEU=Gibt das Datum und die Uhrzeit der Fälligkeit zusammen in einem als "Fälligkeitsdatum/-zeit" bezeichneten Format an.;
+                           ENU=Specifies the due date and the due time, which are combined in a format called "due date-time".];
+                ApplicationArea=#Advanced;
                 SourceExpr="Due Date-Time";
                 Visible=FALSE }
 
     { 6   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt das Datum an, an dem diese Planungskomponente bereitstehen muss.;
                            ENU=Specifies the date when this planning component must be finished.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Due Date" }
 
     { 8   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Beschreibung der Komponente an.;
                            ENU=Specifies the description of the component.];
+                ApplicationArea=#Advanced;
                 SourceExpr=Description }
 
     { 42  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt den Prozentsatz des Ausschusses der Komponente an.;
-                           ENU=Specifies the scrap percentage of the component.];
+                ToolTipML=[DEU=Gibt den Prozentsatz des Artikels an, den Sie als Ausschuss im Fertigungsvorgang erwarten.;
+                           ENU=Specifies the percentage of the item that you expect to be scrapped in the production process.];
+                ApplicationArea=#Manufacturing;
                 SourceExpr="Scrap %";
                 Visible=FALSE }
 
     { 52  ;2   ;Field     ;
-                ToolTipML=[DEU=Legt fest, wie die Menge in der Berechnungsformel bestimmt wird.;
-                           ENU=Specifies how the quantity determines the calculation formula.];
+                ToolTipML=[DEU=Gibt an, wie das Feld "Menge" berechnet wird.;
+                           ENU=Specifies how to calculate the Quantity field.];
+                ApplicationArea=#Planning;
                 SourceExpr="Calculation Formula";
                 Visible=FALSE }
 
     { 44  ;2   ;Field     ;
-                ToolTipML=[DEU=Kopiert den Inhalt aus dem entsprechenden Feld der Fertigungsstückliste, wenn Sie einen Plan berechnen.;
-                           ENU=Copies the value in this field from the corresponding field in the production BOM card when you calculate a plan.];
+                ToolTipML=[DEU=Gibt die Länge einer Artikeleinheit im Rahmen der angegebenen Maßeinheit an.;
+                           ENU=Specifies the length of one item unit when measured in the specified unit of measure.];
+                ApplicationArea=#Advanced;
                 SourceExpr=Length;
                 Visible=FALSE }
 
     { 46  ;2   ;Field     ;
-                ToolTipML=[DEU=Kopiert den Inhalt aus dem entsprechenden Feld der Fertigungsstückliste, wenn Sie einen Plan berechnen.;
-                           ENU=Copies the value in this field from the corresponding field in the production BOM card when you calculate a plan.];
+                ToolTipML=[DEU=Gibt die Breite einer Artikeleinheit im Rahmen der angegebenen Maßeinheit an.;
+                           ENU=Specifies the width of one item unit when measured in the specified unit of measure.];
+                ApplicationArea=#Advanced;
                 SourceExpr=Width;
                 Visible=FALSE }
 
     { 50  ;2   ;Field     ;
-                ToolTipML=[DEU=Kopiert den Inhalt aus dem entsprechenden Feld der Fertigungsstückliste, wenn Sie einen Plan berechnen.;
-                           ENU=Copies the value in this field from the corresponding field in the production BOM card when you calculate a plan.];
+                ToolTipML=[DEU=Gibt die Tiefe einer Artikeleinheit im Rahmen der angegebenen Maßeinheit an.;
+                           ENU=Specifies the depth of one item unit when measured in the specified unit of measure.];
+                ApplicationArea=#Advanced;
                 SourceExpr=Depth;
                 Visible=FALSE }
 
     { 48  ;2   ;Field     ;
-                ToolTipML=[DEU=Kopiert den Inhalt aus dem entsprechenden Feld der Fertigungsstückliste, wenn Sie einen Plan berechnen.;
-                           ENU=Copies the value in this field from the corresponding field in the production BOM card when you calculate a plan.];
+                ToolTipML=[DEU=Gibt das Gewicht einer Artikeleinheit im Rahmen der angegebenen Maßeinheit an.;
+                           ENU=Specifies the weight of one item unit when measured in the specified unit of measure.];
+                ApplicationArea=#Advanced;
                 SourceExpr=Weight;
                 Visible=FALSE }
 
     { 12  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt die Menge der erforderlichen Planungskomponentenzeilen zur Berechnung der Inhalte des Felds "Menge" an.;
-                           ENU=Specifies the quantity of required planning component lines to calculate the contents of Quantity field.];
+                ToolTipML=[DEU=Gibt an, wie viele Einheiten der Komponente benötigt werden, um den übergeordneten Artikel herzustellen.;
+                           ENU=Specifies how many units of the component are required to produce the parent item.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Quantity per" }
 
     { 54  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt den Maßeinheitencode für die Produktionseinheit an.;
-                           ENU=Specifies the unit of measure code for the production unit.];
+                ToolTipML=[DEU=Gibt an, wie eine Einheit des Artikels oder der Ressource gemessen wird (z. B. Stück oder Stunden). Standardmäßig wird der Wert im Feld "Basiseinheitencode" auf der Artikel- oder Ressourcenkarte eingefügt.;
+                           ENU=Specifies how each unit of the item or resource is measured, such as in pieces or hours. By default, the value in the Base Unit of Measure field on the item or resource card is inserted.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Unit of Measure Code" }
 
     { 56  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die erwartete Menge dieser Komponentenzeile an.;
                            ENU=Specifies the expected quantity of this planning component line.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Expected Quantity" }
 
     { 11  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Menge der reservierten Einheiten an.;
                            ENU=Specifies the quantity of units that are reserved.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Reserved Quantity";
                 Visible=FALSE;
                 OnDrillDown=BEGIN
@@ -221,61 +261,71 @@
                              }
 
     { 58  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt den Code für die Dimension an, mit dem die Planungskomponentenzeile verbunden ist.;
-                           ENU=Specifies the code for the dimension that the planning component line will be linked to.];
+                ToolTipML=[DEU=Gibt den Code für Shortcutdimension 1 an (einer der zwei globalen Dimensionscodes, die Sie im Fenster "Finanzbuchhaltung Einrichtung" eingerichtet haben).;
+                           ENU=Specifies the code for Shortcut Dimension 1, which is one of two global dimension codes that you set up in the General Ledger Setup window.];
+                ApplicationArea=#Dimensions;
                 SourceExpr="Shortcut Dimension 1 Code";
                 Visible=FALSE }
 
     { 60  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt den Code für die Dimension an, mit dem die Planungskomponentenzeile verbunden ist.;
-                           ENU=Specifies the code for the dimension that the planning component line will be linked to.];
+                ToolTipML=[DEU=Gibt den Code für Shortcutdimension 2 an (einer der zwei globalen Dimensionscodes, die Sie im Fenster "Finanzbuchhaltung Einrichtung" eingerichtet haben).;
+                           ENU=Specifies the code for Shortcut Dimension 2, which is one of two global dimension codes that you set up in the General Ledger Setup window.];
+                ApplicationArea=#Dimensions;
                 SourceExpr="Shortcut Dimension 2 Code";
                 Visible=FALSE }
 
     { 62  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt einen Verbindungscode ein, um eine Planungskomponente mit einem speziellen Arbeitsgang zu verbinden.;
                            ENU=Specifies a routing link code to link a planning component with a specific operation.];
+                ApplicationArea=#Manufacturing;
                 SourceExpr="Routing Link Code";
                 Visible=FALSE }
 
     { 64  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Code für den Lagerort an, an dem der Artikel in der Planungskomponentenzeile registriert wird.;
                            ENU=Specifies the code for the inventory location, where the item on the planning component line will be registered.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Location Code";
                 Visible=FALSE }
 
     { 70  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt den Einstandspreis für die Planungskomponentenzeile an.;
-                           ENU=Specifies the unit cost for the planning component line.];
+                ToolTipML=[DEU=Gibt den die Kosten einer Einheit des Artikels oder der Ressourcen in der Zeile an.;
+                           ENU=Specifies the cost of one unit of the item or resource on the line.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Unit Cost" }
 
     { 32  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Gesamtpreis für diese Planungskomponentenzeile an.;
                            ENU=Specifies the total cost for this planning component line.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Cost Amount";
                 Visible=FALSE }
 
     { 16  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt eine Referenznummer für die Position der Komponente, beispielsweise die genaue Position auf einer Leiterplatte.;
-                           ENU=Specifies the reference number for the position of the component, for example the exact position of a component on a circuit board.];
+                ToolTipML=[DEU=Gibt die Position der Komponente in der Stückliste an.;
+                           ENU=Specifies the position of the component on the bill of material.];
+                ApplicationArea=#Advanced;
                 SourceExpr=Position;
                 Visible=FALSE }
 
     { 18  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt eine zweite Referenznummer für die Komponentenposition an, beispielsweise die alternative Positionsnummer einer Komponente auf einer Leiterplatte.;
                            ENU=Specifies the second reference number for the component position, such as the alternate position number of a component on a circuit board.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Position 2";
                 Visible=FALSE }
 
     { 74  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt eine dritte Referenznummer für die Komponentenposition an, beispielsweise die alternative Positionsnummer einer Komponente auf einer Leiterplatte.;
-                           ENU=Specifies the third reference number for the component position, such as the alternate position number of a component on a print card.];
+                ToolTipML=[DEU=Gibt eine dritte Referenznummer für die Komponentenposition in der Stückliste an, beispielsweise die alternative Positionsnummer einer Komponente auf einer Leiterplatte.;
+                           ENU=Specifies the third reference number for the component position on a bill of material, such as the alternate position number of a component on a print card.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Position 3";
                 Visible=FALSE }
 
     { 72  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Vorlaufzeitverschiebung für die Planungskomponente an.;
                            ENU=Specifies the lead-time offset for the planning component.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Lead-Time Offset";
                 Visible=FALSE }
 

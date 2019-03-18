@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -31,6 +31,7 @@
     { 5   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Nummer des Felds in Dynamics NAV an.;
                            ENU=Specifies the number of the field in Dynamics NAV.];
+                ApplicationArea=#Suite;
                 BlankZero=Yes;
                 SourceExpr="Field No." }
 
@@ -40,11 +41,13 @@
                            ENU=Field Name];
                 ToolTipML=[DEU=Gibt den Namen des Felds in Dynamics NAV an.;
                            ENU=Specifies the name of the field in Dynamics NAV.];
+                ApplicationArea=#Suite;
                 SourceExpr=NAVFieldName }
 
     { 6   ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt die Nummer des Felds in Dynamics CRM an.;
-                           ENU=Specifies the number of the field in Dynamics CRM.];
+                ToolTipML=[DEU=Gibt die Nummer des Felds in Dynamics 365 for Sales an.;
+                           ENU=Specifies the number of the field in Dynamics 365 for Sales.];
+                ApplicationArea=#Suite;
                 BlankZero=Yes;
                 SourceExpr="Integration Table Field No." }
 
@@ -52,29 +55,40 @@
                 Name=IntegrationFieldName;
                 CaptionML=[DEU=Integrationsfeldname;
                            ENU=Integration Field Name];
-                ToolTipML=[DEU=Gibt den Namen des Felds in Dynamics CRM an.;
-                           ENU=Specifies the name of the field in Dynamics CRM.];
+                ToolTipML=[DEU=Gibt den Namen des Felds in Dynamics 365 for Sales an.;
+                           ENU=Specifies the name of the field in Dynamics 365 for Sales.];
+                ApplicationArea=#Suite;
                 SourceExpr=CRMFieldName }
 
     { 7   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Richtung der Synchronisierung an.;
                            ENU=Specifies the direction of the synchronization.];
+                ApplicationArea=#Suite;
                 SourceExpr=Direction }
 
     { 8   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den konstanten Wert an, auf den das zugeordnete Feld festgelegt wird.;
                            ENU=Specifies the constant value that the mapped field will be set to.];
+                ApplicationArea=#Suite;
                 SourceExpr="Constant Value" }
 
     { 9   ;2   ;Field     ;
                 ToolTipML=[DEU="Gibt an, ob das Feld bei der Zuweisung in Dynamics NAV überprüft werden soll. ";
                            ENU="Specifies if the field should be validated during assignment in Dynamics NAV. "];
+                ApplicationArea=#Suite;
                 SourceExpr="Validate Field" }
 
     { 10  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt an, ob das Integrationsfeld bei der Zuweisung in Dynamics CRM überprüft werden soll.;
-                           ENU=Specifies if the integration field should be validated during assignment in Dynamics CRM.];
+                ToolTipML=[DEU=Gibt an, ob das Integrationsfeld bei der Zuweisung in Dynamics 365 for Sales überprüft werden soll.;
+                           ENU=Specifies if the integration field should be validated during assignment in Dynamics 365 for Sales.];
+                ApplicationArea=#Suite;
                 SourceExpr="Validate Integration Table Fld" }
+
+    { 4   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt an, ob der Feldwert im Fall eines Integrationsfehlers während der Zuweisung in Dynamics 365 for Sales gelöscht werden soll.;
+                           ENU=Specifies if the field value should be cleared in case of integration error during assignment in Dynamics 365 for Sales.];
+                ApplicationArea=#Suite;
+                SourceExpr="Clear Value on Failed Sync" }
 
   }
   CODE

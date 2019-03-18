@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=09.09.14;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW18.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -54,6 +54,7 @@
       Text004@1004 : TextConst '@@@=MAX;DEU=MAX;ENU=MAX';
       Text005@1005 : TextConst '@@@=AVERAGE;DEU=DURCHSCHNITT;ENU=AVERAGE';
 
+    [External]
     PROCEDURE SetAggregationType@34(InputTxt@1000 : Text);
     BEGIN
       CASE UPPERCASE(InputTxt) OF
@@ -72,6 +73,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE SetColumnDataType@1(FieldType@1001 : Option);
     VAR
       Field@1000 : Record 2000000041;

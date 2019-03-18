@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=23.01.17;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00.00.15052;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -21,6 +21,7 @@
       CurrencyRoundingRead@1004 : Boolean;
       Text001@1005 : TextConst 'DEU=%1 %2 existiert nicht.;ENU=%1 %2 does not exist.';
 
+    [External]
     PROCEDURE FromJnlLineToLedgEntry@1(JobJnlLine2@1000 : Record 210;VAR JobLedgEntry@1001 : Record 169);
     BEGIN
       JobLedgEntry."Job No." := JobJnlLine2."Job No.";
@@ -85,8 +86,11 @@
       JobLedgEntry."Unit Price" := JobJnlLine2."Unit Price";
 
       JobLedgEntry."Line Discount %" := JobJnlLine2."Line Discount %";
+
+      OnAfterFromJnlLineToLedgEntry(JobLedgEntry,JobJnlLine2);
     END;
 
+    [External]
     PROCEDURE FromJnlToPlanningLine@2(JobJnlLine@1000 : Record 210;VAR JobPlanningLine@1001 : Record 1003);
     BEGIN
       JobPlanningLine."Job No." := JobJnlLine."Job No.";
@@ -148,13 +152,18 @@
 
       JobPlanningLine."Line Discount Amount (LCY)" := JobJnlLine."Line Discount Amount (LCY)";
       JobPlanningLine."Line Discount Amount" := JobJnlLine."Line Discount Amount";
+
+      OnAfterFromJnlToPlanningLine(JobPlanningLine,JobJnlLine);
     END;
 
-    PROCEDURE FromPlanningSalesLinetoJnlLine@4(JobPlanningLine@1000 : Record 1003;SalesHeader@1004 : Record 36;SalesLine@1002 : Record 37;VAR JobJnlLine@1003 : Record 210;EntryType@1006 : 'Usage,Sale');
+    [External]
+    PROCEDURE FromPlanningSalesLineToJnlLine@4(JobPlanningLine@1000 : Record 1003;SalesHeader@1004 : Record 36;SalesLine@1002 : Record 37;VAR JobJnlLine@1003 : Record 210;EntryType@1006 : 'Usage,Sale');
     VAR
       SourceCodeSetup@1001 : Record 242;
       JobTask@1005 : Record 1001;
     BEGIN
+      OnBeforeFromPlanningSalesLineToJnlLine(JobPlanningLine,SalesHeader,SalesLine,JobJnlLine,EntryType);
+
       JobJnlLine."Job No." := JobPlanningLine."Job No.";
       JobJnlLine."Job Task No." := JobPlanningLine."Job Task No.";
       JobJnlLine.Type := JobPlanningLine.Type;
@@ -215,8 +224,11 @@
       END ELSE
         ValidateUnitCostAndPrice(JobJnlLine,SalesLine,SalesLine."Unit Cost",JobPlanningLine."Unit Price");
       JobJnlLine.VALIDATE("Line Discount %",SalesLine."Line Discount %");
+
+      OnAfterFromPlanningSalesLineToJnlLine(JobJnlLine,JobPlanningLine,SalesHeader,SalesLine,EntryType);
     END;
 
+    [External]
     PROCEDURE FromPlanningLineToJnlLine@9(JobPlanningLine@1000 : Record 1003;PostingDate@1001 : Date;JobJournalTemplateName@1002 : Code[10];JobJournalBatchName@1004 : Code[10];VAR JobJnlLine@1003 : Record 210);
     VAR
       JobTask@1005 : Record 1001;
@@ -289,13 +301,16 @@
       JobJnlLine.VALIDATE("Unit Cost",JobPlanningLine."Unit Cost");
       JobJnlLine.VALIDATE("Unit Price",JobPlanningLine."Unit Price");
       JobJnlLine.VALIDATE("Line Discount %",JobPlanningLine."Line Discount %");
-      JobJnlLine.UpdateDimensions;
 
+      OnAfterFromPlanningLineToJnlLine(JobJnlLine,JobPlanningLine);
+
+      JobJnlLine.UpdateDimensions;
       ItemTrackingMgt.CopyItemTracking(JobPlanningLine.RowID1,JobJnlLine.RowID1,FALSE);
 
       JobJnlLine.INSERT(TRUE);
     END;
 
+    [External]
     PROCEDURE FromGenJnlLineToJnlLine@6(GenJnlLine@1000 : Record 81;VAR JobJnlLine@1001 : Record 210);
     VAR
       Job@1002 : Record 167;
@@ -356,8 +371,11 @@
       JobJnlLine."Line Discount Amount" := GenJnlLine."Job Line Discount Amount";
 
       JobJnlLine."Line Discount %" := GenJnlLine."Job Line Discount %";
+
+      OnAfterFromGenJnlLineToJnlLine(JobJnlLine,GenJnlLine);
     END;
 
+    [External]
     PROCEDURE FromJobLedgEntryToPlanningLine@5(JobLedgEntry@1000 : Record 169;VAR JobPlanningLine@1001 : Record 1003);
     VAR
       SalesPriceCalcMgt@1002 : Codeunit 7000;
@@ -428,9 +446,12 @@
 
       JobPlanningLine."Line Discount Amount (LCY)" := JobLedgEntry."Line Discount Amount (LCY)";
       JobPlanningLine."Line Discount Amount" := JobLedgEntry."Line Discount Amount";
+
+      OnAfterFromJobLedgEntryToPlanningLine(JobPlanningLine,JobLedgEntry);
     END;
 
-    PROCEDURE FromPurchaseLineToJnlLine@3(PurchHeader@1002 : Record 38;PurchInvHeader@1003 : Record 122;PurchCrMemoHeader@1006 : Record 124;PurchLine@1001 : Record 39;Sourcecode@1004 : Code[10];VAR JobJnlLine@1000 : Record 210);
+    [External]
+    PROCEDURE FromPurchaseLineToJnlLine@3(PurchHeader@1002 : Record 38;PurchInvHeader@1003 : Record 122;PurchCrMemoHeader@1006 : Record 124;PurchLine@1001 : Record 39;SourceCode@1004 : Code[10];VAR JobJnlLine@1000 : Record 210);
     VAR
       Item@1005 : Record 27;
       JobTask@1010 : Record 1001;
@@ -551,15 +572,18 @@
         JobJnlLine."Description 2" := "Description 2";
         JobJnlLine."Gen. Bus. Posting Group" := "Gen. Bus. Posting Group";
         JobJnlLine."Gen. Prod. Posting Group" := "Gen. Prod. Posting Group";
-        JobJnlLine."Source Code" := Sourcecode;
+        JobJnlLine."Source Code" := SourceCode;
         JobJnlLine."Reason Code" := PurchHeader."Reason Code";
         JobJnlLine."Document Date" := PurchHeader."Document Date";
         JobJnlLine."Shortcut Dimension 1 Code" := "Shortcut Dimension 1 Code";
         JobJnlLine."Shortcut Dimension 2 Code" := "Shortcut Dimension 2 Code";
         JobJnlLine."Dimension Set ID" := "Dimension Set ID";
       END;
+
+      OnAfterFromPurchaseLineToJnlLine(JobJnlLine,PurchHeader,PurchInvHeader,PurchCrMemoHeader,PurchLine,SourceCode);
     END;
 
+    [External]
     PROCEDURE FromSalesHeaderToPlanningLine@7(SalesLine@1000 : Record 37;CurrencyFactor@1002 : Decimal);
     VAR
       JobPlanningLine@1003 : Record 1003;
@@ -580,6 +604,7 @@
           JobPlanningLine."Total Price (LCY)" := JobPlanningLine."Unit Price (LCY)" * JobPlanningLine.Quantity;
           JobPlanningLine."Line Amount (LCY)" := JobPlanningLine."Total Price (LCY)";
         END;
+        OnAfterFromSalesHeaderToPlanningLine(JobPlanningLine,SalesLine,CurrencyFactor);
         JobPlanningLine.MODIFY;
       END;
     END;
@@ -626,6 +651,51 @@
         EXIT(PurchLine."Unit of Measure Code" <> Item."Base Unit of Measure");
       END;
       EXIT(FALSE);
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterFromJnlLineToLedgEntry@11(VAR JobLedgerEntry@1000 : Record 169;JobJournalLine@1001 : Record 210);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterFromJnlToPlanningLine@12(VAR JobPlanningLine@1000 : Record 1003;JobJournalLine@1001 : Record 210);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterFromPlanningSalesLineToJnlLine@14(VAR JobJnlLine@1001 : Record 210;JobPlanningLine@1004 : Record 1003;SalesHeader@1003 : Record 36;SalesLine@1002 : Record 37;EntryType@1000 : 'Usage,Sale');
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterFromPlanningLineToJnlLine@15(VAR JobJournalLine@1000 : Record 210;JobPlanningLine@1001 : Record 1003);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterFromGenJnlLineToJnlLine@16(VAR JobJnlLine@1000 : Record 210;GenJnlLine@1001 : Record 81);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterFromJobLedgEntryToPlanningLine@18(VAR JobPlanningLine@1000 : Record 1003;JobLedgEntry@1001 : Record 169);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterFromPurchaseLineToJnlLine@19(VAR JobJnlLine@1000 : Record 210;PurchHeader@1005 : Record 38;PurchInvHeader@1004 : Record 122;PurchCrMemoHeader@1003 : Record 124;PurchLine@1002 : Record 39;SourceCode@1001 : Code[10]);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterFromSalesHeaderToPlanningLine@20(VAR JobPlanningLine@1002 : Record 1003;SalesLine@1001 : Record 37;CurrencyFactor@1000 : Decimal);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeFromPlanningSalesLineToJnlLine@21(VAR JobPlanningLine@1000 : Record 1003;VAR SalesHeader@1001 : Record 36;VAR SalesLine@1002 : Record 37;VAR JobJnlLine@1004 : Record 210;VAR EntryType@1005 : 'Usage,Sale');
+    BEGIN
     END;
 
     BEGIN

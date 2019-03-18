@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVDACH10.00;
+    Version List=NAVDACH11.00;
   }
   PROPERTIES
   {
@@ -96,18 +96,24 @@
       { 1140000;2;Field     ;
                   CaptionML=[DEU=Startdatum;
                              ENU=Starting Date];
+                  ToolTipML=[DEU=Gibt das Datum an, ab dem Informationen für den Bericht oder die Stapelverarbeitung verarbeitet werden.;
+                             ENU=Specifies the date from which the report or batch job processes information.];
                   ApplicationArea=#Basic,#Suite;
                   SourceExpr=StartDate }
 
       { 1140002;2;Field     ;
                   CaptionML=[DEU=Enddatum;
                              ENU=Ending Date];
+                  ToolTipML=[DEU=Gibt das letzte Datum an, für das der Bericht Daten enthält.;
+                             ENU=Specifies the last date that the report includes data for.];
                   ApplicationArea=#Basic,#Suite;
                   SourceExpr=EndDate }
 
       { 1140084;2;Field     ;
                   CaptionML=[DEU=Ultimodatum einschließen;
                              ENU=Include Closing Date];
+                  ToolTipML=[DEU=Gibt an, ob der Datenexport das Ultimodatum der Periode enthalten soll.;
+                             ENU=Specifies if the data export must include the closing date for the period.];
                   ApplicationArea=#Basic,#Suite;
                   SourceExpr=CloseDate }
 

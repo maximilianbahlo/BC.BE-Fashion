@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -25,7 +25,8 @@
                 GroupType=Repeater }
 
     { 2   ;2   ;Field     ;
-                ToolTipML=;
+                ToolTipML=[DEU=Gibt die Ebene für die ausgewählte Dimension an.;
+                           ENU=Specifies the level for the selected dimension.];
                 ApplicationArea=#Suite;
                 SourceExpr=Level;
                 OnValidate=VAR
@@ -47,22 +48,22 @@
                             }
 
     { 4   ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt den Code für die Dimension an.;
-                           ENU=Specifies the code for the dimension.];
+                ToolTipML=[DEU=Gibt den Code für die ausgewählte Dimension an.;
+                           ENU=Specifies the code for the selected dimension.];
                 ApplicationArea=#Suite;
                 SourceExpr=Code;
                 Editable=FALSE }
 
     { 6   ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt eine Beschreibung der Dimension an.;
-                           ENU=Specifies a description of the dimension.];
+                ToolTipML=[DEU=Gibt eine Beschreibung der ausgewählten Dimension an.;
+                           ENU=Specifies a description of the selected dimension.];
                 ApplicationArea=#Suite;
                 SourceExpr=Description;
                 Editable=FALSE }
 
     { 11  ;2   ;Field     ;
-                ToolTipML=[DEU=Legt einen Filter fest, nach dem Dimensionswerte angezeigt werden.;
-                           ENU=Specifies a filter by which dimensions values will be shown.];
+                ToolTipML=[DEU=Gibt den Dimensionswert an, auf dem die Analyseansicht basiert.;
+                           ENU=Specifies the dimension value that the analysis view is based on.];
                 ApplicationArea=#Suite;
                 SourceExpr="Dimension Value Filter" }
 
@@ -72,6 +73,7 @@
     VAR
       Text000@1000 : TextConst 'DEU=Diese %1 ist bereits vorhanden.;ENU=This %1 already exists.';
 
+    [External]
     PROCEDURE GetDimSelBuf@7(VAR TheDimSelectionBuf@1000 : Record 368);
     BEGIN
       TheDimSelectionBuf.DELETEALL;
@@ -82,6 +84,7 @@
         UNTIL NEXT = 0;
     END;
 
+    [External]
     PROCEDURE InsertDimSelBuf@11(NewSelected@1000 : Boolean;NewCode@1001 : Text[30];NewDescription@1002 : Text[30];NewDimValueFilter@1003 : Text[250];NewLevel@1004 : Option);
     VAR
       Dim@1005 : Record 348;

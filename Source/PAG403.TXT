@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=26.09.17;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00.00.18609;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -53,6 +53,9 @@
                 Name=LineAmountGeneral;
                 CaptionML=[DEU=Betrag;
                            ENU=Amount];
+                ToolTipML=[DEU=Gibt den Nettobetrag aller Zeilen in der Einkaufsbestellung an. Dieser Betrag enthält weder MwSt. noch Rechnungsrabatt, aber Zeilenrabatte.;
+                           ENU=Specifies the net amount of all the lines in the purchase order. This amount does not include VAT or any invoice discount, but does include line discounts.];
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr=TotalPurchLine[1]."Line Amount";
                 AutoFormatType=1;
                 AutoFormatExpr="Currency Code";
@@ -63,6 +66,9 @@
                 Name=InvDiscountAmount_General;
                 CaptionML=[DEU=Rechnungsrabattbetrag;
                            ENU=Inv. Discount Amount];
+                ToolTipML=[DEU=Gibt den Rechnungsrabattbetrag für die gesamte Bestellung an.;
+                           ENU=Specifies the invoice discount amount for the entire purchase order.];
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr=TotalPurchLine[1]."Inv. Discount Amount";
                 AutoFormatType=1;
                 AutoFormatExpr="Currency Code";
@@ -76,6 +82,9 @@
                 Name=Total_General;
                 CaptionML=[DEU=Gesamt;
                            ENU=Total];
+                ToolTipML=[DEU=Gibt den Gesamtbetrag der Bestellung ohne Mehrwertsteuer an. Eventuelle Rechnungsrabatte wurden bereits abgezogen.;
+                           ENU=Specifies the total amount, less any invoice discount amount and excluding VAT for the purchase order.];
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr=TotalAmount1[1];
                 AutoFormatType=1;
                 AutoFormatExpr="Currency Code";
@@ -89,6 +98,9 @@
     { 22  ;2   ;Field     ;
                 CaptionML=[DEU=MwSt.-Betrag;
                            ENU=VAT Amount];
+                ToolTipML=[DEU=Gibt den gesamten MwSt.-Betrag an, der sich aus allen Zeilen der Bestellung ergibt.;
+                           ENU=Specifies the total VAT amount that has been calculated for all the lines in the purchase order.];
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr=VATAmount[1];
                 AutoFormatType=1;
                 AutoFormatExpr="Currency Code";
@@ -99,6 +111,9 @@
                 Name=TotalInclVAT_General;
                 CaptionML=[DEU=Total inkl. MwSt.;
                            ENU=Total Incl. VAT];
+                ToolTipML=[DEU=Gibt den Betrag inkl. MwSt. an. Auf dem Inforegister "Fakturierung" ist dies der Betrag, der auf das Kreditorenkonto gebucht wird, wenn Sie die Bestellung als fakturiert buchen.;
+                           ENU=Specifies the amount, including VAT. On the Invoicing FastTab, this is the amount that is posted to the vendor's account for all the lines in the purchase order if you post the purchase order as invoiced.];
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr=TotalAmount2[1];
                 AutoFormatType=1;
                 AutoFormatExpr="Currency Code";
@@ -108,6 +123,9 @@
     { 16  ;2   ;Field     ;
                 CaptionML=[DEU=Einkauf (MW);
                            ENU=Purchase (LCY)];
+                ToolTipML=[DEU=Gibt den Betrag des Felds "Gesamt", umgerechnet in Mandantenwährung (MW), an.;
+                           ENU=Specifies the amount in the Total field, converted to LCY.];
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr=TotalPurchLineLCY[1].Amount;
                 AutoFormatType=1;
                 Editable=FALSE }
@@ -116,6 +134,9 @@
                 Name=Quantity_General;
                 CaptionML=[DEU=Menge;
                            ENU=Quantity];
+                ToolTipML=[DEU=Gibt die Gesamtmenge der Sachposten, der Anlagen und/oder der Artikel in der Bestellung an.;
+                           ENU=Specifies the total quantity of G/L account entries, fixed assets, and/or items in the purchase order.];
+                ApplicationArea=#Basic,#Suite;
                 DecimalPlaces=0:5;
                 SourceExpr=TotalPurchLine[1].Quantity;
                 Editable=FALSE }
@@ -123,6 +144,9 @@
     { 30  ;2   ;Field     ;
                 CaptionML=[DEU=Pakete;
                            ENU=Parcels];
+                ToolTipML=[DEU=Gibt die Gesamtanzahl der Pakete der Bestellung an.;
+                           ENU=Specifies the total number of parcels in the purchase order.];
+                ApplicationArea=#Advanced;
                 DecimalPlaces=0:5;
                 SourceExpr=TotalPurchLine[1]."Units per Parcel";
                 Editable=FALSE }
@@ -130,6 +154,9 @@
     { 28  ;2   ;Field     ;
                 CaptionML=[DEU=Nettogewicht;
                            ENU=Net Weight];
+                ToolTipML=[DEU=Gibt das Gesamtnettogewicht der Artikel der Bestellung an.;
+                           ENU=Specifies the total net weight of the items in the purchase order.];
+                ApplicationArea=#Basic,#Suite;
                 DecimalPlaces=0:5;
                 SourceExpr=TotalPurchLine[1]."Net Weight";
                 Editable=FALSE }
@@ -137,6 +164,9 @@
     { 23  ;2   ;Field     ;
                 CaptionML=[DEU=Bruttogewicht;
                            ENU=Gross Weight];
+                ToolTipML=[DEU=Gibt das Gesamtbruttogewicht der Artikel der Bestellung an.;
+                           ENU=Specifies the total gross weight of the items in the purchase order.];
+                ApplicationArea=#Advanced;
                 DecimalPlaces=0:5;
                 SourceExpr=TotalPurchLine[1]."Gross Weight";
                 Editable=FALSE }
@@ -144,6 +174,9 @@
     { 18  ;2   ;Field     ;
                 CaptionML=[DEU=Volumen;
                            ENU=Volume];
+                ToolTipML=[DEU=Gibt das Gesamtvolumen der Artikel der Bestellung an.;
+                           ENU=Specifies the total volume of the items in the purchase order.];
+                ApplicationArea=#Advanced;
                 DecimalPlaces=0:5;
                 SourceExpr=TotalPurchLine[1]."Unit Volume";
                 Editable=FALSE }
@@ -151,8 +184,11 @@
     { 40  ;2   ;Field     ;
                 Name=NoOfVATLines_General;
                 DrillDown=Yes;
-                CaptionML=[DEU=Anzahl MwSt.-Zeilen;
-                           ENU=No. of VAT Lines];
+                CaptionML=[DEU=Anzahl der Steuerzeilen;
+                           ENU=No. of Tax Lines];
+                ToolTipML=[DEU=Legt die Anzahl der Positionen auf der Bestellung fest, die MwSt.-Beträge aufweisen.;
+                           ENU=Specifies the number of lines on the purchase order that have VAT amounts.];
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr=TempVATAmountLine1.COUNT;
                 OnDrillDown=BEGIN
                               VATLinesDrillDown(TempVATAmountLine1,FALSE);
@@ -167,6 +203,9 @@
     { 59  ;2   ;Field     ;
                 CaptionML=[DEU=Betrag;
                            ENU=Amount];
+                ToolTipML=[DEU=Gibt den Nettobetrag aller Zeilen in der Einkaufsbestellung an. Dieser Betrag enthält weder MwSt. noch Rechnungsrabatt, aber Zeilenrabatte.;
+                           ENU=Specifies the net amount of all the lines in the purchase order. This amount does not include VAT or any invoice discount, but does include line discounts.];
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr=TotalPurchLine[2]."Line Amount";
                 AutoFormatType=1;
                 AutoFormatExpr="Currency Code";
@@ -174,8 +213,12 @@
                 Editable=FALSE }
 
     { 57  ;2   ;Field     ;
+                Name=InvDiscountAmount_Invoicing;
                 CaptionML=[DEU=Rechnungsrabattbetrag;
                            ENU=Inv. Discount Amount];
+                ToolTipML=[DEU=Gibt den Rechnungsrabattbetrag an.;
+                           ENU=Specifies the invoice discount amount.];
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr=TotalPurchLine[2]."Inv. Discount Amount";
                 AutoFormatType=1;
                 AutoFormatExpr="Currency Code";
@@ -189,6 +232,9 @@
                 Name=Total_Invoicing;
                 CaptionML=[DEU=Gesamt;
                            ENU=Total];
+                ToolTipML=[DEU=Gibt den Gesamtbetrag der Bestellung ohne Mehrwertsteuer an. Eventuelle Rechnungsrabatte wurden bereits abgezogen.;
+                           ENU=Specifies the total amount less any invoice discount amount and excluding VAT for the purchase order.];
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr=TotalAmount1[2];
                 AutoFormatType=1;
                 AutoFormatExpr="Currency Code";
@@ -203,6 +249,9 @@
                 Name=VATAmount_Invoicing;
                 CaptionML=[DEU=MwSt.-Betrag;
                            ENU=VAT Amount];
+                ToolTipML=[DEU=Gibt den gesamten MwSt.-Betrag an, der sich aus allen Zeilen der Bestellung ergibt.;
+                           ENU=Specifies the total VAT amount that has been calculated for all the lines in the purchase order.];
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr=VATAmount[2];
                 AutoFormatType=1;
                 AutoFormatExpr="Currency Code";
@@ -213,6 +262,9 @@
                 Name=TotalInclVAT_Invoicing;
                 CaptionML=[DEU=Total inkl. MwSt.;
                            ENU=Total Incl. VAT];
+                ToolTipML=[DEU=Gibt den Betrag inkl. MwSt. an. Auf dem Inforegister "Fakturierung" ist dies der Betrag, der auf das Kreditorenkonto gebucht wird, wenn Sie die Bestellung als fakturiert buchen.;
+                           ENU=Specifies the amount, including VAT. On the Invoicing FastTab, this is the amount that is posted to the vendor's account for all the lines in the purchase order if you post the purchase order as invoiced.];
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr=TotalAmount2[2];
                 AutoFormatType=1;
                 AutoFormatExpr="Currency Code";
@@ -222,6 +274,9 @@
     { 41  ;2   ;Field     ;
                 CaptionML=[DEU=Einkauf (MW);
                            ENU=Purchase (LCY)];
+                ToolTipML=[DEU=Gibt den Betrag des Felds "Gesamt", umgerechnet in Mandantenwährung (MW), an.;
+                           ENU=Specifies the amount in the Total field, converted to LCY.];
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr=TotalPurchLineLCY[2].Amount;
                 AutoFormatType=1;
                 Editable=FALSE }
@@ -230,6 +285,9 @@
                 Name=Quantity_Invoicing;
                 CaptionML=[DEU=Menge;
                            ENU=Quantity];
+                ToolTipML=[DEU=Gibt die Gesamtmenge der Sachposten, der Anlagen und/oder der Artikel in der Bestellung an.;
+                           ENU=Specifies the total quantity of G/L account entries, fixed assets, and/or items in the purchase order.];
+                ApplicationArea=#Basic,#Suite;
                 DecimalPlaces=0:5;
                 SourceExpr=TotalPurchLine[2].Quantity;
                 Editable=FALSE }
@@ -237,6 +295,9 @@
     { 55  ;2   ;Field     ;
                 CaptionML=[DEU=Pakete;
                            ENU=Parcels];
+                ToolTipML=[DEU=Gibt die Gesamtanzahl der Pakete der Bestellung an.;
+                           ENU=Specifies the total number of parcels in the purchase order.];
+                ApplicationArea=#Advanced;
                 DecimalPlaces=0:5;
                 SourceExpr=TotalPurchLine[2]."Units per Parcel";
                 Editable=FALSE }
@@ -244,6 +305,9 @@
     { 53  ;2   ;Field     ;
                 CaptionML=[DEU=Nettogewicht;
                            ENU=Net Weight];
+                ToolTipML=[DEU=Gibt das Gesamtnettogewicht der Artikel der Bestellung an.;
+                           ENU=Specifies the total net weight of the items in the purchase order.];
+                ApplicationArea=#Basic,#Suite;
                 DecimalPlaces=0:5;
                 SourceExpr=TotalPurchLine[2]."Net Weight";
                 Editable=FALSE }
@@ -251,6 +315,9 @@
     { 48  ;2   ;Field     ;
                 CaptionML=[DEU=Bruttogewicht;
                            ENU=Gross Weight];
+                ToolTipML=[DEU=Gibt das Gesamtbruttogewicht der Artikel der Bestellung an.;
+                           ENU=Specifies the total gross weight of the items in the purchase order.];
+                ApplicationArea=#Advanced;
                 DecimalPlaces=0:5;
                 SourceExpr=TotalPurchLine[2]."Gross Weight";
                 Editable=FALSE }
@@ -258,6 +325,9 @@
     { 43  ;2   ;Field     ;
                 CaptionML=[DEU=Volumen;
                            ENU=Volume];
+                ToolTipML=[DEU=Gibt das Gesamtvolumen der Artikel der Bestellung an.;
+                           ENU=Specifies the total volume of the items in the purchase order.];
+                ApplicationArea=#Advanced;
                 DecimalPlaces=0:5;
                 SourceExpr=TotalPurchLine[2]."Unit Volume";
                 Editable=FALSE }
@@ -265,8 +335,11 @@
     { 64  ;2   ;Field     ;
                 Name=NoOfVATLines_Invoicing;
                 DrillDown=Yes;
-                CaptionML=[DEU=Anzahl MwSt.-Zeilen;
-                           ENU=No. of VAT Lines];
+                CaptionML=[DEU=Anzahl der Steuerzeilen;
+                           ENU=No. of Tax Lines];
+                ToolTipML=[DEU=Legt die Anzahl der Positionen auf der Bestellung fest, die MwSt.-Beträge aufweisen.;
+                           ENU=Specifies the number of lines on the purchase order that have VAT amounts.];
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr=TempVATAmountLine2.COUNT;
                 OnDrillDown=BEGIN
                               ActiveTab := ActiveTab::Invoicing;
@@ -287,6 +360,9 @@
     { 83  ;2   ;Field     ;
                 CaptionML=[DEU=Betrag;
                            ENU=Amount];
+                ToolTipML=[DEU=Gibt den Nettobetrag aller Zeilen in der Einkaufsbestellung an. Dieser Betrag enthält weder MwSt. noch Rechnungsrabatt, aber Zeilenrabatte.;
+                           ENU=Specifies the net amount of all the lines in the purchase order. This amount does not include VAT or any invoice discount, but does include line discounts.];
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr=TotalPurchLine[3]."Line Amount";
                 AutoFormatType=1;
                 AutoFormatExpr="Currency Code";
@@ -296,6 +372,9 @@
     { 81  ;2   ;Field     ;
                 CaptionML=[DEU=Rechnungsrabattbetrag;
                            ENU=Inv. Discount Amount];
+                ToolTipML=[DEU=Gibt den Rechnungsrabattbetrag für die gesamte Bestellung an.;
+                           ENU=Specifies the invoice discount amount for the entire purchase order.];
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr=TotalPurchLine[3]."Inv. Discount Amount";
                 AutoFormatType=1;
                 AutoFormatExpr="Currency Code";
@@ -304,6 +383,9 @@
     { 75  ;2   ;Field     ;
                 CaptionML=[DEU=Gesamt;
                            ENU=Total];
+                ToolTipML=[DEU=Gibt den Gesamtbetrag der Bestellung ohne Mehrwertsteuer an. Eventuelle Rechnungsrabatte wurden bereits abgezogen.;
+                           ENU=Specifies the total amount less any invoice discount amount and excluding VAT for the purchase order.];
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr=TotalAmount1[3];
                 AutoFormatType=1;
                 AutoFormatExpr="Currency Code";
@@ -313,6 +395,9 @@
     { 71  ;2   ;Field     ;
                 CaptionML=[DEU=MwSt.-Betrag;
                            ENU=VAT Amount];
+                ToolTipML=[DEU=Gibt den gesamten MwSt.-Betrag an, der sich aus allen Zeilen der Bestellung ergibt.;
+                           ENU=Specifies the total VAT amount that has been calculated for all the lines in the purchase order.];
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr=VATAmount[3];
                 AutoFormatType=1;
                 AutoFormatExpr="Currency Code";
@@ -323,6 +408,9 @@
                 Name=TotalInclVAT_Shipping;
                 CaptionML=[DEU=Total inkl. MwSt.;
                            ENU=Total Incl. VAT];
+                ToolTipML=[DEU=Gibt den Betrag inkl. MwSt. an. Auf dem Inforegister "Fakturierung" ist dies der Betrag, der auf das Kreditorenkonto gebucht wird, wenn Sie die Bestellung als fakturiert buchen.;
+                           ENU=Specifies the amount, including VAT. On the Invoicing FastTab, this is the amount that is posted to the vendor's account for all the lines in the purchase order if you post the purchase order as invoiced.];
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr=TotalAmount2[3];
                 AutoFormatType=1;
                 AutoFormatExpr="Currency Code";
@@ -332,6 +420,9 @@
     { 65  ;2   ;Field     ;
                 CaptionML=[DEU=Einkauf (MW);
                            ENU=Purchase (LCY)];
+                ToolTipML=[DEU=Gibt den Betrag des Felds "Gesamt", umgerechnet in Mandantenwährung (MW), an.;
+                           ENU=Specifies the amount in the Total field, converted to LCY.];
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr=TotalPurchLineLCY[3].Amount;
                 AutoFormatType=1;
                 Editable=FALSE }
@@ -340,6 +431,9 @@
                 Name=Quantity_Shipping;
                 CaptionML=[DEU=Menge;
                            ENU=Quantity];
+                ToolTipML=[DEU=Gibt die Gesamtmenge der Sachposten, der Anlagen und/oder der Artikel in der Bestellung an.;
+                           ENU=Specifies the total quantity of G/L account entries, fixed assets, and/or items in the purchase order.];
+                ApplicationArea=#Basic,#Suite;
                 DecimalPlaces=0:5;
                 SourceExpr=TotalPurchLine[3].Quantity;
                 Editable=FALSE }
@@ -347,6 +441,9 @@
     { 79  ;2   ;Field     ;
                 CaptionML=[DEU=Pakete;
                            ENU=Parcels];
+                ToolTipML=[DEU=Gibt die Gesamtanzahl der Pakete der Bestellung an.;
+                           ENU=Specifies the total number of parcels in the purchase order.];
+                ApplicationArea=#Advanced;
                 DecimalPlaces=0:5;
                 SourceExpr=TotalPurchLine[3]."Units per Parcel";
                 Editable=FALSE }
@@ -354,6 +451,9 @@
     { 77  ;2   ;Field     ;
                 CaptionML=[DEU=Nettogewicht;
                            ENU=Net Weight];
+                ToolTipML=[DEU=Gibt das Gesamtnettogewicht der Artikel der Bestellung an.;
+                           ENU=Specifies the total net weight of the items in the purchase order.];
+                ApplicationArea=#Basic,#Suite;
                 DecimalPlaces=0:5;
                 SourceExpr=TotalPurchLine[3]."Net Weight";
                 Editable=FALSE }
@@ -361,6 +461,9 @@
     { 72  ;2   ;Field     ;
                 CaptionML=[DEU=Bruttogewicht;
                            ENU=Gross Weight];
+                ToolTipML=[DEU=Gibt das Gesamtbruttogewicht der Artikel der Bestellung an.;
+                           ENU=Specifies the total gross weight of the items in the purchase order.];
+                ApplicationArea=#Advanced;
                 DecimalPlaces=0:5;
                 SourceExpr=TotalPurchLine[3]."Gross Weight";
                 Editable=FALSE }
@@ -368,14 +471,20 @@
     { 67  ;2   ;Field     ;
                 CaptionML=[DEU=Volumen;
                            ENU=Volume];
+                ToolTipML=[DEU=Gibt das Gesamtvolumen der Artikel der Bestellung an.;
+                           ENU=Specifies the total volume of the items in the purchase order.];
+                ApplicationArea=#Advanced;
                 DecimalPlaces=0:5;
                 SourceExpr=TotalPurchLine[3]."Unit Volume";
                 Editable=FALSE }
 
     { 88  ;2   ;Field     ;
                 DrillDown=Yes;
-                CaptionML=[DEU=Anzahl MwSt.-Zeilen;
-                           ENU=No. of VAT Lines];
+                CaptionML=[DEU=Anzahl der Steuerzeilen;
+                           ENU=No. of Tax Lines];
+                ToolTipML=[DEU=Legt die Anzahl der Positionen auf der Bestellung fest, die MwSt.-Beträge aufweisen.;
+                           ENU=Specifies the number of lines on the purchase order that have VAT amounts.];
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr=TempVATAmountLine3.COUNT;
                 OnDrillDown=BEGIN
                               VATLinesDrillDown(TempVATAmountLine3,FALSE);
@@ -388,6 +497,7 @@
 
     { 15  ;2   ;Field     ;
                 Name=PrepmtTotalAmount;
+                ApplicationArea=#Prepayments;
                 SourceExpr=PrepmtTotalAmount;
                 AutoFormatType=1;
                 AutoFormatExpr="Currency Code";
@@ -401,6 +511,9 @@
     { 13  ;2   ;Field     ;
                 CaptionML=[DEU=Fakturierter Vorauszahlungsbetrag;
                            ENU=Prepayment Amount Invoiced];
+                ToolTipML=[DEU=Gibt den Gesamtvorauszahlungsbetrag an, der für die Bestellung fakturiert wurde.;
+                           ENU=Specifies the total prepayment amount that has been invoiced for the order.];
+                ApplicationArea=#Prepayments;
                 SourceExpr=PrepmtVATAmount;
                 AutoFormatType=1;
                 AutoFormatExpr="Currency Code";
@@ -410,6 +523,9 @@
     { 8   ;2   ;Field     ;
                 CaptionML=[DEU=Fakt. Vorauszahlungsbetrag;
                            ENU=Prepmt. Amount Invoiced];
+                ToolTipML=[DEU=Gibt den Gesamtvorauszahlungsbetrag an, der für die Bestellung fakturiert wurde.;
+                           ENU=Specifies the total prepayment amount that has been invoiced for the order.];
+                ApplicationArea=#Prepayments;
                 SourceExpr=PrepmtTotalAmount2;
                 AutoFormatType=1;
                 AutoFormatExpr="Currency Code";
@@ -417,6 +533,7 @@
                 Editable=FALSE }
 
     { 6   ;2   ;Field     ;
+                ApplicationArea=#Advanced;
                 SourceExpr=TotalPurchLine[1]."Prepmt. Amt. Inv.";
                 AutoFormatType=1;
                 AutoFormatExpr="Currency Code";
@@ -429,9 +546,11 @@
                            ENU=Invoiced % of Prepayment Amt.];
                 ToolTipML=[DEU=Legt den Vorauszahlungsbetrag % fakturiert fest.;
                            ENU=Specifies the invoiced percentage of the prepayment amount.];
+                ApplicationArea=#Prepayments;
                 SourceExpr=PrepmtInvPct }
 
     { 5   ;2   ;Field     ;
+                ApplicationArea=#Advanced;
                 SourceExpr=TotalPurchLine[1]."Prepmt Amt Deducted";
                 AutoFormatType=1;
                 AutoFormatExpr="Currency Code";
@@ -444,9 +563,11 @@
                            ENU=Deducted % of Prepayment Amt. to Deduct];
                 ToolTipML=[DEU=Gibt den abgezogenen Prozentsatz des abzuziehenden Vorauszahlungsbetrags an.;
                            ENU=Specifies the deducted percentage of the prepayment amount to deduct.];
+                ApplicationArea=#Prepayments;
                 SourceExpr=PrepmtDeductedPct }
 
     { 4   ;2   ;Field     ;
+                ApplicationArea=#Advanced;
                 SourceExpr=TotalPurchLine[1]."Prepmt Amt to Deduct";
                 AutoFormatType=1;
                 AutoFormatExpr="Currency Code";
@@ -457,6 +578,9 @@
                 DrillDown=Yes;
                 CaptionML=[DEU=Anzahl MwSt.-Zeilen;
                            ENU=No. of VAT Lines];
+                ToolTipML=[DEU=Gibt die Anzahl der Bestellpositionen an, die mit dem MwSt.-Sachkonto verknüpft sind.;
+                           ENU=Specifies the number of purchase order lines that are associated with the VAT ledger line.];
+                ApplicationArea=#Advanced;
                 SourceExpr=TempVATAmountLine4.COUNT;
                 OnDrillDown=BEGIN
                               VATLinesDrillDown(TempVATAmountLine4,TRUE);
@@ -470,6 +594,9 @@
     { 131 ;2   ;Field     ;
                 CaptionML=[DEU=Saldo (MW);
                            ENU=Balance (LCY)];
+                ToolTipML=[DEU=Gibt den fälligen Saldo (in MW) für den Kreditor an.;
+                           ENU=Specifies the balance (in LCY) due to the vendor.];
+                ApplicationArea=#Advanced;
                 SourceExpr=Vend."Balance (LCY)";
                 AutoFormatType=1;
                 Editable=FALSE }

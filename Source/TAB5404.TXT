@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=04.08.17;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00.00.17972;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -108,6 +108,7 @@
       Cubage := Length * Width * Height;
     END;
 
+    [External]
     PROCEDURE CalcWeight@7301();
     BEGIN
       IF Item."No." <> "Item No." THEN
@@ -148,6 +149,7 @@
         UNTIL Location.NEXT = 0;
     END;
 
+    [External]
     PROCEDURE TestItemSetup@2();
     BEGIN
       IF Item.GET("Item No.") THEN BEGIN
@@ -167,6 +169,7 @@
       TestNoWhseAdjmtEntriesExist;
     END;
 
+    [External]
     PROCEDURE CheckNoEntriesWithUoM@3();
     VAR
       WarehouseEntry@1001 : Record 7312;
@@ -205,7 +208,7 @@
       IF NOT PurchLine.ISEMPTY THEN
         ERROR(
           CannotModifyUnitOfMeasureErr,TABLECAPTION,xRec.Code,"Item No.",
-          PurchLine.TABLECAPTION,PurchLine.FIELDCAPTION("Outstanding Quantity"));
+          PurchLine.TABLECAPTION,PurchLine.FIELDCAPTION("Qty. to Receive"));
     END;
 
     LOCAL PROCEDURE CheckNoOutstandingQtySalesLine@10();
@@ -219,7 +222,7 @@
       IF NOT SalesLine.ISEMPTY THEN
         ERROR(
           CannotModifyUnitOfMeasureErr,TABLECAPTION,xRec.Code,"Item No.",
-          SalesLine.TABLECAPTION,SalesLine.FIELDCAPTION("Outstanding Quantity"));
+          SalesLine.TABLECAPTION,SalesLine.FIELDCAPTION("Qty. to Ship"));
     END;
 
     LOCAL PROCEDURE CheckNoOutstandingQtyTransferLine@11();
@@ -232,7 +235,7 @@
       IF NOT TransferLine.ISEMPTY THEN
         ERROR(
           CannotModifyUnitOfMeasureErr,TABLECAPTION,xRec.Code,"Item No.",
-          TransferLine.TABLECAPTION,TransferLine.FIELDCAPTION("Outstanding Quantity"));
+          TransferLine.TABLECAPTION,TransferLine.FIELDCAPTION("Qty. to Ship"));
     END;
 
     LOCAL PROCEDURE CheckNoRemQtyProdOrderLine@12();
@@ -274,7 +277,7 @@
       IF NOT ServiceLine.ISEMPTY THEN
         ERROR(
           CannotModifyUnitOfMeasureErr,TABLECAPTION,xRec.Code,"Item No.",
-          ServiceLine.TABLECAPTION,ServiceLine.FIELDCAPTION("Outstanding Quantity"));
+          ServiceLine.TABLECAPTION,ServiceLine.FIELDCAPTION("Qty. to Ship"));
     END;
 
     LOCAL PROCEDURE CheckNoRemQtyAssemblyHeader@6();

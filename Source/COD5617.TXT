@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -19,6 +19,7 @@
       Text001@1001 : TextConst 'DEU=Es war nicht möglich, ein %1 in %2 zu finden.;ENU=It was not possible to find a %1 in %2.';
       DeprBook@1002 : Record 5611;
 
+    [External]
     PROCEDURE GetFiscalYear@1(DeprBookCode@1000 : Code[10];EndingDate@1001 : Date) : Date;
     VAR
       AccountingPeriod@1002 : Record 50;
@@ -44,6 +45,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE CalculateDate@2(StartingDate@1000 : Date;NumberOfDays@1001 : Integer;Year365Days@1006 : Boolean) : Date;
     VAR
       Years@1002 : Integer;

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=28.05.17;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00.00.16996;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -35,6 +35,7 @@
       ReservMgt@1014 : Codeunit 99000845;
       DateConflictMsg@1019 : TextConst '@@@=%1: Field(Reserved Quantity (Base)), %2: Field(Due Date);DEU=Die Änderung führt zu einem Datumskonflikt mit einer bestehenden Reservierung an %2 für %1 Einheiten.\ \Die Reservierungen wurden storniert. Der Fertigungsauftrag muss neu geplant werden.;ENU=The change causes a date conflict with an existing reservation on %2 for %1 units.\ \The reservations have been canceled. The production order must be replanned.';
 
+    [External]
     PROCEDURE SalesLineCheck@2(SalesLine@1000 : Record 37;ForceRequest@1001 : Boolean);
     BEGIN
       IF NOT ReserveSalesLine.FindReservEntry(SalesLine,ReservEntry) THEN
@@ -48,6 +49,7 @@
       ReservMgt.AutoTrack(SalesLine."Outstanding Qty. (Base)");
     END;
 
+    [External]
     PROCEDURE PurchLineCheck@7(PurchLine@1000 : Record 39;ForceRequest@1001 : Boolean);
     BEGIN
       IF NOT ReservePurchLine.FindReservEntry(PurchLine,ReservEntry) THEN
@@ -61,6 +63,7 @@
       ReservMgt.AutoTrack(PurchLine."Outstanding Qty. (Base)");
     END;
 
+    [External]
     PROCEDURE ItemJnlLineCheck@4(ItemJnlLine@1000 : Record 83;ForceRequest@1001 : Boolean);
     BEGIN
       IF NOT ReserveItemJnlLine.FindReservEntry(ItemJnlLine,ReservEntry) THEN
@@ -74,6 +77,7 @@
       ReservMgt.AutoTrack(ItemJnlLine."Quantity (Base)");
     END;
 
+    [External]
     PROCEDURE ReqLineCheck@8(ReqLine@1000 : Record 246;ForceRequest@1001 : Boolean);
     BEGIN
       IF NOT ReserveReqLine.FindReservEntry(ReqLine,ReservEntry) THEN
@@ -87,6 +91,7 @@
       ReservMgt.AutoTrack(ReqLine."Quantity (Base)");
     END;
 
+    [External]
     PROCEDURE ProdOrderLineCheck@9(ProdOrderLine@1000 : Record 5406;ForceRequest@1001 : Boolean);
     BEGIN
       IF NOT ReserveProdOrderLine.FindReservEntry(ProdOrderLine,ReservEntry) THEN
@@ -100,6 +105,7 @@
       ReservMgt.AutoTrack(ProdOrderLine."Remaining Qty. (Base)");
     END;
 
+    [External]
     PROCEDURE ProdOrderComponentCheck@10(ProdOrderComp@1000 : Record 5407;ForceRequest@1002 : Boolean;IsCritical@1001 : Boolean) : Boolean;
     BEGIN
       IF NOT ReserveProdOrderComp.FindReservEntry(ProdOrderComp,ReservEntry) THEN
@@ -117,6 +123,7 @@
       EXIT(ForceRequest);
     END;
 
+    [External]
     PROCEDURE AssemblyHeaderCheck@15(AssemblyHeader@1000 : Record 900;ForceRequest@1001 : Boolean);
     BEGIN
       IF NOT AssemblyHeaderReserve.FindReservEntry(AssemblyHeader,ReservEntry) THEN
@@ -130,6 +137,7 @@
       ReservMgt.AutoTrack(AssemblyHeader."Remaining Quantity (Base)");
     END;
 
+    [External]
     PROCEDURE AssemblyLineCheck@14(AssemblyLine@1000 : Record 901;ForceRequest@1001 : Boolean);
     BEGIN
       IF NOT AssemblyLineReserve.FindReservEntry(AssemblyLine,ReservEntry) THEN
@@ -143,6 +151,7 @@
       ReservMgt.AutoTrack(AssemblyLine."Remaining Quantity (Base)");
     END;
 
+    [External]
     PROCEDURE PlanningComponentCheck@12(PlanningComponent@1000 : Record 99000829;ForceRequest@1001 : Boolean);
     BEGIN
       IF NOT ReservePlanningComponent.FindReservEntry(PlanningComponent,ReservEntry) THEN
@@ -156,6 +165,7 @@
       ReservMgt.AutoTrack(PlanningComponent."Net Quantity (Base)");
     END;
 
+    [External]
     PROCEDURE TransferLineCheck@11(TransLine@1000 : Record 5741);
     VAR
       ResEntryFound@1003 : Boolean;
@@ -183,6 +193,7 @@
       ReservMgt.AutoTrack(TransLine."Outstanding Qty. (Base)");
     END;
 
+    [External]
     PROCEDURE ServiceInvLineCheck@5(ServLine@1000 : Record 5902;ForceRequest@1001 : Boolean);
     BEGIN
       IF NOT ServLineReserve.FindReservEntry(ServLine,ReservEntry) THEN
@@ -196,6 +207,7 @@
       ReservMgt.AutoTrack(ServLine."Outstanding Qty. (Base)");
     END;
 
+    [External]
     PROCEDURE JobPlanningLineCheck@13(JobPlanningLine@1000 : Record 1003;ForceRequest@1001 : Boolean);
     BEGIN
       IF NOT JobPlanningLineReserve.FindReservEntry(JobPlanningLine,ReservEntry) THEN

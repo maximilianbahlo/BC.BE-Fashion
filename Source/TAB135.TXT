@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -81,6 +81,7 @@
     VAR
       ServiceNameErr@1000 : TextConst 'DEU=Der Dienstname darf nur die Zeichen A-Z, a-z, Ziffern 0-9 und Bindestriche (-) enthalten. Keine anderen Zeichen sind zulässig.;ENU=The service name may only contain letters A-Z, a-z, digits 0-9, and hyphens (-). No other characters are allowed.';
 
+    [External]
     PROCEDURE GetPeriodLength@7(VAR NoOfLines@1003 : Integer;VAR StartDate@1004 : Date;VAR EndDate@1005 : Date);
     VAR
       AccountingPeriod@1002 : Record 50;
@@ -182,6 +183,7 @@
         EndDate := CALCDATE('<1Y-1D>',StartDate);
     END;
 
+    [External]
     PROCEDURE CalcNextStartDate@4(OrgStartDate@1000 : Date;OffSet@1001 : Integer) : Date;
     VAR
       AccountingPeriod@1004 : Record 50;
@@ -215,6 +217,7 @@
       EXIT(CALCDATE(DateCalc,OrgStartDate));
     END;
 
+    [External]
     PROCEDURE GetLastClosedAccDate@1() : Date;
     VAR
       GLSetup@1000 : Record 98;
@@ -225,6 +228,7 @@
       EXIT(WORKDATE);
     END;
 
+    [External]
     PROCEDURE GetLastBudgetChangedDate@2() : Date;
     VAR
       GLBudgetEntry@1001 : Record 96;
@@ -237,6 +241,7 @@
       EXIT(0D);
     END;
 
+    [Internal]
     PROCEDURE PublishWebService@8();
     VAR
       WebService@1000 : Record 2000000076;
@@ -250,6 +255,7 @@
         QUERY::"Dimension Sets",'',TRUE);
     END;
 
+    [Internal]
     PROCEDURE DeleteWebService@12();
     VAR
       WebService@1000 : Record 2000000076;

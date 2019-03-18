@@ -2,21 +2,33 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=21.12.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00.00.19846;
   }
   PROPERTIES
   {
     Editable=No;
-    CaptionML=[DEU=Projektübersicht;
-               ENU=Job List];
+    CaptionML=[DEU=Projekte;
+               ENU=Jobs];
     SourceTable=Table167;
     PageType=List;
     CardPageID=Job Card;
     OnInit=BEGIN
              JobSimplificationAvailable := IsJobSimplificationAvailable;
            END;
+
+    OnOpenPage=BEGIN
+                 // Contextual Power BI FactBox: filtering available reports, setting context, loading Power BI related user settings
+                 CurrPage."Power BI Report FactBox".PAGE.SetNameFilter(CurrPage.CAPTION);
+                 CurrPage."Power BI Report FactBox".PAGE.SetContext(CurrPage.OBJECTID(FALSE));
+                 PowerBIVisible := SetPowerBIUserConfig.SetUserConfig(PowerBIUserConfiguration,CurrPage.OBJECTID(FALSE));
+               END;
+
+    OnAfterGetCurrRecord=BEGIN
+                           // Contextual Power BI FactBox: send data to filter the report in the FactBox
+                           CurrPage."Power BI Report FactBox".PAGE.SetCurrentListSelection("No.",FALSE);
+                         END;
 
     ActionList=ACTIONS
     {
@@ -103,8 +115,9 @@
       { 34      ;2   ;Action    ;
                       CaptionML=[DEU=Be&merkungen;
                                  ENU=Co&mments];
-                      ToolTipML=[DEU=Zeigt die Bemerkungen für dieses Projekt an.;
-                                 ENU=View the comment sheet for this job.];
+                      ToolTipML=[DEU=Zeigen Sie Bemerkungen an, oder fügen Sie sie dem Datensatz hinzu.;
+                                 ENU=View or add comments for the record.];
+                      ApplicationArea=#Advanced;
                       RunObject=Page 124;
                       RunPageLink=Table Name=CONST(Job),
                                   No.=FIELD(No.);
@@ -283,6 +296,26 @@
                                  REPORT.RUNMODAL(REPORT::"Job Post WIP to G/L",TRUE,FALSE,Job);
                                END;
                                 }
+      { 42      ;1   ;ActionGroup;
+                      CaptionML=[DEU=Bildschirm;
+                                 ENU=Display] }
+      { 41      ;2   ;Action    ;
+                      Name=ReportFactBoxVisibility;
+                      CaptionML=[DEU=Power BI-Berichte anzeigen/ausblenden;
+                                 ENU=Show/Hide Power BI Reports];
+                      ToolTipML=[DEU=Wählt aus, ob die Power BI-Infobox angezeigt wird oder nicht.;
+                                 ENU=Select if the Power BI FactBox is visible or not.];
+                      ApplicationArea=#Basic,#Suite;
+                      Image=Report;
+                      OnAction=BEGIN
+                                 IF PowerBIVisible THEN
+                                   PowerBIVisible := FALSE
+                                 ELSE
+                                   PowerBIVisible := TRUE;
+                                 // save visibility value into the table
+                                 CurrPage."Power BI Report FactBox".PAGE.SetFactBoxVisibility(PowerBIVisible);
+                               END;
+                                }
       { 1900000006;0 ;ActionContainer;
                       ActionContainerType=Reports }
       { 1903776506;1 ;Action    ;
@@ -434,8 +467,8 @@
                 GroupType=Repeater }
 
     { 2   ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt die Nummer für das Projekt an. Sie können eine der folgenden Methoden zum Eingeben der Nummer verwenden:;
-                           ENU=Specifies the number for the job. You can use one of the following methods to fill in the number:];
+                ToolTipML=[DEU=Gibt die Nummer des beteiligten Postens oder Datensatz entsprechend der festgelegten Nummernserie an.;
+                           ENU=Specifies the number of the involved entry or record, according to the specified number series.];
                 ApplicationArea=#Jobs;
                 SourceExpr="No." }
 
@@ -446,8 +479,8 @@
                 SourceExpr=Description }
 
     { 8   ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt die Nummer des Debitors an, dem das Projekt in Rechnung gestellt werden soll.;
-                           ENU=Specifies the number of the customer that the job should be billed to.];
+                ToolTipML=[DEU=Gibt die Nummer des Debitors an, der für den Auftrag zahlt.;
+                           ENU=Specifies the number of the customer who pays for the job.];
                 ApplicationArea=#Jobs;
                 SourceExpr="Bill-to Customer No." }
 
@@ -481,7 +514,7 @@
     { 4   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den zusätzlichen Namen für das Projekt an. Das Feld wird für Suchvorgänge verwendet.;
                            ENU=Specifies the additional name for the job. The field is used for searching purposes.];
-                ApplicationArea=#Jobs;
+                ApplicationArea=#Advanced;
                 SourceExpr="Search Description" }
 
     { 18  ;2   ;Field     ;
@@ -517,8 +550,24 @@
                 Visible=FALSE;
                 Editable=FALSE }
 
+    { 31  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Person an, die diesem Projekt als Manager zugewiesen ist.;
+                           ENU=Specifies the person assigned as the manager for this job.];
+                ApplicationArea=#Jobs;
+                SourceExpr="Project Manager";
+                Visible=FALSE }
+
     { 1900000007;0;Container;
                 ContainerType=FactBoxArea }
+
+    { 36  ;1   ;Part      ;
+                Name=Power BI Report FactBox;
+                CaptionML=[DEU=Power BI-Berichte;
+                           ENU=Power BI Reports];
+                ApplicationArea=#Basic,#Suite;
+                PagePartID=Page6306;
+                Visible=PowerBIVisible;
+                PartType=Page }
 
     { 1907234507;1;Part   ;
                 ApplicationArea=#Jobs;
@@ -564,6 +613,9 @@
   CODE
   {
     VAR
+      PowerBIUserConfiguration@1001 : Record 6304;
+      SetPowerBIUserConfig@1002 : Codeunit 6305;
+      PowerBIVisible@1003 : Boolean;
       JobSimplificationAvailable@1000 : Boolean;
 
     BEGIN

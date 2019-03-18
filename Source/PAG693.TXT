@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -46,6 +46,7 @@
                            ENU=Executable];
                 ToolTipML=[DEU=Gibt den Namen der ausführbaren Datei an, die das Programm startet.;
                            ENU=Specifies the name of the executable file that launches the program.];
+                ApplicationArea=#Advanced;
                 SourceExpr=Executable;
                 Visible=FALSE;
                 Editable=FALSE }
@@ -53,6 +54,8 @@
     { 9   ;2   ;Field     ;
                 CaptionML=[DEU=Formatvorlage;
                            ENU=Style Sheet];
+                ToolTipML=[DEU=Gibt die Formatvorlage für das Programm an, an das Daten aus Dynamics NAV gesendet werden sollen.;
+                           ENU=Specifies the style sheet for the program to send data to from Dynamics NAV.];
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr=StylesheetName;
                 OnValidate=BEGIN
@@ -89,6 +92,7 @@
       StylesheetID@1003 : GUID;
       Text001@1005 : TextConst 'DEU=%1 an %2 senden;ENU=Send %1 to %2';
 
+    [External]
     PROCEDURE SetObjectID@9(NewObjectType@1000 : Integer;NewObjectID@1001 : Integer);
     BEGIN
       ObjType := NewObjectType;
@@ -97,6 +101,7 @@
         AllObjWithCaption.INIT;
     END;
 
+    [External]
     PROCEDURE GetSelectedStyleSheetID@1() : GUID;
     BEGIN
       GetDefaultStylesheet;
@@ -135,7 +140,7 @@
       Stylesheet.SETFILTER("Object ID",'%1|%2',0,ObjectID);
       Stylesheet.SETRANGE(Name,StylesheetName);
       IF NOT Stylesheet.FINDFIRST THEN BEGIN
-        Stylesheet.SETFILTER(Name,'*@' + StylesheetName + '*');
+        Stylesheet.SETFILTER(Name,'@*' + StylesheetName + '*');
         Stylesheet.FINDFIRST
       END;
       SetDefaultStylesheet(Stylesheet);

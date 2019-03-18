@@ -2,7 +2,7 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.11.17;
+    Date=22.12.17;
     Time=12:00:00;
     Version List=;
   }
@@ -16,9 +16,9 @@
   {
     { 1   ;   ;Type                ;Option        ;CaptionML=[DEU=Art;
                                                               ENU=Type];
-                                                   OptionCaptionML=[DEU=Azure AD-Plan,Azure AD-Rolle,Benutzersicherheits-ID,Anwendungs-ID;
-                                                                    ENU=Azure AD Plan,Azure AD Role,User Security ID,Application ID];
-                                                   OptionString=Azure AD Plan,Azure AD Role,User Security ID,Application ID }
+                                                   OptionCaptionML=[DEU=Azure AD-Plan,Azure AD-Rolle,Benutzer-Sicherheits-ID,Anwendungs-ID,NAV-Anwendungs-ID,Delegierte Azure AD-Rolle;
+                                                                    ENU=Azure AD Plan,Azure AD Role,User Security ID,Application ID,NAV Application ID,Azure AD Delegated Role];
+                                                   OptionString=Azure AD Plan,Azure AD Role,User Security ID,Application ID,NAV Application ID,Azure AD Delegated Role }
     { 2   ;   ;ID                  ;Text250       ;CaptionML=[DEU=ID;
                                                               ENU=ID] }
     { 3   ;   ;Name                ;Text250       ;CaptionML=[DEU=Name;

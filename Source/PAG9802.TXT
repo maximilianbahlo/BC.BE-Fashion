@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -81,6 +81,9 @@
                       ShortCutKey=Shift+Ctrl+p;
                       CaptionML=[DEU=Zugriffsrechte;
                                  ENU=Permissions];
+                      ToolTipML=[DEU=Zeigen Sie an oder bearbeiten Sie, auf welche Featureobjekte Benutzer zugreifen müssen, und richten Sie die entsprechenden Berechtigungen in Berechtigungssätzen ein, die Sie den Benutzern der Datenbank zuweisen können.;
+                                 ENU=View or edit which feature objects that users need to access and set up the related permissions in permission sets that you can assign to the users of the database.];
+                      ApplicationArea=#Advanced;
                       Promoted=Yes;
                       PromotedIsBig=Yes;
                       Image=Permission;
@@ -100,6 +103,9 @@
       { 11      ;2   ;Action    ;
                       CaptionML=[DEU=Benutzerberechtigungssatz nach Benutzer;
                                  ENU=Permission Set by User];
+                      ToolTipML=[DEU=Verfügbare Berechtigungssätze anzeigen oder bearbeiten und Berechtigungssätze auf vorhandene Benutzer anwenden.;
+                                 ENU=View or edit the available permission sets and apply permission sets to existing users.];
+                      ApplicationArea=#Advanced;
                       RunObject=Page 9816;
                       Promoted=Yes;
                       Image=Permission;
@@ -107,6 +113,9 @@
       { 12      ;2   ;Action    ;
                       CaptionML=[DEU=Berechtigungssatz nach Benutzergruppe;
                                  ENU=Permission Set by User Group];
+                      ToolTipML=[DEU=Verfügbare Berechtigungssätze anzeigen oder bearbeiten und Berechtigungssätze auf vorhandene Benutzergruppen anwenden.;
+                                 ENU=View or edit the available permission sets and apply permission sets to existing user groups.];
+                      ApplicationArea=#Advanced;
                       RunObject=Page 9837;
                       Promoted=Yes;
                       Image=Permission;
@@ -117,6 +126,9 @@
       { 14      ;2   ;Action    ;
                       CaptionML=[DEU=Benutzer nach Benutzergruppe;
                                  ENU=User by User Group];
+                      ToolTipML=[DEU=Benutzergruppen anzeigen und Benutzern zuweisen.;
+                                 ENU=View and assign user groups to users.];
+                      ApplicationArea=#Advanced;
                       RunObject=Page 9838;
                       Promoted=Yes;
                       Image=User;
@@ -125,6 +137,9 @@
                       Name=UserGroups;
                       CaptionML=[DEU=Benutzergruppen;
                                  ENU=User Groups];
+                      ToolTipML=[DEU=Richtet Benutzergruppen oder ändert diese, um Benutzern schnell Zugriff auf Funktionen zu gewähren, die für ihre Arbeit relevant sind.;
+                                 ENU=Set up or modify user groups as a fast way of giving users access to the functionality that is relevant to their work.];
+                      ApplicationArea=#Advanced;
                       RunObject=Page 9830;
                       Promoted=Yes;
                       PromotedIsBig=Yes;
@@ -142,6 +157,9 @@
                       Ellipsis=Yes;
                       CaptionML=[DEU=Berechtigungssatz kopieren;
                                  ENU=Copy Permission Set];
+                      ToolTipML=[DEU=Dient zum Erstellen einer Kopie des aktuellen Berechtigungssatzes mit einem von Ihnen angegebenen Namen.;
+                                 ENU=Create a copy of the current permission set with a name that you specify.];
+                      ApplicationArea=#Advanced;
                       Enabled=PermissionEditable;
                       Image=Copy;
                       OnAction=VAR
@@ -160,6 +178,9 @@
                       Name=ImportPermissions;
                       CaptionML=[DEU=Berechtigungen importieren;
                                  ENU=Import Permissions];
+                      ToolTipML=[DEU=Datei mit Berechtigungen importieren.;
+                                 ENU=Import a file with permissions.];
+                      ApplicationArea=#Advanced;
                       Image=Import;
                       OnAction=BEGIN
                                  XMLPORT.RUN(XMLPORT::"Import/Export Permissions",FALSE,TRUE);

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -58,8 +58,8 @@
                       ShortCutKey=Shift+Ctrl+D;
                       CaptionML=[DEU=Dimensionen;
                                  ENU=Dimensions];
-                      ToolTipML=[DEU=Zeigt Dimensionen an oder bearbeitet sie, wie etwa einen Bereich, ein Projekt oder eine Abteilung, die Sie Verkaufs- oder Einkaufsbelegen zuweisen können, um die Kosten zu verteilen und den Transaktionsverlauf zu analysieren.;
-                                 ENU=View or edits dimensions, such as area, project, or department, that you can assign to sales and purchase documents to distribute costs and analyze transaction history.];
+                      ToolTipML=[DEU=Zeigt Dimensionen an oder bearbeitet Dimensionen, wie etwa eines Bereichs, eines Projekts oder einer Abteilung, die Sie Verkaufs- oder Einkaufsbelegen zuweisen können, um die Kosten zu verteilen und den Transaktionsverlauf zu analysieren.;
+                                 ENU=View or edit dimensions, such as area, project, or department, that you can assign to sales and purchase documents to distribute costs and analyze transaction history.];
                       ApplicationArea=#Suite;
                       Image=Dimensions;
                       OnAction=BEGIN
@@ -71,6 +71,9 @@
                       ShortCutKey=Ctrl+F7;
                       CaptionML=[DEU=&Wertposten;
                                  ENU=&Value Entries];
+                      ToolTipML=[DEU=Zeigt die Historie der gebuchten Beträge an, die den Wert des Artikels beeinflussen. Wertposten werden für jede Transaktionen des Artikels erstellt.;
+                                 ENU=View the history of posted amounts that affect the value of the item. Value entries are created for every transaction with the item.];
+                      ApplicationArea=#Advanced;
                       RunObject=Page 5802;
                       RunPageView=SORTING(Item Ledger Entry No.);
                       RunPageLink=Item Ledger Entry No.=FIELD(Item Ledger Entry No.),
@@ -98,6 +101,9 @@
                       AccessByPermission=TableData 27=R;
                       CaptionML=[DEU=Reservierungsposten;
                                  ENU=Reservation Entries];
+                      ToolTipML=[DEU=Zeigt die Posten für jede manuell oder automatisch durchgeführte Reservierung an.;
+                                 ENU=View the entries for every reservation that is made, either manually or automatically.];
+                      ApplicationArea=#Advanced;
                       Image=ReservationLedger;
                       OnAction=VAR
                                  ItemLedgEntry@1000 : Record 32;
@@ -161,6 +167,7 @@
     { 15  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Lagerortcode an, der dem Posten zugeordnet ist.;
                            ENU=Specifies the location code associated with the entry.];
+                ApplicationArea=#Location;
                 SourceExpr="Location Code";
                 Visible=FALSE;
                 Editable=FALSE }
@@ -168,6 +175,7 @@
     { 47  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Variante des Artikels in der Zeile an.;
                            ENU=Specifies the variant of the item on the line.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Variant Code";
                 Visible=FALSE;
                 Editable=FALSE }
@@ -235,6 +243,7 @@
     { 25  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Belegzeile an, auf die sich die Bemerkung bezieht.;
                            ENU=Specifies the document line that the comment applies to.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Document Line No.";
                 Visible=FALSE;
                 Editable=FALSE;
@@ -280,6 +289,7 @@
       EntryTypeHideValue@19058570 : Boolean INDATASET;
       DocumentLineNoHideValue@19051570 : Boolean INDATASET;
 
+    [Internal]
     PROCEDURE SetExpansionStatus@16();
     BEGIN
       CASE TRUE OF
@@ -292,6 +302,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE InitTempTable@1();
     VAR
       AvgCostCalcOverviewFilters@1000 : Record 5847;
@@ -377,6 +388,7 @@
       EXIT(-1);
     END;
 
+    [External]
     PROCEDURE SetRecFilters@5();
     BEGIN
       RESET;
@@ -384,6 +396,7 @@
       CurrPage.UPDATE(FALSE);
     END;
 
+    [External]
     PROCEDURE SetItem@2(VAR Item2@1000 : Record 27);
     BEGIN
       Item.COPY(Item2);

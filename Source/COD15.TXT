@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=07.09.12;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW17.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -25,6 +25,11 @@
                 BEGIN
                   Vend."No." := "Account No.";
                   PAGE.RUN(PAGE::"Vendor Card",Vend);
+                END;
+              "Account Type"::Employee:
+                BEGIN
+                  Empl."No." := "Account No.";
+                  PAGE.RUN(PAGE::"Employee Card",Empl);
                 END;
               "Account Type"::"Bank Account":
                 BEGIN
@@ -50,6 +55,7 @@
     VAR
       GLAcc@1000 : Record 15;
       Cust@1001 : Record 18;
+      Empl@1006 : Record 5200;
       Vend@1002 : Record 23;
       BankAcc@1003 : Record 270;
       FA@1004 : Record 5600;

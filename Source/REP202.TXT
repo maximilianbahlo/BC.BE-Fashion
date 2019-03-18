@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -331,7 +331,7 @@
                SourceExpr=FORMAT(TODAY,0,4) }
 
     { 3   ;2   ;Column  ;COMPANYNAME         ;
-               SourceExpr=COMPANYNAME }
+               SourceExpr=COMPANYPROPERTY.DISPLAYNAME }
 
     { 5   ;2   ;Column  ;CurrReport_PAGENO   ;
                SourceExpr=CurrReport.PAGENO }
@@ -1782,6 +1782,9 @@
       { 2   ;3   ;Field     ;
                   CaptionML=[DEU=Lieferung;
                              ENU=Ship/Receive];
+                  ToolTipML=[DEU=Gibt an, ob Belege, die als fakturiert/empfangen geprüft werden, als fakturiert oder als fakturiert/empfangen und fakturiert gebucht werden sollen. Aktivieren Sie das Kontrollkästchen neben jeder gewünschten Option.;
+                             ENU=Specifies whether you want to post the documents that are being tested as shipped/received, as invoiced or as shipped/received and invoiced. Select the check box next to each option that you want to select.];
+                  ApplicationArea=#Advanced;
                   SourceExpr=ShipReceiveOnNextPostReq;
                   OnValidate=BEGIN
                                IF NOT ShipReceiveOnNextPostReq THEN
@@ -1792,6 +1795,9 @@
       { 4   ;3   ;Field     ;
                   CaptionML=[DEU=Rechnung;
                              ENU=Invoice];
+                  ToolTipML=[DEU=Gibt an, dass Rechnungen vor dem Buchen getestet werden, um z. B. zu prüfen, ob Buchungsdaten fehlen.;
+                             ENU=Specifies invoices to test before you post them, to check whether there are any posting dates missing, etc.];
+                  ApplicationArea=#Advanced;
                   SourceExpr=InvOnNextPostReq;
                   OnValidate=BEGIN
                                IF NOT InvOnNextPostReq THEN
@@ -1802,12 +1808,18 @@
       { 6   ;2   ;Field     ;
                   CaptionML=[DEU=Dimensionen anzeigen;
                              ENU=Show Dimensions];
+                  ToolTipML=[DEU=Gibt an, ob Dimensionsinformationen zu den Buchungsblattzeilen in den Bericht einbezogen werden sollen.;
+                             ENU=Specifies if you want dimensions information for the journal lines that you want to include in the report.];
+                  ApplicationArea=#Dimensions;
                   SourceExpr=ShowDim }
 
       { 9   ;2   ;Field     ;
                   Name=ShowItemChargeAssignment;
                   CaptionML=[DEU=Artikel Zu-/Abschlagszuw. anzeigen;
                              ENU=Show Item Charge Assgnt.];
+                  ToolTipML=[DEU=Gibt an, ob der Testbericht die Artikel Zu-/Abschläge anzeigen soll, die dem Verkaufsbeleg zugewiesen wurden.;
+                             ENU=Specifies if you want the test report to show the item charges that have been assigned to the sales document.];
+                  ApplicationArea=#Advanced;
                   SourceExpr=ShowCostAssignment }
 
     }
@@ -1848,7 +1860,7 @@
       Text031@1027 : TextConst 'DEU=Lieferung;ENU=Receive';
       Text032@1028 : TextConst 'DEU=Reklamation buchen: %1;ENU=Return Order Posting: %1';
       Text033@1029 : TextConst 'DEU=Total %1 ohne MwSt.;ENU=Total %1 Excl. VAT';
-      Text034@1030 : TextConst 'DEU=Bitte geben Sie "Ja" in %1 und/oder in %2 und/oder in %3 ein.;ENU=Enter "Yes" in %1 and/or %2 and/or %3.';
+      Text034@1030 : TextConst 'DEU=Bitte geben Sie "Ja" in "Wareneingang" und/oder in "Rechnung" und/oder in "Lieferung" ein.;ENU=Enter "Yes" in %1 and/or %2 and/or %3.';
       Text035@1031 : TextConst 'DEU=Sie müssen die %1 des Debitors angeben.;ENU=You must enter the customer''s %1.';
       Text036@1032 : TextConst 'DEU=Die Menge, die Sie jetzt fakturieren möchten, ist größer als die Menge der Lieferung %1.;ENU=The quantity you are attempting to invoice is greater than the quantity in shipment %1.';
       Text037@1033 : TextConst 'DEU=Die Menge, die Sie jetzt fakturieren möchten, ist größer als die Menge der Rücksendung %1.;ENU=The quantity you are attempting to invoice is greater than the quantity in return receipt %1.';
@@ -2242,7 +2254,7 @@
   RDLDATA
   {
     <?xml version="1.0" encoding="utf-8"?>
-<Report xmlns:rd="http://schemas.microsoft.com/SQLServer/reporting/reportdesigner" xmlns="http://schemas.microsoft.com/sqlserver/reporting/2010/01/reportdefinition">
+<Report xmlns="http://schemas.microsoft.com/sqlserver/reporting/2016/01/reportdefinition" xmlns:rd="http://schemas.microsoft.com/SQLServer/reporting/reportdesigner">
   <AutoRefresh>0</AutoRefresh>
   <DataSources>
     <DataSource Name="DataSource">

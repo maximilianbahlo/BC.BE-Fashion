@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=07.09.12;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW17.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -64,8 +64,11 @@
       { 3   ;2   ;Field     ;
                   CaptionML=[DEU=Belegart;
                              ENU=Document Type];
+                  ToolTipML=[DEU=Gibt die Art des Montagedokumentes an, das Sie kopieren möchten.;
+                             ENU=Specifies the type of assembly document that you want to copy.];
                   OptionCaptionML=[DEU=Angebot,Auftrag,,,Rahmenauftrag,Geb. Auftrag;
                                    ENU=Quote,Order,,,Blanket Order,Posted Order];
+                  ApplicationArea=#Assembly;
                   SourceExpr=DocType;
                   OnValidate=BEGIN
                                DocNo := '';
@@ -75,6 +78,9 @@
       { 8   ;2   ;Field     ;
                   CaptionML=[DEU=Belegnr.;
                              ENU=Document No.];
+                  ToolTipML=[DEU=Gibt das Dokument an, das Sie kopieren möchten. Der Inhalt des im Feld "Dokumenttyp" bestimmt, welche Dokumentnummern Sie auswählen können.;
+                             ENU=Specifies the document that you want to copy. The contents of the Document Type field determines which document numbers you can choose from.];
+                  ApplicationArea=#Assembly;
                   SourceExpr=DocNo;
                   OnLookup=BEGIN
                              LookupDocNo;
@@ -84,6 +90,9 @@
       { 1   ;2   ;Field     ;
                   CaptionML=[DEU=Inklusive Kopf;
                              ENU=Include Header];
+                  ToolTipML=[DEU=Gibt an, ob Sie auch die Kopfinformationen aus dem vorhandenen Montagedokument kopieren möchten.;
+                             ENU=Specifies if you also want to copy the header information from the existing assembly document.];
+                  ApplicationArea=#Assembly;
                   SourceExpr=IncludeHeader }
 
     }
@@ -122,6 +131,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE SetAssemblyHeader@1(AsmHeader@1000 : Record 900);
     BEGIN
       AsmHeader.TESTFIELD("No.");

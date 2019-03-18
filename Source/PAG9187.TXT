@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -63,6 +63,7 @@
         ERROR(Text002);
     END;
 
+    [External]
     PROCEDURE SetSourceChart@2(SourceChartInput@1000 : Record 2000000078);
     BEGIN
       SourceChart := SourceChartInput;

@@ -2,15 +2,15 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
     Editable=No;
-    CaptionML=[DEU=WIP-Cockpit für Projekte;
-               ENU=Job WIP Cockpit];
+    CaptionML=[DEU=Projekt-WIP;
+               ENU=Job WIP];
     InsertAllowed=No;
     DeleteAllowed=No;
     ModifyAllowed=No;
@@ -312,8 +312,8 @@
                 SourceExpr="Recog. Costs G/L Amount" }
 
     { 23  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt den Betrag deklarierte Verkäufe an, der zuletzt für das Projekt berechnet wurde. Der deaktivierte Verkaufsbetrag für das Projekt ist die Summe der WIP-Projektposten für deaktivierte Verkäufe.;
-                           ENU=Specifies the recognized sales amount that was last calculated for the job. The Recog. Sales Amount for the job is the sum of the Recognized Sales Job WIP Entries.];
+                ToolTipML=[DEU=Gibt den Betrag deklarierte Verkäufe an, der zuletzt für das Projekt berechnet wurde. Der Wert setzt sich aus der Summe der WIP-Projektposten für deklarierte Verkäufe zusammen.;
+                           ENU=Specifies the recognized sales amount that was last calculated for the job, which is the sum of the Recognized Sales Job WIP Entries.];
                 ApplicationArea=#Jobs;
                 SourceExpr="Recog. Sales Amount" }
 
@@ -402,14 +402,14 @@
                 SourceExpr="Total WIP Cost Amount" - "Total WIP Cost G/L Amount" }
 
     { 9   ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt den gesamten WIP-Rechnungswert an, der zuletzt für das Projekt berechnet wurde. Bei dem WIP-Rechnungswert für das Projekt handelt es sich um den Wert der WIP-Projektposten für den WIP-Verkauf minus dem Wert der WIP-Projektposten für deaktivierte Verkäufe. Bei Projekten mit der WIP-Methode "Einstandswert" oder "Vertriebskosten" beträgt der WIP-Rechnungswert normalerweise 0.;
-                           ENU=Specifies the total WIP Sales amount that was last calculated for the job. The WIP Sales Amount for the job is the value WIP Sales Job WIP Entries less the value of the Recognized Sales Job WIP Entries. For jobs with WIP Methods of Cost Value or Cost of Sales, the WIP Sales Amount is normally 0.];
+                ToolTipML=[DEU="Gibt den gesamten WIP-Verkaufsbetrag an, der zuletzt für das Projekt berechnet wurde. Er wird über den Wert im Feld ""WIP-Projektposten für den WIP-Verkauf"" minus dem Wert im Feld ""WIP-Projektposten für deklarierte Verkäufe"" berechnet. Bei Projekten mit der WIP-Methode ""Einstandswert"" oder ""Vertriebskosten"" beträgt der WIP-Verkaufsbetrag normalerweise 0. ";
+                           ENU="Specifies the total WIP sales amount that was last calculated for the job. It is calculated as the value in the WIP Sales field minus the value in the Recognized Sales field in the Job WIP Entries window. For jobs that use the Cost Value or Cost of Sales WIP methods, the WIP sales amount is normally 0. "];
                 ApplicationArea=#Jobs;
                 SourceExpr="Total WIP Sales Amount" }
 
     { 10  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt den gesamten WIP-Rechnungswert an, der zuletzt für das Projekt in die Finanzbuchhaltung gebucht wurde. Bei dem WIP-Rechnungswert für das Projekt handelt es sich um den Wert der WIP-Projektsachposten für den WIP-Verkauf minus dem Wert der WIP-Projektsachposten für deaktivierte Verkäufe. Bei Projekten mit der WIP-Methode "Einstandswert" oder "Vertriebskosten" beträgt der WIP-Rechnungswert normalerweise 0.;
-                           ENU=Specifies the total WIP Sales amount that was last posted to the general ledger for the job. The WIP Sales Amount for the job is the value WIP Sales Job WIP G/L Entries less the value of the Recognized Sales Job WIP G/L Entries. For jobs with WIP Methods of Cost Value or Cost of Sales, the WIP Sales Amount is normally 0.];
+                ToolTipML=[DEU="Gibt den gesamten WIP-Verkaufsbetrag an, der zuletzt für das Projekt berechnet wurde. Er wird über den Wert im Feld ""WIP-Projektposten für den WIP-Verkauf"" minus dem Wert im Feld ""WIP-Projektsachposten für deklarierte Verkäufe"" berechnet. Bei Projekten mit der WIP-Methode ""Einstandswert"" oder ""Vertriebskosten"" beträgt der WIP-Verkaufsbetrag normalerweise 0. ";
+                           ENU="Specifies the total WIP sales amount that was last calculated for the job. It is calculated as the value in the WIP Sales field minus the value in the Recognized Sales field in the Job G/L WIP Entries window. For jobs that use the Cost Value or Cost of Sales WIP methods, the WIP sales amount is normally 0. "];
                 ApplicationArea=#Jobs;
                 SourceExpr="Total WIP Sales G/L Amount" }
 

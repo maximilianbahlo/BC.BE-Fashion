@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=21.12.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00.00.19846;
   }
   PROPERTIES
   {
@@ -32,153 +32,179 @@
                 Lookup=No;
                 ToolTipML=[DEU=Gibt die Nummer der Gutschrift an.;
                            ENU=Specifies the number of the credit memo.];
+                ApplicationArea=#Service;
                 SourceExpr="Document No.";
                 HideValue=DocumentNoHideValue;
                 Style=Strong;
                 StyleExpr=StyleIsStrong }
 
     { 50  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt die Nummer des Debitors an, an den Sie die Rechnung gesendet haben.;
-                           ENU=Specifies the number of the customer to whom you sent the invoice.];
+                ToolTipML=[DEU=Gibt die Nummer des Debitors an, an den Sie die Rechnung oder Gutschrift senden oder gesendet haben.;
+                           ENU=Specifies the number of the customer that you send or sent the invoice or credit memo to.];
+                ApplicationArea=#Service;
                 SourceExpr="Bill-to Customer No.";
                 Visible=FALSE }
 
     { 4   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Nummer des Debitors an, der den Service auf der Gutschrift erhält.;
                            ENU=Specifies the number of the customer to receive the service on the credit memo.];
+                ApplicationArea=#Service;
                 SourceExpr="Customer No.";
                 Visible=FALSE }
 
     { 6   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Art der Gutschriftenzeile an.;
                            ENU=Specifies the type of the credit memo line.];
+                ApplicationArea=#Service;
                 SourceExpr=Type }
 
     { 8   ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt die Nummer des Sachkontos, einen Artikel, eine Ressource oder die Kosten in der Zeile an.;
-                           ENU=Specifies the number of the general ledger account, item, resource, or cost on the line.];
+                ToolTipML=[DEU=Gibt die Nummer des beteiligten Postens oder Datensatz entsprechend der festgelegten Nummernserie an.;
+                           ENU=Specifies the number of the involved entry or record, according to the specified number series.];
+                ApplicationArea=#Service;
                 SourceExpr="No." }
 
     { 10  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt den Code für eine Variante an, die für den Artikel in der Gutschriftenzeile eingerichtet wurde.;
-                           ENU=Specifies the code for the variant set up for the item on the credit memo line.];
+                ToolTipML=[DEU=Gibt die Variante des Artikels in der Zeile an.;
+                           ENU=Specifies the variant of the item on the line.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Variant Code";
                 Visible=FALSE }
 
     { 30  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt an, dass der Artikel in der Gutschriftenzeile ein Katalogartikel ist.;
                            ENU=Specifies that the item on the credit memo line is a nonstock item.];
+                ApplicationArea=#Dimensions;
                 SourceExpr=Nonstock;
                 Visible=FALSE }
 
     { 12  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Namen eines Artikels, eine Ressource, Kosten, Sachkonto oder einen beschreibenden Text in der Servicegutschriftenzeile an.;
                            ENU=Specifies the name of an item, resource, cost, general ledger account, or some descriptive text on the service credit memo line.];
+                ApplicationArea=#Dimensions;
                 SourceExpr=Description }
 
     { 42  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Code an, der erklärt, warum der Artikel zurückgesendet wurde.;
                            ENU=Specifies the code explaining why the item was returned.];
+                ApplicationArea=#Dimensions;
                 SourceExpr="Return Reason Code";
                 Visible=FALSE }
 
     { 18  ;2   ;Field     ;
                 ToolTipML=[DEU=Legt den Lagerort fest, wie etwa Lager oder Verteilungszentrum, in dem die Gutschriftenzeile erfasst wurde.;
                            ENU=Specifies the location, such as warehouse or distribution center, in which the credit memo line was registered.];
+                ApplicationArea=#Location;
                 SourceExpr="Location Code";
                 Visible=FALSE }
 
     { 20  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt den Code des Lagerplatzes an, von dem aus die Serviceartikel geliefert wurden.;
-                           ENU=Specifies the code of the bin from which the service items were shipped.];
+                ToolTipML=[DEU=Gibt den Lagerplatz an, an dem die Artikel kommissioniert oder eingelagert werden.;
+                           ENU=Specifies the bin where the items are picked or put away.];
+                ApplicationArea=#Warehouse;
                 SourceExpr="Bin Code";
                 Visible=FALSE }
 
     { 14  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt den Dimensionswertcode an, der der Gutschriftenzeile zugewiesen ist.;
-                           ENU=Specifies the dimension value code assigned to the credit memo line.];
+                ToolTipML=[DEU=Gibt den Code für Shortcutdimension 1 an (einer der zwei globalen Dimensionscodes, die Sie im Fenster "Finanzbuchhaltung Einrichtung" eingerichtet haben).;
+                           ENU=Specifies the code for Shortcut Dimension 1, which is one of two global dimension codes that you set up in the General Ledger Setup window.];
+                ApplicationArea=#Dimensions;
                 SourceExpr="Shortcut Dimension 1 Code";
                 Visible=FALSE }
 
     { 16  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt den Dimensionswertcode an, der der Gutschrift zugewiesen ist.;
-                           ENU=Specifies the dimension value code assigned to the credit memo.];
+                ToolTipML=[DEU=Gibt den Code für Shortcutdimension 2 an (einer der zwei globalen Dimensionscodes, die Sie im Fenster "Finanzbuchhaltung Einrichtung" eingerichtet haben).;
+                           ENU=Specifies the code for Shortcut Dimension 2, which is one of two global dimension codes that you set up in the General Ledger Setup window.];
+                ApplicationArea=#Dimensions;
                 SourceExpr="Shortcut Dimension 2 Code";
                 Visible=FALSE }
 
     { 24  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt den Code einer Einheit des Artikels, der Ressourcenzeit oder der Kosten in der Gutschriftenzeile an.;
-                           ENU=Specifies the code of one unit of measure of the item, resource time, or cost on the credit memo line.];
+                ToolTipML=[DEU=Gibt an, wie eine Einheit des Artikels oder der Ressource gemessen wird (z. B. Stück oder Stunden). Standardmäßig wird der Wert im Feld "Basiseinheitencode" auf der Artikel- oder Ressourcenkarte eingefügt.;
+                           ENU=Specifies how each unit of the item or resource is measured, such as in pieces or hours. By default, the value in the Base Unit of Measure field on the item or resource card is inserted.];
+                ApplicationArea=#Service;
                 SourceExpr="Unit of Measure Code" }
 
     { 22  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Anzahl der Artikeleinheiten, der Ressourcenstunden, der Sachkontozahlungen oder Kosten an, die in der Gutschriftenzeile angegeben wurden.;
                            ENU=Specifies the number of item units, resource hours, general ledger account payments, or cost specified on the credit memo line.];
+                ApplicationArea=#Service;
                 SourceExpr=Quantity }
 
     { 26  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt den Namen der Einheit für den Artikel, die Ressource oder die Kosten in der Gutschriftenzeile an.;
-                           ENU=Specifies the name of the unit of measure for the item, resource, or cost on the credit memo line.];
+                ToolTipML=[DEU=Gibt den Namen der Basiseinheit für den Artikel oder die Ressource an, z. B. Stück oder Stunde.;
+                           ENU=Specifies the name of the item or resource's unit of measure, such as piece or hour.];
+                ApplicationArea=#Service;
                 SourceExpr="Unit of Measure";
                 Visible=FALSE }
 
     { 44  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt die Kosten pro Einheit des Artikels, Ressource oder der Kosten in dieser Zeile an.;
-                           ENU=Specifies the cost per unit of item, resource, or cost on this line.];
+                ToolTipML=[DEU=Gibt die Kosten einer Einheit des Artikels oder der Ressource in der Zeile in der Mandantenwährung an.;
+                           ENU=Specifies the cost, in LCY, of one unit of the item or resource on the line.];
+                ApplicationArea=#Service;
                 SourceExpr="Unit Cost (LCY)";
                 Visible=FALSE }
 
     { 46  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt den in dieser Zeile bereitgestellten Rabattprozentsatz an.;
-                           ENU=Specifies the percentage of the discount that was provided on this line.];
+                ToolTipML=[DEU=Gibt den gewährten prozentualen Rabatt für den Artikel in der Zeile an.;
+                           ENU=Specifies the discount percentage that is granted for the item on the line.];
+                ApplicationArea=#Service;
                 BlankZero=Yes;
                 SourceExpr="Line Discount %" }
 
     { 48  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt den Rabattbetrag an, der für diese Zeile berechnet wurde.;
-                           ENU=Specifies the amount of the discount calculated for the line.];
+                ToolTipML=[DEU=Gibt den Rabattbetrag an, der für den Artikel auf der Zeile gewährt wird.;
+                           ENU=Specifies the discount amount that is granted for the item on the line.];
+                ApplicationArea=#Service;
                 SourceExpr="Line Discount Amount";
                 Visible=FALSE }
 
     { 52  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt an, dass ein Rechnungsrabatt für diese Zeile berechnet werden konnte.;
-                           ENU=Specifies that an invoice discount could be calculated for this line.];
+                ToolTipML=[DEU=Gibt an, ob die Rechnungszeile bei der Berechnung des Rechnungsrabatts berücksichtigt wird.;
+                           ENU=Specifies if the invoice line is included when the invoice discount is calculated.];
+                ApplicationArea=#Service;
                 SourceExpr="Allow Invoice Disc.";
                 Visible=FALSE }
 
     { 54  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt den Rechnungsrabattbetrag an, der für die Zeile berechnet wurde.;
-                           ENU=Specifies the invoice discount amount calculated on the line.];
+                ToolTipML=[DEU=Gibt den Gesamt-Rechnungsrabattbetrag an, der für die Zeile berechnet wurde.;
+                           ENU=Specifies the total calculated invoice discount amount for the line.];
+                ApplicationArea=#Service;
                 SourceExpr="Inv. Discount Amount";
                 Visible=FALSE }
 
     { 56  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Nummer des Vertrags an, der der gebuchten Servicegutschrift zugeordnet ist.;
                            ENU=Specifies the number of the contract associated with the posted service credit memo.];
+                ApplicationArea=#Service;
                 SourceExpr="Contract No.";
                 Visible=FALSE }
 
     { 60  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Nummer der gebuchten Lieferung für diese Gutschriftenzeile an.;
                            ENU=Specifies the number of the posted shipment for this credit memo line.];
+                ApplicationArea=#Service;
                 SourceExpr="Shipment No.";
                 Visible=FALSE }
 
     { 62  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Nummer des Serviceartikels an, der mit dieser Gutschriftenzeile verknüpft ist.;
                            ENU=Specifies the number of the service item linked to this credit memo line.];
+                ApplicationArea=#Service;
                 SourceExpr="Service Item No.";
                 Visible=FALSE }
 
     { 66  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die laufende Nummer des Servicepostens an, mit dem diese Servicegutschrift ausgeglichen wurde.;
                            ENU=Specifies the number of the service ledger entry applied to this service credit memo.];
+                ApplicationArea=#Service;
                 SourceExpr="Appl.-to Service Entry";
                 Visible=FALSE }
 
     { 72  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt die Nummer des Artikelpostens an, von dem aus die Servicegutschriftenzeile ausgeglichen wird.;
-                           ENU=Specifies the number of the item ledger entry that the service credit memo line is applied from.];
+                ToolTipML=[DEU=Gibt die Nummer des Artikelpostens an, von dem dieser Beleg oder diese Buch.-Blattzeile angewendet wird.;
+                           ENU=Specifies the number of the item ledger entry that the document or journal line is applied from.];
+                ApplicationArea=#Service;
                 SourceExpr="Appl.-from Item Entry";
                 Visible=FALSE }
 

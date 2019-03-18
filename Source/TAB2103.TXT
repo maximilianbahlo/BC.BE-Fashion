@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -43,6 +43,36 @@
                                                               ENU=Sell-to Contact] }
     { 99  ;   ;Document Date       ;Date          ;CaptionML=[DEU=Belegdatum;
                                                               ENU=Document Date] }
+    { 166 ;   ;Last Email Sent Time;DateTime      ;FieldClass=FlowField;
+                                                   CalcFormula=Max("O365 Document Sent History"."Created Date-Time" WHERE (Document Type=FIELD(Document Type),
+                                                                                                                           Document No.=FIELD(No.),
+                                                                                                                           Posted=FIELD(Posted)));
+                                                   CaptionML=[DEU=Zeitpunkt der letzten gesendeten E-Mail;
+                                                              ENU=Last Email Sent Time] }
+    { 167 ;   ;Last Email Sent Status;Option      ;FieldClass=FlowField;
+                                                   CalcFormula=Lookup("O365 Document Sent History"."Job Last Status" WHERE (Document Type=FIELD(Document Type),
+                                                                                                                            Document No.=FIELD(No.),
+                                                                                                                            Posted=FIELD(Posted),
+                                                                                                                            Created Date-Time=FIELD(Last Email Sent Time)));
+                                                   CaptionML=[DEU=Status der letzten gesendeten E-Mail;
+                                                              ENU=Last Email Sent Status];
+                                                   OptionCaptionML=[DEU=,In Bearbeitung,Fertig,Fehler;
+                                                                    ENU=,In Process,Finished,Error];
+                                                   OptionString=,In Process,Finished,Error }
+    { 168 ;   ;Sent as Email       ;Boolean       ;FieldClass=FlowField;
+                                                   CalcFormula=Exist("O365 Document Sent History" WHERE (Document Type=FIELD(Document Type),
+                                                                                                         Document No.=FIELD(No.),
+                                                                                                         Posted=FIELD(Posted),
+                                                                                                         Job Last Status=CONST(Finished)));
+                                                   CaptionML=[DEU=Als E-Mail gesendet;
+                                                              ENU=Sent as Email] }
+    { 169 ;   ;Last Email Notif Cleared;Boolean   ;FieldClass=FlowField;
+                                                   CalcFormula=Lookup("O365 Document Sent History".NotificationCleared WHERE (Document Type=FIELD(Document Type),
+                                                                                                                              Document No.=FIELD(No.),
+                                                                                                                              Posted=FIELD(Posted),
+                                                                                                                              Created Date-Time=FIELD(Last Email Sent Time)));
+                                                   CaptionML=[DEU=Letzte Benachrichtigungs-E-Mail gelöscht;
+                                                              ENU=Last Email Notif Cleared] }
     { 2100;   ;Posted              ;Boolean       ;CaptionML=[DEU=Gebucht;
                                                               ENU=Posted] }
     { 2101;   ;Canceled            ;Boolean       ;FieldClass=FlowField;
@@ -61,12 +91,37 @@
                                                               ENU=Sales Amount] }
     { 2105;   ;Outstanding Amount  ;Decimal       ;CaptionML=[DEU=Restbestellbetrag;
                                                               ENU=Outstanding Amount] }
-    { 2106;   ;Brick Total         ;Text250       ;CaptionML=[DEU=Ziegel gesamt;
-                                                              ENU=Brick Total] }
-    { 2107;   ;Brick Outstanding   ;Text250       ;CaptionML=[DEU=Ziegel ausstehend;
-                                                              ENU=Brick Outstanding] }
+    { 2106;   ;Total Invoiced Amount;Text250      ;CaptionML=[DEU=Fakturierter Betrag (Total);
+                                                              ENU=Total Invoiced Amount] }
+    { 2107;   ;Outstanding Status  ;Text250       ;CaptionML=[DEU=Ausstehende Status;
+                                                              ENU=Outstanding Status] }
     { 2108;   ;Document Icon       ;MediaSet      ;CaptionML=[DEU=Belegsymbol;
                                                               ENU=Document Icon] }
+    { 2109;   ;Payment Method      ;Code10        ;TableRelation="Payment Method" WHERE (Use for Invoicing=CONST(Yes));
+                                                   CaptionML=[DEU=Zahlungsform;
+                                                              ENU=Payment Method] }
+    { 2110;   ;Display No.         ;Text20        ;CaptionML=[DEU=Anzeigenr.;
+                                                              ENU=Display No.] }
+    { 2111;   ;Quote Valid Until Date;Date        ;FieldClass=FlowField;
+                                                   CalcFormula=Lookup("Sales Header"."Quote Valid Until Date" WHERE (Document Type=FIELD(Document Type),
+                                                                                                                     No.=FIELD(No.)));
+                                                   CaptionML=[DEU=Gültigkeitsdatum für Angebot;
+                                                              ENU=Quote Valid Until Date] }
+    { 2112;   ;Quote Accepted      ;Boolean       ;FieldClass=FlowField;
+                                                   CalcFormula=Lookup("Sales Header"."Quote Accepted" WHERE (Document Type=FIELD(Document Type),
+                                                                                                             No.=FIELD(No.)));
+                                                   CaptionML=[DEU=Angebot angenommen;
+                                                              ENU=Quote Accepted] }
+    { 2113;   ;Quote Sent to Customer;DateTime    ;FieldClass=FlowField;
+                                                   CalcFormula=Lookup("Sales Header"."Quote Sent to Customer" WHERE (Document Type=FIELD(Document Type),
+                                                                                                                     No.=FIELD(No.)));
+                                                   CaptionML=[DEU=Angebot an Debitor gesendet;
+                                                              ENU=Quote Sent to Customer] }
+    { 2114;   ;Quote Accepted Date ;Date          ;FieldClass=FlowField;
+                                                   CalcFormula=Lookup("Sales Header"."Quote Accepted Date" WHERE (Document Type=FIELD(Document Type),
+                                                                                                                  No.=FIELD(No.)));
+                                                   CaptionML=[DEU=Datum der Angebotsannahme;
+                                                              ENU=Quote Accepted Date] }
   }
   KEYS
   {
@@ -74,7 +129,7 @@
   }
   FIELDGROUPS
   {
-    { 1   ;Brick               ;Document Date,Sell-to Customer Name,Brick Total,Sell-to Contact,Brick Outstanding,Document Icon }
+    { 1   ;Brick               ;Document Date,Sell-to Customer Name,Total Invoiced Amount,Display No.,Outstanding Status,Document Icon }
   }
   CODE
   {
@@ -83,44 +138,44 @@
       OverdueAmountTxt@1001 : TextConst '@@@=%1 currency formatter (e.g.$), %2 amount;DEU=Überfällig: %1%2;ENU=Overdue: %1%2';
       OverdueTxt@1006 : TextConst 'DEU=Überfällig;ENU=Overdue';
       DueTxt@1002 : TextConst '@@@="%1 = a number of days greater than one";DEU=Fällig in %1 Tagen;ENU=Due in %1 days';
-      AmountDueTxt@1010 : TextConst '@@@="%1 = a number of days greater than one,%2 currency formatter (e.g.$), %3 amount";DEU=%2%3 in %1 Tagen fällig;ENU=%2%3 due in %1 days';
-      DueLessThanADayTxt@1003 : TextConst 'DEU=Heute fällig;ENU=Due today';
-      AmountDueLessThanADayTxt@1009 : TextConst '@@@=%1 currency formatter (e.g.$), %2 amount;DEU=%1%2 heute fällig;ENU=%1%2 due today';
+      DueAmountTxt@1010 : TextConst '@@@="%1 = a number of days greater than one,%2 currency formatter (e.g.$), %3 amount";DEU=%2%3 in %1 Tagen fällig;ENU=%2%3 due in %1 days';
+      DueTodayTxt@1003 : TextConst 'DEU=Heute fällig;ENU=Due today';
+      DueTodayAmountTxt@1009 : TextConst '@@@=%1 currency formatter (e.g.$), %2 amount;DEU=%1%2 heute fällig;ENU=%1%2 due today';
       AmountTxt@1004 : TextConst '@@@="%1=Currency symbol %2= amount";DEU=%1%2;ENU=%1%2';
+      FormatTxt@1013 : TextConst '@@@={LOCKED} Do not translate;DEU=<Precision,2:2><Standard Format,0>;ENU=<Precision,2:2><Standard Format,0>';
       PaidTxt@1005 : TextConst 'DEU=Bezahlt;ENU=Paid';
       CanceledTxt@1007 : TextConst 'DEU=Storniert;ENU=Canceled';
       SortByDueDate@1008 : Boolean;
+      DueTomorrowTxt@1011 : TextConst 'DEU=Morgen fällig;ENU=Due tomorrow';
+      DueTomorrowAmountTxt@1012 : TextConst '@@@=%1 currency formatter (e.g.$), %2 amount;DEU=%1%2 morgen fällig;ENU=%1%2 due tomorrow';
+      DraftTxt@1014 : TextConst 'DEU=Entwurf;ENU=Draft';
+      DisplayNoLbl@1015 : TextConst '@@@="%1 = The posted invoice number";DEU=Nr. %1;ENU=No. %1';
+      CreateTxt@1019 : TextConst 'DEU=Erstellen;ENU=Create';
+      SelectTypeQst@1020 : TextConst 'DEU=Rechnung,Schätzung;ENU=Invoice,Estimate';
+      SentTxt@1016 : TextConst '@@@="%1 = date";DEU=%1 gesendet;ENU=Sent %1';
+      AcceptedTxt@1017 : TextConst '@@@="%1 = date";DEU=%1 angenommen;ENU=Accepted %1';
+      ExpiredTxt@1018 : TextConst 'DEU=Abgelaufen;ENU=Expired';
+      LastEmailFailedTxt@1021 : TextConst 'DEU=Senden fehlgeschlagen;ENU=Failed to send';
 
+    [External]
     PROCEDURE UpdateFields@1();
+    VAR
+      Currency@1000 : Record 4;
     BEGIN
-      ResolveCurrency;
+      "Currency Symbol" := Currency.ResolveGLCurrencySymbol("Currency Code");
 
       IF Posted THEN
         GetAmountsPosted
       ELSE
         GetAmountsUnposted;
 
+      IF "Document Type" = "Document Type"::Quote THEN
+        CALCFIELDS("Quote Accepted","Quote Valid Until Date","Quote Sent to Customer","Quote Accepted Date");
+
       AssignIcon;
       SetIcon;
       SetBrickStatus;
-    END;
-
-    LOCAL PROCEDURE ResolveCurrency@3();
-    VAR
-      GLSetup@1001 : Record 98;
-      Currency@1000 : Record 4;
-    BEGIN
-      IF "Currency Code" = '' THEN BEGIN
-        GLSetup.GET;
-        "Currency Code" := GLSetup."LCY Code";
-        "Currency Symbol" := GLSetup.GetCurrencySymbol;
-        EXIT;
-      END;
-
-      IF NOT Currency.GET("Currency Code") THEN
-        EXIT;
-
-      "Currency Symbol" := Currency.GetCurrencySymbol;
+      SetDisplayNo;
     END;
 
     LOCAL PROCEDURE AssignIcon@4();
@@ -128,7 +183,16 @@
       CASE "Document Type" OF
         "Document Type"::Quote:
           BEGIN
-            "Document Status" := "Document Status"::Quote;
+            CASE TRUE OF
+              "Quote Accepted":
+                "Document Status" := "Document Status"::"Paid Invoice";
+              QuoteIsExpired:
+                "Document Status" := "Document Status"::"Canceled Invoice";
+              "Quote Sent to Customer" <> 0DT:
+                "Document Status" := "Document Status"::"Unpaid Invoice";
+              ELSE
+                "Document Status" := "Document Status"::"Draft Invoice";
+            END;
             EXIT;
           END;
         "Document Type"::Invoice:
@@ -163,12 +227,14 @@
     LOCAL PROCEDURE SetIcon@2();
     VAR
       SalesDocumentIcon@1000 : Record 2100;
+      MediaResources@1001 : Record 2000000182;
     BEGIN
-      IF SalesDocumentIcon.GET("Document Status") THEN;
-      "Document Icon" := SalesDocumentIcon.Picture;
+      IF SalesDocumentIcon.GET("Document Status") THEN
+        IF MediaResources.GET(SalesDocumentIcon."Media Resources Ref") THEN;
+      "Document Icon" := MediaResources."MediaSet Reference";
     END;
 
-    LOCAL PROCEDURE IsOverduePostedInvoice@7() : Boolean;
+    PROCEDURE IsOverduePostedInvoice@7() : Boolean;
     VAR
       CustLedgerEntry@1000 : Record 21;
     BEGIN
@@ -210,6 +276,7 @@
       SalesHeader.GET("Document Type","No.");
       SalesHeader.CALCFIELDS("Amount Including VAT");
       "Sales Amount" := SalesHeader."Amount Including VAT";
+      "Payment Method" := SalesHeader."Payment Method Code";
     END;
 
     LOCAL PROCEDURE GetAmountsPosted@8();
@@ -220,49 +287,130 @@
       SalesInvoiceHeader.CALCFIELDS("Amount Including VAT","Remaining Amount");
       "Sales Amount" := SalesInvoiceHeader."Amount Including VAT";
       "Outstanding Amount" := SalesInvoiceHeader."Remaining Amount";
+      "Payment Method" := SalesInvoiceHeader."Payment Method Code";
     END;
 
     LOCAL PROCEDURE SetBrickStatus@10();
-    VAR
-      HasPartialPayment@1000 : Boolean;
     BEGIN
-      IF NOT Posted THEN BEGIN
-        "Brick Total" := NotSentTxt;
-        "Brick Outstanding" := STRSUBSTNO(AmountTxt,"Currency Symbol","Sales Amount");
+      CALCFIELDS("Last Email Sent Time","Last Email Sent Status");
+
+      IF "Document Type" = "Document Type"::Quote THEN BEGIN
+        SetQuoteBrickStatus;
         EXIT;
       END;
 
-      "Brick Total" := STRSUBSTNO(AmountTxt,"Currency Symbol","Sales Amount");
+      IF NOT Posted THEN BEGIN
+        SetDraftInvoiceBrickStatus;
+        EXIT;
+      END;
 
+      SetPostedDocumentBrickStatus;
+    END;
+
+    LOCAL PROCEDURE SetQuoteBrickStatus@30();
+    BEGIN
+      CASE TRUE OF
+        "Last Email Sent Status" = "Last Email Sent Status"::Error:
+          BEGIN
+            "Outstanding Status" := STRSUBSTNO(AmountTxt,"Currency Symbol",FORMAT("Sales Amount",0,FormatTxt));
+            "Total Invoiced Amount" := LastEmailFailedTxt;// STRSUBSTNO(AcceptedTxt,"Quote Accepted Date");
+          END;
+        "Quote Accepted":
+          BEGIN
+            "Outstanding Status" := STRSUBSTNO(AcceptedTxt,"Quote Accepted Date");
+            "Total Invoiced Amount" := STRSUBSTNO(AmountTxt,"Currency Symbol",FORMAT("Sales Amount",0,FormatTxt));
+          END;
+        QuoteIsExpired:
+          BEGIN
+            "Outstanding Status" := STRSUBSTNO(AmountTxt,"Currency Symbol",FORMAT("Sales Amount",0,FormatTxt));
+            "Total Invoiced Amount" := ExpiredTxt;
+          END;
+        "Quote Sent to Customer" <> 0DT:
+          BEGIN
+            "Outstanding Status" := STRSUBSTNO(SentTxt,DT2DATE("Quote Sent to Customer"));
+            "Total Invoiced Amount" := STRSUBSTNO(AmountTxt,"Currency Symbol",FORMAT("Sales Amount",0,FormatTxt));
+          END;
+        ELSE BEGIN
+          "Outstanding Status" := STRSUBSTNO(AmountTxt,"Currency Symbol",FORMAT("Sales Amount",0,FormatTxt));
+          "Total Invoiced Amount" := NotSentTxt;
+        END;
+      END;
+    END;
+
+    LOCAL PROCEDURE SetPostedDocumentBrickStatus@31();
+    VAR
+      HasPartialPayment@1001 : Boolean;
+      DaysToDueDate@1000 : Integer;
+    BEGIN
       IF "Outstanding Amount" <= 0 THEN BEGIN
         CALCFIELDS(Canceled);
-        IF Canceled THEN
-          "Brick Outstanding" := CanceledTxt
-        ELSE
-          "Brick Outstanding" := PaidTxt;
+        IF Canceled THEN BEGIN
+          "Total Invoiced Amount" := CanceledTxt;
+          "Outstanding Status" := STRSUBSTNO(AmountTxt,"Currency Symbol",FORMAT("Sales Amount",0,FormatTxt));
+        END ELSE BEGIN
+          "Total Invoiced Amount" := STRSUBSTNO(AmountTxt,"Currency Symbol",FORMAT("Sales Amount",0,FormatTxt));
+          "Outstanding Status" := PaidTxt;
+        END;
         EXIT;
       END;
 
+      IF "Last Email Sent Status" = "Last Email Sent Status"::Error THEN BEGIN
+        "Total Invoiced Amount" := LastEmailFailedTxt;
+        "Outstanding Status" := STRSUBSTNO(AmountTxt,"Currency Symbol",FORMAT("Sales Amount",0,FormatTxt));
+        EXIT;
+      END;
+
+      "Total Invoiced Amount" := STRSUBSTNO(AmountTxt,"Currency Symbol",FORMAT("Sales Amount",0,FormatTxt));
       HasPartialPayment := "Outstanding Amount" <> "Sales Amount";
 
       IF IsOverduePostedInvoice THEN
         IF HasPartialPayment THEN
-          "Brick Outstanding" := STRSUBSTNO(OverdueAmountTxt,"Currency Symbol","Outstanding Amount")
+          "Outstanding Status" := STRSUBSTNO(OverdueAmountTxt,"Currency Symbol",FORMAT("Outstanding Amount",0,FormatTxt))
         ELSE
-          "Brick Outstanding" := OverdueTxt
-      ELSE
-        IF GetRemainingDaysBeforeOverdue <= 1 THEN
+          "Outstanding Status" := OverdueTxt
+      ELSE BEGIN
+        DaysToDueDate := GetRemainingDaysBeforeOverdue;
+        IF  DaysToDueDate = 0 THEN
           IF HasPartialPayment THEN
-            "Brick Outstanding" := STRSUBSTNO(AmountDueLessThanADayTxt,"Currency Symbol","Outstanding Amount")
+            "Outstanding Status" := STRSUBSTNO(DueTodayAmountTxt,"Currency Symbol",FORMAT("Outstanding Amount",0,FormatTxt))
           ELSE
-            "Brick Outstanding" := DueLessThanADayTxt
+            "Outstanding Status" := DueTodayTxt
         ELSE
-          IF HasPartialPayment THEN
-            "Brick Outstanding" := STRSUBSTNO(AmountDueTxt,GetRemainingDaysBeforeOverdue,"Currency Symbol","Outstanding Amount")
+          IF  DaysToDueDate = 1 THEN
+            IF HasPartialPayment THEN
+              "Outstanding Status" := STRSUBSTNO(DueTomorrowAmountTxt,"Currency Symbol",FORMAT("Outstanding Amount",0,FormatTxt))
+            ELSE
+              "Outstanding Status" := DueTomorrowTxt
           ELSE
-            "Brick Outstanding" := STRSUBSTNO(DueTxt,GetRemainingDaysBeforeOverdue)
+            IF HasPartialPayment THEN
+              "Outstanding Status" := STRSUBSTNO(DueAmountTxt,DaysToDueDate,"Currency Symbol",FORMAT("Outstanding Amount",0,FormatTxt))
+            ELSE
+              "Outstanding Status" := STRSUBSTNO(DueTxt,DaysToDueDate)
+      END;
     END;
 
+    LOCAL PROCEDURE SetDraftInvoiceBrickStatus@32();
+    BEGIN
+      "Total Invoiced Amount" := NotSentTxt;
+      "Outstanding Status" := STRSUBSTNO(AmountTxt,"Currency Symbol",FORMAT("Sales Amount",0,FormatTxt));
+    END;
+
+    LOCAL PROCEDURE SetDisplayNo@25();
+    BEGIN
+      IF Posted THEN
+        "Display No." := STRSUBSTNO(DisplayNoLbl,"No.")
+      ELSE
+        CASE "Document Type" OF
+          "Document Type"::Invoice:
+            "Display No." := DraftTxt;
+          "Document Type"::Quote:
+            "Display No." := "No.";
+          ELSE
+            "Display No." := '';
+        END;
+    END;
+
+    [External]
     PROCEDURE OnFind@5(Which@1000 : Text) : Boolean;
     VAR
       FilterPosted@1001 : Boolean;
@@ -283,6 +431,7 @@
       EXIT(FindUnpostedDocument(Which));
     END;
 
+    [External]
     PROCEDURE OnNext@9(Steps@1000 : Integer) : Integer;
     VAR
       SalesInvoiceHeader@1005 : Record 112;
@@ -326,7 +475,8 @@
       SetSalesHeaderKey(SalesHeader);
 
       CopySalesHeaderFilters(SalesHeader);
-      SalesHeader.SETFILTER("Document Type",STRSUBSTNO('%1|%2',"Document Type"::Invoice,"Document Type"::Quote));
+      IF SalesHeader.GETFILTER("Document Type") = '' THEN
+        SalesHeader.SETRANGE("Document Type","Document Type"::Invoice);
 
       FILTERGROUP(-1);
       IF GETFILTER("Sell-to Customer Name") <> '' THEN BEGIN
@@ -358,10 +508,14 @@
 
     LOCAL PROCEDURE CopySalesHeaderFilters@27(VAR SalesHeader@1000 : Record 36);
     BEGIN
+      COPYFILTER("Document Type",SalesHeader."Document Type");
       COPYFILTER("No.",SalesHeader."No.");
       COPYFILTER("Sell-to Customer Name",SalesHeader."Sell-to Customer Name");
       COPYFILTER("Sell-to Customer No.",SalesHeader."Sell-to Customer No.");
       COPYFILTER("Sell-to Contact",SalesHeader."Sell-to Contact");
+      COPYFILTER("Document Date",SalesHeader."Document Date");
+      COPYFILTER("Last Email Sent Status",SalesHeader."Last Email Sent Status");
+      COPYFILTER("Last Email Notif Cleared",SalesHeader."Last Email Notif Cleared");
     END;
 
     LOCAL PROCEDURE CopySalesInvoiceHeaderFilters@28(VAR SalesInvoiceHeader@1000 : Record 112);
@@ -371,13 +525,15 @@
       COPYFILTER("Sell-to Customer Name",SalesInvoiceHeader."Sell-to Customer Name");
       COPYFILTER("Sell-to Customer No.",SalesInvoiceHeader."Sell-to Customer No.");
       COPYFILTER("Sell-to Contact",SalesInvoiceHeader."Sell-to Contact");
+      COPYFILTER("Document Date",SalesInvoiceHeader."Document Date");
+      COPYFILTER("Last Email Sent Status",SalesInvoiceHeader."Last Email Sent Status");
+      COPYFILTER("Last Email Notif Cleared",SalesInvoiceHeader."Last Email Notif Cleared");
     END;
 
     LOCAL PROCEDURE SetSalesHeaderAsRec@17(VAR SalesHeader@1000 : Record 36);
     BEGIN
       TRANSFERFIELDS(SalesHeader);
       Posted := FALSE;
-
       UpdateFields;
     END;
 
@@ -386,7 +542,6 @@
       TRANSFERFIELDS(SalesInvoiceHeader);
       Posted := TRUE;
       "Document Type" := "Document Type"::Invoice;
-
       UpdateFields;
     END;
 
@@ -421,6 +576,7 @@
       EXIT(FALSE);
     END;
 
+    [External]
     PROCEDURE FindPostedDocument@15(Which@1000 : Text) : Boolean;
     VAR
       SalesInvoiceHeader@1001 : Record 112;
@@ -515,14 +671,14 @@
     LOCAL PROCEDURE SetSalesInvoiceHeaderKey@20(VAR SalesInvoiceHeader@1000 : Record 112);
     BEGIN
       IF SortByDueDate THEN BEGIN
-        SalesInvoiceHeader.SETCURRENTKEY("Due Date","Document Date");
+        SalesInvoiceHeader.SETCURRENTKEY("Due Date","Document Date","No.");
         SalesInvoiceHeader.SETASCENDING("Due Date",TRUE);
-        SalesInvoiceHeader.SETASCENDING("Document Date",FALSE);
       END ELSE BEGIN
-        SalesInvoiceHeader.SETCURRENTKEY("Document Date","Due Date");
+        SalesInvoiceHeader.SETCURRENTKEY("Document Date","Due Date","No.");
         SalesInvoiceHeader.SETASCENDING("Due Date",FALSE);
-        SalesInvoiceHeader.SETASCENDING("Document Date",FALSE);
       END;
+      SalesInvoiceHeader.SETASCENDING("Document Date",FALSE);
+      SalesInvoiceHeader.SETASCENDING("No.",FALSE);
     END;
 
     LOCAL PROCEDURE SetSalesHeaderKey@21(VAR SalesHeader@1000 : Record 36);
@@ -532,14 +688,77 @@
       SalesHeader.SETASCENDING("Document Date",FALSE);
     END;
 
+    [External]
     PROCEDURE SetSortByDocDate@24();
     BEGIN
       SortByDueDate := FALSE;
     END;
 
+    [External]
     PROCEDURE SetSortByDueDate@23();
     BEGIN
       SortByDueDate := TRUE;
+    END;
+
+    LOCAL PROCEDURE QuoteIsExpired@34() : Boolean;
+    BEGIN
+      EXIT(("Quote Valid Until Date" <> 0D) AND ("Quote Valid Until Date" < WORKDATE));
+    END;
+
+    PROCEDURE OpenInvoice@26();
+    VAR
+      SalesHeader@1001 : Record 36;
+      SalesInvoiceHeader@1000 : Record 112;
+      O365SalesInvoice@1002 : Page 2110;
+      O365SalesQuote@1003 : Page 2141;
+    BEGIN
+      IF Posted THEN BEGIN
+        IF NOT SalesInvoiceHeader.GET("No.") THEN
+          EXIT;
+        SalesInvoiceHeader.SETRECFILTER;
+        PAGE.RUN(PAGE::"O365 Posted Sales Invoice",SalesInvoiceHeader);
+      END ELSE BEGIN
+        IF NOT SalesHeader.GET("Document Type","No.") THEN
+          EXIT;
+        SalesHeader.SETRECFILTER;
+        CASE "Document Type" OF
+          "Document Type"::Invoice:
+            BEGIN
+              O365SalesInvoice.SETRECORD(SalesHeader);
+              O365SalesInvoice.SuppressExitPrompt;
+              O365SalesInvoice.RUN;
+            END;
+          "Document Type"::Quote:
+            BEGIN
+              O365SalesQuote.SETRECORD(SalesHeader);
+              O365SalesQuote.SuppressExitPrompt;
+              O365SalesQuote.RUN;
+            END;
+        END;
+      END;
+    END;
+
+    PROCEDURE CreateNew@29();
+    VAR
+      SalesHeader@1000 : Record 36;
+    BEGIN
+      CASE STRMENU(SelectTypeQst,1,CreateTxt) OF
+        1:
+          CreateDocument(PAGE::"O365 Sales Invoice",SalesHeader."Document Type"::Invoice);
+        2:
+          CreateDocument(PAGE::"O365 Sales Quote",SalesHeader."Document Type"::Quote);
+      END;
+    END;
+
+    PROCEDURE CreateDocument@35(PageID@1000 : Integer;DocType@1001 : Option);
+    VAR
+      SalesHeader@1002 : Record 36;
+    BEGIN
+      SalesHeader.INIT;
+      SalesHeader."Document Type" := DocType;
+      SalesHeader.SetDefaultPaymentServices;
+      SalesHeader.INSERT(TRUE);
+      PAGE.RUN(PageID,SalesHeader);
     END;
 
     BEGIN

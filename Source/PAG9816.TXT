@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=26.09.17;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00.00.18609;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -173,6 +173,8 @@
     { 26  ;2   ;Field     ;
                 CaptionML=[DEU=Domänenname anzeigen;
                            ENU=Show Domain Name];
+                ToolTipML=[DEU=Gibt den Domänennamen zusammen mit dem Benutzernamen für Windows-Benutzerkonten an, beispielsweise DOMAIN\UserName.;
+                           ENU=Specifies the domain name together with the user name for Windows user accounts, for example, DOMAIN\UserName.];
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr=ShowDomainName;
                 OnValidate=BEGIN
@@ -201,6 +203,9 @@
     { 31  ;2   ;Field     ;
                 CaptionML=[DEU=Erweiterungs-ID;
                            ENU=Extension ID];
+                ToolTipML=[DEU=Gibt den eindeutigen Bezeichner für die Erweiterung an. Wenn kein Wert angegeben ist, wird ein eindeutiger Bezeichner generiert.;
+                           ENU=Specifies the unique identifier for the extension. A unique identifier will be generated if a value is not provided.];
+                ApplicationArea=#Advanced;
                 SourceExpr="App ID";
                 Visible=False }
 

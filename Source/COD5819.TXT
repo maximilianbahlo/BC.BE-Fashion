@@ -2,16 +2,15 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=30.03.17;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00.00.16177;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
     TableNo=5991;
     Permissions=TableData 32=m,
                 TableData 339=rmd,
-                TableData 359=imd,
                 TableData 5902=imd,
                 TableData 5907=rimd,
                 TableData 5908=im,
@@ -61,6 +60,7 @@
       Text005@1013 : TextConst 'DEU=Sie können den Verbrauch nicht stornieren, weil der Originalserviceauftrag %1 bereits geschlossen ist.;ENU=You cannot undo consumption because the original service order %1 is already closed.';
       NextLineNo@1020 : Integer;
 
+    [External]
     PROCEDURE SetHideDialog@8(NewHideDialog@1000 : Boolean);
     BEGIN
       HideDialog := NewHideDialog;

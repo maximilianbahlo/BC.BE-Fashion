@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -44,18 +44,21 @@
     { 22  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt das Valutadatum der Transaktion in dieser Zeile an.;
                            ENU=Specifies the value date of the transaction on this line.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Value Date";
                 Visible=FALSE }
 
     { 24  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Belegnummer dieser Zeile an.;
                            ENU=Specifies the document number of this line.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Document No.";
                 Visible=FALSE }
 
     { 21  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Schecknummer für die Transaktion in dieser Zeile an.;
                            ENU=Specifies the check number for the transaction on this line.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Check No.";
                 Visible=FALSE }
 
@@ -92,6 +95,7 @@
     { 14  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt an, ob die Transaktion in dieser Zeile mit einem oder mehreren Posten ausgeglichen wurde.;
                            ENU=Specifies whether the transaction on this line has been applied to one or more ledger entries.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Applied Entries";
                 Visible=FALSE }
 

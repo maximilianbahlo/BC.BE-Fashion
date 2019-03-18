@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -49,6 +49,7 @@
       ResultOnDisposal@1029 : Integer;
       Text003@1031 : TextConst 'DEU="%1 = %2 ist für %5 (%3 = %4) bereits vorhanden.";ENU="%1 = %2 already exists for %5 (%3 = %4)."';
 
+    [Internal]
     PROCEDURE FAJnlPostLine@11(FAJnlLine@1000 : Record 5621;CheckLine@1001 : Boolean);
     BEGIN
       FAInsertLedgEntry.SetGLRegisterNo(0);
@@ -80,6 +81,7 @@
       END;
     END;
 
+    [Internal]
     PROCEDURE GenJnlPostLine@12(GenJnlLine@1000 : Record 81;FAAmount@1001 : Decimal;VATAmount@1002 : Decimal;NextTransactionNo@1003 : Integer;NextGLEntryNo@1004 : Integer;GLRegisterNo@1005 : Integer);
     BEGIN
       FAInsertLedgEntry.SetGLRegisterNo(GLRegisterNo);
@@ -463,11 +465,13 @@
       EXIT((Amount2 = 0) AND (FAPostingType = FAPostingType::Depreciation) AND DeprUntilDate);
     END;
 
+    [External]
     PROCEDURE FindFirstGLAcc@14(VAR FAGLPostBuf@1000 : Record 5637) : Boolean;
     BEGIN
       EXIT(FAInsertLedgEntry.FindFirstGLAcc(FAGLPostBuf));
     END;
 
+    [External]
     PROCEDURE GetNextGLAcc@15(VAR FAGLPostBuf@1000 : Record 5637) : Integer;
     BEGIN
       EXIT(FAInsertLedgEntry.GetNextGLAcc(FAGLPostBuf));
@@ -528,6 +532,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE UpdateRegNo@19(GLRegNo@1000 : Integer);
     VAR
       FAReg@1001 : Record 5617;

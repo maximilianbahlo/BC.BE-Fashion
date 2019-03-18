@@ -2,16 +2,18 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=21.12.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00.00.19846;
   }
   PROPERTIES
   {
-    CaptionML=[DEU=IC-Dimensionen;
-               ENU=IC Dimensions];
+    CaptionML=[DEU=Intercompanydimensionen;
+               ENU=Intercompany Dimensions];
     SourceTable=Table411;
     PageType=List;
+    PromotedActionCategoriesML=[DEU=Neu,Verarbeiten,Bericht,Dimensionen,Import/Export;
+                                ENU=New,Process,Report,Dimensions,Import/Export];
     ActionList=ACTIONS
     {
       { 1900000003;0 ;ActionContainer;
@@ -22,9 +24,15 @@
       { 16      ;2   ;Action    ;
                       CaptionML=[DEU=IC-Dimensions&werte;
                                  ENU=IC Dimension &Values];
+                      ToolTipML=[DEU=Anzeigen oder bearbeiten, wie die Dimensionswerte Ihres Unternehmens mit den Dimensionswerten Ihrer Intercompanypartner abgeglichen werden.;
+                                 ENU=View or edit how your company's dimension values correspond to the dimension values of your intercompany partners.];
+                      ApplicationArea=#Intercompany;
                       RunObject=Page 601;
                       RunPageLink=Dimension Code=FIELD(Code);
-                      Image=ChangeDimensions }
+                      Promoted=Yes;
+                      Image=ChangeDimensions;
+                      PromotedCategory=Category4;
+                      PromotedOnly=Yes }
       { 1900000004;0 ;ActionContainer;
                       ActionContainerType=ActionItems }
       { 11      ;1   ;ActionGroup;
@@ -34,7 +42,13 @@
       { 17      ;2   ;Action    ;
                       CaptionML=[DEU=Zuordn. zu Dim. m. selb. Code;
                                  ENU=Map to Dim. with Same Code];
+                      ToolTipML=[DEU=Zuordnen der ausgewählten Intercompanydimensionen zu Dimensionen mit demselben Code.;
+                                 ENU=Map the selected intercompany dimensions to dimensions with the same code.];
+                      ApplicationArea=#Intercompany;
+                      Promoted=Yes;
                       Image=MapDimensions;
+                      PromotedCategory=Category4;
+                      PromotedOnly=Yes;
                       OnAction=VAR
                                  ICDimension@1001 : Record 411;
                                  ICMapping@1000 : Codeunit 428;
@@ -49,7 +63,13 @@
       { 13      ;2   ;Action    ;
                       CaptionML=[DEU=Aus Dimensionen kopieren;
                                  ENU=Copy from Dimensions];
+                      ToolTipML=[DEU=Erstellt Intercompanydimensionen für vorhandene Dimensionen.;
+                                 ENU=Creates intercompany dimensions for existing dimensions.];
+                      ApplicationArea=#Intercompany;
+                      Promoted=Yes;
                       Image=CopyDimensions;
+                      PromotedCategory=Category4;
+                      PromotedOnly=Yes;
                       OnAction=BEGIN
                                  CopyFromDimensions;
                                END;
@@ -59,7 +79,13 @@
                       Ellipsis=Yes;
                       CaptionML=[DEU=Importieren;
                                  ENU=Import];
+                      ToolTipML=[DEU=Importiert Intercompanydimensionen aus einer Datei.;
+                                 ENU=Import intercompany dimensions from a file.];
+                      ApplicationArea=#Intercompany;
+                      Promoted=Yes;
                       Image=Import;
+                      PromotedCategory=Category5;
+                      PromotedOnly=Yes;
                       OnAction=BEGIN
                                  ImportFromXML;
                                END;
@@ -68,7 +94,13 @@
                       Ellipsis=Yes;
                       CaptionML=[DEU=E&xportieren;
                                  ENU=E&xport];
+                      ToolTipML=[DEU=Exportiert Intercompanydimensionen in eine Datei.;
+                                 ENU=Export intercompany dimensions to a file.];
+                      ApplicationArea=#Intercompany;
+                      Promoted=Yes;
                       Image=Export;
+                      PromotedCategory=Category5;
+                      PromotedOnly=Yes;
                       OnAction=BEGIN
                                  ExportToXML;
                                END;
@@ -84,15 +116,27 @@
                 GroupType=Repeater }
 
     { 2   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Intercompanydimensionscode an.;
+                           ENU=Specifies the intercompany dimension code.];
+                ApplicationArea=#Intercompany;
                 SourceExpr=Code }
 
     { 4   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Intercompanydimensionsnamen an.;
+                           ENU=Specifies the intercompany dimension name];
+                ApplicationArea=#Intercompany;
                 SourceExpr=Name }
 
     { 6   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt an, dass der dazugehörige Datensatz nicht in Transaktionen gebucht werden kann, weil er gesperrt ist, z. B. ein Debitor, der als zahlungsunfähig deklariert wurde, oder ein Artikel, der sich in Quarantäne befindet.;
+                           ENU=Specifies that the related record is blocked from being posted in transactions, for example a customer that is declared insolvent or an item that is placed in quarantine.];
+                ApplicationArea=#Intercompany;
                 SourceExpr=Blocked }
 
     { 8   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Dimensionscode in Ihrem Unternehmen an, dem diese Intercompanydimension entspricht.;
+                           ENU=Specifies the code of the dimension in your company that this intercompany dimension corresponds to.];
+                ApplicationArea=#Intercompany;
                 SourceExpr="Map-to Dimension Code" }
 
     { 1900000007;0;Container;

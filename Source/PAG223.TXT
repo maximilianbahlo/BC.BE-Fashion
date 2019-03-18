@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -99,6 +99,8 @@
     { 87  ;4   ;Field     ;
                 CaptionML=[DEU=Nicht fakturierbar;
                            ENU=Not Chargeable Usage];
+                ToolTipML=[DEU=Gibt den nicht fakturierbaren Verbrauch in Einheiten an. Der nicht fakturierbare Verbrauch kann im Ressourcen- oder im Projekt Buch.-Blatt gebucht werden.;
+                           ENU=Specifies the nonchargeable usage, which is displayed in units of measure. Nonchargeable usage can be posted in the resource journal and the job journal.];
                 ApplicationArea=#Jobs;
                 SourceExpr=Text000;
                 Visible=FALSE }
@@ -431,8 +433,8 @@
     { 55  ;4   ;Field     ;
                 CaptionML=[DEU=Fakturiert %;
                            ENU=Invoiced %];
-                ToolTipML=[DEU="Gibt den Prozentsatz der fakturierten Beträge in VK-Preisen an. Er wird folgendermaßen berechnet: Fakturiert % = (Fakturiert (MW)/Verbrauch (VK-Preis)) x 100.";
-                           ENU="Specifies the percentage of invoiced amounts in unit prices. It is calculated as follows: Invoiced % = (Invoiced(LCY) / Usage(UnitPrice)) x 100."];
+                ToolTipML=[DEU="Gibt den Prozentsatz der fakturierten Beträge in Einzelpreisen an. Er wird folgendermaßen berechnet: Fakturiert % = (Fakturiert (MW)/Verbrauch (Einzelpreis)) x 100.";
+                           ENU="Specifies the percentage of invoiced amounts in unit prices. It is calculated as follows: Invoiced % = (Invoiced (LCY) / Usage(Unit Price)) x 100."];
                 ApplicationArea=#Jobs;
                 DecimalPlaces=1:1;
                 SourceExpr=InvoicedPct[1] }
@@ -485,8 +487,8 @@
     { 56  ;4   ;Field     ;
                 CaptionML=[DEU=Fakturiert %;
                            ENU=Invoiced %];
-                ToolTipML=[DEU="Gibt den Prozentsatz der fakturierten Beträge in VK-Preisen an. Er wird folgendermaßen berechnet: Fakturiert % = (Fakturiert (MW)/Verbrauch (VK-Preis)) x 100.";
-                           ENU="Specifies the percentage of invoiced amounts in unit prices. It is calculated as follows: Invoiced % = (Invoiced(LCY) / Usage(UnitPrice)) x 100."];
+                ToolTipML=[DEU="Gibt den Prozentsatz der fakturierten Beträge in Einzelpreisen an. Er wird folgendermaßen berechnet: Fakturiert % = (Fakturiert (MW)/Verbrauch (Einzelpreis)) x 100.";
+                           ENU="Specifies the percentage of invoiced amounts in unit prices. It is calculated as follows: Invoiced % = (Invoiced (LCY) / Usage(Unit Price)) x 100."];
                 ApplicationArea=#Jobs;
                 DecimalPlaces=1:1;
                 SourceExpr=InvoicedPct[2] }
@@ -539,8 +541,8 @@
     { 57  ;4   ;Field     ;
                 CaptionML=[DEU=Fakturiert %;
                            ENU=Invoiced %];
-                ToolTipML=[DEU="Gibt den Prozentsatz der fakturierten Beträge in VK-Preisen an. Er wird folgendermaßen berechnet: Fakturiert % = (Fakturiert (MW)/Verbrauch (VK-Preis)) x 100.";
-                           ENU="Specifies the percentage of invoiced amounts in unit prices. It is calculated as follows: Invoiced % = (Invoiced(LCY) / Usage(UnitPrice)) x 100."];
+                ToolTipML=[DEU="Gibt den Prozentsatz der fakturierten Beträge in Einzelpreisen an. Er wird folgendermaßen berechnet: Fakturiert % = (Fakturiert (MW)/Verbrauch (Einzelpreis)) x 100.";
+                           ENU="Specifies the percentage of invoiced amounts in unit prices. It is calculated as follows: Invoiced % = (Invoiced (LCY) / Usage(Unit Price)) x 100."];
                 ApplicationArea=#Jobs;
                 DecimalPlaces=1:1;
                 SourceExpr=InvoicedPct[3] }
@@ -593,8 +595,8 @@
     { 58  ;4   ;Field     ;
                 CaptionML=[DEU=Fakturiert %;
                            ENU=Invoiced %];
-                ToolTipML=[DEU="Gibt den Prozentsatz der fakturierten Beträge in VK-Preisen an. Er wird folgendermaßen berechnet: Fakturiert % = (Fakturiert (MW)/Verbrauch (VK-Preis)) x 100.";
-                           ENU="Specifies the percentage of invoiced amounts in unit prices. It is calculated as follows: Invoiced % = (Invoiced(LCY) / Usage(UnitPrice)) x 100."];
+                ToolTipML=[DEU="Gibt den Prozentsatz der fakturierten Beträge in Einzelpreisen an. Er wird folgendermaßen berechnet: Fakturiert % = (Fakturiert (MW)/Verbrauch (Einzelpreis)) x 100.";
+                           ENU="Specifies the percentage of invoiced amounts in unit prices. It is calculated as follows: Invoiced % = (Invoiced (LCY) / Usage(Unit Price)) x 100."];
                 ApplicationArea=#Jobs;
                 DecimalPlaces=1:1;
                 SourceExpr=InvoicedPct[4] }

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=30.10.16;
+    Date=21.12.17;
     Time=12:00:00;
-    Version List=NAVW110.00,FN8.02;
+    Version List=NAVW111.00.00.19846;
   }
   PROPERTIES
   {
@@ -13,6 +13,8 @@
                ENU=Purch. Receipt Lines];
     SourceTable=Table121;
     PageType=List;
+    PromotedActionCategoriesML=[DEU=Neu,Verarbeiten,Bericht,Zeile;
+                                ENU=New,Process,Report,Line];
     OnInit=BEGIN
              CurrPage.LOOKUPMODE := TRUE;
            END;
@@ -47,7 +49,13 @@
                       ShortCutKey=Shift+F7;
                       CaptionML=[DEU=Beleg anzeigen;
                                  ENU=Show Document];
+                      ToolTipML=[DEU=Öffnet den Beleg, in dem die ausgewählte Zeile vorhanden ist.;
+                                 ENU=Open the document that the selected line exists on.];
+                      ApplicationArea=#Basic,#Suite;
+                      Promoted=Yes;
                       Image=View;
+                      PromotedCategory=Category4;
+                      PromotedOnly=Yes;
                       OnAction=VAR
                                  PurchRcptHeader@1001 : Record 120;
                                BEGIN
@@ -62,7 +70,11 @@
                                  ENU=Dimensions];
                       ToolTipML=[DEU=Anzeigen oder Bearbeiten von Dimensionen, wie etwa eines Bereichs, eines Projekts oder einer Abteilung, die Sie Verkaufs- oder Einkaufsbelegen zuweisen können, um die Kosten zu verteilen und den Transaktionsverlauf zu analysieren.;
                                  ENU=View or edit dimensions, such as area, project, or department, that you can assign to sales and purchase documents to distribute costs and analyze transaction history.];
+                      ApplicationArea=#Suite;
+                      Promoted=Yes;
                       Image=Dimensions;
+                      PromotedCategory=Category4;
+                      PromotedOnly=Yes;
                       OnAction=BEGIN
                                  ShowDimensions;
                                  CurrPage.SAVERECORD;
@@ -72,7 +84,13 @@
                       ShortCutKey=Shift+Ctrl+I;
                       CaptionML=[DEU=Artikel&verfolgungszeilen;
                                  ENU=Item &Tracking Lines];
+                      ToolTipML=[DEU=Zeigt Seriennummern und Chargennummern, die dem Artikel im Beleg oder in der Buchungsblattzeile zugewiesen sind, an oder ermöglicht deren Bearbeitung.;
+                                 ENU=View or edit serial numbers and lot numbers that are assigned to the item on the document or journal line.];
+                      ApplicationArea=#ItemTracking;
+                      Promoted=Yes;
                       Image=ItemTrackingLines;
+                      PromotedCategory=Category4;
+                      PromotedOnly=Yes;
                       OnAction=BEGIN
                                  ShowItemTrackingLines;
                                END;
@@ -88,92 +106,152 @@
                 GroupType=Repeater }
 
     { 2   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Nummer des zugehörigen Belegs an.;
+                           ENU=Specifies the number of the related document.];
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr="Document No.";
                 HideValue=DocumentNoHideValue;
                 StyleExpr='Strong' }
 
     { 52  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Namen des Kreditors an, der die Artikel geliefert hat.;
+                           ENU=Specifies the name of the vendor who delivered the items.];
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr="Buy-from Vendor No." }
 
     { 4   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Zeilenart an.;
+                           ENU=Specifies the line type.];
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr=Type }
 
     { 6   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Nummer des beteiligten Postens oder Datensatz entsprechend der festgelegten Nummernserie an.;
+                           ENU=Specifies the number of the involved entry or record, according to the specified number series.];
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr="No." }
 
     { 8   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt eine Beschreibung einer Liste gebuchter Einkäufe an.;
+                           ENU=Specifies a description of a list of purchases that were posted.];
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr=Description }
 
     { 10  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt einen Code für den Lagerort an, an dem die Artikel nach dem Wareneingang gelagert werden sollen.;
+                           ENU=Specifies a code for the location where you want the items to be placed when they are received.];
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr="Location Code" }
 
     { 12  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt an, wie viele Einheiten als empfangen oder empfangen und fakturiert gebucht wurden.;
+                           ENU=Specifies how many units were posted as received or received and invoiced.];
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr=Quantity }
 
     { 14  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Namen der Basiseinheit für den Artikel oder die Ressource an, z. B. Stück oder Stunde.;
+                           ENU=Specifies the name of the item or resource's unit of measure, such as piece or hour.];
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr="Unit of Measure" }
 
     { 16  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Einkaufspreis einer Einheit des gewählten Artikels oder der Ressource an.;
+                           ENU=Specifies the cost of one unit of the selected item or resource.];
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr="Direct Unit Cost";
                 Visible=FALSE }
 
     { 18  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Kosten einer Einheit des Artikels oder der Ressource in der Zeile in der Mandantenwährung an.;
+                           ENU=Specifies the cost, in LCY, of one unit of the item or resource on the line.];
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr="Unit Cost (LCY)";
                 Visible=FALSE }
 
     { 20  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Code für Shortcutdimension 1 an (einer der zwei globalen Dimensionscodes, die Sie im Fenster "Finanzbuchhaltung Einrichtung" eingerichtet haben).;
+                           ENU=Specifies the code for Shortcut Dimension 1, which is one of two global dimension codes that you set up in the General Ledger Setup window.];
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr="Shortcut Dimension 1 Code";
                 Visible=FALSE }
 
     { 22  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Code für Shortcutdimension 2 an (einer der zwei globalen Dimensionscodes, die Sie im Fenster "Finanzbuchhaltung Einrichtung" eingerichtet haben).;
+                           ENU=Specifies the code for Shortcut Dimension 2, which is one of two global dimension codes that you set up in the General Ledger Setup window.];
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr="Shortcut Dimension 2 Code";
                 Visible=FALSE }
 
     { 24  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Prozentsatz des letzten Einkaufspreises des Artikels an, aus dem indirekte Kosten entstehen, wie Frachtkosten, die mit dem Kauf des Artikels verknüpft sind.;
+                           ENU=Specifies the percentage of the item's last purchase cost that includes indirect costs, such as freight that is associated with the purchase of the item.];
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr="Indirect Cost %";
                 Visible=FALSE }
 
     { 26  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt an, wie viele Einheiten des Artikels in der Zeile bereits als fakturiert gebucht wurden.;
+                           ENU=Specifies how many units of the item on the line have been posted as invoiced.];
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr="Quantity Invoiced";
                 Visible=FALSE }
 
     { 28  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Zeilennummer des Auftrags an, der den Posten erstellt hat.;
+                           ENU=Specifies the line number of the order that created the entry.];
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr="Order No.";
                 Visible=FALSE }
 
     { 30  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Zeilennummer des Auftrags an, der den Posten erstellt hat.;
+                           ENU=Specifies the line number of the order that created the entry.];
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr="Order Line No.";
                 Visible=FALSE }
 
     { 32  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Nummer an, die der Kreditor für diesen Artikel verwendet.;
+                           ENU=Specifies the number that the vendor uses for this item.];
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr="Vendor Item No.";
                 Visible=FALSE }
 
     { 34  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den die Kosten einer Einheit des Artikels oder der Ressourcen in der Zeile an.;
+                           ENU=Specifies the cost of one unit of the item or resource on the line.];
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr="Unit Cost";
                 Visible=FALSE }
 
     { 38  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Nummer des zugehörigen Fertigungsauftrags an.;
+                           ENU=Specifies the number of the related production order.];
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr="Prod. Order No.";
                 Visible=FALSE }
 
     { 40  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Variante des Artikels in der Zeile an.;
+                           ENU=Specifies the variant of the item on the line.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Variant Code";
                 Visible=FALSE }
 
     { 42  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Menge pro Einheit des Artikels an, der empfangen wurde.;
+                           ENU=Specifies the quantity per unit of measure of the item that was received.];
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr="Qty. per Unit of Measure";
                 Visible=FALSE }
 
     { 44  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt an, wie eine Einheit des Artikels oder der Ressource gemessen wird (z. B. Stück oder Stunden). Standardmäßig wird der Wert im Feld "Basiseinheitencode" auf der Artikel- oder Ressourcenkarte eingefügt.;
+                           ENU=Specifies how each unit of the item or resource is measured, such as in pieces or hours. By default, the value in the Base Unit of Measure field on the item or resource card is inserted.];
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr="Unit of Measure Code";
                 Visible=FALSE }
-
-    { 5079200;2;Field     ;
-                SourceExpr="Vendor Shipment No." }
-
-    { 5079201;2;Field     ;
-                SourceExpr="Posting Date" }
 
     { 1900000007;0;Container;
                 ContainerType=FactBoxArea }
@@ -199,6 +277,7 @@
       UnitCost@1004 : Decimal;
       DocumentNoHideValue@19020538 : Boolean INDATASET;
 
+    [External]
     PROCEDURE Initialize@1(NewItemChargeAssgntPurch@1000 : Record 5805;NewUnitCost@1001 : Decimal);
     BEGIN
       ItemChargeAssgntPurch := NewItemChargeAssgntPurch;

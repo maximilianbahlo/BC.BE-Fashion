@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=04.08.17;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00.00.17972;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -125,6 +125,21 @@
 
                                                    CaptionML=[DEU=Benutzer-ID des Genehmigers;
                                                               ENU=Approver User ID] }
+    { 23  ;   ;Response Type       ;Option        ;CaptionML=[DEU=Antworttyp;
+                                                              ENU=Response Type];
+                                                   OptionCaptionML=[DEU=Nicht erwartet,Benutzer-ID;
+                                                                    ENU=Not Expected,User ID];
+                                                   OptionString=Not Expected,User ID }
+    { 24  ;   ;Response User ID    ;Code50        ;TableRelation="User Setup"."User ID";
+                                                   OnLookup=VAR
+                                                              UserSetup@1000 : Record 91;
+                                                            BEGIN
+                                                              IF PAGE.RUNMODAL(PAGE::"User Setup",UserSetup) = ACTION::LookupOK THEN
+                                                                VALIDATE("Response User ID",UserSetup."User ID");
+                                                            END;
+
+                                                   CaptionML=[DEU=Antwort-Benutzer-ID;
+                                                              ENU=Response User ID] }
     { 100 ;   ;Response Option Group;Code20       ;FieldClass=FlowField;
                                                    CalcFormula=Lookup("Workflow Response"."Response Option Group" WHERE (Function Name=FIELD(Response Function Name)));
                                                    CaptionML=[DEU=Reaktionsoptionsgruppe;
@@ -143,6 +158,7 @@
     VAR
       NoNegValuesErr@1000 : TextConst 'DEU=%1 muss ein positiver Wert sein.;ENU=%1 must be a positive value.';
 
+    [External]
     PROCEDURE Clone@1() : GUID;
     VAR
       WorkflowStepArgument@1001 : Record 1523;
@@ -153,6 +169,7 @@
       EXIT(WorkflowStepArgument.ID);
     END;
 
+    [Internal]
     PROCEDURE Equals@9(WorkflowStepArgument@1000 : Record 1523;SkipBlob@1004 : Boolean) : Boolean;
     VAR
       TypeHelper@1003 : Codeunit 10;
@@ -168,6 +185,7 @@
       EXIT(TRUE);
     END;
 
+    [External]
     PROCEDURE GetEventFilters@8() Filters : Text;
     VAR
       FiltersInStream@1002 : InStream;
@@ -179,6 +197,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE SetEventFilters@2(Filters@1000 : Text);
     VAR
       FiltersOutStream@1001 : OutStream;
@@ -203,6 +222,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE HideExternalUsers@5();
     VAR
       PermissionManager@1001 : Codeunit 9002;

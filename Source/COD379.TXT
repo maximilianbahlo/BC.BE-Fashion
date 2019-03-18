@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=07.09.12;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW17.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -24,6 +24,7 @@
       LineNoBuffer.INSERT;
     END;
 
+    [External]
     PROCEDURE GetNewLineNumber@2(OldLineNo@1000 : Integer) : Integer;
     BEGIN
       IF LineNoBuffer.GET(OldLineNo) THEN
@@ -32,11 +33,13 @@
       EXIT(0);
     END;
 
+    [External]
     PROCEDURE ClearLineNumbers@3();
     BEGIN
       LineNoBuffer.DELETEALL;
     END;
 
+    [External]
     PROCEDURE TransferExtendedText@4(OldLineNo@1000 : Integer;NewLineNo@1001 : Integer;AttachedLineNo@1002 : Integer) : Integer;
     BEGIN
       InsertLineNumbers(OldLineNo,NewLineNo);

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -49,6 +49,7 @@
                              ENU=Start Row Ref. No.];
                   ToolTipML=[DEU=Legt fest, dass die Zeilenreferenznummern ausgefüllt werden.;
                              ENU=Specifies that the row reference numbers are filled.];
+                  ApplicationArea=#Advanced;
                   SourceExpr=RowRefNo }
 
     }
@@ -63,6 +64,7 @@
       RowRefNo@1000 : Code[20];
       Text000@1002 : TextConst 'DEU=Diese Referenznummern wurden erfolgreich geändert.;ENU=The reference numbers were successfully changed.';
 
+    [External]
     PROCEDURE Init@1(VAR AnalysisLine2@1000 : Record 7114);
     BEGIN
       AnalysisLine.COPY(AnalysisLine2);

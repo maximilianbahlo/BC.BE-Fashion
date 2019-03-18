@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=07.09.12;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW17.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -35,10 +35,10 @@
     { 9   ;   ;System-Created Entry;Boolean       ;CaptionML=[DEU=Systembuchung;
                                                               ENU=System-Created Entry];
                                                    Editable=No }
-    { 10  ;   ;Gen. Bus. Posting Group;Code10     ;TableRelation="Gen. Business Posting Group";
+    { 10  ;   ;Gen. Bus. Posting Group;Code20     ;TableRelation="Gen. Business Posting Group";
                                                    CaptionML=[DEU=Geschäftsbuchungsgruppe;
                                                               ENU=Gen. Bus. Posting Group] }
-    { 11  ;   ;Gen. Prod. Posting Group;Code10    ;TableRelation="Gen. Product Posting Group";
+    { 11  ;   ;Gen. Prod. Posting Group;Code20    ;TableRelation="Gen. Product Posting Group";
                                                    CaptionML=[DEU=Produktbuchungsgruppe;
                                                               ENU=Gen. Prod. Posting Group] }
     { 13  ;   ;Additional-Currency Posting;Option ;CaptionML=[DEU=Buchung (BW);
@@ -62,7 +62,7 @@
     { 17  ;   ;Location Code       ;Code10        ;TableRelation=Location;
                                                    CaptionML=[DEU=Lagerortcode;
                                                               ENU=Location Code] }
-    { 18  ;   ;Invt. Posting Group Code;Code10    ;TableRelation="Inventory Posting Group";
+    { 18  ;   ;Invt. Posting Group Code;Code20    ;TableRelation="Inventory Posting Group";
                                                    CaptionML=[DEU=Lagerbuchungsgruppencode;
                                                               ENU=Invt. Posting Group Code] }
     { 19  ;   ;Inventory Account Type;Option      ;CaptionML=[DEU=Lagerkontoart;

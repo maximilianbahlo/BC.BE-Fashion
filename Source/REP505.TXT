@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -423,7 +423,7 @@
                SourceExpr=XBRLTaxonomy.Description }
 
     { 7   ;1   ;Column  ;CompanyName         ;
-               SourceExpr=COMPANYNAME }
+               SourceExpr=COMPANYPROPERTY.DISPLAYNAME }
 
     { 9   ;1   ;Column  ;XBRLTaxonomyName    ;
                SourceExpr=XBRLTaxonomy.Name }
@@ -567,6 +567,7 @@
                              ENU=XBRL Taxonomy Name];
                   ToolTipML=[DEU=Legt die Taxonomie fest, aus der Sie Daten in das Instance Document exportieren möchten.;
                              ENU=Specifies the taxonomy from which you want to export data into the instance document.];
+                  ApplicationArea=#XBRL;
                   SourceExpr=XBRLTaxonomyName;
                   TableRelation="XBRL Taxonomy";
                   OnValidate=BEGIN
@@ -580,6 +581,7 @@
                              ENU=Label Language];
                   ToolTipML=[DEU=Legt die Sprache fest, in der Sie die Etiketten anzeigen möchten. Das Etikett ist ein vom Benutzer lesbares Element der Taxonomie.;
                              ENU=Specifies the language you want the labels to be shown in. The label is a user-readable element of the taxonomy.];
+                  ApplicationArea=#XBRL;
                   SourceExpr=LabelLanguage;
                   OnValidate=VAR
                                XBRLTaxonomyLabel@1000 : Record 401;
@@ -617,6 +619,7 @@
                              ENU=Create File];
                   ToolTipML=[DEU=Gibt an, ob Sie eine Datei erstellen möchten, die das Instance Document enthält.;
                              ENU=Specifies if you want to create a file that contains the instance document.];
+                  ApplicationArea=#XBRL;
                   SourceExpr=CreateFile }
 
       { 11  ;2   ;Field     ;
@@ -624,6 +627,7 @@
                              ENU=Starting Date];
                   ToolTipML=[DEU=Gibt das erste Datum an, das im Instance Document enthalten sein soll.;
                              ENU=Specifies the first date to be included in the instance document.];
+                  ApplicationArea=#XBRL;
                   SourceExpr=StartDate }
 
       { 4   ;2   ;Field     ;
@@ -631,6 +635,7 @@
                              ENU=No. of Periods];
                   ToolTipML=[DEU=Gibt die Anzahl der Perioden ein, die im Instance Document berücksichtigt werden sollen.;
                              ENU=Specifies the number of periods you want to include in the instance document.];
+                  ApplicationArea=#XBRL;
                   SourceExpr=NoOfPeriods }
 
       { 3   ;2   ;Field     ;
@@ -638,6 +643,7 @@
                              ENU=Period Length];
                   ToolTipML=[DEU=Gibt die Länge der Periode mithilfe von Datumsformeln ein.;
                              ENU=Specifies the length of the period by using date formulas.];
+                  ApplicationArea=#XBRL;
                   SourceExpr=PeriodLength }
 
       { 15  ;2   ;Field     ;
@@ -647,6 +653,7 @@
                              ENU=Specifies if you want to include closing entries in the instance document.];
                   OptionCaptionML=[DEU=Einschließlich,Ausschließlich;
                                    ENU=Include,Exclude];
+                  ApplicationArea=#XBRL;
                   SourceExpr=ClosingEntryFilter }
 
       { 20  ;2   ;Field     ;
@@ -654,6 +661,7 @@
                              ENU=Document Complete];
                   ToolTipML=[DEU=Gibt an, ob das Instance Document alle Informationen enthält, die zur Durchführung der zusätzlichen Analyse erforderlich sind.;
                              ENU=Specifies if the instance document contains all the information that is required to perform additional analysis.];
+                  ApplicationArea=#XBRL;
                   SourceExpr=cwa }
 
       { 7   ;2   ;Field     ;
@@ -661,6 +669,7 @@
                              ENU=ISO Currency Code];
                   ToolTipML=[DEU=Legt den Währungscode mit drei Buchstaben für das Instance Document fest. Der Währungscode muss dem ISO 4217 Standard entsprechen. Bei dem Währungscode, den Sie eingeben, muss es sich um die Mandantenwährung des Unternehmens handeln, dessen Daten Sie exportieren, und nicht um die zusätzliche Berichtswährung.;
                              ENU=Specifies the three-letter currency code for this instance document. The currency code should comply with the ISO 4217 standards. The currency code you enter should be the code for the local currency of the company whose data that you are exporting, not the additional reporting currency.];
+                  ApplicationArea=#Basic,#Suite;
                   SourceExpr=CurrencyCode }
 
       { 13  ;2   ;Field     ;
@@ -668,6 +677,7 @@
                              ENU=Scheme];
                   ToolTipML=[DEU=Gibt das Schema für das XBRL Instance Document an.;
                              ENU=Specifies the scheme for the XBRL instance document.];
+                  ApplicationArea=#XBRL;
                   SourceExpr=SchemeName }
 
       { 25  ;2   ;Field     ;
@@ -675,6 +685,7 @@
                              ENU=Scheme Identifier];
                   ToolTipML=[DEU=Gibt den Schemenbezeichner für die Definition der Entität innerhalb des Kontextabschnitts des XBRL Instance Document an.;
                              ENU=Specifies the scheme identifier to define the entity within the context section of the XBRL instance document.];
+                  ApplicationArea=#XBRL;
                   SourceExpr=SchemeIdentifier }
 
       { 17  ;2   ;Field     ;
@@ -682,6 +693,7 @@
                              ENU=Show Zero Lines];
                   ToolTipML=[DEU=Gibt an, ob alle Zeilen im Instance Document einbezogen werden sollen, auch jene, die eine Null enthalten. Löschen, falls alle Nullzeilen übersprungen werden sollen. Beachten Sie, dass nicht numerische Daten von dieser Auswahl nicht betroffen sind.;
                              ENU=Specifies if you want to include all lines in the instance document, even those lines that contain a zero. Clear if you want all zero lines to be skipped. Note that any non-numeric data is not affected by this selection.];
+                  ApplicationArea=#XBRL;
                   SourceExpr=ShowZeroLines }
 
     }
@@ -824,7 +836,7 @@
   RDLDATA
   {
     <?xml version="1.0" encoding="utf-8"?>
-<Report xmlns:rd="http://schemas.microsoft.com/SQLServer/reporting/reportdesigner" xmlns="http://schemas.microsoft.com/sqlserver/reporting/2010/01/reportdefinition">
+<Report xmlns="http://schemas.microsoft.com/sqlserver/reporting/2016/01/reportdefinition" xmlns:rd="http://schemas.microsoft.com/SQLServer/reporting/reportdesigner">
   <AutoRefresh>0</AutoRefresh>
   <DataSources>
     <DataSource Name="DataSource">
@@ -3098,6 +3110,19 @@
       <Prompt>SrcType_XBRLTaxonomyLineCaption</Prompt>
     </ReportParameter>
   </ReportParameters>
+  <ReportParametersLayout>
+    <GridLayoutDefinition>
+      <NumberOfColumns>1</NumberOfColumns>
+      <NumberOfRows>1</NumberOfRows>
+      <CellDefinitions>
+        <CellDefinition>
+          <ColumnIndex>0</ColumnIndex>
+          <RowIndex>0</RowIndex>
+          <ParameterName>SrcType_XBRLTaxonomyLineCaption</ParameterName>
+        </CellDefinition>
+      </CellDefinitions>
+    </GridLayoutDefinition>
+  </ReportParametersLayout>
   <Code>Public Function BlankZero(ByVal Value As Decimal)
     if Value = 0 then
         Return ""

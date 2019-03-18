@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -25,6 +25,7 @@
       OldFANo@1005 : Code[20];
       OpenFromBatch@1006 : Boolean;
 
+    [External]
     PROCEDURE TemplateSelection@1(PageID@1003 : Integer;VAR InsuranceJnlLine@1002 : Record 5635;VAR JnlSelected@1001 : Boolean);
     VAR
       InsuranceJnlTempl@1000 : Record 5633;
@@ -60,6 +61,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE TemplateSelectionFromBatch@10(VAR InsuranceJnlBatch@1000 : Record 5634);
     VAR
       InsuranceJnlLine@1002 : Record 5635;
@@ -79,6 +81,7 @@
       PAGE.RUN(InsuranceJnlTempl."Page ID",InsuranceJnlLine);
     END;
 
+    [External]
     PROCEDURE OpenJournal@2(VAR CurrentJnlBatchName@1000 : Code[10];VAR InsuranceJnlLine@1001 : Record 5635);
     BEGIN
       CheckTemplateName(InsuranceJnlLine.GETRANGEMAX("Journal Template Name"),CurrentJnlBatchName);
@@ -87,6 +90,7 @@
       InsuranceJnlLine.FILTERGROUP := 0;
     END;
 
+    [External]
     PROCEDURE OpenJnlBatch@12(VAR InsuranceJnlBatch@1000 : Record 5634);
     VAR
       InsuranceJnlTemplate@1002 : Record 5633;
@@ -126,6 +130,7 @@
       InsuranceJnlBatch.FILTERGROUP(0);
     END;
 
+    [External]
     PROCEDURE CheckName@4(CurrentJnlBatchName@1000 : Code[10];VAR InsuranceJnlLine@1001 : Record 5635);
     VAR
       InsuranceJnlBatch@1002 : Record 5634;
@@ -133,6 +138,7 @@
       InsuranceJnlBatch.GET(InsuranceJnlLine.GETRANGEMAX("Journal Template Name"),CurrentJnlBatchName);
     END;
 
+    [External]
     PROCEDURE SetName@5(CurrentJnlBatchName@1000 : Code[10];VAR InsuranceJnlLine@1001 : Record 5635);
     BEGIN
       InsuranceJnlLine.FILTERGROUP := 2;
@@ -141,6 +147,7 @@
       IF InsuranceJnlLine.FIND('-') THEN;
     END;
 
+    [External]
     PROCEDURE LookupName@6(VAR CurrentJnlBatchName@1000 : Code[10];VAR InsuranceJnlLine@1001 : Record 5635);
     VAR
       InsuranceJnlBatch@1002 : Record 5634;
@@ -176,6 +183,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE GetDescriptions@7(InsuranceJnlLine@1000 : Record 5635;VAR InsuranceDescription@1001 : Text[50];VAR FADescription@1002 : Text[50]);
     VAR
       Insurance@1003 : Record 5628;

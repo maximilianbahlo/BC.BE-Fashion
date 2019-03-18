@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -74,6 +74,7 @@
       ContractChangeLog@1000 : Record 5967;
       NextChangeNo@1001 : Integer;
 
+    [External]
     PROCEDURE LogContractChange@1(ContractNo@1000 : Code[20];ContractPart@1001 : 'Header,Line,Discount';FieldName@1002 : Text[80];ChangeType@1003 : Integer;OldValue@1004 : Text[80];NewValue@1005 : Text[80];ServItemNo@1006 : Code[20];ServContractLineNo@1007 : Integer);
     BEGIN
       ContractChangeLog.RESET;

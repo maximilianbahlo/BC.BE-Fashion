@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=28.04.17;
+    Date=21.12.17;
     Time=12:00:00;
-    Version List=NAVW110.00.00.16585;
+    Version List=NAVW111.00.00.19846;
   }
   PROPERTIES
   {
@@ -14,11 +14,9 @@
     SourceTable=Table5600;
     PageType=Document;
     RefreshOnActivate=Yes;
-    OnOpenPage=VAR
-                 DocumentNoVisibility@1000 : Codeunit 1400;
-               BEGIN
+    OnOpenPage=BEGIN
                  Simple := TRUE;
-                 DocNoVisible := DocumentNoVisibility.FixedAssetNoIsVisible;
+                 SetNoFieldVisible;
                END;
 
     OnAfterGetRecord=BEGIN
@@ -69,8 +67,8 @@
                       ShortCutKey=Shift+Ctrl+D;
                       CaptionML=[DEU=Dimensionen;
                                  ENU=Dimensions];
-                      ToolTipML=[DEU=Zeigt Dimensionen an oder bearbeitet sie, wie etwa einen Bereich, ein Projekt oder eine Abteilung, die Sie Verkaufs- oder Einkaufsbelegen zuweisen können, um die Kosten zu verteilen und den Transaktionsverlauf zu analysieren.;
-                                 ENU=View or edits dimensions, such as area, project, or department, that you can assign to sales and purchase documents to distribute costs and analyze transaction history.];
+                      ToolTipML=[DEU=Zeigt Dimensionen an oder bearbeitet Dimensionen, wie etwa eines Bereichs, eines Projekts oder einer Abteilung, die Sie Verkaufs- oder Einkaufsbelegen zuweisen können, um die Kosten zu verteilen und den Transaktionsverlauf zu analysieren.;
+                                 ENU=View or edit dimensions, such as area, project, or department, that you can assign to sales and purchase documents to distribute costs and analyze transaction history.];
                       ApplicationArea=#Suite;
                       RunObject=Page 540;
                       RunPageLink=Table ID=CONST(5600),
@@ -94,11 +92,15 @@
                                  ENU=FA Posting Types Overview];
                       ToolTipML=[DEU=Zeigt die Gesamtbeträge für jedes Feld wie etwa Buchwert, Anschaffungskosten und Abschreibung sowie für alle Anlagen an. Bei jeder Anlage wird für jedes verknüpfte AfA-Buch eine separate Zeile angezeigt.;
                                  ENU=View accumulated amounts for each field, such as book value, acquisition cost, and depreciation, and for each fixed asset. For every fixed asset, a separate line is shown for each depreciation book linked to the asset.];
+                      ApplicationArea=#Advanced;
                       RunObject=Page 5662;
                       Image=ShowMatrix }
       { 50      ;2   ;Action    ;
                       CaptionML=[DEU=Be&merkungen;
                                  ENU=Co&mments];
+                      ToolTipML=[DEU=Zeigen Sie Bemerkungen an, oder fügen Sie sie dem Datensatz hinzu.;
+                                 ENU=View or add comments for the record.];
+                      ApplicationArea=#Advanced;
                       RunObject=Page 124;
                       RunPageLink=Table Name=CONST(Fixed Asset),
                                   No.=FIELD(No.);
@@ -148,8 +150,8 @@
                       ShortCutKey=Ctrl+F7;
                       CaptionML=[DEU=&Posten;
                                  ENU=Ledger E&ntries];
-                      ToolTipML=[DEU=Zeigt detaillierte Informationen zu für die Anlage getätigten Transaktionen an.;
-                                 ENU=View detailed information about transactions made for the fixed asset.];
+                      ToolTipML=[DEU=Zeigt die Historie der Transaktionen an, die für den ausgewählten Datensatz gebucht wurden.;
+                                 ENU=View the history of transactions that have been posted for the selected record.];
                       ApplicationArea=#FixedAssets;
                       RunObject=Page 5604;
                       RunPageView=SORTING(FA No.)
@@ -188,7 +190,6 @@
                       ApplicationArea=#FixedAssets;
                       Enabled=Acquirable;
                       Image=ValidateEmailLoggingSetup;
-                      RunPageMode=Create;
                       OnAction=VAR
                                  FixedAssetAcquisitionWizard@1000 : Codeunit 5550;
                                BEGIN
@@ -286,12 +287,12 @@
                            ENU=General] }
 
     { 2   ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt eine Nummer für die Anlage an.;
-                           ENU=Specifies a number for the fixed asset.];
-                ApplicationArea=#FixedAssets;
+                ToolTipML=[DEU=Gibt die Nummer des beteiligten Postens oder Datensatz entsprechend der festgelegten Nummernserie an.;
+                           ENU=Specifies the number of the involved entry or record, according to the specified number series.];
+                ApplicationArea=#All;
                 SourceExpr="No.";
-                Importance=Promoted;
-                Visible=DocNoVisible;
+                Importance=Additional;
+                Visible=NoFieldVisible;
                 OnValidate=BEGIN
                              ShowAcquireNotification
                            END;
@@ -396,11 +397,13 @@
     { 18  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt einen Suchbegriff für die Anlage an.;
                            ENU=Specifies a search description for the fixed asset.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Search Description" }
 
     { 63  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt an, welcher Mitarbeiter für die Anlage verantwortlich ist.;
                            ENU=Specifies which employee is responsible for the fixed asset.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Responsible Employee";
                 Importance=Promoted }
 
@@ -412,13 +415,15 @@
                 Importance=Additional }
 
     { 30  ;2   ;Field     ;
-                ToolTipML=[DEU=Legt fest, dass Transaktionen mit dieser Anlage nicht gebucht werden können. Gesperrte Anlagen werden in Stapelverarbeitungen ausgelassen, die Buch.-Blattzeilen für die Buchung von Anlagen erstellen.;
-                           ENU=Specifies that transcations with this fixed asset cannot be posted. Blocked fixed assets will be omitted in batch jobs that create journal lines for fixed asset posting.];
+                ToolTipML=[DEU=Gibt an, dass der dazugehörige Datensatz nicht in Transaktionen gebucht werden kann, weil er gesperrt ist, z. B. ein Debitor, der als zahlungsunfähig deklariert wurde, oder ein Artikel, der sich in Quarantäne befindet.;
+                           ENU=Specifies that the related record is blocked from being posted in transactions, for example a customer that is declared insolvent or an item that is placed in quarantine.];
                 ApplicationArea=#FixedAssets;
                 SourceExpr=Blocked;
                 Importance=Additional }
 
     { 44  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt an, ob die Anlage erworben wurde.;
+                           ENU=Specifies if the fixed asset has been acquired.];
                 ApplicationArea=#FixedAssets;
                 SourceExpr=Acquired;
                 Importance=Additional;
@@ -536,15 +541,17 @@
                              LoadDepreciationBooks;
                              FADepreciationBook.VALIDATE("Depreciation Ending Date");
                              SaveSimpleDepriciationBook(xRec."No.");
+                             ShowAcquireNotification;
                            END;
-                            }
+
+                ShowMandatory=TRUE }
 
     { 73  ;2   ;Field     ;
                 Name=BookValue;
                 CaptionML=[DEU=Buchwert;
                            ENU=Book Value];
-                ToolTipML=[DEU=Gibt den Buchwert der Anlage als FlowField an.;
-                           ENU=Specifies the book value for the fixed asset as a FlowField.];
+                ToolTipML=[DEU=Gibt den Buchwert der Anlage an.;
+                           ENU=Specifies the book value for the fixed asset.];
                 ApplicationArea=#FixedAssets;
                 SourceExpr=FADepreciationBook."Book Value";
                 Editable=FALSE }
@@ -624,7 +631,7 @@
                 ContainerType=FactBoxArea }
 
     { 46  ;1   ;Part      ;
-                Name=<Fixed Asset Picture>;
+                Name=FixedAssetPicture;
                 CaptionML=[DEU=Anlagenbild;
                            ENU=Fixed Asset Picture];
                 ApplicationArea=#FixedAssets;
@@ -648,7 +655,7 @@
       FADepreciationBook@1006 : Record 5612;
       FADepreciationBookOld@1002 : Record 5612;
       FAAcquireWizardNotificationId@1000 : GUID;
-      DocNoVisible@1005 : Boolean;
+      NoFieldVisible@1005 : Boolean;
       Simple@1001 : Boolean;
       AddMoreDeprBooksLbl@1003 : TextConst 'DEU=Mehrere AfA-Bücher hinzufügen;ENU=Add More Depreciation Books';
       Acquirable@1004 : Boolean;
@@ -656,14 +663,13 @@
 
     LOCAL PROCEDURE ShowAcquireNotification@7();
     VAR
-      FixedAssetAcquisitionWizard@1000 : Codeunit 5550;
       ShowAcquireNotification@1001 : Boolean;
     BEGIN
       ShowAcquireNotification :=
         (NOT Acquired) AND FieldsForAcquitionInGeneralGroupAreCompleted AND AtLeastOneDepreciationLineIsComplete;
       IF ShowAcquireNotification AND ISNULLGUID(FAAcquireWizardNotificationId) THEN BEGIN
         Acquirable := TRUE;
-        FixedAssetAcquisitionWizard.ShowAcquireWizardNotification(FAAcquireWizardNotificationId,"No.");
+        ShowAcquireWizardNotification;
       END;
     END;
 
@@ -732,6 +738,13 @@
         Simple := TRUE;
       END ELSE
         Simple := FALSE;
+    END;
+
+    LOCAL PROCEDURE SetNoFieldVisible@13();
+    VAR
+      DocumentNoVisibility@1000 : Codeunit 1400;
+    BEGIN
+      NoFieldVisible := DocumentNoVisibility.FixedAssetNoIsVisible;
     END;
 
     BEGIN

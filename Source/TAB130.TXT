@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=27.10.17;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00.00.18976;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -291,12 +291,15 @@
       DataExchangeTypeEmptyErr@1027 : TextConst 'DEU=Sie müssen einen Wert im Feld ''Datenaustauschart'' im eingehenden Beleg auswählen.;ENU=You must select a value in the Data Exchange Type field on the incoming document.';
       NoDocAttachErr@1028 : TextConst 'DEU=Es ist kein Beleg angehängt.\\Hängen Sie einen Beleg an, und versuchen Sie es noch einmal.;ENU=No document is attached.\\Attach a document, and then try again.';
       GeneralLedgerEntriesTxt@1029 : TextConst 'DEU=Sachposten;ENU=General Ledger Entries';
+      CannotReplaceMainAttachmentErr@1032 : TextConst 'DEU=Der Hauptanhang kann nicht ersetzt werden, da der Beleg bereits an OCR gesendet wurde.;ENU=Cannot replace the main attachment because the document has already been sent to OCR.';
 
+    [External]
     PROCEDURE GetURL@1() : Text;
     BEGIN
       EXIT(URL1 + URL2 + URL3 + URL4);
     END;
 
+    [External]
     PROCEDURE SetURL@2(URL@1000 : Text);
     BEGIN
       TESTFIELD(Status,Status::New);
@@ -316,6 +319,7 @@
         URL4 := COPYSTR(URL,751,250);
     END;
 
+    [Internal]
     PROCEDURE Release@3();
     VAR
       ReleaseIncomingDocument@1000 : Codeunit 132;
@@ -323,6 +327,7 @@
       ReleaseIncomingDocument.PerformManualRelease(Rec);
     END;
 
+    [External]
     PROCEDURE Reject@4();
     VAR
       ReleaseIncomingDocument@1000 : Codeunit 132;
@@ -330,12 +335,14 @@
       ReleaseIncomingDocument.PerformManualReject(Rec);
     END;
 
+    [External]
     PROCEDURE CheckNotCreated@122();
     BEGIN
       IF Status = Status::Created THEN
         ERROR(DocAlreadyCreatedErr);
     END;
 
+    [Internal]
     PROCEDURE CreateDocumentWithDataExchange@126();
     VAR
       RelatedRecord@1000 : Variant;
@@ -346,11 +353,13 @@
       CreateWithDataExchange("Document Type"::" ")
     END;
 
+    [Internal]
     PROCEDURE TryCreateDocumentWithDataExchange@73();
     BEGIN
       CreateDocumentWithDataExchange
     END;
 
+    [Internal]
     PROCEDURE CreateReleasedDocumentWithDataExchange@72();
     VAR
       PurchaseHeader@1002 : Record 38;
@@ -427,6 +436,7 @@
         MESSAGE(DocCreatedMsg,FORMAT("Document Type"),"Document No.");
     END;
 
+    [Internal]
     PROCEDURE CreateManually@271();
     VAR
       RelatedRecord@1002 : Variant;
@@ -458,6 +468,7 @@
       END;
     END;
 
+    [Internal]
     PROCEDURE CreateGenJnlLine@5();
     VAR
       GenJnlLine@1000 : Record 81;
@@ -503,6 +514,7 @@
       ShowNAVRecord;
     END;
 
+    [Internal]
     PROCEDURE CreatePurchInvoice@6();
     BEGIN
       IF "Document Type" <> "Document Type"::"Purchase Invoice" THEN
@@ -512,6 +524,7 @@
       CreatePurchDoc(DocumentType::Invoice);
     END;
 
+    [Internal]
     PROCEDURE CreatePurchCreditMemo@7();
     BEGIN
       IF "Document Type" <> "Document Type"::"Purchase Credit Memo" THEN
@@ -521,6 +534,7 @@
       CreatePurchDoc(DocumentType::"Credit Memo");
     END;
 
+    [Internal]
     PROCEDURE CreateSalesInvoice@8();
     BEGIN
       IF "Document Type" <> "Document Type"::"Sales Invoice" THEN
@@ -530,6 +544,7 @@
       CreateSalesDoc(DocumentType::Invoice);
     END;
 
+    [Internal]
     PROCEDURE CreateSalesCreditMemo@9();
     BEGIN
       IF "Document Type" <> "Document Type"::"Sales Credit Memo" THEN
@@ -539,6 +554,7 @@
       CreateSalesDoc(DocumentType::"Credit Memo");
     END;
 
+    [Internal]
     PROCEDURE CreateGeneralJournalLineWithDataExchange@45();
     VAR
       ErrorMessage@1002 : Record 700;
@@ -556,11 +572,13 @@
         OnAfterCreateGenJnlLineFromIncomingDocFail(Rec);
     END;
 
+    [Internal]
     PROCEDURE TryCreateGeneralJournalLineWithDataExchange@272();
     BEGIN
       CreateGeneralJournalLineWithDataExchange
     END;
 
+    [External]
     PROCEDURE RemoveReferenceToWorkingDocument@36(EntryNo@1000 : Integer);
     BEGIN
       IF EntryNo = 0 THEN
@@ -604,6 +622,7 @@
       RelatedRecordRecordRef.MODIFY(TRUE);
     END;
 
+    [External]
     PROCEDURE CreateIncomingDocument@25(NewDescription@1003 : Text;NewURL@1002 : Text) : Integer;
     BEGIN
       RESET;
@@ -615,6 +634,7 @@
       EXIT("Entry No.");
     END;
 
+    [Internal]
     PROCEDURE CreateIncomingDocumentFromServerFile@40(FileName@1000 : Text;FilePath@1001 : Text);
     VAR
       IncomingDocument@1006 : Record 130;
@@ -655,6 +675,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE TestReadyForProcessing@24();
     BEGIN
       TestReadyForProcessingForcePosted(FALSE);
@@ -670,6 +691,7 @@
         ERROR(DocApprovedErr);
     END;
 
+    [External]
     PROCEDURE PostedDocExists@35(DocumentNo@1000 : Code[20];PostingDate@1001 : Date) : Boolean;
     BEGIN
       SETRANGE(Posted,TRUE);
@@ -678,6 +700,7 @@
       EXIT(NOT ISEMPTY);
     END;
 
+    [External]
     PROCEDURE GetPostedDocType@79(PostingDate@1000 : Date;DocNo@1001 : Code[20];VAR IsPosted@1003 : Boolean) : Integer;
     VAR
       SalesInvoiceHeader@1008 : Record 112;
@@ -712,14 +735,18 @@
       EXIT("Document Type"::" ");
     END;
 
+    [External]
     PROCEDURE SetPostedDocFields@10(PostingDate@1000 : Date;DocNo@1001 : Code[20]);
     BEGIN
       SetPostedDocFieldsForcePosted(PostingDate,DocNo,FALSE);
     END;
 
+    [External]
     PROCEDURE SetPostedDocFieldsForcePosted@82(PostingDate@1000 : Date;DocNo@1001 : Code[20];ForcePosted@1003 : Boolean);
     VAR
       IncomingDocumentAttachment@1002 : Record 133;
+      RelatedRecord@1006 : Variant;
+      RelatedRecordRef@1004 : RecordRef;
     BEGIN
       TestReadyForProcessingForcePosted(ForcePosted);
       Posted := TRUE;
@@ -728,6 +755,10 @@
       "Posted Date-Time" := CURRENTDATETIME;
       "Document No." := DocNo;
       "Posting Date" := PostingDate;
+      IF FindPostedNAVRecord(RelatedRecord) THEN BEGIN
+        RelatedRecordRef.GETTABLE(RelatedRecord);
+        "Related Record ID" := RelatedRecordRef.RECORDID;
+      END;
       ClearErrorMessages;
       MODIFY(TRUE);
       IncomingDocumentAttachment.SETRANGE("Incoming Document Entry No.","Entry No.");
@@ -735,6 +766,7 @@
       IncomingDocumentAttachment.MODIFYALL("Posting Date","Posting Date");
     END;
 
+    [External]
     PROCEDURE UndoPostedDocFields@27();
     VAR
       IncomingDocumentAttachment@1002 : Record 133;
@@ -769,14 +801,15 @@
       MESSAGE(RemovePostedRecordManuallyMsg);
     END;
 
-    PROCEDURE UpdateIncomingDocumentFromPosting@12(IncomingDoumentNo@1000 : Integer;PostingDate@1001 : Date;DocNo@1002 : Code[20]);
+    [External]
+    PROCEDURE UpdateIncomingDocumentFromPosting@12(IncomingDocumentNo@1000 : Integer;PostingDate@1001 : Date;DocNo@1002 : Code[20]);
     VAR
       IncomingDocument@1003 : Record 130;
     BEGIN
-      IF IncomingDoumentNo = 0 THEN
+      IF IncomingDocumentNo = 0 THEN
         EXIT;
 
-      IF NOT IncomingDocument.GET(IncomingDoumentNo) THEN
+      IF NOT IncomingDocument.GET(IncomingDocumentNo) THEN
         EXIT;
 
       IncomingDocument.SetPostedDocFieldsForcePosted(PostingDate,DocNo,TRUE);
@@ -827,6 +860,7 @@
           SalesHeader."Document Type" := SalesHeader."Document Type"::"Credit Memo";
       END;
       SalesHeader.INSERT(TRUE);
+      OnAfterCreateSalesHeaderFromIncomingDoc(SalesHeader);
       IF GetURL <> '' THEN
         SalesHeader.ADDLINK(GetURL,Description);
       SalesHeader."Incoming Document Entry No." := "Entry No.";
@@ -856,6 +890,7 @@
           PurchHeader."Document Type" := PurchHeader."Document Type"::"Credit Memo";
       END;
       PurchHeader.INSERT(TRUE);
+      OnAfterCreatePurchHeaderFromIncomingDoc(PurchHeader);
       IF GetURL <> '' THEN
         PurchHeader.ADDLINK(GetURL,Description);
       PurchHeader."Incoming Document Entry No." := "Entry No.";
@@ -866,6 +901,7 @@
       ShowNAVRecord;
     END;
 
+    [Internal]
     PROCEDURE SetGenJournalLine@17(VAR GenJnlLine@1000 : Record 81);
     BEGIN
       IF GenJnlLine."Incoming Document Entry No." = 0 THEN
@@ -879,6 +915,7 @@
         GenJnlLine.ADDLINK(GetURL,Description);
     END;
 
+    [Internal]
     PROCEDURE SetSalesDoc@19(VAR SalesHeader@1000 : Record 36);
     BEGIN
       IF SalesHeader."Incoming Document Entry No." = 0 THEN
@@ -897,6 +934,7 @@
         SalesHeader.ADDLINK(GetURL,Description);
     END;
 
+    [Internal]
     PROCEDURE SetPurchDoc@23(VAR PurchaseHeader@1000 : Record 38);
     BEGIN
       IF PurchaseHeader."Incoming Document Entry No." = 0 THEN
@@ -929,6 +967,7 @@
       EXIT(NOT RecordLink.ISEMPTY);
     END;
 
+    [Internal]
     PROCEDURE HyperlinkToDocument@20(DocumentNo@1000 : Code[20];PostingDate@1001 : Date);
     VAR
       IncomingDocumentAttachment@1002 : Record 133;
@@ -949,6 +988,7 @@
         IncomingDocumentAttachment.Export('',TRUE);
     END;
 
+    [External]
     PROCEDURE ShowCard@26(DocumentNo@1000 : Code[20];PostingDate@1001 : Date);
     BEGIN
       SETRANGE("Document No.",DocumentNo);
@@ -959,6 +999,7 @@
       PAGE.RUN(PAGE::"Incoming Document",Rec);
     END;
 
+    [External]
     PROCEDURE ShowCardFromEntryNo@32(EntryNo@1000 : Integer);
     BEGIN
       IF EntryNo = 0 THEN
@@ -968,15 +1009,17 @@
       PAGE.RUN(PAGE::"Incoming Document",Rec);
     END;
 
+    [External]
     PROCEDURE ImportAttachment@13(VAR IncomingDocument@1001 : Record 130);
     VAR
       IncomingDocumentAttachment@1000 : Record 133;
     BEGIN
       IncomingDocumentAttachment.SETRANGE("Incoming Document Entry No.","Entry No.");
       IncomingDocumentAttachment.NewAttachment;
-      IncomingDocument.GET(IncomingDocumentAttachment."Incoming Document Entry No.");
+      IncomingDocument.GET(IncomingDocumentAttachment."Incoming Document Entry No.")
     END;
 
+    [Internal]
     PROCEDURE AddXmlAttachmentFromXmlText@42(VAR IncomingDocumentAttachment@1002 : Record 133;OrgFileName@1000 : Text;XmlText@1001 : Text);
     VAR
       FileManagement@1004 : Codeunit 419;
@@ -996,8 +1039,11 @@
       IncomingDocumentAttachment.Content.CREATEOUTSTREAM(OutStr,TEXTENCODING::UTF8);
       OutStr.WRITETEXT(XmlText);
       IncomingDocumentAttachment.INSERT(TRUE);
+      IF IncomingDocumentAttachment.Type IN [IncomingDocumentAttachment.Type::Image,IncomingDocumentAttachment.Type::PDF] THEN
+        IncomingDocumentAttachment.OnAttachBinaryFile;
     END;
 
+    [Internal]
     PROCEDURE AddAttachmentFromStream@43(VAR IncomingDocumentAttachment@1002 : Record 133;OrgFileName@1000 : Text;FileExtension@1006 : Text;VAR InStr@1001 : InStream);
     VAR
       FileManagement@1004 : Codeunit 419;
@@ -1020,6 +1066,7 @@
       IncomingDocumentAttachment.INSERT(TRUE);
     END;
 
+    [Internal]
     PROCEDURE AddAttachmentFromServerFile@44(FileName@1000 : Text;FilePath@1001 : Text);
     VAR
       IncomingDocumentAttachment@1005 : Record 133;
@@ -1115,6 +1162,7 @@
       TempErrorMessage.DELETEALL;
     END;
 
+    [External]
     PROCEDURE SelectIncomingDocument@29(EntryNo@1000 : Integer;RelatedRecordID@1004 : RecordID) : Integer;
     VAR
       IncomingDocumentsSetup@1003 : Record 131;
@@ -1140,6 +1188,7 @@
       EXIT(EntryNo);
     END;
 
+    [External]
     PROCEDURE SelectIncomingDocumentForPostedDocument@34(DocumentNo@1000 : Code[20];PostingDate@1003 : Date;RelatedRecordID@1005 : RecordID);
     VAR
       IncomingDocument@1001 : Record 130;
@@ -1157,6 +1206,7 @@
       IncomingDocument."Document Type" := GetPostedDocType(PostingDate,DocumentNo,IsPosted);
     END;
 
+    [Internal]
     PROCEDURE SendToJobQueue@55(ShowMessages@1001 : Boolean);
     VAR
       SendIncomingDocumentToOCR@1000 : Codeunit 133;
@@ -1165,6 +1215,7 @@
       SendIncomingDocumentToOCR.SendToJobQueue(Rec);
     END;
 
+    [Internal]
     PROCEDURE ResetOriginalOCRData@46();
     VAR
       OCRServiceMgt@1000 : Codeunit 1294;
@@ -1174,6 +1225,7 @@
       OCRServiceMgt.UpdateIncomingDocWithOCRData(Rec,OriginalXMLRootNode);
     END;
 
+    [Internal]
     PROCEDURE UploadCorrectedOCRData@49() : Boolean;
     VAR
       OCRServiceMgt@1000 : Codeunit 1294;
@@ -1181,6 +1233,7 @@
       EXIT(OCRServiceMgt.UploadCorrectedOCRFile(Rec))
     END;
 
+    [External]
     PROCEDURE SaveErrorMessages@39(VAR TempErrorMessageRef@1000 : TEMPORARY Record 700);
     BEGIN
       IF NOT TempErrorMessageRef.FINDSET THEN
@@ -1192,6 +1245,7 @@
       UNTIL TempErrorMessageRef.NEXT = 0;
     END;
 
+    [External]
     PROCEDURE RemoveFromJobQueue@41(ShowMessages@1001 : Boolean);
     VAR
       SendIncomingDocumentToOCR@1000 : Codeunit 133;
@@ -1200,6 +1254,7 @@
       SendIncomingDocumentToOCR.RemoveFromJobQueue(Rec);
     END;
 
+    [Internal]
     PROCEDURE SendToOCR@31(ShowMessages@1001 : Boolean);
     VAR
       SendIncomingDocumentToOCR@1000 : Codeunit 133;
@@ -1209,12 +1264,14 @@
       SendIncomingDocumentToOCR.ScheduleJobQueueReceive;
     END;
 
+    [External]
     PROCEDURE SetStatus@66(NewStatus@1000 : Option);
     BEGIN
       Status := NewStatus;
       MODIFY;
     END;
 
+    [Internal]
     PROCEDURE RetrieveFromOCR@37(ShowMessages@1001 : Boolean);
     VAR
       SendIncomingDocumentToOCR@1000 : Codeunit 133;
@@ -1223,6 +1280,7 @@
       SendIncomingDocumentToOCR.RetrieveDocFromOCR(Rec);
     END;
 
+    [External]
     PROCEDURE GetGeneratedFromOCRAttachment@57(VAR IncomingDocumentAttachment@1000 : Record 133) : Boolean;
     BEGIN
       IncomingDocumentAttachment.SETRANGE("Incoming Document Entry No.","Entry No.");
@@ -1230,6 +1288,7 @@
       EXIT(IncomingDocumentAttachment.FINDFIRST)
     END;
 
+    [External]
     PROCEDURE GetDataExchangePath@48(FieldNumber@1000 : Integer) : Text;
     VAR
       DataExchangeType@1001 : Record 1213;
@@ -1238,6 +1297,7 @@
       VendorBankAccount@1004 : Record 288;
       Vendor@1005 : Record 23;
       GLEntry@1006 : Record 17;
+      DataExchangePath@1007 : Text;
     BEGIN
       IF NOT DataExchangeType.GET("Data Exchange Type") THEN
         EXIT('');
@@ -1248,6 +1308,8 @@
       CASE FieldNumber OF
         FIELDNO("Vendor Name"):
           EXIT(DataExchLineDef.GetPath(DATABASE::"Purchase Header",PurchaseHeader.FIELDNO("Buy-from Vendor Name")));
+        FIELDNO("Vendor Id"):
+          EXIT(DataExchLineDef.GetPath(DATABASE::Vendor,Vendor.FIELDNO(Id)));
         FIELDNO("Vendor VAT Registration No."):
           EXIT(DataExchLineDef.GetPath(DATABASE::Vendor,Vendor.FIELDNO("VAT Registration No.")));
         FIELDNO("Vendor IBAN"):
@@ -1274,10 +1336,17 @@
           EXIT(DataExchLineDef.GetPath(DATABASE::"Purchase Header",PurchaseHeader.FIELDNO("Vendor Order No.")));
         FIELDNO("VAT Amount"):
           EXIT(DataExchLineDef.GetPath(DATABASE::"G/L Entry",GLEntry.FIELDNO("VAT Amount")));
+        ELSE BEGIN
+          OnGetDataExchangePath(DataExchLineDef,FieldNumber,DataExchangePath);
+          IF  DataExchangePath <> '' THEN
+            EXIT(DataExchangePath);
+        END;
       END;
+
       EXIT('');
     END;
 
+    [Internal]
     PROCEDURE ShowNAVRecord@80();
     VAR
       PageManagement@1000 : Codeunit 700;
@@ -1291,6 +1360,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE GetNAVRecord@59(VAR RelatedRecord@1001 : Variant) : Boolean;
     BEGIN
       IF Posted THEN
@@ -1300,17 +1370,23 @@
 
     LOCAL PROCEDURE GetPostedNAVRecord@53(VAR RelatedRecord@1000 : Variant) : Boolean;
     VAR
-      SalesInvoiceHeader@1004 : Record 112;
-      SalesCrMemoHeader@1005 : Record 114;
-      PurchInvHeader@1003 : Record 122;
-      PurchCrMemoHdr@1006 : Record 124;
-      GLEntry@1002 : Record 17;
       RelatedRecordRef@1001 : RecordRef;
     BEGIN
       IF GetRelatedRecord(RelatedRecordRef) THEN BEGIN
         RelatedRecord := RelatedRecordRef;
         EXIT(TRUE);
       END;
+      EXIT(FindPostedNAVRecord(RelatedRecord));
+    END;
+
+    LOCAL PROCEDURE FindPostedNAVRecord@96(VAR RelatedRecord@1000 : Variant) : Boolean;
+    VAR
+      SalesInvoiceHeader@1004 : Record 112;
+      SalesCrMemoHeader@1005 : Record 114;
+      PurchInvHeader@1003 : Record 122;
+      PurchCrMemoHdr@1006 : Record 124;
+      GLEntry@1002 : Record 17;
+    BEGIN
       CASE "Document Type" OF
         "Document Type"::Journal:
           BEGIN
@@ -1348,15 +1424,21 @@
 
     LOCAL PROCEDURE GetUnpostedNAVRecord@54(VAR RelatedRecord@1000 : Variant) : Boolean;
     VAR
-      SalesHeader@1005 : Record 36;
-      PurchaseHeader@1004 : Record 38;
-      GenJournalLine@1003 : Record 81;
       RelatedRecordRef@1001 : RecordRef;
     BEGIN
       IF GetRelatedRecord(RelatedRecordRef) THEN BEGIN
         RelatedRecord := RelatedRecordRef;
         EXIT(TRUE);
       END;
+      EXIT(FindUnpostedNAVRecord(RelatedRecord));
+    END;
+
+    LOCAL PROCEDURE FindUnpostedNAVRecord@95(VAR RelatedRecord@1000 : Variant) : Boolean;
+    VAR
+      SalesHeader@1005 : Record 36;
+      PurchaseHeader@1004 : Record 38;
+      GenJournalLine@1003 : Record 81;
+    BEGIN
       CASE "Document Type" OF
         "Document Type"::Journal:
           BEGIN
@@ -1401,6 +1483,7 @@
       EXIT(RelatedRecordRef.GET(RelatedRecordID));
     END;
 
+    [External]
     PROCEDURE RemoveLinkToRelatedRecord@84();
     VAR
       DummyRecordID@1000 : RecordID;
@@ -1411,6 +1494,7 @@
       MODIFY(TRUE);
     END;
 
+    [External]
     PROCEDURE RemoveReferencedRecords@11();
     VAR
       RecRef@1000 : RecordRef;
@@ -1434,6 +1518,7 @@
       END;
     END;
 
+    [Internal]
     PROCEDURE CreateFromAttachment@52();
     VAR
       IncomingDocumentAttachment@1001 : Record 133;
@@ -1445,6 +1530,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE GetMainAttachment@16(VAR IncomingDocumentAttachment@1001 : Record 133) : Boolean;
     BEGIN
       IncomingDocumentAttachment.SETRANGE("Incoming Document Entry No.","Entry No.");
@@ -1452,6 +1538,7 @@
       EXIT(IncomingDocumentAttachment.FINDFIRST);
     END;
 
+    [External]
     PROCEDURE GetMainAttachmentFileName@60() : Text;
     VAR
       IncomingDocumentAttachment@1000 : Record 133;
@@ -1462,6 +1549,7 @@
       EXIT('');
     END;
 
+    [External]
     PROCEDURE GetRecordLinkText@50() : Text;
     VAR
       DataTypeManagement@1001 : Codeunit 701;
@@ -1536,6 +1624,7 @@
       EXIT(RecCaption);
     END;
 
+    [External]
     PROCEDURE GetOCRResutlFileName@56() : Text;
     VAR
       IncomingDocumentAttachment@1000 : Record 133;
@@ -1548,6 +1637,7 @@
       EXIT(FileName);
     END;
 
+    [Internal]
     PROCEDURE MainAttachmentDrillDown@47();
     VAR
       IncomingDocumentAttachment@1000 : Record 133;
@@ -1561,17 +1651,22 @@
       IncomingDocumentAttachment.Export('',TRUE);
     END;
 
+    [Internal]
     PROCEDURE ReplaceOrInsertMainAttachment@71();
     BEGIN
       ReplaceMainAttachment('');
     END;
 
+    [Internal]
     PROCEDURE ReplaceMainAttachment@69(FilePath@1001 : Text);
     VAR
       MainIncomingDocumentAttachment@1002 : Record 133;
       NewIncomingDocumentAttachment@1004 : Record 133;
       ImportAttachmentIncDoc@1003 : Codeunit 134;
     BEGIN
+      IF NOT CanReplaceMainAttachment THEN
+        ERROR(CannotReplaceMainAttachmentErr);
+
       IF NOT GetMainAttachment(MainIncomingDocumentAttachment) THEN BEGIN
         MainIncomingDocumentAttachment.NewAttachment;
         EXIT;
@@ -1593,6 +1688,7 @@
       ImportAttachmentIncDoc.ImportAttachment(NewIncomingDocumentAttachment,FilePath);
     END;
 
+    [Internal]
     PROCEDURE ShowMainAttachment@70();
     VAR
       IncomingDocumentAttachment@1001 : Record 133;
@@ -1601,6 +1697,7 @@
         IncomingDocumentAttachment.Export('',TRUE);
     END;
 
+    [Internal]
     PROCEDURE OCRResultDrillDown@58();
     VAR
       IncomingDocumentAttachment@1000 : Record 133;
@@ -1611,6 +1708,7 @@
       IncomingDocumentAttachment.Export('',TRUE);
     END;
 
+    [External]
     PROCEDURE GetAdditionalAttachments@61(VAR IncomingDocumentAttachment@1001 : Record 133) : Boolean;
     BEGIN
       IncomingDocumentAttachment.SETRANGE("Incoming Document Entry No.","Entry No.");
@@ -1619,6 +1717,7 @@
       EXIT(IncomingDocumentAttachment.FINDSET);
     END;
 
+    [External]
     PROCEDURE DefaultAttachmentIsXML@62() : Boolean;
     VAR
       IncomingDocumentAttachment@1000 : Record 133;
@@ -1632,6 +1731,7 @@
       EXIT(FALSE);
     END;
 
+    [External]
     PROCEDURE FindByDocumentNoAndPostingDate@67(MainRecordRef@1003 : RecordRef;VAR IncomingDocument@1006 : Record 130) : Boolean;
     VAR
       SalesInvoiceHeader@1000 : Record 112;
@@ -1651,10 +1751,12 @@
       IncomingDocument.SETRANGE("Document No.",FORMAT(DocumentNoFieldRef.VALUE));
       EVALUATE(PostingDate,FORMAT(PostingDateFieldRef.VALUE));
       IncomingDocument.SETRANGE("Posting Date",PostingDate);
-
+      IF (FORMAT(DocumentNoFieldRef.VALUE) = '') OR (PostingDate = 0D) THEN
+        EXIT;
       EXIT(IncomingDocument.FINDFIRST);
     END;
 
+    [External]
     PROCEDURE FindFromIncomingDocumentEntryNo@68(MainRecordRef@1001 : RecordRef;VAR IncomingDocument@1000 : Record 130) : Boolean;
     VAR
       SalesHeader@1008 : Record 36;
@@ -1669,6 +1771,7 @@
       EXIT(IncomingDocument.GET(FORMAT(IncomingDocumentEntryNoFieldRef.VALUE)));
     END;
 
+    [External]
     PROCEDURE GetStatusStyleText@22() : Text;
     BEGIN
       CASE Status OF
@@ -1681,20 +1784,24 @@
     END;
 
     [Integration(TRUE)]
+    [External]
     PROCEDURE OnCheckIncomingDocReleaseRestrictions@63();
     BEGIN
     END;
 
     [Integration(TRUE)]
+    [External]
     PROCEDURE OnCheckIncomingDocCreateDocRestrictions@64();
     BEGIN
     END;
 
     [Integration(TRUE)]
+    [External]
     PROCEDURE OnCheckIncomingDocSetForOCRRestrictions@65();
     BEGIN
     END;
 
+    [External]
     PROCEDURE WaitingToReceiveFromOCR@74() : Boolean;
     BEGIN
       IF "OCR Status" IN ["OCR Status"::Sent,"OCR Status"::"Awaiting Verification"] THEN
@@ -1702,6 +1809,7 @@
       EXIT(FALSE);
     END;
 
+    [External]
     PROCEDURE OCRIsEnabled@78() : Boolean;
     VAR
       OCRServiceSetup@1000 : Record 1270;
@@ -1711,6 +1819,7 @@
       EXIT(OCRServiceSetup.Enabled);
     END;
 
+    [Internal]
     PROCEDURE IsADocumentAttached@75() : Boolean;
     VAR
       IncomingDocumentAttachment@1000 : Record 133;
@@ -1722,6 +1831,7 @@
       EXIT(TRUE);
     END;
 
+    [External]
     PROCEDURE TestReadyForApproval@76();
     BEGIN
       IF IsADocumentAttached THEN
@@ -1730,13 +1840,51 @@
     END;
 
     [Integration]
+    [External]
     PROCEDURE OnAfterCreateGenJnlLineFromIncomingDocSuccess@86(VAR IncomingDocument@1000 : Record 130);
     BEGIN
     END;
 
     [Integration]
+    [External]
     PROCEDURE OnAfterCreateGenJnlLineFromIncomingDocFail@85(VAR IncomingDocument@1000 : Record 130);
     BEGIN
+    END;
+
+    [Integration(TRUE)]
+    LOCAL PROCEDURE OnAfterCreateSalesHeaderFromIncomingDoc@90(VAR SalesHeader@1000 : Record 36);
+    BEGIN
+    END;
+
+    [Integration(TRUE)]
+    LOCAL PROCEDURE OnAfterCreatePurchHeaderFromIncomingDoc@94(VAR PurchHeader@1000 : Record 38);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnGetDataExchangePath@89(DataExchLineDef@1000 : Record 1227;FieldNumber@1001 : Integer;VAR DataExchangePath@1002 : Text);
+    BEGIN
+    END;
+
+    [External]
+    PROCEDURE HasAttachment@88() : Boolean;
+    VAR
+      IncomingDocumentAttachment@1000 : Record 133;
+    BEGIN
+      EXIT(GetMainAttachment(IncomingDocumentAttachment));
+    END;
+
+    [External]
+    PROCEDURE CanReplaceMainAttachment@91() : Boolean;
+    BEGIN
+      IF NOT HasAttachment THEN
+        EXIT(TRUE);
+      EXIT(NOT WasSentToOCR);
+    END;
+
+    LOCAL PROCEDURE WasSentToOCR@87() : Boolean;
+    BEGIN
+      EXIT("OCR Status" <> "OCR Status"::" ");
     END;
 
     BEGIN

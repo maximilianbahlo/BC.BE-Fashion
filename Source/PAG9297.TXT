@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -117,12 +117,16 @@
                 GroupType=Repeater }
 
     { 22  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Namen an.;
+                           ENU=Specifies the name.];
+                ApplicationArea=#Advanced;
                 SourceExpr=Name;
                 Style=Strong;
                 StyleExpr=TotalEmphasize }
 
     { 1012;2   ;Field     ;
                 Name=Field1;
+                ApplicationArea=#Advanced;
                 SourceExpr=MATRIX_CellData[1];
                 CaptionClass='3,' + MATRIX_CaptionSet[1];
                 Visible=Field1Visible;
@@ -135,6 +139,7 @@
 
     { 1013;2   ;Field     ;
                 Name=Field2;
+                ApplicationArea=#Advanced;
                 SourceExpr=MATRIX_CellData[2];
                 CaptionClass='3,' + MATRIX_CaptionSet[2];
                 Visible=Field2Visible;
@@ -147,6 +152,7 @@
 
     { 1014;2   ;Field     ;
                 Name=Field3;
+                ApplicationArea=#Advanced;
                 SourceExpr=MATRIX_CellData[3];
                 CaptionClass='3,' + MATRIX_CaptionSet[3];
                 Visible=Field3Visible;
@@ -159,6 +165,7 @@
 
     { 1015;2   ;Field     ;
                 Name=Field4;
+                ApplicationArea=#Advanced;
                 SourceExpr=MATRIX_CellData[4];
                 CaptionClass='3,' + MATRIX_CaptionSet[4];
                 Visible=Field4Visible;
@@ -171,6 +178,7 @@
 
     { 1016;2   ;Field     ;
                 Name=Field5;
+                ApplicationArea=#Advanced;
                 SourceExpr=MATRIX_CellData[5];
                 CaptionClass='3,' + MATRIX_CaptionSet[5];
                 Visible=Field5Visible;
@@ -183,6 +191,7 @@
 
     { 1017;2   ;Field     ;
                 Name=Field6;
+                ApplicationArea=#Advanced;
                 SourceExpr=MATRIX_CellData[6];
                 CaptionClass='3,' + MATRIX_CaptionSet[6];
                 Visible=Field6Visible;
@@ -195,6 +204,7 @@
 
     { 1018;2   ;Field     ;
                 Name=Field7;
+                ApplicationArea=#Advanced;
                 SourceExpr=MATRIX_CellData[7];
                 CaptionClass='3,' + MATRIX_CaptionSet[7];
                 Visible=Field7Visible;
@@ -207,6 +217,7 @@
 
     { 1019;2   ;Field     ;
                 Name=Field8;
+                ApplicationArea=#Advanced;
                 SourceExpr=MATRIX_CellData[8];
                 CaptionClass='3,' + MATRIX_CaptionSet[8];
                 Visible=Field8Visible;
@@ -217,6 +228,7 @@
 
     { 1020;2   ;Field     ;
                 Name=Field9;
+                ApplicationArea=#Advanced;
                 SourceExpr=MATRIX_CellData[9];
                 CaptionClass='3,' + MATRIX_CaptionSet[9];
                 Visible=Field9Visible;
@@ -227,6 +239,7 @@
 
     { 1021;2   ;Field     ;
                 Name=Field10;
+                ApplicationArea=#Advanced;
                 SourceExpr=MATRIX_CellData[10];
                 CaptionClass='3,' + MATRIX_CaptionSet[10];
                 Visible=Field10Visible;
@@ -237,6 +250,7 @@
 
     { 1022;2   ;Field     ;
                 Name=Field11;
+                ApplicationArea=#Advanced;
                 SourceExpr=MATRIX_CellData[11];
                 CaptionClass='3,' + MATRIX_CaptionSet[11];
                 Visible=Field11Visible;
@@ -247,6 +261,7 @@
 
     { 1023;2   ;Field     ;
                 Name=Field12;
+                ApplicationArea=#Advanced;
                 SourceExpr=MATRIX_CellData[12];
                 CaptionClass='3,' + MATRIX_CaptionSet[12];
                 Visible=Field12Visible;
@@ -257,6 +272,7 @@
 
     { 1024;2   ;Field     ;
                 Name=Field13;
+                ApplicationArea=#Advanced;
                 SourceExpr=MATRIX_CellData[13];
                 CaptionClass='3,' + MATRIX_CaptionSet[13];
                 Visible=Field13Visible;
@@ -267,6 +283,7 @@
 
     { 1025;2   ;Field     ;
                 Name=Field14;
+                ApplicationArea=#Advanced;
                 SourceExpr=MATRIX_CellData[14];
                 CaptionClass='3,' + MATRIX_CaptionSet[14];
                 Visible=Field14Visible;
@@ -277,6 +294,7 @@
 
     { 1026;2   ;Field     ;
                 Name=Field15;
+                ApplicationArea=#Advanced;
                 SourceExpr=MATRIX_CellData[15];
                 CaptionClass='3,' + MATRIX_CaptionSet[15];
                 Visible=Field15Visible;
@@ -287,6 +305,7 @@
 
     { 1027;2   ;Field     ;
                 Name=Field16;
+                ApplicationArea=#Advanced;
                 SourceExpr=MATRIX_CellData[16];
                 CaptionClass='3,' + MATRIX_CaptionSet[16];
                 Visible=Field16Visible;
@@ -297,6 +316,7 @@
 
     { 1028;2   ;Field     ;
                 Name=Field17;
+                ApplicationArea=#Advanced;
                 SourceExpr=MATRIX_CellData[17];
                 CaptionClass='3,' + MATRIX_CaptionSet[17];
                 Visible=Field17Visible;
@@ -307,6 +327,7 @@
 
     { 1029;2   ;Field     ;
                 Name=Field18;
+                ApplicationArea=#Advanced;
                 SourceExpr=MATRIX_CellData[18];
                 CaptionClass='3,' + MATRIX_CaptionSet[18];
                 Visible=Field18Visible;
@@ -317,6 +338,7 @@
 
     { 1030;2   ;Field     ;
                 Name=Field19;
+                ApplicationArea=#Advanced;
                 SourceExpr=MATRIX_CellData[19];
                 CaptionClass='3,' + MATRIX_CaptionSet[19];
                 Visible=Field19Visible;
@@ -327,6 +349,7 @@
 
     { 1031;2   ;Field     ;
                 Name=Field20;
+                ApplicationArea=#Advanced;
                 SourceExpr=MATRIX_CellData[20];
                 CaptionClass='3,' + MATRIX_CaptionSet[20];
                 Visible=Field20Visible;
@@ -337,6 +360,7 @@
 
     { 1032;2   ;Field     ;
                 Name=Field21;
+                ApplicationArea=#Advanced;
                 SourceExpr=MATRIX_CellData[21];
                 CaptionClass='3,' + MATRIX_CaptionSet[21];
                 Visible=Field21Visible;
@@ -347,6 +371,7 @@
 
     { 1033;2   ;Field     ;
                 Name=Field22;
+                ApplicationArea=#Advanced;
                 SourceExpr=MATRIX_CellData[22];
                 CaptionClass='3,' + MATRIX_CaptionSet[22];
                 Visible=Field22Visible;
@@ -357,6 +382,7 @@
 
     { 1034;2   ;Field     ;
                 Name=Field23;
+                ApplicationArea=#Advanced;
                 SourceExpr=MATRIX_CellData[23];
                 CaptionClass='3,' + MATRIX_CaptionSet[23];
                 Visible=Field23Visible;
@@ -367,6 +393,7 @@
 
     { 1035;2   ;Field     ;
                 Name=Field24;
+                ApplicationArea=#Advanced;
                 SourceExpr=MATRIX_CellData[24];
                 CaptionClass='3,' + MATRIX_CaptionSet[24];
                 Visible=Field24Visible;
@@ -377,6 +404,7 @@
 
     { 1036;2   ;Field     ;
                 Name=Field25;
+                ApplicationArea=#Advanced;
                 SourceExpr=MATRIX_CellData[25];
                 CaptionClass='3,' + MATRIX_CaptionSet[25];
                 Visible=Field25Visible;
@@ -387,6 +415,7 @@
 
     { 1037;2   ;Field     ;
                 Name=Field26;
+                ApplicationArea=#Advanced;
                 SourceExpr=MATRIX_CellData[26];
                 CaptionClass='3,' + MATRIX_CaptionSet[26];
                 Visible=Field26Visible;
@@ -397,6 +426,7 @@
 
     { 1038;2   ;Field     ;
                 Name=Field27;
+                ApplicationArea=#Advanced;
                 SourceExpr=MATRIX_CellData[27];
                 CaptionClass='3,' + MATRIX_CaptionSet[27];
                 Visible=Field27Visible;
@@ -407,6 +437,7 @@
 
     { 1039;2   ;Field     ;
                 Name=Field28;
+                ApplicationArea=#Advanced;
                 SourceExpr=MATRIX_CellData[28];
                 CaptionClass='3,' + MATRIX_CaptionSet[28];
                 Visible=Field28Visible;
@@ -417,6 +448,7 @@
 
     { 1040;2   ;Field     ;
                 Name=Field29;
+                ApplicationArea=#Advanced;
                 SourceExpr=MATRIX_CellData[29];
                 CaptionClass='3,' + MATRIX_CaptionSet[29];
                 Visible=Field29Visible;
@@ -427,6 +459,7 @@
 
     { 1041;2   ;Field     ;
                 Name=Field30;
+                ApplicationArea=#Advanced;
                 SourceExpr=MATRIX_CellData[30];
                 CaptionClass='3,' + MATRIX_CaptionSet[30];
                 Visible=Field30Visible;
@@ -437,6 +470,7 @@
 
     { 1042;2   ;Field     ;
                 Name=Field31;
+                ApplicationArea=#Advanced;
                 SourceExpr=MATRIX_CellData[31];
                 CaptionClass='3,' + MATRIX_CaptionSet[31];
                 Visible=Field31Visible;
@@ -447,6 +481,7 @@
 
     { 1043;2   ;Field     ;
                 Name=Field32;
+                ApplicationArea=#Advanced;
                 SourceExpr=MATRIX_CellData[32];
                 CaptionClass='3,' + MATRIX_CaptionSet[32];
                 Visible=Field32Visible;
@@ -468,10 +503,10 @@
       GetInvtReport@1083 : Codeunit 5845;
       LineDimCode@1084 : Text[20];
       ColumnDimCode@1085 : Text[20];
-      DateFilter@1086 : Text[30];
+      DateFilter@1086 : Text;
       Text000@1000 : TextConst 'DEU=<Sign><Integer Thousand><Decimals,3>;ENU=<Sign><Integer Thousand><Decimals,3>';
-      ItemFilter@1090 : Code[250];
-      LocationFilter@1091 : Code[250];
+      ItemFilter@1090 : Text;
+      LocationFilter@1091 : Text;
       CellAmount@1093 : Decimal;
       GLSetupRead@1096 : Boolean;
       Text004@1097 : TextConst 'DEU=GuV;ENU=Income Statement';
@@ -496,8 +531,8 @@
       Text023@1117 : TextConst 'DEU=Möglicherweise haben Sie ein Sachkonto für verschiedene Lagertransaktionen definiert.;ENU=You have possibly defined one G/L account for different inventory transactions.';
       Text024@1118 : TextConst 'DEU=Möglicherweise haben Sie den Kontenplan durch Löschen lagerbezogener Konten umstrukturiert.;ENU=You have possibly restructured your chart of accounts by deleting one or more inventory related G/L accounts.';
       MATRIX_CurrentNoOfMatrixColumn@1120 : Integer;
-      MATRIX_CellData@1121 : ARRAY [32] OF Text[1024];
-      MATRIX_CaptionSet@1122 : ARRAY [32] OF Text[1024];
+      MATRIX_CellData@1121 : ARRAY [32] OF Text[250];
+      MATRIX_CaptionSet@1122 : ARRAY [32] OF Text[80];
       Field1Visible@19069335 : Boolean INDATASET;
       Field2Visible@19014807 : Boolean INDATASET;
       Field3Visible@19062679 : Boolean INDATASET;
@@ -1061,7 +1096,8 @@
       EXIT(STRSUBSTNO('%1 %2 %3 %4',SourceTableName,ItemFilter,LocationTableName,LocationFilter));
     END;
 
-    PROCEDURE Load@1153(MatrixColumns1@1005 : ARRAY [32] OF Text[1024];VAR MatrixRecords1@1006 : ARRAY [32] OF Record 367;CurrentNoOfMatrixColumns@1007 : Integer;ShowWarningLocal@1000 : Boolean;DateFilterLocal@1004 : Text[30];ItemFilterLocal@1003 : Code[250];LocationFilterLocal@1002 : Code[250]);
+    [External]
+    PROCEDURE Load@1153(MatrixColumns1@1005 : ARRAY [32] OF Text[80];VAR MatrixRecords1@1006 : ARRAY [32] OF Record 367;CurrentNoOfMatrixColumns@1007 : Integer;ShowWarningLocal@1000 : Boolean;DateFilterLocal@1004 : Text;ItemFilterLocal@1003 : Text;LocationFilterLocal@1002 : Text);
     BEGIN
       COPYARRAY(MATRIX_CaptionSet,MatrixColumns1,1);
       COPYARRAY(MatrixRecords,MatrixRecords1,1);
@@ -1289,6 +1325,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE SetVisible@6();
     BEGIN
       Field1Visible := MATRIX_CaptionSet[1] <> '';

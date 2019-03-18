@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=26.09.17;
+    Date=21.12.17;
     Time=12:00:00;
-    Version List=NAVW110.00.00.18609,NAVDACH10.00.00.18609;
+    Version List=NAVW111.00.00.19846,NAVDACH11.00.00.19846;
   }
   PROPERTIES
   {
@@ -16,23 +16,38 @@
     DelayedInsert=Yes;
     PageType=Worksheet;
     AutoSplitKey=Yes;
-    PromotedActionCategoriesML=[DEU=Neu,Verarbeiten,Bericht,Genehmigen;
-                                ENU=New,Process,Report,Approve];
+    PromotedActionCategoriesML=[DEU=Neu,Verarbeiten,Bericht,Genehmigen,Seite;
+                                ENU=New,Process,Report,Approve,Page];
+    OnInit=BEGIN
+             TotalBalanceVisible := TRUE;
+             BalanceVisible := TRUE;
+             AmountVisible := TRUE;
+           END;
+
     OnOpenPage=VAR
+                 ServerConfigSettingHandler@1001 : Codeunit 6723;
+                 PermissionManager@1002 : Codeunit 9002;
                  JnlSelected@1000 : Boolean;
                BEGIN
+                 IsSaasExcelAddinEnabled := ServerConfigSettingHandler.GetIsSaasExcelAddinEnabled;
+                 IsSaaS := PermissionManager.SoftwareAsAService;
+                 IF ClientTypeManagement.GetCurrentClientType = CLIENTTYPE::ODataV4 THEN
+                   EXIT;
+
                  BalAccName := '';
                  IF IsOpenedFromBatch THEN BEGIN
                    CurrentJnlBatchName := "Journal Batch Name";
                    GenJnlManagement.OpenJnl(CurrentJnlBatchName,Rec);
-                   SetControlAppearance;
+                   SetControlAppearanceFromBatch;
                    EXIT;
                  END;
                  GenJnlManagement.TemplateSelection(PAGE::"Cash Receipt Journal",3,FALSE,Rec,JnlSelected);
                  IF NOT JnlSelected THEN
                    ERROR('');
                  GenJnlManagement.OpenJnl(CurrentJnlBatchName,Rec);
-                 SetControlAppearance;
+                 SetControlAppearanceFromBatch;
+
+                 ShowAmounts;
                END;
 
     OnAfterGetRecord=BEGIN
@@ -41,6 +56,7 @@
 
     OnNewRecord=BEGIN
                   UpdateBalance;
+                  EnableApplyEntriesAction;
                   SetUpNewLine(xRec,Balance,BelowxRec);
                   CLEAR(ShortcutDimCode);
 
@@ -53,9 +69,10 @@
     OnAfterGetCurrRecord=VAR
                            GenJournalBatch@1000 : Record 232;
                          BEGIN
-                           SetControlAppearance;
                            GenJnlManagement.GetAccounts(Rec,AccName,BalAccName);
                            UpdateBalance;
+                           EnableApplyEntriesAction;
+                           SetControlAppearance;
 
                            UpdateInfoBox;
                            CurrPage.IncomingDocAttachFactBox.PAGE.LoadDataFromRecord(Rec);
@@ -78,8 +95,8 @@
                       ShortCutKey=Shift+Ctrl+D;
                       CaptionML=[DEU=Dimensionen;
                                  ENU=Dimensions];
-                      ToolTipML=[DEU=Zeigt Dimensionen an oder bearbeitet sie, wie etwa einen Bereich, ein Projekt oder eine Abteilung, die Sie Verkaufs- oder Einkaufsbelegen zuweisen können, um die Kosten zu verteilen und den Transaktionsverlauf zu analysieren.;
-                                 ENU=View or edits dimensions, such as area, project, or department, that you can assign to sales and purchase documents to distribute costs and analyze transaction history.];
+                      ToolTipML=[DEU=Zeigt Dimensionen an oder bearbeitet Dimensionen, wie etwa eines Bereichs, eines Projekts oder einer Abteilung, die Sie Verkaufs- oder Einkaufsbelegen zuweisen können, um die Kosten zu verteilen und den Transaktionsverlauf zu analysieren.;
+                                 ENU=View or edit dimensions, such as area, project, or department, that you can assign to sales and purchase documents to distribute costs and analyze transaction history.];
                       ApplicationArea=#Suite;
                       Promoted=Yes;
                       Image=Dimensions;
@@ -115,8 +132,8 @@
                       ShortCutKey=Shift+F7;
                       CaptionML=[DEU=Karte;
                                  ENU=Card];
-                      ToolTipML=[DEU=Zeigen Sie detaillierte Informationen über den in der Buch.-Blattzeile verarbeiteten Datensatz an, oder ändern Sie sie.;
-                                 ENU=View or change detailed information about the record that is being processed on the journal line.];
+                      ToolTipML=[DEU=Zeigt detaillierte Informationen über den in der Belegzeile oder Buchungsblattzeile befindlichen Datensatz an oder ändert diese.;
+                                 ENU=View or change detailed information about the record on the document or journal line.];
                       ApplicationArea=#Basic,#Suite;
                       RunObject=Codeunit 15;
                       Image=EditLines }
@@ -170,11 +187,12 @@
                       Ellipsis=Yes;
                       CaptionML=[DEU=Posten ausgleichen;
                                  ENU=Apply Entries];
-                      ToolTipML=[DEU=Wählt einen oder mehrere Posten aus, auf die dieser Datensatz angewendet werden soll, damit die entsprechenden gebuchten Belege als bezahlt oder erstattet abgeschlossen werden.;
-                                 ENU=Select one or more ledger entries that you want to apply this record to so that the related posted documents are closed as paid or refunded.];
+                      ToolTipML=[DEU=Wenden Sie den Zahlungsbetrag in einer Buch.-Blattzeile bei einem Verkaufs- oder Einkaufsbeleg an, der bereits für einen Debitor oder Kreditor gebucht wurde. Dadurch wird der Betrag des gebuchten Belegs aktualisiert, und das Dokument kann entweder teilweise bezahlt, als bezahlt geschlossen oder rückerstattet werden.;
+                                 ENU=Apply the payment amount on a journal line to a sales or purchase document that was already posted for a customer or vendor. This updates the amount on the posted document, and the document can either be partially paid, or closed as paid or refunded.];
                       ApplicationArea=#Basic,#Suite;
                       RunObject=Codeunit 225;
                       Promoted=Yes;
+                      Enabled=ApplyEntriesActionEnabled;
                       Image=ApplyEntries;
                       PromotedCategory=Process }
       { 84      ;2   ;Action    ;
@@ -221,7 +239,7 @@
                       ShortCutKey=F9;
                       CaptionML=[DEU=Bu&chen;
                                  ENU=P&ost];
-                      ToolTipML=[DEU=Schließt den Beleg oder das Buch.-Blatt durch Buchen der Beträge und Mengen auf den entsprechenden Konten in den Firmenbüchern ab.;
+                      ToolTipML=[DEU=Schließt den Beleg oder das Buch.-Blatt durch Buchen der Beträge und Mengen auf die entsprechenden Konten in den Firmenbüchern ab.;
                                  ENU=Finalize the document or journal by posting the amounts and quantities to the related accounts in your company books.];
                       ApplicationArea=#Basic,#Suite;
                       Promoted=Yes;
@@ -252,7 +270,7 @@
                       ShortCutKey=Shift+F9;
                       CaptionML=[DEU=Buchen und d&rucken;
                                  ENU=Post and &Print];
-                      ToolTipML=[DEU=Schließt den Beleg oder das Buch.-Blatt ab und bereitet das Drucken vor. Die Werte und Mengen werden auf den entsprechenden Konten gebucht. Ein Berichtanforderungsfenster wird geöffnet, in dem Sie angeben können, was auf dem Ausdruck enthalten sein soll.;
+                      ToolTipML=[DEU=Schließt den Beleg oder das Buch.-Blatt ab und bereitet das Drucken vor. Die Werte und Mengen werden auf die entsprechenden Konten gebucht. Ein Berichtanforderungsfenster wird geöffnet, in dem Sie angeben können, was auf dem Ausdruck enthalten sein soll.;
                                  ENU=Finalize and prepare to print the document or journal. The values and quantities are posted to the related accounts. A report request window where you can specify what to include on the print-out.];
                       ApplicationArea=#Basic,#Suite;
                       Promoted=Yes;
@@ -279,13 +297,14 @@
                                  ENU=Journal Batch];
                       ToolTipML=[DEU=Senden Sie alle Buch.-Blattzeilen zur Genehmigung, auch diejenigen, die Sie möglicherweise aufgrund der Filter nicht sehen.;
                                  ENU=Send all journal lines for approval, also those that you may not see because of filters.];
-                      ApplicationArea=#Suite;
-                      Enabled=NOT OpenApprovalEntriesOnBatchOrAnyJnlLineExist;
+                      ApplicationArea=#Basic,#Suite;
+                      Enabled=NOT OpenApprovalEntriesOnBatchOrAnyJnlLineExist AND CanRequestFlowApprovalForBatchAndAllLines;
                       Image=SendApprovalRequest;
                       OnAction=VAR
                                  ApprovalsMgmt@1000 : Codeunit 1535;
                                BEGIN
                                  ApprovalsMgmt.TrySendJournalBatchApprovalRequest(Rec);
+                                 SetControlAppearanceFromBatch;
                                  SetControlAppearance;
                                END;
                                 }
@@ -295,8 +314,8 @@
                                  ENU=Selected Journal Lines];
                       ToolTipML=[DEU=Senden Sie ausgewählte Buch.-Blattzeilen zur Genehmigung.;
                                  ENU=Send selected journal lines for approval.];
-                      ApplicationArea=#Suite;
-                      Enabled=NOT OpenApprovalEntriesOnBatchOrCurrJnlLineExist;
+                      ApplicationArea=#Basic,#Suite;
+                      Enabled=NOT OpenApprovalEntriesOnBatchOrCurrJnlLineExist AND CanRequestFlowApprovalForBatchAndCurrentLine;
                       Image=SendApprovalRequest;
                       OnAction=VAR
                                  GenJournalLine@1001 : Record 81;
@@ -317,13 +336,14 @@
                                  ENU=Journal Batch];
                       ToolTipML=[DEU=Stornieren Sie das Senden aller Buch.-Blattzeilen zur Genehmigung, auch derjenigen, die Sie möglicherweise aufgrund der Filter nicht sehen.;
                                  ENU=Cancel sending all journal lines for approval, also those that you may not see because of filters.];
-                      ApplicationArea=#Suite;
-                      Enabled=CanCancelApprovalForJnlBatch;
+                      ApplicationArea=#Basic,#Suite;
+                      Enabled=CanCancelApprovalForJnlBatch OR CanCancelFlowApprovalForBatch;
                       Image=CancelApprovalRequest;
                       OnAction=VAR
                                  ApprovalsMgmt@1000 : Codeunit 1535;
                                BEGIN
                                  ApprovalsMgmt.TryCancelJournalBatchApprovalRequest(Rec);
+                                 SetControlAppearanceFromBatch;
                                  SetControlAppearance;
                                END;
                                 }
@@ -333,8 +353,8 @@
                                  ENU=Selected Journal Lines];
                       ToolTipML=[DEU=Stornieren Sie das Senden ausgewählter Buch.-Blattzeilen zur Genehmigung.;
                                  ENU=Cancel sending selected journal lines for approval.];
-                      ApplicationArea=#Suite;
-                      Enabled=CanCancelApprovalForJnlLine;
+                      ApplicationArea=#Basic,#Suite;
+                      Enabled=CanCancelApprovalForJnlLine OR CanCancelFlowApprovalForLine;
                       Image=CancelApprovalRequest;
                       OnAction=VAR
                                  GenJournalLine@1001 : Record 81;
@@ -344,6 +364,33 @@
                                  ApprovalsMgmt.TryCancelJournalLineApprovalRequests(GenJournalLine);
                                END;
                                 }
+      { 97      ;2   ;Action    ;
+                      Name=CreateFlow;
+                      CaptionML=[DEU=Workflow erstellen;
+                                 ENU=Create a Flow];
+                      ToolTipML=[DEU=Erstellen Sie einen neuen Workflow aus einer Liste passender Workflow-Vorlagen.;
+                                 ENU=Create a new Flow from a list of relevant Flow templates.];
+                      ApplicationArea=#Basic,#Suite;
+                      Visible=IsSaaS;
+                      Image=Flow;
+                      OnAction=VAR
+                                 FlowServiceManagement@1000 : Codeunit 6400;
+                                 FlowTemplateSelector@1001 : Page 6400;
+                               BEGIN
+                                 // Opens page 6400 where the user can use filtered templates to create new flows.
+                                 FlowTemplateSelector.SetSearchText(FlowServiceManagement.GetJournalTemplateFilter);
+                                 FlowTemplateSelector.RUN;
+                               END;
+                                }
+      { 98      ;2   ;Action    ;
+                      Name=SeeFlows;
+                      CaptionML=[DEU=Meine Workflows anzeigen;
+                                 ENU=See my Flows];
+                      ToolTipML=[DEU=Erstellte Workflows anzeigen und konfigurieren.;
+                                 ENU=View and configure Flows that you created.];
+                      ApplicationArea=#Basic,#Suite;
+                      RunObject=Page 6401;
+                      Image=Flow }
       { 46      ;1   ;ActionGroup;
                       CaptionML=[DEU=Genehmigung;
                                  ENU=Approval] }
@@ -404,8 +451,8 @@
                       Name=Comment;
                       CaptionML=[DEU=Bemerkungen;
                                  ENU=Comments];
-                      ToolTipML=[DEU=Zeigt Bemerkungen an oder fügt diese hinzu.;
-                                 ENU=View or add comments.];
+                      ToolTipML=[DEU=Zeigt Kommentare für den Datensatz an oder fügt Kommentare zum Datensatz hinzu.;
+                                 ENU=View or add comments for the record.];
                       ApplicationArea=#All;
                       Promoted=Yes;
                       Visible=OpenApprovalEntriesExistForCurrUser;
@@ -423,6 +470,28 @@
                                        ApprovalsMgmt.GetApprovalComment(GenJournalBatch);
                                END;
                                 }
+      { 58      ;1   ;ActionGroup;
+                      CaptionML=[DEU=Seite;
+                                 ENU=Page] }
+      { 56      ;2   ;Action    ;
+                      Name=EditInExcel;
+                      CaptionML=[DEU=In Excel bearbeiten;
+                                 ENU=Edit in Excel];
+                      ToolTipML=[DEU=Sendet die Daten im Buch.-Blatt zur Analyse oder Bearbeitung an eine Excel-Datei.;
+                                 ENU=Send the data in the journal to an Excel file for analysis or editing.];
+                      ApplicationArea=#Basic,#Suite;
+                      Promoted=Yes;
+                      Visible=IsSaasExcelAddinEnabled;
+                      PromotedIsBig=Yes;
+                      Image=Excel;
+                      PromotedCategory=Category5;
+                      PromotedOnly=Yes;
+                      OnAction=VAR
+                                 ODataUtility@1000 : Codeunit 6710;
+                               BEGIN
+                                 ODataUtility.EditJournalWorksheetInExcel(CurrPage.CAPTION,CurrPage.OBJECTID(FALSE),"Journal Batch Name","Journal Template Name");
+                               END;
+                                }
     }
   }
   CONTROLS
@@ -434,8 +503,8 @@
                 Lookup=Yes;
                 CaptionML=[DEU=Buch.-Blattname;
                            ENU=Batch Name];
-                ToolTipML=[DEU=Gibt den Buch.-Blattnamen des Zahlungseingangs Buch.-Blatts an.;
-                           ENU=Specifies the batch name on the cash receipt journal.];
+                ToolTipML=[DEU=Gibt den Namen des Buch.-Blattnamens an, eines personalisierten Buch.-Blattlayouts, auf dem die Erfassung basiert.;
+                           ENU=Specifies the name of the journal batch, a personalized journal layout, that the journal is based on.];
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr=CurrentJnlBatchName;
                 OnValidate=BEGIN
@@ -460,8 +529,8 @@
                 SourceExpr="Posting Date" }
 
     { 61  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt das Datum des Belegs an, der als Grundlage für den Posten in der Buch.-Blattzeile dient.;
-                           ENU=Specifies the date on the document that provides the basis for the entry on the journal line.];
+                ToolTipML=[DEU=Gibt das Datum an, an dem der zugehörige Beleg erstellt wurde.;
+                           ENU=Specifies the date when the related document was created.];
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr="Document Date";
                 Visible=FALSE }
@@ -504,6 +573,7 @@
                 SourceExpr="Account Type";
                 OnValidate=BEGIN
                              GenJnlManagement.GetAccounts(Rec,AccName,BalAccName);
+                             EnableApplyEntriesAction;
                            END;
                             }
 
@@ -519,8 +589,8 @@
                             }
 
     { 12  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt eine Beschreibung des Postens an. Das Feld wird automatisch ausgefüllt, wenn das Feld "Kontonr." ausgefüllt wird.;
-                           ENU=Specifies a description of the entry. The field is automatically filled when the Account No. field is filled.];
+                ToolTipML=[DEU=Gibt eine Beschreibung des Postens an.;
+                           ENU=Specifies a description of the entry.];
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr=Description }
 
@@ -533,7 +603,8 @@
 
     { 85  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Nummer der Kampagne an, mit der die Buch.-Blattzeile verknüpft ist.;
-                           ENU=Specifies the number of the campaign the journal line is linked to.];
+                           ENU=Specifies the number of the campaign that the journal line is linked to.];
+                ApplicationArea=#RelationshipMgmt;
                 SourceExpr="Campaign No.";
                 Visible=FALSE }
 
@@ -554,32 +625,37 @@
                               }
 
     { 63  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt die Buchungsart an, die bei der Buchung des Postens in dieser Buch.-Blattzeile verwendet wird.;
-                           ENU=Specifies the general posting type that will be used when you post the entry on this journal line.];
+                ToolTipML=[DEU=Gibt den Typ der Transaktion an.;
+                           ENU=Specifies the type of transaction.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Gen. Posting Type";
                 Visible=FALSE }
 
     { 65  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt den Code der Geschäftsbuchungsgruppe an, der bei der Buchung des Postens in der Buch.-Blattzeile verwendet wird.;
-                           ENU=Specifies the code of the general business posting group that will be used when you post the entry on the journal line.];
+                ToolTipML=[DEU=Gibt den Handelstyp des Kreditors oder Debitors an, um Transaktionen für diesen Geschäftspartner mit dem entsprechenden Sachkonto entsprechend der Buchungsmatrix Einrichtung zu verknüpfen.;
+                           ENU=Specifies the vendor's or customer's trade type to link transactions made for this business partner with the appropriate general ledger account according to the general posting setup.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Gen. Bus. Posting Group";
                 Visible=FALSE }
 
     { 67  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt den Code der Produktbuchungsgruppe an, der bei der Buchung des Postens in der Buch.-Blattzeile verwendet wird.;
-                           ENU=Specifies the code of the general product posting group that will be used when you post the entry on the journal line.];
+                ToolTipML=[DEU=Gibt den Produkttyp des Artikels an, um Transaktionen für diesen Artikel mit dem entsprechenden Sachkonto entsprechend der Buchungsmatrix Einrichtung zu verknüpfen.;
+                           ENU=Specifies the item's product type to link transactions made for this item with the appropriate general ledger account according to the general posting setup.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Gen. Prod. Posting Group";
                 Visible=FALSE }
 
     { 75  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt den MwSt.-Geschäftsbuchungsgruppencode an, der bei der Buchung des Postens in der Buch.-Blattzeile verwendet wird.;
-                           ENU=Specifies the VAT business posting group code that will be used when you post the entry on the journal line.];
+                ToolTipML=[DEU=Gibt die MwSt.-Erklärung des beteiligten Debitors oder Kreditors an, um Transaktionen für diesen Datensatz mit dem entsprechenden Sachkonto entsprechend der MwSt.-Buchungsmatrix Einrichtung zu verknüpfen.;
+                           ENU=Specifies the VAT specification of the involved customer or vendor to link transactions made for this record with the appropriate general ledger account according to the VAT posting setup.];
+                ApplicationArea=#Advanced;
                 SourceExpr="VAT Bus. Posting Group";
                 Visible=FALSE }
 
     { 77  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt den Code der MwSt.-Produktbuchungsgruppe an, der bei der Buchung des Postens in der Buch.-Blattzeile verwendet wird.;
-                           ENU=Specifies the code of the VAT product posting group that will be used when you post the entry on the journal line.];
+                ToolTipML=[DEU=Gibt die MwSt.-Angabe des beteiligten Artikels bzw. der Ressource an, um Transaktionen für diesen Datensatz mit dem entsprechenden Sachkonto entsprechend der MwSt.-Buchungsmatrix Einrichtung zu verknüpfen.;
+                           ENU=Specifies the VAT specification of the involved item or resource to link transactions made for this record with the appropriate general ledger account according to the VAT posting setup.];
+                ApplicationArea=#Advanced;
                 SourceExpr="VAT Prod. Posting Group";
                 Visible=FALSE }
 
@@ -587,32 +663,40 @@
                 ToolTipML=[DEU=Gibt den Gesamtbetrag (inkl. MwSt.) für die Buch.-Blattzeile an.;
                            ENU=Specifies the total amount (including VAT) that the journal line consists of.];
                 ApplicationArea=#Basic,#Suite;
-                SourceExpr=Amount }
+                SourceExpr=Amount;
+                Visible=AmountVisible }
+
+    { 64  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Gesamtbetrag (inkl. MwSt.) in lokaler Währung für die Buch.-Blattzeile an.;
+                           ENU=Specifies the total amount in local currency (including VAT) that the journal line consists of.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Amount (LCY)";
+                Visible=AmountVisible }
 
     { 1000;2   ;Field     ;
-                ToolTipML=[DEU=Gibt den Gesamtbetrag (inkl. MwSt.) für die Buch.-Blattzeile an (sofern es sich um einen Sollbetrag handelt).;
-                           ENU=Specifies the total amount (including VAT) that the journal line consists of, if it is a debit amount.];
+                ToolTipML=[DEU=Gibt die Gesamtmenge der Posten an, die negative Beträge darstellen.;
+                           ENU=Specifies the total of the ledger entries that represent debits.];
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr="Debit Amount";
-                Visible=FALSE }
+                Visible=DebitCreditVisible }
 
     { 1001;2   ;Field     ;
-                ToolTipML=[DEU=Gibt den Gesamtbetrag (inkl. MwSt.) für die Buch.-Blattzeile an (sofern es sich um einen Habenbetrag handelt).;
-                           ENU=Specifies the total amount (including VAT) that the journal line consists of, if it is a credit amount.];
+                ToolTipML=[DEU=Gibt die Gesamtmenge der Posten an, die positive Beträge darstellen.;
+                           ENU=Specifies the total of the ledger entries that represent credits.];
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr="Credit Amount";
-                Visible=FALSE }
+                Visible=DebitCreditVisible }
 
     { 87  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den MwSt.-Betrag an, der im Gesamtbetrag enthalten ist.;
-                           ENU=Specifies the amount of VAT included in the total amount.];
+                           ENU=Specifies the amount of VAT that is included in the total amount.];
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr="VAT Amount";
                 Visible=FALSE }
 
     { 89  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt die Differenz zwischen dem berechneten MwSt.-Betrag und dem MwSt.-Betrag an, den Sie manuell eingegeben haben.;
-                           ENU=Specifies the difference between the calculate VAT amount and the VAT amount that you have entered manually.];
+                ToolTipML=[DEU=Gibt die Differenz zwischen dem berechneten MwSt.-Betrag und einem MwSt.-Betrag an, den Sie manuell eingegeben haben.;
+                           ENU=Specifies the difference between the calculated VAT amount and a VAT amount that you have entered manually.];
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr="VAT Difference";
                 Visible=FALSE }
@@ -632,14 +716,18 @@
                 Visible=FALSE }
 
     { 55  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt den Code für die Gegenkontoart an, die in dieser Buch.-Blattzeile verwendet werden soll.;
-                           ENU=Specifies the code for the balancing account type that should be used in this journal line.];
+                ToolTipML=[DEU=Gibt die Art des Kontos an, auf das ein Gegenposten gebucht wird, z. B. BANK für ein Kassenkonto.;
+                           ENU=Specifies the type of account that a balancing entry is posted to, such as BANK for a cash account.];
                 ApplicationArea=#Basic,#Suite;
-                SourceExpr="Bal. Account Type" }
+                SourceExpr="Bal. Account Type";
+                OnValidate=BEGIN
+                             EnableApplyEntriesAction;
+                           END;
+                            }
 
     { 16  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt die Nummer des Sach-, Debitor-, Kreditor- oder Bankkontos an, auf das ein Gegenposten für die Buch.-Blattzeile gebucht wird (z. B. ein Kassenkonto für Bareinkäufe).;
-                           ENU=Specifies the number of the general ledger, customer, vendor, or bank account to which a balancing entry for the journal line will posted (for example, a cash account for cash purchases).];
+                ToolTipML=[DEU=Gibt die Nummer des Sach-, Debitor-, Kreditor- oder Bankkontos an, auf das der Gegenposten gebucht wird, z. B. ein Kassenkonto für Bareinkäufe.;
+                           ENU=Specifies the number of the general ledger, customer, vendor, or bank account that the balancing entry is posted to, such as a cash account for cash purchases.];
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr="Bal. Account No.";
                 OnValidate=BEGIN
@@ -649,50 +737,56 @@
                             }
 
     { 69  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt die Buchungsart an, die bei der Buchung des Postens in der Buch.-Blattzeile verwendet wird.;
-                           ENU=Specifies the general posting type that will be used when you post the entry on the journal line.];
+                ToolTipML=[DEU=Gibt die mit dem Gegenkonto verknüpfte Buchungsart an, die beim Buchen des Postens in der Buch.-Blattzeile verwendet wird.;
+                           ENU=Specifies the general posting type associated with the balancing account that will be used when you post the entry on the journal line.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Bal. Gen. Posting Type";
                 Visible=FALSE }
 
     { 71  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt den Code der Geschäftsbuchungsgruppe an, der bei der Buchung des Postens in der Buch.-Blattzeile verwendet wird.;
-                           ENU=Specifies the code of the general business posting group that will be used when you post the entry on the journal line.];
+                ToolTipML=[DEU=Gibt den mit dem Gegenkonto verknüpften Code der Geschäftsbuchungsgruppe an, der beim Buchen des Postens verwendet wird.;
+                           ENU=Specifies the general business posting group code associated with the balancing account that will be used when you post the entry.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Bal. Gen. Bus. Posting Group";
                 Visible=FALSE }
 
     { 73  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt den Code der Produktbuchungsgruppe an, der bei der Buchung des Postens in der Buch.-Blattzeile verwendet wird.;
-                           ENU=Specifies the code of the general product posting group that will be used when you post the entry on the journal line.];
+                ToolTipML=[DEU=Gibt den mit dem Gegenkonto verknüpften Code der Produktbuchungsgruppe an, der beim Buchen des Postens verwendet wird.;
+                           ENU=Specifies the general product posting group code associated with the balancing account that will be used when you post the entry.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Bal. Gen. Prod. Posting Group";
                 Visible=FALSE }
 
     { 79  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Code der MwSt.-Geschäftsbuchungsgruppe an, der bei der Buchung des Postens in der Buch.-Blattzeile verwendet wird.;
                            ENU=Specifies the code of the VAT business posting group that will be used when you post the entry on the journal line.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Bal. VAT Bus. Posting Group";
                 Visible=FALSE }
 
     { 81  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Code der MwSt.-Produktbuchungsgruppe an, der bei der Buchung des Postens in der Buch.-Blattzeile verwendet wird.;
                            ENU=Specifies the code of the VAT product posting group that will be used when you post the entry on the journal line.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Bal. VAT Prod. Posting Group";
                 Visible=FALSE }
 
     { 47  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt den Code für die Shortcutdimension 1 an.;
-                           ENU=Specifies the code for Shortcut Dimension 1.];
+                ToolTipML=[DEU=Gibt den Code für Shortcutdimension 1 an (einer der zwei globalen Dimensionscodes, die Sie im Fenster "Finanzbuchhaltung Einrichtung" eingerichtet haben).;
+                           ENU=Specifies the code for Shortcut Dimension 1, which is one of two global dimension codes that you set up in the General Ledger Setup window.];
                 ApplicationArea=#Suite;
                 SourceExpr="Shortcut Dimension 1 Code";
                 Visible=FALSE }
 
     { 49  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt den Code für die Shortcutdimension 2 an.;
-                           ENU=Specifies the code for Shortcut Dimension 2.];
+                ToolTipML=[DEU=Gibt den Code für Shortcutdimension 2 an (einer der zwei globalen Dimensionscodes, die Sie im Fenster "Finanzbuchhaltung Einrichtung" eingerichtet haben).;
+                           ENU=Specifies the code for Shortcut Dimension 2, which is one of two global dimension codes that you set up in the General Ledger Setup window.];
                 ApplicationArea=#Suite;
                 SourceExpr="Shortcut Dimension 2 Code";
                 Visible=FALSE }
 
     { 300 ;2   ;Field     ;
+                ApplicationArea=#Suite;
                 SourceExpr=ShortcutDimCode[3];
                 CaptionClass='1,2,3';
                 TableRelation="Dimension Value".Code WHERE (Global Dimension No.=CONST(3),
@@ -705,6 +799,7 @@
                             }
 
     { 302 ;2   ;Field     ;
+                ApplicationArea=#Suite;
                 SourceExpr=ShortcutDimCode[4];
                 CaptionClass='1,2,4';
                 TableRelation="Dimension Value".Code WHERE (Global Dimension No.=CONST(4),
@@ -717,6 +812,7 @@
                             }
 
     { 304 ;2   ;Field     ;
+                ApplicationArea=#Suite;
                 SourceExpr=ShortcutDimCode[5];
                 CaptionClass='1,2,5';
                 TableRelation="Dimension Value".Code WHERE (Global Dimension No.=CONST(5),
@@ -729,6 +825,7 @@
                             }
 
     { 306 ;2   ;Field     ;
+                ApplicationArea=#Suite;
                 SourceExpr=ShortcutDimCode[6];
                 CaptionClass='1,2,6';
                 TableRelation="Dimension Value".Code WHERE (Global Dimension No.=CONST(6),
@@ -741,6 +838,7 @@
                             }
 
     { 308 ;2   ;Field     ;
+                ApplicationArea=#Suite;
                 SourceExpr=ShortcutDimCode[7];
                 CaptionClass='1,2,7';
                 TableRelation="Dimension Value".Code WHERE (Global Dimension No.=CONST(7),
@@ -753,6 +851,7 @@
                             }
 
     { 310 ;2   ;Field     ;
+                ApplicationArea=#Suite;
                 SourceExpr=ShortcutDimCode[8];
                 CaptionClass='1,2,8';
                 TableRelation="Dimension Value".Code WHERE (Global Dimension No.=CONST(8),
@@ -763,10 +862,6 @@
                              ValidateShortcutDimCode(8,ShortcutDimCode[8]);
                            END;
                             }
-
-    { 1140002;2;Field     ;
-                ApplicationArea=#Basic,#Suite;
-                SourceExpr=Correction }
 
     { 3   ;2   ;Field     ;
                 Name=Applied (Yes/No);
@@ -790,30 +885,100 @@
                 SourceExpr="Applies-to Doc. No." }
 
     { 22  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt die Posten an, die von der Buch.-Blattzeile ausgeglichen werden, wenn Sie die Funktion "Posten ausgleichen" verwenden.;
-                           ENU=Specifies the entries that will be applied to by the journal line if you use the Apply Entries facility.];
+                ToolTipML=[DEU=Gibt die ID der Posten an, die ausgeglichen werden, wenn Sie die Funktion "Posten ausgleichen" auswählen.;
+                           ENU=Specifies the ID of entries that will be applied to when you choose the Apply Entries action.];
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr="Applies-to ID";
                 Visible=FALSE }
 
     { 57  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt den Ursachencode an, der in die Buch.-Blattzeilen eingegeben wurde.;
-                           ENU=Specifies the reason code that has been entered on the journal lines.];
+                ToolTipML=[DEU=Gibt den Ursachencode an, einen zusätzlichen Code, der Sie in die Lage versetzt, den Posten zu verfolgen.;
+                           ENU=Specifies the reason code, a supplementary source code that enables you to trace the entry.];
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr="Reason Code";
                 Visible=FALSE }
 
+    { 62  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Posten als Stornoposten an. Dieses Feld wird benutzt, wenn Sie einen Stornoposten für ein Konto buchen müssen.;
+                           ENU=Specifies the entry as a corrective entry. You can use the field if you need to post a corrective entry to an account.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr=Correction }
+
     { 5   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt eine Bemerkung an, die sich auf die Registrierung einer Zahlung bezieht.;
                            ENU=Specifies a comment related to registering a payment.];
+                ApplicationArea=#Advanced;
                 SourceExpr=Comment;
                 Visible=FALSE }
 
     { 11  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die ID des Lastschrift-Mandats an, das in den Buch.-Blattzeilen verwendet wird, um eine Lastschrift zu verarbeiten.;
                            ENU=Specifies the identification of the direct-debit mandate that is being used on the journal lines to process a direct debit collection.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Direct Debit Mandate ID";
                 Visible=FALSE }
+
+    { 24  ;1   ;Group      }
+
+    { 1903561801;2;Group  ;
+                GroupType=FixedLayout }
+
+    { 1903866901;3;Group  ;
+                CaptionML=[DEU=Kontoname;
+                           ENU=Account Name] }
+
+    { 29  ;4   ;Field     ;
+                ToolTipML=[DEU=Gibt den Namen des Kontos an.;
+                           ENU=Specifies the name of the account.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr=AccName;
+                Editable=FALSE;
+                ShowCaption=No }
+
+    { 1902759701;3;Group  ;
+                CaptionML=[DEU=Gegenkontoname;
+                           ENU=Bal. Account Name] }
+
+    { 31  ;4   ;Field     ;
+                CaptionML=[DEU=Gegenkontoname;
+                           ENU=Bal. Account Name];
+                ToolTipML=[DEU=Gibt den Namen des Gegenkontos an, das in die Buch.-Blattzeile eingegeben wurde.;
+                           ENU=Specifies the name of the balancing account that has been entered on the journal line.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr=BalAccName;
+                Editable=FALSE }
+
+    { 1900545401;3;Group  ;
+                CaptionML=[DEU=Saldo;
+                           ENU=Balance] }
+
+    { 25  ;4   ;Field     ;
+                Name=Balance;
+                CaptionML=[DEU=Saldo;
+                           ENU=Balance];
+                ToolTipML=[DEU=Gibt den im Zahlungseingangs Buch.-Blatt in der Zeile, in der sich der Cursor befindet, kumulierten Saldo an.;
+                           ENU=Specifies the balance that has accumulated in the cash receipt journal on the line where the cursor is.];
+                ApplicationArea=#All;
+                SourceExpr=Balance + "Balance (LCY)" - xRec."Balance (LCY)";
+                AutoFormatType=1;
+                Visible=BalanceVisible;
+                Editable=FALSE }
+
+    { 1900295801;3;Group  ;
+                CaptionML=[DEU=Gesamtsaldo;
+                           ENU=Total Balance] }
+
+    { 27  ;4   ;Field     ;
+                Name=TotalBalance;
+                CaptionML=[DEU=Gesamtsaldo;
+                           ENU=Total Balance];
+                ToolTipML=[DEU=Gibt den Gesamtsaldo im Zahlungseingangs Buch.-Blatt an.;
+                           ENU=Specifies the total balance in the cash receipt journal.];
+                ApplicationArea=#All;
+                SourceExpr=TotalBalance + "Balance (LCY)" - xRec."Balance (LCY)";
+                AutoFormatType=1;
+                Visible=TotalBalanceVisible;
+                Editable=FALSE }
 
     { 1900000007;0;Container;
                 ContainerType=FactBoxArea }
@@ -826,6 +991,7 @@
                 ShowFilter=No }
 
     { 1900919607;1;Part   ;
+                ApplicationArea=#Advanced;
                 SubPageLink=Dimension Set ID=FIELD(Dimension Set ID);
                 PagePartID=Page699;
                 Visible=FALSE;
@@ -880,6 +1046,7 @@
     VAR
       GenJnlManagement@1002 : Codeunit 230;
       ReportPrint@1003 : Codeunit 228;
+      ClientTypeManagement@1077 : Codeunit 4;
       ChangeExchangeRate@1001 : Page 511;
       GLReconcile@1000 : Page 345;
       CurrentJnlBatchName@1004 : Code[10];
@@ -890,6 +1057,7 @@
       ShowBalance@1009 : Boolean;
       ShowTotalBalance@1010 : Boolean;
       ShortcutDimCode@1011 : ARRAY [8] OF Code[20];
+      ApplyEntriesActionEnabled@1021 : Boolean;
       BalanceVisible@19073040 : Boolean INDATASET;
       TotalBalanceVisible@19063333 : Boolean INDATASET;
       TotalPaymentVisible@19074440 : Boolean INDATASET;
@@ -906,6 +1074,7 @@
       PMTDiscount@1150002 : Decimal;
       AcceptedPaymentTol@1150003 : Decimal;
       OpenApprovalEntriesExistForCurrUser@1012 : Boolean;
+      OpenApprovalEntriesExistForCurrUserBatch@1099 : Boolean;
       OpenApprovalEntriesOnJnlBatchExist@1017 : Boolean;
       OpenApprovalEntriesOnJnlLineExist@1016 : Boolean;
       OpenApprovalEntriesOnBatchOrCurrJnlLineExist@1015 : Boolean;
@@ -914,6 +1083,15 @@
       ShowWorkflowStatusOnLine@1018 : Boolean;
       CanCancelApprovalForJnlBatch@1019 : Boolean;
       CanCancelApprovalForJnlLine@1020 : Boolean;
+      IsSaasExcelAddinEnabled@1022 : Boolean;
+      CanRequestFlowApprovalForBatch@1023 : Boolean;
+      CanRequestFlowApprovalForBatchAndAllLines@1024 : Boolean;
+      CanRequestFlowApprovalForBatchAndCurrentLine@1025 : Boolean;
+      CanCancelFlowApprovalForBatch@1026 : Boolean;
+      CanCancelFlowApprovalForLine@1027 : Boolean;
+      AmountVisible@1028 : Boolean;
+      DebitCreditVisible@1029 : Boolean;
+      IsSaaS@1030 : Boolean;
 
     LOCAL PROCEDURE UpdateBalance@1();
     VAR
@@ -1061,10 +1239,18 @@
       END;
     END;
 
+    LOCAL PROCEDURE EnableApplyEntriesAction@4();
+    BEGIN
+      ApplyEntriesActionEnabled :=
+        ("Account Type" IN ["Account Type"::Customer,"Account Type"::Vendor]) OR
+        ("Bal. Account Type" IN ["Bal. Account Type"::Customer,"Bal. Account Type"::Vendor]);
+    END;
+
     LOCAL PROCEDURE CurrentJnlBatchNameOnAfterVali@19002411();
     BEGIN
       CurrPage.SAVERECORD;
       GenJnlManagement.SetName(CurrentJnlBatchName,Rec);
+      SetControlAppearanceFromBatch;
       CurrPage.UPDATE(FALSE);
     END;
 
@@ -1074,26 +1260,66 @@
       EXIT(GenJournalLine.FINDSET);
     END;
 
-    LOCAL PROCEDURE SetControlAppearance@2();
+    LOCAL PROCEDURE SetControlAppearanceFromBatch@76();
     VAR
       GenJournalBatch@1000 : Record 232;
       ApprovalsMgmt@1002 : Codeunit 1535;
+      WorkflowWebhookManagement@1001 : Codeunit 1543;
+      CanRequestFlowApprovalForAllLines@1003 : Boolean;
     BEGIN
-      IF GenJournalBatch.GET("Journal Template Name","Journal Batch Name") THEN;
-      OpenApprovalEntriesExistForCurrUser :=
-        ApprovalsMgmt.HasOpenApprovalEntriesForCurrentUser(GenJournalBatch.RECORDID) OR
-        ApprovalsMgmt.HasOpenApprovalEntriesForCurrentUser(RECORDID);
+      IF ("Journal Template Name" <> '') AND ("Journal Batch Name" <> '') THEN
+        GenJournalBatch.GET("Journal Template Name","Journal Batch Name")
+      ELSE
+        IF NOT GenJournalBatch.GET(GETRANGEMAX("Journal Template Name"),CurrentJnlBatchName) THEN
+          EXIT;
 
-      OpenApprovalEntriesOnJnlBatchExist := ApprovalsMgmt.HasOpenApprovalEntries(GenJournalBatch.RECORDID);
-      OpenApprovalEntriesOnJnlLineExist := ApprovalsMgmt.HasOpenApprovalEntries(RECORDID);
-      OpenApprovalEntriesOnBatchOrCurrJnlLineExist := OpenApprovalEntriesOnJnlBatchExist OR OpenApprovalEntriesOnJnlLineExist;
+      CheckOpenApprovalEntries(GenJournalBatch.RECORDID);
+
+      CanCancelApprovalForJnlBatch := ApprovalsMgmt.CanCancelApprovalForRecord(GenJournalBatch.RECORDID);
+
+      WorkflowWebhookManagement.GetCanRequestAndCanCancelJournalBatch(
+        GenJournalBatch,CanRequestFlowApprovalForBatch,CanCancelFlowApprovalForBatch,CanRequestFlowApprovalForAllLines);
+      CanRequestFlowApprovalForBatchAndAllLines := CanRequestFlowApprovalForBatch AND CanRequestFlowApprovalForAllLines;
+    END;
+
+    LOCAL PROCEDURE CheckOpenApprovalEntries@5(BatchRecordId@1000 : RecordID);
+    VAR
+      ApprovalsMgmt@1001 : Codeunit 1535;
+    BEGIN
+      OpenApprovalEntriesExistForCurrUserBatch := ApprovalsMgmt.HasOpenApprovalEntriesForCurrentUser(BatchRecordId);
+
+      OpenApprovalEntriesOnJnlBatchExist := ApprovalsMgmt.HasOpenApprovalEntries(BatchRecordId);
 
       OpenApprovalEntriesOnBatchOrAnyJnlLineExist :=
         OpenApprovalEntriesOnJnlBatchExist OR
         ApprovalsMgmt.HasAnyOpenJournalLineApprovalEntries("Journal Template Name","Journal Batch Name");
+    END;
 
-      CanCancelApprovalForJnlBatch := ApprovalsMgmt.CanCancelApprovalForRecord(GenJournalBatch.RECORDID);
+    LOCAL PROCEDURE SetControlAppearance@2();
+    VAR
+      ApprovalsMgmt@1002 : Codeunit 1535;
+      WorkflowWebhookManagement@1000 : Codeunit 1543;
+      CanRequestFlowApprovalForLine@1001 : Boolean;
+    BEGIN
+      OpenApprovalEntriesExistForCurrUser :=
+        OpenApprovalEntriesExistForCurrUserBatch OR ApprovalsMgmt.HasOpenApprovalEntriesForCurrentUser(RECORDID);
+
+      OpenApprovalEntriesOnJnlLineExist := ApprovalsMgmt.HasOpenApprovalEntries(RECORDID);
+      OpenApprovalEntriesOnBatchOrCurrJnlLineExist := OpenApprovalEntriesOnJnlBatchExist OR OpenApprovalEntriesOnJnlLineExist;
+
       CanCancelApprovalForJnlLine := ApprovalsMgmt.CanCancelApprovalForRecord(RECORDID);
+
+      WorkflowWebhookManagement.GetCanRequestAndCanCancel(RECORDID,CanRequestFlowApprovalForLine,CanCancelFlowApprovalForLine);
+      CanRequestFlowApprovalForBatchAndCurrentLine := CanRequestFlowApprovalForBatch AND CanRequestFlowApprovalForLine;
+    END;
+
+    LOCAL PROCEDURE ShowAmounts@8();
+    VAR
+      GLSetup@1000 : Record 98;
+    BEGIN
+      GLSetup.GET;
+      AmountVisible := NOT (GLSetup."Show Amounts" = GLSetup."Show Amounts"::"Debit/Credit Only");
+      DebitCreditVisible := NOT (GLSetup."Show Amounts" = GLSetup."Show Amounts"::"Amount Only");
     END;
 
     BEGIN

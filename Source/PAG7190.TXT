@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -31,6 +31,7 @@
     { 21  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Währungscode des Einkaufspreises an.;
                            ENU=Specifies the currency code of the purchase price.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Currency Code";
                 Visible=FALSE }
 
@@ -41,14 +42,15 @@
                 SourceExpr="Item No." }
 
     { 29  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt den Variantencode für den Artikel an.;
-                           ENU=Specifies the variant code for the item.];
+                ToolTipML=[DEU=Gibt die Variante des Artikels in der Zeile an.;
+                           ENU=Specifies the variant of the item on the line.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Variant Code";
                 Visible=FALSE }
 
     { 8   ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt den Einheitencode an, für den der Einkaufspreis gilt.;
-                           ENU=Specifies the unit of measure code that the purchase price is valid for.];
+                ToolTipML=[DEU=Gibt an, wie eine Einheit des Artikels oder der Ressource gemessen wird (z. B. Stück oder Stunden). Standardmäßig wird der Wert im Feld "Basiseinheitencode" auf der Artikel- oder Ressourcenkarte eingefügt.;
+                           ENU=Specifies how each unit of the item or resource is measured, such as in pieces or hours. By default, the value in the Base Unit of Measure field on the item or resource card is inserted.];
                 ApplicationArea=#Suite;
                 SourceExpr="Unit of Measure Code" }
 
@@ -59,8 +61,8 @@
                 SourceExpr="Minimum Quantity" }
 
     { 12  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt den EK-Preis einer Artikeleinheit an.;
-                           ENU=Specifies the direct cost of one item unit.];
+                ToolTipML=[DEU=Gibt den Einkaufspreis einer Einheit des gewählten Artikels oder der Ressource an.;
+                           ENU=Specifies the cost of one unit of the selected item or resource.];
                 ApplicationArea=#Suite;
                 SourceExpr="Direct Unit Cost" }
 

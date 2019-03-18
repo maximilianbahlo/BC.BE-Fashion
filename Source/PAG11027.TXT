@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVDACH10.00;
+    Version List=NAVDACH11.00;
   }
   PROPERTIES
   {
@@ -29,6 +29,8 @@
                       Name=[Add ];
                       CaptionML=[DEU=Hinzufügen;
                                  ENU=Add];
+                      ToolTipML=[DEU=Die ausgewählten Felder der Quelltabelle für den Datenexport hinzufügen.;
+                                 ENU=Add the selected fields to the source table for data export.];
                       ApplicationArea=#Basic,#Suite;
                       Image=Add;
                       OnAction=VAR
@@ -69,6 +71,8 @@
                       Name=Delete;
                       CaptionML=[DEU=Löschen;
                                  ENU=Delete];
+                      ToolTipML=[DEU=Die ausgewählten Felder aus dem Datenexport entfernen.;
+                                 ENU=Remove the selected fields from the data export.];
                       ApplicationArea=#Basic,#Suite;
                       Image=Delete;
                       OnAction=VAR
@@ -82,6 +86,8 @@
                       Name=MoveUp;
                       CaptionML=[DEU=Nach oben;
                                  ENU=Move Up];
+                      ToolTipML=[DEU=Die Reihenfolge des ausgewählten Felds ändern.;
+                                 ENU=Change the order of the selected field.];
                       ApplicationArea=#Basic,#Suite;
                       Image=MoveUp;
                       OnAction=BEGIN
@@ -92,6 +98,8 @@
                       Name=MoveDown;
                       CaptionML=[DEU=Nach unten;
                                  ENU=Move Down];
+                      ToolTipML=[DEU=Die Reihenfolge des ausgewählten Felds ändern.;
+                                 ENU=Change the order of the selected field.];
                       ApplicationArea=#Basic,#Suite;
                       Image=MoveDown;
                       OnAction=BEGIN

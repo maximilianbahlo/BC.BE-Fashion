@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.08.17;
+    Date=21.12.17;
     Time=12:00:00;
-    Version List=NAVW110.00.00.18197;
+    Version List=NAVW111.00.00.19846;
   }
   PROPERTIES
   {
@@ -13,7 +13,7 @@
     LinksAllowed=No;
     SourceTable=Table7504;
     DelayedInsert=Yes;
-    PageType=List;
+    PageType=ListPart;
     SourceTableTemporary=Yes;
     OnOpenPage=BEGIN
                  CurrPage.EDITABLE(TRUE);
@@ -96,8 +96,8 @@
                             }
 
     { 2   ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt die Maßeinheit für das Artikelattribut an.;
-                           ENU=Specifies the unit of measure for the item attribute.];
+                ToolTipML=[DEU=Gibt den Namen der Basiseinheit für den Artikel oder die Ressource an, z. B. Stück oder Stunde.;
+                           ENU=Specifies the name of the item or resource's unit of measure, such as piece or hour.];
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr="Unit of Measure" }
 
@@ -107,6 +107,7 @@
     VAR
       RelatedRecordCode@1000 : Code[20];
 
+    [External]
     PROCEDURE LoadAttributes@1(ItemNo@1006 : Code[20]);
     VAR
       ItemAttributeValueMapping@1005 : Record 7505;

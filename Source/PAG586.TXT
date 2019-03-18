@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=21.12.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00.00.19846;
   }
   PROPERTIES
   {
@@ -26,6 +26,7 @@
     { 2   ;2   ;Field     ;
                 ToolTipML=[DEU=Legt die Sachkonten fest, die zum Generieren der exportierten Daten verwendet werden, die im Instance Document enthalten sind. Es werden nur Sachkonten verwendet.;
                            ENU=Specifies the general ledger accounts that will be used to generate the exported data contained in the instance document. Only posting accounts will be used.];
+                ApplicationArea=#XBRL;
                 SourceExpr="G/L Account Filter";
                 OnLookup=VAR
                            GLAccList@1000 : Page 18;
@@ -42,34 +43,40 @@
     { 4   ;2   ;Field     ;
                 ToolTipML=[DEU=Legt die Geschäftseinheiten fest, die verwendet werden, um die exportierten Daten zu generieren, die im Instance Document enthalten sind.;
                            ENU=Specifies the business units that will be used to generate the exported data that is contained in the instance document.];
+                ApplicationArea=#Suite;
                 SourceExpr="Business Unit Filter";
                 Visible=FALSE }
 
     { 6   ;2   ;Field     ;
-                ToolTipML=[DEU=Legt die Dimensionen fest, die verwendet werden, um die exportierten Daten zu generieren, die im Instance Document enthalten sind.;
-                           ENU=Specifies the dimensions that will be used to generate the exported data that is contained in the instance document.];
+                ToolTipML=[DEU=Gibt die Dimensionen an, nach denen die Daten angezeigt werden. Globale Dimensionen werden zu Analysezwecken mit Datensätzen oder Posten verknüpft. Zwei globale Dimensionen, die in der Regel die wichtigsten Aktivitäten des Unternehmens repräsentieren, sind auf Karten, Belegen, Berichten und Listen verfügbar.;
+                           ENU=Specifies the dimensions by which data is shown. Global dimensions are linked to records or entries for analysis purposes. Two global dimensions, typically for the company's most important activities, are available on all cards, documents, reports, and lists.];
+                ApplicationArea=#Dimensions;
                 SourceExpr="Global Dimension 1 Filter";
                 Visible=FALSE }
 
     { 8   ;2   ;Field     ;
-                ToolTipML=[DEU=Legt die Dimensionen fest, die verwendet werden, um die exportierten Daten zu generieren, die im Instance Document enthalten sind.;
-                           ENU=Specifies the dimensions that will be used to generate the exported data that is contained in the instance document.];
+                ToolTipML=[DEU=Gibt die Dimensionen an, nach denen die Daten angezeigt werden. Globale Dimensionen werden zu Analysezwecken mit Datensätzen oder Posten verknüpft. Zwei globale Dimensionen, die in der Regel die wichtigsten Aktivitäten des Unternehmens repräsentieren, sind auf Karten, Belegen, Berichten und Listen verfügbar.;
+                           ENU=Specifies the dimensions by which data is shown. Global dimensions are linked to records or entries for analysis purposes. Two global dimensions, typically for the company's most important activities, are available on all cards, documents, reports, and lists.];
+                ApplicationArea=#Dimensions;
                 SourceExpr="Global Dimension 2 Filter";
                 Visible=FALSE }
 
     { 10  ;2   ;Field     ;
                 ToolTipML=[DEU=Legt zusammen mit dem Startdatum, der Periodenlänge und der Anzahl der Perioden fest, welcher Datumsbereich auf die für diese Zeile exportierten Finanzbuchhaltungsdaten angewendet wird.;
                            ENU=Specifies, along with the starting date, period length, and number of periods, what date range will be applied to the general ledger data exported for this line.];
+                ApplicationArea=#XBRL;
                 SourceExpr="Timeframe Type" }
 
     { 12  ;2   ;Field     ;
                 ToolTipML=[DEU=Legt fest, welche Sachposten in der Summe für den Export in das Instance Document berücksichtigt werden.;
                            ENU=Specifies which general ledger entries will be included in the total calculated for export to the instance document.];
+                ApplicationArea=#XBRL;
                 SourceExpr="Amount Type" }
 
     { 14  ;2   ;Field     ;
                 ToolTipML=[DEU=Legt Soll oder Haben fest. Dies legt fest, wie während der Berechnung mit dem Saldo verfahren wird. Dadurch können Salden, die mit der Standardsaldoart übereinstimmen, als positive Werte exportiert werden Wenn Sie beispielsweise möchten, dass das Instance Document positive Zahlen enthalten soll, dann muss für alle Sachkonten mit einem normalen Habensaldo für dieses Feld Haben gewählt werden.;
                            ENU=Specifies either debit or credit. This determines how the balance will be handled during calculation, allowing balances consistent with the Normal Balance type to be exported as positive values. For example, if you want the instance document to contain positive numbers, all G/L Accounts with a normal credit balance will need to have Credit selected for this field.];
+                ApplicationArea=#XBRL;
                 SourceExpr="Normal Balance" }
 
     { 1900000007;0;Container;

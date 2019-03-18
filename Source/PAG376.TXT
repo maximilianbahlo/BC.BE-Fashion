@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -64,8 +64,8 @@
                 GroupType=Repeater }
 
     { 4   ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt die Maßeinheit des Artikels oder der Ressource an. Für jede Ressource zeigt die Abstimmung die in den Projekt Buch.-Blattzeilen eingegebene Menge an, aufsummiert nach Einheitencode und Arbeitstypencode.;
-                           ENU=Specifies the unit of measure of the item or resource. For each resource, the reconciliation shows the quantity entered on the job journal lines, totaled by unit of measure and by work type.];
+                ToolTipML=[DEU=Gibt an, wie eine Einheit des Artikels oder der Ressource gemessen wird (z. B. Stück oder Stunden). Standardmäßig wird der Wert im Feld "Basiseinheitencode" auf der Artikel- oder Ressourcenkarte eingefügt.;
+                           ENU=Specifies how each unit of the item or resource is measured, such as in pieces or hours. By default, the value in the Base Unit of Measure field on the item or resource card is inserted.];
                 ApplicationArea=#Jobs;
                 SourceExpr="Unit of Measure Code";
                 Style=Strong;
@@ -78,8 +78,8 @@
                 SourceExpr="Work Type Code" }
 
     { 10  ;2   ;Field     ;
-                ToolTipML=[DEU=Dieses Feld wird intern verwendet.;
-                           ENU=This field is used internally.];
+                ToolTipML=[DEU=Gibt die abzustimmende Projektmenge an.;
+                           ENU=Specifies the job quantity to be reconciled.];
                 ApplicationArea=#Jobs;
                 SourceExpr=Quantity;
                 Style=Strong;
@@ -98,6 +98,7 @@
       OldWorkTypeCode@1007 : Code[10];
       Emphasize@19043477 : Boolean INDATASET;
 
+    [External]
     PROCEDURE SetJobJnlLine@1(VAR JobJnlLine2@1000 : Record 210);
     BEGIN
       JobJnlLine2.TESTFIELD(Type,JobJnlLine2.Type::Resource);

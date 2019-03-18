@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=26.09.17;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00.00.18609;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -126,13 +126,14 @@
 
     { 3   ;2   ;Field     ;
                 Lookup=No;
-                ToolTipML=[DEU=Gibt die ID des Benutzers an.;
-                           ENU=Specifies the ID of the user.];
+                ToolTipML=[DEU=Gibt die ID des Benutzers an, der die Buchung des Postens vorgenommen hat (z. B. zur Verwendung im Änderungsprotokoll).;
+                           ENU=Specifies the ID of the user who posted the entry, to be used, for example, in the change log.];
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr="User ID";
                 Editable=false }
 
     { 5   ;2   ;Field     ;
+                ExtendedDatatype=E-Mail;
                 CaptionML=[DEU=Authentifizierungs-E-Mail;
                            ENU=Authentication Email];
                 ToolTipML=[DEU=Gibt die E-Mail-Adresse an, die Sie bei Ihrer Authentifizierung auf dem Exchange-Server verwenden.;

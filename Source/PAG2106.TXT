@@ -2,40 +2,72 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=26.09.17;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00.00.18609;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
-    CaptionML=[DEU=Artikel;
-               ENU=Item];
+    CaptionML=[DEU=Preis;
+               ENU=Price];
     SourceTable=Table27;
+    DataCaptionExpr=Description;
     PageType=Card;
     RefreshOnActivate=Yes;
     PromotedActionCategoriesML=[DEU=Neu,Verarbeiten,Bericht,Artikel,Historie,Sonderpreise und -rabatte,Genehmigen,Genehmigung anfordern,Details;
                                 ENU=New,Process,Report,Item,History,Special Prices & Discounts,Approve,Request Approval,Details];
-    OnInit=BEGIN
-             InitControls
+    OnInit=VAR
+             O365SalesInitialSetup@6115 : Record 2110;
+           BEGIN
+             IsUsingVAT := O365SalesInitialSetup.IsUsingVAT;
+             IsPhoneApp := ClientTypeManagement.GetCurrentClientType = CLIENTTYPE::Phone;
            END;
 
     OnOpenPage=BEGIN
-                 EnableControls
+                 IF Description = '' THEN
+                   ItemCardStatus := ItemCardStatus::Delete
+                 ELSE
+                   ItemCardStatus := ItemCardStatus::Keep;
                END;
 
-    OnAfterGetRecord=BEGIN
-                       EnableControls
-                     END;
-
     OnNewRecord=BEGIN
-                  OnNewRec
+                  OnNewRec;
                 END;
 
-    ActionList=ACTIONS
-    {
-      { 1900000004;0 ;ActionContainer;
-                      ActionContainerType=ActionItems }
-    }
+    OnInsertRecord=BEGIN
+                     IF Description = '' THEN
+                       ItemCardStatus := ItemCardStatus::Delete
+                     ELSE
+                       ItemCardStatus := ItemCardStatus::Keep;
+
+                     EXIT(TRUE);
+                   END;
+
+    OnModifyRecord=BEGIN
+                     IF Description = '' THEN
+                       ItemCardStatus := ItemCardStatus::Prompt
+                     ELSE
+                       ItemCardStatus := ItemCardStatus::Keep;
+
+                     EXIT(TRUE);
+                   END;
+
+    OnQueryClosePage=BEGIN
+                       EXIT(CanExitAfterProcessingItem);
+                     END;
+
+    OnAfterGetCurrRecord=VAR
+                           VATProductPostingGroup@1000 : Record 324;
+                           UnitOfMeasure@1001 : Record 204;
+                         BEGIN
+                           CreateItemFromTemplate;
+                           IF VATProductPostingGroup.GET("VAT Prod. Posting Group") THEN
+                             VATProductPostingGroupDescription := VATProductPostingGroup.Description;
+                           IF UnitOfMeasure.GET("Base Unit of Measure") THEN
+                             UnitOfMeasureDescription := UnitOfMeasure.GetDescriptionInCurrentLanguage;
+                           IsPageEditable := CurrPage.EDITABLE;
+                         END;
+
   }
   CONTROLS
   {
@@ -44,308 +76,157 @@
 
     { 1   ;1   ;Group     ;
                 Name=Item;
-                CaptionML=[DEU=Artikel;
-                           ENU=Item];
+                CaptionML=[DEU=Preis;
+                           ENU=Price];
                 GroupType=Group }
-
-    { 4   ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt eine Beschreibung des Artikels an.;
-                           ENU=Specifies a description of the item.];
-                ApplicationArea=#Basic,#Suite;
-                SourceExpr=Description;
-                ShowMandatory=TRUE }
 
     { 2   ;2   ;Field     ;
-                ToolTipML=[DEU=Legt fest, ob dieser Artikel ein Service- oder ein Lagerartikel ist.;
-                           ENU=Specifies whether this item is a service or an inventory item.];
-                SourceExpr=Type;
-                Visible=FALSE }
+                Name=Description2;
+                ToolTipML=[DEU=Gibt an, was Sie verkaufen.;
+                           ENU=Specifies what you are selling.];
+                ApplicationArea=#Basic,#Suite,#Invoicing;
+                SourceExpr=Description;
+                Visible=NOT IsPhoneApp }
 
-    { 6   ;2   ;Field     ;
-                CaptionML=[DEU=Einheit;
-                           ENU=Unit of Measure];
-                ToolTipML=[DEU=Gibt die Einheit an, in der der Artikel im Lager geführt wird.;
-                           ENU=Specifies the unit in which the item is held in inventory.];
-                ApplicationArea=#Basic,#Suite;
-                SourceExpr="Base Unit of Measure";
-                Importance=Promoted;
-                OnValidate=BEGIN
-                             CurrPage.UPDATE(TRUE);
-                             GET("No.");
-                           END;
-
-                ShowMandatory=TRUE }
+    { 4   ;2   ;Field     ;
+                Name=Description;
+                ToolTipML=[DEU=Gibt an, was Sie verkaufen.;
+                           ENU=Specifies what you are selling.];
+                ApplicationArea=#Basic,#Suite,#Invoicing;
+                SourceExpr=Description;
+                Visible=IsPhoneApp;
+                ShowCaption=No }
 
     { 38  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt den Preis einer Einheit des Artikels in MW an.;
-                           ENU=Specifies the price for one unit of the item, in LCY.];
-                ApplicationArea=#Basic,#Suite;
-                SourceExpr="Unit Price";
-                Importance=Promoted;
-                Editable=PriceEditable }
+                CaptionML=[DEU=Preis;
+                           ENU=Price];
+                ToolTipML=[DEU=Gibt den Preis für eine Einheit an.;
+                           ENU=Specifies the price for one unit.];
+                ApplicationArea=#Basic,#Suite,#Invoicing;
+                SourceExpr="Unit Price" }
 
-    { 30  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt den Lagerwert pro Einheit des Artikels an.;
-                           ENU=Specifies the cost per unit of the item.];
-                ApplicationArea=#Basic,#Suite;
-                SourceExpr="Unit Cost";
-                Visible=FALSE }
-
-    { 171 ;1   ;Group     ;
-                Name=InventoryGrp;
-                CaptionML=[DEU=Lagerbestand;
-                           ENU=Inventory];
-                Visible=FALSE;
+    { 30  ;1   ;Group     ;
+                CaptionML=[DEU=Details;
+                           ENU=Details];
                 GroupType=Group }
 
-    { 14  ;2   ;Field     ;
-                DrillDown=No;
-                ToolTipML=[DEU=Gibt an, wie viele Einheiten (z. B. Stück, Schachteln oder Dosen) eines Artikels am Lager verfügbar sind.;
-                           ENU=Specifies how many units, such as pieces, boxes, or cans, of the item are in inventory.];
-                ApplicationArea=#Basic,#Suite;
-                SourceExpr=Inventory;
-                OnAssistEdit=BEGIN
-                               MODIFY(TRUE);
-                               COMMIT;
-                               IF PAGE.RUNMODAL(PAGE::"Adjust Inventory",Rec) = ACTION::LookupOK THEN
-                                 FIND;
-                               CurrPage.UPDATE
-                             END;
-                              }
+    { 6   ;2   ;Field     ;
+                CaptionML=[DEU=Preis ist pro;
+                           ENU=Price is per];
+                ToolTipML=[DEU=Gibt den Preis für eine Einheit an.;
+                           ENU=Specifies the price for one unit.];
+                ApplicationArea=#Basic,#Suite,#Invoicing;
+                SourceExpr=UnitOfMeasureDescription;
+                Editable=IsPageEditable;
+                OnValidate=BEGIN
+                             CurrPage.UPDATE(TRUE);
+                           END;
 
-    { 18  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt an, wie viele Einheiten des Artikels Verkaufsaufträgen zugeordnet sind, d. h. in ausstehenden Verkaufsauftragszeilen aufgelistet sind.;
-                           ENU=Specifies how many units of the item are allocated to sales orders, meaning listed on outstanding sales orders lines.];
-                SourceExpr="Qty. on Sales Order" }
+                OnLookup=VAR
+                           TempUnitOfMeasure@1000 : TEMPORARY Record 204;
+                         BEGIN
+                           TempUnitOfMeasure.CreateListInCurrentLangauage(TempUnitOfMeasure);
+                           IF PAGE.RUNMODAL(PAGE::"O365 Units of Measure",TempUnitOfMeasure) = ACTION::LookupOK THEN BEGIN
+                             VALIDATE("Base Unit of Measure",TempUnitOfMeasure.Code);
+                             UnitOfMeasureDescription := TempUnitOfMeasure.Description;
+                           END;
+                         END;
 
-    { 113 ;2   ;Field     ;
-                Name=StockoutWarningDefaultYes;
-                CaptionML=[DEU=Bestandswarnung;
-                           ENU=Stockout Warning];
-                ToolTipML=[DEU=Gibt an, ob eine Warnmeldung angezeigt wird, wenn Sie eine Menge auf einem Verkaufsbeleg eingeben, der zu einem Lagerbestand des Artikels von unter Null führt.;
-                           ENU=Specifies if a warning is displayed when you enter a quantity on a sales document that brings the item's inventory below zero.];
-                OptionCaptionML=[DEU=Standard (Ja),Nein,Ja;
-                                 ENU=Default (Yes),No,Yes];
-                ApplicationArea=#Basic,#Suite;
-                SourceExpr="Stockout Warning";
-                Visible=ShowStockoutWarningDefaultYes }
-
-    { 115 ;2   ;Field     ;
-                Name=StockoutWarningDefaultNo;
-                CaptionML=[DEU=Bestandswarnung;
-                           ENU=Stockout Warning];
-                ToolTipML=[DEU=Gibt an, ob eine Warnmeldung angezeigt wird, wenn Sie eine Menge auf einem Verkaufsbeleg eingeben, der zu einem Lagerbestand des Artikels von unter Null führt.;
-                           ENU=Specifies if a warning is displayed when you enter a quantity on a sales document that brings the item's inventory below zero.];
-                OptionCaptionML=[DEU=Standard (Nein),Nein,Ja;
-                                 ENU=Default (No),No,Yes];
-                ApplicationArea=#Basic,#Suite;
-                SourceExpr="Stockout Warning";
-                Visible=ShowStockoutWarningDefaultNo }
-
-    { 169 ;1   ;Group     ;
-                Name=Price & Posting;
-                CaptionML=[DEU=Preis und Buchung;
-                           ENU=Price & Posting];
-                Visible=FALSE;
-                GroupType=Group }
-
-    { 181 ;2   ;Field     ;
-                CaptionML=[DEU=Sonderpreise und -rabatte;
-                           ENU=Special Prices & Discounts];
-                ToolTipML=[DEU=Gibt Sonderpreise und Zeilenrabatte für den Artikel an.;
-                           ENU=Specifies special prices and line discounts for the item.];
-                ApplicationArea=#Basic,#Suite;
-                SourceExpr=SpecialPricesAndDiscountsTxt;
-                Importance=Promoted;
-                Editable=FALSE;
-                OnDrillDown=VAR
-                              SalesPrice@1001 : Record 7002;
-                              SalesLineDiscount@1002 : Record 7004;
-                              SalesPriceAndLineDiscounts@1000 : Page 1345;
-                            BEGIN
-                              IF SpecialPricesAndDiscountsTxt = ViewOrChangeExistingTxt THEN BEGIN
-                                SalesPriceAndLineDiscounts.InitPage(TRUE);
-                                SalesPriceAndLineDiscounts.LoadItem(Rec);
-                                SalesPriceAndLineDiscounts.RUNMODAL;
-                                EXIT;
-                              END;
-
-                              CASE STRMENU(STRSUBSTNO('%1,%2',CreateNewSpecialPriceTxt,CreateNewSpecialDiscountTxt),1,'') OF
-                                1:
-                                  BEGIN
-                                    SalesPrice.SETRANGE("Item No.","No.");
-                                    PAGE.RUNMODAL(PAGE::"Sales Prices",SalesPrice);
-                                  END;
-                                2:
-                                  BEGIN
-                                    SalesLineDiscount.SETRANGE(Type,SalesLineDiscount.Type::Item);
-                                    SalesLineDiscount.SETRANGE(Code,"No.");
-                                    PAGE.RUNMODAL(PAGE::"Sales Line Discounts",SalesLineDiscount);
-                                  END;
-                              END;
-                            END;
-                             }
-
-    { 36  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt die Gewinnspanne an, mit der Sie den Artikel verkaufen möchten.;
-                           ENU=Specifies the profit margin you want to sell the item at.];
-                ApplicationArea=#Basic,#Suite;
-                DecimalPlaces=2:2;
-                SourceExpr="Profit %";
-                Editable=ProfitEditable }
-
-    { 1905885101;1;Group  ;
-                CaptionML=[DEU=Fakturierung;
-                           ENU=Invoicing];
-                Visible=FALSE;
-                GroupType=Group }
-
-    { 28  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt den Einstandspreis an, der als Standardkennzahl verwendet wird.;
-                           ENU=Specifies the unit cost that is used as a standard measure.];
-                ApplicationArea=#Basic,#Suite;
-                SourceExpr="Standard Cost";
-                Importance=Standard;
-                Enabled=StandardCostEnable;
-                OnDrillDown=VAR
-                              ShowAvgCalcItem@1000 : Codeunit 5803;
-                            BEGIN
-                              ShowAvgCalcItem.DrillDownAvgCostAdjmtPoint(Rec)
-                            END;
-                             }
-
-    { 73  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt den beim Verkauf des Artikels verwendeten Einheitencode an.;
-                           ENU=Specifies the unit of measure code used when you sell the item.];
-                ApplicationArea=#Basic,#Suite;
-                SourceExpr="Sales Unit of Measure" }
-
-    { 7   ;1   ;Group     ;
-                Name=Tax Information;
-                CaptionML=[DEU=Steuerinformationen;
-                           ENU=Tax Information];
-                GroupType=Group }
+                QuickEntry=FALSE }
 
     { 8   ;2   ;Field     ;
-                ApplicationArea=#Basic,#Suite;
-                SourceExpr="Tax Group Code" }
+                CaptionML=[DEU=Steuergruppe;
+                           ENU=Tax Group];
+                ToolTipML=[DEU=Gibt den Steuergruppencode für den Steuerdetaileintrag an.;
+                           ENU=Specifies the tax group code for the tax-detail entry.];
+                ApplicationArea=#Basic,#Suite,#Invoicing;
+                NotBlank=Yes;
+                SourceExpr="Tax Group Code";
+                Visible=NOT IsUsingVAT }
+
+    { 13  ;2   ;Field     ;
+                CaptionML=[DEU=MwSt.;
+                           ENU=VAT];
+                ToolTipML=[DEU=Gibt den MwSt.-Satz für diesen Preis an.;
+                           ENU=Specifies the VAT rate for this price.];
+                ApplicationArea=#Basic,#Suite,#Invoicing;
+                NotBlank=Yes;
+                SourceExpr=VATProductPostingGroupDescription;
+                Visible=IsUsingVAT;
+                Editable=IsPageEditable;
+                OnLookup=VAR
+                           VATProductPostingGroup@1000 : Record 324;
+                         BEGIN
+                           IF PAGE.RUNMODAL(PAGE::"O365 VAT Product Posting Gr.",VATProductPostingGroup) = ACTION::LookupOK THEN BEGIN
+                             VALIDATE("VAT Prod. Posting Group",VATProductPostingGroup.Code);
+                             VATProductPostingGroupDescription := VATProductPostingGroup.Description;
+                           END;
+                         END;
+
+                QuickEntry=FALSE }
 
   }
   CODE
   {
     VAR
-      ShowStockoutWarningDefaultYes@1006 : Boolean;
-      ShowStockoutWarningDefaultNo@1004 : Boolean;
-      StandardCostEnable@19016419 : Boolean INDATASET;
-      ProfitEditable@1017 : Boolean;
-      PriceEditable@1018 : Boolean;
-      SpecialPricesAndDiscountsTxt@1019 : Text;
-      CreateNewTxt@1020 : TextConst 'DEU=Neue erstellen...;ENU=Create New...';
-      ViewOrChangeExistingTxt@1021 : TextConst 'DEU=Vorhandene anzeigen oder ändern...;ENU=View or Change Existing...';
-      CreateNewSpecialPriceTxt@1023 : TextConst 'DEU=Neuen Sonderpreis erstellen...;ENU=Create New Special Price...';
-      CreateNewSpecialDiscountTxt@1024 : TextConst 'DEU=Neuen Sonderrabatt erstellen...;ENU=Create New Special Discount...';
-
-    LOCAL PROCEDURE EnableControls@6();
-    BEGIN
-      ProfitEditable := "Price/Profit Calculation" <> "Price/Profit Calculation"::"Profit=Price-Cost";
-      PriceEditable := "Price/Profit Calculation" <> "Price/Profit Calculation"::"Price=Cost+Profit";
-
-      EnableCostingControls;
-
-      EnableShowStockOutWarning;
-
-      EnableShowShowEnforcePositivInventory;
-
-      UpdateSpecialPricesAndDiscountsTxt;
-    END;
+      ClientTypeManagement@1007 : Codeunit 4;
+      ItemCardStatus@1000 : 'Keep,Delete,Prompt';
+      ProcessNewItemOptionQst@1002 : TextConst 'DEU=Weiter bearbeiten,verwerfen;ENU=Keep editing,Discard';
+      ProcessNewItemInstructionTxt@1001 : TextConst 'DEU=Beschreibung ist nicht vorhanden. Preis beibehalten?;ENU=Description is missing. Keep the price?';
+      VATProductPostingGroupDescription@1027 : Text[50];
+      NewMode@1006 : Boolean;
+      IsUsingVAT@6115 : Boolean;
+      IsPageEditable@1003 : Boolean;
+      UnitOfMeasureDescription@1004 : Text[10];
+      IsPhoneApp@1005 : Boolean;
 
     LOCAL PROCEDURE OnNewRec@16();
     VAR
-      ItemTemplate@1001 : Record 1301;
-      Item@1002 : Record 27;
       DocumentNoVisibility@1000 : Codeunit 1400;
     BEGIN
-      IF GUIALLOWED THEN BEGIN
-        EnableControls;
-        IF "No." = '' THEN BEGIN
-          IF NOT DocumentNoVisibility.ItemNoSeriesIsDefault THEN
-            EXIT;
+      IF GUIALLOWED AND DocumentNoVisibility.ItemNoSeriesIsDefault THEN
+        NewMode := TRUE;
+    END;
 
-          IF NOT ItemTemplate.NewItemFromTemplate(Item) THEN BEGIN
-            CurrPage.CLOSE;
-            EXIT;
-          END;
+    LOCAL PROCEDURE CanExitAfterProcessingItem@2() : Boolean;
+    VAR
+      Response@1000 : ',KeepEditing,Discard';
+    BEGIN
+      IF "No." = '' THEN
+        EXIT(TRUE);
+
+      IF ItemCardStatus = ItemCardStatus::Delete THEN BEGIN
+        // workaround for bug: delete for new empty record returns false
+        IF DELETE(TRUE) THEN;
+        EXIT(TRUE);
+      END;
+
+      IF GUIALLOWED AND (ItemCardStatus = ItemCardStatus::Prompt) THEN
+        CASE STRMENU(ProcessNewItemOptionQst,Response::KeepEditing,ProcessNewItemInstructionTxt) OF
+          Response::Discard:
+            EXIT(DELETE(TRUE));
+          ELSE
+            EXIT(FALSE);
         END;
 
-        Rec := Item;
-        InitDefaultValues;
-        EnableControls;
-        Item := Rec;
+      EXIT(TRUE);
+    END;
 
-        CurrPage.CLOSE;
-        PAGE.RUN(PAGE::"O365 Item Card",Item);
+    LOCAL PROCEDURE CreateItemFromTemplate@3();
+    VAR
+      ItemTemplate@1001 : Record 1301;
+      Item@1000 : Record 27;
+      O365SalesManagement@1002 : Codeunit 2107;
+    BEGIN
+      IF NewMode THEN BEGIN
+        IF ItemTemplate.NewItemFromTemplate(Item) THEN BEGIN
+          COPY(Item);
+          O365SalesManagement.SetItemDefaultValues(Item);
+          CurrPage.UPDATE;
+        END;
+        ItemCardStatus := ItemCardStatus::Delete;
+        NewMode := FALSE;
       END;
-    END;
-
-    LOCAL PROCEDURE EnableShowStockOutWarning@4();
-    VAR
-      SalesSetup@1000 : Record 311;
-    BEGIN
-      SalesSetup.GET;
-      ShowStockoutWarningDefaultYes := SalesSetup."Stockout Warning";
-      ShowStockoutWarningDefaultNo := NOT ShowStockoutWarningDefaultYes;
-
-      EnableShowShowEnforcePositivInventory
-    END;
-
-    LOCAL PROCEDURE EnableShowShowEnforcePositivInventory@2();
-    VAR
-      InventorySetup@1000 : Record 313;
-    BEGIN
-      InventorySetup.GET;
-    END;
-
-    LOCAL PROCEDURE EnableCostingControls@3();
-    BEGIN
-      StandardCostEnable := "Costing Method" = "Costing Method"::Standard;
-    END;
-
-    LOCAL PROCEDURE InitControls@12();
-    BEGIN
-      StandardCostEnable := TRUE;
-    END;
-
-    LOCAL PROCEDURE UpdateSpecialPricesAndDiscountsTxt@7();
-    VAR
-      TempSalesPriceAndLineDiscBuff@1000 : TEMPORARY Record 1304;
-    BEGIN
-      SpecialPricesAndDiscountsTxt := CreateNewTxt;
-      TempSalesPriceAndLineDiscBuff.LoadDataForItem(Rec);
-      IF NOT TempSalesPriceAndLineDiscBuff.ISEMPTY THEN
-        SpecialPricesAndDiscountsTxt := ViewOrChangeExistingTxt;
-    END;
-
-    LOCAL PROCEDURE InitDefaultValues@15();
-    VAR
-      UnitOfMeasure@1000 : Record 204;
-      GenProductPostingGroup@1005 : Record 251;
-      VATProductPostingGroup@1004 : Record 324;
-      UnitOfMeasureDefaultCode@1002 : Code[10];
-    BEGIN
-      UnitOfMeasureDefaultCode := 'PCS';
-      UnitOfMeasure.SETRANGE(Code,UnitOfMeasureDefaultCode);
-
-      IF NOT UnitOfMeasure.ISEMPTY THEN
-        "Base Unit of Measure" := UnitOfMeasureDefaultCode;
-
-      Type := Type::Service;
-      "Costing Method" := "Costing Method"::FIFO;
-
-      IF GenProductPostingGroup.FINDFIRST THEN
-        "Gen. Prod. Posting Group" := GenProductPostingGroup.Code;
-
-      IF VATProductPostingGroup.FINDFIRST THEN
-        "VAT Prod. Posting Group" := VATProductPostingGroup.Code;
     END;
 
     BEGIN

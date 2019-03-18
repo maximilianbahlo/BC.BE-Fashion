@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -24,16 +24,19 @@
     { 2   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt einen Code für den Arbeitsvertrag an.;
                            ENU=Specifies a code for the employment contract.];
+                ApplicationArea=#Advanced;
                 SourceExpr=Code }
 
     { 4   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt eine Beschreibung für den Arbeitsvertrag an.;
                            ENU=Specifies a description for the employment contract.];
+                ApplicationArea=#Advanced;
                 SourceExpr=Description }
 
     { 9   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Anzahl der Verträge an, die mit dem Posten verknüpft sind.;
                            ENU=Specifies the number of contracts associated with the entry.];
+                ApplicationArea=#Advanced;
                 SourceExpr="No. of Contracts" }
 
     { 1900000007;0;Container;

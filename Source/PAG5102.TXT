@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -37,8 +37,8 @@
                 SourceExpr=Description }
 
     { 6   ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt die Priorität des Schritts an. Es sind drei Optionen verfügbar:;
-                           ENU=Specifies the priority of the step. There are three options:];
+                ToolTipML=[DEU=Gibt die Priorität des Schritts an.;
+                           ENU=Specifies the priority of the step.];
                 ApplicationArea=#RelationshipMgmt;
                 SourceExpr=Priority }
 

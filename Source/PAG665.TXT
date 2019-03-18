@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -36,6 +36,9 @@
     { 18  ;2   ;Field     ;
                 CaptionML=[DEU=Kreditorennr. Filter;
                            ENU=Vendor No. Filter];
+                ToolTipML=[DEU=Gibt einen Filter für die anzuzeigenden Vorauszahlungsprozentsätze an.;
+                           ENU=Specifies a filter for which purchase prepayment percentages display.];
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr=VendNoFilter;
                 OnValidate=BEGIN
                              VendNoFilterOnAfterValidate;
@@ -56,6 +59,9 @@
                 Name=CodeFilterCtrl;
                 CaptionML=[DEU=Artikelnr. Filter;
                            ENU=Item No. Filter];
+                ToolTipML=[DEU=Gibt einen Filter an, der angewendet wird.;
+                           ENU=Specifies a filter which applies.];
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr=ItemNoFilter;
                 OnValidate=BEGIN
                              ItemNoFilterOnAfterValidate;
@@ -75,6 +81,9 @@
     { 20  ;2   ;Field     ;
                 CaptionML=[DEU=Startdatumsfilter;
                            ENU=Starting Date Filter];
+                ToolTipML=[DEU=Gibt einen Startdatumsfilter für die anzuzeigenden Vorauszahlungsprozentsätze an.;
+                           ENU=Specifies a starting date filter for which purchase prepayment percentages will display.];
+                ApplicationArea=#Prepayments;
                 SourceExpr=StartingDateFilter;
                 OnValidate=VAR
                              ApplicationMgt@1000 : Codeunit 1;
@@ -90,26 +99,31 @@
     { 4   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Nummer des Kreditors an, für den der Vorauszahlungsprozentsatz für diesen Artikel gilt.;
                            ENU=Specifies the number of the vendor that the prepayment percentage for this item is valid for.];
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr="Vendor No." }
 
     { 6   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Nummer des Artikels an, für den der Vorauszahlungsprozentsatz gilt.;
                            ENU=Specifies the number of the item for which the prepayment percentage is valid.];
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr="Item No." }
 
     { 8   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt das Datum an, ab dem der Vorauszahlungsprozentsatz für Einkäufe gültig ist.;
                            ENU=Specifies the date from which the purchase prepayment percentage is valid.];
+                ApplicationArea=#Prepayments;
                 SourceExpr="Starting Date" }
 
     { 10  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt das Datum an, bis zu dem der Vorauszahlungsprozentsatz für Einkäufe gültig ist.;
                            ENU=Specifies the date to which the purchase prepayment percentage is valid.];
+                ApplicationArea=#Prepayments;
                 SourceExpr="Ending Date" }
 
     { 12  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt den Vorauszahlungsprozentsatz an, der zum Berechnen der Vorauszahlung für eine Bestellzeile mit diesem Artikel verwendet werden soll.;
-                           ENU=Specifies the prepayment percentage to use to calculate the prepayment for a purchase order line with this item.];
+                ToolTipML=[DEU=Gibt den Vorauszahlungsprozentsatz zum Berechnen der Vorauszahlung für Einkäufe an.;
+                           ENU=Specifies the prepayment percentage to use to calculate the prepayment for purchases.];
+                ApplicationArea=#Prepayments;
                 SourceExpr="Prepayment %" }
 
     { 1900000007;0;Container;
@@ -146,6 +160,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE SetRecFilters@5();
     BEGIN
       IF VendNoFilter <> '' THEN

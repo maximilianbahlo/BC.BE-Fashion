@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -26,6 +26,7 @@
       FormatNotDefinedErr@1006 : TextConst '@@@="%1 = Data Exch. Def. Code";DEU=Sie müssen ein gültiges Exportformat für das Bankkonto wählen. Das Format %1 ist nicht ordnungsgemäß definiert.;ENU=You must choose a valid export format for the bank account. Format %1 is not correctly defined.';
       DataExchLineDefNotFoundErr@1007 : TextConst '@@@="%1=Data Exch. Def. Name;%2=Data Exch. Line Def. Code";DEU=Das %1-Exportformat unterstützt den Zahlungsformcode %2 nicht.;ENU=The %1 export format does not support the Payment Method Code %2.';
 
+    [External]
     PROCEDURE CreateDataExch@4(VAR DataExch@1000 : Record 1220;BankAccountCode@1001 : Code[20]);
     VAR
       BankAccount@1002 : Record 270;
@@ -42,6 +43,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE CreatePaymentLines@10(VAR PaymentExportData@1000 : Record 1226);
     VAR
       BankAccount@1007 : Record 270;
@@ -59,6 +61,7 @@
         PaymentExportData."Line No.",PaymentExportData."Data Exch. Line Def Code",PaymentExportDataRecRef.NUMBER);
     END;
 
+    [External]
     PROCEDURE ProcessColumnMapping@11(DataExch@1004 : Record 1220;RecRef@1016 : RecordRef;LineNo@1017 : Integer;DataExchLineDefCode@1003 : Code[20];TableID@1005 : Integer);
     VAR
       DataExchDef@1023 : Record 1222;
@@ -223,6 +226,7 @@
       EXIT(FORMAT(DataExchDef.Type));
     END;
 
+    [Internal]
     PROCEDURE ExportToFile@5(EntryNo@1000 : Integer);
     VAR
       DataExch@1003 : Record 1220;
@@ -242,6 +246,7 @@
       DataExch.DELETE
     END;
 
+    [External]
     PROCEDURE EnableExportToServerTempFile@27(NewMode@1000 : Boolean;NewExtension@1001 : Text[3]);
     BEGIN
       SilentServerMode := NewMode;
@@ -264,6 +269,7 @@
       ExportFile.CLOSE;
     END;
 
+    [External]
     PROCEDURE GetServerTempFileName@29() : Text[1024];
     BEGIN
       EXIT(ServerFileName);

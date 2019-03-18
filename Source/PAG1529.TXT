@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -71,6 +71,9 @@
                 Name=WorkflowRecord;
                 CaptionML=[DEU=Datensatz;
                            ENU=Record];
+                ToolTipML=[DEU=Gibt den Datensatz an, aus dem das Fenster über die Workflow-Infobox geöffnet wird.;
+                           ENU=Specifies the record from which the window is opened from the Workflow FactBox.];
+                ApplicationArea=#Advanced;
                 SourceExpr=WorkflowRecord;
                 Visible=FALSE }
 

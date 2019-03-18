@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -15,9 +15,9 @@
   CODE
   {
     VAR
-      AzureMLRequest@1000 : DotNet "'Microsoft.Dynamics.Nav.AzureMLWrapper, Version=10.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.AzureMLWrapper.AzureMLRequest" WITHEVENTS;
-      AzureMLParametersBuilder@1006 : DotNet "'Microsoft.Dynamics.Nav.AzureMLWrapper, Version=10.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.AzureMLWrapper.AzureMLParametersBuilder" WITHEVENTS;
-      AzureMLInputBuilder@1005 : DotNet "'Microsoft.Dynamics.Nav.AzureMLWrapper, Version=10.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.AzureMLWrapper.AzureMLInputBuilder" WITHEVENTS;
+      AzureMLRequest@1000 : DotNet "'Microsoft.Dynamics.Nav.AzureMLWrapper, Version=11.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.AzureMLWrapper.AzureMLRequest" WITHEVENTS;
+      AzureMLParametersBuilder@1006 : DotNet "'Microsoft.Dynamics.Nav.AzureMLWrapper, Version=11.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.AzureMLWrapper.AzureMLParametersBuilder" WITHEVENTS;
+      AzureMLInputBuilder@1005 : DotNet "'Microsoft.Dynamics.Nav.AzureMLWrapper, Version=11.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.AzureMLWrapper.AzureMLInputBuilder" WITHEVENTS;
       HttpMessageHandler@1007 : DotNet "'System.Net.Http, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a'.System.Net.Http.HttpMessageHandler";
       ProcessingTime@1001 : Decimal;
       OutputNameTxt@1004 : TextConst '@@@={Locked};DEU=Output1;ENU=Output1';
@@ -27,6 +27,7 @@
       OutputName@1008 : Text;
       ParametersName@1009 : Text;
 
+    [External]
     PROCEDURE Initialize@3(ApiKey@1000 : Text;ApiUri@1001 : Text;TimeOutSeconds@1002 : Integer);
     BEGIN
       AzureMLRequest := AzureMLRequest.AzureMLRequest(ApiKey,ApiUri,TimeOutSeconds);
@@ -45,11 +46,13 @@
       AzureMLRequest.SetParameter(ParametersName,AzureMLParametersBuilder);
     END;
 
+    [External]
     PROCEDURE IsInitialized@1() : Boolean;
     BEGIN
       EXIT(NOT ISNULL(AzureMLRequest) AND NOT ISNULL(AzureMLInputBuilder) AND NOT ISNULL(AzureMLParametersBuilder));
     END;
 
+    [External]
     PROCEDURE SendToAzureML@10() : Boolean;
     VAR
       AzureMachineLearningUsage@1000 : Record 2002;
@@ -64,6 +67,7 @@
     END;
 
     [TryFunction]
+    [Internal]
     PROCEDURE SendRequestToAzureML@2();
     BEGIN
       AzureMLRequest.SetHttpMessageHandler(HttpMessageHandler);
@@ -76,6 +80,7 @@
     END;
 
     [TryFunction]
+    [External]
     PROCEDURE SetInputName@9(Name@1000 : Text);
     BEGIN
       InputName := Name;
@@ -83,30 +88,35 @@
     END;
 
     [TryFunction]
+    [External]
     PROCEDURE AddInputColumnName@8(ColumnName@1000 : Text);
     BEGIN
       AzureMLInputBuilder.AddColumnName(ColumnName);
     END;
 
     [TryFunction]
+    [External]
     PROCEDURE AddInputRow@5();
     BEGIN
       AzureMLInputBuilder.AddRow;
     END;
 
     [TryFunction]
+    [External]
     PROCEDURE AddInputValue@6(Value@1000 : Text);
     BEGIN
       AzureMLInputBuilder.AddValue(Value);
     END;
 
     [TryFunction]
+    [External]
     PROCEDURE AddParameter@19(Name@1000 : Text;Value@1001 : Text);
     BEGIN
       AzureMLParametersBuilder.AddParameter(Name,Value);
     END;
 
     [TryFunction]
+    [External]
     PROCEDURE SetParameterName@15(Name@1000 : Text);
     BEGIN
       ParametersName := Name;
@@ -114,36 +124,42 @@
     END;
 
     [TryFunction]
+    [External]
     PROCEDURE SetOutputName@11(Name@1000 : Text);
     BEGIN
       OutputName := Name;
     END;
 
     [TryFunction]
+    [External]
     PROCEDURE GetOutput@16(LineNo@1000 : Integer;ColumnNo@1001 : Integer;VAR OutputValue@1002 : Text);
     BEGIN
       OutputValue := AzureMLRequest.GetOutputValue(OutputName,LineNo - 1,ColumnNo - 1);
     END;
 
     [TryFunction]
+    [External]
     PROCEDURE GetOutputLength@24(VAR Length@1000 : Integer);
     BEGIN
       Length := AzureMLRequest.GetOutputLength(OutputName);
     END;
 
     [TryFunction]
+    [External]
     PROCEDURE GetInput@35(LineNo@1000 : Integer;ColumnNo@1001 : Integer;VAR InputValue@1002 : Text);
     BEGIN
       InputValue := AzureMLInputBuilder.GetValue(LineNo - 1,ColumnNo - 1);
     END;
 
     [TryFunction]
+    [External]
     PROCEDURE GetInputLength@39(VAR Length@1000 : Integer);
     BEGIN
       Length := AzureMLInputBuilder.GetLength;
     END;
 
     [TryFunction]
+    [External]
     PROCEDURE GetParameter@14(Name@1000 : Text;VAR ParameterValue@1001 : Text);
     BEGIN
       ParameterValue := AzureMLParametersBuilder.GetParameter(Name);

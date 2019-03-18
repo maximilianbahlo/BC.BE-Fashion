@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -26,6 +26,7 @@
       OldResNo@1006 : Code[20];
       OpenFromBatch@1007 : Boolean;
 
+    [External]
     PROCEDURE TemplateSelection@1(PageID@1004 : Integer;RecurringJnl@1000 : Boolean;VAR ResJnlLine@1003 : Record 207;VAR JnlSelected@1002 : Boolean);
     VAR
       ResJnlTemplate@1001 : Record 206;
@@ -68,6 +69,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE TemplateSelectionFromBatch@10(VAR ResJnlBatch@1000 : Record 236);
     VAR
       ResJnlLine@1002 : Record 207;
@@ -87,6 +89,7 @@
       PAGE.RUN(ResJnlTemplate."Page ID",ResJnlLine);
     END;
 
+    [External]
     PROCEDURE OpenJnl@2(VAR CurrentJnlBatchName@1000 : Code[10];VAR ResJnlLine@1001 : Record 207);
     BEGIN
       CheckTemplateName(ResJnlLine.GETRANGEMAX("Journal Template Name"),CurrentJnlBatchName);
@@ -95,6 +98,7 @@
       ResJnlLine.FILTERGROUP := 0;
     END;
 
+    [External]
     PROCEDURE OpenJnlBatch@12(VAR ResJnlBatch@1000 : Record 236);
     VAR
       ResJnlTemplate@1002 : Record 206;
@@ -161,6 +165,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE CheckName@4(CurrentJnlBatchName@1000 : Code[10];VAR ResJnlLine@1001 : Record 207);
     VAR
       ResJnlBatch@1002 : Record 236;
@@ -168,6 +173,7 @@
       ResJnlBatch.GET(ResJnlLine.GETRANGEMAX("Journal Template Name"),CurrentJnlBatchName);
     END;
 
+    [External]
     PROCEDURE SetName@5(CurrentJnlBatchName@1000 : Code[10];VAR ResJnlLine@1001 : Record 207);
     BEGIN
       ResJnlLine.FILTERGROUP := 2;
@@ -176,6 +182,7 @@
       IF ResJnlLine.FIND('-') THEN;
     END;
 
+    [External]
     PROCEDURE LookupName@6(VAR CurrentJnlBatchName@1000 : Code[10];VAR ResJnlLine@1001 : Record 207);
     VAR
       ResJnlBatch@1002 : Record 236;
@@ -192,6 +199,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE GetRes@7(ResNo@1000 : Code[20];VAR ResName@1001 : Text[50]);
     VAR
       Res@1002 : Record 156;

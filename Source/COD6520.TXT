@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -23,6 +23,7 @@
       NextLineNo@1001 : Integer;
       CurrentHistoryEntryNo@1002 : Integer;
 
+    [External]
     PROCEDURE FindRecords@1000000001(VAR TempTrackEntry@1005 : Record 6520;VAR TempTrackEntry2@1004 : Record 6520;SerialNoFilter@1003 : Text;LotNoFilter@1002 : Text;ItemNoFilter@1001 : Text;VariantFilter@1000 : Text;Direction@1006 : 'Forward,Backward';ShowComponents@1007 : 'No,Item-tracked only,All');
     BEGIN
       DeleteTempTables(TempTrackEntry,TempTrackEntry2);
@@ -325,6 +326,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE InitTempTable@3(VAR TempTrackEntry@1000 : Record 6520;VAR TempTrackEntry2@1001 : Record 6520);
     BEGIN
       TempTrackEntry2.RESET;
@@ -349,6 +351,7 @@
         TempTrackEntry2.DELETEALL;
     END;
 
+    [External]
     PROCEDURE ExpandAll@1000000009(VAR TempTrackEntry@1001 : Record 6520;VAR TempTrackEntry2@1000 : Record 6520);
     BEGIN
       TempTrackEntry2.RESET;
@@ -431,6 +434,7 @@
       TempTrackEntry."Created on" := ValueEntry."Posting Date";
     END;
 
+    [External]
     PROCEDURE InitSearchCriteria@1000000006(SerialNoFilter@1003 : Text;LotNoFilter@1002 : Text;ItemNoFilter@1001 : Text);
     BEGIN
       IF (SerialNoFilter = '') AND (LotNoFilter = '') AND (ItemNoFilter = '') THEN
@@ -449,6 +453,7 @@
               SearchCriteria := SearchCriteria::Item;
     END;
 
+    [External]
     PROCEDURE InitSearchParm@1000000007(VAR Rec@1001 : Record 6520;VAR SerialNoFilter@1003 : Text;VAR LotNoFilter@1002 : Text;VAR ItemNoFilter@1004 : Text;VAR VariantFilter@1000 : Text);
     VAR
       ItemTrackingEntry@1005 : Record 6520;
@@ -465,6 +470,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE SetRecordID@1000000010(VAR TrackingEntry@1000000010 : Record 6520);
     VAR
       ItemLedgEntry@1000 : Record 32;
@@ -619,6 +625,7 @@
         END;
     END;
 
+    [External]
     PROCEDURE ShowDocument@1000000008(RecID@1000000010 : RecordID);
     VAR
       ItemLedgEntry@1000 : Record 32;
@@ -733,6 +740,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE SetExpansionStatus@16(Rec@1001 : Record 6520;VAR TempTrackEntry@1002 : Record 6520;VAR TempTrackEntry2@1004 : Record 6520;VAR ActualExpansionStatus@1000 : 'Has Children,Expanded,No Children');
     BEGIN
       IF IsExpanded(Rec,TempTrackEntry2) THEN
@@ -771,6 +779,7 @@
         CLEAR(ItemTrackingCode);
     END;
 
+    [External]
     PROCEDURE SpecificTracking@10(ItemNo@1003 : Code[20];SerialNo@1001 : Code[20];LotNo@1002 : Code[20]) : Boolean;
     VAR
       ItemTrackingCode@1000 : Record 6502;
@@ -836,6 +845,7 @@
       OK := TRUE;
     END;
 
+    [External]
     PROCEDURE RecallHistory@14(Steps@1000 : Integer;VAR TempTrackEntry@1002 : Record 6520;VAR TempTrackEntry2@1001 : Record 6520;VAR SerialNoFilter@1008 : Text;VAR LotNoFilter@1007 : Text;VAR ItemNoFilter@1006 : Text;VAR VariantFilter@1005 : Text;VAR TraceMethod@1004 : 'Origin->Usage,Usage->Origin';VAR ShowComponents@1003 : 'No,Item-tracked only,All') : Boolean;
     BEGIN
       IF NOT RetrieveHistoryData(CurrentHistoryEntryNo + Steps,
@@ -880,6 +890,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE GetHistoryStatus@12(VAR PreviousExists@1001 : Boolean;VAR NextExists@1000 : Boolean);
     BEGIN
       TempTraceHistory.RESET;

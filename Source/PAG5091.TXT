@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.11.16;
+    Date=21.12.17;
     Time=12:00:00;
-    Version List=NAVW110.00.00.14199;
+    Version List=NAVW111.00.00.19846;
   }
   PROPERTIES
   {
@@ -64,6 +64,7 @@
                       Image=OpportunityList }
       { 3       ;2   ;Action    ;
                       Name=Create opportunity;
+                      ApplicationArea=#RelationshipMgmt;
                       RunObject=Page 5124;
                       RunPageLink=Segment No.=FIELD(No.);
                       Image=NewOpportunity;
@@ -72,13 +73,19 @@
                       Name=Create opportunities;
                       CaptionML=[DEU=Verkaufschancen erstellen;
                                  ENU=Create opportunities];
+                      ToolTipML=[DEU=Erstellt eine neue Verkaufschancenkarte, die mit dem Segment verknüpft ist.;
+                                 ENU=Create a new opportunity card related to the segment.];
+                      ApplicationArea=#Advanced;
                       OnAction=BEGIN
                                  CreateOpportunitiesForAllContacts;
                                END;
                                 }
       { 27      ;2   ;Action    ;
-                      CaptionML=[DEU=Aufga&ben;
-                                 ENU=T&o-dos];
+                      CaptionML=[DEU=A&ufgaben;
+                                 ENU=T&asks];
+                      ToolTipML=[DEU=Zeigt alle Marketingaufgaben an, die das Segment betreffen.;
+                                 ENU=View all marketing tasks that involve the segment.];
+                      ApplicationArea=#RelationshipMgmt;
                       RunObject=Page 5096;
                       RunPageView=SORTING(Segment No.);
                       RunPageLink=Segment No.=FIELD(No.),
@@ -173,7 +180,8 @@
       { 33      ;3   ;Action    ;
                       CaptionML=[DEU=Ein Kriterium zurück;
                                  ENU=Go Back];
-                      ToolTipML=;
+                      ToolTipML=[DEU=Wechseln Sie einen Schritt zurück, wenn Sie beispielsweise versehentlich einem Segment Kontakte hinzugefügt haben.;
+                                 ENU=Go one step back, for example if you have added contacts to a segment by mistake.];
                       ApplicationArea=#RelationshipMgmt;
                       Image=Undo;
                       OnAction=VAR
@@ -237,8 +245,8 @@
                       ShortCutKey=Return;
                       CaptionML=[DEU=Öffnen;
                                  ENU=Open];
-                      ToolTipML=[DEU=Öffnet einen Dateianhang.;
-                                 ENU=Open an attachment.];
+                      ToolTipML=[DEU=Öffnet die Karte für den ausgewählten Datensatz.;
+                                 ENU=Open the card for the selected record.];
                       ApplicationArea=#RelationshipMgmt;
                       Image=Edit;
                       OnAction=BEGIN
@@ -295,17 +303,17 @@
                                END;
                                 }
       { 34      ;2   ;Action    ;
-                      CaptionML=[DEU=&Datei exportieren;
-                                 ENU=E&xport File];
-                      ToolTipML=[DEU=Exportiert die Segmentkontaktübersicht als Textdatei.;
-                                 ENU=Export the segment contact list as a text file.];
+                      CaptionML=[DEU=Kontakte e&xportieren;
+                                 ENU=E&xport Contacts];
+                      ToolTipML=[DEU=Exportiert die Segmentkontaktübersicht als Excel-Datei.;
+                                 ENU=Export the segment contact list as an Excel file.];
                       ApplicationArea=#RelationshipMgmt;
                       Image=ExportFile;
                       OnAction=VAR
                                  SegLineLocal@1001 : Record 5077;
                                BEGIN
                                  SegLineLocal.SETRANGE("Segment No.","No.");
-                                 XMLPORT.RUN(XMLPORT::"Export Segment Contact",FALSE,FALSE,SegLineLocal);
+                                 SegLineLocal.ExportODataFields;
                                END;
                                 }
       { 35      ;2   ;Action    ;
@@ -328,6 +336,7 @@
                                  ENU=&Print];
                       Image=Print }
       { 37      ;2   ;Action    ;
+                      Name=CoverSheet;
                       CaptionML=[DEU=&Deckblätter drucken;
                                  ENU=Print Cover &Sheets];
                       ToolTipML=[DEU=Zeigt Deckblätter, die an Ihren Kontakt gesendet werden.;
@@ -338,10 +347,13 @@
                       PromotedCategory=Process;
                       OnAction=VAR
                                  SegHeader@1001 : Record 5076;
+                                 ContactCoverSheet@1005 : Report 5085;
                                BEGIN
                                  SegHeader := Rec;
                                  SegHeader.SETRECFILTER;
-                                 REPORT.RUN(REPORT::"Segment - Cover Sheet",TRUE,FALSE,SegHeader);
+                                 ContactCoverSheet.SetRunFromSegment;
+                                 ContactCoverSheet.SETTABLEVIEW(SegHeader);
+                                 ContactCoverSheet.RUNMODAL;
                                END;
                                 }
       { 38      ;2   ;Action    ;
@@ -371,8 +383,8 @@
                            ENU=General] }
 
     { 2   ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt die Nummer des Segments an.;
-                           ENU=Specifies the number of the segment.];
+                ToolTipML=[DEU=Gibt die Nummer des beteiligten Postens oder Datensatz entsprechend der festgelegten Nummernserie an.;
+                           ENU=Specifies the number of the involved entry or record, according to the specified number series.];
                 ApplicationArea=#All;
                 SourceExpr="No.";
                 Importance=Additional;
@@ -395,6 +407,7 @@
     { 12  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Code des Verkäufers an, der für dieses Segment und/oder die Aktivität verantwortlich ist.;
                            ENU=Specifies the code of the salesperson responsible for this segment and/or interaction.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Salesperson Code";
                 OnValidate=BEGIN
                              SalespersonCodeOnAfterValidate;
@@ -472,8 +485,8 @@
                 AssistEdit=Yes;
                 CaptionML=[DEU=Dateianhang;
                            ENU=Attachment];
-                ToolTipML=[DEU=Gibt an, ob der mit der Segmentszeile verknüpfte Dateianhang übernommen wurde oder eindeutig ist.;
-                           ENU=Specifies if the attachment that is linked to the segment line is inherited or unique.];
+                ToolTipML=[DEU=Gibt an, ob der verknüpfte Anhang übernommen wurde oder eindeutig ist.;
+                           ENU=Specifies if the linked attachment is inherited or unique.];
                 ApplicationArea=#RelationshipMgmt;
                 BlankZero=Yes;
                 SourceExpr="Attachment No." > 0;
@@ -497,8 +510,8 @@
                             }
 
     { 57  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt die Korrespondenzart dieser Aktivität an. Es sind drei Optionen verfügbar:;
-                           ENU=Specifies the type of correspondence that this interaction is. There are three options:];
+                ToolTipML=[DEU=Gibt die bevorzugte Korrespondenzart für die Aktivität an. HINWEIS: Bei Verwendung des Webclients dürfen Sie nicht die Option "Brief" auswählen, da der Druck über den Webclient nicht möglich ist.;
+                           ENU=Specifies the preferred type of correspondence for the interaction. NOTE: If you use the Web client, you must not select the Hard Copy option because printing is not possible from the web client.];
                 ApplicationArea=#RelationshipMgmt;
                 SourceExpr="Correspondence Type (Default)";
                 Enabled=CorrespondenceTypeDefaultEnabl;
@@ -530,8 +543,8 @@
                             }
 
     { 14  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt den Einstandspreis einer einzelnen Aktivität an, die für dieses Segment erstellt wurde.;
-                           ENU=Specifies the unit cost of a single interaction created for this segment.];
+                ToolTipML=[DEU=Gibt die Kosten einer Einheit des Artikels oder der Ressource in der Zeile in der Mandantenwährung an.;
+                           ENU=Specifies the cost, in LCY, of one unit of the item or resource on the line.];
                 ApplicationArea=#RelationshipMgmt;
                 SourceExpr="Unit Cost (LCY)";
                 Enabled=UnitCostLCYEnable;
@@ -568,6 +581,7 @@
     { 8   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Nummer der Kampagne an, für die das Segment erstellt wurde.;
                            ENU=Specifies the number of the campaign for which the segment has been created.];
+                ApplicationArea=#RelationshipMgmt;
                 SourceExpr="Campaign No.";
                 OnValidate=BEGIN
                              CampaignNoOnAfterValidate;
@@ -577,12 +591,14 @@
     { 76  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt eine Beschreibung der Kampagne an, mit der das Segment verknüpft ist. Die Beschreibung wird von der Kampagnenkarte übernommen.;
                            ENU=Specifies a description of the campaign to which the segment is related. The description is copied from the campaign card.];
+                ApplicationArea=#RelationshipMgmt;
                 SourceExpr="Campaign Description";
                 Editable=FALSE }
 
     { 41  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt an, dass das Segment Teil des Ziels der Kampagne ist, mit der es verknüpft ist.;
                            ENU=Specifies that the segment is part of the target of the campaign to which it is linked.];
+                ApplicationArea=#RelationshipMgmt;
                 SourceExpr="Campaign Target";
                 Enabled=CampaignTargetEnable;
                 OnValidate=BEGIN
@@ -593,6 +609,7 @@
     { 43  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt an, dass die für das Segment erstellte Aktivität die Reaktion auf eine Kampagne ist.;
                            ENU=Specifies that the interaction created for the segment is the response to a campaign.];
+                ApplicationArea=#RelationshipMgmt;
                 SourceExpr="Campaign Response";
                 Enabled=CampaignResponseEnable;
                 OnValidate=BEGIN

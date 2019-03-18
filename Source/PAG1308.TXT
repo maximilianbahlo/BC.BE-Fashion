@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.11.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00.00.14199;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -12,6 +12,10 @@
                ENU=Get the App];
     SourceTable=Table1307;
     PageType=StandardDialog;
+    OnAfterGetRecord=BEGIN
+                       SetupURL := SetupURLTxt;
+                     END;
+
   }
   CONTROLS
   {
@@ -34,7 +38,7 @@
                 CaptionML=[DEU=In Browser öffnen;
                            ENU=Open in browser];
                 ApplicationArea=#Basic,#Suite;
-                SourceExpr="Setup URL";
+                SourceExpr=SetupURL;
                 Editable=false }
 
     { 3   ;3   ;Field     ;
@@ -49,12 +53,15 @@
                 CaptionML=[DEU=2. IN APP;
                            ENU=2. IN APP];
                 GroupType=Group;
-                InstructionalTextML=[DEU=Geben Sie den Benutzernamen und das Kennwort ein, die Sie bei der Anmeldung für Dynamics 365 for Financials erstellt haben, und führen Sie die Schritte auf dem Bildschirm aus.;
-                                     ENU=Enter your user name and password that you created during sign-up for Dynamics 365 for Financials and follow the instructions on the screen.] }
+                InstructionalTextML=[DEU=Geben Sie den Benutzernamen und das Kennwort ein, die Sie bei der Anmeldung für Dynamics 365 for Finance and Operations, Business edition, erstellt haben, und befolgen Sie die Anweisungen auf dem Bildschirm.;
+                                     ENU=Enter your user name and password that you created during sign-up for Dynamics 365 for Finance and Operations, Business edition and follow the instructions on the screen.] }
 
   }
   CODE
   {
+    VAR
+      SetupURL@1000 : Text[250];
+      SetupURLTxt@1001 : TextConst '@@@={Locked};DEU=aka.ms/BusinessEditionApp;ENU=aka.ms/BusinessEditionApp';
 
     BEGIN
     END.

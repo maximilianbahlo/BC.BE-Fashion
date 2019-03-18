@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=15.09.15;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW19.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -20,6 +20,7 @@
       ProgressMsg@1001 : TextConst 'DEU=Zeilennummer #1###### wird verarbeitet...;ENU=Processing line no. #1######.';
       PaymentExportMgt@1003 : Codeunit 1210;
 
+    [Internal]
     PROCEDURE ExportVendorPaymentFileYN@23(VAR VendorLedgerEntry@1000 : Record 25);
     BEGIN
       IF IsVendorLedgerEntryExported(VendorLedgerEntry) OR IsAppliedToVendorPaymentExported(VendorLedgerEntry) THEN
@@ -79,6 +80,7 @@
       EXIT(FALSE);
     END;
 
+    [Internal]
     PROCEDURE ExportVendorPaymentFile@115(VAR VendorLedgerEntry@1000 : Record 25);
     BEGIN
       CODEUNIT.RUN(CODEUNIT::"Pmt. Export Vend. Ledger Check",VendorLedgerEntry);
@@ -86,12 +88,18 @@
       SetExportFlagOnVendorLedgerEntries(VendorLedgerEntry);
     END;
 
+    [Internal]
     PROCEDURE ExportVendLedgerEntry@17(VAR VendorLedgerEntry@1000 : Record 25);
     VAR
       VendorLedgerEntry2@1004 : Record 25;
       DataExch@1001 : Record 1220;
       Window@1003 : Dialog;
       LineNo@1002 : Integer;
+      LineAmount@1219 : Decimal;
+      TransferDate@1218 : Date;
+      TotalAmount@1217 : Decimal;
+      HandledGenJnlDataExchLine@1213 : Boolean;
+      HandledPaymentExportVendLedgerEntry@1214 : Boolean;
     BEGIN
       VendorLedgerEntry2.COPY(VendorLedgerEntry);
       PaymentExportMgt.CreateDataExch(DataExch,VendorLedgerEntry2."Bal. Account No.");
@@ -99,10 +107,17 @@
       REPEAT
         LineNo += 1;
         Window.UPDATE(1,LineNo);
-        CreateVendLedgerDataExchLine(DataExch."Entry No.",VendorLedgerEntry2,LineNo);
+        OnBeforeCreateVendLedgerDataExchLine(DataExch,VendorLedgerEntry2,LineNo,LineAmount,
+          TotalAmount,TransferDate,HandledGenJnlDataExchLine);
+        IF NOT HandledGenJnlDataExchLine THEN
+          CreateVendLedgerDataExchLine(DataExch."Entry No.",VendorLedgerEntry2,LineNo);
       UNTIL VendorLedgerEntry2.NEXT = 0;
       Window.CLOSE;
-      PaymentExportMgt.ExportToFile(DataExch."Entry No.")
+
+      OnBeforePaymentExportVendorLedgerEntry(VendorLedgerEntry."Bal. Account No.",DataExch."Entry No.",
+        LineNo,TotalAmount,TransferDate,HandledPaymentExportVendLedgerEntry);
+      IF NOT HandledPaymentExportVendLedgerEntry THEN
+        PaymentExportMgt.ExportToFile(DataExch."Entry No.")
     END;
 
     LOCAL PROCEDURE CreateVendLedgerDataExchLine@18(DataExchEntryNo@1000 : Integer;VendorLedgerEntry@1001 : Record 25;LineNo@1002 : Integer);
@@ -115,6 +130,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE PreparePaymentExportDataVLE@13(VAR TempPaymentExportData@1000 : TEMPORARY Record 1226;VendorLedgerEntry@1001 : Record 25;DataExchEntryNo@1003 : Integer;LineNo@1007 : Integer);
     VAR
       GeneralLedgerSetup@1002 : Record 98;
@@ -177,15 +193,18 @@
         IF PaymentMethod.GET(VendorLedgerEntry."Payment Method Code") THEN
           "Data Exch. Line Def Code" := PaymentMethod."Pmt. Export Line Definition";
         "Recipient Creditor No." := VendorLedgerEntry."Creditor No.";
+        OnBeforeInsertPmtExportDataJnlFromVendorLedgerEntry(TempPaymentExportData,VendorLedgerEntry,GeneralLedgerSetup);
         INSERT(TRUE);
       END;
     END;
 
+    [External]
     PROCEDURE EnableExportToServerTempFile@27(SilentServerMode@1000 : Boolean;ServerFileExtension@1001 : Text[3]);
     BEGIN
       PaymentExportMgt.EnableExportToServerTempFile(SilentServerMode,ServerFileExtension);
     END;
 
+    [External]
     PROCEDURE GetServerTempFileName@29() : Text[1024];
     BEGIN
       EXIT(PaymentExportMgt.GetServerTempFileName);
@@ -202,6 +221,21 @@
           CODEUNIT.RUN(CODEUNIT::"Vend. Entry-Edit",VendorLedgerEntry2);
         UNTIL NEXT = 0;
       END;
+    END;
+
+    [Integration]
+    PROCEDURE OnBeforeInsertPmtExportDataJnlFromVendorLedgerEntry@67(VAR PaymentExportData@1000 : Record 1226;VendorLedgerEntry@1001 : Record 25;GeneralLedgerSetup@1002 : Record 98);
+    BEGIN
+    END;
+
+    [Integration]
+    PROCEDURE OnBeforePaymentExportVendorLedgerEntry@1214(BalAccountNo@1213 : Code[20];DataExchEntryNo@1214 : Integer;LineCount@1215 : Integer;TotalAmount@1216 : Decimal;TransferDate@1217 : Date;VAR Handled@1218 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
+    PROCEDURE OnBeforeCreateVendLedgerDataExchLine@1213(DataExch@1219 : Record 1220;VendorLedgerEntry@1218 : Record 25;LineNo@1217 : Integer;VAR LineAmount@1216 : Decimal;VAR TotalAmount@1215 : Decimal;VAR TransferDate@1214 : Date;VAR Handled@1213 : Boolean);
+    BEGIN
     END;
 
     BEGIN

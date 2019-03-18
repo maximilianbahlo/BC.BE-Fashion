@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=07.09.12;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW17.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -44,6 +44,7 @@
   CODE
   {
 
+    [External]
     PROCEDURE SetUpNewLine@1();
     VAR
       FinChrgCommentLine@1000 : Record 306;
@@ -53,6 +54,44 @@
       FinChrgCommentLine.SETRANGE(Date,WORKDATE);
       IF NOT FinChrgCommentLine.FINDFIRST THEN
         Date := WORKDATE;
+    END;
+
+    [External]
+    PROCEDURE CopyComments@22(FromType@1000 : Integer;ToType@1001 : Integer;FromNumber@1002 : Code[20];ToNumber@1003 : Code[20]);
+    VAR
+      FinChrgCommentLine@1004 : Record 306;
+      FinChrgCommentLine2@1005 : Record 306;
+    BEGIN
+      FinChrgCommentLine.SETRANGE(Type,FromType);
+      FinChrgCommentLine.SETRANGE("No.",FromNumber);
+      IF FinChrgCommentLine.FINDSET THEN
+        REPEAT
+          FinChrgCommentLine2 := FinChrgCommentLine;
+          FinChrgCommentLine2.Type := ToType;
+          FinChrgCommentLine2."No." := ToNumber;
+          FinChrgCommentLine2.INSERT;
+        UNTIL FinChrgCommentLine.NEXT = 0;
+    END;
+
+    [External]
+    PROCEDURE DeleteComments@2(DocType@1000 : Option;DocNo@1001 : Code[20]);
+    BEGIN
+      SETRANGE(Type,DocType);
+      SETRANGE("No.",DocNo);
+      IF NOT ISEMPTY THEN
+        DELETEALL;
+    END;
+
+    PROCEDURE ShowComments@3(DocType@1001 : Option;DocNo@1002 : Code[20];DocLineNo@1003 : Integer);
+    VAR
+      FinChargeCommentSheet@1000 : Page 454;
+    BEGIN
+      SETRANGE(Type,DocType);
+      SETRANGE("No.",DocNo);
+      SETRANGE("Line No.",DocLineNo);
+      CLEAR(FinChargeCommentSheet);
+      FinChargeCommentSheet.SETTABLEVIEW(Rec);
+      FinChargeCommentSheet.RUNMODAL;
     END;
 
     BEGIN

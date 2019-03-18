@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=09.09.14;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW18.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -55,6 +55,7 @@
     VAR
       Text001@1000 : TextConst 'DEU=Aktualisiert um %1.;ENU=Updated at %1.';
 
+    [External]
     PROCEDURE GetCurrentSelectionText@3() : Text[100];
     BEGIN
       EXIT(FORMAT("Show Orders") + '|' +
@@ -63,6 +64,7 @@
         STRSUBSTNO(Text001,TIME) + ')');
     END;
 
+    [External]
     PROCEDURE GetStartDate@2() : Date;
     VAR
       StartDate@1000 : Date;
@@ -79,6 +81,7 @@
       EXIT(StartDate);
     END;
 
+    [External]
     PROCEDURE GetChartType@1() : Integer;
     VAR
       BusinessChartBuf@1000 : Record 485;
@@ -95,24 +98,28 @@
       END;
     END;
 
+    [External]
     PROCEDURE SetPeriodLength@7(PeriodLength@1000 : Option);
     BEGIN
       "Period Length" := PeriodLength;
       MODIFY;
     END;
 
+    [External]
     PROCEDURE SetShowOrders@6(ShowOrders@1000 : Integer);
     BEGIN
       "Show Orders" := ShowOrders;
       MODIFY;
     END;
 
+    [External]
     PROCEDURE SetValueToCalcuate@8(ValueToCalc@1000 : Integer);
     BEGIN
       "Value to Calculate" := ValueToCalc;
       MODIFY;
     END;
 
+    [External]
     PROCEDURE SetChartType@9(ChartType@1000 : Integer);
     BEGIN
       "Chart Type" := ChartType;

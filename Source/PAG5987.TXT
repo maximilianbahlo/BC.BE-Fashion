@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=21.12.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00.00.19846;
   }
   PROPERTIES
   {
@@ -26,6 +26,9 @@
       { 28      ;2   ;Action    ;
                       CaptionML=[DEU=Lieferung;
                                  ENU=Shipment];
+                      ToolTipML=[DEU=Zeigt die zugehörigen gebuchten Servicelieferungen an.;
+                                 ENU=View related posted service shipments.];
+                      ApplicationArea=#Service;
                       RunObject=Page 5974;
                       RunPageLink=Order No.=FIELD(Service Order No.);
                       Image=Shipment }
@@ -42,31 +45,37 @@
     { 22  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt an, dass die Komponente verwendet wird.;
                            ENU=Specifies that the component is in use.];
+                ApplicationArea=#Service;
                 SourceExpr=Active }
 
     { 30  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Nummer des Serviceartikels an, der die Komponente enthält.;
                            ENU=Specifies the number of the service item in which the component is included.];
+                ApplicationArea=#Service;
                 SourceExpr="Parent Service Item No." }
 
     { 4   ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt auf Grundlage des Werts im Feld "Art" die Nummer eines Artikels oder eines Serviceartikels an.;
-                           ENU=Specifies the number of an item or a service item, based on the value in the Type field.];
+                ToolTipML=[DEU=Gibt die Nummer des beteiligten Postens oder Datensatz entsprechend der festgelegten Nummernserie an.;
+                           ENU=Specifies the number of the involved entry or record, according to the specified number series.];
+                ApplicationArea=#Service;
                 SourceExpr="No." }
 
     { 2   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Komponentenart an.;
                            ENU=Specifies the component type.];
+                ApplicationArea=#Service;
                 SourceExpr=Type }
 
     { 12  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt eine Beschreibung der Komponente an.;
                            ENU=Specifies a description of the component.];
+                ApplicationArea=#Service;
                 SourceExpr=Description }
 
     { 14  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Seriennummer der Komponente an.;
                            ENU=Specifies the serial number of the component.];
+                ApplicationArea=#ItemTracking;
                 SourceExpr="Serial No.";
                 OnAssistEdit=BEGIN
                                AssistEditSerialNo;
@@ -76,11 +85,13 @@
     { 6   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt das Datum an, an dem die Komponente installiert wurde.;
                            ENU=Specifies the date when the component was installed.];
+                ApplicationArea=#Service;
                 SourceExpr="Date Installed" }
 
     { 34  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Nummer des Serviceauftrags an, unter der diese Komponente ersetzt wurde.;
                            ENU=Specifies the number of the service order under which this component was replaced.];
+                ApplicationArea=#Service;
                 SourceExpr="Service Order No." }
 
     { 1900000007;0;Container;

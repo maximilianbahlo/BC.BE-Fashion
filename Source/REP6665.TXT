@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=15.09.15;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW19.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -20,41 +20,18 @@
                                  WHERE(Document Type=CONST(Return Order));
                ReqFilterHeadingML=[DEU=Einkaufsreklamation;
                                    ENU=Purchase Return Order];
-               OnPreDataItem=BEGIN
-                               IF ReplacePostingDate AND (PostingDateReq = 0D) THEN
-                                 ERROR(Text000);
+               OnPreDataItem=VAR
+                               BatchProcessingMgt@1000 : Codeunit 1380;
+                               BatchPostParameterTypes@1001 : Codeunit 1370;
+                               PurchaseBatchPostMgt@1002 : Codeunit 1372;
+                             BEGIN
+                               BatchProcessingMgt.AddParameter(BatchPostParameterTypes.Ship,ShipReq);
 
-                               CounterTotal := COUNT;
-                               Window.OPEN(Text001);
+                               PurchaseBatchPostMgt.SetBatchProcessor(BatchProcessingMgt);
+                               PurchaseBatchPostMgt.RunBatch("Purchase Header",ReplacePostingDate,PostingDateReq,ReplaceDocumentDate,CalcInvDisc,FALSE,InvReq);
+
+                               CurrReport.BREAK;
                              END;
-
-               OnAfterGetRecord=VAR
-                                  ApprovalsMgmt@1000 : Codeunit 1535;
-                                BEGIN
-                                  IF ApprovalsMgmt.IsPurchaseApprovalsWorkflowEnabled("Purchase Header") AND (Status <> Status::Released) THEN
-                                    CurrReport.SKIP;
-
-                                  IF CalcInvDisc THEN
-                                    CalculateInvoiceDiscount;
-
-                                  Counter := Counter + 1;
-                                  Window.UPDATE(1,"No.");
-                                  Window.UPDATE(2,ROUND(Counter / CounterTotal * 10000,1));
-                                  Ship := ShipReq;
-                                  Invoice := InvReq;
-                                  CLEAR(PurchPost);
-                                  PurchPost.SetPostingDate(ReplacePostingDate,ReplaceDocumentDate,PostingDateReq);
-                                  IF PurchPost.RUN("Purchase Header") THEN BEGIN
-                                    CounterOK := CounterOK + 1;
-                                    IF MARKEDONLY THEN
-                                      MARK(FALSE);
-                                  END;
-                                END;
-
-               OnPostDataItem=BEGIN
-                                Window.CLOSE;
-                                MESSAGE(Text002,CounterOK,CounterTotal);
-                              END;
 
                ReqFilterFields=No.,Status }
 
@@ -64,9 +41,11 @@
     PROPERTIES
     {
       SaveValues=Yes;
-      OnOpenPage=BEGIN
-                   PurchSetup.GET;
-                   CalcInvDisc := PurchSetup."Calc. Inv. Discount";
+      OnOpenPage=VAR
+                   PurchasesPayablesSetup@1000 : Record 312;
+                 BEGIN
+                   PurchasesPayablesSetup.GET;
+                   CalcInvDisc := PurchasesPayablesSetup."Calc. Inv. Discount";
                  END;
 
     }
@@ -83,24 +62,36 @@
                   Name=Ship;
                   CaptionML=[DEU=Warenausgang;
                              ENU=Ship];
+                  ToolTipML=[DEU=Gibt an, ob die Aufträge beim Buchen versendet werden. Wenn Sie dieses Kontrollkästchen aktivieren, gilt es für alle Aufträge, die gebucht werden.;
+                             ENU=Specifies if the orders are shipped when posted. If you select this check box, it applies to all orders that are posted.];
+                  ApplicationArea=#PurchReturnOrder;
                   SourceExpr=ShipReq }
 
       { 7   ;2   ;Field     ;
                   Name=Invoice;
                   CaptionML=[DEU=Rechnung;
                              ENU=Invoice];
+                  ToolTipML=[DEU=Gibt an, ob die Aufträge beim Buchen fakturiert werden. Wenn Sie dieses Kontrollkästchen aktivieren, gilt dies für alle Aufträge, die gebucht werden.;
+                             ENU=Specifies if the orders are invoiced when posted. If you select this check box, it applies to all the orders that are posted.];
+                  ApplicationArea=#PurchReturnOrder;
                   SourceExpr=InvReq }
 
       { 1   ;2   ;Field     ;
                   Name=PostingDate;
                   CaptionML=[DEU=Buchungsdatum;
                              ENU=Posting Date];
+                  ToolTipML=[DEU=Gibt das Datum an, das beim Buchen als Belegdatum oder Buchungsdatum verwendet werden soll, sofern Sie das Kontrollkästchen "Belegdatum ersetzen" oder "Buchungsdatum ersetzen" aktivieren.;
+                             ENU=Specifies the date that you want to use as the document date or the posting date when you post if you select the Replace Document Date check box or the Replace Posting Date check box.];
+                  ApplicationArea=#PurchReturnOrder;
                   SourceExpr=PostingDateReq }
 
       { 2   ;2   ;Field     ;
                   Name=ReplacePostingDate;
                   CaptionML=[DEU=Buchungsdatum ersetzen;
                              ENU=Replace Posting Date];
+                  ToolTipML=[DEU=Gibt an, ob das Buchungsdatum der Aufträge durch das im Feld "Buchungsdatum" eingegebene Datum ersetzt werden soll.;
+                             ENU=Specifies if you want to replace the posting date of the orders with the date that is entered in the Posting Date field.];
+                  ApplicationArea=#PurchReturnOrder;
                   SourceExpr=ReplacePostingDate;
                   OnValidate=BEGIN
                                IF ReplacePostingDate THEN
@@ -112,16 +103,24 @@
                   Name=ReplaceDocumentDate;
                   CaptionML=[DEU=Belegdatum ersetzen;
                              ENU=Replace Document Date];
+                  ToolTipML=[DEU=Gibt an, ob das Belegdatum der Aufträge durch das Datum im Feld "Buchungsdatum" ersetzt werden soll.;
+                             ENU=Specifies if you want to replace the document date of the orders with the date in the Posting Date field.];
+                  ApplicationArea=#PurchReturnOrder;
                   SourceExpr=ReplaceDocumentDate }
 
       { 5   ;2   ;Field     ;
                   Name=CalcInvDiscount;
                   CaptionML=[DEU=Rechnungsrab. berechnen;
                              ENU=Calc. Inv. Discount];
+                  ToolTipML=[DEU=Gibt an, ob der Rechnungsrabattbetrag vor dem Buchen automatisch für die Aufträge berechnet wird.;
+                             ENU=Specifies if you want the invoice discount amount to be automatically calculated on the orders before posting.];
+                  ApplicationArea=#PurchReturnOrder;
                   SourceExpr=CalcInvDisc;
-                  OnValidate=BEGIN
-                               PurchSetup.GET;
-                               PurchSetup.TESTFIELD("Calc. Inv. Discount",FALSE);
+                  OnValidate=VAR
+                               PurchasesPayablesSetup@1000 : Record 312;
+                             BEGIN
+                               PurchasesPayablesSetup.GET;
+                               PurchasesPayablesSetup.TESTFIELD("Calc. Inv. Discount",FALSE);
                              END;
                               }
 
@@ -133,36 +132,13 @@
   CODE
   {
     VAR
-      Text000@1000 : TextConst 'DEU=Geben Sie das Buchungsdatum ein.;ENU=Enter the posting date.';
-      Text001@1001 : TextConst 'DEU=Reklamationen werden gebucht   #1########## @2@@@@@@@@@@@@@;ENU=Posting return orders  #1########## @2@@@@@@@@@@@@@';
-      Text002@1002 : TextConst 'DEU=%1 Reklamationen von insgesamt %2 wurden gebucht.;ENU=%1 return orders out of a total of %2 have now been posted.';
-      PurchLine@1003 : Record 39;
-      PurchSetup@1004 : Record 312;
-      PurchCalcDisc@1005 : Codeunit 70;
-      PurchPost@1006 : Codeunit 90;
-      Window@1007 : Dialog;
       PostingDateReq@1008 : Date;
-      CounterTotal@1009 : Integer;
-      Counter@1010 : Integer;
-      CounterOK@1011 : Integer;
       ShipReq@1012 : Boolean;
       InvReq@1013 : Boolean;
       ReplacePostingDate@1014 : Boolean;
       ReplaceDocumentDate@1015 : Boolean;
       CalcInvDisc@1016 : Boolean;
       Text003@1017 : TextConst 'DEU=Der mit dem neuen Buchungsdatum im Einkaufskopf verknüpfte Wechselkurs wird nicht auf die Einkaufszeilen angewendet.;ENU=The exchange rate associated with the new posting date on the purchase header will not apply to the purchase lines.';
-
-    LOCAL PROCEDURE CalculateInvoiceDiscount@1();
-    BEGIN
-      PurchLine.RESET;
-      PurchLine.SETRANGE("Document Type","Purchase Header"."Document Type");
-      PurchLine.SETRANGE("Document No.","Purchase Header"."No.");
-      IF PurchLine.FINDFIRST THEN
-        IF PurchCalcDisc.RUN(PurchLine) THEN BEGIN
-          "Purchase Header".GET("Purchase Header"."Document Type","Purchase Header"."No.");
-          COMMIT;
-        END;
-    END;
 
     BEGIN
     END.

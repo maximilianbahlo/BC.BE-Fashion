@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -128,7 +128,7 @@
                ReqFilterFields=No.,FA Class Code,FA Subclass Code,Budgeted Asset }
 
     { 32  ;1   ;Column  ;CompanyName         ;
-               SourceExpr=COMPANYNAME }
+               SourceExpr=COMPANYPROPERTY.DISPLAYNAME }
 
     { 69  ;1   ;Column  ;DeprBookText        ;
                SourceExpr=DeprBookText }
@@ -545,8 +545,8 @@
                   Name=LastDeprDate;
                   CaptionML=[DEU=Letztes Datum Normal-AfA;
                              ENU=Last Depreciation Date];
-                  ToolTipML=[DEU=Gibt das Anlagedatum der zuletzt gebuchten Abschreibung an.;
-                             ENU=Specifies the FA posting date of the last posted depreciation.];
+                  ToolTipML=[DEU=Gibt das Anlagebuchungsdatum der zuletzt gebuchten Abschreibung an.;
+                             ENU=Specifies the Fixed Asset posting date of the last posted depreciation.];
                   ApplicationArea=#FixedAssets;
                   SourceExpr=EndingDate }
 
@@ -1146,7 +1146,7 @@
   RDLDATA
   {
     <?xml version="1.0" encoding="utf-8"?>
-<Report xmlns:rd="http://schemas.microsoft.com/SQLServer/reporting/reportdesigner" xmlns="http://schemas.microsoft.com/sqlserver/reporting/2010/01/reportdefinition">
+<Report xmlns="http://schemas.microsoft.com/sqlserver/reporting/2016/01/reportdefinition" xmlns:rd="http://schemas.microsoft.com/SQLServer/reporting/reportdesigner">
   <AutoRefresh>0</AutoRefresh>
   <DataSources>
     <DataSource Name="DataSource">
@@ -6402,6 +6402,29 @@
       <Prompt>NoofDeprDays_FALedgEntryCaption</Prompt>
     </ReportParameter>
   </ReportParameters>
+  <ReportParametersLayout>
+    <GridLayoutDefinition>
+      <NumberOfColumns>1</NumberOfColumns>
+      <NumberOfRows>3</NumberOfRows>
+      <CellDefinitions>
+        <CellDefinition>
+          <ColumnIndex>0</ColumnIndex>
+          <RowIndex>0</RowIndex>
+          <ParameterName>PostingDt_FALedgerEntryCaption</ParameterName>
+        </CellDefinition>
+        <CellDefinition>
+          <ColumnIndex>0</ColumnIndex>
+          <RowIndex>1</RowIndex>
+          <ParameterName>Amount_FALedgerEntryCaption</ParameterName>
+        </CellDefinition>
+        <CellDefinition>
+          <ColumnIndex>0</ColumnIndex>
+          <RowIndex>2</RowIndex>
+          <ParameterName>NoofDeprDays_FALedgEntryCaption</ParameterName>
+        </CellDefinition>
+      </CellDefinitions>
+    </GridLayoutDefinition>
+  </ReportParametersLayout>
   <Code>Public Function BlankZero(ByVal Value As Decimal)
     if Value = 0 then
         Return ""

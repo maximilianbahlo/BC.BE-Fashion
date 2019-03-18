@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -22,8 +22,12 @@
                                  ENU=F&unctions];
                       Image=Action }
       { 11      ;2   ;Action    ;
-                      CaptionML=[DEU=&Arbeitsplankopf kopieren;
-                                 ENU=Copy Routing &Header];
+                      Name=CopyRouting;
+                      CaptionML=[DEU=&Arbeitsplan kopieren;
+                                 ENU=Copy &Routing];
+                      ToolTipML=[DEU=Einen vorhandenen Arbeitsplan kopieren, um schnell eine ähnliche Stückliste zu erstellen.;
+                                 ENU=Copy an existing routing to quickly create a similar BOM.];
+                      ApplicationArea=#Manufacturing;
                       Image=CopyRouteHeader;
                       OnAction=BEGIN
                                  IF NOT CONFIRM(Text000,FALSE) THEN
@@ -37,6 +41,9 @@
                       Ellipsis=Yes;
                       CaptionML=[DEU=Arbeitsplan&version kopieren;
                                  ENU=Copy Routing &Version];
+                      ToolTipML=[DEU=Eine vorhandene Arbeitsplanversion kopieren, um schnell einen ähnlichen Arbeitsplan zu erstellen.;
+                                 ENU=Copy an existing routing version to quickly create a similar routing.];
+                      ApplicationArea=#Manufacturing;
                       Image=CopyRouteVersion;
                       OnAction=BEGIN
                                  CopyRouting.SelectCopyFromVersionList(Rec);
@@ -56,6 +63,7 @@
     { 2   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Versionscode des Arbeitsplans an.;
                            ENU=Specifies the version code of the routing.];
+                ApplicationArea=#Manufacturing;
                 SourceExpr="Version Code";
                 OnAssistEdit=BEGIN
                                IF AssistEdit(xRec) THEN
@@ -66,28 +74,34 @@
     { 4   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt eine Beschreibung für die Arbeitsplanversion an.;
                            ENU=Specifies a description for the routing version.];
+                ApplicationArea=#Manufacturing;
                 SourceExpr=Description }
 
     { 12  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt an, in welcher Reihenfolge Arbeitsgänge im Arbeitsplan ausgeführt werden.;
                            ENU=Specifies in which order operations in the routing are performed.];
+                ApplicationArea=#Manufacturing;
                 SourceExpr=Type }
 
     { 17  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Status dieser Arbeitsplanversion an.;
                            ENU=Specifies the status of this routing version.];
+                ApplicationArea=#Manufacturing;
                 SourceExpr=Status }
 
     { 8   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt das Startdatum für diese Arbeitsplanversion an.;
                            ENU=Specifies the starting date for this routing version.];
+                ApplicationArea=#Manufacturing;
                 SourceExpr="Starting Date" }
 
     { 7   ;1   ;Part      ;
                 Name=RoutingLine;
+                ApplicationArea=#Manufacturing;
                 SubPageLink=Routing No.=FIELD(Routing No.),
                             Version Code=FIELD(Version Code);
-                PagePartID=Page99000767 }
+                PagePartID=Page99000767;
+                PartType=Page }
 
     { 1900000007;0;Container;
                 ContainerType=FactBoxArea }

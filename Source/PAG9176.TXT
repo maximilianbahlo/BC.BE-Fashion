@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -13,7 +13,7 @@
     PageType=StandardDialog;
     OnInit=BEGIN
              NotRunningOnSaaS := NOT PermissionManager.SoftwareAsAService;
-             IsNotOnMobile := CURRENTCLIENTTYPE <> CLIENTTYPE::Phone;
+             IsNotOnMobile := ClientTypeManagement.GetCurrentClientType <> CLIENTTYPE::Phone;
            END;
 
     OnOpenPage=VAR
@@ -23,14 +23,23 @@
                  WITH UserPersonalization DO BEGIN
                    GET(USERSECURITYID);
                    ProfileID := "Profile ID";
+                   ProfileAppID := "App ID";
+                   ProfileScope := Scope;
                    LanguageID := "Language ID";
                    LocaleID := "Locale ID";
                    TimeZoneID := "Time Zone";
-                   VarCompany := Company;
+                   IF COMPANYNAME <> Company THEN BEGIN
+                     VarCompany := COMPANYNAME;
+                     // Mark that the company is changed
+                     IsCompanyChanged := TRUE
+                   END ELSE
+                     VarCompany := Company;
                    NewWorkdate := WORKDATE;
+                   SetCompanyDisplayName;
                  END;
                  IF RoleCenterNotificationMgt.IsEvaluationNotificationClicked THEN BEGIN
-                   // set notification state to normal to avoid resending
+                   // change notification state from Clicked to Enabled in order to avoid appearing a new notification
+                   // on this page after decline of terms & conditions in the 30 days trial wizard
                    RoleCenterNotificationMgt.EnableEvaluationNotification;
                    COMMIT;
                  END;
@@ -38,30 +47,52 @@
 
     OnQueryClosePage=VAR
                        UserPersonalization@1002 : Record 2000000073;
-                       ShowMessage@1003 : Boolean;
+                       sessionSetting@1004 : SessionSettings;
+                       AnythingUpdated@1003 : Boolean;
+                       WasEvaluation@1001 : Boolean;
                      BEGIN
-                       IF CloseAction = ACTION::OK THEN BEGIN
+                       IF CloseAction <> ACTION::Cancel THEN BEGIN
                          WITH UserPersonalization DO BEGIN
                            GET(USERSECURITYID);
 
                            IF ("Language ID" <> LanguageID) OR
                               ("Locale ID" <> LocaleID) OR
                               ("Time Zone" <> TimeZoneID) OR
-                              (Company <> VarCompany) OR
+                              (Company <> VarCompany) OR IsCompanyChanged OR
                               ("Profile ID" <> ProfileID)
                            THEN BEGIN
-                             VALIDATE("Profile ID",ProfileID);
-                             VALIDATE("Language ID",LanguageID);
-                             VALIDATE("Locale ID",LocaleID);
-                             VALIDATE("Time Zone",TimeZoneID);
-                             VALIDATE(Company,VarCompany);
-                             MODIFY(TRUE);
-                             ShowMessage := TRUE;
+                             AnythingUpdated := TRUE;
+                             sessionSetting.INIT;
+
+                             IF Company <> VarCompany THEN BEGIN
+                               WasEvaluation := IsEvaluation;
+                               sessionSetting.COMPANY := VarCompany;
+                             END;
+
+                             IF "Profile ID" <> ProfileID THEN BEGIN
+                               sessionSetting.PROFILEID := ProfileID;
+                               sessionSetting.PROFILEAPPID := ProfileAppID;
+                               sessionSetting.PROFILESYSTEMSCOPE := ProfileScope = ProfileScope::System;
+                             END;
+
+                             IF "Language ID" <> LanguageID THEN
+                               sessionSetting.LANGUAGEID := LanguageID;
+
+                             IF "Locale ID" <> LocaleID THEN
+                               sessionSetting.LOCALEID := LocaleID;
+
+                             IF "Time Zone" <> TimeZoneID THEN
+                               sessionSetting.TIMEZONE := TimeZoneID;
                            END;
                          END;
 
-                         IF ShowMessage THEN
-                           MESSAGE(ReSignInMsg);
+                         IF WasEvaluation AND IsTrial THEN
+                           MESSAGE(TrialStartMsg);
+
+                         OnQueryClosePageEvent(LanguageID,LocaleID,TimeZoneID,VarCompany,ProfileID);
+
+                         IF AnythingUpdated THEN
+                           sessionSetting.REQUESTSESSIONUPDATE(TRUE);
                        END;
                      END;
 
@@ -75,7 +106,7 @@
                 GroupType=Group }
 
     { 13  ;2   ;Field     ;
-                Name=RoleCenter;
+                Name=UserRoleCenter;
                 AssistEdit=Yes;
                 CaptionML=[DEU=Rollencenter;
                            ENU=Role Center];
@@ -86,10 +117,16 @@
                 Importance=Promoted;
                 Editable=FALSE;
                 OnAssistEdit=VAR
-                               Profile@1001 : Record 2000000072;
+                               Profile@1001 : Record 2000000178;
+                               UserPersonalizationCard@1000 : Page 9172;
                              BEGIN
-                               IF PAGE.RUNMODAL(PAGE::"Available Role Centers",Profile) = ACTION::LookupOK THEN
+                               IF PAGE.RUNMODAL(PAGE::"Available Role Centers",Profile) = ACTION::LookupOK THEN BEGIN
                                  ProfileID := Profile."Profile ID";
+                                 ProfileAppID := Profile."App ID";
+                                 ProfileScope := Profile.Scope;
+                               END;
+                               OnUserRoleCenterChange(ProfileID);
+                               UserPersonalizationCard.SetExperienceToSuite(ProfileID);
                              END;
                               }
 
@@ -100,11 +137,12 @@
                 ToolTipML=[DEU=Gibt den Datenbankmandanten an, in dem Sie arbeiten. Sie müssen sich abmelden und wieder anmelden, damit die Änderung übernommen wird.;
                            ENU=Specifies the database company that you work in. You must sign out and then sign in again for the change to take effect.];
                 ApplicationArea=#All;
-                SourceExpr=VarCompany;
+                SourceExpr=CompanyDisplayName;
                 Editable=FALSE;
                 OnAssistEdit=VAR
                                SelectedCompany@1001 : Record 2000000006;
                                AllowedCompanies@1000 : Page 9177;
+                               IsSetupInProgress@1002 : Boolean;
                              BEGIN
                                AllowedCompanies.Initialize;
 
@@ -115,8 +153,13 @@
 
                                IF AllowedCompanies.RUNMODAL = ACTION::LookupOK THEN BEGIN
                                  AllowedCompanies.GETRECORD(SelectedCompany);
-                                 OnCompanyChange(SelectedCompany.Name);
-                                 VarCompany := SelectedCompany.Name;
+                                 OnCompanyChange(SelectedCompany.Name,IsSetupInProgress);
+                                 IF IsSetupInProgress THEN BEGIN
+                                   VarCompany := COMPANYNAME;
+                                   MESSAGE(STRSUBSTNO(CompanySetUpInProgressMsg,SelectedCompany.Name));
+                                 END ELSE
+                                   VarCompany := SelectedCompany.Name;
+                                 SetCompanyDisplayName;
                                END;
                              END;
                               }
@@ -133,6 +176,23 @@
                              WORKDATE := NewWorkdate;
                            END;
                             }
+
+    { 9   ;2   ;Field     ;
+                Name=Locale2;
+                CaptionML=[DEU=Region;
+                           ENU=Region];
+                ToolTipML=[DEU=Gibt die regionalen Einstellungen, z. B. Datums- und Zahlenformat, auf allen Geräten an. Sie müssen sich abmelden und wieder anmelden, damit die Änderung übernommen wird.;
+                           ENU=Specifies the regional settings, such as date and numeric format, on all devices. You must sign out and then sign in again for the change to take effect.];
+                ApplicationArea=#All;
+                SourceExpr=GetLocale;
+                Visible=NOT NotRunningOnSaaS;
+                OnAssistEdit=VAR
+                               LanguageManagement@1000 : Codeunit 43;
+                             BEGIN
+                               IF PermissionManager.SoftwareAsAService THEN
+                                 LanguageManagement.LookupWindowsLocale(LocaleID);
+                             END;
+                              }
 
     { 2   ;2   ;Group     ;
                 CaptionML=[DEU=Region und Sprache;
@@ -208,8 +268,8 @@
   {
     VAR
       PermissionManager@1008 : Codeunit 9002;
+      ClientTypeManagement@1077 : Codeunit 4;
       LanguageID@1001 : Integer;
-      ReSignInMsg@1004 : TextConst '@@@="""sign out"" and ""sign in"" are the same terms as shown in the Dynamics NAV client.";DEU=Melden Sie sich ab und anschließend wieder an, damit die Änderungen in Kraft treten.;ENU=You must sign out and then sign in again for the change to take effect.';
       LocaleID@1000 : Integer;
       TimeZoneID@1002 : Text[180];
       VarCompany@1003 : Text;
@@ -218,6 +278,12 @@
       NotRunningOnSaaS@1012 : Boolean;
       MyNotificationsLbl@1013 : TextConst 'DEU=Ändern, wann ich Benachrichtigungen erhalte.;ENU=Change when I receive notifications.';
       IsNotOnMobile@1006 : Boolean;
+      CompanyDisplayName@1010 : Text[250];
+      ProfileAppID@1011 : GUID;
+      ProfileScope@1014 : 'System,Tenant';
+      CompanySetUpInProgressMsg@1015 : TextConst '@@@=%1 - a company name;DEU=Unternehmen %1 wurde gerade erst erstellt. Wir richten es noch ein.\Dies könnte bis zu 10 Minuten dauern. Warten Sie bitte kurz ab, bevor Sie Dynamics NAV verwenden.;ENU=Company %1 was just created, and we are still setting it up for you.\This may take up to 10 minutes, so take a short break before you begin to use Dynamics NAV.';
+      TrialStartMsg@1004 : TextConst 'DEU=Danke, dass Sie Dynamics NAV kennenlernen möchten!\\Ihre Sitzung wird neu gestartet, um die neuen Einstellungen zu aktivieren.;ENU=We''re glad you''ve chosen to explore Dynamics NAV!\\Your session will restart to activate the new settings.';
+      IsCompanyChanged@1009 : Boolean;
 
     LOCAL PROCEDURE GetLanguage@20() : Text;
     BEGIN
@@ -248,9 +314,9 @@
 
     LOCAL PROCEDURE GetProfileName@5() : Text;
     VAR
-      Profile@1000 : Record 2000000072;
+      Profile@1000 : Record 2000000178;
     BEGIN
-      IF NOT Profile.GET(ProfileID) THEN BEGIN
+      IF NOT Profile.GET(ProfileScope,ProfileAppID,ProfileID) THEN BEGIN
         Profile.SETRANGE("Default Role Center",TRUE);
         IF NOT Profile.FINDFIRST THEN
           EXIT('');
@@ -258,9 +324,53 @@
       EXIT(Profile.Description);
     END;
 
-    [Integration]
-    LOCAL PROCEDURE OnCompanyChange@3(NewCompanyName@1000 : Text);
+    LOCAL PROCEDURE GetLicenseState@6() : Integer;
+    VAR
+      TenantLicenseState@1000 : Record 2000000189;
     BEGIN
+      IF TenantLicenseState.FINDLAST THEN
+        EXIT(TenantLicenseState.State);
+      EXIT(TenantLicenseState.State::Evaluation);
+    END;
+
+    LOCAL PROCEDURE IsEvaluation@7() : Boolean;
+    VAR
+      TenantLicenseState@1000 : Record 2000000189;
+    BEGIN
+      EXIT(GetLicenseState = TenantLicenseState.State::Evaluation);
+    END;
+
+    LOCAL PROCEDURE IsTrial@8() : Boolean;
+    VAR
+      TenantLicenseState@1000 : Record 2000000189;
+    BEGIN
+      EXIT(GetLicenseState = TenantLicenseState.State::Trial);
+    END;
+
+    [Integration]
+    [External]
+    LOCAL PROCEDURE OnCompanyChange@3(NewCompanyName@1000 : Text;VAR IsSetupInProgress@1001 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
+    [External]
+    LOCAL PROCEDURE OnUserRoleCenterChange@4(NewRoleCenter@1000 : Code[30]);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnQueryClosePageEvent@21(NewLanguageID@1000 : Integer;NewLocaleID@1001 : Integer;NewTimeZoneID@1002 : Text[180];NewCompany@1003 : Text;NewProfileID@1004 : Code[30]);
+    BEGIN
+    END;
+
+    LOCAL PROCEDURE SetCompanyDisplayName@13();
+    VAR
+      SelectedCompany@1001 : Record 2000000006;
+      AllowedCompanies@1002 : Page 9177;
+    BEGIN
+      IF SelectedCompany.GET(VarCompany) THEN
+        CompanyDisplayName := AllowedCompanies.GetCompanyDisplayNameDefaulted(SelectedCompany)
     END;
 
     BEGIN

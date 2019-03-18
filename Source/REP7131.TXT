@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -149,6 +149,9 @@
       { 9   ;2   ;Field     ;
                   CaptionML=[DEU=Budgetname;
                              ENU=Budget Name];
+                  ToolTipML=[DEU=Gibt den Namen des Budgets an.;
+                             ENU=Specifies the name of the budget.];
+                  ApplicationArea=#ItemBudget;
                   SourceExpr=ToItemBudgetName;
                   OnLookup=VAR
                              ItemBudgetName@1002 : Record 7132;
@@ -166,21 +169,30 @@
       { 7   ;2   ;Field     ;
                   CaptionML=[DEU=Option;
                              ENU=Option];
+                  ToolTipML=[DEU=Gibt an, ob die Budgetposten aus Excel zu den bereits im Programm vorhandenen Budgetposten hinzugefügt werden sollen, oder ob die Posten in Microsoft Dynamics NAV durch die Budgetposten aus Excel ersetzt werden sollen.;
+                             ENU=Specifies whether you want the program to add the budget entries from Excel to budget entries currently in the program, or you want the program to replace entries in Microsoft Dynamics NAV with the budget entries from Excel.];
                   OptionCaptionML=[DEU=Posten ersetzen,Posten hinzufügen;
                                    ENU=Replace entries,Add entries];
+                  ApplicationArea=#ItemBudget;
                   SourceExpr=ImportOption }
 
       { 5   ;2   ;Field     ;
                   CaptionML=[DEU=Beschreibung;
                              ENU=Description];
+                  ToolTipML=[DEU=Gibt die Beschreibung des Imports aus Excel an.;
+                             ENU=Specifies the description of what you are importing from Excel.];
+                  ApplicationArea=#ItemBudget;
                   SourceExpr=Description }
 
       { 15  ;2   ;Field     ;
                   Name=PurchValueType;
                   CaptionML=[DEU=Wert importieren als;
                              ENU=Import Value as];
+                  ToolTipML=[DEU=Gibt den Typ des Werts an, die das aus Excel importierte Budget enthält.;
+                             ENU=Specifies the type of value that the imported Excel budget contains.];
                   OptionCaptionML=[DEU=,Einstandsbetrag,Menge;
                                    ENU=,Cost Amount,Quantity];
+                  ApplicationArea=#ItemBudget;
                   SourceExpr=ValueType;
                   Visible=PurchValueTypeVisible }
 
@@ -188,8 +200,11 @@
                   Name=SalesValueType;
                   CaptionML=[DEU=Wert importieren als;
                              ENU=Import Value as];
+                  ToolTipML=[DEU=Gibt den Typ des Werts an, die das aus Excel importierte Budget enthält.;
+                             ENU=Specifies the type of value that the imported Excel budget contains.];
                   OptionCaptionML=[DEU=Verkaufsbetrag,Lagerverbrauchsbetrag,Menge;
                                    ENU=Sales Amount,COGS Amount,Quantity];
+                  ApplicationArea=#ItemBudget;
                   SourceExpr=ValueType;
                   Visible=SalesValueTypeVisible }
 
@@ -642,6 +657,7 @@
       GlSetupRead := TRUE;
     END;
 
+    [External]
     PROCEDURE SetParameters@6(NewToItemBudgetName@1000 : Code[10];NewAnalysisArea@1001 : Integer;NewValueType@1002 : Integer);
     BEGIN
       ToItemBudgetName := NewToItemBudgetName;
@@ -649,6 +665,7 @@
       ValueTypeHidden := NewValueType;
     END;
 
+    [External]
     PROCEDURE SetFileNameSilent@1(NewFileName@1000 : Text);
     BEGIN
       ServerFileName := NewFileName;

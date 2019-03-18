@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -28,6 +28,7 @@
       Text007@1010 : TextConst 'DEU=<Sign><Integer Thousand><Decimals,2>;ENU=<Sign><Integer Thousand><Decimals,2>';
       GlobalDimOption@1011 : 'Item,Customer,Vendor,Period,Location,Global Dimension 1,Global Dimension 2,Budget Dimension 1,Budget Dimension 2,Budget Dimension 3';
 
+    [External]
     PROCEDURE BudgetNameSelection@3(CurrentAnalysisArea@1001 : Option;VAR CurrentItemBudgetName@1000 : Code[10];VAR ItemBudgetName@1002 : Record 7132;VAR ItemStatisticsBuffer@1003 : Record 5821;VAR BudgetDim1Filter@1006 : Text;VAR BudgetDim2Filter@1005 : Text;VAR BudgetDim3Filter@1004 : Text);
     BEGIN
       IF NOT ItemBudgetName.GET(CurrentAnalysisArea,CurrentItemBudgetName) THEN BEGIN
@@ -49,11 +50,13 @@
         BudgetDim1Filter,BudgetDim2Filter,BudgetDim3Filter);
     END;
 
+    [External]
     PROCEDURE CheckBudgetName@2(CurrentAnalysisType@1002 : Option;CurrentItemBudgetName@1001 : Code[10];VAR ItemBudgetName@1000 : Record 7132);
     BEGIN
       ItemBudgetName.GET(CurrentAnalysisType,CurrentItemBudgetName);
     END;
 
+    [External]
     PROCEDURE SetItemBudgetName@4(CurrentItemBudgetName@1002 : Code[10];VAR ItemBudgetName@1001 : Record 7132;VAR ItemStatisticsBuf@1000 : Record 5821;VAR BudgetDim1Filter@1005 : Text;VAR BudgetDim2Filter@1004 : Text;VAR BudgetDim3Filter@1003 : Text);
     BEGIN
       ItemStatisticsBuf.SETRANGE("Budget Filter",CurrentItemBudgetName);
@@ -72,6 +75,7 @@
       PrevItemBudgetName := ItemBudgetName;
     END;
 
+    [External]
     PROCEDURE LookupItemBudgetName@5(VAR CurrentItemBudgetName@1005 : Code[10];VAR ItemBudgetName@1004 : Record 7132;VAR ItemStatisticsBuf@1003 : Record 5821;VAR BudgetDim1Filter@1002 : Text;VAR BudgetDim2Filter@1001 : Text;VAR BudgetDim3Filter@1000 : Text);
     VAR
       ItemBudgetName2@1006 : Record 7132;
@@ -92,6 +96,7 @@
           BudgetDim1Filter,BudgetDim2Filter,BudgetDim3Filter);
     END;
 
+    [External]
     PROCEDURE SetLineAndColDim@6(ItemBudgetName@1005 : Record 7132;VAR LineDimCode@1000 : Text[30];VAR LineDimOption@1006 : Option;VAR ColumnDimCode@1003 : Text[30];VAR ColumnDimOption@1001 : Option);
     VAR
       Item@1004 : Record 27;
@@ -104,6 +109,7 @@
       ColumnDimOption := DimCodeToOption(ColumnDimCode,ItemBudgetName);
     END;
 
+    [Internal]
     PROCEDURE FindRec@59(ItemBudgetName@1022 : Record 7132;DimOption@1000 : Option;VAR DimCodeBuf@1001 : Record 367;Which@1002 : Text[250];ItemFilter@1011 : Text;SourceNoFilter@1012 : Text;PeriodType@1016 : 'Day,Week,Month,Quarter,Year,Accounting Period';DateFilter@1014 : Text;VAR PeriodInitialized@1013 : Boolean;InternalDateFilter@1015 : Text;GlobalDim1Filter@1021 : Text;GlobalDim2Filter@1020 : Text;BudgetDim1Filter@1019 : Text;BudgetDim2Filter@1018 : Text;BudgetDim3Filter@1017 : Text) : Boolean;
     VAR
       Item@1003 : Record 27;
@@ -194,6 +200,7 @@
       END
     END;
 
+    [Internal]
     PROCEDURE NextRec@60(ItemBudgetName@1022 : Record 7132;DimOption@1000 : Option;VAR DimCodeBuf@1001 : Record 367;Steps@1002 : Integer;ItemFilter@1021 : Text;SourceNoFilter@1020 : Text;PeriodType@1019 : 'Day,Week,Month,Quarter,Year,Accounting Period';DateFilter@1018 : Text;GlobalDim1Filter@1015 : Text;GlobalDim2Filter@1014 : Text;BudgetDim1Filter@1013 : Text;BudgetDim2Filter@1012 : Text;BudgetDim3Filter@1011 : Text) : Integer;
     VAR
       Item@1003 : Record 27;
@@ -281,6 +288,7 @@
       EXIT(ActualSteps);
     END;
 
+    [External]
     PROCEDURE SetCommonFilters@15(VAR ItemStatisticsBuf@1000 : Record 5821;ItemBudgetName@1001 : Record 7132;ItemFilter@1002 : Text;SourceTypeFilter@1004 : Option;SourceNoFilter@1003 : Text;DateFilter@1005 : Text;GlobalDim1Filter@1010 : Text;GlobalDim2Filter@1009 : Text;BudgetDim1Filter@1008 : Text;BudgetDim2Filter@1007 : Text;BudgetDim3Filter@1006 : Text);
     BEGIN
       WITH ItemStatisticsBuf DO BEGIN
@@ -308,6 +316,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE SetDimFilters@17(VAR ItemStatisticsBuf@1000 : Record 5821;DimOption@1002 : Option;DimCodeBuf@1003 : Record 367);
     BEGIN
       WITH ItemStatisticsBuf DO
@@ -392,6 +401,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE GetDimSelection@8(OldDimSelCode@1000 : Text[30];ItemBudgetName@1006 : Record 7132) : Text[30];
     VAR
       Item@1001 : Record 27;
@@ -423,6 +433,7 @@
       EXIT(OldDimSelCode);
     END;
 
+    [External]
     PROCEDURE ValidateLineDimCode@19(ItemBudgetName@1006 : Record 7132;VAR LineDimCode@1004 : Text[30];VAR LineDimOption@1007 : Option;ColumnDimOption@1010 : Option;VAR InternalDateFilter@1005 : Text;VAR DateFilter@1008 : Text;VAR ItemStatisticsBuf@1009 : Record 5821;VAR PeriodInitialized@1011 : Boolean);
     BEGIN
       IF DimCodeNotAllowed(LineDimCode,ItemBudgetName) THEN BEGIN
@@ -439,6 +450,7 @@
         PeriodInitialized := FALSE;
     END;
 
+    [External]
     PROCEDURE ValidateColumnDimCode@10(ItemBudgetName@1006 : Record 7132;VAR ColumnDimCode@1004 : Text[30];VAR ColumnDimOption@1007 : Option;LineDimOption@1010 : Option;VAR InternalDateFilter@1005 : Text;VAR DateFilter@1008 : Text;VAR ItemStatisticsBuf@1009 : Record 5821;VAR PeriodInitialized@1011 : Boolean);
     BEGIN
       IF DimCodeNotAllowed(ColumnDimCode,ItemBudgetName) THEN BEGIN
@@ -455,6 +467,7 @@
         PeriodInitialized := FALSE;
     END;
 
+    [External]
     PROCEDURE DimCodeNotAllowed@7(DimCode@1000 : Text[30];ItemBudgetName@1001 : Record 7132) : Boolean;
     VAR
       Item@1003 : Record 27;
@@ -478,6 +491,7 @@
               '']));
     END;
 
+    [External]
     PROCEDURE FormatAmount@23(VAR Text@1005 : Text[250];RoundingFactor@1002 : 'None,1,1000,1000000');
     VAR
       Amount@1001 : Decimal;
@@ -497,6 +511,7 @@
         END;
     END;
 
+    [External]
     PROCEDURE BudgetDrillDown@30(ItemBudgetName@1001 : Record 7132;ItemFilter@1010 : Text;SourceTypeFilter@1009 : Option;SourceNoFilter@1008 : Text;DateFilter@1007 : Text;GlobalDim1Filter@1006 : Text;GlobalDim2Filter@1005 : Text;BudgetDim1Filter@1004 : Text;BudgetDim2Filter@1003 : Text;BudgetDim3Filter@1002 : Text;RowDimOption@1015 : 'Item,Customer,Vendor,Period,Location,Global Dimension 1,Global Dimension 2,Budget Dimension 1,Budget Dimension 2,Budget Dimension 3';RowDimCodeBuf@1014 : Record 367;ColDimOption@1013 : 'Item,Customer,Vendor,Period,Location,Global Dimension 1,Global Dimension 2,Budget Dimension 1,Budget Dimension 2,Budget Dimension 3';ColDimCodeBuf@1012 : Record 367;ValueType@1018 : 'Sales Amount,Cost Amount,Quantity';LinesOnly@1016 : Boolean);
     VAR
       ItemStatisticsBuf@1011 : Record 5821;
@@ -549,6 +564,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE DeleteBudget@1(AnalysisArea@1002 : Integer;ItemBudgetName@1003 : Code[10];ItemFilter@1004 : Text;DateFilter@1005 : Text;SourceTypeFilter@1012 : Option;SourceNoFilter@1011 : Text;GlobalDim1Filter@1006 : Text;GlobalDim2Filter@1007 : Text;BudgetDim1Filter@1008 : Text;BudgetDim2Filter@1009 : Text;BudgetDim3Filter@1010 : Text);
     VAR
       ItemBudgetEntry@1000 : Record 7134;
@@ -660,6 +676,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE CalcAmount@16(ValueType@1015 : 'Sales Amount,Cost Amount,Quantity';SetColumnFilter@1014 : Boolean;VAR ItemStatisticsBuf@1013 : Record 5821;ItemBudgetName@1012 : Record 7132;ItemFilter@1011 : Text;SourceTypeFilter@1010 : ' ,Customer,Vendor,Item';SourceNoFilter@1009 : Text;DateFilter@1008 : Text;GlobalDim1Filter@1007 : Text;GlobalDim2Filter@1006 : Text;BudgetDim1Filter@1005 : Text;BudgetDim2Filter@1004 : Text;BudgetDim3Filter@1003 : Text;RowDimOption@1002 : 'Item,Customer,Vendor,Period,Location,Global Dimension 1,Global Dimension 2,Budget Dimension 1,Budget Dimension 2,Budget Dimension 3,Budget Dimension 4';RowDimCodeBuf@1001 : Record 367;ColDimOption@1016 : 'Item,Customer,Vendor,Period,Location,Global Dimension 1,Global Dimension 2,Budget Dimension 1,Budget Dimension 2,Budget Dimension 3,Budget Dimension 4';ColDimCodeBuf@1000 : Record 367) : Decimal;
     BEGIN
       SetCommonFilters(
@@ -688,6 +705,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE UpdateAmount@24(ValueType@1015 : 'Sales Amount,Cost Amount,Quantity';SetColumnFilter@1014 : Boolean;VAR ItemStatisticsBuf@1013 : Record 5821;ItemBudgetName@1012 : Record 7132;ItemFilter@1011 : Text;SourceTypeFilter@1010 : ' ,Customer,Vendor,Item';SourceNoFilter@1009 : Text;DateFilter@1008 : Text;GlobalDim1Filter@1007 : Text;GlobalDim2Filter@1006 : Text;BudgetDim1Filter@1005 : Text;BudgetDim2Filter@1004 : Text;BudgetDim3Filter@1003 : Text;RowDimOption@1002 : 'Item,Customer,Vendor,Period,Location,Global Dimension 1,Global Dimension 2,Budget Dimension 1,Budget Dimension 2,Budget Dimension 3,Budget Dimension 4';RowDimCodeBuf@1001 : Record 367;ColDimOption@1016 : 'Item,Customer,Vendor,Period,Location,Global Dimension 1,Global Dimension 2,Budget Dimension 1,Budget Dimension 2,Budget Dimension 3,Budget Dimension 4';ColDimCodeBuf@1000 : Record 367;NewAmount@1017 : Decimal);
     BEGIN
       SetCommonFilters(

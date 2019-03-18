@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -52,6 +52,7 @@
       Text000@1004 : TextConst 'DEU=Abrufen von Standard Fibu Buch.-Blattzeilen @1@@@@@@@;ENU=Getting Standard General Journal Lines @1@@@@@@@';
       NoOfJournalsCreated@1005 : Integer;
 
+    [External]
     PROCEDURE CreateGenJnlFromStdJnl@1(StdGenJnl@1005 : Record 750;JnlBatchName@1003 : Code[10]);
     VAR
       StdGenJnlLine@1000 : Record 751;
@@ -68,6 +69,7 @@
         UNTIL StdGenJnlLine.NEXT = 0;
     END;
 
+    [External]
     PROCEDURE Initialize@15(VAR StdGenJnl@1001 : Record 750;JnlBatchName@1000 : Code[10]);
     BEGIN
       GenJnlLine."Journal Template Name" := StdGenJnl."Journal Template Name";

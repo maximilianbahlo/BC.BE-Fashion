@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -17,6 +17,8 @@
     { 1   ;   ;Key                 ;Code10        ;CaptionML=[DEU=Schlüssel;
                                                               ENU=Key] }
     { 10  ;   ;Setup URL           ;Text250       ;ExtendedDatatype=URL;
+                                                   ObsoleteState=Pending;
+                                                   ObsoleteReason=This field is obsolete after refactoring.;
                                                    CaptionML=[DEU=URL einrichten;
                                                               ENU=Setup URL] }
     { 11  ;   ;QR Code             ;BLOB          ;CaptionML=[DEU=QR-Code;
@@ -32,7 +34,10 @@
   }
   CODE
   {
+    VAR
+      ClientTypeManagement@1077 : Codeunit 4;
 
+    [Internal]
     PROCEDURE GetActivationCode@1() : Text;
     VAR
       Url@1000 : Text;
@@ -41,7 +46,7 @@
       AllowedCharacters@1004 : Text;
       I@1002 : Integer;
     BEGIN
-      Url := GETURL(CURRENTCLIENTTYPE);
+      Url := GETURL(ClientTypeManagement.GetCurrentClientType);
 
       AddressWithoutProtocol := COPYSTR(Url,STRPOS(Url,'://') + 3);
       AllowedCharacters := 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789';

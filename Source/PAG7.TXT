@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=30.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00,FN7.04;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -43,15 +43,16 @@
                       Image=SalesPrices }
       { 13      ;1   ;ActionGroup;
                       Name=ActionGroupCRM;
-                      CaptionML=[DEU=Dynamics CRM;
-                                 ENU=Dynamics CRM];
+                      CaptionML=[DEU=Dynamics 365 for Sales;
+                                 ENU=Dynamics 365 for Sales];
                       Visible=CRMIntegrationEnabled }
       { 11      ;2   ;Action    ;
                       Name=CRMGoToPricelevel;
                       CaptionML=[DEU=Preisstufe;
                                  ENU=Pricelevel];
-                      ToolTipML=;
-                      ApplicationArea=#All;
+                      ToolTipML=[DEU=Durch die Synchronisation mit Dynamics 365 for Sales eingeführte Preisinformationen anzeigen.;
+                                 ENU=View price information introduced through synchronization with Dynamics 365 for Sales.];
+                      ApplicationArea=#Suite;
                       Image=CoupledItem;
                       OnAction=VAR
                                  CRMIntegrationManagement@1000 : Codeunit 5330;
@@ -62,11 +63,11 @@
       { 9       ;2   ;Action    ;
                       Name=CRMSynchronizeNow;
                       AccessByPermission=TableData 5331=IM;
-                      CaptionML=[DEU=Jetzt synchronisieren;
-                                 ENU=Synchronize Now];
-                      ToolTipML=[DEU=Senden Sie die aktualisierten Daten an Microsoft Dynamics CRM.;
-                                 ENU=Send updated data to Microsoft Dynamics CRM.];
-                      ApplicationArea=#All;
+                      CaptionML=[DEU=Synchronisieren;
+                                 ENU=Synchronize];
+                      ToolTipML=[DEU=Sendet aktualisierte Daten an Dynamics 365 for Sales.;
+                                 ENU=Send updated data to Dynamics 365 for Sales.];
+                      ApplicationArea=#Suite;
                       Image=Refresh;
                       OnAction=VAR
                                  CRMIntegrationManagement@1001 : Codeunit 5330;
@@ -79,17 +80,17 @@
                       CaptionML=[@@@=Coupling is a noun;
                                  DEU=Kopplung;
                                  ENU=Coupling];
-                      ToolTipML=[DEU=Erstellt, ändert oder löscht eine Kopplung zwischen dem Microsoft Dynamics NAV-Datensatz und einem Microsoft Dynamics CRM-Datensatz.;
-                                 ENU=Create, change, or delete a coupling between the Microsoft Dynamics NAV record and a Microsoft Dynamics CRM record.];
+                      ToolTipML=[DEU=Erstellt, ändert oder löscht eine Kopplung zwischen dem Microsoft Dynamics NAV-Datensatz und einem Dynamics 365 for Sales-Datensatz.;
+                                 ENU=Create, change, or delete a coupling between the Microsoft Dynamics NAV record and a Dynamics 365 for Sales record.];
                       Image=LinkAccount }
       { 5       ;3   ;Action    ;
                       Name=ManageCRMCoupling;
                       AccessByPermission=TableData 5331=IM;
                       CaptionML=[DEU=Kopplung einrichten;
                                  ENU=Set Up Coupling];
-                      ToolTipML=[DEU=Erstellen oder ändern Sie die Kopplung mit einem Microsoft Dynamics CRM-Produkt.;
-                                 ENU=Create or modify the coupling to a Microsoft Dynamics CRM product.];
-                      ApplicationArea=#All;
+                      ToolTipML=[DEU=Erstellt oder ändert die Kopplung mit einem Dynamics 365 for Sales-Produkt.;
+                                 ENU=Create or modify the coupling to a Dynamics 365 for Sales product.];
+                      ApplicationArea=#Suite;
                       Image=LinkAccount;
                       OnAction=VAR
                                  CRMIntegrationManagement@1000 : Codeunit 5330;
@@ -102,15 +103,29 @@
                       AccessByPermission=TableData 5331=IM;
                       CaptionML=[DEU=Kopplung löschen;
                                  ENU=Delete Coupling];
-                      ToolTipML=[DEU=Löschen Sie die Kopplung mit einem Microsoft Dynamics CRM-Produkt.;
-                                 ENU=Delete the coupling to a Microsoft Dynamics CRM product.];
-                      ApplicationArea=#All;
+                      ToolTipML=[DEU=Löscht die Kopplung mit einem Dynamics 365 for Sales-Produkt.;
+                                 ENU=Delete the coupling to a Dynamics 365 for Sales product.];
+                      ApplicationArea=#Suite;
                       Enabled=CRMIsCoupledToRecord;
                       Image=UnLinkAccount;
                       OnAction=VAR
                                  CRMCouplingManagement@1000 : Codeunit 5331;
                                BEGIN
                                  CRMCouplingManagement.RemoveCoupling(RECORDID);
+                               END;
+                                }
+      { 14      ;2   ;Action    ;
+                      Name=ShowLog;
+                      CaptionML=[DEU=Synchronisierungsprotokoll;
+                                 ENU=Synchronization Log];
+                      ToolTipML=[DEU=Zeigt die Integrationssynchronisierungsaufträge für die Tabelle "Debitorenpreisgruppe" an.;
+                                 ENU=View integration synchronization jobs for the customer price group table.];
+                      ApplicationArea=#Suite;
+                      Image=Log;
+                      OnAction=VAR
+                                 CRMIntegrationManagement@1000 : Codeunit 5330;
+                               BEGIN
+                                 CRMIntegrationManagement.ShowLog(RECORDID);
                                END;
                                 }
     }
@@ -134,9 +149,6 @@
                            ENU=Specifies the description of the customer price group.];
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr=Description }
-
-    { 5079200;2;Field     ;
-                SourceExpr="Currency Code" }
 
     { 12  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt an, ob ein Zeilenrabatt berechnet wird, wenn der Verkaufspreis angeboten wird.;
@@ -184,6 +196,7 @@
       CRMIntegrationEnabled@1000 : Boolean;
       CRMIsCoupledToRecord@1002 : Boolean;
 
+    [External]
     PROCEDURE GetSelectionFilter@4() : Text;
     VAR
       CustPriceGr@1001 : Record 6;
@@ -194,9 +207,6 @@
     END;
 
     BEGIN
-    {
-      Fashion FL 26.09.14 Feld "Currency Code" eingeblendet
-    }
     END.
   }
 }

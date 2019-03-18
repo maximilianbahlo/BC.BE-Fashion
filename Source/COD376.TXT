@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=07.09.12;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW17.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -20,6 +20,7 @@
       Text000@1000 : TextConst 'DEU=kann nicht %1 sein;ENU=cannot be %1';
       BankAccLedgEntry@1001 : Record 271;
 
+    [External]
     PROCEDURE ToggleReconNo@5(VAR CheckLedgEntry@1000 : Record 272;VAR BankAccReconLine@1001 : Record 274;ChangeAmount@1002 : Boolean);
     BEGIN
       BankAccLedgEntry.LOCKTABLE;
@@ -46,6 +47,7 @@
       BankAccReconLine.MODIFY;
     END;
 
+    [External]
     PROCEDURE SetReconNo@2(VAR CheckLedgEntry@1000 : Record 272;VAR BankAccReconLine@1001 : Record 274);
     BEGIN
       CheckLedgEntry.TESTFIELD(Open,TRUE);
@@ -85,6 +87,7 @@
       BankAccLedgEntry.MODIFY;
     END;
 
+    [External]
     PROCEDURE RemoveReconNo@3(VAR CheckLedgEntry@1000 : Record 272;VAR BankAccReconLine@1001 : Record 274;Test@1002 : Boolean);
     VAR
       CheckLedgEntry2@1003 : Record 272;

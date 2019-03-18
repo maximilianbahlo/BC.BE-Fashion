@@ -2,14 +2,15 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=21.12.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00.00.19846;
   }
   PROPERTIES
   {
-    CaptionML=[DEU=Rollencenter;
-               ENU=Role Center];
+    CaptionML=[@@@="{Dependency=Match,""ProfileDescription_OUTBOUNDTECHNICIAN""}";
+               DEU=Außendiensttechniker - Debitorenservice;
+               ENU=Outbound Technician - Customer Service];
     PageType=RoleCenter;
     ActionList=ACTIONS
     {
@@ -18,21 +19,33 @@
       { 12      ;1   ;Action    ;
                       CaptionML=[DEU=Serviceau&ftrag;
                                  ENU=Service &Order];
+                      ToolTipML=[DEU=Einen neuen Serviceauftrag zum Erbringen von Services an einem Artikel eines Debitors erstellen.;
+                                 ENU=Create a new service order to perform service on a customer's item.];
+                      ApplicationArea=#Service;
                       RunObject=Report 5900;
                       Image=Document }
       { 13      ;1   ;Action    ;
                       CaptionML=[DEU=Serv.-Artikel - Garan&tie abgel.;
                                  ENU=Service Items Out of &Warranty];
+                      ToolTipML=[DEU=Informationen über Garantieenddaten, Seriennummern, Anzahl der aktiven Verträge, Artikelbeschreibungen und Debitorennamen anzeigen. Sie können eine Liste der Serviceartikel drucken, deren Garantie abgelaufen ist.;
+                                 ENU=View information about warranty end dates, serial numbers, number of active contracts, items description, and names of customers. You can print a list of service items that are out of warranty.];
+                      ApplicationArea=#Service;
                       RunObject=Report 5937;
                       Image=Report }
       { 14      ;1   ;Action    ;
                       CaptionML=[DEU=Serviceartikelzeilen-Eti&ketten;
                                  ENU=Service Item &Line Labels];
+                      ToolTipML=[DEU=Die Liste der Serviceartikel in Serviceaufträgen anzeigen. Der Bericht enthält die Auftragsnummer, die Serviceartikelnummer, die Seriennummer und den Namen des Artikels.;
+                                 ENU=View the list of service items on service orders. The report shows the order number, service item number, serial number, and the name of the item.];
+                      ApplicationArea=#Service;
                       RunObject=Report 5901;
                       Image=Report }
       { 15      ;1   ;Action    ;
                       CaptionML=[DEU=Servicearbeit&sschein;
                                  ENU=Service &Item Worksheet];
+                      ToolTipML=[DEU=Hier können Sie Informationen über Serviceartikel anzeigen (z. B. über den Reparaturstatus, über Problembemerkungen und -codes sowie Kosten) oder bearbeiten. In diesem Fenster können Sie die Informationen über die Artikel aktualisieren, wie etwa die Reparaturstatus- und Lösungscodes. Sie können auch neue Servicezeilen für Ressourcenstunden, für die Verwendung von Ersatzteilen und für bestimmte Servicekosten eingeben.;
+                                 ENU=View or edit information about service items, such as repair status, fault comments and codes, and cost. In this window, you can update information on the items such as repair status and fault and resolution codes. You can also enter new service lines for resource hours, for the use of spare parts and for specific service costs.];
+                      ApplicationArea=#Service;
                       RunObject=Report 5936;
                       Image=ServiceItemWorksheet }
       { 1900000011;0 ;ActionContainer;
@@ -41,36 +54,57 @@
                       Name=ServiceOrders;
                       CaptionML=[DEU=Serviceaufträge;
                                  ENU=Service Orders];
+                      ToolTipML=[DEU=Öffnet die Liste laufender Serviceaufträge.;
+                                 ENU=Open the list of ongoing service orders.];
+                      ApplicationArea=#Service;
                       RunObject=Page 9318;
                       Image=Document }
       { 17      ;1   ;Action    ;
                       Name=ServiceOrdersInProcess;
                       CaptionML=[DEU=In Bearbeitung;
                                  ENU=In Process];
+                      ToolTipML=[DEU="Laufende Serviceaufträge anzeigen. ";
+                                 ENU="View ongoing service orders. "];
+                      ApplicationArea=#Advanced;
                       RunObject=Page 9318;
                       RunPageView=WHERE(Status=FILTER(In Process)) }
       { 6       ;1   ;Action    ;
                       CaptionML=[DEU=Serviceartikelzeilen;
                                  ENU=Service Item Lines];
+                      ToolTipML=[DEU=Die Liste der laufenden Serviceartikelzeilen anzeigen.;
+                                 ENU=View the list of ongoing service item lines.];
+                      ApplicationArea=#Service;
                       RunObject=Page 5903 }
       { 18      ;1   ;Action    ;
                       CaptionML=[DEU=Debitoren;
                                  ENU=Customers];
+                      ToolTipML=[DEU=Detaillierte Informationen für die Debitoren, mit denen Sie handeln, anzeigen oder bearbeiten. Sie können auf jeder Debitorenkarte dazugehörende Informationen öffnen, wie etwa Verkaufsstatistik und laufende Bestellungen, sowie Sonderpreise und Zeilenrabatte definieren, die Sie gewähren, wenn bestimmte Bedingungen erfüllt werden.;
+                                 ENU=View or edit detailed information for the customers that you trade with. From each customer card, you can open related information, such as sales statistics and ongoing orders, and you can define special prices and line discounts that you grant if certain conditions are met.];
+                      ApplicationArea=#Advanced;
                       RunObject=Page 22;
                       Image=Customer }
       { 19      ;1   ;Action    ;
                       CaptionML=[DEU=Leihgeräte;
                                  ENU=Loaners];
+                      ToolTipML=[DEU=Zeigen Sie Artikel an, die Sie Debitoren temporär als Ersatz ausleihen, während ihr Artikel im Service ist, oder bearbeiten Sie sie.;
+                                 ENU=View or select from items that you lend out temporarily to customers to replace items that they have in service.];
+                      ApplicationArea=#Advanced;
                       RunObject=Page 5923;
                       Image=Loaners }
       { 20      ;1   ;Action    ;
                       CaptionML=[DEU=Serviceartikel;
                                  ENU=Service Items];
+                      ToolTipML=[DEU=Liste der Serviceartikel anzeigen.;
+                                 ENU=View the list of service items.];
+                      ApplicationArea=#Service;
                       RunObject=Page 5981;
                       Image=ServiceItem }
       { 22      ;1   ;Action    ;
                       CaptionML=[DEU=Artikel;
                                  ENU=Items];
+                      ToolTipML=[DEU=Detaillierte Informationen zu den Produkten, mit denen Sie handeln, anzeigen oder bearbeiten. Die Artikelkarte kann den Typ "Lagerbestand" oder "Dienst" aufweisen und damit angeben, ob es sich beim Artikel um eine physische Einheit oder eine Arbeitszeiteinheit handelt. Hier definieren Sie auch, ob Artikel im Lager oder in eingehenden Bestellungen automatisch für ausgehende Belege reserviert und ob Bedarfsverursacherverknüpfungen zwischen Nachfrage und Angebot zur Darstellung von Planungsaktionen erstellt werden sollen.;
+                                 ENU=View or edit detailed information for the products that you trade in. The item card can be of type Inventory or Service to specify if the item is a physical unit or a labor time unit. Here you also define if items in inventory or on incoming orders are automatically reserved for outbound documents and whether order tracking links are created between demand and supply to reflect planning actions.];
+                      ApplicationArea=#Advanced;
                       RunObject=Page 31;
                       Image=Item }
       { 1900000012;0 ;ActionContainer;
@@ -80,6 +114,9 @@
       { 3       ;1   ;Action    ;
                       CaptionML=[DEU=Serviceau&ftrag;
                                  ENU=Service &Order];
+                      ToolTipML=[DEU=Einen neuen Serviceauftrag zum Erbringen von Services an einem Artikel eines Debitors erstellen.;
+                                 ENU=Create a new service order to perform service on a customer's item.];
+                      ApplicationArea=#Service;
                       RunObject=Page 5900;
                       Promoted=No;
                       Image=Document;
@@ -88,6 +125,9 @@
       { 2       ;1   ;Action    ;
                       CaptionML=[DEU=&Leihgerät;
                                  ENU=&Loaner];
+                      ToolTipML=[DEU=Zeigen Sie Artikel an, die Sie Debitoren temporär als Ersatz ausleihen, während ihr Artikel im Service ist, oder bearbeiten Sie sie.;
+                                 ENU=View or select from items that you lend out temporarily to customers to replace items that they have in service.];
+                      ApplicationArea=#Service;
                       RunObject=Page 5922;
                       Promoted=No;
                       Image=Loaner;
@@ -102,6 +142,9 @@
       { 10      ;1   ;Action    ;
                       CaptionML=[DEU=&Servicearbeitsschein;
                                  ENU=Service Item &Worksheet];
+                      ToolTipML=[DEU=Aufzeichnung von Servicezeiten, verwendeten Ersatzteilen, Reparaturstatus, Problembemerkungen und Kosten vorbereiten.;
+                                 ENU=Prepare to record service hours and spare parts used, repair status, fault comments, and cost.];
+                      ApplicationArea=#Service;
                       RunObject=Page 5906;
                       Image=ServiceItemWorksheet }
     }
@@ -114,26 +157,31 @@
     { 1900724808;1;Group   }
 
     { 1900744308;2;Part   ;
+                ApplicationArea=#Advanced;
                 PagePartID=Page9066;
                 PartType=Page }
 
     { 1900724708;1;Group   }
 
     { 8   ;2   ;Part      ;
+                ApplicationArea=#Advanced;
                 PagePartID=Page675;
                 Visible=false;
                 PartType=Page }
 
     { 1907692008;2;Part   ;
+                ApplicationArea=#Advanced;
                 PagePartID=Page9150;
                 PartType=Page }
 
     { 4   ;2   ;Part      ;
+                ApplicationArea=#Advanced;
                 PagePartID=Page681;
                 Visible=FALSE;
                 PartType=Page }
 
     { 1901377608;2;Part   ;
+                ApplicationArea=#Advanced;
                 PartType=System;
                 SystemPartID=MyNotes }
 

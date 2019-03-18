@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -21,6 +21,7 @@
       Text003@1003 : TextConst 'DEU=<Year4>;ENU=<Year4>';
       AccountingPeriod@1004 : Record 50;
 
+    [External]
     PROCEDURE FindDate@2(SearchString@1000 : Text[3];VAR Calendar@1001 : Record 2000000007;PeriodType@1002 : 'Day,Week,Month,Quarter,Year,Accounting Period') : Boolean;
     VAR
       Found@1003 : Boolean;
@@ -44,6 +45,7 @@
       EXIT(Found);
     END;
 
+    [External]
     PROCEDURE NextDate@3(NextStep@1000 : Integer;VAR Calendar@1001 : Record 2000000007;PeriodType@1002 : 'Day,Week,Month,Quarter,Year,Accounting Period') : Integer;
     BEGIN
       Calendar.SETRANGE("Period Type",PeriodType);
@@ -61,6 +63,7 @@
       EXIT(NextStep);
     END;
 
+    [External]
     PROCEDURE CreatePeriodFormat@4(PeriodType@1000 : 'Day,Week,Month,Quarter,Year,Accounting Period';Date@1001 : Date) : Text[10];
     BEGIN
       CASE PeriodType OF
@@ -83,6 +86,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE MoveDateByPeriod@1(Date@1001 : Date;PeriodType@1002 : Option;MoveByNoOfPeriods@1000 : Integer) : Date;
     VAR
       DateExpression@1003 : DateFormula;
@@ -91,6 +95,7 @@
       EXIT(CALCDATE(DateExpression,Date));
     END;
 
+    [External]
     PROCEDURE MoveDateByPeriodToEndOfPeriod@8(Date@1001 : Date;PeriodType@1002 : Option;MoveByNoOfPeriods@1000 : Integer) : Date;
     VAR
       DateExpression@1003 : DateFormula;
@@ -99,6 +104,7 @@
       EXIT(CALCDATE(DateExpression,Date));
     END;
 
+    [External]
     PROCEDURE GetPeriodTypeSymbol@7(PeriodType@1000 : Option) : Text[1];
     VAR
       Date@1001 : Record 2000000007;
@@ -135,6 +141,7 @@
         Calendar."Period End" := AccountingPeriod."Starting Date" - 1;
     END;
 
+    [External]
     PROCEDURE GetFullPeriodDateFilter@12(PeriodType@1003 : 'Day,Week,Month,Quarter,Year,Accounting Period';DateFilter@1000 : Text) : Text;
     VAR
       AccountingPeriod@1002 : Record 50;
@@ -177,6 +184,7 @@
       EXIT(Period.GETFILTER("Period Start"));
     END;
 
+    [External]
     PROCEDURE FindPeriodOnMatrixPage@9(VAR DateFilter@1004 : Text;VAR InternalDateFilter@1002 : Text;SearchText@1003 : Text[3];PeriodType@1005 : 'Day,Week,Month,Quarter,Year,Accounting Period';UpdateDateFilter@1008 : Boolean);
     VAR
       Item@1001 : Record 27;

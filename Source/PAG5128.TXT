@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -26,7 +26,7 @@
     OnOpenPage=BEGIN
                  UpdateEditable;
                  "Cancel Old To Do" := TRUE;
-                 IsOnMobile := CURRENTCLIENTTYPE = CLIENTTYPE::Phone;
+                 IsOnMobile := ClientTypeManagement.GetCurrentClientType = CLIENTTYPE::Phone;
                END;
 
     OnQueryClosePage=BEGIN
@@ -61,6 +61,9 @@
                       Name=SalesQuote;
                       CaptionML=[DEU=&Verkaufsangebot;
                                  ENU=&Sales Quote];
+                      ToolTipML=[DEU=Erstellen Sie ein Verkaufsangebot auf Grundlage der Verkaufschance.;
+                                 ENU=Create a sales quote based on the opportunity.];
+                      ApplicationArea=#Advanced;
                       Promoted=Yes;
                       Enabled=SalesQuoteEnable;
                       InFooterBar=Yes;
@@ -170,9 +173,10 @@
 
     { 19  ;2   ;Field     ;
                 CaptionML=[DEU=Alte Aufgaben stornieren;
-                           ENU=Cancel Old To-dos];
+                           ENU=Cancel Old Tasks];
                 ToolTipML=[DEU=Gibt eine Aufgabe an, die in der Verkaufschance storniert werden soll.;
-                           ENU=Specifies a to-do is to be cancelled from the opportunity.];
+                           ENU=Specifies a task is to be cancelled from the opportunity.];
+                ApplicationArea=#RelationshipMgmt;
                 SourceExpr="Cancel Old To Do" }
 
   }
@@ -182,6 +186,7 @@
       Text000@1000 : TextConst 'DEU=unbenannt;ENU=untitled';
       Cont@1004 : Record 5050;
       Opp@1009 : Record 5092;
+      ClientTypeManagement@1002 : Codeunit 4;
       CalcdCurrentValueLCYEnable@19043799 : Boolean INDATASET;
       SalesQuoteEnable@19040029 : Boolean INDATASET;
       OptionWonEnable@19038038 : Boolean INDATASET;

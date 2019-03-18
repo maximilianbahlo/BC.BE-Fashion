@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVDACH10.00;
+    Version List=NAVDACH11.00;
   }
   PROPERTIES
   {
@@ -64,8 +64,8 @@
                             }
 
     { 1140007;2;Field     ;
-                ToolTipML=[DEU=Gibt die Artikelnummer des Kreditors an.;
-                           ENU=Specifies the vendor's item number.];
+                ToolTipML=[DEU=Gibt die Nummer des Kreditors an, für den Sie eine Lieferbenachrichtigung buchen möchten.;
+                           ENU=Specifies the number of the vendor who you want to post a delivery reminder for.];
                 SourceExpr="Vendor Item No.";
                 Visible=FALSE }
 
@@ -83,8 +83,8 @@
                 SourceExpr=Quantity }
 
     { 1140013;2;Field     ;
-                ToolTipML=[DEU=Gibt die Artikeleinheit (z. B. Flasche oder Stück) an.;
-                           ENU=Specifies the unit of measure for the item (bottle or piece, for example).];
+                ToolTipML=[DEU=Gibt die für den Artikel verwendete Einheit an, z. B. Flasche oder Stück.;
+                           ENU=Specifies the unit of measure used for the item, for example bottle or piece.];
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr="Unit of Measure" }
 
@@ -110,20 +110,20 @@
                 SourceExpr="Order Date" }
 
     { 1140021;2;Field     ;
-                ToolTipML=[DEU=Gibt das Datumsfeld der Bestellzeile an, die der Lieferanmahnung entspricht.;
+                ToolTipML=[DEU=Gibt das Datumsfeld der Bestellzeile an, die der Lieferbenachrichtigung entspricht.;
                            ENU=Specifies the date field of the purchase order line corresponding to the delivery reminder.];
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr="Del. Rem. Date Field" }
 
     { 1140023;2;Field     ;
-                ToolTipML=[DEU=Gibt das angeforderte Eingangsdatum an.;
-                           ENU=Specifies the requested receipt date.];
+                ToolTipML=[DEU="Gibt das Datum an, an dem der Kreditor Ihre Bestellung liefern soll. Das Feld wird verwendet, um das späteste Datum zu berechnen, an dem Sie bestellen können (Formel: Eingangsdatum - Beschaffungszeit = Bestelldatum). Wenn Sie die Lieferung nicht an einem bestimmten Tag erfolgen muss, können Sie das Feld leer lassen.";
+                           ENU="Specifies the date that you want the vendor to deliver your order. The field is used to calculate the latest date you can order, as follows: requested receipt date - lead time calculation = order date. If you do not need delivery on a specific date, you can leave the field blank."];
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr="Requested Receipt Date" }
 
     { 1140025;2;Field     ;
-                ToolTipML=[DEU=Gibt das zugesagte Eingangsdatum an.;
-                           ENU=Specifies the promised receipt date.];
+                ToolTipML=[DEU=Gibt das Datum an, an dem der Kreditor die Lieferung der Bestellung zugesagt hat.;
+                           ENU=Specifies the date that the vendor has promised to deliver the order.];
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr="Promised Receipt Date" }
 
@@ -141,7 +141,7 @@
                 SourceExpr="Days overdue" }
 
     { 1140031;2;Field     ;
-                ToolTipML=[DEU=Gibt die Stufe der Lieferanmahnung an.;
+                ToolTipML=[DEU=Gibt die Stufe der Lieferbenachrichtigung an.;
                            ENU=Specifies the delivery reminder's level.];
                 ApplicationArea=#Basic,#Suite;
                 BlankZero=Yes;

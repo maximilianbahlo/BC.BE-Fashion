@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=15.09.15;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW19.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -15,7 +15,7 @@
   }
   FIELDS
   {
-    { 1   ;   ;Code                ;Code10        ;CaptionML=[DEU=Code;
+    { 1   ;   ;Code                ;Code20        ;CaptionML=[DEU=Code;
                                                               ENU=Code];
                                                    NotBlank=Yes }
     { 2   ;   ;G/L Bank Account No.;Code20        ;TableRelation="G/L Account";
@@ -46,6 +46,13 @@
         GLAcc.GET(AccNo);
         GLAcc.CheckGLAcc;
       END;
+    END;
+
+    [External]
+    PROCEDURE GetGLBankAccountNo@1() : Code[20];
+    BEGIN
+      TESTFIELD("G/L Bank Account No.");
+      EXIT("G/L Bank Account No.");
     END;
 
     BEGIN

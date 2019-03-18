@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -33,42 +33,15 @@
                                      ENU=The sender of this email is not among your contacts.];
                 Layout=Rows }
 
-    { 3   ;2   ;Field     ;
-                Name=NewContact;
-                ToolTipML=[DEU=Gibt einen neuen Kontakt an.;
-                           ENU=Specifies a new contact.];
+    { 5   ;2   ;Field     ;
+                Name=NewPersonContact;
+                ToolTipML=[DEU=Gibt einen neuen Personenkontakt an.;
+                           ENU=Specifies a new person contact.];
                 ApplicationArea=#All;
-                SourceExpr=STRSUBSTNO(CreateContactLbl,TempOfficeAddinContext.Name);
+                SourceExpr=STRSUBSTNO(CreatePersonContactLbl,TempOfficeAddinContext.Name);
                 Editable=FALSE;
-                OnDrillDown=VAR
-                              TempContact@1000 : TEMPORARY Record 5050;
-                              Contact@1001 : Record 5050;
-                              NameLength@1002 : Integer;
-                            BEGIN
-                              Contact.SETRANGE("Search E-Mail",TempOfficeAddinContext.Email);
-                              IF NOT Contact.FINDFIRST THEN BEGIN
-                                NameLength := 50;
-                                IF STRPOS(TempOfficeAddinContext.Name,' ') = 0 THEN
-                                  NameLength := 30;
-                                TempContact.INIT;
-                                TempContact.VALIDATE(Type,Contact.Type::Person);
-                                TempContact.VALIDATE(Name,COPYSTR(TempOfficeAddinContext.Name,1,NameLength));
-                                TempContact.VALIDATE("E-Mail",TempOfficeAddinContext.Email);
-                                TempContact.INSERT;
-                                COMMIT;
-                              END;
-
-                              IF ACTION::LookupOK = PAGE.RUNMODAL(PAGE::"Office Contact Details Dlg",TempContact) THEN BEGIN
-                                CLEAR(Contact);
-                                Contact.TRANSFERFIELDS(TempContact);
-                                Contact.INSERT(TRUE);
-                                COMMIT;
-                                IF NotLinked(Contact) THEN
-                                  PAGE.RUN(PAGE::"Contact Card",Contact)
-                                ELSE
-                                  Contact.ShowCustVendBank;
-                                CurrPage.CLOSE;
-                              END;
+                OnDrillDown=BEGIN
+                              CreateNewContact(Type::Person);
                             END;
 
                 ShowCaption=No }
@@ -90,7 +63,7 @@
   CODE
   {
     VAR
-      CreateContactLbl@1001 : TextConst '@@@="%1 = Contact name";DEU=%1 als Kontakt hinzufügen;ENU=Add %1 as a contact';
+      CreatePersonContactLbl@1001 : TextConst '@@@="%1 = Contact name";DEU=%1 als Kontakt hinzufügen;ENU=Add %1 as a contact';
       LinkContactLbl@1002 : TextConst 'DEU=Bestehende Kontakte anzeigen;ENU=View existing contacts';
       TempOfficeAddinContext@1000 : TEMPORARY Record 1600;
 
@@ -98,9 +71,42 @@
     VAR
       ContBusRel@1002 : Record 5054;
     BEGIN
-      ContBusRel.SETRANGE("Contact No.",Contact."Company No.");
+      // Person could be linked directly or through Company No.
+      ContBusRel.SETFILTER("Contact No.",'%1|%2',Contact."No.",Contact."Company No.");
       ContBusRel.SETFILTER("No.",'<>''''');
-      EXIT((Contact."Company No." = '') OR ContBusRel.ISEMPTY);
+      EXIT(ContBusRel.ISEMPTY);
+    END;
+
+    LOCAL PROCEDURE CreateNewContact@3(ContactType@1003 : Option);
+    VAR
+      TempContact@1002 : TEMPORARY Record 5050;
+      Contact@1001 : Record 5050;
+      NameLength@1000 : Integer;
+    BEGIN
+      Contact.SETRANGE("Search E-Mail",TempOfficeAddinContext.Email);
+      IF NOT Contact.FINDFIRST THEN BEGIN
+        NameLength := 50;
+        IF STRPOS(TempOfficeAddinContext.Name,' ') = 0 THEN
+          NameLength := 30;
+        TempContact.INIT;
+        TempContact.VALIDATE(Type,ContactType);
+        TempContact.VALIDATE(Name,COPYSTR(TempOfficeAddinContext.Name,1,NameLength));
+        TempContact.VALIDATE("E-Mail",TempOfficeAddinContext.Email);
+        TempContact.INSERT;
+        COMMIT;
+      END;
+
+      IF ACTION::LookupOK = PAGE.RUNMODAL(PAGE::"Office Contact Details Dlg",TempContact) THEN BEGIN
+        CLEAR(Contact);
+        Contact.TRANSFERFIELDS(TempContact);
+        Contact.INSERT(TRUE);
+        COMMIT;
+        IF NotLinked(Contact) THEN
+          PAGE.RUN(PAGE::"Contact Card",Contact)
+        ELSE
+          Contact.ShowCustVendBank;
+        CurrPage.CLOSE;
+      END;
     END;
 
     BEGIN

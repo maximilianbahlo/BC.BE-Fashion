@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.11.16;
+    Date=21.12.17;
     Time=12:00:00;
-    Version List=NAVW110.00,NAVDACH10.00,OPP10.00;
+    Version List=NAVW111.00.00.19846,NAVDACH11.00.00.19846;
   }
   PROPERTIES
   {
@@ -18,9 +18,6 @@
     OnOpenPage=VAR
                  StmtSelected@1000 : Boolean;
                BEGIN
-                 // gbedv OPP ------------------------------------------------- BEGIN
-                 SetupOPplus;
-                 // gbedv OPP ------------------------------------------------- END
                  OpenedFromBatch := ("Statement Name" <> '') AND ("Statement Template Name" = '');
                  IF OpenedFromBatch THEN BEGIN
                    CurrentStmtName := "Statement Name";
@@ -44,8 +41,8 @@
       { 37      ;2   ;Action    ;
                       CaptionML=[DEU=&Vorschau;
                                  ENU=P&review];
-                      ToolTipML=[DEU=Zeigen Sie eine Vorschau der MwSt.-Abrechnung an.;
-                                 ENU=Preview the Tax statement.];
+                      ToolTipML=[DEU=Zeigt den Bericht zur MwSt.-Abrechnung an.;
+                                 ENU=Preview the VAT statement report.];
                       ApplicationArea=#Basic,#Suite;
                       RunObject=Page 474;
                       RunPageLink=Statement Template Name=FIELD(Statement Template Name),
@@ -58,22 +55,13 @@
       { 1902106506;1 ;Action    ;
                       CaptionML=[DEU=MwSt.-Abrechnung;
                                  ENU=VAT Statement];
-                      ToolTipML=[DEU=Zeigt eine Abrechnung der gebuchten Steuer an. Berechnet die für die ausgewählte Periode fälligen Zahlungen an die Zollbehörden.;
-                                 ENU=View a statement of posted Tax and calculates the duty liable to the customs authorities for the selected period.];
+                      ToolTipML=[DEU=Eine Abrechnung der gebuchten Mehrwertsteuer anzeigen und die für die ausgewählte Periode fälligen Zahlungen an die Zollbehörde berechnen.;
+                                 ENU=View a statement of posted VAT and calculate the duty liable to the customs authorities for the selected period.];
                       ApplicationArea=#Basic,#Suite;
                       Promoted=Yes;
                       Image=Report;
                       PromotedCategory=Report;
                       OnAction=BEGIN
-                                 // gbedv AFF -------------------------------------------------- BEGIN
-                                 VATStmtName.GET("Statement Template Name","Statement Name");
-                                 IF VATStmtName.Affiliation THEN BEGIN
-                                   VATStmtName.SETRECFILTER;
-                                   VATStmtName.SETRANGE(Affiliation,TRUE);
-                                   REPORT.RUNMODAL(REPORT::"Sales VAT Advance Notif. Aff.",TRUE,FALSE,VATStmtName);
-                                   VATStmtName.RESET;
-                                 END ELSE
-                                 // gbedv AFF -------------------------------------------------- END
                                  ReportPrint.PrintVATStmtLine(Rec);
                                END;
                                 }
@@ -96,14 +84,6 @@
                       PromotedCategory=Process;
                       OnAction=BEGIN
                                  VATStmtName.GET("Statement Template Name","Statement Name");
-                                 // gbedv AFF -------------------------------------------------- BEGIN
-                                 IF VATStmtName.Affiliation THEN BEGIN
-                                   VATStmtName.SETRECFILTER;
-                                   VATStmtName.SETRANGE(Affiliation,TRUE);
-                                   REPORT.RUNMODAL(REPORT::"Sales VAT Advance Notif. Aff.",TRUE,FALSE,VATStmtName);
-                                   VATStmtName.RESET;
-                                 END ELSE
-                                 // gbedv AFF -------------------------------------------------- END
                                  ReportPrint.PrintVATStmtName(VATStmtName);
                                END;
                                 }
@@ -113,6 +93,7 @@
                                  ENU=Calc. and Post VAT Settlement];
                       ToolTipML=[DEU=Schließen Sie offene Steuerposten und übertragen Sie Einkaufs- und Verkaufssteuerbeträge in das MwSt.-Abrechnungskonto.;
                                  ENU=Close open Tax entries and transfers purchase and sales Tax amounts to the Tax settlement account.];
+                      ApplicationArea=#Basic,#Suite;
                       RunObject=Report 20;
                       Promoted=Yes;
                       Image=SettleOpenTransactions;
@@ -122,6 +103,8 @@
                       Ellipsis=Yes;
                       CaptionML=[DEU=UVA Kontennachweis;
                                  ENU=Sales VAT Adv. Not. Acc. Proof];
+                      ToolTipML=[DEU=Den MwSt.-Betrag auf der Umsatzsteuervoranmeldung prüfen, die an die Steuerbehörde gesendet werden soll. Wenn Sie in den Zeilen Sachkonten ausgewählt haben, wird nur die Betragsspalte gefüllt. Wenn Sie MwSt.-Summen als Art angegeben haben, dann werden sowohl die Bemessungsgrundlagen als auch die Steuerbeträge angezeigt, unabhängig von der gewählten Betragsart.;
+                                 ENU=Verify the VAT on the sales VAT advance notification to be sent to the tax authorities. If you selected G/L accounts in the rows, then only the amount column will be filled. If you selected VAT Totals as the type, then both the taxable bases and the tax amounts will be shown, independently of the selected amount type.];
                       ApplicationArea=#Basic,#Suite;
                       Promoted=Yes;
                       Image=Report;
@@ -140,6 +123,8 @@
                       Ellipsis=Yes;
                       CaptionML=[DEU=MwSt.-Abrechnung Schema;
                                  ENU=VAT Statement Schedule];
+                      ToolTipML=[DEU=Die Details für den Zeitplan des Berichts "UVA Kontennachweis" anzeigen.;
+                                 ENU=View the schedule details of the Account Proof for Sales VAT Advance Notification report.];
                       ApplicationArea=#Basic,#Suite;
                       Image=Planning;
                       PromotedCategory=Report;
@@ -179,8 +164,8 @@
                 GroupType=Repeater }
 
     { 2   ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt eine Nummer an, die diese Zeile kennzeichnet.;
-                           ENU=Specifies a number that identifies this row.];
+                ToolTipML=[DEU=Gibt eine Nummer an, die die Position identifiziert.;
+                           ENU=Specifies a number that identifies the line.];
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr="Row No." }
 
@@ -189,6 +174,12 @@
                            ENU=Specifies a description of the VAT statement line.];
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr=Description }
+
+    { 3   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Nummer auf dem Verpackungskarton an, für die diese MwSt.-Abrechnung gilt.;
+                           ENU=Specifies the number on the packaging box that the VAT statement applies to.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Box No." }
 
     { 6   ;2   ;Field     ;
                 ToolTipML=[DEU=Legt fest, was die MwSt.-Abrechnungszeile enthält.;
@@ -213,20 +204,20 @@
                           }
 
     { 10  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt eine Buchungsart an, die für die MwSt.-Abrechnung verwendet wird.;
-                           ENU=Specifies a general posting type that will be used with the VAT statement.];
+                ToolTipML=[DEU=Gibt den Typ der Transaktion an.;
+                           ENU=Specifies the type of transaction.];
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr="Gen. Posting Type" }
 
     { 12  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt einen MwSt.-Geschäftsbuchungsgruppencode für die MwSt.-Abrechnung an.;
-                           ENU=Specifies a VAT business posting group code for the VAT statement.];
+                ToolTipML=[DEU=Gibt die MwSt.-Erklärung des beteiligten Debitors oder Kreditors an, um Transaktionen für diesen Datensatz mit dem entsprechenden Sachkonto entsprechend der MwSt.-Buchungsmatrix Einrichtung zu verknüpfen.;
+                           ENU=Specifies the VAT specification of the involved customer or vendor to link transactions made for this record with the appropriate general ledger account according to the VAT posting setup.];
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr="VAT Bus. Posting Group" }
 
     { 14  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt einen MwSt.-Produktbuchungsgruppencode für die MwSt.-Abrechnung an.;
-                           ENU=Specifies a VAT product posting group code for the VAT Statement.];
+                ToolTipML=[DEU=Gibt die MwSt.-Angabe des beteiligten Artikels bzw. der Ressource an, um Transaktionen für diesen Datensatz mit dem entsprechenden Sachkonto entsprechend der MwSt.-Buchungsmatrix Einrichtung zu verknüpfen.;
+                           ENU=Specifies the VAT specification of the involved item or resource to link transactions made for this record with the appropriate general ledger account according to the VAT posting setup.];
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr="VAT Prod. Posting Group" }
 
@@ -241,11 +232,6 @@
                            ENU=Specifies a row-number interval or a series of row numbers.];
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr="Row Totaling" }
-
-    { 5157802;2;Field     ;
-                SourceExpr="From Company";
-                Visible=OPplusTaxEnabled;
-                Enabled=OPplusTaxEnabled }
 
     { 20  ;2   ;Field     ;
                 ToolTipML=[DEU=Legt fest, ob das Vorzeichen der MwSt.-Posten beim Durchführen der Berechnungen umgekehrt werden soll.;
@@ -294,8 +280,6 @@
       DocPrint@1140001 : Codeunit 229;
       CurrentStmtName@1002 : Code[10];
       OpenedFromBatch@1003 : Boolean;
-      "+++OPplus+++"@5157802 : Integer;
-      OPplusTAXEnabled@5157803 : Boolean INDATASET;
 
     LOCAL PROCEDURE CurrentStmtNameOnAfterValidate@19076269();
     BEGIN
@@ -304,30 +288,7 @@
       CurrPage.UPDATE(FALSE);
     END;
 
-    PROCEDURE "++++OPplus++++"@5157802();
     BEGIN
-    END;
-
-    PROCEDURE SetupOPplus@5157803();
-    VAR
-      OPPLicenseInfo@5157803 : Codeunit 5158000;
-    BEGIN
-      // gbedv TAX ------------------------------------------------- BEGIN
-      OPplusTAXEnabled := OPPLicenseInfo.IsAnalysis;
-      // gbedv TAX ------------------------------------------------- END
-    END;
-
-    BEGIN
-    {
-      -----------------------------------------------------
-      (c) gbedv, OPplus, All rights reserved
-
-      No.  Date       changed
-      -----------------------------------------------------
-      AFF  01.11.08   Affiliation VAT Statement
-                      - New Field added
-      -----------------------------------------------------
-    }
     END.
   }
 }

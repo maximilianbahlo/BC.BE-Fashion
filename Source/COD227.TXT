@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=27.10.17;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00.00.18976;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -46,6 +46,7 @@
       RunOptionPreviewContext@1006 : 'Apply,Unapply';
       PreviewMode@1005 : Boolean;
 
+    [External]
     PROCEDURE Apply@17(VendLedgEntry@1000 : Record 25;DocumentNo@1001 : Code[20];ApplicationDate@1002 : Date);
     VAR
       PaymentToleranceMgt@1011 : Codeunit 426;
@@ -69,6 +70,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE GetApplicationDate@14(VendLedgEntry@1000 : Record 25) ApplicationDate : Date;
     VAR
       ApplyToVendLedgEntry@1001 : Record 25;
@@ -125,6 +127,7 @@
 
         EntryNoBeforeApplication := FindLastApplDtldVendLedgEntry;
 
+        OnBeforePostApplyVendLedgEntry(GenJnlLine,VendLedgEntry);
         GenJnlPostLine.VendPostApplyVendLedgEntry(GenJnlLine,VendLedgEntry);
 
         EntryNoAfterApplication := FindLastApplDtldVendLedgEntry;
@@ -191,6 +194,7 @@
       EXIT(LastTransactionNo);
     END;
 
+    [External]
     PROCEDURE UnApplyDtldVendLedgEntry@3(DtldVendLedgEntry@1000 : Record 380);
     VAR
       ApplicationEntryNo@1001 : Integer;
@@ -205,6 +209,7 @@
       UnApplyVendor(DtldVendLedgEntry);
     END;
 
+    [External]
     PROCEDURE UnApplyVendLedgEntry@7(VendLedgEntryNo@1000 : Integer);
     VAR
       DtldVendLedgEntry@1002 : Record 380;
@@ -231,6 +236,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE PostUnApplyVendor@4(DtldVendLedgEntry2@1007 : Record 380;DocNo@1000 : Code[20];PostingDate@1001 : Date);
     VAR
       GLEntry@1013 : Record 17;
@@ -306,6 +312,7 @@
         GenJnlLine."Source Currency Code" := "Currency Code";
         GenJnlLine."System-Created Entry" := TRUE;
         Window.OPEN(UnapplyingMsg);
+        OnBeforePostUnapplyVendLedgEntry(GenJnlLine,VendLedgEntry,DtldVendLedgEntry2);
         GenJnlPostLine.UnapplyVendLedgEntry(GenJnlLine,DtldVendLedgEntry2);
 
         IF PreviewMode THEN
@@ -351,6 +358,7 @@
         ERROR(CannotUnapplyInReversalErr,VendLedgEntryNo);
     END;
 
+    [External]
     PROCEDURE ApplyVendEntryFormEntry@10(VAR ApplyingVendLedgEntry@1000 : Record 25);
     VAR
       VendLedgEntry@1002 : Record 25;
@@ -407,6 +415,7 @@
       EXIT(LastTransactionNo);
     END;
 
+    [External]
     PROCEDURE PreviewApply@16(VendorLedgerEntry@1003 : Record 25;DocumentNo@1002 : Code[20];ApplicationDate@1001 : Date);
     VAR
       GenJnlPostPreview@1004 : Codeunit 19;
@@ -417,6 +426,7 @@
       GenJnlPostPreview.Preview(VendEntryApplyPostedEntries,VendorLedgerEntry);
     END;
 
+    [External]
     PROCEDURE PreviewUnapply@15(DetailedVendorLedgEntry@1002 : Record 380;DocumentNo@1001 : Code[20];ApplicationDate@1000 : Date);
     VAR
       VendorLedgerEntry@1004 : Record 25;
@@ -428,6 +438,7 @@
       GenJnlPostPreview.Preview(VendEntryApplyPostedEntries,VendorLedgerEntry);
     END;
 
+    [External]
     PROCEDURE SetApplyContext@13(ApplicationDate@1000 : Date;DocumentNo@1001 : Code[20]);
     BEGIN
       ApplicationDatePreviewContext := ApplicationDate;
@@ -435,6 +446,7 @@
       RunOptionPreviewContext := RunOptionPreview::Apply;
     END;
 
+    [External]
     PROCEDURE SetUnapplyContext@28(VAR DetailedVendorLedgEntry@1002 : Record 380;ApplicationDate@1000 : Date;DocumentNo@1001 : Code[20]);
     BEGIN
       ApplicationDatePreviewContext := ApplicationDate;
@@ -451,6 +463,16 @@
       VendEntryApplyPostedEntries := Subscriber;
       PreviewMode := TRUE;
       Result := VendEntryApplyPostedEntries.RUN(RecVar);
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforePostApplyVendLedgEntry@20(VAR GenJournalLine@1000 : Record 81;VendorLedgerEntry@1001 : Record 25);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforePostUnapplyVendLedgEntry@22(VAR GenJournalLine@1000 : Record 81;VendorLedgerEntry@1001 : Record 25;DetailedVendorLedgEntry@1002 : Record 380);
+    BEGIN
     END;
 
     BEGIN

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.11.17;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00.00.19421,OPP11.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -60,24 +60,14 @@
       ColumnFormulaErrorMsg@1008 : TextConst 'DEU=Column formula: %1. \Error: %2.;ENU=Column formula: %1. \Error: %2.';
       Recalculate@1049 : Boolean;
       SystemGeneratedAccSchedMsg@1010 : TextConst 'DEU=Warnung: Dieses Kontenschema kann automatisch vom System aktualisiert werden, sodass sämtliche vorgenommenen Änderungen möglicherweise verloren gehen.;ENU=Warning: This account schedule may be automatically updated by the system, so any changes you make may be lost.';
-      "+++OPplus+++"@5157819 : Integer;
-      RPAccountTemp@5157816 : TEMPORARY Record 5157999;
-      GLAccTemp@5157811 : TEMPORARY Record 5157999;
-      CustTemp@5157812 : TEMPORARY Record 5157999;
-      VendTemp@5157821 : TEMPORARY Record 5157999;
-      BankTemp@5157813 : TEMPORARY Record 5157999;
-      AnalysisSetup@5157808 : Record 5157882;
-      OPPLicenseInfo@5157820 : Codeunit 5158000;
-      OPPAnalysisTools@5157824 : Codeunit 5157882;
-      FiscalEndDate@5157807 : Date;
-      TaxSetupRead@5157803 : Boolean;
-      Collected@5157802 : Boolean;
 
+    [External]
     PROCEDURE OpenSchedule@1(VAR CurrentSchedName@1000 : Code[10];VAR AccSchedLine@1001 : Record 85);
     BEGIN
       CheckTemplateAndSetFilter(CurrentSchedName,AccSchedLine);
     END;
 
+    [External]
     PROCEDURE OpenAndCheckSchedule@57(VAR CurrentSchedName@1000 : Code[10];VAR AccSchedLine@1001 : Record 85);
     VAR
       GeneralLedgerSetup@1002 : Record 98;
@@ -99,10 +89,6 @@
       AccSchedLine.FILTERGROUP(2);
       AccSchedLine.SETRANGE("Schedule Name",CurrentSchedName);
       AccSchedLine.FILTERGROUP(0);
-      // gbedv BM -------------------------------------------------- BEGIN
-      IF OPPLicenseInfo.IsAnalysis THEN
-        CollectAccounts;
-      // gbedv BM -------------------------------------------------- END
     END;
 
     LOCAL PROCEDURE CheckTemplateName@2(VAR CurrentSchedName@1000 : Code[10]);
@@ -121,6 +107,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE CheckName@3(CurrentSchedName@1000 : Code[10]);
     VAR
       AccSchedName@1001 : Record 84;
@@ -128,6 +115,7 @@
       AccSchedName.GET(CurrentSchedName);
     END;
 
+    [External]
     PROCEDURE SetName@4(CurrentSchedName@1000 : Code[10];VAR AccSchedLine@1001 : Record 85);
     BEGIN
       AccSchedLine.FILTERGROUP(2);
@@ -136,6 +124,7 @@
       IF AccSchedLine.FIND('-') THEN;
     END;
 
+    [External]
     PROCEDURE LookupName@5(CurrentSchedName@1000 : Code[10];VAR EntrdSchedName@1001 : Text[10]) : Boolean;
     VAR
       AccSchedName@1002 : Record 84;
@@ -148,6 +137,7 @@
       EXIT(TRUE);
     END;
 
+    [External]
     PROCEDURE OpenColumns@16(VAR CurrentColumnName@1000 : Code[10];VAR ColumnLayout@1001 : Record 334);
     BEGIN
       CheckColumnTemplateName(CurrentColumnName);
@@ -172,6 +162,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE CheckColumnName@14(CurrentColumnName@1000 : Code[10]);
     VAR
       ColumnLayoutName@1001 : Record 333;
@@ -179,6 +170,7 @@
       ColumnLayoutName.GET(CurrentColumnName);
     END;
 
+    [External]
     PROCEDURE SetColumnName@13(CurrentColumnName@1000 : Code[10];VAR ColumnLayout@1001 : Record 334);
     BEGIN
       ColumnLayout.RESET;
@@ -187,6 +179,7 @@
       ColumnLayout.FILTERGROUP(0);
     END;
 
+    [External]
     PROCEDURE CopyColumnsToTemp@21(NewColumnName@1000 : Code[10];VAR TempColumnLayout@1001 : Record 334);
     VAR
       ColumnLayout@1002 : Record 334;
@@ -199,11 +192,9 @@
           TempColumnLayout.INSERT;
         UNTIL ColumnLayout.NEXT = 0;
       IF TempColumnLayout.FIND('-') THEN;
-      // gbedv BM -------------------------------------------------- BEGIN
-      CollectAccounts;
-      // gbedv BM -------------------------------------------------- END
     END;
 
+    [External]
     PROCEDURE LookupColumnName@11(CurrentColumnName@1000 : Code[10];VAR EntrdColumnName@1001 : Text[10]) : Boolean;
     VAR
       ColumnLayoutName@1002 : Record 333;
@@ -216,6 +207,7 @@
       EXIT(TRUE);
     END;
 
+    [External]
     PROCEDURE CheckAnalysisView@36(CurrentSchedName@1000 : Code[10];CurrentColumnName@1001 : Code[10];TestColumnName@1002 : Boolean);
     VAR
       ColumnLayout2@1003 : Record 334;
@@ -265,6 +257,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE FindFiscalYear@10(BalanceDate@1000 : Date) : Date;
     VAR
       AccountingPeriod@1001 : Record 50;
@@ -445,6 +438,7 @@
         AccSchedLine,ColumnLayout);
     END;
 
+    [Internal]
     PROCEDURE CalcCell@8(VAR AccSchedLine@1000 : Record 85;VAR ColumnLayout@1001 : Record 334;CalcAddCurr@1002 : Boolean) : Decimal;
     VAR
       Result@1003 : Decimal;
@@ -461,9 +455,6 @@
       CallingAccSchedLineID := AccSchedLine."Line No.";
       CallingColumnLayoutID := ColumnLayout."Line No.";
 
-      // gbedv BM -------------------------------------------------- BEGIN
-      FiscalEndDate := FindEndOfFiscalYear(StartDate);
-      // gbedv BM -------------------------------------------------- END
       IF (OldAccSchedLineFilters <> AccSchedLine.GETFILTERS) OR
          (OldColumnLayoutFilters <> ColumnLayout.GETFILTERS) OR
          (OldAccSchedLineName <> AccSchedLine."Schedule Name") OR
@@ -504,6 +495,8 @@
       END;
       IF AccSchedLine."Show Opposite Sign" THEN
         Result := -Result;
+
+      OnBeforeCalcCellExit(AccountScheduleLine,ColumnLayout,CalcAddCurr,Result);
       EXIT(Result);
     END;
 
@@ -513,18 +506,9 @@
       CostType@1005 : Record 1103;
       CFAccount@1003 : Record 841;
       Result@1015 : Decimal;
-      "+++OPplus+++"@5157806 : Integer;
-      Result4@5157802 : Decimal;
     BEGIN
       Result := 0;
-      // gbedv BM -------------------------------------------------- BEGIN
-      Result4 := 0;
-      GetTaxSetup;
-      FiscalEndDate := FindEndOfFiscalYear(StartDate);
-      // IF AccSchedLine.Totaling <> '' THEN // Original Navision Standard Code
-      IF (AccSchedLine."Ext. Totaling" <> '') OR
-         (AccSchedLine.Totaling <> '') THEN
-      // gbedv BM -------------------------------------------------- END
+      IF AccSchedLine.Totaling <> '' THEN
         IF AccSchedCellValue.GET(AccSchedLine."Line No.",ColumnLayout."Line No.") THEN BEGIN
           Result := AccSchedCellValue.Value;
           DivisionError := DivisionError OR AccSchedCellValue."Has Error";
@@ -546,21 +530,14 @@
                 Result := 0;
                 PeriodError := TRUE;
               END ELSE BEGIN
-                // gbedv BM -------------------------------------------------- BEGIN
-                IF (AccSchedLine."Totaling Type" IN
-                   [AccSchedLine."Totaling Type"::"Posting Accounts",AccSchedLine."Totaling Type"::"Total Accounts"]) OR
-                   (AccSchedLine."Ext. Totaling Type" > 0)
-                // gbedv BM -------------------------------------------------- END
+                IF AccSchedLine."Totaling Type" IN
+                   [AccSchedLine."Totaling Type"::"Posting Accounts",AccSchedLine."Totaling Type"::"Total Accounts"]
                 THEN BEGIN
                   AccSchedLine.COPYFILTERS(AccountScheduleLine);
                   SetGLAccRowFilters(GLAcc,AccSchedLine);
                   SetGLAccColumnFilters(GLAcc,AccSchedLine,ColumnLayout);
                   IF (AccSchedLine."Totaling Type" = AccSchedLine."Totaling Type"::"Posting Accounts") AND
                      (STRLEN(AccSchedLine.Totaling) <= MAXSTRLEN(GLAcc.Totaling)) AND (STRPOS(AccSchedLine.Totaling,'*') = 0)
-                     // gbedv BM -------------------------------------------------- BEGIN
-                     AND (AccSchedLine."Balance Position" = AccSchedLine."Balance Position"::" ")
-                     AND (AccSchedLine."Ext. Totaling Type" = 0)
-                     // gbedv BM -------------------------------------------------- END
                   THEN BEGIN
                     GLAcc."Account Type" := GLAcc."Account Type"::Total;
                     GLAcc.Totaling := AccSchedLine.Totaling;
@@ -568,11 +545,6 @@
                   END ELSE
                     IF GLAcc.FIND('-') THEN
                       REPEAT
-                        // gbedv BM -------------------------------------------------- BEGIN
-                        IF AccSchedLine."Balance Position" <> AccSchedLine."Balance Position"::" " THEN
-                          ExtCalcGlacc(AccSchedLine,ColumnLayout,CalcAddCurr,GLAcc,Result,Result4)
-                        ELSE
-                        // gbedv BM -------------------------------------------------- END
                         Result := Result + CalcGLAcc(GLAcc,AccSchedLine,ColumnLayout,CalcAddCurr);
                       UNTIL GLAcc.NEXT = 0;
                 END;
@@ -618,10 +590,6 @@
                 END;
               END;
 
-          // gbedv BM -------------------------------------------------- BEGIN
-          IF OPPLicenseInfo.IsAnalysis THEN
-            AnalysisSetup.UpdateAccLine(AccSchedLine,Result4,Result);
-          // gbedv BM -------------------------------------------------- END
           AccSchedCellValue."Row No." := AccSchedLine."Line No.";
           AccSchedCellValue."Column No." := ColumnLayout."Line No.";
           AccSchedCellValue.Value := Result;
@@ -689,6 +657,7 @@
                   SETFILTER("Global Dimension 2 Code",GetDimTotalingFilter(2,ColumnLayout."Dimension 2 Totaling"));
                   SETFILTER("Business Unit Code",ColumnLayout."Business Unit Totaling");
                   FILTERGROUP(0);
+                  OnBeforeTestBalance(GLAcc,AccSchedName,AccSchedLine,ColumnLayout,AmountType,ColValue,CalcAddCurr,TestBalance);
                   CASE AmountType OF
                     AmountType::"Net Amount":
                       BEGIN
@@ -1019,6 +988,7 @@
       EXIT(ColValue);
     END;
 
+    [External]
     PROCEDURE SetGLAccRowFilters@17(VAR GLAcc@1000 : Record 15;VAR AccSchedLine2@1001 : Record 85);
     BEGIN
       WITH AccSchedLine2 DO
@@ -1034,12 +1004,9 @@
               GLAcc.SETFILTER("Account Type",'<>%1',GLAcc."Account Type"::Posting);
             END;
         END;
-      // gbedv BM -------------------------------------------------- BEGIN
-      IF OPPLicenseInfo.IsAnalysis THEN
-        OPPAnalysisTools.SetGLAccRowFilter(GLAcc,AccSchedLine2);
-      // gbedv BM -------------------------------------------------- END
     END;
 
+    [External]
     PROCEDURE SetCFAccRowFilter@817(VAR CFAccount@1000 : Record 841;VAR AccSchedLine2@1001 : Record 85);
     BEGIN
       WITH AccSchedLine2 DO BEGIN
@@ -1060,6 +1027,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE SetGLAccColumnFilters@20(VAR GLAcc@1000 : Record 15;AccSchedLine2@1005 : Record 85;VAR ColumnLayout@1001 : Record 334);
     VAR
       FromDate@1002 : Date;
@@ -1124,6 +1092,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE SetCFAccColumnFilter@38(VAR CFAccount@1000 : Record 841;AccSchedLine2@1005 : Record 85;VAR ColumnLayout2@1001 : Record 334);
     VAR
       FromDate@1002 : Date;
@@ -1330,6 +1299,7 @@
       EXIT(Result);
     END;
 
+    [External]
     PROCEDURE FormatCellAsText@24(VAR ColumnLayout2@1000 : Record 334;Value@1001 : Decimal;CalcAddCurr@1002 : Boolean) : Text[30];
     VAR
       ValueAsText@1003 : Text[30];
@@ -1345,11 +1315,13 @@
       EXIT(ValueAsText);
     END;
 
+    [External]
     PROCEDURE GetDivisionError@18() : Boolean;
     BEGIN
       EXIT(DivisionError);
     END;
 
+    [External]
     PROCEDURE GetPeriodError@31() : Boolean;
     BEGIN
       EXIT(PeriodError);
@@ -1372,6 +1344,7 @@
           STRSUBSTNO(Text019,ColumnLayout."Column No.",ColumnLayout."Line No.",ColumnLayout.Formula)));
     END;
 
+    [External]
     PROCEDURE InsertGLAccounts@12(VAR AccSchedLine@1000 : Record 85);
     VAR
       GLAcc@1001 : Record 15;
@@ -1412,6 +1385,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE InsertCFAccounts@47(VAR AccSchedLine@1000 : Record 85);
     VAR
       CashFlowAcc@1001 : Record 841;
@@ -1450,6 +1424,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE InsertCostTypes@43(VAR AccSchedLine@1000 : Record 85);
     VAR
       CostType@1001 : Record 1103;
@@ -1501,11 +1476,13 @@
           CurrExchRate.ExchangeRate(WORKDATE,GLSetup."Additional Reporting Currency")));
     END;
 
+    [External]
     PROCEDURE SetAccSchedName@22(VAR NewAccSchedName@1000 : Record 84);
     BEGIN
       AccSchedName := NewAccSchedName;
     END;
 
+    [External]
     PROCEDURE GetDimTotalingFilter@32(DimNo@1001 : Integer;DimTotaling@1000 : Text[250]) : Text[1024];
     VAR
       DimTotaling2@1002 : Text[250];
@@ -1733,6 +1710,7 @@
       EXIT(ColValue);
     END;
 
+    [External]
     PROCEDURE SetCostTypeRowFilters@37(VAR CostType@1000 : Record 1103;VAR AccSchedLine2@1001 : Record 85;VAR ColumnLayout@1002 : Record 334);
     BEGIN
       WITH AccSchedLine2 DO BEGIN
@@ -1756,6 +1734,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE SetCostTypeColumnFilters@838(VAR CostType@1000 : Record 1103;AccSchedLine2@1001 : Record 85;VAR ColumnLayout@1002 : Record 334);
     VAR
       FromDate@1003 : Date;
@@ -1844,6 +1823,7 @@
         (AccSchedLine.GETFILTER("Cost Object Filter") <> ''));
     END;
 
+    [External]
     PROCEDURE CalcColumnDates@41(ColumnLayout@1003 : Record 334;VAR FromDate@1001 : Date;VAR ToDate@1002 : Date;VAR FiscalStartDate2@1005 : Date);
     VAR
       ComparisonDateFormula@1004 : DateFormula;
@@ -1890,6 +1870,7 @@
         UNTIL (I <= AccSchedLineNo) OR (AccSchedLine.NEXT(-1) = 0);
     END;
 
+    [External]
     PROCEDURE SetStartDateEndDate@50(NewStartDate@1000 : Date;NewEndDate@1001 : Date);
     BEGIN
       StartDate := NewStartDate;
@@ -1910,6 +1891,7 @@
       EXIT(FALSE);
     END;
 
+    [External]
     PROCEDURE DrillDown@52(TempColumnLayout@1001 : TEMPORARY Record 334;VAR AccScheduleLine@1000 : Record 85;PeriodLength@1002 : Option);
     VAR
       AccScheduleOverview@1003 : Page 490;
@@ -1935,9 +1917,6 @@
         END;
 
         IF Totaling = '' THEN
-        // gbedv BM -------------------------------------------------- BEGIN
-        IF "Ext. Totaling" = '' THEN
-        // gbedv BM -------------------------------------------------- END
           EXIT;
 
         IF "Totaling Type" IN ["Totaling Type"::"Cash Flow Entry Accounts","Totaling Type"::"Cash Flow Total Accounts"] THEN
@@ -1947,6 +1926,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE DrillDownFromOverviewPage@54(TempColumnLayout@1001 : TEMPORARY Record 334;VAR AccScheduleLine@1000 : Record 85;PeriodLength@1002 : Option);
     BEGIN
       WITH AccScheduleLine DO BEGIN
@@ -2073,6 +2053,7 @@
       END;
     END;
 
+    [Internal]
     PROCEDURE FindPeriod@48(VAR AccScheduleLine@1004 : Record 85;SearchText@1003 : Text[3];PeriodType@1000 : 'Day,Week,Month,Quarter,Year,Accounting Period');
     VAR
       Calendar@1002 : Record 2000000007;
@@ -2092,6 +2073,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE CalcFieldError@53(VAR ErrorType@1002 : 'None,Division by Zero,Period Error,Both';RowNo@1000 : Integer;ColumnNo@1001 : Integer);
     BEGIN
       AccSchedCellValue.SETRANGE("Row No.",RowNo);
@@ -2111,6 +2093,7 @@
       AccSchedCellValue.SETRANGE("Column No.");
     END;
 
+    [External]
     PROCEDURE ForceRecalculate@55(NewRecalculate@1000 : Boolean);
     BEGIN
       Recalculate := NewRecalculate;
@@ -2129,752 +2112,17 @@
       EXIT(0);
     END;
 
-    PROCEDURE "++++OPplus++++"@5157807();
+    [Integration]
+    LOCAL PROCEDURE OnBeforeCalcCellExit@58(VAR AccSchedLine@1002 : Record 85;VAR ColumnLayout@1001 : Record 334;CalcAddCurr@1000 : Boolean;VAR Result@1003 : Decimal);
     BEGIN
     END;
 
-    PROCEDURE GetTaxSetup@5157802();
+    [Integration]
+    LOCAL PROCEDURE OnBeforeTestBalance@59(GLAccount@1000 : Record 15;VAR AccScheduleName@1003 : Record 84;VAR AccScheduleLine@1001 : Record 85;VAR ColumnLayout@1002 : Record 334;AmountType@1004 : Integer;ColValue@1005 : Decimal;CalcAddCurr@1006 : Boolean;VAR TestBalance@1007 : Boolean);
     BEGIN
-      // gbedv BM ------------------------------------------------- BEGIN
-      IF NOT TaxSetupRead THEN BEGIN
-        IF OPPLicenseInfo.IsAnalysis THEN
-          AnalysisSetup.GET;
-      END;
-      TaxSetupRead := TRUE;
-      // gbedv BM ------------------------------------------------- END
-    END;
-
-    PROCEDURE CollectAccounts@5157805();
-    VAR
-      CustPostGrp@5157804 : Record 92;
-      VendPostGrp@5157803 : Record 93;
-      BankPostGrp@5157802 : Record 277;
-    BEGIN
-      // gbedv BM ------------------------------------------------- BEGIN
-      // Collect all Receivables and Payables
-      IF NOT OPPLicenseInfo.IsAnalysis THEN
-        EXIT;
-      IF Collected THEN
-        EXIT;
-      IF CustPostGrp.FINDSET(FALSE,FALSE) THEN
-        REPEAT
-          RPAccountTemp."No." := CustPostGrp."Receivables Account";
-          RPAccountTemp.Code1 := CustPostGrp.Code;
-          RPAccountTemp.Text1 := CustPostGrp.TABLECAPTION;
-          IF RPAccountTemp.INSERT THEN;
-        UNTIL CustPostGrp.NEXT = 0;
-      IF VendPostGrp.FINDSET(FALSE,FALSE) THEN
-        REPEAT
-          RPAccountTemp."No." := VendPostGrp."Payables Account";
-          RPAccountTemp.Code1 := VendPostGrp.Code;
-          RPAccountTemp.Text1 := VendPostGrp.TABLECAPTION;
-          IF RPAccountTemp.INSERT THEN;
-        UNTIL VendPostGrp.NEXT = 0;
-      IF BankPostGrp.FINDSET(FALSE,FALSE) THEN
-        REPEAT
-          RPAccountTemp."No." := BankPostGrp."G/L Bank Account No.";
-          RPAccountTemp.Code1 := BankPostGrp.Code;
-          RPAccountTemp.Text1 := BankPostGrp.TABLECAPTION;
-          IF RPAccountTemp.INSERT THEN;
-        UNTIL BankPostGrp.NEXT = 0;
-      Collected := TRUE;
-      // gbedv BM ------------------------------------------------- END
-    END;
-
-    LOCAL PROCEDURE CalcRPAcc@5157804(VAR GLAcc@5157807 : Record 15;VAR AccSchedLine@5157806 : Record 85;VAR ColumnLayout@5157805 : Record 334;CalcAddCurr@5157804 : Boolean;EndDate@5157816 : Date;VAR RPAccountTemp@5157817 : TEMPORARY Record 5157999) ColValue@5157810 : Decimal;
-    VAR
-      GLAcc2@5157808 : Record 15;
-      GLEntryQuery@5157826 : Query 5157894;
-      UseBusUnitFilter@5157803 : Boolean;
-      UseDimFilter@5157802 : Boolean;
-      CustAmtTemp@5157815 : TEMPORARY Record 5157999;
-      VendAmtTemp@5157814 : TEMPORARY Record 5157999;
-      BankAmtTemp@5157813 : TEMPORARY Record 5157999;
-      GLAmtTemp@5157811 : TEMPORARY Record 5157999;
-      LastDate@5157821 : Date;
-      FirstDate@5157822 : Date;
-      Customer@5157823 : Record 18;
-      Vendor@5157824 : Record 23;
-      Bank@5157825 : Record 270;
-      AccountNo@5157827 : Code[20];
-    BEGIN
-      // gbedv BM ------------------------------------------------- BEGIN
-      IF NOT OPPLicenseInfo.IsAnalysis THEN
-        EXIT;
-      ColValue := 0;
-      IF AccSchedName.Name <> AccSchedLine."Schedule Name" THEN
-        AccSchedName.GET(AccSchedLine."Schedule Name");
-      GetTaxSetup;
-      IF AccSchedLine."Balance Position" <> AccSchedLine."Balance Position"::" " THEN BEGIN
-        IF AccSchedName."Assets/Liab. Calc. Type" = 0 THEN
-          AnalysisSetup.TESTFIELD("Assets/Liab. Calc. Type")
-        ELSE
-          AnalysisSetup."Assets/Liab. Calc. Type" := AccSchedName."Assets/Liab. Calc. Type";
-        AnalysisSetup.TESTFIELD("Assets/Liab. Calc. Type");
-
-        IF AnalysisSetup."Assets/Liab. Calc. Type" = AnalysisSetup."Assets/Liab. Calc. Type"::MaxDate THEN
-          LastDate := EndDate
-        ELSE IF AnalysisSetup."Assets/Liab. Calc. Type" = AnalysisSetup."Assets/Liab. Calc. Type"::EOFY THEN
-          LastDate := FiscalEndDate
-        ELSE IF AnalysisSetup."Assets/Liab. Calc. Type" = AnalysisSetup."Assets/Liab. Calc. Type"::Value THEN BEGIN
-          LastDate := GLAcc.GETRANGEMAX("Date Filter");
-          FirstDate := GLAcc.GETRANGEMIN("Date Filter");
-        END;
-      END;
-
-      GLAmtTemp.RESET;
-      CustAmtTemp.RESET;
-      VendAmtTemp.RESET;
-      BankAmtTemp.RESET;
-      GLAmtTemp.DELETEALL;
-      CustAmtTemp.DELETEALL;
-      VendAmtTemp.DELETEALL;
-      BankAmtTemp.DELETEALL;
-
-      // Net Change and EndBalance are stored in temp. Tables of type Customer
-      // in fields Amount and Budgeted Amt.
-      UseBusUnitFilter := (AccSchedLine.GETFILTER("Business Unit Filter") <> '') OR (ColumnLayout."Business Unit Totaling" <> '');
-      UseDimFilter := HasDimFilter(AccSchedLine,ColumnLayout);
-      WITH GLEntryQuery DO BEGIN
-        IF GLAcc.Totaling = '' THEN
-          SETRANGE(G_L_Account_No_Filter,GLAcc."No.")
-        ELSE
-          SETFILTER(G_L_Account_No_Filter,GLAcc.Totaling);
-        SETFILTER(GLEntryQuery.Posting_Date_Filter,GLAcc.GETFILTER("Date Filter"));
-        IF UseBusUnitFilter THEN
-          SETFILTER(Business_Unit_Code_Filter,AccSchedLine.GETFILTER("Business Unit Filter"));
-        IF UseDimFilter THEN BEGIN
-          SETFILTER(Global_Dimension_1_Code_Filter,'%1|%2',AccSchedLine.GETFILTER("Dimension 1 Filter"),GetDimTotalingFilter(1,AccSchedLine."Dimension 1 Totaling"));
-          SETFILTER(Global_Dimension_2_Code_Filter,'%1|%2',AccSchedLine.GETFILTER("Dimension 2 Filter"),GetDimTotalingFilter(2,AccSchedLine."Dimension 2 Totaling"));
-        END;
-        ColValue := 0;
-        GLEntryQuery.OPEN;
-        WHILE GLEntryQuery.READ DO BEGIN
-          CustAmtTemp.INIT;
-          VendAmtTemp.INIT;
-          BankAmtTemp.INIT;
-          GLAmtTemp.INIT;
-          AccountNo := Source_No;
-          IF AccountNo <> '' THEN BEGIN
-            IF Source_Type = Source_Type::Customer THEN BEGIN
-              IF NOT CustAmtTemp.GET(AccountNo) THEN
-                IF NOT Customer.GET(AccountNo) THEN
-                  AccountNo := '';
-            END ELSE IF Source_Type = Source_Type::Vendor THEN BEGIN
-              IF NOT VendAmtTemp.GET(AccountNo) THEN
-                IF NOT Vendor.GET(AccountNo) THEN
-                  AccountNo := '';
-            END ELSE IF Source_Type = Source_Type::"Bank Account" THEN BEGIN
-              IF NOT BankAmtTemp.GET(AccountNo) THEN
-                IF NOT Bank.GET(AccountNo) THEN
-                  AccountNo := '';
-            END ELSE
-              AccountNo := '';
-          END;
-          CASE ColumnLayout."Amount Type" OF
-            ColumnLayout."Amount Type"::"Net Amount" :
-              BEGIN
-                IF CalcAddCurr THEN
-                  ColValue := Sum_Additional_Currency_Amount
-                ELSE
-                  ColValue := Sum_Amount;
-                END;
-            ColumnLayout."Amount Type"::"Debit Amount" :
-              BEGIN
-                IF CalcAddCurr THEN
-                  ColValue := Sum_Add_Currency_Debit_Amount
-                ELSE
-                  ColValue := Sum_Debit_Amount;
-              END;
-            ColumnLayout."Amount Type"::"Credit Amount" :
-              BEGIN
-                IF CalcAddCurr THEN
-                  ColValue := Sum_Add_Currency_Credit_Amount
-                ELSE
-                  ColValue := Sum_Credit_Amount;
-              END;
-          END;
-          IF AccountNo = '' THEN BEGIN
-            IF NOT GLAmtTemp.GET(G_L_Account_No) THEN BEGIN
-              GLAmtTemp."No." := G_L_Account_No;
-              GLAmtTemp.INSERT;
-              IF AnalysisSetup."Assets/Liab. Calc. Type" <> AnalysisSetup."Assets/Liab. Calc. Type"::Value THEN BEGIN
-                GLAcc2.GET(G_L_Account_No);
-                IF AnalysisSetup."Assets/Liab. Calc. Type" = AnalysisSetup."Assets/Liab. Calc. Type"::MaxDate THEN BEGIN
-                  GLAcc2.SETRANGE("Date Filter",0D,EndDate);
-                  GLAcc2.CALCFIELDS("Net Change");
-                  GLAmtTemp.Dec1 := GLAcc2."Net Change";
-                END ELSE IF AnalysisSetup."Assets/Liab. Calc. Type" = AnalysisSetup."Assets/Liab. Calc. Type"::EOFY THEN BEGIN
-                  GLAcc2.SETRANGE("Date Filter",0D,FiscalEndDate);
-                  GLAcc2.CALCFIELDS("Net Change");
-                  GLAmtTemp.Dec1 := GLAcc2."Net Change";
-                END;
-              END;
-            END;
-            GLAmtTemp.Dec2 := GLAmtTemp.Dec2 + ColValue;
-            GLAmtTemp.MODIFY;
-          END ELSE IF Source_Type = Source_Type::Customer THEN BEGIN
-            IF NOT CustAmtTemp.GET(AccountNo) THEN BEGIN
-              CustAmtTemp."No." := AccountNo;
-              CustAmtTemp.INSERT;
-              IF AnalysisSetup."Assets/Liab. Calc. Type" <> AnalysisSetup."Assets/Liab. Calc. Type"::Value THEN BEGIN
-                Customer.GET(AccountNo);
-                IF AnalysisSetup."Assets/Liab. Calc. Type" = AnalysisSetup."Assets/Liab. Calc. Type"::MaxDate THEN BEGIN
-                  Customer.SETRANGE("Date Filter",0D,EndDate);
-                  Customer.CALCFIELDS("Net Change (LCY)");
-                  CustAmtTemp.Dec1 := Customer."Net Change (LCY)";
-                END ELSE IF AnalysisSetup."Assets/Liab. Calc. Type" = AnalysisSetup."Assets/Liab. Calc. Type"::EOFY THEN BEGIN
-                  Customer.SETRANGE("Date Filter",0D,FiscalEndDate);
-                  Customer.CALCFIELDS("Net Change (LCY)");
-                  CustAmtTemp.Dec1 := Customer."Net Change (LCY)";
-                END;
-              END;
-            END;
-            CustAmtTemp.Dec2 := CustAmtTemp.Dec2 + ColValue;
-            CustAmtTemp.MODIFY;
-          END ELSE IF Source_Type = Source_Type::Vendor THEN BEGIN
-            IF NOT VendAmtTemp.GET(AccountNo) THEN BEGIN
-              VendAmtTemp."No." := AccountNo;
-              VendAmtTemp.INSERT;
-              IF AnalysisSetup."Assets/Liab. Calc. Type" <> AnalysisSetup."Assets/Liab. Calc. Type"::Value THEN BEGIN
-                Vendor.GET(AccountNo);
-                IF AnalysisSetup."Assets/Liab. Calc. Type" = AnalysisSetup."Assets/Liab. Calc. Type"::MaxDate THEN BEGIN
-                  Vendor.SETRANGE("Date Filter",0D,EndDate);
-                  Vendor.CALCFIELDS("Net Change (LCY)");
-                  VendAmtTemp.Dec1 := -Vendor."Net Change (LCY)";
-                END ELSE IF AnalysisSetup."Assets/Liab. Calc. Type" = AnalysisSetup."Assets/Liab. Calc. Type"::EOFY THEN BEGIN
-                  Vendor.SETRANGE("Date Filter",0D,FiscalEndDate);
-                  Vendor.CALCFIELDS("Net Change (LCY)");
-                  VendAmtTemp.Dec1 := -Vendor."Net Change (LCY)";
-                END;
-              END;
-            END;
-            VendAmtTemp.Dec2 := VendAmtTemp.Dec2 + ColValue;
-            VendAmtTemp.MODIFY;
-          END ELSE IF Source_Type = Source_Type::"Bank Account" THEN BEGIN
-            IF NOT BankAmtTemp.GET(AccountNo) THEN BEGIN
-              BankAmtTemp."No." := AccountNo;
-              BankAmtTemp.INSERT;
-              IF AnalysisSetup."Assets/Liab. Calc. Type" <> AnalysisSetup."Assets/Liab. Calc. Type"::Value THEN BEGIN
-                Bank.GET(AccountNo);
-                IF AnalysisSetup."Assets/Liab. Calc. Type" = AnalysisSetup."Assets/Liab. Calc. Type"::MaxDate THEN BEGIN
-                  Bank.SETRANGE("Date Filter",0D,EndDate);
-                  Bank.CALCFIELDS("Net Change (LCY)");
-                  BankAmtTemp.Dec1 := Bank."Net Change (LCY)";
-                END ELSE IF AnalysisSetup."Assets/Liab. Calc. Type" = AnalysisSetup."Assets/Liab. Calc. Type"::EOFY THEN BEGIN
-                  Bank.SETRANGE("Date Filter",0D,FiscalEndDate);
-                  Bank.CALCFIELDS("Net Change (LCY)");
-                  BankAmtTemp.Dec1 := Bank."Net Change (LCY)";
-                END;
-              END;
-            END;
-            BankAmtTemp.Dec2 := BankAmtTemp.Dec2 + ColValue;
-            BankAmtTemp.MODIFY;
-          END;
-        END;
-      END;
-
-      // cumulate all temp. values
-      ColValue := 0;
-      GLAmtTemp.RESET;
-      CustAmtTemp.RESET;
-      VendAmtTemp.RESET;
-      BankAmtTemp.RESET;
-
-      WITH GLAmtTemp DO
-        IF FINDSET(FALSE,FALSE) THEN
-          REPEAT
-            IF NOT GLAccTemp.GET(GLAmtTemp."No.") THEN BEGIN
-              GLAccTemp."No." := GLAmtTemp."No.";
-              GLAccTemp.Bool1 := TRUE;
-              GLAccTemp.INSERT;
-            END;
-            IF AnalysisSetup."Assets/Liab. Calc. Type" = AnalysisSetup."Assets/Liab. Calc. Type"::Value THEN BEGIN
-              IF AccSchedLine."Balance Position" IN
-                 [AccSchedLine."Balance Position"::"Assets Each",AccSchedLine."Balance Position"::"Assets Group"]
-              THEN BEGIN
-                IF Dec2 > 0 THEN BEGIN
-                  ColValue := ColValue + Dec2;
-                  GLAccTemp.Bool1 := FALSE;
-                  GLAccTemp.MODIFY;
-                END;
-              END;
-              IF AccSchedLine."Balance Position" IN
-                 [AccSchedLine."Balance Position"::"Liabilities Each",AccSchedLine."Balance Position"::"Liabilities Group"]
-              THEN BEGIN
-                IF Dec2 < 0 THEN BEGIN
-                  ColValue := ColValue + Dec2;
-                  GLAccTemp.Bool1 := FALSE;
-                  GLAccTemp.MODIFY;
-                END;
-              END;
-            END ELSE BEGIN
-              IF AccSchedLine."Balance Position" IN
-                 [AccSchedLine."Balance Position"::"Assets Each",AccSchedLine."Balance Position"::"Assets Group"]
-              THEN BEGIN
-                IF Dec1 > 0 THEN BEGIN
-                  ColValue := ColValue + Dec2;
-                  GLAccTemp.Bool1 := FALSE;
-                  GLAccTemp.MODIFY;
-                END;
-              END;
-              IF AccSchedLine."Balance Position" IN
-                 [AccSchedLine."Balance Position"::"Liabilities Each",AccSchedLine."Balance Position"::"Liabilities Group"]
-              THEN BEGIN
-                IF Dec1 < 0 THEN BEGIN
-                  ColValue := ColValue + Dec2;
-                  GLAccTemp.Bool1 := FALSE;
-                  GLAccTemp.MODIFY;
-                END;
-              END;
-            END;
-          UNTIL NEXT = 0;
-
-      WITH CustAmtTemp DO
-        IF FINDSET(FALSE,FALSE) THEN
-          REPEAT
-            IF NOT CustTemp.GET(CustAmtTemp."No.") THEN BEGIN
-              CustTemp."No." := CustAmtTemp."No.";
-              CustTemp.Bool1 := TRUE;
-              CustTemp.INSERT;
-            END;
-            IF AnalysisSetup."Assets/Liab. Calc. Type" = AnalysisSetup."Assets/Liab. Calc. Type"::Value THEN BEGIN
-              IF AccSchedLine."Balance Position" IN
-                 [AccSchedLine."Balance Position"::"Assets Each",AccSchedLine."Balance Position"::"Assets Group"]
-              THEN BEGIN
-                IF Dec2 > 0 THEN BEGIN
-                  ColValue := ColValue + Dec2;
-                  CustTemp.Bool1 := FALSE;
-                  CustTemp.MODIFY;
-                END;
-              END;
-              IF AccSchedLine."Balance Position" IN
-                 [AccSchedLine."Balance Position"::"Liabilities Each",AccSchedLine."Balance Position"::"Liabilities Group"]
-              THEN BEGIN
-                IF Dec2 < 0 THEN BEGIN
-                  ColValue := ColValue + Dec2;
-                  CustTemp.Bool1 := FALSE;
-                  CustTemp.MODIFY;
-                END;
-              END;
-            END ELSE BEGIN
-              IF AccSchedLine."Balance Position" IN
-                 [AccSchedLine."Balance Position"::"Assets Each",AccSchedLine."Balance Position"::"Assets Group"]
-              THEN BEGIN
-                IF Dec1 >= 0 THEN BEGIN
-                  ColValue := ColValue + Dec2;
-                  CustTemp.Bool1 := FALSE;
-                  CustTemp.MODIFY;
-                END;
-              END;
-              IF AccSchedLine."Balance Position" IN
-                 [AccSchedLine."Balance Position"::"Liabilities Each",AccSchedLine."Balance Position"::"Liabilities Group"]
-              THEN BEGIN
-                IF Dec1 < 0 THEN BEGIN
-                  ColValue := ColValue + Dec2;
-                  CustTemp.Bool1 := FALSE;
-                  CustTemp.MODIFY;
-                END;
-              END;
-            END;
-          UNTIL NEXT = 0;
-
-      WITH VendAmtTemp DO
-        IF FINDSET(FALSE,FALSE) THEN
-          REPEAT
-            IF NOT VendTemp.GET(VendAmtTemp."No.") THEN BEGIN
-              VendTemp."No." := VendAmtTemp."No.";
-              VendTemp.Bool1 := TRUE;
-              VendTemp.INSERT;
-            END;
-            IF AnalysisSetup."Assets/Liab. Calc. Type" = AnalysisSetup."Assets/Liab. Calc. Type"::Value THEN BEGIN
-              IF AccSchedLine."Balance Position" IN
-                 [AccSchedLine."Balance Position"::"Assets Each",AccSchedLine."Balance Position"::"Assets Group"]
-              THEN BEGIN
-                IF Dec2 > 0 THEN BEGIN
-                  ColValue := ColValue + Dec2;
-                  VendTemp.Bool1 := FALSE;
-                  VendTemp.MODIFY;
-                END;
-              END;
-              IF AccSchedLine."Balance Position" IN
-                 [AccSchedLine."Balance Position"::"Liabilities Each",AccSchedLine."Balance Position"::"Liabilities Group"]
-              THEN BEGIN
-                IF Dec2 < 0 THEN BEGIN
-                  ColValue := ColValue + Dec2;
-                  VendTemp.Bool1 := FALSE;
-                  VendTemp.MODIFY;
-                END;
-              END;
-            END ELSE BEGIN
-              IF AccSchedLine."Balance Position" IN
-                 [AccSchedLine."Balance Position"::"Assets Each",AccSchedLine."Balance Position"::"Assets Group"]
-              THEN BEGIN
-                IF Dec1 > 0 THEN BEGIN
-                  ColValue := ColValue + Dec2;
-                  VendTemp.Bool1 := FALSE;
-                  VendTemp.MODIFY;
-                END;
-              END;
-              IF AccSchedLine."Balance Position" IN
-                 [AccSchedLine."Balance Position"::"Liabilities Each",AccSchedLine."Balance Position"::"Liabilities Group"]
-              THEN BEGIN
-                IF Dec1 <= 0 THEN BEGIN
-                  ColValue := ColValue + Dec2;
-                  VendTemp.Bool1 := FALSE;
-                  VendTemp.MODIFY;
-                END;
-              END;
-            END;
-          UNTIL NEXT = 0;
-
-      WITH BankAmtTemp DO
-        IF FINDSET(FALSE,FALSE) THEN
-          REPEAT
-            IF NOT BankTemp.GET(BankAmtTemp."No.") THEN BEGIN
-              BankTemp."No." := BankAmtTemp."No.";
-              BankTemp.Bool1 := TRUE;
-              BankTemp.INSERT;
-            END;
-            IF AnalysisSetup."Assets/Liab. Calc. Type" = AnalysisSetup."Assets/Liab. Calc. Type"::Value THEN BEGIN
-              IF AccSchedLine."Balance Position" IN
-                 [AccSchedLine."Balance Position"::"Assets Each",AccSchedLine."Balance Position"::"Assets Group"]
-              THEN BEGIN
-                IF Dec2 > 0 THEN BEGIN
-                  ColValue := ColValue + Dec2;
-                  BankTemp.Bool1 := FALSE;
-                  BankTemp.MODIFY;
-                END;
-              END;
-              IF AccSchedLine."Balance Position" IN
-                 [AccSchedLine."Balance Position"::"Liabilities Each",AccSchedLine."Balance Position"::"Liabilities Group"]
-              THEN BEGIN
-                IF Dec2 < 0 THEN BEGIN
-                  ColValue := ColValue + Dec2;
-                  BankTemp.Bool1 := FALSE;
-                  BankTemp.MODIFY;
-                END;
-              END;
-            END ELSE BEGIN
-              IF AccSchedLine."Balance Position" IN
-                 [AccSchedLine."Balance Position"::"Assets Each",AccSchedLine."Balance Position"::"Assets Group"]
-              THEN BEGIN
-                IF Dec1 >= 0 THEN BEGIN
-                  ColValue := ColValue + Dec2;
-                  BankTemp.Bool1 := FALSE;
-                  BankTemp.MODIFY;
-                END;
-              END;
-              IF AccSchedLine."Balance Position" IN
-                 [AccSchedLine."Balance Position"::"Liabilities Each",AccSchedLine."Balance Position"::"Liabilities Group"]
-              THEN BEGIN
-                IF Dec1 < 0 THEN BEGIN
-                  ColValue := ColValue + Dec2;
-                  BankTemp.Bool1 := FALSE;
-                  BankTemp.MODIFY;
-                END;
-              END;
-            END;
-          UNTIL NEXT = 0;
-
-      EXIT(ColValue);
-      // gbedv BM ------------------------------------------------- END
-    END;
-
-    PROCEDURE CalcRPSingleAcc@5157809(VAR GLAcc@5157809 : Record 15;VAR AccSchedLine@5157808 : Record 85;VAR ColumnLayout@5157807 : Record 334;CalcAddCurr@5157806 : Boolean;SourceType@5157816 : ' ,Customer,Vendor,Bank Account,Fixed Asset';SourceNo@5157817 : Code[20]) ColValue@5157810 : Decimal;
-    VAR
-      GLEntryQuery@5157805 : Query 5157894;
-      GLAcc2@5157804 : Record 15;
-      UseBusUnitFilter@5157803 : Boolean;
-      UseDimFilter@5157802 : Boolean;
-    BEGIN
-      // gbedv BM ------------------------------------------------- BEGIN
-      ColValue := 0;
-      IF AccSchedName.Name <> AccSchedLine."Schedule Name" THEN
-        AccSchedName.GET(AccSchedLine."Schedule Name");
-
-      SetGLAccRowFilters(GLAcc,AccSchedLine);
-      SetGLAccColumnFilters(GLAcc,AccSchedLine,ColumnLayout);
-      FiscalEndDate := FindEndOfFiscalYear(StartDate);
-      UseBusUnitFilter := (AccSchedLine.GETFILTER("Business Unit Filter") <> '') OR (ColumnLayout."Business Unit Totaling" <> '');
-      UseDimFilter := HasDimFilter(AccSchedLine,ColumnLayout);
-      WITH GLEntryQuery DO BEGIN
-        IF GLAcc.Totaling = '' THEN
-          SETRANGE(G_L_Account_No_Filter,GLAcc."No.")
-        ELSE
-          SETFILTER(G_L_Account_No_Filter,GLAcc.Totaling);
-        SETFILTER(GLEntryQuery.Posting_Date_Filter,GLAcc.GETFILTER("Date Filter"));
-        SETRANGE(Source_Type,SourceType);
-        SETRANGE(Source_No,SourceNo);
-
-        IF UseBusUnitFilter THEN
-          SETFILTER(Business_Unit_Code_Filter,AccSchedLine.GETFILTER("Business Unit Filter"));
-        IF UseDimFilter THEN BEGIN
-          SETFILTER(Global_Dimension_1_Code_Filter,'%1|%2',AccSchedLine.GETFILTER("Dimension 1 Filter"),GetDimTotalingFilter(1,AccSchedLine."Dimension 1 Totaling"));
-          SETFILTER(Global_Dimension_2_Code_Filter,'%1|%2',AccSchedLine.GETFILTER("Dimension 2 Filter"),GetDimTotalingFilter(2,AccSchedLine."Dimension 2 Totaling"));
-        END;
-        ColValue := 0;
-        IF AccSchedLine."Ext. Totaling" = '' THEN
-          ColValue := CalcRPColValue(GLEntryQuery,ColumnLayout,CalcAddCurr)
-        ELSE BEGIN
-          OPPAnalysisTools.SetGLAccRowFilter(GLAcc2,AccSchedLine);
-          IF GLAcc2.FINDSET THEN BEGIN
-            REPEAT
-              SETRANGE(GLEntryQuery.G_L_Account_No,GLAcc2."No.");
-              ColValue := ColValue + CalcRPColValue(GLEntryQuery,ColumnLayout,CalcAddCurr);
-            UNTIL GLAcc2.NEXT =0;
-          END;
-        END;
-      END;
-      IF AnalysisSetup."Assets/Liab. Calc. Type" = AnalysisSetup."Assets/Liab. Calc. Type"::Value THEN BEGIN
-        IF AccSchedLine."Balance Position" IN
-           [AccSchedLine."Balance Position"::"Assets Each",AccSchedLine."Balance Position"::"Assets Group"]
-        THEN
-          IF ColValue < 0 THEN
-            ColValue := 0;
-        IF AccSchedLine."Balance Position" IN
-           [AccSchedLine."Balance Position"::"Liabilities Each",AccSchedLine."Balance Position"::"Liabilities Group"]
-        THEN
-          IF ColValue > 0 THEN
-            ColValue := 0;
-      END;
-      EXIT(ColValue);
-      // gbedv BM ------------------------------------------------- END
-    END;
-
-    PROCEDURE CalcCellSum@5157806(VAR AccSchedLine@5157805 : Record 85;VAR ColumnLayout@5157804 : Record 334;CalcAddCurr@5157803 : Boolean;VAR OriginalValue@5157802 : Decimal) : Decimal;
-    VAR
-      Result@5157806 : Decimal;
-    BEGIN
-      // gbedv BM ------------------------------------------------- BEGIN
-      AccountScheduleLine.COPYFILTERS(AccSchedLine);
-      StartDate := AccountScheduleLine.GETRANGEMIN("Date Filter");
-      IF EndDate <> AccountScheduleLine.GETRANGEMAX("Date Filter") THEN BEGIN
-        EndDate := AccountScheduleLine.GETRANGEMAX("Date Filter");
-        FiscalStartDate := FindFiscalYear(EndDate);
-      END;
-      DivisionError := FALSE;
-      PeriodError := FALSE;
-      CallLevel := 0;
-      CallingAccSchedLineID := AccSchedLine."Line No.";
-      CallingColumnLayoutID := ColumnLayout."Line No.";
-      FiscalEndDate := FindEndOfFiscalYear(StartDate);
-      IF (OldAccSchedLineFilters <> AccSchedLine.GETFILTERS) OR
-         (OldColumnLayoutFilters <> ColumnLayout.GETFILTERS) OR
-         (OldAccSchedLineName <> AccSchedLine."Schedule Name") OR
-         (OldColumnLayoutName <> ColumnLayout."Column Layout Name") OR
-         (OldCalcAddCurr <> CalcAddCurr)
-      THEN BEGIN
-        AccSchedCellValue.RESET;
-        AccSchedCellValue.DELETEALL;
-        CLEAR(BasePercentLine);
-        OldAccSchedLineFilters := AccSchedLine.GETFILTERS;
-        OldColumnLayoutFilters := ColumnLayout.GETFILTERS;
-        OldAccSchedLineName := AccSchedLine."Schedule Name";
-        OldColumnLayoutName := ColumnLayout."Column Layout Name";
-        OldCalcAddCurr := CalcAddCurr;
-      END;
-
-      Result := CalcCellValue(AccSchedLine,ColumnLayout,CalcAddCurr);
-      OriginalValue := Result;
-      WITH ColumnLayout DO BEGIN
-        CASE Show OF
-          Show::"When Positive" :
-            IF Result < 0 THEN
-              Result := 0;
-          Show::"When Negative" :
-            IF Result > 0 THEN
-              Result := 0;
-        END;
-        IF "Show Opposite Sign" THEN
-          Result := -Result;
-      END;
-      IF AccSchedLine."Show Opposite Sign" THEN
-        Result := -Result;
-      EXIT(Result);
-      // gbedv BM ------------------------------------------------- END
-    END;
-
-    PROCEDURE SetDates@5157811(P_DAT_StartDate@5157804 : Date;P_DAT_EndDate@5157803 : Date;P_DAT_FiscalDate@5157802 : Date);
-    BEGIN
-      // gbedv BM ------------------------------------------------- BEGIN
-      StartDate := P_DAT_StartDate;
-      EndDate := P_DAT_EndDate;
-      FiscalStartDate := P_DAT_FiscalDate;
-      // gbedv BM ------------------------------------------------- END
-    END;
-
-    PROCEDURE SetTempRec@5157803();
-    BEGIN
-      // gbedv BM ------------------------------------------------- BEGIN
-      GLAccTemp.RESET;
-      CustTemp.RESET;
-      VendTemp.RESET;
-      BankTemp.RESET;
-      GLAccTemp.DELETEALL;
-      CustTemp.DELETEALL;
-      VendTemp.DELETEALL;
-      BankTemp.DELETEALL;
-      // gbedv BM ------------------------------------------------- END
-    END;
-
-    PROCEDURE GetTempRec@5157808(VAR _GLAccTemp@5157802 : TEMPORARY Record 5157999;VAR _CustTemp@5157803 : TEMPORARY Record 5157999;VAR _VendTemp@5157804 : TEMPORARY Record 5157999;VAR _BankTemp@5157805 : TEMPORARY Record 5157999);
-    VAR
-      GLAccount@5157809 : Record 15;
-      Customer@5157808 : Record 18;
-      Vendor@5157807 : Record 23;
-      Bank@5157806 : Record 270;
-    BEGIN
-      // gbedv BM ------------------------------------------------- BEGIN
-      GLAccTemp.RESET;
-      CustTemp.RESET;
-      VendTemp.RESET;
-      BankTemp.RESET;
-      GLAccTemp.SETRANGE(Bool1,FALSE);
-      CustTemp.SETRANGE(Bool1,FALSE);
-      VendTemp.SETRANGE(Bool1,FALSE);
-      BankTemp.SETRANGE(Bool1,FALSE);
-      IF GLAccTemp.FINDSET THEN
-        REPEAT
-          _GLAccTemp := GLAccTemp;
-          IF GLAccount.GET(_GLAccTemp."No.") THEN
-            _GLAccTemp.Text1 := GLAccount.Name;
-          IF _GLAccTemp.INSERT THEN;
-        UNTIL GLAccTemp.NEXT = 0;
-
-      IF CustTemp.FINDSET THEN
-        REPEAT
-          _CustTemp := CustTemp;
-          IF Customer.GET(_CustTemp."No.") THEN
-            _CustTemp.Text1 := Customer.Name;
-          IF _CustTemp.INSERT THEN;
-        UNTIL CustTemp.NEXT = 0;
-
-      IF VendTemp.FINDSET THEN
-        REPEAT
-          _VendTemp := VendTemp;
-          IF Vendor.GET(_VendTemp."No.") THEN
-            _VendTemp.Text1 := Vendor.Name;
-          IF _VendTemp.INSERT THEN;
-        UNTIL VendTemp.NEXT = 0;
-
-      IF BankTemp.FINDSET THEN
-        REPEAT
-          _BankTemp := BankTemp;
-          IF Bank.GET(_BankTemp."No.") THEN
-            _BankTemp.Text1 := Bank.Name;
-          IF _BankTemp.INSERT THEN;
-        UNTIL BankTemp.NEXT = 0;
-      // gbedv BM ------------------------------------------------- END
-    END;
-
-    LOCAL PROCEDURE ExtCalcGlacc@5157810(AccSchedLine@5157804 : Record 85;ColumnLayout@5157803 : Record 334;CalcAddCurr@5157802 : Boolean;VAR GLAcc@5157805 : Record 15;VAR Result@5157806 : Decimal;VAR Result4@5157807 : Decimal);
-    VAR
-      GLAcc2@5157810 : Record 15;
-      Result2@5157809 : Decimal;
-      Result3@5157808 : Decimal;
-    BEGIN
-      // gbedv BM ------------------------------------------------- BEGIN
-      IF AccSchedLine."Separate Recv. and Pay." AND RPAccountTemp.GET(GLAcc."No.") THEN BEGIN
-        IF AccSchedLine."Totaling Type" = AccSchedLine."Totaling Type"::"Total Accounts" THEN
-          AccSchedLine.TESTFIELD("Totaling Type",AccSchedLine."Totaling Type"::"Posting Accounts");
-        Result2 := CalcRPAcc(GLAcc,AccSchedLine,ColumnLayout,CalcAddCurr,EndDate,RPAccountTemp);
-        Result := Result + Result2;
-        Result4 := Result4 + Result2;
-      END ELSE BEGIN
-        Result2 := CalcGLAcc(GLAcc,AccSchedLine,ColumnLayout,CalcAddCurr);
-        GLAcc2 := GLAcc;
-        IF AccSchedLine."Totaling Type" = AccSchedLine."Totaling Type"::"Total Accounts" THEN
-          AccSchedLine.TESTFIELD("Totaling Type",AccSchedLine."Totaling Type"::"Total Accounts");
-        IF (AccSchedName."Assets/Liab. Calc. Type" = 0) AND
-           (AccSchedLine."Balance Position" <> AccSchedLine."Balance Position"::" ")
-        THEN
-          AnalysisSetup.TESTFIELD("Assets/Liab. Calc. Type")
-        ELSE IF AccSchedName."Assets/Liab. Calc. Type" <> 0 THEN
-          AnalysisSetup."Assets/Liab. Calc. Type" := AccSchedName."Assets/Liab. Calc. Type";
-
-        IF AnalysisSetup."Assets/Liab. Calc. Type" = AnalysisSetup."Assets/Liab. Calc. Type"::MaxDate THEN
-          GLAcc2.SETRANGE("Date Filter",0D,EndDate)
-        ELSE
-          GLAcc2.SETRANGE("Date Filter",0D,FiscalEndDate);
-        IF AnalysisSetup."Assets/Liab. Calc. Type" = AnalysisSetup."Assets/Liab. Calc. Type"::Value THEN
-          Result3 := Result2
-        ELSE
-          Result3 := CalcGLAcc(GLAcc2,AccSchedLine,ColumnLayout,CalcAddCurr);
-        Result4 := Result4 + Result3;
-        IF AccSchedLine."Balance Position" = AccSchedLine."Balance Position"::"Assets Each" THEN BEGIN
-          IF Result3 < 0 THEN
-            Result2 := 0;
-          IF Result3 = 0 THEN
-            IF Result2 < 0 THEN
-              Result2 := 0;
-        END;
-        IF AccSchedLine."Balance Position" = AccSchedLine."Balance Position"::"Liabilities Each" THEN BEGIN
-          IF Result3 > 0 THEN
-            Result2 := 0;
-          IF Result3 = 0 THEN
-            IF Result2 > 0 THEN
-              Result2 := 0;
-        END;
-        Result := Result + Result2;
-      END;
-      // gbedv BM ------------------------------------------------- END
-    END;
-
-    LOCAL PROCEDURE CalcRPColValue@5157818(VAR GLEntryQuery@5157802 : Query 5157894;ColumnLayout@5157803 : Record 334;CalcAddCurr@5157805 : Boolean) : Decimal;
-    VAR
-      ColValue@5157804 : Decimal;
-    BEGIN
-      // gbedv BM ------------------------------------------------- BEGIN
-      ColValue := 0;
-      WITH GLEntryQuery DO BEGIN
-        OPEN;
-        WHILE READ DO BEGIN
-          CASE ColumnLayout."Amount Type" OF
-            ColumnLayout."Amount Type"::"Net Amount" :
-              BEGIN
-                IF CalcAddCurr THEN
-                  ColValue := ColValue + Sum_Additional_Currency_Amount
-                ELSE
-                  ColValue := ColValue + Sum_Amount;
-              END;
-            ColumnLayout."Amount Type"::"Debit Amount" :
-              BEGIN
-                IF CalcAddCurr THEN
-                  ColValue := ColValue + Sum_Add_Currency_Debit_Amount
-                ELSE
-                  ColValue := ColValue + Sum_Debit_Amount;
-              END;
-            ColumnLayout."Amount Type"::"Credit Amount" :
-              BEGIN
-                IF CalcAddCurr THEN
-                  ColValue := ColValue + Sum_Add_Currency_Credit_Amount
-                ELSE
-                  ColValue := ColValue + Sum_Credit_Amount;
-              END;
-          END;
-        END;
-      END;
-      EXIT(ColValue);
-      // gbedv BM ------------------------------------------------- END
     END;
 
     BEGIN
-    {
-      -----------------------------------------------------
-      (c) gbedv, OPplus, All rights reserved
-
-      No.  Date       changed
-      -----------------------------------------------------
-      BM   01.11.08   Balance Module
-                      - Functions CalcCell, CalcCellValue changed
-                      - New Functions
-                        CollectAccounts
-                        CalcRPAcc
-                        SetDates
-                        SetGLAccRowFilters
-      -----------------------------------------------------
-    }
     END.
   }
 }

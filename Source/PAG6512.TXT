@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -25,11 +25,13 @@
     { 2   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Code des Datensatzes an.;
                            ENU=Specifies the code of the record.];
+                ApplicationArea=#ItemTracking;
                 SourceExpr=Code }
 
     { 4   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt eine Beschreibung des Artikelverfolgungscodes an.;
                            ENU=Specifies a description of the item tracking code.];
+                ApplicationArea=#ItemTracking;
                 SourceExpr=Description }
 
     { 1907140601;1;Group  ;
@@ -43,6 +45,7 @@
     { 6   ;3   ;Field     ;
                 ToolTipML=[DEU=Gibt an, dass Sie für eine ausgehende Einheit des betreffenden Artikels immer angeben müssen, welche vorhandene Seriennummer betroffen sein soll.;
                            ENU=Specifies that when handling an outbound unit of the item in question, you must always specify which existing serial number to handle.];
+                ApplicationArea=#ItemTracking;
                 SourceExpr="SN Specific Tracking" }
 
     { 20  ;2   ;Group     ;
@@ -54,6 +57,7 @@
                            ENU=SN No. Info. Must Exist];
                 ToolTipML=[DEU=Gibt an, dass für Seriennummern in eingehenden Belegzeilen ein Informationsdatensatz in dem Fenster "Seriennr.-Informationskarte" vorhanden sein muss.;
                            ENU=Specifies that serial numbers on inbound document lines must have an information record in the Serial No. Information Card.];
+                ApplicationArea=#ItemTracking;
                 SourceExpr="SN Info. Inbound Must Exist" }
 
     { 10  ;3   ;Field     ;
@@ -61,6 +65,7 @@
                            ENU=SN Purchase Tracking];
                 ToolTipML=[DEU=Gibt an, dass eingehende Einkaufsbelegzeilen Seriennummern benötigen.;
                            ENU=Specifies that inbound purchase document lines require serial numbers.];
+                ApplicationArea=#ItemTracking;
                 SourceExpr="SN Purchase Inbound Tracking" }
 
     { 12  ;3   ;Field     ;
@@ -68,6 +73,7 @@
                            ENU=SN Sales Tracking];
                 ToolTipML=[DEU=Gibt an, dass eingehende Verkaufsbelegzeilen Seriennummern benötigen.;
                            ENU=Specifies that inbound sales document lines require serial numbers.];
+                ApplicationArea=#ItemTracking;
                 SourceExpr="SN Sales Inbound Tracking" }
 
     { 14  ;3   ;Field     ;
@@ -75,6 +81,7 @@
                            ENU=SN Positive Adjmt. Tracking];
                 ToolTipML=[DEU=Gibt an, dass die eingehenden Artikel Buch.-Blattzeilen der Art "Zugang" Seriennummern benötigen.;
                            ENU=Specifies that inbound item journal lines of type positive entry require serial numbers.];
+                ApplicationArea=#ItemTracking;
                 SourceExpr="SN Pos. Adjmt. Inb. Tracking" }
 
     { 16  ;3   ;Field     ;
@@ -82,13 +89,15 @@
                            ENU=SN Negative Adjmt. Tracking];
                 ToolTipML=[DEU=Gibt an, dass die eingehenden Artikel Buch.-Blattzeilen der Art "Abgang" Seriennummern benötigen.;
                            ENU=Specifies that inbound item journal lines of type negative entry require serial numbers.];
+                ApplicationArea=#ItemTracking;
                 SourceExpr="SN Neg. Adjmt. Inb. Tracking" }
 
     { 9   ;3   ;Field     ;
                 CaptionML=[DEU=Seriennr.-Verf. Montage;
                            ENU=SN Assembly Tracking];
                 ToolTipML=[DEU=Gibt an, dass Seriennummern für eingehende Buchungen aus Montageaufträgen benötigt werden.;
-                           ENU=Indicates that serial numbers are required with inbound posting from assembly orders.];
+                           ENU=Specifies that serial numbers are required with inbound posting from assembly orders.];
+                ApplicationArea=#Assembly;
                 SourceExpr="SN Assembly Inbound Tracking" }
 
     { 29  ;3   ;Field     ;
@@ -96,6 +105,7 @@
                            ENU=SN Manufacturing Tracking];
                 ToolTipML=[DEU=Gibt an, dass Seriennummern für eingehende Buchungen aus der Fertigung benötigt werden, also in der Regel Istmeldungen.;
                            ENU=Specifies that serial numbers are required with inbound posting from production - typically output.];
+                ApplicationArea=#Advanced;
                 SourceExpr="SN Manuf. Inbound Tracking" }
 
     { 82  ;2   ;Group      }
@@ -105,6 +115,7 @@
                            ENU=SN Warehouse Tracking];
                 ToolTipML=[DEU=Gibt an, dass Logistikbelegzeilen Seriennummern benötigen.;
                            ENU=Specifies that warehouse document lines require serial numbers.];
+                ApplicationArea=#Advanced;
                 SourceExpr="SN Warehouse Tracking" }
 
     { 18  ;3   ;Field     ;
@@ -112,6 +123,7 @@
                            ENU=SN Transfer Tracking];
                 ToolTipML=[DEU=Gibt an, dass Umlagerungsauftragszeilen Seriennummern benötigen.;
                            ENU=Specifies that transfer order lines require serial numbers.];
+                ApplicationArea=#ItemTracking;
                 SourceExpr="SN Transfer Tracking" }
 
     { 21  ;2   ;Group     ;
@@ -123,6 +135,7 @@
                            ENU=SN No. Info. Must Exist];
                 ToolTipML=[DEU=Gibt an, dass für Seriennummern in ausgehenden Belegzeilen ein Informationsdatensatz in dem Fenster "Seriennr.-Informationskarte" vorhanden sein muss.;
                            ENU=Specifies that serial numbers on outbound document lines must have an information record in the Serial No. Information Card.];
+                ApplicationArea=#ItemTracking;
                 SourceExpr="SN Info. Outbound Must Exist" }
 
     { 22  ;3   ;Field     ;
@@ -130,6 +143,7 @@
                            ENU=SN Purchase Tracking];
                 ToolTipML=[DEU=Gibt an, dass ausgehende Einkaufsbelegzeilen Seriennummern benötigen.;
                            ENU=Specifies that outbound purchase document lines require serial numbers.];
+                ApplicationArea=#ItemTracking;
                 SourceExpr="SN Purchase Outbound Tracking" }
 
     { 24  ;3   ;Field     ;
@@ -137,6 +151,7 @@
                            ENU=SN Sales Tracking];
                 ToolTipML=[DEU=Gibt an, dass ausgehende Verkaufsbelegzeilen Seriennummern benötigen.;
                            ENU=Specifies that outbound sales document lines require serial numbers.];
+                ApplicationArea=#ItemTracking;
                 SourceExpr="SN Sales Outbound Tracking" }
 
     { 26  ;3   ;Field     ;
@@ -144,6 +159,7 @@
                            ENU=SN Positive Adjmt. Tracking];
                 ToolTipML=[DEU=Gibt an, dass die ausgehenden Artikel Buch.-Blattzeilen der Art "Zugang" Seriennummern benötigen.;
                            ENU=Specifies that outbound item journal lines of type positive entry require serial numbers.];
+                ApplicationArea=#ItemTracking;
                 SourceExpr="SN Pos. Adjmt. Outb. Tracking" }
 
     { 28  ;3   ;Field     ;
@@ -151,13 +167,15 @@
                            ENU=SN Negative Adjmt. Tracking];
                 ToolTipML=[DEU=Gibt an, dass die ausgehenden Artikel Buch.-Blattzeilen der Art "Abgang" Seriennummern benötigen.;
                            ENU=Specifies that outbound item journal lines of type negative entry require serial numbers.];
+                ApplicationArea=#ItemTracking;
                 SourceExpr="SN Neg. Adjmt. Outb. Tracking" }
 
     { 3   ;3   ;Field     ;
                 CaptionML=[DEU=Seriennr.-Verf. Montage;
                            ENU=SN Assembly Tracking];
                 ToolTipML=[DEU=Gibt an, dass Seriennummern für ausgehende Buchungen aus Montageaufträgen benötigt werden.;
-                           ENU=Indicates that serial numbers are required with outbound posting from assembly orders.];
+                           ENU=Specifies that serial numbers are required with outbound posting from assembly orders.];
+                ApplicationArea=#Assembly;
                 SourceExpr="SN Assembly Outbound Tracking" }
 
     { 67  ;3   ;Field     ;
@@ -165,6 +183,7 @@
                            ENU=SN Manufacturing Tracking];
                 ToolTipML=[DEU=Gibt an, dass Seriennummern für ausgehende Buchungen aus der Fertigung benötigt werden, also in der Regel Verbrauchsbuchungen.;
                            ENU=Specifies that serial numbers are required with outbound posting from production - typically consumption.];
+                ApplicationArea=#Advanced;
                 SourceExpr="SN Manuf. Outbound Tracking" }
 
     { 1903605001;1;Group  ;
@@ -178,6 +197,7 @@
     { 33  ;3   ;Field     ;
                 ToolTipML=[DEU=Gibt an, dass Sie bei der Bearbeitung einer ausgehenden Einheit immer angeben müssen, welche vorhandene Chargennummer betroffen sein soll.;
                            ENU=Specifies that when handling an outbound unit, always specify which existing lot number to handle.];
+                ApplicationArea=#ItemTracking;
                 SourceExpr="Lot Specific Tracking" }
 
     { 47  ;2   ;Group     ;
@@ -189,6 +209,7 @@
                            ENU=Lot No. Info. Must Exist];
                 ToolTipML=[DEU=Gibt an, dass für Chargennummern in eingehenden Belegzeilen ein Informationsdatensatz in dem Fenster "Chargennr.-Informationskarte" vorhanden sein muss.;
                            ENU=Specifies that lot numbers on inbound document lines must have an information record in the Lot No. Information Card.];
+                ApplicationArea=#ItemTracking;
                 SourceExpr="Lot Info. Inbound Must Exist" }
 
     { 37  ;3   ;Field     ;
@@ -196,6 +217,7 @@
                            ENU=Lot Purchase Tracking];
                 ToolTipML=[DEU=Gibt an, dass eingehende Einkaufsbelegzeilen eine Chargennummer benötigen.;
                            ENU=Specifies that inbound purchase document lines require a lot number.];
+                ApplicationArea=#ItemTracking;
                 SourceExpr="Lot Purchase Inbound Tracking" }
 
     { 39  ;3   ;Field     ;
@@ -203,6 +225,7 @@
                            ENU=Lot Sales Tracking];
                 ToolTipML=[DEU=Gibt an, dass eingehende Verkaufsbelegzeilen eine Chargennummer benötigen.;
                            ENU=Specifies that inbound sales document lines require a lot number.];
+                ApplicationArea=#ItemTracking;
                 SourceExpr="Lot Sales Inbound Tracking" }
 
     { 41  ;3   ;Field     ;
@@ -210,6 +233,7 @@
                            ENU=Lot Positive Adjmt. Tracking];
                 ToolTipML=[DEU=Gibt an, dass die eingehenden Artikel Buch.-Blattzeilen der Art "Zugang" eine Chargennummer benötigen.;
                            ENU=Specifies that inbound item journal lines of type positive entry require a lot number.];
+                ApplicationArea=#ItemTracking;
                 SourceExpr="Lot Pos. Adjmt. Inb. Tracking" }
 
     { 43  ;3   ;Field     ;
@@ -217,13 +241,15 @@
                            ENU=Lot Negative Adjmt. Tracking];
                 ToolTipML=[DEU=Gibt an, dass die eingehenden Artikel Buch.-Blattzeilen der Art "Abgang" eine Chargennummer benötigen.;
                            ENU=Specifies that inbound item journal lines of type negative entry require a lot number.];
+                ApplicationArea=#ItemTracking;
                 SourceExpr="Lot Neg. Adjmt. Inb. Tracking" }
 
     { 5   ;3   ;Field     ;
                 CaptionML=[DEU=Losmontageverfolgung;
                            ENU=Lot Assembly Tracking];
                 ToolTipML=[DEU=Gibt an, dass Chargennummern für eingehende Buchungen aus Montageaufträgen benötigt werden.;
-                           ENU=Indicates that lot numbers are required with inbound posting from assembly orders.];
+                           ENU=Specifies that lot numbers are required with inbound posting from assembly orders.];
+                ApplicationArea=#Assembly;
                 SourceExpr="Lot Assembly Inbound Tracking" }
 
     { 69  ;3   ;Field     ;
@@ -231,6 +257,7 @@
                            ENU=Lot Manufacturing Tracking];
                 ToolTipML=[DEU=Gibt an, dass Chargennummern für ausgehende Buchungen aus der Fertigung benötigt werden, also in der Regel Istmeldungen.;
                            ENU=Specifies that lot numbers are required with outbound posting from production - typically output.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Lot Manuf. Inbound Tracking" }
 
     { 81  ;2   ;Group      }
@@ -240,6 +267,7 @@
                            ENU=Lot Warehouse Tracking];
                 ToolTipML=[DEU=Gibt an, dass Logistikbelegzeilen eine Chargennummer benötigen.;
                            ENU=Specifies that warehouse document lines require a lot number.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Lot Warehouse Tracking" }
 
     { 45  ;3   ;Field     ;
@@ -247,6 +275,7 @@
                            ENU=Lot Transfer Tracking];
                 ToolTipML=[DEU=Gibt an, dass Umlagerungsauftragszeilen eine Chargennummer benötigen.;
                            ENU=Specifies that transfer order lines require a lot number.];
+                ApplicationArea=#ItemTracking;
                 SourceExpr="Lot Transfer Tracking" }
 
     { 48  ;2   ;Group     ;
@@ -258,6 +287,7 @@
                            ENU=Lot No. Info. Must Exist];
                 ToolTipML=[DEU=Gibt an, dass für Chargennummern in ausgehenden Belegzeilen ein Informationsdatensatz in dem Fenster "Chargennr.-Informationskarte" vorhanden sein muss.;
                            ENU=Specifies that lot numbers on outbound document lines must have an information record in the Lot No. Information Card.];
+                ApplicationArea=#ItemTracking;
                 SourceExpr="Lot Info. Outbound Must Exist" }
 
     { 49  ;3   ;Field     ;
@@ -265,6 +295,7 @@
                            ENU=Lot Purchase Tracking];
                 ToolTipML=[DEU=Gibt an, dass ausgehende Einkaufsbelegzeilen eine Chargennummer benötigen.;
                            ENU=Specifies that outbound purchase document lines require a lot number.];
+                ApplicationArea=#ItemTracking;
                 SourceExpr="Lot Purchase Outbound Tracking" }
 
     { 51  ;3   ;Field     ;
@@ -272,6 +303,7 @@
                            ENU=Lot Sales Tracking];
                 ToolTipML=[DEU=Gibt an, dass ausgehende Verkaufsbelegzeilen eine Chargennummer benötigen.;
                            ENU=Specifies that outbound sales document lines require a lot number.];
+                ApplicationArea=#ItemTracking;
                 SourceExpr="Lot Sales Outbound Tracking" }
 
     { 53  ;3   ;Field     ;
@@ -279,6 +311,7 @@
                            ENU=Lot Positive Adjmt. Tracking];
                 ToolTipML=[DEU=Gibt an, dass die ausgehenden Artikel Buch.-Blattzeilen der Art "Zugang" eine Chargennummer benötigen.;
                            ENU=Specifies that outbound item journal lines of type positive entry require a lot number.];
+                ApplicationArea=#ItemTracking;
                 SourceExpr="Lot Pos. Adjmt. Outb. Tracking" }
 
     { 55  ;3   ;Field     ;
@@ -286,13 +319,15 @@
                            ENU=Lot Negative Adjmt. Tracking];
                 ToolTipML=[DEU=Gibt an, dass die ausgehenden Artikel Buch.-Blattzeilen der Art "Abgang" eine Chargennummer benötigen.;
                            ENU=Specifies that outbound item journal lines of type negative entry require a lot number.];
+                ApplicationArea=#ItemTracking;
                 SourceExpr="Lot Neg. Adjmt. Outb. Tracking" }
 
     { 7   ;3   ;Field     ;
                 CaptionML=[DEU=Losmontageverfolgung;
                            ENU=Lot Assembly Tracking];
                 ToolTipML=[DEU=Gibt an, dass Chargennummern für ausgehende Buchungen aus Montageaufträgen benötigt werden.;
-                           ENU=Indicates that lot numbers are required with outbound posting from assembly orders.];
+                           ENU=Specifies that lot numbers are required with outbound posting from assembly orders.];
+                ApplicationArea=#Assembly;
                 SourceExpr="Lot Assembly Outbound Tracking" }
 
     { 70  ;3   ;Field     ;
@@ -300,6 +335,7 @@
                            ENU=Lot Manufacturing Tracking];
                 ToolTipML=[DEU=Gibt an, dass Chargennummern für ausgehende Buchungen aus der Fertigung benötigt werden, also in der Regel Verbrauchsbuchungen.;
                            ENU=Specifies that lot numbers are required with outbound posting from production - typically consumption.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Lot Manuf. Outbound Tracking" }
 
     { 1905489801;1;Group  ;
@@ -309,32 +345,38 @@
     { 23  ;2   ;Field     ;
                 ToolTipML=[DEU=Legt die Formel fest, die das Garantiedatum berechnet, das in der Artikelverfolgungszeile in das Feld "Garantiedatum" eingegeben wurde.;
                            ENU=Specifies the formula that calculates the warranty date entered in the Warranty Date field on item tracking line.];
+                ApplicationArea=#ItemTracking;
                 SourceExpr="Warranty Date Formula" }
 
     { 32  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt an, dass das Garantiedatum manuell eingegeben werden muss.;
                            ENU=Specifies that a warranty date must be entered manually.];
+                ApplicationArea=#ItemTracking;
                 SourceExpr="Man. Warranty Date Entry Reqd." }
 
     { 52  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt an, dass Sie in der Artikelverfolgungszeile manuell ein Ablaufdatum eingeben müssen.;
                            ENU=Specifies that you must manually enter an expiration date on the item tracking line.];
+                ApplicationArea=#ItemTracking;
                 SourceExpr="Man. Expir. Date Entry Reqd." }
 
     { 65  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt an, dass ein Ablaufdatum, das der Artikelverfolgungsnummer beim Wareneingang zugewiesen wurde, beim Warenausgang berücksichtigt werden muss.;
                            ENU=Specifies that an expiration date assigned to the item tracking number as it entered inventory must be respected when it exits inventory.];
+                ApplicationArea=#ItemTracking;
                 SourceExpr="Strict Expiration Posting" }
 
     { 1900000007;0;Container;
                 ContainerType=FactBoxArea }
 
     { 1900383207;1;Part   ;
+                ApplicationArea=#ItemTracking;
                 Visible=FALSE;
                 PartType=System;
                 SystemPartID=RecordLinks }
 
     { 1905767507;1;Part   ;
+                ApplicationArea=#ItemTracking;
                 Visible=FALSE;
                 PartType=System;
                 SystemPartID=Notes }

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=30.06.17;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00.00.17501;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -95,13 +95,12 @@
                                                               ENU=Default OCR Doc. Template] }
     { 13  ;   ;Enabled             ;Boolean       ;OnValidate=VAR
                                                                 CompanyInformation@1001 : Record 79;
-                                                                PermissionManager@1000 : Codeunit 9002;
                                                                 OCRServiceMgt@1002 : Codeunit 1294;
-                                                                OCRMasterDataMgt@1003 : Codeunit 883;
+                                                                OCRMasterDataMgt@1000 : Codeunit 883;
                                                               BEGIN
                                                                 IF Enabled THEN BEGIN
                                                                   OCRServiceMgt.SetupConnection(Rec);
-                                                                  IF PermissionManager.SoftwareAsAService AND ("Default OCR Doc. Template" = '') THEN
+                                                                  IF "Default OCR Doc. Template" = '' THEN
                                                                     IF CompanyInformation.GET THEN
                                                                       CASE CompanyInformation."Country/Region Code" OF
                                                                         'US','USA':
@@ -111,13 +110,11 @@
                                                                       END;
                                                                   MODIFY;
                                                                   TESTFIELD("Default OCR Doc. Template");
-                                                                  IF NOT PermissionManager.SoftwareAsAService THEN BEGIN
-                                                                    IF "Master Data Sync Enabled" THEN
-                                                                      OCRMasterDataMgt.UpdateIntegrationRecords(TRUE);
-                                                                    ScheduleJobQueueEntries;
-                                                                    IF CONFIRM(JobQEntriesCreatedQst) THEN
-                                                                      ShowJobQueueEntry;
-                                                                  END;
+                                                                  IF "Master Data Sync Enabled" THEN
+                                                                    OCRMasterDataMgt.UpdateIntegrationRecords(TRUE);
+                                                                  ScheduleJobQueueEntries;
+                                                                  IF CONFIRM(JobQEntriesCreatedQst) THEN
+                                                                    ShowJobQueueEntry;
                                                                 END ELSE
                                                                   CancelJobQueueEntries;
                                                               END;
@@ -125,10 +122,9 @@
                                                    CaptionML=[DEU=Aktiviert;
                                                               ENU=Enabled] }
     { 14  ;   ;Master Data Sync Enabled;Boolean   ;OnValidate=VAR
-                                                                PermissionManager@1000 : Codeunit 9002;
                                                                 OCRMasterDataMgt@1001 : Codeunit 883;
                                                               BEGIN
-                                                                IF "Master Data Sync Enabled" AND Enabled AND (NOT PermissionManager.SoftwareAsAService) THEN BEGIN
+                                                                IF "Master Data Sync Enabled" AND Enabled THEN BEGIN
                                                                   MODIFY;
                                                                   OCRMasterDataMgt.UpdateIntegrationRecords(TRUE);
                                                                   ScheduleJobQueueSync;
@@ -154,6 +150,7 @@
       MustBeEnabledErr@1001 : TextConst '@@@="OCR = Optical Character Recognition";DEU=Der OCR-Dienst ist nicht aktiviert.\\Aktivieren Sie das Kontrollkästchen "Aktiviert" im OCR-Dienst-Setup.;ENU=The OCR service is not enabled.\\In the OCR Service Setup window, select the Enabled check box.';
       JobQEntriesCreatedQst@1002 : TextConst 'DEU=Aufgabenwarteschlangeposten zum Senden und Empfangen elektronischer Belege wurden erstellt.\\Möchten Sie das Fenster "Aufgabewarteschlangenposten" öffnen?;ENU=Job queue entries for sending and receiving electronic documents have been created.\\Do you want to open the Job Queue Entries window?';
 
+    [External]
     PROCEDURE SavePassword@1(VAR PasswordKey@1001 : GUID;PasswordText@1000 : Text);
     VAR
       ServicePassword@1002 : Record 1261;
@@ -170,6 +167,7 @@
       COMMIT;
     END;
 
+    [External]
     PROCEDURE GetPassword@2(PasswordKey@1001 : GUID) : Text;
     VAR
       ServicePassword@1000 : Record 1261;
@@ -186,6 +184,7 @@
         ServicePassword.DELETE;
     END;
 
+    [External]
     PROCEDURE HasPassword@3(PasswordKey@1001 : GUID) : Boolean;
     VAR
       ServicePassword@1000 : Record 1261;
@@ -195,6 +194,7 @@
       EXIT(ServicePassword.GetPassword <> '');
     END;
 
+    [External]
     PROCEDURE SetURLsToDefault@5();
     VAR
       OCRServiceMgt@1000 : Codeunit 1294;
@@ -202,6 +202,7 @@
       OCRServiceMgt.SetURLsToDefaultRSO(Rec);
     END;
 
+    [External]
     PROCEDURE CheckEnabled@7();
     BEGIN
       IF NOT Enabled THEN
@@ -215,6 +216,7 @@
       ScheduleJobQueueSync;
     END;
 
+    [External]
     PROCEDURE ScheduleJobQueueSend@13();
     VAR
       JobQueueEntry@1000 : Record 472;
@@ -225,6 +227,7 @@
         CODEUNIT::"OCR - Send to Service",DummyRecId);
     END;
 
+    [External]
     PROCEDURE ScheduleJobQueueReceive@14();
     VAR
       JobQueueEntry@1000 : Record 472;
@@ -235,6 +238,7 @@
         CODEUNIT::"OCR - Receive from Service",DummyRecId);
     END;
 
+    [External]
     PROCEDURE ScheduleJobQueueSync@6();
     VAR
       OCRSyncMasterData@1001 : Codeunit 882;
@@ -257,6 +261,7 @@
         JobQueueEntry.Cancel;
     END;
 
+    [External]
     PROCEDURE CancelJobQueueSend@9();
     VAR
       JobQueueEntry@1000 : Record 472;
@@ -265,6 +270,7 @@
         CODEUNIT::"OCR - Send to Service");
     END;
 
+    [External]
     PROCEDURE CancelJobQueueReceive@12();
     VAR
       JobQueueEntry@1000 : Record 472;
@@ -273,6 +279,7 @@
         CODEUNIT::"OCR - Receive from Service");
     END;
 
+    [External]
     PROCEDURE CancelJobQueueSync@15();
     VAR
       OCRSyncMasterData@1000 : Codeunit 882;
@@ -280,6 +287,7 @@
       OCRSyncMasterData.CancelJob;
     END;
 
+    [External]
     PROCEDURE ShowJobQueueEntry@8();
     VAR
       JobQueueEntry@1000 : Record 472;

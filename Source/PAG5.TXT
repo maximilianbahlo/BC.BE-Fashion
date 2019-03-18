@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=26.09.17;
+    Date=21.12.17;
     Time=12:00:00;
-    Version List=NAVW110.00.00.18609,OPP10.00,FN7.02;
+    Version List=NAVW111.00.00.19846;
   }
   PROPERTIES
   {
@@ -58,6 +58,22 @@
                                  ChangePmtTol.RUNMODAL;
                                END;
                                 }
+      { 26      ;2   ;Action    ;
+                      Name=SuggestAccounts;
+                      CaptionML=[DEU=Konten vorschlagen;
+                                 ENU=Suggest Accounts];
+                      ToolTipML=[DEU=Sachkonten für die ausgewählte Währung vorschlagen.;
+                                 ENU=Suggest G/L Accounts for selected currency.];
+                      ApplicationArea=#Basic,#Suite;
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=Default;
+                      PromotedCategory=Process;
+                      PromotedOnly=Yes;
+                      OnAction=BEGIN
+                                 SuggestSetupAccounts;
+                               END;
+                                }
       { 4       ;1   ;Action    ;
                       CaptionML=[DEU=Wechsel&kurse;
                                  ENU=Exch. &Rates];
@@ -93,8 +109,8 @@
       { 13      ;1   ;Action    ;
                       CaptionML=[DEU=Wechselkurs-Dienste;
                                  ENU=Exchange Rate Services];
-                      ToolTipML=[DEU=Zeigen Sie die Ergebnisse der Ausführung der Stapelverarbeitung "Wechselkurse regulieren" an. Für jede Währung oder für jede an der Regulierung beteiligte Kombination aus einer Buchungsgruppe und einer Währung wird eine Zeile erstellt.;
-                                 ENU=View the results of running the Adjust Exchange Rates batch job. One line is created for each currency or each combination of currency and posting group that is included in the adjustment.];
+                      ToolTipML=[DEU=Die Einrichtung der Dienste anzeigen oder bearbeiten, die eingerichtet werden, um aktualisierte Währungswechselkurse abzurufen, wenn Sie die Aktion "Aktualisieren von Wechselkursen" wählen.;
+                                 ENU=View or edit the setup of the services that are set up to fetch updated currency exchange rates when you choose the Update Exchange Rates action.];
                       ApplicationArea=#Suite;
                       RunObject=Page 1650;
                       Promoted=Yes;
@@ -130,16 +146,17 @@
                       ActionContainerType=RelatedInformation }
       { 20      ;1   ;ActionGroup;
                       Name=ActionGroupCRM;
-                      CaptionML=[DEU=Dynamics CRM;
-                                 ENU=Dynamics CRM];
+                      CaptionML=[DEU=Dynamics 365 for Sales;
+                                 ENU=Dynamics 365 for Sales];
                       Visible=CRMIntegrationEnabled;
                       Image=Administration }
       { 22      ;2   ;Action    ;
                       Name=CRMGotoTransactionCurrency;
                       CaptionML=[DEU=Transaktionswährung;
                                  ENU=Transaction Currency];
-                      ToolTipML=[DEU=Öffnen Sie die gekoppelte Microsoft Dynamics CRM-Transaktionswährung.;
-                                 ENU=Open the coupled Microsoft Dynamics CRM transaction currency.];
+                      ToolTipML=[DEU=Öffnet die gekoppelte Dynamics 365 for Sales-Transaktionswährung.;
+                                 ENU=Open the coupled Dynamics 365 for Sales transaction currency.];
+                      ApplicationArea=#Suite;
                       Image=CoupledCurrency;
                       OnAction=VAR
                                  CRMIntegrationManagement@1000 : Codeunit 5330;
@@ -150,10 +167,11 @@
       { 16      ;2   ;Action    ;
                       Name=CRMSynchronizeNow;
                       AccessByPermission=TableData 5331=IM;
-                      CaptionML=[DEU=Jetzt synchronisieren;
-                                 ENU=Synchronize Now];
-                      ToolTipML=[DEU=Senden Sie die aktualisierten Daten an Microsoft Dynamics CRM.;
-                                 ENU=Send updated data to Microsoft Dynamics CRM.];
+                      CaptionML=[DEU=Synchronisieren;
+                                 ENU=Synchronize];
+                      ToolTipML=[DEU=Sendet aktualisierte Daten an Dynamics 365 for Sales.;
+                                 ENU=Send updated data to Dynamics 365 for Sales.];
+                      ApplicationArea=#Suite;
                       Image=Refresh;
                       OnAction=VAR
                                  Currency@1000 : Record 4;
@@ -176,16 +194,16 @@
                       CaptionML=[@@@=Coupling is a noun;
                                  DEU=Kopplung;
                                  ENU=Coupling];
-                      ToolTipML=[DEU=Erstellt, ändert oder löscht eine Kopplung zwischen dem Microsoft Dynamics NAV-Datensatz und einem Microsoft Dynamics CRM-Datensatz.;
-                                 ENU=Create, change, or delete a coupling between the Microsoft Dynamics NAV record and a Microsoft Dynamics CRM record.];
+                      ToolTipML=[DEU=Erstellt, ändert oder löscht eine Kopplung zwischen dem Microsoft Dynamics NAV-Datensatz und einem Dynamics 365 for Sales-Datensatz.;
+                                 ENU=Create, change, or delete a coupling between the Microsoft Dynamics NAV record and a Dynamics 365 for Sales record.];
                       Image=LinkAccount }
       { 14      ;3   ;Action    ;
                       Name=ManageCRMCoupling;
                       AccessByPermission=TableData 5331=IM;
                       CaptionML=[DEU=Kopplung einrichten;
                                  ENU=Set Up Coupling];
-                      ToolTipML=[DEU=Erstellen oder ändern Sie die Kopplung mit einer Microsoft Dynamics CRM-Transaktionswährung.;
-                                 ENU=Create or modify the coupling to a Microsoft Dynamics CRM Transaction Currency.];
+                      ToolTipML=[DEU=Erstellt oder ändert die Kopplung mit einer Dynamics 365 for Sales-Transaktionswährung.;
+                                 ENU=Create or modify the coupling to a Dynamics 365 for Sales Transaction Currency.];
                       ApplicationArea=#Suite;
                       Image=LinkAccount;
                       OnAction=VAR
@@ -199,8 +217,8 @@
                       AccessByPermission=TableData 5331=IM;
                       CaptionML=[DEU=Kopplung löschen;
                                  ENU=Delete Coupling];
-                      ToolTipML=[DEU=Löschen Sie die Kopplung mit einer Microsoft Dynamics CRM-Transaktionswährung.;
-                                 ENU=Delete the coupling to a Microsoft Dynamics CRM Transaction Currency.];
+                      ToolTipML=[DEU=Löscht die Kopplung mit einer Dynamics 365 for Sales-Transaktionswährung.;
+                                 ENU=Delete the coupling to a Dynamics 365 for Sales Transaction Currency.];
                       ApplicationArea=#Suite;
                       Enabled=CRMIsCoupledToRecord;
                       Image=UnLinkAccount;
@@ -208,6 +226,20 @@
                                  CRMCouplingManagement@1000 : Codeunit 5331;
                                BEGIN
                                  CRMCouplingManagement.RemoveCoupling(RECORDID);
+                               END;
+                                }
+      { 24      ;2   ;Action    ;
+                      Name=ShowLog;
+                      CaptionML=[DEU=Synchronisierungsprotokoll;
+                                 ENU=Synchronization Log];
+                      ToolTipML=[DEU=Zeigt die Integrationssynchronisierungsaufträge für die Währungstabelle an.;
+                                 ENU=View integration synchronization jobs for the currency table.];
+                      ApplicationArea=#Suite;
+                      Image=Log;
+                      OnAction=VAR
+                                 CRMIntegrationManagement@1000 : Codeunit 5330;
+                               BEGIN
+                                 CRMIntegrationManagement.ShowLog(RECORDID);
                                END;
                                 }
     }
@@ -231,9 +263,6 @@
                            ENU=Specifies a text to describe the currency code.];
                 ApplicationArea=#Suite;
                 SourceExpr=Description }
-
-    { 1117300000;2;Field  ;
-                SourceExpr="ISO Code" }
 
     { 9   ;2   ;Field     ;
                 CaptionML=[DEU=Datum des Wechselkurses;
@@ -269,50 +298,54 @@
                 SourceExpr="EMU Currency" }
 
     { 6   ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt die Nummer des Sachkontos an, auf das realisierte Kursgewinne gebucht werden.;
+                ToolTipML=[DEU=Gibt die Nummer des Sachkontos an, auf das realisierte Wechselkursgewinne gebucht werden.;
                            ENU=Specifies the general ledger account number to which realized exchange rate gains will be posted.];
                 ApplicationArea=#Suite;
                 SourceExpr="Realized Gains Acc." }
 
     { 21  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt die Nummer des Sachkontos an, auf das realisierte Kursverluste gebucht werden.;
+                ToolTipML=[DEU=Gibt die Nummer des Sachkontos an, auf das realisierte Wechselkursverluste gebucht werden.;
                            ENU=Specifies the general ledger account number to which realized exchange rate losses will be posted.];
                 ApplicationArea=#Suite;
                 SourceExpr="Realized Losses Acc." }
 
     { 8   ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt die Nummer des Sachkontos an, auf das nicht realisierte Kursgewinne gebucht werden, wenn die Stapelverarbeitung "Wechselkurse regulieren" ausgeführt wird.;
+                ToolTipML=[DEU=Gibt die Nummer des Sachkontos an, auf das nicht realisierte Wechselkursgewinne gebucht werden, wenn die Stapelverarbeitung "Wechselkurse regulieren" ausgeführt wird.;
                            ENU=Specifies the general ledger account number to which unrealized exchange rate gains will be posted when the Adjust Exchange Rates batch job is run.];
                 ApplicationArea=#Suite;
                 SourceExpr="Unrealized Gains Acc." }
 
     { 19  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt die Nummer des Sachkontos an, auf das nicht realisierte Kursverluste gebucht werden, wenn die Stapelverarbeitung "Wechselkurse regulieren" ausgeführt wird.;
+                ToolTipML=[DEU=Gibt die Nummer des Sachkontos an, auf das nicht realisierte Wechselkursverluste gebucht werden, wenn die Stapelverarbeitung "Wechselkurse regulieren" ausgeführt wird.;
                            ENU=Specifies the general ledger account number to which unrealized exchange rate losses will be posted when the Adjust Exchange Rates batch job is run.];
                 ApplicationArea=#Suite;
                 SourceExpr="Unrealized Losses Acc." }
 
     { 5   ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt das Sachkonto an, auf das Kursgewinne aus Währungsregulierungen zwischen der Mandantenwährung und der Berichtswährung gebucht werden.;
+                ToolTipML=[DEU=Gibt das Sachkonto an, auf das Wechselkursgewinne aus Währungsregulierungen zwischen der Mandantenwährung und der Berichtswährung gebucht werden.;
                            ENU=Specifies the general ledger account to post exchange rate gains to for currency adjustments between LCY and the additional reporting currency.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Realized G/L Gains Account";
                 Visible=FALSE }
 
     { 18  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt das Sachkonto an, auf das Kursgewinne aus Währungsregulierungen zwischen der Mandantenwährung und der Berichtswährung gebucht werden.;
+                ToolTipML=[DEU=Gibt das Sachkonto an, auf das Wechselkursgewinne aus Währungsregulierungen zwischen der Mandantenwährung und der Berichtswährung gebucht werden.;
                            ENU=Specifies the general ledger account to post exchange rate gains to for currency adjustments between LCY and the additional reporting currency.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Realized G/L Losses Account";
                 Visible=FALSE }
 
     { 46  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt das Sachkonto an, auf das Rundungsgewinne gebucht werden, wenn Sie im Anwendungsbereich "Finanzbuchhaltung" sowohl in einer Mandantenwährung als auch in einer Berichtswährung buchen.;
                            ENU=Specifies the general ledger account to post residual amount gains to, if you post in the general ledger application area in both LCY and an additional reporting currency.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Residual Gains Account";
                 Visible=FALSE }
 
     { 48  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt das Sachkonto an, auf das Rundungsverluste gebucht werden, wenn Sie im Anwendungsbereich "Finanzbuchhaltung" sowohl in einer Mandantenwährung als auch in einer Berichtswährung buchen.;
                            ENU=Specifies the general ledger account to post residual amount losses to, if you post in the general ledger application area in both LCY and an additional reporting currency.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Residual Losses Account";
                 Visible=FALSE }
 
@@ -373,12 +406,14 @@
     { 54  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die maximale erlaubte MwSt.-Korrektur für die Währung an.;
                            ENU=Specifies the maximum VAT correction amount allowed for the currency.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Max. VAT Difference Allowed";
                 Visible=FALSE }
 
     { 56  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt an, wie die Anwendung die MwSt. bei der Berechnung für diese Währung rundet.;
                            ENU=Specifies how the program will round VAT when calculated for this currency.];
+                ApplicationArea=#Advanced;
                 SourceExpr="VAT Rounding Type";
                 Visible=FALSE }
 
@@ -421,9 +456,6 @@
                            END;
                             }
 
-    { 5157802;2;Field     ;
-                SourceExpr="ECB Import" }
-
     { 1900000007;0;Container;
                 ContainerType=FactBoxArea }
 
@@ -447,6 +479,7 @@
       CRMIntegrationEnabled@1004 : Boolean;
       CRMIsCoupledToRecord@1003 : Boolean;
 
+    [External]
     PROCEDURE GetSelectionFilter@2() : Text;
     VAR
       Currency@1001 : Record 4;
@@ -456,6 +489,7 @@
       EXIT(SelectionFilterManagement.GetSelectionFilterForCurrency(Currency));
     END;
 
+    [External]
     PROCEDURE GetCurrency@1(VAR CurrencyCode@1000 : Code[10]);
     BEGIN
       CurrencyCode := Code;
@@ -471,15 +505,6 @@
     END;
 
     BEGIN
-    {
-      -----------------------------------------------------
-      (c) gbedv, OPplus, All rights reserved
-
-      No.  Date       changed
-      -----------------------------------------------------
-      OPP  01.11.12   New Field (ECB Import)
-      -----------------------------------------------------
-    }
     END.
   }
 }

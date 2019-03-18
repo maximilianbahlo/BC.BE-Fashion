@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=14.08.09;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW16.00.01;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -29,11 +29,17 @@
     { 2   ;2   ;Field     ;
                 CaptionML=[DEU=Objekt-ID;
                            ENU=Object ID];
+                ToolTipML=[DEU=Gibt die ID der Tabelle an.;
+                           ENU=Specifies the ID of the table.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Object ID" }
 
     { 8   ;2   ;Field     ;
                 CaptionML=[DEU=Objektcaption;
                            ENU=Object Caption];
+                ToolTipML=[DEU=Gibt die Bezeichnung des Objekts an (der Name, der in der Benutzeroberfläche angezeigt wird).;
+                           ENU=Specifies the caption of the object, that is, the name that will be displayed in the user interface.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Object Caption" }
 
     { 1900000007;0;Container;

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -74,7 +74,7 @@
                                                               ENU=Contact Name] }
     { 14  ;   ;Your Reference      ;Text35        ;CaptionML=[DEU=Ihre Referenz;
                                                               ENU=Your Reference] }
-    { 15  ;   ;Salesperson Code    ;Code10        ;TableRelation=Salesperson/Purchaser;
+    { 15  ;   ;Salesperson Code    ;Code20        ;TableRelation=Salesperson/Purchaser;
                                                    CaptionML=[DEU=Verkäufercode;
                                                               ENU=Salesperson Code] }
     { 16  ;   ;Bill-to Customer No.;Code20        ;TableRelation=Customer;
@@ -232,7 +232,7 @@
     { 81  ;   ;Currency Code       ;Code10        ;TableRelation=Currency;
                                                    CaptionML=[DEU=Währungscode;
                                                               ENU=Currency Code] }
-    { 82  ;   ;No. Series          ;Code10        ;TableRelation="No. Series";
+    { 82  ;   ;No. Series          ;Code20        ;TableRelation="No. Series";
                                                    CaptionML=[DEU=Nummernserie;
                                                               ENU=No. Series] }
     { 83  ;   ;Probability         ;Decimal       ;InitValue=100;
@@ -247,7 +247,13 @@
                                                               ENU=Phone No.] }
     { 87  ;   ;Fax No.             ;Text30        ;CaptionML=[DEU=Faxnr.;
                                                               ENU=Fax No.] }
-    { 88  ;   ;E-Mail              ;Text80        ;ExtendedDatatype=E-Mail;
+    { 88  ;   ;E-Mail              ;Text80        ;OnValidate=VAR
+                                                                MailManagement@1000 : Codeunit 9520;
+                                                              BEGIN
+                                                                MailManagement.ValidateEmailAddressField("E-Mail");
+                                                              END;
+
+                                                   ExtendedDatatype=E-Mail;
                                                    CaptionML=[DEU=E-Mail;
                                                               ENU=Email] }
     { 89  ;   ;Bill-to County      ;Text30        ;CaptionML=[DEU=Rech. an Bundesregion;
@@ -344,6 +350,7 @@
       CancelContract@1004 : Boolean;
       Text027@1005 : TextConst 'DEU=%1 b. %2;ENU=%1 to %2';
 
+    [External]
     PROCEDURE FileContract@1(ServContractHeader@1000 : Record 5965);
     VAR
       ServContractLine@1002 : Record 5964;
@@ -437,6 +444,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE FileQuotationBeforeSigning@4(ServContract@1000 : Record 5965);
     BEGIN
       SigningQuotation := TRUE;
@@ -444,6 +452,7 @@
       SigningQuotation := FALSE;
     END;
 
+    [External]
     PROCEDURE FileContractBeforeCancellation@7(ServContract@1000 : Record 5965);
     BEGIN
       CancelContract := TRUE;
@@ -451,6 +460,7 @@
       CancelContract := FALSE;
     END;
 
+    [External]
     PROCEDURE NextInvoicePeriod@8() : Text[250];
     BEGIN
       IF ("Next Invoice Period Start" <> 0D) AND ("Next Invoice Period End" <> 0D) THEN

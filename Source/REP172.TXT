@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=09.09.14;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW18.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -60,12 +60,18 @@
                   Name=OrderDate;
                   CaptionML=[DEU=Auftragsdatum;
                              ENU=Order Date];
+                  ToolTipML=[DEU=Gibt das Datum an, das in den von der Stapelverarbeitung erstellten Verkaufsrechnungen im Feld "Belegdatum" eingegeben wird.;
+                             ENU=Specifies the date that will be entered in the Document Date field on the sales invoices that are created by using the batch job.];
+                  ApplicationArea=#Advanced;
                   SourceExpr=OrderDate }
 
       { 3   ;1   ;Field     ;
                   Name=PostingDate;
                   CaptionML=[DEU=Buchungsdatum;
                              ENU=Posting Date];
+                  ToolTipML=[DEU=Gibt das Datum an, das in das Feld "Buchungsdatum" in den Verkaufsrechnungen eingegeben wird, die mithilfe der Stapelverarbeitung erstellt werden.;
+                             ENU=Specifies the date that will be entered in the Posting Date field on the sales invoices that are created by using the batch job.];
+                  ApplicationArea=#Advanced;
                   SourceExpr=PostingDate }
 
     }

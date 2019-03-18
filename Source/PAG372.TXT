@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=21.12.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00.00.19846;
   }
   PROPERTIES
   {
@@ -32,6 +32,7 @@
                                  ENU=Check Ledger E&ntries];
                       ToolTipML=[DEU=Zeigen Sie Scheckposten an, die aus dem Buchen von Transaktionen in einem Zahlungs-Buch.-Blatt für das relevante Bankkonto resultieren.;
                                  ENU=View check ledger entries that result from posting transactions in a payment journal for the relevant bank account.];
+                      ApplicationArea=#Advanced;
                       RunObject=Page 374;
                       RunPageView=SORTING(Bank Account Ledger Entry No.);
                       RunPageLink=Bank Account Ledger Entry No.=FIELD(Entry No.);
@@ -41,12 +42,25 @@
                       ShortCutKey=Shift+Ctrl+D;
                       CaptionML=[DEU=Dimensionen;
                                  ENU=Dimensions];
-                      ToolTipML=[DEU=Zeigt Dimensionen an oder bearbeitet sie, wie etwa einen Bereich, ein Projekt oder eine Abteilung, die Sie Verkaufs- oder Einkaufsbelegen zuweisen können, um die Kosten zu verteilen und den Transaktionsverlauf zu analysieren.;
-                                 ENU=View or edits dimensions, such as area, project, or department, that you can assign to sales and purchase documents to distribute costs and analyze transaction history.];
+                      ToolTipML=[DEU=Zeigt Dimensionen an oder bearbeitet Dimensionen, wie etwa eines Bereichs, eines Projekts oder einer Abteilung, die Sie Verkaufs- oder Einkaufsbelegen zuweisen können, um die Kosten zu verteilen und den Transaktionsverlauf zu analysieren.;
+                                 ENU=View or edit dimensions, such as area, project, or department, that you can assign to sales and purchase documents to distribute costs and analyze transaction history.];
                       ApplicationArea=#Suite;
                       Image=Dimensions;
                       OnAction=BEGIN
                                  ShowDimensions;
+                               END;
+                                }
+      { 13      ;2   ;Action    ;
+                      Name=SetDimensionFilter;
+                      Ellipsis=Yes;
+                      CaptionML=[DEU=Dimensionsfilter festlegen;
+                                 ENU=Set Dimension Filter];
+                      ToolTipML=[DEU=Beschränkt die Posten entsprechend den angegebenen Dimensionsfiltern.;
+                                 ENU=Limit the entries according to dimension filters that you specify.];
+                      ApplicationArea=#Suite;
+                      Image=Filter;
+                      OnAction=BEGIN
+                                 SETFILTER("Dimension Set ID",DimensionSetIDFilter.LookupFilter);
                                END;
                                 }
       { 1900000004;0 ;ActionContainer;
@@ -135,15 +149,17 @@
                 Editable=FALSE }
 
     { 12  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt den Code für den Dimensionswert an, der mit dem Posten verknüpft ist.;
-                           ENU=Specifies the code for the dimension value linked to the entry.];
+                ToolTipML=[DEU=Gibt den Code für die globale Dimension an, die für Analysezwecke mit dem Datensatz oder Posten verknüpft ist. Zwei globale Dimensionen, in der Regel für die wichtigsten Aktivitäten des Unternehmens, sind auf allen Karten, Belegen, Berichten und Listen verfügbar.;
+                           ENU=Specifies the code for the global dimension that is linked to the record or entry for analysis purposes. Two global dimensions, typically for the company's most important activities, are available on all cards, documents, reports, and lists.];
+                ApplicationArea=#Suite;
                 SourceExpr="Global Dimension 1 Code";
                 Visible=FALSE;
                 Editable=FALSE }
 
     { 14  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt den Code für den Dimensionswert an, der mit dem Posten verknüpft ist.;
-                           ENU=Specifies the code for the dimension value linked to the entry.];
+                ToolTipML=[DEU=Gibt den Code für die globale Dimension an, die für Analysezwecke mit dem Datensatz oder Posten verknüpft ist. Zwei globale Dimensionen, in der Regel für die wichtigsten Aktivitäten des Unternehmens, sind auf allen Karten, Belegen, Berichten und Listen verfügbar.;
+                           ENU=Specifies the code for the global dimension that is linked to the record or entry for analysis purposes. Two global dimensions, typically for the company's most important activities, are available on all cards, documents, reports, and lists.];
+                ApplicationArea=#Suite;
                 SourceExpr="Global Dimension 2 Code";
                 Visible=FALSE;
                 Editable=FALSE }
@@ -151,13 +167,15 @@
     { 16  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Code für den Mitarbeiter an, der für das Bankkonto zuständig ist.;
                            ENU=Specifies the code for the employee who is responsible for the bank account.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Our Contact Code";
                 Visible=FALSE;
                 Editable=FALSE }
 
     { 26  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt den im Posten verwendeten Währungscode an.;
-                           ENU=Specifies the currency code used in the entry.];
+                ToolTipML=[DEU=Gibt die im Posten verwendete Währung an.;
+                           ENU=Specifies the currency that is used on the entry.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Currency Code";
                 Visible=FALSE;
                 Editable=FALSE }
@@ -172,27 +190,59 @@
     { 30  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Betrag des Postens in MW an.;
                            ENU=Specifies the amount of the entry in LCY.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Amount (LCY)";
                 Visible=FALSE;
                 Editable=FALSE }
 
+    { 3   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Gesamtmenge der Posten an, die negative Beträge darstellen.;
+                           ENU=Specifies the total of the ledger entries that represent debits.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Debit Amount";
+                Visible=FALSE }
+
+    { 7   ;2   ;Field     ;
+                ToolTipML=[DEU="Gibt die Gesamtmenge der Posten an, die negative Beträge darstellen; wird in Mandantenwährung angezeigt.";
+                           ENU=Specifies the total of the ledger entries that represent debits, expressed in LCY.];
+                ApplicationArea=#Advanced;
+                SourceExpr="Debit Amount (LCY)";
+                Visible=FALSE }
+
+    { 5   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Gesamtmenge der Posten an, die positive Beträge darstellen.;
+                           ENU=Specifies the total of the ledger entries that represent credits.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Credit Amount";
+                Visible=FALSE }
+
+    { 9   ;2   ;Field     ;
+                ToolTipML=[DEU="Gibt die Gesamtmenge der Posten an, die Guthaben darstellen; wird in Mandantenwährung angezeigt.";
+                           ENU=Specifies the total of the ledger entries that represent credits, expressed in LCY.];
+                ApplicationArea=#Advanced;
+                SourceExpr="Credit Amount (LCY)";
+                Visible=FALSE }
+
     { 50  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den noch auszugleichenden Restbetrag an, falls der Posten noch nicht vollständig ausgeglichen wurde.;
                            ENU=Specifies the amount that remains to be applied to if the entry has not been completely applied to.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Remaining Amount";
                 Visible=FALSE;
                 Editable=FALSE }
 
     { 32  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt die Art des im Posten verwendeten Gegenkontos an.;
-                           ENU=Specifies the type of balancing account used in the entry.];
+                ToolTipML=[DEU=Gibt die Art des Kontos an, auf das ein Gegenposten gebucht wird, z. B. BANK für ein Kassenkonto.;
+                           ENU=Specifies the type of account that a balancing entry is posted to, such as BANK for a cash account.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Bal. Account Type";
                 Visible=FALSE;
                 Editable=FALSE }
 
     { 34  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt die Nummer des im Posten verwendeten Gegenkontos an.;
-                           ENU=Specifies the number of the balancing account used in the entry.];
+                ToolTipML=[DEU=Gibt die Nummer des Sach-, Debitor-, Kreditor- oder Bankkontos an, auf das der Gegenposten gebucht wird, z. B. ein Kassenkonto für Bareinkäufe.;
+                           ENU=Specifies the number of the general ledger, customer, vendor, or bank account that the balancing entry is posted to, such as a cash account for cash purchases.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Bal. Account No.";
                 Visible=FALSE;
                 Editable=FALSE }
@@ -205,22 +255,25 @@
                 Editable=FALSE }
 
     { 52  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt die ID des Benutzers an, der mit dem Posten verknüpft ist.;
-                           ENU=Specifies the ID of the user that is associated with the entry.];
+                ToolTipML=[DEU=Gibt die ID des Benutzers an, der die Buchung des Postens vorgenommen hat (z. B. zur Verwendung im Änderungsprotokoll).;
+                           ENU=Specifies the ID of the user who posted the entry, to be used, for example, in the change log.];
+                ApplicationArea=#Advanced;
                 SourceExpr="User ID";
                 Visible=FALSE;
                 Editable=FALSE }
 
     { 54  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt den Herkunftscode an, der mit dem Bankposten verknüpft ist.;
-                           ENU=Specifies the source code linked to the bank account entry.];
+                ToolTipML=[DEU=Gibt den Herkunftscode an, der angibt, wo der Posten erzeugt wurde.;
+                           ENU=Specifies the source code that specifies where the entry was created.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Source Code";
                 Visible=FALSE;
                 Editable=FALSE }
 
     { 56  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt den Ursachencode des Postens an.;
-                           ENU=Specifies the reason code on the entry.];
+                ToolTipML=[DEU=Gibt den Ursachencode an, einen zusätzlichen Code, der Sie in die Lage versetzt, den Posten zu verfolgen.;
+                           ENU=Specifies the reason code, a supplementary source code that enables you to trace the entry.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Reason Code";
                 Visible=FALSE;
                 Editable=FALSE }
@@ -228,27 +281,37 @@
     { 38  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt an, ob der Posten Teil einer Stornotransaktion war.;
                            ENU=Specifies if the entry has been part of a reverse transaction.];
+                ApplicationArea=#Advanced;
                 SourceExpr=Reversed;
                 Visible=FALSE }
 
     { 42  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Nummer des Korrekturpostens an, der den ursprünglichen Posten in der Stornotransaktion ersetzt hat.;
                            ENU=Specifies the number of the correcting entry that replaced the original entry in the reverse transaction.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Reversed by Entry No.";
                 Visible=FALSE }
 
     { 44  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Nummer des ursprünglichen Postens an, der durch die Stornotransaktion rückgängig gemacht wurde.;
                            ENU=Specifies the number of the original entry that was undone by the reverse transaction.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Reversed Entry No.";
                 Visible=FALSE }
 
     { 62  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt die Nummer an, die dem Posten zugeordnet wurde.;
-                           ENU=Specifies the number that the program has assigned the entry.];
+                ToolTipML=[DEU=Gibt die Nummer des Postens an, die ihm bei seiner Erstellung aus der angegebenen Nummernserie zugewiesen wurde.;
+                           ENU=Specifies the number of the entry, as assigned from the specified number series when the entry was created.];
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr="Entry No.";
                 Editable=FALSE }
+
+    { 11  ;2   ;Field     ;
+                ToolTipML=[DEU=Zeigt eine Referenz zu einer Kombination von Dimensionswerten an. Die Ist-Werte werden in der Tabelle "Dimensionssatzposten" gespeichert.;
+                           ENU=Specifies a reference to a combination of dimension values. The actual values are stored in the Dimension Set Entry table.];
+                ApplicationArea=#Suite;
+                SourceExpr="Dimension Set ID";
+                Visible=FALSE }
 
     { 1900000007;0;Container;
                 ContainerType=FactBoxArea }
@@ -268,6 +331,7 @@
   {
     VAR
       Navigate@1000 : Page 344;
+      DimensionSetIDFilter@1001 : Page 481;
 
     BEGIN
     END.

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -140,9 +140,16 @@
                                                    Editable=No }
     { 8604;   ;Package Name        ;Text50        ;CaptionML=[DEU=Paketname;
                                                               ENU=Package Name] }
-    { 8605;   ;Your Profile Code   ;Code30        ;TableRelation=Profile;
+    { 8605;   ;Your Profile Code   ;Code30        ;TableRelation="All Profile"."Profile ID";
                                                    CaptionML=[DEU=Ihr Profilcode;
                                                               ENU=Your Profile Code] }
+    { 8606;   ;Your Profile App ID ;GUID          ;CaptionML=[DEU=Ihre Profil-App-ID;
+                                                              ENU=Your Profile App ID] }
+    { 8607;   ;Your Profile Scope  ;Option        ;CaptionML=[DEU=Ihr Profil-Bereich;
+                                                              ENU=Your Profile Scope];
+                                                   OptionCaptionML=[DEU=System,Tenant;
+                                                                    ENU=System,Tenant];
+                                                   OptionString=System,Tenant }
   }
   KEYS
   {
@@ -158,7 +165,11 @@
       HideDialog@1000 : Boolean;
       PackageDataNotDefinedErr@1001 : TextConst '@@@="%1 = ""Package Code""";DEU=%1 muss im importierten Paket definiert sein.;ENU=%1 should be defined in the imported package.';
 
+    [Internal]
     PROCEDURE CompleteWizard@1() : Boolean;
+    VAR
+      Scope@1000 : 'System,Tenant';
+      AppID@1001 : GUID;
     BEGIN
       TESTFIELD("Package File Name");
       TESTFIELD("Package Code");
@@ -168,22 +179,24 @@
       ApplyPackages;
       ApplyAnswers;
       CopyCompInfo;
-      SelectDefaultRoleCenter("Your Profile Code");
+      SelectDefaultRoleCenter("Your Profile Code",AppID,Scope::System);
       EXIT(TRUE);
     END;
 
-    PROCEDURE SelectDefaultRoleCenter@8(ProfileID@1000 : Code[30]);
+    [External]
+    PROCEDURE SelectDefaultRoleCenter@8(ProfileID@1000 : Code[30];AppID@1003 : GUID;Scope@1004 : 'System,Tenant');
     VAR
-      Profile@1001 : Record 2000000072;
+      Profile@1001 : Record 2000000178;
       ConfPersonalizationMgt@1002 : Codeunit 9170;
     BEGIN
-      IF Profile.GET(ProfileID) THEN BEGIN
+      IF Profile.GET(Scope,AppID,ProfileID) THEN BEGIN
         Profile.VALIDATE("Default Role Center",TRUE);
         Profile.MODIFY;
-        ConfPersonalizationMgt.ChangeDefaultRoleCenter(ProfileID);
+        ConfPersonalizationMgt.ChangeDefaultRoleCenter(Profile);
       END;
     END;
 
+    [Internal]
     PROCEDURE ReadPackageHeader@7(DecompressedFileName@1005 : Text);
     VAR
       ConfigPackage@1003 : Record 8623;
@@ -228,6 +241,7 @@
       END;
     END;
 
+    [Internal]
     PROCEDURE ImportPackage@4(DecompressedFileName@1005 : Text);
     VAR
       ConfigPackage@1000 : Record 8623;
@@ -246,6 +260,7 @@
       COMMIT;
     END;
 
+    [External]
     PROCEDURE ApplyPackages@6() ErrorCount : Integer;
     VAR
       ConfigPackage@1003 : Record 8623;
@@ -258,6 +273,7 @@
       ErrorCount := ConfigPackageMgt.ApplyPackage(ConfigPackage,ConfigPackageTable,TRUE);
     END;
 
+    [Internal]
     PROCEDURE ApplyAnswers@9();
     VAR
       ConfigQuestionnaire@1000 : Record 8610;
@@ -269,6 +285,7 @@
         UNTIL ConfigQuestionnaire.NEXT = 0;
     END;
 
+    [External]
     PROCEDURE CopyCompInfo@5();
     VAR
       CompanyInfo@1000 : Record 79;
@@ -291,11 +308,13 @@
       COMMIT;
     END;
 
+    [External]
     PROCEDURE SetHideDialog@48(NewHideDialog@1000 : Boolean);
     BEGIN
       HideDialog := NewHideDialog;
     END;
 
+    [Internal]
     PROCEDURE DecompressPackage@2(UploadToServer@1003 : Boolean) DecompressedFileName : Text;
     VAR
       ConfigXMLExchange@1002 : Codeunit 8614;

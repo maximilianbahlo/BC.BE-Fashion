@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -38,10 +38,10 @@
     { 8   ;   ;VAT Amount          ;Decimal       ;CaptionML=[DEU=MwSt.-Betrag;
                                                               ENU=VAT Amount];
                                                    AutoFormatType=1 }
-    { 10  ;   ;Gen. Bus. Posting Group;Code10     ;TableRelation="Gen. Business Posting Group";
+    { 10  ;   ;Gen. Bus. Posting Group;Code20     ;TableRelation="Gen. Business Posting Group";
                                                    CaptionML=[DEU=Geschäftsbuchungsgruppe;
                                                               ENU=Gen. Bus. Posting Group] }
-    { 11  ;   ;Gen. Prod. Posting Group;Code10    ;TableRelation="Gen. Product Posting Group";
+    { 11  ;   ;Gen. Prod. Posting Group;Code20    ;TableRelation="Gen. Product Posting Group";
                                                    CaptionML=[DEU=Produktbuchungsgruppe;
                                                               ENU=Gen. Prod. Posting Group] }
     { 12  ;   ;VAT Calculation Type;Option        ;CaptionML=[DEU=MwSt.-Berechnungsart;
@@ -59,7 +59,7 @@
                                                               ENU=Tax Area Code] }
     { 19  ;   ;Tax Liable          ;Boolean       ;CaptionML=[DEU=Steuerpflichtig;
                                                               ENU=Tax Liable] }
-    { 20  ;   ;Tax Group Code      ;Code10        ;TableRelation="Tax Group";
+    { 20  ;   ;Tax Group Code      ;Code20        ;TableRelation="Tax Group";
                                                    CaptionML=[DEU=Steuergruppencode;
                                                               ENU=Tax Group Code] }
     { 21  ;   ;Quantity            ;Decimal       ;CaptionML=[DEU=Menge;
@@ -67,10 +67,10 @@
                                                    DecimalPlaces=1:5 }
     { 22  ;   ;Use Tax             ;Boolean       ;CaptionML=[DEU=Verbrauchssteuer;
                                                               ENU=Use Tax] }
-    { 23  ;   ;VAT Bus. Posting Group;Code10      ;TableRelation="VAT Business Posting Group";
+    { 23  ;   ;VAT Bus. Posting Group;Code20      ;TableRelation="VAT Business Posting Group";
                                                    CaptionML=[DEU=MwSt.-Geschäftsbuchungsgruppe;
                                                               ENU=VAT Bus. Posting Group] }
-    { 24  ;   ;VAT Prod. Posting Group;Code10     ;TableRelation="VAT Product Posting Group";
+    { 24  ;   ;VAT Prod. Posting Group;Code20     ;TableRelation="VAT Product Posting Group";
                                                    CaptionML=[DEU=MwSt.-Produktbuchungsgruppe;
                                                               ENU=VAT Prod. Posting Group] }
     { 25  ;   ;Amount (ACY)        ;Decimal       ;CaptionML=[DEU=Betrag (BW);
@@ -145,6 +145,7 @@
     VAR
       DimMgt@1000 : Codeunit 408;
 
+    [External]
     PROCEDURE PrepareSales@1(VAR SalesLine@1000 : Record 37);
     BEGIN
       CLEAR(Rec);
@@ -180,8 +181,11 @@
         "VAT Amount" := 0;
         "VAT Amount (ACY)" := 0;
       END;
+
+      OnAfterInvPostBufferPrepareSales(SalesLine,Rec);
     END;
 
+    [External]
     PROCEDURE CalcDiscount@2(PricesInclVAT@1000 : Boolean;DiscountAmount@1001 : Decimal;DiscountAmountACY@1002 : Decimal);
     VAR
       CurrencyLCY@1003 : Record 4;
@@ -224,6 +228,7 @@
       EXIT(Value * (VATPercent / 100));
     END;
 
+    [External]
     PROCEDURE SetAccount@4(AccountNo@1000 : Code[20];VAR TotalVAT@1004 : Decimal;VAR TotalVATACY@1003 : Decimal;VAR TotalAmount@1002 : Decimal;VAR TotalAmountACY@1001 : Decimal);
     BEGIN
       TotalVAT := TotalVAT - "VAT Amount";
@@ -233,6 +238,7 @@
       "G/L Account" := AccountNo;
     END;
 
+    [External]
     PROCEDURE SetAmounts@5(TotalVAT@1003 : Decimal;TotalVATACY@1002 : Decimal;TotalAmount@1001 : Decimal;TotalAmountACY@1000 : Decimal;VATDifference@1004 : Decimal;TotalVATBase@1006 : Decimal;TotalVATBaseACY@1005 : Decimal);
     BEGIN
       Amount := TotalAmount;
@@ -244,6 +250,7 @@
       "VAT Difference" := VATDifference;
     END;
 
+    [External]
     PROCEDURE PreparePurchase@6(VAR PurchLine@1000 : Record 39);
     BEGIN
       CLEAR(Rec);
@@ -286,8 +293,11 @@
         "VAT Amount" := 0;
         "VAT Amount (ACY)" := 0;
       END;
+
+      OnAfterInvPostBufferPreparePurchase(PurchLine,Rec);
     END;
 
+    [External]
     PROCEDURE CalcDiscountNoVAT@7(DiscountAmount@1001 : Decimal;DiscountAmountACY@1002 : Decimal);
     BEGIN
       "VAT Base Amount" := DiscountAmount;
@@ -296,6 +306,7 @@
       "Amount (ACY)" := "VAT Base Amount (ACY)";
     END;
 
+    [External]
     PROCEDURE SetSalesTaxForPurchLine@8(PurchaseLine@1000 : Record 39);
     BEGIN
       "Tax Area Code" := PurchaseLine."Tax Area Code";
@@ -305,6 +316,7 @@
       Quantity := PurchaseLine."Qty. to Invoice (Base)";
     END;
 
+    [External]
     PROCEDURE SetSalesTaxForSalesLine@15(SalesLine@1000 : Record 37);
     BEGIN
       "Tax Area Code" := SalesLine."Tax Area Code";
@@ -314,6 +326,7 @@
       Quantity := SalesLine."Qty. to Invoice (Base)";
     END;
 
+    [External]
     PROCEDURE ReverseAmounts@9();
     BEGIN
       Amount := -Amount;
@@ -324,6 +337,7 @@
       "VAT Amount (ACY)" := -"VAT Amount (ACY)";
     END;
 
+    [External]
     PROCEDURE SetAmountsNoVAT@10(TotalAmount@1001 : Decimal;TotalAmountACY@1000 : Decimal;VATDifference@1004 : Decimal);
     BEGIN
       Amount := TotalAmount;
@@ -335,6 +349,7 @@
       "VAT Difference" := VATDifference;
     END;
 
+    [External]
     PROCEDURE PrepareService@11(VAR ServiceLine@1000 : Record 5902);
     BEGIN
       CLEAR(Rec);
@@ -365,8 +380,11 @@
         "Use Tax" := FALSE;
         Quantity := ServiceLine."Qty. to Invoice (Base)";
       END;
+
+      OnAfterInvPostBufferPrepareService(ServiceLine,Rec);
     END;
 
+    [External]
     PROCEDURE FillPrepmtAdjBuffer@81(VAR TempInvoicePostBuffer@1005 : TEMPORARY Record 49;InvoicePostBuffer@1006 : Record 49;GLAccountNo@1001 : Code[20];AdjAmount@1003 : Decimal;RoundingEntry@1004 : Boolean);
     VAR
       PrepmtAdjInvPostBuffer@1002 : Record 49;
@@ -398,6 +416,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE Update@12(InvoicePostBuffer@1000 : Record 49;VAR InvDefLineNo@1001 : Integer;VAR DeferralLineNo@1002 : Integer);
     BEGIN
       Rec := InvoicePostBuffer;
@@ -422,6 +441,21 @@
         END;
         INSERT;
       END;
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterInvPostBufferPrepareSales@13(VAR SalesLine@1000 : Record 37;VAR InvoicePostBuffer@1001 : Record 49);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterInvPostBufferPreparePurchase@14(VAR PurchaseLine@1000 : Record 39;VAR InvoicePostBuffer@1001 : Record 49);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterInvPostBufferPrepareService@16(VAR ServiceLine@1000 : Record 5902;VAR InvoicePostBuffer@1001 : Record 49);
+    BEGIN
     END;
 
     BEGIN

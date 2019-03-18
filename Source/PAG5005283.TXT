@@ -2,13 +2,13 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVDACH10.00;
+    Version List=NAVDACH11.00;
   }
   PROPERTIES
   {
-    CaptionML=[DEU=Lieferanmahnungstext;
+    CaptionML=[DEU=Lieferbenachrichtigungstext;
                ENU=Delivery Reminder Text];
     SaveValues=Yes;
     MultipleNewLines=Yes;
@@ -39,7 +39,7 @@
                 Visible=FALSE }
 
     { 1140005;2;Field     ;
-                ToolTipML=[DEU=Gibt die Positionierung der Lieferanmahnung als Vor- oder Nachtext an.;
+                ToolTipML=[DEU=Gibt die Positionierung der Lieferbenachrichtigung als Vor- oder Nachtext an.;
                            ENU=Specifies whether the text will appear at the beginning or the end of the delivery reminder.];
                 SourceExpr=Position;
                 Visible=FALSE }

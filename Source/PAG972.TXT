@@ -2,13 +2,13 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
-    CaptionML=[DEU=Arbeitszeittabellen;
+    CaptionML=[DEU=Arbeitszeitnachweise;
                ENU=Time Sheets];
     SourceTable=Table485;
     PageType=CardPart;
@@ -40,8 +40,8 @@
       { 6       ;1   ;Action    ;
                       CaptionML=[DEU=Folgeperiode;
                                  ENU=Next Period];
-                      ToolTipML=[DEU=Zeigt die nächste Periode an.;
-                                 ENU=View the next period.];
+                      ToolTipML=[DEU=Zeigen Sie die Informationen auf Grundlage der Folgeperiode an. Wenn Sie das Feld "Anzeigen nach" auf "Tag" festlegen, wird der Datumsfilter auf den Vortag geändert.;
+                                 ENU=Show the information based on the next period. If you set the View by field to Day, the date filter changes to the day before.];
                       ApplicationArea=#Jobs;
                       Image=NextSet;
                       OnAction=BEGIN
@@ -56,7 +56,7 @@
       { 8       ;2   ;Action    ;
                       CaptionML=[DEU=Status;
                                  ENU=Status];
-                      ToolTipML=[DEU=Zeigt den Genehmigungsstatus der Arbeitszeittabelle an.;
+                      ToolTipML=[DEU=Zeigt den Genehmigungsstatus des Arbeitszeitnachweises an.;
                                  ENU=View the approval status of the time sheet.];
                       ApplicationArea=#Jobs;
                       Image=Report;
@@ -79,7 +79,7 @@
       { 10      ;2   ;Action    ;
                       CaptionML=[DEU=Gebucht;
                                  ENU=Posted];
-                      ToolTipML=[DEU=Gibt die Summe der Stunden in Arbeitszeittabellen für gebuchte Arbeitszeittabellen an.;
+                      ToolTipML=[DEU=Gibt die Summe der Stunden in Arbeitszeitnachweisen für gebuchte Arbeitszeitnachweise an.;
                                  ENU=Specifies the sum of time sheet hours for posted time sheets.];
                       ApplicationArea=#Jobs;
                       Image=PostedTimeSheet;
@@ -153,13 +153,13 @@
         (OldTimeSheetChartSetup."Show by" <> TimeSheetChartSetup."Show by"));
     END;
 
-    EVENT BusinessChart@-5::DataPointClicked@12(point@1000 : DotNet "'Microsoft.Dynamics.Nav.Client.BusinessChart.Model, Version=10.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.Client.BusinessChart.BusinessChartDataPoint");
+    EVENT BusinessChart@-5::DataPointClicked@12(point@1000 : DotNet "'Microsoft.Dynamics.Nav.Client.BusinessChart.Model, Version=11.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.Client.BusinessChart.BusinessChartDataPoint");
     BEGIN
       SetDrillDownIndexes(point);
       TimeSheetChartMgt.DrillDown(Rec);
     END;
 
-    EVENT BusinessChart@-5::DataPointDoubleClicked@13(point@1000 : DotNet "'Microsoft.Dynamics.Nav.Client.BusinessChart.Model, Version=10.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.Client.BusinessChart.BusinessChartDataPoint");
+    EVENT BusinessChart@-5::DataPointDoubleClicked@13(point@1000 : DotNet "'Microsoft.Dynamics.Nav.Client.BusinessChart.Model, Version=11.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.Client.BusinessChart.BusinessChartDataPoint");
     BEGIN
     END;
 

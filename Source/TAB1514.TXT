@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=23.02.17;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00.00.15601;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -60,6 +60,7 @@
   CODE
   {
 
+    [External]
     PROCEDURE NewRecord@11(NotificationEntry@1000 : Record 1511;NotificationContent@1001 : Text;NotificationMethod@1005 : Option);
     VAR
       SentNotificationEntry@1002 : Record 1514;
@@ -76,6 +77,7 @@
       INSERT(TRUE);
     END;
 
+    [Internal]
     PROCEDURE ExportContent@2(UseDialog@1002 : Boolean) : Text;
     VAR
       TempBlob@1000 : Record 99008535;

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -134,6 +134,7 @@
       Text002@1007 : TextConst 'DEU=Dieser Wert ist ungültig. Er muss entweder eine ganze Zahl oder ein Aufzählungselement sein.;ENU=This value is not valid. It must be either an integer or an enumeration element.';
       Text003@1008 : TextConst 'DEU=Die Lookupfenstertabelle kann nicht geöffnet werden, weil diese Outlook-Eigenschaft nicht dem Aufzählungstyp angehört.;ENU=The look up window table cannot be opened because this Outlook property is not of the enumeration type.';
 
+    [External]
     PROCEDURE SetDefaults@1();
     BEGIN
       IF "Element No." = 0 THEN BEGIN
@@ -169,6 +170,7 @@
         ERROR(Text001);
     END;
 
+    [Internal]
     PROCEDURE GetFieldValue@3() FieldValue : Text;
     VAR
       OutlookSynchTypeConv@1002 : Codeunit 5302;

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=21.12.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00.00.19846;
   }
   PROPERTIES
   {
@@ -42,13 +42,14 @@
                 SourceExpr="Cross-Reference No." }
 
     { 2   ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt den Variantencode für den Artikel an.;
-                           ENU=Specifies the variant code for the item.];
+                ToolTipML=[DEU=Gibt die Variante des Artikels in der Zeile an.;
+                           ENU=Specifies the variant of the item on the line.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Variant Code" }
 
     { 3   ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt die Einheit für diesen Referenzposten an.;
-                           ENU=Specifies the unit of measure for this cross-reference entry.];
+                ToolTipML=[DEU=Gibt den Namen der Basiseinheit für den Artikel oder die Ressource an, z. B. Stück oder Stunde.;
+                           ENU=Specifies the name of the item or resource's unit of measure, such as piece or hour.];
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr="Unit of Measure" }
 
@@ -61,6 +62,7 @@
     { 6   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt an, dass eine Barcode-Referenz nicht mehr verwendet werden soll.;
                            ENU=Specifies that you want the program to discontinue a bar code cross reference.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Discontinue Bar Code" }
 
     { 1900000007;0;Container;

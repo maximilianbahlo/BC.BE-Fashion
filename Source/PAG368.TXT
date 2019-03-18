@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=21.12.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00.00.19846;
   }
   PROPERTIES
   {
@@ -51,46 +51,46 @@
                 SourceExpr=Code }
 
     { 4   ;2   ;Field     ;
-                ToolTipML=[DEU=Legt den Unternehmensnamen für die Bestelladresse fest.;
-                           ENU=Specifies the company name for the order address.];
+                ToolTipML=[DEU=Gibt den Namen des Mandanten an der Adresse an.;
+                           ENU=Specifies the name of the company located at the address.];
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr=Name }
 
     { 6   ;2   ;Field     ;
-                ToolTipML=[DEU=Legt die Bestelladresse fest.;
-                           ENU=Specifies the order address.];
+                ToolTipML=[DEU=Gibt die Straße für die Adresse an.;
+                           ENU=Specifies the street address.];
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr=Address }
 
     { 8   ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt eine weitere Zeile der Bestelladresse an.;
-                           ENU=Specifies another line of the order address.];
+                ToolTipML=[DEU=Gibt zusätzliche Adressinformationen an.;
+                           ENU=Specifies additional address information.];
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr="Address 2" }
 
     { 11  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt die Postleitzahl der Bestelladresse an.;
-                           ENU=Specifies the post code of the order address.];
+                ToolTipML=[DEU=Gibt die Postleitzahl an.;
+                           ENU=Specifies the postal code.];
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr="Post Code" }
 
     { 10  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt den Ort der Bestelladresse an.;
-                           ENU=Specifies the city of the order address.];
+                ToolTipML=[DEU=Gibt den Ort für die Adresse an.;
+                           ENU=Specifies the city of the address.];
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr=City }
+
+    { 3   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt das Land der Adresse an.;
+                           ENU=Specifies the county of the address.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr=County }
 
     { 28  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt das Land/die Region der Adresse an.;
                            ENU=Specifies the country/region of the address.];
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr="Country/Region Code" }
-
-    { 12  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt die mit der Bestelladresse verbundene Telefonnummer an.;
-                           ENU=Specifies the telephone number that is associated with the order address.];
-                ApplicationArea=#Basic,#Suite;
-                SourceExpr="Phone No." }
 
     { 16  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Namen der Person an, mit der Sie bei Geschäften mit diesem Kreditor in Kontakt stehen.;
@@ -109,7 +109,6 @@
                            ENU=Communication] }
 
     { 30  ;2   ;Field     ;
-                Name=Phone No.2;
                 ToolTipML=[DEU=Gibt die mit der Bestelladresse verbundene Telefonnummer an.;
                            ENU=Specifies the telephone number that is associated with the order address.];
                 ApplicationArea=#Basic,#Suite;
@@ -122,14 +121,15 @@
                 SourceExpr="Fax No." }
 
     { 32  ;2   ;Field     ;
+                ExtendedDatatype=E-Mail;
                 ToolTipML=[DEU=Gibt die mit der Bestelladresse verbundene E-Mail-Adresse an.;
                            ENU=Specifies the email address associated with the order address.];
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr="E-Mail" }
 
     { 34  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt die mit der Bestelladresse verbundene Adresse der Homepage an.;
-                           ENU=Specifies the home page address associated with the order address.];
+                ToolTipML=[DEU=Gibt die Website des Empfängers an.;
+                           ENU=Specifies the recipient's web site.];
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr="Home Page" }
 

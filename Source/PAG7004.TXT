@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -23,7 +23,7 @@
            END;
 
     OnOpenPage=BEGIN
-                 IsOnMobile := CURRENTCLIENTTYPE = CLIENTTYPE::Phone;
+                 IsOnMobile := ClientTypeManagement.GetCurrentClientType = CLIENTTYPE::Phone;
                  GetRecFilters;
                  SetRecFilters;
                END;
@@ -41,8 +41,8 @@
                       Name=Filter;
                       CaptionML=[DEU=Filter;
                                  ENU=Filter];
-                      ToolTipML=[DEU=Wendet den Filter an.;
-                                 ENU=Apply filter.];
+                      ToolTipML=[DEU=Filter anwenden.;
+                                 ENU=Apply the filter.];
                       ApplicationArea=#Basic,#Suite;
                       Promoted=Yes;
                       Visible=IsOnMobile;
@@ -263,12 +263,18 @@
                 GroupType=Repeater }
 
     { 32  ;2   ;Field     ;
+                Name=SalesType;
                 ToolTipML=[DEU=Gibt die Verkaufsart des Verkaufszeilenrabatts an. Die Verkaufsart bestimmt, ob der Verkaufspreis für einen einzelnen Debitor, eine Debitorenrabattgruppe, alle Debitoren oder für eine Kampagne gilt.;
                            ENU=Specifies the sales type of the sales line discount. The sales type defines whether the sales price is for an individual customer, customer discount group, all customers, or for a campaign.];
                 ApplicationArea=#Basic,#Suite;
-                SourceExpr="Sales Type" }
+                SourceExpr="Sales Type";
+                OnValidate=BEGIN
+                             SetEditableFields;
+                           END;
+                            }
 
     { 18  ;2   ;Field     ;
+                Name=SalesCode;
                 ToolTipML=[DEU=Gibt einen der folgenden Werte an, abhängig vom Wert im Feld "Verkaufsart".;
                            ENU=Specifies one of the following values, depending on the value in the Sales Type field.];
                 ApplicationArea=#Basic,#Suite;
@@ -288,20 +294,22 @@
                 SourceExpr=Code }
 
     { 30  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt den Variantencode für den Artikel an.;
-                           ENU=Specifies the variant code for the item.];
+                ToolTipML=[DEU=Gibt die Variante des Artikels in der Zeile an.;
+                           ENU=Specifies the variant of the item on the line.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Variant Code";
                 Visible=FALSE }
 
     { 14  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Währungscode des Verkaufszeilenrabattpreises an.;
                            ENU=Specifies the currency code of the sales line discount price.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Currency Code";
                 Visible=FALSE }
 
     { 8   ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt den Einheitencode an, für den der Verkaufszeilenrabatt gilt.;
-                           ENU=Specifies the unit of measure code that the sales line discount is valid for.];
+                ToolTipML=[DEU=Gibt an, wie eine Einheit des Artikels oder der Ressource gemessen wird (z. B. Stück oder Stunden). Standardmäßig wird der Wert im Feld "Basiseinheitencode" auf der Artikel- oder Ressourcenkarte eingefügt.;
+                           ENU=Specifies how each unit of the item or resource is measured, such as in pieces or hours. By default, the value in the Base Unit of Measure field on the item or resource card is inserted.];
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr="Unit of Measure Code" }
 
@@ -312,8 +320,8 @@
                 SourceExpr="Minimum Quantity" }
 
     { 6   ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt den Rabattprozentsatz zum Berechnen des Verkaufszeilenrabatts an.;
-                           ENU=Specifies the discount percentage to use to calculate the sales line discount.];
+                ToolTipML=[DEU=Gibt den gewährten prozentualen Rabatt für den Artikel in der Zeile an.;
+                           ENU=Specifies the discount percentage that is granted for the item on the line.];
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr="Line Discount %" }
 
@@ -351,6 +359,7 @@
       Campaign@1008 : Record 5071;
       Item@1004 : Record 27;
       ItemDiscGr@1013 : Record 341;
+      ClientTypeManagement@1077 : Codeunit 4;
       SalesTypeFilter@1000 : 'Customer,Customer Discount Group,All Customers,Campaign,None';
       SalesCodeFilter@1003 : Text;
       ItemTypeFilter@1012 : 'Item,Item Discount Group,None';
@@ -369,6 +378,7 @@
         UpdateBasicRecFilters;
     END;
 
+    [External]
     PROCEDURE SetRecFilters@1();
     BEGIN
       SalesCodeFilterCtrlEnable := TRUE;

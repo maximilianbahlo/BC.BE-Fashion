@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -108,6 +108,9 @@
                 SourceExpr=Type }
 
     { 3   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt an, wann die eingehende Belegzeile erstellt wurde.;
+                           ENU=Specifies when the incoming document line was created.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Created Date-Time";
                 Visible=FALSE }
 
@@ -118,6 +121,7 @@
       MainRecordRef@1000 : RecordRef;
       StyleExpressionTxt@1001 : Text;
 
+    [External]
     PROCEDURE LoadDataFromRecord@3(MainRecordVariant@1003 : Variant);
     VAR
       IncomingDocument@1000 : Record 130;
@@ -136,6 +140,7 @@
       CurrPage.UPDATE(FALSE);
     END;
 
+    [External]
     PROCEDURE LoadDataFromIncomingDocument@38(IncomingDocument@1000 : Record 130);
     BEGIN
       DELETEALL;
@@ -143,6 +148,7 @@
       CurrPage.UPDATE(FALSE);
     END;
 
+    [External]
     PROCEDURE GetIncomingDocumentRecord@10(MainRecordVariant@1000 : Variant;VAR IncomingDocument@1001 : Record 130) : Boolean;
     VAR
       DataTypeManagement@1003 : Codeunit 701;

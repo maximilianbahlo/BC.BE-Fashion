@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.11.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00.00.14199;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -15,6 +15,7 @@
   CODE
   {
 
+    [External]
     PROCEDURE WindowsToASCII@1(InText@1000 : Text) : Text;
     VAR
       OutText@1003 : Text;
@@ -224,14 +225,19 @@
       EXIT(c);
     END;
 
-    PROCEDURE GetPaddedString@24(StringToModify@1000 : Text[250];PadLength@1001 : Integer;PadCharacter@1002 : Text[1]) : Text[250];
+    [External]
+    PROCEDURE GetPaddedString@24(StringToModify@1000 : Text[250];PadLength@1001 : Integer;PadCharacter@1002 : Text[1];Justification@1003 : 'Right,Left') : Text[250];
     BEGIN
       IF PadLength < STRLEN(StringToModify) THEN
         EXIT(StringToModify);
-      EXIT(PADSTR('',PadLength - STRLEN(StringToModify),PadCharacter) + StringToModify);
+      IF Justification = Justification::Right THEN
+        EXIT(PADSTR('',PadLength - STRLEN(StringToModify),PadCharacter) + StringToModify);
+      IF Justification = Justification::Left THEN
+        EXIT(StringToModify + PADSTR('',PadLength - STRLEN(StringToModify),PadCharacter));
     END;
 
-    PROCEDURE RemoveDecimalFromString@25(StringToModify@1002 : Text[250];PadLength@1001 : Integer;PadCharacter@1000 : Text[1]) FinalString : Text[250];
+    [External]
+    PROCEDURE RemoveDecimalFromString@25(StringToModify@1002 : Text[250];PadLength@1001 : Integer;PadCharacter@1000 : Text[1];Justification@1005 : 'Right,Left') FinalString : Text[250];
     VAR
       TempDecimal@1004 : Decimal;
       StringToRemove@1003 : Text;
@@ -241,7 +247,7 @@
       IF NOT EVALUATE(TempDecimal,StringToModify) THEN
         EXIT(StringToModify);
       StringToRemove := DELCHR(StringToModify,'=','0123456789');
-      FinalString := GetPaddedString(DELCHR(StringToModify,'=',StringToRemove),PadLength,PadCharacter);
+      FinalString := GetPaddedString(DELCHR(StringToModify,'=',StringToRemove),PadLength,PadCharacter,Justification);
       EXIT(FinalString);
     END;
 

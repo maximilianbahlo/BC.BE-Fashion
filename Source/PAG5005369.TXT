@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVDACH10.00;
+    Version List=NAVDACH11.00;
   }
   PROPERTIES
   {
@@ -23,8 +23,8 @@
                 GroupType=Repeater }
 
     { 1140001;2;Field     ;
-                ToolTipML=[DEU=Enthält das entsprechende Feld der Inventurverfolgungszeile.;
-                           ENU=Contains the appropriate field of the physical inventory tracking line.];
+                ToolTipML=[DEU=Gibt das entsprechende Feld der Inventurverfolgungszeile an.;
+                           ENU=Specifies the appropriate field of the physical inventory tracking line.];
                 SourceExpr="Document No." }
 
     { 1140003;2;Field     ;
@@ -38,8 +38,8 @@
                 SourceExpr="Item No." }
 
     { 1140007;2;Field     ;
-                ToolTipML=[DEU=Gibt den Wert desselben Felds in der Inventurverfolgungszeile an.;
-                           ENU=Specifies the value from the same field on the physical inventory tracking line.];
+                ToolTipML=[DEU=Gibt die Variante des Artikels in der Zeile an.;
+                           ENU=Specifies the variant of the item on the line.];
                 SourceExpr="Variant Code" }
 
     { 1140009;2;Field     ;
@@ -53,8 +53,8 @@
                 SourceExpr="Bin Code" }
 
     { 1140013;2;Field     ;
-                ToolTipML=[DEU=Gibt den Wert desselben Felds in der Inventurverfolgungszeile an.;
-                           ENU=Specifies the value from the same field on the physical inventory tracking line.];
+                ToolTipML=[DEU=Gibt die Seriennummer des Artikels an, der in der Belegzeile bearbeitet wird.;
+                           ENU=Specifies the serial number of the item that is being handled on the document line.];
                 SourceExpr="Serial No." }
 
     { 1140015;2;Field     ;

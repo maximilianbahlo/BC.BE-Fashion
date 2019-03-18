@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -24,6 +24,7 @@
       Text006@1004 : TextConst 'DEU=Seit Erstellung der Diagrammeinrichtung wurde die Definition des Kontenschemas oder Spaltenlayouts geändert. Setzen Sie die Diagrammeinrichtung zurück.;ENU=The account schedule or column layout definition has been modified since the chart setup was created. Please reset your chart setup.';
       GLSetupLoaded@1007 : Boolean;
 
+    [External]
     PROCEDURE GetSetupRecordset@10(VAR AccountSchedulesChartSetup@1000 : Record 762;ChartName@1001 : Text[60];Move@1003 : Integer);
     BEGIN
       FindRecordset(AccountSchedulesChartSetup,ChartName);
@@ -73,6 +74,7 @@
       END;
     END;
 
+    [Internal]
     PROCEDURE DrillDown@4(VAR BusChartBuf@1002 : Record 485;AccountSchedulesChartSetup@1000 : Record 762);
     VAR
       AccScheduleLine@1004 : Record 85;
@@ -113,6 +115,7 @@
           DrillDownOnGLAccount(AccScheduleLine,ColumnLayout);
     END;
 
+    [Internal]
     PROCEDURE UpdateData@6(VAR BusChartBuf@1004 : Record 485;Period@1006 : ' ,Next,Previous';AccountSchedulesChartSetup@1014 : Record 762);
     VAR
       BusChartMapColumn@1005 : Record 486;
@@ -288,6 +291,7 @@
       BusChartBuf.AddPeriods(GetCorrectedDate(BusChartBuf,PeriodDate,1),GetCorrectedDate(BusChartBuf,PeriodDate,MaxPeriodNo));
     END;
 
+    [External]
     PROCEDURE GetCorrectedDate@18(BusChartBuf@1001 : Record 485;InputDate@1000 : Date;PeriodNo@1002 : Integer) OutputDate : Date;
     BEGIN
       OutputDate := CALCDATE(STRSUBSTNO('<%1%2>',PeriodNo,BusChartBuf.GetPeriodLength),InputDate);
@@ -346,6 +350,7 @@
       AccSchedManagement.SetStartDateEndDate(FromDate,ToDate);
     END;
 
+    [External]
     PROCEDURE CheckDuplicateAccScheduleLineDescription@11(AccScheduleName@1000 : Code[10]);
     VAR
       AccScheduleLineQuery@1001 : Query 762;
@@ -356,6 +361,7 @@
         ERROR(Text001,AccScheduleName);
     END;
 
+    [External]
     PROCEDURE CheckDuplicateColumnLayoutColumnHeader@12(ColumnLayoutName@1000 : Code[10]);
     VAR
       ColumnLayoutQuery@1001 : Query 763;
@@ -476,6 +482,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE SelectAll@1(AccSchedChartSetupLine@1000 : Record 763;IsMeasure@1002 : Boolean);
     VAR
       AccountSchedulesChartSetup@1001 : Record 762;
@@ -487,6 +494,7 @@
         AccountSchedulesChartSetup.SetDimensionChartTypesToDefault(AccSchedChartSetupLine);
     END;
 
+    [External]
     PROCEDURE DeselectAll@2(AccSchedChartSetupLine@1000 : Record 763;IsMeasure@1001 : Boolean);
     VAR
       AccountSchedulesChartSetup@1002 : Record 762;
@@ -499,6 +507,7 @@
       AccSchedChartSetupLine.MODIFYALL("Chart Type",AccSchedChartSetupLine."Chart Type"::" ");
     END;
 
+    [External]
     PROCEDURE GetAccSchedMgtRef@7(VAR RefAccSchedManagement@1000 : Codeunit 8);
     BEGIN
       RefAccSchedManagement := AccSchedManagement;

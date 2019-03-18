@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -58,6 +58,7 @@
       ConfirmPasswordField@1001 : Text[80];
       PasswordValidationErr@1002 : TextConst 'DEU=Die eingegebenen Kennwörter stimmen nicht überein.;ENU=The passwords that you entered do not match.';
 
+    [External]
     PROCEDURE GetData@1() : Text[80];
     BEGIN
       EXIT(PasswordField);

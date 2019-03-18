@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.08.17;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00.00.18197;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -18,50 +18,49 @@
   CODE
   {
 
-    PROCEDURE EnqueueJobQueueEntry@4(VAR JobQueueEntry@1000 : Record 472);
-    VAR
-      DoNotScheduleTask@1001 : Boolean;
+    LOCAL PROCEDURE EnqueueJobQueueEntry@4(VAR JobQueueEntry@1000 : Record 472);
     BEGIN
-      RemoveFailedJobs(JobQueueEntry);
-      JobQueueEntry.Status := JobQueueEntry.Status::"On Hold";
-      JobQueueEntry."User Language ID" := GLOBALLANGUAGE;
-      IF NOT JobQueueEntry.INSERT(TRUE) THEN
-        JobQueueEntry.MODIFY(TRUE);
+      WITH JobQueueEntry DO BEGIN
+        InitEntryForSchedulerWithDelayInSec(JobQueueEntry,1);
+        IF ISNULLGUID(ID) THEN
+          INSERT(TRUE)
+        ELSE BEGIN
+          IF CanScheduleTask(JobQueueEntry) THEN
+            CancelTask; // clears "System Task ID"
+          MODIFY;
+        END;
 
-      OnBeforeJobQueueScheduleTask(DoNotScheduleTask);
+        IF CanScheduleTask(JobQueueEntry) THEN
+          "System Task ID" := ScheduleTask;
 
-      IF DoNotScheduleTask THEN
-        EXIT;
-
-      JobQueueEntry."System Task ID" :=
-        TASKSCHEDULER.CREATETASK(
-          CODEUNIT::"Job Queue Dispatcher",
-          CODEUNIT::"Job Queue Error Handler",
-          TRUE,
-          COMPANYNAME,
-          JobQueueEntry."Earliest Start Date/Time",
-          JobQueueEntry.RECORDID);
-      JobQueueEntry.Status := JobQueueEntry.Status::Ready;
-      JobQueueEntry.MODIFY;
-      COMMIT;
+        IF NOT ISNULLGUID("System Task ID") THEN BEGIN
+          Status := Status::Ready;
+          MODIFY;
+        END;
+      END;
     END;
 
-    PROCEDURE RemoveFailedJobs@1(VAR JobQueueEntry@1000 : Record 472);
-    VAR
-      JobQueueEntry2@1001 : Record 472;
+    LOCAL PROCEDURE InitEntryForSchedulerWithDelayInSec@3(VAR JobQueueEntry@1001 : Record 472;DelayInSec@1000 : Integer);
     BEGIN
-      JobQueueEntry2.SETRANGE("Object Type to Run",JobQueueEntry."Object Type to Run");
-      JobQueueEntry2.SETRANGE("Object ID to Run",JobQueueEntry."Object ID to Run");
-      JobQueueEntry2.SETRANGE("Record ID to Process",JobQueueEntry."Record ID to Process");
-      JobQueueEntry2.SETRANGE(Status,JobQueueEntry2.Status::Error);
-      JobQueueEntry2.SETFILTER(ID,'<>%1',JobQueueEntry.ID);
-      JobQueueEntry2.SETRANGE("Recurring Job",FALSE);
-      IF NOT JobQueueEntry2.ISEMPTY THEN
-        JobQueueEntry2.DELETEALL;
+      WITH JobQueueEntry DO BEGIN
+        Status := Status::"On Hold";
+        "User Session Started" := 0DT;
+        IF "Earliest Start Date/Time" < (CURRENTDATETIME + 1000) THEN
+          "Earliest Start Date/Time" := CURRENTDATETIME + DelayInSec * 1000;
+      END;
+    END;
+
+    LOCAL PROCEDURE CanScheduleTask@5(VAR JobQueueEntry@1001 : Record 472) : Boolean;
+    VAR
+      DoNotScheduleTask@1000 : Boolean;
+    BEGIN
+      OnBeforeJobQueueScheduleTask(JobQueueEntry,DoNotScheduleTask);
+      EXIT(NOT DoNotScheduleTask);
     END;
 
     [Integration]
-    LOCAL PROCEDURE OnBeforeJobQueueScheduleTask@2(VAR DoNotScheduleTask@1000 : Boolean);
+    [External]
+    LOCAL PROCEDURE OnBeforeJobQueueScheduleTask@2(VAR JobQueueEntry@1001 : Record 472;VAR DoNotScheduleTask@1000 : Boolean);
     BEGIN
     END;
 

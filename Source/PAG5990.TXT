@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=21.12.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00.00.19846;
   }
   PROPERTIES
   {
@@ -25,12 +25,12 @@
                       CaptionML=[DEU=L&ösungsanleitung;
                                  ENU=T&roublesh.];
                       Image=Setup }
-      { 12      ;2   ;Separator ;
-                      CaptionML=[DEU="";
-                                 ENU=""] }
       { 11      ;2   ;Action    ;
                       CaptionML=[DEU=Einrichtung;
                                  ENU=Setup];
+                      ToolTipML=[DEU=Richtet die Problembehandlung ein.;
+                                 ENU=Set up troubleshooting.];
+                      ApplicationArea=#Service;
                       Image=Setup;
                       OnAction=BEGIN
                                  TblshtgSetup.RESET;
@@ -51,8 +51,9 @@
                            ENU=General] }
 
     { 2   ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt die Nummer des Problems an.;
-                           ENU=Specifies the number of the troubleshooting issue.];
+                ToolTipML=[DEU=Gibt die Nummer des beteiligten Postens oder Datensatz entsprechend der festgelegten Nummernserie an.;
+                           ENU=Specifies the number of the involved entry or record, according to the specified number series.];
+                ApplicationArea=#Service;
                 SourceExpr="No.";
                 OnAssistEdit=BEGIN
                                IF AssistEdit(xRec) THEN
@@ -63,11 +64,14 @@
     { 4   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt eine Beschreibung des Problems an.;
                            ENU=Specifies a description of the troubleshooting issue.];
+                ApplicationArea=#Service;
                 SourceExpr=Description }
 
     { 7   ;1   ;Part      ;
+                ApplicationArea=#Service;
                 SubPageLink=No.=FIELD(No.);
-                PagePartID=Page5992 }
+                PagePartID=Page5992;
+                PartType=Page }
 
     { 1900000007;0;Container;
                 ContainerType=FactBoxArea }
@@ -90,6 +94,7 @@
       CaptionCode@1001 : Code[20];
       CaptionDescription@1002 : Text[30];
 
+    [External]
     PROCEDURE SetCaption@1(CaptionCode2@1000 : Code[20];CaptionDescription2@1001 : Text[30]);
     BEGIN
       CaptionCode := CaptionCode2;

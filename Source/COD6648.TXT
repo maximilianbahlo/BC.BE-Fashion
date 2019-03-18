@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=15.12.13;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW17.00,FN7.02,IC;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -17,11 +17,7 @@
             ReturnShptLine.SETCURRENTKEY("Pay-to Vendor No.");
             ReturnShptLine.SETRANGE("Pay-to Vendor No.",PurchHeader."Pay-to Vendor No.");
             ReturnShptLine.SETFILTER("Return Qty. Shipped Not Invd.",'<>0');
-
-            // Fashion...
-            // statt: ReturnShptLine.SETRANGE("Currency Code",PurchHeader."Currency Code");
-            ReturnShptLine.SETRANGE("Currency Code Normal",PurchHeader."Currency Code");
-            // ...Fashion
+            ReturnShptLine.SETRANGE("Currency Code",PurchHeader."Currency Code");
 
             GetReturnShptLines.SETTABLEVIEW(ReturnShptLine);
             GetReturnShptLines.LOOKUPMODE := TRUE;
@@ -40,6 +36,7 @@
       ReturnShptLine@1004 : Record 6651;
       GetReturnShptLines@1005 : Page 6648;
 
+    [External]
     PROCEDURE CreateInvLines@1(VAR ReturnShptLine2@1000 : Record 6651);
     VAR
       DifferentCurrencies@1001 : Boolean;
@@ -77,12 +74,14 @@
       END;
     END;
 
+    [External]
     PROCEDURE SetPurchHeader@2(VAR PurchHeader2@1000 : Record 38);
     BEGIN
       PurchHeader.GET(PurchHeader2."Document Type",PurchHeader2."No.");
       PurchHeader.TESTFIELD("Document Type",PurchHeader."Document Type"::"Credit Memo");
     END;
 
+    [External]
     PROCEDURE GetItemChargeAssgnt@5800(VAR ReturnShptLine@1000 : Record 6651;QtyToInv@1003 : Decimal);
     VAR
       PurchOrderLine@1001 : Record 39;
@@ -177,17 +176,7 @@
       END;
     END;
 
-    PROCEDURE GetSinglePurchLine@5079201(VAR PurchLine_PT@5079200 : Record 39);
     BEGIN
-      // Fashion IC
-      CLEAR(PurchLine_PT);
-      IF PurchLine_PT.GET(PurchLine."Document Type",PurchLine."Document No.",PurchLine."Line No.") THEN;
-    END;
-
-    BEGIN
-    {
-      Fashion IC
-    }
     END.
   }
 }

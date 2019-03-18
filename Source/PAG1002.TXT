@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.08.17;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00.00.18197;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -55,7 +55,6 @@
                                  JobPlanningLine.SETRANGE("Job Task No.","Job Task No.");
                                  JobPlanningLine.FILTERGROUP(0);
                                  JobPlanningLines.SetJobTaskNoVisible(FALSE);
-                                 JobPlanningLines.SetJobNo("Job No.");
                                  JobPlanningLines.SETTABLEVIEW(JobPlanningLine);
                                  JobPlanningLines.RUN;
                                END;
@@ -420,8 +419,8 @@
                 GroupType=Repeater }
 
     { 24  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt die Nummer des Projekts an, mit dem die Projektaufgabe verknüpft ist.;
-                           ENU=Specifies the number of the job that the job task is related to.];
+                ToolTipML=[DEU=Gibt die Nummer des zugehörigen Projekts an.;
+                           ENU=Specifies the number of the related job.];
                 ApplicationArea=#Jobs;
                 SourceExpr="Job No.";
                 Visible=FALSE;
@@ -429,8 +428,8 @@
                 StyleExpr=StyleIsStrong }
 
     { 26  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt die Nummer der von Ihnen eingerichteten Projektaufgabe an. Sie können bis zu 20 Zeichen (sowohl Ziffern als auch Buchstaben) eingeben.;
-                           ENU=Specifies the number of the job task you are setting up. You can enter a maximum of 20 characters, both numbers and letters.];
+                ToolTipML=[DEU=Gibt die Nummer der zugehörigen Projektaufgaben an.;
+                           ENU=Specifies the number of the related job task.];
                 ApplicationArea=#Jobs;
                 SourceExpr="Job Task No.";
                 Style=Strong;
@@ -573,15 +572,15 @@
                 SourceExpr=CalcEACTotalPrice }
 
     { 67  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt den Dimensionswertcode an, mit dem die Projektaufgabe verknüpft ist. Sie können den Code nicht ändern, da der Posten gebucht wurde.;
-                           ENU=Specifies the dimension value code that the job task is linked to. You cannot change the code because the entry has been posted.];
+                ToolTipML=[DEU=Gibt den Code für die globale Dimension an, die für Analysezwecke mit dem Datensatz oder Posten verknüpft ist. Zwei globale Dimensionen, in der Regel für die wichtigsten Aktivitäten des Unternehmens, sind auf allen Karten, Belegen, Berichten und Listen verfügbar.;
+                           ENU=Specifies the code for the global dimension that is linked to the record or entry for analysis purposes. Two global dimensions, typically for the company's most important activities, are available on all cards, documents, reports, and lists.];
                 ApplicationArea=#Jobs;
                 SourceExpr="Global Dimension 1 Code";
                 Visible=FALSE }
 
     { 69  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt den Dimensionswertcode an, mit dem die Projektaufgabe verknüpft ist. Sie können den Code nicht ändern, da der Posten gebucht wurde.;
-                           ENU=Specifies the dimension value code that the job task is linked to. You cannot change the code because the entry has been posted.];
+                ToolTipML=[DEU=Gibt den Code für die globale Dimension an, die für Analysezwecke mit dem Datensatz oder Posten verknüpft ist. Zwei globale Dimensionen, in der Regel für die wichtigsten Aktivitäten des Unternehmens, sind auf allen Karten, Belegen, Berichten und Listen verfügbar.;
+                           ENU=Specifies the code for the global dimension that is linked to the record or entry for analysis purposes. Two global dimensions, typically for the company's most important activities, are available on all cards, documents, reports, and lists.];
                 ApplicationArea=#Jobs;
                 SourceExpr="Global Dimension 2 Code";
                 Visible=FALSE }
@@ -603,8 +602,8 @@
                              }
 
     { 1002;2   ;Field     ;
-                ToolTipML=[DEU=Gibt die Summe (in Landeswährung) für eingegangene Artikel an, die noch nicht fakturiert wurden. Der Wert des Felds "Nicht fakt. Lieferbetrag (MW)" wird bei Belegen des Typs "Auftrag" für Posten in der Tabelle "Einkaufszeile" verwendet, um den Inhalt dieses Felds zu berechnen und zu aktualisieren.;
-                           ENU=Specifies the sum, in the local currency, for items that you have received but have not yet been invoiced. The value in the Amt. Rcd. Not Invoiced (LCY) field is used for entries in the Purchase Line table of document type Order to calculate and update the contents of this field.];
+                ToolTipML=[DEU=Gibt die Summe für eingegangene Artikel an, die noch nicht fakturiert wurden. Der Wert des Felds "Nicht fakt. Lieferbetrag (MW)" wird bei Belegen des Typs "Auftrag" für Posten in der Tabelle "Einkaufszeile" verwendet, um den Inhalt dieses Felds zu berechnen und zu aktualisieren.;
+                           ENU=Specifies the sum for items that have been received but have not yet been invoiced. The value in the Amt. Rcd. Not Invoiced (LCY) field is used for entries in the Purchase Line table of document type Order to calculate and update the contents of this field.];
                 ApplicationArea=#Jobs;
                 SourceExpr="Amt. Rcd. Not Invoiced";
                 Visible=FALSE;
@@ -638,6 +637,7 @@
       DescriptionIndent@1001 : Integer INDATASET;
       StyleIsStrong@1000 : Boolean INDATASET;
 
+    [External]
     PROCEDURE SetPurchLineFilters@3(VAR PurchLine@1000 : Record 39);
     BEGIN
       PurchLine.SETCURRENTKEY("Document Type","Job No.","Job Task No.");

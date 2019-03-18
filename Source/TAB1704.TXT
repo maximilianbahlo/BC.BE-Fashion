@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=23.11.17;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00.00.19421;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -82,6 +82,7 @@
   CODE
   {
 
+    [External]
     PROCEDURE DeleteHeader@1(DeferralDocType@1000 : Integer;GenJnlDocNo@1005 : Code[20];AccountNo@1004 : Code[20];DocumentType@1003 : Integer;DocumentNo@1001 : Code[20];LineNo@1002 : Integer);
     BEGIN
       IF LineNo <> 0 THEN
@@ -104,6 +105,7 @@
       PostedDeferralLine.DELETEALL;
     END;
 
+    [External]
     PROCEDURE DeleteForDoc@3(DeferralDocType@1005 : Integer;GenJnlDocNo@1004 : Code[20];AccountNo@1003 : Code[20];DocumentType@1002 : Integer;DocumentNo@1001 : Code[20]);
     BEGIN
       SETRANGE("Deferral Doc. Type",DeferralDocType);
@@ -117,6 +119,7 @@
       DELETEALL(TRUE);
     END;
 
+    [External]
     PROCEDURE InitFromDeferralHeader@4(DeferralHeader@1000 : Record 1701;GenJnlDocNo@1001 : Code[20];AccountNo@1006 : Code[20];NewDocumentType@1005 : Integer;NewDocumentNo@1004 : Code[20];NewLineNo@1003 : Integer;DeferralAccount@1007 : Code[20];CustVendNo@1008 : Code[20];PostingDate@1002 : Date);
     BEGIN
       INIT;

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVDACH10.00;
+    Version List=NAVDACH11.00;
   }
   PROPERTIES
   {
@@ -144,7 +144,7 @@
                SourceExpr=MainHeadLineText }
 
     { 32  ;1   ;Column  ;COMPANYNAME         ;
-               SourceExpr=COMPANYNAME }
+               SourceExpr=COMPANYPROPERTY.DISPLAYNAME }
 
     { 34  ;1   ;Column  ;FORMAT_TODAY_0_4_   ;
                SourceExpr=FORMAT(TODAY,0,4) }
@@ -422,6 +422,8 @@
                   Lookup=Yes;
                   CaptionML=[DEU=AfA-Buch;
                              ENU=Depreciation Book];
+                  ToolTipML=[DEU=Gibt das Abschreibungsbuch an, das der Anlage zugeordnet ist.;
+                             ENU=Specifies the depreciation book that is assigned to the fixed asset.];
                   ApplicationArea=#FixedAssets;
                   SourceExpr=DeprBookCode;
                   TableRelation="Depreciation Book" }
@@ -430,6 +432,8 @@
                   Name=StartDate;
                   CaptionML=[DEU=Startdatum;
                              ENU=Start Date];
+                  ToolTipML=[DEU=Gibt das Datum an, ab dem Informationen für den Bericht oder die Stapelverarbeitung verarbeitet werden.;
+                             ENU=Specifies the date from which the report or batch job processes information.];
                   ApplicationArea=#FixedAssets;
                   SourceExpr=StartDate }
 
@@ -437,6 +441,8 @@
                   Name=EndDate;
                   CaptionML=[DEU=Enddatum;
                              ENU=End Date];
+                  ToolTipML=[DEU=Gibt das letzte Datum an, für das der Bericht Daten enthält.;
+                             ENU=Specifies the last date that the report includes data for.];
                   ApplicationArea=#FixedAssets;
                   SourceExpr=EndDate }
 
@@ -444,6 +450,8 @@
                   Name=GroupTotals;
                   CaptionML=[DEU=Gruppensummen;
                              ENU=Group Totals];
+                  ToolTipML=[DEU=Gibt an, ob im Bericht Anlagen gruppiert und mithilfe der in diesem Feld definierten Kategorie Gesamtsummen gedruckt werden sollen. Wartungskosten für Anlagen können z. B. für jede Anlagenklasse angezeigt werden.;
+                             ENU=Specifies if you want the report to group fixed assets and print totals using the category defined in this field. For example, maintenance expenses for fixed assets can be shown for each fixed asset class.];
                   OptionCaptionML=[DEU=" ,Anl.-Klasse,Anl.-Sachgruppe,Anl.-Standort,Hauptanl.,Globale Dimension 1,Globale Dimension 2,Anlagenbuchungsgruppe";
                                    ENU=" ,FA Class,FA Subclass,FA Location,Main Asset,Global Dimension 1,Global Dimension 2,FA Posting Group"];
                   ApplicationArea=#FixedAssets;
@@ -453,6 +461,8 @@
                   Name=PrintDetails;
                   CaptionML=[DEU=Details drucken;
                              ENU=Print Details];
+                  ToolTipML=[DEU=Gibt die Details der einzelnen Anlagen innerhalb des Filters an. Wenn Sie dieses Kontrollkästchen nicht aktivieren, werden nur die Summen im Bericht gedruckt.;
+                             ENU=Specifies the details of each fixed asset within the filter. If you do not select this check box, then only the totals will be printed on the report.];
                   ApplicationArea=#FixedAssets;
                   SourceExpr=PrintDetails }
 
@@ -460,6 +470,8 @@
                   Name=BudgetReport;
                   CaptionML=[DEU=Planbericht;
                              ENU=Budget Report];
+                  ToolTipML=[DEU=Gibt an, dass kalkulierte zukünftige Abschreibungen und zukünftige kalkulierte Buchwerte berücksichtigt werden. Wenn Sie dieses Feld auswählen, werden in der Spalte "Abschreibung in Periode" sowohl gebuchte Abschreibungen als auch Abschreibungen, die bis zum Enddatum kalkuliert wurden, berücksichtigt. Wenn Sie das Feld nicht aktivieren, enthält die Spalte nur gebuchte Abschreibungen. In beiden Fällen sind "gebuchte Abschreibungen" diejenigen Abschreibungen, die in dem durch das Start- und Enddatum definierten Zeitraum, gebucht worden sind.;
+                             ENU=Specifies that the calculated future depreciation and future book value are included. If you select this field, the Depreciation in Period column will contain both posted depreciation and depreciation that has been calculated until the specified end date. If you do not select the field, the column will only contain posted depreciation. In both cases, posted depreciation refers to depreciation that is posted in the period defined by the start date and the end date.];
                   ApplicationArea=#Suite;
                   SourceExpr=BudgReport }
 
@@ -719,7 +731,7 @@
   RDLDATA
   {
     <?xml version="1.0" encoding="utf-8"?>
-<Report xmlns:rd="http://schemas.microsoft.com/SQLServer/reporting/reportdesigner" xmlns="http://schemas.microsoft.com/sqlserver/reporting/2010/01/reportdefinition">
+<Report xmlns="http://schemas.microsoft.com/sqlserver/reporting/2016/01/reportdefinition" xmlns:rd="http://schemas.microsoft.com/SQLServer/reporting/reportdesigner">
   <AutoRefresh>0</AutoRefresh>
   <DataSources>
     <DataSource Name="DataSource">

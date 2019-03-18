@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=04.08.17;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00.00.17972;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -499,6 +499,7 @@
       Reservation@1002 : Page 498;
       GLSetupRead@1005 : Boolean;
 
+    [External]
     PROCEDURE Caption@5() : Text[100];
     VAR
       ReqWkshName@1000 : Record 245;
@@ -543,6 +544,7 @@
       EXIT(ReqLine.Quantity * (1 + ReqLine."Scrap %" / 100) * (1 + "Scrap %" / 100));
     END;
 
+    [External]
     PROCEDURE ShowReservation@8();
     BEGIN
       TESTFIELD("Item No.");
@@ -551,6 +553,7 @@
       Reservation.RUNMODAL;
     END;
 
+    [External]
     PROCEDURE ShowReservationEntries@21(Modal@1000 : Boolean);
     BEGIN
       TESTFIELD("Item No.");
@@ -562,6 +565,7 @@
         PAGE.RUN(PAGE::"Reservation Entries",ReservEntry);
     END;
 
+    [External]
     PROCEDURE TransferFromComponent@3(VAR ProdOrderComp@1000 : Record 5407);
     BEGIN
       "Ref. Order Type" := "Ref. Order Type"::"Prod. Order";
@@ -606,8 +610,11 @@
       "Expected Quantity (Base)" := ProdOrderComp."Expected Qty. (Base)";
       "Original Expected Qty. (Base)" := ProdOrderComp."Expected Qty. (Base)";
       UpdateDatetime;
+
+      OnAfterTransferFromComponent(Rec,ProdOrderComp);
     END;
 
+    [External]
     PROCEDURE TransferFromAsmLine@11(VAR AsmLine@1000 : Record 901);
     BEGIN
       "Ref. Order Type" := "Ref. Order Type"::Assembly;
@@ -639,6 +646,8 @@
       "Expected Quantity (Base)" := AsmLine."Quantity (Base)";
       "Original Expected Qty. (Base)" := AsmLine."Quantity (Base)";
       UpdateDatetime;
+
+      OnAfterTransferFromAsmLine(Rec,AsmLine);
     END;
 
     LOCAL PROCEDURE GetUpdateFromSKU@4();
@@ -650,6 +659,7 @@
       VALIDATE("Flushing Method",SKU."Flushing Method");
     END;
 
+    [External]
     PROCEDURE BlockDynamicTracking@17(SetBlock@1000 : Boolean);
     BEGIN
       ReservePlanningComponent.Block(SetBlock);
@@ -660,6 +670,7 @@
       "Due Date-Time" := CREATEDATETIME("Due Date","Due Time");
     END;
 
+    [External]
     PROCEDURE OpenItemTrackingLines@6500();
     BEGIN
       IF "Item No." <> '' THEN
@@ -674,11 +685,13 @@
     BEGIN
       TableID[1] := Type1;
       No[1] := No1;
+      OnAfterCreateDimTableIDs(Rec,CurrFieldNo,TableID,No);
+
       "Shortcut Dimension 1 Code" := '';
       "Shortcut Dimension 2 Code" := '';
       GetReqLine;
-
-      DimensionSetIDArr[1] := DimMgt.GetDefaultDimID(TableID,No,'',"Shortcut Dimension 1 Code","Shortcut Dimension 2 Code",0,0);
+      DimensionSetIDArr[1] :=
+        DimMgt.GetRecDefaultDimID(Rec,CurrFieldNo,TableID,No,'',"Shortcut Dimension 1 Code","Shortcut Dimension 2 Code",0,0);
       DimensionSetIDArr[2] := ReqLine."Dimension Set ID";
       "Dimension Set ID" :=
         DimMgt.GetCombinedDimensionSetID(DimensionSetIDArr,"Shortcut Dimension 1 Code","Shortcut Dimension 2 Code");
@@ -716,6 +729,7 @@
           Location.GET(LocationCode);
     END;
 
+    [External]
     PROCEDURE GetDefaultBin@50();
     BEGIN
       IF (Quantity * xRec.Quantity > 0) AND
@@ -743,12 +757,14 @@
       SETFILTER("Quantity (Base)",'<>0');
     END;
 
+    [External]
     PROCEDURE FindLinesWithItemToPlan@68(VAR Item@1000 : Record 27) : Boolean;
     BEGIN
       FilterLinesWithItemToPlan(Item);
       EXIT(FIND('-'));
     END;
 
+    [External]
     PROCEDURE FindCurrForecastName@40(VAR ForecastName@1001 : Code[10]) : Boolean;
     VAR
       UntrackedPlngElement@1000 : Record 99000855;
@@ -763,6 +779,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE ShowDimensions@7();
     BEGIN
       "Dimension Set ID" :=
@@ -834,6 +851,21 @@
       IF Location."Bin Mandatory" AND NOT Location."Directed Put-away and Pick" THEN
         WMSManagement.GetDefaultBin("Item No.","Variant Code","Location Code",BinCode);
       EXIT(BinCode);
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterCreateDimTableIDs@138(VAR PlanningComponent@1000 : Record 99000829;FieldNo@1001 : Integer;TableID@1003 : ARRAY [10] OF Integer;No@1002 : ARRAY [10] OF Code[20]);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterTransferFromComponent@139(VAR PlanningComponent@1000 : Record 99000829;VAR ProdOrderComp@1001 : Record 5407);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterTransferFromAsmLine@140(VAR PlanningComponent@1000 : Record 99000829;AssemblyLine@1001 : Record 901);
+    BEGIN
     END;
 
     BEGIN

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=07.09.12;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW17.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -78,48 +78,72 @@
     { 39  ;4   ;Field     ;
                 CaptionML=[DEU=Fakturierter Betrag;
                            ENU=Invoiced Amount];
+                ToolTipML=[DEU=Gibt den fakturierten Betrag für den speziellen Serviceartikel an.;
+                           ENU=Specifies the invoiced amount related to the particular service item.];
+                ApplicationArea=#Service;
                 SourceExpr=OrderInvTotalPrice[1];
                 AutoFormatType=1 }
 
     { 44  ;4   ;Field     ;
                 CaptionML=[DEU=Verbrauch (Betrag);
                            ENU=Usage (Amount)];
+                ToolTipML=[DEU=Gibt den Verbrauchsbetrag für den angegebenen Serviceartikel an.;
+                           ENU=Specifies the usage amount for the specified service item.];
+                ApplicationArea=#Service;
                 SourceExpr=OrderUsageTotalPrice[1];
                 AutoFormatType=1 }
 
     { 59  ;4   ;Field     ;
                 CaptionML=[DEU=Einstandsbetrag;
                            ENU=Cost Amount];
+                ToolTipML=[DEU=Gibt den Einstandsbetrag des Serviceartikels an.;
+                           ENU=Specifies the cost amount of the service item.];
+                ApplicationArea=#Service;
                 SourceExpr=OrderUsageTotalCost[1];
                 AutoFormatType=1 }
 
     { 9   ;4   ;Field     ;
                 CaptionML=[DEU=Menge;
                            ENU=Quantity];
+                ToolTipML=[DEU=Gibt die Menge aller Sachposten, der Kosten, der Artikel und/oder der Ressourcenstunden auf dem Serviceauftrag an.;
+                           ENU=Specifies the quantity of all G/L account entries, costs, items and/or resource hours in the service order.];
+                ApplicationArea=#Service;
                 DecimalPlaces=1:1;
                 SourceExpr=OrderUsageTotalQty[1] }
 
     { 14  ;4   ;Field     ;
                 CaptionML=[DEU=Fakturierte Menge;
                            ENU=Quantity Invoiced];
+                ToolTipML=[DEU=Gibt die in Rechnung gestellte Menge für den angegebenen Serviceartikel an.;
+                           ENU=Specifies the quantity that has been invoiced for the specified service item.];
+                ApplicationArea=#Service;
                 DecimalPlaces=1:1;
                 SourceExpr=OrderUsageTotalInvQty[1] }
 
     { 28  ;4   ;Field     ;
                 CaptionML=[DEU=Verbrauchte Menge;
                            ENU=Quantity Consumed];
+                ToolTipML=[DEU=Gibt die Menge des spezifischen Serviceartikels an, die verbraucht wurde.;
+                           ENU=Specifies the quantity of the particular service item that has been consumed.];
+                ApplicationArea=#Service;
                 DecimalPlaces=1:1;
                 SourceExpr=OrderUsageTotalConsQty[1] }
 
     { 64  ;4   ;Field     ;
                 CaptionML=[DEU=DB;
                            ENU=Profit Amount];
+                ToolTipML=[DEU=Gibt den Deckungsbetrag für den angegebenen Serviceartikel an.;
+                           ENU=Specifies the amount of profit for the specified service item.];
+                ApplicationArea=#Service;
                 SourceExpr=OrderInvProfit[1];
                 AutoFormatType=1 }
 
     { 69  ;4   ;Field     ;
                 CaptionML=[DEU=DB %;
                            ENU=Profit %];
+                ToolTipML=[DEU=Gibt den fakturierten Betrag an, abzüglich des Verbrauchs (Kosten) x 100, dividiert durch den fakturierten Betrag.;
+                           ENU=Specifies the Invoiced Amount, minus the Usage (Cost) x 100, divided by the Invoiced Amount.];
+                ApplicationArea=#Service;
                 DecimalPlaces=1:1;
                 SourceExpr=OrderInvProfitPct[1] }
 
@@ -130,48 +154,72 @@
     { 40  ;4   ;Field     ;
                 CaptionML=[DEU=Fakturiert (VK-Preis);
                            ENU=Invoiced Price];
+                ToolTipML=[DEU=Gibt den Preis an, der für den Serviceartikel fakturiert wurde.;
+                           ENU=Specifies the price that was invoiced for the service item.];
+                ApplicationArea=#Service;
                 SourceExpr=OrderInvTotalPrice[2];
                 AutoFormatType=1 }
 
     { 45  ;4   ;Field     ;
                 CaptionML=[DEU=Verkaufsbetrag;
                            ENU=Total Price];
+                ToolTipML=[DEU=Gibt den Verkaufsbetrag für den angegebenen Serviceartikel an.;
+                           ENU=Specifies the total price for the specified service item.];
+                ApplicationArea=#Service;
                 SourceExpr=OrderUsageTotalPrice[2];
                 AutoFormatType=1 }
 
     { 60  ;4   ;Field     ;
                 CaptionML=[DEU=Einstandsbetrag;
                            ENU=Total Cost];
+                ToolTipML=[DEU=Gibt die Gesamtkosten für den angegebenen Serviceartikel an.;
+                           ENU=Specifies the total cost for the specified service item.];
+                ApplicationArea=#Service;
                 SourceExpr=OrderUsageTotalCost[2];
                 AutoFormatType=1 }
 
     { 8   ;4   ;Field     ;
                 CaptionML=[DEU=DB %;
                            ENU=Profit %];
+                ToolTipML=[DEU=Gibt den fakturierten Betrag an, abzüglich des Verbrauchs (Kosten) x 100, dividiert durch den fakturierten Betrag.;
+                           ENU=Specifies the Invoiced Amount, minus the Usage (Cost) x 100, divided by the Invoiced Amount.];
+                ApplicationArea=#Service;
                 DecimalPlaces=1:1;
                 SourceExpr=OrderUsageTotalQty[2] }
 
     { 13  ;4   ;Field     ;
                 CaptionML=[DEU=DB %;
                            ENU=Profit %];
+                ToolTipML=[DEU=Gibt den fakturierten Betrag an, abzüglich des Verbrauchs (Kosten) x 100, dividiert durch den fakturierten Betrag.;
+                           ENU=Specifies the Invoiced Amount, minus the Usage (Cost) x 100, divided by the Invoiced Amount.];
+                ApplicationArea=#Service;
                 DecimalPlaces=1:1;
                 SourceExpr=OrderUsageTotalInvQty[2] }
 
     { 27  ;4   ;Field     ;
                 CaptionML=[DEU=DB %;
                            ENU=Profit %];
+                ToolTipML=[DEU=Gibt den fakturierten Betrag an, abzüglich des Verbrauchs (Kosten) x 100, dividiert durch den fakturierten Betrag.;
+                           ENU=Specifies the Invoiced Amount, minus the Usage (Cost) x 100, divided by the Invoiced Amount.];
+                ApplicationArea=#Service;
                 DecimalPlaces=1:1;
                 SourceExpr=OrderUsageTotalConsQty[2] }
 
     { 65  ;4   ;Field     ;
                 CaptionML=[DEU=DB;
                            ENU=Profit];
+                ToolTipML=[DEU=Gibt den Gewinn für den angegebenen Serviceartikel an.;
+                           ENU=Specifies the profit for the specified service item.];
+                ApplicationArea=#Service;
                 SourceExpr=OrderInvProfit[2];
                 AutoFormatType=1 }
 
     { 70  ;4   ;Field     ;
                 CaptionML=[DEU=DB %;
                            ENU=Profit %];
+                ToolTipML=[DEU=Gibt den fakturierten Betrag an, abzüglich des Verbrauchs (Kosten) x 100, dividiert durch den fakturierten Betrag.;
+                           ENU=Specifies the Invoiced Amount, minus the Usage (Cost) x 100, divided by the Invoiced Amount.];
+                ApplicationArea=#Service;
                 DecimalPlaces=1:1;
                 SourceExpr=OrderInvProfitPct[2] }
 
@@ -182,48 +230,72 @@
     { 41  ;4   ;Field     ;
                 CaptionML=[DEU=Fakturiert (VK-Preis);
                            ENU=Invoiced Price];
+                ToolTipML=[DEU=Gibt den Preis an, der für den Serviceartikel fakturiert wurde.;
+                           ENU=Specifies the price that was invoiced for the service item.];
+                ApplicationArea=#Service;
                 SourceExpr=OrderInvTotalPrice[3];
                 AutoFormatType=1 }
 
     { 46  ;4   ;Field     ;
                 CaptionML=[DEU=Verkaufsbetrag;
                            ENU=Total Price];
+                ToolTipML=[DEU=Gibt den Verkaufsbetrag für den angegebenen Serviceartikel an.;
+                           ENU=Specifies the total price for the specified service item.];
+                ApplicationArea=#Service;
                 SourceExpr=OrderUsageTotalPrice[3];
                 AutoFormatType=1 }
 
     { 61  ;4   ;Field     ;
                 CaptionML=[DEU=Einstandsbetrag;
                            ENU=Total Cost];
+                ToolTipML=[DEU=Gibt die Gesamtkosten für den angegebenen Serviceartikel an.;
+                           ENU=Specifies the total cost for the specified service item.];
+                ApplicationArea=#Service;
                 SourceExpr=OrderUsageTotalCost[3];
                 AutoFormatType=1 }
 
     { 3   ;4   ;Field     ;
                 CaptionML=[DEU=DB %;
                            ENU=Profit %];
+                ToolTipML=[DEU=Gibt den fakturierten Betrag an, abzüglich des Verbrauchs (Kosten) x 100, dividiert durch den fakturierten Betrag.;
+                           ENU=Specifies the Invoiced Amount, minus the Usage (Cost) x 100, divided by the Invoiced Amount.];
+                ApplicationArea=#Service;
                 DecimalPlaces=1:1;
                 SourceExpr=OrderUsageTotalQty[3] }
 
     { 12  ;4   ;Field     ;
                 CaptionML=[DEU=DB %;
                            ENU=Profit %];
+                ToolTipML=[DEU=Gibt den fakturierten Betrag an, abzüglich des Verbrauchs (Kosten) x 100, dividiert durch den fakturierten Betrag.;
+                           ENU=Specifies the Invoiced Amount, minus the Usage (Cost) x 100, divided by the Invoiced Amount.];
+                ApplicationArea=#Service;
                 DecimalPlaces=1:1;
                 SourceExpr=OrderUsageTotalInvQty[3] }
 
     { 26  ;4   ;Field     ;
                 CaptionML=[DEU=DB %;
                            ENU=Profit %];
+                ToolTipML=[DEU=Gibt den fakturierten Betrag an, abzüglich des Verbrauchs (Kosten) x 100, dividiert durch den fakturierten Betrag.;
+                           ENU=Specifies the Invoiced Amount, minus the Usage (Cost) x 100, divided by the Invoiced Amount.];
+                ApplicationArea=#Service;
                 DecimalPlaces=1:1;
                 SourceExpr=OrderUsageTotalConsQty[3] }
 
     { 66  ;4   ;Field     ;
                 CaptionML=[DEU=DB;
                            ENU=Profit];
+                ToolTipML=[DEU=Gibt den Gewinn für den angegebenen Serviceartikel an.;
+                           ENU=Specifies the profit for the specified service item.];
+                ApplicationArea=#Service;
                 SourceExpr=OrderInvProfit[3];
                 AutoFormatType=1 }
 
     { 71  ;4   ;Field     ;
                 CaptionML=[DEU=DB %;
                            ENU=Profit %];
+                ToolTipML=[DEU=Gibt den fakturierten Betrag an, abzüglich des Verbrauchs (Kosten) x 100, dividiert durch den fakturierten Betrag.;
+                           ENU=Specifies the Invoiced Amount, minus the Usage (Cost) x 100, divided by the Invoiced Amount.];
+                ApplicationArea=#Service;
                 DecimalPlaces=1:1;
                 SourceExpr=OrderInvProfitPct[3] }
 
@@ -234,48 +306,72 @@
     { 16  ;4   ;Field     ;
                 CaptionML=[DEU=Fakturiert (VK-Preis);
                            ENU=Invoiced Price];
+                ToolTipML=[DEU=Gibt den Preis an, der für den Serviceartikel fakturiert wurde.;
+                           ENU=Specifies the price that was invoiced for the service item.];
+                ApplicationArea=#Service;
                 SourceExpr=OrderInvTotalPrice[4];
                 AutoFormatType=1 }
 
     { 18  ;4   ;Field     ;
                 CaptionML=[DEU=Verkaufsbetrag;
                            ENU=Total Price];
+                ToolTipML=[DEU=Gibt den Verkaufsbetrag für den angegebenen Serviceartikel an.;
+                           ENU=Specifies the total price for the specified service item.];
+                ApplicationArea=#Service;
                 SourceExpr=OrderUsageTotalPrice[4];
                 AutoFormatType=1 }
 
     { 19  ;4   ;Field     ;
                 CaptionML=[DEU=Einstandsbetrag;
                            ENU=Total Cost];
+                ToolTipML=[DEU=Gibt die Gesamtkosten für den angegebenen Serviceartikel an.;
+                           ENU=Specifies the total cost for the specified service item.];
+                ApplicationArea=#Service;
                 SourceExpr=OrderUsageTotalCost[4];
                 AutoFormatType=1 }
 
     { 20  ;4   ;Field     ;
                 CaptionML=[DEU=DB %;
                            ENU=Profit %];
+                ToolTipML=[DEU=Gibt den fakturierten Betrag an, abzüglich des Verbrauchs (Kosten) x 100, dividiert durch den fakturierten Betrag.;
+                           ENU=Specifies the Invoiced Amount, minus the Usage (Cost) x 100, divided by the Invoiced Amount.];
+                ApplicationArea=#Service;
                 DecimalPlaces=1:1;
                 SourceExpr=OrderUsageTotalQty[4] }
 
     { 21  ;4   ;Field     ;
                 CaptionML=[DEU=DB %;
                            ENU=Profit %];
+                ToolTipML=[DEU=Gibt den fakturierten Betrag an, abzüglich des Verbrauchs (Kosten) x 100, dividiert durch den fakturierten Betrag.;
+                           ENU=Specifies the Invoiced Amount, minus the Usage (Cost) x 100, divided by the Invoiced Amount.];
+                ApplicationArea=#Service;
                 DecimalPlaces=1:1;
                 SourceExpr=OrderUsageTotalInvQty[4] }
 
     { 25  ;4   ;Field     ;
                 CaptionML=[DEU=DB %;
                            ENU=Profit %];
+                ToolTipML=[DEU=Gibt den fakturierten Betrag an, abzüglich des Verbrauchs (Kosten) x 100, dividiert durch den fakturierten Betrag.;
+                           ENU=Specifies the Invoiced Amount, minus the Usage (Cost) x 100, divided by the Invoiced Amount.];
+                ApplicationArea=#Service;
                 DecimalPlaces=1:1;
                 SourceExpr=OrderUsageTotalConsQty[4] }
 
     { 23  ;4   ;Field     ;
                 CaptionML=[DEU=DB;
                            ENU=Profit];
+                ToolTipML=[DEU=Gibt den Gewinn für den angegebenen Serviceartikel an.;
+                           ENU=Specifies the profit for the specified service item.];
+                ApplicationArea=#Service;
                 SourceExpr=OrderInvProfit[4];
                 AutoFormatType=1 }
 
     { 24  ;4   ;Field     ;
                 CaptionML=[DEU=DB %;
                            ENU=Profit %];
+                ToolTipML=[DEU=Gibt den fakturierten Betrag an, abzüglich des Verbrauchs (Kosten) x 100, dividiert durch den fakturierten Betrag.;
+                           ENU=Specifies the Invoiced Amount, minus the Usage (Cost) x 100, divided by the Invoiced Amount.];
+                ApplicationArea=#Service;
                 DecimalPlaces=1:1;
                 SourceExpr=OrderInvProfitPct[4] }
 
@@ -286,48 +382,72 @@
     { 42  ;4   ;Field     ;
                 CaptionML=[DEU=Fakturiert (VK-Preis);
                            ENU=Invoiced Price];
+                ToolTipML=[DEU=Gibt den Preis an, der für den Serviceartikel fakturiert wurde.;
+                           ENU=Specifies the price that was invoiced for the service item.];
+                ApplicationArea=#Service;
                 SourceExpr=OrderInvTotalPrice[5];
                 AutoFormatType=1 }
 
     { 47  ;4   ;Field     ;
                 CaptionML=[DEU=Verkaufsbetrag;
                            ENU=Total Price];
+                ToolTipML=[DEU=Gibt den Verkaufsbetrag für den angegebenen Serviceartikel an.;
+                           ENU=Specifies the total price for the specified service item.];
+                ApplicationArea=#Service;
                 SourceExpr=OrderUsageTotalPrice[5];
                 AutoFormatType=1 }
 
     { 62  ;4   ;Field     ;
                 CaptionML=[DEU=Einstandsbetrag;
                            ENU=Total Cost];
+                ToolTipML=[DEU=Gibt die Gesamtkosten für den angegebenen Serviceartikel an.;
+                           ENU=Specifies the total cost for the specified service item.];
+                ApplicationArea=#Service;
                 SourceExpr=OrderUsageTotalCost[5];
                 AutoFormatType=1 }
 
     { 1   ;4   ;Field     ;
                 CaptionML=[DEU=DB %;
                            ENU=Profit %];
+                ToolTipML=[DEU=Gibt den fakturierten Betrag an, abzüglich des Verbrauchs (Kosten) x 100, dividiert durch den fakturierten Betrag.;
+                           ENU=Specifies the Invoiced Amount, minus the Usage (Cost) x 100, divided by the Invoiced Amount.];
+                ApplicationArea=#Service;
                 DecimalPlaces=1:1;
                 SourceExpr=OrderUsageTotalQty[5] }
 
     { 11  ;4   ;Field     ;
                 CaptionML=[DEU=DB %;
                            ENU=Profit %];
+                ToolTipML=[DEU=Gibt den fakturierten Betrag an, abzüglich des Verbrauchs (Kosten) x 100, dividiert durch den fakturierten Betrag.;
+                           ENU=Specifies the Invoiced Amount, minus the Usage (Cost) x 100, divided by the Invoiced Amount.];
+                ApplicationArea=#Service;
                 DecimalPlaces=1:1;
                 SourceExpr=OrderUsageTotalInvQty[5] }
 
     { 22  ;4   ;Field     ;
                 CaptionML=[DEU=DB %;
                            ENU=Profit %];
+                ToolTipML=[DEU=Gibt den fakturierten Betrag an, abzüglich des Verbrauchs (Kosten) x 100, dividiert durch den fakturierten Betrag.;
+                           ENU=Specifies the Invoiced Amount, minus the Usage (Cost) x 100, divided by the Invoiced Amount.];
+                ApplicationArea=#Service;
                 DecimalPlaces=1:1;
                 SourceExpr=OrderUsageTotalConsQty[5] }
 
     { 67  ;4   ;Field     ;
                 CaptionML=[DEU=DB;
                            ENU=Profit];
+                ToolTipML=[DEU=Gibt den Gewinn für den angegebenen Serviceartikel an.;
+                           ENU=Specifies the profit for the specified service item.];
+                ApplicationArea=#Service;
                 SourceExpr=OrderInvProfit[5];
                 AutoFormatType=1 }
 
     { 72  ;4   ;Field     ;
                 CaptionML=[DEU=DB %;
                            ENU=Profit %];
+                ToolTipML=[DEU=Gibt den fakturierten Betrag an, abzüglich des Verbrauchs (Kosten) x 100, dividiert durch den fakturierten Betrag.;
+                           ENU=Specifies the Invoiced Amount, minus the Usage (Cost) x 100, divided by the Invoiced Amount.];
+                ApplicationArea=#Service;
                 DecimalPlaces=1:1;
                 SourceExpr=OrderInvProfitPct[5] }
 

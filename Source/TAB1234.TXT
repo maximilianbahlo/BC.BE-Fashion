@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -35,6 +35,7 @@
       StreamReader@1003 : DotNet "'mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.IO.StreamReader";
       Separator@1004 : Text[1];
 
+    [External]
     PROCEDURE InsertEntry@12(LineNo@1001 : Integer;FieldNo@1002 : Integer;FieldValue@1003 : Text[250]);
     BEGIN
       INIT;
@@ -44,6 +45,7 @@
       INSERT;
     END;
 
+    [Internal]
     PROCEDURE LoadData@1(CSVFileName@1000 : Text;CSVFieldSeparator@1001 : Text[1]);
     BEGIN
       InitializeReader(CSVFileName,CSVFieldSeparator);
@@ -51,6 +53,7 @@
       StreamReader.Close;
     END;
 
+    [Internal]
     PROCEDURE SaveData@10(CSVFileName@1000 : Text;CSVFieldSeparator@1001 : Text[1]);
     VAR
       FileMode@1002 : DotNet "'mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.IO.FileMode";
@@ -70,6 +73,7 @@
       StreamWriter.Close;
     END;
 
+    [Internal]
     PROCEDURE InitializeReader@2(CSVFileName@1000 : Text;CSVFieldSeparator@1001 : Text[1]);
     VAR
       Encoding@1003 : DotNet "'mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Text.Encoding";
@@ -78,6 +82,7 @@
       Separator := CSVFieldSeparator;
     END;
 
+    [Internal]
     PROCEDURE ReadLines@3(NumberOfLines@1000 : Integer) : Boolean;
     VAR
       String@1004 : DotNet "'mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.String";
@@ -114,6 +119,7 @@
       EXIT(TRUE);
     END;
 
+    [External]
     PROCEDURE ResetFilters@5();
     BEGIN
       SETRANGE("Line No.");
@@ -121,6 +127,7 @@
       SETRANGE(Value);
     END;
 
+    [External]
     PROCEDURE GetValue@6(LineNo@1000 : Integer;FieldNo@1001 : Integer) : Text[250];
     VAR
       TempCSVBuffer@1002 : TEMPORARY Record 1234;
@@ -131,6 +138,7 @@
       EXIT(TempCSVBuffer.Value);
     END;
 
+    [External]
     PROCEDURE GetCSVLinesWhere@7(FilterFieldNo@1000 : Integer;FilterValue@1001 : Text;VAR TempResultCSVBuffer@1002 : TEMPORARY Record 1234);
     VAR
       TempCSVBuffer@1004 : TEMPORARY Record 1234;
@@ -152,6 +160,7 @@
       TempResultCSVBuffer.SETRANGE("Field No.",1);
     END;
 
+    [External]
     PROCEDURE GetValueOfLineAt@8(FieldNo@1000 : Integer) : Text[250];
     VAR
       TempCSVBuffer@1001 : TEMPORARY Record 1234;
@@ -162,6 +171,7 @@
       EXIT(TempCSVBuffer.Value);
     END;
 
+    [External]
     PROCEDURE GetNumberOfColumns@4() : Integer;
     VAR
       TempCSVBuffer@1000 : TEMPORARY Record 1234;
@@ -175,6 +185,7 @@
       EXIT(0);
     END;
 
+    [External]
     PROCEDURE GetNumberOfLines@9() : Integer;
     BEGIN
       IF FINDLAST THEN

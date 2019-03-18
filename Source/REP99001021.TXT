@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=07.09.12;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW17.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -67,8 +67,11 @@
       { 15  ;2   ;Field     ;
                   CaptionML=[DEU=Planungsrichtung;
                              ENU=Scheduling Direction];
+                  ToolTipML=[DEU=Gibt die Planungsart an - vorwärts oder rückwärts.;
+                             ENU=Specifies the scheduling method - forward or backward.];
                   OptionCaptionML=[DEU=Vorwärts,Rückwärts;
                                    ENU=Forward,Backward];
+                  ApplicationArea=#Planning;
                   SourceExpr=Direction }
 
       { 9   ;2   ;Group     ;
@@ -78,11 +81,17 @@
       { 6   ;3   ;Field     ;
                   CaptionML=[DEU=Arbeitspläne;
                              ENU=Routings];
+                  ToolTipML=[DEU=Gibt an, ob das Programm den Arbeitsplan aktualisieren soll.;
+                             ENU=Specifies if you want the program to refresh the routing.];
+                  ApplicationArea=#Planning;
                   SourceExpr=CalcRoutings }
 
       { 4   ;3   ;Field     ;
                   CaptionML=[DEU=Komponentenbedarf;
                              ENU=Component Need];
+                  ToolTipML=[DEU=Gibt an, ob die Anwendung die Stückliste neu berechnen soll.;
+                             ENU=Specifies if you want the program to recalculate the BOM.];
+                  ApplicationArea=#Planning;
                   SourceExpr=CalcComponents }
 
     }
@@ -102,6 +111,7 @@
       CalcRoutings@1006 : Boolean;
       CalcComponents@1007 : Boolean;
 
+    [External]
     PROCEDURE InitializeRequest@1(SchDirection@1000 : Option;CalcRouting@1001 : Boolean;CalcCompNeed@1002 : Boolean);
     BEGIN
       Direction := SchDirection;

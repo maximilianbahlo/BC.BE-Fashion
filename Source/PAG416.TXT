@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=07.09.12;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW17.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -56,12 +56,18 @@
     { 14  ;2   ;Field     ;
                 CaptionML=[DEU=Periodenanfang;
                            ENU=Period Start];
+                ToolTipML=[DEU=Gibt das Startdatum der in der Zeile für den Bankkontosaldo definierten Periode an.;
+                           ENU=Specifies the start date of the period defined on the line for the bank account balance.];
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr="Period Start";
                 Editable=FALSE }
 
     { 16  ;2   ;Field     ;
                 CaptionML=[DEU=Periodenname;
                            ENU=Period Name];
+                ToolTipML=[DEU=Gibt den Namen der in der Zeile aufgeführten Periode an.;
+                           ENU=Specifies the name of the period shown in the line.];
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr="Period Name";
                 Editable=FALSE }
 
@@ -70,6 +76,9 @@
                 DrillDown=Yes;
                 CaptionML=[DEU=Sollbetrag;
                            ENU=Debit Amount];
+                ToolTipML=[DEU=Gibt den Sollbetrag für die in der Zeile aufgeführte Periode an.;
+                           ENU=Specifies the debit amount for the period on the line.];
+                ApplicationArea=#Basic,#Suite;
                 BlankNumbers=BlankZero;
                 SourceExpr=GLAcc."Debit Amount";
                 AutoFormatType=1;
@@ -84,6 +93,9 @@
                 DrillDown=Yes;
                 CaptionML=[DEU=Habenbetrag;
                            ENU=Credit Amount];
+                ToolTipML=[DEU=Gibt den Habenbetrag für die in der Zeile aufgeführte Periode an.;
+                           ENU=Specifies the credit amount for the period on the line.];
+                ApplicationArea=#Basic,#Suite;
                 BlankNumbers=BlankZero;
                 SourceExpr=GLAcc."Credit Amount";
                 AutoFormatType=1;
@@ -98,6 +110,9 @@
                 DrillDown=Yes;
                 CaptionML=[DEU=Bewegung;
                            ENU=Net Change];
+                ToolTipML=[DEU=Gibt Änderungen am tatsächlichen Sachkontenbetrag an.;
+                           ENU=Specifies changes in the actual general ledger amount.];
+                ApplicationArea=#Basic,#Suite;
                 BlankZero=Yes;
                 SourceExpr=GLAcc."Net Change";
                 AutoFormatType=1;
@@ -120,6 +135,7 @@
       ClosingEntryFilter@1005 : 'Include,Exclude';
       DebitCreditTotals@1006 : Boolean;
 
+    [External]
     PROCEDURE Set@1(VAR NewGLAcc@1000 : Record 15;NewGLPeriodLength@1001 : Integer;NewAmountType@1002 : 'Net Change,Balance';NewClosingEntryFilter@1003 : 'Include,Exclude';NewDebitCreditTotals@1004 : Boolean);
     BEGIN
       GLAcc.COPY(NewGLAcc);

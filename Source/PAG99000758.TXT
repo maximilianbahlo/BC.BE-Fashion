@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -23,11 +23,17 @@
       { 10      ;2   ;Action    ;
                       CaptionML=[DEU=Kalender;
                                  ENU=Calendar];
+                      ToolTipML=[DEU=Den Betriebskalender öffnen.;
+                                 ENU=Open the shop calendar.];
+                      ApplicationArea=#Manufacturing;
                       RunObject=Page 99000771;
                       Image=MachineCenterCalendar }
       { 11      ;2   ;Action    ;
                       CaptionML=[DEU=&Auslastung;
                                  ENU=Lo&ad];
+                      ToolTipML=[DEU=Die Verfügbarkeit des Arbeitsplatzes oder der Arbeitsplatzgruppe anzeigen, einschließlich der Kapazität, der zugewiesenen Menge, der Verfügbarkeit nach Auftrag und der Auslastung der Gesamtkapazität.;
+                                 ENU=View the availability of the machine or work center, including its capacity, the allocated quantity, availability after orders, and the load in percent of its total capacity.];
+                      ApplicationArea=#Manufacturing;
                       RunObject=Page 99000891;
                       RunPageLink=Code=FIELD(Code),
                                   Date Filter=FIELD(Date Filter),
@@ -38,6 +44,9 @@
       { 1900358106;1 ;Action    ;
                       CaptionML=[DEU=Arbeitsplatzgruppenauslastung;
                                  ENU=Work Center Load];
+                      ToolTipML=[DEU=Eine Übersicht über die Verfügbarkeit der Arbeitsgruppe anzeigen, z. B. die Kapazität, die zugewiesene Kapazität, die verfügbare Restkapazität nach Auftrag und die prozentuale Auslastung.;
+                                 ENU=Get an overview of availability at the work center, such as the capacity, the allocated quantity, availability after order, and the load in percent.];
+                      ApplicationArea=#Manufacturing;
                       RunObject=Report 99000783;
                       Promoted=Yes;
                       Image=Report;
@@ -45,6 +54,9 @@
       { 1902181406;1 ;Action    ;
                       CaptionML=[DEU=Arbeitsplatzgr.-Auslast./Diag.;
                                  ENU=Work Center Load/Bar];
+                      ToolTipML=[DEU=Eine Liste der Arbeitsgruppen anzeigen, die gemäß Plan überlastet sind. Die Auslastung oder Überlastung wird als Auslastungsbalken dargestellt.;
+                                 ENU=View a list of work centers that are overloaded according to the plan. The efficiency or overloading is shown by efficiency bars.];
+                      ApplicationArea=#Manufacturing;
                       RunObject=Report 99000785;
                       Promoted=No;
                       Image=Report;
@@ -62,11 +74,13 @@
     { 2   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Code für die Arbeitsplatzgruppe an.;
                            ENU=Specifies the code for the work center group.];
+                ApplicationArea=#Manufacturing;
                 SourceExpr=Code }
 
     { 4   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt einen Namen für die Arbeitsplatzgruppe an.;
                            ENU=Specifies a name for the work center group.];
+                ApplicationArea=#Manufacturing;
                 SourceExpr=Name }
 
     { 1900000007;0;Container;

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00,NAVDACH10.00;
+    Version List=NAVW111.00,NAVDACH11.00;
   }
   PROPERTIES
   {
@@ -57,6 +57,7 @@
       Text024@1037 : TextConst '@@@="%1=Table caption Cost Center or Cost Object;%2=Field Value";DEU=Möchten Sie %1 %2 in der Kostenrechnung aktualisieren?;ENU=Do you want to update %1 %2 in Cost Accounting?';
       Text025@1038 : TextConst '@@@="%1=Cost Budget Register tablecaption,%2=Cost Budget Entry tablecaption,%3=Entry No. fieldcaption";DEU=''%1'' kann nicht mit ''%2'' aktualisiert werden, da ''%3'' nicht innerhalb des Von/Bis-Bereichs liegt.;ENU=The %1 cannot be updated with this %2 because the %3 does not fall within the From/To range.';
 
+    [External]
     PROCEDURE GetCostTypesFromChartOfAccount@1();
     BEGIN
       IF NOT CONFIRM(Text000,TRUE) THEN
@@ -69,6 +70,7 @@
       MESSAGE(Text003,NoOfGLAcc,RecsCreated)
     END;
 
+    [External]
     PROCEDURE GetCostTypesFromChartDirect@2();
     BEGIN
       NoOfGLAcc := 0;
@@ -118,6 +120,7 @@
       IndentCostTypes(TRUE);
     END;
 
+    [External]
     PROCEDURE ConfirmUpdate@32(CallingTrigger@1000 : 'OnInsert,OnModify,,OnRename';TableCaption@1001 : Text[80];Value@1002 : Code[20]) : Boolean;
     BEGIN
       IF CallingTrigger = CallingTrigger::OnInsert THEN
@@ -143,6 +146,7 @@
       EXIT(TRUE);
     END;
 
+    [External]
     PROCEDURE UpdateCostTypeFromGLAcc@3(VAR GLAcc@1000 : Record 15;VAR xGLAcc@1001 : Record 15;CallingTrigger@1002 : 'OnInsert,OnModify,,OnRename');
     VAR
       UpdateCostType@1003 : Boolean;
@@ -213,6 +217,7 @@
       MESSAGE(Text017,CostType.TABLECAPTION,GLAcc."No.");
     END;
 
+    [External]
     PROCEDURE UpdateCostCenterFromDim@4(VAR DimValue@1000 : Record 349;VAR xDimValue@1001 : Record 349;CallingTrigger@1002 : 'OnInsert,OnModify,,OnRename');
     VAR
       CostCenter@1003 : Record 1112;
@@ -253,6 +258,7 @@
       MESSAGE(Text017,CostCenter.TABLECAPTION,DimValue.Code);
     END;
 
+    [External]
     PROCEDURE UpdateCostObjectFromDim@24(VAR DimValue@1002 : Record 349;VAR xDimValue@1001 : Record 349;CallingTrigger@1000 : 'OnInsert,OnModify,,OnRename');
     VAR
       CostObject@1003 : Record 1113;
@@ -293,6 +299,7 @@
       MESSAGE(Text017,CostObject.TABLECAPTION,DimValue.Code);
     END;
 
+    [External]
     PROCEDURE UpdateCostTypeFromDefaultDimension@33(VAR DefaultDim@1000 : Record 352;VAR GLAcc@1001 : Record 15;CallingTrigger@1002 : 'OnInsert,OnModify,OnDelete');
     VAR
       CostType@1010 : Record 1103;
@@ -322,6 +329,7 @@
         END;
     END;
 
+    [External]
     PROCEDURE ConfirmIndentCostTypes@5();
     BEGIN
       IF NOT CONFIRM(Text001,TRUE,CostType.TABLECAPTION) THEN
@@ -330,6 +338,7 @@
       IndentCostTypes(TRUE);
     END;
 
+    [External]
     PROCEDURE IndentCostTypes@6(ShowMessage@1000 : Boolean);
     VAR
       CostTypeNo@1001 : ARRAY [10] OF Code[20];
@@ -361,6 +370,7 @@
         Window.CLOSE;
     END;
 
+    [External]
     PROCEDURE LinkCostTypesToGLAccountsYN@7();
     BEGIN
       IF NOT CONFIRM(Text006,TRUE) THEN
@@ -371,6 +381,7 @@
       MESSAGE(Text007,NoOfCostTypes,NoOfGLAcc);
     END;
 
+    [External]
     PROCEDURE LinkCostTypesToGLAccounts@8();
     BEGIN
       Window.OPEN(Text008);
@@ -401,6 +412,7 @@
       Window.CLOSE;
     END;
 
+    [External]
     PROCEDURE CreateCostCenters@9();
     VAR
       CostCenter@1000 : Record 1112;
@@ -432,6 +444,7 @@
       MESSAGE(Text019,RecsProcessed);
     END;
 
+    [External]
     PROCEDURE IndentCostCentersYN@10();
     VAR
       CostCenter@1000 : Record 1112;
@@ -442,6 +455,7 @@
       IndentCostCenters;
     END;
 
+    [External]
     PROCEDURE IndentCostCenters@11();
     VAR
       CostCenter@1003 : Record 1112;
@@ -512,6 +526,7 @@
       Window.CLOSE;
     END;
 
+    [External]
     PROCEDURE CreateCostObjects@12();
     VAR
       CostObject@1000 : Record 1113;
@@ -542,6 +557,7 @@
       MESSAGE(Text020,RecsProcessed);
     END;
 
+    [External]
     PROCEDURE IndentCostObjectsYN@13();
     VAR
       CostObject@1000 : Record 1113;
@@ -552,6 +568,7 @@
       IndentCostObjects;
     END;
 
+    [External]
     PROCEDURE IndentCostObjects@14();
     VAR
       CostObject@1003 : Record 1113;
@@ -624,6 +641,7 @@
       Window.CLOSE;
     END;
 
+    [External]
     PROCEDURE CheckValidCCAndCOInGLEntry@15(DimSetID@1000 : Integer);
     VAR
       CostCenter@1003 : Record 1112;
@@ -658,6 +676,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE GetCostCenterCodeFromDimSet@17(DimSetID@1002 : Integer) : Code[20];
     VAR
       DimSetEntry@1005 : Record 480;
@@ -668,6 +687,7 @@
       EXIT('');
     END;
 
+    [External]
     PROCEDURE GetCostCenterCodeFromDefDim@18(TableID@1000 : Integer;No@1002 : Code[20]) : Code[20];
     VAR
       DefaultDim@1001 : Record 352;
@@ -677,6 +697,7 @@
         EXIT(DefaultDim."Dimension Value Code");
     END;
 
+    [External]
     PROCEDURE CostCenterExists@20(CostCenterCode@1001 : Code[20]) : Boolean;
     VAR
       CostCenter@1000 : Record 1112;
@@ -684,6 +705,7 @@
       EXIT(CostCenter.GET(CostCenterCode));
     END;
 
+    [External]
     PROCEDURE CostCenterExistsAsDimValue@22(CostCenterCode@1001 : Code[20]) : Boolean;
     VAR
       DimValue@1000 : Record 349;
@@ -692,6 +714,7 @@
       EXIT(DimValue.GET(CostAccSetup."Cost Center Dimension",CostCenterCode));
     END;
 
+    [External]
     PROCEDURE LookupCostCenterFromDimValue@25(VAR CostCenterCode@1000 : Code[20]);
     VAR
       DimValue@1001 : Record 349;
@@ -700,6 +723,7 @@
       DimValue.LookupDimValue(CostAccSetup."Cost Center Dimension",CostCenterCode);
     END;
 
+    [External]
     PROCEDURE GetCostObjectCodeFromDimSet@16(DimSetID@1002 : Integer) : Code[20];
     VAR
       DimSetEntry@1005 : Record 480;
@@ -710,6 +734,7 @@
       EXIT('');
     END;
 
+    [External]
     PROCEDURE GetCostObjectCodeFromDefDim@19(TableID@1000 : Integer;No@1001 : Code[20]) : Code[20];
     VAR
       DefaultDim@1002 : Record 352;
@@ -719,6 +744,7 @@
         EXIT(DefaultDim."Dimension Value Code");
     END;
 
+    [External]
     PROCEDURE CostObjectExists@21(CostObjectCode@1001 : Code[20]) : Boolean;
     VAR
       CostObject@1000 : Record 1113;
@@ -726,6 +752,7 @@
       EXIT(CostObject.GET(CostObjectCode));
     END;
 
+    [External]
     PROCEDURE CostObjectExistsAsDimValue@23(CostObjectCode@1000 : Code[20]) : Boolean;
     VAR
       DimValue@1001 : Record 349;
@@ -734,6 +761,7 @@
       EXIT(DimValue.GET(CostAccSetup."Cost Object Dimension",CostObjectCode));
     END;
 
+    [External]
     PROCEDURE LookupCostObjectFromDimValue@26(VAR COstObjectCode@1000 : Code[20]);
     VAR
       DimValue@1001 : Record 349;
@@ -794,6 +822,7 @@
       CostObject.Blocked := DimValue.Blocked;
     END;
 
+    [External]
     PROCEDURE InsertCostBudgetRegister@27(CostBudgetEntryNo@1002 : Integer;CostBudgetName@1003 : Code[10];CostBudgetAmount@1004 : Decimal) : Integer;
     VAR
       CostBudgetReg@1000 : Record 1111;
@@ -817,6 +846,7 @@
       EXIT(CostBudgetReg."No.");
     END;
 
+    [External]
     PROCEDURE UpdateCostBudgetRegister@28(CostBudgetRegNo@1000 : Integer;CostBudgetEntryNo@1001 : Integer;CostBudgetAmount@1003 : Decimal);
     VAR
       CostBudgetReg@1002 : Record 1111;
@@ -856,6 +886,7 @@
       EXIT(TRUE);
     END;
 
+    [External]
     PROCEDURE IsGLAccNoFirstFromRange@29(CostType@1001 : Record 1103;GLAccNo@1002 : Code[20]) : Boolean;
     VAR
       GLAccCheck@1000 : Record 15;
@@ -867,6 +898,7 @@
       EXIT(FALSE);
     END;
 
+    [External]
     PROCEDURE GetCostType@31(GLAccNo@1000 : Code[20];VAR CostTypeExists@1001 : Boolean);
     VAR
       GLAcc@1003 : Record 15;

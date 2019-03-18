@@ -2,14 +2,15 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.11.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00.00.14199;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
     DataCaptionFields=No.,First Name,Middle Name,Last Name;
     OnInsert=BEGIN
+               "Last Modified Date Time" := CURRENTDATETIME;
                IF "No." = '' THEN BEGIN
                  HumanResSetup.GET;
                  HumanResSetup.TESTFIELD("Employee Nos.");
@@ -19,14 +20,17 @@
                DimMgt.UpdateDefaultDim(
                  DATABASE::Employee,"No.",
                  "Global Dimension 1 Code","Global Dimension 2 Code");
+               UpdateSearchName;
              END;
 
     OnModify=BEGIN
+               "Last Modified Date Time" := CURRENTDATETIME;
                "Last Date Modified" := TODAY;
                IF Res.READPERMISSION THEN
                  EmployeeResUpdate.HumanResToRes(xRec,Rec);
                IF SalespersonPurchaser.READPERMISSION THEN
                  EmployeeSalespersonUpdate.HumanResToSalesPerson(xRec,Rec);
+               UpdateSearchName;
              END;
 
     OnDelete=BEGIN
@@ -55,7 +59,9 @@
              END;
 
     OnRename=BEGIN
+               "Last Modified Date Time" := CURRENTDATETIME;
                "Last Date Modified" := TODAY;
+               UpdateSearchName;
              END;
 
     CaptionML=[DEU=Mitarbeiter;
@@ -91,7 +97,12 @@
                                                               ENU=Initials] }
     { 6   ;   ;Job Title           ;Text30        ;CaptionML=[DEU=Funktion;
                                                               ENU=Job Title] }
-    { 7   ;   ;Search Name         ;Code30        ;CaptionML=[DEU=Suchbegriff;
+    { 7   ;   ;Search Name         ;Code250       ;OnValidate=BEGIN
+                                                                IF "Search Name" = '' THEN
+                                                                  "Search Name" := SetSearchNameToFullnameAndInitials;
+                                                              END;
+
+                                                   CaptionML=[DEU=Suchbegriff;
                                                               ENU=Search Name] }
     { 8   ;   ;Address             ;Text50        ;CaptionML=[DEU=Adresse;
                                                               ENU=Address] }
@@ -125,7 +136,13 @@
     { 14  ;   ;Mobile Phone No.    ;Text30        ;ExtendedDatatype=Phone No.;
                                                    CaptionML=[DEU=Mobiltelefonnr.;
                                                               ENU=Mobile Phone No.] }
-    { 15  ;   ;E-Mail              ;Text80        ;ExtendedDatatype=E-Mail;
+    { 15  ;   ;E-Mail              ;Text80        ;OnValidate=VAR
+                                                                MailManagement@1000 : Codeunit 9520;
+                                                              BEGIN
+                                                                MailManagement.ValidateEmailAddressField("E-Mail");
+                                                              END;
+
+                                                   ExtendedDatatype=E-Mail;
                                                    CaptionML=[DEU=E-Mail;
                                                               ENU=Email] }
     { 16  ;   ;Alt. Address Code   ;Code10        ;TableRelation="Alternative Address".Code WHERE (Employee No.=FIELD(No.));
@@ -255,17 +272,58 @@
                                                               ENU=Pager] }
     { 49  ;   ;Fax No.             ;Text30        ;CaptionML=[DEU=Faxnr.;
                                                               ENU=Fax No.] }
-    { 50  ;   ;Company E-Mail      ;Text80        ;CaptionML=[DEU=Firmen-E-Mail;
+    { 50  ;   ;Company E-Mail      ;Text80        ;OnValidate=VAR
+                                                                MailManagement@1000 : Codeunit 9520;
+                                                              BEGIN
+                                                                MailManagement.ValidateEmailAddressField("Company E-Mail");
+                                                              END;
+
+                                                   ExtendedDatatype=E-Mail;
+                                                   CaptionML=[DEU=Firmen-E-Mail;
                                                               ENU=Company Email] }
     { 51  ;   ;Title               ;Text30        ;CaptionML=[DEU=Titel;
                                                               ENU=Title] }
-    { 52  ;   ;Salespers./Purch. Code;Code10      ;TableRelation=Salesperson/Purchaser;
+    { 52  ;   ;Salespers./Purch. Code;Code20      ;TableRelation=Salesperson/Purchaser;
                                                    CaptionML=[DEU=Verk.-/Einkäufercode;
                                                               ENU=Salespers./Purch. Code] }
-    { 53  ;   ;No. Series          ;Code10        ;TableRelation="No. Series";
+    { 53  ;   ;No. Series          ;Code20        ;TableRelation="No. Series";
                                                    CaptionML=[DEU=Nummernserie;
                                                               ENU=No. Series];
                                                    Editable=No }
+    { 54  ;   ;Last Modified Date Time;DateTime   ;CaptionML=[DEU=Datum/Uhrzeit der letzten Änderung;
+                                                              ENU=Last Modified Date Time];
+                                                   Editable=No }
+    { 55  ;   ;Employee Posting Group;Code20      ;TableRelation="Employee Posting Group";
+                                                   CaptionML=[DEU=Mitarbeiterbuchungsgruppe;
+                                                              ENU=Employee Posting Group] }
+    { 56  ;   ;Bank Branch No.     ;Text20        ;CaptionML=[DEU=BLZ;
+                                                              ENU=Bank Branch No.] }
+    { 57  ;   ;Bank Account No.    ;Text30        ;CaptionML=[DEU=Bankkontonr.;
+                                                              ENU=Bank Account No.] }
+    { 58  ;   ;IBAN                ;Code50        ;OnValidate=VAR
+                                                                CompanyInfo@1000 : Record 79;
+                                                              BEGIN
+                                                                CompanyInfo.CheckIBAN(IBAN);
+                                                              END;
+
+                                                   CaptionML=[DEU=IBAN;
+                                                              ENU=IBAN] }
+    { 59  ;   ;Balance             ;Decimal       ;FieldClass=FlowField;
+                                                   CalcFormula=-Sum("Detailed Employee Ledger Entry".Amount WHERE (Employee No.=FIELD(No.),
+                                                                                                                   Initial Entry Global Dim. 1=FIELD(Global Dimension 1 Filter),
+                                                                                                                   Initial Entry Global Dim. 2=FIELD(Global Dimension 2 Filter),
+                                                                                                                   Posting Date=FIELD(Date Filter)));
+                                                   CaptionML=[DEU=Saldo;
+                                                              ENU=Balance];
+                                                   Editable=No;
+                                                   AutoFormatType=1 }
+    { 60  ;   ;SWIFT Code          ;Code20        ;CaptionML=[DEU=SWIFT-Code;
+                                                              ENU=SWIFT Code] }
+    { 80  ;   ;Application Method  ;Option        ;CaptionML=[DEU=Ausgleichsmethode;
+                                                              ENU=Application Method];
+                                                   OptionCaptionML=[DEU=Offener Posten,Saldomethode;
+                                                                    ENU=Manual,Apply to Oldest];
+                                                   OptionString=Manual,Apply to Oldest }
     { 140 ;   ;Image               ;Media         ;ExtendedDatatype=Person;
                                                    CaptionML=[DEU=Abbildung;
                                                               ENU=Image] }
@@ -275,6 +333,8 @@
     { 1101;   ;Cost Object Code    ;Code20        ;TableRelation="Cost Object";
                                                    CaptionML=[DEU=Kostenträgercode;
                                                               ENU=Cost Object Code] }
+    { 8000;   ;Id                  ;GUID          ;CaptionML=[DEU=ID;
+                                                              ENU=Id] }
   }
   KEYS
   {
@@ -287,13 +347,12 @@
   FIELDGROUPS
   {
     { 1   ;DropDown            ;No.,First Name,Last Name,Initials,Job Title }
-    { 2   ;Brick               ;No.,First Name,Last Name,Job Title,Image }
+    { 2   ;Brick               ;Last Name,First Name,Job Title,Image     }
   }
   CODE
   {
     VAR
       HumanResSetup@1000 : Record 5218;
-      Employee@1001 : Record 5200;
       Res@1002 : Record 156;
       PostCode@1003 : Record 225;
       AlternativeAddr@1004 : Record 5201;
@@ -310,22 +369,18 @@
       DimMgt@1015 : Codeunit 408;
       Text000@1016 : TextConst 'DEU=Bevor Sie Online Map verwenden können, müssen Sie die Felder des Fensters ''Online Map-Einrichtung'' ausfüllen.\Informationen hierzu finden Sie in der Hilfe zum Einrichten von Online Map.;ENU=Before you can use Online Map, you must fill in the Online Map Setup window.\See Setting Up Online Map in Help.';
 
-    PROCEDURE AssistEdit@2(OldEmployee@1000 : Record 5200) : Boolean;
+    [External]
+    PROCEDURE AssistEdit@2() : Boolean;
     BEGIN
-      WITH Employee DO BEGIN
-        Employee := Rec;
-        HumanResSetup.GET;
-        HumanResSetup.TESTFIELD("Employee Nos.");
-        IF NoSeriesMgt.SelectSeries(HumanResSetup."Employee Nos.",OldEmployee."No. Series","No. Series") THEN BEGIN
-          HumanResSetup.GET;
-          HumanResSetup.TESTFIELD("Employee Nos.");
-          NoSeriesMgt.SetSeries("No.");
-          Rec := Employee;
-          EXIT(TRUE);
-        END;
+      HumanResSetup.GET;
+      HumanResSetup.TESTFIELD("Employee Nos.");
+      IF NoSeriesMgt.SelectSeries(HumanResSetup."Employee Nos.",xRec."No. Series","No. Series") THEN BEGIN
+        NoSeriesMgt.SetSeries("No.");
+        EXIT(TRUE);
       END;
     END;
 
+    [External]
     PROCEDURE FullName@1() : Text[100];
     BEGIN
       IF "Middle Name" = '' THEN
@@ -341,6 +396,7 @@
       MODIFY;
     END;
 
+    [Internal]
     PROCEDURE DisplayMap@7();
     VAR
       MapPoint@1001 : Record 800;
@@ -350,6 +406,32 @@
         MapMgt.MakeSelection(DATABASE::Employee,GETPOSITION)
       ELSE
         MESSAGE(Text000);
+    END;
+
+    LOCAL PROCEDURE UpdateSearchName@4();
+    VAR
+      PrevSearchName@1000 : Code[250];
+    BEGIN
+      PrevSearchName := xRec.FullName + ' ' + xRec.Initials;
+      IF ((("First Name" <> xRec."First Name") OR ("Middle Name" <> xRec."Middle Name") OR ("Last Name" <> xRec."Last Name") OR
+           (Initials <> xRec.Initials)) AND ("Search Name" = PrevSearchName))
+      THEN
+        "Search Name" := SetSearchNameToFullnameAndInitials;
+    END;
+
+    LOCAL PROCEDURE SetSearchNameToFullnameAndInitials@3() : Code[250];
+    BEGIN
+      EXIT(FullName + ' ' + Initials);
+    END;
+
+    [External]
+    PROCEDURE GetBankAccountNo@5() : Text;
+    BEGIN
+      IF IBAN <> '' THEN
+        EXIT(DELCHR(IBAN,'=<>'));
+
+      IF "Bank Account No." <> '' THEN
+        EXIT("Bank Account No.");
     END;
 
     BEGIN

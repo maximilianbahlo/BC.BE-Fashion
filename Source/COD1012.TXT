@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=23.11.17;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00.00.19421;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -44,6 +44,7 @@
       NextEntryNo@1020 : Integer;
       GLEntryNo@1034 : Integer;
 
+    [External]
     PROCEDURE RunWithCheck@4(VAR JobJnlLine2@1000 : Record 210) : Integer;
     VAR
       JobLedgEntryNo@1002 : Integer;
@@ -154,7 +155,8 @@
           CASE Type OF
             Type::Resource:
               BEGIN
-                InitResJnlLine;
+                ResJnlLine.INIT;
+                ResJnlLine.CopyFromJobJnlLine(JobJnlLine2);
                 ResLedgEntry.LOCKTABLE;
                 ResJnlPostLine.RunWithCheck(ResJnlLine);
                 JobJnlLine2."Resource Group No." := ResJnlLine."Resource Group No.";
@@ -232,6 +234,8 @@
         END ELSE
           JobLedgEntryNo := CreateJobLedgEntry(JobJnlLine2);
       END;
+
+      OnAfterRunCode(JobJnlLine2,JobLedgEntryNo);
 
       EXIT(JobLedgEntryNo);
     END;
@@ -408,106 +412,25 @@
           Location.GET(LocationCode);
     END;
 
+    [External]
     PROCEDURE SetGLEntryNo@15(GLEntryNo2@1000 : Integer);
     BEGIN
       GLEntryNo := GLEntryNo2;
-    END;
-
-    LOCAL PROCEDURE InitResJnlLine@5();
-    BEGIN
-      WITH ResJnlLine DO BEGIN
-        INIT;
-        "Entry Type" := JobJnlLine2."Entry Type";
-        "Document No." := JobJnlLine2."Document No.";
-        "External Document No." := JobJnlLine2."External Document No.";
-        "Posting Date" := JobJnlLine2."Posting Date";
-        "Document Date" := JobJnlLine2."Document Date";
-        "Resource No." := JobJnlLine2."No.";
-        Description := JobJnlLine2.Description;
-        "Work Type Code" := JobJnlLine2."Work Type Code";
-        "Job No." := JobJnlLine2."Job No.";
-        "Shortcut Dimension 1 Code" := JobJnlLine2."Shortcut Dimension 1 Code";
-        "Shortcut Dimension 2 Code" := JobJnlLine2."Shortcut Dimension 2 Code";
-        "Dimension Set ID" := JobJnlLine2."Dimension Set ID";
-        "Unit of Measure Code" := JobJnlLine2."Unit of Measure Code";
-        "Source Code" := JobJnlLine2."Source Code";
-        "Gen. Bus. Posting Group" := JobJnlLine2."Gen. Bus. Posting Group";
-        "Gen. Prod. Posting Group" := JobJnlLine2."Gen. Prod. Posting Group";
-        "Posting No. Series" := JobJnlLine2."Posting No. Series";
-        "Reason Code" := JobJnlLine2."Reason Code";
-        "Resource Group No." := JobJnlLine2."Resource Group No.";
-        "Recurring Method" := JobJnlLine2."Recurring Method";
-        "Expiration Date" := JobJnlLine2."Expiration Date";
-        "Recurring Frequency" := JobJnlLine2."Recurring Frequency";
-        Quantity := JobJnlLine2.Quantity;
-        "Qty. per Unit of Measure" := JobJnlLine2."Qty. per Unit of Measure";
-        "Direct Unit Cost" := JobJnlLine2."Direct Unit Cost (LCY)";
-        "Unit Cost" := JobJnlLine2."Unit Cost (LCY)";
-        "Total Cost" := JobJnlLine2."Total Cost (LCY)";
-        "Unit Price" := JobJnlLine2."Unit Price (LCY)";
-        "Total Price" := JobJnlLine2."Line Amount (LCY)";
-        "Time Sheet No." := JobJnlLine2."Time Sheet No.";
-        "Time Sheet Line No." := JobJnlLine2."Time Sheet Line No.";
-        "Time Sheet Date" := JobJnlLine2."Time Sheet Date";
-      END;
     END;
 
     LOCAL PROCEDURE InitItemJnlLine@7();
     BEGIN
       WITH ItemJnlLine DO BEGIN
         INIT;
-        "Line No." := "Line No.";
-        "Item No." := JobJnlLine2."No.";
-        Item.GET(JobJnlLine2."No.");
-        "Inventory Posting Group" := Item."Inventory Posting Group";
-        "Posting Date" := JobJnlLine2."Posting Date";
-        "Document Date" := JobJnlLine2."Document Date";
+        CopyFromJobJnlLine(JobJnlLine2);
+
         "Source Type" := "Source Type"::Customer;
         "Source No." := Job."Bill-to Customer No.";
-        "Document No." := JobJnlLine2."Document No.";
 
-        "External Document No." := JobJnlLine2."External Document No.";
-        Description := JobJnlLine2.Description;
-        "Location Code" := JobJnlLine2."Location Code";
-        "Applies-to Entry" := JobJnlLine2."Applies-to Entry";
-        "Applies-from Entry" := JobJnlLine2."Applies-from Entry";
-        "Shortcut Dimension 1 Code" := JobJnlLine2."Shortcut Dimension 1 Code";
-        "Shortcut Dimension 2 Code" := JobJnlLine2."Shortcut Dimension 2 Code";
-        "Dimension Set ID" := JobJnlLine2."Dimension Set ID";
-        "Country/Region Code" := JobJnlLine2."Country/Region Code";
-        "Entry Type" := "Entry Type"::"Negative Adjmt.";
-        "Source Code" := JobJnlLine2."Source Code";
-        "Gen. Bus. Posting Group" := JobJnlLine2."Gen. Bus. Posting Group";
-        "Gen. Prod. Posting Group" := JobJnlLine2."Gen. Prod. Posting Group";
-        "Posting No. Series" := JobJnlLine2."Posting No. Series";
-        "Variant Code" := JobJnlLine2."Variant Code";
-        "Bin Code" := JobJnlLine2."Bin Code";
-        "Unit of Measure Code" := JobJnlLine2."Unit of Measure Code";
-        "Reason Code" := JobJnlLine2."Reason Code";
-
-        "Transaction Type" := JobJnlLine2."Transaction Type";
-        "Transport Method" := JobJnlLine2."Transport Method";
-        "Entry/Exit Point" := JobJnlLine2."Entry/Exit Point";
-        Area := JobJnlLine2.Area;
-        "Transaction Specification" := JobJnlLine2."Transaction Specification";
-        "Invoiced Quantity" := JobJnlLine2.Quantity;
-        "Invoiced Qty. (Base)" := JobJnlLine2."Quantity (Base)";
-        "Source Currency Code" := JobJnlLine2."Source Currency Code";
-
+        Item.GET(JobJnlLine2."No.");
+        "Inventory Posting Group" := Item."Inventory Posting Group";
         "Item Category Code" := Item."Item Category Code";
         "Product Group Code" := Item."Product Group Code";
-
-        Quantity := JobJnlLine2.Quantity;
-        "Quantity (Base)" := JobJnlLine2."Quantity (Base)";
-        "Qty. per Unit of Measure" := JobJnlLine2."Qty. per Unit of Measure";
-        "Unit Cost" := JobJnlLine2."Unit Cost (LCY)";
-        "Unit Cost (ACY)" := JobJnlLine2."Unit Cost";
-        Amount := JobJnlLine2."Total Cost (LCY)";
-        "Amount (ACY)" := JobJnlLine2."Total Cost";
-        "Value Entry Type" := "Value Entry Type"::"Direct Cost";
-
-        "Job No." := JobJnlLine2."Job No.";
-        "Job Task No." := JobJnlLine2."Job Task No.";
       END;
     END;
 
@@ -582,6 +505,11 @@
         EXIT(TRUE);
       END;
       EXIT(FALSE);
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterRunCode@3(VAR JobJournalLine@1000 : Record 210;JobLedgEntryNo@1001 : Integer);
+    BEGIN
     END;
 
     BEGIN

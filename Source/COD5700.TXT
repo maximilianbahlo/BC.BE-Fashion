@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.06.13;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW17.00,FN6.02;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -33,36 +33,30 @@
       HasGotPurchUserSetup@1010 : Boolean;
       HasGotServUserSetup@1011 : Boolean;
 
+    [External]
     PROCEDURE GetSalesFilter@1() : Code[10];
     BEGIN
       EXIT(GetSalesFilter2(USERID));
     END;
 
+    [External]
     PROCEDURE GetPurchasesFilter@3() : Code[10];
     BEGIN
       EXIT(GetPurchasesFilter2(USERID));
     END;
 
+    [External]
     PROCEDURE GetServiceFilter@5() : Code[10];
     BEGIN
       EXIT(GetServiceFilter2(USERID));
     END;
 
+    [External]
     PROCEDURE GetSalesFilter2@6(UserCode@1000 : Code[50]) : Code[10];
-    VAR
-      FashionSetup_LT@5079200 : Record 5079200;
     BEGIN
       IF NOT HasGotSalesUserSetup THEN BEGIN
         CompanyInfo.GET;
         SalesUserRespCenter := CompanyInfo."Responsibility Center";
-
-        // Fashion...
-        FashionSetup_LT.GET;
-        IF FashionSetup_LT."Central Warehouse Whole Sale" <>'' THEN
-          UserLocation := FashionSetup_LT."Central Warehouse Whole Sale"
-        ELSE
-        // ...Fashion
-
         UserLocation := CompanyInfo."Location Code";
         IF UserSetup.GET(UserCode) AND (UserCode <> '') THEN
           IF UserSetup."Sales Resp. Ctr. Filter" <> '' THEN
@@ -72,6 +66,7 @@
       EXIT(SalesUserRespCenter);
     END;
 
+    [External]
     PROCEDURE GetPurchasesFilter2@13(UserCode@1000 : Code[50]) : Code[10];
     BEGIN
       IF NOT HasGotPurchUserSetup THEN BEGIN
@@ -86,6 +81,7 @@
       EXIT(PurchUserRespCenter);
     END;
 
+    [External]
     PROCEDURE GetServiceFilter2@17(UserCode@1000 : Code[50]) : Code[10];
     BEGIN
       IF NOT HasGotServUserSetup THEN BEGIN
@@ -100,6 +96,7 @@
       EXIT(ServUserRespCenter);
     END;
 
+    [External]
     PROCEDURE GetRespCenter@2(DocType@1000 : 'Sales,Purchase,Service';AccRespCenter@1001 : Code[10]) : Code[10];
     VAR
       AccType@1002 : Text[50];
@@ -135,11 +132,13 @@
       EXIT(UserRespCenter);
     END;
 
+    [External]
     PROCEDURE CheckRespCenter@4(DocType@1000 : 'Sales,Purchase,Service';AccRespCenter@1001 : Code[10]) : Boolean;
     BEGIN
       EXIT(CheckRespCenter2(DocType,AccRespCenter,USERID));
     END;
 
+    [External]
     PROCEDURE CheckRespCenter2@7(DocType@1000 : 'Sales,Purchase,Service';AccRespCenter@1001 : Code[20];UserCode@1002 : Code[50]) : Boolean;
     BEGIN
       CASE DocType OF
@@ -158,6 +157,7 @@
       EXIT(TRUE);
     END;
 
+    [External]
     PROCEDURE GetLocation@46(DocType@1000 : 'Sales,Purchase,Service';AccLocation@1001 : Code[10];RespCenterCode@1002 : Code[10]) : Code[10];
     BEGIN
       CASE DocType OF

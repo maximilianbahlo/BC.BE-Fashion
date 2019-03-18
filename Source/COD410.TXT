@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=04.08.17;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00.00.17972,FN10.03;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -81,17 +81,11 @@
       LastEntryNoIsInitialized := TRUE;
     END;
 
+    [External]
     PROCEDURE UpdateAll@15(Which@1000 : 'Ledger Entries,Budget Entries,Both';DirectlyFromPosting@1001 : Boolean);
     VAR
       AnalysisView2@1002 : Record 363;
-      FashionSetup_LT@5079200 : Record 5079200;
     BEGIN
-      // Fashion...
-      FashionSetup_LT.GET;
-      IF FashionSetup_LT."Disable G/L Analysis View" THEN
-        EXIT;
-      // ..Fashion
-
       AnalysisView2.SETRANGE(Blocked,FALSE);
       IF DirectlyFromPosting THEN
         AnalysisView2.SETRANGE("Update on Posting",TRUE);
@@ -111,6 +105,7 @@
         UNTIL AnalysisView2.NEXT = 0;
     END;
 
+    [External]
     PROCEDURE Update@23(VAR NewAnalysisView@1000 : Record 363;Which@1001 : 'Ledger Entries,Budget Entries,Both';ShowWindow@1002 : Boolean);
     BEGIN
       InitLastEntryNo;
@@ -557,6 +552,7 @@
       WinTime2 := WinTime0;
     END;
 
+    [External]
     PROCEDURE SetLastBudgetEntryNo@16(NewLastBudgetEntryNo@1000 : Integer);
     VAR
       AnalysisView2@1001 : Record 363;
@@ -584,6 +580,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE DimSetIDInFilter@2(DimSetID@1000 : Integer;VAR AnalysisView@1002 : Record 363) : Boolean;
     VAR
       InFilters@1001 : Boolean;

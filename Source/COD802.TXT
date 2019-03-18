@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -27,9 +27,10 @@
       Text008@1010 : TextConst 'DEU=Der angegebene Datensatz wurde nicht gefunden.;ENU=The specified record could not be found.';
       Text015@1001 : TextConst 'DEU=Bing Maps;ENU=Bing Maps';
 
+    [Internal]
     PROCEDURE MakeSelection@1(TableID@1008 : Integer;Position@1009 : Text[1000]);
     VAR
-      LocationProvider@1000 : DotNet "'Microsoft.Dynamics.Nav.ClientExtensions, Version=10.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.Client.Capabilities.LocationProvider" RUNONCLIENT;
+      LocationProvider@1000 : DotNet "'Microsoft.Dynamics.Nav.ClientExtensions, Version=11.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.Client.Capabilities.LocationProvider" RUNONCLIENT;
       MainMenu@1002 : Text;
       Selection@1001 : Integer;
     BEGIN
@@ -113,6 +114,7 @@
       ProcessWebMap(TableNo,ToRecPosition);
     END;
 
+    [Internal]
     PROCEDURE ProcessDirections@5(FromNo@1002 : Integer;FromRecPosition@1003 : Text[1000];ToNo@1004 : Integer;ToRecPosition@1005 : Text[1000];Distance@1000 : Option;Route@1001 : Option);
     BEGIN
       TestSetupExists;
@@ -359,6 +361,7 @@
       EXIT(TRUE);
     END;
 
+    [External]
     PROCEDURE TestSetup@4() : Boolean;
     VAR
       OnlineMapSetup@1000 : Record 800;
@@ -451,6 +454,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE SetupDefault@2();
     VAR
       OnlineMapSetup@1000 : Record 800;
@@ -488,6 +492,7 @@
     END;
 
     [EventSubscriber(Table,1400,OnRegisterServiceConnection)]
+    [External]
     PROCEDURE HandleMAPRegisterServiceConnection@11(VAR ServiceConnection@1000 : Record 1400);
     VAR
       OnlineMapSetup@1001 : Record 800;

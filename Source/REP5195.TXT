@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -26,7 +26,9 @@
                                  Text001,"No.");
                              END;
 
-               OnAfterGetRecord=BEGIN
+               OnAfterGetRecord=VAR
+                                  CustContUpdate@1000 : Codeunit 5056;
+                                BEGIN
                                   Window.UPDATE(1);
 
                                   WITH ContBusRel DO BEGIN
@@ -54,6 +56,9 @@
                                     "No." := Customer."No.";
                                     INSERT;
                                   END;
+
+                                  CustContUpdate.InsertNewContactPerson(Customer,FALSE);
+                                  MODIFY(TRUE);
                                 END;
 
                OnPostDataItem=BEGIN

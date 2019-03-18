@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=31.05.17;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00.00.16177,FN8.02;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -49,7 +49,7 @@
                                                                 TempAllObjWithCaption@1000 : TEMPORARY Record 2000000058;
                                                               BEGIN
                                                                 CALCFIELDS("Table Caption");
-                                                                DimMgt.SetupObjectNoList(TempAllObjWithCaption);
+                                                                DimMgt.DefaultDimObjectNoList(TempAllObjWithCaption);
                                                                 TempAllObjWithCaption."Object Type" := TempAllObjWithCaption."Object Type"::Table;
                                                                 TempAllObjWithCaption."Object ID" := "Table ID";
                                                                 IF NOT TempAllObjWithCaption.FIND THEN
@@ -60,7 +60,7 @@
                                                               TempAllObjWithCaption@1000 : TEMPORARY Record 2000000058;
                                                             BEGIN
                                                               CLEAR(TempAllObjWithCaption);
-                                                              DimMgt.SetupObjectNoList(TempAllObjWithCaption);
+                                                              DimMgt.DefaultDimObjectNoList(TempAllObjWithCaption);
                                                               IF PAGE.RUNMODAL(PAGE::Objects,TempAllObjWithCaption) = ACTION::LookupOK THEN BEGIN
                                                                 "Table ID" := TempAllObjWithCaption."Object ID";
                                                                 VALIDATE("Table ID");
@@ -151,6 +151,7 @@
       GLSetup@1001 : Record 98;
       DimMgt@1002 : Codeunit 408;
 
+    [External]
     PROCEDURE GetCaption@3() : Text[250];
     VAR
       ObjTransl@1000 : Record 377;
@@ -188,49 +189,47 @@
     BEGIN
       CASE TableID OF
         DATABASE::"G/L Account":
-          UpdateGLAccGLobalDimCode(GlobalDimCodeNo,AccNo,NewDimValue);
+          UpdateGLAccGlobalDimCode(GlobalDimCodeNo,AccNo,NewDimValue);
         DATABASE::Customer:
-          UpdateCustGLobalDimCode(GlobalDimCodeNo,AccNo,NewDimValue);
+          UpdateCustGlobalDimCode(GlobalDimCodeNo,AccNo,NewDimValue);
         DATABASE::Vendor:
-          UpdateVendGLobalDimCode(GlobalDimCodeNo,AccNo,NewDimValue);
+          UpdateVendGlobalDimCode(GlobalDimCodeNo,AccNo,NewDimValue);
         DATABASE::Item:
-          UpdateItemGLobalDimCode(GlobalDimCodeNo,AccNo,NewDimValue);
+          UpdateItemGlobalDimCode(GlobalDimCodeNo,AccNo,NewDimValue);
         DATABASE::"Resource Group":
-          UpdateResGrGLobalDimCode(GlobalDimCodeNo,AccNo,NewDimValue);
+          UpdateResGrGlobalDimCode(GlobalDimCodeNo,AccNo,NewDimValue);
         DATABASE::Resource:
-          UpdateResGLobalDimCode(GlobalDimCodeNo,AccNo,NewDimValue);
+          UpdateResGlobalDimCode(GlobalDimCodeNo,AccNo,NewDimValue);
         DATABASE::Job:
-          UpdateJobGLobalDimCode(GlobalDimCodeNo,AccNo,NewDimValue);
+          UpdateJobGlobalDimCode(GlobalDimCodeNo,AccNo,NewDimValue);
         DATABASE::"Bank Account":
-          UpdateBankGLobalDimCode(GlobalDimCodeNo,AccNo,NewDimValue);
+          UpdateBankGlobalDimCode(GlobalDimCodeNo,AccNo,NewDimValue);
         DATABASE::Employee:
-          UpdateEmpoyeeGLobalDimCode(GlobalDimCodeNo,AccNo,NewDimValue);
+          UpdateEmpoyeeGlobalDimCode(GlobalDimCodeNo,AccNo,NewDimValue);
         DATABASE::"Fixed Asset":
-          UpdateFAGLobalDimCode(GlobalDimCodeNo,AccNo,NewDimValue);
+          UpdateFAGlobalDimCode(GlobalDimCodeNo,AccNo,NewDimValue);
         DATABASE::Insurance:
-          UpdateInsuranceGLobalDimCode(GlobalDimCodeNo,AccNo,NewDimValue);
+          UpdateInsuranceGlobalDimCode(GlobalDimCodeNo,AccNo,NewDimValue);
         DATABASE::"Responsibility Center":
-          UpdateRespCenterGLobalDimCode(GlobalDimCodeNo,AccNo,NewDimValue);
+          UpdateRespCenterGlobalDimCode(GlobalDimCodeNo,AccNo,NewDimValue);
         DATABASE::"Work Center":
-          UpdateWorkCenterGLobalDimCode(GlobalDimCodeNo,AccNo,NewDimValue);
+          UpdateWorkCenterGlobalDimCode(GlobalDimCodeNo,AccNo,NewDimValue);
         DATABASE::"Salesperson/Purchaser":
-          UpdateSalesPurchGLobalDimCode(GlobalDimCodeNo,AccNo,NewDimValue);
+          UpdateSalesPurchGlobalDimCode(GlobalDimCodeNo,AccNo,NewDimValue);
         DATABASE::Campaign:
-          UpdateCampaignGLobalDimCode(GlobalDimCodeNo,AccNo,NewDimValue);
+          UpdateCampaignGlobalDimCode(GlobalDimCodeNo,AccNo,NewDimValue);
         DATABASE::"Customer Template":
-          UpdateCustTempGLobalDimCode(GlobalDimCodeNo,AccNo,NewDimValue);
+          UpdateCustTempGlobalDimCode(GlobalDimCodeNo,AccNo,NewDimValue);
         DATABASE::"Cash Flow Manual Expense":
-          UpdateNeutrPayGLobalDimCode(GlobalDimCodeNo,AccNo,NewDimValue);
+          UpdateNeutrPayGlobalDimCode(GlobalDimCodeNo,AccNo,NewDimValue);
         DATABASE::"Cash Flow Manual Revenue":
-          UpdateNeutrRevGLobalDimCode(GlobalDimCodeNo,AccNo,NewDimValue);
-        // Fashion BEDAV CLI 05.10.15 ..
-        DATABASE::Location:
-          UpdateLocationGLobalDimCode_FN(GlobalDimCodeNo,AccNo,NewDimValue);
-        // ..Fashion BEDAV CLI 05.10.15
+          UpdateNeutrRevGlobalDimCode(GlobalDimCodeNo,AccNo,NewDimValue);
+        ELSE
+          OnAfterUpdateGlobalDimCode(GlobalDimCodeNo,TableID,AccNo,NewDimValue);
       END;
     END;
 
-    LOCAL PROCEDURE UpdateGLAccGLobalDimCode@26(GlobalDimCodeNo@1003 : Integer;GLAccNo@1001 : Code[20];NewDimValue@1000 : Code[20]);
+    LOCAL PROCEDURE UpdateGLAccGlobalDimCode@26(GlobalDimCodeNo@1003 : Integer;GLAccNo@1001 : Code[20];NewDimValue@1000 : Code[20]);
     VAR
       GLAcc@1004 : Record 15;
     BEGIN
@@ -245,7 +244,7 @@
       END;
     END;
 
-    LOCAL PROCEDURE UpdateCustGLobalDimCode@27(GlobalDimCodeNo@1003 : Integer;CustNo@1001 : Code[20];NewDimValue@1000 : Code[20]);
+    LOCAL PROCEDURE UpdateCustGlobalDimCode@27(GlobalDimCodeNo@1003 : Integer;CustNo@1001 : Code[20];NewDimValue@1000 : Code[20]);
     VAR
       Cust@1004 : Record 18;
     BEGIN
@@ -260,7 +259,7 @@
       END;
     END;
 
-    LOCAL PROCEDURE UpdateVendGLobalDimCode@28(GlobalDimCodeNo@1003 : Integer;VendNo@1001 : Code[20];NewDimValue@1000 : Code[20]);
+    LOCAL PROCEDURE UpdateVendGlobalDimCode@28(GlobalDimCodeNo@1003 : Integer;VendNo@1001 : Code[20];NewDimValue@1000 : Code[20]);
     VAR
       Vend@1004 : Record 23;
     BEGIN
@@ -275,7 +274,7 @@
       END;
     END;
 
-    LOCAL PROCEDURE UpdateItemGLobalDimCode@29(GlobalDimCodeNo@1003 : Integer;ItemNo@1001 : Code[20];NewDimValue@1000 : Code[20]);
+    LOCAL PROCEDURE UpdateItemGlobalDimCode@29(GlobalDimCodeNo@1003 : Integer;ItemNo@1001 : Code[20];NewDimValue@1000 : Code[20]);
     VAR
       Item@1004 : Record 27;
     BEGIN
@@ -290,7 +289,7 @@
       END;
     END;
 
-    LOCAL PROCEDURE UpdateResGrGLobalDimCode@30(GlobalDimCodeNo@1003 : Integer;ResGrNo@1001 : Code[20];NewDimValue@1000 : Code[20]);
+    LOCAL PROCEDURE UpdateResGrGlobalDimCode@30(GlobalDimCodeNo@1003 : Integer;ResGrNo@1001 : Code[20];NewDimValue@1000 : Code[20]);
     VAR
       ResGr@1004 : Record 152;
     BEGIN
@@ -305,7 +304,7 @@
       END;
     END;
 
-    LOCAL PROCEDURE UpdateResGLobalDimCode@31(GlobalDimCodeNo@1003 : Integer;ResNo@1001 : Code[20];NewDimValue@1000 : Code[20]);
+    LOCAL PROCEDURE UpdateResGlobalDimCode@31(GlobalDimCodeNo@1003 : Integer;ResNo@1001 : Code[20];NewDimValue@1000 : Code[20]);
     VAR
       Res@1004 : Record 156;
     BEGIN
@@ -320,7 +319,7 @@
       END;
     END;
 
-    LOCAL PROCEDURE UpdateJobGLobalDimCode@32(GlobalDimCodeNo@1003 : Integer;JobNo@1001 : Code[20];NewDimValue@1000 : Code[20]);
+    LOCAL PROCEDURE UpdateJobGlobalDimCode@32(GlobalDimCodeNo@1003 : Integer;JobNo@1001 : Code[20];NewDimValue@1000 : Code[20]);
     VAR
       Job@1004 : Record 167;
     BEGIN
@@ -335,7 +334,7 @@
       END;
     END;
 
-    LOCAL PROCEDURE UpdateBankGLobalDimCode@33(GlobalDimCodeNo@1003 : Integer;BankAccNo@1001 : Code[20];NewDimValue@1000 : Code[20]);
+    LOCAL PROCEDURE UpdateBankGlobalDimCode@33(GlobalDimCodeNo@1003 : Integer;BankAccNo@1001 : Code[20];NewDimValue@1000 : Code[20]);
     VAR
       BankAcc@1004 : Record 270;
     BEGIN
@@ -350,7 +349,7 @@
       END;
     END;
 
-    LOCAL PROCEDURE UpdateEmpoyeeGLobalDimCode@34(GlobalDimCodeNo@1003 : Integer;EmployeeNo@1001 : Code[20];NewDimValue@1000 : Code[20]);
+    LOCAL PROCEDURE UpdateEmpoyeeGlobalDimCode@34(GlobalDimCodeNo@1003 : Integer;EmployeeNo@1001 : Code[20];NewDimValue@1000 : Code[20]);
     VAR
       Employee@1004 : Record 5200;
     BEGIN
@@ -365,7 +364,7 @@
       END;
     END;
 
-    LOCAL PROCEDURE UpdateFAGLobalDimCode@35(GlobalDimCodeNo@1003 : Integer;FANo@1001 : Code[20];NewDimValue@1000 : Code[20]);
+    LOCAL PROCEDURE UpdateFAGlobalDimCode@35(GlobalDimCodeNo@1003 : Integer;FANo@1001 : Code[20];NewDimValue@1000 : Code[20]);
     VAR
       FA@1004 : Record 5600;
     BEGIN
@@ -380,7 +379,7 @@
       END;
     END;
 
-    LOCAL PROCEDURE UpdateInsuranceGLobalDimCode@36(GlobalDimCodeNo@1003 : Integer;InsuranceNo@1001 : Code[20];NewDimValue@1000 : Code[20]);
+    LOCAL PROCEDURE UpdateInsuranceGlobalDimCode@36(GlobalDimCodeNo@1003 : Integer;InsuranceNo@1001 : Code[20];NewDimValue@1000 : Code[20]);
     VAR
       Insurance@1004 : Record 5628;
     BEGIN
@@ -395,7 +394,7 @@
       END;
     END;
 
-    LOCAL PROCEDURE UpdateRespCenterGLobalDimCode@37(GlobalDimCodeNo@1003 : Integer;RespCenterNo@1001 : Code[20];NewDimValue@1000 : Code[20]);
+    LOCAL PROCEDURE UpdateRespCenterGlobalDimCode@37(GlobalDimCodeNo@1003 : Integer;RespCenterNo@1001 : Code[20];NewDimValue@1000 : Code[20]);
     VAR
       RespCenter@1004 : Record 5714;
     BEGIN
@@ -410,7 +409,7 @@
       END;
     END;
 
-    LOCAL PROCEDURE UpdateWorkCenterGLobalDimCode@38(GlobalDimCodeNo@1003 : Integer;WorkCenterNo@1001 : Code[20];NewDimValue@1000 : Code[20]);
+    LOCAL PROCEDURE UpdateWorkCenterGlobalDimCode@38(GlobalDimCodeNo@1003 : Integer;WorkCenterNo@1001 : Code[20];NewDimValue@1000 : Code[20]);
     VAR
       WorkCenter@1004 : Record 99000754;
     BEGIN
@@ -425,7 +424,7 @@
       END;
     END;
 
-    LOCAL PROCEDURE UpdateSalesPurchGLobalDimCode@39(GlobalDimCodeNo@1003 : Integer;SalespersonPurchaserNo@1001 : Code[20];NewDimValue@1000 : Code[20]);
+    LOCAL PROCEDURE UpdateSalesPurchGlobalDimCode@39(GlobalDimCodeNo@1003 : Integer;SalespersonPurchaserNo@1001 : Code[20];NewDimValue@1000 : Code[20]);
     VAR
       SalespersonPurchaser@1004 : Record 13;
     BEGIN
@@ -440,7 +439,7 @@
       END;
     END;
 
-    LOCAL PROCEDURE UpdateCampaignGLobalDimCode@40(GlobalDimCodeNo@1003 : Integer;CampaignNo@1001 : Code[20];NewDimValue@1000 : Code[20]);
+    LOCAL PROCEDURE UpdateCampaignGlobalDimCode@40(GlobalDimCodeNo@1003 : Integer;CampaignNo@1001 : Code[20];NewDimValue@1000 : Code[20]);
     VAR
       Campaign@1004 : Record 5071;
     BEGIN
@@ -455,7 +454,7 @@
       END;
     END;
 
-    LOCAL PROCEDURE UpdateCustTempGLobalDimCode@41(GlobalDimCodeNo@1003 : Integer;CustTemplateNo@1001 : Code[20];NewDimValue@1000 : Code[20]);
+    LOCAL PROCEDURE UpdateCustTempGlobalDimCode@41(GlobalDimCodeNo@1003 : Integer;CustTemplateNo@1001 : Code[20];NewDimValue@1000 : Code[20]);
     VAR
       CustTemplate@1004 : Record 5105;
     BEGIN
@@ -470,7 +469,7 @@
       END;
     END;
 
-    LOCAL PROCEDURE UpdateNeutrPayGLobalDimCode@42(GlobalDimCodeNo@1003 : Integer;CFManualExpenseNo@1001 : Code[20];NewDimValue@1000 : Code[20]);
+    LOCAL PROCEDURE UpdateNeutrPayGlobalDimCode@42(GlobalDimCodeNo@1003 : Integer;CFManualExpenseNo@1001 : Code[20];NewDimValue@1000 : Code[20]);
     VAR
       CFManualExpense@1004 : Record 850;
     BEGIN
@@ -485,7 +484,7 @@
       END;
     END;
 
-    LOCAL PROCEDURE UpdateNeutrRevGLobalDimCode@43(GlobalDimCodeNo@1003 : Integer;CFManualRevenueNo@1001 : Code[20];NewDimValue@1000 : Code[20]);
+    LOCAL PROCEDURE UpdateNeutrRevGlobalDimCode@43(GlobalDimCodeNo@1003 : Integer;CFManualRevenueNo@1001 : Code[20];NewDimValue@1000 : Code[20]);
     VAR
       CFManualRevenue@1004 : Record 849;
     BEGIN
@@ -500,28 +499,12 @@
       END;
     END;
 
-    LOCAL PROCEDURE UpdateLocationGLobalDimCode_FN@5079200(GlobalDimCodeNo_P@5079203 : Integer;LocationCode_P@5079202 : Code[20];NewDimValue_P@5079201 : Code[20]);
-    VAR
-      Location_LT@5079200 : Record 14;
+    [Integration]
+    LOCAL PROCEDURE OnAfterUpdateGlobalDimCode@1(GlobalDimCodeNo@1003 : Integer;TableID@1002 : Integer;AccNo@1001 : Code[20];NewDimValue@1000 : Code[20]);
     BEGIN
-      // Fashion BEDAV CLI 05.10.15 ..
-      IF Location_LT.GET(LocationCode_P) THEN BEGIN
-        CASE GlobalDimCodeNo_P OF
-          1:
-            Location_LT."Global Dimension 1 Code" := NewDimValue_P;
-          2:
-            Location_LT."Global Dimension 2 Code" := NewDimValue_P;
-        END;
-        Location_LT.MODIFY;
-      END;
-      // ..Fashion BEDAV CLI 05.10.15
     END;
 
     BEGIN
-    {
-      Fashion
-      BEDAV CLI 30.09.15 Ticket #551: Fkt. UpdateGlobalDimCode erweitert, Fkt. UpdateLocationGLobalDimCode eingefügt
-    }
     END.
   }
 }

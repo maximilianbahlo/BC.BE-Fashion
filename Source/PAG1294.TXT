@@ -2,16 +2,15 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=26.09.17;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00.00.18609;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
     CaptionML=[DEU=Zahlungsabstimmungsbuch.-Blätter;
                ENU=Payment Reconciliation Journals];
     InsertAllowed=No;
-    ModifyAllowed=No;
     SourceTable=Table273;
     SourceTableView=WHERE(Statement Type=CONST(Payment Application));
     PageType=List;
@@ -118,19 +117,22 @@
                 ToolTipML=[DEU=Legt die Nummer des Bankkontos fest, das mit dem Bankkontoauszug abgestimmt werden soll.;
                            ENU=Specifies the number of the bank account that you want to reconcile with the bank's statement.];
                 ApplicationArea=#Basic,#Suite;
-                SourceExpr="Bank Account No." }
+                SourceExpr="Bank Account No.";
+                Editable=FALSE }
 
     { 7   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Nummer des Bankkontoauszugs an.;
                            ENU=Specifies the number of the bank account statement.];
                 ApplicationArea=#Basic,#Suite;
-                SourceExpr="Statement No." }
+                SourceExpr="Statement No.";
+                Editable=FALSE }
 
     { 5   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Summe der Werte im Feld "Auszugsbetrag" in allen Zeilen im Fenster "Bankkontoabstimmung" und im Fenster "Zahlungsabstimmungsbuch.-Blatt" an.;
                            ENU=Specifies the sum of values in the Statement Amount field on all the lines in the Bank Acc. Reconciliation and Payment Reconciliation Journal windows.];
                 ApplicationArea=#Basic,#Suite;
-                SourceExpr="Total Transaction Amount" }
+                SourceExpr="Total Transaction Amount";
+                Editable=FALSE }
 
     { 8   ;2   ;Field     ;
                 CaptionML=[DEU=Auszugleichender Restbetrag;
@@ -140,8 +142,15 @@
                 ApplicationArea=#Basic,#Suite;
                 BlankZero=Yes;
                 SourceExpr="Total Difference";
+                Editable=FALSE;
                 Style=Unfavorable;
                 StyleExpr=TRUE }
+
+    { 12  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt an, ob die Anwendung MwSt. für Konten und Gegenkonten in der Buch.-Blattzeile der gewählten Bankkontoabstimmung berechnet werden soll.;
+                           ENU=Specifies whether the program to calculate VAT for accounts and balancing accounts on the journal line of the selected bank account reconciliation.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Copy VAT Setup to Jnl. Line" }
 
     { 1900000007;0;Container;
                 ContainerType=FactBoxArea }

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -50,6 +50,7 @@
       AlreadyAssignedIncomingDocErr@1002 : TextConst 'DEU=Für diese Belegnummer und das Datum ist bereits ein eingehender Beleg vorhanden.;ENU=This document no. and date already has an incoming document.';
       AlreadyIncomingDocErr@1003 : TextConst '@@@="%1=document type, %2=document no., e.g. Invoice 1234.";DEU=Die angegebene Nr. für den eingehenden Beleg wurde bereits verwendet für %1 %2.;ENU=The specified incoming document no. has already been used for %1 %2.';
 
+    [External]
     PROCEDURE GetDocNosWithoutIncomingDoc@1(VAR PostedDocsWithNoIncBuf@1000 : Record 134;DateFilter@1007 : Text;DocNoFilter@1006 : Code[250];GLAccFilter@1003 : Code[250];ExternalDocNoFilter@1008 : Code[250]);
     VAR
       PostedDocsWithNoIncDocQry@1001 : Query 130;
@@ -93,6 +94,7 @@
       PostedDocsWithNoIncBuf.SETVIEW(TableFilters);
     END;
 
+    [External]
     PROCEDURE UpdateIncomingDocuments@2();
     VAR
       IncomingDocument@1000 : Record 130;

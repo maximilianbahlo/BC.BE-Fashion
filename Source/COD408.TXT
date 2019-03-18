@@ -2,15 +2,14 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=26.09.17;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00.00.18609,FN9.01;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
     Permissions=TableData 80=imd,
-                TableData 232=imd,
-                TableData 355=imd;
+                TableData 232=imd;
     OnRun=BEGIN
           END;
 
@@ -55,14 +54,15 @@
       HasGotGLSetup@1025 : Boolean;
       GLSetupShortcutDimCode@1026 : ARRAY [8] OF Code[20];
       DimSetFilterCtr@1036 : Integer;
-      LastDimSetIDInFilter@1037 : Integer;
-      OverflowDimFilterErr@1038 : TextConst 'DEU=Die Konvertierung der Dimensionsfilterergebnisse ergibt einen Filter mit Überlänge.;ENU=Conversion of dimension filter results in a filter that becomes too long.';
+      OverflowDimFilterErr@1037 : TextConst 'DEU=Die Konvertierung der Dimensionsfilterergebnisse ergibt einen Filter mit Überlänge.;ENU=Conversion of dimension filter results in a filter that becomes too long.';
 
+    [External]
     PROCEDURE GetDimensionSetID@123(VAR DimSetEntry2@1000 : Record 480) : Integer;
     BEGIN
       EXIT(DimSetEntry.GetDimensionSetID(DimSetEntry2));
     END;
 
+    [External]
     PROCEDURE GetDimensionSet@124(VAR TempDimSetEntry@1000 : TEMPORARY Record 480;DimSetID@1001 : Integer);
     VAR
       DimSetEntry2@1002 : Record 480;
@@ -78,6 +78,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE ShowDimensionSet@125(DimSetID@1000 : Integer;NewCaption@1003 : Text[250]);
     VAR
       DimSetEntries@1002 : Page 479;
@@ -92,6 +93,7 @@
       DimSetEntries.RUNMODAL;
     END;
 
+    [External]
     PROCEDURE EditDimensionSet@128(DimSetID@1000 : Integer;NewCaption@1003 : Text[250]) : Integer;
     VAR
       EditDimSetEntries@1002 : Page 480;
@@ -110,6 +112,7 @@
       EXIT(NewDimSetID);
     END;
 
+    [External]
     PROCEDURE EditDimensionSet2@131(DimSetID@1000 : Integer;NewCaption@1003 : Text[250];VAR GlobalDimVal1@1006 : Code[20];VAR GlobalDimVal2@1005 : Code[20]) : Integer;
     VAR
       EditDimSetEntries@1002 : Page 480;
@@ -129,6 +132,7 @@
       EXIT(NewDimSetID);
     END;
 
+    [External]
     PROCEDURE EditReclasDimensionSet2@133(VAR DimSetID@1001 : Integer;VAR NewDimSetID@1002 : Integer;NewCaption@1000 : Text[250];VAR GlobalDimVal1@1005 : Code[20];VAR GlobalDimVal2@1003 : Code[20];VAR NewGlobalDimVal1@1007 : Code[20];VAR NewGlobalDimVal2@1006 : Code[20]);
     VAR
       EditReclasDimensions@1004 : Page 484;
@@ -141,6 +145,7 @@
       UpdateGlobalDimFromDimSetID(NewDimSetID,NewGlobalDimVal1,NewGlobalDimVal2);
     END;
 
+    [External]
     PROCEDURE UpdateGlobalDimFromDimSetID@130(DimSetID@1000 : Integer;VAR GlobalDimVal1@1001 : Code[20];VAR GlobalDimVal2@1002 : Code[20]);
     BEGIN
       GetGLSetup;
@@ -154,6 +159,7 @@
           GlobalDimVal2 := DimSetEntry."Dimension Value Code";
     END;
 
+    [External]
     PROCEDURE GetCombinedDimensionSetID@132(DimensionSetIDArr@1000 : ARRAY [10] OF Integer;VAR GlobalDimVal1@1004 : Code[20];VAR GlobalDimVal2@1005 : Code[20]) : Integer;
     VAR
       TempDimSetEntry@1003 : TEMPORARY Record 480;
@@ -182,6 +188,7 @@
       EXIT(GetDimensionSetID(TempDimSetEntry));
     END;
 
+    [External]
     PROCEDURE GetDeltaDimSetID@137(DimSetID@1005 : Integer;NewParentDimSetID@1000 : Integer;OldParentDimSetID@1001 : Integer) : Integer;
     VAR
       TempDimSetEntry@1004 : TEMPORARY Record 480;
@@ -245,6 +252,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE CheckDimIDComb@138(DimSetID@1002 : Integer) : Boolean;
     BEGIN
       TempDimBuf1.RESET;
@@ -265,6 +273,7 @@
       EXIT(CheckDimComb);
     END;
 
+    [External]
     PROCEDURE CheckDimValuePosting@14(TableID@1000 : ARRAY [10] OF Integer;No@1001 : ARRAY [10] OF Code[20];DimSetID@1003 : Integer) : Boolean;
     VAR
       i@1004 : Integer;
@@ -379,6 +388,7 @@
       EXIT(TRUE);
     END;
 
+    [External]
     PROCEDURE CheckDimBuffer@64(VAR DimBuffer@1000 : Record 360) : Boolean;
     VAR
       i@1001 : Integer;
@@ -517,11 +527,13 @@
       EXIT(TRUE);
     END;
 
+    [External]
     PROCEDURE GetDimCombErr@41() : Text[250];
     BEGIN
       EXIT(DimCombErr);
     END;
 
+    [External]
     PROCEDURE UpdateDefaultDim@59(TableID@1000 : Integer;No@1001 : Code[20];VAR GlobalDim1Code@1002 : Code[20];VAR GlobalDim2Code@1003 : Code[20]);
     VAR
       DefaultDim@1004 : Record 352;
@@ -537,6 +549,7 @@
         GlobalDim2Code := '';
     END;
 
+    [External]
     PROCEDURE GetDefaultDimID@8(TableID@1000 : ARRAY [10] OF Integer;No@1001 : ARRAY [10] OF Code[20];SourceCode@1002 : Code[20];VAR GlobalDim1Code@1003 : Code[20];VAR GlobalDim2Code@1004 : Code[20];InheritFromDimSetID@1014 : Integer;InheritFromTableNo@1015 : Integer) : Integer;
     VAR
       DimVal@1012 : Record 349;
@@ -550,6 +563,8 @@
       NoFilter@1008 : ARRAY [2] OF Code[20];
       NewDimSetID@1013 : Integer;
     BEGIN
+      OnBeforeGetDefaultDimID(TableID,No,SourceCode,GlobalDim1Code,GlobalDim2Code,InheritFromDimSetID,InheritFromTableNo);
+
       GetGLSetup;
       IF InheritFromDimSetID > 0 THEN
         GetDimensionSet(TempDimSetEntry0,InheritFromDimSetID);
@@ -625,7 +640,43 @@
       EXIT(NewDimSetID);
     END;
 
-    PROCEDURE TypeToTableID1@11(Type@1000 : 'G/L Account,Customer,Vendor,Bank Account,Fixed Asset,IC Partner') : Integer;
+    [External]
+    PROCEDURE GetRecDefaultDimID@150(RecVariant@1011 : Variant;CurrFieldNo@1012 : Integer;TableID@1000 : ARRAY [10] OF Integer;No@1001 : ARRAY [10] OF Code[20];SourceCode@1002 : Code[20];VAR GlobalDim1Code@1003 : Code[20];VAR GlobalDim2Code@1004 : Code[20];InheritFromDimSetID@1014 : Integer;InheritFromTableNo@1015 : Integer) : Integer;
+    BEGIN
+      OnGetRecDefaultDimID(RecVariant,CurrFieldNo,TableID,No,SourceCode,InheritFromDimSetID,InheritFromTableNo);
+      EXIT(GetDefaultDimID(TableID,No,SourceCode,GlobalDim1Code,GlobalDim2Code,InheritFromDimSetID,InheritFromTableNo));
+    END;
+
+    PROCEDURE AddFirstToTableIdArray@256(VAR TableID@1000 : ARRAY [10] OF Integer;VAR No@1001 : ARRAY [10] OF Code[20];NewTableId@1002 : Integer;NewNo@1003 : Code[20]);
+    VAR
+      Index@1004 : Integer;
+    BEGIN
+      IF NewNo = '' THEN
+        EXIT;
+      FOR Index := ARRAYLEN(TableID) DOWNTO 2 DO BEGIN
+        TableID[Index] := TableID[Index - 1];
+        No[Index] := No[Index - 1];
+      END;
+      TableID[1] := NewTableId;
+      No[1] := NewNo;
+    END;
+
+    PROCEDURE AddLastToTableIdArray@257(VAR TableID@1000 : ARRAY [10] OF Integer;VAR No@1001 : ARRAY [10] OF Code[20];NewTableId@1002 : Integer;NewNo@1003 : Code[20]);
+    VAR
+      Index@1004 : Integer;
+    BEGIN
+      IF NewNo = '' THEN
+        EXIT;
+      FOR Index := 1 TO ARRAYLEN(TableID) DO
+        IF (No[Index] = '') OR (Index = ARRAYLEN(TableID)) THEN BEGIN
+          TableID[Index] := NewTableId;
+          No[Index] := NewNo;
+          EXIT;
+        END;
+    END;
+
+    [External]
+    PROCEDURE TypeToTableID1@11(Type@1000 : 'G/L Account,Customer,Vendor,Bank Account,Fixed Asset,IC Partner,Employee') : Integer;
     BEGIN
       CASE Type OF
         Type::"G/L Account":
@@ -634,6 +685,8 @@
           EXIT(DATABASE::Customer);
         Type::Vendor:
           EXIT(DATABASE::Vendor);
+        Type::Employee:
+          EXIT(DATABASE::Employee);
         Type::"Bank Account":
           EXIT(DATABASE::"Bank Account");
         Type::"Fixed Asset":
@@ -643,7 +696,10 @@
       END;
     END;
 
+    [External]
     PROCEDURE TypeToTableID2@13(Type@1000 : 'Resource,Item,G/L Account') : Integer;
+    VAR
+      TableID@1001 : Integer;
     BEGIN
       CASE Type OF
         Type::Resource:
@@ -652,9 +708,14 @@
           EXIT(DATABASE::Item);
         Type::"G/L Account":
           EXIT(DATABASE::"G/L Account");
+        ELSE BEGIN
+          OnTypeToTableID2(TableID,Type);
+          EXIT(TableID);
+        END;
       END;
     END;
 
+    [External]
     PROCEDURE TypeToTableID3@16(Type@1000 : ' ,G/L Account,Item,Resource,Fixed Asset,Charge (Item)') : Integer;
     BEGIN
       CASE Type OF
@@ -673,6 +734,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE TypeToTableID4@1(Type@1000 : ' ,Item,Resource') : Integer;
     BEGIN
       CASE Type OF
@@ -685,6 +747,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE TypeToTableID5@119(Type@1000 : ' ,Item,Resource,Cost,G/L Account') : Integer;
     BEGIN
       CASE Type OF
@@ -701,6 +764,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE DeleteDefaultDim@58(TableID@1000 : Integer;No@1001 : Code[20]);
     VAR
       DefaultDim@1002 : Record 352;
@@ -711,6 +775,7 @@
         DefaultDim.DELETEALL;
     END;
 
+    [External]
     PROCEDURE LookupDimValueCode@21(FieldNumber@1000 : Integer;VAR ShortcutDimCode@1001 : Code[20]);
     VAR
       DimVal@1002 : Record 349;
@@ -729,6 +794,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE ValidateDimValueCode@22(FieldNumber@1000 : Integer;VAR ShortcutDimCode@1001 : Code[20]);
     VAR
       DimVal@1002 : Record 349;
@@ -752,6 +818,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE ValidateShortcutDimValues@127(FieldNumber@1000 : Integer;VAR ShortcutDimCode@1001 : Code[20];VAR DimSetID@1004 : Integer);
     VAR
       DimVal@1002 : Record 349;
@@ -779,6 +846,7 @@
       DimSetID := GetDimensionSetID(TempDimSetEntry);
     END;
 
+    [External]
     PROCEDURE SaveDefaultDim@53(TableID@1000 : Integer;No@1001 : Code[20];FieldNumber@1002 : Integer;ShortcutDimCode@1003 : Code[20]);
     VAR
       DefaultDim@1004 : Record 352;
@@ -802,6 +870,7 @@
           DefaultDim.DELETE;
     END;
 
+    [External]
     PROCEDURE GetShortcutDimensions@129(DimSetID@1000 : Integer;VAR ShortcutDimCode@1004 : ARRAY [8] OF Code[20]);
     VAR
       i@1006 : Integer;
@@ -815,6 +884,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE CheckDimBufferValuePosting@68(VAR DimBuffer@1000 : Record 360;TableID@1001 : ARRAY [10] OF Integer;No@1002 : ARRAY [10] OF Code[20]) : Boolean;
     VAR
       i@1005 : Integer;
@@ -956,54 +1026,134 @@
       EXIT(TRUE);
     END;
 
+    [External]
     PROCEDURE GetDimValuePostingErr@98() : Text[250];
     BEGIN
       EXIT(DimValuePostingErr);
     END;
 
-    PROCEDURE SetupObjectNoList@40(VAR TempAllObjWithCaption@1000 : TEMPORARY Record 2000000058);
+    PROCEDURE DefaultDimObjectNoList@40(VAR TempAllObjWithCaption@1000 : TEMPORARY Record 2000000058);
     BEGIN
-      // Fashion:  Erweiterung 31 Dimensionen Records
-      InsertObject(TempAllObjWithCaption,DATABASE::"Salesperson/Purchaser");
-      InsertObject(TempAllObjWithCaption,DATABASE::"G/L Account");
-      InsertObject(TempAllObjWithCaption,DATABASE::Customer);
-      InsertObject(TempAllObjWithCaption,DATABASE::Vendor);
-      InsertObject(TempAllObjWithCaption,DATABASE::Item);
-      InsertObject(TempAllObjWithCaption,DATABASE::"Resource Group");
-      InsertObject(TempAllObjWithCaption,DATABASE::Resource);
-      InsertObject(TempAllObjWithCaption,DATABASE::Job);
-      InsertObject(TempAllObjWithCaption,DATABASE::"Bank Account");
-      InsertObject(TempAllObjWithCaption,DATABASE::Campaign);
-      InsertObject(TempAllObjWithCaption,DATABASE::Employee);
-      InsertObject(TempAllObjWithCaption,DATABASE::"Fixed Asset");
-      InsertObject(TempAllObjWithCaption,DATABASE::Insurance);
-      InsertObject(TempAllObjWithCaption,DATABASE::"Responsibility Center");
-      InsertObject(TempAllObjWithCaption,DATABASE::"Item Charge");
-      InsertObject(TempAllObjWithCaption,DATABASE::"Work Center");
-      InsertObject(TempAllObjWithCaption,DATABASE::"Service Contract Header");
-      InsertObject(TempAllObjWithCaption,DATABASE::"Customer Template");
-      InsertObject(TempAllObjWithCaption,DATABASE::"Service Contract Template");
-      InsertObject(TempAllObjWithCaption,DATABASE::"IC Partner");
-      InsertObject(TempAllObjWithCaption,DATABASE::"Service Order Type");
-      InsertObject(TempAllObjWithCaption,DATABASE::"Service Item Group");
-      InsertObject(TempAllObjWithCaption,DATABASE::"Service Item");
-      InsertObject(TempAllObjWithCaption,DATABASE::"Cash Flow Manual Expense");
-      InsertObject(TempAllObjWithCaption,DATABASE::"Cash Flow Manual Revenue");
+      DefaultDimObjectNoWithoutGlobalDimsList(TempAllObjWithCaption);
+      DefaultDimObjectNoWithGlobalDimsList(TempAllObjWithCaption);
+    END;
 
-      // Fashion...
-      InsertObject(TempAllObjWithCaption,DATABASE::"Item Category");
-      InsertObject(TempAllObjWithCaption,DATABASE::Location);
-      InsertObject(TempAllObjWithCaption,DATABASE::Brand);
-      // ...Fashion
-
+    PROCEDURE DefaultDimObjectNoWithGlobalDimsList@48(VAR TempAllObjWithCaption@1000 : TEMPORARY Record 2000000058);
+    VAR
+      TempDimField@1002 : TEMPORARY Record 2000000041;
+      TempDimSetIDField@1001 : TEMPORARY Record 2000000041;
+    BEGIN
+      TempDimField.SETFILTER(TableNo,'<>%1&<>%2',DATABASE::"General Ledger Setup",DATABASE::"Job Task");
+      TempDimField.SETFILTER(FieldName,'*Global Dimension*');
+      TempDimField.SETRANGE(Type,TempDimField.Type::Code);
+      TempDimField.SETRANGE(Len,20);
+      FillNormalFieldBuffer(TempDimField);
+      TempDimSetIDField.SETRANGE(RelationTableNo,DATABASE::"Dimension Set Entry");
+      FillNormalFieldBuffer(TempDimSetIDField);
+      IF TempDimField.FINDSET THEN
+        REPEAT
+          TempDimSetIDField.SETRANGE(TableNo,TempDimField.TableNo);
+          IF TempDimSetIDField.ISEMPTY THEN
+            InsertObject(TempAllObjWithCaption,TempDimField.TableNo);
+        UNTIL TempDimField.NEXT = 0;
       OnAfterSetupObjectNoList(TempAllObjWithCaption);
     END;
 
+    LOCAL PROCEDURE DefaultDimObjectNoWithoutGlobalDimsList@50(VAR TempAllObjWithCaption@1000 : TEMPORARY Record 2000000058);
+    BEGIN
+      DefaultDimInsertTempObject(TempAllObjWithCaption,DATABASE::"IC Partner");
+      DefaultDimInsertTempObject(TempAllObjWithCaption,DATABASE::"Service Order Type");
+      DefaultDimInsertTempObject(TempAllObjWithCaption,DATABASE::"Service Item Group");
+      DefaultDimInsertTempObject(TempAllObjWithCaption,DATABASE::"Service Item");
+      DefaultDimInsertTempObject(TempAllObjWithCaption,DATABASE::"Service Contract Template");
+      DefaultDimInsertTempObject(TempAllObjWithCaption,DATABASE::"Service Contract Header");
+    END;
+
+    LOCAL PROCEDURE DefaultDimInsertTempObject@51(VAR TempAllObjWithCaption@1001 : TEMPORARY Record 2000000058;TableID@1000 : Integer);
+    BEGIN
+      TempAllObjWithCaption.INIT;
+      TempAllObjWithCaption."Object Type" := TempAllObjWithCaption."Object Type"::Table;
+      TempAllObjWithCaption."Object ID" := TableID;
+      TempAllObjWithCaption.INSERT;
+    END;
+
+    PROCEDURE GlobalDimObjectNoList@49(VAR TempAllObjWithCaption@1000 : TEMPORARY Record 2000000058);
+    VAR
+      Field@1001 : Record 2000000041;
+      TempDimField@1002 : TEMPORARY Record 2000000041;
+      TempDimSetIDField@1003 : TEMPORARY Record 2000000041;
+      LastTableNo@1004 : Integer;
+    BEGIN
+      TempDimSetIDField.SETRANGE(RelationTableNo,DATABASE::"Dimension Set Entry");
+      FillNormalFieldBuffer(TempDimSetIDField);
+      TempDimField.SETFILTER(FieldName,'*Global Dimension*|*Shortcut Dimension*|*Global Dim.*');
+      TempDimField.SETRANGE(Type,TempDimField.Type::Code);
+      TempDimField.SETRANGE(Len,20);
+      FillNormalFieldBuffer(TempDimField);
+      TempDimField.RESET;
+      IF TempDimSetIDField.FINDSET THEN
+        REPEAT
+          TempDimField.SETRANGE(TableNo,TempDimSetIDField.TableNo);
+          IF NOT TempDimField.ISEMPTY THEN BEGIN
+            InsertObject(TempAllObjWithCaption,TempDimSetIDField.TableNo);
+            TempDimField.DELETEALL;
+          END;
+        UNTIL TempDimSetIDField.NEXT = 0;
+
+      TempDimField.RESET;
+      TempDimField.SETFILTER(FieldName,'*Global Dim.*');
+      IF TempDimField.FINDSET THEN
+        REPEAT
+          IF LastTableNo <> TempDimField.TableNo THEN BEGIN
+            LastTableNo := TempDimField.TableNo;
+            // Field No. 2 must relate to a table with Dim Set ID
+            IF Field.GET(TempDimField.TableNo,2) THEN BEGIN
+              TempDimSetIDField.SETRANGE(TableNo,Field.RelationTableNo);
+              IF NOT TempDimSetIDField.ISEMPTY THEN
+                InsertObject(TempAllObjWithCaption,TempDimField.TableNo);
+            END;
+          END;
+        UNTIL TempDimField.NEXT = 0;
+    END;
+
+    PROCEDURE JobTaskDimObjectNoList@55(VAR TempAllObjWithCaption@1000 : TEMPORARY Record 2000000058);
+    BEGIN
+      // Table 1001 "Job Task" is an exception
+      // it has Table 1002 "Job Task Dimension" that implements default dimension behavior
+      InsertObject(TempAllObjWithCaption,DATABASE::"Job Task");
+    END;
+
+    PROCEDURE FindDimFieldInTable@57(TableNo@1000 : Integer;FieldNameFilter@1001 : Text;VAR Field@1002 : Record 2000000041) : Boolean;
+    BEGIN
+      Field.SETRANGE(TableNo,TableNo);
+      Field.SETFILTER(FieldName,'*' + FieldNameFilter + '*');
+      Field.SETRANGE(Class,Field.Class::Normal);
+      Field.SETRANGE(Type,Field.Type::Code);
+      Field.SETRANGE(Len,20);
+      IF Field.FINDFIRST THEN
+        EXIT(TRUE);
+    END;
+
+    LOCAL PROCEDURE FillNormalFieldBuffer@62(VAR TempField@1000 : Record 2000000041);
+    VAR
+      Field@1001 : Record 2000000041;
+    BEGIN
+      Field.COPYFILTERS(TempField);
+      Field.SETRANGE(Class,Field.Class::Normal);
+      IF Field.FINDSET THEN
+        REPEAT
+          TempField := Field;
+          TempField.INSERT;
+        UNTIL Field.NEXT = 0;
+    END;
+
+    [External]
     PROCEDURE GetDocDimConsistencyErr@56() : Text[250];
     BEGIN
       EXIT(DocDimConsistencyErr);
     END;
 
+    [External]
     PROCEDURE CheckDim@60(DimCode@1000 : Code[20]) : Boolean;
     VAR
       Dim@1001 : Record 348;
@@ -1022,6 +1172,7 @@
       EXIT(TRUE);
     END;
 
+    [External]
     PROCEDURE CheckDimValue@61(DimCode@1000 : Code[20];DimValCode@1001 : Code[20]) : Boolean;
     VAR
       DimVal@1002 : Record 349;
@@ -1073,11 +1224,13 @@
       EXIT(TRUE);
     END;
 
+    [External]
     PROCEDURE GetDimErr@71() : Text[250];
     BEGIN
       EXIT(DimErr);
     END;
 
+    [External]
     PROCEDURE LookupDimValueCodeNoUpdate@20(FieldNumber@1000 : Integer);
     VAR
       DimVal@1001 : Record 349;
@@ -1090,6 +1243,7 @@
       IF PAGE.RUNMODAL(0,DimVal) = ACTION::LookupOK THEN;
     END;
 
+    [External]
     PROCEDURE CopyJnlLineDimToICJnlDim@93(TableID@1000 : Integer;TransactionNo@1001 : Integer;PartnerCode@1002 : Code[20];TransactionSource@1008 : Option;LineNo@1003 : Integer;DimSetID@1004 : Integer);
     VAR
       InOutBoxJnlLineDim@1005 : Record 423;
@@ -1116,6 +1270,7 @@
         UNTIL DimSetEntry.NEXT = 0;
     END;
 
+    [External]
     PROCEDURE DefaultDimOnInsert@17(DefaultDimension@1000 : Record 352);
     VAR
       CallingTrigger@1001 : 'OnInsert,OnModify,OnDelete';
@@ -1126,6 +1281,7 @@
       UpdateCostType(DefaultDimension,CallingTrigger::OnInsert);
     END;
 
+    [External]
     PROCEDURE DefaultDimOnModify@18(DefaultDimension@1000 : Record 352);
     VAR
       CallingTrigger@1001 : 'OnInsert,OnModify,OnDelete';
@@ -1136,6 +1292,7 @@
       UpdateCostType(DefaultDimension,CallingTrigger::OnModify);
     END;
 
+    [External]
     PROCEDURE DefaultDimOnDelete@19(DefaultDimension@1000 : Record 352);
     VAR
       CallingTrigger@1001 : 'OnInsert,OnModify,OnDelete';
@@ -1146,6 +1303,7 @@
       UpdateCostType(DefaultDimension,CallingTrigger::OnDelete);
     END;
 
+    [External]
     PROCEDURE CopyICJnlDimToICJnlDim@97(VAR FromInOutBoxLineDim@1001 : Record 423;VAR ToInOutBoxlineDim@1000 : Record 423);
     BEGIN
       IF FromInOutBoxLineDim.FINDSET THEN
@@ -1155,6 +1313,7 @@
         UNTIL FromInOutBoxLineDim.NEXT = 0;
     END;
 
+    [External]
     PROCEDURE CopyDocDimtoICDocDim@107(TableID@1005 : Integer;TransactionNo@1004 : Integer;PartnerCode@1003 : Code[20];TransactionSource@1002 : Option;LineNo@1001 : Integer;DimSetEntryID@1000 : Integer);
     VAR
       InOutBoxDocDim@1008 : Record 442;
@@ -1181,6 +1340,7 @@
         UNTIL DimSetEntry.NEXT = 0;
     END;
 
+    [External]
     PROCEDURE CopyICDocDimtoICDocDim@108(FromSourceICDocDim@1003 : Record 442;VAR ToSourceICDocDim@1002 : Record 442;ToTableID@1001 : Integer;ToTransactionSource@1000 : Integer);
     BEGIN
       WITH FromSourceICDocDim DO BEGIN
@@ -1195,6 +1355,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE MoveICDocDimtoICDocDim@112(FromSourceICDocDim@1003 : Record 442;VAR ToSourceICDocDim@1002 : Record 442;ToTableID@1001 : Integer;ToTransactionSource@1000 : Integer);
     BEGIN
       WITH FromSourceICDocDim DO BEGIN
@@ -1210,6 +1371,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE SetICDocDimFilters@110(VAR ICDocDim@1000 : Record 442;TableID@1001 : Integer;TransactionNo@1002 : Integer;PartnerCode@1003 : Code[20];TransactionSource@1004 : Integer;LineNo@1005 : Integer);
     BEGIN
       ICDocDim.RESET;
@@ -1220,6 +1382,7 @@
       ICDocDim.SETRANGE("Line No.",LineNo);
     END;
 
+    [External]
     PROCEDURE DeleteICDocDim@109(TableID@1000 : Integer;ICTransactionNo@1001 : Integer;ICPartnerCode@1002 : Code[20];TransactionSource@1003 : Option;LineNo@1005 : Integer);
     VAR
       ICDocDim@1004 : Record 442;
@@ -1229,6 +1392,7 @@
         ICDocDim.DELETEALL;
     END;
 
+    [External]
     PROCEDURE DeleteICJnlDim@116(TableID@1000 : Integer;ICTransactionNo@1001 : Integer;ICPartnerCode@1002 : Code[20];TransactionSource@1003 : Option;LineNo@1005 : Integer);
     VAR
       ICJnlDim@1004 : Record 423;
@@ -1258,6 +1422,7 @@
         DimValueCode := ICDimValue."Map-to Dimension Value Code";
     END;
 
+    [External]
     PROCEDURE ConvertDimtoICDim@102(FromDim@1001 : Code[20]) ICDimCode : Code[20];
     VAR
       Dim@1000 : Record 348;
@@ -1266,6 +1431,7 @@
         ICDimCode := Dim."Map-to IC Dimension Code";
     END;
 
+    [External]
     PROCEDURE ConvertDimValuetoICDimVal@103(FromDim@1000 : Code[20];FromDimValue@1001 : Code[20]) ICDimValueCode : Code[20];
     VAR
       DimValue@1002 : Record 349;
@@ -1274,6 +1440,7 @@
         ICDimValueCode := DimValue."Map-to IC Dimension Value Code";
     END;
 
+    [External]
     PROCEDURE CheckICDimValue@113(ICDimCode@1001 : Code[20];ICDimValCode@1000 : Code[20]) : Boolean;
     VAR
       ICDimVal@1002 : Record 412;
@@ -1305,6 +1472,7 @@
       EXIT(TRUE);
     END;
 
+    [External]
     PROCEDURE CheckICDim@114(ICDimCode@1000 : Code[20]) : Boolean;
     VAR
       ICDim@1001 : Record 411;
@@ -1323,6 +1491,7 @@
       EXIT(TRUE);
     END;
 
+    [External]
     PROCEDURE SaveJobTaskDim@39(JobNo@1000 : Code[20];JobTaskNo@1001 : Code[20];FieldNumber@1003 : Integer;ShortcutDimCode@1002 : Code[20]);
     VAR
       JobTaskDim@1004 : Record 1002;
@@ -1346,6 +1515,7 @@
           JobTaskDim.DELETE;
     END;
 
+    [External]
     PROCEDURE SaveJobTaskTempDim@46(FieldNumber@1001 : Integer;ShortcutDimCode@1000 : Code[20]);
     BEGIN
       GetGLSetup;
@@ -1365,6 +1535,7 @@
           JobTaskDimTemp.DELETE;
     END;
 
+    [External]
     PROCEDURE InsertJobTaskDim@54(JobNo@1000 : Code[20];JobTaskNo@1001 : Code[20];VAR GlobalDim1Code@1005 : Code[20];VAR GlobalDim2Code@1004 : Code[20]);
     VAR
       DefaultDim@1002 : Record 352;
@@ -1444,12 +1615,14 @@
         UNTIL JobTask.NEXT = 0;
     END;
 
+    [External]
     PROCEDURE DeleteJobTaskTempDim@76();
     BEGIN
       JobTaskDimTemp.RESET;
       JobTaskDimTemp.DELETEALL;
     END;
 
+    [External]
     PROCEDURE CopyJobTaskDimToJobTaskDim@77(JobNo@1000 : Code[20];JobTaskNo@1001 : Code[20];NewJobNo@1002 : Code[20];NewJobTaskNo@1003 : Code[20]);
     VAR
       JobTaskDimension@1004 : Record 1002;
@@ -1471,6 +1644,7 @@
         UNTIL JobTaskDimension.NEXT = 0;
     END;
 
+    [External]
     PROCEDURE CheckDimIDConsistency@10(VAR DimSetEntry@1000 : Record 480;VAR PostedDimSetEntry@1001 : Record 480;DocTableID@1002 : Integer;PostedDocTableID@1003 : Integer) : Boolean;
     BEGIN
       IF DimSetEntry.FINDSET THEN;
@@ -1524,6 +1698,7 @@
       TempDimSetEntry.INSERT;
     END;
 
+    [External]
     PROCEDURE CreateDimSetIDFromICDocDim@5(VAR ICDocDim@1000 : Record 442) : Integer;
     VAR
       DimValue@1004 : Record 349;
@@ -1539,6 +1714,7 @@
       EXIT(GetDimensionSetID(TempDimSetEntry));
     END;
 
+    [External]
     PROCEDURE CreateDimSetIDFromICJnlLineDim@7(VAR ICInboxOutboxJnlLineDim@1000 : Record 423) : Integer;
     VAR
       DimValue@1001 : Record 349;
@@ -1555,6 +1731,7 @@
       EXIT(GetDimensionSetID(TempDimSetEntry));
     END;
 
+    [External]
     PROCEDURE CopyDimBufToDimSetEntry@65(VAR FromDimBuf@1000 : Record 360;VAR DimSetEntry@1001 : Record 480);
     VAR
       DimValue@1005 : Record 349;
@@ -1570,6 +1747,7 @@
           UNTIL NEXT = 0;
     END;
 
+    [External]
     PROCEDURE CreateDimSetIDFromDimBuf@12(VAR DimBuf@1000 : Record 360) : Integer;
     VAR
       DimValue@1001 : Record 349;
@@ -1583,7 +1761,8 @@
       EXIT(GetDimensionSetID(TempDimSetEntry));
     END;
 
-    PROCEDURE GetDimSetIDsForFilter@23(DimCode@1000 : Code[20];DimValueFilter@1001 : Text[250]);
+    [External]
+    PROCEDURE GetDimSetIDsForFilter@23(DimCode@1000 : Code[20];DimValueFilter@1001 : Text);
     VAR
       DimSetEntry2@1002 : Record 480;
     BEGIN
@@ -1626,31 +1805,20 @@
         UNTIL TempDimSetEntry.NEXT = 0;
     END;
 
-    PROCEDURE GetNextDimSetFilterChunk@24(Length@1000 : Integer) DimSetFilterChunk : Text[1024];
-    VAR
-      EndLoop@1002 : Boolean;
+    [External]
+    PROCEDURE GetDimSetFilter@43() DimSetFilter : Text;
     BEGIN
-      IF Length > MAXSTRLEN(DimSetFilterChunk) THEN
-        Length := MAXSTRLEN(DimSetFilterChunk);
       TempDimSetEntry2.SETFILTER("Dimension Value ID",'%1',DimSetFilterCtr);
-      TempDimSetEntry2.SETFILTER("Dimension Set ID",'>%1',LastDimSetIDInFilter);
       IF TempDimSetEntry2.FINDSET THEN BEGIN
-        DimSetFilterChunk := FORMAT(TempDimSetEntry2."Dimension Set ID");
-        LastDimSetIDInFilter := TempDimSetEntry2."Dimension Set ID";
-        WHILE (STRLEN(DimSetFilterChunk) < Length) AND (NOT EndLoop) DO BEGIN
-          IF TempDimSetEntry2.NEXT <> 0 THEN BEGIN
-            IF STRLEN(DimSetFilterChunk + '|' + FORMAT(TempDimSetEntry2."Dimension Set ID")) <= Length THEN BEGIN
-              DimSetFilterChunk += '|' + FORMAT(TempDimSetEntry2."Dimension Set ID");
-              LastDimSetIDInFilter := TempDimSetEntry2."Dimension Set ID";
-            END ELSE
-              EndLoop := TRUE;
-          END ELSE
-            EndLoop := TRUE;
-        END;
+        DimSetFilter := FORMAT(TempDimSetEntry2."Dimension Set ID");
+        IF TempDimSetEntry2.NEXT <> 0 THEN
+          REPEAT
+            DimSetFilter += '|' + FORMAT(TempDimSetEntry2."Dimension Set ID");
+          UNTIL TempDimSetEntry2.NEXT = 0;
       END;
     END;
 
-    LOCAL PROCEDURE FilterIncludesBlank@25(DimCode@1001 : Code[20];DimValueFilter@1000 : Text[250]) : Boolean;
+    LOCAL PROCEDURE FilterIncludesBlank@25(DimCode@1001 : Code[20];DimValueFilter@1000 : Text) : Boolean;
     VAR
       TempDimSetEntry@1002 : TEMPORARY Record 480;
     BEGIN
@@ -1672,14 +1840,15 @@
       END;
     END;
 
+    [External]
     PROCEDURE ClearDimSetFilter@26();
     BEGIN
       TempDimSetEntry2.RESET;
       TempDimSetEntry2.DELETEALL;
       DimSetFilterCtr := 0;
-      LastDimSetIDInFilter := 0;
     END;
 
+    [External]
     PROCEDURE GetTempDimSetEntry@31(VAR TempDimSetEntry@1000 : TEMPORARY Record 480);
     BEGIN
       TempDimSetEntry.COPY(TempDimSetEntry2,TRUE);
@@ -1696,6 +1865,7 @@
           CostAccMgt.UpdateCostTypeFromDefaultDimension(DefaultDimension,GLAcc,CallingTrigger);
     END;
 
+    [External]
     PROCEDURE CreateDimSetFromJobTaskDim@32(JobNo@1006 : Code[20];JobTaskNo@1001 : Code[20];VAR GlobalDimVal1@1005 : Code[20];VAR GlobalDimVal2@1004 : Code[20]) NewDimSetID : Integer;
     VAR
       JobTaskDimension@1000 : Record 1002;
@@ -1719,6 +1889,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE UpdateGenJnlLineDim@34(VAR GenJnlLine@1000 : Record 81;DimSetID@1001 : Integer);
     BEGIN
       GenJnlLine."Dimension Set ID" := DimSetID;
@@ -1727,6 +1898,7 @@
         GenJnlLine."Shortcut Dimension 1 Code",GenJnlLine."Shortcut Dimension 2 Code");
     END;
 
+    [External]
     PROCEDURE UpdateGenJnlLineDimFromCustLedgEntry@33(VAR GenJnlLine@1000 : Record 81;DtldCustLedgEntry@1001 : Record 379);
     VAR
       CustLedgEntry@1002 : Record 21;
@@ -1737,6 +1909,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE UpdateGenJnlLineDimFromVendLedgEntry@29(VAR GenJnlLine@1001 : Record 81;DtldVendLedgEntry@1000 : Record 380);
     VAR
       VendLedgEntry@1002 : Record 25;
@@ -1747,6 +1920,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE GetDimSetEntryDefaultDim@45(VAR DimSetEntry2@1001 : Record 480);
     VAR
       DimValue@1000 : Record 349;
@@ -1765,18 +1939,18 @@
       TempDimBuf2.DELETEALL;
     END;
 
+    [External]
     PROCEDURE InsertObject@35(VAR TempAllObjWithCaption@1000 : TEMPORARY Record 2000000058;TableID@1001 : Integer);
     VAR
       AllObjWithCaption@1002 : Record 2000000058;
     BEGIN
-      AllObjWithCaption.SETRANGE("Object Type",AllObjWithCaption."Object Type"::Table);
-      AllObjWithCaption.SETRANGE("Object ID",TableID);
-      IF AllObjWithCaption.FINDFIRST THEN BEGIN
+      IF AllObjWithCaption.GET(AllObjWithCaption."Object Type"::Table,TableID) THEN BEGIN
         TempAllObjWithCaption := AllObjWithCaption;
-        TempAllObjWithCaption.INSERT;
+        IF TempAllObjWithCaption.INSERT THEN;
       END;
     END;
 
+    [External]
     PROCEDURE GetConsolidatedDimFilterByDimFilter@37(VAR Dimension@1000 : Record 348;DimFilter@1001 : Text) ConsolidatedDimFilter : Text;
     BEGIN
       Dimension.SETFILTER("Consolidation Code",DimFilter);
@@ -1787,6 +1961,7 @@
         UNTIL Dimension.NEXT = 0;
     END;
 
+    [External]
     PROCEDURE ResolveDimValueFilter@47(VAR DimValueFilter@1001 : Text;DimensionCode@1000 : Code[20]);
     VAR
       TempDimensionValue@1002 : TEMPORARY Record 349;
@@ -1858,7 +2033,7 @@
       END
     END;
 
-    LOCAL PROCEDURE AddRangeToFilter@38(VAR DimValueFilter@1000 : Text;RangeStartCode@1002 : Code[20];RangeEndCode@1001 : Code[20]);
+    LOCAL PROCEDURE AddRangeToFilter@24(VAR DimValueFilter@1000 : Text;RangeStartCode@1002 : Code[20];RangeEndCode@1001 : Code[20]);
     BEGIN
       IF DimValueFilter <> '' THEN BEGIN
         IF STRLEN(DimValueFilter) + 1 > MAXSTRLEN(DimValueFilter) THEN
@@ -1878,6 +2053,21 @@
 
     [Integration]
     PROCEDURE OnAfterSetupObjectNoList@2(VAR TempAllObjWithCaption@1000 : TEMPORARY Record 2000000058);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeGetDefaultDimID@63(VAR TableID@1006 : ARRAY [10] OF Integer;VAR No@1005 : ARRAY [10] OF Code[20];SourceCode@1004 : Code[20];VAR GlobalDim1Code@1003 : Code[20];VAR GlobalDim2Code@1002 : Code[20];InheritFromDimSetID@1001 : Integer;InheritFromTableNo@1000 : Integer);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnGetRecDefaultDimID@155(RecVariant@1011 : Variant;CurrFieldNo@1012 : Integer;VAR TableID@1000 : ARRAY [10] OF Integer;VAR No@1001 : ARRAY [10] OF Code[20];VAR SourceCode@1002 : Code[20];VAR InheritFromDimSetID@1004 : Integer;VAR InheritFromTableNo@1003 : Integer);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnTypeToTableID2@38(VAR TableID@1002 : Integer;Type@1000 : Integer);
     BEGIN
     END;
 

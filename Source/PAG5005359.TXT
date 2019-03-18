@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVDACH10.00;
+    Version List=NAVDACH11.00;
   }
   PROPERTIES
   {
@@ -49,33 +49,33 @@
                 GroupType=Repeater }
 
     { 1140001;2;Field     ;
-                ToolTipML=[DEU=Enthält die Nummer der Tabelle "Inventurauftragskopf".;
-                           ENU=Contains the No. of the table physical inventory order header.];
+                ToolTipML=[DEU=Gibt die Nummer der Tabelle "Inventurauftragskopf" an.;
+                           ENU=Specifies the No. of the table physical inventory order header.];
                 SourceExpr="No." }
 
     { 1140003;2;Field     ;
-                ToolTipML=[DEU=Enthält die Beschreibung der Tabelle "Inventurauftragskopf".;
-                           ENU=Contains the Description of the table physical inventory order header.];
+                ToolTipML=[DEU=Gibt die Beschreibung der Tabelle "Inventurauftragskopf" an.;
+                           ENU=Specifies the Description of the table physical inventory order header.];
                 SourceExpr=Description }
 
     { 1140005;2;Field     ;
-                ToolTipML=[DEU=Enthält das Bestelldatum der Tabelle "Inventurauftragskopf".;
-                           ENU=Contains the Order Date of the table physical inventory order header.];
+                ToolTipML=[DEU=Gibt das Bestelldatum der Tabelle "Inventurauftragskopf" an.;
+                           ENU=Specifies the Order Date of the table physical inventory order header.];
                 SourceExpr="Order Date" }
 
     { 1140007;2;Field     ;
-                ToolTipML=[DEU=Enthält das Buchungsdatum der Tabelle "Inventurauftragskopf".;
-                           ENU=Contains the Posting Date of the table physical inventory order header.];
+                ToolTipML=[DEU=Gibt das Buchungsdatum der Tabelle "Inventurauftragskopf" an.;
+                           ENU=Specifies the Posting Date of the table physical inventory order header.];
                 SourceExpr="Posting Date" }
 
     { 1140009;2;Field     ;
-                ToolTipML=[DEU=Enthält die verantwortliche Person der Tabelle "Inventurauftragskopf".;
-                           ENU=Contains the Person Responsible of the table physical inventory order header.];
+                ToolTipML=[DEU=Gibt die für die Tabelle "Inventurauftragskopf" verantwortliche Person an.;
+                           ENU=Specifies the Person Responsible of the table physical inventory order header.];
                 SourceExpr="Person Responsible" }
 
     { 1140011;2;Field     ;
-                ToolTipML=[DEU=Enthält die Anzahl beendete Erfassungen.;
-                           ENU=Contains the No. Finished Recordings.];
+                ToolTipML=[DEU=Gibt die Anzahl beendeter Erfassungen an.;
+                           ENU=Specifies the No. Finished Recordings.];
                 SourceExpr="No. Finished Recordings" }
 
   }

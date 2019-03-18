@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=30.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00,FN7.02;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -20,29 +20,42 @@
   CODE
   {
     VAR
-      Text000@1000 : TextConst 'DEU=&Zu gleichen Teilen,&Betrag;ENU=&Equally,&Amount';
+      Text000@1000 : TextConst 'DEU=Gleichmäßig,Nach Betrag,Nach Gewicht,Nach Volumen;ENU=Equally,By Amount,By Weight,By Volume';
+      SuggestItemChargeMsg@1001 : TextConst 'DEU=Wählen Sie aus, wie der zugewiesene Artikel Zu-/Abschlag verteilt wird, wenn der Beleg mehr als eine Zeile vom Typ "Artikel" hat.;ENU=Select how to distribute the assigned item charge when the document has more than one line of type Item.';
 
+    [External]
     PROCEDURE InsertItemChargeAssgnt@1(ItemChargeAssgntPurch@1000 : Record 5805;ApplToDocType@1001 : Option;ApplToDocNo2@1002 : Code[20];ApplToDocLineNo2@1003 : Integer;ItemNo2@1004 : Code[20];Description2@1005 : Text[50];VAR NextLineNo@1006 : Integer);
+    BEGIN
+      InsertItemChargeAssgntWithAssignValues(
+        ItemChargeAssgntPurch,ApplToDocType,ApplToDocNo2,ApplToDocLineNo2,ItemNo2,Description2,0,0,NextLineNo);
+    END;
+
+    PROCEDURE InsertItemChargeAssgntWithAssignValues@19(FromItemChargeAssgntPurch@1000 : Record 5805;ApplToDocType@1001 : Option;FromApplToDocNo@1002 : Code[20];FromApplToDocLineNo@1003 : Integer;FromItemNo@1004 : Code[20];FromDescription@1005 : Text[50];QtyToAssign@1008 : Decimal;AmountToAssign@1009 : Decimal;VAR NextLineNo@1006 : Integer);
     VAR
-      ItemChargeAssgntPurch2@1007 : Record 5805;
+      ItemChargeAssgntPurch@1007 : Record 5805;
     BEGIN
       NextLineNo := NextLineNo + 10000;
 
-      ItemChargeAssgntPurch2.INIT;
-      ItemChargeAssgntPurch2."Document Type" := ItemChargeAssgntPurch."Document Type";
-      ItemChargeAssgntPurch2."Document No." := ItemChargeAssgntPurch."Document No.";
-      ItemChargeAssgntPurch2."Document Line No." := ItemChargeAssgntPurch."Document Line No.";
-      ItemChargeAssgntPurch2."Line No." := NextLineNo;
-      ItemChargeAssgntPurch2."Item Charge No." := ItemChargeAssgntPurch."Item Charge No.";
-      ItemChargeAssgntPurch2."Applies-to Doc. Type" := ApplToDocType;
-      ItemChargeAssgntPurch2."Applies-to Doc. No." := ApplToDocNo2;
-      ItemChargeAssgntPurch2."Applies-to Doc. Line No." := ApplToDocLineNo2;
-      ItemChargeAssgntPurch2."Item No." := ItemNo2;
-      ItemChargeAssgntPurch2.Description := Description2;
-      ItemChargeAssgntPurch2."Unit Cost" := ItemChargeAssgntPurch."Unit Cost";
-      ItemChargeAssgntPurch2.INSERT;
+      // TODO: try to use InsertPurchChargeAssignLine from COD103492 if possibile
+      ItemChargeAssgntPurch."Document No." := FromItemChargeAssgntPurch."Document No.";
+      ItemChargeAssgntPurch."Document Type" := FromItemChargeAssgntPurch."Document Type";
+      ItemChargeAssgntPurch."Document Line No." := FromItemChargeAssgntPurch."Document Line No.";
+      ItemChargeAssgntPurch."Item Charge No." := FromItemChargeAssgntPurch."Item Charge No.";
+      ItemChargeAssgntPurch."Line No." := NextLineNo;
+      ItemChargeAssgntPurch."Applies-to Doc. No." := FromApplToDocNo;
+      ItemChargeAssgntPurch."Applies-to Doc. Type" := ApplToDocType;
+      ItemChargeAssgntPurch."Applies-to Doc. Line No." := FromApplToDocLineNo;
+      ItemChargeAssgntPurch."Item No." := FromItemNo;
+      ItemChargeAssgntPurch.Description := FromDescription;
+      ItemChargeAssgntPurch."Unit Cost" := FromItemChargeAssgntPurch."Unit Cost";
+      IF QtyToAssign <> 0 THEN BEGIN
+        ItemChargeAssgntPurch."Amount to Assign" := AmountToAssign;
+        ItemChargeAssgntPurch.VALIDATE("Qty. to Assign",QtyToAssign);
+      END;
+      ItemChargeAssgntPurch.INSERT;
     END;
 
+    [External]
     PROCEDURE CreateDocChargeAssgnt@2(LastItemChargeAssgntPurch@1000 : Record 5805;ReceiptNo@1001 : Code[20]);
     VAR
       FromPurchLine@1002 : Record 39;
@@ -77,8 +90,11 @@
           UNTIL FromPurchLine.NEXT = 0;
         END;
       END;
+
+      OnAfterCreateDocChargeAssgnt(LastItemChargeAssgntPurch,ReceiptNo);
     END;
 
+    [External]
     PROCEDURE CreateRcptChargeAssgnt@3(VAR FromPurchRcptLine@1000 : Record 121;ItemChargeAssgntPurch@1001 : Record 5805);
     VAR
       ItemChargeAssgntPurch2@1002 : Record 5805;
@@ -101,6 +117,7 @@
       UNTIL FromPurchRcptLine.NEXT = 0;
     END;
 
+    [External]
     PROCEDURE CreateTransferRcptChargeAssgnt@4(VAR FromTransRcptLine@1000 : Record 5747;ItemChargeAssgntPurch@1001 : Record 5805);
     VAR
       ItemChargeAssgntPurch2@1002 : Record 5805;
@@ -122,6 +139,7 @@
       UNTIL FromTransRcptLine.NEXT = 0;
     END;
 
+    [External]
     PROCEDURE CreateShptChargeAssgnt@6(VAR FromReturnShptLine@1000 : Record 6651;ItemChargeAssgntPurch@1001 : Record 5805);
     VAR
       ItemChargeAssgntPurch2@1002 : Record 5805;
@@ -144,6 +162,7 @@
       UNTIL FromReturnShptLine.NEXT = 0;
     END;
 
+    [External]
     PROCEDURE CreateSalesShptChargeAssgnt@8(VAR FromSalesShptLine@1000 : Record 111;ItemChargeAssgntPurch@1001 : Record 5805);
     VAR
       ItemChargeAssgntPurch2@1002 : Record 5805;
@@ -166,6 +185,7 @@
       UNTIL FromSalesShptLine.NEXT = 0;
     END;
 
+    [External]
     PROCEDURE CreateReturnRcptChargeAssgnt@7(VAR FromReturnRcptLine@1000 : Record 6661;ItemChargeAssgntPurch@1001 : Record 5805);
     VAR
       ItemChargeAssgntPurch2@1002 : Record 5805;
@@ -188,6 +208,7 @@
       UNTIL FromReturnRcptLine.NEXT = 0;
     END;
 
+    [Internal]
     PROCEDURE SuggestAssgnt@5(PurchLine@1000 : Record 39;TotalQtyToAssign@1001 : Decimal;TotalAmtToAssign@1003 : Decimal);
     VAR
       ItemChargeAssgntPurch@1004 : Record 5805;
@@ -202,10 +223,10 @@
         EXIT;
 
       ItemChargeAssgntPurch.SETFILTER("Applies-to Doc. Type",'<>%1',ItemChargeAssgntPurch."Applies-to Doc. Type"::"Transfer Receipt");
-      IF ItemChargeAssgntPurch.ISEMPTY THEN
-        Selection := 1
-      ELSE
-        Selection := STRMENU(Text000,2);
+
+      Selection := 1;
+      IF ItemChargeAssgntPurch.COUNT > 1 THEN
+        Selection := STRMENU(Text000,2,SuggestItemChargeMsg);
 
       IF Selection = 0 THEN
         EXIT;
@@ -213,244 +234,335 @@
       SuggestAssgnt2(PurchLine,TotalQtyToAssign,TotalAmtToAssign,Selection);
     END;
 
-    PROCEDURE SuggestAssgnt2@9(PurchLine2@1000 : Record 39;TotalQtyToAssign@1001 : Decimal;TotalAmtToAssign@1021 : Decimal;Selection@1018 : Integer);
+    [External]
+    PROCEDURE SuggestAssgnt2@9(PurchLine@1000 : Record 39;TotalQtyToAssign@1001 : Decimal;TotalAmtToAssign@1021 : Decimal;Selection@1018 : Integer);
     VAR
       Currency@1014 : Record 4;
-      CurrExchRate@1002 : Record 330;
       PurchHeader@1003 : Record 38;
-      PurchLine@1004 : Record 39;
-      PurchRcptLine@1005 : Record 121;
-      ReturnShptLine@1006 : Record 6651;
-      SalesShptLine@1016 : Record 111;
-      ReturnRcptLine@1017 : Record 6661;
-      ItemChargeAssgntPurch2@1007 : Record 5805;
-      TempItemChargeAssgntPurch@1008 : TEMPORARY Record 5805;
-      CurrencyCode@1009 : Code[10];
-      TotalAppliesToDocLineAmount@1010 : Decimal;
-      RemainingNumOfLines@1015 : Integer;
+      ItemChargeAssgntPurch@1007 : Record 5805;
     BEGIN
-      WITH PurchLine2 DO BEGIN
-        PurchHeader.GET("Document Type","Document No.");
-        IF NOT Currency.GET("Currency Code") THEN
-          Currency.InitRoundingPrecision;
-        ItemChargeAssgntPurch2.SETRANGE("Document Type","Document Type");
-        ItemChargeAssgntPurch2.SETRANGE("Document No.","Document No.");
-        ItemChargeAssgntPurch2.SETRANGE("Document Line No.","Line No.");
-        IF ItemChargeAssgntPurch2.FIND('-') THEN BEGIN
-          IF Selection = 1 THEN BEGIN
-            REPEAT
-              IF NOT ItemChargeAssgntPurch2.PurchLineInvoiced THEN BEGIN
-                // Fashion...
-                ItemChargeAssgntPurch2.VALIDATE("Qty. to Assign",0);
-                ItemChargeAssgntPurch2.MODIFY;
-                IF CheckAssignQty(ItemChargeAssgntPurch2) <> 0 THEN BEGIN
-                // ...Fashion
-                  TempItemChargeAssgntPurch.INIT;
-                  TempItemChargeAssgntPurch := ItemChargeAssgntPurch2;
-                  TempItemChargeAssgntPurch.INSERT;
-                END;  // Fashion
-              END;
-            UNTIL ItemChargeAssgntPurch2.NEXT = 0;
+      PurchHeader.GET(PurchLine."Document Type",PurchLine."Document No.");
 
-            IF TempItemChargeAssgntPurch.FIND('-') THEN BEGIN
-              RemainingNumOfLines := TempItemChargeAssgntPurch.COUNT;
-              REPEAT
-                ItemChargeAssgntPurch2.GET(
-                  TempItemChargeAssgntPurch."Document Type",
-                  TempItemChargeAssgntPurch."Document No.",
-                  TempItemChargeAssgntPurch."Document Line No.",
-                  TempItemChargeAssgntPurch."Line No.");
-                ItemChargeAssgntPurch2."Qty. to Assign" := ROUND(TotalQtyToAssign / RemainingNumOfLines,0.00001);
-                ItemChargeAssgntPurch2."Amount to Assign" :=
-                  ROUND(
-                    ItemChargeAssgntPurch2."Qty. to Assign" / TotalQtyToAssign * TotalAmtToAssign,
-                    Currency."Amount Rounding Precision");
-                TotalQtyToAssign -= ItemChargeAssgntPurch2."Qty. to Assign";
-                TotalAmtToAssign -= ItemChargeAssgntPurch2."Amount to Assign";
-                RemainingNumOfLines := RemainingNumOfLines - 1;
-                ItemChargeAssgntPurch2.MODIFY;
-              UNTIL TempItemChargeAssgntPurch.NEXT = 0;
-            END;
-          END ELSE BEGIN
-            REPEAT
-              IF NOT ItemChargeAssgntPurch2.PurchLineInvoiced THEN BEGIN
-                TempItemChargeAssgntPurch.INIT;
-                TempItemChargeAssgntPurch := ItemChargeAssgntPurch2;
-                // Fashion...
-                TempItemChargeAssgntPurch."Applies-to Doc. Line Amount" := 0;
-                IF CheckAssignQty(ItemChargeAssgntPurch2) <> 0 THEN BEGIN
-                // ...Fashion
-                  CASE ItemChargeAssgntPurch2."Applies-to Doc. Type" OF
-                    ItemChargeAssgntPurch2."Applies-to Doc. Type"::Quote,
-                    ItemChargeAssgntPurch2."Applies-to Doc. Type"::Order,
-                    ItemChargeAssgntPurch2."Applies-to Doc. Type"::Invoice,
-                    ItemChargeAssgntPurch2."Applies-to Doc. Type"::"Return Order",
-                    ItemChargeAssgntPurch2."Applies-to Doc. Type"::"Credit Memo":
-                      BEGIN
-                        PurchLine.GET(
-                          ItemChargeAssgntPurch2."Applies-to Doc. Type",
-                          ItemChargeAssgntPurch2."Applies-to Doc. No.",
-                          ItemChargeAssgntPurch2."Applies-to Doc. Line No.");
-                        TempItemChargeAssgntPurch."Applies-to Doc. Line Amount" :=
-                          ABS(PurchLine."Line Amount");
-                      END;
-                    ItemChargeAssgntPurch2."Applies-to Doc. Type"::Receipt:
-                      BEGIN
-                        PurchRcptLine.GET(
-                          ItemChargeAssgntPurch2."Applies-to Doc. No.",
-                          ItemChargeAssgntPurch2."Applies-to Doc. Line No.");
-                        CurrencyCode := PurchRcptLine.GetCurrencyCodeFromHeader;
-                        IF CurrencyCode = PurchHeader."Currency Code" THEN
-                          TempItemChargeAssgntPurch."Applies-to Doc. Line Amount" :=
-                            ABS(PurchRcptLine."Item Charge Base Amount")
-                        ELSE
-                          TempItemChargeAssgntPurch."Applies-to Doc. Line Amount" :=
-                            CurrExchRate.ExchangeAmtFCYToFCY(
-                              PurchHeader."Posting Date",CurrencyCode,PurchHeader."Currency Code",
-                              ABS(PurchRcptLine."Item Charge Base Amount"));
-                      END;
-                    ItemChargeAssgntPurch2."Applies-to Doc. Type"::"Return Shipment":
-                      BEGIN
-                        ReturnShptLine.GET(
-                          ItemChargeAssgntPurch2."Applies-to Doc. No.",
-                          ItemChargeAssgntPurch2."Applies-to Doc. Line No.");
-                        CurrencyCode := ReturnShptLine.GetCurrencyCode;
-                        IF CurrencyCode = PurchHeader."Currency Code" THEN
-                          TempItemChargeAssgntPurch."Applies-to Doc. Line Amount" :=
-                            ABS(ReturnShptLine."Item Charge Base Amount")
-                        ELSE
-                          TempItemChargeAssgntPurch."Applies-to Doc. Line Amount" :=
-                            CurrExchRate.ExchangeAmtFCYToFCY(
-                              PurchHeader."Posting Date",CurrencyCode,PurchHeader."Currency Code",
-                              ABS(ReturnShptLine."Item Charge Base Amount"));
-                      END;
-                    ItemChargeAssgntPurch2."Applies-to Doc. Type"::"Sales Shipment":
-                      BEGIN
-                        SalesShptLine.GET(
-                          ItemChargeAssgntPurch2."Applies-to Doc. No.",
-                          ItemChargeAssgntPurch2."Applies-to Doc. Line No.");
-                        CurrencyCode := SalesShptLine.GetCurrencyCode;
-                        IF CurrencyCode = PurchHeader."Currency Code" THEN
-                          TempItemChargeAssgntPurch."Applies-to Doc. Line Amount" :=
-                            ABS(SalesShptLine."Item Charge Base Amount")
-                        ELSE
-                          TempItemChargeAssgntPurch."Applies-to Doc. Line Amount" :=
-                            CurrExchRate.ExchangeAmtFCYToFCY(
-                              PurchHeader."Posting Date",CurrencyCode,PurchHeader."Currency Code",
-                              ABS(SalesShptLine."Item Charge Base Amount"));
-                      END;
-                    ItemChargeAssgntPurch2."Applies-to Doc. Type"::"Return Receipt":
-                      BEGIN
-                        ReturnRcptLine.GET(
-                          ItemChargeAssgntPurch2."Applies-to Doc. No.",
-                          ItemChargeAssgntPurch2."Applies-to Doc. Line No.");
-                        CurrencyCode := ReturnRcptLine.GetCurrencyCode;
-                        IF CurrencyCode = PurchHeader."Currency Code" THEN
-                          TempItemChargeAssgntPurch."Applies-to Doc. Line Amount" :=
-                            ABS(ReturnRcptLine."Item Charge Base Amount")
-                        ELSE
-                          TempItemChargeAssgntPurch."Applies-to Doc. Line Amount" :=
-                            CurrExchRate.ExchangeAmtFCYToFCY(
-                              PurchHeader."Posting Date",CurrencyCode,PurchHeader."Currency Code",
-                              ABS(ReturnRcptLine."Item Charge Base Amount"));
-                      END;
-                  END;
-                END;      // BEDAV MTH 24.04.13
-                IF TempItemChargeAssgntPurch."Applies-to Doc. Line Amount" <> 0 THEN
-                  TempItemChargeAssgntPurch.INSERT
-                ELSE BEGIN
-                  ItemChargeAssgntPurch2."Amount to Assign" := 0;
-                  ItemChargeAssgntPurch2."Qty. to Assign" := 0;
-                  ItemChargeAssgntPurch2.MODIFY;
-                END;
-                TotalAppliesToDocLineAmount += TempItemChargeAssgntPurch."Applies-to Doc. Line Amount";
-              END;
-            UNTIL ItemChargeAssgntPurch2.NEXT = 0;
+      IF NOT Currency.GET(PurchHeader."Currency Code") THEN
+        Currency.InitRoundingPrecision;
 
-            IF TempItemChargeAssgntPurch.FIND('-') THEN
-              REPEAT
-                ItemChargeAssgntPurch2.GET(
-                  TempItemChargeAssgntPurch."Document Type",
-                  TempItemChargeAssgntPurch."Document No.",
-                  TempItemChargeAssgntPurch."Document Line No.",
-                  TempItemChargeAssgntPurch."Line No.");
-                IF TotalQtyToAssign <> 0 THEN BEGIN
-                  ItemChargeAssgntPurch2."Qty. to Assign" :=
-                    ROUND(TempItemChargeAssgntPurch."Applies-to Doc. Line Amount" / TotalAppliesToDocLineAmount * TotalQtyToAssign,
-                      0.00001);
-                  ItemChargeAssgntPurch2."Amount to Assign" :=
-                    ROUND(
-                      ItemChargeAssgntPurch2."Qty. to Assign" / TotalQtyToAssign * TotalAmtToAssign,
-                      Currency."Amount Rounding Precision");
-                  TotalQtyToAssign -= ItemChargeAssgntPurch2."Qty. to Assign";
-                  TotalAmtToAssign -= ItemChargeAssgntPurch2."Amount to Assign";
-                  TotalAppliesToDocLineAmount -= TempItemChargeAssgntPurch."Applies-to Doc. Line Amount";
-                  ItemChargeAssgntPurch2.MODIFY;
-                END;
-              UNTIL TempItemChargeAssgntPurch.NEXT = 0;
-          END;
-          TempItemChargeAssgntPurch.DELETEALL;
+      ItemChargeAssgntPurch.SETRANGE("Document Type",PurchLine."Document Type");
+      ItemChargeAssgntPurch.SETRANGE("Document No.",PurchLine."Document No.");
+      ItemChargeAssgntPurch.SETRANGE("Document Line No.",PurchLine."Line No.");
+      IF ItemChargeAssgntPurch.FINDFIRST THEN
+        CASE Selection OF
+          1:
+            AssignEqually(ItemChargeAssgntPurch,Currency,TotalQtyToAssign,TotalAmtToAssign);
+          2:
+            AssignByAmount(ItemChargeAssgntPurch,Currency,PurchHeader,TotalQtyToAssign,TotalAmtToAssign);
+          3:
+            AssignByWeight(ItemChargeAssgntPurch,Currency,TotalQtyToAssign);
+          4:
+            AssignByVolume(ItemChargeAssgntPurch,Currency,TotalQtyToAssign);
         END;
-      END;
     END;
 
-    PROCEDURE "###Fashion#####"@5079202();
-    BEGIN
-    END;
-
-    PROCEDURE CheckAssignQty@5079200(ItemChargeAssignPurch_PT@5079200 : Record 5805) : Decimal;
+    LOCAL PROCEDURE AssignEqually@26(VAR ItemChargeAssgntPurch@1000 : Record 5805;Currency@1003 : Record 4;TotalQtyToAssign@1005 : Decimal;TotalAmtToAssign@1004 : Decimal);
     VAR
-      PurchLine@5079209 : Record 39;
-      PurchRcptLine@5079207 : Record 121;
-      ReturnShptLine@5079206 : Record 6651;
-      TransferRcptLine@5079205 : Record 5747;
-      SalesShptLine@5079204 : Record 111;
-      ReturnRcptLine@5079203 : Record 6661;
+      TempItemChargeAssgntPurch@1001 : TEMPORARY Record 5805;
+      RemainingNumOfLines@1002 : Integer;
     BEGIN
-      // Fashion
-      WITH ItemChargeAssignPurch_PT DO BEGIN
+      REPEAT
+        IF NOT ItemChargeAssgntPurch.PurchLineInvoiced THEN BEGIN
+          TempItemChargeAssgntPurch := ItemChargeAssgntPurch;
+          TempItemChargeAssgntPurch.INSERT;
+        END;
+      UNTIL ItemChargeAssgntPurch.NEXT = 0;
+
+      IF TempItemChargeAssgntPurch.FINDSET(TRUE) THEN BEGIN
+        RemainingNumOfLines := TempItemChargeAssgntPurch.COUNT;
+        REPEAT
+          ItemChargeAssgntPurch.GET(
+            TempItemChargeAssgntPurch."Document Type",
+            TempItemChargeAssgntPurch."Document No.",
+            TempItemChargeAssgntPurch."Document Line No.",
+            TempItemChargeAssgntPurch."Line No.");
+          ItemChargeAssgntPurch."Qty. to Assign" := ROUND(TotalQtyToAssign / RemainingNumOfLines,0.00001);
+          ItemChargeAssgntPurch."Amount to Assign" :=
+            ROUND(
+              ItemChargeAssgntPurch."Qty. to Assign" / TotalQtyToAssign * TotalAmtToAssign,
+              Currency."Amount Rounding Precision");
+          TotalQtyToAssign -= ItemChargeAssgntPurch."Qty. to Assign";
+          TotalAmtToAssign -= ItemChargeAssgntPurch."Amount to Assign";
+          RemainingNumOfLines := RemainingNumOfLines - 1;
+          ItemChargeAssgntPurch.MODIFY;
+        UNTIL TempItemChargeAssgntPurch.NEXT = 0;
+      END;
+      TempItemChargeAssgntPurch.DELETEALL;
+    END;
+
+    LOCAL PROCEDURE AssignByAmount@27(VAR ItemChargeAssgntPurch@1003 : Record 5805;Currency@1002 : Record 4;PurchHeader@1008 : Record 38;TotalQtyToAssign@1001 : Decimal;TotalAmtToAssign@1000 : Decimal);
+    VAR
+      TempItemChargeAssgntPurch@1004 : TEMPORARY Record 5805;
+      PurchLine@1005 : Record 39;
+      PurchRcptLine@1006 : Record 121;
+      CurrExchRate@1009 : Record 330;
+      ReturnRcptLine@1010 : Record 6661;
+      ReturnShptLine@1011 : Record 6651;
+      SalesShptLine@1012 : Record 111;
+      CurrencyCode@1007 : Code[10];
+      TotalAppliesToDocLineAmount@1013 : Decimal;
+    BEGIN
+      REPEAT
+        IF NOT ItemChargeAssgntPurch.PurchLineInvoiced THEN BEGIN
+          TempItemChargeAssgntPurch := ItemChargeAssgntPurch;
+          CASE ItemChargeAssgntPurch."Applies-to Doc. Type" OF
+            ItemChargeAssgntPurch."Applies-to Doc. Type"::Quote,
+            ItemChargeAssgntPurch."Applies-to Doc. Type"::Order,
+            ItemChargeAssgntPurch."Applies-to Doc. Type"::Invoice,
+            ItemChargeAssgntPurch."Applies-to Doc. Type"::"Return Order",
+            ItemChargeAssgntPurch."Applies-to Doc. Type"::"Credit Memo":
+              BEGIN
+                PurchLine.GET(
+                  ItemChargeAssgntPurch."Applies-to Doc. Type",
+                  ItemChargeAssgntPurch."Applies-to Doc. No.",
+                  ItemChargeAssgntPurch."Applies-to Doc. Line No.");
+                TempItemChargeAssgntPurch."Applies-to Doc. Line Amount" :=
+                  ABS(PurchLine."Line Amount");
+              END;
+            ItemChargeAssgntPurch."Applies-to Doc. Type"::Receipt:
+              BEGIN
+                PurchRcptLine.GET(
+                  ItemChargeAssgntPurch."Applies-to Doc. No.",
+                  ItemChargeAssgntPurch."Applies-to Doc. Line No.");
+                CurrencyCode := PurchRcptLine.GetCurrencyCodeFromHeader;
+                IF CurrencyCode = PurchHeader."Currency Code" THEN
+                  TempItemChargeAssgntPurch."Applies-to Doc. Line Amount" :=
+                    ABS(PurchRcptLine."Item Charge Base Amount")
+                ELSE
+                  TempItemChargeAssgntPurch."Applies-to Doc. Line Amount" :=
+                    CurrExchRate.ExchangeAmtFCYToFCY(
+                      PurchHeader."Posting Date",CurrencyCode,PurchHeader."Currency Code",
+                      ABS(PurchRcptLine."Item Charge Base Amount"));
+              END;
+            ItemChargeAssgntPurch."Applies-to Doc. Type"::"Return Shipment":
+              BEGIN
+                ReturnShptLine.GET(
+                  ItemChargeAssgntPurch."Applies-to Doc. No.",
+                  ItemChargeAssgntPurch."Applies-to Doc. Line No.");
+                CurrencyCode := ReturnShptLine.GetCurrencyCode;
+                IF CurrencyCode = PurchHeader."Currency Code" THEN
+                  TempItemChargeAssgntPurch."Applies-to Doc. Line Amount" :=
+                    ABS(ReturnShptLine."Item Charge Base Amount")
+                ELSE
+                  TempItemChargeAssgntPurch."Applies-to Doc. Line Amount" :=
+                    CurrExchRate.ExchangeAmtFCYToFCY(
+                      PurchHeader."Posting Date",CurrencyCode,PurchHeader."Currency Code",
+                      ABS(ReturnShptLine."Item Charge Base Amount"));
+              END;
+            ItemChargeAssgntPurch."Applies-to Doc. Type"::"Sales Shipment":
+              BEGIN
+                SalesShptLine.GET(
+                  ItemChargeAssgntPurch."Applies-to Doc. No.",
+                  ItemChargeAssgntPurch."Applies-to Doc. Line No.");
+                CurrencyCode := SalesShptLine.GetCurrencyCode;
+                IF CurrencyCode = PurchHeader."Currency Code" THEN
+                  TempItemChargeAssgntPurch."Applies-to Doc. Line Amount" :=
+                    ABS(SalesShptLine."Item Charge Base Amount")
+                ELSE
+                  TempItemChargeAssgntPurch."Applies-to Doc. Line Amount" :=
+                    CurrExchRate.ExchangeAmtFCYToFCY(
+                      PurchHeader."Posting Date",CurrencyCode,PurchHeader."Currency Code",
+                      ABS(SalesShptLine."Item Charge Base Amount"));
+              END;
+            ItemChargeAssgntPurch."Applies-to Doc. Type"::"Return Receipt":
+              BEGIN
+                ReturnRcptLine.GET(
+                  ItemChargeAssgntPurch."Applies-to Doc. No.",
+                  ItemChargeAssgntPurch."Applies-to Doc. Line No.");
+                CurrencyCode := ReturnRcptLine.GetCurrencyCode;
+                IF CurrencyCode = PurchHeader."Currency Code" THEN
+                  TempItemChargeAssgntPurch."Applies-to Doc. Line Amount" :=
+                    ABS(ReturnRcptLine."Item Charge Base Amount")
+                ELSE
+                  TempItemChargeAssgntPurch."Applies-to Doc. Line Amount" :=
+                    CurrExchRate.ExchangeAmtFCYToFCY(
+                      PurchHeader."Posting Date",CurrencyCode,PurchHeader."Currency Code",
+                      ABS(ReturnRcptLine."Item Charge Base Amount"));
+              END;
+          END;
+          IF TempItemChargeAssgntPurch."Applies-to Doc. Line Amount" <> 0 THEN
+            TempItemChargeAssgntPurch.INSERT
+          ELSE BEGIN
+            ItemChargeAssgntPurch."Amount to Assign" := 0;
+            ItemChargeAssgntPurch."Qty. to Assign" := 0;
+            ItemChargeAssgntPurch.MODIFY;
+          END;
+          TotalAppliesToDocLineAmount += TempItemChargeAssgntPurch."Applies-to Doc. Line Amount";
+        END;
+      UNTIL ItemChargeAssgntPurch.NEXT = 0;
+
+      IF TempItemChargeAssgntPurch.FINDSET(TRUE) THEN
+        REPEAT
+          ItemChargeAssgntPurch.GET(
+            TempItemChargeAssgntPurch."Document Type",
+            TempItemChargeAssgntPurch."Document No.",
+            TempItemChargeAssgntPurch."Document Line No.",
+            TempItemChargeAssgntPurch."Line No.");
+          IF TotalQtyToAssign <> 0 THEN BEGIN
+            ItemChargeAssgntPurch."Qty. to Assign" :=
+              ROUND(
+                TempItemChargeAssgntPurch."Applies-to Doc. Line Amount" / TotalAppliesToDocLineAmount * TotalQtyToAssign,
+                0.00001);
+            ItemChargeAssgntPurch."Amount to Assign" :=
+              ROUND(
+                ItemChargeAssgntPurch."Qty. to Assign" / TotalQtyToAssign * TotalAmtToAssign,
+                Currency."Amount Rounding Precision");
+            TotalQtyToAssign -= ItemChargeAssgntPurch."Qty. to Assign";
+            TotalAmtToAssign -= ItemChargeAssgntPurch."Amount to Assign";
+            TotalAppliesToDocLineAmount -= TempItemChargeAssgntPurch."Applies-to Doc. Line Amount";
+            ItemChargeAssgntPurch.MODIFY;
+          END;
+        UNTIL TempItemChargeAssgntPurch.NEXT = 0;
+      TempItemChargeAssgntPurch.DELETEALL;
+    END;
+
+    LOCAL PROCEDURE AssignByWeight@29(VAR ItemChargeAssgntPurch@1003 : Record 5805;Currency@1002 : Record 4;TotalQtyToAssign@1001 : Decimal);
+    VAR
+      TempItemChargeAssgntPurch@1004 : TEMPORARY Record 5805;
+      LineAray@1005 : ARRAY [3] OF Decimal;
+      TotalGrossWeight@1006 : Decimal;
+      QtyRemainder@1007 : Decimal;
+      AmountRemainder@1008 : Decimal;
+    BEGIN
+      REPEAT
+        IF NOT ItemChargeAssgntPurch.PurchLineInvoiced THEN BEGIN
+          TempItemChargeAssgntPurch.INIT;
+          TempItemChargeAssgntPurch := ItemChargeAssgntPurch;
+          TempItemChargeAssgntPurch.INSERT;
+          GetItemValues(TempItemChargeAssgntPurch,LineAray);
+          TotalGrossWeight := TotalGrossWeight + (LineAray[2] * LineAray[1]);
+        END;
+      UNTIL ItemChargeAssgntPurch.NEXT = 0;
+
+      IF TempItemChargeAssgntPurch.FINDSET(TRUE) THEN
+        REPEAT
+          GetItemValues(TempItemChargeAssgntPurch,LineAray);
+          IF TotalGrossWeight <> 0 THEN
+            TempItemChargeAssgntPurch."Qty. to Assign" :=
+              (TotalQtyToAssign * LineAray[2] * LineAray[1]) / TotalGrossWeight + QtyRemainder
+          ELSE
+            TempItemChargeAssgntPurch."Qty. to Assign" := 0;
+          AssignPurchItemCharge(ItemChargeAssgntPurch,TempItemChargeAssgntPurch,Currency,QtyRemainder,AmountRemainder);
+        UNTIL TempItemChargeAssgntPurch.NEXT = 0;
+      TempItemChargeAssgntPurch.DELETEALL;
+    END;
+
+    LOCAL PROCEDURE AssignByVolume@28(VAR ItemChargeAssgntPurch@1003 : Record 5805;Currency@1002 : Record 4;TotalQtyToAssign@1001 : Decimal);
+    VAR
+      TempItemChargeAssgntPurch@1004 : TEMPORARY Record 5805;
+      LineAray@1005 : ARRAY [3] OF Decimal;
+      TotalUnitVolume@1006 : Decimal;
+      QtyRemainder@1007 : Decimal;
+      AmountRemainder@1008 : Decimal;
+    BEGIN
+      REPEAT
+        IF NOT ItemChargeAssgntPurch.PurchLineInvoiced THEN BEGIN
+          TempItemChargeAssgntPurch.INIT;
+          TempItemChargeAssgntPurch := ItemChargeAssgntPurch;
+          TempItemChargeAssgntPurch.INSERT;
+          GetItemValues(TempItemChargeAssgntPurch,LineAray);
+          TotalUnitVolume := TotalUnitVolume + (LineAray[3] * LineAray[1]);
+        END;
+      UNTIL ItemChargeAssgntPurch.NEXT = 0;
+
+      IF TempItemChargeAssgntPurch.FINDSET(TRUE) THEN
+        REPEAT
+          GetItemValues(TempItemChargeAssgntPurch,LineAray);
+          IF TotalUnitVolume <> 0 THEN
+            TempItemChargeAssgntPurch."Qty. to Assign" :=
+              (TotalQtyToAssign * LineAray[3] * LineAray[1]) / TotalUnitVolume + QtyRemainder
+          ELSE
+            TempItemChargeAssgntPurch."Qty. to Assign" := 0;
+          AssignPurchItemCharge(ItemChargeAssgntPurch,TempItemChargeAssgntPurch,Currency,QtyRemainder,AmountRemainder);
+        UNTIL TempItemChargeAssgntPurch.NEXT = 0;
+      TempItemChargeAssgntPurch.DELETEALL;
+    END;
+
+    LOCAL PROCEDURE AssignPurchItemCharge@12(VAR ItemChargeAssgntPurch@1000 : Record 5805;ItemChargeAssgntPurch2@1001 : Record 5805;Currency@1002 : Record 4;VAR QtyRemainder@1004 : Decimal;VAR AmountRemainder@1003 : Decimal);
+    BEGIN
+      ItemChargeAssgntPurch.GET(
+        ItemChargeAssgntPurch2."Document Type",
+        ItemChargeAssgntPurch2."Document No.",
+        ItemChargeAssgntPurch2."Document Line No.",
+        ItemChargeAssgntPurch2."Line No.");
+      ItemChargeAssgntPurch."Qty. to Assign" := ROUND(ItemChargeAssgntPurch2."Qty. to Assign",0.00001);
+      ItemChargeAssgntPurch."Amount to Assign" :=
+        ItemChargeAssgntPurch."Qty. to Assign" * ItemChargeAssgntPurch."Unit Cost" + AmountRemainder;
+      AmountRemainder := ItemChargeAssgntPurch."Amount to Assign" -
+        ROUND(ItemChargeAssgntPurch."Amount to Assign",Currency."Amount Rounding Precision");
+      QtyRemainder := ItemChargeAssgntPurch2."Qty. to Assign" - ItemChargeAssgntPurch."Qty. to Assign";
+      ItemChargeAssgntPurch."Amount to Assign" :=
+        ROUND(ItemChargeAssgntPurch."Amount to Assign",Currency."Amount Rounding Precision");
+      ItemChargeAssgntPurch.MODIFY;
+    END;
+
+    PROCEDURE GetItemValues@35(TempItemChargeAssgntPurch@1000 : TEMPORARY Record 5805;VAR DecimalArray@1001 : ARRAY [3] OF Decimal);
+    VAR
+      PurchLine@1002 : Record 39;
+      PurchRcptLine@1003 : Record 121;
+      ReturnShptLine@1004 : Record 6651;
+      TransferRcptLine@1005 : Record 5747;
+      SalesShptLine@1006 : Record 111;
+      ReturnRcptLine@1007 : Record 6661;
+    BEGIN
+      CLEAR(DecimalArray);
+      WITH TempItemChargeAssgntPurch DO
         CASE "Applies-to Doc. Type" OF
-          "Applies-to Doc. Type"::Order,"Applies-to Doc. Type"::Invoice:
+          "Applies-to Doc. Type"::Order,
+          "Applies-to Doc. Type"::Invoice,
+          "Applies-to Doc. Type"::"Return Order",
+          "Applies-to Doc. Type"::"Credit Memo":
             BEGIN
               PurchLine.GET("Applies-to Doc. Type","Applies-to Doc. No.","Applies-to Doc. Line No.");
-              EXIT(PurchLine."Qty. to Receive (Base)");
-            END;
-          "Applies-to Doc. Type"::"Return Order","Applies-to Doc. Type"::"Credit Memo":
-            BEGIN
-              PurchLine.GET("Applies-to Doc. Type","Applies-to Doc. No.","Applies-to Doc. Line No.");
-              EXIT(PurchLine."Return Qty. to Ship (Base)");
+              DecimalArray[1] := PurchLine.Quantity;
+              DecimalArray[2] := PurchLine."Gross Weight";
+              DecimalArray[3] := PurchLine."Unit Volume";
             END;
           "Applies-to Doc. Type"::Receipt:
             BEGIN
               PurchRcptLine.GET("Applies-to Doc. No.","Applies-to Doc. Line No.");
-              EXIT(PurchRcptLine."Quantity (Base)");
-            END;
-          "Applies-to Doc. Type"::"Return Shipment":
-            BEGIN
-              ReturnShptLine.GET("Applies-to Doc. No.","Applies-to Doc. Line No.");
-              EXIT(ReturnShptLine."Quantity (Base)");
-            END;
-          "Applies-to Doc. Type"::"Transfer Receipt":
-            BEGIN
-              TransferRcptLine.GET("Applies-to Doc. No.","Applies-to Doc. Line No.");
-              EXIT(TransferRcptLine.Quantity);
-            END;
-          "Applies-to Doc. Type"::"Sales Shipment":
-            BEGIN
-              SalesShptLine.GET("Applies-to Doc. No.","Applies-to Doc. Line No.");
-              EXIT(SalesShptLine."Quantity (Base)");
+              DecimalArray[1] := PurchRcptLine.Quantity;
+              DecimalArray[2] := PurchRcptLine."Gross Weight";
+              DecimalArray[3] := PurchRcptLine."Unit Volume";
             END;
           "Applies-to Doc. Type"::"Return Receipt":
             BEGIN
               ReturnRcptLine.GET("Applies-to Doc. No.","Applies-to Doc. Line No.");
-              EXIT(ReturnRcptLine."Quantity (Base)");
+              DecimalArray[1] := ReturnRcptLine.Quantity;
+              DecimalArray[2] := ReturnRcptLine."Gross Weight";
+              DecimalArray[3] := ReturnRcptLine."Unit Volume";
             END;
-          ELSE
-            EXIT(0);
+          "Applies-to Doc. Type"::"Return Shipment":
+            BEGIN
+              ReturnShptLine.GET("Applies-to Doc. No.","Applies-to Doc. Line No.");
+              DecimalArray[1] := ReturnShptLine.Quantity;
+              DecimalArray[2] := ReturnShptLine."Gross Weight";
+              DecimalArray[3] := ReturnShptLine."Unit Volume";
+            END;
+          "Applies-to Doc. Type"::"Transfer Receipt":
+            BEGIN
+              TransferRcptLine.GET("Applies-to Doc. No.","Applies-to Doc. Line No.");
+              DecimalArray[1] := TransferRcptLine.Quantity;
+              DecimalArray[2] := TransferRcptLine."Gross Weight";
+              DecimalArray[3] := TransferRcptLine."Unit Volume";
+            END;
+          "Applies-to Doc. Type"::"Sales Shipment":
+            BEGIN
+              SalesShptLine.GET("Applies-to Doc. No.","Applies-to Doc. Line No.");
+              DecimalArray[1] := SalesShptLine.Quantity;
+              DecimalArray[2] := SalesShptLine."Gross Weight";
+              DecimalArray[3] := SalesShptLine."Unit Volume";
+            END;
         END;
-      END;
     END;
 
+    [External]
     PROCEDURE SuggestAssgntFromLine@11(VAR FromItemChargeAssignmentPurch@1000 : Record 5805);
     VAR
       Currency@1014 : Record 4;
@@ -561,10 +673,12 @@
       END;
     END;
 
+    [Integration]
+    LOCAL PROCEDURE OnAfterCreateDocChargeAssgnt@15(VAR LastItemChargeAssgntPurch@1000 : Record 5805;VAR ReceiptNo@1001 : Code[20]);
     BEGIN
-    {
-      Fashion: Verteilung nur auf Zeilen mit Liefermenge
-    }
+    END;
+
+    BEGIN
     END.
   }
 }

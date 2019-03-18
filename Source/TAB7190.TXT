@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=09.09.14;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW18.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -51,6 +51,7 @@
     VAR
       NextEntryNo@1000 : Integer;
 
+    [External]
     PROCEDURE GetLinesForSalesInvoiceLine@1(VAR SalesInvoiceLine@1000 : Record 113;VAR SalesInvoiceHeader@1002 : Record 112);
     VAR
       ValueEntry@1001 : Record 5802;
@@ -72,6 +73,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE GetLinesForSalesCreditMemoLine@2(SalesCrMemoLine@1000 : Record 115;SalesCrMemoHeader@1002 : Record 114);
     VAR
       ValueEntry@1001 : Record 5802;

@@ -1,10 +1,10 @@
-﻿OBJECT Codeunit 1314 PurchInvFromSalesInvoice
+﻿OBJECT Codeunit 1314 Purch. Doc. From Sales Doc.
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -19,7 +19,9 @@
       CreatePurchInvInstructionTxt@1000 : TextConst 'DEU=Eine Einkaufsrechnung wird erstellt. Wählen Sie aus, welche Verkaufsrechnungszeilen verwendet werden sollen.;ENU=A purchase invoice will be created. Select which sales invoice lines to use.';
       SelectVentorTxt@1002 : TextConst 'DEU=Wählen Sie einen Kreditor ein, von dem gekauft werden soll.;ENU=Select a vendor to buy from.';
       TypeNotSupportedErr@1003 : TextConst '@@@=Line or Document type;DEU=Typ %1 wird nicht unterstützt.;ENU=Type %1 is not supported.';
+      NoPurchaseOrdersCreatedErr@1004 : TextConst 'DEU=Keine Bestellungen erstellt.;ENU=No purchase orders are created.';
 
+    [External]
     PROCEDURE CreatePurchaseInvoice@2(SalesHeader@1000 : Record 36;VAR SelectedSalesLine@1001 : Record 37);
     VAR
       Vendor@1008 : Record 23;
@@ -48,6 +50,68 @@
         CreatePurchaseHeader(PurchaseHeader,SalesHeader,Vendor);
         CopySalesLinesToPurchaseLines(PurchaseHeader,SalesLine);
         PAGE.RUN(PAGE::"Purchase Invoice",PurchaseHeader);
+      END;
+    END;
+
+    [External]
+    PROCEDURE CreatePurchaseOrder@6(SalesHeader@1000 : Record 36);
+    VAR
+      TempManufacturingUserTemplate@1002 : TEMPORARY Record 5525;
+      RequisitionLine@1003 : Record 246;
+      PurchaseHeader@1004 : Record 38;
+      TempDocumentEntry@1006 : TEMPORARY Record 265;
+      MakeSupplyOrdersYesNo@1005 : Codeunit 5521;
+      PurchOrderFromSalesOrder@1008 : Page 1328;
+      NoFilter@1001 : Text;
+    BEGIN
+      TempManufacturingUserTemplate.INIT;
+      TempManufacturingUserTemplate."User ID" := USERID;
+      TempManufacturingUserTemplate."Make Orders" := TempManufacturingUserTemplate."Make Orders"::"The Active Order";
+      TempManufacturingUserTemplate."Create Purchase Order" :=
+        TempManufacturingUserTemplate."Create Purchase Order"::"Make Purch. Orders";
+      TempManufacturingUserTemplate."Create Production Order" := TempManufacturingUserTemplate."Create Production Order"::" ";
+      TempManufacturingUserTemplate."Create Transfer Order" := TempManufacturingUserTemplate."Create Transfer Order"::" ";
+      TempManufacturingUserTemplate."Create Assembly Order" := TempManufacturingUserTemplate."Create Assembly Order"::" ";
+      TempManufacturingUserTemplate.INSERT;
+
+      PurchOrderFromSalesOrder.LOOKUPMODE(TRUE);
+      PurchOrderFromSalesOrder.SetSalesOrderNo(SalesHeader."No.");
+      IF PurchOrderFromSalesOrder.RUNMODAL <> ACTION::LookupOK THEN
+        EXIT;
+
+      PurchOrderFromSalesOrder.GETRECORD(RequisitionLine);
+      RequisitionLine.SETRANGE("Demand Order No.",SalesHeader."No.");
+      RequisitionLine.SETRANGE("Demand Subtype",SalesHeader."Document Type"::Order);
+      RequisitionLine.SETRANGE(Level);
+      RequisitionLine.SETFILTER(Quantity,'>%1',0);
+      IF NOT RequisitionLine.ISEMPTY THEN BEGIN
+        MakeSupplyOrdersYesNo.SetManufUserTemplate(TempManufacturingUserTemplate);
+        MakeSupplyOrdersYesNo.SetBlockForm;
+
+        MakeSupplyOrdersYesNo.SetCreatedDocumentBuffer(TempDocumentEntry);
+        MakeSupplyOrdersYesNo.RUN(RequisitionLine);
+      END;
+
+      TempDocumentEntry.SETRANGE("Table ID",DATABASE::"Purchase Header");
+      IF TempDocumentEntry.FINDSET THEN
+        REPEAT
+          IF PurchaseHeader.GET(TempDocumentEntry."Document Type",TempDocumentEntry."Document No.") THEN
+            BuildFilter(NoFilter,PurchaseHeader."No.");
+        UNTIL TempDocumentEntry.NEXT = 0;
+
+      IF NoFilter = '' THEN
+        ERROR(NoPurchaseOrdersCreatedErr);
+
+      PurchaseHeader.SETFILTER("No.",NoFilter);
+      PurchaseHeader.SETRANGE("Document Type",PurchaseHeader."Document Type"::Order);
+
+      CASE PurchaseHeader.COUNT OF
+        0:
+          ERROR(NoPurchaseOrdersCreatedErr);
+        1:
+          PAGE.RUN(PAGE::"Purchase Order",PurchaseHeader);
+        ELSE
+          PAGE.RUN(PAGE::"Purchase Order List",PurchaseHeader);
       END;
     END;
 
@@ -140,6 +204,15 @@
       END;
 
       EXIT(FALSE);
+    END;
+
+    LOCAL PROCEDURE BuildFilter@3(VAR InitialFilter@1000 : Text;NewValue@1001 : Text);
+    BEGIN
+      IF STRPOS(InitialFilter,NewValue) = 0 THEN BEGIN
+        IF STRLEN(InitialFilter) > 0 THEN
+          InitialFilter += '|';
+        InitialFilter += NewValue;
+      END;
     END;
 
     BEGIN

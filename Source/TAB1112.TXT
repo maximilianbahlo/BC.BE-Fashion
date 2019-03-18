@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=15.09.15;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW19.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -12,6 +12,7 @@
                SETRECFILTER;
                ConfirmDeleteIfEntriesExist(Rec,TRUE);
                SETRANGE(Code);
+               SETCURRENTKEY("Sorting Order");
              END;
 
     CaptionML=[DEU=Kostenstelle;
@@ -151,7 +152,7 @@
   }
   FIELDGROUPS
   {
-    { 1   ;DropDown            ;Code,Name,Field720                       }
+    { 1   ;DropDown            ;Code,Name                                }
   }
   CODE
   {
@@ -166,20 +167,17 @@
       CostEntry@1002 : Record 1104;
       CostBudgetEntry@1003 : Record 1109;
       DimensionMgt@1004 : Codeunit 408;
-      DimFilterChunk@1005 : Text[1024];
+      DimFilter@1005 : Text;
     BEGIN
       CostAccSetup.GET;
       IF CostCenter.FINDSET THEN
         REPEAT
           DimensionMgt.GetDimSetIDsForFilter(CostAccSetup."Cost Center Dimension",CostCenter.Code);
-          DimFilterChunk := DimensionMgt.GetNextDimSetFilterChunk(MAXSTRLEN(DimFilterChunk));
-          WHILE DimFilterChunk <> '' DO BEGIN
-            GLEntry.SETFILTER("Dimension Set ID",DimFilterChunk);
-            IF GLEntry.FINDFIRST THEN BEGIN
-              DimFilterChunk := '';
-              EntriesFound := TRUE
-            END ELSE
-              DimFilterChunk := DimensionMgt.GetNextDimSetFilterChunk(MAXSTRLEN(DimFilterChunk));
+          DimFilter := DimensionMgt.GetDimSetFilter;
+          IF DimFilter <> '' THEN BEGIN
+            GLEntry.SETFILTER("Dimension Set ID",DimFilter);
+            IF GLEntry.FINDFIRST THEN
+              EntriesFound := TRUE;
           END;
 
           IF NOT EntriesFound THEN BEGIN
@@ -196,6 +194,7 @@
         UNTIL (CostCenter.NEXT = 0) OR EntriesFound;
     END;
 
+    [External]
     PROCEDURE ConfirmDeleteIfEntriesExist@3(VAR CostCenter@1000 : Record 1112;CalledFromOnInsert@1001 : Boolean);
     BEGIN
       IF EntriesExist(CostCenter) THEN
@@ -216,6 +215,7 @@
           ERROR('');
     END;
 
+    [External]
     PROCEDURE LookupCostCenterFilter@2(VAR Text@1000 : Text) : Boolean;
     VAR
       ChartOfCostCenters@1002 : Page 1122;

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=09.09.14;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW18.00,NAVDE8.00;
+    Version List=NAVW111.00,NAVDE11.00;
   }
   PROPERTIES
   {
@@ -127,7 +127,7 @@
   CODE
   {
     VAR
-      Text11000@1140001 : TextConst 'DEU=''%1'' darf nicht kleiner sein als ''%2'' für Services.;ENU=%1 must not be less than %2 for Services.';
+      Text11000@1140001 : TextConst 'DEU="""%1"" darf nicht kleiner sein als ""%2"" für Services.";ENU=%1 must not be less than %2 for Services.';
       Text001@1140012 : TextConst 'DEU=Buchungsdatum:     #1########;ENU=Posting Date #1########';
       Text002@1140011 : TextConst 'DEU=Zeilen vorschlagen @2@@@@@@@@@@@@@;ENU=Suggesting lines @2@@@@@@@@@@@@@';
       Text003@1140000 : TextConst 'DEU=Vorhandene Zeilen werden gelöscht und neue Zeilen erstellt. Fortfahren?;ENU=Existing lines will be deleted and new lines will be created. Continue?';

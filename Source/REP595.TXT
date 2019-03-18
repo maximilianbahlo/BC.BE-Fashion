@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=04.08.17;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00.00.17972,NAVDACH10.00.00.17972,OPP10.00;
+    Version List=NAVW111.00,NAVDACH11.00;
   }
   PROPERTIES
   {
@@ -46,17 +46,11 @@
                     GLSetup.TESTFIELD("Additional Reporting Currency");
 
                     Currency3.GET(GLSetup."Additional Reporting Currency");
-                    Currency3.TESTFIELD("Realized G/L Gains Account");
-                    "G/L Account".GET(Currency3."Realized G/L Gains Account");
-                    "G/L Account".TESTFIELD(
-                      "Exchange Rate Adjustment",
-                      "G/L Account"."Exchange Rate Adjustment"::"No Adjustment");
+                    "G/L Account".GET(Currency3.GetRealizedGLGainsAccount);
+                    "G/L Account".TESTFIELD("Exchange Rate Adjustment","G/L Account"."Exchange Rate Adjustment"::"No Adjustment");
 
-                    Currency3.TESTFIELD("Realized G/L Losses Account");
-                    "G/L Account".GET(Currency3."Realized G/L Losses Account");
-                    "G/L Account".TESTFIELD(
-                      "Exchange Rate Adjustment",
-                      "G/L Account"."Exchange Rate Adjustment"::"No Adjustment");
+                    "G/L Account".GET(Currency3.GetRealizedGLLossesAccount);
+                    "G/L Account".TESTFIELD("Exchange Rate Adjustment","G/L Account"."Exchange Rate Adjustment"::"No Adjustment");
 
                     WITH VATPostingSetup2 DO
                       IF FIND('-') THEN
@@ -120,7 +114,7 @@
                                  WHERE(Number=CONST(1)) }
 
     { 1140005;1;Column  ;CompanyName         ;
-               SourceExpr=COMPANYNAME }
+               SourceExpr=COMPANYPROPERTY.DISPLAYNAME }
 
     { 1140000;1;Column  ;IntegerNumber       ;
                SourceExpr=Integer.Number }
@@ -333,7 +327,7 @@
                                   END ELSE
                                     GroupTotal := TRUE;
 
-                                  IF GroupTotal THEN BEGIN
+                                  IF GroupTotal THEN
                                     IF TotalAdjAmount <> 0 THEN BEGIN
                                       AdjExchRateBufferUpdate(
                                         "Bank Account"."Currency Code","Bank Account"."Bank Acc. Posting Group",
@@ -346,7 +340,6 @@
                                       TotalAdjBaseLCY := 0;
                                       TotalAdjAmount := 0;
                                     END;
-                                  END;
                                 END;
                                  }
 
@@ -395,7 +388,7 @@
                                       CustLedgerEntry."Entry No." := DtldCustLedgEntry."Cust. Ledger Entry No.";
                                       IF CustLedgerEntry.FIND('=') THEN
                                         IF (CustLedgerEntry."Posting Date" >= StartDate) AND
-                                          (CustLedgerEntry."Posting Date" <= EndDate)
+                                           (CustLedgerEntry."Posting Date" <= EndDate)
                                         THEN BEGIN
                                           TempCustLedgerEntry."Entry No." := CustLedgerEntry."Entry No.";
                                           IF TempCustLedgerEntry.INSERT THEN;
@@ -415,7 +408,7 @@
                                 END;
 
                OnPostDataItem=BEGIN
-                                IF (CustNo <> 0) THEN
+                                IF CustNo <> 0 THEN
                                   HandlePostAdjmt(1); // Customer
                               END;
                                }
@@ -559,7 +552,7 @@
                                       VendorLedgerEntry."Entry No." := DtldVendLedgEntry."Vendor Ledger Entry No.";
                                       IF VendorLedgerEntry.FIND('=') THEN
                                         IF (VendorLedgerEntry."Posting Date" >= StartDate) AND
-                                          (VendorLedgerEntry."Posting Date" <= EndDate)
+                                           (VendorLedgerEntry."Posting Date" <= EndDate)
                                         THEN BEGIN
                                           TempVendorLedgerEntry."Entry No." := VendorLedgerEntry."Entry No.";
                                           IF TempVendorLedgerEntry.INSERT THEN;
@@ -579,7 +572,7 @@
                                 END;
 
                OnPostDataItem=BEGIN
-                                IF (VendNo <> 0) THEN
+                                IF VendNo <> 0 THEN
                                   HandlePostAdjmt(2); // Vendor
                               END;
                                }
@@ -692,8 +685,8 @@
 
                                VATEntryNoTotal := VATEntry.COUNT;
                                IF NOT
-                                 VATEntry.SETCURRENTKEY(
-                                   Type,Closed,"VAT Bus. Posting Group","VAT Prod. Posting Group","Posting Date")
+                                  VATEntry.SETCURRENTKEY(
+                                    Type,Closed,"VAT Bus. Posting Group","VAT Prod. Posting Group","Posting Date")
                                THEN
                                  VATEntry.SETCURRENTKEY(
                                    Type,Closed,"Tax Jurisdiction Code","Use Tax","Posting Date");
@@ -711,57 +704,47 @@
                                   IF "VAT Calculation Type" <> "VAT Calculation Type"::"Sales Tax" THEN BEGIN
                                     AdjustVATEntries(VATEntry.Type::Purchase,FALSE);
                                     IF (VATEntry2.Amount <> 0) OR (VATEntry2."Additional-Currency Amount" <> 0) THEN BEGIN
-                                      TESTFIELD("Purchase VAT Account");
                                       AdjustVATAccount(
-                                        "Purchase VAT Account",
+                                        GetPurchAccount(FALSE),
                                         VATEntry2.Amount,VATEntry2."Additional-Currency Amount",
                                         VATEntryTotalBase.Amount,VATEntryTotalBase."Additional-Currency Amount");
-                                      IF "VAT Calculation Type" = "VAT Calculation Type"::"Reverse Charge VAT" THEN BEGIN
-                                        TESTFIELD("Reverse Chrg. VAT Acc.");
+                                      IF "VAT Calculation Type" = "VAT Calculation Type"::"Reverse Charge VAT" THEN
                                         AdjustVATAccount(
-                                          "Reverse Chrg. VAT Acc.",
+                                          GetRevChargeAccount(FALSE),
                                           -VATEntry2.Amount,-VATEntry2."Additional-Currency Amount",
                                           -VATEntryTotalBase.Amount,-VATEntryTotalBase."Additional-Currency Amount");
-                                      END;
                                     END;
                                     IF (VATEntry2."Remaining Unrealized Amount" <> 0) OR
                                        (VATEntry2."Add.-Curr. Rem. Unreal. Amount" <> 0)
                                     THEN BEGIN
                                       TESTFIELD("Unrealized VAT Type");
-                                      TESTFIELD("Purch. VAT Unreal. Account");
                                       AdjustVATAccount(
-                                        "Purch. VAT Unreal. Account",
+                                        GetPurchAccount(TRUE),
                                         VATEntry2."Remaining Unrealized Amount",
                                         VATEntry2."Add.-Curr. Rem. Unreal. Amount",
                                         VATEntryTotalBase."Remaining Unrealized Amount",
                                         VATEntryTotalBase."Add.-Curr. Rem. Unreal. Amount");
-                                      IF "VAT Calculation Type" = "VAT Calculation Type"::"Reverse Charge VAT" THEN BEGIN
-                                        TESTFIELD("Reverse Chrg. VAT Unreal. Acc.");
+                                      IF "VAT Calculation Type" = "VAT Calculation Type"::"Reverse Charge VAT" THEN
                                         AdjustVATAccount(
-                                          "Reverse Chrg. VAT Unreal. Acc.",
+                                          GetRevChargeAccount(TRUE),
                                           -VATEntry2."Remaining Unrealized Amount",
                                           -VATEntry2."Add.-Curr. Rem. Unreal. Amount",
                                           -VATEntryTotalBase."Remaining Unrealized Amount",
                                           -VATEntryTotalBase."Add.-Curr. Rem. Unreal. Amount");
-
-                                      END;
                                     END;
 
                                     AdjustVATEntries(VATEntry.Type::Sale,FALSE);
-                                    IF (VATEntry2.Amount <> 0) OR (VATEntry2."Additional-Currency Amount" <> 0) THEN BEGIN
-                                      TESTFIELD("Sales VAT Account");
+                                    IF (VATEntry2.Amount <> 0) OR (VATEntry2."Additional-Currency Amount" <> 0) THEN
                                       AdjustVATAccount(
-                                        "Sales VAT Account",
+                                        GetSalesAccount(FALSE),
                                         VATEntry2.Amount,VATEntry2."Additional-Currency Amount",
                                         VATEntryTotalBase.Amount,VATEntryTotalBase."Additional-Currency Amount");
-                                    END;
                                     IF (VATEntry2."Remaining Unrealized Amount" <> 0) OR
                                        (VATEntry2."Add.-Curr. Rem. Unreal. Amount" <> 0)
                                     THEN BEGIN
                                       TESTFIELD("Unrealized VAT Type");
-                                      TESTFIELD("Sales VAT Unreal. Account");
                                       AdjustVATAccount(
-                                        "Sales VAT Unreal. Account",
+                                        GetSalesAccount(TRUE),
                                         VATEntry2."Remaining Unrealized Amount",
                                         VATEntry2."Add.-Curr. Rem. Unreal. Amount",
                                         VATEntryTotalBase."Remaining Unrealized Amount",
@@ -796,7 +779,7 @@
                                  Text014 +
                                  Text015);
 
-                               GLAccNoTotal := "G/L Account".COUNT;
+                               GLAccNoTotal := COUNT;
                                SETRANGE("Date Filter",StartDate,EndDate);
                              END;
 
@@ -938,8 +921,8 @@
                   Name=StartingDate;
                   CaptionML=[DEU=Startdatum;
                              ENU=Starting Date];
-                  ToolTipML=[DEU=Legt den Beginn der Periode fest, für die Posten reguliert werden. Dieses Feld ist normalerweise leer, doch können Sie ein Datum eingeben.;
-                             ENU=Specifies the beginning of the period for which entries are adjusted. This field is usually left blank, but you can enter a date.];
+                  ToolTipML=[DEU=Gibt das Datum an, ab dem Informationen für den Bericht oder die Stapelverarbeitung verarbeitet werden.;
+                             ENU=Specifies the date from which the report or batch job processes information.];
                   ApplicationArea=#Basic,#Suite;
                   SourceExpr=StartDate }
 
@@ -977,6 +960,8 @@
                   Name=ValPerEnd;
                   CaptionML=[DEU=Bewertungsreferenzdatum;
                              ENU=Valuation Reference Date];
+                  ToolTipML=[DEU=Gibt das Basisdatum an, das verwendet wird, um zu berechnen, welche Posten kurzfristige Posten sind.;
+                             ENU=Specifies the base date that is used to calculate which entries are short-term entries.];
                   SourceExpr=ValuationPeriodEndDate;
                   Enabled=ValPerEndEnable;
                   OnValidate=BEGIN
@@ -988,6 +973,8 @@
                   Name=DueDateLimit;
                   CaptionML=[DEU=Kurzfristige Verbindlichkeiten bis;
                              ENU=Short term liabilities until];
+                  ToolTipML=[DEU=Gibt das Basisdatum an, das verwendet wird, um kurzfristige Posten von langfristigen Posten zu unterscheiden.;
+                             ENU=Specifies the date that is used to separate short-term entries from long-term entries.];
                   SourceExpr=DueDateTo;
                   Enabled=DueDateLimitEnable;
                   OnValidate=BEGIN
@@ -1065,6 +1052,8 @@
                   Name=Post;
                   CaptionML=[DEU=Buchen;
                              ENU=Post];
+                  ToolTipML=[DEU=Gibt an, ob es während der Anzeige einer Berichtsvorschau möglich sein soll, Regulierungen zu berechnen und zu buchen.;
+                             ENU=Specifies if you want to calculate and post the adjustments when you preview the report.];
                   SourceExpr=PostSettlement }
 
     }
@@ -1222,7 +1211,7 @@
       ValuationMethod@1140007 : 'Standard,Lowest Value,BilMoG (Germany)';
       Text11000@1140011 : TextConst 'DEU="Bewertungsreferenzdatum: ";ENU="Valuation Reference Date: "';
       TxtReferenceDate@1140010 : Text[50];
-      Text11001@1140012 : TextConst 'DEU=''Kurzfristige Verbindlichkeiten bis'' darf nicht vor dem Bewertungsreferenzdatum liegen.;ENU=Short term liabilities until must not be before Valuation Reference Date.';
+      Text11001@1140012 : TextConst 'DEU="""Kurzfristige Verbindlichkeiten bis"" darf nicht vor dem Bewertungsreferenzdatum liegen.";ENU=Short term liabilities until must not be before Valuation Reference Date.';
       DueDateLimitEnable@19053037 : Boolean INDATASET;
       ValPerEndEnable@19042451 : Boolean INDATASET;
       PageCaptionLbl@1140143 : TextConst 'DEU=Seite;ENU=Page';
@@ -1236,13 +1225,10 @@
       VendorLedgerEntriesCaptionLbl@1140502 : TextConst 'DEU=Kreditorenposten;ENU=Vendor Ledger Entries';
       VendorNoCaptionLbl@1148090 : TextConst 'DEU=Kreditorennr.;ENU=Vendor No.';
       AdjAmount2@1140025 : Decimal;
-      "+++OPplus+++"@5157801 : Integer;
-      OPPLicenseInfo@5157802 : Codeunit 5158000;
-      OPPTriggerMgt@5157803 : Codeunit 5158001;
 
-    LOCAL PROCEDURE PostAdjmt@1(VAR GLAccNo@1000 : Code[20];PostingAmount@1001 : Decimal;AdjBase2@1002 : Decimal;CurrencyCode2@1003 : Code[10];VAR DimSetEntry@1004 : Record 480;PostingDate2@1005 : Date;ICCode@1006 : Code[20]) TransactionNo : Integer;
+    LOCAL PROCEDURE PostAdjmt@1(GLAccNo@1000 : Code[20];PostingAmount@1001 : Decimal;AdjBase2@1002 : Decimal;CurrencyCode2@1003 : Code[10];VAR DimSetEntry@1004 : Record 480;PostingDate2@1005 : Date;ICCode@1006 : Code[20]) TransactionNo : Integer;
     BEGIN
-      WITH GenJnlLine DO BEGIN
+      WITH GenJnlLine DO
         IF PostingAmount <> 0 THEN BEGIN
           INIT;
           VALIDATE("Posting Date",PostingDate2);
@@ -1252,7 +1238,7 @@
           Description := PADSTR(STRSUBSTNO(PostingDescription,CurrencyCode2,AdjBase2),MAXSTRLEN(Description));
           VALIDATE(Amount,PostingAmount);
           "Source Currency Code" := CurrencyCode2;
-          GenJnlLine."IC Partner Code" := ICCode;
+          "IC Partner Code" := ICCode;
           IF CurrencyCode2 = GLSetup."Additional Reporting Currency" THEN
             "Source Currency Amount" := 0;
           "Source Code" := SourceCodeSetup."Exchange Rate Adjmt.";
@@ -1260,10 +1246,9 @@
           IF PostSettlement THEN
             TransactionNo := PostGenJnlLine(GenJnlLine,DimSetEntry);
         END;
-      END;
     END;
 
-    LOCAL PROCEDURE InsertExchRateAdjmtReg@2(AdjustAccType@1000 : Integer;PostingGrCode@1001 : Code[10];CurrencyCode@1002 : Code[10]);
+    LOCAL PROCEDURE InsertExchRateAdjmtReg@2(AdjustAccType@1000 : Integer;PostingGrCode@1001 : Code[20];CurrencyCode@1002 : Code[10]);
     BEGIN
       IF Currency2.Code <> CurrencyCode THEN
         Currency2.GET(CurrencyCode);
@@ -1283,6 +1268,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE InitializeRequest@3(NewStartDate@1000 : Date;NewEndDate@1001 : Date;NewPostingDescription@1002 : Text[50];NewPostingDate@1003 : Date);
     BEGIN
       StartDate := NewStartDate;
@@ -1295,6 +1281,7 @@
         EndDateReq := EndDate;
     END;
 
+    [External]
     PROCEDURE InitializeRequest2@25(NewStartDate@1000 : Date;NewEndDate@1001 : Date;NewPostingDescription@1002 : Text[50];NewPostingDate@1003 : Date;NewPostingDocNo@1004 : Code[20];NewAdjCustVendBank@1005 : Boolean;NewAdjGLAcc@1006 : Boolean);
     BEGIN
       InitializeRequest(NewStartDate,NewEndDate,NewPostingDescription,NewPostingDate);
@@ -1303,7 +1290,7 @@
       AdjGLAcc := NewAdjGLAcc;
     END;
 
-    LOCAL PROCEDURE AdjExchRateBufferUpdate@15(CurrencyCode2@1000 : Code[10];PostingGroup2@1001 : Code[10];AdjBase2@1002 : Decimal;AdjBaseLCY2@1003 : Decimal;AdjAmount2@1004 : Decimal;GainsAmount2@1005 : Decimal;LossesAmount2@1006 : Decimal;DimEntryNo@1007 : Integer;Postingdate2@1008 : Date;ICCode@1009 : Code[20]) : Integer;
+    LOCAL PROCEDURE AdjExchRateBufferUpdate@15(CurrencyCode2@1000 : Code[10];PostingGroup2@1001 : Code[20];AdjBase2@1002 : Decimal;AdjBaseLCY2@1003 : Decimal;AdjAmount2@1004 : Decimal;GainsAmount2@1005 : Decimal;LossesAmount2@1006 : Decimal;DimEntryNo@1007 : Integer;Postingdate2@1008 : Date;ICCode@1009 : Code[20]) : Integer;
     BEGIN
       AdjExchRateBuffer.INIT;
       OK := AdjExchRateBuffer.GET(CurrencyCode2,PostingGroup2,DimEntryNo,Postingdate2,ICCode);
@@ -1397,13 +1384,13 @@
                         TempDtldCVLedgEntryBuf."Transaction No." :=
                           PostAdjmt(
                             VendPostingGr."Payables Account",AdjAmount,AdjBase,"Currency Code",TempDimSetEntry,
-                            AdjExchRateBuffer2."Posting Date",AdjExchRateBuffer."IC Partner Code");
+                            AdjExchRateBuffer2."Posting Date","IC Partner Code");
                         IF TempDtldCVLedgEntryBuf.INSERT THEN;
                         InsertExchRateAdjmtReg(2,"Posting Group","Currency Code");
                         TotalVendorsAdjusted += 1;
                       END;
                   END;
-              UNTIL AdjExchRateBuffer.NEXT = 0;
+              UNTIL NEXT = 0;
             END;
 
             WITH AdjExchRateBuffer2 DO BEGIN
@@ -1412,13 +1399,13 @@
                 Currency2.TESTFIELD("Unrealized Gains Acc.");
                 PostAdjmt(
                   Currency2."Unrealized Gains Acc.",-TotalGainsAmount,AdjBase,"Currency Code",TempDimSetEntry,
-                  AdjExchRateBuffer2."Posting Date","IC Partner Code");
+                  "Posting Date","IC Partner Code");
               END;
               IF TotalLossesAmount <> 0 THEN BEGIN
                 Currency2.TESTFIELD("Unrealized Losses Acc.");
                 PostAdjmt(
                   Currency2."Unrealized Losses Acc.",-TotalLossesAmount,AdjBase,"Currency Code",TempDimSetEntry,
-                  AdjExchRateBuffer2."Posting Date","IC Partner Code");
+                  "Posting Date","IC Partner Code");
               END;
             END;
           UNTIL AdjExchRateBuffer2.NEXT = 0;
@@ -1460,6 +1447,7 @@
       END;
     END;
 
+    [Internal]
     LOCAL PROCEDURE AdjustVATEntries@12(VATType@1000 : Integer;UseTax@1001 : Boolean);
     BEGIN
       CLEAR(VATEntry2);
@@ -1520,25 +1508,22 @@
       END;
     END;
 
+    [Internal]
     LOCAL PROCEDURE AdjustVATAmount@4(VAR AmountLCY@1000 : Decimal;VAR AmountAddCurr@1001 : Decimal);
     BEGIN
       CASE GLSetup."VAT Exchange Rate Adjustment" OF
         GLSetup."VAT Exchange Rate Adjustment"::"Adjust Amount":
-          BEGIN
-            AmountLCY :=
-              ROUND(
-                CurrExchRate2.ExchangeAmtFCYToLCYAdjmt(
-                  PostingDate,GLSetup."Additional Reporting Currency",
-                  AmountAddCurr,AddCurrCurrencyFactor));
-          END;
+          AmountLCY :=
+            ROUND(
+              CurrExchRate2.ExchangeAmtFCYToLCYAdjmt(
+                PostingDate,GLSetup."Additional Reporting Currency",
+                AmountAddCurr,AddCurrCurrencyFactor));
         GLSetup."VAT Exchange Rate Adjustment"::"Adjust Additional-Currency Amount":
-          BEGIN
-            AmountAddCurr :=
-              ROUND(
-                CurrExchRate2.ExchangeAmtLCYToFCY(
-                  PostingDate,GLSetup."Additional Reporting Currency",
-                  AmountLCY,AddCurrCurrencyFactor));
-          END;
+          AmountAddCurr :=
+            ROUND(
+              CurrExchRate2.ExchangeAmtLCYToFCY(
+                PostingDate,GLSetup."Additional Reporting Currency",
+                AmountLCY,AddCurrCurrencyFactor));
       END;
     END;
 
@@ -1654,21 +1639,17 @@
         GenJnlLine."Posting Date" := PostingDate;
         CASE GenJnlLine."Additional-Currency Posting" OF
           GenJnlLine."Additional-Currency Posting"::"Amount Only":
-            BEGIN
-              GenJnlLine.Description :=
-                STRSUBSTNO(
-                  PostingDescription,
-                  GLSetup."Additional Reporting Currency",
-                  AddCurrNetChange);
-            END;
+            GenJnlLine.Description :=
+              STRSUBSTNO(
+                PostingDescription,
+                GLSetup."Additional Reporting Currency",
+                AddCurrNetChange);
           GenJnlLine."Additional-Currency Posting"::"Additional-Currency Amount Only":
-            BEGIN
-              GenJnlLine.Description :=
-                STRSUBSTNO(
-                  PostingDescription,
-                  '',
-                  NetChange);
-            END;
+            GenJnlLine.Description :=
+              STRSUBSTNO(
+                PostingDescription,
+                '',
+                NetChange);
         END;
         GenJnlLine."System-Created Entry" := TRUE;
         GenJnlLine."Source Code" := SourceCodeSetup."Exchange Rate Adjmt.";
@@ -1724,20 +1705,22 @@
       END;
     END;
 
-    LOCAL PROCEDURE GetJnlLineDefDim@11(VAR GenJnlLine@1000 : Record 81;VAR TempDimSetEntry@1001 : Record 480);
+    LOCAL PROCEDURE GetJnlLineDefDim@11(VAR GenJnlLine@1000 : Record 81;VAR DimSetEntry@1001 : Record 480);
     VAR
       TableID@1002 : ARRAY [10] OF Integer;
       No@1003 : ARRAY [10] OF Code[20];
     BEGIN
       WITH GenJnlLine DO BEGIN
         CASE "Account Type" OF
-          "Account Type"::"G/L Account": TableID[1] := DATABASE::"G/L Account";
-          "Account Type"::"Bank Account": TableID[1] := DATABASE::"Bank Account";
+          "Account Type"::"G/L Account":
+            TableID[1] := DATABASE::"G/L Account";
+          "Account Type"::"Bank Account":
+            TableID[1] := DATABASE::"Bank Account";
         END;
         No[1] := "Account No.";
         DimMgt.GetDefaultDimID(TableID,No,"Source Code","Shortcut Dimension 1 Code","Shortcut Dimension 2 Code","Dimension Set ID",0);
       END;
-      DimMgt.GetDimSetEntryDefaultDim(TempDimSetEntry);
+      DimMgt.GetDimSetEntryDefaultDim(DimSetEntry);
     END;
 
     LOCAL PROCEDURE CopyDimSetEntryToDimBuf@18(VAR DimSetEntry@1000 : Record 480;VAR DimBuf@1001 : Record 360);
@@ -1767,13 +1750,7 @@
       GenJnlLine."Shortcut Dimension 1 Code" := GetGlobalDimVal(GLSetup."Global Dimension 1 Code",DimSetEntry);
       GenJnlLine."Shortcut Dimension 2 Code" := GetGlobalDimVal(GLSetup."Global Dimension 2 Code",DimSetEntry);
       GenJnlLine."Dimension Set ID" := DimMgt.GetDimensionSetID(TempDimSetEntry);
-      // gbedv EA -------------------------------------------------- BEGIN
-      OPPLicenseInfo.SetSkipDimCheck(OPPTriggerMgt.CheckIfDimFromAccount(GenJnlLine));
-      // gbedv EA -------------------------------------------------- END
       GenJnlPostLine.RUN(GenJnlLine);
-      // gbedv EA -------------------------------------------------- BEGIN
-      OPPLicenseInfo.SetSkipDimCheck(FALSE);
-      // gbedv EA -------------------------------------------------- END
       EXIT(GenJnlPostLine.GetNextTransactionNo);
     END;
 
@@ -1794,6 +1771,7 @@
       EXIT(DimVal);
     END;
 
+    [External]
     PROCEDURE CheckPostingDate@19();
     BEGIN
       IF PostingDate < StartDate THEN
@@ -1802,6 +1780,7 @@
         ERROR(Text018);
     END;
 
+    [Internal]
     PROCEDURE AdjustCustomerLedgerEntry@20(CusLedgerEntry@1001 : Record 21;PostingDate2@1000 : Date;Application@1140000 : Boolean);
     VAR
       DimSetEntry@1005 : Record 480;
@@ -1879,7 +1858,7 @@
             ("Debit Amount (LCY)" < 0) OR
             ("Credit Amount (LCY)" < 0);
 
-          IF OldAdjAmount > 0 THEN BEGIN
+          IF OldAdjAmount > 0 THEN
             CASE TRUE OF
               (AdjAmount > 0):
                 BEGIN
@@ -1893,36 +1872,33 @@
                   Adjust := TRUE;
                 END;
               (AdjAmount < 0):
-                BEGIN
-                  IF -AdjAmount <= OldAdjAmount THEN BEGIN
-                    TempDtldCustLedgEntry."Amount (LCY)" := AdjAmount;
-                    TempDtldCustLedgEntry."Entry Type" := TempDtldCustLedgEntry."Entry Type"::"Unrealized Gain";
-                    HandleCustDebitCredit(
-                      Amount,"Amount (LCY)",Correction,TempDtldCustLedgEntry."Amount (LCY)");
-                    InsertTempDtldCustomerLedgerEntry;
-                    NewEntryNo := NewEntryNo + 1;
-                    GainsAmount := AdjAmount;
-                    Adjust := TRUE;
-                  END ELSE BEGIN
-                    AdjAmount := AdjAmount + OldAdjAmount;
-                    TempDtldCustLedgEntry."Amount (LCY)" := -OldAdjAmount;
-                    TempDtldCustLedgEntry."Entry Type" := TempDtldCustLedgEntry."Entry Type"::"Unrealized Gain";
-                    HandleCustDebitCredit(
-                      Amount,"Amount (LCY)",Correction,TempDtldCustLedgEntry."Amount (LCY)");
-                    InsertTempDtldCustomerLedgerEntry;
-                    NewEntryNo := NewEntryNo + 1;
-                    AdjExchRateBufIndex :=
-                      AdjExchRateBufferUpdate(
-                        "Currency Code",Customer."Customer Posting Group",
-                        0,0,-OldAdjAmount,-OldAdjAmount,0,DimEntryNo,PostingDate2,Customer."IC Partner Code");
-                    TempDtldCustLedgEntry."Transaction No." := AdjExchRateBufIndex;
-                    ModifyTempDtldCustomerLedgerEntry;
-                    Adjust := FALSE;
-                  END;
+                IF -AdjAmount <= OldAdjAmount THEN BEGIN
+                  TempDtldCustLedgEntry."Amount (LCY)" := AdjAmount;
+                  TempDtldCustLedgEntry."Entry Type" := TempDtldCustLedgEntry."Entry Type"::"Unrealized Gain";
+                  HandleCustDebitCredit(
+                    Amount,"Amount (LCY)",Correction,TempDtldCustLedgEntry."Amount (LCY)");
+                  InsertTempDtldCustomerLedgerEntry;
+                  NewEntryNo := NewEntryNo + 1;
+                  GainsAmount := AdjAmount;
+                  Adjust := TRUE;
+                END ELSE BEGIN
+                  AdjAmount := AdjAmount + OldAdjAmount;
+                  TempDtldCustLedgEntry."Amount (LCY)" := -OldAdjAmount;
+                  TempDtldCustLedgEntry."Entry Type" := TempDtldCustLedgEntry."Entry Type"::"Unrealized Gain";
+                  HandleCustDebitCredit(
+                    Amount,"Amount (LCY)",Correction,TempDtldCustLedgEntry."Amount (LCY)");
+                  InsertTempDtldCustomerLedgerEntry;
+                  NewEntryNo := NewEntryNo + 1;
+                  AdjExchRateBufIndex :=
+                    AdjExchRateBufferUpdate(
+                      "Currency Code",Customer."Customer Posting Group",
+                      0,0,-OldAdjAmount,-OldAdjAmount,0,DimEntryNo,PostingDate2,Customer."IC Partner Code");
+                  TempDtldCustLedgEntry."Transaction No." := AdjExchRateBufIndex;
+                  ModifyTempDtldCustomerLedgerEntry;
+                  Adjust := FALSE;
                 END;
             END;
-          END;
-          IF OldAdjAmount < 0 THEN BEGIN
+          IF OldAdjAmount < 0 THEN
             CASE TRUE OF
               (AdjAmount < 0):
                 BEGIN
@@ -1936,35 +1912,32 @@
                   Adjust := TRUE;
                 END;
               (AdjAmount > 0):
-                BEGIN
-                  IF AdjAmount <= -OldAdjAmount THEN BEGIN
-                    TempDtldCustLedgEntry."Amount (LCY)" := AdjAmount;
-                    TempDtldCustLedgEntry."Entry Type" := TempDtldCustLedgEntry."Entry Type"::"Unrealized Loss";
-                    HandleCustDebitCredit(
-                      Amount,"Amount (LCY)",Correction,TempDtldCustLedgEntry."Amount (LCY)");
-                    InsertTempDtldCustomerLedgerEntry;
-                    NewEntryNo := NewEntryNo + 1;
-                    LossesAmount := AdjAmount;
-                    Adjust := TRUE;
-                  END ELSE BEGIN
-                    AdjAmount := OldAdjAmount + AdjAmount;
-                    TempDtldCustLedgEntry."Amount (LCY)" := -OldAdjAmount;
-                    TempDtldCustLedgEntry."Entry Type" := TempDtldCustLedgEntry."Entry Type"::"Unrealized Loss";
-                    HandleCustDebitCredit(
-                      Amount,"Amount (LCY)",Correction,TempDtldCustLedgEntry."Amount (LCY)");
-                    InsertTempDtldCustomerLedgerEntry;
-                    NewEntryNo := NewEntryNo + 1;
-                    AdjExchRateBufIndex :=
-                      AdjExchRateBufferUpdate(
-                        "Currency Code",Customer."Customer Posting Group",
-                        0,0,-OldAdjAmount,0,-OldAdjAmount,DimEntryNo,PostingDate2,Customer."IC Partner Code");
-                    TempDtldCustLedgEntry."Transaction No." := AdjExchRateBufIndex;
-                    ModifyTempDtldCustomerLedgerEntry;
-                    Adjust := FALSE;
-                  END;
+                IF AdjAmount <= -OldAdjAmount THEN BEGIN
+                  TempDtldCustLedgEntry."Amount (LCY)" := AdjAmount;
+                  TempDtldCustLedgEntry."Entry Type" := TempDtldCustLedgEntry."Entry Type"::"Unrealized Loss";
+                  HandleCustDebitCredit(
+                    Amount,"Amount (LCY)",Correction,TempDtldCustLedgEntry."Amount (LCY)");
+                  InsertTempDtldCustomerLedgerEntry;
+                  NewEntryNo := NewEntryNo + 1;
+                  LossesAmount := AdjAmount;
+                  Adjust := TRUE;
+                END ELSE BEGIN
+                  AdjAmount := OldAdjAmount + AdjAmount;
+                  TempDtldCustLedgEntry."Amount (LCY)" := -OldAdjAmount;
+                  TempDtldCustLedgEntry."Entry Type" := TempDtldCustLedgEntry."Entry Type"::"Unrealized Loss";
+                  HandleCustDebitCredit(
+                    Amount,"Amount (LCY)",Correction,TempDtldCustLedgEntry."Amount (LCY)");
+                  InsertTempDtldCustomerLedgerEntry;
+                  NewEntryNo := NewEntryNo + 1;
+                  AdjExchRateBufIndex :=
+                    AdjExchRateBufferUpdate(
+                      "Currency Code",Customer."Customer Posting Group",
+                      0,0,-OldAdjAmount,0,-OldAdjAmount,DimEntryNo,PostingDate2,Customer."IC Partner Code");
+                  TempDtldCustLedgEntry."Transaction No." := AdjExchRateBufIndex;
+                  ModifyTempDtldCustomerLedgerEntry;
+                  Adjust := FALSE;
                 END;
             END;
-          END;
           IF NOT Adjust THEN BEGIN
             TempDtldCustLedgEntry."Amount (LCY)" := AdjAmount;
             HandleCustDebitCredit(Amount,"Amount (LCY)",Correction,TempDtldCustLedgEntry."Amount (LCY)");
@@ -1973,13 +1946,12 @@
               TempDtldCustLedgEntry."Entry Type" := TempDtldCustLedgEntry."Entry Type"::"Unrealized Loss";
               GainsAmount := 0;
               LossesAmount := AdjAmount;
-            END ELSE BEGIN
+            END ELSE
               IF AdjAmount > 0 THEN BEGIN
                 TempDtldCustLedgEntry."Entry Type" := TempDtldCustLedgEntry."Entry Type"::"Unrealized Gain";
                 GainsAmount := AdjAmount;
                 LossesAmount := 0;
               END;
-            END;
             InsertTempDtldCustomerLedgerEntry;
             NewEntryNo := NewEntryNo + 1;
           END;
@@ -1997,6 +1969,7 @@
       END;
     END;
 
+    [Internal]
     PROCEDURE AdjustVendorLedgerEntry@24(VendLedgerEntry@1001 : Record 25;PostingDate2@1000 : Date;Application@1140000 : Boolean);
     VAR
       DimSetEntry@1006 : Record 480;
@@ -2073,7 +2046,7 @@
             ("Debit Amount (LCY)" < 0) OR
             ("Credit Amount (LCY)" < 0);
 
-          IF OldAdjAmount > 0 THEN BEGIN
+          IF OldAdjAmount > 0 THEN
             CASE TRUE OF
               (AdjAmount > 0):
                 BEGIN
@@ -2086,36 +2059,33 @@
                   Adjust := TRUE;
                 END;
               (AdjAmount < 0):
-                BEGIN
-                  IF -AdjAmount <= OldAdjAmount THEN BEGIN
-                    TempDtldVendLedgEntry."Amount (LCY)" := AdjAmount;
-                    TempDtldVendLedgEntry."Entry Type" := TempDtldVendLedgEntry."Entry Type"::"Unrealized Gain";
-                    HandleVendDebitCredit(
-                      Amount,"Amount (LCY)",Correction,TempDtldVendLedgEntry."Amount (LCY)");
-                    InsertTempDtldVendorLedgerEntry;
-                    NewEntryNo := NewEntryNo + 1;
-                    GainsAmount := AdjAmount;
-                    Adjust := TRUE;
-                  END ELSE BEGIN
-                    AdjAmount := AdjAmount + OldAdjAmount;
-                    TempDtldVendLedgEntry."Amount (LCY)" := -OldAdjAmount;
-                    TempDtldVendLedgEntry."Entry Type" := TempDtldVendLedgEntry."Entry Type"::"Unrealized Gain";
-                    HandleVendDebitCredit(
-                      Amount,"Amount (LCY)",Correction,TempDtldVendLedgEntry."Amount (LCY)");
-                    InsertTempDtldVendorLedgerEntry;
-                    NewEntryNo := NewEntryNo + 1;
-                    AdjExchRateBufIndex :=
-                      AdjExchRateBufferUpdate(
-                        "Currency Code",Vendor."Vendor Posting Group",
-                        0,0,-OldAdjAmount,-OldAdjAmount,0,DimEntryNo,PostingDate2,Vendor."IC Partner Code");
-                    TempDtldVendLedgEntry."Transaction No." := AdjExchRateBufIndex;
-                    ModifyTempDtldVendorLedgerEntry;
-                    Adjust := FALSE;
-                  END;
+                IF -AdjAmount <= OldAdjAmount THEN BEGIN
+                  TempDtldVendLedgEntry."Amount (LCY)" := AdjAmount;
+                  TempDtldVendLedgEntry."Entry Type" := TempDtldVendLedgEntry."Entry Type"::"Unrealized Gain";
+                  HandleVendDebitCredit(
+                    Amount,"Amount (LCY)",Correction,TempDtldVendLedgEntry."Amount (LCY)");
+                  InsertTempDtldVendorLedgerEntry;
+                  NewEntryNo := NewEntryNo + 1;
+                  GainsAmount := AdjAmount;
+                  Adjust := TRUE;
+                END ELSE BEGIN
+                  AdjAmount := AdjAmount + OldAdjAmount;
+                  TempDtldVendLedgEntry."Amount (LCY)" := -OldAdjAmount;
+                  TempDtldVendLedgEntry."Entry Type" := TempDtldVendLedgEntry."Entry Type"::"Unrealized Gain";
+                  HandleVendDebitCredit(
+                    Amount,"Amount (LCY)",Correction,TempDtldVendLedgEntry."Amount (LCY)");
+                  InsertTempDtldVendorLedgerEntry;
+                  NewEntryNo := NewEntryNo + 1;
+                  AdjExchRateBufIndex :=
+                    AdjExchRateBufferUpdate(
+                      "Currency Code",Vendor."Vendor Posting Group",
+                      0,0,-OldAdjAmount,-OldAdjAmount,0,DimEntryNo,PostingDate2,Vendor."IC Partner Code");
+                  TempDtldVendLedgEntry."Transaction No." := AdjExchRateBufIndex;
+                  ModifyTempDtldVendorLedgerEntry;
+                  Adjust := FALSE;
                 END;
             END;
-          END;
-          IF OldAdjAmount < 0 THEN BEGIN
+          IF OldAdjAmount < 0 THEN
             CASE TRUE OF
               (AdjAmount < 0):
                 BEGIN
@@ -2128,35 +2098,32 @@
                   Adjust := TRUE;
                 END;
               (AdjAmount > 0):
-                BEGIN
-                  IF AdjAmount <= -OldAdjAmount THEN BEGIN
-                    TempDtldVendLedgEntry."Amount (LCY)" := AdjAmount;
-                    TempDtldVendLedgEntry."Entry Type" := TempDtldVendLedgEntry."Entry Type"::"Unrealized Loss";
-                    HandleVendDebitCredit(
-                      Amount,"Amount (LCY)",Correction,TempDtldVendLedgEntry."Amount (LCY)");
-                    InsertTempDtldVendorLedgerEntry;
-                    NewEntryNo := NewEntryNo + 1;
-                    LossesAmount := AdjAmount;
-                    Adjust := TRUE;
-                  END ELSE BEGIN
-                    AdjAmount := OldAdjAmount + AdjAmount;
-                    TempDtldVendLedgEntry."Amount (LCY)" := -OldAdjAmount;
-                    TempDtldVendLedgEntry."Entry Type" := TempDtldVendLedgEntry."Entry Type"::"Unrealized Loss";
-                    HandleVendDebitCredit(
-                      Amount,"Amount (LCY)",Correction,TempDtldVendLedgEntry."Amount (LCY)");
-                    InsertTempDtldVendorLedgerEntry;
-                    NewEntryNo := NewEntryNo + 1;
-                    AdjExchRateBufIndex :=
-                      AdjExchRateBufferUpdate(
-                        "Currency Code",Vendor."Vendor Posting Group",
-                        0,0,-OldAdjAmount,0,-OldAdjAmount,DimEntryNo,PostingDate2,Vendor."IC Partner Code");
-                    TempDtldVendLedgEntry."Transaction No." := AdjExchRateBufIndex;
-                    ModifyTempDtldVendorLedgerEntry;
-                    Adjust := FALSE;
-                  END;
+                IF AdjAmount <= -OldAdjAmount THEN BEGIN
+                  TempDtldVendLedgEntry."Amount (LCY)" := AdjAmount;
+                  TempDtldVendLedgEntry."Entry Type" := TempDtldVendLedgEntry."Entry Type"::"Unrealized Loss";
+                  HandleVendDebitCredit(
+                    Amount,"Amount (LCY)",Correction,TempDtldVendLedgEntry."Amount (LCY)");
+                  InsertTempDtldVendorLedgerEntry;
+                  NewEntryNo := NewEntryNo + 1;
+                  LossesAmount := AdjAmount;
+                  Adjust := TRUE;
+                END ELSE BEGIN
+                  AdjAmount := OldAdjAmount + AdjAmount;
+                  TempDtldVendLedgEntry."Amount (LCY)" := -OldAdjAmount;
+                  TempDtldVendLedgEntry."Entry Type" := TempDtldVendLedgEntry."Entry Type"::"Unrealized Loss";
+                  HandleVendDebitCredit(
+                    Amount,"Amount (LCY)",Correction,TempDtldVendLedgEntry."Amount (LCY)");
+                  InsertTempDtldVendorLedgerEntry;
+                  NewEntryNo := NewEntryNo + 1;
+                  AdjExchRateBufIndex :=
+                    AdjExchRateBufferUpdate(
+                      "Currency Code",Vendor."Vendor Posting Group",
+                      0,0,-OldAdjAmount,0,-OldAdjAmount,DimEntryNo,PostingDate2,Vendor."IC Partner Code");
+                  TempDtldVendLedgEntry."Transaction No." := AdjExchRateBufIndex;
+                  ModifyTempDtldVendorLedgerEntry;
+                  Adjust := FALSE;
                 END;
             END;
-          END;
 
           IF NOT Adjust THEN BEGIN
             TempDtldVendLedgEntry."Amount (LCY)" := AdjAmount;
@@ -2166,13 +2133,12 @@
               TempDtldVendLedgEntry."Entry Type" := TempDtldVendLedgEntry."Entry Type"::"Unrealized Loss";
               GainsAmount := 0;
               LossesAmount := AdjAmount;
-            END ELSE BEGIN
+            END ELSE
               IF AdjAmount > 0 THEN BEGIN
                 TempDtldVendLedgEntry."Entry Type" := TempDtldVendLedgEntry."Entry Type"::"Unrealized Gain";
                 GainsAmount := AdjAmount;
                 LossesAmount := 0;
               END;
-            END;
             InsertTempDtldVendorLedgerEntry;
             NewEntryNo := NewEntryNo + 1;
           END;
@@ -2342,21 +2308,12 @@
     END;
 
     BEGIN
-    {
-      -----------------------------------------------------
-      (c) gbedv, OPplus, All rights reserved
-
-      No.  Date       changed
-      -----------------------------------------------------
-      EA   12.03.15   Extended Application
-      -----------------------------------------------------
-    }
     END.
   }
   RDLDATA
   {
     <?xml version="1.0" encoding="utf-8"?>
-<Report xmlns:rd="http://schemas.microsoft.com/SQLServer/reporting/reportdesigner" xmlns="http://schemas.microsoft.com/sqlserver/reporting/2010/01/reportdefinition">
+<Report xmlns="http://schemas.microsoft.com/sqlserver/reporting/2016/01/reportdefinition" xmlns:rd="http://schemas.microsoft.com/SQLServer/reporting/reportdesigner">
   <AutoRefresh>0</AutoRefresh>
   <DataSources>
     <DataSource Name="DataSource">
@@ -6657,6 +6614,99 @@
       <Prompt>DueDateCaption</Prompt>
     </ReportParameter>
   </ReportParameters>
+  <ReportParametersLayout>
+    <GridLayoutDefinition>
+      <NumberOfColumns>1</NumberOfColumns>
+      <NumberOfRows>17</NumberOfRows>
+      <CellDefinitions>
+        <CellDefinition>
+          <ColumnIndex>0</ColumnIndex>
+          <RowIndex>0</RowIndex>
+          <ParameterName>No_BankAccCaption</ParameterName>
+        </CellDefinition>
+        <CellDefinition>
+          <ColumnIndex>0</ColumnIndex>
+          <RowIndex>1</RowIndex>
+          <ParameterName>CurrCode_BankAccCaption</ParameterName>
+        </CellDefinition>
+        <CellDefinition>
+          <ColumnIndex>0</ColumnIndex>
+          <RowIndex>2</RowIndex>
+          <ParameterName>BalanceatDate_BankAccCaption</ParameterName>
+        </CellDefinition>
+        <CellDefinition>
+          <ColumnIndex>0</ColumnIndex>
+          <RowIndex>3</RowIndex>
+          <ParameterName>RelAdjmtExchRateAmtCaption</ParameterName>
+        </CellDefinition>
+        <CellDefinition>
+          <ColumnIndex>0</ColumnIndex>
+          <RowIndex>4</RowIndex>
+          <ParameterName>AdjustmentExchRateAmtCaption</ParameterName>
+        </CellDefinition>
+        <CellDefinition>
+          <ColumnIndex>0</ColumnIndex>
+          <RowIndex>5</RowIndex>
+          <ParameterName>RelationalCurrencyCodeCaption</ParameterName>
+        </CellDefinition>
+        <CellDefinition>
+          <ColumnIndex>0</ColumnIndex>
+          <RowIndex>6</RowIndex>
+          <ParameterName>AdjAmountCaption</ParameterName>
+        </CellDefinition>
+        <CellDefinition>
+          <ColumnIndex>0</ColumnIndex>
+          <RowIndex>7</RowIndex>
+          <ParameterName>RemainingAmtLCYCaption</ParameterName>
+        </CellDefinition>
+        <CellDefinition>
+          <ColumnIndex>0</ColumnIndex>
+          <RowIndex>8</RowIndex>
+          <ParameterName>OriginalAmtLCYCaption</ParameterName>
+        </CellDefinition>
+        <CellDefinition>
+          <ColumnIndex>0</ColumnIndex>
+          <RowIndex>9</RowIndex>
+          <ParameterName>RemainingAmountCaption</ParameterName>
+        </CellDefinition>
+        <CellDefinition>
+          <ColumnIndex>0</ColumnIndex>
+          <RowIndex>10</RowIndex>
+          <ParameterName>AmountCaption</ParameterName>
+        </CellDefinition>
+        <CellDefinition>
+          <ColumnIndex>0</ColumnIndex>
+          <RowIndex>11</RowIndex>
+          <ParameterName>CurrencyCodeCaption</ParameterName>
+        </CellDefinition>
+        <CellDefinition>
+          <ColumnIndex>0</ColumnIndex>
+          <RowIndex>12</RowIndex>
+          <ParameterName>DocumentNoCaption</ParameterName>
+        </CellDefinition>
+        <CellDefinition>
+          <ColumnIndex>0</ColumnIndex>
+          <RowIndex>13</RowIndex>
+          <ParameterName>DocumentTypeCaption</ParameterName>
+        </CellDefinition>
+        <CellDefinition>
+          <ColumnIndex>0</ColumnIndex>
+          <RowIndex>14</RowIndex>
+          <ParameterName>PostingDateCaption</ParameterName>
+        </CellDefinition>
+        <CellDefinition>
+          <ColumnIndex>0</ColumnIndex>
+          <RowIndex>15</RowIndex>
+          <ParameterName>EntryNoCaption</ParameterName>
+        </CellDefinition>
+        <CellDefinition>
+          <ColumnIndex>0</ColumnIndex>
+          <RowIndex>16</RowIndex>
+          <ParameterName>DueDateCaption</ParameterName>
+        </CellDefinition>
+      </CellDefinitions>
+    </GridLayoutDefinition>
+  </ReportParametersLayout>
   <Code>Public Function BlankZero(ByVal Value As Decimal)
     if Value = 0 then
         Return ""

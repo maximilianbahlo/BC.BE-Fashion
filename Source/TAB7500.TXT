@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=27.10.17;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00.00.18976;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -101,6 +101,7 @@
       ChangeUsedAttributeUoMQst@1003 : TextConst 'DEU=Dieses Artikelattribut wurde mindestens einem Artikel zugewiesen.\\Möchten Sie die Einheit wirklich ändern?;ENU=This item attribute has been assigned to at least one item.\\Are you sure you want to change its unit of measure?';
       ChangeToOptionQst@1006 : TextConst 'DEU=Vordefinierte Werte können nur für Artikelattribute vom Typ ''Option'' definiert werden.\\Möchten Sie den Typ dieses Artikelattributs in ''Option'' ändern?;ENU=Predefined values can be defined only for item attributes of type Option.\\Do you want to change the type of this item attribute to Option?';
 
+    [External]
     PROCEDURE GetTranslatedName@3(LanguageID@1000 : Integer) : Text[250];
     VAR
       Language@1001 : Record 8;
@@ -113,6 +114,7 @@
       EXIT(Name);
     END;
 
+    [External]
     PROCEDURE GetNameInCurrentLanguage@4() : Text[250];
     BEGIN
       EXIT(GetTranslatedName(GLOBALLANGUAGE));
@@ -129,6 +131,7 @@
         END;
     END;
 
+    [External]
     PROCEDURE GetValues@1() Values : Text;
     VAR
       ItemAttributeValue@1000 : Record 7501;
@@ -144,6 +147,7 @@
         UNTIL ItemAttributeValue.NEXT = 0;
     END;
 
+    [External]
     PROCEDURE HasBeenUsed@8() : Boolean;
     VAR
       ItemAttributeValueMapping@1000 : Record 7505;
@@ -152,6 +156,7 @@
       EXIT(NOT ItemAttributeValueMapping.ISEMPTY);
     END;
 
+    [External]
     PROCEDURE RemoveUnusedArbitraryValues@9();
     VAR
       ItemAttributeValue@1000 : Record 7501;
@@ -167,6 +172,7 @@
         UNTIL ItemAttributeValue.NEXT = 0;
     END;
 
+    [External]
     PROCEDURE OpenItemAttributeValues@2();
     VAR
       ItemAttributeValue@1000 : Record 7501;

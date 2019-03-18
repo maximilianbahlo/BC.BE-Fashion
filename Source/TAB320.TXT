@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -41,7 +41,7 @@
     { 6   ;   ;Date Filter         ;Date          ;FieldClass=FlowFilter;
                                                    CaptionML=[DEU=Datumsfilter;
                                                               ENU=Date Filter] }
-    { 7   ;   ;Tax Group Filter    ;Code10        ;FieldClass=FlowFilter;
+    { 7   ;   ;Tax Group Filter    ;Code20        ;FieldClass=FlowFilter;
                                                    TableRelation="Tax Group";
                                                    CaptionML=[DEU=Steuergruppenfilter;
                                                               ENU=Tax Group Filter] }
@@ -101,6 +101,7 @@
       GLSetup@1000 : Record 98;
       TaxDetail@1001 : Record 322;
 
+    [External]
     PROCEDURE GetSalesAccount@4(Unrealized@1000 : Boolean) : Code[20];
     BEGIN
       IF Unrealized THEN BEGIN
@@ -111,6 +112,7 @@
       EXIT("Tax Account (Sales)");
     END;
 
+    [External]
     PROCEDURE GetPurchAccount@5(Unrealized@1000 : Boolean) : Code[20];
     BEGIN
       IF Unrealized THEN BEGIN
@@ -121,6 +123,7 @@
       EXIT("Tax Account (Purchases)");
     END;
 
+    [External]
     PROCEDURE GetRevChargeAccount@6(Unrealized@1000 : Boolean) : Code[20];
     BEGIN
       IF Unrealized THEN BEGIN
@@ -131,6 +134,7 @@
       EXIT("Reverse Charge (Purchases)");
     END;
 
+    [External]
     PROCEDURE CreateTaxJurisdiction@7(NewJurisdictionCode@1000 : Code[10]);
     BEGIN
       INIT;
@@ -193,6 +197,16 @@
 
       TaxDetail.SETRANGE("Tax Jurisdiction Code",Code);
       TaxDetail.DELETEALL;
+    END;
+
+    PROCEDURE GetDescriptionInCurrentLanguage@9() : Text[50];
+    VAR
+      TaxJurisdictionTranslation@1001 : Record 327;
+      Language@1002 : Record 8;
+    BEGIN
+      IF TaxJurisdictionTranslation.GET(Code,Language.GetUserLanguage) THEN
+        EXIT(TaxJurisdictionTranslation.Description);
+      EXIT(Description);
     END;
 
     BEGIN

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=15.09.15;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW19.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -43,6 +43,8 @@
                                                    OptionCaptionML=[DEU=Bidirektional,AnIntegrationstabelle,AusIntegrationstabelle;
                                                                     ENU=Bidirectional,ToIntegrationTable,FromIntegrationTable];
                                                    OptionString=Bidirectional,ToIntegrationTable,FromIntegrationTable }
+    { 13  ;   ;Job Queue Log Entry No.;Integer    ;CaptionML=[DEU=Nr. des Aufgabenwarteschlangen-Protokolleintrags;
+                                                              ENU=Job Queue Log Entry No.] }
   }
   KEYS
   {
@@ -57,6 +59,7 @@
     VAR
       DeleteEntriesQst@1000 : TextConst '@@@="%1 = Integration Synch. Job caption";DEU=Möchten Sie die %1 Posten wirklich löschen?;ENU=Are you sure that you want to delete the %1 entries?';
 
+    [External]
     PROCEDURE DeleteEntries@2(DaysOld@1000 : Integer);
     VAR
       IntegrationSynchJobErrors@1001 : Record 5339;
@@ -67,6 +70,43 @@
       SETFILTER("Finish Date/Time",'<=%1',CREATEDATETIME(TODAY - DaysOld,TIME));
       DELETEALL;
       SETRANGE("Finish Date/Time");
+    END;
+
+    [External]
+    PROCEDURE GetErrorForRecordID@1(RecID@1000 : RecordID) : Text;
+    VAR
+      IntegrationSynchJobErrors@1001 : Record 5339;
+    BEGIN
+      IF NOT ISNULLGUID(ID) THEN
+        IntegrationSynchJobErrors.SETRANGE("Integration Synch. Job ID",ID);
+      CASE "Synch. Direction" OF
+        "Synch. Direction"::ToIntegrationTable:
+          IntegrationSynchJobErrors.SETRANGE("Source Record ID",RecID);
+        "Synch. Direction"::FromIntegrationTable:
+          IntegrationSynchJobErrors.SETRANGE("Destination Record ID",RecID);
+      END;
+      IF IntegrationSynchJobErrors.FINDLAST THEN
+        EXIT(IntegrationSynchJobErrors.Message);
+      EXIT('');
+    END;
+
+    [External]
+    PROCEDURE AreAllRecordsFailed@3() : Boolean;
+    BEGIN
+      EXIT(
+        (Deleted = 0) AND (Inserted = 0) AND (Modified = 0) AND
+        (Unchanged = 0) AND (Skipped = 0) AND (Failed <> 0));
+    END;
+
+    [External]
+    PROCEDURE HaveJobsBeenIdle@4(JobQueueLogEntryNo@1000 : Integer) : Boolean;
+    BEGIN
+      RESET;
+      SETRANGE("Job Queue Log Entry No.",JobQueueLogEntryNo);
+      IF NOT ISEMPTY THEN BEGIN
+        CALCSUMS(Inserted,Modified,Deleted,Failed);
+        EXIT(Inserted + Modified + Deleted + Failed = 0);
+      END;
     END;
 
     BEGIN

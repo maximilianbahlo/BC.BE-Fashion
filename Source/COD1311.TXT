@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -15,20 +15,25 @@
   CODE
   {
 
-    PROCEDURE CalcOverdueSalesInvoiceAmount@11() Amount : Decimal;
+    [External]
+    PROCEDURE CalcOverdueSalesInvoiceAmount@11(CalledFromWebService@1002 : Boolean) Amount : Decimal;
     VAR
       CustLedgerEntry@1001 : Record 21;
       CustLedgEntryRemainAmtQuery@1000 : Query 21 SECURITYFILTERING(Filtered);
     BEGIN
       CustLedgEntryRemainAmtQuery.SETRANGE(Document_Type,CustLedgerEntry."Document Type"::Invoice);
       CustLedgEntryRemainAmtQuery.SETRANGE(IsOpen,TRUE);
-      CustLedgEntryRemainAmtQuery.SETFILTER(Due_Date,'<%1',WORKDATE);
+      IF CalledFromWebService THEN
+        CustLedgEntryRemainAmtQuery.SETFILTER(Due_Date,'<%1',TODAY)
+      ELSE
+        CustLedgEntryRemainAmtQuery.SETFILTER(Due_Date,'<%1',WORKDATE);
       CustLedgEntryRemainAmtQuery.OPEN;
 
       IF CustLedgEntryRemainAmtQuery.READ THEN
         Amount := CustLedgEntryRemainAmtQuery.Sum_Remaining_Amt_LCY;
     END;
 
+    [External]
     PROCEDURE DrillDownCalcOverdueSalesInvoiceAmount@31();
     VAR
       CustLedgerEntry@1000 : Record 21;
@@ -43,20 +48,25 @@
       PAGE.RUN(PAGE::"Customer Ledger Entries",CustLedgerEntry);
     END;
 
-    PROCEDURE CalcOverduePurchaseInvoiceAmount@8() Amount : Decimal;
+    [External]
+    PROCEDURE CalcOverduePurchaseInvoiceAmount@8(CalledFromWebService@1002 : Boolean) Amount : Decimal;
     VAR
       VendorLedgerEntry@1000 : Record 25;
       VendLedgEntryRemainAmtQuery@1001 : Query 25 SECURITYFILTERING(Filtered);
     BEGIN
       VendLedgEntryRemainAmtQuery.SETRANGE(Document_Type,VendorLedgerEntry."Document Type"::Invoice);
       VendLedgEntryRemainAmtQuery.SETRANGE(IsOpen,TRUE);
-      VendLedgEntryRemainAmtQuery.SETFILTER(Due_Date,'<%1',WORKDATE);
+      IF CalledFromWebService THEN
+        VendLedgEntryRemainAmtQuery.SETFILTER(Due_Date,'<%1',TODAY)
+      ELSE
+        VendLedgEntryRemainAmtQuery.SETFILTER(Due_Date,'<%1',WORKDATE);
       VendLedgEntryRemainAmtQuery.OPEN;
 
       IF VendLedgEntryRemainAmtQuery.READ THEN
         Amount := ABS(VendLedgEntryRemainAmtQuery.Sum_Remaining_Amt_LCY);
     END;
 
+    [External]
     PROCEDURE DrillDownOverduePurchaseInvoiceAmount@30();
     VAR
       VendorLedgerEntry@1000 : Record 25;
@@ -70,28 +80,36 @@
       PAGE.RUN(PAGE::"Vendor Ledger Entries",VendorLedgerEntry);
     END;
 
-    PROCEDURE CalcSalesThisMonthAmount@4() Amount : Decimal;
+    [External]
+    PROCEDURE CalcSalesThisMonthAmount@4(CalledFromWebService@1000 : Boolean) Amount : Decimal;
     VAR
       CustLedgerEntry@1001 : Record 21;
       CustLedgEntrySales@1002 : Query 1310 SECURITYFILTERING(Filtered);
     BEGIN
-      CustLedgEntrySales.SETRANGE(Document_Type,CustLedgerEntry."Document Type"::Invoice);
-      CustLedgEntrySales.SETRANGE(Posting_Date,CALCDATE('<-CM>',WORKDATE),WORKDATE);
+      CustLedgEntrySales.SETFILTER(Document_Type,'%1|%2',
+        CustLedgerEntry."Document Type"::Invoice,CustLedgerEntry."Document Type"::"Credit Memo");
+      IF CalledFromWebService THEN
+        CustLedgEntrySales.SETRANGE(Posting_Date,CALCDATE('<-CM>',TODAY),TODAY)
+      ELSE
+        CustLedgEntrySales.SETRANGE(Posting_Date,CALCDATE('<-CM>',WORKDATE),WORKDATE);
       CustLedgEntrySales.OPEN;
 
       IF CustLedgEntrySales.READ THEN
         Amount := CustLedgEntrySales.Sum_Sales_LCY;
     END;
 
+    [External]
     PROCEDURE DrillDownSalesThisMonth@29();
     VAR
       CustLedgerEntry@1000 : Record 21;
     BEGIN
-      CustLedgerEntry.SETRANGE("Document Type",CustLedgerEntry."Document Type"::Invoice);
+      CustLedgerEntry.SETFILTER("Document Type",'%1|%2',
+        CustLedgerEntry."Document Type"::Invoice,CustLedgerEntry."Document Type"::"Credit Memo");
       CustLedgerEntry.SETRANGE("Posting Date",CALCDATE('<-CM>',WORKDATE),WORKDATE);
       PAGE.RUN(PAGE::"Customer Ledger Entries",CustLedgerEntry);
     END;
 
+    [External]
     PROCEDURE CalcSalesYTD@18() Amount : Decimal;
     VAR
       AccountingPeriod@1002 : Record 50;
@@ -104,6 +122,7 @@
         Amount := CustLedgEntrySales.Sum_Sales_LCY;
     END;
 
+    [External]
     PROCEDURE CalcTop10CustomerSalesYTD@14() Amount : Decimal;
     VAR
       AccountingPeriod@1001 : Record 50;
@@ -117,6 +136,7 @@
         Amount += Top10CustomerSales.Sum_Sales_LCY;
     END;
 
+    [External]
     PROCEDURE CalcTop10CustomerSalesRatioYTD@7() Amount : Decimal;
     VAR
       TotalSales@1000 : Decimal;
@@ -127,6 +147,7 @@
         Amount := CalcTop10CustomerSalesYTD / TotalSales;
     END;
 
+    [External]
     PROCEDURE CalcAverageCollectionDays@3() AverageDays : Decimal;
     VAR
       CustLedgerEntry@1001 : Record 21;
@@ -144,13 +165,13 @@
       END
     END;
 
+    [External]
     PROCEDURE CalcUninvoicedBookings@2() : Integer;
     VAR
       TempBookingItem@1000 : TEMPORARY Record 6707;
       BookingManager@1001 : Codeunit 6721;
     BEGIN
       BookingManager.GetBookingItems(TempBookingItem);
-      TempBookingItem.SETRANGE(Invoiced,FALSE);
       EXIT(TempBookingItem.COUNT);
     END;
 
@@ -160,6 +181,33 @@
       CustLedgerEntry.SETRANGE(Open,FALSE);
       CustLedgerEntry.SETRANGE("Posting Date",CALCDATE('<CM-3M>',WORKDATE),WORKDATE);
       CustLedgerEntry.SETRANGE("Closed at Date",CALCDATE('<CM-3M>',WORKDATE),WORKDATE);
+    END;
+
+    [External]
+    PROCEDURE CalcCashAccountsBalances@5() CashAccountBalance : Decimal;
+    VAR
+      GLAccount@1000 : Record 15;
+    BEGIN
+      GLAccount.SETRANGE("Account Category",GLAccount."Account Category"::Assets);
+      GLAccount.SETRANGE("Account Type",GLAccount."Account Type"::Posting);
+      GLAccount.SETRANGE("Account Subcategory Entry No.",3);
+      IF GLAccount.FINDSET THEN BEGIN
+        REPEAT
+          GLAccount.CALCFIELDS(Balance);
+          CashAccountBalance += GLAccount.Balance;
+        UNTIL GLAccount.NEXT = 0;
+      END;
+    END;
+
+    [External]
+    PROCEDURE DrillDownCalcCashAccountsBalances@6();
+    VAR
+      GLAccount@1000 : Record 15;
+    BEGIN
+      GLAccount.SETRANGE("Account Category",GLAccount."Account Category"::Assets);
+      GLAccount.SETRANGE("Account Type",GLAccount."Account Type"::Posting);
+      GLAccount.SETRANGE("Account Subcategory Entry No.",3);
+      PAGE.RUN(PAGE::"Chart of Accounts",GLAccount);
     END;
 
     BEGIN

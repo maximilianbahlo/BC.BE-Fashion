@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=26.09.17;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00.00.18609;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -17,23 +17,13 @@
     SourceTableTemporary=Yes;
     PromotedActionCategoriesML=[DEU=Neu,Vorgang,Bericht,In Rechnung stellen;
                                 ENU=New,Process,Report,Invoicing];
-    OnInit=VAR
-             BookingManager@1000 : Codeunit 6721;
-           BEGIN
-             IF ISEMPTY THEN BEGIN
-               BookingManager.GetBookingItems(Rec);
-               SETRANGE(Invoiced,FALSE);
-               CurrPage.UPDATE;
-             END;
-           END;
-
     OnAfterGetRecord=VAR
-                       InvoicedBookingItem@1001 : Record 1638;
+                       OutlookSynchTypeConv@1000 : Codeunit 5302;
                      BEGIN
-                       IF InvoicedBookingItem.GET("Item ID") THEN
-                         InvoiceNo := InvoicedBookingItem."Document No."
-                       ELSE
-                         InvoiceNo := '';
+                       StartDate := OutlookSynchTypeConv.UTC2LocalDT(GetStartDate);
+                       CustomerName := "Customer Name";
+                       IF CustomerName = '' THEN
+                         CustomerName := NoCustomerSelectedTxt;
                      END;
 
     ActionList=ACTIONS
@@ -52,15 +42,22 @@
                       PromotedCategory=Category4;
                       Scope=Repeater;
                       OnAction=VAR
+                                 TempBookingItem@1001 : TEMPORARY Record 6707;
                                  SalesHeader@1000 : Record 36;
+                                 CountCust@1004 : Integer;
                                BEGIN
                                  IF NOT ActionAllowed THEN
                                    EXIT;
 
-                                 CreateSalesHeader(SalesHeader,Rec);
-                                 CreateSalesLine(SalesHeader,Rec);
-                                 COMMIT;
-                                 PAGE.RUN(PAGE::"Sales Invoice",SalesHeader);
+                                 GetSelectedRecords(TempBookingItem);
+
+                                 IF TempBookingItem.FINDSET THEN
+                                   REPEAT
+                                     IF InvoiceItemsForCustomer(TempBookingItem,SalesHeader) THEN
+                                       CountCust += 1;
+                                   UNTIL TempBookingItem.NEXT = 0;
+
+                                 OutputAction(CountCust,SalesHeader);
                                END;
                                 }
       { 11      ;1   ;Action    ;
@@ -79,17 +76,8 @@
                                  IF NOT ActionAllowed THEN
                                    EXIT;
 
-                                 SETRANGE("Customer Email","Customer Email");
-                                 SETRANGE(Invoiced,FALSE);
-                                 IF FINDSET THEN BEGIN
-                                   CreateSalesHeader(SalesHeader,Rec);
-                                   REPEAT
-                                     CreateSalesLine(SalesHeader,Rec);
-                                   UNTIL NEXT = 0;
-                                 END;
-                                 COMMIT;
-                                 SETRANGE("Customer Email");
-                                 PAGE.RUN(PAGE::"Sales Invoice",SalesHeader);
+                                 IF InvoiceItemsForCustomer(Rec,SalesHeader) THEN
+                                   OutputAction(1,SalesHeader);
                                END;
                                 }
       { 4       ;1   ;Action    ;
@@ -104,6 +92,7 @@
                       PromotedCategory=Category4;
                       Scope=Repeater;
                       OnAction=VAR
+                                 BookingItem@1001 : Record 6707;
                                  TempBookingItem@1004 : TEMPORARY Record 6707;
                                  InstructionMgt@1000 : Codeunit 1330;
                                BEGIN
@@ -114,13 +103,47 @@
                                    GetSelectedRecords(TempBookingItem);
                                    IF TempBookingItem.FINDSET THEN
                                      REPEAT
-                                       TempBookingItem.Invoiced := TRUE;
-                                       TempBookingItem.MODIFY;
+                                       BookingItem.GET(TempBookingItem.Id);
+                                       BookingItem."Invoice Status" := BookingItem."Invoice Status"::open;
+                                       BookingItem.MODIFY;
+                                       RemoveFromView(TempBookingItem);
                                      UNTIL TempBookingItem.NEXT = 0;
                                  END;
+
+                                 CurrPage.UPDATE;
                                END;
 
                       Gesture=None }
+      { 12      ;1   ;Action    ;
+                      Name=InvoiceAll;
+                      CaptionML=[DEU=Alle fakturieren;
+                                 ENU=Invoice All];
+                      ToolTipML=[DEU=Erstellen Sie eine neue Verkaufsrechnung für alle nicht fakturierten Buchungen.;
+                                 ENU=Create a new sales invoice for all non-invoiced bookings.];
+                      ApplicationArea=#Basic,#Suite;
+                      Promoted=Yes;
+                      Image=NewSalesInvoice;
+                      PromotedCategory=Category4;
+                      OnAction=VAR
+                                 TempBookingItem@1000 : TEMPORARY Record 6707;
+                                 SalesHeader@1001 : Record 36;
+                                 CountCust@1002 : Integer;
+                               BEGIN
+                                 IF NOT ActionAllowed THEN
+                                   EXIT;
+
+                                 TempBookingItem.COPY(Rec,TRUE);
+
+                                 TempBookingItem.SETFILTER("Customer Name",'<>''''');
+                                 IF TempBookingItem.FINDSET THEN
+                                   REPEAT
+                                     IF InvoiceItemsForCustomer(TempBookingItem,SalesHeader) THEN
+                                       CountCust += 1;
+                                   UNTIL TempBookingItem.NEXT = 0;
+
+                                 OutputAction(CountCust,SalesHeader);
+                               END;
+                                }
     }
   }
   CONTROLS
@@ -133,18 +156,18 @@
                 GroupType=Repeater }
 
     { 7   ;2   ;Field     ;
-                Name=From;
+                CaptionML=[DEU=Startdatum;
+                           ENU=Start Date];
                 ToolTipML=[DEU=Gibt das Startdatum und die Uhrzeit der Buchung an.;
                            ENU=Specifies the start date and time of the booking.];
                 ApplicationArea=#Basic,#Suite;
-                SourceExpr=Start }
+                SourceExpr=StartDate }
 
-    { 6   ;2   ;Field     ;
-                Name=To;
-                ToolTipML=[DEU=Gibt das Enddatum und die Uhrzeit der Buchung an.;
-                           ENU=Specifies the end date and time of the booking.];
+    { 13  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Dauer der Buchung an, die noch nicht fakturiert wurde.;
+                           ENU=Specifies the duration of the booking that is not yet invoiced.];
                 ApplicationArea=#Basic,#Suite;
-                SourceExpr="End" }
+                SourceExpr=Duration }
 
     { 5   ;2   ;Field     ;
                 Name=Customer;
@@ -153,30 +176,28 @@
                 ToolTipML=[DEU=Gibt den Namen des Debitors an, für den die Buchung bestimmt ist.;
                            ENU=Specifies the name of the customer that the booking is for.];
                 ApplicationArea=#Basic,#Suite;
-                SourceExpr="Customer Name" }
+                SourceExpr=CustomerName;
+                OnDrillDown=VAR
+                              Customer@1000 : Record 18;
+                            BEGIN
+                              IF Customer.FindByEmail(Customer,"Customer Email") THEN
+                                PAGE.RUN(PAGE::"Customer Card",Customer);
+                            END;
+                             }
 
     { 3   ;2   ;Field     ;
                 Name=Service;
                 ToolTipML=[DEU=Gibt den Betreff der Buchung an.;
                            ENU=Specifies the subject of the booking.];
                 ApplicationArea=#Basic,#Suite;
-                SourceExpr="Service Name" }
-
-    { 8   ;2   ;Field     ;
-                Name=Invoice No.;
-                CaptionML=[DEU=Rechnungsnr.;
-                           ENU=Invoice No.];
-                ToolTipML=[DEU=Gibt die Rechnung an. Wenn das Feld leer ist, wurde der Debitor für die Buchung nicht fakturiert.;
-                           ENU=Specifies the invoice. If the field is blank, the customer has not been invoiced for the booking.];
-                ApplicationArea=#Basic,#Suite;
-                SourceExpr=InvoiceNo;
+                SourceExpr="Service Name";
                 OnDrillDown=VAR
-                              SalesHeader@1000 : Record 36;
+                              BookingServiceMapping@1000 : Record 6706;
+                              Item@1001 : Record 27;
                             BEGIN
-                              SalesHeader.SETRANGE("No.",InvoiceNo);
-                              SalesHeader.SETRANGE("Document Type",SalesHeader."Document Type"::Invoice);
-                              IF SalesHeader.FINDFIRST THEN
-                                PAGE.RUN(PAGE::"Sales Invoice",SalesHeader);
+                              IF BookingServiceMapping.GET("Service ID") THEN
+                                IF Item.GET(BookingServiceMapping."Item No.") THEN
+                                  PAGE.RUN(PAGE::"Item Card",Item);
                             END;
                              }
 
@@ -184,18 +205,35 @@
   CODE
   {
     VAR
-      InvoiceNo@1001 : Code[20];
-      ConfirmMarkQst@1002 : TextConst 'DEU=Die Buchungen, die Sie als fakturiert markieren, werden aus dieser Ansicht entfernt. Sie können sie in diesem Fenster nicht mehr verwalten. Möchten Sie fortfahren?;ENU=The bookings that you mark as invoiced will be removed from this view. You will no longer be able to manage them in this window. Do you want to continue?';
+      ConfirmMarkQst@1002 : TextConst 'DEU=Die Termine, die Sie als fakturiert markieren, werden aus dieser Ansicht entfernt. Sie können sie in diesem Fenster nicht mehr verwalten. Möchten Sie fortfahren?;ENU=The appointments that you mark as invoiced will be removed from this view. You will no longer be able to manage them in this window. Do you want to continue?';
+      ConfirmSyncQst@1005 : TextConst '@@@=%1 - The name of the service or customer. %2 - short product name;DEU=%1 ist nicht in %2 vorhanden. Möchten Sie Ihre Bookings-Debitoren und -Services jetzt synchronisieren?;ENU=%1 does not exist in %2. Would you like to synchronize your Bookings customers and services now?';
+      InvoicePostQst@1003 : TextConst 'DEU=Verkaufsrechnungen wurden erstellt, aber nicht gebucht oder gesendet. Möchten Sie die Liste der nicht gebuchten Verkaufsrechnungen anzeigen?;ENU=Sales invoices have been created but have not been posted or sent. Would you like to view your list of unposted sales invoices?';
+      AlreadyInvoicedMsg@1000 : TextConst 'DEU=Die ausgewählten Termine wurden bereits fakturiert.;ENU=The selected appointments have already been invoiced.';
+      StartDate@1004 : DateTime;
+      NoCustomerFoundErr@1001 : TextConst '@@@=%1 - Short product name;DEU=Der Debitor wurde nicht in %1 gefunden.;ENU=Could not find the customer in %1.';
+      NoCustomerSelectedTxt@1006 : TextConst '@@@=Indicates that a customer was not selected for the Bookings appointment.;DEU=<Kein Debitor ausgewählt>;ENU=<No customer selected>';
+      CustomerName@1007 : Text;
+      NoCustomerSelectedMsg@1008 : TextConst 'DEU=Um eine Rechnung für die Buchung zu erstellen, muss ein Debitor ausgewählt werden. Wählen Sie einen Debitor für die Buchung in der Bookings-App aus, und öffnen Sie diese Seite erneut.;ENU=A customer must be selected to create an invoice for the booking. Select a customer for the booking in the Bookings app, then re-open this page.';
 
-    LOCAL PROCEDURE CreateSalesHeader@2(VAR SalesHeader@1000 : Record 36;TempBookingItem@1001 : TEMPORARY Record 6707);
+    LOCAL PROCEDURE ActionAllowed@10() Allowed : Boolean;
+    BEGIN
+      Allowed := ("Service Name" <> '') AND NOT ISEMPTY;
+      IF "Customer Name" = '' THEN BEGIN
+        MESSAGE(NoCustomerSelectedMsg);
+        Allowed := FALSE;
+      END;
+    END;
+
+    LOCAL PROCEDURE CreateSalesHeader@2(VAR SalesHeader@1000 : Record 36;VAR BookingItem@1001 : Record 6707);
     VAR
       Customer@1002 : Record 18;
       BookingManager@1003 : Codeunit 6721;
     BEGIN
-      Customer.SETRANGE("E-Mail",TempBookingItem."Customer Email");
-      IF NOT Customer.FINDFIRST THEN BEGIN
-        BookingManager.Synchronize(TempBookingItem);
-        Customer.FINDFIRST;
+      IF NOT Customer.FindByEmail(Customer,BookingItem."Customer Email") THEN BEGIN
+        IF CONFIRM(ConfirmSyncQst,TRUE,BookingItem."Customer Name",PRODUCTNAME.SHORT) THEN
+          BookingManager.Synchronize(BookingItem);
+        IF NOT Customer.FindByEmail(Customer,BookingItem."Customer Email") THEN
+          ERROR(NoCustomerFoundErr,PRODUCTNAME.SHORT);
       END;
 
       SalesHeader.INIT;
@@ -204,17 +242,18 @@
       SalesHeader.INSERT(TRUE);
     END;
 
-    LOCAL PROCEDURE CreateSalesLine@1(SalesHeader@1004 : Record 36;TempBookingItem@1000 : TEMPORARY Record 6707);
+    LOCAL PROCEDURE CreateSalesLine@1(VAR SalesHeader@1004 : Record 36;VAR BookingItem@1000 : Record 6707);
     VAR
+      InvoicedBookingItem@1001 : Record 1638;
       SalesLine@1003 : Record 37;
-      InvoicedBookingItem@1006 : Record 1638;
       BookingServiceMapping@1009 : Record 6706;
       BookingManager@1008 : Codeunit 6721;
       LineNo@1002 : Integer;
     BEGIN
-      IF NOT BookingServiceMapping.GET(TempBookingItem."Service ID") THEN BEGIN
-        BookingManager.Synchronize(TempBookingItem);
-        BookingServiceMapping.GET(TempBookingItem."Service ID");
+      IF NOT BookingServiceMapping.GET(BookingItem."Service ID") THEN BEGIN
+        IF CONFIRM(ConfirmSyncQst,TRUE,BookingItem."Service Name",PRODUCTNAME.SHORT) THEN
+          BookingManager.Synchronize(BookingItem);
+        BookingServiceMapping.GET(BookingItem."Service ID");
       END;
 
       SalesLine.SETRANGE("Document Type",SalesHeader."Document Type"::Invoice);
@@ -225,6 +264,11 @@
         LineNo := 10000;
       CLEAR(SalesLine);
 
+      InvoicedBookingItem.INIT;
+      InvoicedBookingItem."Booking Item ID" := BookingItem.Id;
+      InvoicedBookingItem."Document No." := SalesHeader."No.";
+      InvoicedBookingItem.INSERT(TRUE);
+
       SalesLine.INIT;
       SalesLine.VALIDATE("Document Type",SalesHeader."Document Type"::Invoice);
       SalesLine.VALIDATE("Document No.",SalesHeader."No.");
@@ -232,34 +276,66 @@
       SalesLine.VALIDATE("Sell-to Customer No.",SalesHeader."Sell-to Customer No.");
       SalesLine.VALIDATE(Type,SalesLine.Type::Item);
       SalesLine.VALIDATE("No.",BookingServiceMapping."Item No.");
-      SalesLine.VALIDATE(Quantity,(TempBookingItem."End" - TempBookingItem.Start) / 3600000);
-      SalesLine.VALIDATE("Unit Price",TempBookingItem.Price);
-      SalesLine.VALIDATE(Description,STRSUBSTNO('%1 - %2',TempBookingItem."Service Name",DT2DATE(TempBookingItem.Start)));
-      SalesLine.INSERT(TRUE);
-
-      InvoicedBookingItem.INIT;
-      InvoicedBookingItem."Booking Item ID" := TempBookingItem."Item ID";
-      InvoicedBookingItem."Document No." := SalesHeader."No.";
-      IF NOT InvoicedBookingItem.INSERT THEN
-        InvoicedBookingItem.MODIFY;
+      SalesLine.VALIDATE(Quantity,(BookingItem.GetEndDate - BookingItem.GetStartDate) / 3600000);
+      SalesLine.VALIDATE("Unit Price",BookingItem.Price);
+      SalesLine.VALIDATE(Description,STRSUBSTNO('%1 - %2',BookingItem."Service Name",DT2DATE(BookingItem.GetStartDate)));
+      IF NOT SalesLine.INSERT(TRUE) THEN BEGIN
+        InvoicedBookingItem.DELETE;
+        ERROR(GETLASTERRORTEXT);
+      END;
     END;
 
     LOCAL PROCEDURE GetSelectedRecords@3(VAR TempBookingItem@1000 : TEMPORARY Record 6707);
-    VAR
-      BookingManager@1001 : Codeunit 6721;
     BEGIN
       IF MARKEDONLY THEN BEGIN
         TempBookingItem.COPY(Rec,TRUE);
         TempBookingItem.MARKEDONLY(TRUE);
       END ELSE BEGIN
-        BookingManager.GetBookingItems(TempBookingItem);
+        TempBookingItem.COPY(Rec,TRUE);
         CurrPage.SETSELECTIONFILTER(TempBookingItem);
       END;
     END;
 
-    LOCAL PROCEDURE ActionAllowed@10() Allowed : Boolean;
+    LOCAL PROCEDURE InvoiceItemsForCustomer@12(VAR TempBookingItem@1000 : TEMPORARY Record 6707;VAR SalesHeader@1002 : Record 36) InvoiceCreated : Boolean;
+    VAR
+      NewTempBookingItem@1003 : TEMPORARY Record 6707;
+      InvoicedBookingItem@1001 : Record 1638;
     BEGIN
-      Allowed := ("Service Name" <> '') AND NOT ISEMPTY;
+      NewTempBookingItem.COPY(TempBookingItem,TRUE);
+      IF NOT InvoicedBookingItem.GET(TempBookingItem.Id) THEN BEGIN
+        NewTempBookingItem.SETRANGE("Customer Email",TempBookingItem."Customer Email");
+        NewTempBookingItem.SETRANGE("Invoice Status",NewTempBookingItem."Invoice Status"::draft);
+        NewTempBookingItem.SETFILTER("Invoice No.",'=''''');
+        IF NewTempBookingItem.FINDSET THEN BEGIN
+          CLEAR(SalesHeader);
+          CreateSalesHeader(SalesHeader,NewTempBookingItem);
+          REPEAT
+            IF NOT InvoicedBookingItem.GET(NewTempBookingItem.Id) THEN
+              CreateSalesLine(SalesHeader,NewTempBookingItem);
+            RemoveFromView(NewTempBookingItem);
+          UNTIL NewTempBookingItem.NEXT = 0;
+          InvoiceCreated := TRUE;
+        END;
+      END;
+    END;
+
+    LOCAL PROCEDURE OutputAction@38(CountCust@1000 : Integer;SalesHeader@1002 : Record 36);
+    BEGIN
+      CASE CountCust OF
+        0:
+          MESSAGE(AlreadyInvoicedMsg);
+        1:
+          PAGE.RUN(PAGE::"Sales Invoice",SalesHeader);
+        ELSE
+          IF CONFIRM(InvoicePostQst) THEN
+            PAGE.RUN(PAGE::"Sales Invoice List",SalesHeader);
+      END;
+    END;
+
+    LOCAL PROCEDURE RemoveFromView@4(VAR TempBookingItem@1000 : TEMPORARY Record 6707);
+    BEGIN
+      GET(TempBookingItem.Id);
+      DELETE;
     END;
 
     BEGIN

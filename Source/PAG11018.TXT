@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVDACH10.00;
+    Version List=NAVDACH11.00;
   }
   PROPERTIES
   {
@@ -76,8 +76,8 @@
                 SourceExpr="Return Text" }
 
     { 1140013;2;Field     ;
-                ToolTipML=[DEU=Gibt die dem Posten zugewiesene Nummer an.;
-                           ENU=Specifies the number assigned to the entry.];
+                ToolTipML=[DEU=Gibt die Nummer an, die dem Posten zugeordnet ist.;
+                           ENU=Specifies the number that is assigned to the entry.];
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr="Entry No." }
 

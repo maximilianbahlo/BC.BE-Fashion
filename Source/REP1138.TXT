@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -111,7 +111,7 @@
                SourceExpr=ActPeriodHeading }
 
     { 6   ;1   ;Column  ;CompanyName         ;
-               SourceExpr=COMPANYNAME }
+               SourceExpr=COMPANYPROPERTY.DISPLAYNAME }
 
     { 31  ;1   ;Column  ;ActPct              ;
                DecimalPlaces=1:1;
@@ -242,6 +242,9 @@
                   Name=StartDate;
                   CaptionML=[DEU=Startdatum;
                              ENU=Starting Date];
+                  ToolTipML=[DEU=Gibt das Datum für den Anfang der Periode an, die der Bericht abdecken soll.;
+                             ENU=Specifies the date for the beginning of the period covered by the report.];
+                  ApplicationArea=#Advanced;
                   SourceExpr=StartDate;
                   OnValidate=BEGIN
                                CalcPeriod;
@@ -252,6 +255,9 @@
                   Name=EndDate;
                   CaptionML=[DEU=Enddatum;
                              ENU=Ending Date];
+                  ToolTipML=[DEU=Gibt das Enddatum an.;
+                             ENU=Specifies the end date.];
+                  ApplicationArea=#Advanced;
                   SourceExpr=EndDate }
 
       { 11  ;2   ;Group     ;
@@ -262,18 +268,27 @@
                   Name=YearStartDate;
                   CaptionML=[DEU=Startdatum des Jahres;
                              ENU=Year Starting Date];
+                  ToolTipML=[DEU=Gibt ein Startdatum für das Geschäftsjahr an.;
+                             ENU=Specifies a start date for the fiscal year.];
+                  ApplicationArea=#Advanced;
                   SourceExpr=YearStartDate }
 
       { 9   ;3   ;Field     ;
                   Name=YearEndDate;
                   CaptionML=[DEU=Jahresenddatum;
                              ENU=Year Ending Date];
+                  ToolTipML=[DEU=Gibt ein Enddatum für das Geschäftsjahr an.;
+                             ENU=Specifies an end date for the fiscal year.];
+                  ApplicationArea=#Advanced;
                   SourceExpr=YearEndDate }
 
       { 2   ;2   ;Field     ;
                   Name=OnlyShowAccWithEntries;
                   CaptionML=[DEU=Nur Kostenstellen mit Saldo oder Kostenposten;
                              ENU=Only Cost Centers with Balance or Cost Entries];
+                  ToolTipML=[DEU=Gibt an, dass nur Kostenstellen mit Saldo oder Kostenposten erwünscht sind.;
+                             ENU=Specifies that you only want cost centers with balance or cost entries.];
+                  ApplicationArea=#CostAccounting;
                   SourceExpr=OnlyAccWithEntries }
 
     }
@@ -342,7 +357,7 @@
   RDLDATA
   {
     <?xml version="1.0" encoding="utf-8"?>
-<Report xmlns:rd="http://schemas.microsoft.com/SQLServer/reporting/reportdesigner" xmlns="http://schemas.microsoft.com/sqlserver/reporting/2010/01/reportdefinition">
+<Report xmlns="http://schemas.microsoft.com/sqlserver/reporting/2016/01/reportdefinition" xmlns:rd="http://schemas.microsoft.com/SQLServer/reporting/reportdesigner">
   <AutoRefresh>0</AutoRefresh>
   <DataSources>
     <DataSource Name="DataSource">

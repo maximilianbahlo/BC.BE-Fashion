@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -27,6 +27,7 @@
                                  ENU=Default];
                       ToolTipML=[DEU=Wählt die standardmäßige Darstellungsoption für dieses Diagramm aus.;
                                  ENU=Select the default graphing option for this chart.];
+                      ApplicationArea=#Advanced;
                       OnAction=BEGIN
                                  UpdateChart(DefaultChartType);
                                END;
@@ -36,6 +37,7 @@
                                  ENU=Column];
                       ToolTipML=[DEU=Wählt die Darstellungsoption für Säulen für dieses Diagramm aus.;
                                  ENU=Select the column graphing option for this chart.];
+                      ApplicationArea=#Advanced;
                       OnAction=BEGIN
                                  UpdateChart(ChartType::Column);
                                END;
@@ -45,6 +47,7 @@
                                  ENU=Line];
                       ToolTipML=[DEU=Wählt die Darstellungsoption für Linien für dieses Diagramm aus.;
                                  ENU=Select the line graphing option for this chart.];
+                      ApplicationArea=#Advanced;
                       OnAction=BEGIN
                                  UpdateChart(ChartType::Line);
                                END;
@@ -54,6 +57,7 @@
                                  ENU=Stacked Column];
                       ToolTipML=[DEU=Wählt die Darstellungsoption für gestapelte Säulen für dieses Diagramm aus.;
                                  ENU=Select the stacked column graphing option for this chart.];
+                      ApplicationArea=#Advanced;
                       OnAction=BEGIN
                                  UpdateChart(ChartType::StackedColumn);
                                END;
@@ -63,6 +67,7 @@
                                  ENU=Stacked Area];
                       ToolTipML=[DEU=Wählt die Darstellungsoption für gestapelte Flächen für dieses Diagramm aus.;
                                  ENU=Select the stacked area graphing option for this chart.];
+                      ApplicationArea=#Advanced;
                       OnAction=BEGIN
                                  UpdateChart(ChartType::StackedArea);
                                END;
@@ -109,13 +114,13 @@
       EXIT(ChartType::Column);
     END;
 
-    EVENT Chart@-2::DataPointClicked@1(point@1000 : DotNet "'Microsoft.Dynamics.Nav.Client.BusinessChart.Model, Version=10.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.Client.BusinessChart.BusinessChartDataPoint");
+    EVENT Chart@-2::DataPointClicked@1(point@1000 : DotNet "'Microsoft.Dynamics.Nav.Client.BusinessChart.Model, Version=11.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.Client.BusinessChart.BusinessChartDataPoint");
     BEGIN
       BusChartBuf.SetDrillDownIndexes(point);
       JobChartMgt.DataPointClicked(BusChartBuf,TempJob);
     END;
 
-    EVENT Chart@-2::DataPointDoubleClicked@2(point@1000 : DotNet "'Microsoft.Dynamics.Nav.Client.BusinessChart.Model, Version=10.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.Client.BusinessChart.BusinessChartDataPoint");
+    EVENT Chart@-2::DataPointDoubleClicked@2(point@1000 : DotNet "'Microsoft.Dynamics.Nav.Client.BusinessChart.Model, Version=11.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.Client.BusinessChart.BusinessChartDataPoint");
     BEGIN
     END;
 

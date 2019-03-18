@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=07.09.12;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW17.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -206,16 +206,19 @@
       LineCreated@1012 : Boolean;
       HideDialog@1013 : Boolean;
 
+    [External]
     PROCEDURE SetHideDialog@6(NewHideDialog@1000 : Boolean);
     BEGIN
       HideDialog := NewHideDialog;
     END;
 
+    [External]
     PROCEDURE NotCancelled@4() : Boolean;
     BEGIN
       EXIT(Completed);
     END;
 
+    [External]
     PROCEDURE SetPickWkshName@2(PickWkshTemplate2@1002 : Code[10];PickWkshName2@1000 : Code[10];LocationCode2@1001 : Code[10]);
     BEGIN
       PickWkshTemplate := PickWkshTemplate2;

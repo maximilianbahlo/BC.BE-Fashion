@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=23.02.17;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00.00.15601;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -26,7 +26,10 @@
   {
     VAR
       WorkflowRecordManagement@1000 : Codeunit 1503;
+      AlwaysTxt@1001 : TextConst 'DEU=<Immer>;ENU=<Always>';
+      CombinedConditionTxt@1002 : TextConst '@@@={Locked};DEU="%1; %2";ENU="%1; %2"';
 
+    [External]
     PROCEDURE TrackWorkflow@2(Variant@1000 : Variant;VAR WorkflowStepInstance@1001 : Record 1504);
     VAR
       RecRef@1002 : RecordRef;
@@ -39,11 +42,13 @@
         ArchiveWorkflowInstance(WorkflowStepInstance);
     END;
 
+    [External]
     PROCEDURE FindWorkflowStepInstance@1(Variant@1000 : Variant;xVariant@1002 : Variant;VAR WorkflowStepInstance@1001 : Record 1504;FunctionName@1007 : Code[128]) : Boolean;
     BEGIN
       EXIT(FindWorkflowStepInstanceWithOptionalWorkflowStart(Variant,xVariant,WorkflowStepInstance,FunctionName,TRUE));
     END;
 
+    [External]
     PROCEDURE CanExecuteWorkflow@28(Variant@1002 : Variant;FunctionName@1000 : Code[128]) : Boolean;
     VAR
       WorkflowStepInstance@1001 : Record 1504;
@@ -107,6 +112,7 @@
       EXIT(FALSE);
     END;
 
+    [External]
     PROCEDURE MarkChildrenStatus@14(WorkflowStepInstance@1002 : Record 1504;NewStatus@1000 : Option);
     VAR
       ChildWorkflowStepInstance@1001 : Record 1504;
@@ -118,6 +124,7 @@
       ChildWorkflowStepInstance.MODIFYALL(Status,NewStatus,TRUE);
     END;
 
+    [External]
     PROCEDURE MarkSiblingStatus@13(WorkflowStepInstance@1002 : Record 1504;NewStatus@1000 : Option);
     VAR
       SiblingWorkflowStepInstance@1001 : Record 1504;
@@ -129,6 +136,7 @@
       SiblingWorkflowStepInstance.MODIFYALL(Status,NewStatus,TRUE);
     END;
 
+    [External]
     PROCEDURE UpdateStatus@15(VAR WorkflowStepInstance@1000 : Record 1504;NewStatus@1001 : Option;ChildrenStatus@1002 : Option;SiblingsStatus@1003 : Option);
     BEGIN
       WorkflowStepInstance.Status := NewStatus;
@@ -139,6 +147,7 @@
       MarkSiblingStatus(WorkflowStepInstance,SiblingsStatus);
     END;
 
+    [External]
     PROCEDURE FindWorkflow@3(RecRef@1000 : RecordRef;xRecRef@1001 : RecordRef;FunctionName@1006 : Code[128];VAR Workflow@1002 : Record 1501) : Boolean;
     VAR
       WorkflowStep@1003 : Record 1502;
@@ -163,6 +172,7 @@
       EXIT(FALSE);
     END;
 
+    [External]
     PROCEDURE WorkflowExists@19(Variant@1000 : Variant;xVariant@1002 : Variant;FunctionName@1006 : Code[128]) : Boolean;
     VAR
       Workflow@1001 : Record 1501;
@@ -277,6 +287,7 @@
       EXIT(CompletedWorkflowStepInstance.ISEMPTY);
     END;
 
+    [External]
     PROCEDURE ArchiveWorkflowInstance@12(WorkflowStepInstance@1001 : Record 1504);
     VAR
       ToArchiveWorkflowStepInstance@1000 : Record 1504;
@@ -359,6 +370,7 @@
         UNTIL WorkflowTableRelation.NEXT = 0
     END;
 
+    [External]
     PROCEDURE FindResponse@8(VAR ResponseWorkflowStepInstance@1000 : Record 1504;PreviousWorkflowStepInstance@1001 : Record 1504) : Boolean;
     BEGIN
       ResponseWorkflowStepInstance.SETRANGE("Workflow Code",PreviousWorkflowStepInstance."Workflow Code");
@@ -368,6 +380,7 @@
       EXIT(ResponseWorkflowStepInstance.FINDFIRST);
     END;
 
+    [External]
     PROCEDURE FindEventWorkflowStepInstance@18(VAR WorkflowStepInstance@1000 : Record 1504;FunctionName@1001 : Code[128];Variant@1002 : Variant;xVariant@1005 : Variant) : Boolean;
     VAR
       Workflow@1004 : Record 1501;
@@ -382,11 +395,13 @@
       EXIT(FindWorkflowStepInstance(Variant,xVariant,WorkflowStepInstance,WorkflowEvent."Function Name"));
     END;
 
+    [External]
     PROCEDURE HandleEvent@20(FunctionName@1001 : Code[128];Variant@1000 : Variant);
     BEGIN
       HandleEventWithxRec(FunctionName,Variant,Variant)
     END;
 
+    [External]
     PROCEDURE HandleEventWithxRec@25(FunctionName@1001 : Code[128];Variant@1000 : Variant;xVariant@1003 : Variant);
     VAR
       ActionableWorkflowStepInstance@1002 : Record 1504;
@@ -399,11 +414,13 @@
         ExecuteResponses(Variant,xVariant,ActionableWorkflowStepInstance);
     END;
 
+    [External]
     PROCEDURE HandleEventOnKnownWorkflowInstance@26(FunctionName@1001 : Code[128];Variant@1000 : Variant;WorkflowStepInstanceID@1003 : GUID);
     BEGIN
       HandleEventWithxRecOnKnownWorkflowInstance(FunctionName,Variant,Variant,WorkflowStepInstanceID)
     END;
 
+    [External]
     PROCEDURE HandleEventWithxRecOnKnownWorkflowInstance@31(FunctionName@1001 : Code[128];Variant@1000 : Variant;xVariant@1005 : Variant;WorkflowStepInstanceID@1003 : GUID);
     VAR
       WorkflowStepInstance@1006 : Record 1504;
@@ -432,6 +449,7 @@
         ExecuteResponses(Variant,xVariant,ActionableWorkflowStepInstance);
     END;
 
+    [External]
     PROCEDURE ExecuteResponses@22(Variant@1000 : Variant;xVariant@1005 : Variant;ActionableWorkflowStepInstance@1001 : Record 1504);
     VAR
       ResponseWorkflowStepInstance@1002 : Record 1504;
@@ -532,6 +550,7 @@
         UNTIL WorkflowEventQueue.NEXT = 0;
     END;
 
+    [External]
     PROCEDURE ChangeStatusForResponsesAndEvents@17(WorkflowStepInstance@1000 : Record 1504);
     VAR
       MarkWorkflowStepInstance@1001 : Record 1504;
@@ -584,6 +603,7 @@
         WorkflowStepInstance.Status::Active,WorkflowStepInstance.Status::Ignored);
     END;
 
+    [External]
     PROCEDURE EnabledWorkflowExist@29(TableNo@1002 : Integer;EventFilter@1003 : Text) : Boolean;
     VAR
       WorkflowDefinition@1000 : Query 1502;
@@ -598,6 +618,7 @@
       EXIT(WorkflowDefinition.READ);
     END;
 
+    [External]
     PROCEDURE NavigateToWorkflows@33(TableNo@1008 : Integer;EventFilter@1009 : Text);
     VAR
       Workflow@1006 : Record 1501;
@@ -654,6 +675,37 @@
       WorkflowStepArgumentArchive.INSERT(TRUE);
 
       EXIT(WorkflowStepArgumentArchive.ID);
+    END;
+
+    [External]
+    PROCEDURE BuildConditionDisplay@35(WorkflowStep@1002 : Record 1502) Condition : Text[100];
+    VAR
+      RuleAsText@1001 : Text;
+    BEGIN
+      Condition := COPYSTR(WorkflowStep.GetConditionAsDisplayText,1,MAXSTRLEN(Condition));
+      RuleAsText := WorkflowStep.GetRuleAsDisplayText;
+      IF RuleAsText <> '' THEN
+        IF Condition = '' THEN
+          Condition := COPYSTR(RuleAsText,1,MAXSTRLEN(Condition))
+        ELSE
+          Condition := COPYSTR(STRSUBSTNO(CombinedConditionTxt,Condition,RuleAsText),1,MAXSTRLEN(Condition));
+
+      IF Condition = '' THEN
+        Condition := AlwaysTxt;
+    END;
+
+    [External]
+    PROCEDURE GetWebhookClientLink@37(ClientId@1000 : GUID;ClientType@1001 : Text) : Text;
+    VAR
+      FlowServiceMgt@1002 : Codeunit 6400;
+    BEGIN
+      IF NOT ISNULLGUID(ClientId) THEN
+        CASE ClientType OF
+          'Flow':
+            EXIT(FlowServiceMgt.GetFlowDetailsUrl(ClientId));
+        END;
+
+      EXIT('');
     END;
 
     BEGIN

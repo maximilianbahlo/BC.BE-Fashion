@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=23.11.17;
+    Date=21.12.17;
     Time=12:00:00;
-    Version List=NAVW110.00.00.19421;
+    Version List=NAVW111.00.00.19846;
   }
   PROPERTIES
   {
@@ -31,8 +31,8 @@
       { 1900295504;2 ;Action    ;
                       CaptionML=[DEU=Poste&n;
                                  ENU=Ledger E&ntries];
-                      ToolTipML=[DEU=Zeigt die Anl.-Posten für die Anlage an.;
-                                 ENU=View the ledger entries for the fixed asset.];
+                      ToolTipML=[DEU=Zeigt die Historie der Transaktionen an, die für den ausgewählten Datensatz gebucht wurden.;
+                                 ENU=View the history of transactions that have been posted for the selected record.];
                       ApplicationArea=#FixedAssets;
                       Image=CustomerLedger;
                       OnAction=BEGIN
@@ -191,16 +191,6 @@
                            ENU=Specifies whether the fixed asset has been disposed of.];
                 ApplicationArea=#FixedAssets;
                 SourceExpr="Disposal Date" > 0D;
-                Editable=FALSE }
-
-    { 5483220;2;Field     ;
-                CaptionML=[DEU=Verschrottet;
-                           ENU=Scrapped];
-                SourceExpr="Scrapped at Date" > 0D;
-                Editable=FALSE }
-
-    { 5483221;2;Field     ;
-                SourceExpr=Quantity;
                 Editable=FALSE }
 
     { 2   ;2   ;Field     ;
@@ -410,15 +400,6 @@
     END;
 
     BEGIN
-    {
-      -----------------------------------------------------
-      (c) gbedv, OPplus, All rights reserved
-
-      No.  Date       changed
-      -----------------------------------------------------
-      FA   01.01.17   Fixed Asset
-      -----------------------------------------------------
-    }
     END.
   }
 }

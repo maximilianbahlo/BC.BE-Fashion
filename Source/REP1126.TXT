@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -46,7 +46,7 @@
                SourceExpr=STRSUBSTNO(Text000,PeriodTxt) }
 
     { 6   ;1   ;Column  ;CompanyName         ;
-               SourceExpr=COMPANYNAME }
+               SourceExpr=COMPANYPROPERTY.DISPLAYNAME }
 
     { 8   ;1   ;Column  ;CostTypeTableCaptFilter;
                SourceExpr=TABLECAPTION + ': ' + CostTypeFilter }
@@ -128,6 +128,9 @@
                   Name=ShowAmountsInAddRepCurrency;
                   CaptionML=[DEU=Beträge in Berichtswährung anzeigen;
                              ENU=Show Amounts in Additional Currency];
+                  ToolTipML=[DEU=Gibt an, dass Beträge in einer zusätzlichen Währung angezeigt werden sollen.;
+                             ENU=Specifies that you want to display amounts in additional currency.];
+                  ApplicationArea=#CostAccounting;
                   SourceExpr=ShowAddCurr }
 
     }
@@ -160,7 +163,7 @@
   RDLDATA
   {
     <?xml version="1.0" encoding="utf-8"?>
-<Report xmlns:rd="http://schemas.microsoft.com/SQLServer/reporting/reportdesigner" xmlns="http://schemas.microsoft.com/sqlserver/reporting/2010/01/reportdefinition">
+<Report xmlns="http://schemas.microsoft.com/sqlserver/reporting/2016/01/reportdefinition" xmlns:rd="http://schemas.microsoft.com/SQLServer/reporting/reportdesigner">
   <AutoRefresh>0</AutoRefresh>
   <DataSources>
     <DataSource Name="DataSource">

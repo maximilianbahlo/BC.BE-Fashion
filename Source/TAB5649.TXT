@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=05.11.08;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW16.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -13,7 +13,7 @@
   }
   FIELDS
   {
-    { 1   ;   ;FA Posting Group    ;Code10        ;CaptionML=[DEU=Anlagenbuchungsgruppe;
+    { 1   ;   ;FA Posting Group    ;Code20        ;CaptionML=[DEU=Anlagenbuchungsgruppe;
                                                               ENU=FA Posting Group] }
     { 2   ;   ;Posting Type        ;Option        ;CaptionML=[DEU=Buchungsart;
                                                               ENU=Posting Type];

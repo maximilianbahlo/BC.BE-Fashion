@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=23.11.17;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00.00.19421;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -93,6 +93,7 @@
       ServLineInvoicedConsumedQty@1064 : Decimal;
       ServLedgEntryNo@1009 : Integer;
 
+    [External]
     PROCEDURE Initialize@1(VAR PassedServiceHeader@1000 : Record 5900;VAR PassedServiceLine@1001 : Record 5902);
     VAR
       SrcCodeSetup@1002 : Record 242;
@@ -114,6 +115,7 @@
       TrackingSpecificationExists := FALSE;
     END;
 
+    [Internal]
     PROCEDURE CalcInvDiscount@39();
     BEGIN
       IF SalesSetup."Calc. Inv. Discount" THEN BEGIN
@@ -122,6 +124,7 @@
       END;
     END;
 
+    [Internal]
     PROCEDURE PostDocumentLines@10(VAR Window@1000 : Dialog);
     VAR
       ServiceLineACY@1010 : Record 5902;
@@ -470,6 +473,7 @@
       END;
     END;
 
+    [Internal]
     PROCEDURE UpdateDocumentLines@17();
     BEGIN
       WITH ServHeader DO BEGIN
@@ -545,6 +549,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE PrepareShipmentHeader@11();
     VAR
       ServLine@1003 : Record 5902;
@@ -687,6 +692,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE PrepareInvoiceHeader@12(VAR Window@1001 : Dialog);
     VAR
       RecordLinkManagement@1000 : Codeunit 447;
@@ -754,6 +760,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE PrepareCrMemoHeader@14(VAR Window@1001 : Dialog);
     VAR
       RecordLinkManagement@1000 : Codeunit 447;
@@ -805,6 +812,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE Finalize@9(VAR PassedServHeader@1000 : Record 5900);
     BEGIN
       // finalize codeunits calls
@@ -1072,6 +1080,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE InsertValueEntryRelation@24();
     BEGIN
       ServITRMgt.InsertValueEntryRelation(TempValueEntryRelation);
@@ -1200,6 +1209,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE CheckAndSetPostingConstants@2(VAR PassedShip@1000 : Boolean;VAR PassedConsume@1001 : Boolean;VAR PassedInvoice@1002 : Boolean);
     BEGIN
       WITH ServHeader DO BEGIN
@@ -1247,6 +1257,7 @@
       ServLine.RESET;
     END;
 
+    [External]
     PROCEDURE CheckAndBlankQtys@37(ServDocType@1000 : Integer);
     BEGIN
       ServLine.RESET;
@@ -1369,6 +1380,7 @@
             UNTIL NEXT = 0;
     END;
 
+    [External]
     PROCEDURE CheckAdjustedLines@18();
     VAR
       ServPriceMgt@1001 : Codeunit 6080;
@@ -1383,11 +1395,13 @@
       END;
     END;
 
+    [External]
     PROCEDURE IsCloseConditionMet@33() : Boolean;
     BEGIN
       EXIT(CloseCondition);
     END;
 
+    [External]
     PROCEDURE SetNoSeries@7(VAR PServHeader@1001 : Record 5900) : Boolean;
     VAR
       NoSeriesMgt@1000 : Codeunit 396;
@@ -1415,6 +1429,7 @@
           END;
         END;
 
+        OnBeforeModifyServiceDocNoSeries(ServHeader,PServHeader,ModifyHeader);
         MODIFY;
 
         IF ModifyHeader THEN BEGIN
@@ -1425,6 +1440,7 @@
       EXIT(ModifyHeader);
     END;
 
+    [External]
     PROCEDURE SetLastNos@23(VAR PServHeader@1000 : Record 5900);
     BEGIN
       IF Ship THEN BEGIN
@@ -1440,6 +1456,7 @@
         PServHeader.Status := ServHeader.Status::Finished;
     END;
 
+    [External]
     PROCEDURE SetPostingOptions@47(passedShip@1000 : Boolean;passedConsume@1001 : Boolean;passedInvoice@1002 : Boolean);
     BEGIN
       Ship := passedShip;
@@ -1917,6 +1934,12 @@
         END
     END;
 
+    [Integration]
+    LOCAL PROCEDURE OnBeforeModifyServiceDocNoSeries@31(VAR ServHeader@1000 : Record 5900;PServHeader@1001 : Record 5900;ModifyHeader@1002 : Boolean);
+    BEGIN
+    END;
+
+    [External]
     PROCEDURE CollectTrackingSpecification@55(VAR TempTargetTrackingSpecification@1001 : TEMPORARY Record 336);
     BEGIN
       TempTrackingSpecification.RESET;

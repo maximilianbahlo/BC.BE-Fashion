@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=21.12.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00.00.19846;
   }
   PROPERTIES
   {
@@ -60,6 +60,9 @@
       { 41      ;2   ;Action    ;
                       CaptionML=[DEU=Zeilen- und Spaltenansicht vertauschen;
                                  ENU=Reverse Lines and Columns];
+                      ToolTipML=[DEU=Ändert die Anzeige der Matrix durch Umkehren der Werte in den Feldern "Zeilenansicht" und "Spaltenansicht".;
+                                 ENU=Change the display of the matrix by inverting the values in the Show as Lines and Show as Columns fields.];
+                      ApplicationArea=#PurchaseBudget;
                       Image=Undo;
                       OnAction=VAR
                                  TempDimCode@1001 : Text[30];
@@ -81,6 +84,9 @@
       { 54      ;2   ;Action    ;
                       CaptionML=[DEU=Budget löschen;
                                  ENU=Delete Budget];
+                      ToolTipML=[DEU=Löschen Sie das aktuelle Budget.;
+                                 ENU=Delete the current budget.];
+                      ApplicationArea=#PurchaseBudget;
                       Image=Delete;
                       OnAction=BEGIN
                                  ItemBudgetManagement.DeleteBudget(
@@ -102,6 +108,9 @@
       { 42      ;3   ;Action    ;
                       CaptionML=[DEU=Neuen Beleg erstellen;
                                  ENU=Create New Document];
+                      ToolTipML=[DEU=Öffnet den Analysebericht in einer neuen Excel-Arbeitsmappe. Dadurch wird eine Excel-Arbeitsmappe auf Ihrem Gerät erstellt.;
+                                 ENU=Open the analysis report in a new Excel workbook. This creates an Excel workbook on your device.];
+                      ApplicationArea=#PurchaseBudget;
                       Image=ExportToExcel;
                       OnAction=VAR
                                  ExportItemBudgetToExcel@1000 : Report 7132;
@@ -123,6 +132,9 @@
       { 6       ;3   ;Action    ;
                       CaptionML=[DEU=Vorhandenes Dokument aktualisieren;
                                  ENU=Update Existing Document];
+                      ToolTipML=[DEU=Aktualisieren Sie die Daten in einer vorhandenen Excel-Arbeitsmappe. Geben Sie die Arbeitsmappe an, die Sie aktualisieren möchten.;
+                                 ENU=Refresh the data in an existing Excel workbook. You must specify the workbook that you want to update.];
+                      ApplicationArea=#PurchaseBudget;
                       Image=ExportToExcel;
                       OnAction=VAR
                                  ExportItemBudgetToExcel@1000 : Report 7132;
@@ -146,6 +158,9 @@
                       Ellipsis=Yes;
                       CaptionML=[DEU=Aus Excel importieren;
                                  ENU=Import from Excel];
+                      ToolTipML=[DEU=Importieren Sie ein zuvor in Excel exportiertes Budget.;
+                                 ENU=Import a budget that you exported to Excel earlier.];
+                      ApplicationArea=#PurchaseBudget;
                       Image=ImportExcel;
                       OnAction=VAR
                                  ImportItemBudgetFromExcel@1000 : Report 7131;
@@ -158,6 +173,9 @@
       { 13      ;1   ;Action    ;
                       CaptionML=[DEU=Folgeperiode;
                                  ENU=Next Period];
+                      ToolTipML=[DEU=Zeigen Sie die Informationen auf Grundlage der Folgeperiode an. Wenn Sie das Feld "Anzeigen nach" auf "Tag" festlegen, wird der Datumsfilter auf den Vortag geändert.;
+                                 ENU=Show the information based on the next period. If you set the View by field to Day, the date filter changes to the day before.];
+                      ApplicationArea=#PurchaseBudget;
                       Promoted=Yes;
                       Image=NextRecord;
                       PromotedCategory=Process;
@@ -172,6 +190,9 @@
       { 10      ;1   ;Action    ;
                       CaptionML=[DEU=Vorperiode;
                                  ENU=Previous Period];
+                      ToolTipML=[DEU=Zeigt die Informationen auf Grundlage der vorherigen Periode an. Wenn Sie das Feld "Anzeigen nach" auf "Tag" festlegen, wird der Datumsfilter auf den Vortag geändert.;
+                                 ENU=Show the information based on the previous period. If you set the View by field to Day, the date filter changes to the day before.];
+                      ApplicationArea=#PurchaseBudget;
                       Promoted=Yes;
                       Image=PreviousRecord;
                       PromotedCategory=Process;
@@ -188,6 +209,7 @@
                                  ENU=Previous Set];
                       ToolTipML=[DEU=Wechselt zum vorherigen Datensatz.;
                                  ENU=Go to the previous set of data.];
+                      ApplicationArea=#PurchaseBudget;
                       Promoted=Yes;
                       PromotedIsBig=Yes;
                       Image=PreviousSet;
@@ -202,8 +224,9 @@
       { 9       ;1   ;Action    ;
                       CaptionML=[DEU=Vorherige Spalte;
                                  ENU=Previous Column];
-                      ToolTipML=[DEU=Vorheriger Satz;
-                                 ENU=Previous Set];
+                      ToolTipML=[DEU=Wechselt zur vorherigen Spalte.;
+                                 ENU=Go to the previous column.];
+                      ApplicationArea=#PurchaseBudget;
                       Promoted=Yes;
                       PromotedIsBig=Yes;
                       Image=PreviousRecord;
@@ -216,8 +239,9 @@
       { 11      ;1   ;Action    ;
                       CaptionML=[DEU=Nächste Spalte;
                                  ENU=Next Column];
-                      ToolTipML=[DEU=Nächster Satz;
-                                 ENU=Next Set];
+                      ToolTipML=[DEU=Navigieren Sie zur nächsten Spalte.;
+                                 ENU=Go to the next column.];
+                      ApplicationArea=#PurchaseBudget;
                       Promoted=Yes;
                       PromotedIsBig=Yes;
                       Image=NextRecord;
@@ -232,6 +256,7 @@
                                  ENU=Next Set];
                       ToolTipML=[DEU=Wechselt zum nächsten Datensatz.;
                                  ENU=Go to the next set of data.];
+                      ApplicationArea=#PurchaseBudget;
                       Promoted=Yes;
                       PromotedIsBig=Yes;
                       Image=NextSet;
@@ -257,6 +282,9 @@
     { 3   ;2   ;Field     ;
                 CaptionML=[DEU=Artikelbudgetname;
                            ENU=Item Budget Name];
+                ToolTipML=[DEU=Gibt den Namen des Budgets an, das im Fenster angezeigt werden soll.;
+                           ENU=Specifies the name of the budget to be shown in the window.];
+                ApplicationArea=#PurchaseBudget;
                 SourceExpr=CurrentBudgetName;
                 OnValidate=BEGIN
                              ItemBudgetManagement.CheckBudgetName(CurrentAnalysisArea,CurrentBudgetName,ItemBudgetName);
@@ -283,6 +311,9 @@
     { 5   ;2   ;Field     ;
                 CaptionML=[DEU=Zeilenansicht;
                            ENU=Show as Lines];
+                ToolTipML=[DEU=Gibt an, welche Werte Sie im Fenster als Zeilen anzeigen möchten. So können Sie dasselbe Matrixfenster aus verschiedenen Perspektiven anzeigen, insbesondere wenn Sie das Feld "Zeilenansicht" und das Feld "Spaltenansicht" verwenden.;
+                           ENU=Specifies which values you want to show as lines in the window. This allows you to see the same matrix window from various perspectives, especially when you use both the Show as Lines field and the Show as Columns field.];
+                ApplicationArea=#PurchaseBudget;
                 SourceExpr=LineDimCode;
                 OnValidate=BEGIN
                              IF (UPPERCASE(LineDimCode) = UPPERCASE(ColumnDimCode)) AND (LineDimCode <> '') THEN BEGIN
@@ -311,6 +342,9 @@
     { 7   ;2   ;Field     ;
                 CaptionML=[DEU=Spaltenansicht;
                            ENU=Show as Columns];
+                ToolTipML=[DEU=Gibt an, welche Werte Sie im Fenster als Spalten anzeigen möchten. So können Sie dasselbe Matrixfenster aus verschiedenen Perspektiven anzeigen, insbesondere wenn Sie das Feld "Zeilenansicht" und das Feld "Spaltenansicht" verwenden.;
+                           ENU=Specifies which values you want to show as columns in the window. This allows you to see the same matrix window from various perspectives, especially when you use both the Show as Lines field and the Show as Columns field.];
+                ApplicationArea=#PurchaseBudget;
                 SourceExpr=ColumnDimCode;
                 OnValidate=BEGIN
                              IF (UPPERCASE(LineDimCode) = UPPERCASE(ColumnDimCode)) AND (LineDimCode <> '') THEN BEGIN
@@ -341,8 +375,11 @@
     { 14  ;2   ;Field     ;
                 CaptionML=[DEU=Wert anzeigen als;
                            ENU=Show Value as];
+                ToolTipML=[DEU=Gibt an, ob die Artikelwerte nach Einstandsbetrag oder nach Menge angezeigt werden sollen.;
+                           ENU=Specifies if you want to view the item values by cost amount or by quantity.];
                 OptionCaptionML=[DEU=,Einstandsbetrag,Menge;
                                  ENU=,Cost Amount,Quantity];
+                ApplicationArea=#PurchaseBudget;
                 SourceExpr=ValueType;
                 OnValidate=BEGIN
                              ValueTypeOnAfterValidate;
@@ -356,6 +393,7 @@
                            ENU=Specifies by which period amounts are displayed.];
                 OptionCaptionML=[DEU=Tag,Woche,Monat,Quartal,Jahr,Buchhaltungsperiode;
                                  ENU=Day,Week,Month,Quarter,Year,Accounting Period];
+                ApplicationArea=#PurchaseBudget;
                 SourceExpr=PeriodType;
                 OnValidate=BEGIN
                              FindPeriod('');
@@ -366,8 +404,11 @@
     { 27  ;2   ;Field     ;
                 CaptionML=[DEU=Rundungsfaktor;
                            ENU=Rounding Factor];
+                ToolTipML=[DEU=Gibt den Faktor an, der zum Runden der Beträge in den Spalten verwendet wird.;
+                           ENU=Specifies the factor that is used to round the amounts in the columns.];
                 OptionCaptionML=[DEU=Kein,1,1000,1000000;
                                  ENU=None,1,1000,1000000];
+                ApplicationArea=#PurchaseBudget;
                 SourceExpr=RoundingFactor;
                 OnValidate=BEGIN
                              RoundingFactorOnAfterValidate;
@@ -377,6 +418,9 @@
     { 26  ;2   ;Field     ;
                 CaptionML=[DEU=Spaltennamen anzeigen;
                            ENU=Show Column Name];
+                ToolTipML=[DEU=Gibt an, dass die Spaltennamen im Matrixfenster angezeigt werden.;
+                           ENU=Specifies that the names of columns are shown in the matrix window.];
+                ApplicationArea=#PurchaseBudget;
                 SourceExpr=ShowColumnName;
                 OnValidate=BEGIN
                              ShowColumnNameOnAfterValidate;
@@ -385,6 +429,7 @@
 
     { 17  ;1   ;Part      ;
                 Name=MATRIX;
+                ApplicationArea=#PurchaseBudget;
                 PagePartID=Page9219 }
 
     { 1907524401;1;Group  ;
@@ -394,6 +439,9 @@
     { 33  ;2   ;Field     ;
                 CaptionML=[DEU=Datumsfilter;
                            ENU=Date Filter];
+                ToolTipML=[DEU=Gibt einen Datumsfilter an, um die Budgetbeträge zu filtern.;
+                           ENU=Specifies a date filter by which budget amounts are displayed.];
+                ApplicationArea=#PurchaseBudget;
                 SourceExpr=DateFilter;
                 OnValidate=VAR
                              ApplicationManagement@1001 : Codeunit 1;
@@ -410,6 +458,9 @@
                 Name=SalesCodeFilterCtrl;
                 CaptionML=[DEU=Kreditorenfilter;
                            ENU=Vendor Filter];
+                ToolTipML=[DEU=Gibt an, dass das Budget durch die Kreditoren beschränkt wird, von denen Artikel gekauft werden.;
+                           ENU=Specifies that the budget is delimited by the vendors from whom items are purchased.];
+                ApplicationArea=#PurchaseBudget;
                 SourceExpr=SourceNoFilter;
                 OnValidate=BEGIN
                              SourceNoFilterOnAfterValidate;
@@ -445,6 +496,9 @@
     { 32  ;2   ;Field     ;
                 CaptionML=[DEU=Artikelfilter;
                            ENU=Item Filter];
+                ToolTipML=[DEU=Gibt an, welche Artikel im Budgetüberblick enthalten sein sollen.;
+                           ENU=Specifies which items to include in the budget overview.];
+                ApplicationArea=#PurchaseBudget;
                 SourceExpr=ItemFilter;
                 OnValidate=BEGIN
                              ItemFilterOnAfterValidate;
@@ -465,6 +519,9 @@
                 Name=BudgetDim1Filter;
                 CaptionML=[DEU=Budgetdimensionsfilter 1;
                            ENU=Budget Dimension 1 Filter];
+                ToolTipML=[DEU="Gibt einen Filter für eine Budgetdimension an. ";
+                           ENU="Specifies a filter by a budget dimension. "];
+                ApplicationArea=#Dimensions;
                 SourceExpr=BudgetDim1Filter;
                 CaptionClass=GetCaptionClass(1);
                 Enabled=BudgetDim1FilterEnable;
@@ -481,6 +538,9 @@
                 Name=BudgetDim2Filter;
                 CaptionML=[DEU=Budgetdimensionsfilter 2;
                            ENU=Budget Dimension 2 Filter];
+                ToolTipML=[DEU="Gibt einen zweiten Filter für eine Budgetdimension an. ";
+                           ENU="Specifies a second filter by a budget dimension. "];
+                ApplicationArea=#Dimensions;
                 SourceExpr=BudgetDim2Filter;
                 CaptionClass=GetCaptionClass(2);
                 Enabled=BudgetDim2FilterEnable;
@@ -497,6 +557,9 @@
                 Name=BudgetDim3Filter;
                 CaptionML=[DEU=Budgetdimensionsfilter 3;
                            ENU=Budget Dimension 3 Filter];
+                ToolTipML=[DEU="Gibt einen dritten Filter für eine Budgetdimension an. ";
+                           ENU="Specifies a third filter by a budget dimension. "];
+                ApplicationArea=#Dimensions;
                 SourceExpr=BudgetDim3Filter;
                 CaptionClass=GetCaptionClass(3);
                 Enabled=BudgetDim3FilterEnable;
@@ -513,6 +576,9 @@
                 Name=GlobalDim1Filter;
                 CaptionML=[DEU=Globaler Dimensionsfilter 1;
                            ENU=Global Dimension 1 Filter];
+                ToolTipML=[DEU=Gibt an, welche globalen Dimensionsdaten angezeigt werden. Globale Dimensionen sind die Dimensionen, die am häufigsten analysiert werden. Zwei globale Dimensionen, die in der Regel die wichtigsten Aktivitäten des Unternehmens repräsentieren, sind auf Karten, Belegen, Berichten und Listen verfügbar.;
+                           ENU=Specifies by which global dimension data is shown. Global dimensions are the dimensions that you analyze most frequently. Two global dimensions, typically for the company's most important activities, are available on all cards, documents, reports, and lists.];
+                ApplicationArea=#Dimensions;
                 SourceExpr=GlobalDim1Filter;
                 CaptionClass='1,3,1';
                 OnValidate=BEGIN
@@ -528,6 +594,9 @@
                 Name=GlobalDim2Filter;
                 CaptionML=[DEU=Globaler Dimensionsfilter 2;
                            ENU=Global Dimension 2 Filter];
+                ToolTipML=[DEU=Gibt an, welche globalen Dimensionsdaten angezeigt werden. Globale Dimensionen sind die Dimensionen, die am häufigsten analysiert werden. Zwei globale Dimensionen, die in der Regel die wichtigsten Aktivitäten des Unternehmens repräsentieren, sind auf Karten, Belegen, Berichten und Listen verfügbar.;
+                           ENU=Specifies by which global dimension data is shown. Global dimensions are the dimensions that you analyze most frequently. Two global dimensions, typically for the company's most important activities, are available on all cards, documents, reports, and lists.];
+                ApplicationArea=#Dimensions;
                 SourceExpr=GlobalDim2Filter;
                 CaptionClass='1,3,2';
                 OnValidate=BEGIN
@@ -549,10 +618,10 @@
       MATRIX_MatrixRecords@1137 : ARRAY [32] OF Record 367;
       ItemBudgetManagement@1003 : Codeunit 7130;
       MATRIX_CaptionSet@1138 : ARRAY [32] OF Text[80];
-      MATRIX_CaptionRange@1139 : Text[250];
+      MATRIX_CaptionRange@1139 : Text;
       FirstColumn@1020 : Text;
       LastColumn@1021 : Text;
-      MATRIX_PrimKeyFirstCaptionInCu@1143 : Text[80];
+      MATRIX_PrimKeyFirstCaptionInCu@1143 : Text;
       MATRIX_CurrentNoOfColumns@1144 : Integer;
       CurrentAnalysisArea@1005 : 'Sale,Purchase,Inventory';
       CurrentBudgetName@1002 : Code[10];
@@ -775,6 +844,7 @@
       BudgetDim3FilterEnable := ItemBudgetName."Budget Dimension 3 Code" <> '';
     END;
 
+    [External]
     PROCEDURE SetNewBudgetName@5(NewPurchBudgetName@1000 : Code[10]);
     BEGIN
       NewBudgetName := NewPurchBudgetName;

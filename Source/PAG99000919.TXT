@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -32,6 +32,9 @@
                       Ellipsis=Yes;
                       CaptionML=[DEU=Absatzplanung kopieren;
                                  ENU=Copy Production Forecast];
+                      ToolTipML=[DEU=Eine vorhandene Absatzplanung kopieren, um schnell eine ähnliche Absatzplanung zu erstellen.;
+                                 ENU=Copy an existing production forecast to quickly create a similar forecast.];
+                      ApplicationArea=#Manufacturing;
                       RunObject=Report 99003803;
                       Image=CopyForecast }
       { 25      ;1   ;Action    ;
@@ -39,6 +42,7 @@
                                  ENU=Previous Set];
                       ToolTipML=[DEU=Wechselt zum vorherigen Datensatz.;
                                  ENU=Go to the previous set of data.];
+                      ApplicationArea=#Manufacturing;
                       Promoted=Yes;
                       PromotedIsBig=Yes;
                       Image=PreviousSet;
@@ -50,6 +54,9 @@
       { 24      ;1   ;Action    ;
                       CaptionML=[DEU=Vorherige Spalte;
                                  ENU=Previous Column];
+                      ToolTipML=[DEU=Wechselt zur vorherigen Spalte.;
+                                 ENU=Go to the previous column.];
+                      ApplicationArea=#Manufacturing;
                       Promoted=Yes;
                       PromotedIsBig=Yes;
                       Image=PreviousRecord;
@@ -61,6 +68,9 @@
       { 23      ;1   ;Action    ;
                       CaptionML=[DEU=Nächste Spalte;
                                  ENU=Next Column];
+                      ToolTipML=[DEU=Navigieren Sie zur nächsten Spalte.;
+                                 ENU=Go to the next column.];
+                      ApplicationArea=#Manufacturing;
                       Promoted=Yes;
                       PromotedIsBig=Yes;
                       Image=NextRecord;
@@ -74,6 +84,7 @@
                                  ENU=Next Set];
                       ToolTipML=[DEU=Wechselt zum nächsten Datensatz.;
                                  ENU=Go to the next set of data.];
+                      ApplicationArea=#Manufacturing;
                       Promoted=Yes;
                       PromotedIsBig=Yes;
                       Image=NextSet;
@@ -96,6 +107,9 @@
     { 15  ;2   ;Field     ;
                 CaptionML=[DEU=Absatzplanungsname;
                            ENU=Production Forecast Name];
+                ToolTipML=[DEU=Gibt den Namen der entsprechenden Absatzplanung an, für die Sie einen Posten erstellen.;
+                           ENU=Specifies the name of the relevant production forecast for which you are creating an entry.];
+                ApplicationArea=#Manufacturing;
                 SourceExpr=ProductionForecastName;
                 TableRelation="Production Forecast Name".Name;
                 OnValidate=BEGIN
@@ -106,6 +120,9 @@
     { 29  ;2   ;Field     ;
                 CaptionML=[DEU=Lagerortfilter;
                            ENU=Location Filter];
+                ToolTipML=[DEU=Gibt einen Lagerortcode an, wenn Sie eine Planung für einen speziellen Lagerort eingeben möchten.;
+                           ENU=Specifies a location code if you want to create a forecast entry for a specific location.];
+                ApplicationArea=#Manufacturing;
                 SourceExpr=LocationFilter;
                 OnValidate=VAR
                              Location@1000 : Record 14;
@@ -138,6 +155,7 @@
                            ENU=Specifies by which period amounts are displayed.];
                 OptionCaptionML=[DEU=Tag,Woche,Monat,Quartal,Jahr,Buchhaltungsperiode;
                                  ENU=Day,Week,Month,Quarter,Year,Accounting Period];
+                ApplicationArea=#Manufacturing;
                 SourceExpr=PeriodType;
                 OnValidate=BEGIN
                              SetColumns(SetWanted::First);
@@ -151,6 +169,7 @@
                            ENU=Specifies how amounts are displayed. Net Change: The net change in the balance for the selected period. Balance at Date: The balance as of the last day in the selected period.];
                 OptionCaptionML=[DEU=Bewegung,Saldo bis Datum;
                                  ENU=Net Change,Balance at Date];
+                ApplicationArea=#Manufacturing;
                 SourceExpr=QtyType;
                 OnValidate=BEGIN
                              QtyTypeOnAfterValidate;
@@ -160,8 +179,11 @@
     { 13  ;2   ;Field     ;
                 CaptionML=[DEU=Planungsart;
                            ENU=Forecast Type];
+                ToolTipML=[DEU=Gibt bei der Erstellung eines Absatzplanungspostens einen der folgenden beiden Typen an: Verkaufsartikel oder Komponentenartikel.;
+                           ENU=Specifies one of the following two types when you create a production forecast entry: sales item or component item.];
                 OptionCaptionML=[DEU=Verkaufsartikel,Komponente,Beides;
                                  ENU=Sales Item,Component,Both];
+                ApplicationArea=#Manufacturing;
                 SourceExpr=ForecastType;
                 OnValidate=BEGIN
                              ForecastTypeOnAfterValidate;
@@ -171,6 +193,9 @@
     { 21  ;2   ;Field     ;
                 CaptionML=[DEU=Datumsfilter;
                            ENU=Date Filter];
+                ToolTipML=[DEU=Gibt die Daten an, die zum Filtern der Beträge im Fenster verwendet werden.;
+                           ENU=Specifies the dates that will be used to filter the amounts in the window.];
+                ApplicationArea=#Manufacturing;
                 SourceExpr=DateFilter;
                 OnValidate=VAR
                              ApplicationManagement@1001 : Codeunit 1;
@@ -182,7 +207,9 @@
 
     { 1102601000;1;Part   ;
                 Name=Matrix;
-                PagePartID=Page9245 }
+                ApplicationArea=#Manufacturing;
+                PagePartID=Page9245;
+                PartType=Page }
 
   }
   CODE
@@ -202,6 +229,7 @@
       PKFirstRecInCurrSet@1006 : Text[100];
       CurrSetLength@1004 : Integer;
 
+    [Internal]
     PROCEDURE SetColumns@6(SetWanted@1001 : 'Initial,Previous,Same,Next,PreviousSet,NextSet');
     VAR
       MatrixMgt@1000 : Codeunit 9200;
@@ -211,11 +239,13 @@
       SetMatrix;
     END;
 
+    [External]
     PROCEDURE SetProductionForecastName@2(NextProductionForecastName@1000 : Text[30]);
     BEGIN
       NewProductionForecastName := NextProductionForecastName;
     END;
 
+    [Internal]
     PROCEDURE SetMatrix@1102601000();
     BEGIN
       CurrPage.Matrix.PAGE.Load(

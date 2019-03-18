@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -40,7 +40,7 @@
                ReqFilterFields=No.,Location Filter,Variant Filter,Assembly BOM,Inventory Posting Group,Shelf No. }
 
     { 3   ;1   ;Column  ;CompanyName         ;
-               SourceExpr=COMPANYNAME }
+               SourceExpr=COMPANYPROPERTY.DISPLAYNAME }
 
     { 7   ;1   ;Column  ;ItemTableCaption    ;
                SourceExpr=TABLECAPTION + ': ' + ItemFilter }
@@ -177,7 +177,7 @@
                SourceExpr=SKUFIlter }
 
     { 13  ;1   ;Column  ;CompanyName_SKU     ;
-               SourceExpr=COMPANYNAME }
+               SourceExpr=COMPANYPROPERTY.DISPLAYNAME }
 
     { 16  ;1   ;Column  ;PageCaption_SKU     ;
                SourceExpr=PageCaptionLbl }
@@ -319,6 +319,9 @@
                   Name=UseStockkeepUnit;
                   CaptionML=[DEU=Lagerhaltungsdaten verwenden;
                              ENU=Use Stockkeeping Unit];
+                  ToolTipML=[DEU=Gibt an, ob nur Artikel enthalten sein sollen, die als Lagermengeneinheiten eingerichtet sind. Dadurch werden Felder bezüglich Lagermengeneinheiten, wie "Standortcode", "Variantencode" und "Menge in Transit" dem Bericht hinzugefügt.;
+                             ENU=Specifies if you want to only include items that are set up as SKUs. This adds SKU-related fields, such as the Location Code, Variant Code, and Qty. in Transit fields, to the report.];
+                  ApplicationArea=#Warehouse;
                   SourceExpr=UseStockkeepingUnit }
 
       { 7   ;2   ;Field     ;
@@ -451,6 +454,7 @@
         AvailabilityMgt.GetItemReorderQty(NewItem,ProjectedInventory);
     END;
 
+    [External]
     PROCEDURE InitializeRequest@6(NewUseStockkeepingUnit@1000 : Boolean;NewBuyFromVendorNo@1001 : Code[20];NewTransferFromCode@1002 : Code[10]);
     BEGIN
       UseStockkeepingUnit := NewUseStockkeepingUnit;
@@ -464,7 +468,7 @@
   RDLDATA
   {
     <?xml version="1.0" encoding="utf-8"?>
-<Report xmlns:rd="http://schemas.microsoft.com/SQLServer/reporting/reportdesigner" xmlns="http://schemas.microsoft.com/sqlserver/reporting/2010/01/reportdefinition">
+<Report xmlns="http://schemas.microsoft.com/sqlserver/reporting/2016/01/reportdefinition" xmlns:rd="http://schemas.microsoft.com/SQLServer/reporting/reportdesigner">
   <AutoRefresh>0</AutoRefresh>
   <DataSources>
     <DataSource Name="DataSource">

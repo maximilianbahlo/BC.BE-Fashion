@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -129,6 +129,7 @@
       EXIT(AdditionalFee);
     END;
 
+    [Internal]
     PROCEDURE GetAdditionalFeeFromSetup@5(ReminderLevel@1001 : Record 293;RemAmount@1002 : Decimal;CurrencyCode@1003 : Code[10];ChargePerLine@1004 : Boolean;AddFeeCalcType@1000 : Option;PostingDate@1008 : Date) : Decimal;
     VAR
       AdditionalFeeSetup@1010 : Record 1050;

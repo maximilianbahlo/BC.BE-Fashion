@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00,FN;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -24,6 +24,7 @@
             // Commit any remaining transactions from the target codeunit\report. This is necessary due
             // to buffered record insertion which may not have surfaced errors in CODEUNIT.RUN above.
             COMMIT;
+            OnAfterRun(Rec);
           END;
 
   }
@@ -100,17 +101,12 @@
       COMMIT;
     END;
 
-    PROCEDURE RunReportManually@5079200(ReportID_P@5079200 : Integer;VAR JobQueueEntry_PT@5079201 : Record 472);
+    [Integration]
+    LOCAL PROCEDURE OnAfterRun@2(VAR JobQueueEntry@1000 : Record 472);
     BEGIN
-      // Fashion FN TB 13.07.16 ...
-      RunReport(ReportID_P,JobQueueEntry_PT);
-      // ... Fashion FN TB 13.07.16
     END;
 
     BEGIN
-    {
-      Fashion TB 13.07.16 #703 neue Fkt. RunReportManually zum manuellen Aufruf von Reports in Job Queues
-    }
     END.
   }
 }

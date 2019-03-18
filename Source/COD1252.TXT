@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=15.09.15;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW19.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -22,6 +22,7 @@
       MatchLengthTreshold@1061 : Integer;
       NormalizingFactor@1065 : Integer;
 
+    [External]
     PROCEDURE MatchManually@1(VAR SelectedBankAccReconciliationLine@1004 : Record 274;VAR SelectedBankAccountLedgerEntry@1003 : Record 271);
     VAR
       BankAccReconciliationLine@1006 : Record 274;
@@ -47,6 +48,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE RemoveMatch@2(VAR SelectedBankAccReconciliationLine@1001 : Record 274;VAR SelectedBankAccountLedgerEntry@1000 : Record 271);
     VAR
       BankAccReconciliationLine@1004 : Record 274;
@@ -78,6 +80,7 @@
         UNTIL SelectedBankAccountLedgerEntry.NEXT = 0;
     END;
 
+    [External]
     PROCEDURE MatchSingle@5(BankAccReconciliation@1003 : Record 273;DateRange@1008 : Integer);
     VAR
       TempBankStatementMatchingBuffer@1000 : TEMPORARY Record 1250;
@@ -205,11 +208,13 @@
       EXIT(Score);
     END;
 
+    [External]
     PROCEDURE SetMatchLengthTreshold@1060(NewMatchLengthThreshold@1060 : Integer);
     BEGIN
       MatchLengthTreshold := NewMatchLengthThreshold;
     END;
 
+    [External]
     PROCEDURE SetNormalizingFactor@4(NewNormalizingFactor@1060 : Integer);
     BEGIN
       NormalizingFactor := NewNormalizingFactor;

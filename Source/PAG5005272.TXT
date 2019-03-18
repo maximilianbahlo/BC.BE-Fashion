@@ -2,14 +2,14 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVDACH10.00;
+    Version List=NAVDACH11.00;
   }
   PROPERTIES
   {
     Editable=No;
-    CaptionML=[DEU=Lieferanmahnungenübersicht;
+    CaptionML=[DEU=Lieferbenachrichtigungsübersicht;
                ENU=Delivery Reminder List];
     InsertAllowed=No;
     ModifyAllowed=No;
@@ -27,6 +27,8 @@
       { 1140016 ;2   ;Action    ;
                       CaptionML=[DEU=Kr&editor;
                                  ENU=V&endor];
+                      ToolTipML=[DEU=Detaillierte Informationen zum Kreditor anzeigen.;
+                                 ENU=View detailed information for the vendor.];
                       ApplicationArea=#Basic,#Suite;
                       RunObject=Page 27;
                       RunPageLink=No.=FIELD(Vendor No.);
@@ -34,6 +36,8 @@
       { 1140017 ;2   ;Action    ;
                       CaptionML=[DEU=Be&merkung;
                                  ENU=Co&mment];
+                      ToolTipML=[DEU=Kommentare zum Datensatz anzeigen oder hinzufügen.;
+                                 ENU=View or add comments for the record.];
                       ApplicationArea=#Basic,#Suite;
                       RunObject=Page 5005277;
                       RunPageView=SORTING(Document Type,No.,Line No.)
@@ -43,8 +47,10 @@
       { 1900000006;0 ;ActionContainer;
                       ActionContainerType=Reports }
       { 1902007606;1 ;Action    ;
-                      CaptionML=[DEU=Lieferanmahnung - Test;
+                      CaptionML=[DEU=Lieferbenachrichtigung - Test;
                                  ENU=Delivery Reminder - Test];
+                      ToolTipML=[DEU="Eine Vorschau der Lieferbenachrichtigungen vor deren Ausgabe anzeigen. Die Anwendung prüft beispielsweise, ob Buchungs- und/oder Belegdaten fehlen, ob etwas zu registrieren ist usw. ";
+                                 ENU="Preview the delivery reminders before you issue them. The program checks whether there are any posting dates and/or document dates missing, whether there is anything to issue, and so on. "];
                       ApplicationArea=#Basic,#Suite;
                       RunObject=Report 5005272;
                       Promoted=No;
@@ -61,19 +67,19 @@
                 GroupType=Repeater }
 
     { 1140001;2;Field     ;
-                ToolTipML=[DEU=Gibt die Nummer des Lieferanmahnungskopfes ein, den Sie erstellen.;
+                ToolTipML=[DEU=Gibt die Nummer des Lieferbenachrichtigungskopfes ein, den Sie erstellen.;
                            ENU=Specifies the number of the delivery reminder header you are setting up.];
                 ApplicationArea=#All;
                 SourceExpr="No." }
 
     { 1140003;2;Field     ;
-                ToolTipML=[DEU=Gibt die Nummer des Kreditors an, für den Sie eine Lieferanmahnung buchen möchten.;
+                ToolTipML=[DEU=Gibt die Nummer des Kreditors an, für den Sie eine Lieferbenachrichtigung buchen möchten.;
                            ENU=Specifies the number of the vendor who you want to post a delivery reminder for.];
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr="Vendor No." }
 
     { 1140005;2;Field     ;
-                ToolTipML=[DEU=Gibt den Namen des Kreditors an, für den die Lieferanmahnung bestimmt ist.;
+                ToolTipML=[DEU=Gibt den Namen des Kreditors an, für den die Lieferbenachrichtigung bestimmt ist.;
                            ENU=Specifies the name of the vendor who the delivery reminder is for.];
                 ApplicationArea=#All;
                 SourceExpr=Name }

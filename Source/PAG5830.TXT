@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -75,6 +75,9 @@
                       Name=Calculate;
                       CaptionML=[DEU=Berechnen;
                                  ENU=Calculate];
+                      ToolTipML=[DEU="Aktualisiert das Fenster mit dem gesamten Bedarf. ";
+                                 ENU="Update the window with any demand. "];
+                      ApplicationArea=#Advanced;
                       Promoted=Yes;
                       Image=Calculate;
                       PromotedCategory=Process;
@@ -104,6 +107,7 @@
                            ENU=Start Date];
                 ToolTipML=[DEU=Gibt das Startdatum der Periode an, für die Sie den Bedarf berechnen möchten.;
                            ENU=Specifies the start date of the period for which you want to calculate demand.];
+                ApplicationArea=#Advanced;
                 SourceExpr=StartDate;
                 OnValidate=BEGIN
                              IsCalculated := FALSE;
@@ -115,6 +119,7 @@
                            ENU=End Date];
                 ToolTipML=[DEU=Gibt das Enddatum der Periode an, für die Sie den Bedarf berechnen möchten. Geben Sie ein Enddatum ein, das nach dem Startdatum liegt.;
                            ENU=Specifies the end date of the period for which you want to calculate demand. Enter a date that is later than the start date.];
+                ApplicationArea=#Advanced;
                 SourceExpr=EndDate;
                 OnValidate=BEGIN
                              IsCalculated := FALSE;
@@ -128,6 +133,7 @@
                            ENU=Specifies a list of the types of orders for which you can calculate demand. Select one order type from the list:];
                 OptionCaptionML=[DEU=" Gesamtbedarf,Verkauf,Fertigung,Projekt,Service,Montage";
                                  ENU=" All Demand,Sale,Production,Job,Service,Assembly"];
+                ApplicationArea=#Advanced;
                 SourceExpr=DemandType;
                 OnValidate=BEGIN
                              IsCalculated := FALSE;
@@ -141,6 +147,7 @@
                            ENU=Demand No.];
                 ToolTipML=[DEU=Gibt die Nummer des Artikels an, für den die Angebotsberechnung gestartet wurde.;
                            ENU=Specifies the number of the item for which the demand calculation was initiated.];
+                ApplicationArea=#Advanced;
                 SourceExpr=DemandNo;
                 Enabled=DemandNoCtrlEnable;
                 OnValidate=BEGIN
@@ -229,6 +236,7 @@
                            ENU=Calculated];
                 ToolTipML=[DEU=Gibt an, ob die Bedarfsübersicht berechnet wurde. Das Kontrollkästchen ist aktiviert, wenn Sie auf die Schaltfläche "Berechnen" geklickt haben.;
                            ENU=Specifies whether the demand overview has been calculated. The check box is selected after you choose the Calculate button.];
+                ApplicationArea=#Advanced;
                 SourceExpr=IsCalculated;
                 Editable=FALSE }
 
@@ -241,6 +249,7 @@
     { 6   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Kennung für den Artikel an.;
                            ENU=Specifies the identifier number for the item.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Item No.";
                 Editable=FALSE;
                 HideValue=ItemNoHideValue;
@@ -250,6 +259,7 @@
     { 4   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt an, ob die Zeile im Fenster "Bedarfsübersicht" mit den Zeilen verknüpft ist, aus denen die Bedarfsübersicht berechnet wurde.;
                            ENU=Specifies whether the line in the Demand Overview window is related to the lines where the demand overview was calculated.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Matches Criteria";
                 Visible=FALSE;
                 Editable=FALSE }
@@ -257,6 +267,7 @@
     { 8   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Art der berechneten Verfügbarkeit an.;
                            ENU=Specifies the type of availability being calculated.];
+                ApplicationArea=#Advanced;
                 SourceExpr=Type;
                 Editable=FALSE;
                 Style=Strong;
@@ -265,12 +276,14 @@
     { 10  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt das Datum der Verfügbarkeitsberechnung an.;
                            ENU=Specifies the date of the availability calculation.];
+                ApplicationArea=#Advanced;
                 SourceExpr=Date;
                 Editable=FALSE;
                 Style=Unfavorable;
                 StyleExpr=DateEmphasize }
 
     { 12  ;2   ;Field     ;
+                ApplicationArea=#Advanced;
                 SourceExpr=SourceTypeText;
                 CaptionClass=FIELDCAPTION("Source Type");
                 Editable=FALSE;
@@ -279,6 +292,7 @@
     { 14  ;2   ;Field     ;
                 ToolTipML=[DEU=Legt den Auftragsstatus des Artikels fest, für den die Verfügbarkeit berechnet wird.;
                            ENU=Specifies the order status of the item for which availability is being calculated.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Source Order Status";
                 Visible=FALSE;
                 Editable=FALSE;
@@ -287,6 +301,7 @@
     { 16  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Artikelbarcode der Quelle an.;
                            ENU=Specifies the identifier code of the source.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Source ID";
                 Visible=FALSE;
                 Editable=FALSE }
@@ -294,6 +309,7 @@
     { 18  ;2   ;Field     ;
                 ToolTipML=[DEU=Legt die Beschreibung des Artikels fest, für den die Verfügbarkeit berechnet wird.;
                            ENU=Specifies the description of the item for which availability is being calculated.];
+                ApplicationArea=#Advanced;
                 SourceExpr=Description;
                 Editable=FALSE;
                 Style=Strong;
@@ -302,18 +318,23 @@
     { 20  ;2   ;Field     ;
                 ToolTipML=[DEU=Legt den Lagerortcode des Artikels fest, für den die Verfügbarkeit berechnet wird.;
                            ENU=Specifies the location code of the item for which availability is being calculated.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Location Code";
                 Editable=FALSE }
 
     { 22  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt den Code der Artikelvariante an.;
-                           ENU=Specifies the code of the item variant.];
+                ToolTipML=[DEU=Gibt die Variante des Artikels in der Zeile an.;
+                           ENU=Specifies the variant of the item on the line.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Variant Code";
                 Editable=FALSE }
 
     { 24  ;2   ;Field     ;
                 CaptionML=[DEU=Menge;
                            ENU=Quantity];
+                ToolTipML=[DEU=Gibt an, wie viele Einheiten des Artikels angefordert werden.;
+                           ENU=Specifies how many units of the item are demanded.];
+                ApplicationArea=#Advanced;
                 SourceExpr=QuantityText;
                 CaptionClass=FIELDCAPTION(Quantity);
                 Editable=FALSE }
@@ -321,6 +342,9 @@
     { 2   ;2   ;Field     ;
                 CaptionML=[DEU=Reservierte Menge;
                            ENU=Reserved Quantity];
+                ToolTipML=[DEU=Gibt an, wie viele Einheiten des angeforderten Artikels reserviert sind.;
+                           ENU=Specifies how many units of the demanded item are reserved.];
+                ApplicationArea=#Advanced;
                 SourceExpr=ReservedQuantityText;
                 CaptionClass=FIELDCAPTION("Reserved Quantity");
                 Editable=FALSE }
@@ -328,6 +352,7 @@
     { 26  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Gesamtanzahl der Artikel aus dem Lagerbestand, dem Vorrat und dem Bedarf an.;
                            ENU=Specifies the total count of items from inventory, supply, and demand.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Running Total";
                 CaptionClass=FIELDCAPTION("Running Total");
                 Editable=FALSE;
@@ -338,6 +363,7 @@
     { 28  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Anzahl der Artikel im Lagerbestand an.;
                            ENU=Specifies the count of items in inventory.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Inventory Running Total";
                 CaptionClass=FIELDCAPTION("Inventory Running Total");
                 Visible=FALSE;
@@ -349,6 +375,7 @@
     { 30  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Anzahl der Artikel im Vorrat an.;
                            ENU=Specifies the count of items in supply.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Supply Running Total";
                 CaptionClass=FIELDCAPTION("Supply Running Total");
                 Visible=FALSE;
@@ -360,6 +387,7 @@
     { 32  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Anzahl der Artikel im Bedarf an.;
                            ENU=Specifies the count of items in demand.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Demand Running Total";
                 CaptionClass=FIELDCAPTION("Demand Running Total");
                 Visible=FALSE;
@@ -377,6 +405,7 @@
                            ENU=Item Filter];
                 ToolTipML=[DEU=Gibt die Artikelnummer oder einen Filter für die Artikelnummern an, die Sie verfolgen möchten.;
                            ENU=Specifies the item number or a filter on the item numbers that you want to trace.];
+                ApplicationArea=#Advanced;
                 SourceExpr=ItemFilter;
                 OnValidate=BEGIN
                              IsCalculated := FALSE;
@@ -403,6 +432,7 @@
                            ENU=Location Filter];
                 ToolTipML=[DEU=Gibt den Lagerort an, für den Sie die Artikelverfügbarkeit anzeigen möchten.;
                            ENU=Specifies the location you want to show item availability for.];
+                ApplicationArea=#Advanced;
                 SourceExpr=LocationFilter;
                 OnValidate=BEGIN
                              IsCalculated := FALSE;
@@ -428,6 +458,7 @@
                            ENU=Variant Filter];
                 ToolTipML=[DEU=Gibt den Variantencode oder einen Filter für den Variantencode an, den Sie verfolgen möchten.;
                            ENU=Specifies the variant code or a filter on the variant code that you want to trace.];
+                ApplicationArea=#Advanced;
                 SourceExpr=VariantFilter;
                 OnValidate=BEGIN
                              IsCalculated := FALSE;
@@ -517,6 +548,7 @@
         AvailCalcOverview.SETFILTER("Variant Code",VariantFilter);
     END;
 
+    [External]
     PROCEDURE InitTempTable@1();
     VAR
       AvailCalcOverviewFilters@1000 : Record 5830;
@@ -597,6 +629,7 @@
       IF FIND('-') THEN;
     END;
 
+    [External]
     PROCEDURE SetRecFilters@5();
     BEGIN
       RESET;
@@ -604,6 +637,7 @@
       CurrPage.UPDATE(FALSE);
     END;
 
+    [External]
     PROCEDURE Initialize@2(NewStartDate@1000 : Date;NewDemandType@1001 : Integer;NewDemandNo@1002 : Code[20];NewItemNo@1003 : Code[20];NewLocationFilter@1004 : Code[250]);
     BEGIN
       StartDate := NewStartDate;
@@ -642,6 +676,7 @@
       END
     END;
 
+    [External]
     PROCEDURE SetCalculationParameter@7(CalculateDemandParam@1000 : Boolean);
     BEGIN
       CalculationOfDemand := CalculateDemandParam;

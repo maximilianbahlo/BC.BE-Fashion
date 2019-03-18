@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=28.01.17;
+    Date=21.12.17;
     Time=12:00:00;
-    Version List=NAVW110.00.00.15140;
+    Version List=NAVW111.00.00.19846;
   }
   PROPERTIES
   {
@@ -18,14 +18,19 @@
     PageType=CardPart;
     OnOpenPage=VAR
                  CompanyInformation@1000 : Record 79;
+                 LastUsedChart@1002 : Record 1311;
                  PermissionManager@1001 : Codeunit 9002;
                BEGIN
                  CompanyInformation.GET;
                  ShowChart := CompanyInformation."Show Chart On RoleCenter";
 
                  IsSaaS := PermissionManager.SoftwareAsAService;
-                 IF ShowChart THEN
+                 IF ShowChart THEN BEGIN
+                   IF LastUsedChart.GET(USERID) THEN
+                     IF SelectedChartDefinition.GET(LastUsedChart."Code Unit ID",LastUsedChart."Chart Name") THEN;
+
                    InitializeSelectedChart;
+                 END;
 
                  Initialize;
                END;
@@ -40,7 +45,7 @@
                                  ENU=Select Chart];
                       ToolTipML=[DEU=Ändern Sie das angezeigte Diagramm. Sie können aus mehreren Diagrammen wählen, die Daten für unterschiedliche Leistungskennzahlen anzeigen.;
                                  ENU=Change the chart that is displayed. You can choose from several charts that show data for different performance indicators.];
-                      ApplicationArea=#Basic,#Suite;
+                      ApplicationArea=#Basic,#Suite,#Invoicing;
                       Visible=ShowChart;
                       Image=SelectChart;
                       OnAction=BEGIN
@@ -54,7 +59,7 @@
                                  ENU=Previous Chart];
                       ToolTipML=[DEU=Zeigt das vorherige Diagramm an.;
                                  ENU=View the previous chart.];
-                      ApplicationArea=#Basic,#Suite;
+                      ApplicationArea=#Basic,#Suite,#Invoicing;
                       Visible=ShowChart;
                       Image=PreviousSet;
                       OnAction=BEGIN
@@ -71,7 +76,7 @@
                                  ENU=Next Chart];
                       ToolTipML=[DEU=Zeigt das nächste Diagramm an.;
                                  ENU=View the next chart.];
-                      ApplicationArea=#Basic,#Suite;
+                      ApplicationArea=#Basic,#Suite,#Invoicing;
                       Visible=ShowChart;
                       Image=NextSet;
                       OnAction=BEGIN
@@ -94,7 +99,7 @@
                                  ENU=Day];
                       ToolTipML=[DEU=Jeder Stapel deckt einen Tag ab.;
                                  ENU=Each stack covers one day.];
-                      ApplicationArea=#Basic,#Suite;
+                      ApplicationArea=#Basic,#Suite,#Invoicing;
                       Visible=ShowChart;
                       Image=DueDate;
                       OnAction=BEGIN
@@ -107,7 +112,7 @@
                                  ENU=Week];
                       ToolTipML=[DEU=Jeder Stapel mit Ausnahme des letzten deckt eine Woche ab. Der letzte Stapel enthält Daten vom Wochenanfang bis zu dem mit der Option "Anzeigen" festgelegten Datum.;
                                  ENU=Each stack except for the last stack covers one week. The last stack contains data from the start of the week until the date that is defined by the Show option.];
-                      ApplicationArea=#Basic,#Suite;
+                      ApplicationArea=#Basic,#Suite,#Invoicing;
                       Visible=ShowChart;
                       Image=DateRange;
                       OnAction=BEGIN
@@ -120,7 +125,7 @@
                                  ENU=Month];
                       ToolTipML=[DEU=Jeder Stapel mit Ausnahme des letzten deckt einen Monat ab. Der letzte Stapel enthält Daten vom Monatsanfang bis zu dem mit der Option "Anzeigen" festgelegten Datum.;
                                  ENU=Each stack except for the last stack covers one month. The last stack contains data from the start of the month until the date that is defined by the Show option.];
-                      ApplicationArea=#Basic,#Suite;
+                      ApplicationArea=#Basic,#Suite,#Invoicing;
                       Visible=ShowChart;
                       Image=DateRange;
                       OnAction=BEGIN
@@ -133,7 +138,7 @@
                                  ENU=Quarter];
                       ToolTipML=[DEU=Jeder Stapel mit Ausnahme des letzten deckt ein Quartal ab. Der letzte Stapel enthält Daten vom Quartalsanfang bis zu dem mit der Option "Anzeigen" festgelegten Datum.;
                                  ENU=Each stack except for the last stack covers one quarter. The last stack contains data from the start of the quarter until the date that is defined by the Show option.];
-                      ApplicationArea=#Basic,#Suite;
+                      ApplicationArea=#Basic,#Suite,#Invoicing;
                       Visible=ShowChart;
                       Image=DateRange;
                       OnAction=BEGIN
@@ -146,7 +151,7 @@
                                  ENU=Year];
                       ToolTipML=[DEU=Jeder Stapel mit Ausnahme des letzten deckt ein Jahr ab. Der letzte Stapel enthält Daten vom Jahresanfang bis zu dem mit der Option "Anzeigen" festgelegten Datum.;
                                  ENU=Each stack except for the last stack covers one year. The last stack contains data from the start of the year until the date that is defined by the Show option.];
-                      ApplicationArea=#Basic,#Suite;
+                      ApplicationArea=#Basic,#Suite,#Invoicing;
                       Visible=ShowChart;
                       Image=DateRange;
                       OnAction=BEGIN
@@ -159,7 +164,7 @@
                                  ENU=Previous Period];
                       ToolTipML=[DEU=Zeigt die Informationen auf Grundlage der vorherigen Periode an. Wenn Sie das Feld "Anzeigen nach" auf "Tag" festlegen, wird der Datumsfilter auf den Vortag geändert.;
                                  ENU=Show the information based on the previous period. If you set the View by field to Day, the date filter changes to the day before.];
-                      ApplicationArea=#Basic,#Suite;
+                      ApplicationArea=#Basic,#Suite,#Invoicing;
                       Visible=ShowChart;
                       Enabled=PreviousNextActionEnabled;
                       Image=PreviousRecord;
@@ -172,9 +177,9 @@
                       Name=NextPeriod;
                       CaptionML=[DEU=Folgeperiode;
                                  ENU=Next Period];
-                      ToolTipML=[DEU=Scrollen Sie im Diagramm nach links, um die Folgeperiode anzuzeigen.;
-                                 ENU=Scroll the chart to the left to display the next period.];
-                      ApplicationArea=#Basic,#Suite;
+                      ToolTipML=[DEU=Zeigen Sie die Informationen auf Grundlage der Folgeperiode an. Wenn Sie das Feld "Anzeigen nach" auf "Tag" festlegen, wird der Datumsfilter auf den Vortag geändert.;
+                                 ENU=Show the information based on the next period. If you set the View by field to Day, the date filter changes to the day before.];
+                      ApplicationArea=#Basic,#Suite,#Invoicing;
                       Visible=ShowChart;
                       Enabled=PreviousNextActionEnabled;
                       Image=NextRecord;
@@ -189,7 +194,7 @@
                                  ENU=Chart Information];
                       ToolTipML=[DEU=Zeigt eine Beschreibung des Diagramms an.;
                                  ENU=View a description of the chart.];
-                      ApplicationArea=#Basic,#Suite;
+                      ApplicationArea=#Basic,#Suite,#Invoicing;
                       Visible=ShowChart;
                       Image=AboutNav;
                       OnAction=VAR
@@ -210,8 +215,8 @@
                                  ENU=Show Setup and Help Resources];
                       ToolTipML=[DEU=Erhalten Sie Unterstützung bei der Einrichtung, und zeigen Sie Hilfethemen, Videos und andere Ressourcen an.;
                                  ENU=Get assistance for setup and view help topics, videos, and other resources.];
-                      ApplicationArea=#Basic,#Suite;
-                      Visible=ShowChart;
+                      ApplicationArea=#Basic,#Suite,#Invoicing;
+                      Visible=ShowChart AND IsSaaS;
                       OnAction=BEGIN
                                  PersistChartVisibility(FALSE);
                                  MESSAGE(RefreshPageMsg)
@@ -222,9 +227,9 @@
                       ShortCutKey=Return;
                       CaptionML=[DEU=Anzeigen;
                                  ENU=View];
-                      ToolTipML=[DEU=Zeigt Erweiterungsdetails an.;
-                                 ENU=View extension details.];
-                      ApplicationArea=#Basic,#Suite;
+                      ToolTipML=[DEU=Zeigen Sie die Ressource an.;
+                                 ENU=View the resource.];
+                      ApplicationArea=#Basic,#Suite,#Invoicing;
                       Promoted=Yes;
                       Visible=NOT ShowChart;
                       Image=View;
@@ -238,15 +243,18 @@
                       Name=Show Chart;
                       CaptionML=[DEU=Diagramm anzeigen;
                                  ENU=Show Chart];
-                      ToolTipML=[DEU=Zeigt die Geschäftsleistung in einem Kreisdiagramm an.;
-                                 ENU=View your business performance on a pie chart.];
-                      ApplicationArea=#Basic,#Suite;
+                      ToolTipML=[DEU=Zeigen Sie das Diagramm an.;
+                                 ENU=View the chart.];
+                      ApplicationArea=#Basic,#Suite,#Invoicing;
                       Visible=NOT ShowChart;
                       Image=AnalysisView;
                       OnAction=BEGIN
                                  SETRANGE(Featured,TRUE);
                                  PersistChartVisibility(TRUE);
-                                 MESSAGE(RefreshPageMsg)
+                                 IF ClientTypeManagement.GetCurrentClientType IN [CLIENTTYPE::Phone,CLIENTTYPE::Tablet] THEN
+                                   MESSAGE(SignInAgainMsg)
+                                 ELSE
+                                   MESSAGE(RefreshPageMsg);
                                END;
                                 }
     }
@@ -264,20 +272,28 @@
                 GroupType=Repeater }
 
     { 7   ;2   ;Field     ;
-                ApplicationArea=#Basic,#Suite;
+                ToolTipML=[DEU=Gibt den Typ der Ressource an.;
+                           ENU=Specifies the type of resource.];
+                ApplicationArea=#Basic,#Suite,#Invoicing;
                 SourceExpr="Item Type";
                 Visible=FALSE }
 
     { 5   ;2   ;Field     ;
-                ApplicationArea=#Basic,#Suite;
+                ToolTipML=[DEU=Gibt den Namen der Ressource an.;
+                           ENU=Specifies the name of the resource.];
+                ApplicationArea=#Basic,#Suite,#Invoicing;
                 SourceExpr=Name }
 
     { 6   ;2   ;Field     ;
-                ApplicationArea=#Basic,#Suite;
+                ToolTipML=[DEU=Gibt das Symbol für die Schaltfläche zum Öffnen der Ressource an.;
+                           ENU=Specifies the icon for the button that opens the resource.];
+                ApplicationArea=#Basic,#Suite,#Invoicing;
                 SourceExpr=Icon }
 
     { 11  ;2   ;Field     ;
-                ApplicationArea=#Basic,#Suite;
+                ToolTipML=[DEU=Gibt den Status der Ressource an, beispielsweise "Abgeschlossen".;
+                           ENU=Specifies the status of the resource, such as Completed.];
+                ApplicationArea=#Basic,#Suite,#Invoicing;
                 SourceExpr=Status;
                 Visible=IsSaaS }
 
@@ -285,9 +301,9 @@
                 Name=Status Text;
                 CaptionML=[DEU=Statustext;
                            ENU=Status Text];
-                ToolTipML=[DEU=Gibt den Status des Diagramms an.;
-                           ENU=Specifies the status of the chart.];
-                ApplicationArea=#Basic,#Suite;
+                ToolTipML=[DEU=Gibt den Status der Ressource an, beispielsweise "Abgeschlossen".;
+                           ENU=Specifies the status of the resource, such as Completed.];
+                ApplicationArea=#Basic,#Suite,#Invoicing;
                 SourceExpr=StatusText;
                 Visible=ShowChart;
                 Editable=FALSE;
@@ -297,7 +313,7 @@
 
     { 3   ;1   ;Field     ;
                 Name=BusinessChart;
-                ApplicationArea=#Basic,#Suite;
+                ApplicationArea=#Basic,#Suite,#Invoicing;
                 Visible=ShowChart;
                 ControlAddIn=[Microsoft.Dynamics.Nav.Client.BusinessChart;PublicKeyToken=31bf3856ad364e35] }
 
@@ -308,6 +324,7 @@
       SelectedChartDefinition@1004 : Record 1310;
       BusinessChartBuffer@1008 : Record 485;
       ChartManagement@1002 : Codeunit 1315;
+      ClientTypeManagement@1011 : Codeunit 4;
       StatusText@1001 : Text;
       Period@1005 : ' ,Next,Previous';
       PreviousNextActionEnabled@6000 : Boolean INDATASET;
@@ -316,6 +333,7 @@
       ShowChart@1010 : Boolean;
       RefreshPageMsg@1003 : TextConst 'DEU=Aktualisieren Sie die Seite, damit die Änderung übernommen wird.;ENU=Refresh the page for the change to take effect.';
       IsSaaS@1007 : Boolean;
+      SignInAgainMsg@1009 : TextConst 'DEU=Melden Sie sich ab und anschließend wieder an, damit die Änderungen wirksam werden.;ENU=Sign out and sign in for the change to take effect.';
 
     LOCAL PROCEDURE InitializeSelectedChart@7000();
     BEGIN
@@ -354,13 +372,13 @@
       CompanyInformation.MODIFY;
     END;
 
-    EVENT BusinessChart@-5::DataPointClicked@12(point@1000 : DotNet "'Microsoft.Dynamics.Nav.Client.BusinessChart.Model, Version=10.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.Client.BusinessChart.BusinessChartDataPoint");
+    EVENT BusinessChart@-5::DataPointClicked@12(point@1000 : DotNet "'Microsoft.Dynamics.Nav.Client.BusinessChart.Model, Version=11.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.Client.BusinessChart.BusinessChartDataPoint");
     BEGIN
       BusinessChartBuffer.SetDrillDownIndexes(point);
       ChartManagement.DataPointClicked(BusinessChartBuffer,SelectedChartDefinition);
     END;
 
-    EVENT BusinessChart@-5::DataPointDoubleClicked@13(point@1000 : DotNet "'Microsoft.Dynamics.Nav.Client.BusinessChart.Model, Version=10.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.Client.BusinessChart.BusinessChartDataPoint");
+    EVENT BusinessChart@-5::DataPointDoubleClicked@13(point@1000 : DotNet "'Microsoft.Dynamics.Nav.Client.BusinessChart.Model, Version=11.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.Client.BusinessChart.BusinessChartDataPoint");
     BEGIN
     END;
 
@@ -369,6 +387,11 @@
       IsChartAddInReady := TRUE;
       ChartManagement.AddinReady(SelectedChartDefinition,BusinessChartBuffer);
       InitializeSelectedChart;
+    END;
+
+    EVENT BusinessChart@-15::Refresh@4();
+    BEGIN
+      UpdateChart
     END;
 
     BEGIN

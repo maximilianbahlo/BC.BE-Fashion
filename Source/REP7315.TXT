@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=23.01.17;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00.00.15052;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -246,6 +246,9 @@
       { 1   ;2   ;Field     ;
                   CaptionML=[DEU=Buchungsdatum;
                              ENU=Posting Date];
+                  ToolTipML=[DEU=Gibt das Datum der Buchung dieser Stapelverarbeitung an. Das Programm trägt automatisch das Arbeitsdatum in dieses Feld ein, Sie können es jedoch ändern.;
+                             ENU=Specifies the date for the posting of this batch job. The program automatically enters the work date in this field, but you can change it.];
+                  ApplicationArea=#Warehouse;
                   SourceExpr=PostingDate;
                   OnValidate=BEGIN
                                ValidatePostingDate;
@@ -255,6 +258,9 @@
       { 9   ;2   ;Field     ;
                   CaptionML=[DEU=Belegnr.;
                              ENU=Document No.];
+                  ToolTipML=[DEU=Gibt eine manuell eingegebene Belegnummer an, die in das Feld "Belegnr." der von der Stapelverarbeitung erzeugten Buch.-Blattzeilen eingetragen wird.;
+                             ENU=Specifies a manually entered document number that will be entered in the Document No. field, on the journal lines created by the batch job.];
+                  ApplicationArea=#Warehouse;
                   SourceExpr=NextDocNo }
 
     }
@@ -283,6 +289,7 @@
       NextLineNo@1023 : Integer;
       HideValidationDialog@1028 : Boolean;
 
+    [External]
     PROCEDURE SetItemJnlLine@1(VAR NewItemJnlLine@1000 : Record 83);
     BEGIN
       ItemJnlLine := NewItemJnlLine;
@@ -347,6 +354,7 @@
           "Invoiced Qty. (Base)" := QuantityBase2;
           "Warehouse Adjustment" := TRUE;
           INSERT(TRUE);
+          OnAfterInsertItemJnlLine(ItemJnlLine);
 
           IF Location.Code <> '' THEN
             IF Location."Directed Put-away and Pick" THEN BEGIN
@@ -419,15 +427,22 @@
       END;
     END;
 
+    [External]
     PROCEDURE InitializeRequest@2(NewPostingDate@1000 : Date;DocNo@1001 : Code[20]);
     BEGIN
       PostingDate := NewPostingDate;
       NextDocNo := DocNo;
     END;
 
+    [External]
     PROCEDURE SetHideValidationDialog@7380(NewHideValidationDialog@1000 : Boolean);
     BEGIN
       HideValidationDialog := NewHideValidationDialog;
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterInsertItemJnlLine@1001(VAR ItemJournalLine@1000 : Record 83);
+    BEGIN
     END;
 
     BEGIN

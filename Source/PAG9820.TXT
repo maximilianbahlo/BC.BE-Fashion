@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=26.09.17;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00.00.18609;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -27,6 +27,7 @@
                                  ENU=Import];
                       ToolTipML=[DEU=Definition für ein Steuerelement-Add-In aus einer Datei importieren;
                                  ENU=Import a control add-in definition from a file.];
+                      ApplicationArea=#Advanced;
                       Promoted=Yes;
                       PromotedIsBig=Yes;
                       Image=Import;
@@ -58,6 +59,7 @@
                                  ENU=Export];
                       ToolTipML=[DEU=Definition für ein Steuerelement-Add-In in eine Datei exportieren;
                                  ENU=Export a control add-in definition to a file.];
+                      ApplicationArea=#Advanced;
                       Promoted=Yes;
                       Image=Export;
                       PromotedCategory=Category4;
@@ -70,16 +72,18 @@
                                    EXIT;
                                  END;
 
+                                 CALCFIELDS(Resource);
                                  TempBlob.Blob := Resource;
                                  FileManagement.BLOBExport(TempBlob,"Add-in Name" + '.zip',TRUE);
                                END;
                                 }
       { 12      ;2   ;Action    ;
-                      Name=Remove;
+                      Name=Clear;
                       CaptionML=[DEU=Löschen;
-                                 ENU=Remove];
-                      ToolTipML=[DEU=Steuerelement-Add-In aus der Liste entfernen, wenn es nicht mehr verwendet wird;
-                                 ENU=Remove a control add-in from the list if it is no longer in use.];
+                                 ENU=Clear];
+                      ToolTipML=[DEU=Die Ressource aus dem ausgewählten Steuerelement-Add-In entfernen.;
+                                 ENU=Clear the resource from the selected control add-in.];
+                      ApplicationArea=#Advanced;
                       Promoted=Yes;
                       Image=Cancel;
                       PromotedCategory=Category4;
@@ -105,34 +109,47 @@
                 GroupType=Repeater }
 
     { 3   ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt den Namen des Clientsteuerelement-Add-Ins an, das unter Microsoft Dynamics NAV Server registriert ist.;
-                           ENU=Specifies the name of the Client Control Add-in that is registered on the Microsoft Dynamics NAV Server.];
+                ToolTipML=[DEU=Gibt den Namen des Clientsteuerelement-Add-Ins an, das unter Dynamics NAV Server registriert ist.;
+                           ENU=Specifies the name of the Client Control Add-in that is registered on the Dynamics NAV Server.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Add-in Name" }
 
     { 4   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt das Token für öffentliche Schlüssel an, das mit dem Add-In verknüpft ist.;
                            ENU=Specifies the public key token that is associated with the Add-in.];
-                SourceExpr="Public Key Token" }
+                ApplicationArea=#Advanced;
+                SourceExpr="Public Key Token";
+                OnValidate=BEGIN
+                             "Public Key Token" := DELCHR("Public Key Token",'<>',' ');
+                           END;
+                            }
 
     { 5   ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt die Version des Clientsteuerelement-Add-Ins an, das unter Microsoft Dynamics NAV Server registriert ist.;
-                           ENU=Specifies the version of the Client Control Add-in that is registered on a Microsoft Dynamics NAV Server.];
+                ToolTipML=[DEU=Gibt die Version des Clientsteuerelement-Add-Ins an, das unter Dynamics NAV Server registriert ist.;
+                           ENU=Specifies the version of the Client Control Add-in that is registered on a Dynamics NAV Server.];
+                ApplicationArea=#Advanced;
                 SourceExpr=Version }
 
     { 14  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Kategorie des Add-Ins an. In der folgenden Tabelle sind die verfügbaren Typen beschrieben:;
                            ENU=Specifies the category of the add-in. The following table describes the types that are available:];
+                ApplicationArea=#Advanced;
                 SourceExpr=Category }
 
     { 6   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Beschreibung des Clientsteuerelement-Add-Ins an.;
                            ENU=Specifies the description of the Client Control Add-in.];
+                ApplicationArea=#Advanced;
                 SourceExpr=Description }
 
     { 7   ;2   ;Field     ;
+                CaptionML=[@@@={Locked};
+                           DEU=Resource;
+                           ENU=Resource];
                 ToolTipML=[DEU=Gibt die URL zur ZIP-Datei mit Ressourcen an.;
                            ENU=Specifies the URL to the resource zip file.];
-                SourceExpr=Resource }
+                ApplicationArea=#Advanced;
+                SourceExpr=Resource.HASVALUE }
 
   }
   CODE

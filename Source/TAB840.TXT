@@ -2,14 +2,13 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=04.08.17;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00.00.17972;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
-    Permissions=TableData 355=rimd,
-                TableData 842=rimd,
+    Permissions=TableData 842=rimd,
                 TableData 847=rimd;
     OnInsert=BEGIN
                IF "No." = '' THEN BEGIN
@@ -78,7 +77,7 @@
                                                                                                         No.=FIELD(No.)));
                                                    CaptionML=[DEU=Bemerkung;
                                                               ENU=Comment] }
-    { 10  ;   ;No. Series          ;Code10        ;TableRelation="No. Series";
+    { 10  ;   ;No. Series          ;Code20        ;TableRelation="No. Series";
                                                    CaptionML=[DEU=Nummernserie;
                                                               ENU=No. Series];
                                                    Editable=No }
@@ -144,6 +143,7 @@
       CFForecastEntry@1003 : Record 847;
       NoSeriesMgt@1005 : Codeunit 396;
 
+    [External]
     PROCEDURE AssistEdit@2(OldCashFlowForecast@1000 : Record 840) : Boolean;
     BEGIN
       WITH CashFlowForecast DO BEGIN
@@ -160,6 +160,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE DrillDown@17();
     VAR
       CFForecastEntry@1000 : Record 847;
@@ -167,24 +168,28 @@
       CFForecastEntry.DrillDownOnEntries(Rec);
     END;
 
+    [External]
     PROCEDURE CalcAmountForPosNeg@18(PositiveAmount@1000 : Boolean) : Decimal;
     BEGIN
       SETRANGE("Positive Filter",PositiveAmount);
       EXIT(CalcAmount);
     END;
 
+    [External]
     PROCEDURE DrillDownPosNegEntries@16(PositiveAmount@1000 : Boolean);
     BEGIN
       SETRANGE("Positive Filter",PositiveAmount);
       DrillDown;
     END;
 
+    [External]
     PROCEDURE CalcAmountForAccountNo@12(AccountNo@1000 : Code[20]) : Decimal;
     BEGIN
       SetAccountNoFilter(AccountNo);
       EXIT(CalcAmount);
     END;
 
+    [External]
     PROCEDURE SetAccountNoFilter@13(AccountNo@1000 : Code[20]);
     BEGIN
       IF AccountNo = '' THEN
@@ -193,18 +198,21 @@
         SETRANGE("Account No. Filter",AccountNo);
     END;
 
+    [External]
     PROCEDURE DrillDownEntriesForAccNo@15(AccountNo@1000 : Code[20]);
     BEGIN
       SetAccountNoFilter(AccountNo);
       DrillDown;
     END;
 
+    [External]
     PROCEDURE CalcAmountFromSource@4(SourceType@1001 : Option) : Decimal;
     BEGIN
       SetSourceTypeFilter(SourceType);
       EXIT(CalcAmount);
     END;
 
+    [External]
     PROCEDURE SetSourceTypeFilter@7(SourceType@1000 : Option);
     BEGIN
       IF SourceType = 0 THEN
@@ -213,18 +221,21 @@
         SETRANGE("Source Type Filter",SourceType);
     END;
 
+    [External]
     PROCEDURE DrillDownEntriesFromSource@5(SourceType@1000 : Option);
     BEGIN
       SetSourceTypeFilter(SourceType);
       DrillDown;
     END;
 
+    [External]
     PROCEDURE CalcAmount@14() : Decimal;
     BEGIN
       CALCFIELDS("Amount (LCY)");
       EXIT("Amount (LCY)");
     END;
 
+    [External]
     PROCEDURE SetCashFlowDateFilter@6(FromDate@1000 : Date;ToDate@1001 : Date);
     BEGIN
       IF (FromDate = 0D) AND (ToDate = 0D) THEN
@@ -236,6 +247,7 @@
           SETRANGE("Cash Flow Date Filter",FromDate,ToDate);
     END;
 
+    [External]
     PROCEDURE PrintRecords@1();
     VAR
       CashFlowForecast@1001 : Record 840;
@@ -251,6 +263,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE LookupCashFlowFilter@9(VAR Text@1000 : Text) : Boolean;
     VAR
       CashFlowForecastList@1002 : Page 849;
@@ -263,6 +276,7 @@
       EXIT(FALSE)
     END;
 
+    [External]
     PROCEDURE CalculateAllAmounts@3(FromDate@1003 : Date;ToDate@1002 : Date;VAR Amounts@1010 : ARRAY [14] OF Decimal;VAR TotalAmount@1001 : Decimal);
     VAR
       SourceType@1000 : Option;
@@ -274,6 +288,7 @@
       TotalAmount := CalcAmountFromSource(0);
     END;
 
+    [External]
     PROCEDURE ValidateShowInChart@8(ShowInChart@1000 : Boolean) : Boolean;
     VAR
       NewCashFlowNo@1003 : Code[20];
@@ -289,6 +304,7 @@
       EXIT(GetShowInChart);
     END;
 
+    [External]
     PROCEDURE GetShowInChart@10() : Boolean;
     VAR
       ChartRoleCenterCFNo@1000 : Code[20];
@@ -300,6 +316,7 @@
       EXIT("No." = ChartRoleCenterCFNo);
     END;
 
+    [External]
     PROCEDURE GetEntryDate@11(Which@1001 : 'First,Last') : Date;
     VAR
       CFForecastEntry@1000 : Record 847;

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -23,7 +23,7 @@
            END;
 
     OnOpenPage=BEGIN
-                 IsOnMobile := CURRENTCLIENTTYPE = CLIENTTYPE::Phone;
+                 IsOnMobile := ClientTypeManagement.GetCurrentClientType = CLIENTTYPE::Phone;
                END;
 
     OnAfterGetRecord=BEGIN
@@ -133,6 +133,7 @@
                            ENU=Campaign];
                 ToolTipML=[DEU=Gibt die Kampagne an, die mit die Verkaufschance verbunden ist. Die Beschreibung wird von der Kampagnenkarte übernommen.;
                            ENU=Specifies the campaign that the opportunity is related to. The description is copied from the campaign card.];
+                ApplicationArea=#RelationshipMgmt;
                 SourceExpr="Wizard Campaign Description";
                 TableRelation=Campaign;
                 Importance=Additional;
@@ -231,6 +232,7 @@
       SalesPurchPerson@1004 : Record 13;
       Campaign@1005 : Record 5071;
       SegHeader@1006 : Record 5076;
+      ClientTypeManagement@1007 : Codeunit 4;
       WizardContactNameEditable@19024232 : Boolean INDATASET;
       SalespersonCodeEditable@19071610 : Boolean INDATASET;
       WizardCampaignDescriptionEdita@19073396 : Boolean INDATASET;

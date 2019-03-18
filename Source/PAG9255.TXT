@@ -1,16 +1,16 @@
-﻿OBJECT Page 9255 To-dos Matrix
+﻿OBJECT Page 9255 Tasks Matrix
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=21.12.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00.00.19846;
   }
   PROPERTIES
   {
     Editable=No;
     CaptionML=[DEU=Aufgabenmatrix;
-               ENU=To-dos Matrix];
+               ENU=Tasks Matrix];
     LinksAllowed=No;
     SourceTable=Table5102;
     DataCaptionExpr=FORMAT(SELECTSTR(OutputOption + 1,Text001));
@@ -18,14 +18,14 @@
     OnOpenPage=BEGIN
                  MATRIX_NoOfMatrixColumns := ARRAYLEN(MATRIX_CellData);
                  IF IncludeClosed THEN
-                   SETRANGE("To-do Closed Filter")
+                   SETRANGE("Task Closed Filter")
                  ELSE
-                   SETRANGE("To-do Closed Filter",FALSE);
+                   SETRANGE("Task Closed Filter",FALSE);
 
                  IF StatusFilter <> StatusFilter::" " THEN
-                   SETRANGE("To-do Status Filter",StatusFilter - 1)
+                   SETRANGE("Task Status Filter",StatusFilter - 1)
                  ELSE
-                   SETRANGE("To-do Status Filter");
+                   SETRANGE("Task Status Filter");
 
                  IF PriorityFilter <> PriorityFilter::" " THEN
                    SETRANGE("Priority Filter",PriorityFilter - 1)
@@ -73,8 +73,9 @@
                 GroupType=Repeater }
 
     { 2   ;2   ;Field     ;
-                ToolTipML=[DEU=Dieses Feld wird intern verwendet.;
-                           ENU=This field is used internally.];
+                ToolTipML=[DEU=Gibt die Nummer des beteiligten Postens oder Datensatz entsprechend der festgelegten Nummernserie an.;
+                           ENU=Specifies the number of the involved entry or record, according to the specified number series.];
+                ApplicationArea=#Advanced;
                 SourceExpr="No.";
                 Style=Strong;
                 StyleExpr=StyleIsStrong;
@@ -110,14 +111,16 @@
                           }
 
     { 4   ;2   ;Field     ;
-                ToolTipML=[DEU=Dieses Feld wird intern verwendet.;
-                           ENU=This field is used internally.];
+                ToolTipML=[DEU=Gibt den Namen der Aufgabe an.;
+                           ENU=Specifies the name of the task.];
+                ApplicationArea=#Advanced;
                 SourceExpr=Name;
                 Style=Strong;
                 StyleExpr=StyleIsStrong }
 
     { 1008;2   ;Field     ;
                 Name=Field1;
+                ApplicationArea=#Advanced;
                 SourceExpr=MATRIX_CellData[1];
                 CaptionClass='3,' + ColumnCaptions[1];
                 Style=Strong;
@@ -130,6 +133,7 @@
 
     { 1009;2   ;Field     ;
                 Name=Field2;
+                ApplicationArea=#Advanced;
                 SourceExpr=MATRIX_CellData[2];
                 CaptionClass='3,' + ColumnCaptions[2];
                 Style=Strong;
@@ -142,6 +146,7 @@
 
     { 1010;2   ;Field     ;
                 Name=Field3;
+                ApplicationArea=#Advanced;
                 SourceExpr=MATRIX_CellData[3];
                 CaptionClass='3,' + ColumnCaptions[3];
                 Style=Strong;
@@ -154,6 +159,7 @@
 
     { 1011;2   ;Field     ;
                 Name=Field4;
+                ApplicationArea=#Advanced;
                 SourceExpr=MATRIX_CellData[4];
                 CaptionClass='3,' + ColumnCaptions[4];
                 Style=Strong;
@@ -166,6 +172,7 @@
 
     { 1012;2   ;Field     ;
                 Name=Field5;
+                ApplicationArea=#Advanced;
                 SourceExpr=MATRIX_CellData[5];
                 CaptionClass='3,' + ColumnCaptions[5];
                 Style=Strong;
@@ -178,6 +185,7 @@
 
     { 1013;2   ;Field     ;
                 Name=Field6;
+                ApplicationArea=#Advanced;
                 SourceExpr=MATRIX_CellData[6];
                 CaptionClass='3,' + ColumnCaptions[6];
                 Style=Strong;
@@ -190,6 +198,7 @@
 
     { 1014;2   ;Field     ;
                 Name=Field7;
+                ApplicationArea=#Advanced;
                 SourceExpr=MATRIX_CellData[7];
                 CaptionClass='3,' + ColumnCaptions[7];
                 Style=Strong;
@@ -202,6 +211,7 @@
 
     { 1015;2   ;Field     ;
                 Name=Field8;
+                ApplicationArea=#Advanced;
                 SourceExpr=MATRIX_CellData[8];
                 CaptionClass='3,' + ColumnCaptions[8];
                 Style=Strong;
@@ -214,6 +224,7 @@
 
     { 1016;2   ;Field     ;
                 Name=Field9;
+                ApplicationArea=#Advanced;
                 SourceExpr=MATRIX_CellData[9];
                 CaptionClass='3,' + ColumnCaptions[9];
                 Style=Strong;
@@ -226,6 +237,7 @@
 
     { 1017;2   ;Field     ;
                 Name=Field10;
+                ApplicationArea=#Advanced;
                 SourceExpr=MATRIX_CellData[10];
                 CaptionClass='3,' + ColumnCaptions[10];
                 Style=Strong;
@@ -238,6 +250,7 @@
 
     { 1018;2   ;Field     ;
                 Name=Field11;
+                ApplicationArea=#Advanced;
                 SourceExpr=MATRIX_CellData[11];
                 CaptionClass='3,' + ColumnCaptions[11];
                 Style=Strong;
@@ -250,6 +263,7 @@
 
     { 1019;2   ;Field     ;
                 Name=Field12;
+                ApplicationArea=#Advanced;
                 SourceExpr=MATRIX_CellData[12];
                 CaptionClass='3,' + ColumnCaptions[12];
                 Style=Strong;
@@ -262,6 +276,7 @@
 
     { 1020;2   ;Field     ;
                 Name=Field13;
+                ApplicationArea=#Advanced;
                 SourceExpr=MATRIX_CellData[13];
                 CaptionClass='3,' + ColumnCaptions[13];
                 Style=Strong;
@@ -274,6 +289,7 @@
 
     { 1021;2   ;Field     ;
                 Name=Field14;
+                ApplicationArea=#Advanced;
                 SourceExpr=MATRIX_CellData[14];
                 CaptionClass='3,' + ColumnCaptions[14];
                 Style=Strong;
@@ -286,6 +302,7 @@
 
     { 1022;2   ;Field     ;
                 Name=Field15;
+                ApplicationArea=#Advanced;
                 SourceExpr=MATRIX_CellData[15];
                 CaptionClass='3,' + ColumnCaptions[15];
                 Style=Strong;
@@ -298,6 +315,7 @@
 
     { 1023;2   ;Field     ;
                 Name=Field16;
+                ApplicationArea=#Advanced;
                 SourceExpr=MATRIX_CellData[16];
                 CaptionClass='3,' + ColumnCaptions[16];
                 Style=Strong;
@@ -310,6 +328,7 @@
 
     { 1024;2   ;Field     ;
                 Name=Field17;
+                ApplicationArea=#Advanced;
                 SourceExpr=MATRIX_CellData[17];
                 CaptionClass='3,' + ColumnCaptions[17];
                 Style=Strong;
@@ -322,6 +341,7 @@
 
     { 1025;2   ;Field     ;
                 Name=Field18;
+                ApplicationArea=#Advanced;
                 SourceExpr=MATRIX_CellData[18];
                 CaptionClass='3,' + ColumnCaptions[18];
                 Style=Strong;
@@ -334,6 +354,7 @@
 
     { 1026;2   ;Field     ;
                 Name=Field19;
+                ApplicationArea=#Advanced;
                 SourceExpr=MATRIX_CellData[19];
                 CaptionClass='3,' + ColumnCaptions[19];
                 Style=Strong;
@@ -346,6 +367,7 @@
 
     { 1027;2   ;Field     ;
                 Name=Field20;
+                ApplicationArea=#Advanced;
                 SourceExpr=MATRIX_CellData[20];
                 CaptionClass='3,' + ColumnCaptions[20];
                 Style=Strong;
@@ -358,6 +380,7 @@
 
     { 1028;2   ;Field     ;
                 Name=Field21;
+                ApplicationArea=#Advanced;
                 SourceExpr=MATRIX_CellData[21];
                 CaptionClass='3,' + ColumnCaptions[21];
                 Style=Strong;
@@ -370,6 +393,7 @@
 
     { 1029;2   ;Field     ;
                 Name=Field22;
+                ApplicationArea=#Advanced;
                 SourceExpr=MATRIX_CellData[22];
                 CaptionClass='3,' + ColumnCaptions[22];
                 Style=Strong;
@@ -382,6 +406,7 @@
 
     { 1030;2   ;Field     ;
                 Name=Field23;
+                ApplicationArea=#Advanced;
                 SourceExpr=MATRIX_CellData[23];
                 CaptionClass='3,' + ColumnCaptions[23];
                 Style=Strong;
@@ -394,6 +419,7 @@
 
     { 1031;2   ;Field     ;
                 Name=Field24;
+                ApplicationArea=#Advanced;
                 SourceExpr=MATRIX_CellData[24];
                 CaptionClass='3,' + ColumnCaptions[24];
                 Style=Strong;
@@ -406,6 +432,7 @@
 
     { 1032;2   ;Field     ;
                 Name=Field25;
+                ApplicationArea=#Advanced;
                 SourceExpr=MATRIX_CellData[25];
                 CaptionClass='3,' + ColumnCaptions[25];
                 Style=Strong;
@@ -418,6 +445,7 @@
 
     { 1033;2   ;Field     ;
                 Name=Field26;
+                ApplicationArea=#Advanced;
                 SourceExpr=MATRIX_CellData[26];
                 CaptionClass='3,' + ColumnCaptions[26];
                 Style=Strong;
@@ -430,6 +458,7 @@
 
     { 1034;2   ;Field     ;
                 Name=Field27;
+                ApplicationArea=#Advanced;
                 SourceExpr=MATRIX_CellData[27];
                 CaptionClass='3,' + ColumnCaptions[27];
                 Style=Strong;
@@ -442,6 +471,7 @@
 
     { 1035;2   ;Field     ;
                 Name=Field28;
+                ApplicationArea=#Advanced;
                 SourceExpr=MATRIX_CellData[28];
                 CaptionClass='3,' + ColumnCaptions[28];
                 Style=Strong;
@@ -454,6 +484,7 @@
 
     { 1036;2   ;Field     ;
                 Name=Field29;
+                ApplicationArea=#Advanced;
                 SourceExpr=MATRIX_CellData[29];
                 CaptionClass='3,' + ColumnCaptions[29];
                 Style=Strong;
@@ -466,6 +497,7 @@
 
     { 1037;2   ;Field     ;
                 Name=Field30;
+                ApplicationArea=#Advanced;
                 SourceExpr=MATRIX_CellData[30];
                 CaptionClass='3,' + ColumnCaptions[30];
                 Style=Strong;
@@ -478,6 +510,7 @@
 
     { 1038;2   ;Field     ;
                 Name=Field31;
+                ApplicationArea=#Advanced;
                 SourceExpr=MATRIX_CellData[31];
                 CaptionClass='3,' + ColumnCaptions[31];
                 Style=Strong;
@@ -490,6 +523,7 @@
 
     { 1039;2   ;Field     ;
                 Name=Field32;
+                ApplicationArea=#Advanced;
                 SourceExpr=MATRIX_CellData[32];
                 CaptionClass='3,' + ColumnCaptions[32];
                 Style=Strong;
@@ -504,13 +538,13 @@
   CODE
   {
     VAR
-      ToDos@1003 : Record 5080;
+      Task@1003 : Record 5080;
       MatrixRecords@1002 : ARRAY [32] OF Record 2000000007;
-      SalespersonPurchaser@1000 : Record 13;
+      Salesperson@1000 : Record 13;
       Cont@1079 : Record 5050;
       Team@1080 : Record 5083;
       Campaign@1081 : Record 5071;
-      OutputOption@1084 : 'No. of To-dos,Contact No.';
+      OutputOption@1084 : 'No. of Tasks,Contact No.';
       TableOption@1085 : 'Salesperson,Team,Campaign,Contact';
       StatusFilter@1086 : ' ,Not Started,In Progress,Completed,Waiting,Postponed';
       PriorityFilter@1087 : ' ,Low,Normal,High';
@@ -520,7 +554,7 @@
       FilterTeam@1090 : Code[250];
       FilterCampaign@1091 : Code[250];
       FilterContact@1092 : Code[250];
-      Text001@1093 : TextConst 'DEU=Anzahl Aufgaben,Kontaktnr.;ENU=No. of To-dos,Contact No.';
+      Text001@1093 : TextConst 'DEU=Anzahl der Aufgaben,Kontaktnr.;ENU=No. of Tasks,Contact No.';
       MATRIX_NoOfMatrixColumns@1095 : Integer;
       MATRIX_CellData@1096 : ARRAY [32] OF Text[1024];
       ColumnCaptions@1097 : ARRAY [32] OF Text[1024];
@@ -531,27 +565,27 @@
     LOCAL PROCEDURE SetFilters@1098();
     BEGIN
       IF StatusFilter <> StatusFilter::" " THEN BEGIN
-        SETRANGE("To-do Status Filter",StatusFilter - 1);
-        ToDos.SETRANGE(Status,StatusFilter - 1);
+        SETRANGE("Task Status Filter",StatusFilter - 1);
+        Task.SETRANGE(Status,StatusFilter - 1);
       END ELSE BEGIN
-        SETRANGE("To-do Status Filter");
-        ToDos.SETRANGE(Status);
+        SETRANGE("Task Status Filter");
+        Task.SETRANGE(Status);
       END;
 
-      ToDos.SETFILTER("System To-do Type",'%1|%2',"System To-do Type Filter"::Organizer,
-        "System To-do Type Filter"::"Salesperson Attendee");
+      Task.SETFILTER("System To-do Type",'%1|%2',"System Task Type Filter"::Organizer,
+        "System Task Type Filter"::"Salesperson Attendee");
 
       IF IncludeClosed THEN
-        ToDos.SETRANGE(Closed)
+        Task.SETRANGE(Closed)
       ELSE
-        ToDos.SETRANGE(Closed,FALSE);
+        Task.SETRANGE(Closed,FALSE);
 
       IF PriorityFilter <> PriorityFilter::" " THEN BEGIN
         SETRANGE("Priority Filter",PriorityFilter - 1);
-        ToDos.SETRANGE(Priority,PriorityFilter - 1);
+        Task.SETRANGE(Priority,PriorityFilter - 1);
       END ELSE BEGIN
         SETRANGE("Priority Filter");
-        ToDos.SETRANGE(Priority);
+        Task.SETRANGE(Priority);
       END;
 
       CASE TableOption OF
@@ -559,31 +593,31 @@
           BEGIN
             SETRANGE("Salesperson Filter","No.");
             SETFILTER(
-              "System To-do Type Filter",'%1|%2',
-              "System To-do Type Filter"::Organizer,
-              "System To-do Type Filter"::"Salesperson Attendee");
+              "System Task Type Filter",'%1|%2',
+              "System Task Type Filter"::Organizer,
+              "System Task Type Filter"::"Salesperson Attendee");
           END;
         TableOption::Team:
           BEGIN
             SETRANGE("Team Filter","No.");
-            SETRANGE("System To-do Type Filter","System To-do Type Filter"::Team);
+            SETRANGE("System Task Type Filter","System Task Type Filter"::Team);
           END;
         TableOption::Campaign:
           BEGIN
             SETRANGE("Campaign Filter","No.");
-            SETRANGE("System To-do Type Filter","System To-do Type Filter"::Organizer);
+            SETRANGE("System Task Type Filter","System Task Type Filter"::Organizer);
           END;
         TableOption::Contact:
           IF Type = Type::Company THEN BEGIN
             SETRANGE("Contact Filter");
             SETRANGE("Contact Company Filter","Company No.");
             SETRANGE(
-              "System To-do Type Filter","System To-do Type Filter"::"Contact Attendee");
+              "System Task Type Filter","System Task Type Filter"::"Contact Attendee");
           END ELSE BEGIN
             SETRANGE("Contact Filter","No.");
             SETRANGE("Contact Company Filter");
             SETRANGE(
-              "System To-do Type Filter","System To-do Type Filter"::"Contact Attendee");
+              "System Task Type Filter","System Task Type Filter"::"Contact Attendee");
           END;
       END;
     END;
@@ -595,11 +629,11 @@
       CASE TableOpt OF
         TableOpt::Salesperson:
           BEGIN
-            RMMatrixMgt."No." := COPYSTR(RMMatrixMgt."No.",1,MAXSTRLEN(SalespersonPurchaser.Code));
-            SalespersonPurchaser.Code := COPYSTR(RMMatrixMgt."No.",1,MAXSTRLEN(SalespersonPurchaser.Code));
-            Found := SalespersonPurchaser.FIND(Which);
+            RMMatrixMgt."No." := COPYSTR(RMMatrixMgt."No.",1,MAXSTRLEN(Salesperson.Code));
+            Salesperson.Code := COPYSTR(RMMatrixMgt."No.",1,MAXSTRLEN(Salesperson.Code));
+            Found := Salesperson.FIND(Which);
             IF Found THEN
-              CopySalesPersonToBuf(SalespersonPurchaser,RMMatrixMgt);
+              CopySalesPersonToBuf(Salesperson,RMMatrixMgt);
           END;
         TableOpt::Teams:
           BEGIN
@@ -638,11 +672,11 @@
       CASE TableOpt OF
         TableOpt::Salesperson:
           BEGIN
-            RMMatrixMgt."No." := COPYSTR(RMMatrixMgt."No.",1,MAXSTRLEN(SalespersonPurchaser.Code));
-            SalespersonPurchaser.Code := COPYSTR(RMMatrixMgt."No.",1,MAXSTRLEN(SalespersonPurchaser.Code));
-            ResultSteps := SalespersonPurchaser.NEXT(Steps);
+            RMMatrixMgt."No." := COPYSTR(RMMatrixMgt."No.",1,MAXSTRLEN(Salesperson.Code));
+            Salesperson.Code := COPYSTR(RMMatrixMgt."No.",1,MAXSTRLEN(Salesperson.Code));
+            ResultSteps := Salesperson.NEXT(Steps);
             IF ResultSteps <> 0 THEN
-              CopySalesPersonToBuf(SalespersonPurchaser,RMMatrixMgt);
+              CopySalesPersonToBuf(Salesperson,RMMatrixMgt);
           END;
         TableOpt::Teams:
           BEGIN
@@ -674,14 +708,14 @@
       EXIT(ResultSteps);
     END;
 
-    LOCAL PROCEDURE CopySalesPersonToBuf@1103(VAR SalesPurchPerson@1000 : Record 13;VAR RMMatrixMgt@1001 : Record 5102);
+    LOCAL PROCEDURE CopySalesPersonToBuf@1103(VAR Salesperson@1000 : Record 13;VAR RMMatrixMgt@1001 : Record 5102);
     BEGIN
       WITH RMMatrixMgt DO BEGIN
         INIT;
-        "Company Name" := SalesPurchPerson.Code;
+        "Company Name" := Salesperson.Code;
         Type := Type::Person;
-        Name := SalesPurchPerson.Name;
-        "No." := SalesPurchPerson.Code;
+        Name := Salesperson.Name;
+        "No." := Salesperson.Code;
         "Company No." := '';
       END;
     END;
@@ -774,15 +808,15 @@
 
     LOCAL PROCEDURE UpdateSalesPersonFilter@1118();
     BEGIN
-      SalespersonPurchaser.RESET;
-      SalespersonPurchaser.SETFILTER(Code,FilterSalesPerson);
-      SalespersonPurchaser.SETFILTER("Team Filter",FilterTeam);
-      SalespersonPurchaser.SETFILTER("Campaign Filter",FilterCampaign);
-      SalespersonPurchaser.SETFILTER("Contact Company Filter",FilterContact);
-      SalespersonPurchaser.SETFILTER("To-do Status Filter",GETFILTER("To-do Status Filter"));
-      SalespersonPurchaser.SETFILTER("Closed To-do Filter",GETFILTER("To-do Closed Filter"));
-      SalespersonPurchaser.SETFILTER("Priority Filter",GETFILTER("Priority Filter"));
-      SalespersonPurchaser.SETRANGE("To-do Entry Exists",TRUE);
+      Salesperson.RESET;
+      Salesperson.SETFILTER(Code,FilterSalesPerson);
+      Salesperson.SETFILTER("Team Filter",FilterTeam);
+      Salesperson.SETFILTER("Campaign Filter",FilterCampaign);
+      Salesperson.SETFILTER("Contact Company Filter",FilterContact);
+      Salesperson.SETFILTER("Task Status Filter",GETFILTER("Task Status Filter"));
+      Salesperson.SETFILTER("Closed Task Filter",GETFILTER("Task Closed Filter"));
+      Salesperson.SETFILTER("Priority Filter",GETFILTER("Priority Filter"));
+      Salesperson.SETRANGE("Task Entry Exists",TRUE);
     END;
 
     LOCAL PROCEDURE UpdateCampaignFilter@1119();
@@ -792,10 +826,10 @@
       Campaign.SETFILTER("Salesperson Filter",FilterSalesPerson);
       Campaign.SETFILTER("Team Filter",FilterTeam);
       Campaign.SETFILTER("Contact Company Filter",FilterContact);
-      Campaign.SETFILTER("To-do Status Filter",GETFILTER("To-do Status Filter"));
-      Campaign.SETFILTER("To-do Closed Filter",GETFILTER("To-do Closed Filter"));
+      Campaign.SETFILTER("Task Status Filter",GETFILTER("Task Status Filter"));
+      Campaign.SETFILTER("Task Closed Filter",GETFILTER("Task Closed Filter"));
       Campaign.SETFILTER("Priority Filter",GETFILTER("Priority Filter"));
-      Campaign.SETRANGE("To-do Entry Exists",TRUE);
+      Campaign.SETRANGE("Task Entry Exists",TRUE);
     END;
 
     LOCAL PROCEDURE UpdateContactFilter@1120();
@@ -806,10 +840,10 @@
       Cont.SETFILTER("Campaign Filter",FilterCampaign);
       Cont.SETFILTER("Salesperson Filter",FilterSalesPerson);
       Cont.SETFILTER("Team Filter",FilterTeam);
-      Cont.SETFILTER("To-do Status Filter",GETFILTER("To-do Status Filter"));
-      Cont.SETFILTER("To-do Closed Filter",GETFILTER("To-do Closed Filter"));
+      Cont.SETFILTER("Task Status Filter",GETFILTER("Task Status Filter"));
+      Cont.SETFILTER("Task Closed Filter",GETFILTER("Task Closed Filter"));
       Cont.SETFILTER("Priority Filter",GETFILTER("Priority Filter"));
-      Cont.SETRANGE("To-do Entry Exists",TRUE);
+      Cont.SETRANGE("Task Entry Exists",TRUE);
     END;
 
     LOCAL PROCEDURE UpdateTeamFilter@1121();
@@ -819,13 +853,14 @@
       Team.SETFILTER("Campaign Filter",FilterCampaign);
       Team.SETFILTER("Salesperson Filter",FilterSalesPerson);
       Team.SETFILTER("Contact Company Filter",FilterContact);
-      Team.SETFILTER("To-do Status Filter",GETFILTER("To-do Status Filter"));
-      Team.SETFILTER("To-do Closed Filter",GETFILTER("To-do Closed Filter"));
+      Team.SETFILTER("Task Status Filter",GETFILTER("Task Status Filter"));
+      Team.SETFILTER("Task Closed Filter",GETFILTER("Task Closed Filter"));
       Team.SETFILTER("Priority Filter",GETFILTER("Priority Filter"));
-      Team.SETRANGE("To-do Entry Exists",TRUE);
+      Team.SETRANGE("Task Entry Exists",TRUE);
     END;
 
-    PROCEDURE Load@1122(MatrixColumns1@1005 : ARRAY [32] OF Text[1024];VAR MatrixRecords1@1006 : ARRAY [32] OF Record 2000000007;TableOptionLocal@1001 : 'Salesperson,Team,Campaign,Contact';ColumnDateFilter@1000 : ARRAY [32] OF Text[50];OutputOptionLocal@1011 : 'No. of To-dos,Contact No.';FilterSalesPersonLocal@1007 : Code[250];FilterTeamLocal@1004 : Code[250];FilterCampaignLocal@1003 : Code[250];FilterContactLocal@1002 : Code[250];StatusFilterLocal@1010 : ' ,Not Started,In Progress,Completed,Waiting,Postponed';IncludeClosedLocal@1008 : Boolean;PriorityFilterLocal@1009 : ' ,Low,Normal,High');
+    [Internal]
+    PROCEDURE Load@1122(MatrixColumns1@1005 : ARRAY [32] OF Text[1024];VAR MatrixRecords1@1006 : ARRAY [32] OF Record 2000000007;TableOptionLocal@1001 : 'Salesperson,Team,Campaign,Contact';ColumnDateFilter@1000 : ARRAY [32] OF Text[50];OutputOptionLocal@1011 : 'No. of Tasks,Contact No.';FilterSalesPersonLocal@1007 : Code[250];FilterTeamLocal@1004 : Code[250];FilterCampaignLocal@1003 : Code[250];FilterContactLocal@1002 : Code[250];StatusFilterLocal@1010 : ' ,Not Started,In Progress,Completed,Waiting,Postponed';IncludeClosedLocal@1008 : Boolean;PriorityFilterLocal@1009 : ' ,Low,Normal,High');
     VAR
       i@1013 : Integer;
     BEGIN
@@ -847,66 +882,66 @@
 
     LOCAL PROCEDURE MatrixOnDrillDown@1123(ColumnID@1007 : Integer);
     BEGIN
-      ToDos.SETRANGE(Date,MatrixRecords[ColumnID]."Period Start",MatrixRecords[ColumnID]."Period End");
+      Task.SETRANGE(Date,MatrixRecords[ColumnID]."Period Start",MatrixRecords[ColumnID]."Period End");
       CASE TableOption OF
         TableOption::Salesperson:
-          ToDos.SETFILTER("Salesperson Code","No.");
+          Task.SETFILTER("Salesperson Code","No.");
         TableOption::Team:
-          ToDos.SETFILTER("Team Code","No.");
+          Task.SETFILTER("Team Code","No.");
         TableOption::Campaign:
-          ToDos.SETFILTER("Campaign No.","No.");
+          Task.SETFILTER("Campaign No.","No.");
         TableOption::Contact:
-          ToDos.SETFILTER("Contact No.","No.");
+          Task.SETFILTER("Contact No.","No.");
       END;
-      ToDos.SETFILTER("Salesperson Code",GETFILTER("Salesperson Filter"));
-      ToDos.SETFILTER("Team Code",GETFILTER("Team Filter"));
-      ToDos.SETFILTER("Contact Company No.",GETFILTER("Contact Company Filter"));
-      ToDos.SETFILTER(Status,GETFILTER("To-do Status Filter"));
-      ToDos.SETFILTER(Closed,GETFILTER("To-do Closed Filter"));
-      ToDos.SETFILTER(Priority,GETFILTER("Priority Filter"));
-      ToDos.SETFILTER("System To-do Type",GETFILTER("System To-do Type Filter"));
+      Task.SETFILTER("Salesperson Code",GETFILTER("Salesperson Filter"));
+      Task.SETFILTER("Team Code",GETFILTER("Team Filter"));
+      Task.SETFILTER("Contact Company No.",GETFILTER("Contact Company Filter"));
+      Task.SETFILTER(Status,GETFILTER("Task Status Filter"));
+      Task.SETFILTER(Closed,GETFILTER("Task Closed Filter"));
+      Task.SETFILTER(Priority,GETFILTER("Priority Filter"));
+      Task.SETFILTER("System To-do Type",GETFILTER("System Task Type Filter"));
 
-      PAGE.RUNMODAL(PAGE::"To-do List",ToDos);
+      PAGE.RUNMODAL(PAGE::"Task List",Task);
     END;
 
     LOCAL PROCEDURE MATRIX_OnAfterGetRecord@1(Matrix_ColumnOrdinal@1000 : Integer);
     BEGIN
       SetFilters;
       SETRANGE("Date Filter",MatrixRecords[Matrix_ColumnOrdinal]."Period Start",MatrixRecords[Matrix_ColumnOrdinal]."Period End");
-      CALCFIELDS("No. of To-dos");
+      CALCFIELDS("No. of Tasks");
       IF OutputOption <> OutputOption::"Contact No." THEN BEGIN
-        IF "No. of To-dos" = 0 THEN
+        IF "No. of Tasks" = 0 THEN
           MATRIX_CellData[Matrix_ColumnOrdinal] := ''
         ELSE
-          MATRIX_CellData[Matrix_ColumnOrdinal] := FORMAT("No. of To-dos");
+          MATRIX_CellData[Matrix_ColumnOrdinal] := FORMAT("No. of Tasks");
       END ELSE BEGIN
         IF GETFILTER("Team Filter") <> '' THEN
-          ToDos.SETFILTER("Team Code",GETFILTER("Team Filter"));
+          Task.SETFILTER("Team Code",GETFILTER("Team Filter"));
         IF GETFILTER("Salesperson Filter") <> '' THEN
-          ToDos.SETFILTER("Salesperson Code",GETFILTER("Salesperson Filter"));
+          Task.SETFILTER("Salesperson Code",GETFILTER("Salesperson Filter"));
         IF GETFILTER("Campaign Filter") <> '' THEN
-          ToDos.SETFILTER("Campaign No.",GETFILTER("Campaign Filter"));
+          Task.SETFILTER("Campaign No.",GETFILTER("Campaign Filter"));
         IF GETFILTER("Contact Filter") <> '' THEN
-          ToDos.SETFILTER("Contact No.","Contact Filter");
+          Task.SETFILTER("Contact No.","Contact Filter");
         IF GETFILTER("Date Filter") <> '' THEN
-          ToDos.SETFILTER(Date,GETFILTER("Date Filter"));
-        IF GETFILTER("To-do Status Filter") <> '' THEN
-          ToDos.SETFILTER(Status,GETFILTER("To-do Status Filter"));
+          Task.SETFILTER(Date,GETFILTER("Date Filter"));
+        IF GETFILTER("Task Status Filter") <> '' THEN
+          Task.SETFILTER(Status,GETFILTER("Task Status Filter"));
         IF GETFILTER("Priority Filter") <> '' THEN
-          ToDos.SETFILTER(Priority,GETFILTER("Priority Filter"));
-        IF GETFILTER("To-do Closed Filter") <> '' THEN
-          ToDos.SETFILTER(Closed,GETFILTER("To-do Closed Filter"));
+          Task.SETFILTER(Priority,GETFILTER("Priority Filter"));
+        IF GETFILTER("Task Closed Filter") <> '' THEN
+          Task.SETFILTER(Closed,GETFILTER("Task Closed Filter"));
         IF GETFILTER("Contact Company Filter") <> '' THEN
-          ToDos.SETFILTER("Contact Company No.",GETFILTER("Contact Company Filter"));
-        IF "No. of To-dos" = 0 THEN
+          Task.SETFILTER("Contact Company No.",GETFILTER("Contact Company Filter"));
+        IF "No. of Tasks" = 0 THEN
           MATRIX_CellData[Matrix_ColumnOrdinal] := ''
         ELSE
-          IF "No. of To-dos" > 1 THEN
+          IF "No. of Tasks" > 1 THEN
             MATRIX_CellData[Matrix_ColumnOrdinal] := MultipleTxt
           ELSE BEGIN
-            ToDos.FINDFIRST;
-            IF ToDos."Contact No." <> '' THEN
-              MATRIX_CellData[Matrix_ColumnOrdinal] := ToDos."Contact No."
+            Task.FINDFIRST;
+            IF Task."Contact No." <> '' THEN
+              MATRIX_CellData[Matrix_ColumnOrdinal] := Task."Contact No."
             ELSE
               MATRIX_CellData[Matrix_ColumnOrdinal] := MultipleTxt
           END;

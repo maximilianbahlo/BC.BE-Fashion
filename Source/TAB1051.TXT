@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=15.09.15;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW19.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -37,6 +37,7 @@
       CurrMaxRemAmount@1000 : Decimal;
       NextEntryNo@1002 : Integer;
 
+    [Internal]
     PROCEDURE UpdateData@1003(VAR BusChartBuf@1015 : Record 485;ReminderLevel@1011 : Record 293;ChargePerLine@1010 : Boolean;Currency@1009 : Code[10];RemAmountTxt@1012 : Text;MaxRemAmount@1002 : Decimal);
     VAR
       AddFeeSetup@1007 : Record 1050;

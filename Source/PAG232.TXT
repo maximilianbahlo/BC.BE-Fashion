@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=23.11.17;
+    Date=21.12.17;
     Time=12:00:00;
-    Version List=NAVW110.00.00.19421;
+    Version List=NAVW111.00.00.19846;
   }
   PROPERTIES
   {
@@ -90,6 +90,7 @@
                                  ENU=Reminder/Fin. Charge Entries];
                       ToolTipML=[DEU=Zeigen Sie die Mahnungen und Zinsrechnungsposten an, die Sie für den Debitor eingegeben haben.;
                                  ENU=View the reminders and finance charge entries that you have entered for the customer.];
+                      ApplicationArea=#Advanced;
                       RunObject=Page 444;
                       RunPageView=SORTING(Customer Entry No.);
                       RunPageLink=Customer Entry No.=FIELD(Entry No.);
@@ -108,8 +109,8 @@
                       ShortCutKey=Shift+Ctrl+D;
                       CaptionML=[DEU=Dimensionen;
                                  ENU=Dimensions];
-                      ToolTipML=[DEU=Zeigt Dimensionen an oder bearbeitet sie, wie etwa einen Bereich, ein Projekt oder eine Abteilung, die Sie Verkaufs- oder Einkaufsbelegen zuweisen können, um die Kosten zu verteilen und den Transaktionsverlauf zu analysieren.;
-                                 ENU=View or edits dimensions, such as area, project, or department, that you can assign to sales and purchase documents to distribute costs and analyze transaction history.];
+                      ToolTipML=[DEU=Zeigt Dimensionen an oder bearbeitet Dimensionen, wie etwa eines Bereichs, eines Projekts oder einer Abteilung, die Sie Verkaufs- oder Einkaufsbelegen zuweisen können, um die Kosten zu verteilen und den Transaktionsverlauf zu analysieren.;
+                                 ENU=View or edit dimensions, such as area, project, or department, that you can assign to sales and purchase documents to distribute costs and analyze transaction history.];
                       ApplicationArea=#Suite;
                       Image=Dimensions;
                       OnAction=BEGIN
@@ -158,7 +159,7 @@
                                  IF (CalcType = CalcType::GenJnlLine) AND (ApplnType = ApplnType::"Applies-to Doc. No.") THEN
                                    ERROR(CannotSetAppliesToIDErr);
 
-                                 SetCustApplId(FALSE);
+                                 SetCustApplId;
                                END;
                                 }
       { 9       ;2   ;Action    ;
@@ -167,7 +168,7 @@
                       Ellipsis=Yes;
                       CaptionML=[DEU=Ausgleich buchen;
                                  ENU=Post Application];
-                      ToolTipML=[DEU=Definieren Sie die Belegnummer des Postens, mit dem den Ausgleich vorgenommen wird. Geben Sie außerdem das Buchungsdatum für den Ausgleich an.;
+                      ToolTipML=[DEU=Definieren Sie die Belegnummer des Postens, mit dem der Ausgleich vorgenommen wird. Geben Sie außerdem das Buchungsdatum für den Ausgleich an.;
                                  ENU=Define the document number of the ledger entry to use to perform the application. In addition, you specify the Posting Date for the application.];
                       ApplicationArea=#Basic,#Suite;
                       Image=PostApplication;
@@ -277,8 +278,8 @@
     { 79  ;2   ;Field     ;
                 CaptionML=[DEU=Währungscode;
                            ENU=Currency Code];
-                ToolTipML=[DEU=Legt den Währungscode des Postens fest, der ausgeglichen werden soll.;
-                           ENU=Specifies the currency code of the entry to be applied.];
+                ToolTipML=[DEU=Gibt den Code für die Währung an, in der die Beträge angezeigt werden.;
+                           ENU=Specifies the code for the currency that amounts are shown in.];
                 ApplicationArea=#Suite;
                 SourceExpr=ApplyingCustLedgEntry."Currency Code";
                 Editable=FALSE }
@@ -312,12 +313,7 @@
                 SourceExpr="Applies-to ID";
                 Visible=AppliesToIDVisible;
                 OnValidate=BEGIN
-                             IF (CalcType = CalcType::GenJnlLine) AND (ApplnType = ApplnType::"Applies-to Doc. No.") THEN
-                               ERROR(CannotSetAppliesToIDErr);
-
-                             SetCustApplId(TRUE);
-
-                             CurrPage.UPDATE(FALSE);
+                             CurrPage.UPDATE(TRUE);
                            END;
                             }
 
@@ -367,6 +363,7 @@
     { 60  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Betrag des ursprünglichen Postens an.;
                            ENU=Specifies the amount of the original entry.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Original Amount";
                 Visible=FALSE;
                 Editable=FALSE }
@@ -374,9 +371,24 @@
     { 12  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Betrag des Postens an.;
                            ENU=Specifies the amount of the entry.];
+                ApplicationArea=#Advanced;
                 SourceExpr=Amount;
                 Visible=FALSE;
                 Editable=FALSE }
+
+    { 17  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Gesamtmenge der Posten an, die negative Beträge darstellen.;
+                           ENU=Specifies the total of the ledger entries that represent debits.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Debit Amount";
+                Visible=FALSE }
+
+    { 19  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Gesamtmenge der Posten an, die positive Beträge darstellen.;
+                           ENU=Specifies the total of the ledger entries that represent credits.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Credit Amount";
+                Visible=FALSE }
 
     { 14  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Restbetrag an, der ausgeglichen werden muss, bevor der Posten selbst vollständig ausgeglichen wurde.;
@@ -406,14 +418,13 @@
                              IF (xRec."Amount to Apply" = 0) OR ("Amount to Apply" = 0) AND
                                 ((ApplnType = ApplnType::"Applies-to ID") OR (CalcType = CalcType::Direct))
                              THEN
-                               SetCustApplId(FALSE);
+                               SetCustApplId;
                              GET("Entry No.");
                              AmounttoApplyOnAfterValidate;
                            END;
                             }
 
     { 93  ;2   ;Field     ;
-                Name=ApplnAmountToApply;
                 CaptionML=[DEU=Ausgl. Ausgleichsbetrag;
                            ENU=Appln. Amount to Apply];
                 ToolTipML=[DEU=Gibt den auszugleichenden Betrag an.;
@@ -449,12 +460,13 @@
     { 20  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Skonto an, den der Debitor erhalten kann, sofern der Posten vor dem Skontodatum ausgeglichen wird.;
                            ENU=Specifies the discount that the customer can obtain if the entry is applied to before the payment discount date.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Original Pmt. Disc. Possible";
                 Visible=FALSE }
 
     { 63  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt den verbleibenden Skonto an, der verfügbar ist, sofern der Posten innerhalb des Zahlungszeitraums vollständig ausgeglichen wird.;
-                           ENU=Specifies the remaining payment discount that is available if the entry is totally applied to within the payment period.];
+                ToolTipML=[DEU=Gibt den verbleibenden Restskonto an, der bei Zahlung vor dem Skontodatum erhalten werden kann.;
+                           ENU=Specifies the remaining payment discount which can be received if the payment is made before the payment discount date.];
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr="Remaining Pmt. Disc. Possible";
                 OnValidate=BEGIN
@@ -493,14 +505,14 @@
                 Editable=FALSE }
 
     { 54  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt den Dimensionswertcode für den Posten an.;
-                           ENU=Specifies the dimension value code for the entry.];
+                ToolTipML=[DEU=Gibt den Code für die globale Dimension an, die für Analysezwecke mit dem Datensatz oder Posten verknüpft ist. Zwei globale Dimensionen, in der Regel für die wichtigsten Aktivitäten des Unternehmens, sind auf allen Karten, Belegen, Berichten und Listen verfügbar.;
+                           ENU=Specifies the code for the global dimension that is linked to the record or entry for analysis purposes. Two global dimensions, typically for the company's most important activities, are available on all cards, documents, reports, and lists.];
                 ApplicationArea=#Suite;
                 SourceExpr="Global Dimension 1 Code" }
 
     { 56  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt den Dimensionswertcode für den Posten an.;
-                           ENU=Specifies the dimension value code for the entry.];
+                ToolTipML=[DEU=Gibt den Code für die globale Dimension an, die für Analysezwecke mit dem Datensatz oder Posten verknüpft ist. Zwei globale Dimensionen, in der Regel für die wichtigsten Aktivitäten des Unternehmens, sind auf allen Karten, Belegen, Berichten und Listen verfügbar.;
+                           ENU=Specifies the code for the global dimension that is linked to the record or entry for analysis purposes. Two global dimensions, typically for the company's most important activities, are available on all cards, documents, reports, and lists.];
                 ApplicationArea=#Suite;
                 SourceExpr="Global Dimension 2 Code" }
 
@@ -670,7 +682,7 @@
       DifferentCurrenciesInAppln@1034 : Boolean;
       Text002@1037 : TextConst 'DEU=Sie müssen einen Ausgleichsposten auswählen, bevor Sie den Ausgleich buchen können.;ENU=You must select an applying entry before you can post the application.';
       ShowAppliedEntries@1038 : Boolean;
-      Text003@1039 : TextConst 'DEU=Sie müssen den Ausgleich aus dem Fenster buchen, in dem Sie den Ausgleichsposten eingegeben haben.;ENU=You must post the application from the window where you entered the applying entry.';
+      Text003@1039 : TextConst 'DEU=Sie müssen den Ausgleich in dem Fenster buchen, in dem Sie den Ausgleichsposten eingegeben haben.;ENU=You must post the application from the window where you entered the applying entry.';
       CannotSetAppliesToIDErr@1030 : TextConst 'DEU=Sie dürfen keine Ausgleichs-ID festlegen, während Sie "Ausgleich mit Belegnr." auswählen.;ENU=You cannot set Applies-to ID while selecting Applies-to Doc. No.';
       OK@1043 : Boolean;
       EarlierPostingDateErr@1044 : TextConst 'DEU=Sie können keinen Posten mit einem anderen Posten mit früherem Buchungsdatum ausgleichen und buchen.\\Buchen Sie stattdessen den Beleg vom Typ %1 mit der Nummer %2, und gleichen Sie ihn dann mit dem Beleg vom Typ %3 mit der Nummer %4 aus.;ENU=You cannot apply and post an entry to an entry with an earlier posting date.\\Instead, post the document of type %1 with the number %2 and then apply it to the document of type %3 with the number %4.';
@@ -680,6 +692,7 @@
       Text013@1033 : TextConst 'DEU=Das eingegebene %1 darf nicht vor dem %1 im %2 liegen.;ENU=The %1 entered must not be before the %1 on the %2.';
       Text019@1040 : TextConst 'DEU=Der Buchungsvorgang für den Ausgleich wurde abgebrochen.;ENU=Post application process has been canceled.';
 
+    [External]
     PROCEDURE SetGenJnlLine@1(NewGenJnlLine@1000 : Record 81;ApplnTypeSelect@1001 : Integer);
     BEGIN
       GenJnlLine := NewGenJnlLine;
@@ -702,6 +715,7 @@
       SetApplyingCustLedgEntry;
     END;
 
+    [Internal]
     PROCEDURE SetSales@2(NewSalesHeader@1000 : Record 36;VAR NewCustLedgEntry@1001 : Record 21;ApplnTypeSelect@1002 : Integer);
     VAR
       TotalAdjCostLCY@1003 : Decimal;
@@ -735,6 +749,7 @@
       SetApplyingCustLedgEntry;
     END;
 
+    [Internal]
     PROCEDURE SetService@8(NewServHeader@1000 : Record 5900;VAR NewCustLedgEntry@1001 : Record 21;ApplnTypeSelect@1002 : Integer);
     VAR
       ServAmountsMgt@1003 : Codeunit 5986;
@@ -768,11 +783,13 @@
       SetApplyingCustLedgEntry;
     END;
 
+    [External]
     PROCEDURE SetCustLedgEntry@13(NewCustLedgEntry@1000 : Record 21);
     BEGIN
       Rec := NewCustLedgEntry;
     END;
 
+    [Internal]
     PROCEDURE SetApplyingCustLedgEntry@9();
     VAR
       Customer@1001 : Record 18;
@@ -824,13 +841,13 @@
                 CustLedgEntry := ApplyingCustLedgEntry;
               CODEUNIT.RUN(CODEUNIT::"Cust. Entry-Edit",Rec);
               IF "Applies-to ID" = '' THEN
-                SetCustApplId(FALSE);
+                SetCustApplId;
               CALCFIELDS(Amount);
               ApplyingCustLedgEntry := Rec;
               IF CustLedgEntry."Entry No." <> 0 THEN BEGIN
                 Rec := CustLedgEntry;
                 "Applying Entry" := FALSE;
-                SetCustApplId(FALSE);
+                SetCustApplId;
               END;
               SETFILTER("Entry No.",'<> %1',ApplyingCustLedgEntry."Entry No.");
               ApplyingAmount := ApplyingCustLedgEntry."Remaining Amount";
@@ -861,7 +878,8 @@
       END;
     END;
 
-    PROCEDURE SetCustApplId@11(CurrentRec@1000 : Boolean);
+    [Internal]
+    PROCEDURE SetCustApplId@11();
     BEGIN
       IF (CalcType = CalcType::GenJnlLine) AND (ApplyingCustLedgEntry."Posting Date" < "Posting Date") THEN
         ERROR(
@@ -873,13 +891,9 @@
           ApplnCurrencyCode,"Currency Code",GenJnlLine."Account Type"::Customer,TRUE);
 
       CustLedgEntry.COPY(Rec);
-      IF CurrentRec THEN BEGIN
-        CustLedgEntry.SETRECFILTER;
-        CustEntrySetApplID.SetApplId(CustLedgEntry,ApplyingCustLedgEntry,"Applies-to ID")
-      END ELSE BEGIN
-        CurrPage.SETSELECTIONFILTER(CustLedgEntry);
-        CustEntrySetApplID.SetApplId(CustLedgEntry,ApplyingCustLedgEntry,GetAppliesToID)
-      END;
+      CurrPage.SETSELECTIONFILTER(CustLedgEntry);
+
+      CustEntrySetApplID.SetApplId(CustLedgEntry,ApplyingCustLedgEntry,GetAppliesToID);
 
       CalcApplnAmount;
     END;
@@ -896,6 +910,7 @@
       END;
     END;
 
+    [Internal]
     PROCEDURE CalcApplnAmount@4();
     BEGIN
       AppliedAmount := 0;
@@ -1099,6 +1114,7 @@
         ApplnRounding := -((AppliedAmount - PmtDiscAmount) + ApplyingAmount);
     END;
 
+    [External]
     PROCEDURE GetCustLedgEntry@5(VAR CustLedgEntry@1000 : Record 21);
     BEGIN
       CustLedgEntry := Rec;

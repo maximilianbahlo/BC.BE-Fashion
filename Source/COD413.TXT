@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -19,6 +19,7 @@
       GLSetup@1001 : Record 98;
       DimSetEntry@1002 : Record 480;
 
+    [External]
     PROCEDURE GetGLEntries@1(VAR AnalysisViewEntry@1000 : Record 365;VAR TempGLEntry@1001 : Record 17);
     VAR
       GLEntry@1002 : Record 17;
@@ -87,6 +88,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE GetCFLedgEntries@3(VAR AnalysisViewEntry@1000 : Record 365;VAR CFForecastEntry@1001 : Record 847);
     VAR
       CFForecastEntry2@1002 : Record 847;

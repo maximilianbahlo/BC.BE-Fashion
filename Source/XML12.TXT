@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=09.09.14;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW18.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -772,6 +772,7 @@
       CompanyInfo@1000 : Record 79;
       ToICPartnerCode2@1001 : Code[20];
 
+    [External]
     PROCEDURE SetICOutboxTrans@1(VAR NewICOutboxTrans@1000 : Record 414);
     VAR
       NewICOutBoxJnlLine@1001 : Record 415;
@@ -885,6 +886,7 @@
         UNTIL NewICDocDim.NEXT = 0;
     END;
 
+    [External]
     PROCEDURE GetICOutboxTrans@42(VAR NewICOutboxTrans@1000 : Record 414);
     BEGIN
       ICOutboxTrans.RESET;
@@ -895,6 +897,7 @@
         UNTIL ICOutboxTrans.NEXT = 0;
     END;
 
+    [External]
     PROCEDURE GetICOutBoxJnlLine@41(VAR NewICOutBoxJnlLine@1000 : Record 415);
     BEGIN
       ICOutBoxJnlLine.RESET;
@@ -905,6 +908,7 @@
         UNTIL ICOutBoxJnlLine.NEXT = 0;
     END;
 
+    [External]
     PROCEDURE GetICIOBoxJnlDim@40(VAR NewICIOBoxJnlDim@1000 : Record 423);
     BEGIN
       ICIOBoxJnlDim.RESET;
@@ -915,6 +919,7 @@
         UNTIL ICIOBoxJnlDim.NEXT = 0;
     END;
 
+    [External]
     PROCEDURE GetICOutBoxSalesHdr@39(VAR NewICOutBoxSalesHdr@1000 : Record 426);
     BEGIN
       ICOutBoxSalesHdr.RESET;
@@ -925,6 +930,7 @@
         UNTIL ICOutBoxSalesHdr.NEXT = 0;
     END;
 
+    [External]
     PROCEDURE GetICOutBoxSalesLine@38(VAR NewICOutBoxSalesLine@1000 : Record 427);
     BEGIN
       ICOutBoxSalesLine.RESET;
@@ -935,6 +941,7 @@
         UNTIL ICOutBoxSalesLine.NEXT = 0;
     END;
 
+    [External]
     PROCEDURE GetICOutBoxPurchHdr@37(VAR NewICOutBoxPurchHdr@1000 : Record 428);
     BEGIN
       ICOutBoxPurchHdr.RESET;
@@ -945,6 +952,7 @@
         UNTIL ICOutBoxPurchHdr.NEXT = 0;
     END;
 
+    [External]
     PROCEDURE GetICOutBoxPurchLine@36(VAR NewICOutBoxPurchLine@1000 : Record 429);
     BEGIN
       ICOutBoxPurchLine.RESET;
@@ -955,35 +963,41 @@
         UNTIL ICOutBoxPurchLine.NEXT = 0;
     END;
 
+    [External]
     PROCEDURE GetICSalesDocDim@35(VAR NewICDocDim@1000 : Record 442);
     BEGIN
       ICSalesDocDim.RESET;
       SetICDocDim(ICSalesDocDim,NewICDocDim);
     END;
 
+    [External]
     PROCEDURE GetICSalesDocLineDim@34(VAR NewICDocDim@1000 : Record 442);
     BEGIN
       ICSalesDocLineDim.RESET;
       SetICDocDim(ICSalesDocLineDim,NewICDocDim);
     END;
 
+    [External]
     PROCEDURE GetICPurchDocDim@33(VAR NewICDocDim@1000 : Record 442);
     BEGIN
       ICPurDocDim.RESET;
       SetICDocDim(ICPurDocDim,NewICDocDim);
     END;
 
+    [External]
     PROCEDURE GetICPurchDocLineDim@32(VAR NewICDocDim@1000 : Record 442);
     BEGIN
       ICPurDocLineDim.RESET;
       SetICDocDim(ICPurDocLineDim,NewICDocDim);
     END;
 
+    [External]
     PROCEDURE GetFromICPartnerCode@2() : Code[20];
     BEGIN
       EXIT(FromICPartnerCode);
     END;
 
+    [External]
     PROCEDURE GetToICPartnerCode@3() : Code[20];
     BEGIN
       EXIT(ToICPartnerCode2);

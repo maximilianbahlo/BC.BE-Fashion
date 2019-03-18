@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=30.03.17;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00.00.16177;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -54,14 +54,45 @@
                                  JobPlanningLine.SETRANGE("Job Task No.","Job Task No.");
                                  JobPlanningLine.FILTERGROUP(0);
                                  JobPlanningLines.SETTABLEVIEW(JobPlanningLine);
-                                 JobPlanningLines.SetJobNo("Job No.");
                                  JobPlanningLines.EDITABLE := TRUE;
                                  JobPlanningLines.RUN;
                                END;
                                 }
+      { 18      ;2   ;ActionGroup;
+                      CaptionML=[DEU=&Dimensionen;
+                                 ENU=&Dimensions];
+                      Image=Dimensions }
+      { 16      ;3   ;Action    ;
+                      ShortCutKey=Shift+Ctrl+D;
+                      CaptionML=[DEU=Zuordnung für &aktuellen Datensatz;
+                                 ENU=Dimensions-&Single];
+                      ToolTipML=[DEU=Zeigt den für den ausgewählten Datensatz eingerichteten einzelnen Dimensionssatz an, oder bearbeitet ihn.;
+                                 ENU=View or edit the single set of dimensions that are set up for the selected record.];
+                      ApplicationArea=#Jobs;
+                      RunObject=Page 1005;
+                      RunPageLink=Job No.=FIELD(Job No.),
+                                  Job Task No.=FIELD(Job Task No.);
+                      Image=Dimensions }
+      { 10      ;3   ;Action    ;
+                      AccessByPermission=TableData 348=R;
+                      CaptionML=[DEU=Zuordnung für &markierte Datensätze;
+                                 ENU=Dimensions-&Multiple];
+                      ToolTipML=[DEU=Zeigt Standarddimensionen für eine Gruppe von Datensätzen an oder ermöglicht deren Bearbeitung. Sie können Transaktionen Dimensionscodes zuweisen, um die Kosten zu verteilen und historische Informationen zu analysieren.;
+                                 ENU=View or edit dimensions for a group of records. You can assign dimension codes to transactions to distribute costs and analyze historical information.];
+                      ApplicationArea=#Jobs;
+                      Image=DimensionSets;
+                      OnAction=VAR
+                                 JobTask@1000 : Record 1001;
+                                 JobTaskDimensionsMultiple@1001 : Page 1006;
+                               BEGIN
+                                 CurrPage.SETSELECTIONFILTER(JobTask);
+                                 JobTaskDimensionsMultiple.SetMultiJobTask(JobTask);
+                                 JobTaskDimensionsMultiple.RUNMODAL;
+                               END;
+                                }
       { 31      ;2   ;ActionGroup;
-                      CaptionML=[DEU=Neue Belege;
-                                 ENU=New Documents];
+                      CaptionML=[DEU=Belege;
+                                 ENU=Documents];
                       Image=Invoice }
       { 15      ;3   ;Action    ;
                       Ellipsis=Yes;
@@ -87,6 +118,39 @@
                                  REPORT.RUNMODAL(REPORT::"Job Create Sales Invoice",TRUE,FALSE,JobTask);
                                END;
                                 }
+      { 19      ;3   ;Action    ;
+                      Name=SalesInvoicesCreditMemos;
+                      CaptionML=[DEU=&Verkaufsrechnungen/Gutschriften;
+                                 ENU=Sales &Invoices/Credit Memos];
+                      ToolTipML=[DEU=Zeigt Verkaufsrechnungen oder Verkaufsgutschriften an, die mit der ausgewählten Projektaufgabe in Verbindung stehen.;
+                                 ENU=View sales invoices or sales credit memos that are related to the selected job task.];
+                      ApplicationArea=#Jobs;
+                      Promoted=Yes;
+                      Image=GetSourceDoc;
+                      PromotedCategory=Process;
+                      OnAction=VAR
+                                 JobInvoices@1000 : Page 1029;
+                               BEGIN
+                                 JobInvoices.SetPrJobTask(Rec);
+                                 JobInvoices.RUNMODAL;
+                               END;
+                                }
+      { 20      ;2   ;ActionGroup;
+                      CaptionML=[DEU=Historie;
+                                 ENU=History];
+                      Image=History }
+      { 21      ;3   ;Action    ;
+                      ShortCutKey=Ctrl+F7;
+                      CaptionML=[DEU=Projektpos&ten;
+                                 ENU=Job Ledger E&ntries];
+                      ToolTipML=[DEU=Zeigt die Projektposten an.;
+                                 ENU=View the job ledger entries.];
+                      ApplicationArea=#Jobs;
+                      RunObject=Page 92;
+                      RunPageView=SORTING(Job No.,Job Task No.);
+                      RunPageLink=Job No.=FIELD(Job No.),
+                                  Job Task No.=FIELD(Job Task No.);
+                      Image=JobLedger }
       { 4       ;2   ;ActionGroup;
                       CaptionML=[DEU=Fun&ktionen;
                                  ENU=F&unctions];
@@ -247,8 +311,8 @@
                 GroupType=Repeater }
 
     { 24  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt die Nummer des Projekts an, mit dem die Projektaufgabe verknüpft ist.;
-                           ENU=Specifies the number of the job that the job task is related to.];
+                ToolTipML=[DEU=Gibt die Nummer des zugehörigen Projekts an.;
+                           ENU=Specifies the number of the related job.];
                 ApplicationArea=#Basic,#Suite,#Jobs;
                 SourceExpr="Job No.";
                 Visible=FALSE;
@@ -256,8 +320,8 @@
                 StyleExpr=StyleIsStrong }
 
     { 26  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt die Nummer der von Ihnen eingerichteten Projektaufgabe an. Sie können bis zu 20 Zeichen (sowohl Ziffern als auch Buchstaben) eingeben.;
-                           ENU=Specifies the number of the job task you are setting up. You can enter a maximum of 20 characters, both numbers and letters.];
+                ToolTipML=[DEU=Gibt die Nummer der zugehörigen Projektaufgaben an.;
+                           ENU=Specifies the number of the related job task.];
                 ApplicationArea=#Basic,#Suite,#Jobs;
                 SourceExpr="Job Task No.";
                 Style=Strong;
@@ -420,15 +484,15 @@
                 Visible=FALSE }
 
     { 67  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt den Dimensionswertcode an, mit dem die Projektaufgabe verknüpft ist. Sie können den Code nicht ändern, da der Posten gebucht wurde.;
-                           ENU=Specifies the dimension value code that the job task is linked to. You cannot change the code because the entry has been posted.];
+                ToolTipML=[DEU=Gibt den Code für die globale Dimension an, die für Analysezwecke mit dem Datensatz oder Posten verknüpft ist. Zwei globale Dimensionen, in der Regel für die wichtigsten Aktivitäten des Unternehmens, sind auf allen Karten, Belegen, Berichten und Listen verfügbar.;
+                           ENU=Specifies the code for the global dimension that is linked to the record or entry for analysis purposes. Two global dimensions, typically for the company's most important activities, are available on all cards, documents, reports, and lists.];
                 ApplicationArea=#Suite;
                 SourceExpr="Global Dimension 1 Code";
                 Visible=FALSE }
 
     { 69  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt den Dimensionswertcode an, mit dem die Projektaufgabe verknüpft ist. Sie können den Code nicht ändern, da der Posten gebucht wurde.;
-                           ENU=Specifies the dimension value code that the job task is linked to. You cannot change the code because the entry has been posted.];
+                ToolTipML=[DEU=Gibt zu Analysezwecken den Code für die globale Dimension an, die mit dem Datensatz oder Posten verknüpft ist. Zwei globale Dimensionen, in der Regel für die wichtigsten Aktivitäten des Unternehmens, sind auf allen Karten, Dokumenten, Berichten und Listen verfügbar.;
+                           ENU=Specifies the code for the global dimension that is linked to the record or entry for analysis purposes. Two global dimensions, typically for the company's most important activities, are available on all cards, documents, reports, and lists.];
                 ApplicationArea=#Suite;
                 SourceExpr="Global Dimension 2 Code";
                 Visible=FALSE }
@@ -450,8 +514,8 @@
                              }
 
     { 1002;2   ;Field     ;
-                ToolTipML=[DEU=Gibt die Summe (in Landeswährung) für eingegangene Artikel an, die noch nicht fakturiert wurden. Der Wert des Felds "Nicht fakt. Lieferbetrag (MW)" wird bei Belegen des Typs "Auftrag" für Posten in der Tabelle "Einkaufszeile" verwendet, um den Inhalt dieses Felds zu berechnen und zu aktualisieren.;
-                           ENU=Specifies the sum, in the local currency, for items that you have received but have not yet been invoiced. The value in the Amt. Rcd. Not Invoiced (LCY) field is used for entries in the Purchase Line table of document type Order to calculate and update the contents of this field.];
+                ToolTipML=[DEU=Gibt die Summe für eingegangene Artikel an, die noch nicht fakturiert wurden. Der Wert des Felds "Nicht fakt. Lieferbetrag (MW)" wird bei Belegen des Typs "Auftrag" für Posten in der Tabelle "Einkaufszeile" verwendet, um den Inhalt dieses Felds zu berechnen und zu aktualisieren.;
+                           ENU=Specifies the sum for items that have been received but have not yet been invoiced. The value in the Amt. Rcd. Not Invoiced (LCY) field is used for entries in the Purchase Line table of document type Order to calculate and update the contents of this field.];
                 ApplicationArea=#Suite;
                 SourceExpr="Amt. Rcd. Not Invoiced";
                 Visible=FALSE;

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=13.02.07;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW15.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -38,6 +38,7 @@
       JTNo@1008 : ARRAY [10] OF Code[20];
       i@1009 : Integer;
 
+    [External]
     PROCEDURE Indent@1(JobNo@1000 : Code[20]);
     BEGIN
       Window.OPEN(Text004);

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=23.11.17;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00.00.19421;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -127,6 +127,7 @@
       SalesLine@1001 : Record 37;
       Currency@1002 : Record 4;
 
+    [External]
     PROCEDURE SalesLineInvoiced@1() : Boolean;
     BEGIN
       IF "Applies-to Doc. Type" <> "Document Type" THEN

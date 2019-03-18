@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=30.06.17;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00.00.17501;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -144,6 +144,7 @@
 
     { 44  ;3   ;Field     ;
                 Name=CurrentMenuTypeValue;
+                ApplicationArea=#SalesReturnOrder;
                 SourceExpr=CurrentMenuType;
                 Visible=FALSE }
 
@@ -202,6 +203,7 @@
       ShowRevLineEnable@19075015 : Boolean INDATASET;
       CurrentMenuTypeOpt@19019278 : 'x0,x1,x2,x3';
 
+    [Internal]
     PROCEDURE CopyLineToDoc@5();
     VAR
       FromPurchRcptLine@1001 : Record 121;
@@ -292,6 +294,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE SetToPurchHeader@4(NewToPurchHeader@1000 : Record 38);
     BEGIN
       ToPurchHeader := NewToPurchHeader;

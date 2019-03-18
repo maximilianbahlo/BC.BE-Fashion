@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -209,12 +209,14 @@
       EXIT(ROUND(BaseQty / "Qty. per Unit of Measure",0.00001));
     END;
 
+    [External]
     PROCEDURE InitQtyToHandle@15();
     BEGIN
       "Qty. to Handle (Base)" := "Quantity (Base)" - "Quantity Handled (Base)";
       "Qty. to Handle" := CalcQty("Qty. to Handle (Base)");
     END;
 
+    [External]
     PROCEDURE InitExpirationDate@2();
     VAR
       Location@1003 : Record 14;
@@ -244,6 +246,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE IsReclass@4(SourceType@1001 : Integer;SourceBatchName@1002 : Code[10]) : Boolean;
     VAR
       WhseJnlLine@1000 : Record 7311;
@@ -254,6 +257,7 @@
       EXIT(FALSE);
     END;
 
+    [External]
     PROCEDURE LookUpTrackingSummary@50(VAR WhseItemTrackingLine@1000 : Record 6550;TrackingType@1001 : 'SerialNo,LotNo';MaxQuantity@1002 : Decimal;SignFactor@1003 : Integer;SearchForSupply@1004 : Boolean);
     VAR
       TempTrackingSpecification@1005 : TEMPORARY Record 336;
@@ -291,31 +295,17 @@
         END;
 
         TempTrackingSpecification.INIT;
-        TempTrackingSpecification."Source Type" := "Source Type";
-        TempTrackingSpecification."Item No." := "Item No.";
-        TempTrackingSpecification."Location Code" := "Location Code";
-        TempTrackingSpecification.Description := Description;
-        TempTrackingSpecification."Variant Code" := "Variant Code";
-        TempTrackingSpecification."Source Subtype" := "Source Subtype";
-        TempTrackingSpecification."Source ID" := "Source ID";
-        TempTrackingSpecification."Source Batch Name" := "Source Batch Name";
-        TempTrackingSpecification."Source Prod. Order Line" := "Source Prod. Order Line";
-        TempTrackingSpecification."Source Ref. No." := "Source Ref. No.";
+        TempTrackingSpecification.SetItemData(
+          "Item No.",Description,"Location Code","Variant Code",BinCode,"Qty. per Unit of Measure");
+        TempTrackingSpecification.SetSource(
+          "Source Type","Source Subtype","Source ID","Source Ref. No.","Source Batch Name","Source Prod. Order Line");
         TempTrackingSpecification."Quantity (Base)" := "Quantity (Base)";
         TempTrackingSpecification."Qty. to Handle" := "Qty. to Handle";
         TempTrackingSpecification."Qty. to Handle (Base)" := "Qty. to Handle (Base)";
-        TempTrackingSpecification."Qty. to Invoice" := 0;
-        TempTrackingSpecification."Qty. to Invoice (Base)" := 0;
-        TempTrackingSpecification."Quantity Handled (Base)" := 0;
-        TempTrackingSpecification."Quantity Invoiced (Base)" := 0;
-        TempTrackingSpecification."Qty. per Unit of Measure" := "Qty. per Unit of Measure";
-        TempTrackingSpecification."Bin Code" := BinCode;
-
-        ItemTrackingDataCollection.AssistEditLotSerialNo(
+        CLEAR(ItemTrackingDataCollection);
+        ItemTrackingDataCollection.AssistEditTrackingNo(
           TempTrackingSpecification,SearchForSupply,SignFactor,TrackingType,MaxQuantity);
-
         VALIDATE("Quantity (Base)",TempTrackingSpecification."Quantity (Base)");
-
         CASE TrackingType OF
           TrackingType::SerialNo:
             IF TempTrackingSpecification."Serial No." <> '' THEN
@@ -327,6 +317,103 @@
       END;
     END;
 
+    [External]
+    PROCEDURE ClearTrackingFilter@35();
+    BEGIN
+      SETRANGE("Serial No.");
+      SETRANGE("Lot No.");
+    END;
+
+    [External]
+    PROCEDURE CopyTrackingFromItemLedgEntry@7(ItemLedgerEntry@1000 : Record 32);
+    BEGIN
+      "Serial No." := ItemLedgerEntry."Serial No.";
+      "Lot No." := ItemLedgerEntry."Lot No.";
+      "Warranty Date" := ItemLedgerEntry."Warranty Date";
+      "Expiration Date" := ItemLedgerEntry."Expiration Date";
+    END;
+
+    [External]
+    PROCEDURE CopyTrackingFromReservEntry@6(ReservEntry@1000 : Record 337);
+    BEGIN
+      "Serial No." := ReservEntry."Serial No.";
+      "Lot No." := ReservEntry."Lot No.";
+      "Warranty Date" := ReservEntry."Warranty Date";
+      "Expiration Date" := ReservEntry."Expiration Date";
+    END;
+
+    [External]
+    PROCEDURE SetSource@21(SourceType@1000 : Integer;SourceSubtype@1001 : Integer;SourceID@1002 : Code[20];SourceRefNo@1003 : Integer;SourceBatchName@1004 : Code[10];SourceProdOrderLine@1005 : Integer);
+    BEGIN
+      "Source Type" := SourceType;
+      "Source Subtype" := SourceSubtype;
+      "Source ID" := SourceID;
+      "Source Ref. No." := SourceRefNo;
+      "Source Batch Name" := SourceBatchName;
+      "Source Prod. Order Line" := SourceProdOrderLine;
+    END;
+
+    [External]
+    PROCEDURE SetSourceFilter@31(SourceType@1011 : Integer;SourceSubtype@1010 : Integer;SourceID@1009 : Code[20];SourceRefNo@1008 : Integer;SourceKey@1000 : Boolean);
+    BEGIN
+      IF SourceKey THEN
+        SETCURRENTKEY(
+          "Source ID","Source Type","Source Subtype","Source Batch Name",
+          "Source Prod. Order Line","Source Ref. No.");
+      SETRANGE("Source Type",SourceType);
+      IF SourceSubtype >= 0 THEN
+        SETRANGE("Source Subtype",SourceSubtype);
+      SETRANGE("Source ID",SourceID);
+      IF SourceRefNo >= 0 THEN
+        SETRANGE("Source Ref. No.",SourceRefNo);
+    END;
+
+    [External]
+    PROCEDURE SetSourceFilter2@33(SourceBatchName@1007 : Code[10];SourceProdOrderLine@1006 : Integer);
+    BEGIN
+      SETRANGE("Source Batch Name",SourceBatchName);
+      IF SourceProdOrderLine >= 0 THEN
+        SETRANGE("Source Prod. Order Line",SourceProdOrderLine);
+    END;
+
+    [External]
+    PROCEDURE SetTracking@5(SerialNo@1001 : Code[20];LotNo@1000 : Code[20];WarrantyDate@1002 : Date;ExpirationDate@1003 : Date);
+    BEGIN
+      "Serial No." := SerialNo;
+      "Lot No." := LotNo;
+      "Warranty Date" := WarrantyDate;
+      "Expiration Date" := ExpirationDate;
+    END;
+
+    [External]
+    PROCEDURE SetTrackingFilter@34(SerialNo@1000 : Code[20];LotNo@1001 : Code[20]);
+    BEGIN
+      SETRANGE("Serial No.",SerialNo);
+      SETRANGE("Lot No.",LotNo);
+    END;
+
+    [External]
+    PROCEDURE SetTrackingFilterFromRelation@9(WhseItemEntryRelation@1000 : Record 6509);
+    BEGIN
+      SETRANGE("Serial No.",WhseItemEntryRelation."Serial No.");
+      SETRANGE("Lot No.",WhseItemEntryRelation."Lot No.");
+    END;
+
+    [External]
+    PROCEDURE SetTrackingFilterFromReservEntry@10(ReservEntry@1000 : Record 337);
+    BEGIN
+      SETRANGE("Serial No.",ReservEntry."Serial No.");
+      SETRANGE("Lot No.",ReservEntry."Lot No.");
+    END;
+
+    [External]
+    PROCEDURE SetTrackingFilterFromSpec@8(WhseItemTrackingLine@1000 : Record 6550);
+    BEGIN
+      SETRANGE("Serial No.",WhseItemTrackingLine."Serial No.");
+      SETRANGE("Lot No.",WhseItemTrackingLine."Lot No.");
+    END;
+
+    [External]
     PROCEDURE TrackingExists@3() : Boolean;
     BEGIN
       EXIT(("Lot No." <> '') OR ("Serial No." <> ''));

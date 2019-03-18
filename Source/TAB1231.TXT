@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=15.09.15;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW19.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -75,6 +75,7 @@
       EXIT('');
     END;
 
+    [Internal]
     PROCEDURE Reexport@2();
     VAR
       TempBlob@1000 : Record 99008535;

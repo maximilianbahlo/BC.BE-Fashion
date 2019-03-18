@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=26.09.17;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00.00.18609;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -336,6 +336,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE ShowDimensions@8();
     VAR
       DimSetEntry@1000 : Record 480;
@@ -373,6 +374,7 @@
         "Budget Dimension 4 Code" := DimSetEntry."Dimension Value Code";
     END;
 
+    [External]
     PROCEDURE UpdateDimSet@6(VAR TempDimSetEntry@1003 : TEMPORARY Record 480;DimCode@1000 : Code[20];DimValueCode@1001 : Code[20]);
     BEGIN
       IF DimCode = '' THEN

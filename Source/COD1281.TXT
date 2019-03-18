@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -20,6 +20,8 @@
       ResponseTempBlob@1003 : Record 99008535;
       HttpWebRequestMgt@1002 : Codeunit 1297;
       NoSyncCurrencyExchangeRatesSetupErr@1000 : TextConst 'DEU=Keine aktiven Datensätze für die Konfiguration der Währungswechselkurssynchronisierung vorhanden.;ENU=There are no active Currency Exchange Rate Sync. Setup records.';
+      InternalErr@1004 : TextConst 'DEU=Der Dienst ist vorübergehend nicht verfügbar. Bitte versuchen Sie es später erneut.;ENU=The service is temporarily unavailable. Please try again later.';
+      YahooInternalErrorTok@1001 : TextConst '@@@={Locked};DEU=No definition found for Table;ENU=No definition found for Table';
 
     LOCAL PROCEDURE SyncCurrencyExchangeRates@2();
     VAR
@@ -35,6 +37,7 @@
       UpdateCurrencyExchangeRates(CurrExchRateUpdateSetup,ResponseInStream,SourceName);
     END;
 
+    [Internal]
     PROCEDURE UpdateCurrencyExchangeRates@6(CurrExchRateUpdateSetup@1003 : Record 1650;CurrencyExchRatesDataInStream@1000 : InStream;SourceName@1004 : Text);
     VAR
       DataExch@1002 : Record 1220;
@@ -95,9 +98,10 @@
       HttpWebRequestMgt.SetTraceLogEnabled(CurrExchRateUpdateSetup."Log Web Requests");
 
       IF NOT HttpWebRequestMgt.GetResponse(ResponseInStream,HttpStatusCode,ResponseHeaders) THEN
-        HttpWebRequestMgt.ProcessFaultResponse('');
+        ShowHttpError(CurrExchRateUpdateSetup,URL);
     END;
 
+    [Internal]
     PROCEDURE GenerateTempDataFromService@5(VAR TempCurrencyExchangeRate@1000 : TEMPORARY Record 330;CurrExchRateUpdateSetup@1003 : Record 1650);
     VAR
       DataExch@1005 : Record 1220;
@@ -112,6 +116,38 @@
 
       MapCurrencyExchangeRate.MapCurrencyExchangeRates(DataExch,TempCurrencyExchangeRate);
       DataExch.DELETE(TRUE);
+    END;
+
+    LOCAL PROCEDURE ShowHttpError@8(CurrExchRateUpdateSetup@1008 : Record 1650;WebServiceURL@1007 : Text);
+    VAR
+      ActivityLog@1000 : Record 710;
+      WebRequestHelper@1006 : Codeunit 1299;
+      XMLDOMMgt@1005 : Codeunit 6224;
+      WebException@1004 : DotNet "'System, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Net.WebException";
+      XmlNode@1003 : DotNet "'System.Xml, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Xml.XmlNode";
+      ResponseInputStream@1002 : InStream;
+      ErrorText@1001 : Text;
+    BEGIN
+      ErrorText := WebRequestHelper.GetWebResponseError(WebException,WebServiceURL);
+
+      ActivityLog.LogActivity(
+        CurrExchRateUpdateSetup,ActivityLog.Status::Failed,CurrExchRateUpdateSetup."Service Provider",
+        CurrExchRateUpdateSetup.Description,ErrorText);
+
+      IF ISNULL(WebException.Response) THEN
+        ERROR(ErrorText);
+
+      ResponseInputStream := WebException.Response.GetResponseStream;
+
+      XMLDOMMgt.LoadXMLNodeFromInStream(ResponseInputStream,XmlNode);
+
+      ErrorText := XMLDOMMgt.FindNodeText(XmlNode,'description');
+      IF STRPOS(ErrorText,YahooInternalErrorTok) <> 0 THEN
+        ErrorText := InternalErr
+      ELSE
+        ErrorText := WebException.Message;
+
+      ERROR(ErrorText);
     END;
 
     BEGIN

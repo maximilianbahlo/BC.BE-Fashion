@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=15.09.15;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW19.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -56,6 +56,7 @@
   CODE
   {
 
+    [External]
     PROCEDURE CopyFromPosPayEntryDetail@1(PosPayDetail@1001 : Record 1241;BankAcct@1002 : Code[20]);
     BEGIN
       "Bank Account No." := BankAcct;

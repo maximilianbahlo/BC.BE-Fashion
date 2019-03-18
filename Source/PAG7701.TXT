@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=21.12.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00.00.19846;
   }
   PROPERTIES
   {
@@ -24,38 +24,45 @@
                 GroupType=Repeater }
 
     { 2   ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt den Bereich auf dem Display des Endgeräts an, in dem die Daten aus dieser Zeile angezeigt werden sollen.;
-                           ENU=Specifies a specification of the area on the handheld display in which to show the data on this line.];
+                ToolTipML=[DEU=Gibt das Gebiet der Debitor- oder Kreditoradresse für INTRASTAT-Berichte an.;
+                           ENU=Specifies the area of the customer or vendor, for the purpose of reporting to INTRASTAT.];
+                ApplicationArea=#Advanced;
                 SourceExpr=Area }
 
     { 4   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Datenart an, die in der Miniformzeile angegeben ist.;
                            ENU=Specifies the type of data that is defined in the miniform line.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Field Type" }
 
     { 12  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Nummer der Tabelle in der Anwendung an, aus der die Daten stammen oder in die sie eingegeben werden.;
                            ENU=Specifies the number of the table in the program from which the data comes or in which it is entered.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Table No." }
 
     { 8   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Nummer des Felds an, aus dem die Daten stammen oder in das sie eingegeben werden.;
                            ENU=Specifies the number of the field from which the data comes or in which the data is entered.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Field No." }
 
     { 14  ;2   ;Field     ;
-                ToolTipML=[DEU=Dieses Feld wird intern verwendet.;
-                           ENU=This field is used internally.];
+                ToolTipML=[DEU="Gibt die maximale Länge des Feldwerts an. ";
+                           ENU="Specifies the maximum length of the field value. "];
+                ApplicationArea=#Advanced;
                 SourceExpr="Field Length" }
 
     { 10  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt Text an, wenn die Feldart "Text" ist.;
                            ENU=Specifies text if the field type is Text.];
+                ApplicationArea=#Advanced;
                 SourceExpr=Text }
 
     { 6   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt an, welche Miniform aufgerufen wird, wenn der Benutzer des Endgeräts in der Zeile eine Auswahl vornimmt.;
                            ENU=Specifies which miniform will be called when the user on the handheld selects the choice on the line.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Call Miniform" }
 
   }

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=21.12.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00.00.19846;
   }
   PROPERTIES
   {
@@ -83,8 +83,8 @@
                 SourceExpr="Dimension Value Type" }
 
     { 10  ;2   ;Field     ;
-                ToolTipML=[DEU=Legt ein Dimensionswerteintervall oder eine Liste von Dimensionswerten fest.;
-                           ENU=Specifies a dimension value interval or a list of dimension values.];
+                ToolTipML=[DEU=Gibt ein Kontointervall oder eine Liste von Kontonummern an. Die Posten des Kontos werden zu einem Gesamtsaldo zusammengezählt. Wie Posten zusammengezählt werden, hängt vom Wert im Feld "Kontoart" ab.;
+                           ENU=Specifies an account interval or a list of account numbers. The entries of the account will be totaled to give a total balance. How entries are totaled depends on the value in the Account Type field.];
                 ApplicationArea=#Suite;
                 SourceExpr=Totaling;
                 OnLookup=VAR
@@ -105,20 +105,22 @@
                           }
 
     { 12  ;2   ;Field     ;
-                ToolTipML=[DEU=Legt fest, dass Posten mit diesem Dimensionswert nicht gebucht werden können.;
-                           ENU=Specifies that entries with this dimension value cannot be posted.];
+                ToolTipML=[DEU=Gibt an, dass der dazugehörige Datensatz nicht in Transaktionen gebucht werden kann, weil er gesperrt ist, z. B. ein Debitor, der als zahlungsunfähig deklariert wurde, oder ein Artikel, der sich in Quarantäne befindet.;
+                           ENU=Specifies that the related record is blocked from being posted in transactions, for example a customer that is declared insolvent or an item that is placed in quarantine.];
                 ApplicationArea=#Suite;
                 SourceExpr=Blocked }
 
     { 19  ;2   ;Field     ;
                 ToolTipML=[DEU=Legt fest, welcher Intercompanydimensionswert dem Dimensionswert in der Zeile entspricht.;
                            ENU=Specifies which intercompany dimension value corresponds to the dimension value on the line.];
+                ApplicationArea=#Dimensions;
                 SourceExpr="Map-to IC Dimension Value Code";
                 Visible=FALSE }
 
     { 14  ;2   ;Field     ;
                 ToolTipML=[DEU=Legt den Code fest, der für die Konsolidierung verwendet wird.;
                            ENU=Specifies the code that is used for consolidation.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Consolidation Code";
                 Visible=FALSE }
 

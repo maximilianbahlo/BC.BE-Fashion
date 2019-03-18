@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=09.09.14;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW18.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -18,18 +18,18 @@
     { 5   ;   ;Stockout Warning    ;Boolean       ;InitValue=Yes;
                                                    CaptionML=[DEU=Bestandswarnung;
                                                               ENU=Stockout Warning] }
-    { 10  ;   ;Assembly Order Nos. ;Code10        ;TableRelation="No. Series";
+    { 10  ;   ;Assembly Order Nos. ;Code20        ;TableRelation="No. Series";
                                                    AccessByPermission=TableData 110=R;
                                                    CaptionML=[DEU=Montageauftragsnummern;
                                                               ENU=Assembly Order Nos.] }
-    { 20  ;   ;Assembly Quote Nos. ;Code10        ;TableRelation="No. Series";
+    { 20  ;   ;Assembly Quote Nos. ;Code20        ;TableRelation="No. Series";
                                                    CaptionML=[DEU=Montageangebotsnummern;
                                                               ENU=Assembly Quote Nos.] }
-    { 30  ;   ;Blanket Assembly Order Nos.;Code10 ;TableRelation="No. Series";
+    { 30  ;   ;Blanket Assembly Order Nos.;Code20 ;TableRelation="No. Series";
                                                    AccessByPermission=TableData 110=R;
                                                    CaptionML=[DEU=Montagerahmenauftragsnummern;
                                                               ENU=Blanket Assembly Order Nos.] }
-    { 50  ;   ;Posted Assembly Order Nos.;Code10  ;TableRelation="No. Series";
+    { 50  ;   ;Posted Assembly Order Nos.;Code20  ;TableRelation="No. Series";
                                                    CaptionML=[DEU=Geb. Montageauftragsnummern;
                                                               ENU=Posted Assembly Order Nos.] }
     { 100 ;   ;Copy Component Dimensions from;Option;

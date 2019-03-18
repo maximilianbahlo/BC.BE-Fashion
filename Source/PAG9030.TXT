@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=21.12.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00.00.19846;
   }
   PROPERTIES
   {
@@ -22,6 +22,7 @@
 
                  SETFILTER("Due Date Filter",'<=%1',WORKDATE);
                  SETFILTER("Overdue Date Filter",'<%1',WORKDATE);
+                 SETFILTER("User ID Filter",USERID);
                END;
 
   }
@@ -94,6 +95,7 @@
                                              ENU=Create Reminders...];
                                   ToolTipML=[DEU=Mahnt Ihre Debitoren wegen überfälliger Zahlungen.;
                                              ENU=Remind your customers of late payments.];
+                                  ApplicationArea=#Advanced;
                                   RunObject=Report 188;
                                   Image=CreateReminders }
                   { 26      ;0   ;Action    ;
@@ -101,6 +103,7 @@
                                              ENU=Create Finance Charge Memos...];
                                   ToolTipML=[DEU=Registriert Zinsrechnungen an Ihre Debitoren infolge überfälliger Zahlungen.;
                                              ENU=Issue finance charge memos to your customers as a consequence of late payment.];
+                                  ApplicationArea=#Advanced;
                                   RunObject=Report 191;
                                   Image=CreateFinanceChargememo }
                 }
@@ -144,8 +147,8 @@
     { 11  ;2   ;Field     ;
                 CaptionML=[DEU=Zahlungsabstimmungsbuch.-Blätter;
                            ENU=Payment Reconciliation Journals];
-                ToolTipML=[DEU=Legt Buch.-Blätter fest, in denen unbezahlte Belege automatisch mit den zugehörigen Banktransaktionen durch Importieren eines Bankauszugs als Feed oder Datei abgestimmt werden können.;
-                           ENU=Specifies journals where you can reconcile unpaid documents automatically with their related bank transactions by importing bank a bank statement feed or file.];
+                ToolTipML=[DEU=Gibt ein Fenster zum automatischen Abstimmen unbezahlter Belege mit den zugehörigen Banktransaktionen durch Importieren eines Bankauszugs als Feed oder Datei an. Im Zahlungsabstimmungsbuch.-Blatt werden bei eingehenden oder ausgehenden Zahlungen bei Ihrer Bank automatisch oder halbautomatisch die dazugehörenden offenen Debitorenposten oder Kreditorenposten ausgeglichen. Sämtliche offenen Bankposten, die zu den ausgeglichenen Debitoren- oder Kreditorenposten gehören, werden geschlossen, wenn Sie die Aktion "Zahlungen buchen und Bankkonto abstimmen" wählen. Das bedeutet, dass das Bankkonto bei Zahlungen, die Sie mit dem Buch.-Blatt buchen, automatisch abgestimmt wird.;
+                           ENU=Specifies a window to reconcile unpaid documents automatically with their related bank transactions by importing a bank statement feed or file. In the payment reconciliation journal, incoming or outgoing payments on your bank are automatically, or semi-automatically, applied to their related open customer or vendor ledger entries. Any open bank account ledger entries related to the applied customer or vendor ledger entries will be closed when you choose the Post Payments and Reconcile Bank Account action. This means that the bank account is automatically reconciled for payments that you post with the journal.];
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr="Non-Applied Payments";
                 Image=Cash;
@@ -189,6 +192,21 @@
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr="OCR Completed";
                 DrillDownPageID=Incoming Documents }
+
+    { 17  ;1   ;Group     ;
+                CaptionML=[DEU=Meine Benutzeraufgaben;
+                           ENU=My User Tasks];
+                GroupType=CueGroup }
+
+    { 16  ;2   ;Field     ;
+                CaptionML=[DEU=Ausstehende Benutzeraufgaben;
+                           ENU=Pending User Tasks];
+                ToolTipML=[DEU=Gibt die Anzahl der ausstehenden Aufgaben an, die Ihnen zugewiesen sind.;
+                           ENU=Specifies the number of pending tasks that are assigned to you.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Pending Tasks";
+                Image=Checklist;
+                DrillDownPageID=User Task List }
 
   }
   CODE

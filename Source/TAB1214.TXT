@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -49,6 +49,7 @@
   CODE
   {
 
+    [External]
     PROCEDURE InsertOrUpdateEntry@2(EntryNo@1002 : Integer;TableID@1003 : Integer;FieldID@1004 : Integer;ParentRecordNo@1001 : Integer;RecordNo@1000 : Integer;NewValue@1005 : Text[250]);
     BEGIN
       IF FindEntry(EntryNo,TableID,FieldID,ParentRecordNo,RecordNo) THEN BEGIN
@@ -67,6 +68,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE FindEntry@1(EntryNo@1002 : Integer;TableID@1003 : Integer;FieldID@1004 : Integer;ParentRecordNo@1001 : Integer;RecordNo@1000 : Integer) : Boolean;
     BEGIN
       RESET;
@@ -80,6 +82,7 @@
       EXIT(FINDFIRST);
     END;
 
+    [External]
     PROCEDURE GetEntryValue@4(EntryNo@1002 : Integer;TableID@1003 : Integer;FieldID@1004 : Integer;ParentRecordNo@1001 : Integer;RecordNo@1000 : Integer) : Text[250];
     BEGIN
       IF FindEntry(EntryNo,TableID,FieldID,ParentRecordNo,RecordNo) THEN

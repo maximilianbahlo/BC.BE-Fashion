@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -48,6 +48,7 @@
       StdServCode@1001 : Record 5996;
       StdServiceLine@1002 : Record 5997;
 
+    [External]
     PROCEDURE InsertServiceLines@1(ServItemLine@1000 : Record 5901);
     VAR
       Currency@1001 : Record 4;

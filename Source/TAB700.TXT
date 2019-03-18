@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -83,6 +83,7 @@
       DevMsgNotTemporaryErr@1005 : TextConst 'DEU=Diese Funktion kann nur verwendet werden, wenn es sich um einen temporären Datensatz handelt.;ENU=This function can only be used when the record is temporary.';
       ContextRecordID@1011 : RecordID;
 
+    [External]
     PROCEDURE LogIfEmpty@19(RecRelatedVariant@1000 : Variant;FieldNumber@1001 : Integer;MessageType@1002 : Option) : Integer;
     VAR
       RecordRef@1032 : RecordRef;
@@ -105,6 +106,7 @@
       EXIT(LogMessage(RecRelatedVariant,FieldNumber,MessageType,NewDescription));
     END;
 
+    [External]
     PROCEDURE LogIfLengthExceeded@17(RecRelatedVariant@1000 : Variant;FieldNumber@1001 : Integer;MessageType@1002 : Option;MaxLength@1008 : Integer) : Integer;
     VAR
       RecordRef@1006 : RecordRef;
@@ -124,6 +126,7 @@
       EXIT(LogMessage(RecRelatedVariant,FieldNumber,MessageType,NewDescription));
     END;
 
+    [External]
     PROCEDURE LogIfInvalidCharacters@18(RecRelatedVariant@1000 : Variant;FieldNumber@1001 : Integer;MessageType@1002 : Option;ValidCharacters@1008 : Text) : Integer;
     VAR
       RecordRef@1006 : RecordRef;
@@ -141,6 +144,7 @@
       EXIT(LogMessage(RecRelatedVariant,FieldNumber,MessageType,NewDescription));
     END;
 
+    [External]
     PROCEDURE LogIfOutsideRange@11(RecRelatedVariant@1000 : Variant;FieldNumber@1001 : Integer;MessageType@1002 : Option;LowerBound@1007 : Variant;UpperBound@1010 : Variant) : Integer;
     VAR
       RecordRef@1006 : RecordRef;
@@ -155,6 +159,7 @@
       EXIT(LogMessage(RecRelatedVariant,FieldNumber,MessageType,NewDescription));
     END;
 
+    [External]
     PROCEDURE LogIfGreaterThan@13(RecRelatedVariant@1000 : Variant;FieldNumber@1001 : Integer;MessageType@1002 : Option;LowerBound@1007 : Variant) : Integer;
     VAR
       RecordRef@1006 : RecordRef;
@@ -169,6 +174,7 @@
       EXIT(LogMessage(RecRelatedVariant,FieldNumber,MessageType,NewDescription));
     END;
 
+    [External]
     PROCEDURE LogIfLessThan@20(RecRelatedVariant@1000 : Variant;FieldNumber@1001 : Integer;MessageType@1002 : Option;UpperBound@1010 : Variant) : Integer;
     VAR
       RecordRef@1006 : RecordRef;
@@ -183,6 +189,7 @@
       EXIT(LogMessage(RecRelatedVariant,FieldNumber,MessageType,NewDescription));
     END;
 
+    [External]
     PROCEDURE LogIfEqualTo@12(RecRelatedVariant@1000 : Variant;FieldNumber@1001 : Integer;MessageType@1002 : Option;ValueVariant@1010 : Variant) : Integer;
     VAR
       RecordRef@1006 : RecordRef;
@@ -197,6 +204,7 @@
       EXIT(LogMessage(RecRelatedVariant,FieldNumber,MessageType,NewDescription));
     END;
 
+    [External]
     PROCEDURE LogIfNotEqualTo@14(RecRelatedVariant@1000 : Variant;FieldNumber@1001 : Integer;MessageType@1002 : Option;ValueVariant@1010 : Variant) : Integer;
     VAR
       RecordRef@1006 : RecordRef;
@@ -211,6 +219,7 @@
       EXIT(LogMessage(RecRelatedVariant,FieldNumber,MessageType,NewDescription));
     END;
 
+    [External]
     PROCEDURE LogSimpleMessage@10(MessageType@1003 : Option;NewDescription@1004 : Text) : Integer;
     BEGIN
       AssertRecordTemporaryOrInContext;
@@ -229,6 +238,7 @@
       EXIT(ID);
     END;
 
+    [External]
     PROCEDURE LogMessage@2(RecRelatedVariant@1000 : Variant;FieldNumber@1002 : Integer;MessageType@1003 : Option;NewDescription@1004 : Text) : Integer;
     VAR
       RecordRef@1001 : RecordRef;
@@ -249,6 +259,7 @@
       EXIT(ID);
     END;
 
+    [External]
     PROCEDURE LogDetailedMessage@3(RecRelatedVariant@1003 : Variant;FieldNumber@1002 : Integer;MessageType@1001 : Option;NewDescription@1006 : Text;AdditionalInformation@1004 : Text[250];SupportUrl@1005 : Text[250]) : Integer;
     BEGIN
       LogMessage(RecRelatedVariant,FieldNumber,MessageType,NewDescription);
@@ -259,6 +270,7 @@
       EXIT(ID);
     END;
 
+    [External]
     PROCEDURE AddMessageDetails@6(MessageID@1000 : Integer;AdditionalInformation@1002 : Text[250];SupportUrl@1001 : Text[250]);
     BEGIN
       IF MessageID = 0 THEN
@@ -270,6 +282,7 @@
       MODIFY(TRUE);
     END;
 
+    [External]
     PROCEDURE SetContext@25(ContextRecordVariant@1002 : Variant);
     VAR
       RecordRef@1000 : RecordRef;
@@ -278,11 +291,13 @@
         ContextRecordID := RecordRef.RECORDID;
     END;
 
+    [External]
     PROCEDURE ClearContext@22();
     BEGIN
       CLEAR(ContextRecordID);
     END;
 
+    [External]
     PROCEDURE ClearLog@7();
     BEGIN
       AssertRecordTemporaryOrInContext;
@@ -292,6 +307,18 @@
       DELETEALL(TRUE);
     END;
 
+    [External]
+    PROCEDURE ClearLogRec@23(RecordVariant@1000 : Variant);
+    BEGIN
+      AssertRecordTemporaryOrInContext;
+
+      ClearFilters;
+      SetContextFilter;
+      SetRecordFilter(RecordVariant);
+      DELETEALL(TRUE);
+    END;
+
+    [External]
     PROCEDURE HasErrorMessagesRelatedTo@1(RecRelatedVariant@1000 : Variant) : Boolean;
     VAR
       RecordRef@1001 : RecordRef;
@@ -307,6 +334,7 @@
       EXIT(NOT ISEMPTY);
     END;
 
+    [External]
     PROCEDURE ErrorMessageCount@8(LowestSeverityMessageType@1000 : Option) : Integer;
     BEGIN
       AssertRecordTemporaryOrInContext;
@@ -317,6 +345,7 @@
       EXIT(COUNT);
     END;
 
+    [External]
     PROCEDURE HasErrors@9(ShowMessage@1000 : Boolean) : Boolean;
     BEGIN
       IF ErrorMessageCount("Message Type"::Error) = 0 THEN
@@ -328,6 +357,7 @@
       EXIT(TRUE);
     END;
 
+    [External]
     PROCEDURE ShowErrorMessages@5(RollBackOnError@1001 : Boolean) ErrorString : Text;
     VAR
       ErrorMessages@1000 : Page 700;
@@ -353,6 +383,7 @@
       EXIT;
     END;
 
+    [External]
     PROCEDURE ToString@15() : Text;
     VAR
       ErrorString@1000 : Text;
@@ -372,6 +403,7 @@
       EXIT(ErrorString);
     END;
 
+    [External]
     PROCEDURE ThrowError@16();
     BEGIN
       AssertRecordTemporaryOrInContext;
@@ -399,6 +431,7 @@
       EXIT(NOT TempRecordRef.ISEMPTY);
     END;
 
+    [External]
     PROCEDURE FindRecord@21(RecordID@1000 : RecordID;FieldNumber@1003 : Integer;MessageType@1004 : Option;NewDescription@1002 : Text) : Integer;
     BEGIN
       ClearFilters;
@@ -426,6 +459,7 @@
         AssertRecordTemporary;
     END;
 
+    [External]
     PROCEDURE CopyToTemp@38(VAR TempErrorMessage@1000 : TEMPORARY Record 700);
     VAR
       TempID@1001 : Integer;
@@ -448,6 +482,7 @@
       TempErrorMessage.RESET;
     END;
 
+    [External]
     PROCEDURE CopyFromTemp@4(VAR TempErrorMessage@1000 : TEMPORARY Record 700);
     VAR
       ErrorMessage@1001 : Record 700;
@@ -462,6 +497,7 @@
       UNTIL TempErrorMessage.NEXT = 0;
     END;
 
+    [External]
     PROCEDURE CopyFromContext@24(ContextRecordVariant@1000 : Variant);
     VAR
       ErrorMessage@1001 : Record 700;
@@ -493,6 +529,14 @@
         SETRANGE("Context Record ID")
       ELSE
         SETRANGE("Context Record ID",ContextRecordID);
+    END;
+
+    LOCAL PROCEDURE SetRecordFilter@26(RecordVariant@1000 : Variant);
+    VAR
+      RecordRef@1001 : RecordRef;
+    BEGIN
+      DataTypeManagement.GetRecordRef(RecordVariant,RecordRef);
+      SETRANGE("Record ID",RecordRef.RECORDID);
     END;
 
     BEGIN

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -50,14 +50,14 @@
                                                    OptionString=Total Check,Partial Check }
     { 12  ;   ;Bank Payment Type   ;Option        ;CaptionML=[DEU=Bankkontozahlungsart;
                                                               ENU=Bank Payment Type];
-                                                   OptionCaptionML=[DEU=" ,Computer Scheck,Manueller Scheck";
-                                                                    ENU=" ,Computer Check,Manual Check"];
-                                                   OptionString=[ ,Computer Check,Manual Check] }
+                                                   OptionCaptionML=[DEU=" ,Computer Scheck,Manueller Scheck,Elektronische Zahlung";
+                                                                    ENU=" ,Computer Check,Manual Check,Electronic Payment"];
+                                                   OptionString=[ ,Computer Check,Manual Check,Electronic Payment] }
     { 13  ;   ;Entry Status        ;Option        ;CaptionML=[DEU=Buchungsstatus;
                                                               ENU=Entry Status];
-                                                   OptionCaptionML=[DEU=,Gedruckt,Annulliert,Gebucht,Storniert,Testdruck;
-                                                                    ENU=,Printed,Voided,Posted,Financially Voided,Test Print];
-                                                   OptionString=,Printed,Voided,Posted,Financially Voided,Test Print }
+                                                   OptionCaptionML=[DEU=,Gedruckt,Annulliert,Gebucht,Storniert,Testdruck,Exportiert,Übertragen;
+                                                                    ENU=,Printed,Voided,Posted,Financially Voided,Test Print,Exported,Transmitted];
+                                                   OptionString=,Printed,Voided,Posted,Financially Voided,Test Print,Exported,Transmitted }
     { 14  ;   ;Original Entry Status;Option       ;CaptionML=[DEU=Ursprungsstatus;
                                                               ENU=Original Entry Status];
                                                    OptionCaptionML=[DEU=" ,Gedruckt,Annulliert,Gebucht,Storniert";
@@ -133,6 +133,7 @@
     VAR
       NothingToExportErr@1000 : TextConst 'DEU=Es gibt nichts zu exportieren.;ENU=There is nothing to export.';
 
+    [External]
     PROCEDURE GetCurrencyCodeFromBank@1() : Code[10];
     VAR
       BankAcc@1000 : Record 270;
@@ -146,6 +147,7 @@
       EXIT('');
     END;
 
+    [External]
     PROCEDURE CopyFromBankAccLedgEntry@2(BankAccLedgEntry@1000 : Record 271);
     BEGIN
       "Bank Account No." := BankAccLedgEntry."Bank Account No.";
@@ -163,8 +165,11 @@
       "User ID" := USERID;
       "Check Date" := BankAccLedgEntry."Posting Date";
       "Check No." := BankAccLedgEntry."Document No.";
+
+      OnAfterCopyFromBankAccLedgEntry(Rec,BankAccLedgEntry);
     END;
 
+    [External]
     PROCEDURE ExportCheckFile@3();
     VAR
       BankAcc@1000 : Record 270;
@@ -179,6 +184,7 @@
         CODEUNIT.RUN(CODEUNIT::"Exp. Launcher Pos. Pay",Rec);
     END;
 
+    [External]
     PROCEDURE GetPayee@4() Payee : Text[50];
     VAR
       Vendor@1003 : Record 23;
@@ -212,12 +218,19 @@
       END;
     END;
 
+    [External]
     PROCEDURE SetFilterBankAccNoOpen@6(BankAccNo@1000 : Code[20]);
     BEGIN
       RESET;
       SETCURRENTKEY("Bank Account No.",Open);
       SETRANGE("Bank Account No.",BankAccNo);
       SETRANGE(Open,TRUE);
+    END;
+
+    [Integration]
+    [External]
+    PROCEDURE OnAfterCopyFromBankAccLedgEntry@7(VAR CheckLedgerEntry@1000 : Record 272;BankAccountLedgerEntry@1001 : Record 271);
+    BEGIN
     END;
 
     BEGIN

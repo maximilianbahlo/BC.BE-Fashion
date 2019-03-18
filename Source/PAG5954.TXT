@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -29,6 +29,9 @@
       { 15      ;1   ;Action    ;
                       CaptionML=[DEU=B&edingung;
                                  ENU=&Condition];
+                      ToolTipML=[DEU=Legen Sie eine Bedingung für den Artikelersatz fest, die nur Informationszwecken dient und sich nicht auf den Artikelersatz auswirkt.;
+                                 ENU=Specify a condition for the item substitution, which is for information only and does not affect the item substitution.];
+                      ApplicationArea=#Service;
                       RunObject=Page 5719;
                       RunPageLink=Type=FIELD(Type),
                                   No.=FIELD(No.),
@@ -52,42 +55,50 @@
     { 8   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Typ des Artikels an, der als Ersatzartikel verwendet werden kann.;
                            ENU=Specifies the type of the item that can be used as a substitute.];
+                ApplicationArea=#Service;
                 SourceExpr="Substitute Type" }
 
     { 2   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Nummer des Artikels an, der als Ersatzartikel verwendet werden kann.;
                            ENU=Specifies the number of the item that can be used as a substitute.];
+                ApplicationArea=#Service;
                 SourceExpr="Substitute No." }
 
     { 20  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Code der Variante an, die als Ersatzartikel verwendet werden kann.;
                            ENU=Specifies the code of the variant that can be used as a substitute.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Substitute Variant Code";
                 Visible=FALSE }
 
     { 4   ;2   ;Field     ;
                 ToolTipML=[DEU=Legt die Beschreibung des Ersatzartikels fest.;
                            ENU=Specifies the description of the substitute item.];
+                ApplicationArea=#Service;
                 SourceExpr=Description }
 
     { 10  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Artikelnummer des Katalogersatzartikels an.;
                            ENU=Specifies the item number of the nonstock substitute item.];
+                ApplicationArea=#Service;
                 SourceExpr="Sub. Item No." }
 
     { 16  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt an, dass eine Bedingung für diesen Ersatz vorhanden ist.;
                            ENU=Specifies that a condition exists for this substitution.];
+                ApplicationArea=#Service;
                 SourceExpr=Condition }
 
     { 6   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt an, wie viele Einheiten (z. B. Stück, Schachteln oder Dosen) des Artikels verfügbar sind.;
                            ENU=Specifies how many units (such as pieces, boxes, or cans) of the item are available.];
+                ApplicationArea=#Service;
                 SourceExpr=Inventory }
 
     { 18  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Grad der Priorität des Ersatzartikels an.;
                            ENU=Specifies the priority level of this substitute item.];
+                ApplicationArea=#Service;
                 SourceExpr="Relations Level" }
 
     { 1900000007;0;Container;

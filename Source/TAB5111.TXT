@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=15.09.15;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW19.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -25,7 +25,7 @@
   }
   FIELDS
   {
-    { 1   ;   ;Profile Questionnaire Code;Code10  ;TableRelation="Profile Questionnaire Header";
+    { 1   ;   ;Profile Questionnaire Code;Code20  ;TableRelation="Profile Questionnaire Header";
                                                    CaptionML=[DEU=Profilbefragungscode;
                                                               ENU=Profile Questionnaire Code];
                                                    NotBlank=Yes }
@@ -36,7 +36,7 @@
                                                    CaptionML=[DEU=Profilbefragungszeilennr.;
                                                               ENU=Profile Questionnaire Line No.];
                                                    NotBlank=Yes }
-    { 3   ;   ;Rating Profile Quest. Code;Code10  ;TableRelation="Profile Questionnaire Header";
+    { 3   ;   ;Rating Profile Quest. Code;Code20  ;TableRelation="Profile Questionnaire Header";
                                                    CaptionML=[DEU=Bewertungsprofilbefragungscode;
                                                               ENU=Rating Profile Quest. Code];
                                                    NotBlank=Yes }

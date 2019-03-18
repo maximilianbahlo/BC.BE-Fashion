@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -494,6 +494,7 @@
                            ENU=Next Receipt];
                 ToolTipML=[DEU=Legt Informationen für den nächsten erwarteten Artikeleingang fest.;
                            ENU=Specifies information for the next expected receipt of the item.];
+                ApplicationArea=#Advanced;
                 SourceExpr=PurchOrderLine[1]."Expected Receipt Date" }
 
     { 54  ;4   ;Field     ;
@@ -501,6 +502,7 @@
                            ENU=Last Receipt];
                 ToolTipML=[DEU=Gibt Informationen über den letzten Wareneingang an, der für den Artikel gebucht wurde.;
                            ENU=Specifies information about the last receipt that was posted for the item.];
+                ApplicationArea=#Advanced;
                 SourceExpr=PurchOrderLine[2]."Expected Receipt Date" }
 
     { 60  ;4   ;Field     ;
@@ -528,6 +530,7 @@
                            ENU=Order No.];
                 ToolTipML=[DEU=Gibt die Nummer des Auftrags an, unter dem der Artikel bearbeitet wurde.;
                            ENU=Specifies the number of the order that the item was handled on.];
+                ApplicationArea=#Advanced;
                 SourceExpr=PurchOrderLine[1]."Document No." }
 
     { 55  ;4   ;Field     ;
@@ -535,6 +538,7 @@
                            ENU=Order No.];
                 ToolTipML=[DEU=Gibt die Nummer des Auftrags an, unter dem der Artikel bearbeitet wurde.;
                            ENU=Specifies the number of the order that the item was handled on.];
+                ApplicationArea=#Advanced;
                 SourceExpr=PurchOrderLine[2]."Document No." }
 
     { 61  ;4   ;Field     ;
@@ -562,6 +566,7 @@
                            ENU=Quantity];
                 ToolTipML=[DEU=Legt die Gesamtmenge der Artikel im Posten fest.;
                            ENU=Specifies the total quantity of items in the entry.];
+                ApplicationArea=#Advanced;
                 SourceExpr=PurchOrderLine[1].Quantity }
 
     { 56  ;4   ;Field     ;
@@ -569,6 +574,7 @@
                            ENU=Quantity];
                 ToolTipML=[DEU=Legt die Gesamtmenge der Artikel im Posten fest.;
                            ENU=Specifies the total quantity of items in the entry.];
+                ApplicationArea=#Advanced;
                 SourceExpr=PurchOrderLine[2].Quantity }
 
     { 62  ;4   ;Field     ;
@@ -596,6 +602,7 @@
                            ENU=Unit Amount];
                 ToolTipML=[DEU=Legt den Wert pro Einheit im Artikelposten fest.;
                            ENU=Specifies the value per unit on the item ledger entry.];
+                ApplicationArea=#Advanced;
                 SourceExpr=PurchOrderLine[1]."Direct Unit Cost";
                 AutoFormatType=2 }
 
@@ -604,6 +611,7 @@
                            ENU=Unit Amount];
                 ToolTipML=[DEU=Legt den Wert pro Einheit im Artikelposten fest.;
                            ENU=Specifies the value per unit on the item ledger entry.];
+                ApplicationArea=#Advanced;
                 SourceExpr=PurchOrderLine[2]."Direct Unit Cost";
                 AutoFormatType=2 }
 
@@ -634,6 +642,7 @@
                            ENU=Qty. on Order];
                 ToolTipML=[DEU=Gibt die Menge auf dem Auftrag an, unter dem der Artikel bearbeitet wurde.;
                            ENU=Specifies the quantity on the order that the item was handled on.];
+                ApplicationArea=#Advanced;
                 SourceExpr=PurchOrderLine[1]."Outstanding Quantity" }
 
     { 58  ;4   ;Field     ;
@@ -641,6 +650,7 @@
                            ENU=Qty. on Order];
                 ToolTipML=[DEU=Gibt die Menge auf dem Auftrag an, unter dem der Artikel bearbeitet wurde.;
                            ENU=Specifies the quantity on the order that the item was handled on.];
+                ApplicationArea=#Advanced;
                 SourceExpr=PurchOrderLine[2]."Outstanding Quantity" }
 
     { 64  ;4   ;Field     ;

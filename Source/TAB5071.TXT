@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=30.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00,FN6.02;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -15,6 +15,9 @@
                  RMSetup.TESTFIELD("Campaign Nos.");
                  NoSeriesMgt.InitSeries(RMSetup."Campaign Nos.",xRec."No. Series",0D,"No.","No. Series");
                END;
+
+               IF "Salesperson Code" = '' THEN
+                 SetDefaultSalesperson;
 
                DimMgt.UpdateDefaultDim(
                  DATABASE::Campaign,"No.",
@@ -53,13 +56,6 @@
                SalesLineDisc.SETRANGE("Sales Type",SalesLineDisc."Sales Type"::Campaign);
                SalesLineDisc.SETRANGE("Sales Code","No.");
                SalesLineDisc.DELETEALL;
-               // Fashion...
-               RetailAction_GT.RESET;
-               RetailAction_GT.SETCURRENTKEY(Action);
-               RetailAction_GT.SETRANGE(Action,"No.");
-               IF NOT RetailAction_GT.ISEMPTY THEN
-                 RetailAction_GT.DELETEALL;
-               // ...Fashion
              END;
 
     OnRename=BEGIN
@@ -98,7 +94,7 @@
 
                                                    CaptionML=[DEU=Enddatum;
                                                               ENU=Ending Date] }
-    { 5   ;   ;Salesperson Code    ;Code10        ;TableRelation=Salesperson/Purchaser;
+    { 5   ;   ;Salesperson Code    ;Code20        ;TableRelation=Salesperson/Purchaser;
                                                    CaptionML=[DEU=Verkäufercode;
                                                               ENU=Salesperson Code] }
     { 6   ;   ;Comment             ;Boolean       ;FieldClass=FlowField;
@@ -110,7 +106,7 @@
     { 7   ;   ;Last Date Modified  ;Date          ;CaptionML=[DEU=Korrigiert am;
                                                               ENU=Last Date Modified];
                                                    Editable=No }
-    { 8   ;   ;No. Series          ;Code10        ;TableRelation="No. Series";
+    { 8   ;   ;No. Series          ;Code20        ;TableRelation="No. Series";
                                                    CaptionML=[DEU=Nummernserie;
                                                               ENU=No. Series];
                                                    Editable=No }
@@ -240,15 +236,15 @@
                                                    DecimalPlaces=0:0;
                                                    MinValue=0;
                                                    MaxValue=100 }
-    { 33  ;   ;To-do Status Filter ;Option        ;FieldClass=FlowFilter;
+    { 33  ;   ;Task Status Filter  ;Option        ;FieldClass=FlowFilter;
                                                    CaptionML=[DEU=Aufgabenstatusfilter;
-                                                              ENU=To-do Status Filter];
+                                                              ENU=Task Status Filter];
                                                    OptionCaptionML=[DEU=Nicht begonnen,In Bearbeitung,Erledigt,Warten,Zurückgestellt;
                                                                     ENU=Not Started,In Progress,Completed,Waiting,Postponed];
                                                    OptionString=Not Started,In Progress,Completed,Waiting,Postponed }
-    { 34  ;   ;To-do Closed Filter ;Boolean       ;FieldClass=FlowFilter;
-                                                   CaptionML=[DEU=Abgeschlossene Aufgaben Filter;
-                                                              ENU=To-do Closed Filter] }
+    { 34  ;   ;Task Closed Filter  ;Boolean       ;FieldClass=FlowFilter;
+                                                   CaptionML=[DEU=Filter für abgeschlossene Aufgabe;
+                                                              ENU=Task Closed Filter] }
     { 35  ;   ;Priority Filter     ;Option        ;FieldClass=FlowFilter;
                                                    CaptionML=[DEU=Prioritätenfilter;
                                                               ENU=Priority Filter];
@@ -259,7 +255,7 @@
                                                    TableRelation=Team;
                                                    CaptionML=[DEU=Teamfilter;
                                                               ENU=Team Filter] }
-    { 37  ;   ;Salesperson Filter  ;Code10        ;FieldClass=FlowFilter;
+    { 37  ;   ;Salesperson Filter  ;Code20        ;FieldClass=FlowFilter;
                                                    TableRelation=Salesperson/Purchaser;
                                                    CaptionML=[DEU=Verkäuferfilter;
                                                               ENU=Salesperson Filter] }
@@ -282,18 +278,18 @@
                                                    CaptionML=[DEU=Verkaufschancenposten vorh.;
                                                               ENU=Opportunity Entry Exists];
                                                    Editable=No }
-    { 39  ;   ;To-do Entry Exists  ;Boolean       ;FieldClass=FlowField;
+    { 39  ;   ;Task Entry Exists   ;Boolean       ;FieldClass=FlowField;
                                                    CalcFormula=Exist(To-do WHERE (Campaign No.=FIELD(No.),
                                                                                   Contact No.=FIELD(Contact Filter),
                                                                                   Contact Company No.=FIELD(Contact Company Filter),
                                                                                   Salesperson Code=FIELD(Salesperson Filter),
                                                                                   Team Code=FIELD(Team Filter),
-                                                                                  Status=FIELD(To-do Status Filter),
-                                                                                  Closed=FIELD(To-do Closed Filter),
+                                                                                  Status=FIELD(Task Status Filter),
+                                                                                  Closed=FIELD(Task Closed Filter),
                                                                                   Priority=FIELD(Priority Filter),
                                                                                   Date=FIELD(Date Filter)));
-                                                   CaptionML=[DEU=Aufgabenposten vorhanden;
-                                                              ENU=To-do Entry Exists];
+                                                   CaptionML=[DEU=Aufgabenposten ist vorhanden;
+                                                              ENU=Task Entry Exists];
                                                    Editable=No }
     { 40  ;   ;Close Opportunity Filter;Code10    ;FieldClass=FlowFilter;
                                                    TableRelation="Close Opportunity Code";
@@ -304,39 +300,6 @@
                                                    CaptionML=[DEU=Aktiviert;
                                                               ENU=Activated];
                                                    Editable=No }
-    { 5079200;;Items included      ;Integer       ;FieldClass=FlowField;
-                                                   CalcFormula=Count("Retail Action Assigned" WHERE (Action=FIELD(No.)));
-                                                   CaptionML=[DEU=Enthaltene Artikel;
-                                                              ENU=Items included];
-                                                   Description=FN;
-                                                   Editable=No }
-    { 5079201;;Editorial Date      ;Date          ;CaptionML=[DEU=Ausgabedatum;
-                                                              ENU=Editorial Date];
-                                                   Description=FN }
-    { 5079202;;Circulation         ;Integer       ;CaptionML=[DEU=Auflagenhöhe;
-                                                              ENU=Circulation];
-                                                   Description=FN }
-    { 5079203;;Marketing Costs     ;Decimal       ;CaptionML=[DEU=Werbekosten;
-                                                              ENU=Marketing Costs];
-                                                   Description=FN }
-    { 5079204;;Action Type         ;Option        ;CaptionML=[DEU=Aktionsart;
-                                                              ENU=Action Type];
-                                                   OptionCaptionML=[DEU=Thema des Monats,Werbung,Promotion;
-                                                                    ENU=Theme of the month,Advertising,Promotion];
-                                                   OptionString=Theme of the month,Advertising,Promotion;
-                                                   Description=FN }
-    { 5079205;;Price relevant      ;Boolean       ;CaptionML=[DEU=Preisrelevant;
-                                                              ENU=Price relevant];
-                                                   Description=FN }
-    { 5079206;;Matchcode           ;Code20        ;CaptionML=[DEU=Suchbegriff;
-                                                              ENU=Matchcode];
-                                                   Description=FN }
-    { 5079207;;Advertising medium  ;Option        ;CaptionML=[DEU=Werbemittelart;
-                                                              ENU=Advertising Material];
-                                                   OptionCaptionML=[DEU=" ,Prospekt,Direktmailing,Großfläche,Promotion,Anzeige,Radiospot";
-                                                                    ENU=" ,Flyer,Direct mailing,Poster,Promotion,Advertisment,Radio spot"];
-                                                   OptionString=[ ,Flyer,Direct mailing,Poster,Promotion,Advertisment,Radio spot];
-                                                   Description=FN }
   }
   KEYS
   {
@@ -359,8 +322,8 @@
       NoSeriesMgt@1006 : Codeunit 396;
       DimMgt@1007 : Codeunit 408;
       CampaignMgmt@1008 : Codeunit 7030;
-      RetailAction_GT@5079200 : Record 5079257;
 
+    [External]
     PROCEDURE AssistEdit@2(OldCampaign@1000 : Record 5071) : Boolean;
     BEGIN
       WITH Campaign DO BEGIN
@@ -417,6 +380,17 @@
           SalesLineDisc2.VALIDATE("Ending Date","Ending Date");
           SalesLineDisc2.MODIFY;
         UNTIL SalesLineDisc.NEXT = 0;
+    END;
+
+    LOCAL PROCEDURE SetDefaultSalesperson@124();
+    VAR
+      UserSetup@1000 : Record 91;
+    BEGIN
+      IF NOT UserSetup.GET(USERID) THEN
+        EXIT;
+
+      IF UserSetup."Salespers./Purch. Code" <> '' THEN
+        VALIDATE("Salesperson Code",UserSetup."Salespers./Purch. Code");
     END;
 
     BEGIN

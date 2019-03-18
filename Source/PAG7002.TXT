@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=21.01.18;
+    Date=21.12.17;
     Time=12:00:00;
-    Version List=NAVW110.00.00.16996,FN10.07,BC;
+    Version List=NAVW111.00.00.19846;
   }
   PROPERTIES
   {
@@ -23,25 +23,11 @@
            END;
 
     OnOpenPage=BEGIN
-                 IsOnMobile := CURRENTCLIENTTYPE = CLIENTTYPE::Phone;
+                 IsOnMobile := ClientTypeManagement.GetCurrentClientType = CLIENTTYPE::Phone;
                  GetRecFilters;
                  SetRecFilters;
                  SetEditableFields;
                END;
-
-    OnClosePage=VAR
-                  Item_LT@5079201 : Record 27;
-                  WebshopDailySalesPriceMgt_LC@5079200 : Codeunit 5407548;
-                BEGIN
-                  // Fashion BE.Commerce...
-                  // beterna OST 12.01.18 ...
-                  // jetzt als Event
-                  // CLEAR(WebshopDailySalesPriceMgt_LC);
-                  // IF Item_LT.GET("Item No.") THEN
-                  //  WebshopDailySalesPriceMgt_LC.CalculateSingleItem(Item_LT);
-                  // ... beterna OST 12.01.18
-                  // ...Fashion BE.Commerce
-                END;
 
     OnAfterGetCurrRecord=BEGIN
                            SalesCodeControlEditable := SetSalesCodeEditable("Sales Type");
@@ -56,8 +42,8 @@
                       Name=Filter;
                       CaptionML=[DEU=Filter;
                                  ENU=Filter];
-                      ToolTipML=[DEU=Wendet den Filter an.;
-                                 ENU=Apply filter.];
+                      ToolTipML=[DEU=Filter anwenden.;
+                                 ENU=Apply the filter.];
                       ApplicationArea=#Basic,#Suite;
                       Promoted=Yes;
                       Visible=IsOnMobile;
@@ -289,50 +275,37 @@
                 Editable=ItemNoControlEditable }
 
     { 30  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt den Variantencode für den Artikel an.;
-                           ENU=Specifies the variant code for the item.];
-                SourceExpr="Variant Code" }
-
-    { 5079200;2;Field     ;
-                SourceExpr="Colour Code" }
-
-    { 5079202;2;Field     ;
-                SourceExpr="Colour Desription" }
-
-    { 5079204;2;Field     ;
-                SourceExpr="Size Run" }
-
-    { 5079205;2;Field     ;
-                SourceExpr=Size }
+                ToolTipML=[DEU=Gibt die Variante des Artikels in der Zeile an.;
+                           ENU=Specifies the variant of the item on the line.];
+                ApplicationArea=#Advanced;
+                SourceExpr="Variant Code";
+                Visible=FALSE }
 
     { 14  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Code für die Währung des Verkaufspreises an.;
                            ENU=Specifies the code for the currency of the sales price.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Currency Code";
+                Visible=FALSE;
                 Editable=CurrencyCodeControlEditable }
 
     { 8   ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt den Einheitencode für den Verkaufspreis an, wenn Sie denselben Code auf der Artikelkarte angegeben haben.;
-                           ENU=Specifies the unit of measure code for the sales price, if you have specified the same code on the item card.];
+                ToolTipML=[DEU=Gibt an, wie eine Einheit des Artikels oder der Ressource gemessen wird (z. B. Stück oder Stunden). Standardmäßig wird der Wert im Feld "Basiseinheitencode" auf der Artikel- oder Ressourcenkarte eingefügt.;
+                           ENU=Specifies how each unit of the item or resource is measured, such as in pieces or hours. By default, the value in the Base Unit of Measure field on the item or resource card is inserted.];
                 ApplicationArea=#Basic,#Suite;
-                SourceExpr="Unit of Measure Code";
-                Visible=FALSE }
+                SourceExpr="Unit of Measure Code" }
 
     { 12  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die erforderliche Mindestverkaufsmenge an, um den Verkaufspreis zu garantieren.;
                            ENU=Specifies the minimum sales quantity required to warrant the sales price.];
                 ApplicationArea=#Basic,#Suite;
-                SourceExpr="Minimum Quantity";
-                Visible=FALSE }
+                SourceExpr="Minimum Quantity" }
 
     { 6   ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt den Verkaufspreis pro Einheit an.;
-                           ENU=Specifies the sales price per unit.];
+                ToolTipML=[DEU=Gibt den Preis einer Einheit des Artikels oder der Ressource an. Sie können einen Preis manuell eingeben oder ihn entsprechend dem Feld "VK-Preis/DB - Berechnung" auf der entsprechenden Karte eingeben lassen.;
+                           ENU=Specifies the price of one unit of the item or resource. You can enter a price manually or have it entered according to the Price/Profit Calculation field on the related card.];
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr="Unit Price" }
-
-    { 5079201;2;Field     ;
-                SourceExpr="Suggested Retail Price" }
 
     { 36  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt das Datum an, ab dem der Verkaufspreis gilt.;
@@ -347,32 +320,33 @@
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr="Ending Date" }
 
-    { 5079203;2;Field     ;
-                SourceExpr="Price List Code";
-                Editable=FALSE }
-
     { 16  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt an, ob der Verkaufspreis MwSt. enthält.;
                            ENU=Specifies if the sales price includes VAT.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Price Includes VAT";
                 Visible=FALSE }
 
     { 25  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt an, ob ein Zeilenrabatt berechnet wird, wenn der Verkaufspreis angeboten wird.;
                            ENU=Specifies if a line discount will be calculated when the sales price is offered.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Allow Line Disc.";
                 Visible=FALSE }
 
     { 42  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt an, ob ein Rechnungsrabatt berechnet wird, wenn der Verkaufspreis angeboten wird.;
                            ENU=Specifies if an invoice discount will be calculated when the sales price is offered.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Allow Invoice Disc.";
                 Visible=FALSE }
 
     { 46  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die MwSt.-Geschäftsbuchungsgruppe für Debitoren an, für die der Verkaufspreis (der MwSt. enthält) gelten soll.;
                            ENU=Specifies the VAT business posting group for customers for whom you want the sales price (which includes VAT) to apply.];
-                SourceExpr="VAT Bus. Posting Gr. (Price)" }
+                ApplicationArea=#Advanced;
+                SourceExpr="VAT Bus. Posting Gr. (Price)";
+                Visible=FALSE }
 
     { 1900000007;0;Container;
                 ContainerType=FactBoxArea }
@@ -394,6 +368,7 @@
       Cust@1001 : Record 18;
       CustPriceGr@1005 : Record 6;
       Campaign@1008 : Record 5071;
+      ClientTypeManagement@1077 : Codeunit 4;
       SalesTypeFilter@1000 : 'Customer,Customer Price Group,All Customers,Campaign,None';
       SalesCodeFilter@1003 : Text;
       ItemNoFilter@1011 : Text;
@@ -432,6 +407,7 @@
       CurrencyCodeFilter := GETFILTER("Currency Code");
     END;
 
+    [Internal]
     PROCEDURE SetRecFilters@1();
     BEGIN
       SalesCodeFilterCtrlEnable := TRUE;
@@ -668,13 +644,6 @@
     END;
 
     BEGIN
-    {
-      Fashion BE.Commerce (BC)
-
-      BEDAV USC 01.06.16 - ItemVariant_GT ausgebaut, Farb-, Größen- etc. -anzeige auf Tabellenfelder umgestellt
-      BEDAV USC 28.12.16 - "Currency Code" Visibile auf <TRUE> geändert
-      beterna OST 12.01.18 Umbau BE.Commerce auf Events
-    }
     END.
   }
 }

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=30.06.17;
+    Date=21.12.17;
     Time=12:00:00;
-    Version List=NAVW110.00.00.17501;
+    Version List=NAVW111.00.00.19846;
   }
   PROPERTIES
   {
@@ -93,7 +93,7 @@
                          TempItemTrackLineInsert.TRANSFERFIELDS(Rec);
                          TempItemTrackLineInsert.INSERT;
                          INSERT;
-                         ItemTrackingDataCollection.UpdateLotSNDataSetWithChange(
+                         ItemTrackingDataCollection.UpdateTrackingDataSetWithChange(
                            TempItemTrackLineInsert,CurrentSignFactor * SourceQuantityArray[1] < 0,CurrentSignFactor,0);
                        END;
                      CalculateSums;
@@ -116,7 +116,7 @@
 
                        IF (xRec."Lot No." <> "Lot No.") OR (xRec."Serial No." <> "Serial No.") THEN BEGIN
                          xTempTrackingSpec := xRec;
-                         ItemTrackingDataCollection.UpdateLotSNDataSetWithChange(
+                         ItemTrackingDataCollection.UpdateTrackingDataSetWithChange(
                            xTempTrackingSpec,CurrentSignFactor * SourceQuantityArray[1] < 0,CurrentSignFactor,2);
                        END;
 
@@ -125,12 +125,12 @@
                        IF TempItemTrackLineInsert.GET("Entry No.") THEN BEGIN
                          TempItemTrackLineInsert.TRANSFERFIELDS(Rec);
                          TempItemTrackLineInsert.MODIFY;
-                         ItemTrackingDataCollection.UpdateLotSNDataSetWithChange(
+                         ItemTrackingDataCollection.UpdateTrackingDataSetWithChange(
                            TempItemTrackLineInsert,CurrentSignFactor * SourceQuantityArray[1] < 0,CurrentSignFactor,1);
                        END ELSE BEGIN
                          TempItemTrackLineModify.TRANSFERFIELDS(Rec);
                          TempItemTrackLineModify.INSERT;
-                         ItemTrackingDataCollection.UpdateLotSNDataSetWithChange(
+                         ItemTrackingDataCollection.UpdateTrackingDataSetWithChange(
                            TempItemTrackLineModify,CurrentSignFactor * SourceQuantityArray[1] < 0,CurrentSignFactor,1);
                        END;
                      END;
@@ -157,7 +157,7 @@
 
                        IF NOT AlreadyDeleted THEN
                          TempItemTrackLineDelete.INSERT;
-                       ItemTrackingDataCollection.UpdateLotSNDataSetWithChange(
+                       ItemTrackingDataCollection.UpdateTrackingDataSetWithChange(
                          TempItemTrackLineDelete,CurrentSignFactor * SourceQuantityArray[1] < 0,CurrentSignFactor,2);
                        IF TempItemTrackLineInsert.GET("Entry No.") THEN
                          TempItemTrackLineInsert.DELETE;
@@ -173,7 +173,7 @@
                        IF NOT UpdateUndefinedQty THEN
                          EXIT(CONFIRM(Text006));
 
-                       IF NOT ItemTrackingDataCollection.RefreshLotSNAvailability(Rec,FALSE) THEN BEGIN
+                       IF NOT ItemTrackingDataCollection.RefreshTrackingAvailability(Rec,FALSE) THEN BEGIN
                          CurrPage.UPDATE;
                          EXIT(CONFIRM(Text019,TRUE));
                        END;
@@ -197,6 +197,9 @@
                       Name=Reclass_SerialNoInfoCard;
                       CaptionML=[DEU=Seriennr.-Informationskarte;
                                  ENU=Serial No. Information Card];
+                      ToolTipML=[DEU=Detaillierte Informationen zur Seriennummer anzeigen und bearbeiten.;
+                                 ENU=View or edit detailed information about the serial number.];
+                      ApplicationArea=#ItemTracking;
                       RunObject=Page 6509;
                       RunPageLink=Item No.=FIELD(Item No.),
                                   Variant Code=FIELD(Variant Code),
@@ -210,6 +213,9 @@
                       Name=Reclass_LotNoInfoCard;
                       CaptionML=[DEU=Chargennr.-Informationskarte;
                                  ENU=Lot No. Information Card];
+                      ToolTipML=[DEU=Detaillierte Informationen zur Chargennummer anzeigen oder bearbeiten.;
+                                 ENU=View or edit detailed information about the lot number.];
+                      ApplicationArea=#ItemTracking;
                       RunObject=Page 6508;
                       RunPageLink=Item No.=FIELD(Item No.),
                                   Variant Code=FIELD(Variant Code),
@@ -224,6 +230,9 @@
                       Name=NewSerialNoInformation;
                       CaptionML=[DEU=Neue S&eriennummerinformation;
                                  ENU=New S&erial No. Information];
+                      ToolTipML=[DEU=Einen Datensatz mit detaillierten Informationen zur Seriennummer erstellen.;
+                                 ENU=Create a record with detailed information about the serial number.];
+                      ApplicationArea=#ItemTracking;
                       Image=NewSerialNoProperties;
                       OnAction=VAR
                                  SerialNoInfoNew@1000 : Record 6504;
@@ -246,6 +255,9 @@
                       Name=NewLotNoInformation;
                       CaptionML=[DEU=Neue Chargennummerinf&ormation;
                                  ENU=New L&ot No. Information];
+                      ToolTipML=[DEU=Einen Datensatz mit detaillierten Informationen zur Chargennummer erstellen.;
+                                 ENU=Create a record with detailed information about the lot number.];
+                      ApplicationArea=#ItemTracking;
                       RunPageOnRec=No;
                       Image=NewLotProperties;
                       OnAction=VAR
@@ -275,6 +287,9 @@
                       Name=Line_SerialNoInfoCard;
                       CaptionML=[DEU=Seriennr.-Informationskarte;
                                  ENU=Serial No. Information Card];
+                      ToolTipML=[DEU=Detaillierte Informationen zur Seriennummer anzeigen und bearbeiten.;
+                                 ENU=View or edit detailed information about the serial number.];
+                      ApplicationArea=#ItemTracking;
                       RunObject=Page 6509;
                       RunPageLink=Item No.=FIELD(Item No.),
                                   Variant Code=FIELD(Variant Code),
@@ -288,6 +303,9 @@
                       Name=Line_LotNoInfoCard;
                       CaptionML=[DEU=Chargennr.-Informationskarte;
                                  ENU=Lot No. Information Card];
+                      ToolTipML=[DEU=Detaillierte Informationen zur Chargennummer anzeigen oder bearbeiten.;
+                                 ENU=View or edit detailed information about the lot number.];
+                      ApplicationArea=#ItemTracking;
                       RunObject=Page 6508;
                       RunPageLink=Item No.=FIELD(Item No.),
                                   Variant Code=FIELD(Variant Code),
@@ -309,6 +327,9 @@
                       Name=Assign Serial No.;
                       CaptionML=[DEU=&Seriennr. zuweisen;
                                  ENU=Assign &Serial No.];
+                      ToolTipML=[DEU=Die erforderlichen Seriennummern automatisch aus vordefinierten Nummernserien zuweisen.;
+                                 ENU=Automatically assign the required serial numbers from predefined number series.];
+                      ApplicationArea=#ItemTracking;
                       Image=SerialNo;
                       OnAction=BEGIN
                                  IF InsertIsBlocked THEN
@@ -320,6 +341,9 @@
                       Name=Assign Lot No.;
                       CaptionML=[DEU=&Chargennr. zuweisen;
                                  ENU=Assign &Lot No.];
+                      ToolTipML=[DEU=Die erforderlichen Chargennummern automatisch aus vordefinierten Nummernserien zuweisen.;
+                                 ENU=Automatically assign the required lot numbers from predefined number series.];
+                      ApplicationArea=#ItemTracking;
                       Image=Lot;
                       OnAction=BEGIN
                                  IF InsertIsBlocked THEN
@@ -330,6 +354,9 @@
       { 77      ;2   ;Action    ;
                       CaptionML=[DEU=Benutzerdef. Seriennr. erstellen;
                                  ENU=Create Customized SN];
+                      ToolTipML=[DEU=Die erforderlichen Seriennummern automatisch anhand von Ihnen definierter Nummernserien zuweisen.;
+                                 ENU=Automatically assign the required serial numbers based on a number series that you define.];
+                      ApplicationArea=#ItemTracking;
                       Image=CreateSerialNo;
                       OnAction=BEGIN
                                  IF InsertIsBlocked THEN
@@ -340,9 +367,12 @@
       { 79      ;2   ;Action    ;
                       CaptionML=[DEU=Verfügbarkeit aktualisieren;
                                  ENU=Refresh Availability];
+                      ToolTipML=[DEU="Die Verfügbarkeitsinformationen entsprechend den Änderungen anderer Benutzer, die seit dem Öffnen des Fensters vorgenommen wurden, aktualisieren. ";
+                                 ENU="Update the availability information according to changes made by other users since you opened the window. "];
+                      ApplicationArea=#ItemTracking;
                       Image=Refresh;
                       OnAction=BEGIN
-                                 ItemTrackingDataCollection.RefreshLotSNAvailability(Rec,TRUE);
+                                 ItemTrackingDataCollection.RefreshTrackingAvailability(Rec,TRUE);
                                END;
                                 }
       { 43      ;1   ;ActionGroup;
@@ -354,6 +384,9 @@
       { 44      ;2   ;Action    ;
                       CaptionML=[DEU=&Seriennr. zuweisen;
                                  ENU=Assign &Serial No.];
+                      ToolTipML=[DEU=Die erforderlichen Seriennummern automatisch aus vordefinierten Nummernserien zuweisen.;
+                                 ENU=Automatically assign the required serial numbers from predefined number series.];
+                      ApplicationArea=#ItemTracking;
                       Image=SerialNo;
                       OnAction=BEGIN
                                  IF InsertIsBlocked THEN
@@ -364,6 +397,9 @@
       { 45      ;2   ;Action    ;
                       CaptionML=[DEU=&Chargennr. zuweisen;
                                  ENU=Assign &Lot No.];
+                      ToolTipML=[DEU=Die erforderlichen Chargennummern automatisch aus vordefinierten Nummernserien zuweisen.;
+                                 ENU=Automatically assign the required lot numbers from predefined number series.];
+                      ApplicationArea=#ItemTracking;
                       Image=Lot;
                       OnAction=BEGIN
                                  IF InsertIsBlocked THEN
@@ -375,6 +411,9 @@
                       Name=CreateCustomizedSN;
                       CaptionML=[DEU=Benutzerdef. Seriennr. erstellen;
                                  ENU=Create Customized SN];
+                      ToolTipML=[DEU=Die erforderlichen Seriennummern automatisch anhand von Ihnen definierter Nummernserien zuweisen.;
+                                 ENU=Automatically assign the required serial numbers based on a number series that you define.];
+                      ApplicationArea=#ItemTracking;
                       Image=CreateSerialNo;
                       OnAction=BEGIN
                                  IF InsertIsBlocked THEN
@@ -386,6 +425,9 @@
                       Name=Select Entries;
                       CaptionML=[DEU=&Einträge auswählen;
                                  ENU=Select &Entries];
+                      ToolTipML=[DEU=Aus vorhandenen, verfügbaren Serien- oder Chargennummern auswählen.;
+                                 ENU=Select from existing, available serial or lot numbers.];
+                      ApplicationArea=#ItemTracking;
                       Promoted=Yes;
                       PromotedIsBig=Yes;
                       Image=SelectEntries;
@@ -400,12 +442,15 @@
       { 64      ;2   ;Action    ;
                       CaptionML=[DEU=Verfügbarkeit aktualisieren;
                                  ENU=Refresh Availability];
+                      ToolTipML=[DEU="Die Verfügbarkeitsinformationen entsprechend den Änderungen anderer Benutzer, die seit dem Öffnen des Fensters vorgenommen wurden, aktualisieren. ";
+                                 ENU="Update the availability information according to changes made by other users since you opened the window. "];
+                      ApplicationArea=#ItemTracking;
                       Promoted=Yes;
                       PromotedIsBig=Yes;
                       Image=Refresh;
                       PromotedCategory=Process;
                       OnAction=BEGIN
-                                 ItemTrackingDataCollection.RefreshLotSNAvailability(Rec,TRUE);
+                                 ItemTrackingDataCollection.RefreshTrackingAvailability(Rec,TRUE);
                                END;
                                 }
     }
@@ -425,6 +470,7 @@
                            ENU=Source] }
 
     { 38  ;4   ;Field     ;
+                ApplicationArea=#ItemTracking;
                 SourceExpr=CurrentSourceCaption;
                 Editable=FALSE;
                 ShowCaption=No }
@@ -432,6 +478,9 @@
     { 29  ;4   ;Field     ;
                 CaptionML=[DEU=Menge;
                            ENU=Quantity];
+                ToolTipML=[DEU=Gibt die Artikelmenge an, die der Belegzeile entspricht, sodass für die Felder ohne Zuordnung eine Null angezeigt wird.;
+                           ENU=Specifies the quantity of the item that corresponds to the document line, which is indicated by 0 in the Undefined fields.];
+                ApplicationArea=#ItemTracking;
                 DecimalPlaces=0:5;
                 SourceExpr=SourceQuantityArray[1];
                 Editable=FALSE }
@@ -440,6 +489,9 @@
                 Name=Handle1;
                 CaptionML=[DEU=Bewegungsmenge;
                            ENU=Qty. to Handle];
+                ToolTipML=[DEU=Gibt die zu verarbeitende Menge mit Artikelnachverfolgung an. Die Mengen müssen denen in der Belegzeile entsprechen.;
+                           ENU=Specifies the item-tracked quantity to be handled. The quantities must correspond to those of the document line.];
+                ApplicationArea=#ItemTracking;
                 DecimalPlaces=0:5;
                 SourceExpr=SourceQuantityArray[2];
                 Visible=Handle1Visible;
@@ -449,6 +501,9 @@
                 Name=Invoice1;
                 CaptionML=[DEU=Zu fakturieren/Mge. akt. Rech.;
                            ENU=Qty. to Invoice];
+                ToolTipML=[DEU=Gibt die in Rechnung zu stellende Menge mit Artikelnachverfolgung an.;
+                           ENU=Specifies the item-tracked quantity to be invoiced.];
+                ApplicationArea=#ItemTracking;
                 DecimalPlaces=0:5;
                 SourceExpr=SourceQuantityArray[3];
                 Visible=Invoice1Visible;
@@ -459,6 +514,7 @@
                            ENU=Item Tracking] }
 
     { 87  ;4   ;Field     ;
+                ApplicationArea=#ItemTracking;
                 SourceExpr=Text020;
                 Visible=FALSE }
 
@@ -466,6 +522,9 @@
                 Name=Quantity_ItemTracking;
                 CaptionML=[DEU=Menge;
                            ENU=Quantity];
+                ToolTipML=[DEU=Gibt die Menge mit Artikelnachverfolgung an, die der Belegzeile entspricht, sodass für die Felder ohne Zuordnung eine Null angezeigt wird.;
+                           ENU=Specifies the item-tracked quantity of the item that corresponds to the document line, which is indicated by 0 in the Undefined fields.];
+                ApplicationArea=#ItemTracking;
                 DecimalPlaces=0:5;
                 SourceExpr=TotalItemTrackingLine."Quantity (Base)";
                 Editable=FALSE }
@@ -474,6 +533,9 @@
                 Name=Handle2;
                 CaptionML=[DEU=Bewegungsmenge;
                            ENU=Qty. to Handle];
+                ToolTipML=[DEU=Gibt die zu verarbeitende Menge mit Artikelnachverfolgung an. Die Mengen müssen denen in der Belegzeile entsprechen.;
+                           ENU=Specifies the item-tracked quantity to be handled. The quantities must correspond to those of the document line.];
+                ApplicationArea=#ItemTracking;
                 DecimalPlaces=0:5;
                 SourceExpr=TotalItemTrackingLine."Qty. to Handle (Base)";
                 Visible=Handle2Visible;
@@ -483,6 +545,9 @@
                 Name=Invoice2;
                 CaptionML=[DEU=Zu fakturieren/Mge. akt. Rech.;
                            ENU=Qty. to Invoice];
+                ToolTipML=[DEU=Gibt die in Rechnung zu stellende Menge mit Artikelnachverfolgung an.;
+                           ENU=Specifies the item-tracked quantity to be invoiced.];
+                ApplicationArea=#ItemTracking;
                 DecimalPlaces=0:5;
                 SourceExpr=TotalItemTrackingLine."Qty. to Invoice (Base)";
                 Visible=Invoice2Visible;
@@ -493,6 +558,7 @@
                            ENU=Undefined] }
 
     { 88  ;4   ;Field     ;
+                ApplicationArea=#ItemTracking;
                 SourceExpr=Text020;
                 Visible=FALSE }
 
@@ -500,6 +566,9 @@
                 Name=Quantity3;
                 CaptionML=[DEU=Undefinierte Menge;
                            ENU=Undefined Quantity];
+                ToolTipML=[DEU=Gibt die Menge mit Artikelnachverfolgung an, die noch entsprechend der Belegmenge zugewiesen bleibt.;
+                           ENU=Specifies the item-tracked quantity that remains to be assigned, according to the document quantity.];
+                ApplicationArea=#ItemTracking;
                 DecimalPlaces=2:5;
                 BlankZero=Yes;
                 SourceExpr=UndefinedQtyArray[1];
@@ -509,6 +578,9 @@
                 Name=Handle3;
                 CaptionML=[DEU=Undefinierte Bewegungsmenge;
                            ENU=Undefined Quantity to Handle];
+                ToolTipML=[DEU=Gibt die Differenz zwischen der Menge, die für die Belegzeile ausgewählt werden kann (die im Feld "Auswählbar" angezeigt wird), und der Menge an, die Sie in diesem Fenster ausgewählt haben (die im Feld "Ausgewählt" angezeigt wird). Wenn Sie eine höhere Artikelverfolgungsmenge angegeben haben, als in der Belegzeile erforderlich ist, wird in diesem Feld die überschüssige Menge als negative Zahl in Rot angezeigt.;
+                           ENU=Specifies the difference between the quantity that can be selected for the document line (which is shown in the Selectable field) and the quantity that you have selected in this window (shown in the Selected field). If you have specified more item tracking quantity than is required on the document line, this field shows the overflow quantity as a negative number in red.];
+                ApplicationArea=#ItemTracking;
                 DecimalPlaces=2:5;
                 BlankZero=Yes;
                 SourceExpr=UndefinedQtyArray[2];
@@ -519,6 +591,9 @@
                 Name=Invoice3;
                 CaptionML=[DEU=Undef. zu fakt./Mg. akt. Rech.;
                            ENU=Undefined Quantity to Invoice];
+                ToolTipML=[DEU=Gibt die Differenz zwischen der Menge, die für die Belegzeile ausgewählt werden kann (die im Feld "Auswählbar" angezeigt wird), und der Menge an, die Sie in diesem Fenster ausgewählt haben (die im Feld "Ausgewählt" angezeigt wird). Wenn Sie eine höhere Artikelverfolgungsmenge angegeben haben, als in der Belegzeile erforderlich ist, wird in diesem Feld die überschüssige Menge als negative Zahl in Rot angezeigt.;
+                           ENU=Specifies the difference between the quantity that can be selected for the document line (which is shown in the Selectable field) and the quantity that you have selected in this window (shown in the Selected field). If you have specified more item tracking quantity than is required on the document line, this field shows the overflow quantity as a negative number in red.];
+                ApplicationArea=#ItemTracking;
                 DecimalPlaces=2:5;
                 BlankZero=Yes;
                 SourceExpr=UndefinedQtyArray[3];
@@ -531,6 +606,9 @@
                 Lookup=Yes;
                 CaptionML=[DEU=Artikelverfolgungscode;
                            ENU=Item Tracking Code];
+                ToolTipML=[DEU=Gibt die übertragenen Artikelverfolgungszeilen an.;
+                           ENU=Specifies the transferred item tracking lines.];
+                ApplicationArea=#ItemTracking;
                 SourceExpr=ItemTrackingCode.Code;
                 Editable=FALSE;
                 OnLookup=BEGIN
@@ -541,6 +619,9 @@
     { 85  ;2   ;Field     ;
                 CaptionML=[DEU=Beschreibung;
                            ENU=Description];
+                ToolTipML=[DEU=Gibt die Beschreibung des nachverfolgten Elements an.;
+                           ENU=Specifies the description of what is being tracked.];
+                ApplicationArea=#ItemTracking;
                 SourceExpr=ItemTrackingCode.Description;
                 Editable=FALSE }
 
@@ -555,7 +636,8 @@
                            ENU=Specifies a warning icon if the sum of the quantities of the item in outbound documents is greater than the serial number quantity in inventory.];
                 OptionCaptionML=[DEU=Bitmap45;
                                  ENU=Bitmap45];
-                SourceExpr=LotSnAvailable(Rec,0);
+                ApplicationArea=#ItemTracking;
+                SourceExpr=TrackingAvailable(Rec,0);
                 Editable=False;
                 OnDrillDown=BEGIN
                               LookupAvailable(0);
@@ -565,6 +647,7 @@
     { 22  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Seriennummer an, die mit dem Posten verknüpft ist.;
                            ENU=Specifies the serial number associated with the entry.];
+                ApplicationArea=#ItemTracking;
                 SourceExpr="Serial No.";
                 Editable=SerialNoEditable;
                 OnValidate=BEGIN
@@ -577,7 +660,7 @@
                                MaxQuantity := UndefinedQtyArray[1];
 
                                "Bin Code" := ForBinCode;
-                               ItemTrackingDataCollection.AssistEditLotSerialNo(Rec,
+                               ItemTrackingDataCollection.AssistEditTrackingNo(Rec,
                                  (CurrentSignFactor * SourceQuantityArray[1] < 0) AND NOT
                                  InsertIsBlocked,CurrentSignFactor,0,MaxQuantity);
                                "Bin Code" := '';
@@ -588,6 +671,7 @@
     { 10  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt eine neue Seriennummer an, die die Seriennummer im Feld "Seriennummer" ersetzt.;
                            ENU=Specifies a new serial number that will take the place of the serial number in the Serial No. field.];
+                ApplicationArea=#ItemTracking;
                 SourceExpr="New Serial No.";
                 Visible=NewSerialNoVisible;
                 Editable=NewSerialNoEditable }
@@ -600,7 +684,8 @@
                            ENU=Specifies a warning icon if the sum of the quantities of the item in outbound documents is greater than the lot number quantity in inventory.];
                 OptionCaptionML=[DEU=Bitmap45;
                                  ENU=Bitmap45];
-                SourceExpr=LotSnAvailable(Rec,1);
+                ApplicationArea=#ItemTracking;
+                SourceExpr=TrackingAvailable(Rec,1);
                 Editable=False;
                 OnDrillDown=BEGIN
                               LookupAvailable(1);
@@ -610,6 +695,7 @@
     { 24  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Chargennummer des Artikels an, der für die zugehörige Belegzeile vorhanden ist.;
                            ENU=Specifies the lot number of the item being handled for the associated document line.];
+                ApplicationArea=#ItemTracking;
                 SourceExpr="Lot No.";
                 Editable=LotNoEditable;
                 OnValidate=BEGIN
@@ -622,7 +708,7 @@
                                MaxQuantity := UndefinedQtyArray[1];
 
                                "Bin Code" := ForBinCode;
-                               ItemTrackingDataCollection.AssistEditLotSerialNo(Rec,
+                               ItemTrackingDataCollection.AssistEditTrackingNo(Rec,
                                  (CurrentSignFactor * SourceQuantityArray[1] < 0) AND NOT
                                  InsertIsBlocked,CurrentSignFactor,1,MaxQuantity);
                                "Bin Code" := '';
@@ -633,6 +719,7 @@
     { 46  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt eine neue Chargennummer an, die die Chargennummer im Feld "Chargennummer" ersetzt.;
                            ENU=Specifies a new lot number that will take the place of the lot number in the Lot No. field.];
+                ApplicationArea=#ItemTracking;
                 SourceExpr="New Lot No.";
                 Visible=NewLotNoVisible;
                 Editable=NewLotNoEditable }
@@ -640,6 +727,7 @@
     { 53  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt das Ablaufdatum des Artikels mit der Artikelverfolgungsnummer an.;
                            ENU=Specifies the expiration date, if any, of the item carrying the item tracking number.];
+                ApplicationArea=#ItemTracking;
                 SourceExpr="Expiration Date";
                 Visible=FALSE;
                 Editable=ExpirationDateEditable }
@@ -647,6 +735,7 @@
     { 75  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt ein neues Ablaufdatum an.;
                            ENU=Specifies a new expiration date.];
+                ApplicationArea=#ItemTracking;
                 SourceExpr="New Expiration Date";
                 Visible=NewExpirationDateVisible;
                 Editable=NewExpirationDateEditable }
@@ -654,6 +743,7 @@
     { 48  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt an, dass das Garantiedatum manuell eingegeben werden muss.;
                            ENU=Specifies that a warranty date must be entered manually.];
+                ApplicationArea=#ItemTracking;
                 SourceExpr="Warranty Date";
                 Visible=FALSE;
                 Editable=WarrantyDateEditable }
@@ -661,13 +751,15 @@
     { 2   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Nummer des Artikels an, der dem Posten zugeordnet ist.;
                            ENU=Specifies the number of the item associated with the entry.];
+                ApplicationArea=#ItemTracking;
                 SourceExpr="Item No.";
                 Visible=FALSE;
                 Editable=ItemNoEditable }
 
     { 4   ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt einen Code zum Kennzeichnen der Variante an.;
-                           ENU=Specifies a code to identify the variant.];
+                ToolTipML=[DEU=Gibt die Variante des Artikels in der Zeile an.;
+                           ENU=Specifies the variant of the item on the line.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Variant Code";
                 Visible=FALSE;
                 Editable=VariantCodeEditable }
@@ -675,6 +767,7 @@
     { 6   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Beschreibung des Postens an.;
                            ENU=Specifies the description of the entry.];
+                ApplicationArea=#ItemTracking;
                 SourceExpr=Description;
                 Visible=FALSE;
                 Editable=DescriptionEditable }
@@ -682,6 +775,7 @@
     { 8   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Lagerortcode für den Posten an.;
                            ENU=Specifies the location code for the entry.];
+                ApplicationArea=#ItemTracking;
                 SourceExpr="Location Code";
                 Visible=FALSE;
                 Editable=LocationCodeEditable }
@@ -689,6 +783,7 @@
     { 12  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Menge der Zeile in Basiseinheiten an.;
                            ENU=Specifies the quantity on the line expressed in base units of measure.];
+                ApplicationArea=#ItemTracking;
                 SourceExpr="Quantity (Base)";
                 Editable=QuantityBaseEditable;
                 OnValidate=BEGIN
@@ -700,6 +795,7 @@
     { 14  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Menge, die Sie bewegen möchten, in der Basiseinheit an.;
                            ENU=Specifies the quantity that you want to handle in the base unit of measure.];
+                ApplicationArea=#ItemTracking;
                 SourceExpr="Qty. to Handle (Base)";
                 Visible=QtyToHandleBaseVisible;
                 Editable=QtyToHandleBaseEditable;
@@ -711,6 +807,7 @@
     { 16  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt in Basiseinheiten an, wie viele Artikel für die Fakturierung geplant sind.;
                            ENU=Specifies how many of the items, in base units of measure, are scheduled for invoicing.];
+                ApplicationArea=#ItemTracking;
                 SourceExpr="Qty. to Invoice (Base)";
                 Visible=QtyToInvoiceBaseVisible;
                 Editable=QtyToInvoiceBaseEditable;
@@ -722,24 +819,28 @@
     { 18  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Menge der Serien-/Chargennummern in der Basiseinheit an, die für die zugehörige Belegzeile über einen Warenausgang oder Wareneingang geliefert wird.;
                            ENU=Specifies the quantity of serial/lot numbers shipped or received for the associated document line, expressed in base units of measure.];
+                ApplicationArea=#ItemTracking;
                 SourceExpr="Quantity Handled (Base)";
                 Visible=FALSE }
 
     { 20  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt die Menge der Serien-/Chargennummern in der Basiseinheit an, die für die zugehörige Belegzeile fakturiert wird.;
-                           ENU=Specifies the quantity of serial/lot numbers that is invoiced with the associated document line, expressed in base units of measure.];
+                ToolTipML=[DEU=Gibt die Menge der Serien-/Chargennummern in der Basiseinheit an, die für die zugehörige Belegzeile fakturiert werden.;
+                           ENU=Specifies the quantity of serial/lot numbers that are invoiced with the associated document line, expressed in base units of measure.];
+                ApplicationArea=#ItemTracking;
                 SourceExpr="Quantity Invoiced (Base)";
                 Visible=FALSE }
 
     { 3   ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt die Nummer eines bestimmten Artikelpostens an, mit dem die Zeile ausgeglichen werden soll.;
-                           ENU=Specifies the number of a particular item entry that the line should be applied to.];
+                ToolTipML=[DEU=Gibt die Nummer des Artikelpostens an, auf den dieser Beleg oder diese Buch.-Blattzeile angewendet wird.;
+                           ENU=Specifies the number of the item ledger entry that the document or journal line is applied to.];
+                ApplicationArea=#ItemTracking;
                 SourceExpr="Appl.-to Item Entry";
                 Visible=ApplToItemEntryVisible }
 
     { 80  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt die Nummer des Artikelpostens an, aus dem der Einstandspreis für diese Zeile einer eingehenden Transaktion abgerufen wird.;
-                           ENU=Specifies the number of the item ledger entry that the program will use to retrieve the cost for this line of an inbound transaction.];
+                ToolTipML=[DEU=Gibt die Nummer des Artikelpostens an, von dem dieser Beleg oder diese Buch.-Blattzeile angewendet wird.;
+                           ENU=Specifies the number of the item ledger entry that the document or journal line is applied from.];
+                ApplicationArea=#ItemTracking;
                 SourceExpr="Appl.-from Item Entry";
                 Visible=ApplFromItemEntryVisible }
 
@@ -836,18 +937,20 @@
       ExcludePostedEntries@1007 : Boolean;
       ProdOrderLineHandling@1052 : Boolean;
 
+    [External]
     PROCEDURE SetFormRunMode@19(Mode@1000 : ',Reclass,Combined Ship/Rcpt,Drop Shipment');
     BEGIN
       FormRunMode := Mode;
     END;
 
+    [External]
     PROCEDURE SetSourceSpec@1(TrackingSpecification@1000 : Record 336;AvailabilityDate@1002 : Date);
     VAR
       ReservEntry@1001 : Record 337;
       TempTrackingSpecification@1005 : TEMPORARY Record 336;
       TempTrackingSpecification2@1006 : TEMPORARY Record 336;
       CreateReservEntry@1004 : Codeunit 99000830;
-      Controls@1003 : 'Handle,Invoice,Quantity,Reclass,LotSN';
+      Controls@1003 : 'Handle,Invoice,Quantity,Reclass,Tracking';
     BEGIN
       GetItem(TrackingSpecification."Item No.");
       ForBinCode := TrackingSpecification."Bin Code";
@@ -874,7 +977,7 @@
       SetControls(Controls::Reclass,FormRunMode = FormRunMode::Reclass);
 
       IF FormRunMode = FormRunMode::"Combined Ship/Rcpt" THEN
-        SetControls(Controls::LotSN,FALSE);
+        SetControls(Controls::Tracking,FALSE);
       IF ItemTrackingMgt.ItemTrkgIsManagedByWhse(
            TrackingSpecification."Source Type",
            TrackingSpecification."Source Subtype",
@@ -1006,6 +1109,7 @@
       FunctionsSupplyVisible := NOT FunctionsDemandVisible;
     END;
 
+    [External]
     PROCEDURE SetSecondSourceQuantity@1026(SecondSourceQuantityArray@1000 : ARRAY [3] OF Decimal);
     VAR
       Controls@1001 : 'Handle,Invoice';
@@ -1023,6 +1127,7 @@
       CalculateSums;
     END;
 
+    [External]
     PROCEDURE SetSecondSourceRowID@32(RowID@1000 : Text[250]);
     BEGIN
       SecondSourceRowID := RowID;
@@ -1076,8 +1181,7 @@
       TempTrackingSpecification.SETCURRENTKEY("Lot No.","Serial No.");
       IF TempTrackingSpecification.FIND('-') THEN
         REPEAT
-          TempTrackingSpecification.SETRANGE("Lot No.",TempTrackingSpecification."Lot No.");
-          TempTrackingSpecification.SETRANGE("Serial No.",TempTrackingSpecification."Serial No.");
+          TempTrackingSpecification.SetTrackingFilterFromSpec(TempTrackingSpecification);
           TempTrackingSpecification.CALCSUMS("Quantity (Base)","Qty. to Handle (Base)",
             "Qty. to Invoice (Base)","Quantity Handled (Base)","Quantity Invoiced (Base)");
           IF TempTrackingSpecification."Quantity (Base)" <> 0 THEN BEGIN
@@ -1111,12 +1215,11 @@
           END;
 
           TempTrackingSpecification.FIND('+');
-          TempTrackingSpecification.SETRANGE("Lot No.");
-          TempTrackingSpecification.SETRANGE("Serial No.");
+          TempTrackingSpecification.ClearTrackingFilter;
         UNTIL TempTrackingSpecification.NEXT = 0;
     END;
 
-    LOCAL PROCEDURE SetControls@13(Controls@1000 : 'Handle,Invoice,Quantity,Reclass,LotSN';SetAccess@1001 : Boolean);
+    LOCAL PROCEDURE SetControls@13(Controls@1000 : 'Handle,Invoice,Quantity,Reclass,Tracking';SetAccess@1001 : Boolean);
     BEGIN
       CASE Controls OF
         Controls::Handle:
@@ -1154,7 +1257,7 @@
             ButtonLineReclassVisible := SetAccess;
             ButtonLineVisible := NOT SetAccess;
           END;
-        Controls::LotSN:
+        Controls::Tracking:
           BEGIN
             SerialNoEditable := SetAccess;
             LotNoEditable := SetAccess;
@@ -1425,8 +1528,7 @@
         xTempItemTrackingLine.SETCURRENTKEY("Entry No.");
         IF xTempItemTrackingLine.FIND('-') THEN
           REPEAT
-            SETRANGE("Lot No.",xTempItemTrackingLine."Lot No.");
-            SETRANGE("Serial No.",xTempItemTrackingLine."Serial No.");
+            SetTrackingFilterFromSpec(xTempItemTrackingLine);
             IF FIND('-') THEN BEGIN
               IF RegisterChange(xTempItemTrackingLine,Rec,ChangeType::Modify,FALSE) THEN BEGIN
                 EntryNo := xTempItemTrackingLine."Entry No.";
@@ -1487,16 +1589,14 @@
           BEGIN
             IF (OldTrackingSpecification."Quantity (Base)" = 0) OR NOT OldTrackingSpecification.TrackingExists THEN
               EXIT(TRUE);
-            TempReservEntry.SETRANGE("Serial No.",'');
-            TempReservEntry.SETRANGE("Lot No.",'');
+            TempReservEntry.SetTrackingFilter('','');
             OldTrackingSpecification."Quantity (Base)" :=
               CurrentSignFactor *
               ReservEngineMgt.AddItemTrackingToTempRecSet(
                 TempReservEntry,NewTrackingSpecification,
                 CurrentSignFactor * OldTrackingSpecification."Quantity (Base)",QtyToAddAsBlank,
                 ItemTrackingCode."SN Specific Tracking",ItemTrackingCode."Lot Specific Tracking");
-            TempReservEntry.SETRANGE("Serial No.");
-            TempReservEntry.SETRANGE("Lot No.");
+            TempReservEntry.ClearTrackingFilter;
 
             // Late Binding
             IF ReservEngineMgt.RetrieveLostReservQty(LostReservQty) THEN BEGIN
@@ -1540,9 +1640,8 @@
               ReservEngineMgt.UpdateActionMessages(ReservEntry1);
 
             IF ModifySharedFields THEN BEGIN
-              ReservationMgt.SetPointerFilter(ReservEntry1);
-              ReservEntry1.SETRANGE("Lot No.",ReservEntry1."Lot No.");
-              ReservEntry1.SETRANGE("Serial No.",ReservEntry1."Serial No.");
+              ReservEntry1.SetPointerFilter;
+              ReservEntry1.SetTrackingFilterFromReservEntry(ReservEntry1);
               ReservEntry1.SETFILTER("Entry No.",'<>%1',ReservEntry1."Entry No.");
               ModifyFieldsWithinFilter(ReservEntry1,NewTrackingSpecification);
             END;
@@ -1560,8 +1659,7 @@
 
             IF ABS(OldTrackingSpecification."Quantity (Base)") < ABS(NewTrackingSpecification."Quantity (Base)") THEN BEGIN
               // Item Tracking is added to any blank reservation entries:
-              TempReservEntry.SETRANGE("Serial No.",'');
-              TempReservEntry.SETRANGE("Lot No.",'');
+              TempReservEntry.SetTrackingFilter('','');
               QtyToAdd :=
                 CurrentSignFactor *
                 ReservEngineMgt.AddItemTrackingToTempRecSet(
@@ -1569,8 +1667,7 @@
                   CurrentSignFactor * (NewTrackingSpecification."Quantity (Base)" -
                                        OldTrackingSpecification."Quantity (Base)"),QtyToAddAsBlank,
                   ItemTrackingCode."SN Specific Tracking",ItemTrackingCode."Lot Specific Tracking");
-              TempReservEntry.SETRANGE("Serial No.");
-              TempReservEntry.SETRANGE("Lot No.");
+              TempReservEntry.ClearTrackingFilter;
 
               // Late Binding
               IF ReservEngineMgt.RetrieveLostReservQty(LostReservQty) THEN BEGIN
@@ -1583,15 +1680,14 @@
               OldTrackingSpecification."Warranty Date" := NewTrackingSpecification."Warranty Date";
               OldTrackingSpecification."Expiration Date" := NewTrackingSpecification."Expiration Date";
               OldTrackingSpecification.Description := NewTrackingSpecification.Description;
+              OnAfterCopyTrackingSpec(NewTrackingSpecification,OldTrackingSpecification);
+
               RegisterChange(OldTrackingSpecification,OldTrackingSpecification,
                 ChangeType::Insert,NOT IdenticalArray[2]);
             END ELSE BEGIN
-              TempReservEntry.SETRANGE("Serial No.",OldTrackingSpecification."Serial No.");
-              TempReservEntry.SETRANGE("Lot No.",OldTrackingSpecification."Lot No.");
-              OldTrackingSpecification."Serial No." := '';
-              OldTrackingSpecification."Lot No." := '';
-              OldTrackingSpecification."Warranty Date" := 0D;
-              OldTrackingSpecification."Expiration Date" := 0D;
+              TempReservEntry.SetTrackingFilterFromSpec(OldTrackingSpecification);
+              OldTrackingSpecification.ClearTracking;
+              OnAfterClearTrackingSpec(OldTrackingSpecification);
               QtyToAdd :=
                 CurrentSignFactor *
                 ReservEngineMgt.AddItemTrackingToTempRecSet(
@@ -1599,8 +1695,7 @@
                   CurrentSignFactor * (OldTrackingSpecification."Quantity (Base)" -
                                        NewTrackingSpecification."Quantity (Base)"),QtyToAddAsBlank,
                   ItemTrackingCode."SN Specific Tracking",ItemTrackingCode."Lot Specific Tracking");
-              TempReservEntry.SETRANGE("Serial No.");
-              TempReservEntry.SETRANGE("Lot No.");
+              TempReservEntry.ClearTrackingFilter;
               RegisterChange(NewTrackingSpecification,NewTrackingSpecification,
                 ChangeType::PartDelete,NOT IdenticalArray[2]);
             END;
@@ -1610,24 +1705,19 @@
           BEGIN
             ReservationMgt.SetItemTrackingHandling(1); // Allow deletion of Item Tracking
             ReservEntry1.TRANSFERFIELDS(OldTrackingSpecification);
-            ReservationMgt.SetPointerFilter(ReservEntry1);
-            ReservEntry1.SETRANGE("Lot No.",ReservEntry1."Lot No.");
-            ReservEntry1.SETRANGE("Serial No.",ReservEntry1."Serial No.");
+            ReservEntry1.SetPointerFilter;
+            ReservEntry1.SetTrackingFilterFromReservEntry(ReservEntry1);
             IF ChangeType = ChangeType::FullDelete THEN BEGIN
-              TempReservEntry.SETRANGE("Serial No.",OldTrackingSpecification."Serial No.");
-              TempReservEntry.SETRANGE("Lot No.",OldTrackingSpecification."Lot No.");
-              OldTrackingSpecification."Serial No." := '';
-              OldTrackingSpecification."Lot No." := '';
-              OldTrackingSpecification."Warranty Date" := 0D;
-              OldTrackingSpecification."Expiration Date" := 0D;
+              TempReservEntry.SetTrackingFilterFromSpec(OldTrackingSpecification);
+              OldTrackingSpecification.ClearTracking;
+              OnAfterClearTrackingSpec(OldTrackingSpecification);
               QtyToAdd :=
                 CurrentSignFactor *
                 ReservEngineMgt.AddItemTrackingToTempRecSet(
                   TempReservEntry,OldTrackingSpecification,
                   CurrentSignFactor * OldTrackingSpecification."Quantity (Base)",QtyToAddAsBlank,
                   ItemTrackingCode."SN Specific Tracking",ItemTrackingCode."Lot Specific Tracking");
-              TempReservEntry.SETRANGE("Serial No.");
-              TempReservEntry.SETRANGE("Lot No.");
+              TempReservEntry.ClearTrackingFilter;
               ReservationMgt.DeleteReservEntries2(TRUE,0,ReservEntry1)
             END ELSE BEGIN
               ReservationMgt.DeleteReservEntries2(FALSE,ReservEntry1."Quantity (Base)" -
@@ -1665,6 +1755,7 @@
           ReservEntry1."New Serial No." := TrackingSpecification."New Serial No.";
           ReservEntry1."New Lot No." := TrackingSpecification."New Lot No.";
           ReservEntry1."New Expiration Date" := TrackingSpecification."New Expiration Date";
+          OnAfterMoveFields(TrackingSpecification,ReservEntry1);
           ReservEntry1.MODIFY;
         UNTIL ReservEntry1.NEXT = 0;
     END;
@@ -1672,7 +1763,6 @@
     LOCAL PROCEDURE SetQtyToHandleAndInvoice@7(TrackingSpecification@1000 : Record 336);
     VAR
       ReservEntry1@1003 : Record 337;
-      ReservationMgt@1004 : Codeunit 99000845;
       TotalQtyToHandle@1001 : Decimal;
       TotalQtyToInvoice@1002 : Decimal;
       QtyToHandleThisLine@1007 : Decimal;
@@ -1685,14 +1775,11 @@
       TotalQtyToInvoice := TrackingSpecification."Qty. to Invoice (Base)" * CurrentSignFactor;
 
       ReservEntry1.TRANSFERFIELDS(TrackingSpecification);
-      ReservationMgt.SetPointerFilter(ReservEntry1);
-      ReservEntry1.SETRANGE("Lot No.",ReservEntry1."Lot No.");
-      ReservEntry1.SETRANGE("Serial No.",ReservEntry1."Serial No.");
+      ReservEntry1.SetPointerFilter;
+      ReservEntry1.SetTrackingFilterFromReservEntry(ReservEntry1);
       IF TrackingSpecification.TrackingExists THEN BEGIN
         ItemTrackingMgt.SetPointerFilter(TrackingSpecification);
-        TrackingSpecification.SETRANGE("Lot No.",TrackingSpecification."Lot No.");
-        TrackingSpecification.SETRANGE("Serial No.",TrackingSpecification."Serial No.");
-
+        TrackingSpecification.SetTrackingFilterFromSpec(TrackingSpecification);
         IF TrackingSpecification.FIND('-') THEN
           REPEAT
             IF NOT TrackingSpecification.Correction THEN BEGIN
@@ -1776,8 +1863,7 @@
           TempTrackingSpecification := TrackingSpecification;
           TempTrackingSpecification."Entry No." := ItemLedgerEntry."Entry No.";
           TempTrackingSpecification."Item No." := ItemLedgerEntry."Item No.";
-          TempTrackingSpecification."Serial No." := ItemLedgerEntry."Serial No.";
-          TempTrackingSpecification."Lot No." := ItemLedgerEntry."Lot No.";
+          TempTrackingSpecification.CopyTrackingFromItemLedgEntry(ItemLedgerEntry);
           TempTrackingSpecification."Quantity (Base)" := ItemLedgerEntry.Quantity;
           TempTrackingSpecification."Quantity Handled (Base)" := ItemLedgerEntry.Quantity;
           TempTrackingSpecification."Quantity Invoiced (Base)" := ItemLedgerEntry.Quantity;
@@ -1812,8 +1898,7 @@
           TempTrackingSpecification := TrackingSpecification;
           TempTrackingSpecification."Entry No." := ItemLedgerEntry."Entry No.";
           TempTrackingSpecification."Item No." := ItemLedgerEntry."Item No.";
-          TempTrackingSpecification."Serial No." := ItemLedgerEntry."Serial No.";
-          TempTrackingSpecification."Lot No." := ItemLedgerEntry."Lot No.";
+          TempTrackingSpecification.CopyTrackingFromItemLedgEntry(ItemLedgerEntry);
           TempTrackingSpecification."Quantity (Base)" := ItemLedgerEntry.Quantity;
           TempTrackingSpecification."Quantity Handled (Base)" := ItemLedgerEntry.Quantity;
           TempTrackingSpecification."Quantity Invoiced (Base)" := ItemLedgerEntry.Quantity;
@@ -1855,8 +1940,7 @@
           TempTrackingSpecification := TrackingSpecification;
           TempTrackingSpecification."Entry No." := ItemLedgerEntry."Entry No.";
           TempTrackingSpecification."Item No." := ItemLedgerEntry."Item No.";
-          TempTrackingSpecification."Serial No." := ItemLedgerEntry."Serial No.";
-          TempTrackingSpecification."Lot No." := ItemLedgerEntry."Lot No.";
+          TempTrackingSpecification.CopyTrackingFromItemLedgEntry(ItemLedgerEntry);
           TempTrackingSpecification."Quantity (Base)" := ItemLedgerEntry.Quantity;
           TempTrackingSpecification."Quantity Handled (Base)" := ItemLedgerEntry.Quantity;
           TempTrackingSpecification."Quantity Invoiced (Base)" := ItemLedgerEntry.Quantity;
@@ -1882,8 +1966,7 @@
       xTrackingSpec.COPY(Rec);
       RESET;
       SETRANGE("Quantity (Base)",0);
-      SETRANGE("Serial No.",'');
-      SETRANGE("Lot No.",'');
+      SetTrackingFilter('','');
       OK := NOT ISEMPTY;
       COPY(xTrackingSpec);
     END;
@@ -1938,6 +2021,7 @@
         VALIDATE("Quantity Handled (Base)",0);
         VALIDATE("Quantity Invoiced (Base)",0);
         VALIDATE("Serial No.",NoSeriesMgt.GetNextNo(Item."Serial Nos.",WORKDATE,TRUE));
+        OnAfterAssignNewTrackingNo(Rec);
         VALIDATE("Quantity (Base)",QtySignFactor);
         "Entry No." := NextEntryNo;
         IF TestTempSpecificationExists THEN
@@ -1947,7 +2031,7 @@
         TempItemTrackLineInsert.INSERT;
         IF i = QtyToCreate THEN
           ItemTrackingDataCollection.SetSkipLot(FALSE);
-        ItemTrackingDataCollection.UpdateLotSNDataSetWithChange(
+        ItemTrackingDataCollection.UpdateTrackingDataSetWithChange(
           TempItemTrackLineInsert,CurrentSignFactor * SourceQuantityArray[1] < 0,CurrentSignFactor,0);
       END;
       CalculateSums;
@@ -1973,6 +2057,7 @@
       VALIDATE("Quantity Handled (Base)",0);
       VALIDATE("Quantity Invoiced (Base)",0);
       VALIDATE("Lot No.",NoSeriesMgt.GetNextNo(Item."Lot Nos.",WORKDATE,TRUE));
+      OnAfterAssignNewTrackingNo(Rec);
       "Qty. per Unit of Measure" := QtyPerUOM;
       VALIDATE("Quantity (Base)",QtyToCreate);
       "Entry No." := NextEntryNo;
@@ -1980,7 +2065,7 @@
       INSERT;
       TempItemTrackLineInsert.TRANSFERFIELDS(Rec);
       TempItemTrackLineInsert.INSERT;
-      ItemTrackingDataCollection.UpdateLotSNDataSetWithChange(
+      ItemTrackingDataCollection.UpdateTrackingDataSetWithChange(
         TempItemTrackLineInsert,CurrentSignFactor * SourceQuantityArray[1] < 0,CurrentSignFactor,0);
       CalculateSums;
     END;
@@ -2033,12 +2118,14 @@
         TESTFIELD("Lot No.",'');
         Item.TESTFIELD("Lot Nos.");
         VALIDATE("Lot No.",NoSeriesMgt.GetNextNo(Item."Lot Nos.",WORKDATE,TRUE));
+        OnAfterAssignNewTrackingNo(Rec);
       END;
 
       FOR i := 1 TO QtyToCreate DO BEGIN
         VALIDATE("Quantity Handled (Base)",0);
         VALIDATE("Quantity Invoiced (Base)",0);
         VALIDATE("Serial No.",CustomizedSN);
+        OnAfterAssignNewTrackingNo(Rec);
         VALIDATE("Quantity (Base)",QtySignFactor);
         "Entry No." := NextEntryNo;
         IF TestTempSpecificationExists THEN
@@ -2046,7 +2133,7 @@
         INSERT;
         TempItemTrackLineInsert.TRANSFERFIELDS(Rec);
         TempItemTrackLineInsert.INSERT;
-        ItemTrackingDataCollection.UpdateLotSNDataSetWithChange(
+        ItemTrackingDataCollection.UpdateTrackingDataSetWithChange(
           TempItemTrackLineInsert,CurrentSignFactor * SourceQuantityArray[1] < 0,CurrentSignFactor,0);
         IF i < QtyToCreate THEN BEGIN
           Counter := Increment;
@@ -2074,14 +2161,9 @@
       COPY(TrackingSpecification);
       IF Exists AND CurrentFormIsOpen THEN
         IF "Serial No." = '' THEN
-          MESSAGE(
-            Text011,
-            "Serial No.",
-            "Lot No.")
+          MESSAGE(Text011,"Serial No.","Lot No.")
         ELSE
-          MESSAGE(
-            Text012,
-            "Serial No.");
+          MESSAGE(Text012,"Serial No.");
     END;
 
     LOCAL PROCEDURE QtySignFactor@24() : Integer;
@@ -2092,12 +2174,13 @@
       EXIT(1)
     END;
 
-    PROCEDURE RegisterItemTrackingLines@27(SourceSpecification@1001 : Record 336;AvailabilityDate@1002 : Date;VAR TempSpecification@1000 : TEMPORARY Record 336);
+    [External]
+    PROCEDURE RegisterItemTrackingLines@27(SourceSpecification@1001 : Record 336;AvailabilityDate@1002 : Date;VAR TempTrackingSpecification@1000 : TEMPORARY Record 336);
     BEGIN
       SourceSpecification.TESTFIELD("Source Type"); // Check if source has been set.
       IF NOT CalledFromSynchWhseItemTrkg THEN
-        TempSpecification.RESET;
-      IF NOT TempSpecification.FIND('-') THEN
+        TempTrackingSpecification.RESET;
+      IF NOT TempTrackingSpecification.FIND('-') THEN
         EXIT;
 
       IsCorrection := SourceSpecification.Correction;
@@ -2107,44 +2190,39 @@
       SETCURRENTKEY("Lot No.","Serial No.");
 
       REPEAT
-        SETRANGE("Lot No.",TempSpecification."Lot No.");
-        SETRANGE("Serial No.",TempSpecification."Serial No.");
+        SetTrackingFilterFromSpec(TempTrackingSpecification);
         IF FIND('-') THEN BEGIN
           IF IsCorrection THEN BEGIN
-            "Quantity (Base)" :=
-              "Quantity (Base)" + TempSpecification."Quantity (Base)";
-            "Qty. to Handle (Base)" :=
-              "Qty. to Handle (Base)" + TempSpecification."Qty. to Handle (Base)";
-            "Qty. to Invoice (Base)" :=
-              "Qty. to Invoice (Base)" + TempSpecification."Qty. to Invoice (Base)";
+            "Quantity (Base)" += TempTrackingSpecification."Quantity (Base)";
+            "Qty. to Handle (Base)" += TempTrackingSpecification."Qty. to Handle (Base)";
+            "Qty. to Invoice (Base)" += TempTrackingSpecification."Qty. to Invoice (Base)";
           END ELSE
-            VALIDATE("Quantity (Base)",
-              "Quantity (Base)" + TempSpecification."Quantity (Base)");
+            VALIDATE("Quantity (Base)","Quantity (Base)" + TempTrackingSpecification."Quantity (Base)");
           MODIFY;
         END ELSE BEGIN
           TRANSFERFIELDS(SourceSpecification);
-          "Serial No." := TempSpecification."Serial No.";
-          "Lot No." := TempSpecification."Lot No.";
-          "Warranty Date" := TempSpecification."Warranty Date";
-          "Expiration Date" := TempSpecification."Expiration Date";
+          "Serial No." := TempTrackingSpecification."Serial No.";
+          "Lot No." := TempTrackingSpecification."Lot No.";
+          "Warranty Date" := TempTrackingSpecification."Warranty Date";
+          "Expiration Date" := TempTrackingSpecification."Expiration Date";
           IF FormRunMode = FormRunMode::Reclass THEN BEGIN
-            "New Serial No." := TempSpecification."New Serial No.";
-            "New Lot No." := TempSpecification."New Lot No.";
-            "New Expiration Date" := TempSpecification."New Expiration Date"
+            "New Serial No." := TempTrackingSpecification."New Serial No.";
+            "New Lot No." := TempTrackingSpecification."New Lot No.";
+            "New Expiration Date" := TempTrackingSpecification."New Expiration Date"
           END;
-          VALIDATE("Quantity (Base)",TempSpecification."Quantity (Base)");
+          OnAfterCopyTrackingSpec(TempTrackingSpecification,Rec);
+          VALIDATE("Quantity (Base)",TempTrackingSpecification."Quantity (Base)");
           "Entry No." := NextEntryNo;
           INSERT;
         END;
-      UNTIL TempSpecification.NEXT = 0;
+      UNTIL TempTrackingSpecification.NEXT = 0;
       RESET;
       IF FIND('-') THEN
         REPEAT
           CheckLine(Rec);
         UNTIL NEXT = 0;
 
-      SETRANGE("Lot No.",SourceSpecification."Lot No.");
-      SETRANGE("Serial No.",SourceSpecification."Serial No.");
+      SetTrackingFilterFromSpec(SourceSpecification);
 
       CalculateSums;
       IF UpdateUndefinedQty THEN
@@ -2169,11 +2247,13 @@
       EXIT(TRUE);
     END;
 
+    [External]
     PROCEDURE SetBlockCommit@33(NewBlockCommit@1000 : Boolean);
     BEGIN
       BlockCommit := NewBlockCommit;
     END;
 
+    [External]
     PROCEDURE SetCalledFromSynchWhseItemTrkg@39(CalledFromSynchWhseItemTrkg2@1000 : Boolean);
     BEGIN
       CalledFromSynchWhseItemTrkg := CalledFromSynchWhseItemTrkg2;
@@ -2193,14 +2273,14 @@
     LOCAL PROCEDURE LookupAvailable@43(LookupMode@1000 : 'Serial No.,Lot No.');
     BEGIN
       "Bin Code" := ForBinCode;
-      ItemTrackingDataCollection.LookupLotSerialNoAvailability(Rec,LookupMode);
+      ItemTrackingDataCollection.LookupTrackingAvailability(Rec,LookupMode);
       "Bin Code" := '';
       CurrPage.UPDATE;
     END;
 
-    LOCAL PROCEDURE LotSnAvailable@45(VAR TrackingSpecification@1000 : Record 336;LookupMode@1001 : 'Serial No.,Lot No.') : Boolean;
+    LOCAL PROCEDURE TrackingAvailable@45(VAR TrackingSpecification@1000 : Record 336;LookupMode@1001 : 'Serial No.,Lot No.') : Boolean;
     BEGIN
-      EXIT(ItemTrackingDataCollection.LotSNAvailable(TrackingSpecification,LookupMode));
+      EXIT(ItemTrackingDataCollection.TrackingAvailable(TrackingSpecification,LookupMode));
     END;
 
     LOCAL PROCEDURE SelectEntries@36();
@@ -2213,7 +2293,7 @@
       IF MaxQuantity * CurrentSignFactor > 0 THEN
         MaxQuantity := 0;
       "Bin Code" := ForBinCode;
-      ItemTrackingDataCollection.SelectMultipleLotSerialNo(Rec,MaxQuantity,CurrentSignFactor);
+      ItemTrackingDataCollection.SelectMultipleTrackingNo(Rec,MaxQuantity,CurrentSignFactor);
       "Bin Code" := '';
       IF FINDSET THEN
         REPEAT
@@ -2258,6 +2338,7 @@
       TempItemTrackLineReserv.DELETEALL;
     END;
 
+    [External]
     PROCEDURE SetInbound@48(NewInbound@1000 : Boolean);
     BEGIN
       InboundIsSet := TRUE;
@@ -2351,6 +2432,7 @@
       EXIT(NOT QtyToInvoiceColumnIsHidden);
     END;
 
+    [External]
     PROCEDURE SetSecondSourceID@57(SourceID@1000 : Integer;IsATO@1001 : Boolean);
     BEGIN
       SecondSourceID := SourceID;
@@ -2387,6 +2469,26 @@
       WhseItemTrackingLine.SETRANGE("Source ID",WarehouseShipmentLine."No.");
       WhseItemTrackingLine.SETRANGE("Source Ref. No.",WarehouseShipmentLine."Line No.");
       WhseItemTrackingLine.DELETEALL(TRUE);
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterCopyTrackingSpec@63(VAR SourceTrackingSpec@1000 : Record 336;VAR DestTrkgSpec@1001 : Record 336);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterClearTrackingSpec@64(VAR OldTrkgSpec@1000 : Record 336);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterMoveFields@65(VAR TrkgSpec@1000 : Record 336;VAR ReservEntry@1001 : Record 337);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterAssignNewTrackingNo@66(VAR TrkgSpec@1000 : Record 336);
+    BEGIN
     END;
 
     BEGIN

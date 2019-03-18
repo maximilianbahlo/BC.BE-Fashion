@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.06.13;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW17.00,FN6.02;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -44,6 +44,7 @@
   CODE
   {
 
+    [External]
     PROCEDURE SetUpNewLine@1();
     VAR
       PurchCommentLine@1000 : Record 43;
@@ -56,21 +57,42 @@
         Date := WORKDATE;
     END;
 
-    PROCEDURE "###Fashion###"@5079200();
+    [External]
+    PROCEDURE CopyComments@22(FromDocumentType@1000 : Integer;ToDocumentType@1001 : Integer;FromNumber@1002 : Code[20];ToNumber@1003 : Code[20]);
+    VAR
+      PurchCommentLine@1004 : Record 43;
+      PurchCommentLine2@1005 : Record 43;
     BEGIN
+      PurchCommentLine.SETRANGE("Document Type",FromDocumentType);
+      PurchCommentLine.SETRANGE("No.",FromNumber);
+      IF PurchCommentLine.FINDSET THEN
+        REPEAT
+          PurchCommentLine2 := PurchCommentLine;
+          PurchCommentLine2."Document Type" := ToDocumentType;
+          PurchCommentLine2."No." := ToNumber;
+          PurchCommentLine2.INSERT;
+        UNTIL PurchCommentLine.NEXT = 0;
     END;
 
-    PROCEDURE ShowPurchComment_FN@5079201(DocType_P@5079200 : Integer;No_P@5079201 : Code[20];LineNo_P@5079202 : Integer);
-    VAR
-      PurchCommentLine_LT@5079205 : Record 43;
+    [External]
+    PROCEDURE DeleteComments@2(DocType@1000 : Option;DocNo@1001 : Code[20]);
     BEGIN
-      // Fashion..
-      PurchCommentLine_LT.RESET;
-      PurchCommentLine_LT.SETRANGE("Document Type",DocType_P);
-      PurchCommentLine_LT.SETRANGE("No.",No_P);
-      PurchCommentLine_LT.SETRANGE("Document Line No.",LineNo_P);
-      PAGE.RUN(PAGE::"Purch. Comment Sheet",PurchCommentLine_LT);
-      // ..Fashion
+      SETRANGE("Document Type",DocType);
+      SETRANGE("No.",DocNo);
+      IF NOT ISEMPTY THEN
+        DELETEALL;
+    END;
+
+    PROCEDURE ShowComments@3(DocType@1001 : Option;DocNo@1002 : Code[20];DocLineNo@1003 : Integer);
+    VAR
+      PurchCommentSheet@1000 : Page 66;
+    BEGIN
+      SETRANGE("Document Type",DocType);
+      SETRANGE("No.",DocNo);
+      SETRANGE("Document Line No.",DocLineNo);
+      CLEAR(PurchCommentSheet);
+      PurchCommentSheet.SETTABLEVIEW(Rec);
+      PurchCommentSheet.RUNMODAL;
     END;
 
     BEGIN

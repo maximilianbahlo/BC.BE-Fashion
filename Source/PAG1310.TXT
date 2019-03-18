@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.11.16;
+    Date=21.12.17;
     Time=12:00:00;
-    Version List=NAVW110.00.00.14199;
+    Version List=NAVW111.00.00.19846;
   }
   PROPERTIES
   {
@@ -15,10 +15,12 @@
     RefreshOnActivate=Yes;
     ShowFilter=No;
     OnInit=BEGIN
-             O365GettingStartedMgt.UpdateGettingStartedVisible(TileGettingStartedVisible,ReplayGettingStartedVisible);
+             IF UserTours.IsAvailable AND O365GettingStartedMgt.AreUserToursEnabled THEN
+               O365GettingStartedMgt.UpdateGettingStartedVisible(TileGettingStartedVisible,ReplayGettingStartedVisible);
            END;
 
     OnOpenPage=VAR
+                 BookingSync@1002 : Record 6702;
                  OCRServiceMgt@1000 : Codeunit 1294;
                  RoleCenterNotificationMgt@1001 : Codeunit 1430;
                BEGIN
@@ -26,6 +28,7 @@
                  IF NOT GET THEN BEGIN
                    INIT;
                    INSERT;
+                   COMMIT;
                  END;
                  SETFILTER("Due Date Filter",'>=%1',WORKDATE);
                  SETFILTER("Overdue Date Filter",'<%1',WORKDATE);
@@ -36,26 +39,18 @@
                  IF HasCamera THEN
                    CameraProvider := CameraProvider.Create;
 
-                 IF UserTours.IsAvailable THEN BEGIN
-                   UserTours := UserTours.Create;
-                   UserTours.NotifyShowTourWizard;
-                   IF O365GettingStartedMgt.IsGettingStartedSupported THEN
-                     UserTours.ShowPlayer
-                   ELSE
-                     UserTours.HidePlayer;
-                 END ELSE
-                   IF PageNotifier.IsAvailable THEN BEGIN
-                     PageNotifier := PageNotifier.Create;
-                     PageNotifier.NotifyPageReady;
-                   END;
+                 PrepareOnLoadDialog;
 
+                 ShowBookings := BookingSync.IsSetup;
                  ShowCamera := TRUE;
                  ShowStartActivities := TRUE;
                  ShowSalesActivities := TRUE;
                  ShowPurchasesActivities := TRUE;
                  ShowPaymentsActivities := TRUE;
                  ShowIncomingDocuments := TRUE;
+                 ShowProductVideosActivities := TRUE;
                  ShowAwaitingIncomingDoc := OCRServiceMgt.OcrServiceIsEnable;
+                 ShowIntercompanyActivities := TRUE;
 
                  RoleCenterNotificationMgt.ShowNotifications;
                END;
@@ -70,8 +65,12 @@
                        SetActivityGroupVisibility;
                      END;
 
-    OnAfterGetCurrRecord=BEGIN
-                           O365GettingStartedMgt.UpdateGettingStartedVisible(TileGettingStartedVisible,ReplayGettingStartedVisible);
+    OnAfterGetCurrRecord=VAR
+                           RoleCenterNotificationMgt@1000 : Codeunit 1430;
+                         BEGIN
+                           IF UserTours.IsAvailable AND O365GettingStartedMgt.AreUserToursEnabled THEN
+                             O365GettingStartedMgt.UpdateGettingStartedVisible(TileGettingStartedVisible,ReplayGettingStartedVisible);
+                           RoleCenterNotificationMgt.HideEvaluationNotificationAfterStartingTrial;
                          END;
 
     ActionList=ACTIONS
@@ -102,6 +101,8 @@
                       Name=[Sales ];
                       CaptionML=[DEU=Verkauf;
                                  ENU=Sales];
+                      ToolTipML=[DEU=Zeigen Sie die Liste laufender Verkaufsaufträge an.;
+                                 ENU=View the list of ongoing sales orders.];
                       ApplicationArea=#Basic,#Suite;
                       RunObject=Codeunit 1329;
                       Image=Sales }
@@ -109,6 +110,8 @@
                       Name=Purchases;
                       CaptionML=[DEU=Einkauf;
                                  ENU=Purchases];
+                      ToolTipML=[DEU=Zeigen Sie die Liste laufender Bestellungen an.;
+                                 ENU=View the list of ongoing purchase orders.];
                       ApplicationArea=#Basic,#Suite;
                       RunObject=Codeunit 1331;
                       Image=Purchase }
@@ -116,6 +119,8 @@
                       Name=Payments;
                       CaptionML=[DEU=Zahlungen;
                                  ENU=Payments];
+                      ToolTipML=[DEU=Legt den Betrag fest, der sich auf Zahlungen bezieht.;
+                                 ENU=Specifies the amount that relates to payments.];
                       ApplicationArea=#Basic,#Suite;
                       RunObject=Codeunit 1332;
                       Image=Payment }
@@ -123,10 +128,20 @@
                       Name=Incoming Documents;
                       CaptionML=[DEU=Eingehende Belege;
                                  ENU=Incoming Documents];
-                      ToolTipML=;
+                      ToolTipML=[DEU=Die Liste der eingehenden Belege anzeigen, z. B. Kreditorenrechnungen in PDF oder als Bilddateien, damit Sie manuell oder automatisch Datensätze erstellen können, wie z. B. Einkaufsrechnungen. Die externen Dateien, die eingehende Belege darstellen, können in jeder Prozessphase angehängt werden, z. B. an gebuchte Belege und an die resultierenden Kreditoren-, Debitoren- und Sachposten.;
+                                 ENU=View the list of incoming documents, such as vendor invoices in PDF or as image files, that you can manually or automatically create document records, such as purchase invoices. The external files that represent incoming documents can be attached at any process stage, including to posted documents and to the resulting vendor, customer, and general ledger entries.];
                       ApplicationArea=#Suite;
                       RunObject=Codeunit 1333;
                       Image=Documents }
+      { 53      ;2   ;Action    ;
+                      Name=User Tasks;
+                      CaptionML=[DEU=Benutzeraufgaben;
+                                 ENU=User Tasks];
+                      ToolTipML=[DEU=Den Stapel "Benutzeraufgabe" ein- oder ausblenden.;
+                                 ENU=Show or hide the User Task cue.];
+                      ApplicationArea=#Basic,#Suite;
+                      RunObject=Codeunit 1347;
+                      Image=Task }
       { 40      ;2   ;Action    ;
                       Name=Start;
                       CaptionML=[DEU=Start;
@@ -134,6 +149,15 @@
                       ApplicationArea=#Basic,#Suite;
                       RunObject=Codeunit 1328;
                       Image=NewDocument }
+      { 45      ;2   ;Action    ;
+                      Name=Product Videos;
+                      CaptionML=[DEU=Produktvideos;
+                                 ENU=Product Videos];
+                      ToolTipML=[DEU=Liste der Produktvideos anzeigen.;
+                                 ENU=View the list of product videos.];
+                      ApplicationArea=#Basic,#Suite;
+                      RunObject=Codeunit 1345;
+                      Image=Filed }
     }
   }
   CONTROLS
@@ -153,8 +177,8 @@
                                   Name=GettingStartedTile;
                                   CaptionML=[DEU=Zurück zu den ersten Schritten;
                                              ENU=Return to Getting Started];
-                                  ToolTipML=[DEU=Erhalten Sie Informationen zu den ersten Schritten mit Dynamics 365 for Financials.;
-                                             ENU=Learn how to get started with Dynamics 365 for Financials.];
+                                  ToolTipML=[DEU=Erhalten Sie Informationen zu den ersten Schritten mit Dynamics NAV.;
+                                             ENU=Learn how to get started with Dynamics NAV.];
                                   ApplicationArea=#Basic,#Suite;
                                   Image=TileVideo;
                                   OnAction=BEGIN
@@ -205,6 +229,18 @@
                 DrillDownPageID=Sales Invoice List;
                 OnDrillDown=BEGIN
                               ActivitiesMgt.DrillDownSalesThisMonth;
+                            END;
+                             }
+
+    { 46  ;2   ;Field     ;
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Uninvoiced Bookings";
+                Visible=ShowBookings;
+                Enabled=ShowBookings;
+                OnDrillDown=VAR
+                              BookingManager@1000 : Codeunit 6721;
+                            BEGIN
+                              BookingManager.InvoiceBookingItems;
                             END;
                              }
 
@@ -279,6 +315,28 @@
                 SourceExpr="Requests to Approve";
                 DrillDownPageID=Requests to Approve }
 
+    { 47  ;1   ;Group     ;
+                CaptionML=[DEU=Intercompany;
+                           ENU=Intercompany];
+                Visible=ShowIntercompanyActivities;
+                GroupType=CueGroup }
+
+    { 48  ;2   ;Field     ;
+                CaptionML=[DEU=Ausstehende Eingangstransaktionen;
+                           ENU=Pending Inbox Transactions];
+                ApplicationArea=#Intercompany;
+                SourceExpr="IC Inbox Transactions";
+                Visible="IC Inbox Transactions" <> 0;
+                DrillDownPageID=IC Inbox Transactions }
+
+    { 49  ;2   ;Field     ;
+                CaptionML=[DEU=Ausstehende Ausgangstransaktionen;
+                           ENU=Pending Outbox Transactions];
+                ApplicationArea=#Intercompany;
+                SourceExpr="IC Outbox Transactions";
+                Visible="IC Outbox Transactions" <> 0;
+                DrillDownPageID=IC Outbox Transactions }
+
     { 12  ;1   ;Group     ;
                 CaptionML=[DEU=Zahlungen;
                            ENU=Payments];
@@ -330,7 +388,7 @@
                                   ApplicationArea=#Suite;
                                   Image=TileCamera;
                                   OnAction=VAR
-                                             CameraOptions@1000 : DotNet "'Microsoft.Dynamics.Nav.ClientExtensions, Version=10.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.Client.Capabilities.CameraOptions";
+                                             CameraOptions@1000 : DotNet "'Microsoft.Dynamics.Nav.ClientExtensions, Version=11.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.Client.Capabilities.CameraOptions";
                                            BEGIN
                                              IF NOT HasCamera THEN
                                                EXIT;
@@ -372,6 +430,22 @@
                             END;
                              }
 
+    { 50  ;1   ;Group     ;
+                CaptionML=[DEU=Meine Benutzeraufgaben;
+                           ENU=My User Tasks];
+                Visible=ShowUserTaskActivities;
+                GroupType=CueGroup }
+
+    { 51  ;2   ;Field     ;
+                CaptionML=[DEU=Ausstehende Benutzeraufgaben;
+                           ENU=Pending User Tasks];
+                ToolTipML=[DEU=Gibt die Anzahl der ausstehenden Aufgaben an, die Ihnen zugewiesen sind.;
+                           ENU=Specifies the number of pending tasks that are assigned to you.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Pending Tasks";
+                Image=Checklist;
+                DrillDownPageID=User Task List }
+
     { 14  ;1   ;Group     ;
                 CaptionML=[DEU=Start;
                            ENU=Start];
@@ -391,8 +465,8 @@
                   { 31      ;    ;Action    ;
                                   CaptionML=[DEU=Auftrag;
                                              ENU=Sales Order];
-                                  ToolTipML=[DEU=Erstellen Sie einen neuen Auftrag für Artikel oder Dienste, die eine Teilbuchung erfordern.;
-                                             ENU=Create a new sales order for items or services that require partial posting.];
+                                  ToolTipML=[DEU=Erstellt einen neuen Auftrag für Artikel oder Dienste, die eine Teilbuchung oder Auftragsbestätigung erfordern.;
+                                             ENU=Create a new sales order for items or services that require partial posting or order confirmation.];
                                   ApplicationArea=#Basic,#Suite;
                                   RunObject=Page 42;
                                   Image=TileNew;
@@ -400,8 +474,8 @@
                   { 16      ;    ;Action    ;
                                   CaptionML=[DEU=Verkaufsrechnung;
                                              ENU=Sales Invoice];
-                                  ToolTipML=[DEU=Erstellt eine neue Rechnung für Artikel oder Dienste. Rechnungsmengen können nicht teilweise gebucht werden.;
-                                             ENU=Create a new invoice for items or services. Invoice quantities cannot be posted partially.];
+                                  ToolTipML=[DEU=Erstellt eine neue Rechnung für Verkäufe von Artikeln oder Diensten. Rechnungsmengen können nicht teilweise gebucht werden.;
+                                             ENU=Create a new invoice for the sales of items or services. Invoice quantities cannot be posted partially.];
                                   ApplicationArea=#Basic,#Suite;
                                   RunObject=Page 43;
                                   Image=TileNew;
@@ -415,6 +489,33 @@
                                   RunObject=Page 51;
                                   Image=TileNew;
                                   RunPageMode=Create }
+                  { 100     ;    ;Action    ;
+                                  CaptionML=[DEU=Verkaufsreklamation;
+                                             ENU=Sales Return Order];
+                                  ToolTipML=[DEU=Erstellt eine neue Verkaufsreklamation für Artikel oder Dienstleistungen.;
+                                             ENU=Create a new sales return order for items or services.];
+                                  ApplicationArea=#SalesReturnOrder;
+                                  RunObject=Page 6630;
+                                  Image=TileNew;
+                                  RunPageMode=Create }
+                }
+                 }
+
+    { 52  ;1   ;Group     ;
+                CaptionML=[DEU=Produktvideos;
+                           ENU=Product Videos];
+                Visible=ShowProductVideosActivities;
+                GroupType=CueGroup;
+                ActionList=ACTIONS
+                {
+                  { 43      ;    ;Action    ;
+                                  CaptionML=[DEU=Produktvideos;
+                                             ENU=Product Videos];
+                                  ToolTipML=[DEU=Eine Liste der Videos zu Produktfunktionen anzeigen.;
+                                             ENU=Open a list of videos that showcase some of the product capabilities.];
+                                  ApplicationArea=#Basic,#Suite;
+                                  RunObject=Page 1470;
+                                  Image=TileVideo }
                 }
                  }
 
@@ -435,7 +536,7 @@
                                   Visible=FALSE;
                                   Image=TileSettings;
                                   OnAction=BEGIN
-                                             IF UserTours.IsAvailable THEN
+                                             IF UserTours.IsAvailable AND O365GettingStartedMgt.AreUserToursEnabled THEN
                                                UserTours.StartUserTour(O365GettingStartedMgt.GetChangeCompanyTourID);
                                            END;
                                             }
@@ -450,7 +551,7 @@
                                   OnAction=VAR
                                              O365GettingStarted@1000 : Record 1309;
                                            BEGIN
-                                             IF O365GettingStarted.GET(USERID,CURRENTCLIENTTYPE) THEN BEGIN
+                                             IF O365GettingStarted.GET(USERID,ClientTypeManagement.GetCurrentClientType) THEN BEGIN
                                                O365GettingStarted."Tour in Progress" := FALSE;
                                                O365GettingStarted."Current Page" := 1;
                                                O365GettingStarted.MODIFY;
@@ -470,10 +571,12 @@
       ActivitiesMgt@1009 : Codeunit 1311;
       CueSetup@1005 : Codeunit 9701;
       O365GettingStartedMgt@1004 : Codeunit 1309;
-      CameraProvider@1007 : DotNet "'Microsoft.Dynamics.Nav.ClientExtensions, Version=10.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.Client.Capabilities.CameraProvider" WITHEVENTS RUNONCLIENT;
-      UserTours@1001 : DotNet "'Microsoft.Dynamics.Nav.ClientExtensions, Version=10.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.Client.Capabilities.UserTours" WITHEVENTS RUNONCLIENT;
-      PageNotifier@1002 : DotNet "'Microsoft.Dynamics.Nav.ClientExtensions, Version=10.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.Client.PageNotifier" WITHEVENTS RUNONCLIENT;
+      ClientTypeManagement@1023 : Codeunit 4;
+      CameraProvider@1007 : DotNet "'Microsoft.Dynamics.Nav.ClientExtensions, Version=11.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.Client.Capabilities.CameraProvider" WITHEVENTS RUNONCLIENT;
+      UserTours@1001 : DotNet "'Microsoft.Dynamics.Nav.ClientExtensions, Version=11.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.Client.Capabilities.UserTours" WITHEVENTS RUNONCLIENT;
+      PageNotifier@1002 : DotNet "'Microsoft.Dynamics.Nav.ClientExtensions, Version=11.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.Client.PageNotifier" WITHEVENTS RUNONCLIENT;
       HasCamera@1008 : Boolean;
+      ShowBookings@1020 : Boolean;
       ShowCamera@1003 : Boolean;
       ShowDocumentsPendingDocExchService@1006 : Boolean;
       ShowStartActivities@1010 : Boolean;
@@ -482,21 +585,28 @@
       ShowPurchasesActivities@1013 : Boolean;
       ShowSalesActivities@1014 : Boolean;
       ShowAwaitingIncomingDoc@1015 : Boolean;
+      ShowProductVideosActivities@1019 : Boolean;
+      ShowIntercompanyActivities@1021 : Boolean;
       TileGettingStartedVisible@1000 : Boolean;
       ReplayGettingStartedVisible@1016 : Boolean;
+      HideNpsDialog@1017 : Boolean;
+      WhatIsNewTourVisible@1018 : Boolean;
+      ShowUserTaskActivities@1022 : Boolean;
 
     LOCAL PROCEDURE CalculateCueFieldValues@6();
     BEGIN
       IF FIELDACTIVE("Overdue Sales Invoice Amount") THEN
-        "Overdue Sales Invoice Amount" := ActivitiesMgt.CalcOverdueSalesInvoiceAmount;
+        "Overdue Sales Invoice Amount" := ActivitiesMgt.CalcOverdueSalesInvoiceAmount(FALSE);
       IF FIELDACTIVE("Overdue Purch. Invoice Amount") THEN
-        "Overdue Purch. Invoice Amount" := ActivitiesMgt.CalcOverduePurchaseInvoiceAmount;
+        "Overdue Purch. Invoice Amount" := ActivitiesMgt.CalcOverduePurchaseInvoiceAmount(FALSE);
       IF FIELDACTIVE("Sales This Month") THEN
-        "Sales This Month" := ActivitiesMgt.CalcSalesThisMonthAmount;
+        "Sales This Month" := ActivitiesMgt.CalcSalesThisMonthAmount(FALSE);
       IF FIELDACTIVE("Top 10 Customer Sales YTD") THEN
         "Top 10 Customer Sales YTD" := ActivitiesMgt.CalcTop10CustomerSalesRatioYTD;
       IF FIELDACTIVE("Average Collection Days") THEN
         "Average Collection Days" := ActivitiesMgt.CalcAverageCollectionDays;
+      IF FIELDACTIVE("Uninvoiced Bookings") THEN
+        "Uninvoiced Bookings" := ActivitiesMgt.CalcUninvoicedBookings;
     END;
 
     LOCAL PROCEDURE SetActivityGroupVisibility@12();
@@ -506,13 +616,71 @@
       PurchasesActivitiesMgt@1003 : Codeunit 1331;
       PaymentsActivitiesMgt@1004 : Codeunit 1332;
       IncDocActivitiesMgt@1005 : Codeunit 1333;
+      ProductVideosActivitiesMgt@1000 : Codeunit 1345;
+      UserTaskActivitiesMgt@1006 : Codeunit 1347;
     BEGIN
       ShowStartActivities := StartActivitiesMgt.IsActivitiesVisible;
       ShowSalesActivities := SalesActivitiesMgt.IsActivitiesVisible;
       ShowPurchasesActivities := PurchasesActivitiesMgt.IsActivitiesVisible;
       ShowPaymentsActivities := PaymentsActivitiesMgt.IsActivitiesVisible;
       ShowIncomingDocuments := IncDocActivitiesMgt.IsActivitiesVisible;
+      ShowProductVideosActivities := ProductVideosActivitiesMgt.IsActivitiesVisible;
       ShowCamera := HasCamera AND ShowIncomingDocuments;
+      ShowIntercompanyActivities := ("IC Inbox Transactions" <> 0) OR ("IC Outbox Transactions" <> 0);
+      ShowUserTaskActivities := UserTaskActivitiesMgt.IsActivitiesVisible;
+    END;
+
+    LOCAL PROCEDURE StartWhatIsNewTour@45(hasTourCompleted@1000 : Boolean);
+    VAR
+      O365UserTours@1001 : Record 1314;
+      TourID@1003 : Integer;
+    BEGIN
+      TourID := O365GettingStartedMgt.GetWhatIsNewTourID;
+
+      IF O365UserTours.AlreadyCompleted(TourID) THEN
+        EXIT;
+
+      IF NOT hasTourCompleted THEN BEGIN
+        UserTours.StartUserTour(TourID);
+        WhatIsNewTourVisible := TRUE;
+        EXIT;
+      END;
+
+      IF WhatIsNewTourVisible THEN BEGIN
+        O365UserTours.MarkAsCompleted(TourID);
+        WhatIsNewTourVisible := FALSE;
+      END;
+    END;
+
+    LOCAL PROCEDURE PrepareOnLoadDialog@30();
+    BEGIN
+      IF PrepareUserTours THEN
+        EXIT;
+      PreparePageNotifier;
+    END;
+
+    LOCAL PROCEDURE PreparePageNotifier@8();
+    BEGIN
+      IF NOT PageNotifier.IsAvailable THEN
+        EXIT;
+      PageNotifier := PageNotifier.Create;
+      PageNotifier.NotifyPageReady;
+    END;
+
+    LOCAL PROCEDURE PrepareUserTours@9() : Boolean;
+    VAR
+      NetPromoterScore@1002 : Record 1433;
+    BEGIN
+      IF (NOT UserTours.IsAvailable) OR (NOT O365GettingStartedMgt.AreUserToursEnabled) THEN
+        EXIT(FALSE);
+      UserTours := UserTours.Create;
+      UserTours.NotifyShowTourWizard;
+      IF O365GettingStartedMgt.IsGettingStartedSupported THEN BEGIN
+        HideNpsDialog := O365GettingStartedMgt.WizardHasToBeLaunched(FALSE);
+        IF HideNpsDialog THEN
+          NetPromoterScore.DisableRequestSending;
+      END;
+      EXIT(TRUE);
     END;
 
     EVENT CameraProvider@1007::PictureAvailable@10(PictureName@1001 : Text;PictureFilePath@1000 : Text);
@@ -524,8 +692,20 @@
     END;
 
     EVENT UserTours@1001::ShowTourWizard@13(hasTourCompleted@1000 : Boolean);
+    VAR
+      NetPromoterScoreMgt@1001 : Codeunit 1432;
     BEGIN
-      O365GettingStartedMgt.LaunchWizard(FALSE,hasTourCompleted);
+      IF O365GettingStartedMgt.IsGettingStartedSupported THEN
+        IF O365GettingStartedMgt.LaunchWizard(FALSE,hasTourCompleted) THEN
+          EXIT;
+
+      IF (NOT hasTourCompleted) AND (NOT HideNpsDialog) THEN
+        IF NetPromoterScoreMgt.ShowNpsDialog THEN BEGIN
+          HideNpsDialog := TRUE;
+          EXIT;
+        END;
+
+      StartWhatIsNewTour(hasTourCompleted);
     END;
 
     EVENT UserTours@1001::IsTourInProgressResultReady@14(isInProgress@1000 : Boolean);
@@ -534,19 +714,17 @@
 
     EVENT PageNotifier@1002::PageReady@9();
     VAR
-      O365GettingStarted@1001 : Record 1309;
-      PermissionManager@1002 : Codeunit 9002;
-      WizardHasBeenShownToUser@1000 : Boolean;
+      NetPromoterScoreMgt@1000 : Codeunit 1432;
     BEGIN
-      IF NOT (CURRENTCLIENTTYPE IN [CLIENTTYPE::Tablet,CLIENTTYPE::Phone]) THEN
-        EXIT;
-
-      IF NOT PermissionManager.SoftwareAsAService THEN
-        EXIT;
-
-      WizardHasBeenShownToUser := O365GettingStarted.GET(USERID,CURRENTCLIENTTYPE);
-      IF NOT WizardHasBeenShownToUser THEN
+      IF O365GettingStartedMgt.WizardShouldBeOpenedForDevices THEN BEGIN
+        COMMIT;
         PAGE.RUNMODAL(PAGE::"O365 Getting Started Device");
+        EXIT;
+      END;
+
+      IF NOT HideNpsDialog THEN
+        IF NetPromoterScoreMgt.ShowNpsDialog THEN
+          HideNpsDialog := TRUE;
     END;
 
     BEGIN

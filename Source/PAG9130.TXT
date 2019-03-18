@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -12,6 +12,10 @@
                ENU=Contact Statistics FactBox];
     SourceTable=Table5050;
     PageType=CardPart;
+    OnAfterGetCurrRecord=BEGIN
+                           NoOfBusinessRelations := CountNoOfBusinessRelations;
+                         END;
+
   }
   CONTROLS
   {
@@ -76,10 +80,17 @@
                 SourceExpr="No. of Industry Groups" }
 
     { 13  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt die Anzahl der Geschäftsbeziehungen (z. B. Debitor, Kreditor, Berater, Wettbewerber usw.) an, die Ihr Unternehmen mit diesem Kontakt hält. Wenn es sich bei dem Kontakt um eine Person handelt, enthält das Feld die Anzahl der Geschäftsbeziehungen des Unternehmens Ihres Kontakts. Dieses Feld kann nicht bearbeitet werden.;
-                           ENU=Specifies the number of business relations (for example, customer, vendor, consultant, competitor, and so on) your company has with this contact. When the contact is a person, this field contains the number of business relations for the contact's company. This field is not editable.];
+                Name=No. of Business Relations;
+                CaptionML=[DEU=Anzahl Geschäftsbeziehungen;
+                           ENU=No. of Business Relations];
+                ToolTipML=[DEU=Gibt die Anzahl der Geschäftsbeziehungen an, wie z. B. Debitor, Kreditor oder Wettbewerber, die Ihr Mandant mit diesem Kontakt hält.;
+                           ENU=Specifies the number of business relations, such as customer, vendor, or competitor, that your company has with this contact.];
                 ApplicationArea=#RelationshipMgmt;
-                SourceExpr="No. of Business Relations" }
+                SourceExpr=NoOfBusinessRelations;
+                OnDrillDown=BEGIN
+                              ShowCustVendBank;
+                            END;
+                             }
 
     { 14  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Anzahl der Verteiler für diesen Kontakt an.;
@@ -90,6 +101,8 @@
   }
   CODE
   {
+    VAR
+      NoOfBusinessRelations@1000 : Integer;
 
     BEGIN
     END.

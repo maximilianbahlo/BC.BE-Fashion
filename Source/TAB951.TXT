@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.08.17;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00.00.18197;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -46,17 +46,17 @@
                TimeSheetCommentLine.DELETEALL;
              END;
 
-    CaptionML=[DEU=Arbeitszeittabellenzeile;
+    CaptionML=[DEU=Arbeitszeitnachweiszeile;
                ENU=Time Sheet Line];
   }
   FIELDS
   {
     { 1   ;   ;Time Sheet No.      ;Code20        ;TableRelation="Time Sheet Header";
-                                                   CaptionML=[DEU=Arbeitszeittabelle - Nr.;
+                                                   CaptionML=[DEU=Arbeitszeitnachweis-Nr.;
                                                               ENU=Time Sheet No.] }
     { 2   ;   ;Line No.            ;Integer       ;CaptionML=[DEU=Zeilennr.;
                                                               ENU=Line No.] }
-    { 3   ;   ;Time Sheet Starting Date;Date      ;CaptionML=[DEU=Arbeitszeittabelle - Startdatum;
+    { 3   ;   ;Time Sheet Starting Date;Date      ;CaptionML=[DEU=Arbeitszeitnachweis - Startdatum;
                                                               ENU=Time Sheet Starting Date];
                                                    Editable=No }
     { 5   ;   ;Type                ;Option        ;OnValidate=BEGIN
@@ -228,10 +228,11 @@
       TimeSheetHeader@1004 : Record 950;
       TimeSheetDetail@1003 : Record 952;
       Text001@1002 : TextConst 'DEU=Mit der Ressource ''%1'' ist kein Mitarbeiter verknüpft.;ENU=There is no employee linked with resource %1.';
-      Text002@1006 : TextConst 'DEU="Der Status muss ''Offen'' oder ''Abgelehnt'' in der Zeile mit der Arbeitszeittabellennummer=''%1'', Zeilennr.=''%2'' sein.";ENU="Status must be Open or Rejected in line with Time Sheet No.=''%1'', Line No.=''%2''."';
+      Text002@1006 : TextConst 'DEU="Der Status muss ''Offen'' oder ''Abgelehnt'' in der Zeile mit der Arbeitszeitnachweisnummer=''%1'', Zeilennr.=''%2'' sein.";ENU="Status must be Open or Rejected in line with Time Sheet No.=''%1'', Line No.=''%2''."';
       Text003@1007 : TextConst 'DEU=Serviceauftrag %1 für Debitor %2;ENU=Service order %1 for customer %2';
       Text005@1009 : TextConst 'DEU=Wählen Sie vor dem Eingeben der Aktivität eine Art aus.;ENU=Select a type before you enter an activity.';
 
+    [External]
     PROCEDURE TestStatus@3();
     BEGIN
       IF NOT (Status IN [Status::Open,Status::Rejected]) THEN
@@ -271,6 +272,7 @@
       EXIT(Resource."Time Sheet Owner User ID");
     END;
 
+    [External]
     PROCEDURE UpdateApproverID@2();
     VAR
       Resource@1001 : Record 156;
@@ -302,6 +304,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE ShowLineDetails@4(ManagerRole@1004 : Boolean);
     VAR
       TimeSheetLineResDetail@1000 : Page 965;
@@ -347,6 +350,7 @@
       MODIFY;
     END;
 
+    [External]
     PROCEDURE GetAllowEdit@8(FldNo@1001 : Integer;ManagerRole@1000 : Boolean) : Boolean;
     BEGIN
       IF ManagerRole THEN

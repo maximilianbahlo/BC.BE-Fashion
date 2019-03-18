@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVDACH10.00;
+    Version List=NAVDACH11.00;
   }
   PROPERTIES
   {
@@ -190,10 +190,11 @@
                PathControlVisible := TRUE;
              END;
 
-      OnOpenPage=BEGIN
+      OnOpenPage=VAR
+                   IntraJnlManagement@1140000 : Codeunit 350;
+                 BEGIN
                    IF Path = '' THEN
-                     Path := Text1140001;
-                   Path := '';
+                     Path := IntraJnlManagement.GetDefaultSaveFolderPath;
                    PathControlVisible := FALSE;
                  END;
 
@@ -211,6 +212,8 @@
                   Name=PathControl;
                   CaptionML=[DEU=Pfad;
                              ENU=Path];
+                  ToolTipML=[DEU=Gibt den Speicherort des Datenträgers an.;
+                             ENU=Specifies the location of the disk.];
                   ApplicationArea=#All;
                   SourceExpr=Path;
                   Visible=PathControlVisible }
@@ -224,7 +227,6 @@
   {
     VAR
       Text1140000@1140000 : TextConst 'DEU=ABCDEFGHIJKLMNOPQRSTUVWXYZ/-.+;ENU=ABCDEFGHIJKLMNOPQRSTUVWXYZ/-.+';
-      Text1140001@1140001 : TextConst 'DEU=A:\;ENU=A:\';
       Text1140002@1140002 : TextConst 'DEU=.ASC;ENU=.ASC';
       Text1140005@1140005 : TextConst 'DEU="Gesamtsumme Rechnungswert in ";ENU="Total Purch. Amount in "';
       Text1140006@1140006 : TextConst 'DEU="Gesamtsumme statistischer Wert in ";ENU="Total Purch. Statistical Amount in "';
@@ -233,10 +235,10 @@
       GLSetup@1140009 : Record 98;
       IntraFile@1140003 : File;
       VATIDNo@1140010 : Code[11];
-      FileName@1140011 : Text[1024];
+      FileName@1140011 : Text;
       ShowCurrency@1140012 : Code[10];
       ReadString@1140014 : Text[128];
-      Path@1140027 : Text[250];
+      Path@1140027 : Text;
       RecordsPurchase@1140016 : Integer;
       RecordsSales@1140017 : Integer;
       IntrastatPurchRepMonth@1140018 : Code[2];
@@ -266,7 +268,7 @@
   RDLDATA
   {
     <?xml version="1.0" encoding="utf-8"?>
-<Report xmlns:rd="http://schemas.microsoft.com/SQLServer/reporting/reportdesigner" xmlns="http://schemas.microsoft.com/sqlserver/reporting/2010/01/reportdefinition">
+<Report xmlns="http://schemas.microsoft.com/sqlserver/reporting/2016/01/reportdefinition" xmlns:rd="http://schemas.microsoft.com/SQLServer/reporting/reportdesigner">
   <AutoRefresh>0</AutoRefresh>
   <DataSources>
     <DataSource Name="DataSource">

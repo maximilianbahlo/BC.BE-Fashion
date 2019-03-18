@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -18,6 +18,8 @@
     PageType=Worksheet;
     AutoSplitKey=Yes;
     RefreshOnActivate=Yes;
+    PromotedActionCategoriesML=[DEU=Neu,Verarbeiten,Bericht,Artikel Zu-/Abschlag;
+                                ENU=New,Process,Report,Item Charge];
     OnOpenPage=BEGIN
                  FILTERGROUP(2);
                  SETRANGE("Document Type",PurchLine2."Document Type");
@@ -61,7 +63,13 @@
                       AccessByPermission=TableData 120=R;
                       CaptionML=[DEU=&Einkaufslieferzeilen holen;
                                  ENU=Get &Receipt Lines];
+                      ToolTipML=[DEU=Wählen Sie eine gebuchten Einkaufslieferung für den Artikel aus, dem Sie den Artikelzuschlag- oder -abschlag zuweisen möchten, wenn Sie z. B. eine Rechnung für einen Artikelzuschlag oder -abschlag erhalten, nachdem Sie die ursprüngliche gebuchte Einkaufslieferung gebucht haben.;
+                                 ENU=Select a posted purchase receipt for the item that you want to assign the item charge to, for example, if you received an invoice for the item charge after you posted the original purchase receipt.];
+                      ApplicationArea=#ItemCharges;
+                      Promoted=Yes;
                       Image=Receipt;
+                      PromotedCategory=Category4;
+                      PromotedOnly=Yes;
                       OnAction=VAR
                                  ItemChargeAssgntPurch@1001 : Record 5805;
                                  ReceiptLines@1002 : Page 5806;
@@ -85,6 +93,9 @@
                       AccessByPermission=TableData 5740=R;
                       CaptionML=[DEU=&Umlagerungseingangszeilen holen;
                                  ENU=Get &Transfer Receipt Lines];
+                      ToolTipML=[DEU=Wählen Sie einen gebuchten Umlagerungseingangsbeleg für den Artikel aus, dem Sie den Artikelzuschlag- oder -abschlag zuweisen möchten, wenn Sie z. B. eine Rechnung für einen Artikelzuschlag oder -abschlag erhalten, nachdem Sie den ursprünglichen gebuchten Umlagerungseingangsbeleg gebucht haben.;
+                                 ENU=Select a posted transfer receipt for the item that you want to assign the item charge to, for example, if you received an invoice for the item charge after you posted the original transfer receipt.];
+                      ApplicationArea=#Advanced;
                       Image=TransferReceipt;
                       OnAction=VAR
                                  ItemChargeAssgntPurch@1001 : Record 5805;
@@ -109,6 +120,9 @@
                       AccessByPermission=TableData 6650=R;
                       CaptionML=[DEU=Rü&cklieferzeilen holen;
                                  ENU=Get Return &Shipment Lines];
+                      ToolTipML=[DEU=Wählen Sie eine gebuchte Rücklieferung für den Artikel aus, dem Sie den Artikelzuschlag- oder -abschlag zuweisen möchten, wenn Sie z. B. eine Rechnung für einen Artikelzuschlag oder -abschlag erhalten, nachdem Sie die ursprüngliche gebuchte Rücklieferung gebucht haben.;
+                                 ENU=Select a posted return shipment for the item that you want to assign the item charge to, for example, if you received an invoice for the item charge after you posted the original return shipment.];
+                      ApplicationArea=#Advanced;
                       Image=ReturnShipment;
                       OnAction=VAR
                                  ItemChargeAssgntPurch@1001 : Record 5805;
@@ -133,6 +147,9 @@
                       AccessByPermission=TableData 110=R;
                       CaptionML=[DEU=&Verkaufslieferzeilen holen;
                                  ENU=Get S&ales Shipment Lines];
+                      ToolTipML=[DEU=Wählen Sie eine gebuchte Verkaufslieferung für den Artikel aus, dem Sie den Artikelzuschlag- oder -abschlag zuweisen möchten, wenn Sie z. B. eine Rechnung für einen Artikelzuschlag oder -abschlag erhalten, nachdem Sie die ursprüngliche gebuchte Verkaufslieferung gebucht haben.;
+                                 ENU=Select a posted sales shipment for the item that you want to assign the item charge to, for example, if you received an invoice for the item charge after you posted the original sales shipment.];
+                      ApplicationArea=#Advanced;
                       Image=SalesShipment;
                       OnAction=VAR
                                  ItemChargeAssgntPurch@1001 : Record 5805;
@@ -157,6 +174,9 @@
                       AccessByPermission=TableData 6660=R;
                       CaptionML=[DEU=&Rücksendungszeilen holen;
                                  ENU=Get Ret&urn Receipt Lines];
+                      ToolTipML=[DEU=Wählen Sie eine gebuchte Rücksendung für den Artikel aus, dem Sie den Artikelzuschlag- oder -abschlag zuweisen möchten, wenn Sie z. B. eine Rechnung für einen Artikelzuschlag oder -abschlag erhalten, nachdem Sie die ursprüngliche gebuchte Rücksendung gebucht haben.;
+                                 ENU=Select a posted return receipt for the item that you want to assign the item charge to, for example, if you received an invoice for the item charge after you posted the original return receipt.];
+                      ApplicationArea=#Advanced;
                       Image=ReturnReceipt;
                       OnAction=VAR
                                  ItemChargeAssgntPurch@1000 : Record 5805;
@@ -182,7 +202,13 @@
                       Ellipsis=Yes;
                       CaptionML=[DEU=&Artikel Zu-/Abschlagszuweisung vorschlagen;
                                  ENU=Suggest &Item Charge Assignment];
+                      ToolTipML=[DEU="Funktion zum Zuweisen und Verteilten der Artikelzu-/abschläge verwenden, wenn der Beleg mehr als eine Zeile vom Typ ""Artikel"" aufweist. Sie können zwischen vier Verteilungsmethoden auswählen. ";
+                                 ENU="Use a function that assigns and distributes the item charge when the document has more than one line of type Item. You can select between four distribution methods. "];
+                      ApplicationArea=#ItemCharges;
+                      Promoted=Yes;
                       Image=Suggest;
+                      PromotedCategory=Category4;
+                      PromotedOnly=Yes;
                       OnAction=VAR
                                  AssignItemChargePurch@1001 : Codeunit 5805;
                                BEGIN
@@ -200,37 +226,43 @@
                 GroupType=Repeater }
 
     { 3   ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt die Art des Belegs an, dem der Artikel Zu-/Abschlag zugewiesen ist.;
-                           ENU=Specifies the type of document that the item charge is assigned to.];
+                ToolTipML=[DEU=Gibt die Art des Belegs an, mit dem dieser Beleg oder die Buch.-Blattzeile beim Buchen ausgeglichen wird, z. B. zum Registrieren der Zahlung.;
+                           ENU=Specifies the type of the document that this document or journal line will be applied to when you post, for example to register payment.];
+                ApplicationArea=#ItemCharges;
                 SourceExpr="Applies-to Doc. Type";
                 Editable=FALSE }
 
     { 6   ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt die Nummer des Belegs an, dem der Artikel Zu-/Abschlag zugewiesen ist.;
-                           ENU=Specifies the number of the document that the item charge is assigned to.];
+                ToolTipML=[DEU=Gibt die Nummer des Belegs an, mit dem dieser Beleg oder die Buch.-Blattzeile beim Buchen ausgeglichen wird, z. B. zum Registrieren der Zahlung.;
+                           ENU=Specifies the number of the document that this document or journal line will be applied to when you post, for example to register payment.];
+                ApplicationArea=#ItemCharges;
                 SourceExpr="Applies-to Doc. No.";
                 Editable=FALSE }
 
     { 8   ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt die Zeilennummer der Zeile an, der der Artikel Zu-/Abschlag zugewiesen ist.;
-                           ENU=Specifies the line number of the line that the item charge is assigned to.];
+                ToolTipML=[DEU=Gibt die Nummer der Zeile auf dem Beleg an, mit dem dieser Beleg oder die Buch.-Blattzeile beim Buchen ausgeglichen wird, z. B. zum Registrieren der Zahlung.;
+                           ENU=Specifies the number of the line on the document that this document or journal line will be applied to when you post, for example to register payment.];
+                ApplicationArea=#ItemCharges;
                 SourceExpr="Applies-to Doc. Line No.";
                 Editable=FALSE }
 
     { 10  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt die Artikelnummer der Belegzeile an, die dem Artikel Zu-/Abschlag zugewiesen ist.;
-                           ENU=Specifies the item number of the document line assigned to the item charge.];
+                ToolTipML=[DEU=Gibt die Artikelnummer der Belegzeile an, der dieser Artikel Zu-/Abschlag zugewiesen ist.;
+                           ENU=Specifies the item number on the document line that this item charge is assigned to.];
+                ApplicationArea=#ItemCharges;
                 SourceExpr="Item No.";
                 Editable=FALSE }
 
     { 12  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt eine Beschreibung des Artikels an, dem der Artikel Zu-/Abschlag zugewiesen wird.;
-                           ENU=Specifies a description of the item that the item charge will be assigned to.];
+                ToolTipML=[DEU=Gibt eine Beschreibung des Artikels in der Belegzeile an, der dieser Artikel Zu-/Abschlag zugewiesen ist.;
+                           ENU=Specifies a description of the item on the document line that this item charge is assigned to.];
+                ApplicationArea=#ItemCharges;
                 SourceExpr=Description }
 
     { 16  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt die Anzahl der Einheiten des Artikel Zu-/Abschlags an, der dieser Zeile zugewiesen wird.;
-                           ENU=Specifies the number of units of the item charge that will be assigned to this line.];
+                ToolTipML=[DEU=Gibt an, wie viele Einheiten des Artikel Zu-/Abschlags zur Belegzeile zugewiesen werden. Weist der Beleg mehr als eine Zeile vom Typ "Artikel" auf, gibt diese Menge die Verteilung an, die Sie für die Aktion "Artikel Zu-/Abschlagszuweisung vorschlagen" ausgewählt haben.;
+                           ENU=Specifies how many units of the item charge will be assigned to the document line. If the document has more than one line of type Item, then this quantity reflects the distribution that you selected when you chose the Suggest Item Charge Assignment action.];
+                ApplicationArea=#ItemCharges;
                 SourceExpr="Qty. to Assign";
                 OnValidate=BEGIN
                              IF PurchLine2.Quantity * "Qty. to Assign" < 0 THEN
@@ -241,21 +273,48 @@
                             }
 
     { 14  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt die Anzahl der Einheiten des Artikel Zu-/Abschlags an, der dieser Zeile zugewiesen wurde.;
-                           ENU=Specifies the number of units of the item charge that has been assigned to this line.];
+                ToolTipML=[DEU=Gibt die Anzahl der Einheiten des Artikel Zu-/Abschlags an, der dieser Belegzeile zugewiesen wird.;
+                           ENU=Specifies the number of units of the item charge will be the assigned to the document line.];
+                ApplicationArea=#ItemCharges;
                 SourceExpr="Qty. Assigned" }
 
     { 18  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt den Betrag an, der dieser Zuweisungszeile zugewiesen wird.;
-                           ENU=Specifies the amount that will be assigned to this assignment line.];
+                ToolTipML=[DEU=Gibt den Wert des Artikel Zu-/Abschlags an, der dieser Belegzeile zugewiesen wird.;
+                           ENU=Specifies the value of the item charge that will be the assigned to the document line.];
+                ApplicationArea=#ItemCharges;
                 SourceExpr="Amount to Assign";
+                Editable=FALSE }
+
+    { 7   ;2   ;Field     ;
+                Name=<Gross Weight>;
+                CaptionML=[DEU=Bruttogewicht;
+                           ENU=Gross Weight];
+                ToolTipML=[DEU=Gibt das ursprüngliche Gewicht einer Artikeleinheit an. Der Wert kann zur Erstellung von Zolldokumenten und Frachtbriefen verwendet werden.;
+                           ENU=Specifies the initial weight of one unit of the item. The value may be used to complete customs documents and waybills.];
+                ApplicationArea=#ItemCharges;
+                DecimalPlaces=0:4;
+                BlankZero=Yes;
+                SourceExpr=GrossWeight;
+                Editable=FALSE }
+
+    { 4   ;2   ;Field     ;
+                Name=<Unit Volume>;
+                CaptionML=[DEU=Volumen;
+                           ENU=Unit Volume];
+                ToolTipML=[DEU=Gibt das Volumen einer Artikeleinheit an. Der Wert kann zur Erstellung von Zolldokumenten und Frachtbriefen verwendet werden.;
+                           ENU=Specifies the volume of one unit of the item. The value may be used to complete customs documents and waybills.];
+                ApplicationArea=#ItemCharges;
+                DecimalPlaces=0:4;
+                BlankZero=Yes;
+                SourceExpr=UnitVolume;
                 Editable=FALSE }
 
     { 33  ;2   ;Field     ;
                 CaptionML=[DEU=Menge akt. Lieferung (Basis);
                            ENU=Qty. to Receive (Base)];
-                ToolTipML=[DEU=Gibt einen Wert an, wenn die Einkaufszeile, die in diese Zuweisungszeile eingegeben wurde, Einheiten angibt, die noch nicht als geliefert gebucht wurden.;
-                           ENU=Specifies a value if the purchase line entered into this assignment line Specifies units that have not yet been posted as received.];
+                ToolTipML=[DEU=Gibt an, wie viele Einheiten des Artikels in der Belegzeile für diese Artikel Zu-/Abschlagszuweisung noch nicht als empfangen gebucht wurden.;
+                           ENU=Specifies how many units of the item on the documents line for this item charge assignment have not yet been posted as received.];
+                ApplicationArea=#ItemCharges;
                 DecimalPlaces=0:5;
                 BlankZero=Yes;
                 SourceExpr=QtyToReceiveBase;
@@ -264,8 +323,9 @@
     { 35  ;2   ;Field     ;
                 CaptionML=[DEU=Bereits gelief. Menge (Basis);
                            ENU=Qty. Received (Base)];
-                ToolTipML=[DEU=Gibt die Anzahl der Einheiten an, die von der Einkaufszeile in dieser Zuweisungszeile als geliefert gebucht wurden.;
-                           ENU=Specifies the number of units that have been posted as received from the purchase line on this assignment line.];
+                ToolTipML=[DEU=Gibt an, wie viele Einheiten des Artikels in der Belegzeile für diese Artikel Zu-/Abschlagszuweisung als empfangen gebucht wurden.;
+                           ENU=Specifies how many units of the item on the documents line for this item charge assignment have been posted as received.];
+                ApplicationArea=#ItemCharges;
                 DecimalPlaces=0:5;
                 BlankZero=Yes;
                 SourceExpr=QtyReceivedBase;
@@ -274,8 +334,9 @@
     { 37  ;2   ;Field     ;
                 CaptionML=[DEU=Zu liefern (Basis);
                            ENU=Qty. to Ship (Base)];
-                ToolTipML=[DEU=Gibt einen Wert an, wenn die Einkaufszeile, die in diese Zuweisungszeile eingegeben wurde, Einheiten angibt, die noch nicht als geliefert gebucht wurden.;
-                           ENU=Specifies a value if the purchase line entered into this assignment line Specifies units that have not yet been posted as shipped.];
+                ToolTipML=[DEU=Gibt an, wie viele Einheiten des Artikels in der Belegzeile für diese Artikel Zu-/Abschlagszuweisung noch nicht als geliefert gebucht wurden.;
+                           ENU=Specifies how many units of the item on the documents line for this item charge assignment have not yet been posted as shipped.];
+                ApplicationArea=#ItemCharges;
                 DecimalPlaces=0:5;
                 BlankZero=Yes;
                 SourceExpr=QtyToShipBase;
@@ -284,8 +345,9 @@
     { 39  ;2   ;Field     ;
                 CaptionML=[DEU=Menge geliefert (Basis);
                            ENU=Qty. Shipped (Base)];
-                ToolTipML=[DEU=Gibt die Anzahl der Einheiten an, die von der Einkaufszeile in dieser Zuweisungszeile als geliefert gebucht wurden.;
-                           ENU=Specifies the number of units that have been posted as shipped from the purchase line on this assignment line.];
+                ToolTipML=[DEU=Gibt an, wie viele Einheiten des Artikels in der Belegzeile für diese Artikel Zu-/Abschlagszuweisung als geliefert gebucht wurden.;
+                           ENU=Specifies how many units of the item on the documents line for this item charge assignment have been posted as shipped.];
+                ApplicationArea=#ItemCharges;
                 DecimalPlaces=0:5;
                 BlankZero=Yes;
                 SourceExpr=QtyShippedBase;
@@ -303,8 +365,9 @@
     { 23  ;4   ;Field     ;
                 CaptionML=[DEU=Total (Menge);
                            ENU=Total (Qty.)];
-                ToolTipML=[DEU=Gibt die Gesamtmenge an Artikel Zu-/Abschlägen an, die Sie in diesem Fenster zuweisen können.;
-                           ENU=Specifies the total quantity of the item charge that you can assign in this window.];
+                ToolTipML=[DEU=Gibt die Gesamtmenge des Artikel Zu-/Abschlags an, den Sie der entsprechenden Belegzeile zuweisen können.;
+                           ENU=Specifies the total quantity of the item charge that you can assign to the related document line.];
+                ApplicationArea=#ItemCharges;
                 DecimalPlaces=0:5;
                 SourceExpr=AssignableQty;
                 Editable=FALSE }
@@ -312,8 +375,9 @@
     { 30  ;4   ;Field     ;
                 CaptionML=[DEU=Total (Betrag);
                            ENU=Total (Amount)];
-                ToolTipML=[DEU=Gibt den Gesamtbetrag an Artikel Zu-/Abschlägen an, die Sie in diesem Fenster zuweisen können.;
-                           ENU=Specifies the total item charge amount that you can assign in this window.];
+                ToolTipML=[DEU=Gibt den Gesamtwert des Artikel Zu-/Abschlags an, den Sie der entsprechenden Belegzeile zuweisen können.;
+                           ENU=Specifies the total value of the item charge that you can assign to the related document line.];
+                ApplicationArea=#ItemCharges;
                 DecimalPlaces=0:5;
                 SourceExpr=AssgntAmount;
                 Editable=FALSE }
@@ -325,8 +389,9 @@
     { 25  ;4   ;Field     ;
                 CaptionML=[DEU=Menge für Zuweisung;
                            ENU=Qty. to Assign];
-                ToolTipML=[DEU=Gibt die Menge des Artikel Zu-/Abschlags an, der zugewiesen ist.;
-                           ENU=Specifies the quantity of the item charge that is assigned.];
+                ToolTipML=[DEU=Gibt die Gesamtmenge des Artikel Zu-/Abschlags an, den Sie der entsprechenden Belegzeile zuweisen können.;
+                           ENU=Specifies the total quantity of the item charge that you can assign to the related document line.];
+                ApplicationArea=#ItemCharges;
                 DecimalPlaces=0:5;
                 SourceExpr=TotalQtyToAssign;
                 Editable=FALSE }
@@ -334,8 +399,9 @@
     { 31  ;4   ;Field     ;
                 CaptionML=[DEU=Betrag für Zuweisung;
                            ENU=Amount to Assign];
-                ToolTipML=[DEU=Gibt den Betrag der Artikel Zu-/Abschläge an, die in den Zuweisungszeilen in diesem Fenster zugewiesen werden.;
-                           ENU=Specifies the amount of the item charge that will be assigned on the assignment lines in this window.];
+                ToolTipML=[DEU=Gibt den Gesamtwert des Artikel Zu-/Abschlags an, den Sie der entsprechenden Belegzeile zuweisen können.;
+                           ENU=Specifies the total value of the item charge that you can assign to the related document line.];
+                ApplicationArea=#ItemCharges;
                 DecimalPlaces=0:5;
                 SourceExpr=TotalAmountToAssign;
                 Editable=FALSE }
@@ -349,19 +415,25 @@
                            ENU=Rem. Qty. to Assign];
                 ToolTipML=[DEU=Gibt die Menge an Artikel Zu-/Abschlägen an, die noch nicht zugewiesen wurden.;
                            ENU=Specifies the quantity of the item charge that has not yet been assigned.];
+                ApplicationArea=#ItemCharges;
                 DecimalPlaces=0:5;
                 SourceExpr=RemQtyToAssign;
-                Editable=FALSE }
+                Editable=FALSE;
+                Style=Unfavorable;
+                StyleExpr=RemQtyToAssign <> 0 }
 
     { 32  ;4   ;Field     ;
                 Name=RemAmountToAssign;
                 CaptionML=[DEU=Restbetrag für Zuweisung;
                            ENU=Rem. Amount to Assign];
-                ToolTipML=[DEU=Gibt den Betrag an Artikel Zu-/Abschlägen an, die noch nicht zugewiesen wurden.;
-                           ENU=Specifies the amount of the item charge that has not yet been assigned.];
+                ToolTipML=[DEU=Gibt den Wert der Menge des Artikel Zu-/Abschlags an, der noch nicht zugewiesen wurde.;
+                           ENU=Specifies the value of the quantity of the item charge that has not yet been assigned.];
+                ApplicationArea=#ItemCharges;
                 DecimalPlaces=0:5;
                 SourceExpr=RemAmountToAssign;
-                Editable=FALSE }
+                Editable=FALSE;
+                Style=Unfavorable;
+                StyleExpr=RemAmountToAssign <> 0 }
 
     { 1900000007;0;Container;
                 ContainerType=FactBoxArea }
@@ -400,14 +472,16 @@
       QtyShippedBase@1014 : Decimal;
       DataCaption@1016 : Text[250];
       Text001@1020 : TextConst '@@@="%2 = Document Type, %3 = Document No.";DEU=Der restliche Betrag für die Zuordnung ist %1. Er muss null betragen, damit %2 %3 gebucht werden kann.\ \Möchten Sie das Fenster wirklich schließen?;ENU=The remaining amount to assign is %1. It must be zero before you can post %2 %3.\ \Are you sure that you want to close the window?';
+      GrossWeight@1021 : Decimal;
+      UnitVolume@1015 : Decimal;
 
     LOCAL PROCEDURE UpdateQtyAssgnt@2();
     VAR
       ItemChargeAssgntPurch@1000 : Record 5805;
     BEGIN
       PurchLine2.CALCFIELDS("Qty. to Assign","Qty. Assigned");
-      AssignableQty := PurchLine2."Qty. to Invoice" + PurchLine2."Quantity Invoiced" -
-        PurchLine2."Qty. Assigned";
+      AssignableQty :=
+        PurchLine2."Qty. to Invoice" + PurchLine2."Quantity Invoiced" - PurchLine2."Qty. Assigned";
 
       ItemChargeAssgntPurch.RESET;
       ItemChargeAssgntPurch.SETCURRENTKEY("Document Type","Document No.","Document Line No.");
@@ -432,6 +506,8 @@
             QtyReceivedBase := PurchLine."Qty. Received (Base)";
             QtyToShipBase := 0;
             QtyShippedBase := 0;
+            GrossWeight := PurchLine."Gross Weight";
+            UnitVolume := PurchLine."Unit Volume";
           END;
         "Applies-to Doc. Type"::"Return Order","Applies-to Doc. Type"::"Credit Memo":
           BEGIN
@@ -440,6 +516,8 @@
             QtyReceivedBase := 0;
             QtyToShipBase := PurchLine."Return Qty. to Ship (Base)";
             QtyShippedBase := PurchLine."Return Qty. Shipped (Base)";
+            GrossWeight := PurchLine."Gross Weight";
+            UnitVolume := PurchLine."Unit Volume";
           END;
         "Applies-to Doc. Type"::Receipt:
           BEGIN
@@ -448,6 +526,8 @@
             QtyReceivedBase := PurchRcptLine."Quantity (Base)";
             QtyToShipBase := 0;
             QtyShippedBase := 0;
+            GrossWeight := PurchRcptLine."Gross Weight";
+            UnitVolume := PurchRcptLine."Unit Volume";
           END;
         "Applies-to Doc. Type"::"Return Shipment":
           BEGIN
@@ -456,6 +536,8 @@
             QtyReceivedBase := 0;
             QtyToShipBase := 0;
             QtyShippedBase := ReturnShptLine."Quantity (Base)";
+            GrossWeight := ReturnShptLine."Gross Weight";
+            UnitVolume := ReturnShptLine."Unit Volume";
           END;
         "Applies-to Doc. Type"::"Transfer Receipt":
           BEGIN
@@ -464,6 +546,8 @@
             QtyReceivedBase := TransferRcptLine.Quantity;
             QtyToShipBase := 0;
             QtyShippedBase := 0;
+            GrossWeight := TransferRcptLine."Gross Weight";
+            UnitVolume := TransferRcptLine."Unit Volume";
           END;
         "Applies-to Doc. Type"::"Sales Shipment":
           BEGIN
@@ -472,6 +556,8 @@
             QtyReceivedBase := 0;
             QtyToShipBase := 0;
             QtyShippedBase := SalesShptLine."Quantity (Base)";
+            GrossWeight := SalesShptLine."Gross Weight";
+            UnitVolume := SalesShptLine."Unit Volume";
           END;
         "Applies-to Doc. Type"::"Return Receipt":
           BEGIN
@@ -480,10 +566,13 @@
             QtyReceivedBase := ReturnRcptLine."Quantity (Base)";
             QtyToShipBase := 0;
             QtyShippedBase := 0;
+            GrossWeight := ReturnRcptLine."Gross Weight";
+            UnitVolume := ReturnRcptLine."Unit Volume";
           END;
       END;
     END;
 
+    [External]
     PROCEDURE Initialize@3(NewPurchLine@1000 : Record 39;NewLineAmt@1001 : Decimal);
     BEGIN
       PurchLine2 := NewPurchLine;

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -48,16 +48,25 @@
     { 2   ;2   ;Field     ;
                 CaptionML=[DEU=Periodenanfang;
                            ENU=Period Start];
+                ToolTipML=[DEU=Gibt das Startdatum des Zeitraums an, den Sie anzeigen möchten.;
+                           ENU=Specifies the starting date of the period that you want to view.];
+                ApplicationArea=#Service;
                 SourceExpr="Period Start" }
 
     { 8   ;2   ;Field     ;
                 CaptionML=[DEU=Periodenname;
                            ENU=Period Name];
+                ToolTipML=[DEU=Gibt den Namen der in der Zeile aufgeführten Periode an.;
+                           ENU=Specifies the name of the period shown in the line.];
+                ApplicationArea=#Service;
                 SourceExpr="Period Name" }
 
     { 18  ;2   ;Field     ;
                 CaptionML=[DEU=Vorausbez. Umsatz;
                            ENU=Prepaid Income];
+                ToolTipML=[DEU=Gibt den Gesamtumsatz (in MW) im Feld "Periodenanfang" an, der in den angegebenen Zeiträumen auf dem Konto für vorausbezahlte Beträge für den Servicevertrag gebucht wurde.;
+                           ENU=Specifies the total income (in LCY) that has been posted to the prepaid account for the service contract in the periods specified in the Period Start field.];
+                ApplicationArea=#Prepayments;
                 SourceExpr=ServContract."Contract Prepaid Amount";
                 OnDrillDown=BEGIN
                               SetDateFilter;
@@ -78,6 +87,9 @@
                 DrillDown=Yes;
                 CaptionML=[DEU=Gebuchter Umsatz;
                            ENU=Posted Income];
+                ToolTipML=[DEU=Gibt den Gesamtumsatz (in MW) im Feld "Periodenanfang" an, der in den angegebenen Zeiträumen in der Finanzbuchhaltung für den Servicevertrag gebucht wurde.;
+                           ENU=Specifies the total income (in LCY) that has been posted to the general ledger for the service contract in the periods specified in the Period Start field.];
+                ApplicationArea=#Service;
                 SourceExpr=ServContract."Contract Invoice Amount";
                 OnDrillDown=BEGIN
                               SetDateFilter;
@@ -95,6 +107,9 @@
     { 6   ;2   ;Field     ;
                 CaptionML=[DEU=Gebuchte Kosten;
                            ENU=Posted Cost];
+                ToolTipML=[DEU=Gibt die Kosten des Servicevertrages basierend auf dem Serviceverbrauch in den Perioden im Feld "Periodenanfang" an.;
+                           ENU=Specifies the cost of the service contract based on its service usage in the periods specified in the Period Start field.];
+                ApplicationArea=#Service;
                 SourceExpr=ServContract."Contract Cost Amount";
                 OnDrillDown=BEGIN
                               SetDateFilter;
@@ -112,6 +127,9 @@
     { 12  ;2   ;Field     ;
                 CaptionML=[DEU=Rabattbetrag;
                            ENU=Discount Amount];
+                ToolTipML=[DEU=Gibt den Rabattbetrag an, der für die Zeile angewendet wird.;
+                           ENU=Specifies the amount of discount being applied for the line.];
+                ApplicationArea=#Service;
                 SourceExpr=ServContract."Contract Discount Amount";
                 OnDrillDown=BEGIN
                               SetDateFilter;
@@ -129,12 +147,18 @@
     { 14  ;2   ;Field     ;
                 CaptionML=[DEU=DB;
                            ENU=Profit];
+                ToolTipML=[DEU=Gibt den Deckungsbetrag (gebuchter Umsatz abzüglich der gebuchten Kosten in MW) für den Servicevertrag in den Perioden an, die im Feld "Periodenanfang" angegeben sind.;
+                           ENU=Specifies the profit (posted incom0e minus posted cost in LCY) for the service contract in the periods specified in the Period Start field.];
+                ApplicationArea=#Service;
                 SourceExpr=ProfitAmount;
                 AutoFormatType=1 }
 
     { 16  ;2   ;Field     ;
                 CaptionML=[DEU=DB %;
                            ENU=Profit %];
+                ToolTipML=[DEU="Gibt den Deckungsbeitragsprozentsatz für den Servicevertrag in den Perioden an, die im Feld ""Periodenanfang"" angegeben wurden. ";
+                           ENU="Specifies the profit percentage for the service contract in the periods specified in the Period Start field. "];
+                ApplicationArea=#Service;
                 SourceExpr=ProfitPct }
 
   }
@@ -149,6 +173,7 @@
       ProfitAmount@1005 : Decimal;
       ProfitPct@1006 : Decimal;
 
+    [External]
     PROCEDURE Set@1(VAR NewServContract@1000 : Record 5965;NewPeriodType@1001 : Integer;NewAmountType@1002 : 'Net Change,Balance at Date');
     BEGIN
       ServContract.COPY(NewServContract);

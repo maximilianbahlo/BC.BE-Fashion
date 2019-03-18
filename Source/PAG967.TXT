@@ -2,13 +2,13 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
-    CaptionML=[DEU=Arbeitszeittabellenzeile - Servicedetails;
+    CaptionML=[DEU=Arbeitszeitnachweiszeile - Servicedetails;
                ENU=Time Sheet Line Service Detail];
     SourceTable=Table951;
     PageType=StandardDialog;
@@ -31,14 +31,14 @@
                 GroupType=Group }
 
     { 4   ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt die mit der Arbeitszeittabellenzeile verbundene Serviceauftragsnummer an.;
+                ToolTipML=[DEU=Gibt die mit der Arbeitszeitnachweiszeile verbundene Serviceauftragsnummer an.;
                            ENU=Specifies the service order number that is associated with the time sheet line.];
                 ApplicationArea=#Jobs;
                 SourceExpr="Service Order No.";
                 Editable=AllowEdit }
 
     { 3   ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt eine Beschreibung der Arbeitszeittabellenzeile an.;
+                ToolTipML=[DEU=Gibt eine Beschreibung der Arbeitszeitnachweiszeile an.;
                            ENU=Specifies a description of the time sheet line.];
                 ApplicationArea=#Jobs;
                 SourceExpr=Description;
@@ -67,6 +67,7 @@
       WorkTypeCodeAllowEdit@1002 : Boolean;
       ChargeableAllowEdit@1001 : Boolean;
 
+    [External]
     PROCEDURE SetParameters@2(TimeSheetLine@1000 : Record 951;NewManagerRole@1001 : Boolean);
     BEGIN
       Rec := TimeSheetLine;

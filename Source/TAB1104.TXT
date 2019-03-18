@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=09.09.14;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW18.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -119,6 +119,7 @@
   CODE
   {
 
+    [External]
     PROCEDURE GetCurrencyCode@1() : Code[10];
     VAR
       GLSetup@1000 : Record 98;

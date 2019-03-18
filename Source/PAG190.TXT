@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=28.04.17;
+    Date=21.12.17;
     Time=12:00:00;
-    Version List=NAVW110.00.00.16585;
+    Version List=NAVW111.00.00.19846;
   }
   PROPERTIES
   {
@@ -24,6 +24,7 @@
                  IF HasCamera THEN
                    CameraProvider := CameraProvider.Create;
                  EnableReceiveFromOCR := WaitingToReceiveFromOCR;
+                 UpdateOCRSetupVisibility;
 
                  FILTERGROUP(0);
                  SetProcessedDocumentsVisibility(GETFILTER(Processed) = FORMAT(TRUE));
@@ -65,7 +66,7 @@
                       PromotedIsBig=Yes;
                       Image=Camera;
                       OnAction=VAR
-                                 CameraOptions@1000 : DotNet "'Microsoft.Dynamics.Nav.ClientExtensions, Version=10.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.Client.Capabilities.CameraOptions";
+                                 CameraOptions@1000 : DotNet "'Microsoft.Dynamics.Nav.ClientExtensions, Version=11.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.Client.Capabilities.CameraOptions";
                                BEGIN
                                  IF NOT HasCamera THEN
                                    EXIT;
@@ -111,6 +112,7 @@
                                  ENU=Data Exchange Types];
                       ToolTipML=[DEU=Zeigen Sie die verfügbaren Datenaustauscharten zum Konvertieren elektronischer Belege in Belege in Dynamics NAV an.;
                                  ENU=View the data exchange types that are available to convert electronic documents to documents in Dynamics NAV.];
+                      ApplicationArea=#Advanced;
                       RunObject=Page 1213;
                       Image=Entries;
                       PromotedCategory=Category5 }
@@ -121,13 +123,12 @@
                       ToolTipML=[DEU=Öffnen Sie das Fenster "OCR-Dienst einrichten", beispielsweise zum Ändern der Anmeldeinformationen oder zum Aktivieren des Diensts.;
                                  ENU=Open the OCR Service Setup window, for example to change credentials or enable the service.];
                       ApplicationArea=#Basic,#Suite;
-                      RunObject=Page 1270;
                       Visible=ShowOCRSetup;
                       Image=ServiceSetup;
                       OnAction=BEGIN
                                  PAGE.RUNMODAL(PAGE::"OCR Service Setup");
                                  CurrPage.UPDATE;
-                                 IF CURRENTCLIENTTYPE = CLIENTTYPE::Web THEN
+                                 IF ClientTypeManagement.GetCurrentClientType = CLIENTTYPE::Web THEN
                                    IF OCRIsEnabled THEN BEGIN
                                      OnCloseIncomingDocumentsFromActions(Rec);
                                      CurrPage.CLOSE;
@@ -416,6 +417,9 @@
                       Name=Journal;
                       CaptionML=[DEU=Buch.-Blattzeile;
                                  ENU=Journal Line];
+                      ToolTipML=[DEU=Öffnet den Datensatz, mit dem der eingehende Beleg verknüpft ist.;
+                                 ENU=Open the record that the incoming document is linked to.];
+                      ApplicationArea=#Advanced;
                       Image=Journal;
                       Scope=Repeater;
                       OnAction=VAR
@@ -432,6 +436,9 @@
                       Name=PurchaseInvoice;
                       CaptionML=[DEU=Einkaufsrechnung;
                                  ENU=Purchase Invoice];
+                      ToolTipML=[DEU=Öffnet den Datensatz, mit dem der eingehende Beleg verknüpft ist.;
+                                 ENU=Open the record that the incoming document is linked to.];
+                      ApplicationArea=#Advanced;
                       Image=Purchase;
                       Scope=Repeater;
                       OnAction=BEGIN
@@ -442,6 +449,9 @@
                       Name=PurchaseCreditMemo;
                       CaptionML=[DEU=Einkaufsgutschrift;
                                  ENU=Purchase Credit Memo];
+                      ToolTipML=[DEU=Öffnet den Datensatz, mit dem der eingehende Beleg verknüpft ist.;
+                                 ENU=Open the record that the incoming document is linked to.];
+                      ApplicationArea=#Advanced;
                       Image=CreditMemo;
                       Scope=Repeater;
                       OnAction=BEGIN
@@ -452,6 +462,9 @@
                       Name=SalesInvoice;
                       CaptionML=[DEU=Verkaufsrechnung;
                                  ENU=Sales Invoice];
+                      ToolTipML=[DEU=Öffnet den Datensatz, mit dem der eingehende Beleg verknüpft ist.;
+                                 ENU=Open the record that the incoming document is linked to.];
+                      ApplicationArea=#Advanced;
                       Image=Sales;
                       Scope=Repeater;
                       OnAction=BEGIN
@@ -462,6 +475,9 @@
                       Name=SalesCreditMemo;
                       CaptionML=[DEU=Verkaufsgutschrift;
                                  ENU=Sales Credit Memo];
+                      ToolTipML=[DEU=Öffnet den Datensatz, mit dem der eingehende Beleg verknüpft ist.;
+                                 ENU=Open the record that the incoming document is linked to.];
+                      ApplicationArea=#Advanced;
                       Image=CreditMemo;
                       Scope=Repeater;
                       OnAction=BEGIN
@@ -576,8 +592,9 @@
                 GroupType=Repeater }
 
     { 3   ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt die Postennummer an. Dieses Feld ist nur zur internen Verwendung vorgesehen.;
-                           ENU=Specifies the entry number. This field is intended only for internal use.];
+                ToolTipML=[DEU=Gibt die Nummer des Postens an, die ihm bei seiner Erstellung aus der angegebenen Nummernserie zugewiesen wurde.;
+                           ENU=Specifies the number of the entry, as assigned from the specified number series when the entry was created.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Entry No.";
                 Visible=FALSE }
 
@@ -600,8 +617,8 @@
                 SourceExpr="Document Date" }
 
     { 37  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt die Rechnungsnummer an, sofern der Beleg diese Nummer enthält. Das Feld wird möglicherweise automatisch ausgefüllt.;
-                           ENU=Specifies the invoice number, if the document contains that number. The field may be filled automatically.];
+                ToolTipML=[DEU=Gibt die Belegnummer des vom Kreditor erhaltenen Originalbelegs an. Sie können entscheiden, ob die Belegnummer für die Buchung erforderlich oder optional ist. Standardmäßig ist sie erforderlich, damit dieser Beleg auf das Original verweist. Optionale Belegnummern verkürzen den Buchungsvorgang um einen Schritt. Wenn Sie die ursprüngliche Rechnung beispielsweise als PDF-Datei anhängen, müssen Sie die Belegnummer nicht unbedingt eingeben. Wenn Sie angeben möchten, ob Belegnummern erforderlich sind, aktivieren Sie im Fenster "Kreditoren && Einkauf Einr." die Option "Ext. Belegnr. erforderlich" oder deaktivieren Sie sie.;
+                           ENU=Specifies the document number of the original document you received from the vendor. You can require the document number for posting, or let it be optional. By default, it's required, so that this document references the original. Making document numbers optional removes a step from the posting process. For example, if you attach the original invoice as a PDF, you might not need to enter the document number. To specify whether document numbers are required, in the Purchases & Payables Setup window, select or clear the Ext. Doc. No. Mandatory field.];
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr="Vendor Invoice No." }
 
@@ -623,6 +640,7 @@
                            ENU=Link to Document];
                 ToolTipML=[DEU=Gibt den Speicherort der Datei an, die den Eingangsbeleg darstellt.;
                            ENU=Specifies the location of the file that represents the incoming document.];
+                ApplicationArea=#Advanced;
                 SourceExpr=URL;
                 Importance=Additional;
                 Visible=FALSE;
@@ -634,6 +652,7 @@
     { 140 ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Datenaustauschtyp an, der verwendet wird, um den Eingangsbeleg zu verarbeiten, wenn es ein elektronischer Beleg ist.;
                            ENU=Specifies the data exchange type that is used to process the incoming document when it is an electronic document.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Data Exchange Type";
                 Visible=FALSE;
                 Editable=IsDataExchTypeEditable }
@@ -670,42 +689,49 @@
     { 5   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt an, wann die eingehende Belegzeile erstellt wurde.;
                            ENU=Specifies when the incoming document line was created.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Created Date-Time";
                 Visible=FALSE }
 
     { 6   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Namen des Benutzers an, der die eingehende Belegzeile erstellt hat.;
                            ENU=Specifies the name of the user who created the incoming document line.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Created By User Name";
                 Visible=FALSE }
 
     { 8   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt an, wann der eingehende Beleg genehmigt wurde.;
                            ENU=Specifies when the incoming document was approved.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Released Date-Time";
                 Visible=FALSE }
 
     { 9   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Namen des Benutzers an, der den eingehenden Beleg genehmigt hat.;
                            ENU=Specifies the name of the user who approved the incoming document.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Released By User Name";
                 Visible=FALSE }
 
     { 10  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt an, wann die eingehende Belegzeile zuletzt geändert wurde.;
                            ENU=Specifies when the incoming document line was last modified.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Last Date-Time Modified";
                 Visible=FALSE }
 
     { 11  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Namen des Benutzers an, der die eingehende Belegzeile zuletzt geändert hat.;
                            ENU=Specifies the name of the user who last modified the incoming document line.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Last Modified By User Name";
                 Visible=FALSE }
 
     { 13  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt an, wann der zugehörige Beleg oder die Buch.-Blattzeile gebucht wurde.;
                            ENU=Specifies when the related document or journal line was posted.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Posted Date-Time";
                 Visible=FALSE }
 
@@ -724,6 +750,7 @@
     { 16  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt an, wann der Beleg oder die Buch.-Blattzeile, der/die mit dem eingehenden Beleg verknüpft ist, gebucht wurde.;
                            ENU=Specifies when the document or journal line that relates to the incoming document was posted.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Posting Date";
                 Visible=FALSE }
 
@@ -759,6 +786,7 @@
                 SystemPartID=Notes }
 
     { 20  ;1   ;Part      ;
+                ApplicationArea=#Advanced;
                 Visible=FALSE;
                 PartType=System;
                 SystemPartID=MyNotes }
@@ -774,7 +802,8 @@
     VAR
       IncomingDocumentsSetup@1001 : Record 131;
       AutomaticProcessingQst@1005 : TextConst 'DEU=Das Feld "Datenaustauschtyp" ist bei mindestens einem der ausgewählten eingehenden Belege ausgefüllt.\\Möchten Sie Dokumente wirklich manuell erstellen?;ENU=The Data Exchange Type field is filled on at least one of the selected Incoming Documents.\\Are you sure you want to create documents manually?';
-      CameraProvider@1008 : DotNet "'Microsoft.Dynamics.Nav.ClientExtensions, Version=10.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.Client.Capabilities.CameraProvider" WITHEVENTS RUNONCLIENT;
+      ClientTypeManagement@1015 : Codeunit 4;
+      CameraProvider@1008 : DotNet "'Microsoft.Dynamics.Nav.ClientExtensions, Version=11.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.Client.Capabilities.CameraProvider" WITHEVENTS RUNONCLIENT;
       HasCamera@1003 : Boolean;
       URL@1006 : Text;
       StatusStyleText@1004 : Text;
@@ -861,13 +890,13 @@
     BEGIN
       OpenApprovalEntriesExist := ApprovalsMgmt.HasOpenApprovalEntries(RECORDID);
       EnableReceiveFromOCR := WaitingToReceiveFromOCR;
-      OCRServiceIsEnabled := OCRIsEnabled;
-      ShowOCRSetup := NOT OCRServiceIsEnabled;
+      UpdateOCRSetupVisibility;
       CanCancelApprovalForRecord := ApprovalsMgmt.CanCancelApprovalForRecord(RECORDID);
       AutomaticCreationActionsAreEnabled := "Data Exchange Type" <> '';
     END;
 
     [Integration(TRUE,TRUE)]
+    [External]
     LOCAL PROCEDURE OnCloseIncomingDocumentsFromActions@3(VAR IncomingDocument@1000 : Record 130);
     BEGIN
     END;
@@ -883,6 +912,12 @@
         SETRANGE(Processed,FALSE);
         ShowAllDocsIsEnable := FALSE;
       END;
+    END;
+
+    LOCAL PROCEDURE UpdateOCRSetupVisibility@5();
+    BEGIN
+      OCRServiceIsEnabled := OCRIsEnabled;
+      ShowOCRSetup := NOT OCRServiceIsEnabled;
     END;
 
     EVENT CameraProvider@1008::PictureAvailable@11(PictureName@1001 : Text;PictureFilePath@1000 : Text);

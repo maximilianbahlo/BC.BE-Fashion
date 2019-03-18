@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -19,18 +19,14 @@
       MissingNodeErr@1013 : TextConst '@@@="%1=XML node name";DEU=Kann keinen XML-Knoten finden, der mit %1 übereinstimmt.;ENU=Cannot find an XML node that matches %1.';
       UnsupportedNodeTypeErr@1012 : TextConst '@@@="%1 = The type of XML node.";DEU=Sie haben einen Knoten vom Typ "%1" angegeben. Dieser Typ wird nicht unterstützt.;ENU=You have specified a node of type %1. This type is not supported.';
       RuleXPathTxt@1005 : TextConst '@@@={Locked};DEU="x:Rule[@xsi:type=""RuleCollection"" and @Mode=""Or""]/x:Rule[@xsi:type=""RuleCollection"" and @Mode=""And""]/x:Rule[@xsi:type=""ItemHasRegularExpressionMatch""]";ENU="x:Rule[@xsi:type=""RuleCollection"" and @Mode=""Or""]/x:Rule[@xsi:type=""RuleCollection"" and @Mode=""And""]/x:Rule[@xsi:type=""ItemHasRegularExpressionMatch""]"';
-      WebClientHttpsErr@1004 : TextConst '@@@="%1=product name";DEU=Das Add-In kann nicht eingerichtet werden, weil die %1-Serverinstanz nicht für die Verwendung von Secure Sockets Layer (SSL) konfiguriert ist.;ENU=Cannot set up the add-in because the %1 Server instance is not configured to use Secure Sockets Layer (SSL).';
+      WebClientHttpsErr@1004 : TextConst '@@@="%1=product name";DEU=Das Add-in kann nicht eingerichtet werden, weil die %1-Serverinstanz nicht für die Verwendung von Secure Sockets Layer (SSL) konfiguriert ist oder die Webclient-Basis-URL nicht in der Serverkonfiguration definiert ist.;ENU=Cannot set up the add-in because the %1 Server instance is not configured to use Secure Sockets Layer (SSL), or the Web Client Base URL is not defined in the server configuration.';
       MicrosoftTxt@1003 : TextConst 'DEU=Microsoft;ENU=Microsoft';
       PermissionManager@1007 : Codeunit 9002;
       NodeType@1021 : 'Version,ProviderName,DefaultLocale,DisplayName,Description,DesktopSourceLoc,TabletSourceLoc,PhoneSourceLoc,AppDomain,IconUrl,HighResolutionIconUrl';
       TestMode@1017 : Boolean;
-      IntelligentInfoAddinNameTxt@1006 : TextConst 'DEU=Kontaktinformationen;ENU=Contact Insights';
-      IntelligentInfoDescriptionTxt@1002 : TextConst 'DEU=Stellt Debitoren-/Kreditoreninformationen in einer Outlook-E-Mail zur Verfügung und ermöglicht das Erstellen und Senden von Belegen an den Kontakt.;ENU=Provides customer/vendor information in Outlook mail and enables creating and sending documents to the contact.';
-      HyperlinkAddinNameTxt@1001 : TextConst 'DEU=Belegansicht;ENU=Document View';
-      HyperlinkAddinDescriptionTxt@1000 : TextConst 'DEU=Stellt einen Link zu einem Unternehmensbeleg bereit, wenn die Belegnummer im Text der E-Mail-Nachricht enthalten ist.;ENU=Provides a link directly to a business document when the document number is included in the text of the email message.';
       BrandingFolderTxt@1008 : TextConst '@@@={Locked};DEU=ProjectMadeira/;ENU=ProjectMadeira/';
 
-    PROCEDURE DownloadManifestToClient@122(VAR NewOfficeAddin@1003 : Record 1610;FileName@1000 : Text) : Boolean;
+    PROCEDURE DownloadManifestToClient@1122(VAR NewOfficeAddin@1003 : Record 1610;FileName@1000 : Text) : Boolean;
     VAR
       FileManagement@1002 : Codeunit 419;
       ServerLocation@1001 : Text;
@@ -45,123 +41,95 @@
       EXIT(FileManagement.DownloadHandler(ServerLocation,'','','',FileName));
     END;
 
-    PROCEDURE SaveManifestToServer@21(VAR NewOfficeAddin@1004 : Record 1610) : Text;
+    PROCEDURE SaveManifestToServer@1021(VAR NewOfficeAddin@1004 : Record 1610) : Text;
     VAR
       TempBlob@1000 : TEMPORARY Record 99008535;
       FileManagement@1005 : Codeunit 419;
       FileOutStream@1001 : OutStream;
-      ManifestInStream@1003 : InStream;
       TempFileName@1002 : Text;
+      ManifestText@1006 : Text;
     BEGIN
-      GenerateManifest(NewOfficeAddin);
-      NewOfficeAddin.CALCFIELDS(Manifest);
-
+      GenerateManifest(NewOfficeAddin,ManifestText);
       TempBlob.Blob.CREATEOUTSTREAM(FileOutStream,TEXTENCODING::UTF8);
-      NewOfficeAddin.Manifest.CREATEINSTREAM(ManifestInStream,TEXTENCODING::UTF8);
-      COPYSTREAM(FileOutStream,ManifestInStream);
-
+      FileOutStream.WRITETEXT(ManifestText);
       TempFileName := FileManagement.ServerTempFileName('xml');
       FileManagement.BLOBExportToServerFile(TempBlob,TempFileName);
       EXIT(TempFileName);
     END;
 
-    PROCEDURE UploadDefaultManifest@5(VAR OfficeAddin@1005 : Record 1610;ManifestLocation@1000 : Text);
+    PROCEDURE UploadDefaultManifest@1005(VAR OfficeAddin@1005 : Record 1610;ManifestLocation@1000 : Text);
     VAR
       TempBlob@1003 : TEMPORARY Record 99008535;
       FileManagement@1004 : Codeunit 419;
       TempInStream@1001 : InStream;
       ManifestText@1006 : Text;
     BEGIN
-      TempBlob.INIT;
       FileManagement.BLOBImportFromServerFile(TempBlob,ManifestLocation);
-
       TempBlob.Blob.CREATEINSTREAM(TempInStream,TEXTENCODING::UTF8);
       TempInStream.READ(ManifestText);
       UploadDefaultManifestText(OfficeAddin,ManifestText);
     END;
 
-    PROCEDURE UploadDefaultManifestText@6(VAR OfficeAddin@1005 : Record 1610;ManifestText@1000 : Text);
-    VAR
-      ManifestOutStream@1002 : OutStream;
+    PROCEDURE UploadDefaultManifestText@1006(VAR OfficeAddin@1005 : Record 1610;ManifestText@1000 : Text);
     BEGIN
       WITH OfficeAddin DO BEGIN
-        CLEAR("Default Manifest");
-        "Default Manifest".CREATEOUTSTREAM(ManifestOutStream,TEXTENCODING::UTF8);
-        ManifestOutStream.WRITETEXT(ManifestText);
-
         // Set the AppID from the manifest
-        "Application ID" := GetAppID(OfficeAddin);
-
+        "Application ID" := GetAppID(ManifestText);
         IF ISNULLGUID("Application ID") THEN
           "Application ID" := CREATEGUID;
+        IF Name = '' THEN
+          Name := GetAppName(ManifestText);
+        IF Description = '' THEN
+          Description := GetAppDescription(ManifestText);
+        Version := GetAppVersion(ManifestText);
 
-        Version := GetAppVersion(OfficeAddin);
-
-        IF NOT MODIFY THEN
-          INSERT;
+        SetDefaultManifestText(ManifestText);
       END;
     END;
 
-    PROCEDURE CreateDefaultAddins@14();
-    VAR
-      IntelligentInfoManifest@1000 : Codeunit 1642;
-      HyperlinkManifest@1001 : Codeunit 1643;
-    BEGIN
-      CreateAddin(IntelligentInfoManifest.ManifestText,IntelligentInfoAddinNameTxt,
-        IntelligentInfoDescriptionTxt,CODEUNIT::"Intelligent Info Manifest");
-      CreateAddin(HyperlinkManifest.ManifestText,HyperlinkAddinNameTxt,
-        HyperlinkAddinDescriptionTxt,CODEUNIT::"Hyperlink Manifest");
-    END;
-
-    LOCAL PROCEDURE CreateAddin@16(ManifestText@1000 : Text;AddinName@1004 : Text[50];AddinDescription@1005 : Text[250];ManifestCodeunit@1003 : Integer);
-    VAR
-      OfficeAddin@1001 : Record 1610;
+    PROCEDURE CreateAddin@1016(VAR OfficeAddin@1002 : Record 1610;ManifestText@1000 : Text;AddinName@1004 : Text[50];AddinDescription@1005 : Text[250];AddinID@1001 : Text[50];ManifestCodeunit@1003 : Integer);
     BEGIN
       OfficeAddin.INIT;
-      UploadDefaultManifestText(OfficeAddin,ManifestText);
+      OfficeAddin."Application ID" := AddinID;
       OfficeAddin."Manifest Codeunit" := ManifestCodeunit;
       OfficeAddin.Name := AddinName;
       OfficeAddin.Description := AddinDescription;
-      OfficeAddin.MODIFY;
+      UploadDefaultManifestText(OfficeAddin,ManifestText);
+      OfficeAddin.INSERT(TRUE);
     END;
 
-    PROCEDURE GenerateManifest@23(VAR OfficeAddin@1000 : Record 1610);
+    PROCEDURE GenerateManifest@1023(OfficeAddin@1000 : Record 1610;VAR ManifestText@1001 : Text);
     BEGIN
       // Uses the current value of Manifest and updates XML nodes to reflect the current values
       VerifyHttps;
       IF OfficeAddin."Manifest Codeunit" <> 0 THEN
-        CODEUNIT.RUN(OfficeAddin."Manifest Codeunit",OfficeAddin)
-      ELSE
-        SetCommonManifestItems(OfficeAddin);
-    END;
-
-    PROCEDURE SetCommonManifestItems@11(VAR OfficeAddin@1000 : Record 1610);
-    VAR
-      Thread@1003 : DotNet "'mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Threading.Thread";
-    BEGIN
-      WITH OfficeAddin DO BEGIN
-        CALCFIELDS(Manifest,"Default Manifest");
-        CopyDefaultManifestToManifest(OfficeAddin); // Reset the manifest by overwriting with the default
-
-        // Set general metadata
-        SetNodeValue(OfficeAddin,Thread.CurrentThread.CurrentCulture.Name,NodeType::DefaultLocale,0);
-        SetNodeValue(OfficeAddin,MicrosoftTxt,NodeType::ProviderName,0);
-        SetNodeValue(OfficeAddin,GETURL(CLIENTTYPE::Web),NodeType::AppDomain,0);
-        SetNodeValue(OfficeAddin,GetAppName(OfficeAddin),NodeType::DisplayName,0);
-        SetNodeValue(OfficeAddin,XMLEncode(Description),NodeType::Description,0);
-        IF PermissionManager.SoftwareAsAService THEN BEGIN
-          SetNodeValue(OfficeAddin,GetImageUrl(BrandingFolderTxt + 'Dyn365_64x.png'),NodeType::IconUrl,0);
-          SetNodeValue(OfficeAddin,GetImageUrl(BrandingFolderTxt + 'Dyn365_80x.png'),NodeType::HighResolutionIconUrl,0);
-        END ELSE BEGIN
-          SetNodeValue(OfficeAddin,GetImageUrl('OfficeAddinLogo.png'),NodeType::IconUrl,0);
-          SetNodeValue(OfficeAddin,GetImageUrl('OfficeAddinLogoHigh.png'),NodeType::HighResolutionIconUrl,0);
-        END;
-
-        MODIFY;
+        OnGenerateManifest(OfficeAddin,ManifestText,OfficeAddin."Manifest Codeunit")
+      ELSE BEGIN
+        ManifestText := OfficeAddin.GetDefaultManifestText;
+        SetCommonManifestItems(ManifestText);
       END;
     END;
 
-    LOCAL PROCEDURE GetManifestNamespaceManager@20(XMLRootNode@1001 : DotNet "'System.Xml, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Xml.XmlNode";VAR XMLNamespaceManager@1000 : DotNet "'System.Xml, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Xml.XmlNamespaceManager");
+    PROCEDURE SetCommonManifestItems@1011(VAR ManifestText@1000 : Text);
+    VAR
+      Thread@1003 : DotNet "'mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Threading.Thread";
+    BEGIN
+      // Set general metadata
+      SetNodeValue(ManifestText,Thread.CurrentThread.CurrentCulture.Name,NodeType::DefaultLocale,0);
+      SetNodeValue(ManifestText,MicrosoftTxt,NodeType::ProviderName,0);
+      SetNodeValue(ManifestText,GETURL(CLIENTTYPE::Web),NodeType::AppDomain,0);
+      SetNodeValue(ManifestText,GetAppName(ManifestText),NodeType::DisplayName,0);
+      SetNodeValue(ManifestText,XMLEncode(GetAppDescription(ManifestText)),NodeType::Description,0);
+      IF PermissionManager.SoftwareAsAService THEN BEGIN
+        SetNodeValue(ManifestText,GetImageUrl(BrandingFolderTxt + 'Dyn365_64x.png'),NodeType::IconUrl,0);
+        SetNodeValue(ManifestText,GetImageUrl(BrandingFolderTxt + 'Dyn365_80x.png'),NodeType::HighResolutionIconUrl,0);
+      END ELSE BEGIN
+        SetNodeValue(ManifestText,GetImageUrl('OfficeAddinLogo.png'),NodeType::IconUrl,0);
+        SetNodeValue(ManifestText,GetImageUrl('OfficeAddinLogoHigh.png'),NodeType::HighResolutionIconUrl,0);
+      END;
+    END;
+
+    LOCAL PROCEDURE GetManifestNamespaceManager@1020(XMLRootNode@1001 : DotNet "'System.Xml, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Xml.XmlNode";VAR XMLNamespaceManager@1000 : DotNet "'System.Xml, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Xml.XmlNamespaceManager");
     VAR
       XMLDomManagement@1002 : Codeunit 6224;
     BEGIN
@@ -172,253 +140,193 @@
       XMLNamespaceManager.AddNamespace('vOverrides','http://schemas.microsoft.com/office/mailappversionoverrides');
     END;
 
-    PROCEDURE SetNodeValue@19(VAR OfficeAddIn@1000 : Record 1610;Value@1009 : Variant;Node@1008 : Option;FormType@1007 : 'ItemRead,ItemEdit');
+    PROCEDURE SetNodeValue@1019(VAR ManifestText@1000 : Text;Value@1009 : Variant;Node@1008 : Option;FormType@1007 : 'ItemRead,ItemEdit');
     VAR
       XMLDomManagement@1006 : Codeunit 6224;
-      ManifestInStream@1005 : InStream;
-      ManifestOutStream@1010 : OutStream;
       XMLRootNode@1004 : DotNet "'System.Xml, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Xml.XmlNode";
       XMLFoundNodes@1003 : DotNet "'System.Xml, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Xml.XmlNodeList";
       XMLNamespaceMgr@1002 : DotNet "'System.Xml, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Xml.XmlNamespaceManager";
     BEGIN
-      WITH OfficeAddIn DO BEGIN
-        CALCFIELDS(Manifest);
-        Manifest.CREATEINSTREAM(ManifestInStream,TEXTENCODING::UTF8);
+      XMLDomManagement.LoadXMLNodeFromText(ManifestText,XMLRootNode);
+      GetManifestNamespaceManager(XMLRootNode,XMLNamespaceMgr);
 
-        XMLDomManagement.LoadXMLNodeFromInStream(ManifestInStream,XMLRootNode);
-        GetManifestNamespaceManager(XMLRootNode,XMLNamespaceMgr);
-
-        CASE Node OF
-          NodeType::DefaultLocale:
-            BEGIN
-              IF NOT XMLDomManagement.FindNodesWithNamespaceManager(XMLRootNode,'x:DefaultLocale',XMLNamespaceMgr,XMLFoundNodes) THEN
-                ERROR(MissingNodeErr,FORMAT(Node));
-              XMLFoundNodes.Item(0).InnerText := FORMAT(Value);
-            END;
-          NodeType::Description:
-            BEGIN
-              IF NOT XMLDomManagement.FindNodesWithNamespaceManager(XMLRootNode,'x:Description',XMLNamespaceMgr,XMLFoundNodes) THEN
-                ERROR(MissingNodeErr,FORMAT(Node));
-              XMLFoundNodes.Item(0).Attributes.ItemOf('DefaultValue').Value := FORMAT(Value);
-            END;
-          NodeType::DisplayName:
-            BEGIN
-              IF NOT XMLDomManagement.FindNodesWithNamespaceManager(XMLRootNode,'x:DisplayName',XMLNamespaceMgr,XMLFoundNodes) THEN
-                ERROR(MissingNodeErr,FORMAT(Node));
-              XMLFoundNodes.Item(0).Attributes.ItemOf('DefaultValue').Value := FORMAT(Value);
-            END;
-          NodeType::IconUrl:
-            BEGIN
-              IF NOT XMLDomManagement.FindNodesWithNamespaceManager(XMLRootNode,'x:IconUrl',XMLNamespaceMgr,XMLFoundNodes) THEN
-                ERROR(MissingNodeErr,FORMAT(Node));
-              XMLFoundNodes.Item(0).Attributes.ItemOf('DefaultValue').Value := FORMAT(Value);
-            END;
-          NodeType::HighResolutionIconUrl:
-            BEGIN
-              IF NOT XMLDomManagement.FindNodesWithNamespaceManager(XMLRootNode,'x:HighResolutionIconUrl',XMLNamespaceMgr,XMLFoundNodes) THEN
-                ERROR(MissingNodeErr,FORMAT(Node));
-              XMLFoundNodes.Item(0).Attributes.ItemOf('DefaultValue').Value := FORMAT(Value);
-            END;
-          NodeType::ProviderName:
-            BEGIN
-              IF NOT XMLDomManagement.FindNodesWithNamespaceManager(XMLRootNode,'x:ProviderName',XMLNamespaceMgr,XMLFoundNodes) THEN
-                ERROR(MissingNodeErr,FORMAT(Node));
-              XMLFoundNodes.Item(0).InnerText := FORMAT(Value);
-            END;
-          NodeType::Version:
-            BEGIN
-              IF NOT XMLDomManagement.FindNodesWithNamespaceManager(XMLRootNode,'x:Version',XMLNamespaceMgr,XMLFoundNodes) THEN
-                ERROR(MissingNodeErr,FORMAT(Node));
-              XMLFoundNodes.Item(0).InnerText := FORMAT(Value);
-            END;
-          NodeType::DesktopSourceLoc:
-            BEGIN
-              IF NOT XMLDomManagement.FindNodesWithNamespaceManager(
-                   XMLRootNode,STRSUBSTNO('x:FormSettings/x:Form[@xsi:type="%1"]/x:DesktopSettings/x:SourceLocation',FormType),
-                   XMLNamespaceMgr,XMLFoundNodes)
-              THEN
-                ERROR(MissingNodeErr,FORMAT(Node));
-              XMLFoundNodes.Item(0).Attributes.ItemOf('DefaultValue').Value := FORMAT(Value);
-            END;
-          NodeType::PhoneSourceLoc:
-            BEGIN
-              IF NOT XMLDomManagement.FindNodesWithNamespaceManager(
-                   XMLRootNode,STRSUBSTNO('x:FormSettings/x:Form[@xsi:type="%1"]/x:PhoneSettings/x:SourceLocation',FormType),
-                   XMLNamespaceMgr,XMLFoundNodes)
-              THEN
-                ERROR(MissingNodeErr,FORMAT(Node));
-              XMLFoundNodes.Item(0).Attributes.ItemOf('DefaultValue').Value := STRSUBSTNO('%1&isphone=1',FORMAT(Value));
-            END;
-          NodeType::TabletSourceLoc:
-            BEGIN
-              IF NOT XMLDomManagement.FindNodesWithNamespaceManager(
-                   XMLRootNode,STRSUBSTNO('x:FormSettings/x:Form[@xsi:type="%1"]/x:TabletSettings/x:SourceLocation',FormType),
-                   XMLNamespaceMgr,XMLFoundNodes)
-              THEN
-                ERROR(MissingNodeErr,FORMAT(Node));
-              XMLFoundNodes.Item(0).Attributes.ItemOf('DefaultValue').Value := FORMAT(Value);
-            END;
-          NodeType::AppDomain:
-            BEGIN
-              IF NOT XMLDomManagement.FindNodesWithNamespaceManager(
-                   XMLRootNode,'x:AppDomains/x:AppDomain',XMLNamespaceMgr,XMLFoundNodes)
-              THEN
-                ERROR(MissingNodeErr,FORMAT(Node));
-              XMLFoundNodes.Item(0).InnerText := FORMAT(Value);
-            END;
-          ELSE
-            ERROR(STRSUBSTNO(UnsupportedNodeTypeErr,Node));
-        END;
-
-        // Need to clear the blob here, otherwise the OutStream may have extra data at the end.
-        CLEAR(Manifest);
-        Manifest.CREATEOUTSTREAM(ManifestOutStream,TEXTENCODING::UTF8);
-        XMLDomManagement.SaveXMLDocumentToOutStream(ManifestOutStream,XMLRootNode);
-        MODIFY;
+      CASE Node OF
+        NodeType::DefaultLocale:
+          BEGIN
+            IF NOT XMLDomManagement.FindNodesWithNamespaceManager(XMLRootNode,'x:DefaultLocale',XMLNamespaceMgr,XMLFoundNodes) THEN
+              ERROR(MissingNodeErr,FORMAT(Node));
+            XMLFoundNodes.Item(0).InnerText := FORMAT(Value);
+          END;
+        NodeType::Description:
+          BEGIN
+            IF NOT XMLDomManagement.FindNodesWithNamespaceManager(XMLRootNode,'x:Description',XMLNamespaceMgr,XMLFoundNodes) THEN
+              ERROR(MissingNodeErr,FORMAT(Node));
+            XMLFoundNodes.Item(0).Attributes.ItemOf('DefaultValue').Value := FORMAT(Value);
+          END;
+        NodeType::DisplayName:
+          BEGIN
+            IF NOT XMLDomManagement.FindNodesWithNamespaceManager(XMLRootNode,'x:DisplayName',XMLNamespaceMgr,XMLFoundNodes) THEN
+              ERROR(MissingNodeErr,FORMAT(Node));
+            XMLFoundNodes.Item(0).Attributes.ItemOf('DefaultValue').Value := FORMAT(Value);
+          END;
+        NodeType::IconUrl:
+          BEGIN
+            IF NOT XMLDomManagement.FindNodesWithNamespaceManager(XMLRootNode,'x:IconUrl',XMLNamespaceMgr,XMLFoundNodes) THEN
+              ERROR(MissingNodeErr,FORMAT(Node));
+            XMLFoundNodes.Item(0).Attributes.ItemOf('DefaultValue').Value := FORMAT(Value);
+          END;
+        NodeType::HighResolutionIconUrl:
+          BEGIN
+            IF NOT XMLDomManagement.FindNodesWithNamespaceManager(XMLRootNode,'x:HighResolutionIconUrl',XMLNamespaceMgr,XMLFoundNodes) THEN
+              ERROR(MissingNodeErr,FORMAT(Node));
+            XMLFoundNodes.Item(0).Attributes.ItemOf('DefaultValue').Value := FORMAT(Value);
+          END;
+        NodeType::ProviderName:
+          BEGIN
+            IF NOT XMLDomManagement.FindNodesWithNamespaceManager(XMLRootNode,'x:ProviderName',XMLNamespaceMgr,XMLFoundNodes) THEN
+              ERROR(MissingNodeErr,FORMAT(Node));
+            XMLFoundNodes.Item(0).InnerText := FORMAT(Value);
+          END;
+        NodeType::Version:
+          BEGIN
+            IF NOT XMLDomManagement.FindNodesWithNamespaceManager(XMLRootNode,'x:Version',XMLNamespaceMgr,XMLFoundNodes) THEN
+              ERROR(MissingNodeErr,FORMAT(Node));
+            XMLFoundNodes.Item(0).InnerText := FORMAT(Value);
+          END;
+        NodeType::DesktopSourceLoc:
+          BEGIN
+            IF NOT XMLDomManagement.FindNodesWithNamespaceManager(
+                 XMLRootNode,STRSUBSTNO('x:FormSettings/x:Form[@xsi:type="%1"]/x:DesktopSettings/x:SourceLocation',FormType),
+                 XMLNamespaceMgr,XMLFoundNodes)
+            THEN
+              ERROR(MissingNodeErr,FORMAT(Node));
+            XMLFoundNodes.Item(0).Attributes.ItemOf('DefaultValue').Value := FORMAT(Value);
+          END;
+        NodeType::PhoneSourceLoc:
+          BEGIN
+            IF NOT XMLDomManagement.FindNodesWithNamespaceManager(
+                 XMLRootNode,STRSUBSTNO('x:FormSettings/x:Form[@xsi:type="%1"]/x:PhoneSettings/x:SourceLocation',FormType),
+                 XMLNamespaceMgr,XMLFoundNodes)
+            THEN
+              ERROR(MissingNodeErr,FORMAT(Node));
+            XMLFoundNodes.Item(0).Attributes.ItemOf('DefaultValue').Value := STRSUBSTNO('%1&isphone=1',FORMAT(Value));
+          END;
+        NodeType::TabletSourceLoc:
+          BEGIN
+            IF NOT XMLDomManagement.FindNodesWithNamespaceManager(
+                 XMLRootNode,STRSUBSTNO('x:FormSettings/x:Form[@xsi:type="%1"]/x:TabletSettings/x:SourceLocation',FormType),
+                 XMLNamespaceMgr,XMLFoundNodes)
+            THEN
+              ERROR(MissingNodeErr,FORMAT(Node));
+            XMLFoundNodes.Item(0).Attributes.ItemOf('DefaultValue').Value := FORMAT(Value);
+          END;
+        NodeType::AppDomain:
+          BEGIN
+            IF NOT XMLDomManagement.FindNodesWithNamespaceManager(
+                 XMLRootNode,'x:AppDomains/x:AppDomain',XMLNamespaceMgr,XMLFoundNodes)
+            THEN
+              ERROR(MissingNodeErr,FORMAT(Node));
+            XMLFoundNodes.Item(0).InnerText := FORMAT(Value);
+          END;
+        ELSE
+          ERROR(STRSUBSTNO(UnsupportedNodeTypeErr,Node));
       END;
+
+      ReadXMLDocToText(XMLRootNode,ManifestText);
     END;
 
-    PROCEDURE SetNodeResource@8(VAR OfficeAddIn@1000 : Record 1610;Id@1001 : Text[32];Value@1009 : Text;Type@1007 : 'Image,Url,ShortString,LongString');
+    [Internal]
+    PROCEDURE SetNodeResource@1008(VAR ManifestText@1000 : Text;Id@1001 : Text[32];Value@1009 : Text;Type@1007 : 'Image,Url,ShortString,LongString');
     VAR
       XMLDomManagement@1006 : Codeunit 6224;
-      ManifestInStream@1005 : InStream;
-      ManifestOutStream@1010 : OutStream;
       XMLRootNode@1004 : DotNet "'System.Xml, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Xml.XmlNode";
       XMLFoundNodes@1003 : DotNet "'System.Xml, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Xml.XmlNodeList";
       XMLNamespaceMgr@1002 : DotNet "'System.Xml, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Xml.XmlNamespaceManager";
-      OfficeHostType@1011 : DotNet "'Microsoft.Dynamics.Nav.ClientExtensions, Version=10.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.Client.Hosts.OfficeHostType";
       NodeLocation@1008 : Text;
     BEGIN
-      WITH OfficeAddIn DO BEGIN
-        CALCFIELDS(Manifest);
-        Manifest.CREATEINSTREAM(ManifestInStream,TEXTENCODING::UTF8);
-
-        XMLDomManagement.LoadXMLNodeFromInStream(ManifestInStream,XMLRootNode);
-        GetManifestNamespaceManager(XMLRootNode,XMLNamespaceMgr);
-        NodeLocation := 'vOverrides:VersionOverrides/x:Resources/%1[@id="%2"]';
-        CASE Type OF
-          Type::Image:
-            BEGIN
-              NodeLocation := STRSUBSTNO(NodeLocation,'bt:Images/bt:Image',Id);
-              Value := GetImageUrl(Value);
-            END;
-          Type::Url:
-            BEGIN
-              NodeLocation := STRSUBSTNO(NodeLocation,'bt:Urls/bt:Url',Id);
-              Value := ConstructURL(OfficeHostType.OutlookTaskPane,Value,Version);
-            END;
-          Type::ShortString:
-            BEGIN
-              NodeLocation := STRSUBSTNO(NodeLocation,'bt:ShortStrings/bt:String',Id);
-              Value := XMLEncode(Value);
-            END;
-          Type::LongString:
-            BEGIN
-              NodeLocation := STRSUBSTNO(NodeLocation,'bt:LongStrings/bt:String',Id);
-              Value := XMLEncode(Value);
-            END;
-          ELSE
-            ERROR(STRSUBSTNO(UnsupportedNodeTypeErr,Type));
-        END;
-
-        IF NOT XMLDomManagement.FindNodesWithNamespaceManager(XMLRootNode,NodeLocation,XMLNamespaceMgr,XMLFoundNodes) THEN
-          ERROR(MissingNodeErr,NodeLocation);
-
-        XMLFoundNodes.Item(0).Attributes.ItemOf('DefaultValue').Value := Value;
-
-        // Need to clear the blob here, otherwise the OutStream may have extra data at the end.
-        CLEAR(Manifest);
-        Manifest.CREATEOUTSTREAM(ManifestOutStream,TEXTENCODING::UTF8);
-        XMLDomManagement.SaveXMLDocumentToOutStream(ManifestOutStream,XMLRootNode);
-        MODIFY;
+      XMLDomManagement.LoadXMLNodeFromText(ManifestText,XMLRootNode);
+      GetManifestNamespaceManager(XMLRootNode,XMLNamespaceMgr);
+      NodeLocation := 'vOverrides:VersionOverrides/x:Resources/%1[@id="%2"]';
+      CASE Type OF
+        Type::Image:
+          BEGIN
+            NodeLocation := STRSUBSTNO(NodeLocation,'bt:Images/bt:Image',Id);
+            Value := GetImageUrl(Value);
+          END;
+        Type::Url:
+          NodeLocation := STRSUBSTNO(NodeLocation,'bt:Urls/bt:Url',Id);
+        Type::ShortString:
+          NodeLocation := STRSUBSTNO(NodeLocation,'bt:ShortStrings/bt:String',Id);
+        Type::LongString:
+          NodeLocation := STRSUBSTNO(NodeLocation,'bt:LongStrings/bt:String',Id);
+        ELSE
+          ERROR(STRSUBSTNO(UnsupportedNodeTypeErr,Type));
       END;
+
+      IF NOT XMLDomManagement.FindNodesWithNamespaceManager(XMLRootNode,NodeLocation,XMLNamespaceMgr,XMLFoundNodes) THEN
+        EXIT; // Don't throw error in the case of a customized manifest that doesn't include the proper namespace naming convention.
+
+      XMLFoundNodes.Item(0).Attributes.ItemOf('DefaultValue').Value := Value;
+      ReadXMLDocToText(XMLRootNode,ManifestText);
     END;
 
-    PROCEDURE RemovePrefix@17(VAR OfficeAddin@1000 : Record 1610);
+    LOCAL PROCEDURE ReadXMLDocToText@1029(XMLRootNode@1000 : DotNet "'System.Xml, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Xml.XmlNode";VAR ManifestText@1001 : Text);
     VAR
-      XMLDomManagement@1006 : Codeunit 6224;
-      ManifestInStream@1005 : InStream;
-      ManifestOutStream@1010 : OutStream;
-      XMLRootNode@1004 : DotNet "'System.Xml, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Xml.XmlNode";
-      InnerText@1001 : DotNet "'mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.String";
-      ManifestText@1002 : Text;
+      TempBlob@1004 : Record 99008535;
+      XMLDomManagement@1005 : Codeunit 6224;
+      ManifestInStream@1003 : InStream;
+      ManifestOutStream@1002 : OutStream;
     BEGIN
-      WITH OfficeAddin DO BEGIN
-        CALCFIELDS(Manifest);
-        Manifest.CREATEINSTREAM(ManifestInStream,TEXTENCODING::UTF8);
-        XMLDomManagement.LoadXMLNodeFromInStream(ManifestInStream,XMLRootNode);
-
-        InnerText := XMLRootNode.OwnerDocument.InnerXml;
-        InnerText := InnerText.Replace('vOverrides:','');
-        InnerText := InnerText.Replace(':vOverrides','');
-        ManifestText := InnerText;
-
-        CLEAR(Manifest);
-        Manifest.CREATEOUTSTREAM(ManifestOutStream,TEXTENCODING::UTF8);
-        ManifestOutStream.WRITETEXT(ManifestText);
-        MODIFY;
-      END;
-
-      RestructureManifest(OfficeAddin);
+      TempBlob.Blob.CREATEOUTSTREAM(ManifestOutStream,TEXTENCODING::UTF8);
+      XMLDomManagement.SaveXMLDocumentToOutStream(ManifestOutStream,XMLRootNode);
+      TempBlob.Blob.CREATEINSTREAM(ManifestInStream,TEXTENCODING::UTF8);
+      ManifestInStream.READ(ManifestText);
     END;
 
-    PROCEDURE RemoveAddInTriggersFromManifest@44(VAR OfficeAddin@1001 : Record 1610);
+    [Internal]
+    PROCEDURE RemovePrefix@1017(VAR ManifestText@1000 : Text);
+    VAR
+      InnerText@1001 : DotNet "'mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.String";
+    BEGIN
+      InnerText := ManifestText;
+      InnerText := InnerText.Replace('vOverrides:','');
+      InnerText := InnerText.Replace(':vOverrides','');
+      ManifestText := InnerText;
+    END;
+
+    [Internal]
+    PROCEDURE RemoveAddInTriggersFromManifest@1044(VAR ManifestText@1001 : Text);
     VAR
       XMLDomManagement@1008 : Codeunit 6224;
-      ManifestInStream@1007 : InStream;
-      ManifestOutStream@1006 : OutStream;
       XMLNode@1000 : DotNet "'System.Xml, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Xml.XmlNode";
       XMLRootNode@1005 : DotNet "'System.Xml, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Xml.XmlNode";
       XMLFoundNodes@1004 : DotNet "'System.Xml, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Xml.XmlNodeList";
       XMLNamespaceMgr@1003 : DotNet "'System.Xml, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Xml.XmlNamespaceManager";
     BEGIN
-      WITH OfficeAddin DO BEGIN
-        CALCFIELDS(Manifest);
-        Manifest.CREATEINSTREAM(ManifestInStream,TEXTENCODING::UTF8);
+      XMLDomManagement.LoadXMLNodeFromText(ManifestText,XMLRootNode);
+      GetManifestNamespaceManager(XMLRootNode,XMLNamespaceMgr);
 
-        XMLDomManagement.LoadXMLNodeFromInStream(ManifestInStream,XMLRootNode);
-        GetManifestNamespaceManager(XMLRootNode,XMLNamespaceMgr);
+      // Find the nodes that trigger the add-in and remove them all
+      XMLDomManagement.FindNodesWithNamespaceManager(
+        XMLRootNode,
+        RuleXPathTxt,
+        XMLNamespaceMgr,XMLFoundNodes);
 
-        // Find the nodes that trigger the add-in and remove them all
-        XMLDomManagement.FindNodesWithNamespaceManager(
-          XMLRootNode,
-          RuleXPathTxt,
-          XMLNamespaceMgr,XMLFoundNodes);
+      FOREACH XMLNode IN XMLFoundNodes DO
+        XMLNode.ParentNode.RemoveChild(XMLNode);
 
-        FOREACH XMLNode IN XMLFoundNodes DO
-          XMLNode.ParentNode.RemoveChild(XMLNode);
-
-        // Need to clear the blob here, otherwise the OutStream may have extra data at the end.
-        CLEAR(Manifest);
-        Manifest.CREATEOUTSTREAM(ManifestOutStream,TEXTENCODING::UTF8);
-        XMLDomManagement.SaveXMLDocumentToOutStream(ManifestOutStream,XMLRootNode);
-        MODIFY;
-      END;
+      ReadXMLDocToText(XMLRootNode,ManifestText);
     END;
 
-    LOCAL PROCEDURE CopyDefaultManifestToManifest@2(VAR OfficeAddIn@1002 : Record 1610);
-    VAR
-      DefaultManifestInStream@1000 : InStream;
-      ManifestOutStream@1001 : OutStream;
+    [Internal]
+    PROCEDURE SetSourceLocationNodes@1018(VAR ManifestText@1001 : Text;URL@1000 : Text;FormType@1002 : 'ItemRead,ItemEdit');
     BEGIN
-      WITH OfficeAddIn DO BEGIN
-        CALCFIELDS(Manifest,"Default Manifest");
-        "Default Manifest".CREATEINSTREAM(DefaultManifestInStream,TEXTENCODING::UTF8);
-        CLEAR(Manifest);
-        Manifest.CREATEOUTSTREAM(ManifestOutStream,TEXTENCODING::UTF8);
-        COPYSTREAM(ManifestOutStream,DefaultManifestInStream);
-        MODIFY;
-      END;
+      SetNodeValue(ManifestText,URL,NodeType::DesktopSourceLoc,FormType);
+      SetNodeValue(ManifestText,URL,NodeType::PhoneSourceLoc,FormType);
+      SetNodeValue(ManifestText,URL,NodeType::TabletSourceLoc,FormType);
     END;
 
-    PROCEDURE SetSourceLocationNodes@18(VAR OfficeAddin@1001 : Record 1610;URL@1000 : Text;FormType@1002 : 'ItemRead,ItemEdit');
-    BEGIN
-      SetNodeValue(OfficeAddin,URL,NodeType::DesktopSourceLoc,FormType);
-      SetNodeValue(OfficeAddin,URL,NodeType::PhoneSourceLoc,FormType);
-      SetNodeValue(OfficeAddin,URL,NodeType::TabletSourceLoc,FormType);
-    END;
-
-    PROCEDURE ConstructURL@1(HostType@1001 : Text;Command@1003 : Text;Version@1000 : Text) BaseURL : Text;
+    PROCEDURE ConstructURL@1001(HostType@1001 : Text;Command@1003 : Text;Version@1000 : Text) BaseURL : Text;
     VAR
       CompanyQueryPos@1002 : Integer;
     BEGIN
@@ -438,20 +346,16 @@
         BaseURL := BaseURL + '&Version=' + Version;
     END;
 
-    PROCEDURE AddRegExRuleNode@46(VAR OfficeAddin@1002 : Record 1610;RegExName@1000 : Text;RegExText@1001 : Text);
+    [Internal]
+    PROCEDURE AddRegExRuleNode@1046(VAR ManifestText@1002 : Text;RegExName@1000 : Text;RegExText@1001 : Text);
     VAR
       XMLDomManagement@1010 : Codeunit 6224;
-      ManifestInStream@1009 : InStream;
-      ManifestOutStream@1008 : OutStream;
       XMLRootNode@1007 : DotNet "'System.Xml, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Xml.XmlNode";
       XMLRuleNode@1006 : DotNet "'System.Xml, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Xml.XmlNode";
       XMLFoundNodes@1005 : DotNet "'System.Xml, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Xml.XmlNodeList";
       XMLNamespaceMgr@1004 : DotNet "'System.Xml, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Xml.XmlNamespaceManager";
     BEGIN
-      OfficeAddin.CALCFIELDS(Manifest);
-      OfficeAddin.Manifest.CREATEINSTREAM(ManifestInStream,TEXTENCODING::UTF8);
-
-      XMLDomManagement.LoadXMLNodeFromInStream(ManifestInStream,XMLRootNode);
+      XMLDomManagement.LoadXMLNodeFromText(ManifestText,XMLRootNode);
       GetManifestNamespaceManager(XMLRootNode,XMLNamespaceMgr);
 
       XMLDomManagement.FindNodesWithNamespaceManager(
@@ -468,14 +372,11 @@
       XMLDomManagement.AddAttribute(XMLRuleNode,'IgnoreCase','true');
       XMLFoundNodes.Item(0).AppendChild(XMLRuleNode);
 
-      // Need to clear the blob here, otherwise the OutStream may have extra data at the end.
-      CLEAR(OfficeAddin.Manifest);
-      OfficeAddin.Manifest.CREATEOUTSTREAM(ManifestOutStream,TEXTENCODING::UTF8);
-      XMLDomManagement.SaveXMLDocumentToOutStream(ManifestOutStream,XMLRootNode);
-      OfficeAddin.MODIFY;
+      ReadXMLDocToText(XMLRootNode,ManifestText);
     END;
 
-    PROCEDURE GetImageUrl@13(ImageName@1001 : Text) : Text;
+    [Internal]
+    PROCEDURE GetImageUrl@1013(ImageName@1001 : Text) : Text;
     VAR
       BaseUrl@1000 : Text;
     BEGIN
@@ -486,57 +387,56 @@
       EXIT(STRSUBSTNO('%1/Resources/Images/%2',BaseUrl,ImageName));
     END;
 
-    PROCEDURE GetAppID@36(OfficeAddIn@1005 : Record 1610) : Text;
+    [Internal]
+    PROCEDURE GetAppID@1036(ManifestText@1005 : Text) : Text;
     VAR
       XMLFoundNodes@1001 : DotNet "'System.Xml, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Xml.XmlNodeList";
     BEGIN
-      GetXmlNodes(OfficeAddIn,XMLFoundNodes,'x:Id');
+      GetXmlNodes(ManifestText,XMLFoundNodes,'x:Id');
       EXIT(XMLFoundNodes.Item(0).InnerText)
     END;
 
-    PROCEDURE GetAppName@39(OfficeAddIn@1005 : Record 1610) : Text[50];
+    [Internal]
+    PROCEDURE GetAppName@1039(ManifestText@1005 : Text) : Text[50];
     VAR
       XMLFoundNodes@1001 : DotNet "'System.Xml, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Xml.XmlNodeList";
     BEGIN
-      GetXmlNodes(OfficeAddIn,XMLFoundNodes,'x:DisplayName');
+      GetXmlNodes(ManifestText,XMLFoundNodes,'x:DisplayName');
       EXIT(XMLFoundNodes.Item(0).Attributes.ItemOf('DefaultValue').Value)
     END;
 
-    PROCEDURE GetAppDescription@40(OfficeAddIn@1005 : Record 1610) : Text[250];
+    [Internal]
+    PROCEDURE GetAppDescription@1040(ManifestText@1005 : Text) : Text[250];
     VAR
       XMLFoundNodes@1001 : DotNet "'System.Xml, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Xml.XmlNodeList";
     BEGIN
-      GetXmlNodes(OfficeAddIn,XMLFoundNodes,'x:Description');
+      GetXmlNodes(ManifestText,XMLFoundNodes,'x:Description');
       EXIT(XMLFoundNodes.Item(0).Attributes.ItemOf('DefaultValue').Value)
     END;
 
-    PROCEDURE GetAppVersion@3(OfficeAddIn@1005 : Record 1610) : Text[20];
+    [Internal]
+    PROCEDURE GetAppVersion@1003(ManifestText@1005 : Text) : Text[20];
     VAR
       XMLFoundNodes@1001 : DotNet "'System.Xml, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Xml.XmlNodeList";
     BEGIN
-      GetXmlNodes(OfficeAddIn,XMLFoundNodes,'x:Version');
+      GetXmlNodes(ManifestText,XMLFoundNodes,'x:Version');
       EXIT(XMLFoundNodes.Item(0).InnerText)
     END;
 
-    LOCAL PROCEDURE GetXmlNodes@4(OfficeAddin@1006 : Record 1610;VAR XMLFoundNodes@1002 : DotNet "'System.Xml, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Xml.XmlNodeList";NodeName@1000 : Text);
+    LOCAL PROCEDURE GetXmlNodes@1004(ManifestText@1006 : Text;VAR XMLFoundNodes@1002 : DotNet "'System.Xml, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Xml.XmlNodeList";NodeName@1000 : Text);
     VAR
       XMLDomManagement@1005 : Codeunit 6224;
-      ManifestInStream@1004 : InStream;
       XMLRootNode@1003 : DotNet "'System.Xml, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Xml.XmlNode";
       XMLNamespaceMgr@1001 : DotNet "'System.Xml, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Xml.XmlNamespaceManager";
     BEGIN
-      WITH OfficeAddin DO BEGIN
-        "Default Manifest".CREATEINSTREAM(ManifestInStream,TEXTENCODING::UTF8);
+      XMLDomManagement.LoadXMLNodeFromText(ManifestText,XMLRootNode);
+      GetManifestNamespaceManager(XMLRootNode,XMLNamespaceMgr);
 
-        XMLDomManagement.LoadXMLNodeFromInStream(ManifestInStream,XMLRootNode);
-        GetManifestNamespaceManager(XMLRootNode,XMLNamespaceMgr);
-
-        IF NOT XMLDomManagement.FindNodesWithNamespaceManager(XMLRootNode,NodeName,XMLNamespaceMgr,XMLFoundNodes) THEN
-          ERROR(MissingNodeErr,NodeName);
-      END;
+      IF NOT XMLDomManagement.FindNodesWithNamespaceManager(XMLRootNode,NodeName,XMLNamespaceMgr,XMLFoundNodes) THEN
+        ERROR(MissingNodeErr,NodeName);
     END;
 
-    LOCAL PROCEDURE VerifyHttps@9();
+    LOCAL PROCEDURE VerifyHttps@1009();
     VAR
       WebClientUrl@1000 : Text;
     BEGIN
@@ -545,33 +445,63 @@
         ERROR(STRSUBSTNO(WebClientHttpsErr,PRODUCTNAME.SHORT));
     END;
 
-    LOCAL PROCEDURE RestructureManifest@12(VAR OfficeAddin@1000 : Record 1610);
-    VAR
-      XMLDomManagement@1002 : Codeunit 6224;
-      XMLRootNode@1001 : DotNet "'System.Xml, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Xml.XmlNode";
-      ManifestInStream@1003 : InStream;
-      ManifestOutStream@1004 : OutStream;
-    BEGIN
-      OfficeAddin.CALCFIELDS(Manifest);
-      OfficeAddin.Manifest.CREATEINSTREAM(ManifestInStream,TEXTENCODING::UTF8);
-      OfficeAddin.Manifest.CREATEOUTSTREAM(ManifestOutStream,TEXTENCODING::UTF8);
-      XMLDomManagement.LoadXMLNodeFromInStream(ManifestInStream,XMLRootNode);
-      CLEAR(OfficeAddin.Manifest);
-      XMLDomManagement.SaveXMLDocumentToOutStream(ManifestOutStream,XMLRootNode);
-      OfficeAddin.MODIFY;
-    END;
-
-    PROCEDURE SetTestMode@10(NewTestMode@1000 : Boolean);
+    [External]
+    PROCEDURE SetTestMode@1010(NewTestMode@1000 : Boolean);
     BEGIN
       TestMode := NewTestMode;
     END;
 
-    PROCEDURE XMLEncode@7(Value@1000 : Text) Encoded : Text;
+    [External]
+    PROCEDURE XMLEncode@1007(Value@1000 : Text) Encoded : Text;
     VAR
       SystemWebHttpUtility@1001 : DotNet "'System.Web, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a'.System.Web.HttpUtility";
     BEGIN
       SystemWebHttpUtility := SystemWebHttpUtility.HttpUtility;
       Encoded := SystemWebHttpUtility.HtmlEncode(Value);
+    END;
+
+    [External]
+    PROCEDURE GetAddinByHostType@1002(VAR OfficeAddin@1000 : Record 1610;HostType@1001 : Text);
+    VAR
+      ManifestCodeunit@1002 : Integer;
+    BEGIN
+      GetManifestCodeunit(ManifestCodeunit,HostType);
+      GetAddin(OfficeAddin,ManifestCodeunit);
+    END;
+
+    [Integration]
+    PROCEDURE CreateBasicAddins@1015(VAR OfficeAddin@1000 : Record 1610);
+    BEGIN
+    END;
+
+    [Integration]
+    PROCEDURE CreateDefaultAddins@1014(VAR OfficeAddin@1000 : Record 1610);
+    BEGIN
+    END;
+
+    [Integration]
+    PROCEDURE GetAddin@1028(VAR OfficeAddin@1000 : Record 1610;CodeunitID@1001 : Integer);
+    BEGIN
+    END;
+
+    [Integration]
+    PROCEDURE GetAddinID@1022(VAR ID@1000 : Text;CodeunitID@1001 : Integer);
+    BEGIN
+    END;
+
+    [Integration]
+    PROCEDURE GetAddinVersion@1024(VAR Version@1000 : Text;CodeunitID@1001 : Integer);
+    BEGIN
+    END;
+
+    [Integration]
+    PROCEDURE GetManifestCodeunit@1025(VAR CodeunitID@1002 : Integer;HostType@1000 : Text);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnGenerateManifest@1032(VAR OfficeAddin@1002 : Record 1610;VAR ManifestText@1000 : Text;CodeunitID@1001 : Integer);
+    BEGIN
     END;
 
     BEGIN

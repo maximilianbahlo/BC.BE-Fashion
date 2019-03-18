@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -13,11 +13,16 @@
     SourceTable=Table9000;
     DataCaptionFields=Code,Name;
     PageType=List;
-    OnOpenPage=VAR
-                 PermissionManager@1000 : Codeunit 9002;
-               BEGIN
-                 SoftwareAsAService := PermissionManager.SoftwareAsAService;
-               END;
+    OnAfterGetRecord=BEGIN
+                       IF Code = '' THEN
+                         YourProfileID := ''
+                       ELSE
+                         YourProfileID := "Default Profile ID";
+                     END;
+
+    OnAfterGetCurrRecord=BEGIN
+                           YourProfileID := "Default Profile ID";
+                         END;
 
     ActionList=ACTIONS
     {
@@ -73,7 +78,7 @@
                       Promoted=Yes;
                       Image=Permission;
                       PromotedCategory=Process }
-      { 16      ;0   ;ActionContainer;
+      { 16      ;    ;ActionContainer;
                       ActionContainerType=ActionItems }
       { 19      ;1   ;Action    ;
                       Name=CopyUserGroup;
@@ -82,8 +87,7 @@
                                  ENU=Copy User Group];
                       ToolTipML=[DEU=Dient zum Erstellen einer Kopie der aktuellen Benutzergruppe mit einem von Ihnen angegebenen Namen.;
                                  ENU=Create a copy of the current user group with a name that you specify.];
-                      ApplicationArea=#Basic,#Suite;
-                      Promoted=Yes;
+                      ApplicationArea=#Advanced;
                       Image=Copy;
                       OnAction=VAR
                                  UserGroup@1035 : Record 9000;
@@ -98,7 +102,7 @@
                                  ENU=Export User Groups];
                       ToolTipML=[DEU=Vorhandene Benutzergruppen in eine XML-Datei exportieren;
                                  ENU=Export the existing user groups to an XML file.];
-                      ApplicationArea=#Basic,#Suite;
+                      ApplicationArea=#Advanced;
                       Image=ExportFile;
                       OnAction=BEGIN
                                  ExportUserGroups('');
@@ -110,7 +114,7 @@
                                  ENU=Import User Groups];
                       ToolTipML=[DEU=Benutzergruppen aus einer XML-Datei importieren;
                                  ENU=Import user groups from an XML file.];
-                      ApplicationArea=#Basic,#Suite;
+                      ApplicationArea=#Advanced;
                       Image=Import;
                       OnAction=BEGIN
                                  ImportUserGroups('');
@@ -145,16 +149,19 @@
                 ToolTipML=[DEU=Gibt das Standardprofil für Mitglieder in dieser Benutzergruppe an. Das Profil bestimmt das Layout der Homepage.;
                            ENU=Specifies the default profile for members in this user group. The profile determines the layout of the home page.];
                 ApplicationArea=#Basic,#Suite;
-                SourceExpr="Default Profile ID" }
-
-    { 21  ;2   ;Field     ;
-                CaptionML=[DEU=Allen neuen Benutzern zuweisen;
-                           ENU=Assign to All New Users];
-                ToolTipML=[DEU=Gibt an, dass neue Benutzer dieser Benutzergruppe automatisch hinzugefügt werden, wenn Sie diese aus Office 365 importieren.;
-                           ENU=Specifies that new users are automatically added to this user group when you import them from Office 365.];
-                ApplicationArea=#Basic,#Suite;
-                SourceExpr="Assign to All New Users";
-                Visible=SoftwareAsAService }
+                SourceExpr=YourProfileID;
+                Editable=False;
+                OnAssistEdit=VAR
+                               AllProfileTable@1000 : Record 2000000178;
+                             BEGIN
+                               IF PAGE.RUNMODAL(PAGE::"Available Profiles",AllProfileTable) = ACTION::LookupOK THEN BEGIN
+                                 YourProfileID := AllProfileTable."Profile ID";
+                                 "Default Profile ID" := AllProfileTable."Profile ID";
+                                 "Default Profile App ID" := AllProfileTable."App ID";
+                                 "Default Profile Scope" := AllProfileTable.Scope;
+                               END
+                             END;
+                              }
 
     { 5   ;0   ;Container ;
                 ContainerType=FactBoxArea }
@@ -176,6 +183,7 @@
                 SystemPartID=Notes }
 
     { 7   ;1   ;Part      ;
+                ApplicationArea=#Advanced;
                 PartType=System;
                 SystemPartID=MyNotes }
 
@@ -187,7 +195,7 @@
   CODE
   {
     VAR
-      SoftwareAsAService@1000 : Boolean;
+      YourProfileID@1000 : Code[30];
 
     BEGIN
     END.

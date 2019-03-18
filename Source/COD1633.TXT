@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -18,7 +18,7 @@
     VAR
       TempOfficeAddinContextInternal@1001 : TEMPORARY Record 1600;
       TempExchangeObjectInternal@1003 : TEMPORARY Record 1602;
-      OfficeHost@1002 : DotNet "'Microsoft.Dynamics.Nav.ClientExtensions, Version=10.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.Client.Hosts.OfficeHost" RUNONCLIENT;
+      OfficeHost@1002 : DotNet "'Microsoft.Dynamics.Nav.ClientExtensions, Version=11.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.Client.Hosts.OfficeHost" RUNONCLIENT;
       IsHostInitialized@1000 : Boolean;
 
     LOCAL PROCEDURE CanHandle@2() : Boolean;
@@ -32,7 +32,7 @@
     END;
 
     [EventSubscriber(Codeunit,1631,OnInitializeHost)]
-    LOCAL PROCEDURE OnInitializeHost@3(NewOfficeHost@1000 : DotNet "'Microsoft.Dynamics.Nav.ClientExtensions, Version=10.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.Client.Hosts.OfficeHost" RUNONCLIENT;NewHostType@1001 : Text);
+    LOCAL PROCEDURE OnInitializeHost@3(NewOfficeHost@1000 : DotNet "'Microsoft.Dynamics.Nav.ClientExtensions, Version=11.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.Client.Hosts.OfficeHost" RUNONCLIENT;NewHostType@1001 : Text);
     BEGIN
       IF NOT CanHandle THEN
         EXIT;
@@ -80,13 +80,13 @@
     END;
 
     [EventSubscriber(Codeunit,1631,OnInvokeExtension)]
-    LOCAL PROCEDURE OnInvokeExtension@13(FunctionName@1000 : Text;Parameter1@1001 : Variant;Parameter2@1002 : Variant;Parameter3@1003 : Variant);
+    LOCAL PROCEDURE OnInvokeExtension@13(FunctionName@1000 : Text;Parameter1@1001 : Variant;Parameter2@1002 : Variant;Parameter3@1003 : Variant;Parameter4@1004 : Variant);
     BEGIN
       IF NOT CanHandle THEN
         EXIT;
 
       OfficeHost := OfficeHost.Create;
-      OfficeHost.InvokeExtensionAsync(FunctionName,Parameter1,Parameter2,Parameter3);
+      OfficeHost.InvokeExtensionAsync(FunctionName,Parameter1,Parameter2,Parameter3,Parameter4);
     END;
 
     [EventSubscriber(Codeunit,1631,OnIsHostInitialized)]
@@ -163,6 +163,21 @@
             GetEmailAndAttachments(TempOfficeAddinContextInternal."Item ID",TempExchangeObject,Action,VendorNumber);
             TempExchangeObjectInternal.COPY(TempExchangeObject,TRUE);
           END;
+    END;
+
+    [EventSubscriber(Codeunit,1631,OnGetEmailBody)]
+    LOCAL PROCEDURE OnGetEmailBody@5(ItemID@1000 : Text[250];VAR EmailBody@1001 : Text);
+    VAR
+      ExchangeWebServicesServer@1002 : Codeunit 5321;
+    BEGIN
+      IF NOT CanHandle THEN
+        EXIT;
+
+      IF OfficeHost.CallbackToken <> '' THEN
+        WITH ExchangeWebServicesServer DO BEGIN
+          InitializeWithOAuthToken(OfficeHost.CallbackToken,GetEndpoint);
+          EmailBody := GetEmailBody(ItemID);
+        END;
     END;
 
     BEGIN

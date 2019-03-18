@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=30.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00,FN9.02;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -74,6 +74,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE AddQuotes@11(inString@1000 : Text[1024]) : Text;
     BEGIN
       IF DELCHR(inString,'=',' &|()*') = inString THEN
@@ -81,6 +82,7 @@
       EXIT('''' + inString + '''');
     END;
 
+    [External]
     PROCEDURE GetSelectionFilterForItem@2(VAR Item@1000 : Record 27) : Text;
     VAR
       RecRef@1001 : RecordRef;
@@ -89,6 +91,7 @@
       EXIT(GetSelectionFilter(RecRef,Item.FIELDNO("No.")));
     END;
 
+    [External]
     PROCEDURE GetSelectionFilterForDimensionValue@3(VAR DimVal@1000 : Record 349) : Text;
     VAR
       RecRef@1001 : RecordRef;
@@ -97,6 +100,7 @@
       EXIT(GetSelectionFilter(RecRef,DimVal.FIELDNO(Code)));
     END;
 
+    [External]
     PROCEDURE GetSelectionFilterForCurrency@6(VAR Currency@1000 : Record 4) : Text;
     VAR
       RecRef@1001 : RecordRef;
@@ -105,6 +109,7 @@
       EXIT(GetSelectionFilter(RecRef,Currency.FIELDNO(Code)));
     END;
 
+    [External]
     PROCEDURE GetSelectionFilterForCustomerPriceGroup@4(VAR CustomerPriceGroup@1000 : Record 6) : Text;
     VAR
       RecRef@1001 : RecordRef;
@@ -113,6 +118,7 @@
       EXIT(GetSelectionFilter(RecRef,CustomerPriceGroup.FIELDNO(Code)));
     END;
 
+    [External]
     PROCEDURE GetSelectionFilterForLocation@7(VAR Location@1000 : Record 14) : Text;
     VAR
       RecRef@1001 : RecordRef;
@@ -121,6 +127,7 @@
       EXIT(GetSelectionFilter(RecRef,Location.FIELDNO(Code)));
     END;
 
+    [External]
     PROCEDURE GetSelectionFilterForGLAccount@8(VAR GLAccount@1000 : Record 15) : Text;
     VAR
       RecRef@1001 : RecordRef;
@@ -129,6 +136,7 @@
       EXIT(GetSelectionFilter(RecRef,GLAccount.FIELDNO("No.")));
     END;
 
+    [External]
     PROCEDURE GetSelectionFilterForCustomer@9(VAR Customer@1000 : Record 18) : Text;
     VAR
       RecRef@1001 : RecordRef;
@@ -137,6 +145,7 @@
       EXIT(GetSelectionFilter(RecRef,Customer.FIELDNO("No.")));
     END;
 
+    [External]
     PROCEDURE GetSelectionFilterForVendor@10(VAR Vendor@1000 : Record 23) : Text;
     VAR
       RecRef@1001 : RecordRef;
@@ -145,6 +154,7 @@
       EXIT(GetSelectionFilter(RecRef,Vendor.FIELDNO("No.")));
     END;
 
+    [External]
     PROCEDURE GetSelectionFilterForInventoryPostingGroup@13(VAR InventoryPostingGroup@1000 : Record 94) : Text;
     VAR
       RecRef@1001 : RecordRef;
@@ -153,6 +163,7 @@
       EXIT(GetSelectionFilter(RecRef,InventoryPostingGroup.FIELDNO(Code)));
     END;
 
+    [External]
     PROCEDURE GetSelectionFilterForGLBudgetName@12(VAR GLBudgetName@1000 : Record 95) : Text;
     VAR
       RecRef@1001 : RecordRef;
@@ -161,6 +172,7 @@
       EXIT(GetSelectionFilter(RecRef,GLBudgetName.FIELDNO(Name)));
     END;
 
+    [External]
     PROCEDURE GetSelectionFilterForBusinessUnit@14(VAR BusinessUnit@1000 : Record 220) : Text;
     VAR
       RecRef@1001 : RecordRef;
@@ -169,6 +181,7 @@
       EXIT(GetSelectionFilter(RecRef,BusinessUnit.FIELDNO(Code)));
     END;
 
+    [External]
     PROCEDURE GetSelectionFilterForICPartner@15(VAR ICPartner@1000 : Record 413) : Text;
     VAR
       RecRef@1001 : RecordRef;
@@ -177,6 +190,7 @@
       EXIT(GetSelectionFilter(RecRef,ICPartner.FIELDNO(Code)));
     END;
 
+    [External]
     PROCEDURE GetSelectionFilterForCashFlow@16(VAR CashFlowForecast@1000 : Record 840) : Text;
     VAR
       RecRef@1001 : RecordRef;
@@ -185,6 +199,7 @@
       EXIT(GetSelectionFilter(RecRef,CashFlowForecast.FIELDNO("No.")));
     END;
 
+    [External]
     PROCEDURE GetSelectionFilterForCashFlowAccount@17(VAR CashFlowAccount@1000 : Record 841) : Text;
     VAR
       RecRef@1001 : RecordRef;
@@ -193,6 +208,7 @@
       EXIT(GetSelectionFilter(RecRef,CashFlowAccount.FIELDNO("No.")));
     END;
 
+    [External]
     PROCEDURE GetSelectionFilterForCostBudgetName@18(VAR CostBudgetName@1000 : Record 1110) : Text;
     VAR
       RecRef@1001 : RecordRef;
@@ -201,6 +217,7 @@
       EXIT(GetSelectionFilter(RecRef,CostBudgetName.FIELDNO(Name)));
     END;
 
+    [External]
     PROCEDURE GetSelectionFilterForCostCenter@21(VAR CostCenter@1000 : Record 1112) : Text;
     VAR
       RecRef@1001 : RecordRef;
@@ -209,6 +226,7 @@
       EXIT(GetSelectionFilter(RecRef,CostCenter.FIELDNO(Code)));
     END;
 
+    [External]
     PROCEDURE GetSelectionFilterForCostObject@22(VAR CostObject@1000 : Record 1113) : Text;
     VAR
       RecRef@1001 : RecordRef;
@@ -217,6 +235,7 @@
       EXIT(GetSelectionFilter(RecRef,CostObject.FIELDNO(Code)));
     END;
 
+    [External]
     PROCEDURE GetSelectionFilterForCostType@23(VAR CostType@1000 : Record 1103) : Text;
     VAR
       RecRef@1001 : RecordRef;
@@ -225,6 +244,7 @@
       EXIT(GetSelectionFilter(RecRef,CostType.FIELDNO("No.")));
     END;
 
+    [External]
     PROCEDURE GetSelectionFilterForCampaign@26(VAR Campaign@1000 : Record 5071) : Text;
     VAR
       RecRef@1001 : RecordRef;
@@ -233,6 +253,7 @@
       EXIT(GetSelectionFilter(RecRef,Campaign.FIELDNO("No.")));
     END;
 
+    [External]
     PROCEDURE GetSelectionFilterForLotNoInformation@25(VAR LotNoInformation@1000 : Record 6505) : Text;
     VAR
       RecRef@1001 : RecordRef;
@@ -241,6 +262,7 @@
       EXIT(GetSelectionFilter(RecRef,LotNoInformation.FIELDNO("Lot No.")));
     END;
 
+    [External]
     PROCEDURE GetSelectionFilterForSerialNoInformation@24(VAR SerialNoInformation@1000 : Record 6504) : Text;
     VAR
       RecRef@1001 : RecordRef;
@@ -249,6 +271,7 @@
       EXIT(GetSelectionFilter(RecRef,SerialNoInformation.FIELDNO("Serial No.")));
     END;
 
+    [External]
     PROCEDURE GetSelectionFilterForCustomerDiscountGroup@19(VAR CustomerDiscountGroup@1000 : Record 340) : Text;
     VAR
       RecRef@1001 : RecordRef;
@@ -257,6 +280,7 @@
       EXIT(GetSelectionFilter(RecRef,CustomerDiscountGroup.FIELDNO(Code)));
     END;
 
+    [External]
     PROCEDURE GetSelectionFilterForItemDiscountGroup@20(VAR ItemDiscountGroup@1000 : Record 341) : Text;
     VAR
       RecRef@1001 : RecordRef;
@@ -265,6 +289,7 @@
       EXIT(GetSelectionFilter(RecRef,ItemDiscountGroup.FIELDNO(Code)));
     END;
 
+    [External]
     PROCEDURE GetSelectionFilterForIssueReminder@5(VAR ReminderHeader@1000 : Record 295) : Text;
     VAR
       RecRef@1001 : RecordRef;
@@ -273,6 +298,7 @@
       EXIT(GetSelectionFilter(RecRef,ReminderHeader.FIELDNO("No.")));
     END;
 
+    [External]
     PROCEDURE GetSelectionFilterForWorkflowStepInstance@27(VAR WorkflowStepInstance@1000 : Record 1504) : Text;
     VAR
       RecRef@1001 : RecordRef;
@@ -281,6 +307,7 @@
       EXIT(GetSelectionFilter(RecRef,WorkflowStepInstance.FIELDNO("Original Workflow Step ID")));
     END;
 
+    [External]
     PROCEDURE GetSelectionFilterForWorkflowBuffer@28(VAR TempWorkflowBuffer@1000 : TEMPORARY Record 1500) : Text;
     VAR
       RecRef@1001 : RecordRef;
@@ -289,200 +316,7 @@
       EXIT(GetSelectionFilter(RecRef,TempWorkflowBuffer.FIELDNO("Workflow Code")));
     END;
 
-    PROCEDURE "###FASHION###"@5079200();
     BEGIN
-    END;
-
-    PROCEDURE GetSelectionFilterForBrand_FN@5079201(VAR Brand_PT@1000 : Record 5079226) : Text;
-    VAR
-      RecRef@1001 : RecordRef;
-    BEGIN
-      // Fashion BEDAV USC 22.07.14..
-      RecRef.GETTABLE(Brand_PT);
-      EXIT(GetSelectionFilter(RecRef,Brand_PT.FIELDNO(Code)));
-      // ..Fashion
-    END;
-
-    PROCEDURE GetSelectionFilterForItemCategory_FN@5079202(VAR ItemCategory_PT@1000 : Record 5722) : Text;
-    VAR
-      RecRef@1001 : RecordRef;
-    BEGIN
-      // Fashion BEDAV USC 22.07.14..
-      RecRef.GETTABLE(ItemCategory_PT);
-      EXIT(GetSelectionFilter(RecRef,ItemCategory_PT.FIELDNO(Code)));
-      // ..Fashion
-    END;
-
-    PROCEDURE GetSelectionFilterForMainWaregroup_FN@5079203(VAR MainWaregroup_PT@1000 : Record 5079281) : Text;
-    VAR
-      RecRef@1001 : RecordRef;
-    BEGIN
-      // Fashion BEDAV USC 22.07.14..
-      RecRef.GETTABLE(MainWaregroup_PT);
-      EXIT(GetSelectionFilter(RecRef,MainWaregroup_PT.FIELDNO(Code)));
-      // ..Fashion
-    END;
-
-    PROCEDURE GetSelectionFilterForDivision_FN@5079204(VAR Division_PT@1000 : Record 5079224) : Text;
-    VAR
-      RecRef@1001 : RecordRef;
-    BEGIN
-      // Fashion BEDAV USC 22.07.14..
-      RecRef.GETTABLE(Division_PT);
-      EXIT(GetSelectionFilter(RecRef,Division_PT.FIELDNO(Code)));
-      // ..Fashion
-    END;
-
-    PROCEDURE GetSelectionFilterForColour_FN@5079207(VAR Colour_PT@1000 : Record 5079215) : Text;
-    VAR
-      RecRef@1001 : RecordRef;
-    BEGIN
-      // Fashion BEDAV USC 22.07.14..
-      RecRef.GETTABLE(Colour_PT);
-      EXIT(GetSelectionFilter(RecRef,Colour_PT.FIELDNO(Code)));
-      // ..Fashion
-    END;
-
-    PROCEDURE GetSelectionFilterForSizeRun_FN@5079208(VAR SizeRunsTotal_PT@1000 : Record 5079205) : Text;
-    VAR
-      RecRef@1001 : RecordRef;
-    BEGIN
-      // Fashion BEDAV USC 22.07.14..
-      RecRef.GETTABLE(SizeRunsTotal_PT);
-      EXIT(GetSelectionFilter(RecRef,SizeRunsTotal_PT.FIELDNO(Code)));
-      // ..Fashion
-    END;
-
-    PROCEDURE GetSelectionFilterForSize_FN@5079209(VAR SizesTotal_PT@1000 : Record 5079207) : Text;
-    VAR
-      RecRef@1001 : RecordRef;
-    BEGIN
-      // Fashion BEDAV USC 22.07.14..
-      RecRef.GETTABLE(SizesTotal_PT);
-      EXIT(GetSelectionFilter(RecRef,SizesTotal_PT.FIELDNO(Code)));
-      // ..Fashion
-    END;
-
-    PROCEDURE GetSelectionFilterForPurchHeader_FN@5079205(VAR PurchaseHeader_PT@1000 : Record 38) : Text;
-    VAR
-      RecRef@1001 : RecordRef;
-    BEGIN
-      // Fashion BEDAV USC 22.07.14..
-      RecRef.GETTABLE(PurchaseHeader_PT);
-      EXIT(GetSelectionFilter(RecRef,PurchaseHeader_PT.FIELDNO("No.")));
-      // ..Fashion
-    END;
-
-    PROCEDURE GetSelectionFilterForSalesHeader_FN@5079206(VAR SalesHeader_PT@1000 : Record 36) : Text;
-    VAR
-      RecRef@1001 : RecordRef;
-    BEGIN
-      // Fashion..
-      RecRef.GETTABLE(SalesHeader_PT);
-      EXIT(GetSelectionFilter(RecRef,SalesHeader_PT.FIELDNO("No.")));
-      // ..Fashion
-    END;
-
-    PROCEDURE GetSelectionFilterForItemNo2_FN@5079220(VAR Item@5079200 : Record 27) : Text;
-    VAR
-      RecRef@5079201 : RecordRef;
-    BEGIN
-      // Fashion...
-      RecRef.GETTABLE(Item);
-      EXIT(GetSelectionFilter(RecRef,Item.FIELDNO("No. 2")));
-      // ...Fashion
-    END;
-
-    PROCEDURE GetSelectionFilterForSeason_FN@5079211(VAR Season_PT@5079200 : Record 5079230) : Text;
-    VAR
-      RecRef@5079201 : RecordRef;
-    BEGIN
-      // Fashion BEDAV CLI 03.08.15..
-      RecRef.GETTABLE(Season_PT);
-      EXIT(GetSelectionFilter(RecRef,Season_PT.FIELDNO(Code)));
-      // ...Fashion
-    END;
-
-    PROCEDURE GetSelectionFilterForAgent_FN@5079212(VAR Agent_PT@1000 : Record 5079239) : Text;
-    VAR
-      RecRef@1001 : RecordRef;
-    BEGIN
-      // Fashion CLI 23.09.15..
-      RecRef.GETTABLE(Agent_PT);
-      EXIT(GetSelectionFilter(RecRef,Agent_PT.FIELDNO(Code)));
-      // ..Fashion
-    END;
-
-    PROCEDURE GetSelectionFilterForPostCode_FN@5079210(VAR PostCode_PT@1000 : Record 225) : Text;
-    VAR
-      RecRef@1001 : RecordRef;
-    BEGIN
-      // Fashion CLI 17.12.15..
-      RecRef.GETTABLE(PostCode_PT);
-      EXIT(GetSelectionFilter(RecRef,PostCode_PT.FIELDNO(Code)));
-      // ..Fashion
-    END;
-
-    PROCEDURE GetSelectionFilterForCity_FN@5079213(VAR PostCode_PT@1000 : Record 225) : Text;
-    VAR
-      RecRef@1001 : RecordRef;
-    BEGIN
-      // Fashion CLI 17.12.15..
-      RecRef.GETTABLE(PostCode_PT);
-      EXIT(GetSelectionFilter(RecRef,PostCode_PT.FIELDNO(City)));
-      // ..Fashion
-    END;
-
-    PROCEDURE GetSelectionFilterForCountryRegionCode_FN@5079214(VAR CountryRegion_PT@1000 : Record 9) : Text;
-    VAR
-      RecRef@1001 : RecordRef;
-    BEGIN
-      // Fashion CLI 17.12.15..
-      RecRef.GETTABLE(CountryRegion_PT);
-      EXIT(GetSelectionFilter(RecRef,CountryRegion_PT.FIELDNO(Code)));
-      // ..Fashion
-    END;
-
-    PROCEDURE GetSelectionFilterForVendorItemNo_FN@5079215(VAR Item@5079200 : Record 27) : Text;
-    VAR
-      RecRef@5079201 : RecordRef;
-    BEGIN
-      // Fashion...
-      RecRef.GETTABLE(Item);
-      EXIT(GetSelectionFilter(RecRef,Item.FIELDNO("Vendor Item No.")));
-      // ...Fashion
-    END;
-
-    PROCEDURE GetSelectionFilterForOrderType_FN@5079216(VAR OrderType_LT@5079200 : Record 5079204) : Text;
-    VAR
-      RecRef@5079201 : RecordRef;
-    BEGIN
-      // Fashion CLI 23.02.2016...
-      RecRef.GETTABLE(OrderType_LT);
-      EXIT(GetSelectionFilter(RecRef,OrderType_LT.FIELDNO(OrderType_LT.Code)));
-      // ...Fashion
-    END;
-
-    BEGIN
-    {
-      Fashion - Fktn. GetSelectionFilterForBrand_FN,
-                      GetSelectionFilterForItemCategory_FN,
-                      GetSelectionFilterForMainWaregroup_FN,
-                      GetSelectionFilterForDivision_FN,
-                      GetSelectionFilterForPurchHeader_FN,
-                      GetSelectionFilterForSalesHeader_FN,
-                      GetSelectionFilterForColour_FN,
-                      GetSelectionFilterForSizeRun_FN,
-                      GetSelectionFilterForSize_FN,
-                      GetSelectionFilterForItemNo2
-      Fashion CLI 03.08.2015 - Fktn. GetSelectionFilterForSeason_FN
-      Fashion CLI 23.09.2015 - Fktn. GetSelectionFilterForAgent_FN
-      Fashion CLI 17.12.2015 - Fktn. GetSelectionFilterForPostCode_FN,
-                                     GetSelectionFilterForCity_FN,
-                                     GetSelectionFilterForCountryRegionCode_FN,
-                                     GetSelectionFilterForVendorItemNo_FN
-      Fashion CLI 23.02.2016 - Fktn. GetSelectionFilterForOrderType_FN
-    }
     END.
   }
 }

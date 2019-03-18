@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.11.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00.00.14199;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -21,7 +21,7 @@
                BEGIN
                  SoftwareAsAService := PermissionManager.SoftwareAsAService;
                  IF SoftwareAsAService THEN
-                   NumberOfPlans := GetNumberOfPlansFromAzure;
+                   NumberOfPlans := GetNumberOfPlans;
                  UserSecurityStatus.LoadUsers;
                  RESET;
                  IF NOT GET THEN BEGIN
@@ -30,7 +30,18 @@
                  END;
 
                  RoleCenterNotificationMgt.ShowNotifications;
+
+                 IF PageNotifier.IsAvailable THEN BEGIN
+                   PageNotifier := PageNotifier.Create;
+                   PageNotifier.NotifyPageReady;
+                 END;
                END;
+
+    OnAfterGetCurrRecord=VAR
+                           RoleCenterNotificationMgt@1000 : Codeunit 1430;
+                         BEGIN
+                           RoleCenterNotificationMgt.HideEvaluationNotificationAfterStartingTrial;
+                         END;
 
   }
   CONTROLS
@@ -58,8 +69,8 @@
     { 5   ;2   ;Field     ;
                 CaptionML=[DEU=Benutzer - Ohne Abonnementpläne;
                            ENU=Users - Without Subscription Plans];
-                ToolTipML=[DEU=Gibt Benutzer an, die über kein Abonnement für die Verwendung von Dynamics 365 for Financials verfügen.;
-                           ENU=Specifies users without subscription to use Dynamics 365 for Financials.];
+                ToolTipML=[DEU=Gibt Benutzer an, die kein Abonnement für die Verwendung von Dynamics NAV besitzen.;
+                           ENU=Specifies users without subscription to use Dynamics NAV.];
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr="Users - Without Subscriptions";
                 Visible=SoftwareAsAService;
@@ -81,15 +92,16 @@
                 Name=NumberOfPlans;
                 CaptionML=[DEU=Anzahl der Pläne;
                            ENU=Number of plans];
+                ToolTipML=[DEU=Gibt die Anzahl der Pläne an.;
+                           ENU=Specifies the number of plans.];
+                ApplicationArea=#Advanced;
                 SourceExpr=NumberOfPlans;
                 Visible=SoftwareAsAService;
                 OnDrillDown=VAR
                               Plan@1000 : Record 9004;
-                              AzureADUserManagement@1001 : Codeunit 9010;
                             BEGIN
                               IF NOT SoftwareAsAService THEN
                                 EXIT;
-                              AzureADUserManagement.GetPlans(Plan,FALSE);
                               PAGE.RUN(PAGE::Plans,Plan)
                             END;
                              }
@@ -98,18 +110,24 @@
   CODE
   {
     VAR
+      PageNotifier@1002 : DotNet "'Microsoft.Dynamics.Nav.ClientExtensions, Version=11.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.Client.PageNotifier" WITHEVENTS RUNONCLIENT;
       SoftwareAsAService@1000 : Boolean;
       NumberOfPlans@1001 : Integer;
 
-    LOCAL PROCEDURE GetNumberOfPlansFromAzure@9() : Integer;
+    LOCAL PROCEDURE GetNumberOfPlans@9() : Integer;
     VAR
       Plan@1001 : Record 9004;
-      AzureADUserManagement@1000 : Codeunit 9010;
     BEGIN
       IF NOT SoftwareAsAService THEN
         EXIT(0);
-      AzureADUserManagement.GetPlans(Plan,FALSE);
       EXIT(Plan.COUNT);
+    END;
+
+    EVENT PageNotifier@1002::PageReady@9();
+    VAR
+      NetPromoterScoreMgt@1000 : Codeunit 1432;
+    BEGIN
+      NetPromoterScoreMgt.ShowNpsDialog;
     END;
 
     BEGIN

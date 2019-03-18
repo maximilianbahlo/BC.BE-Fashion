@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -39,6 +39,9 @@
                       Name=ResourceAvailability;
                       CaptionML=[DEU=Ressourcen &verfügbar;
                                  ENU=&Resource Availability];
+                      ToolTipML=[DEU=Den Arbeitsplatzgruppenkalender der ausgewählten Ressource anzeigen.;
+                                 ENU=View the work calendar of the selected resource.];
+                      ApplicationArea=#Advanced;
                       Image=Calendar;
                       OnAction=BEGIN
                                  CLEAR(ResAvailability);
@@ -55,6 +58,9 @@
                       Name=ResGroupAvailability;
                       CaptionML=[DEU=&Ressourcengr. verfügbar;
                                  ENU=Res. &Group Availability];
+                      ToolTipML=[DEU=Zuweisungen pro Ressourcengruppe anzeigen, z. B. die Gesamtkapazität, die zugeteilte Menge für Projekte in Aufträgen, die verfügbare Menge nach Angeboten, die zugewiesene Menge für Projekte in Angeboten sowie die Restkapazität nach allen Projekten in Aufträgen oder in Angeboten.;
+                                 ENU=View allocations per resource group, such as the entire capacity, the quantity allocated to jobs on order, the quantity available after quotes, the quantity assigned to jobs on quote, and the remaining capacity after all jobs on quote or order.];
+                      ApplicationArea=#Advanced;
                       Image=Calendar;
                       OnAction=BEGIN
                                  CLEAR(ResGrAvailability);
@@ -69,6 +75,9 @@
       { 11      ;2   ;Action    ;
                       CaptionML=[DEU=&Stornierte Res.-Zuordnungen;
                                  ENU=Canceled Allocation &Entries];
+                      ToolTipML=[DEU=Die Liste der Serviceauftragszuordnungseinträge, die storniert wurden, anzeigen.;
+                                 ENU=View the list of service order allocation entries that have been canceled.];
+                      ApplicationArea=#Advanced;
                       Image=CancelledEntries;
                       OnAction=BEGIN
                                  CLEAR(CanceledAllocEntries);
@@ -91,6 +100,9 @@
       { 38      ;2   ;Action    ;
                       CaptionML=[DEU=&Zuordnung stornieren;
                                  ENU=&Cancel Allocation];
+                      ToolTipML=[DEU=Entfernt die aktuelle Zuordnung der Ressource.;
+                                 ENU=Remove the current allocation of the resource.];
+                      ApplicationArea=#Advanced;
                       Image=Cancel;
                       OnAction=VAR
                                  ServOrderAllocMgt@1001 : Codeunit 5930;
@@ -102,6 +114,9 @@
       { 41      ;2   ;Action    ;
                       CaptionML=[DEU=&Allen Serviceartikeln zuordnen;
                                  ENU=Allocate to &all Service Items];
+                      ToolTipML=[DEU=Dieselbe Ressource, z. B. einen Techniker, oder Ressourcengruppe für alle Serviceartikel in einem Serviceauftrag reservieren.;
+                                 ENU=Allocate the same resource, for example, a technician, or resource group to all the service items in a service order.];
+                      ApplicationArea=#Service;
                       Image=Allocate;
                       OnAction=BEGIN
                                  CLEAR(ServOrderAllocMgt);
@@ -121,35 +136,41 @@
     { 24  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Art des Belegs (Auftrag oder Angebot) an, über den der Zuordnungsposten erstellt wurde.;
                            ENU=Specifies the type of the document (Order or Quote) from which the allocation entry was created.];
+                ApplicationArea=#Jobs;
                 SourceExpr="Document Type";
                 Visible=FALSE }
 
     { 4   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Nummer des Serviceauftrags an, der diesem Posten zugeordnet ist.;
                            ENU=Specifies the number of the service order associated with this entry.];
+                ApplicationArea=#Jobs;
                 SourceExpr="Document No.";
                 Visible=FALSE }
 
     { 2   ;2   ;Field     ;
                 ToolTipML=[DEU=Legt den Status des Postens fest, wie etwa aktiv, inaktiv oder storniert.;
                            ENU=Specifies the status of the entry, such as active, non-active, or cancelled.];
+                ApplicationArea=#Jobs;
                 SourceExpr=Status }
 
     { 27  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Nummer des Serviceartikels an.;
                            ENU=Specifies the number of the service item.];
+                ApplicationArea=#Jobs;
                 SourceExpr="Service Item No.";
                 Visible=TRUE }
 
     { 36  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Seriennummer des Serviceartikels in diesem Posten an.;
                            ENU=Specifies the serial number of the service item in this entry.];
+                ApplicationArea=#ItemTracking;
                 SourceExpr="Service Item Serial No.";
                 Visible=FALSE }
 
     { 12  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Nummer der Serviceartikelzeile an, die mit dieser Position verknüpft ist.;
                            ENU=Specifies the number of the service item line linked to this entry.];
+                ApplicationArea=#Jobs;
                 SourceExpr="Service Item Line No.";
                 Visible=FALSE }
 
@@ -157,11 +178,13 @@
                 DrillDown=No;
                 ToolTipML=[DEU=Gibt eine Beschreibung des Serviceartikels in diesem Posten an.;
                            ENU=Specifies a description of the service item in this entry.];
+                ApplicationArea=#Jobs;
                 SourceExpr="Service Item Description" }
 
     { 8   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Nummer der Ressource an, die der Serviceaufgabe in diesem Posten zugeordnet wurde.;
                            ENU=Specifies the number of the resource allocated to the service task in this entry.];
+                ApplicationArea=#Jobs;
                 SourceExpr="Resource No.";
                 OnValidate=BEGIN
                              ResourceNoOnAfterValidate;
@@ -171,35 +194,41 @@
     { 29  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Nummer der Ressourcengruppe an, die der Serviceaufgabe in diesem Posten zugeordnet wurde.;
                            ENU=Specifies the number of the resource group allocated to the service task in this entry.];
+                ApplicationArea=#Jobs;
                 SourceExpr="Resource Group No.";
                 Visible=FALSE }
 
     { 6   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt das Datum an, an dem die Ressourcenzuordnung beginnen sollte.;
                            ENU=Specifies the date when the resource allocation should start.];
+                ApplicationArea=#Jobs;
                 SourceExpr="Allocation Date" }
 
     { 14  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die der Ressource oder der Ressourcengruppe zugeordneten Stunden für die Serviceaufgabe in diesem Posten an.;
                            ENU=Specifies the hours allocated to the resource or resource group for the service task in this entry.];
+                ApplicationArea=#Jobs;
                 DecimalPlaces=1:2;
                 SourceExpr="Allocated Hours" }
 
     { 16  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Zeit an, zu der die Zuordnung starten soll.;
                            ENU=Specifies the time when you want the allocation to start.];
+                ApplicationArea=#Jobs;
                 SourceExpr="Starting Time";
                 Visible=FALSE }
 
     { 18  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Zeit an, zu der die Zuordnung enden soll.;
                            ENU=Specifies the time when you want the allocation to finish.];
+                ApplicationArea=#Jobs;
                 SourceExpr="Finishing Time";
                 Visible=FALSE }
 
     { 25  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt eine Beschreibung für die Serviceauftragszuordnung an.;
                            ENU=Specifies a description for the service order allocation.];
+                ApplicationArea=#Jobs;
                 SourceExpr=Description;
                 Visible=FALSE }
 

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00,NAVDACH10.00;
+    Version List=NAVW111.00,NAVDACH11.00;
   }
   PROPERTIES
   {
@@ -30,33 +30,33 @@
     { 8   ;   ;Ext. Doc. No. Mandatory;Boolean    ;InitValue=Yes;
                                                    CaptionML=[DEU=Ext. Belegnr. erforderlich;
                                                               ENU=Ext. Doc. No. Mandatory] }
-    { 9   ;   ;Vendor Nos.         ;Code10        ;TableRelation="No. Series";
+    { 9   ;   ;Vendor Nos.         ;Code20        ;TableRelation="No. Series";
                                                    CaptionML=[DEU=Kreditorennummern;
                                                               ENU=Vendor Nos.] }
-    { 10  ;   ;Quote Nos.          ;Code10        ;TableRelation="No. Series";
+    { 10  ;   ;Quote Nos.          ;Code20        ;TableRelation="No. Series";
                                                    CaptionML=[DEU=Anfragenummern;
                                                               ENU=Quote Nos.] }
-    { 11  ;   ;Order Nos.          ;Code10        ;TableRelation="No. Series";
+    { 11  ;   ;Order Nos.          ;Code20        ;TableRelation="No. Series";
                                                    AccessByPermission=TableData 120=R;
                                                    CaptionML=[DEU=Bestellungsnummern;
                                                               ENU=Order Nos.] }
-    { 12  ;   ;Invoice Nos.        ;Code10        ;TableRelation="No. Series";
+    { 12  ;   ;Invoice Nos.        ;Code20        ;TableRelation="No. Series";
                                                    CaptionML=[DEU=Rechnungsnummern;
                                                               ENU=Invoice Nos.] }
-    { 13  ;   ;Posted Invoice Nos. ;Code10        ;TableRelation="No. Series";
+    { 13  ;   ;Posted Invoice Nos. ;Code20        ;TableRelation="No. Series";
                                                    CaptionML=[DEU=Gebuchte Rechnungsnummern;
                                                               ENU=Posted Invoice Nos.] }
-    { 14  ;   ;Credit Memo Nos.    ;Code10        ;TableRelation="No. Series";
+    { 14  ;   ;Credit Memo Nos.    ;Code20        ;TableRelation="No. Series";
                                                    CaptionML=[DEU=Gutschriftsnummern;
                                                               ENU=Credit Memo Nos.] }
-    { 15  ;   ;Posted Credit Memo Nos.;Code10     ;TableRelation="No. Series";
+    { 15  ;   ;Posted Credit Memo Nos.;Code20     ;TableRelation="No. Series";
                                                    CaptionML=[DEU=Gebuchte Gutschriftsnummern;
                                                               ENU=Posted Credit Memo Nos.] }
-    { 16  ;   ;Posted Receipt Nos. ;Code10        ;TableRelation="No. Series";
+    { 16  ;   ;Posted Receipt Nos. ;Code20        ;TableRelation="No. Series";
                                                    AccessByPermission=TableData 120=R;
                                                    CaptionML=[DEU=Gebuchte Lieferungsnummern;
                                                               ENU=Posted Receipt Nos.] }
-    { 19  ;   ;Blanket Order Nos.  ;Code10        ;TableRelation="No. Series";
+    { 19  ;   ;Blanket Order Nos.  ;Code20        ;TableRelation="No. Series";
                                                    AccessByPermission=TableData 120=R;
                                                    CaptionML=[DEU=Rahmenbestellungsnummern;
                                                               ENU=Blanket Order Nos.] }
@@ -88,10 +88,10 @@
                                                               ENU=Allow VAT Difference] }
     { 26  ;   ;Calc. Inv. Disc. per VAT ID;Boolean;CaptionML=[DEU=Rech.Rab. pro MwSt.Kennz. ber.;
                                                               ENU=Calc. Inv. Disc. per VAT ID] }
-    { 27  ;   ;Posted Prepmt. Inv. Nos.;Code10    ;TableRelation="No. Series";
+    { 27  ;   ;Posted Prepmt. Inv. Nos.;Code20    ;TableRelation="No. Series";
                                                    CaptionML=[DEU=Geb. Vorauszahlungs-Rechnungsnr.;
                                                               ENU=Posted Prepmt. Inv. Nos.] }
-    { 28  ;   ;Posted Prepmt. Cr. Memo Nos.;Code10;TableRelation="No. Series";
+    { 28  ;   ;Posted Prepmt. Cr. Memo Nos.;Code20;TableRelation="No. Series";
                                                    CaptionML=[DEU=Geb. Vorauszahlungs-Gutschriftennr.;
                                                               ENU=Posted Prepmt. Cr. Memo Nos.] }
     { 29  ;   ;Check Prepmt. when Posting;Boolean ;CaptionML=[DEU=Vorauszahlung beim Buchen prüfen;
@@ -151,7 +151,7 @@
                                                                                       Blocked=CONST(No));
                                                    CaptionML=[DEU=Habenkonto für Nicht-Artikel-Positionen;
                                                               ENU=Credit Acc. for Non-Item Lines] }
-    { 5800;   ;Posted Return Shpt. Nos.;Code10    ;TableRelation="No. Series";
+    { 5800;   ;Posted Return Shpt. Nos.;Code20    ;TableRelation="No. Series";
                                                    AccessByPermission=TableData 6650=R;
                                                    CaptionML=[DEU=Gebuchte Rücklieferungsnummern;
                                                               ENU=Posted Return Shpt. Nos.] }
@@ -165,7 +165,7 @@
                                                    AccessByPermission=TableData 6650=R;
                                                    CaptionML=[DEU=Bem. Rekl. in Gutschrift kop.;
                                                               ENU=Copy Cmts Ret.Ord. to Cr. Memo] }
-    { 6600;   ;Return Order Nos.   ;Code10        ;TableRelation="No. Series";
+    { 6600;   ;Return Order Nos.   ;Code20        ;TableRelation="No. Series";
                                                    AccessByPermission=TableData 6650=R;
                                                    CaptionML=[DEU=Reklamationsnummern;
                                                               ENU=Return Order Nos.] }
@@ -187,12 +187,12 @@
     { 5005233;;Archiving Blanket Purch. Order;Boolean;
                                                    CaptionML=[DEU=Rahmenbestellung archivieren;
                                                               ENU=Archiving Blanket Purch. Order] }
-    { 5005270;;Delivery Reminder Nos.;Code10      ;TableRelation="No. Series";
-                                                   CaptionML=[DEU=Lieferanmahnungsnummern;
+    { 5005270;;Delivery Reminder Nos.;Code20      ;TableRelation="No. Series";
+                                                   CaptionML=[DEU=Lieferbenachrichtigungsnummern;
                                                               ENU=Delivery Reminder Nos.] }
-    { 5005271;;Issued Delivery Reminder Nos.;Code10;
+    { 5005271;;Issued Delivery Reminder Nos.;Code20;
                                                    TableRelation="No. Series";
-                                                   CaptionML=[DEU=Reg. Lieferanmahnungsnummern;
+                                                   CaptionML=[DEU=Reg. Lieferbenachrichtigungsnummern;
                                                               ENU=Issued Delivery Reminder Nos.] }
     { 5005272;;Default Del. Rem. Date Field;Option;CaptionML=[DEU=Standard Lief.-Mahn. Datumsfeld;
                                                               ENU=Default Del. Rem. Date Field];
@@ -213,6 +213,7 @@
     VAR
       Text001@1000 : TextConst 'DEU=Der Wert für die Aufgabenwarteschlangenpriorität muss null oder positiv sein.;ENU=Job Queue Priority must be zero or positive.';
 
+    [External]
     PROCEDURE JobQueueActive@1() : Boolean;
     BEGIN
       GET;

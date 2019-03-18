@@ -2,14 +2,14 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
-    CaptionML=[DEU=Dynamics CRM Statistiken;
-               ENU=Dynamics CRM Statistics];
+    CaptionML=[DEU=Dynamics 365 for Sales-Statistik;
+               ENU=Dynamics 365 for Sales Statistics];
     SourceTable=Table18;
     PageType=CardPart;
   }
@@ -22,8 +22,8 @@
                 Name=Opportunities;
                 CaptionML=[DEU=Verkaufschancen;
                            ENU=Opportunities];
-                ToolTipML=[DEU=Gibt die Verkaufschance an, die mit dieser Dynamics CRM-Verkaufschance gekoppelt ist.;
-                           ENU=Specifies the sales opportunity that is coupled to this Dynamics CRM opportunity.];
+                ToolTipML=[DEU=Gibt die Verkaufschance an, die mit dieser Dynamics 365 for Sales-Verkaufschance gekoppelt ist.;
+                           ENU=Specifies the sales opportunity that is coupled to this Dynamics 365 for Sales opportunity.];
                 ApplicationArea=#Suite;
                 SourceExpr=GetNoOfCRMOpportunities;
                 OnDrillDown=VAR
@@ -37,6 +37,8 @@
                 Name=Quotes;
                 CaptionML=[DEU=Angebote;
                            ENU=Quotes];
+                ToolTipML=[DEU="Gibt Informationen in Bezug auf die Dynamics 365 for Sales-Verbindung an. ";
+                           ENU="Specifies information related to the Dynamics 365 for Sales connection. "];
                 ApplicationArea=#Suite;
                 SourceExpr=GetNoOfCRMQuotes;
                 OnDrillDown=VAR
@@ -50,6 +52,8 @@
                 Name=Cases;
                 CaptionML=[DEU=Anfragen;
                            ENU=Cases];
+                ToolTipML=[DEU="Gibt Informationen in Bezug auf die Dynamics 365 for Sales-Verbindung an. ";
+                           ENU="Specifies information related to the Dynamics 365 for Sales connection. "];
                 ApplicationArea=#Suite;
                 SourceExpr=GetNoOfCRMCases;
                 OnDrillDown=VAR

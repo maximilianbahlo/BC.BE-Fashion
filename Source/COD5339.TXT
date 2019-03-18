@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=15.09.15;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW19.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -13,15 +13,17 @@
             IntegrationTableMapping@1000 : Record 5335;
           BEGIN
             IntegrationTableMapping.GET("Record ID to Process");
-            RunIntegrationTableSynch(IntegrationTableMapping);
+            RunIntegrationTableSynch(IntegrationTableMapping,GetLastLogEntryNo);
           END;
 
   }
   CODE
   {
 
-    PROCEDURE RunIntegrationTableSynch@1(IntegrationTableMapping@1000 : Record 5335);
+    [External]
+    PROCEDURE RunIntegrationTableSynch@1(IntegrationTableMapping@1000 : Record 5335;JobLogEntryNo@1001 : Integer);
     BEGIN
+      IntegrationTableMapping.SetJobLogEntryNo(JobLogEntryNo);
       CODEUNIT.RUN(IntegrationTableMapping."Synch. Codeunit ID",IntegrationTableMapping);
     END;
 

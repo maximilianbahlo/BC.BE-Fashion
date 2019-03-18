@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.11.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00.00.14199;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -20,25 +20,27 @@
       TempExcelBuffer@1001 : TEMPORARY Record 370;
       NoInvoicesExportedErr@1005 : TextConst 'DEU=Es sind keine zu exportierenden Rechnungen vorhanden.;ENU=There were no invoices to export.';
       InvoicesExportedMsg@1004 : TextConst 'DEU=Ihre exportierten Rechnungen wurden gesendet.;ENU=Your exported invoices have been sent.';
-      AttachmentNameTxt@1002 : TextConst 'DEU=Invoices.xlsx;ENU=Invoices.xlsx';
-      ExportInvoicesEmailSubjectTxt@1007 : TextConst '@@@="%1 = Start Date, %2 =End Date";DEU=In der angehängten Excel-Arbeitsmappe finden Sie die Rechnungszusammenfassung und Artikelinformationen vom %1 bis zum %2.;ENU=Please find the invoices summary and item details from %1 date until %2 date in the attached Excel book.';
+      AttachmentNameTxt@1002 : TextConst 'DEU=Rechnungen.xlsx;ENU=Invoices.xlsx';
+      ExportInvoicesEmailSubjectTxt@1007 : TextConst '@@@="%1 = Start Date, %2 =End Date";DEU=In der angehängten Excel-Arbeitsmappe finden Sie die Rechnungszusammenfassung und Preisinformationen vom %1 bis zum %2.;ENU=Please find the invoices summary and price details from %1 date until %2 date in the attached Excel book.';
       InvoiceNoFieldTxt@1003 : TextConst 'DEU=Rechnungsnr.;ENU=Invoice No.';
-      CustomerNameFieldTxt@1006 : TextConst 'DEU=Kundenname;ENU=Customer Name';
+      CustomerNameFieldTxt@1006 : TextConst 'DEU=Debitorenname;ENU=Customer Name';
       AddressFieldTxt@1008 : TextConst 'DEU=Adresse;ENU=Address';
       CityFieldTxt@1009 : TextConst 'DEU=Ort;ENU=City';
       CountyFieldTxt@1010 : TextConst 'DEU=Bundesregion;ENU=County';
       CountryRegionCodeFieldTxt@1011 : TextConst 'DEU=Länder-/Regionscode;ENU=Country/Region Code';
       InvoiceDateFieldTxt@1012 : TextConst 'DEU=Rechnungsdatum;ENU=Invoice Date';
       NetTotalFieldTxt@1013 : TextConst 'DEU=Netto gesamt;ENU=Net Total';
-      TotalIncludingTaxFieldTxt@1014 : TextConst 'DEU=Summe einschl. Steuern;ENU=Total Including Tax';
-      TaxPercentFieldTxt@1015 : TextConst 'DEU=Steuer in %;ENU=Tax %';
+      TotalIncludingVatFieldTxt@1014 : TextConst 'DEU=Gesamt einschl. MwSt.;ENU=Total Including VAT';
+      VatPercentFieldTxt@1015 : TextConst '@@@=The heading used when exporting the invoice lines;DEU=MwSt. %;ENU=VAT %';
       InvoicesSummaryHeaderTxt@1016 : TextConst 'DEU=Rechnungszusammenfassung;ENU=Invoices Summary';
-      ItemsHeaderTxt@1017 : TextConst 'DEU=Artikel;ENU=Items';
+      ItemsHeaderTxt@1017 : TextConst 'DEU=Preise;ENU=Prices';
       InvoicesSheetNameTxt@1018 : TextConst 'DEU=Rechnungen;ENU=Invoices';
       CellBold@1000 : Boolean;
       RowNo@1019 : Integer;
       LineRowNo@1020 : Integer;
+      VATAmountTxt@1023 : TextConst 'DEU=MwSt.-Betrag;ENU=VAT Amount';
 
+    [Internal]
     PROCEDURE ExportInvoicesToExcelandEmail@2(StartDate@1000 : Date;EndDate@1002 : Date;Email@1012 : Text[80]);
     VAR
       TempEmailItem@1011 : TEMPORARY Record 9500;
@@ -46,18 +48,22 @@
       EmailSuccess@1001 : Boolean;
       ServerFileName@1005 : Text;
     BEGIN
-      TempExcelBuffer.RESET;
       SalesInvoiceHeader.SETRANGE("Document Date",StartDate,EndDate);
 
+      IF NOT SalesInvoiceHeader.FINDSET THEN
+        ERROR(NoInvoicesExportedErr);
+
+      TempExcelBuffer.RESET;
       InsertHeaderTextForSalesInvoices;
       InsertHeaderTextForSalesLines;
-
       InsertSalesInvoices;
 
       ServerFileName := FileManagement.ServerTempFileName('xlsx');
       TempExcelBuffer.CreateBook(ServerFileName,InvoicesSheetNameTxt);
       TempExcelBuffer.WriteSheet(InvoicesSheetNameTxt,COMPANYNAME,USERID);
       TempExcelBuffer.CloseBook;
+
+      CODEUNIT.RUN(CODEUNIT::"O365 Setup Email");
 
       WITH TempEmailItem DO BEGIN
         VALIDATE("Send to",Email);
@@ -83,7 +89,7 @@
         IF CellValue.ISDATE THEN
           TempExcelBuffer.VALIDATE("Cell Type",TempExcelBuffer."Cell Type"::Date)
         ELSE
-          TempExcelBuffer.VALIDATE("Cell Type",TempExcelBuffer."Cell Type"::Text);
+          TempExcelBuffer."Cell Value as Text" := COPYSTR(FORMAT(CellValue),1,MAXSTRLEN(TempExcelBuffer."Cell Value as Text" ));
 
       TempExcelBuffer."Cell Value as Text" := FORMAT(CellValue);
       TempExcelBuffer.Bold := CellBold;
@@ -98,12 +104,14 @@
       EnterCell(RowNo,4,SalesInvoiceHeader."Sell-to City");
       EnterCell(RowNo,5,SalesInvoiceHeader."Sell-to County");
       EnterCell(RowNo,6,SalesInvoiceHeader."Sell-to Country/Region Code");
-      EnterCell(RowNo,7,SalesInvoiceHeader."Document Date");
-      EnterCell(RowNo,8,SalesInvoiceHeader."Due Date");
-      EnterCell(RowNo,9,SalesInvoiceHeader."Tax Liable");
-      EnterCell(RowNo,10,SalesInvoiceHeader."Work Description");
+      EnterCell(RowNo,7,SalesInvoiceHeader."VAT Registration No.");
+      EnterCell(RowNo,8,SalesInvoiceHeader."Document Date");
+      EnterCell(RowNo,9,SalesInvoiceHeader."Due Date");
+      EnterCell(RowNo,10,SalesInvoiceHeader.GetWorkDescription);
       EnterCell(RowNo,11,SalesInvoiceHeader.Amount);
-      EnterCell(RowNo,12,SalesInvoiceHeader."Amount Including VAT");
+      EnterCell(RowNo,12,SalesInvoiceHeader."Amount Including VAT" - SalesInvoiceHeader.Amount);
+      EnterCell(RowNo,13,SalesInvoiceHeader."Amount Including VAT");
+      EnterCell(RowNo,14,SalesInvoiceHeader."Invoice Discount Amount");
     END;
 
     LOCAL PROCEDURE InsertSalesLineItem@9();
@@ -117,7 +125,9 @@
       EnterCell(LineRowNo,7,SalesInvoiceLine."Tax Group Code");
       EnterCell(LineRowNo,8,SalesInvoiceLine."VAT %");
       EnterCell(LineRowNo,9,SalesInvoiceLine.Amount);
-      EnterCell(LineRowNo,10,SalesInvoiceLine."Amount Including VAT");
+      EnterCell(LineRowNo,10,SalesInvoiceLine."Amount Including VAT" - SalesInvoiceLine.Amount);
+      EnterCell(LineRowNo,11,SalesInvoiceLine."Amount Including VAT");
+      EnterCell(LineRowNo,12,SalesInvoiceLine."Line Discount Amount");
     END;
 
     LOCAL PROCEDURE InsertHeaderTextForSalesInvoices@11();
@@ -133,12 +143,14 @@
       EnterCell(RowNo,4,CityFieldTxt);
       EnterCell(RowNo,5,CountyFieldTxt);
       EnterCell(RowNo,6,CountryRegionCodeFieldTxt);
-      EnterCell(RowNo,7,InvoiceDateFieldTxt);
-      EnterCell(RowNo,8,SalesInvoiceHeader.FIELDCAPTION("Due Date"));
-      EnterCell(RowNo,9,SalesInvoiceHeader.FIELDCAPTION("Tax Liable"));
+      EnterCell(RowNo,7,SalesInvoiceHeader.FIELDCAPTION("VAT Registration No."));
+      EnterCell(RowNo,8,InvoiceDateFieldTxt);
+      EnterCell(RowNo,9,SalesInvoiceHeader.FIELDCAPTION("Due Date"));
       EnterCell(RowNo,10,SalesInvoiceHeader.FIELDCAPTION("Work Description"));
       EnterCell(RowNo,11,NetTotalFieldTxt);
-      EnterCell(RowNo,12,TotalIncludingTaxFieldTxt);
+      EnterCell(RowNo,12,VATAmountTxt);
+      EnterCell(RowNo,13,TotalIncludingVatFieldTxt);
+      EnterCell(RowNo,14,SalesInvoiceHeader.FIELDCAPTION("Invoice Discount Amount"));
       CellBold := FALSE;
     END;
 
@@ -159,9 +171,11 @@
       EnterCell(LineRowNo,5,SalesInvoiceLine.FIELDCAPTION("Unit of Measure"));
       EnterCell(LineRowNo,6,SalesInvoiceLine.FIELDCAPTION("Unit Price"));
       EnterCell(LineRowNo,7,SalesInvoiceLine.FIELDCAPTION("Tax Group Code"));
-      EnterCell(LineRowNo,8,TaxPercentFieldTxt);
+      EnterCell(LineRowNo,8,VatPercentFieldTxt);
       EnterCell(LineRowNo,9,SalesInvoiceLine.FIELDCAPTION(Amount));
-      EnterCell(LineRowNo,10,SalesInvoiceLine.FIELDCAPTION("Amount Including VAT"));
+      EnterCell(LineRowNo,10,VATAmountTxt);
+      EnterCell(LineRowNo,11,SalesInvoiceLine.FIELDCAPTION("Amount Including VAT"));
+      EnterCell(LineRowNo,12,SalesInvoiceLine.FIELDCAPTION("Line Discount Amount"));
       CellBold := FALSE;
     END;
 
@@ -170,7 +184,7 @@
       IF SalesInvoiceHeader.FINDSET THEN BEGIN
         REPEAT
           RowNo := RowNo + 1;
-          SalesInvoiceHeader.CALCFIELDS(Amount,"Amount Including VAT");
+          SalesInvoiceHeader.CALCFIELDS(Amount,"Amount Including VAT","Work Description","Invoice Discount Amount");
           InsertSalesInvoiceSummary;
           SalesInvoiceLine.SETRANGE("Document No.",SalesInvoiceHeader."No.");
           IF SalesInvoiceLine.FINDSET THEN BEGIN
@@ -180,8 +194,7 @@
             UNTIL SalesInvoiceLine.NEXT = 0;
           END;
         UNTIL SalesInvoiceHeader.NEXT = 0;
-      END ELSE
-        ERROR(NoInvoicesExportedErr);
+      END;
     END;
 
     BEGIN

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=15.09.15;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW19.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -100,6 +100,7 @@
       AccountingPeriod2@1001 : Record 50;
       InvtSetup@1002 : Record 313;
 
+    [Internal]
     PROCEDURE UpdateAvgItems@1(UpdateType@1005 : Option);
     VAR
       ChangeAvgCostSetting@1002 : Codeunit 5810;
@@ -107,6 +108,7 @@
       ChangeAvgCostSetting.UpdateAvgCostFromAccPeriodChg(Rec,xRec,UpdateType);
     END;
 
+    [External]
     PROCEDURE GetFiscalYearEndDate@9(ReferenceDate@1000 : Date) : Date;
     VAR
       AccountingPeriod@1001 : Record 50;
@@ -121,6 +123,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE GetFiscalYearStartDate@10(ReferenceDate@1000 : Date) : Date;
     VAR
       AccountingPeriod@1001 : Record 50;

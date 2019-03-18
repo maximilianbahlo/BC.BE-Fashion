@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=23.02.17;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00.00.15601;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -244,8 +244,11 @@
       { 1   ;2   ;Field     ;
                   CaptionML=[DEU=EU-Dreiecksgeschäft drucken als;
                              ENU=Print Third Party Trade as];
+                  ToolTipML=[DEU=Gibt an, ob im Bericht Dreiecksgeschäfte als einzelne Zeile für jeden Debitor oder als zusätzliche Spalte angezeigt werden sollen.;
+                             ENU=Specifies if you want the report to show third party trade as a separate line for each customer or as an additional column.];
                   OptionCaptionML=[DEU=Einzelne Zeilen,Spalte mit Betrag;
                                    ENU=Separate Lines,Column with Amount];
+                  ApplicationArea=#Advanced;
                   SourceExpr=ReportLayout }
 
     }
@@ -327,7 +330,7 @@
   RDLDATA
   {
     <?xml version="1.0" encoding="utf-8"?>
-<Report xmlns:rd="http://schemas.microsoft.com/SQLServer/reporting/reportdesigner" xmlns="http://schemas.microsoft.com/sqlserver/reporting/2010/01/reportdefinition">
+<Report xmlns="http://schemas.microsoft.com/sqlserver/reporting/2016/01/reportdefinition" xmlns:rd="http://schemas.microsoft.com/SQLServer/reporting/reportdesigner">
   <AutoRefresh>0</AutoRefresh>
   <DataSources>
     <DataSource Name="DataSource">

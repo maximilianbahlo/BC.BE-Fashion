@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -43,11 +43,17 @@
     { 18  ;2   ;Field     ;
                 CaptionML=[DEU=Periodenanfang;
                            ENU=Period Start];
+                ToolTipML=[DEU=Legt den Beginn der vom Zusammenfassungsbericht zu Forderungen für Debitoren und Verbindlichkeiten für Kreditoren abgedeckten Periode an.;
+                           ENU=Specifies the beginning of the period covered by the summary report of receivables for customers and payables for vendors.];
+                ApplicationArea=#Suite;
                 SourceExpr="Period Start" }
 
     { 20  ;2   ;Field     ;
                 CaptionML=[DEU=Periodenname;
                            ENU=Period Name];
+                ToolTipML=[DEU=Legt den Namen der vom Zusammenfassungsbericht zu Forderungen für Debitoren und Verbindlichkeiten für Kreditoren abgedeckten Periode an.;
+                           ENU=Specifies the name of the period covered by the summary report of receivables for customers and payables for vendors.];
+                ApplicationArea=#Suite;
                 SourceExpr="Period Name" }
 
     { 22  ;2   ;Field     ;
@@ -55,6 +61,9 @@
                 DrillDown=Yes;
                 CaptionML=[DEU=Fälliger Debitorensaldo;
                            ENU=Cust. Balances Due];
+                ToolTipML=[DEU=Gibt den Gesamtbetrag der Verbindlichkeiten der Debitoren gegenüber Ihrem Unternehmen an. Die Anwendung berechnet und aktualisiert den Inhalt des Feldes über das Feld "Restbetrag (MW)" in der Tabelle "Debitorenposten" automatisch.;
+                           ENU=Specifies the total amount your company is owed by customers. The program automatically calculates and updates the contents of the field, using entries in the Remaining Amt. (LCY) field in the Cust. Ledger Entry table.];
+                ApplicationArea=#Suite;
                 SourceExpr=GLSetup."Cust. Balances Due";
                 AutoFormatType=1;
                 OnDrillDown=BEGIN
@@ -67,6 +76,9 @@
                 DrillDown=Yes;
                 CaptionML=[DEU=Fälliger Kreditorensaldo;
                            ENU=Vendor Balances Due];
+                ToolTipML=[DEU=Gibt den Gesamtbetrag der Verbindlichkeiten Ihres Unternehmens gegenüber den kreditoren an. Die Anwendung berechnet und aktualisiert den Inhalt des Feldes über das Feld "Restbetrag (MW)" in der Tabelle "Kreditorenposten" automatisch.;
+                           ENU=Specifies the total amount your company owes its vendors. The program automatically calculates and updates the contents of the field, using entries in the Remaining Amt. (LCY) field in the Vendor Ledger Entry table.];
+                ApplicationArea=#Suite;
                 SourceExpr=GLSetup."Vendor Balances Due";
                 AutoFormatType=1;
                 OnDrillDown=BEGIN
@@ -78,6 +90,9 @@
                 Name=ReceivablesPayables;
                 CaptionML=[DEU=Liquidität;
                            ENU=Receivables-Payables];
+                ToolTipML=[DEU=Gibt die voraussichtlichen Zahlungseingänge von Debitoren und die voraussichtlichen Zahlungsausgänge an Kreditoren an. Der Liquiditätssaldo zu Beginn der Periode und andere Transaktionen, die eventuell die Liquidität beeinflussen, werden nicht berücksichtigt. Daher entsprechen die Beträge dieser Spalte nicht dem Liquiditätssaldo am Ende der Periode.;
+                           ENU=Specifies expected payments from customers and to vendors. It does not include other transactions that affect liquidity or the liquid balance at the beginning of the period. Therefore, the amounts in the column do not represent the liquid balance at the close of the period.];
+                ApplicationArea=#Suite;
                 SourceExpr=GLSetup."Cust. Balances Due" - GLSetup."Vendor Balances Due";
                 AutoFormatType=1 }
 
@@ -92,6 +107,7 @@
       PeriodType@1004 : 'Day,Week,Month,Quarter,Year,Accounting Period';
       AmountType@1005 : 'Net Change,Balance at Date';
 
+    [External]
     PROCEDURE Set@1(VAR NewGLSetup@1000 : Record 98;NewPeriodType@1001 : Integer;NewAmountType@1002 : 'Net Change,Balance at Date');
     BEGIN
       GLSetup.COPY(NewGLSetup);

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -52,6 +52,7 @@
       Text008@1034 : TextConst 'DEU=darf nicht zusammen mit %1 in %2 %3 verwendet werden.;ENU=must not be used together with %1 in %2 %3.';
       Text009@1035 : TextConst 'DEU=%1 kann für %2 nicht berechnet werden.;ENU=%1 cannot be calculated for %2.';
 
+    [External]
     PROCEDURE FAReclassLine@3(VAR FAReclassJnlLine@1000 : Record 5624;VAR Done@1001 : Boolean);
     BEGIN
       WITH FAReclassJnlLine DO BEGIN

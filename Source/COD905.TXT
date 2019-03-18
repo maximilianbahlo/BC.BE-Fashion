@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=31.05.17;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00.00.16996,FN7.05;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -50,6 +50,7 @@
       BOMComponent.SETRANGE("Parent Item No.",AsmHeader."Item No.");
     END;
 
+    [External]
     PROCEDURE GetNextAsmLineNo@6(VAR AsmLine@1000 : Record 901;AsmLineRecordIsTemporary@1002 : Boolean) : Integer;
     VAR
       TempAssemblyLine2@1001 : TEMPORARY Record 901;
@@ -81,7 +82,7 @@
       END;
     END;
 
-    LOCAL PROCEDURE AddBOMLine2@35(AsmHeader@1004 : Record 900;VAR AssemblyLine@1000 : Record 901;AsmLineRecordIsTemporary@1002 : Boolean;BomComponent@1001 : Record 90;ShowDueDateBeforeWorkDateMessage@1003 : Boolean;QtyPerUoM@1007 : Decimal);
+    LOCAL PROCEDURE AddBOMLine2@35(AsmHeader@1004 : Record 900;VAR AssemblyLine@1000 : Record 901;AsmLineRecordIsTemporary@1002 : Boolean;BOMComponent@1001 : Record 90;ShowDueDateBeforeWorkDateMessage@1003 : Boolean;QtyPerUoM@1007 : Decimal);
     VAR
       DueDateBeforeWorkDateMsgShown@1005 : Boolean;
       SkipVerificationsThatChangeDatabase@1006 : Boolean;
@@ -89,50 +90,53 @@
       WITH AsmHeader DO BEGIN
         SkipVerificationsThatChangeDatabase := AsmLineRecordIsTemporary;
         AssemblyLine.SetSkipVerificationsThatChangeDatabase(SkipVerificationsThatChangeDatabase);
-        AssemblyLine.VALIDATE(Type,BomComponent.Type);
-        AssemblyLine.VALIDATE("No.",BomComponent."No.");
+        AssemblyLine.VALIDATE(Type,BOMComponent.Type);
+        AssemblyLine.VALIDATE("No.",BOMComponent."No.");
         IF AssemblyLine.Type = AssemblyLine.Type::Resource THEN
-          CASE BomComponent."Resource Usage Type" OF
-            BomComponent."Resource Usage Type"::Direct:
+          CASE BOMComponent."Resource Usage Type" OF
+            BOMComponent."Resource Usage Type"::Direct:
               AssemblyLine.VALIDATE("Resource Usage Type",AssemblyLine."Resource Usage Type"::Direct);
-            BomComponent."Resource Usage Type"::Fixed:
+            BOMComponent."Resource Usage Type"::Fixed:
               AssemblyLine.VALIDATE("Resource Usage Type",AssemblyLine."Resource Usage Type"::Fixed);
           END;
-        AssemblyLine.VALIDATE("Unit of Measure Code",BomComponent."Unit of Measure Code");
+        AssemblyLine.VALIDATE("Unit of Measure Code",BOMComponent."Unit of Measure Code");
         IF AssemblyLine.Type <> AssemblyLine.Type::" " THEN
           AssemblyLine.VALIDATE(
             "Quantity per",
             AssemblyLine.CalcQuantityFromBOM(
-              BomComponent.Type,BomComponent."Quantity per",1,QtyPerUoM,AssemblyLine."Resource Usage Type"));
+              BOMComponent.Type,BOMComponent."Quantity per",1,QtyPerUoM,AssemblyLine."Resource Usage Type"));
         AssemblyLine.VALIDATE(
           Quantity,
           AssemblyLine.CalcQuantityFromBOM(
-            BomComponent.Type,BomComponent."Quantity per",Quantity,QtyPerUoM,AssemblyLine."Resource Usage Type"));
+            BOMComponent.Type,BOMComponent."Quantity per",Quantity,QtyPerUoM,AssemblyLine."Resource Usage Type"));
         AssemblyLine.VALIDATE(
           "Quantity to Consume",
           AssemblyLine.CalcQuantityFromBOM(
-            BomComponent.Type,BomComponent."Quantity per","Quantity to Assemble",QtyPerUoM,AssemblyLine."Resource Usage Type"));
+            BOMComponent.Type,BOMComponent."Quantity per","Quantity to Assemble",QtyPerUoM,AssemblyLine."Resource Usage Type"));
         AssemblyLine.ValidateDueDate(AsmHeader,"Starting Date",ShowDueDateBeforeWorkDateMessage);
         DueDateBeforeWorkDateMsgShown := (AssemblyLine."Due Date" < WORKDATE) AND ShowDueDateBeforeWorkDateMessage;
         AssemblyLine.ValidateLeadTimeOffset(
-          AsmHeader,BomComponent."Lead-Time Offset",NOT DueDateBeforeWorkDateMsgShown AND ShowDueDateBeforeWorkDateMessage);
-        AssemblyLine.Description := BomComponent.Description;
+          AsmHeader,BOMComponent."Lead-Time Offset",NOT DueDateBeforeWorkDateMsgShown AND ShowDueDateBeforeWorkDateMessage);
+        AssemblyLine.Description := BOMComponent.Description;
         IF AssemblyLine.Type = AssemblyLine.Type::Item THEN
-          AssemblyLine.VALIDATE("Variant Code",BomComponent."Variant Code");
-        AssemblyLine.Position := BomComponent.Position;
-        AssemblyLine."Position 2" := BomComponent."Position 2";
-        AssemblyLine."Position 3" := BomComponent."Position 3";
+          AssemblyLine.VALIDATE("Variant Code",BOMComponent."Variant Code");
+        AssemblyLine.Position := BOMComponent.Position;
+        AssemblyLine."Position 2" := BOMComponent."Position 2";
+        AssemblyLine."Position 3" := BOMComponent."Position 3";
         IF "Location Code" <> '' THEN
           IF AssemblyLine.Type = AssemblyLine.Type::Item THEN
             AssemblyLine.VALIDATE("Location Code","Location Code");
+
+        OnAfterTransferBOMComponent(AssemblyLine,BOMComponent);
+
         AssemblyLine.MODIFY(TRUE);
       END;
     END;
 
-    PROCEDURE AddBOMLine@10(AsmHeader@1005 : Record 900;VAR AssemblyLine@1004 : Record 901;BomComponent@1002 : Record 90);
+    PROCEDURE AddBOMLine@10(AsmHeader@1005 : Record 900;VAR AssemblyLine@1004 : Record 901;BOMComponent@1002 : Record 90);
     BEGIN
       InsertAsmLine(AsmHeader,AssemblyLine,FALSE);
-      AddBOMLine2(AsmHeader,AssemblyLine,FALSE,BomComponent,GetWarningMode,AsmHeader."Qty. per Unit of Measure");
+      AddBOMLine2(AsmHeader,AssemblyLine,FALSE,BOMComponent,GetWarningMode,AsmHeader."Qty. per Unit of Measure");
     END;
 
     PROCEDURE ExplodeAsmList@13(VAR AsmLine@1000 : Record 901);
@@ -222,6 +226,7 @@
         ShowDueDateBeforeWorkDateMsg(NewLineDueDate);
     END;
 
+    [External]
     PROCEDURE UpdateWarningOnLines@2(AsmHeader@1000 : Record 900);
     VAR
       AssemblyLine@1001 : Record 901;
@@ -239,7 +244,7 @@
       AssemblyLine@1000 : Record 901;
       TempAssemblyHeader@1006 : TEMPORARY Record 900;
       TempAssemblyLine@1002 : TEMPORARY Record 901;
-      BomComponent@1011 : Record 90;
+      BOMComponent@1011 : Record 90;
       TempCurrAsmLine@1018 : TEMPORARY Record 901;
       ItemCheckAvail@1010 : Codeunit 311;
       NoOfLinesFound@1013 : Integer;
@@ -251,8 +256,6 @@
       UpdateDimension@1016 : Boolean;
       DueDateBeforeWorkDate@1019 : Boolean;
       NewLineDueDate@1020 : Date;
-      FashionSetup_LT@5079201 : Record 5079200;
-      ProductionBOMLine_LT@5079202 : Record 99000772;
     BEGIN
       IF (FieldNum <> CurrentFieldNum) OR // Update has been called from OnValidate of another field than was originally intended.
          ((NOT (FieldNum IN [AsmHeader.FIELDNO("Item No."),
@@ -270,27 +273,13 @@
       IF ReplaceLinesFromBOM THEN BEGIN
         TempAssemblyLine.DELETEALL;
         IF NOT ((AsmHeader."Quantity (Base)" = 0) OR (AsmHeader."Item No." = '')) THEN BEGIN  // condition to replace asm lines
-          // Fashion...
-          FashionSetup_LT.GET;
-          IF FashionSetup_LT."Assembly Order with Produc.Bom" THEN BEGIN
-            IF SetLinkToProductionBOM(AsmHeader,ProductionBOMLine_LT) THEN BEGIN
-              IF ProductionBOMLine_LT.FINDSET THEN BEGIN
-                REPEAT
-                  InsertAsmLine(AsmHeader,TempAssemblyLine,TRUE);
-                  AddProductionBOMLine2(AsmHeader,TempAssemblyLine,TRUE,ProductionBOMLine_LT,FALSE);
-                UNTIL ProductionBOMLine_LT.NEXT <= 0;
-              END;
-            END;
-          END ELSE BEGIN
-          // ...Fashion
-            SetLinkToBOM(AsmHeader,BomComponent);
+          SetLinkToBOM(AsmHeader,BOMComponent);
 
-            IF BomComponent.FINDSET THEN
-              REPEAT
-                InsertAsmLine(AsmHeader,TempAssemblyLine,TRUE);
-                AddBOMLine2(AsmHeader,TempAssemblyLine,TRUE,BomComponent,FALSE,AsmHeader."Qty. per Unit of Measure");
-              UNTIL BomComponent.NEXT <= 0;
-          END;  // Fashion
+          IF BOMComponent.FINDSET THEN
+            REPEAT
+              InsertAsmLine(AsmHeader,TempAssemblyLine,TRUE);
+              AddBOMLine2(AsmHeader,TempAssemblyLine,TRUE,BOMComponent,FALSE,AsmHeader."Qty. per Unit of Measure");
+            UNTIL BOMComponent.NEXT <= 0;
         END;
       END ELSE
         IF NoOfLinesFound = 0 THEN
@@ -469,6 +458,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE ShowDueDateBeforeWorkDateMsg@7(ActualLineDueDate@1001 : Date);
     BEGIN
       IF GUIALLOWED THEN
@@ -476,6 +466,7 @@
           MESSAGE(Text005,ActualLineDueDate,WORKDATE);
     END;
 
+    [External]
     PROCEDURE CopyAssemblyData@71(FromAssemblyHeader@1003 : Record 900;VAR ToAssemblyHeader@1000 : Record 900;VAR ToAssemblyLine@1001 : Record 901) NoOfLinesInserted : Integer;
     VAR
       AssemblyLine@1002 : Record 901;
@@ -624,6 +615,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE CompletelyPicked@54(AsmHeader@1001 : Record 900) : Boolean;
     VAR
       AssemblyLine@1000 : Record 901;
@@ -637,6 +629,7 @@
       EXIT(TRUE);
     END;
 
+    [External]
     PROCEDURE SetWarningsOff@4();
     BEGIN
       WarningModeOff := TRUE;
@@ -652,6 +645,7 @@
       EXIT(ReplaceLinesFromBOM AND (FieldNum = 0));
     END;
 
+    [External]
     PROCEDURE CreateWhseItemTrkgForAsmLines@22(AsmHeader@1005 : Record 900);
     VAR
       AssemblyLine@1000 : Record 901;
@@ -679,86 +673,12 @@
       END;
     END;
 
-    PROCEDURE "###Fashion###"@5079200();
+    [Integration]
+    LOCAL PROCEDURE OnAfterTransferBOMComponent@23(VAR AssemblyLine@1000 : Record 901;BOMComponent@1001 : Record 90);
     BEGIN
     END;
 
-    LOCAL PROCEDURE SetLinkToProductionBOM@5079201(AssemblyHeader_PT@1001 : Record 900;VAR ProductionBOMLine_PT@1000 : Record 99000772) : Boolean;
-    VAR
-      Item_LT@5079200 : Record 27;
-      ProductionBOMHeader_LT@5079201 : Record 99000771;
     BEGIN
-      // Fashion...
-      Item_LT.GET(AssemblyHeader_PT."Item No.");
-      // Item_LT.TESTFIELD("Production BOM No.");
-
-      ProductionBOMHeader_LT.RESET;
-      ProductionBOMHeader_LT.SETRANGE("Model No.",AssemblyHeader_PT."Item No.");
-      IF ProductionBOMHeader_LT.FINDLAST THEN BEGIN
-        ProductionBOMLine_PT.RESET;
-        ProductionBOMLine_PT.SETRANGE("Production BOM No.",ProductionBOMHeader_LT."No.");
-        ProductionBOMLine_PT.SETRANGE("Base BOM",FALSE);
-        ProductionBOMLine_PT.SETFILTER("Model Variant",AssemblyHeader_PT."Variant Code");
-        EXIT(TRUE);
-      END ELSE BEGIN
-        EXIT(FALSE);
-      END;
-      // ...Fashion
-    END;
-
-    LOCAL PROCEDURE AddProductionBOMLine2@5079204(AsmHeader@1004 : Record 900;VAR AssemblyLine@1000 : Record 901;AsmLineRecordIsTemporary@1002 : Boolean;ProductionBOMLine_PT@1001 : Record 99000772;ShowDueDateBeforeWorkDateMessage@1003 : Boolean);
-    VAR
-      DueDateBeforeWorkDateMsgShown@1005 : Boolean;
-      SkipVerificationsThatChangeDatabase@1006 : Boolean;
-      NextLineNo_L@5079204 : Integer;
-    BEGIN
-      // Fashion...
-      WITH AsmHeader DO BEGIN
-        SkipVerificationsThatChangeDatabase := AsmLineRecordIsTemporary;
-        AssemblyLine.SetSkipVerificationsThatChangeDatabase(SkipVerificationsThatChangeDatabase);
-        AssemblyLine.VALIDATE(Type,ProductionBOMLine_PT.Type);
-        AssemblyLine.VALIDATE("No.",ProductionBOMLine_PT."No.");
-
-        AssemblyLine.VALIDATE("Unit of Measure Code",ProductionBOMLine_PT."Unit of Measure Code");
-        IF AssemblyLine.Type <> AssemblyLine.Type::" " THEN
-          AssemblyLine.VALIDATE(
-            "Quantity per",
-            AssemblyLine.CalcQuantityFromBOM(
-              ProductionBOMLine_PT.Type,ProductionBOMLine_PT."Quantity per",1,"Qty. per Unit of Measure",AssemblyLine."Resource Usage Type"));
-        AssemblyLine.VALIDATE(
-          Quantity,
-          AssemblyLine.CalcQuantityFromBOM(
-            ProductionBOMLine_PT.Type,ProductionBOMLine_PT."Quantity per",Quantity,"Qty. per Unit of Measure",AssemblyLine."Resource Usage Type"));
-        AssemblyLine.VALIDATE(
-          "Quantity to Consume",
-          AssemblyLine.CalcQuantityFromBOM(
-            ProductionBOMLine_PT.Type,ProductionBOMLine_PT."Quantity per","Quantity to Assemble","Qty. per Unit of Measure",
-            AssemblyLine."Resource Usage Type"));
-        AssemblyLine.ValidateDueDate(AsmHeader,"Starting Date",ShowDueDateBeforeWorkDateMessage);
-        DueDateBeforeWorkDateMsgShown := (AssemblyLine."Due Date" < WORKDATE) AND ShowDueDateBeforeWorkDateMessage;
-        AssemblyLine.ValidateLeadTimeOffset(
-          AsmHeader,ProductionBOMLine_PT."Lead-Time Offset",NOT DueDateBeforeWorkDateMsgShown AND ShowDueDateBeforeWorkDateMessage);
-        AssemblyLine.Description := ProductionBOMLine_PT.Description;
-        AssemblyLine."Description 2" := "Description 2";
-        IF AssemblyLine.Type = AssemblyLine.Type::Item THEN
-          AssemblyLine.VALIDATE("Variant Code",ProductionBOMLine_PT."Variant Code");
-        AssemblyLine.Position := ProductionBOMLine_PT.Position;
-        AssemblyLine."Position 2" := ProductionBOMLine_PT."Position 2";
-        AssemblyLine."Position 3" := ProductionBOMLine_PT."Position 3";
-        IF "Location Code" <> '' THEN
-          IF AssemblyLine.Type = AssemblyLine.Type::Item THEN
-            AssemblyLine.VALIDATE("Location Code","Location Code");
-
-        AssemblyLine.MODIFY(TRUE);
-        // ...Fashion
-      END;
-    END;
-
-    BEGIN
-    {
-      Fashion
-      BEDAV SF 26.03.15 new fkt. SetLinkToProductionBOM, AddProductionBOMLine2, Montagezeilen nicht von T90 sondern von Fertigungsstückliste
-    }
     END.
   }
 }

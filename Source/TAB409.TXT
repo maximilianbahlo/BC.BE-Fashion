@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -31,6 +31,7 @@
                                                                     ENU=Anonymous,NTLM,Basic];
                                                    OptionString=Anonymous,NTLM,Basic }
     { 4   ;   ;User ID             ;Text250       ;OnValidate=BEGIN
+                                                                "User ID" := DELCHR("User ID",'<>',' ');
                                                                 TESTFIELD(Authentication,Authentication::Basic);
                                                               END;
 
@@ -55,6 +56,7 @@
   CODE
   {
 
+    [External]
     PROCEDURE SetPassword@1(NewPassword@1000 : Text[250]);
     VAR
       ServicePassword@1001 : Record 1261;
@@ -69,6 +71,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE GetPassword@3() : Text[250];
     VAR
       ServicePassword@1000 : Record 1261;
@@ -79,9 +82,22 @@
       EXIT('');
     END;
 
+    [External]
     PROCEDURE HasPassword@2() : Boolean;
     BEGIN
       EXIT(GetPassword <> '');
+    END;
+
+    PROCEDURE RemovePassword@4();
+    VAR
+      ServicePassword@1020 : Record 1261;
+    BEGIN
+      IF NOT ISNULLGUID("Password Key") THEN BEGIN
+        IF ServicePassword.GET("Password Key") THEN
+          ServicePassword.DELETE(TRUE);
+
+        CLEAR("Password Key");
+      END;
     END;
 
     BEGIN

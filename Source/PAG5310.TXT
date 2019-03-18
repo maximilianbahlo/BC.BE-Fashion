@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -27,6 +27,7 @@
                 DrillDown=No;
                 ToolTipML=[DEU=Gibt den Namen der Outlook-Sammlung an, die für die Synchronisierung ausgewählt wurde.;
                            ENU=Specifies the name of the Outlook collection which is selected to be synchronized.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Outlook Collection" }
 
     { 1900000007;0;Container;
@@ -46,6 +47,7 @@
   CODE
   {
 
+    [External]
     PROCEDURE GetFormCaption@2() : Text[80];
     VAR
       OSynchEntity@1000 : Record 5300;

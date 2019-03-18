@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.11.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00,OPP10.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -45,7 +45,7 @@
     { 17  ;   ;Amount (LCY)        ;Decimal       ;CaptionML=[DEU=Betrag (MW);
                                                               ENU=Amount (LCY)];
                                                    AutoFormatType=1 }
-    { 22  ;   ;Bank Acc. Posting Group;Code10     ;TableRelation="Bank Account Posting Group";
+    { 22  ;   ;Bank Acc. Posting Group;Code20     ;TableRelation="Bank Account Posting Group";
                                                    CaptionML=[DEU=Bankkontobuchungsgruppe;
                                                               ENU=Bank Acc. Posting Group] }
     { 23  ;   ;Global Dimension 1 Code;Code20     ;TableRelation="Dimension Value".Code WHERE (Global Dimension No.=CONST(1));
@@ -56,7 +56,7 @@
                                                    CaptionML=[DEU=Globaler Dimensionscode 2;
                                                               ENU=Global Dimension 2 Code];
                                                    CaptionClass='1,1,2' }
-    { 25  ;   ;Our Contact Code    ;Code10        ;TableRelation=Salesperson/Purchaser;
+    { 25  ;   ;Our Contact Code    ;Code20        ;TableRelation=Salesperson/Purchaser;
                                                    CaptionML=[DEU=Unser Kontaktcode;
                                                               ENU=Our Contact Code] }
     { 27  ;   ;User ID             ;Code50        ;TableRelation=User."User Name";
@@ -159,10 +159,6 @@
                                                    CaptionML=[DEU=Dimensionssatz-ID;
                                                               ENU=Dimension Set ID];
                                                    Editable=No }
-    { 5157802;;Pmt. Import Entry No.;Integer      ;CaptionML=[DEU=Imp. Zahlungsbeleg;
-                                                              ENU=Pmt. Import Entry No.];
-                                                   Description=EA;
-                                                   Editable=No }
   }
   KEYS
   {
@@ -186,11 +182,13 @@
     VAR
       DimMgt@1000 : Codeunit 408;
 
+    [External]
     PROCEDURE ShowDimensions@1();
     BEGIN
       DimMgt.ShowDimensionSet("Dimension Set ID",STRSUBSTNO('%1 %2',TABLECAPTION,"Entry No."));
     END;
 
+    [External]
     PROCEDURE CopyFromGenJnlLine@3(GenJnlLine@1000 : Record 81);
     BEGIN
       "Bank Account No." := GenJnlLine."Account No.";
@@ -211,8 +209,11 @@
       "User ID" := USERID;
       "Bal. Account Type" := GenJnlLine."Bal. Account Type";
       "Bal. Account No." := GenJnlLine."Bal. Account No.";
+
+      OnAfterCopyFromGenJnlLine(Rec,GenJnlLine);
     END;
 
+    [External]
     PROCEDURE UpdateDebitCredit@2(Correction@1000 : Boolean);
     BEGIN
       IF (Amount > 0) AND (NOT Correction) OR
@@ -230,6 +231,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE IsApplied@4() IsApplied : Boolean;
     VAR
       CheckLedgerEntry@1000 : Record 272;
@@ -249,6 +251,7 @@
       EXIT(IsApplied);
     END;
 
+    [External]
     PROCEDURE SetStyle@5() : Text;
     BEGIN
       IF IsApplied THEN
@@ -257,6 +260,7 @@
       EXIT('');
     END;
 
+    [External]
     PROCEDURE SetFilterBankAccNoOpen@6(BankAccNo@1000 : Code[20]);
     BEGIN
       RESET;
@@ -265,17 +269,13 @@
       SETRANGE(Open,TRUE);
     END;
 
+    [Integration]
+    [External]
+    PROCEDURE OnAfterCopyFromGenJnlLine@7(VAR BankAccountLedgerEntry@1000 : Record 271;GenJournalLine@1001 : Record 81);
     BEGIN
-    {
-      -----------------------------------------------------
-      (c) gbedv, OPplus, All rights reserved
+    END;
 
-      No.  Date       changed
-      -----------------------------------------------------
-      EA   01.11.08   Extended Application
-                      - New Field added
-      -----------------------------------------------------
-    }
+    BEGIN
     END.
   }
 }

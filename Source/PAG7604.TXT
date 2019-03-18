@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -51,6 +51,9 @@
                 Name=CurrentCalendarCode;
                 CaptionML=[DEU=Basiskalendercode;
                            ENU=Base Calendar Code];
+                ToolTipML=[DEU=Gibt an, welcher Basiskalender als Grundlage verwendet wurde.;
+                           ENU=Specifies which base calendar was used as the basis.];
+                ApplicationArea=#Advanced;
                 SourceExpr=CurrentCalendarCode;
                 Visible=FALSE;
                 Editable=FALSE }
@@ -58,18 +61,27 @@
     { 2   ;2   ;Field     ;
                 CaptionML=[DEU=Datum;
                            ENU=Date];
+                ToolTipML=[DEU=Gibt das Datum an.;
+                           ENU=Specifies the date.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Period Start";
                 Editable=FALSE }
 
     { 12  ;2   ;Field     ;
                 CaptionML=[DEU=Tag;
                            ENU=Day];
+                ToolTipML=[DEU=Gibt den Tag der Woche an.;
+                           ENU=Specifies the day of the week.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Period Name";
                 Editable=FALSE }
 
     { 10  ;2   ;Field     ;
                 CaptionML=[DEU=Kalenderwoche;
                            ENU=Week No.];
+                ToolTipML=[DEU=Gibt die Wochennummer für die Kalendereinträge an.;
+                           ENU=Specifies the week number for the calendar entries.];
+                ApplicationArea=#Advanced;
                 SourceExpr=WeekNo;
                 Visible=FALSE;
                 Editable=FALSE }
@@ -79,6 +91,7 @@
                            ENU=Nonworking];
                 ToolTipML=[DEU=Gibt den Datumsposten als freien Tag an. Sie können auch das Häkchen entfernen, um den Status auf "Arbeitstag" zurückzusetzen.;
                            ENU=Specifies the date entry as a nonworking day. You can also remove the check mark to return the status to working day.];
+                ApplicationArea=#Advanced;
                 SourceExpr=Nonworking;
                 Editable=TRUE;
                 OnValidate=BEGIN
@@ -90,6 +103,9 @@
                 Name=Description;
                 CaptionML=[DEU=Beschreibung;
                            ENU=Description];
+                ToolTipML=[DEU=Zeigt die Beschreibung des Postens an, der ausgeglichen werden soll.;
+                           ENU=Specifies the description of the entry to be applied.];
+                ApplicationArea=#Advanced;
                 SourceExpr=Description;
                 OnValidate=BEGIN
                              UpdateBaseCalendarChanges;
@@ -109,6 +125,7 @@
       Description@1002 : Text[30];
       CurrentCalendarCode@1000 : Code[10];
 
+    [External]
     PROCEDURE SetCalendarCode@1(CalendarCode@1000 : Code[10]);
     BEGIN
       CurrentCalendarCode := CalendarCode;

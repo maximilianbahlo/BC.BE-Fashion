@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=07.09.12;
+    Date=21.12.17;
     Time=12:00:00;
-    Version List=NAVW17.00;
+    Version List=NAVW111.00.00.19846;
   }
   PROPERTIES
   {
@@ -31,53 +31,101 @@
                 GroupType=Repeater }
 
     { 2   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Analyseansicht an.;
+                           ENU=Specifies the analysis view.];
+                ApplicationArea=#Suite;
                 SourceExpr="Analysis View Code" }
 
     { 4   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Code für den Konzernmandanten an, auf dem die Analyseansicht basiert.;
+                           ENU=Specifies the code for the business unit that the analysis view is based on.];
+                ApplicationArea=#Suite;
                 SourceExpr="Business Unit Code" }
 
     { 6   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt das Konto an, aus dem der Analyseposten stammt.;
+                           ENU=Specifies the account that the analysis entry comes from.];
+                ApplicationArea=#Suite;
                 SourceExpr="Account No." }
 
     { 3   ;2   ;Field     ;
+                ToolTipML=[DEU="Gibt ein Konto an, das Sie zum Filtern der Anzeige im Fenster ""Analyse nach Dimensionen"" verwenden können. ";
+                           ENU="Specifies an account that you can use as a filter to define what is displayed in the Analysis by Dimensions window. "];
+                ApplicationArea=#Suite;
                 SourceExpr="Account Source" }
 
     { 7   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt eine Nummer für die Cashflowplanung an.;
+                           ENU=Specifies a number for the cash flow forecast.];
+                ApplicationArea=#Suite;
                 SourceExpr="Cash Flow Forecast No." }
 
     { 8   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Dimensionswert an, den Sie für die Analyseansichtsdimension ausgewählt haben, die auf der Analyseansichtskarte als Dimension 1 definiert wurde.;
+                           ENU=Specifies the dimension value you selected for the analysis view dimension that you defined as Dimension 1 on the analysis view card.];
+                ApplicationArea=#Suite;
                 SourceExpr="Dimension 1 Value Code" }
 
     { 10  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Dimensionswert an, den Sie für die Analyseansichtsdimension ausgewählt haben, die auf der Analyseansichtskarte als Dimension 2 definiert wurde.;
+                           ENU=Specifies the dimension value you selected for the analysis view dimension that you defined as Dimension 2 on the analysis view card.];
+                ApplicationArea=#Suite;
                 SourceExpr="Dimension 2 Value Code" }
 
     { 12  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Dimensionswert an, den Sie für die Analyseansichtsdimension ausgewählt haben, die auf der Analyseansichtskarte als Dimension 3 definiert wurde.;
+                           ENU=Specifies the dimension value you selected for the analysis view dimension that you defined as Dimension 3 on the analysis view card.];
+                ApplicationArea=#Suite;
                 SourceExpr="Dimension 3 Value Code" }
 
     { 14  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Dimensionswert an, den Sie für die Analyseansichtsdimension ausgewählt haben, die auf der Analyseansichtskarte als Dimension 4 definiert wurde.;
+                           ENU=Specifies the dimension value you selected for the analysis view dimension that you defined as Dimension 4 on the analysis view card.];
+                ApplicationArea=#Suite;
                 SourceExpr="Dimension 4 Value Code" }
 
     { 16  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt das Buchungsdatum des Postens an.;
+                           ENU=Specifies the entry's posting date.];
+                ApplicationArea=#Suite;
                 SourceExpr="Posting Date" }
 
     { 18  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Betrag des Analyseansicht-Budgetpostens an.;
+                           ENU=Specifies the amount of the analysis view budget entry.];
+                ApplicationArea=#Suite;
                 SourceExpr=Amount }
 
     { 20  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Gesamtmenge der Posten an, die negative Beträge darstellen.;
+                           ENU=Specifies the total of the ledger entries that represent debits.];
+                ApplicationArea=#Suite;
                 SourceExpr="Debit Amount" }
 
     { 22  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Gesamtmenge der Posten an, die positive Beträge darstellen.;
+                           ENU=Specifies the total of the ledger entries that represent credits.];
+                ApplicationArea=#Suite;
                 SourceExpr="Credit Amount" }
 
     { 24  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt (in Berichtswährung) die MwSt.-Differenz an, die entsteht, wenn Sie in einem Einkaufs- oder Verkaufsbeleg eine Korrektur des MwSt.-Betrags vornehmen.;
+                           ENU=Specifies (in the additional reporting currency) the VAT difference that arises when you make a correction to a VAT amount on a sales or purchase document.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Add.-Curr. Amount";
                 Visible=FALSE }
 
     { 26  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den zum Sollposten gehörenden Betrag in der zusätzlichen Berichtswährung an.;
+                           ENU=Specifies, in the additional reporting currency, the amount of the debit entry.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Add.-Curr. Debit Amount";
                 Visible=FALSE }
 
     { 28  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den zum Habenposten gehörenden Betrag in der Berichtswährung an.;
+                           ENU=Specifies, in the additional reporting currency, the amount of the credit entry.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Add.-Curr. Credit Amount";
                 Visible=FALSE }
 

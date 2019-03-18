@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=15.09.15;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW19.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -20,6 +20,7 @@
       ProdOrderLine@1002 : Record 5406;
       WhseRqstCreated@1001 : Boolean;
 
+    [External]
     PROCEDURE Release@1(ProdHeader@1000 : Record 5405) : Boolean;
     VAR
       LocationCode2@1001 : Code[10];
@@ -80,6 +81,7 @@
       WhseRqstCreated := TRUE;
     END;
 
+    [External]
     PROCEDURE DeleteLine@4(ProdOrderLine@1000 : Record 5406);
     VAR
       ProdOrderLine2@1001 : Record 5406;
@@ -125,6 +127,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE FinishedDelete@6(VAR ProdHeader@1000 : Record 5405);
     BEGIN
       WITH ProdHeader DO BEGIN
@@ -157,6 +160,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE CheckWhseRqst@2(ProdHeader@1000 : Record 5405) : Boolean;
     VAR
       ProdOrderLine2@1001 : Record 5406;

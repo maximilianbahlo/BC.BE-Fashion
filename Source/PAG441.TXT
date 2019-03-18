@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -64,33 +64,47 @@
                 DrillDown=No;
                 ToolTipML=[DEU=Gibt die Summe der Restbeträge der Mahnungszeilen an.;
                            ENU=Specifies the total of the remaining amounts on the reminder lines.];
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr="Remaining Amount" }
 
     { 13  ;2   ;Field     ;
                 DrillDown=No;
                 CaptionML=[DEU=Zinsbetrag;
                            ENU=Interest Amount];
+                ToolTipML=[DEU=Gibt den Betrag der fälligen Zinsen für die ausgestellte Mahnung an.;
+                           ENU=Specifies the amount of interest for the issued reminder.];
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr=Interest }
 
     { 1   ;2   ;Field     ;
                 DrillDown=No;
                 ToolTipML=[DEU=Gibt die Summe der Beträge der Zusatzgebühr der Mahnungszeilen an.;
                            ENU=Specifies the total of the additional fee amounts on the reminder lines.];
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr="Additional Fee" }
 
     { 4   ;2   ;Field     ;
                 DrillDown=No;
                 CaptionML=[DEU=MwSt.-Betrag;
                            ENU=VAT Amount];
+                ToolTipML=[DEU=Gibt den MwSt.-Betrag an, der für den verbleibenden Betrag der ausgestellten Mahnung berechnet wurde.;
+                           ENU=Specifies the VAT amount that has been calculated, on the issued reminder amount.];
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr=VatAmount }
 
     { 5   ;2   ;Field     ;
                 DrillDown=No;
+                ToolTipML=[DEU=Legt fest, dass die Gebühr auf einzelne Mahnungszeilen verteilt wird.;
+                           ENU=Specifies that the fee is distributed on individual reminder lines.];
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr="Add. Fee per Line" }
 
     { 6   ;2   ;Field     ;
                 CaptionML=[DEU=Gesamt;
                            ENU=Total];
+                ToolTipML=[DEU=Gibt den fälligen Gesamtbetrag der ausgestellten Mahnung einschließlich Zinsen, MwSt. und zusätzlicher Gebühr an.;
+                           ENU=Specifies the total amount due on the issued reminder, including interest, VAT, and additional fee.];
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr=ReminderTotal;
                 AutoFormatType=1;
                 AutoFormatExpr="Currency Code" }
@@ -102,12 +116,18 @@
     { 11  ;2   ;Field     ;
                 CaptionML=[DEU=Saldo (MW);
                            ENU=Balance (LCY)];
+                ToolTipML=[DEU=Gibt den Saldo auf dem Konto des Debitors in MW an.;
+                           ENU=Specifies the balance in LCY on the customer's account.];
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr=Cust."Balance (LCY)";
                 AutoFormatType=1 }
 
     { 8   ;2   ;Field     ;
                 CaptionML=[DEU=Kreditlimit (MW);
                            ENU=Credit Limit (LCY)];
+                ToolTipML=[DEU=Gibt das Kreditlimit auf dem Konto des Debitors in MW an.;
+                           ENU=Specifies the credit limit in LCY on the customer's account.];
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr=Cust."Credit Limit (LCY)";
                 AutoFormatType=1 }
 
@@ -117,6 +137,7 @@
                            ENU=Expended % of Credit Limit (LCY)];
                 ToolTipML=[DEU=Gibt den erweiterten Prozentsatz des Kreditlimits in MW an.;
                            ENU=Specifies the expended percentage of the credit limit in (LCY).];
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr=CreditLimitLCYExpendedPct }
 
   }

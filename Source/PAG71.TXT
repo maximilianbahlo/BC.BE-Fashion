@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=08.06.01;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW13.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -22,12 +22,21 @@
                 GroupType=Repeater }
 
     { 2   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die ID des Benutzers an, der die Buchung des Postens vorgenommen hat (z. B. zur Verwendung im Änderungsprotokoll).;
+                           ENU=Specifies the ID of the user who posted the entry, to be used, for example, in the change log.];
+                ApplicationArea=#Advanced;
                 SourceExpr="User ID" }
 
     { 4   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt das Datum an.;
+                           ENU=Specifies the date.];
+                ApplicationArea=#Advanced;
                 SourceExpr=Date }
 
     { 6   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt an, wie viele Minuten ein einzelner Benutzer an den Konten arbeitet.;
+                           ENU=Specifies how many minutes an individual user works on the accounts.];
+                ApplicationArea=#Advanced;
                 SourceExpr=Minutes }
 
     { 1900000007;0;Container;

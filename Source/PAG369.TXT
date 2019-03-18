@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=21.12.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00.00.19846;
   }
   PROPERTIES
   {
@@ -60,18 +60,21 @@
     { 17  ;2   ;Field     ;
                 ToolTipML=[DEU=Legt die Bestelladresse fest.;
                            ENU=Specifies the order address.];
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr=Address;
                 Visible=FALSE }
 
     { 21  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt zusätzliche Adressinformationen an.;
                            ENU=Specifies additional address information.];
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr="Address 2";
                 Visible=FALSE }
 
     { 15  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt die Postleitzahl der Adresse an.;
-                           ENU=Specifies the postal code of the address.];
+                ToolTipML=[DEU=Gibt die Postleitzahl an.;
+                           ENU=Specifies the postal code.];
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr="Post Code";
                 Visible=FALSE }
 
@@ -82,26 +85,30 @@
                 SourceExpr=City }
 
     { 23  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt den Länder-/Regionscode der Adresse an.;
-                           ENU=Specifies the country/region code of the address.];
+                ToolTipML=[DEU=Gibt das Land/die Region der Adresse an.;
+                           ENU=Specifies the country/region of the address.];
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr="Country/Region Code";
                 Visible=FALSE }
 
     { 27  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die mit der Bestelladresse verbundene Telefonnummer an.;
                            ENU=Specifies the telephone number that is associated with the order address.];
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr="Phone No.";
                 Visible=FALSE }
 
     { 19  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die mit der Adresse verbundene Faxnummer an.;
                            ENU=Specifies the fax number associated with the address.];
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr="Fax No.";
                 Visible=FALSE }
 
     { 13  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Namen der Person an, mit der Sie bei Geschäften mit diesem Kreditor in Kontakt stehen.;
                            ENU=Specifies the name of the person you regularly contact when you do business with this vendor at this address.];
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr=Contact;
                 Visible=FALSE }
 

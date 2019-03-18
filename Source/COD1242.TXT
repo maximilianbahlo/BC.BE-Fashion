@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -42,6 +42,7 @@
       YahooServiceProviderTxt@1010 : TextConst '@@@={Locked};DEU=Yahoo!;ENU=Yahoo!';
       ECBServiceProviderTxt@1011 : TextConst 'DEU=Europäische Zentralbank;ENU=European Central Bank';
 
+    [Internal]
     PROCEDURE SetupYahooDataExchange@4(VAR CurrExchRateUpdateSetup@1003 : Record 1650;PathToYahooService@1002 : Text);
     VAR
       DataExchLineDef@1000 : Record 1227;
@@ -66,6 +67,7 @@
       COMMIT;
     END;
 
+    [Internal]
     PROCEDURE SetupECBDataExchange@5(VAR CurrExchRateUpdateSetup@1001 : Record 1650;PathToECBService@1002 : Text);
     VAR
       DataExchLineDef@1003 : Record 1227;
@@ -101,6 +103,7 @@
       CurrExchRateUpdateSetup.INSERT(TRUE);
     END;
 
+    [External]
     PROCEDURE GetYahooURI@6() : Text;
     VAR
       Currency@1005 : Record 4;
@@ -125,6 +128,7 @@
       EXIT(STRSUBSTNO(YahooFinanceURLTxt,QueryText));
     END;
 
+    [External]
     PROCEDURE GetECB_URI@9() : Text;
     VAR
       GLSetup@1000 : Record 98;

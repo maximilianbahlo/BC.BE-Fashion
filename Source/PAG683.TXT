@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -37,6 +37,7 @@
                            ENU=Printer Name];
                 ToolTipML=[DEU=Gibt den Namen des Druckers an.;
                            ENU=Specifies the name of the printer.];
+                ApplicationArea=#Advanced;
                 SourceExpr=ID }
 
   }
@@ -45,11 +46,13 @@
     VAR
       SelectedPrinterName@1000 : Text[250];
 
+    [External]
     PROCEDURE SetSelectedPrinterName@1(NewName@1000 : Text[250]);
     BEGIN
       SelectedPrinterName := NewName;
     END;
 
+    [External]
     PROCEDURE GetSelectedPrinterName@2() : Text[250];
     BEGIN
       EXIT(ID);

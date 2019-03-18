@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=27.10.17;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00.00.18976;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -193,6 +193,7 @@
       Body := DocumentName + ' ' + ActionText;
     END;
 
+    [Internal]
     PROCEDURE GetHTMLBodyText@11(VAR NotificationEntry@1001 : Record 1511;VAR BodyTextOut@1003 : Text) : Boolean;
     VAR
       ReportLayoutSelection@1000 : Record 9651;

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=21.12.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00.00.19846;
   }
   PROPERTIES
   {
@@ -21,24 +21,24 @@
                       CaptionML=[DEU=&Leihgerät;
                                  ENU=L&oaner];
                       Image=Loaners }
-      { 17      ;2   ;Separator ;
-                      CaptionML=[DEU="";
-                                 ENU=""] }
       { 22      ;2   ;Action    ;
                       CaptionML=[DEU=Be&merkungen;
                                  ENU=Co&mments];
+                      ToolTipML=[DEU=Zeigen Sie Bemerkungen an, oder fügen Sie sie dem Datensatz hinzu.;
+                                 ENU=View or add comments for the record.];
+                      ApplicationArea=#Service;
                       RunObject=Page 5911;
                       RunPageLink=Table Name=CONST(Loaner),
                                   Table Subtype=CONST(0),
                                   No.=FIELD(No.);
                       Image=ViewComments }
-      { 16      ;2   ;Separator ;
-                      CaptionML=[DEU="";
-                                 ENU=""] }
       { 23      ;2   ;Action    ;
                       ShortCutKey=Ctrl+F7;
                       CaptionML=[DEU=&Leihgeräteposten;
                                  ENU=Loaner E&ntries];
+                      ToolTipML=[DEU=Historie des Leihgeräts anzeigen.;
+                                 ENU=View the history of the loaner.];
+                      ApplicationArea=#Service;
                       RunObject=Page 5924;
                       RunPageView=SORTING(Loaner No.)
                                   ORDER(Ascending);
@@ -53,6 +53,9 @@
       { 12      ;2   ;Action    ;
                       CaptionML=[DEU=&Rücknahme;
                                  ENU=&Receive];
+                      ToolTipML=[DEU=Erfassen, dass das Leihgerät von Ihrem Unternehmen zurückgenommen wurde.;
+                                 ENU=Record that the loaner is received at your company.];
+                      ApplicationArea=#Service;
                       Promoted=Yes;
                       Image=ReceiveLoaner;
                       PromotedCategory=Process;
@@ -74,8 +77,9 @@
                            ENU=General] }
 
     { 2   ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt die Nummer des Leihgeräts an.;
-                           ENU=Specifies the number of the loaner.];
+                ToolTipML=[DEU=Gibt die Nummer des beteiligten Postens oder Datensatz entsprechend der festgelegten Nummernserie an.;
+                           ENU=Specifies the number of the involved entry or record, according to the specified number series.];
+                ApplicationArea=#Service;
                 SourceExpr="No.";
                 Importance=Promoted;
                 OnAssistEdit=BEGIN
@@ -87,52 +91,62 @@
     { 6   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt eine Beschreibung des Leihgeräts an.;
                            ENU=Specifies a description of the loaner.];
+                ApplicationArea=#Service;
                 SourceExpr=Description;
                 Importance=Promoted }
 
     { 10  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt eine zusätzliche Beschreibung des Leihgeräts an.;
                            ENU=Specifies an additional description of the loaner.];
+                ApplicationArea=#Service;
                 SourceExpr="Description 2" }
 
     { 15  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den VK-Preis des Leihgeräts an.;
                            ENU=Specifies the unit price of the loaner.];
+                ApplicationArea=#Service;
                 SourceExpr="Item No." }
 
     { 13  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Seriennummer des Leihgeräts für den Serviceartikel an.;
                            ENU=Specifies the serial number for the loaner for the service item.];
+                ApplicationArea=#ItemTracking;
                 SourceExpr="Serial No." }
 
     { 20  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt den Maßeinheitencode für das Leihgerät an.;
-                           ENU=Specifies the unit of measure code for the loaner.];
+                ToolTipML=[DEU=Gibt an, wie eine Einheit des Artikels oder der Ressource gemessen wird (z. B. Stück oder Stunden). Standardmäßig wird der Wert im Feld "Basiseinheitencode" auf der Artikel- oder Ressourcenkarte eingefügt.;
+                           ENU=Specifies how each unit of the item or resource is measured, such as in pieces or hours. By default, the value in the Base Unit of Measure field on the item or resource card is inserted.];
+                ApplicationArea=#Service;
                 SourceExpr="Unit of Measure Code" }
 
     { 8   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt an, dass das Leihgerät an einen Debitor verliehen wurde.;
                            ENU=Specifies that the loaner has been lent to a customer.];
+                ApplicationArea=#Service;
                 SourceExpr=Lent }
 
     { 27  ;2   ;Field     ;
                 ToolTipML=[DEU=Zeigt den Belegtyp des Leihgerätepostens an.;
                            ENU=Specifies the document type of the loaner entry.];
+                ApplicationArea=#Service;
                 SourceExpr="Document Type" }
 
     { 4   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Nummer des Servicebelegs für den verliehenen Serviceartikel an.;
                            ENU=Specifies the number of the service document for the service item that was lent.];
+                ApplicationArea=#Service;
                 SourceExpr="Document No." }
 
     { 24  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt an, dass das Leihgerät gesperrt ist und nicht an Debitoren verliehen werden kann.;
-                           ENU=Specifies that the loaner is blocked and cannot be lent to customers.];
+                ToolTipML=[DEU=Gibt an, dass der dazugehörige Datensatz nicht in Transaktionen gebucht werden kann, weil er gesperrt ist, z. B. ein Debitor, der als zahlungsunfähig deklariert wurde, oder ein Artikel, der sich in Quarantäne befindet.;
+                           ENU=Specifies that the related record is blocked from being posted in transactions, for example a customer that is declared insolvent or an item that is placed in quarantine.];
+                ApplicationArea=#Service;
                 SourceExpr=Blocked }
 
     { 28  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt das Datum an, an dem die Leihgerätekarte zuletzt geändert wurde.;
                            ENU=Specifies the date when the loaner card was last modified.];
+                ApplicationArea=#Service;
                 SourceExpr="Last Date Modified" }
 
     { 1900000007;0;Container;

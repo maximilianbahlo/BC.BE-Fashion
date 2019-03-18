@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=30.06.17;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00.00.17501;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -50,7 +50,7 @@
                                                    CaptionML=[DEU=Debitorennr.;
                                                               ENU=Customer No.];
                                                    NotBlank=Yes }
-    { 3   ;   ;Customer Bank Account Code;Code10  ;TableRelation="Customer Bank Account".Code WHERE (Customer No.=FIELD(Customer No.));
+    { 3   ;   ;Customer Bank Account Code;Code20  ;TableRelation="Customer Bank Account".Code WHERE (Customer No.=FIELD(Customer No.));
                                                    CaptionML=[DEU=Debitor Bankkontocode;
                                                               ENU=Customer Bank Account Code];
                                                    NotBlank=Yes }
@@ -105,7 +105,7 @@
                                                    CaptionML=[DEU=Sollzähler;
                                                               ENU=Debit Counter];
                                                    Editable=No }
-    { 11  ;   ;No. Series          ;Code10        ;TableRelation="No. Series";
+    { 11  ;   ;No. Series          ;Code20        ;TableRelation="No. Series";
                                                    CaptionML=[DEU=Nummernserie;
                                                               ENU=No. Series] }
     { 12  ;   ;Closed              ;Boolean       ;CaptionML=[DEU=Abgeschlossen;
@@ -143,6 +143,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE IsMandateActive@2(TransactionDate@1000 : Date) : Boolean;
     BEGIN
       IF ("Valid To" <> 0D) AND ("Valid To" < TransactionDate) OR ("Valid From" > TransactionDate) OR Blocked OR Closed THEN
@@ -150,6 +151,7 @@
       EXIT(TRUE)
     END;
 
+    [External]
     PROCEDURE GetDefaultMandate@58(CustomerNo@1001 : Code[20];DueDate@1002 : Date) : Code[35];
     VAR
       SEPADirectDebitMandate@1000 : Record 1230;
@@ -169,6 +171,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE UpdateCounter@5();
     BEGIN
       TESTFIELD(Blocked,FALSE);
@@ -177,6 +180,7 @@
       MODIFY;
     END;
 
+    [External]
     PROCEDURE GetSequenceType@4() : Integer;
     VAR
       DirectDebitCollectionEntry@1000 : Record 1208;
@@ -191,6 +195,7 @@
       EXIT(DirectDebitCollectionEntry."Sequence Type"::Recurring);
     END;
 
+    [External]
     PROCEDURE RollBackSequenceType@6();
     BEGIN
       IF "Debit Counter" <= 0 THEN

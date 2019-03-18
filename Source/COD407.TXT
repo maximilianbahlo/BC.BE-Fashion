@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=15.09.15;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW19.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -110,8 +110,6 @@
       IF TempCurrTotalBuffer.FIND('-') THEN
         REPEAT
           Currency.GET(TempCurrTotalBuffer."Currency Code");
-          Currency.TESTFIELD("Conv. LCY Rndg. Debit Acc.");
-          Currency.TESTFIELD("Conv. LCY Rndg. Credit Acc.");
           WITH NewGenJnlLine DO BEGIN
             INIT;
             IF GenJnlLine2."Line No." = 0 THEN
@@ -129,9 +127,9 @@
             "Account Type" := "Account Type"::"G/L Account";
             Correction := PrevGenJnlLine2.Correction;
             IF Correction XOR (TempCurrTotalBuffer."Total Amount (LCY)" <= 0) THEN
-              VALIDATE("Account No.",Currency."Conv. LCY Rndg. Debit Acc.")
+              VALIDATE("Account No.",Currency.GetConvLCYRoundingDebitAccount)
             ELSE
-              VALIDATE("Account No.",Currency."Conv. LCY Rndg. Credit Acc.");
+              VALIDATE("Account No.",Currency.GetConvLCYRoundingCreditAccount);
             "Posting Date" := PrevGenJnlLine2."Posting Date";
             "Document No." := PrevGenJnlLine2."Document No.";
             Description := STRSUBSTNO(Text002,TempCurrTotalBuffer."Currency Code");

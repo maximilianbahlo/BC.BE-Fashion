@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -1347,6 +1347,7 @@
       MATRIX_CellData[MATRIX_ColumnOrdinal] := MatrixAmount;
     END;
 
+    [Internal]
     PROCEDURE Load@1(NewLineDimCode@1000 : Text[30];NewColumnDimCode@1001 : Text[30];NewPeriodType@1002 : Option;NewDateFilter@1003 : Text;NewGLAccFilter@1004 : Text;NewBusUnitFilter@1017 : Text;NewBudgetFilter@1005 : Text;NewGlobalDim1Filter@1006 : Text;NewGlobalDim2Filter@1007 : Text;NewShowActualBudg@1008 : Option;NewAmountField@1009 : Option;NewClosingEntryFilter@1010 : Option;NewRoundingFactor@1011 : Option;NewShowInAddCurr@1012 : Boolean;NewMATRIX_ColumnCaptions@1013 : ARRAY [32] OF Text[1024];NewPrimKeyFirstCol@1014 : Text[1024];NewAmountType@1015 : 'Net Change,Balance at Date';CurrSetLength@1016 : Integer);
     BEGIN
       FindPeriod('');
@@ -1372,6 +1373,7 @@
       RoundingFactorFormatString := MatrixMgt.GetFormatString(RoundingFactor,FALSE);
     END;
 
+    [External]
     PROCEDURE SetColumnVisibility@2();
     BEGIN
       Field1Visible := MATRIX_CurrSetLength >= 1;

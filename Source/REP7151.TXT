@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -191,7 +191,7 @@
                SourceExpr=DateFilter }
 
     { 28  ;1   ;Column  ;CompanyName         ;
-               SourceExpr=COMPANYNAME }
+               SourceExpr=COMPANYPROPERTY.DISPLAYNAME }
 
     { 30  ;1   ;Column  ;TodayFormatted      ;
                SourceExpr=FORMAT(TODAY,0,4) }
@@ -515,8 +515,11 @@
                   Name=AnalysisArea;
                   CaptionML=[DEU=Analysebereich;
                              ENU=Analysis Area];
+                  ToolTipML=[DEU=Legt fest, ob der Analysebereich für den Bereich im Anwendungsbereich "Verkauf", "Einkauf" oder "Lager" eingerichtet wird.;
+                             ENU=Specifies is the analysis area for the report is set up in the Sales, Purchasing, or Inventory application area.];
                   OptionCaptionML=[DEU=Verkauf,Einkauf,Lager;
                                    ENU=Sales,Purchase,Inventory];
+                  ApplicationArea=#Advanced;
                   SourceExpr=AnalysisArea;
                   OnValidate=BEGIN
                                ItemAnalysisViewCode := '';
@@ -530,6 +533,9 @@
                   Name=AnalysisViewCode;
                   CaptionML=[DEU=Analyseansichtscode;
                              ENU=Analysis View Code];
+                  ToolTipML=[DEU=Gibt den Code der Analyseansicht an, zu der der Filter gehört.;
+                             ENU=Specifies the code for the analysis view that the filter belongs to.];
+                  ApplicationArea=#Advanced;
                   SourceExpr=ItemAnalysisViewCode;
                   OnValidate=VAR
                                ItemAnalysisView@1001 : Record 7152;
@@ -557,6 +563,9 @@
                   Name=IncludeDimensions;
                   CaptionML=[DEU=Dimensionen einbeziehen;
                              ENU=Include Dimensions];
+                  ToolTipML=[DEU=Gibt die Dimensionen an, die Sie in den Bericht einbeziehen möchten. Sie können nur Dimensionen aus der Analyseansicht auswählen, die Sie im Feld "Analyseansicht" auswählen.;
+                             ENU=Specifies the dimensions that you want to include in the report. You can only select dimensions included in the analysis view that you selected in the Analysis View field.];
+                  ApplicationArea=#Dimensions;
                   SourceExpr=ColumnDim;
                   Editable=FALSE;
                   OnAssistEdit=BEGIN
@@ -569,6 +578,9 @@
                   Name=ColumnTemplate;
                   CaptionML=[DEU=Spaltenvorlage;
                              ENU=Column Template];
+                  ToolTipML=[DEU=Gibt die Spaltenvorlage an, die im Bericht verwendet werden soll. Klicken Sie auf den AssistButton rechts neben dem Feld, um eine Vorlage aus den eingerichteten Spaltenvorlagen auszuwählen.;
+                             ENU=Specifies the column template you want to use on the report. To select among the column templates you have set up, click the AssistButton to the right of the field.];
+                  ApplicationArea=#Advanced;
                   SourceExpr=AnalysisColumnTemplate;
                   OnValidate=BEGIN
                                AnalysisReportMgt.GetColumnTemplate(AnalysisArea,AnalysisColumnTemplate);
@@ -586,6 +598,9 @@
                   Name=DateFilter;
                   CaptionML=[DEU=Datumsfilter;
                              ENU=Date Filter];
+                  ToolTipML=[DEU=Gibt einen Filter an, mit dem die Posten nach Datum gefiltert werden. Sie können ein bestimmtes Datum oder ein Zeitintervall eingeben.;
+                             ENU=Specifies a filter, that will filter entries by date. You can enter a particular date or a time interval.];
+                  ApplicationArea=#Advanced;
                   SourceExpr=DateFilter;
                   OnValidate=VAR
                                ApplicationManagement@1001 : Codeunit 1;
@@ -600,6 +615,9 @@
                   Name=ItemBudgetName;
                   CaptionML=[DEU=Artikelbudgetname;
                              ENU=Item Budget Name];
+                  ToolTipML=[DEU=Gibt den Namen des Budgets an, das im Fenster angezeigt werden soll.;
+                             ENU=Specifies the name of the budget to be shown in the window.];
+                  ApplicationArea=#ItemBudget;
                   SourceExpr=ItemBudgetName;
                   OnValidate=VAR
                                ItemBudgetNameTmp@1000 : Record 7132;
@@ -625,6 +643,9 @@
                   Name=PrintEmptyLines;
                   CaptionML=[DEU=Leere Zeilen drucken;
                              ENU=Print Empty Lines];
+                  ToolTipML=[DEU=Gibt an, ob Dimensionen oder Dimensionswerte mit einem Nullsaldo in den Bericht einbezogen werden sollen.;
+                             ENU=Specifies if you want the report to include dimensions and dimension values that have a balance equal to zero.];
+                  ApplicationArea=#Advanced;
                   SourceExpr=PrintEmptyLines;
                   MultiLine=Yes }
 
@@ -1019,7 +1040,7 @@
   RDLDATA
   {
     <?xml version="1.0" encoding="utf-8"?>
-<Report xmlns:rd="http://schemas.microsoft.com/SQLServer/reporting/reportdesigner" xmlns="http://schemas.microsoft.com/sqlserver/reporting/2010/01/reportdefinition">
+<Report xmlns="http://schemas.microsoft.com/sqlserver/reporting/2016/01/reportdefinition" xmlns:rd="http://schemas.microsoft.com/SQLServer/reporting/reportdesigner">
   <AutoRefresh>0</AutoRefresh>
   <DataSources>
     <DataSource Name="DataSource">

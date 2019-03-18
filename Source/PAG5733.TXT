@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.11.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00.00.14199;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -44,8 +44,8 @@
                       Name=Delete;
                       CaptionML=[DEU=Löschen;
                                  ENU=Delete];
-                      ToolTipML=[DEU=Löscht die Artikelkategorie.;
-                                 ENU=Delete the item category.];
+                      ToolTipML=[DEU=Löscht den Datensatz.;
+                                 ENU=Delete the record.];
                       ApplicationArea=#Basic,#Suite;
                       Promoted=Yes;
                       Enabled=(NOT "Has Children");

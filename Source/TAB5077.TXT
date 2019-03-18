@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=04.08.17;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00.00.17972;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -13,6 +13,7 @@
                SegmentCriteriaLine@1002 : Record 5097;
                SegmentHistory@1003 : Record 5078;
                SegInteractLanguage@1005 : Record 5104;
+               Task@1000 : Record 5080;
              BEGIN
                CampaignTargetGrMgt.DeleteSegfromTargetGr(Rec);
 
@@ -38,9 +39,9 @@
                IF "Contact No." <> '' THEN BEGIN
                  SegLine.SETRANGE("Contact No.","Contact No.");
                  IF SegLine.ISEMPTY THEN BEGIN
-                   Todo.SETRANGE("Segment No.","Segment No.");
-                   Todo.SETRANGE("Contact No.","Contact No.");
-                   Todo.MODIFYALL("Segment No.",'');
+                   Task.SETRANGE("Segment No.","Segment No.");
+                   Task.SETRANGE("Contact No.","Contact No.");
+                   Task.MODIFYALL("Segment No.",'');
                  END;
                END;
              END;
@@ -132,7 +133,7 @@
 
                                                    CaptionML=[DEU=Kampagnennr.;
                                                               ENU=Campaign No.] }
-    { 5   ;   ;Salesperson Code    ;Code10        ;TableRelation=Salesperson/Purchaser;
+    { 5   ;   ;Salesperson Code    ;Code20        ;TableRelation=Salesperson/Purchaser;
                                                    CaptionML=[DEU=Verkäufercode;
                                                               ENU=Salesperson Code] }
     { 6   ;   ;Correspondence Type ;Option        ;OnValidate=VAR
@@ -188,7 +189,7 @@
                                                                   IF "Interaction Template Code" <> '' THEN BEGIN
                                                                     SegHeader.GET("Segment No.");
                                                                     IF "Interaction Template Code" <> SegHeader."Interaction Template Code" THEN BEGIN
-                                                                      CreateSegInteractLanguages("Interaction Template Code");
+                                                                      SegHeader.CreateSegInteractions("Interaction Template Code","Segment No.","Line No.");
                                                                       "Language Code" := FindLanguage("Interaction Template Code",Cont."Language Code");
                                                                       IF SegInteractLanguage.GET("Segment No.","Line No.","Language Code") THEN
                                                                         "Attachment No." := SegInteractLanguage."Attachment No.";
@@ -208,6 +209,10 @@
                                                                   "Interaction Group Code" := InteractTmpl."Interaction Group Code";
                                                                   IF Description = '' THEN
                                                                     Description := InteractTmpl.Description;
+                                                                  IF EmailDraftLogging THEN BEGIN
+                                                                    Subject := GetEmailDraftSubject;
+                                                                    Description := EmailDraftTxt;
+                                                                  END;
                                                                   "Cost (LCY)" := InteractTmpl."Unit Cost (LCY)";
                                                                   "Duration (Min.)" := InteractTmpl."Unit Duration (Min.)";
                                                                   "Information Flow" := InteractTmpl."Information Flow";
@@ -352,7 +357,7 @@
                                                               ENU=Attempt Failed] }
     { 26  ;   ;To-do No.           ;Code20        ;TableRelation=To-do;
                                                    CaptionML=[DEU=Aufgabennr.;
-                                                              ENU=To-do No.] }
+                                                              ENU=Task No.] }
     { 27  ;   ;Contact Company No. ;Code20        ;TableRelation=Contact WHERE (Type=CONST(Company));
                                                    CaptionML=[DEU=Kontaktunternehmensnummer;
                                                               ENU=Contact Company No.] }
@@ -430,8 +435,8 @@
       TempAttachment@1004 : TEMPORARY Record 5062;
       InterLogEntryCommentLine@1017 : Record 5123;
       TempInterLogEntryCommentLine@1018 : TEMPORARY Record 5123;
-      Todo@1009 : Record 5080;
       AttachmentManagement@1010 : Codeunit 5052;
+      ClientTypeManagement@1077 : Codeunit 4;
       Text005@1023 : TextConst 'DEU=Sie müssen das Feld %1 ausfüllen.;ENU=You must fill in the %1 field.';
       Text004@1012 : TextConst 'DEU=Das Programm hat den Import des Dateianhangs auf Ihren Befehl abgebrochen.;ENU=The program has stopped importing the attachment at your request.';
       Text006@1011 : TextConst 'DEU=Das Segment ist nun leer.\Möchten Sie die Anzahl der Kriterienaktionen zurücksetzen?;ENU=Your Segment is now empty.\Do you want to reset number of criteria actions?';
@@ -444,7 +449,9 @@
       Text013@1024 : TextConst 'DEU=Sie müssen die Telefonnr. eingeben.;ENU=You must fill in the phone number.';
       Text024@1032 : TextConst '@@@="%1=Correspondence Type";DEU=''%1'' kann nicht auf ''%2'' festgelegt werden.;ENU="%1 = %2 cannot be specified."';
       Text025@1033 : TextConst '@@@=%2 - product name;DEU=Die E-Mail konnte aufgrund des folgenden Fehlers nicht gesendet werden: %1.\Hinweis: Falls Sie %2 als Administrator ausführen, müssen Sie auch Outlook als Administrator ausführen.;ENU=The email could not be sent because of the following error: %1.\Note: if you run %2 as administrator, you must run Outlook as administrator as well.';
+      EmailDraftTxt@1019 : TextConst 'DEU=E-Mail-Entwurf;ENU=Email Draft';
 
+    [External]
     PROCEDURE InitLine@1();
     BEGIN
       IF SegHeader.GET("Segment No.") THEN BEGIN
@@ -467,6 +474,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE AttachmentText@5() : Text[30];
     BEGIN
       IF AttachmentInherited THEN
@@ -478,6 +486,7 @@
       EXIT('');
     END;
 
+    [Internal]
     PROCEDURE MaintainAttachment@9();
     VAR
       Cont@1000 : Record 5050;
@@ -495,6 +504,7 @@
         CreateAttachment;
     END;
 
+    [Internal]
     PROCEDURE CreateAttachment@8();
     VAR
       SegInteractLanguage@1003 : Record 5104;
@@ -511,6 +521,7 @@
       SegInteractLanguage.CreateAttachment;
     END;
 
+    [Internal]
     PROCEDURE OpenAttachment@2();
     VAR
       Attachment@1004 : Record 5062;
@@ -546,6 +557,7 @@
       END
     END;
 
+    [Internal]
     PROCEDURE ImportAttachment@3();
     VAR
       SegInteractLanguage@1003 : Record 5104;
@@ -561,6 +573,7 @@
       SegInteractLanguage.ImportAttachment;
     END;
 
+    [Internal]
     PROCEDURE ExportAttachment@4();
     VAR
       SegInteractLanguage@1000 : Record 5104;
@@ -575,6 +588,7 @@
             SegInteractLanguage.ExportAttachment;
     END;
 
+    [External]
     PROCEDURE RemoveAttachment@7();
     VAR
       SegInteractLanguage@1002 : Record 5104;
@@ -586,7 +600,8 @@
       "Attachment No." := 0;
     END;
 
-    PROCEDURE CreateCall@21();
+    [External]
+    PROCEDURE CreatePhoneCall@21();
     VAR
       TempSegmentLine@1000 : TEMPORARY Record 5077;
     BEGIN
@@ -595,6 +610,7 @@
       TempSegmentLine."Contact Via" := Cont."Phone No.";
       TempSegmentLine."Contact Company No." := Cont."Company No.";
       TempSegmentLine."To-do No." := "To-do No.";
+      TempSegmentLine."Salesperson Code" := "Salesperson Code";
       IF "Contact Alt. Address Code" <> '' THEN
         TempSegmentLine."Contact Alt. Address Code" := "Contact Alt. Address Code";
       IF "Campaign No." <> '' THEN
@@ -645,36 +661,6 @@
       END;
     END;
 
-    LOCAL PROCEDURE CreateSegInteractLanguages@11(InteractTemplCode@1000 : Code[10]);
-    VAR
-      SegInteractLanguage@1003 : Record 5104;
-      InteractTemplLanguage@1002 : Record 5103;
-      Attachment@1001 : Record 5062;
-    BEGIN
-      SegInteractLanguage.RESET;
-      SegInteractLanguage.SETRANGE("Segment No.","Segment No.");
-      SegInteractLanguage.SETRANGE("Segment Line No.","Line No.");
-      SegInteractLanguage.DELETEALL(TRUE);
-
-      IF SegHeader.GET("Segment No.") THEN
-        IF "Interaction Template Code" <> SegHeader."Interaction Template Code" THEN BEGIN
-          InteractTemplLanguage.RESET;
-          InteractTemplLanguage.SETRANGE("Interaction Template Code",InteractTemplCode);
-          IF InteractTemplLanguage.FIND('-') THEN
-            REPEAT
-              SegInteractLanguage.INIT;
-              SegInteractLanguage."Segment No." := "Segment No.";
-              SegInteractLanguage."Segment Line No." := "Line No.";
-              SegInteractLanguage."Language Code" := InteractTemplLanguage."Language Code";
-              SegInteractLanguage.Description := Description;
-              IF Attachment.GET(InteractTemplLanguage."Attachment No.") THEN
-                SegInteractLanguage."Attachment No." :=
-                  AttachmentManagement.InsertAttachment(InteractTemplLanguage."Attachment No.");
-              SegInteractLanguage.INSERT(TRUE);
-            UNTIL InteractTemplLanguage.NEXT = 0;
-        END;
-    END;
-
     PROCEDURE AttachmentInherited@12() : Boolean;
     VAR
       SegInteractLanguage@1000 : Record 5104;
@@ -697,6 +683,7 @@
       EXIT(NOT SegInteractLanguage.ISEMPTY);
     END;
 
+    [External]
     PROCEDURE SetInteractionAttachment@13();
     VAR
       Attachment@1001 : Record 5062;
@@ -738,6 +725,44 @@
       END;
     END;
 
+    [External]
+    PROCEDURE CopyFromInteractLogEntry@52(VAR InteractLogEntry@1001 : Record 5065);
+    BEGIN
+      "Line No." := InteractLogEntry."Entry No.";
+      "Contact No." := InteractLogEntry."Contact No.";
+      "Contact Company No." := InteractLogEntry."Contact Company No.";
+      Date := InteractLogEntry.Date;
+      Description := InteractLogEntry.Description;
+      "Information Flow" := InteractLogEntry."Information Flow";
+      "Initiated By" := InteractLogEntry."Initiated By";
+      "Attachment No." := InteractLogEntry."Attachment No.";
+      "Cost (LCY)" := InteractLogEntry."Cost (LCY)";
+      "Duration (Min.)" := InteractLogEntry."Duration (Min.)";
+      "Interaction Group Code" := InteractLogEntry."Interaction Group Code";
+      "Interaction Template Code" := InteractLogEntry."Interaction Template Code";
+      "Language Code" := InteractLogEntry."Interaction Language Code";
+      Subject := InteractLogEntry.Subject;
+      "Campaign No." := InteractLogEntry."Campaign No.";
+      "Campaign Entry No." := InteractLogEntry."Campaign Entry No.";
+      "Campaign Response" := InteractLogEntry."Campaign Response";
+      "Campaign Target" := InteractLogEntry."Campaign Target";
+      "Segment No." := InteractLogEntry."Segment No.";
+      Evaluation := InteractLogEntry.Evaluation;
+      "Time of Interaction" := InteractLogEntry."Time of Interaction";
+      "Attempt Failed" := InteractLogEntry."Attempt Failed";
+      "To-do No." := InteractLogEntry."To-do No.";
+      "Salesperson Code" := InteractLogEntry."Salesperson Code";
+      "Correspondence Type" := InteractLogEntry."Correspondence Type";
+      "Contact Alt. Address Code" := InteractLogEntry."Contact Alt. Address Code";
+      "Document Type" := InteractLogEntry."Document Type";
+      "Document No." := InteractLogEntry."Document No.";
+      "Doc. No. Occurrence" := InteractLogEntry."Doc. No. Occurrence";
+      "Version No." := InteractLogEntry."Version No.";
+      "Send Word Doc. As Attmt." := InteractLogEntry."Send Word Docs. as Attmt.";
+      "Contact Via" := InteractLogEntry."Contact Via";
+      "Opportunity No." := InteractLogEntry."Opportunity No.";
+    END;
+
     PROCEDURE CreateInteractionFromContact@38(VAR Contact@1000 : Record 5050);
     BEGIN
       DELETEALL;
@@ -746,11 +771,15 @@
         SETRANGE("Contact Company No.",Contact."Company No.");
       SETRANGE("Contact No.",Contact."No.");
       VALIDATE("Contact No.",Contact."No.");
-      "Salesperson Code" := Contact."Salesperson Code";
+
+      "Salesperson Code" := FindSalespersonByUserEmail;
+      IF "Salesperson Code" = '' THEN
+        "Salesperson Code" := Contact."Salesperson Code";
       StartWizard;
     END;
 
-    PROCEDURE CreateInteractionFromSalesPurc@39(VAR Salesperson@1000 : Record 13);
+    [External]
+    PROCEDURE CreateInteractionFromSalesperson@39(VAR Salesperson@1000 : Record 13);
     BEGIN
       DELETEALL;
       INIT;
@@ -759,25 +788,18 @@
       StartWizard;
     END;
 
-    PROCEDURE CreateInteractionFromIntLogEnt@42(VAR InteractionLogEntry@1000 : Record 5065);
+    [External]
+    PROCEDURE CreateInteractionFromInteractLogEntry@42(VAR InteractionLogEntry@1000 : Record 5065);
     VAR
       Cont@1005 : Record 5050;
-      SalesPurchPerson@1004 : Record 13;
+      Salesperson@1004 : Record 13;
       Campaign@1003 : Record 5071;
-      Todo@1002 : Record 5080;
+      Task@1002 : Record 5080;
       Opportunity@1001 : Record 5092;
     BEGIN
-      IF Todo.GET(InteractionLogEntry.GETFILTER("To-do No.")) THEN BEGIN
-        "To-do No." := Todo."No.";
+      IF Task.GET(InteractionLogEntry.GETFILTER("To-do No.")) THEN BEGIN
+        CreateFromTask(Task);
         SETRANGE("To-do No.","To-do No.");
-        IF Cont.GET(Todo."Contact No.") THEN
-          VALIDATE("Contact No.",Todo."Contact No.");
-        IF SalesPurchPerson.GET(Todo."Salesperson Code") THEN
-          "Salesperson Code" := SalesPurchPerson.Code;
-        IF Campaign.GET(Todo."Campaign No.") THEN
-          "Campaign No." := Campaign."No.";
-        IF Opportunity.GET(Todo."Opportunity No.") THEN
-          "Opportunity No." := Todo."Opportunity No.";
       END ELSE BEGIN
         IF Cont.GET(InteractionLogEntry.GETFILTER("Contact Company No.")) THEN BEGIN
           VALIDATE("Contact No.",Cont."Company No.");
@@ -787,8 +809,8 @@
           VALIDATE("Contact No.",Cont."No.");
           SETRANGE("Contact No.","Contact No.");
         END;
-        IF SalesPurchPerson.GET(InteractionLogEntry.GETFILTER("Salesperson Code")) THEN BEGIN
-          "Salesperson Code" := SalesPurchPerson.Code;
+        IF Salesperson.GET(InteractionLogEntry.GETFILTER("Salesperson Code")) THEN BEGIN
+          "Salesperson Code" := Salesperson.Code;
           SETRANGE("Salesperson Code","Salesperson Code");
         END;
         IF Campaign.GET(InteractionLogEntry.GETFILTER("Campaign No.")) THEN BEGIN
@@ -803,24 +825,16 @@
       StartWizard;
     END;
 
-    PROCEDURE CreateInteractionFromToDo@43(VAR ToDo@1000 : Record 5080);
-    VAR
-      Cont@1003 : Record 5050;
-      SalesPurchPerson@1002 : Record 13;
-      Campaign@1001 : Record 5071;
+    [External]
+    PROCEDURE CreateInteractionFromTask@43(VAR Task@1000 : Record 5080);
     BEGIN
       INIT;
-      "To-do No." := ToDo."No.";
+      CreateFromTask(Task);
       SETRANGE("To-do No.","To-do No.");
-      IF Cont.GET(ToDo."Contact No.") THEN
-        VALIDATE("Contact No.",Cont."No.");
-      IF SalesPurchPerson.GET(ToDo."Salesperson Code") THEN
-        "Salesperson Code" := SalesPurchPerson.Code;
-      IF Campaign.GET(ToDo."Campaign No.") THEN
-        "Campaign No." := Campaign."No.";
       StartWizard;
     END;
 
+    [External]
     PROCEDURE CreateInteractionFromOpp@129(VAR Opportunity@1000 : Record 5092);
     VAR
       Contact@1001 : Record 5050;
@@ -849,12 +863,22 @@
       StartWizard;
     END;
 
+    [External]
     PROCEDURE CreateOpportunity@32() : Code[20];
     VAR
       Opportunity@1000 : Record 5092;
     BEGIN
       Opportunity.CreateFromSegmentLine(Rec);
       EXIT(Opportunity."No.");
+    END;
+
+    LOCAL PROCEDURE CreateFromTask@37(Task@1000 : Record 5080);
+    BEGIN
+      "To-do No." := Task."No.";
+      VALIDATE("Contact No.",Task."Contact No.");
+      "Salesperson Code" := Task."Salesperson Code";
+      "Campaign No." := Task."Campaign No.";
+      "Opportunity No." := Task."Opportunity No.";
     END;
 
     LOCAL PROCEDURE GetContactName@41() : Text[50];
@@ -867,6 +891,7 @@
         EXIT(Cont.Name);
     END;
 
+    [External]
     PROCEDURE StartWizard@33();
     VAR
       Opp@1000 : Record 5092;
@@ -888,6 +913,7 @@
         RelationshipPerformanceMgt.SendCreateOpportunityNotification(Rec);
     END;
 
+    [Internal]
     PROCEDURE CheckStatus@16();
     VAR
       InteractTmpl@1000 : Record 5064;
@@ -966,7 +992,7 @@
             TempAttachment.WriteHTMLCustomLayoutAttachment(HTMLContentBodyText,CustomLayoutCode);
             COMMIT;
           END;
-          IF NOT (CURRENTCLIENTTYPE IN [CLIENTTYPE::Web,CLIENTTYPE::Tablet,CLIENTTYPE::Phone]) THEN
+          IF NOT (ClientTypeManagement.GetCurrentClientType IN [CLIENTTYPE::Web,CLIENTTYPE::Tablet,CLIENTTYPE::Phone]) THEN
             IF Mail.GetErrorDesc <> '' THEN
               ERROR(Text025,Mail.GetErrorDesc,PRODUCTNAME.FULL);
         END;
@@ -978,6 +1004,7 @@
       ERROR(Text005,FieldName);
     END;
 
+    [External]
     PROCEDURE ValidateCorrespondenceType@47();
     VAR
       ErrorText@1000 : Text[80];
@@ -1044,6 +1071,7 @@
       TempAttachment.INSERT;
     END;
 
+    [External]
     PROCEDURE LoadContentBodyTextFromCustomLayoutAttachment@6() : Text;
     VAR
       ContentBodyText@1001 : Text;
@@ -1053,6 +1081,7 @@
       EXIT(ContentBodyText);
     END;
 
+    [External]
     PROCEDURE UpdateContentBodyTextInCustomLayoutAttachment@28(NewContentBodyText@1007 : Text);
     VAR
       OldContentBodyText@1000 : Text;
@@ -1095,7 +1124,8 @@
       END;
     END;
 
-    PROCEDURE MakePhoneCallFromContact@45(VAR Cont@1000 : Record 5050;ToDo@1001 : Record 5080;TableNo@1005 : Integer;PhoneNo@1003 : Text[30];ContAltAddrCode@1002 : Code[10]);
+    [External]
+    PROCEDURE MakePhoneCallFromContact@45(VAR Cont@1000 : Record 5050;Task@1001 : Record 5080;TableNo@1005 : Integer;PhoneNo@1003 : Text[30];ContAltAddrCode@1002 : Code[10]);
     BEGIN
       INIT;
       IF Cont.Type = Cont.Type::Person THEN
@@ -1112,10 +1142,11 @@
       IF ContAltAddrCode <> '' THEN
         "Contact Alt. Address Code" := ContAltAddrCode;
       IF TableNo = DATABASE::"To-do" THEN
-        "To-do No." := ToDo."No.";
+        "To-do No." := Task."No.";
       StartWizard2;
     END;
 
+    [External]
     PROCEDURE StartWizard2@34();
     VAR
       InteractionTmplSetup@1000 : Record 5122;
@@ -1140,6 +1171,7 @@
       IF PAGE.RUNMODAL(PAGE::"Make Phone Call",Rec,"Contact Via") = ACTION::OK THEN;
     END;
 
+    [External]
     PROCEDURE CheckPhoneCallStatus@25();
     BEGIN
       IF "Wizard Step" = "Wizard Step"::"1" THEN BEGIN
@@ -1154,6 +1186,7 @@
       END;
     END;
 
+    [Internal]
     PROCEDURE LogPhoneCall@23();
     VAR
       TempAttachment@1000 : TEMPORARY Record 5062;
@@ -1172,11 +1205,13 @@
       END;
     END;
 
+    [External]
     PROCEDURE ShowComment@27();
     BEGIN
       PAGE.RUNMODAL(PAGE::"Inter. Log Entry Comment Sheet",TempInterLogEntryCommentLine);
     END;
 
+    [External]
     PROCEDURE SetComments@53(VAR InterLogEntryCommentLine@1001 : Record 5123);
     BEGIN
       TempInterLogEntryCommentLine.DELETEALL;
@@ -1188,6 +1223,7 @@
         UNTIL InterLogEntryCommentLine.NEXT = 0;
     END;
 
+    [External]
     PROCEDURE IsHTMLAttachment@26() : Boolean;
     BEGIN
       IF NOT TempAttachment.FIND THEN
@@ -1195,12 +1231,14 @@
       EXIT(TempAttachment.IsHTML);
     END;
 
+    [Internal]
     PROCEDURE PreviewHTMLContent@30();
     BEGIN
       TempAttachment.FIND;
       TempAttachment.ShowAttachment(Rec,'',TRUE,FALSE);
     END;
 
+    [External]
     PROCEDURE LanguageCodeOnLookup@31();
     VAR
       SegInteractLanguage@1001 : Record 5104;
@@ -1247,6 +1285,59 @@
         IF Opportunity.FINDFIRST THEN;
         Opportunity.SETRANGE("No.");
       END;
+    END;
+
+    LOCAL PROCEDURE FindSalespersonByUserEmail@35() : Code[10];
+    VAR
+      User@1002 : Record 2000000120;
+      Salesperson@1003 : Record 13;
+      Email@1001 : Text[250];
+    BEGIN
+      User.SETRANGE("User Name",USERID);
+      IF User.FINDFIRST THEN
+        Email := User."Authentication Email";
+
+      IF Email <> '' THEN BEGIN
+        Salesperson.SETRANGE("E-Mail",Email);
+        IF Salesperson.COUNT = 1 THEN BEGIN
+          Salesperson.FINDFIRST;
+          "Salesperson Code" := Salesperson.Code;
+        END;
+      END;
+      EXIT("Salesperson Code");
+    END;
+
+    PROCEDURE ExportODataFields@36();
+    VAR
+      TenantWebService@1001 : Record 2000000168;
+      ODataFieldsExport@1002 : Page 6713;
+      RecRef@1000 : RecordRef;
+    BEGIN
+      TenantWebService.SETRANGE("Object Type",TenantWebService."Object Type"::Query);
+      TenantWebService.SETRANGE("Object ID",QUERY::"Segment Lines");
+      TenantWebService.FINDFIRST;
+
+      RecRef.OPEN(DATABASE::"Segment Line");
+      RecRef.SETVIEW(GETVIEW);
+
+      ODataFieldsExport.SetExportData(TenantWebService,RecRef);
+      ODataFieldsExport.RUNMODAL;
+    END;
+
+    LOCAL PROCEDURE EmailDraftLogging@40() : Boolean;
+    VAR
+      InteractionMgt@1000 : Codeunit 5067;
+    BEGIN
+      EXIT(InteractionMgt.GetEmailDraftLogging);
+    END;
+
+    LOCAL PROCEDURE GetEmailDraftSubject@44() : Text[50];
+    BEGIN
+      EXIT(
+        COPYSTR(
+          STRSUBSTNO('%1 - %2',"Document Type","Document No."),
+          1,
+          MAXSTRLEN(Subject)));
     END;
 
     BEGIN

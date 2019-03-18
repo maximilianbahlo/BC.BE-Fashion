@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.08.17;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00.00.18197;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -32,6 +32,9 @@
                       ShortCutKey=Ctrl+F7;
                       CaptionML=[DEU=&Verfügbar für Reservierung;
                                  ENU=&Available to Reserve];
+                      ToolTipML=[DEU=Alle Mengen auf Belegen oder im Lager anzeigen, die für den Artikel zur Reservierung in der Zeile verfügbar sind. Durch die beiden Aktionen "Autom. reservieren" und "Von aktueller Zeile reservieren" wird die Reservierung aus den Mengen in dieser Ansicht vorgenommen.;
+                                 ENU=View all the quantities on documents or in inventory that are available to reserve for the item on the line. The two actions, Auto Reserve and Reserve from Current Line make reservations from the quantities in this view.];
+                      ApplicationArea=#Advanced;
                       Promoted=Yes;
                       PromotedIsBig=Yes;
                       Image=ItemReservation;
@@ -44,6 +47,9 @@
                       AccessByPermission=TableData 27=R;
                       CaptionML=[DEU=&Reservierungsposten;
                                  ENU=&Reservation Entries];
+                      ToolTipML=[DEU=Zeigt die Posten für alle manuell oder automatisch durchgeführten Reservierungen an.;
+                                 ENU=View all reservations that are made for the item, either manually or automatically.];
+                      ApplicationArea=#Advanced;
                       Promoted=Yes;
                       PromotedIsBig=Yes;
                       Image=ReservationLedger;
@@ -62,6 +68,9 @@
                       Name=Auto Reserve;
                       CaptionML=[DEU=&Autom. reservieren;
                                  ENU=&Auto Reserve];
+                      ToolTipML=[DEU="Reserviert die zuerst verfügbare Menge für den Artikel in der Zeile automatisch. ";
+                                 ENU="Automatically reserve the first available quantity for the item on the line. "];
+                      ApplicationArea=#Advanced;
                       Promoted=Yes;
                       PromotedIsBig=Yes;
                       Image=AutoReserve;
@@ -74,6 +83,9 @@
                       Name=Reserve from Current Line;
                       CaptionML=[DEU=&Von aktueller Zeile reservieren;
                                  ENU=&Reserve from Current Line];
+                      ToolTipML=[DEU=Öffnet die Ansicht der zur Reservierung verfügbaren Mengen und wählt aus, welche reserviert werden sollen.;
+                                 ENU=Open the view of quantities available to reserve and select which to reserve.];
+                      ApplicationArea=#Advanced;
                       Promoted=Yes;
                       PromotedIsBig=Yes;
                       Image=LineReserve;
@@ -103,6 +115,9 @@
                       AccessByPermission=TableData 27=R;
                       CaptionML=[DEU=&Reservierung der aktuellen Zeile stornieren;
                                  ENU=&Cancel Reservation from Current Line];
+                      ToolTipML=[DEU=Storniert den ausgewählten Reservierungsposten.;
+                                 ENU=Cancel the selected reservation entry.];
+                      ApplicationArea=#Advanced;
                       Promoted=Yes;
                       PromotedIsBig=Yes;
                       Image=Cancel;
@@ -115,7 +130,7 @@
                                    EXIT;
                                  CLEAR(ReservEntry2);
                                  ReservEntry2 := ReservEntry;
-                                 ReservMgt.SetPointerFilter(ReservEntry2);
+                                 ReservEntry2.SetPointerFilter;
                                  ReservEntry2.SETRANGE("Reservation Status",ReservEntry2."Reservation Status"::Reservation);
                                  ReservEntry2.SETRANGE("Disallow Cancellation",FALSE);
                                  IF ReservEntry2.FINDSET THEN
@@ -150,6 +165,7 @@
                            ENU=Item No.];
                 ToolTipML=[DEU=Gibt die Artikelnummer des Artikels an, für den die Reservierung erfolgt.;
                            ENU=Specifies the item number of the item that the reservation is for.];
+                ApplicationArea=#Advanced;
                 SourceExpr=ReservEntry."Item No.";
                 Editable=FALSE }
 
@@ -158,6 +174,7 @@
                            ENU=Shipment Date];
                 ToolTipML=[DEU=Gibt das Warenausgangsdatum, das erwartete Wareneingangsdatum oder das Buchungsdatum für die Reservierung an.;
                            ENU=Specifies the shipment date, expected receipt date, or posting date for the reservation.];
+                ApplicationArea=#Advanced;
                 SourceExpr=ReservEntry."Shipment Date";
                 Editable=FALSE }
 
@@ -166,6 +183,7 @@
                            ENU=Description];
                 ToolTipML=[DEU=Gibt eine Beschreibung der Reservierung im Fenster an.;
                            ENU=Specifies a description of the reservation in the window.];
+                ApplicationArea=#Advanced;
                 SourceExpr=ReservEntry.Description }
 
     { 25  ;2   ;Field     ;
@@ -173,6 +191,7 @@
                            ENU=Quantity to Reserve];
                 ToolTipML=[DEU=Gibt die Gesamtmenge des Artikels an, der für die Zeile reserviert werden muss.;
                            ENU=Specifies the total quantity of the item that must be reserved for the line.];
+                ApplicationArea=#Advanced;
                 DecimalPlaces=0:5;
                 SourceExpr=QtyToReserveBase;
                 Editable=FALSE }
@@ -182,6 +201,7 @@
                            ENU=Reserved Quantity];
                 ToolTipML=[DEU=Gibt die Menge des für die Zeile reservierten Artikels an.;
                            ENU=Specifies the quantity of the item reserved for the line.];
+                ApplicationArea=#Advanced;
                 DecimalPlaces=0:5;
                 SourceExpr=QtyReservedBase;
                 Editable=FALSE }
@@ -192,6 +212,7 @@
                            ENU=Unreserved Quantity];
                 ToolTipML=[DEU=Gibt die Differenz zwischen den Feldern "Menge zu reservieren" und "Reservierte Menge" an.;
                            ENU=Specifies the difference between the Quantity to Reserve field and the Reserved Quantity field.];
+                ApplicationArea=#Advanced;
                 DecimalPlaces=0:5;
                 SourceExpr=QtyToReserveBase - QtyReservedBase;
                 Editable=FALSE }
@@ -203,6 +224,7 @@
     { 22  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt an, welche Art von Zeile oder Posten im Summenposten zusammengefasst wird.;
                            ENU=Specifies which type of line or entry is summarized in the entry summary.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Summary Type";
                 Editable=FALSE }
 
@@ -212,6 +234,7 @@
                            ENU=Total Quantity];
                 ToolTipML=[DEU=Gibt die Gesamtmenge des Artikels im Lager an.;
                            ENU=Specifies the total quantity of the item in inventory.];
+                ApplicationArea=#Advanced;
                 DecimalPlaces=0:5;
                 BlankZero=Yes;
                 SourceExpr=ReservMgt.FormatQty("Total Quantity");
@@ -227,6 +250,7 @@
                            ENU=Total Reserved Quantity];
                 ToolTipML=[DEU=Gibt die Gesamtmenge des Artikels an, die in Belegen oder Posten reserviert ist.;
                            ENU=Specifies the total quantity of the item that is reserved on documents or entries.];
+                ApplicationArea=#Advanced;
                 DecimalPlaces=0:5;
                 BlankZero=Yes;
                 SourceExpr=ReservMgt.FormatQty("Total Reserved Quantity");
@@ -242,6 +266,7 @@
                            ENU=Qty. Allocated in Warehouse];
                 ToolTipML=[DEU=Gibt die Menge des Artikels an, der Aktivitäten im Lager zugeordnet ist.;
                            ENU=Specifies the quantity of the item that is allocated to activities in the warehouse.];
+                ApplicationArea=#Warehouse;
                 DecimalPlaces=0:5;
                 BlankZero=Yes;
                 SourceExpr=ReservMgt.FormatQty("Qty. Alloc. in Warehouse");
@@ -252,6 +277,7 @@
                            ENU=Reserved Qty. on Picks and Shipments];
                 ToolTipML=[DEU=Gibt die Summe der Überschneidungsmengen an.;
                            ENU=Specifies the sum of the overlap quantities.];
+                ApplicationArea=#Warehouse;
                 DecimalPlaces=0:5;
                 BlankZero=Yes;
                 SourceExpr=ReservMgt.FormatQty("Res. Qty. on Picks & Shipmts.");
@@ -264,6 +290,7 @@
                            ENU=Total Available Quantity];
                 ToolTipML=[DEU=Gibt die Menge an, die dem Benutzer zur Reservierung aus Posten der Art zur Verfügung steht.;
                            ENU=Specifies the quantity that is available for the user to reserve from entries of the type.];
+                ApplicationArea=#Advanced;
                 DecimalPlaces=0:5;
                 BlankZero=Yes;
                 SourceExpr=ReservMgt.FormatQty("Total Available Quantity");
@@ -272,6 +299,7 @@
     { 4   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Menge des Artikels an, die reserviert ist, in deren Reservierung aber keine speziellen Artikelnachverfolgungsnummern vorhanden sind.;
                            ENU=Specifies the quantity of the item that is reserved but does not have specific item tracking numbers in the reservation.];
+                ApplicationArea=#Advanced;
                 DecimalPlaces=0:5;
                 SourceExpr="Non-specific Reserved Qty.";
                 Visible=FALSE }
@@ -282,6 +310,7 @@
                            ENU=Current Reserved Quantity];
                 ToolTipML=[DEU=Gibt an, wie viele Artikel im Posten für die im Fenster "Reservierung" geöffnete Zeile reserviert sind.;
                            ENU=Specifies how many items in the entry are reserved for the line opened in the Reservation window.];
+                ApplicationArea=#Advanced;
                 DecimalPlaces=0:5;
                 BlankZero=Yes;
                 SourceExpr=ReservMgt.FormatQty(ReservedThisLine(Rec));
@@ -292,6 +321,7 @@
 
     { 38  ;1   ;Field     ;
                 Name=NoteText;
+                ApplicationArea=#Advanced;
                 CaptionClass=FORMAT(STRSUBSTNO(Text009,NonSpecificQty,FIELDCAPTION("Total Reserved Quantity")));
                 Visible=NoteTextVisible;
                 Editable=FALSE;
@@ -306,6 +336,7 @@
                            ENU=Variant Code];
                 ToolTipML=[DEU=Gibt den Variantencode für die Reservierung an.;
                            ENU=Specifies the variant code for the reservation.];
+                ApplicationArea=#Advanced;
                 SourceExpr=ReservEntry."Variant Code";
                 Editable=FALSE }
 
@@ -314,6 +345,7 @@
                            ENU=Location Code];
                 ToolTipML=[DEU=Gibt den Lagerortcode für die Reservierung an.;
                            ENU=Specifies the location code for the reservation.];
+                ApplicationArea=#Advanced;
                 SourceExpr=ReservEntry."Location Code";
                 Editable=FALSE }
 
@@ -322,6 +354,7 @@
                            ENU=Serial No.];
                 ToolTipML=[DEU=Gibt die Seriennummer für einen Artikel in der Reservierung an.;
                            ENU=Specifies the serial number for an item in the reservation.];
+                ApplicationArea=#ItemTracking;
                 SourceExpr=ReservEntry."Serial No.";
                 Editable=FALSE }
 
@@ -330,6 +363,7 @@
                            ENU=Lot No.];
                 ToolTipML=[DEU=Gibt die Chargennummer für die Reservierung an.;
                            ENU=Specifies the lot number for the reservation.];
+                ApplicationArea=#ItemTracking;
                 SourceExpr=ReservEntry."Lot No.";
                 Editable=FALSE }
 
@@ -399,8 +433,9 @@
       Text007@1051 : TextConst '@@@="%1 = Serial No.; %2 = Lot No.";DEU=, %1 %2;ENU=, %1 %2';
       Text008@1054 : TextConst 'DEU=Aktion abgebrochen.;ENU=Action canceled.';
       Text009@1056 : TextConst 'DEU=%1 von "%2" sind nicht spezifisch und möglicherweise verfügbar.;ENU=%1 of the %2 are nonspecific and may be available.';
-      NoteTextVisible@19017321 : Boolean INDATASET;
+      NoteTextVisible@1126 : Boolean INDATASET;
 
+    [External]
     PROCEDURE SetSalesLine@1(VAR CurrentSalesLine@1000 : Record 37);
     BEGIN
       CurrentSalesLine.TESTFIELD("Job No.",'');
@@ -409,11 +444,8 @@
       CurrentSalesLine.TESTFIELD("Shipment Date");
 
       SalesLine := CurrentSalesLine;
-      ReservEntry."Source Type" := DATABASE::"Sales Line";
-      ReservEntry."Source Subtype" := SalesLine."Document Type";
-      ReservEntry."Source ID" := SalesLine."Document No.";
-      ReservEntry."Source Ref. No." := SalesLine."Line No.";
-
+      ReservEntry.SetSource(
+        DATABASE::"Sales Line",SalesLine."Document Type",SalesLine."Document No.",SalesLine."Line No.",'',0);
       ReservEntry."Item No." := SalesLine."No.";
       ReservEntry."Variant Code" := SalesLine."Variant Code";
       ReservEntry."Location Code" := SalesLine."Location Code";
@@ -423,6 +455,7 @@
       UpdateReservFrom;
     END;
 
+    [External]
     PROCEDURE SetReqLine@2(VAR CurrentReqLine@1000 : Record 246);
     BEGIN
       CurrentReqLine.TESTFIELD("Sales Order No.",'');
@@ -432,12 +465,8 @@
       CurrentReqLine.TESTFIELD("Due Date");
 
       ReqLine := CurrentReqLine;
-
-      ReservEntry."Source Type" := DATABASE::"Requisition Line";
-      ReservEntry."Source ID" := ReqLine."Worksheet Template Name";
-      ReservEntry."Source Batch Name" := ReqLine."Journal Batch Name";
-      ReservEntry."Source Ref. No." := ReqLine."Line No.";
-
+      ReservEntry.SetSource(
+        DATABASE::"Requisition Line",0,ReqLine."Worksheet Template Name",ReqLine."Line No.",ReqLine."Journal Batch Name",0);
       ReservEntry."Item No." := ReqLine."No.";
       ReservEntry."Variant Code" := ReqLine."Variant Code";
       ReservEntry."Location Code" := ReqLine."Location Code";
@@ -447,6 +476,7 @@
       UpdateReservFrom;
     END;
 
+    [External]
     PROCEDURE SetPurchLine@3(VAR CurrentPurchLine@1000 : Record 39);
     BEGIN
       CurrentPurchLine.TESTFIELD("Job No.",'');
@@ -455,11 +485,8 @@
       CurrentPurchLine.TESTFIELD("Expected Receipt Date");
 
       PurchLine := CurrentPurchLine;
-      ReservEntry."Source Type" := DATABASE::"Purchase Line";
-      ReservEntry."Source Subtype" := PurchLine."Document Type";
-      ReservEntry."Source ID" := PurchLine."Document No.";
-      ReservEntry."Source Ref. No." := PurchLine."Line No.";
-
+      ReservEntry.SetSource(
+        DATABASE::"Purchase Line",PurchLine."Document Type",PurchLine."Document No.",PurchLine."Line No.",'',0);
       ReservEntry."Item No." := PurchLine."No.";
       ReservEntry."Variant Code" := PurchLine."Variant Code";
       ReservEntry."Location Code" := PurchLine."Location Code";
@@ -469,18 +496,16 @@
       UpdateReservFrom;
     END;
 
+    [External]
     PROCEDURE SetItemJnlLine@4(VAR CurrentItemJnlLine@1000 : Record 83);
     BEGIN
       CurrentItemJnlLine.TESTFIELD("Drop Shipment",FALSE);
       CurrentItemJnlLine.TESTFIELD("Posting Date");
 
       ItemJnlLine := CurrentItemJnlLine;
-      ReservEntry."Source Type" := DATABASE::"Item Journal Line";
-      ReservEntry."Source Subtype" := ItemJnlLine."Entry Type";
-      ReservEntry."Source ID" := ItemJnlLine."Journal Template Name";
-      ReservEntry."Source Batch Name" := ItemJnlLine."Journal Batch Name";
-      ReservEntry."Source Ref. No." := ItemJnlLine."Line No.";
-
+      ReservEntry.SetSource(
+        DATABASE::"Item Journal Line",ItemJnlLine."Entry Type",ItemJnlLine."Journal Template Name",ItemJnlLine."Line No.",
+        ItemJnlLine."Journal Batch Name",0);
       ReservEntry."Item No." := ItemJnlLine."Item No.";
       ReservEntry."Variant Code" := ItemJnlLine."Variant Code";
       ReservEntry."Location Code" := ItemJnlLine."Location Code";
@@ -490,16 +515,14 @@
       UpdateReservFrom;
     END;
 
+    [External]
     PROCEDURE SetProdOrderLine@9(VAR CurrentProdOrderLine@1000 : Record 5406);
     BEGIN
       CurrentProdOrderLine.TESTFIELD("Due Date");
 
       ProdOrderLine := CurrentProdOrderLine;
-      ReservEntry."Source Type" := DATABASE::"Prod. Order Line";
-      ReservEntry."Source Subtype" := ProdOrderLine.Status;
-      ReservEntry."Source ID" := ProdOrderLine."Prod. Order No.";
-      ReservEntry."Source Prod. Order Line" := ProdOrderLine."Line No.";
-
+      ReservEntry.SetSource(
+        DATABASE::"Prod. Order Line",ProdOrderLine.Status,ProdOrderLine."Prod. Order No.",0,'',ProdOrderLine."Line No.");
       ReservEntry."Item No." := ProdOrderLine."Item No.";
       ReservEntry."Variant Code" := ProdOrderLine."Variant Code";
       ReservEntry."Location Code" := ProdOrderLine."Location Code";
@@ -509,17 +532,15 @@
       UpdateReservFrom;
     END;
 
+    [External]
     PROCEDURE SetProdOrderComponent@13(VAR CurrentProdOrderComp@1000 : Record 5407);
     BEGIN
       CurrentProdOrderComp.TESTFIELD("Due Date");
 
       ProdOrderComp := CurrentProdOrderComp;
-      ReservEntry."Source Type" := DATABASE::"Prod. Order Component";
-      ReservEntry."Source Subtype" := ProdOrderComp.Status;
-      ReservEntry."Source ID" := ProdOrderComp."Prod. Order No.";
-      ReservEntry."Source Prod. Order Line" := ProdOrderComp."Prod. Order Line No.";
-      ReservEntry."Source Ref. No." := ProdOrderComp."Line No.";
-
+      ReservEntry.SetSource(
+        DATABASE::"Prod. Order Component",ProdOrderComp.Status,ProdOrderComp."Prod. Order No.",ProdOrderComp."Line No.",
+        '',ProdOrderComp."Prod. Order Line No.");
       ReservEntry."Item No." := ProdOrderComp."Item No.";
       ReservEntry."Variant Code" := ProdOrderComp."Variant Code";
       ReservEntry."Location Code" := ProdOrderComp."Location Code";
@@ -529,16 +550,13 @@
       UpdateReservFrom;
     END;
 
+    [External]
     PROCEDURE SetAssemblyHeader@23(VAR CurrentAssemblyHeader@1000 : Record 900);
     BEGIN
       CurrentAssemblyHeader.TESTFIELD("Due Date");
 
       AssemblyHeader := CurrentAssemblyHeader;
-      ReservEntry."Source Type" := DATABASE::"Assembly Header";
-      ReservEntry."Source Subtype" := AssemblyHeader."Document Type";
-      ReservEntry."Source ID" := AssemblyHeader."No.";
-      ReservEntry."Source Ref. No." := 0;
-
+      ReservEntry.SetSource(DATABASE::"Assembly Header",AssemblyHeader."Document Type",AssemblyHeader."No.",0,'',0);
       ReservEntry."Item No." := AssemblyHeader."Item No.";
       ReservEntry."Variant Code" := AssemblyHeader."Variant Code";
       ReservEntry."Location Code" := AssemblyHeader."Location Code";
@@ -548,17 +566,15 @@
       UpdateReservFrom;
     END;
 
+    [External]
     PROCEDURE SetAssemblyLine@22(VAR CurrentAssemblyLine@1000 : Record 901);
     BEGIN
       CurrentAssemblyLine.TESTFIELD(Type,CurrentAssemblyLine.Type::Item);
       CurrentAssemblyLine.TESTFIELD("Due Date");
 
       AssemblyLine := CurrentAssemblyLine;
-      ReservEntry."Source Type" := DATABASE::"Assembly Line";
-      ReservEntry."Source Subtype" := AssemblyLine."Document Type";
-      ReservEntry."Source ID" := AssemblyLine."Document No.";
-      ReservEntry."Source Ref. No." := AssemblyLine."Line No.";
-
+      ReservEntry.SetSource(
+        DATABASE::"Assembly Line",AssemblyLine."Document Type",AssemblyLine."Document No.",AssemblyLine."Line No.",'',0);
       ReservEntry."Item No." := AssemblyLine."No.";
       ReservEntry."Variant Code" := AssemblyLine."Variant Code";
       ReservEntry."Location Code" := AssemblyLine."Location Code";
@@ -568,17 +584,15 @@
       UpdateReservFrom;
     END;
 
+    [External]
     PROCEDURE SetPlanningComponent@18(VAR CurrentPlanningComponent@1000 : Record 99000829);
     BEGIN
       CurrentPlanningComponent.TESTFIELD("Due Date");
 
       PlanningComponent := CurrentPlanningComponent;
-      ReservEntry."Source Type" := DATABASE::"Planning Component";
-      ReservEntry."Source ID" := PlanningComponent."Worksheet Template Name";
-      ReservEntry."Source Batch Name" := PlanningComponent."Worksheet Batch Name";
-      ReservEntry."Source Prod. Order Line" := PlanningComponent."Worksheet Line No.";
-      ReservEntry."Source Ref. No." := PlanningComponent."Line No.";
-
+      ReservEntry.SetSource(
+        DATABASE::"Planning Component",0,PlanningComponent."Worksheet Template Name",PlanningComponent."Line No.",
+        PlanningComponent."Worksheet Batch Name",PlanningComponent."Worksheet Line No.");
       ReservEntry."Item No." := PlanningComponent."Item No.";
       ReservEntry."Variant Code" := PlanningComponent."Variant Code";
       ReservEntry."Location Code" := PlanningComponent."Location Code";
@@ -588,17 +602,15 @@
       UpdateReservFrom;
     END;
 
+    [External]
     PROCEDURE SetTransLine@47(CurrentTransLine@1000 : Record 5741;Direction@1001 : 'Outbound,Inbound');
     BEGIN
       CLEARALL;
 
       TransLine := CurrentTransLine;
-      ReservEntry."Source Type" := DATABASE::"Transfer Line";
-      ReservEntry."Source Subtype" := Direction;
-      ReservEntry."Source ID" := CurrentTransLine."Document No.";
-      ReservEntry."Source Prod. Order Line" := CurrentTransLine."Derived From Line No.";
-      ReservEntry."Source Ref. No." := CurrentTransLine."Line No.";
-
+      ReservEntry.SetSource(
+        DATABASE::"Transfer Line",Direction,CurrentTransLine."Document No.",CurrentTransLine."Line No.",
+        '',CurrentTransLine."Derived From Line No.");
       ReservEntry."Item No." := CurrentTransLine."Item No.";
       ReservEntry."Variant Code" := CurrentTransLine."Variant Code";
       CASE Direction OF
@@ -620,17 +632,15 @@
       UpdateReservFrom;
     END;
 
+    [External]
     PROCEDURE SetServiceLine@15(VAR CurrentServiceLine@1000 : Record 5902);
     BEGIN
       CurrentServiceLine.TESTFIELD(Type,CurrentServiceLine.Type::Item);
       CurrentServiceLine.TESTFIELD("Needed by Date");
 
       ServiceLine := CurrentServiceLine;
-      ReservEntry."Source Type" := DATABASE::"Service Line";
-      ReservEntry."Source Subtype" := ServiceLine."Document Type";
-      ReservEntry."Source ID" := ServiceLine."Document No.";
-      ReservEntry."Source Ref. No." := ServiceLine."Line No.";
-
+      ReservEntry.SetSource(
+        DATABASE::"Service Line",ServiceLine."Document Type",ServiceLine."Document No.",ServiceLine."Line No.",'',0);
       ReservEntry."Item No." := ServiceLine."No.";
       ReservEntry."Variant Code" := ServiceLine."Variant Code";
       ReservEntry."Location Code" := ServiceLine."Location Code";
@@ -640,17 +650,16 @@
       UpdateReservFrom;
     END;
 
+    [External]
     PROCEDURE SetJobPlanningLine@20(VAR CurrentJobPlanningLine@1000 : Record 1003);
     BEGIN
       CurrentJobPlanningLine.TESTFIELD(Type,CurrentJobPlanningLine.Type::Item);
       CurrentJobPlanningLine.TESTFIELD("Planning Date");
 
       JobPlanningLine := CurrentJobPlanningLine;
-      ReservEntry."Source Type" := DATABASE::"Job Planning Line";
-      ReservEntry."Source Subtype" := JobPlanningLine.Status;
-      ReservEntry."Source ID" := JobPlanningLine."Job No.";
-      ReservEntry."Source Ref. No." := JobPlanningLine."Job Contract Entry No.";
-
+      ReservEntry.SetSource(
+        DATABASE::"Job Planning Line",JobPlanningLine.Status,JobPlanningLine."Job No.",
+        JobPlanningLine."Job Contract Entry No.",'',0);
       ReservEntry."Item No." := JobPlanningLine."No.";
       ReservEntry."Variant Code" := JobPlanningLine."Variant Code";
       ReservEntry."Location Code" := JobPlanningLine."Location Code";
@@ -660,6 +669,7 @@
       UpdateReservFrom;
     END;
 
+    [External]
     PROCEDURE SetReservEntry@16(ReservEntry2@1000 : Record 337);
     BEGIN
       ReservEntry := ReservEntry2;
@@ -1725,6 +1735,7 @@
       UpdateReservFrom;
     END;
 
+    [External]
     PROCEDURE ReservedThisLine@14(ReservSummEntry2@1002 : TEMPORARY Record 338) ReservedQuantity : Decimal;
     VAR
       ReservEntry3@1001 : Record 337;
@@ -1770,7 +1781,7 @@
       IF Item."Item Tracking Code" = '' THEN
         EXIT;
       ReservEntry2 := ReservEntry;
-      ReservMgt.SetPointerFilter(ReservEntry2);
+      ReservEntry2.SetPointerFilter;
       ItemTrackingMgt.SumUpItemTracking(ReservEntry2,TempTrackingSpecification,TRUE,TRUE);
 
       IF TempTrackingSpecification.FIND('-') THEN BEGIN
@@ -1803,6 +1814,7 @@
       SETRANGE("Non-specific Reserved Qty.");
     END;
 
+    [External]
     PROCEDURE AutoReserve@21();
     BEGIN
       IF ABS(QtyToReserveBase) - ABS(QtyReservedBase) = 0 THEN

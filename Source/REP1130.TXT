@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=15.09.15;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW19.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -103,6 +103,9 @@
                   Lookup=Yes;
                   CaptionML=[DEU=Von Journalnr.;
                              ENU=From Register No.];
+                  ToolTipML=[DEU=Gibt die erste gebuchte Journalnummer zur Ermittlung des Startpunkts für die Lösung von Journalnummern an.;
+                             ENU=Specifies the starting posted register number to determine the starting point for the deletion of register numbers.];
+                  ApplicationArea=#CostAccounting;
                   SourceExpr=CostRegister2."No.";
                   TableRelation="Cost Register" WHERE (Closed=CONST(No)) }
 
@@ -110,6 +113,9 @@
                   Name=ToRegisterNo;
                   CaptionML=[DEU=Bis Journalnr.;
                              ENU=To Register No.];
+                  ToolTipML=[DEU=Gibt an, dass die zuletzt gebuchte Registriernummer automatisch ausgefüllt wird. Sie können den Inhalt dieses Felds nicht ändern.;
+                             ENU=Specifies that the last posted register number is filled in automatically. You cannot change the contents of this field.];
+                  ApplicationArea=#CostAccounting;
                   SourceExpr=CostRegister3."No.";
                   TableRelation="Cost Register" WHERE (Closed=CONST(No));
                   Editable=FALSE }

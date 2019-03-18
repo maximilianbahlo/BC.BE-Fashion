@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=15.09.15;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW19.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -44,23 +44,35 @@
       { 3   ;2   ;Field     ;
                   CaptionML=[DEU=Nur mit Daten einschließen;
                              ENU=Include With Data Only];
+                  ToolTipML=[DEU=Gibt an, ob nur Tabellen mit Daten einbezogen werden sollen.;
+                             ENU=Specifies if you want to include only those tables that have data.];
+                  ApplicationArea=#Advanced;
                   SourceExpr=IncludeWithDataOnly }
 
       { 1   ;2   ;Field     ;
                   CaptionML=[DEU=Zugehörigen Tabellen einschließen;
                              ENU=Include Related Tables];
+                  ToolTipML=[DEU=Gibt an, ob zugehörige Tabellen in Ihrem Konfigurationspaket enthalten sein sollen.;
+                             ENU=Specifies if you want to include related tables in your configuration package.];
                   OptionCaptionML=[DEU=Einkauf,Verkauf,Zugang,Abgang;
                                    ENU=Purchase,Sale,Positive Adjmt.,Negative Adjmt.];
+                  ApplicationArea=#Advanced;
                   SourceExpr=IncludeRelatedTables }
 
       { 2   ;2   ;Field     ;
                   CaptionML=[DEU=Dimensionstabellen einschließen;
                              ENU=Include Dimension Tables];
+                  ToolTipML=[DEU=Gibt an, ob Dimensionstabellen in der Liste der Tabellen enthalten sein sollen.;
+                             ENU=Specifies whether to include dimension tables in the list of tables.];
+                  ApplicationArea=#Dimensions;
                   SourceExpr=IncludeDimensionTables }
 
       { 6   ;2   ;Field     ;
                   CaptionML=[DEU=Nur lizenzierte Tabellen einschließen;
                              ENU=Include Licensed Tables Only];
+                  ToolTipML=[DEU=Gibt an, ob nur die Tabellen einbezogen werden sollen, für die die Lizenz, unter der Sie das Arbeitsblatt erstellen, den Zugriff ermöglicht.;
+                             ENU=Specifies if you want to include only those tables for which the license under which you are creating the worksheet allows you access.];
+                  ApplicationArea=#Advanced;
                   SourceExpr=IncludeLicensedTablesOnly }
 
     }
@@ -77,6 +89,7 @@
       IncludeWithDataOnly@1003 : Boolean;
       IncludeLicensedTablesOnly@1004 : Boolean;
 
+    [External]
     PROCEDURE InitializeRequest@1(NewIncludeWithDataOnly@1000 : Boolean;NewIncludeRelatedTables@1002 : Boolean;NewIncludeDimensionTables@1001 : Boolean;NewIncludeLicensedTablesOnly@1003 : Boolean);
     BEGIN
       IncludeWithDataOnly := NewIncludeWithDataOnly;

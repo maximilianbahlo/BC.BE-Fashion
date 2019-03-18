@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=23.09.13;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW17.10;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -26,7 +26,7 @@
                SourceExpr=FORMAT(TODAY,0,4) }
 
     { 3   ;1   ;Column  ;CompanyName         ;
-               SourceExpr=COMPANYNAME }
+               SourceExpr=COMPANYPROPERTY.DISPLAYNAME }
 
     { 34  ;1   ;Column  ;WorkCenterTableCaptFilter;
                SourceExpr=TABLECAPTION + ':' + WorkCenterFilter }
@@ -169,21 +169,33 @@
       { 10  ;2   ;Field     ;
                   CaptionML=[DEU=Startdatum;
                              ENU=Starting Date];
+                  ToolTipML=[DEU=Gibt das Startdatum für die Bewertung der Arbeitsplatzauslastung an.;
+                             ENU=Specifies the starting date for the machine center load evaluation.];
+                  ApplicationArea=#Manufacturing;
                   SourceExpr=StartingDate }
 
       { 12  ;2   ;Field     ;
                   CaptionML=[DEU=Anzahl Perioden;
                              ENU=No. of Periods];
+                  ToolTipML=[DEU=Gibt die Anzahl der Zeitintervalle an, für die die Bewertung erstellt werden soll.;
+                             ENU=Specifies the number of time intervals for which the evaluation is to be created.];
+                  ApplicationArea=#Manufacturing;
                   SourceExpr=NoOfPeriods }
 
       { 11  ;2   ;Field     ;
                   CaptionML=[DEU=Periodenlänge;
                              ENU=Period Length];
+                  ToolTipML=[DEU=Gibt das Zeitintervall an, das Sie ausgewählt haben, um den Bericht anzuzeigen, wie z. B. Tag, Woche, Monat, Quartal.;
+                             ENU=Specifies the time interval you have selected to view the report, such as day, week, month, quarter.];
+                  ApplicationArea=#Manufacturing;
                   SourceExpr=PeriodLength }
 
       { 2   ;2   ;Field     ;
                   CaptionML=[DEU=Auslastung größer als (%);
                              ENU=Load bigger than (pct.)];
+                  ToolTipML=[DEU=Gibt einen Filter an, um nur Arbeitsplätze zu drucken, deren Auslastung diese Prozentzahl überschreitet, beispielsweise wenn für die Behebung eines bestimmten Problems alle Arbeitsplätze mit einer Auslastung von über 95 % gedruckt werden sollen.;
+                             ENU=Specifies a filter to print only machine centers whose loads exceed this percentage, for example, if you want to print all machine centers with a load of over 95% in order to troubleshoot a particular problem.];
+                  ApplicationArea=#Manufacturing;
                   DecimalPlaces=0:5;
                   SourceExpr=MinCapEfficToPrint }
 
@@ -212,6 +224,7 @@
       PeriodStartingDateCaptionLbl@1356 : TextConst 'DEU=Periodenstartdatum;ENU=Period Starting Date';
       PeriodEndingDateCaptionLbl@9425 : TextConst 'DEU=Periodenenddatum;ENU=Period Ending Date';
 
+    [External]
     PROCEDURE InitializeRequest@1(NewStartingDate@1000 : Date;NewNoOfPeriods@1001 : Integer;NewPeriodLength@1002 : DateFormula;NewMinCapEfficToPrint@1003 : Decimal);
     BEGIN
       StartingDate := NewStartingDate;
@@ -226,7 +239,7 @@
   RDLDATA
   {
     <?xml version="1.0" encoding="utf-8"?>
-<Report xmlns:rd="http://schemas.microsoft.com/SQLServer/reporting/reportdesigner" xmlns="http://schemas.microsoft.com/sqlserver/reporting/2010/01/reportdefinition">
+<Report xmlns="http://schemas.microsoft.com/sqlserver/reporting/2016/01/reportdefinition" xmlns:rd="http://schemas.microsoft.com/SQLServer/reporting/reportdesigner">
   <AutoRefresh>0</AutoRefresh>
   <DataSources>
     <DataSource Name="DataSource">
@@ -2980,6 +2993,39 @@
       <Prompt>PONdQty_MachineCenterCaption</Prompt>
     </ReportParameter>
   </ReportParameters>
+  <ReportParametersLayout>
+    <GridLayoutDefinition>
+      <NumberOfColumns>1</NumberOfColumns>
+      <NumberOfRows>5</NumberOfRows>
+      <CellDefinitions>
+        <CellDefinition>
+          <ColumnIndex>0</ColumnIndex>
+          <RowIndex>0</RowIndex>
+          <ParameterName>No_MachineCenterCaption</ParameterName>
+        </CellDefinition>
+        <CellDefinition>
+          <ColumnIndex>0</ColumnIndex>
+          <RowIndex>1</RowIndex>
+          <ParameterName>Name_MachineCenterCaption</ParameterName>
+        </CellDefinition>
+        <CellDefinition>
+          <ColumnIndex>0</ColumnIndex>
+          <RowIndex>2</RowIndex>
+          <ParameterName>Capacity_MachineCenterCaption</ParameterName>
+        </CellDefinition>
+        <CellDefinition>
+          <ColumnIndex>0</ColumnIndex>
+          <RowIndex>3</RowIndex>
+          <ParameterName>CpctyEffete_MachineCenterCaption</ParameterName>
+        </CellDefinition>
+        <CellDefinition>
+          <ColumnIndex>0</ColumnIndex>
+          <RowIndex>4</RowIndex>
+          <ParameterName>PONdQty_MachineCenterCaption</ParameterName>
+        </CellDefinition>
+      </CellDefinitions>
+    </GridLayoutDefinition>
+  </ReportParametersLayout>
   <Code>Public Function BlankZero(ByVal Value As Decimal)
     if Value = 0 then
         Return ""

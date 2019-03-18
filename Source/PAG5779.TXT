@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=21.12.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00.00.19846;
   }
   PROPERTIES
   {
@@ -48,6 +48,9 @@
                       ShortCutKey=Shift+Ctrl+L;
                       CaptionML=[DEU=Übersicht;
                                  ENU=List];
+                      ToolTipML=[DEU=Zeigt alle vorhandenen Logistikbelege dieses Typs.;
+                                 ENU=View all warehouse documents of this type that exist.];
+                      ApplicationArea=#Advanced;
                       Image=OpportunitiesList;
                       OnAction=BEGIN
                                  LookupActivityHeader(CurrentLocationCode,Rec);
@@ -56,6 +59,9 @@
       { 25      ;2   ;Action    ;
                       CaptionML=[DEU=Be&merkungen;
                                  ENU=Co&mments];
+                      ToolTipML=[DEU=Zeigen Sie Bemerkungen an, oder fügen Sie sie dem Datensatz hinzu.;
+                                 ENU=View or add comments for the record.];
+                      ApplicationArea=#Advanced;
                       RunObject=Page 5776;
                       RunPageLink=Table Name=CONST(Whse. Activity Header),
                                   Type=FIELD(Type),
@@ -64,6 +70,9 @@
       { 31      ;2   ;Action    ;
                       CaptionML=[DEU=Registrierte Kommissionierungen;
                                  ENU=Registered Picks];
+                      ToolTipML=[DEU=Zeigt die Mengen an, die bereits entnommen wurden.;
+                                 ENU=View the quantities that have already been picked.];
+                      ApplicationArea=#Warehouse;
                       RunObject=Page 5797;
                       RunPageView=SORTING(Whse. Activity No.);
                       RunPageLink=Type=FIELD(Type),
@@ -80,6 +89,9 @@
       { 35      ;2   ;Action    ;
                       CaptionML=[DEU=Bewegungsmenge autom. ausfüllen;
                                  ENU=Autofill Qty. to Handle];
+                      ToolTipML=[DEU=Die ausstehenden Mengen werden vom System im Feld "Bewegungsmge." angegeben.;
+                                 ENU=Have the system enter the outstanding quantity in the Qty. to Handle field.];
+                      ApplicationArea=#Warehouse;
                       Image=AutofillQtyToHandle;
                       OnAction=BEGIN
                                  AutofillQtyToHandle;
@@ -88,6 +100,9 @@
       { 20      ;2   ;Action    ;
                       CaptionML=[DEU=Bewegungsmenge löschen;
                                  ENU=Delete Qty. to Handle];
+                      ToolTipML=[DEU="Der Wert im Feld ""Bewegungsmge."" wird vom System gelöscht. ";
+                                 ENU="Have the system clear the value in the Qty. To Handle field. "];
+                      ApplicationArea=#Advanced;
                       Image=DeleteQtyToHandle;
                       OnAction=BEGIN
                                  DeleteQtyToHandle;
@@ -103,6 +118,9 @@
                       ShortCutKey=F9;
                       CaptionML=[DEU=&Kommissionierung registrieren;
                                  ENU=&Register Pick];
+                      ToolTipML=[DEU=Zeichnet auf, dass die Artikel kommissioniert wurden.;
+                                 ENU=Record that the items have been picked.];
+                      ApplicationArea=#Warehouse;
                       Promoted=Yes;
                       PromotedIsBig=Yes;
                       Image=RegisterPick;
@@ -115,6 +133,9 @@
                       Ellipsis=Yes;
                       CaptionML=[DEU=D&rucken;
                                  ENU=&Print];
+                      ToolTipML=[DEU=Bereitet das Drucken des Belegs vor. Ein Berichtanforderungsfenster für den Beleg wird geöffnet, in dem Sie angeben können, was auf dem Ausdruck enthalten sein soll.;
+                                 ENU=Prepare to print the document. A report request window for the document opens where you can specify what to include on the print-out.];
+                      ApplicationArea=#Advanced;
                       Promoted=Yes;
                       Image=Print;
                       PromotedCategory=Process;
@@ -134,8 +155,9 @@
                            ENU=General] }
 
     { 2   ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt die Nummer des Lagerkopfes an.;
-                           ENU=Specifies the number of the warehouse header.];
+                ToolTipML=[DEU=Gibt die Nummer des beteiligten Postens oder Datensatz entsprechend der festgelegten Nummernserie an.;
+                           ENU=Specifies the number of the involved entry or record, according to the specified number series.];
+                ApplicationArea=#Warehouse;
                 SourceExpr="No.";
                 Editable=FALSE;
                 OnAssistEdit=BEGIN
@@ -148,12 +170,16 @@
                 Lookup=No;
                 CaptionML=[DEU=Lagerortcode;
                            ENU=Location Code];
+                ToolTipML=[DEU="Gibt den Lagerort an, an dem die Lageraktivität erfolgt. ";
+                           ENU="Specifies the location where the warehouse activity takes place. "];
+                ApplicationArea=#Warehouse;
                 SourceExpr=CurrentLocationCode;
                 Editable=FALSE }
 
     { 21  ;2   ;Field     ;
                 ToolTipML=[DEU=Legt fest, dass die Zwischenzeilen für Lagerentnahme und Einlagerung nicht als Einlagerungs-, Kommissionier- oder Umlagerungszeilen angezeigt werden, solange die Gesamtmenge in der größeren Einheit vollständig eingelagert, kommissioniert oder umgelagert wird.;
                            ENU=Specifies that the intermediate Take and Place lines will not show as put-away, pick, or movement lines, when the quantity in the larger unit of measure is being put-away, picked or moved completely.];
+                ApplicationArea=#Warehouse;
                 SourceExpr="Breakbulk Filter";
                 OnValidate=BEGIN
                              BreakbulkFilterOnAfterValidate;
@@ -163,23 +189,27 @@
     { 8   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die ID des Benutzers an, der für den Beleg verantwortlich ist.;
                            ENU=Specifies the ID of the user who is responsible for the document.];
+                ApplicationArea=#Warehouse;
                 SourceExpr="Assigned User ID" }
 
     { 15  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt das Datum an, an dem die Aktivität dem Benutzer zugewiesen wurde.;
                            ENU=Specifies the date when the user was assigned the activity.];
+                ApplicationArea=#Warehouse;
                 SourceExpr="Assignment Date";
                 Editable=FALSE }
 
     { 23  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Uhrzeit an, zu der die Aktivität dem Benutzer zugewiesen wurde.;
                            ENU=Specifies the time when the user was assigned the activity.];
+                ApplicationArea=#Warehouse;
                 SourceExpr="Assignment Time";
                 Editable=FALSE }
 
     { 12  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Methode an, nach der die Zeilen im Lagerkopf sortiert werden, z. B. nach Artikel oder Beleg.;
                            ENU=Specifies the method by which the lines are sorted on the warehouse header, such as Item or Document.];
+                ApplicationArea=#Warehouse;
                 SourceExpr="Sorting Method";
                 OnValidate=BEGIN
                              SortingMethodOnAfterValidate;
@@ -188,16 +218,19 @@
 
     { 97  ;1   ;Part      ;
                 Name=WhseActivityLines;
+                ApplicationArea=#Warehouse;
                 SubPageView=SORTING(Activity Type,No.,Sorting Sequence No.)
                             WHERE(Breakbulk=CONST(No));
                 SubPageLink=Activity Type=FIELD(Type),
                             No.=FIELD(No.);
-                PagePartID=Page5780 }
+                PagePartID=Page5780;
+                PartType=Page }
 
     { 1900000007;0;Container;
                 ContainerType=FactBoxArea }
 
     { 1901796907;1;Part   ;
+                ApplicationArea=#Warehouse;
                 SubPageLink=No.=FIELD(Item No.);
                 PagePartID=Page9109;
                 ProviderID=97;
@@ -205,6 +238,7 @@
                 PartType=Page }
 
     { 4   ;1   ;Part      ;
+                ApplicationArea=#Warehouse;
                 SubPageLink=Item No.=FIELD(Item No.),
                             Variant Code=FIELD(Variant Code),
                             Location Code=FIELD(Location Code);

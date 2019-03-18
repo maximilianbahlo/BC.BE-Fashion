@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=23.11.17;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00.00.19421;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -23,6 +23,7 @@
       DeferSchedOutOfBoundsErr@1022 : TextConst 'DEU=Das Rechnungsabgrenzungsschema liegt außerhalb der festgelegten Buchhaltungsperioden des Unternehmens.;ENU=The deferral schedule falls outside the accounting periods that have been set up for the company.';
       SelectDeferralCodeMsg@1023 : TextConst 'DEU=Zum Anzeigen des Abgrenzungsschemas muss ein Abgrenzungscode für die Zeile ausgewählt werden.;ENU=A deferral code must be selected for the line to view the deferral schedule.';
 
+    [External]
     PROCEDURE CreateRecurringDescription@4(PostingDate@1000 : Date;Description@1001 : Text[50]) FinalDescription : Text[50];
     VAR
       Day@1006 : Integer;
@@ -43,6 +44,7 @@
         COPYSTR(STRSUBSTNO(Description,Day,Week,Month,MonthText,AccountingPeriod.Name,Year),1,MAXSTRLEN(Description));
     END;
 
+    [External]
     PROCEDURE CreateDeferralSchedule@1(DeferralCode@1008 : Code[10];DeferralDocType@1011 : Integer;GenJnlTemplateName@1012 : Code[10];GenJnlBatchName@1013 : Code[10];DocumentType@1003 : Integer;DocumentNo@1004 : Code[20];LineNo@1016 : Integer;AmountToDefer@1017 : Decimal;CalcMethod@1018 : 'Straight-Line,Equal per Period,Days per Period,User-Defined';StartDate@1019 : Date;NoOfPeriods@1020 : Integer;ApplyDeferralPercentage@1026 : Boolean;DeferralDescription@1028 : Text[50];AdjustStartDate@1001 : Boolean;CurrencyCode@1002 : Code[10]);
     VAR
       DeferralTemplate@1010 : Record 1700;
@@ -79,6 +81,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE CalcDeferralNoOfPeriods@205(CalcMethod@1003 : Option;NoOfPeriods@1004 : Integer;StartDate@1002 : Date) : Integer;
     VAR
       DeferralTemplate@1000 : Record 1700;
@@ -372,6 +375,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE SetDeferralRecords@7(VAR DeferralHeader@1001 : Record 1701;DeferralDocType@1006 : Integer;GenJnlTemplateName@1013 : Code[10];GenJnlBatchName@1012 : Code[10];DocumentType@1010 : Integer;DocumentNo@1009 : Code[20];LineNo@1008 : Integer;CalcMethod@1007 : 'Straight-Line,Equal per Period,Days per Period,User-Defined';NoOfPeriods@1005 : Integer;AdjustedDeferralAmount@1003 : Decimal;AdjustedStartDate@1004 : Date;DeferralCode@1011 : Code[10];DeferralDescription@1014 : Text[50];AmountToDefer@1000 : Decimal;AdjustStartDate@1002 : Boolean;CurrencyCode@1015 : Code[10]);
     BEGIN
       IF NOT DeferralHeader.GET(DeferralDocType,GenJnlTemplateName,GenJnlBatchName,DocumentType,DocumentNo,LineNo) THEN BEGIN
@@ -398,6 +402,7 @@
       RemoveDeferralLines(DeferralDocType,GenJnlTemplateName,GenJnlBatchName,DocumentType,DocumentNo,LineNo);
     END;
 
+    [External]
     PROCEDURE RemoveOrSetDeferralSchedule@9(DeferralCode@1006 : Code[10];DeferralDocType@1001 : Integer;GenJnlTemplateName@1013 : Code[10];GenJnlBatchName@1012 : Code[10];DocumentType@1008 : Integer;DocumentNo@1007 : Code[20];LineNo@1009 : Integer;Amount@1010 : Decimal;PostingDate@1011 : Date;Description@1002 : Text[50];CurrencyCode@1004 : Code[10];AdjustStartDate@1014 : Boolean);
     VAR
       DeferralHeader@1005 : Record 1701;
@@ -426,6 +431,7 @@
           END;
     END;
 
+    [External]
     PROCEDURE CreateScheduleFromGL@22(GenJournalLine@1008 : Record 81;FirstEntryNo@1010 : Integer);
     VAR
       DeferralHeader@1001 : Record 1701;
@@ -523,6 +529,7 @@
       GenJnlPostLine.RemoveDeferralSchedule(GenJournalLine);
     END;
 
+    [External]
     PROCEDURE DeferralCodeOnValidate@13(DeferralCode@1007 : Code[10];DeferralDocType@1006 : Integer;GenJnlTemplateName@1014 : Code[10];GenJnlBatchName@1013 : Code[10];DocumentType@1011 : Integer;DocumentNo@1010 : Code[20];LineNo@1009 : Integer;Amount@1001 : Decimal;PostingDate@1008 : Date;Description@1002 : Text[50];CurrencyCode@1012 : Code[10]);
     VAR
       DeferralHeader@1005 : Record 1701;
@@ -550,6 +557,7 @@
           END;
     END;
 
+    [External]
     PROCEDURE DeferralCodeOnDelete@14(DeferralDocType@1000 : Integer;GenJnlTemplateName@1006 : Code[10];GenJnlBatchName@1005 : Code[10];DocumentType@1003 : Integer;DocumentNo@1002 : Code[20];LineNo@1001 : Integer);
     VAR
       DeferralHeader@1004 : Record 1701;
@@ -562,6 +570,7 @@
         END;
     END;
 
+    [Internal]
     PROCEDURE OpenLineScheduleEdit@15(DeferralCode@1006 : Code[10];DeferralDocType@1002 : Integer;GenJnlTemplateName@1015 : Code[10];GenJnlBatchName@1014 : Code[10];DocumentType@1005 : Integer;DocumentNo@1004 : Code[20];LineNo@1003 : Integer;Amount@1001 : Decimal;PostingDate@1000 : Date;Description@1010 : Text[50];CurrencyCode@1011 : Code[10]) : Boolean;
     VAR
       DeferralTemplate@1007 : Record 1700;
@@ -599,6 +608,7 @@
       EXIT(Changed);
     END;
 
+    [External]
     PROCEDURE OpenLineScheduleView@16(DeferralCode@1006 : Code[10];DeferralDocType@1000 : Integer;GenJnlTemplateName@1005 : Code[10];GenJnlBatchName@1004 : Code[10];DocumentType@1002 : Integer;DocumentNo@1001 : Code[20];LineNo@1003 : Integer);
     VAR
       DeferralTemplate@1010 : Record 1700;
@@ -612,6 +622,7 @@
         END;
     END;
 
+    [External]
     PROCEDURE OpenLineScheduleArchive@19(DeferralCode@1008 : Code[10];DeferralDocType@1007 : Integer;DocumentType@1001 : Integer;DocumentNo@1000 : Code[20];DocNoOccurence@1010 : Integer;VersionNo@1011 : Integer;LineNo@1004 : Integer);
     VAR
       DeferralHeaderArchive@1009 : Record 5127;
@@ -644,6 +655,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE RoundDeferralAmount@20(VAR DeferralHeader@1018 : Record 1701;CurrencyCode@1009 : Code[10];CurrencyFactor@1000 : Decimal;PostingDate@1007 : Date;VAR AmtToDefer@1015 : Decimal;VAR AmtToDeferLCY@1014 : Decimal);
     VAR
       DeferralLine@1006 : Record 1702;
@@ -700,6 +712,7 @@
       AmountRoundingPrecision := Currency."Amount Rounding Precision";
     END;
 
+    [External]
     PROCEDURE GetSalesDeferralDocType@23() : Integer;
     BEGIN
       EXIT(DeferralHeader."Deferral Doc. Type"::Sales)
@@ -731,16 +744,19 @@
       END;
     END;
 
+    [External]
     PROCEDURE GetPurchDeferralDocType@24() : Integer;
     BEGIN
       EXIT(DeferralHeader."Deferral Doc. Type"::Purchase)
     END;
 
+    [External]
     PROCEDURE GetGLDeferralDocType@10() : Integer;
     BEGIN
       EXIT(DeferralHeader."Deferral Doc. Type"::"G/L")
     END;
 
+    [External]
     PROCEDURE GetDeferralStartDate@26(DeferralDocType@1004 : Integer;RecordDocumentType@1003 : Integer;RecordDocumentNo@1002 : Code[20];RecordLineNo@1001 : Integer;DeferralCode@1006 : Code[10];PostingDate@1007 : Date) : Date;
     VAR
       DeferralHeader@1000 : Record 1701;
@@ -755,6 +771,7 @@
       EXIT(PostingDate);
     END;
 
+    [External]
     PROCEDURE AdjustTotalAmountForDeferrals@8(DeferralCode@1000 : Code[10];VAR AmtToDefer@1002 : Decimal;VAR AmtToDeferACY@1003 : Decimal;VAR TotalAmount@1004 : Decimal;VAR TotalAmountACY@1005 : Decimal;VAR TotalVATBase@1006 : Decimal;VAR TotalVATBaseACY@1007 : Decimal);
     BEGIN
       TotalVATBase := TotalAmount;

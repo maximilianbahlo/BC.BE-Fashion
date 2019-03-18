@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=09.09.14;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW18.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -95,7 +95,7 @@
                                                    Editable=No }
     { 9   ;   ;Blocked             ;Boolean       ;CaptionML=[DEU=Gesperrt;
                                                               ENU=Blocked] }
-    { 11  ;   ;No. Series          ;Code10        ;TableRelation="No. Series";
+    { 11  ;   ;No. Series          ;Code20        ;TableRelation="No. Series";
                                                    CaptionML=[DEU=Nummernserie;
                                                               ENU=No. Series];
                                                    Editable=No }
@@ -144,6 +144,7 @@
       LoanerEntry@1004 : Record 5914;
       NoSeriesMgt@1006 : Codeunit 396;
 
+    [External]
     PROCEDURE AssistEdit@2(OldLoaner@1000 : Record 5913) : Boolean;
     BEGIN
       WITH Loaner DO BEGIN

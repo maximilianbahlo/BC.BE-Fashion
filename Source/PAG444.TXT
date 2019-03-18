@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=21.12.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00.00.19846;
   }
   PROPERTIES
   {
@@ -22,6 +22,7 @@
                                  ENU=&Navigate];
                       ToolTipML=[DEU=Sucht alle Posten und Belege, die für die Belegnummer und das Buchungsdatum auf dem ausgewählten Posten oder Beleg vorhanden sind.;
                                  ENU=Find all entries and documents that exist for the document number and posting date on the selected entry or document.];
+                      ApplicationArea=#Advanced;
                       Promoted=Yes;
                       Image=Navigate;
                       PromotedCategory=Process;
@@ -42,62 +43,74 @@
     { 6   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt das Buchungsdatum der Mahnung oder Zinsrechnung an.;
                            ENU=Specifies the posting date of the reminder or finance charge memo.];
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr="Posting Date" }
 
     { 24  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt an, ob der Posten aus einer Mahnung oder einer Zinsrechnung erstellt wurde.;
                            ENU=Specifies whether the entry comes from a reminder or a finance charge memo.];
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr=Type }
 
     { 16  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt die Nummer der Mahnung oder der Zinsrechnung an.;
-                           ENU=Specifies the number of the reminder or the finance charge memo.];
+                ToolTipML=[DEU=Gibt die Nummer des beteiligten Postens oder Datensatz entsprechend der festgelegten Nummernserie an.;
+                           ENU=Specifies the number of the involved entry or record, according to the specified number series.];
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr="No." }
 
     { 4   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Nummer des Debitorenpostens in der Mahnungs- oder Zinsrechnungszeile an.;
                            ENU=Specifies the number of the customer ledger entry on the reminder line or finance charge memo line.];
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr="Customer Entry No." }
 
     { 18  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Belegart des Debitorenpostens in der Mahnungs- oder Zinsrechnungszeile an.;
                            ENU=Specifies the document type of the customer entry on the reminder line or finance charge memo line.];
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr="Document Type" }
 
     { 20  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Belegnummer des Debitorenpostens in der Mahnungs- oder Zinsrechnungszeile an.;
                            ENU=Specifies the document number of the customer entry on the reminder line or finance charge memo line.];
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr="Document No." }
 
     { 14  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt an, ob Zinsen auf das Debitoren- und das Sachkonto gebucht wurden, als die Mahnung oder Zinsrechnung registriert wurde.;
                            ENU=Specifies whether or not interest was posted to the customer account and a general ledger account when the reminder or finance charge memo was issued.];
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr="Interest Posted" }
 
     { 10  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Restbetrag des Debitorenpostens an, welcher diesem Mahnungs- oder Zinsrechnungsposten zugrunde liegt.;
                            ENU=Specifies the remaining amount of the customer ledger entry this reminder or finance charge memo entry is for.];
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr="Remaining Amount" }
 
     { 8   ;2   ;Field     ;
                 ToolTipML=[DEU=Legt die Mahnstufe fest, falls das Feld "Art" die Option "Mahnung" enthält.;
                            ENU=Specifies the reminder level if the Type field contains Reminder.];
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr="Reminder Level" }
 
     { 2   ;2   ;Field     ;
-                ToolTipML=[DEU=Legt fest, dass jedem neuen Posten eine fortlaufende Nummer zugewiesen wird.;
-                           ENU=Specifies that a consecutive number is assigned to each new entry.];
+                ToolTipML=[DEU=Gibt die Nummer des Postens an, die ihm bei seiner Erstellung aus der angegebenen Nummernserie zugewiesen wurde.;
+                           ENU=Specifies the number of the entry, as assigned from the specified number series when the entry was created.];
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr="Entry No." }
 
     { 1900000007;0;Container;
                 ContainerType=FactBoxArea }
 
     { 1900383207;1;Part   ;
+                ApplicationArea=#Basic,#Suite;
                 Visible=FALSE;
                 PartType=System;
                 SystemPartID=RecordLinks }
 
     { 1905767507;1;Part   ;
+                ApplicationArea=#Basic,#Suite;
                 Visible=FALSE;
                 PartType=System;
                 SystemPartID=Notes }

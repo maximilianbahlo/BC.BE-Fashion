@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -134,7 +134,7 @@
   CODE
   {
     VAR
-      DontDisplayAgainMsg@1006 : TextConst 'DEU=Zur späteren Aktualisierung des Add-Ins müssen Sie die unterstützte Einrichtung für das Office-Add-In verwenden.;ENU=To update the add-in later, you must use the Office Add-In assisted setup guide.';
+      DontDisplayAgainMsg@1006 : TextConst 'DEU=Zur späteren Aktualisierung des Add-Ins müssen Sie das unterstützte Setup für das Office-Add-In verwenden.;ENU=To update the add-in later, you must use the Office Add-In assisted setup guide.';
       RestartClientMsg@1009 : TextConst 'DEU=Das Add-In wurde aktualisiert. Schließen Sie Outlook und öffnen Sie es wieder.;ENU=The add-in has been updated. Please close and reopen Outlook.';
       ContinueLbl@1014 : TextConst 'DEU=Fortfahren;ENU=Continue';
       UpgradeNowLbl@1003 : TextConst 'DEU=Upgrade jetzt durchführen;ENU=Upgrade Now';

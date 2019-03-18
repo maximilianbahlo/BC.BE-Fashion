@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -39,13 +39,17 @@
       Text003@1003 : TextConst 'DEU=Diese USt-IdNr. wurde bereits für die folgenden Kreditoren eingegeben:\ %1;ENU=This VAT registration number has already been entered for the following vendors:\ %1';
       Text004@1004 : TextConst 'DEU=Diese USt-IdNr. wurde bereits für die folgenden Kontakte eingegeben:\ %1;ENU=This VAT registration number has already been entered for the following contacts:\ %1';
       Text005@1005 : TextConst 'DEU=ABCDEFGHIJKLMNOPQRSTUVWXYZÄÖÜ;ENU=ABCDEFGHIJKLMNOPQRSTUVWXYZ';
+      InvalidVatNumberErr@1010 : TextConst 'DEU=Geben Sie eine gültige Mehrwertsteuernummer ein, z. B. "DE123456789".;ENU=Enter a valid VAT number, for example ''GB123456789''.';
+      IdentityManagement@1011 : Codeunit 9801;
 
+    [External]
     PROCEDURE Test@1(VATRegNo@1000 : Text[20];CountryCode@1001 : Code[10];Number@1002 : Code[20];TableID@1003 : Option) : Boolean;
     VAR
       CompanyInfo@1005 : Record 79;
       Check@1004 : Boolean;
       t@1006 : Text[250];
     BEGIN
+      VATRegNo := UPPERCASE(VATRegNo);
       IF VATRegNo = '' THEN
         EXIT;
       Check := TRUE;
@@ -69,8 +73,11 @@
           Check := Compare(VATRegNo,Format);
         UNTIL Check OR (NEXT = 0);
 
-      IF NOT Check THEN
+      IF NOT Check THEN BEGIN
+        IF IdentityManagement.IsInvAppId THEN
+          ERROR(InvalidVatNumberErr);
         ERROR(Text000 + Text001,"Country/Region Code",t);
+      END;
 
       CASE TableID OF
         DATABASE::Customer:
@@ -89,6 +96,7 @@
       Check@1004 : Boolean;
       Finish@1001 : Boolean;
       t@1005 : Text[250];
+      CustomerIdentification@1006 : Text[50];
     BEGIN
       Check := TRUE;
       t := '';
@@ -99,14 +107,19 @@
         Check := FALSE;
         Finish := FALSE;
         REPEAT
+          IF IdentityManagement.IsInvAppId THEN
+            CustomerIdentification := Cust.Name
+          ELSE
+            CustomerIdentification := Cust."No.";
+
           IF Cust."No." <> Number THEN
             IF t = '' THEN
-              t := Cust."No."
+              t := CustomerIdentification
             ELSE
-              IF STRLEN(t) + STRLEN(Cust."No.") + 5 <= MAXSTRLEN(t) THEN
-                t := t + ', ' + Cust."No."
+              IF STRLEN(t) + STRLEN(CustomerIdentification) + 5 <= MAXSTRLEN(t) THEN
+                t += ', ' + CustomerIdentification
               ELSE BEGIN
-                t := t + '...';
+                t += '...';
                 Finish := TRUE;
               END;
         UNTIL (Cust.NEXT = 0) OR Finish;
@@ -179,6 +192,7 @@
         MESSAGE(Text004,t);
     END;
 
+    [External]
     PROCEDURE Compare@2(VATRegNo@1000 : Text[20];Format@1001 : Text[20]) : Boolean;
     VAR
       i@1002 : Integer;

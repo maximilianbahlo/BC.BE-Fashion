@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -31,7 +31,7 @@
                                                    CaptionML=[DEU=Steuerzuständigkeitscode;
                                                               ENU=Tax Jurisdiction Code];
                                                    NotBlank=Yes }
-    { 2   ;   ;Tax Group Code      ;Code10        ;TableRelation="Tax Group";
+    { 2   ;   ;Tax Group Code      ;Code20        ;TableRelation="Tax Group";
                                                    CaptionML=[DEU=Steuergruppencode;
                                                               ENU=Tax Group Code] }
     { 3   ;   ;Tax Type            ;Option        ;CaptionML=[DEU=Steuerart;
@@ -70,17 +70,20 @@
   {
     VAR
       SpecifyTaxMsg@1001 : TextConst '@@@="%1=Tax Area Code or Tax Group Code";DEU=Bitte legen Sie zuerst einen %1 fest.;ENU=Please specify a %1 first.';
+      CannotChangeNonTaxableGroupCodeErr@1000 : TextConst 'DEU=Sie können den Wechselkurs für die nicht steuerpflichtige Gruppe nicht ändern.;ENU=You cannot change the rate for the non-taxable group.';
 
-    LOCAL PROCEDURE ApplyCommonFilters@5(TaxJurisdictionCode@1003 : Code[20];TaxGroupCode@1002 : Code[10];TaxType@1001 : Option;EffectiveDate@1000 : Date);
+    LOCAL PROCEDURE ApplyCommonFilters@5(TaxJurisdictionCode@1003 : Code[20];TaxGroupCode@1002 : Code[20];TaxType@1001 : Option;EffectiveDate@1000 : Date);
     BEGIN
       RESET;
       SETRANGE("Tax Jurisdiction Code",TaxJurisdictionCode);
       SETRANGE("Tax Group Code",TaxGroupCode);
       SETRANGE("Tax Type",TaxType);
-      SETFILTER("Effective Date",'<=%1',EffectiveDate);
+      IF EffectiveDate <> 0D THEN
+        SETFILTER("Effective Date",'<=%1',EffectiveDate);
     END;
 
-    PROCEDURE ValidateTaxSetup@3(TaxAreaCode@1001 : Code[20];TaxGroupCode@1000 : Code[10]);
+    [External]
+    PROCEDURE ValidateTaxSetup@3(TaxAreaCode@1001 : Code[20];TaxGroupCode@1000 : Code[20];EffectiveDate@1002 : Date);
     VAR
       TaxArea@1005 : Record 318;
       TaxAreaLine@1004 : Record 319;
@@ -91,33 +94,43 @@
       TaxAreaLine.SETRANGE("Tax Area",TaxArea.Code);
       IF TaxAreaLine.FINDSET THEN
         REPEAT
-          ApplyCommonFilters(TaxAreaLine."Tax Jurisdiction Code",TaxGroupCode,"Tax Type"::"Sales Tax",WORKDATE);
+          ApplyCommonFilters(TaxAreaLine."Tax Jurisdiction Code",TaxGroupCode,"Tax Type"::"Sales Tax",EffectiveDate);
           IF NOT FINDFIRST THEN
-            SetNewTaxRate(TaxAreaLine."Tax Jurisdiction Code",TaxGroupCode,"Tax Type"::"Sales Tax",WORKDATE,0);
+            SetNewTaxRate(TaxAreaLine."Tax Jurisdiction Code",TaxGroupCode,"Tax Type"::"Sales Tax",EffectiveDate,0);
         UNTIL TaxAreaLine.NEXT = 0;
     END;
 
-    PROCEDURE GetSalesTaxRate@4(TaxAreaCode@1002 : Code[20];TaxGroupCode@1001 : Code[10]) : Decimal;
+    [External]
+    PROCEDURE GetSalesTaxRate@4(TaxAreaCode@1002 : Code[20];TaxGroupCode@1001 : Code[20];EffectiveDate@1003 : Date;TaxLiable@1005 : Boolean) : Decimal;
     VAR
       TaxAreaLine@1004 : Record 319;
       TotalTaxRate@1000 : Decimal;
     BEGIN
+      IF NOT TaxLiable THEN
+        EXIT(0);
       TaxAreaLine.SETRANGE("Tax Area",TaxAreaCode);
       IF TaxAreaLine.FINDSET THEN
         REPEAT
-          TotalTaxRate += GetTaxRate(TaxAreaLine."Tax Jurisdiction Code",TaxGroupCode,"Tax Type"::"Sales Tax",WORKDATE);
+          TotalTaxRate += GetTaxRate(TaxAreaLine."Tax Jurisdiction Code",TaxGroupCode,"Tax Type"::"Sales Tax",EffectiveDate);
         UNTIL TaxAreaLine.NEXT = 0;
       EXIT(TotalTaxRate);
     END;
 
-    PROCEDURE SetSalesTaxRate@6(TaxAreaCode@1001 : Code[20];TaxGroupCode@1000 : Code[10];NewTaxRate@1007 : Decimal);
+    [External]
+    PROCEDURE SetSalesTaxRate@6(TaxAreaCode@1001 : Code[20];TaxGroupCode@1000 : Code[20];NewTaxRate@1007 : Decimal;EffectiveDate@1009 : Date);
     VAR
+      TaxSetup@1008 : Record 326;
       TaxAreaLine@1006 : Record 319;
       TaxJurisdiction@1004 : Record 320;
       TaxJurisdiction2@1003 : Record 320;
       TotalTaxRate@1002 : Decimal;
     BEGIN
-      IF NewTaxRate = GetSalesTaxRate(TaxAreaCode,TaxGroupCode) THEN
+      IF TaxGroupCode = '' THEN
+        EXIT;
+      IF TaxSetup.GET THEN
+        IF TaxSetup."Non-Taxable Tax Group Code" = TaxGroupCode THEN
+          ERROR(CannotChangeNonTaxableGroupCodeErr);
+      IF NewTaxRate = GetSalesTaxRate(TaxAreaCode,TaxGroupCode,EffectiveDate,TRUE) THEN
         EXIT;
       IF TaxAreaCode = '' THEN BEGIN
         MESSAGE(SpecifyTaxMsg,TaxAreaLine.FIELDCAPTION("Tax Area"));
@@ -129,7 +142,7 @@
       IF TaxAreaLine.FINDSET THEN
         REPEAT
           IF TaxJurisdiction.GET(TaxAreaLine."Tax Jurisdiction Code") THEN BEGIN
-            TotalTaxRate += GetTaxRate(TaxJurisdiction.Code,TaxGroupCode,"Tax Type"::"Sales Tax",WORKDATE);
+            TotalTaxRate += GetTaxRate(TaxJurisdiction.Code,TaxGroupCode,"Tax Type"::"Sales Tax",EffectiveDate);
             IF TaxJurisdiction2.Code = '' THEN // the first
               TaxJurisdiction2 := TaxJurisdiction
             ELSE
@@ -139,11 +152,60 @@
         UNTIL TaxAreaLine.NEXT = 0;
       IF TaxJurisdiction2.Code = '' THEN
         EXIT; // missing setup
-      TotalTaxRate -= GetTaxRate(TaxJurisdiction2.Code,TaxGroupCode,"Tax Type"::"Sales Tax",WORKDATE);
-      SetNewTaxRate(TaxJurisdiction2.Code,TaxGroupCode,"Tax Type"::"Sales Tax",WORKDATE,NewTaxRate - TotalTaxRate);
+      TotalTaxRate -= GetTaxRate(TaxJurisdiction2.Code,TaxGroupCode,"Tax Type"::"Sales Tax",EffectiveDate);
+      SetNewTaxRate(TaxJurisdiction2.Code,TaxGroupCode,"Tax Type"::"Sales Tax",EffectiveDate,NewTaxRate - TotalTaxRate);
     END;
 
-    LOCAL PROCEDURE GetTaxRate@2(TaxJurisdictionCode@1000 : Code[20];TaxGroupCode@1001 : Code[10];TaxType@1002 : Option;EffectiveDate@1003 : Date) : Decimal;
+    [External]
+    PROCEDURE SetSalesTaxRateDetailed@7(TaxAreaCode@1001 : Code[20];TaxGroupCode@1000 : Code[20];NewCityRate@1007 : Decimal;NewCountyRate@1005 : Decimal;NewStateRate@1008 : Decimal;EffectiveDate@1003 : Date);
+    VAR
+      TaxAreaLine@1006 : Record 319;
+      TaxJurisdiction@1004 : Record 320;
+      TaxJurisDictionCodes@1009 : ARRAY [3] OF Code[10];
+      i@1002 : Integer;
+    BEGIN
+      IF TaxAreaCode = '' THEN BEGIN
+        MESSAGE(SpecifyTaxMsg,TaxAreaLine.FIELDCAPTION("Tax Area"));
+        EXIT;
+      END;
+      TaxAreaLine.SETRANGE("Tax Area",TaxAreaCode);
+      TaxAreaLine.SETFILTER("Tax Jurisdiction Code",'<>%1','');
+      IF TaxAreaLine.FINDSET THEN
+        REPEAT
+          IF TaxJurisdiction.GET(TaxAreaLine."Tax Jurisdiction Code") THEN BEGIN
+            i += 1;
+            IF i <= 3 THEN
+              TaxJurisDictionCodes[i] := TaxJurisdiction.Code;
+          END;
+        UNTIL (TaxAreaLine.NEXT = 0) OR (i = 3);
+      IF i = 0 THEN
+        EXIT;
+      IF i < 3 THEN BEGIN
+        NewStateRate += NewCountyRate;
+        NewCountyRate := 0;
+      END;
+      IF i < 2 THEN BEGIN
+        NewStateRate += NewCityRate;
+        NewCityRate := 0;
+      END;
+      CASE i OF
+        1:
+          SetNewTaxRate(TaxJurisDictionCodes[1],TaxGroupCode,"Tax Type"::"Sales Tax",EffectiveDate,NewStateRate);
+        2:
+          BEGIN
+            SetNewTaxRate(TaxJurisDictionCodes[1],TaxGroupCode,"Tax Type"::"Sales Tax",EffectiveDate,NewCityRate);
+            SetNewTaxRate(TaxJurisDictionCodes[2],TaxGroupCode,"Tax Type"::"Sales Tax",EffectiveDate,NewStateRate);
+          END;
+        3:
+          BEGIN
+            SetNewTaxRate(TaxJurisDictionCodes[1],TaxGroupCode,"Tax Type"::"Sales Tax",EffectiveDate,NewCityRate);
+            SetNewTaxRate(TaxJurisDictionCodes[2],TaxGroupCode,"Tax Type"::"Sales Tax",EffectiveDate,NewCountyRate);
+            SetNewTaxRate(TaxJurisDictionCodes[3],TaxGroupCode,"Tax Type"::"Sales Tax",EffectiveDate,NewStateRate);
+          END;
+      END;
+    END;
+
+    LOCAL PROCEDURE GetTaxRate@2(TaxJurisdictionCode@1000 : Code[20];TaxGroupCode@1001 : Code[20];TaxType@1002 : Option;EffectiveDate@1003 : Date) : Decimal;
     BEGIN
       ApplyCommonFilters(TaxJurisdictionCode,TaxGroupCode,TaxType,EffectiveDate);
       IF FINDLAST THEN
@@ -151,9 +213,10 @@
       EXIT(0);
     END;
 
-    LOCAL PROCEDURE SetNewTaxRate@1(TaxJurisdictionCode@1000 : Code[10];TaxGroupCode@1001 : Code[10];TaxType@1002 : Option;EffectiveDate@1003 : Date;NewTaxRate@1004 : Decimal);
+    LOCAL PROCEDURE SetNewTaxRate@1(TaxJurisdictionCode@1000 : Code[10];TaxGroupCode@1001 : Code[20];TaxType@1002 : Option;EffectiveDate@1003 : Date;NewTaxRate@1004 : Decimal);
     BEGIN
       ApplyCommonFilters(TaxJurisdictionCode,TaxGroupCode,TaxType,EffectiveDate);
+      SETRANGE("Effective Date",EffectiveDate);
       LOCKTABLE;
       IF NOT FINDLAST THEN BEGIN
         INIT;

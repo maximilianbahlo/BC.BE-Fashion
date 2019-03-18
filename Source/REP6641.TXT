@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -14,6 +14,11 @@
                    GLSetup.GET;
                    CompanyInfo.GET;
                  END;
+
+    OnPreReport=BEGIN
+                  IF NOT CurrReport.USEREQUESTPAGE THEN
+                    InitLogInteraction;
+                END;
 
     PreviewMode=PrintLayout;
   }
@@ -728,7 +733,7 @@
              END;
 
       OnOpenPage=BEGIN
-                   LogInteraction := SegManagement.FindInteractTmplCode(22) <> '';
+                   InitLogInteraction;
                    LogInteractionEnable := LogInteraction;
                  END;
 
@@ -745,17 +750,26 @@
       { 1   ;2   ;Field     ;
                   CaptionML=[DEU=Anzahl Kopien;
                              ENU=No. of Copies];
+                  ToolTipML=[DEU=Gibt an, wie viele Kopien des Belegs gedruckt werden sollen.;
+                             ENU=Specifies how many copies of the document to print.];
+                  ApplicationArea=#PurchReturnOrder;
                   SourceExpr=NoOfCopies }
 
       { 2   ;2   ;Field     ;
                   CaptionML=[DEU=Interne Informationen anzeigen;
                              ENU=Show Internal Information];
+                  ToolTipML=[DEU=Gibt an, ob der gedruckte Bericht Informationen anzeigen soll, die nur für die interne Verwendung sind.;
+                             ENU=Specifies if you want the printed report to show information that is only for internal use.];
+                  ApplicationArea=#PurchReturnOrder;
                   SourceExpr=ShowInternalInfo }
 
       { 4   ;2   ;Field     ;
                   Name=LogInteraction;
                   CaptionML=[DEU=Aktivität protokollieren;
                              ENU=Log Interaction];
+                  ToolTipML=[DEU=Gibt an, ob die Berichte erfasst werden sollen, die Sie als Aktivitäten drucken.;
+                             ENU=Specifies if you want to record the reports that you print as interactions.];
+                  ApplicationArea=#PurchReturnOrder;
                   SourceExpr=LogInteraction;
                   Enabled=LogInteractionEnable }
 
@@ -853,6 +867,11 @@
       VATAmountCaptionLbl@4595 : TextConst 'DEU=MwSt.-Betrag;ENU=VAT Amount';
       TotalCaption1Lbl@2351 : TextConst 'DEU=Gesamt;ENU=Total';
 
+    LOCAL PROCEDURE InitLogInteraction@6();
+    BEGIN
+      LogInteraction := SegManagement.FindInteractTmplCode(22) <> '';
+    END;
+
     LOCAL PROCEDURE FormatAddressFields@1(PurchaseHeader@1000 : Record 38);
     BEGIN
       FormatAddr.GetCompanyAddr(PurchaseHeader."Responsibility Center",RespCenter,CompanyInfo,CompanyAddr);
@@ -879,7 +898,7 @@
   RDLDATA
   {
     <?xml version="1.0" encoding="utf-8"?>
-<Report xmlns:rd="http://schemas.microsoft.com/SQLServer/reporting/reportdesigner" xmlns="http://schemas.microsoft.com/sqlserver/reporting/2010/01/reportdefinition">
+<Report xmlns="http://schemas.microsoft.com/sqlserver/reporting/2016/01/reportdefinition" xmlns:rd="http://schemas.microsoft.com/SQLServer/reporting/reportdesigner">
   <AutoRefresh>0</AutoRefresh>
   <DataSources>
     <DataSource Name="DataSource">
@@ -2400,7 +2419,7 @@
                                               <Paragraph>
                                                 <TextRuns>
                                                   <TextRun>
-                                                    <Value></Value>
+                                                    <Value />
                                                     <Style>
                                                       <Color>#ff0000</Color>
                                                     </Style>

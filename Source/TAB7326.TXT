@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=27.10.17;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00.00.18976,FN9.02;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -479,18 +479,21 @@
       OpenFromBatch@1022 : Boolean;
       CurrentFieldNo@1020 : Integer;
 
+    [External]
     PROCEDURE CalcBaseQty@14(Qty@1000 : Decimal) : Decimal;
     BEGIN
       TESTFIELD("Qty. per Unit of Measure");
       EXIT(ROUND(Qty * "Qty. per Unit of Measure",0.00001));
     END;
 
+    [External]
     PROCEDURE CalcQty@5(QtyBase@1000 : Decimal) : Decimal;
     BEGIN
       TESTFIELD("Qty. per Unit of Measure");
       EXIT(ROUND(QtyBase / "Qty. per Unit of Measure",0.00001));
     END;
 
+    [External]
     PROCEDURE AutofillQtyToHandle@10(VAR WhseWkshLine@1000 : Record 7326);
     VAR
       NotEnough@1001 : Boolean;
@@ -513,6 +516,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE DeleteQtyToHandle@11(VAR WhseWkshLine@1000 : Record 7326);
     BEGIN
       WITH WhseWkshLine DO BEGIN
@@ -566,6 +570,7 @@
       EXIT(TotalReservedAndAssignedBase);
     END;
 
+    [External]
     PROCEDURE CalcAvailableQtyBase@1(ExcludeLine@1102601000 : Boolean) AvailableQty@1000 : Decimal;
     VAR
       Item2@1002 : Record 27;
@@ -663,6 +668,7 @@
         WhseJnlLine."Qty. (Absolute, Base)");
     END;
 
+    [External]
     PROCEDURE CheckAvailQtytoMove@25() AvailableQtyToMoveBase@1000 : Decimal;
     BEGIN
       AvailableQtyToMoveBase := CalcAvailQtyToMove + xRec."Qty. to Handle (Base)";
@@ -696,6 +702,7 @@
       EXIT(QtyAvailToMoveBase);
     END;
 
+    [External]
     PROCEDURE SortWhseWkshLines@3(WhseWkshTemplate@1005 : Code[10];WhseWkshName@1002 : Code[10];LocationCode@1004 : Code[10];SortingMethod@1003 : ' ,Item,Document,Shelf/Bin No.,Due Date,Ship-To');
     VAR
       WhseWkshLine@1001 : Record 7326;
@@ -749,6 +756,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE GetItem@13(ItemNo@1000 : Code[20];VAR ItemDescription@1001 : Text[50]);
     BEGIN
       IF ItemNo = '' THEN
@@ -783,6 +791,7 @@
           Bin.GET(LocationCode,BinCode);
     END;
 
+    [External]
     PROCEDURE CheckBin@17(LocationCode@1000 : Code[10];BinCode@1001 : Code[20];Inbound@1002 : Boolean);
     VAR
       WhseWkshTemplate@1008 : Record 7328;
@@ -837,6 +846,7 @@
           BinType.GET(BinTypeCode);
     END;
 
+    [External]
     PROCEDURE PutAwayCreate@8(VAR WhsePutAwayWkshLine@1000 : Record 7326);
     VAR
       CreatePutAwayFromWhseSource@1001 : Report 7305;
@@ -847,6 +857,7 @@
       CLEAR(CreatePutAwayFromWhseSource);
     END;
 
+    [External]
     PROCEDURE MovementCreate@22(VAR WhseWkshLine@1000 : Record 7326);
     VAR
       CreateMovFromWhseSource@1001 : Report 7305;
@@ -857,6 +868,7 @@
       CLEAR(CreateMovFromWhseSource);
     END;
 
+    [External]
     PROCEDURE TemplateSelection@16(PageID@1006 : Integer;PageTemplate@1000 : 'Put-away,Pick,Movement';VAR WhseWkshLine@1005 : Record 7326;VAR WhseWkshSelected@1001 : Boolean);
     VAR
       WhseWkshTemplate@1002 : Record 7328;
@@ -895,6 +907,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE TemplateSelectionFromBatch@36(VAR WhseWkshName@1003 : Record 7327);
     VAR
       WhseWkshLine@1000 : Record 7326;
@@ -915,6 +928,7 @@
       PAGE.RUN(WhseWkshTemplate."Page ID",WhseWkshLine);
     END;
 
+    [External]
     PROCEDURE OpenWhseWksh@12(VAR WhseWkshLine@1001 : Record 7326;VAR CurrentWkshTemplateName@1003 : Code[10];VAR CurrentWkshName@1000 : Code[10];VAR CurrentLocationCode@1002 : Code[10]);
     BEGIN
       CheckWhseEmployee;
@@ -927,6 +941,7 @@
       WhseWkshLine.FILTERGROUP := 0;
     END;
 
+    [External]
     PROCEDURE OpenWhseWkshBatch@37(VAR WhseWkshName@1005 : Record 7327);
     VAR
       WhseWkshTemplate@1003 : Record 7328;
@@ -989,10 +1004,8 @@
          ((USERID <> '') AND NOT WhseEmployee.GET(USERID,CurrentLocationCode))
       THEN BEGIN
         IF USERID <> '' THEN BEGIN
-          IF WmsMgt.CheckWhseEmployee_FN THEN BEGIN  // Fashion BEDAV CLI 07.04.16
-            CurrentLocationCode := WmsMgt.GetDefaultLocation;
-            WhseWkshName.SETRANGE("Location Code",CurrentLocationCode);
-          END;  // Fashion  BEDAV CLI 07.04.16
+          CurrentLocationCode := WmsMgt.GetDefaultLocation;
+          WhseWkshName.SETRANGE("Location Code",CurrentLocationCode);
         END;
         IF NOT WhseWkshName.FINDFIRST THEN BEGIN
           IF USERID <> '' THEN BEGIN
@@ -1022,35 +1035,30 @@
       END;
     END;
 
+    [External]
     PROCEDURE CheckWhseWkshName@21(CurrentWkshName@1000 : Code[10];CurrentLocationCode@1003 : Code[10];VAR WhseWkshLine@1001 : Record 7326);
     VAR
       WhseWkshName@1002 : Record 7327;
       WhseEmployee@1004 : Record 7301;
-      WMSManagement_LC@5079200 : Codeunit 7302;
     BEGIN
       WhseWkshName.GET(
         WhseWkshLine.GETRANGEMAX("Worksheet Template Name"),CurrentWkshName,CurrentLocationCode);
-
-      IF WMSManagement_LC.CheckWhseEmployee_FN THEN BEGIN  // Fashion BEDAV CLI 07.04.16
-        IF (USERID <> '') AND NOT WhseEmployee.GET(USERID,CurrentLocationCode) THEN
-          ERROR(Text009,CurrentLocationCode,WhseWkshName.TABLECAPTION,CurrentWkshName,USERID);
-      END;  // Fashion BEDAV CLI 07.04.16
+      IF (USERID <> '') AND NOT WhseEmployee.GET(USERID,CurrentLocationCode) THEN
+        ERROR(Text009,CurrentLocationCode,WhseWkshName.TABLECAPTION,CurrentWkshName,USERID);
     END;
 
     LOCAL PROCEDURE CheckWhseEmployee@15();
     VAR
       WhseEmployee@1000 : Record 7301;
-      WMSManagement_LC@5079200 : Codeunit 7302;
     BEGIN
-      IF WMSManagement_LC.CheckWhseEmployee_FN THEN BEGIN  // Fashion BEDAV CLI 07.04.16
-        IF USERID <> '' THEN BEGIN
-          WhseEmployee.SETRANGE("User ID",USERID);
-          IF WhseEmployee.ISEMPTY THEN
-            ERROR(Text007,USERID);
-        END;
-      END;  // Fashion BEDAV CLI 07.04.16
+      IF USERID <> '' THEN BEGIN
+        WhseEmployee.SETRANGE("User ID",USERID);
+        IF WhseEmployee.ISEMPTY THEN
+          ERROR(Text007,USERID);
+      END;
     END;
 
+    [External]
     PROCEDURE SetWhseWkshName@7(CurrentWkshName@1000 : Code[10];CurrentLocationCode@1002 : Code[10];VAR WhseWkshLine@1001 : Record 7326);
     BEGIN
       WhseWkshLine.FILTERGROUP := 2;
@@ -1060,6 +1068,7 @@
       IF WhseWkshLine.FIND('-') THEN;
     END;
 
+    [External]
     PROCEDURE LookupWhseWkshName@9(VAR WhseWkshLine@1001 : Record 7326;VAR CurrentWkshName@1000 : Code[10];VAR CurrentLocationCode@1003 : Code[10]);
     VAR
       WhseWkshName@1002 : Record 7327;
@@ -1101,11 +1110,13 @@
         UNTIL WhseActivLine.NEXT = 0;
     END;
 
+    [External]
     PROCEDURE SetHideValidationDialog@24(NewHideValidationDialog@1000 : Boolean);
     BEGIN
       HideValidationDialog := NewHideValidationDialog;
     END;
 
+    [External]
     PROCEDURE OpenItemTrackingLines@6500();
     VAR
       WhseItemTrackingForm@1000 : Page 6550;
@@ -1184,6 +1195,7 @@
       EXIT(0);
     END;
 
+    [External]
     PROCEDURE AvailableQtyToPick@38() : Decimal;
     BEGIN
       IF "Qty. per Unit of Measure" <> 0 THEN
@@ -1191,6 +1203,7 @@
       EXIT(0);
     END;
 
+    [External]
     PROCEDURE InitLineWithItem@40(DocumentType@1007 : Option;DocumentNo@1001 : Code[20];DocumentLineNo@1002 : Integer;LocationCode@1003 : Code[10];ItemNo@1004 : Code[20];Qty@1005 : Decimal;QtyToHandle@1008 : Decimal;QtyPerUoM@1006 : Decimal);
     BEGIN
       INIT;
@@ -1204,6 +1217,7 @@
       "Qty. per Unit of Measure" := QtyPerUoM;
     END;
 
+    [External]
     PROCEDURE SetUpNewLine@28(WhseWkshTemplate@1003 : Code[10];WhseWkshName@1002 : Code[10];LocationCode@1001 : Code[10];SortingMethod@1000 : ' ,Item,Document,Shelf/Bin No.,Due Date,Ship-To';LineNo@1004 : Integer);
     BEGIN
       WhseWorksheetLine.RESET;
@@ -1263,6 +1277,7 @@
       EXIT(0);
     END;
 
+    [External]
     PROCEDURE GetSortSeqNo@33(SortMethod@1000 : ' ,Item,Document,Shelf/Bin No.,Due Date,Ship-To') : Integer;
     VAR
       WhseWorksheetLine2@1004 : Record 7326;
@@ -1332,6 +1347,7 @@
       EXIT(0);
     END;
 
+    [External]
     PROCEDURE SetItemTrackingLines@34(SerialNo@1000 : Code[20];LotNo@1001 : Code[20];ExpirationDate@1004 : Date;QtyToEmpty@1002 : Decimal);
     VAR
       WhseItemTrackingForm@1003 : Page 6550;
@@ -1358,16 +1374,26 @@
       WhseItemTrackingForm.InsertItemTrackingLine(Rec,SerialNo,LotNo,ExpirationDate,QtyToEmpty);
     END;
 
+    [External]
     PROCEDURE SetCurrentFieldNo@39(FieldNo@1000 : Integer);
     BEGIN
       CurrentFieldNo := FieldNo;
     END;
 
+    [External]
+    PROCEDURE SetSourceFilter@42(SourceType@1004 : Integer;SourceSubType@1003 : Option;SourceNo@1002 : Code[20];SourceLineNo@1001 : Integer;SetKey@1005 : Boolean);
     BEGIN
-    {
-      Fashion
-      BEDAV CLI 07.04.16 Prüfung Lagermitarbeiter
-    }
+      IF SetKey THEN
+        SETCURRENTKEY("Source Type","Source Subtype","Source No.","Source Line No.");
+      SETRANGE("Source Type",SourceType);
+      IF SourceSubType >= 0 THEN
+        SETRANGE("Source Subtype",SourceSubType);
+      SETRANGE("Source No.",SourceNo);
+      IF SourceLineNo >= 0 THEN
+        SETRANGE("Source Line No.",SourceLineNo);
+    END;
+
+    BEGIN
     END.
   }
 }

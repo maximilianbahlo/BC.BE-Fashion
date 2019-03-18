@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=05.11.08;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW16.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -74,6 +74,7 @@
     VAR
       Text000@1000 : TextConst 'DEU=Ein %1er %2 kann nicht eingefügt, geändert oder gelöscht werden.;ENU=A %1 %2 cannot be inserted, modified or deleted.';
 
+    [External]
     PROCEDURE Caption@12() : Text[100];
     VAR
       ProdOrder@1000 : Record 5405;

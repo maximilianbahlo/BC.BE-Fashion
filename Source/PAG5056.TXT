@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=21.12.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00.00.19846;
   }
   PROPERTIES
   {
@@ -60,14 +60,14 @@
                 SourceExpr=Address }
 
     { 8   ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt den zusätzlichen Teil der alternativen Adresse an.;
-                           ENU=Specifies the additional part of the alternate address.];
+                ToolTipML=[DEU=Gibt zusätzliche Adressinformationen an.;
+                           ENU=Specifies additional address information.];
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr="Address 2" }
 
     { 10  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt die PLZ der alternativen Adresse des Kontakts an.;
-                           ENU=Specifies the post code of the contact's alternate address.];
+                ToolTipML=[DEU=Gibt die Postleitzahl an.;
+                           ENU=Specifies the postal code.];
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr="Post Code" }
 
@@ -78,8 +78,8 @@
                 SourceExpr=City }
 
     { 12  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt den Code des Landes/der Region für die alternative Adresse an.;
-                           ENU=Specifies the code of the country/region for the alternate address.];
+                ToolTipML=[DEU=Gibt das Land/die Region der Adresse an.;
+                           ENU=Specifies the country/region of the address.];
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr="Country/Region Code" }
 
@@ -131,14 +131,15 @@
                 SourceExpr="Telex Answer Back" }
 
     { 26  ;2   ;Field     ;
+                ExtendedDatatype=E-Mail;
                 ToolTipML=[DEU=Gibt die E-Mail-Adresse für den Kontakt an der alternativen Adresse an.;
                            ENU=Specifies the e-mail address for the contact at the alternate address.];
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr="E-Mail" }
 
     { 28  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt die Adresse der Homepage für den Kontakt an der alternativen Adresse an.;
-                           ENU=Specifies the home page address for the contact at the alternate address.];
+                ToolTipML=[DEU=Gibt die Website des Kontakts an.;
+                           ENU=Specifies the contact's web site.];
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr="Home Page" }
 

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -20,6 +20,7 @@
       PurchInvHeader@1003 : Record 122;
       PurchCrMemoHeader@1002 : Record 124;
 
+    [Internal]
     PROCEDURE PostPrepmtInvoiceYN@1(VAR PurchHeader2@1001 : Record 38;Print@1002 : Boolean);
     VAR
       PurchHeader@1003 : Record 38;
@@ -40,6 +41,7 @@
       END;
     END;
 
+    [Internal]
     PROCEDURE PostPrepmtCrMemoYN@2(VAR PurchHeader2@1001 : Record 38;Print@1002 : Boolean);
     VAR
       PurchHeader@1003 : Record 38;

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -37,6 +37,9 @@
       { 32      ;2   ;Action    ;
                       CaptionML=[DEU=Optionskorrelationen;
                                  ENU=Option Correlations];
+                      ToolTipML=[DEU=Optionsfelder und die entsprechende Outlook-Eigenschaft anzeigen, die dieselbe Struktur (Aufzählungen und Integer) besitzt. Das Optionsfeld in Dynamics NAV, Business edition kann sich von der entsprechenden Outlook-Option unterscheiden (unterschiedliche Elementnamen und Elementreihenfolge). In diesem Fenster legen Sie Beziehungen zwischen Optionselementen fest.;
+                                 ENU=View option fields and the corresponding Outlook property which has the same structure (enumerations and integer). The Dynamics NAV option field can be different from the corresponding Outlook option (different element names, different elements order). In this window you set relations between option elements.];
+                      ApplicationArea=#Advanced;
                       Image=OutlookSyncSubFields;
                       OnAction=BEGIN
                                  ShowOOptionCorrelForm;
@@ -55,6 +58,7 @@
     { 8   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Kriterien zum Definieren eines Satzes bestimmter Posten an, die im Synchronisierungsprozess verwendet werden sollen. Dieser Filter wird auf die von Ihnen im Feld "Tabellennr." angegebene Tabelle angewendet. Wenn das Feld "Tabellennr." nicht ausgefüllt ist, wird der Wert im Feld "Mastertabellennr." verwendet.;
                            ENU=Specifies the criteria for defining a set of specific entries to use in the synchronization process. This filter is applied to the table you specified in the Table No. field. If the Table No. field is not filled in, the program uses the value in the Master Table No. field.];
+                ApplicationArea=#Advanced;
                 SourceExpr=Condition;
                 OnAssistEdit=BEGIN
                                IF ISNULLGUID("Record GUID") THEN
@@ -67,16 +71,19 @@
     { 10  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Nummer der ergänzenden Tabelle an, die im Synchronisierungsprozess verwendet wird, wenn weitere Details als die im Feld "Mastertabellennr." angegebenen erforderlich sind.;
                            ENU=Specifies the number of the supplementary table, which is used in the synchronization process when more details than those specified in the Master Table No. field are required.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Table No." }
 
     { 12  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt den Namen der Microsoft Dynamics NAV-Tabelle an, die synchronisiert werden soll. Dieses Feld wird automatisch ausgefüllt, wenn Sie eine Tabellennummer im Feld "Tabellennr." angeben.;
-                           ENU=Specifies the name of the Microsoft Dynamics NAV table to synchronize. The program fills in this field when you specify a table number in the Table No. field.];
+                ToolTipML=[DEU=Gibt den Namen der Dynamics NAV-Tabelle an, die synchronisiert werden soll. Dieses Feld wird automatisch ausgefüllt, wenn Sie eine Tabellennummer im Feld "Tabellennr." angeben.;
+                           ENU=Specifies the name of the Dynamics NAV table to synchronize. The program fills in this field when you specify a table number in the Table No. field.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Table Caption" }
 
     { 14  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt einen Filterausdruck an. Er wird zum Definieren der Beziehung zwischen Tabellen verwendet, die in den Feldern "Tabellennr." und "Tabellennr." angegeben sind.;
                            ENU=Specifies a filter expression. It is used to define relation between table specified in the Table No. and Table No.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Table Relation";
                 OnAssistEdit=BEGIN
                                IF "Table No." <> 0 THEN BEGIN
@@ -91,38 +98,47 @@
     { 16  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Nummer des Felds mit Werten an, die im Filterausdruck verwendet werden. Der Wert in diesem Feld ist geeignet, wenn Sie die Nummer der Tabelle im Feld "Tabellennr." angegeben haben. Wenn Sie die Tabellennummer nicht angeben, wird die Nummer der Mastertabelle verwendet.;
                            ENU=Specifies the number of the field with values that are used in the filter expression. The value in this field is appropriate if you specified the number of the table in the Table No. field. If you do not specify the table number, the program uses the number of the master table.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Field No." }
 
     { 18  ;2   ;Field     ;
                 CaptionML=[DEU=Feldname;
                            ENU=Field Name];
+                ToolTipML=[DEU=Gibt den Namen des Felds an, das synchronisiert werden soll.;
+                           ENU=Specifies the name of the field that will be synchronized.];
+                ApplicationArea=#Advanced;
                 SourceExpr=GetFieldCaption }
 
     { 20  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt einen Wert an, der automatisch in das Feld eingefügt wird, dessen Nummer im Feld "Feldnr." angegeben wurde.;
                            ENU=Specifies a value which is inserted automatically in the field whose number is specified in the Field No. field.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Field Default Value" }
 
     { 4   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt an, dass dieses Feld vom Benutzer definiert wurde und nicht zum Standardsatz von Feldern gehört. Diese Option bezieht sich nur auf Outlook-Elementeigenschaften.;
                            ENU=Specifies that this field is defined by the user and does not belong to the standard set of fields. This option refers only to Outlook Items properties.];
+                ApplicationArea=#Advanced;
                 SourceExpr="User-Defined";
                 Editable=UserDefinedEditable }
 
     { 2   ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt die Nummer der Outlook-Elementeigenschaft an, die mit dem im Feld "Feldnr." angegebenen Microsoft Dynamics NAV-Tabellenfeld synchronisiert wird.;
-                           ENU=Specifies the number of the Outlook item property that will be synchronized with the Microsoft Dynamics NAV table field specified in the Field No. field.];
+                ToolTipML=[DEU=Gibt die Nummer der Outlook-Elementeigenschaft an, die mit dem im Feld "Feldnr." angegebenen Dynamics NAV-Tabellenfeld synchronisiert wird.;
+                           ENU=Specifies the number of the Outlook item property that will be synchronized with the Dynamics NAV table field specified in the Field No. field.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Outlook Property" }
 
     { 6   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt an, dass das Feld die Schlüsseleigenschaft darstellt, auf der die Suche in Outlook basiert.;
                            ENU=Specifies that the field will be the key property on which the search in Outlook will be based on.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Search Field";
                 Editable=SearchFieldEditable }
 
     { 22  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Synchronisierungsstatus für das zugeordnete Tabellenfeld an. Für dieses Feld sind drei Optionen verfügbar:;
                            ENU=Specifies the synchronization status for the mapped table field. This field has three options:];
+                ApplicationArea=#Advanced;
                 SourceExpr="Read-Only Status";
                 Visible=FALSE }
 
@@ -147,6 +163,7 @@
       SearchFieldEditable@19039466 : Boolean INDATASET;
       UserDefinedEditable@19026808 : Boolean INDATASET;
 
+    [External]
     PROCEDURE GetFormCaption@2() : Text[80];
     VAR
       OSynchEntity@1000 : Record 5300;

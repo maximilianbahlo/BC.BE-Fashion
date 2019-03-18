@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -23,8 +23,9 @@
       { 15      ;2   ;Action    ;
                       CaptionML=[DEU=Be&merkungen;
                                  ENU=Co&mments];
-                      ToolTipML=[DEU=Zeigt Bemerkungen an oder fügt diese hinzu.;
-                                 ENU=View or add comments.];
+                      ToolTipML=[DEU=Zeigen Sie Bemerkungen an, oder fügen Sie sie dem Datensatz hinzu.;
+                                 ENU=View or add comments for the record.];
+                      ApplicationArea=#Advanced;
                       RunObject=Page 5072;
                       RunPageLink=Table Name=CONST(Web Source),
                                   No.=FIELD(Code),
@@ -61,6 +62,7 @@
     { 8   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt an, ob diesem Internetfavoriten eine Bemerkung zugeordnet wurde.;
                            ENU=Specifies whether a comment has been assigned to this Web source.];
+                ApplicationArea=#Advanced;
                 SourceExpr=Comment }
 
     { 1900000007;0;Container;

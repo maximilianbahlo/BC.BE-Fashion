@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -158,6 +158,7 @@
       DeleteArchiveQst@1000 : TextConst 'DEU=Möchten Sie wirklich alle archivierten Workflowschritt-Instanzen löschen?;ENU=Are you sure you want to delete all the archived workflow step instances?';
       RecordIDText@1001 : Text;
 
+    [External]
     PROCEDURE SetWorkflowCode@1(WorkflowCode@1000 : Code[20]);
     BEGIN
       SETRANGE("Workflow Code",WorkflowCode);

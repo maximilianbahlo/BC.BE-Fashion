@@ -2,16 +2,22 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
     TableNo=2000000170;
     OnRun=VAR
+            AssistedCompanySetupStatus@1001 : Record 1802;
             LogInManagement@1000 : Codeunit 40;
           BEGIN
+            AssistedCompanySetupStatus.GET(COMPANYNAME);
+            AssistedCompanySetupStatus."Company Setup Session ID" := SESSIONID;
+            AssistedCompanySetupStatus.MODIFY;
+            COMMIT;
+
             LogInManagement.InitializeCompany;
             ImportConfigurationPackageFiles(Rec);
           END;
@@ -25,40 +31,70 @@
       ImportSuccessfulMsg@1001 : TextConst '@@@="%1 = Configuration Package Code, %2 = Company Name";DEU=Das Konfigurationspaket %1 wurde in das Unternehmen %2 importiert.;ENU=The configuration package %1 was successfully imported to the %2 company.';
       ApplicationStartedMsg@1002 : TextConst '@@@="%1 = Configuration Package Code, %2 = Company Name";DEU=Die Anwendung des Konfigurationspakets %1 für das Unternehmen %2 wurde gestartet.;ENU=Application of the %1 configuration package to the %2 company has started.';
       ApplicationSuccessfulMsg@1005 : TextConst '@@@="%1 = Configuration Package Code, %2 = Company Name";DEU=Das Konfigurationspaket %1 wurde auf das Unternehmen %2 angewendet.;ENU=The configuration package %1 was successfully applied to the %2 company.';
-      ApplicationFailedMsg@1004 : TextConst '@@@="%1 = No. of errors, %2 = Package Code, %3 = Company Name";DEU=Kritischer Fehler: %1 Fehler sind beim Anwenden des Pakets %2 auf das Unternehmen %3 aufgetreten. Wenden Sie sich an Ihren Systemadministrator.;ENU=Critical Error: %1 errors occurred during the application of the %2 package to the %3 company. Please contact your system administrator.';
+      ApplicationFailedMsg@1004 : TextConst '@@@="%1 = No. of errors, %2 = Package Code, %3 = Company Name";DEU=Kritischer Fehler: %1 Fehler sind beim Anwenden des Pakets aufgetreten. Wenden Sie sich an Ihren Systemadministrator.;ENU=Critical Error: %1 errors occurred during the package application. Please contact your system administrator.';
+      PackageLbl@1006 : TextConst 'DEU=Paket;ENU=Package';
+      CompanyLbl@1007 : TextConst 'DEU=Mandant;ENU=Company';
 
     LOCAL PROCEDURE ImportConfigurationPackageFiles@1(VAR ConfigurationPackageFile@1000 : Record 2000000170);
     VAR
       AssistedCompanySetupStatus@1007 : Record 1802;
       TempConfigSetupSystemRapidStart@1006 : TEMPORARY Record 8627;
+      ConfigPackage@1008 : Record 8623;
+      JobQueueEntry@1009 : Record 472;
+      JobQueueLogEntry@1011 : Record 474;
       ConfigPackageImport@1005 : Codeunit 8620;
       AssistedCompanySetup@1004 : Codeunit 1800;
+      MessageText@1010 : Text;
       ServerTempFileName@1003 : Text;
       ErrorCount@1002 : Integer;
       TotalNoOfErrors@1001 : Integer;
     BEGIN
       AssistedCompanySetupStatus.GET(COMPANYNAME);
-      AssistedCompanySetupStatus."Company Setup Session ID" := SESSIONID;
-      AssistedCompanySetupStatus.MODIFY;
-      COMMIT;
-
       ConfigurationPackageFile.SETCURRENTKEY("Processing Order");
       IF ConfigurationPackageFile.FINDSET THEN BEGIN
         REPEAT
-          MESSAGE(ImportStartedMsg,ConfigurationPackageFile.Code,COMPANYNAME);
+          MessageText := STRSUBSTNO(ImportStartedMsg,ConfigurationPackageFile.Code,COMPANYNAME);
+          InitVirtualJobQueueEntry(JobQueueEntry,AssistedCompanySetupStatus."Task ID");
+          UpdateVirtualJobQueueEntry(JobQueueEntry,MessageText);
+          JobQueueEntry.InsertLogEntry(JobQueueLogEntry);
+          MESSAGE(MessageText);
+
           ServerTempFileName := AssistedCompanySetup.GetConfigurationPackageFile(ConfigurationPackageFile);
           ConfigPackageImport.ImportRapidStartPackage(ServerTempFileName,TempConfigSetupSystemRapidStart);
-          MESSAGE(ImportSuccessfulMsg,ConfigurationPackageFile.Code,COMPANYNAME);
+          MessageText := STRSUBSTNO(ImportSuccessfulMsg,ConfigurationPackageFile.Code,COMPANYNAME);
+          JobQueueLogEntry.Description := COPYSTR(MessageText,1,MAXSTRLEN(JobQueueLogEntry.Description));
+          JobQueueEntry.FinalizeLogEntry(JobQueueLogEntry);
+          MESSAGE(MessageText);
 
-          MESSAGE(ApplicationStartedMsg,ConfigurationPackageFile.Code,COMPANYNAME);
+          MessageText := STRSUBSTNO(ApplicationStartedMsg,ConfigurationPackageFile.Code,COMPANYNAME);
+          UpdateVirtualJobQueueEntry(JobQueueEntry,MessageText);
+          JobQueueEntry.InsertLogEntry(JobQueueLogEntry);
+          MESSAGE(MessageText);
+
           ErrorCount := TempConfigSetupSystemRapidStart.ApplyPackages;
           TotalNoOfErrors += ErrorCount;
-          TempConfigSetupSystemRapidStart.DELETE;
+
           ERASE(ServerTempFileName);
-          IF ErrorCount > 0 THEN
-            MESSAGE(ApplicationFailedMsg,ErrorCount,ConfigurationPackageFile.Code,COMPANYNAME)
-          ELSE
-            MESSAGE(ApplicationSuccessfulMsg,ConfigurationPackageFile.Code,COMPANYNAME);
+
+          IF ErrorCount > 0 THEN BEGIN
+            MessageText :=
+              GetApplicationErrorSourceText(
+                COMPANYNAME,TempConfigSetupSystemRapidStart."Package Code") + ' ' +
+              STRSUBSTNO(ApplicationFailedMsg,ErrorCount);
+            JobQueueEntry.Status := JobQueueEntry.Status::Error;
+            JobQueueEntry.SetErrorMessage(MessageText);
+            ConfigPackage.GET(TempConfigSetupSystemRapidStart."Package Code");
+          END ELSE BEGIN
+            MessageText := STRSUBSTNO(ApplicationSuccessfulMsg,ConfigurationPackageFile.Code,COMPANYNAME);
+            JobQueueLogEntry.Description := COPYSTR(MessageText,1,MAXSTRLEN(JobQueueLogEntry.Description));
+            // Delete everything related to configuration packages after the package has been applied:
+            ConfigPackage.GET(TempConfigSetupSystemRapidStart."Package Code");
+            ConfigPackage.DELETE(TRUE);
+            TempConfigSetupSystemRapidStart.DELETE;
+          END;
+          JobQueueEntry.FinalizeLogEntry(JobQueueLogEntry);
+          MESSAGE(MessageText);
+
         UNTIL ConfigurationPackageFile.NEXT = 0;
         IF TotalNoOfErrors > 0 THEN
           AssistedCompanySetupStatus.VALIDATE("Import Failed",TRUE)
@@ -66,11 +102,83 @@
           AssistedCompanySetupStatus.VALIDATE("Package Imported",TRUE);
       END ELSE BEGIN
         AssistedCompanySetupStatus.VALIDATE("Import Failed",TRUE);
-        MESSAGE(NoPackDefinedMsg,ConfigurationPackageFile.GETFILTERS);
+        MessageText := STRSUBSTNO(NoPackDefinedMsg,ConfigurationPackageFile.GETFILTERS);
+        InitVirtualJobQueueEntry(JobQueueEntry,AssistedCompanySetupStatus."Task ID");
+        UpdateVirtualJobQueueEntry(JobQueueEntry,MessageText);
+        JobQueueEntry.InsertLogEntry(JobQueueLogEntry);
+        JobQueueEntry.Status := JobQueueEntry.Status::Error;
+        JobQueueEntry.SetErrorMessage(MessageText);
+        JobQueueEntry.FinalizeLogEntry(JobQueueLogEntry);
+        MESSAGE(MessageText);
       END;
       AssistedCompanySetupStatus."Company Setup Session ID" := 0;
       AssistedCompanySetupStatus.MODIFY;
       COMMIT;
+    END;
+
+    LOCAL PROCEDURE InitVirtualJobQueueEntry@2(VAR JobQueueEntry@1000 : Record 472;TaskID@1001 : GUID);
+    BEGIN
+      WITH JobQueueEntry DO BEGIN
+        INIT;
+        ID := TaskID;
+        "User ID" := USERID;
+        "Object Type to Run" := "Object Type to Run"::Codeunit;
+        "Object ID to Run" := CODEUNIT::"Import Config. Package Files";
+      END;
+    END;
+
+    LOCAL PROCEDURE UpdateVirtualJobQueueEntry@3(VAR JobQueueEntry@1000 : Record 472;TaskDescription@1002 : Text);
+    BEGIN
+      WITH JobQueueEntry DO BEGIN
+        "User Session Started" := CURRENTDATETIME;
+        Description := COPYSTR(TaskDescription,1,MAXSTRLEN(Description));
+      END;
+    END;
+
+    [EventSubscriber(Page,674,OnShowDetails)]
+    LOCAL PROCEDURE OnShowDetailedLog@4(JobQueueLogEntry@1000 : Record 474);
+    VAR
+      ConfigPackageError@1002 : Record 8617;
+      ApplCompanyName@1001 : Text;
+      PackageCode@1003 : Text;
+    BEGIN
+      IF (JobQueueLogEntry."Object ID to Run" = CODEUNIT::"Import Config. Package Files") AND
+         (JobQueueLogEntry.Status = JobQueueLogEntry.Status::Error) AND
+         ParseApplicationErrorText(ApplCompanyName,PackageCode,JobQueueLogEntry.GetErrorMessage)
+      THEN BEGIN
+        ConfigPackageError.CHANGECOMPANY(ApplCompanyName);
+        ConfigPackageError.SETRANGE("Package Code",PackageCode);
+        PAGE.RUNMODAL(0,ConfigPackageError);
+      END;
+    END;
+
+    LOCAL PROCEDURE ParseApplicationErrorText@8(VAR ApplCompanyName@1004 : Text;VAR PackageCode@1000 : Text;ErrorText@1001 : Text) : Boolean;
+    BEGIN
+      ApplCompanyName := ExtractSubstring(ErrorText,CompanyLbl);
+      PackageCode := ExtractSubstring(ErrorText,PackageLbl);
+      EXIT((ApplCompanyName <> '') AND (PackageCode <> ''));
+    END;
+
+    PROCEDURE GetApplicationErrorSourceText@5(ApplCompanyName@1000 : Text;PackageCode@1001 : Text) : Text;
+    BEGIN
+      EXIT(
+        STRSUBSTNO(
+          '%1 <%2>, %3 <%4>.',CompanyLbl,ApplCompanyName,PackageLbl,PackageCode));
+    END;
+
+    LOCAL PROCEDURE ExtractSubstring@17(VAR ErrorText@1000 : Text;Lable@1003 : Text) Substring : Text;
+    VAR
+      StartPos@1002 : Integer;
+      EndPos@1001 : Integer;
+      StartMarker@1004 : Text;
+    BEGIN
+      StartMarker := STRSUBSTNO('%1 <',Lable);
+      StartPos := STRPOS(ErrorText,StartMarker);
+      EndPos := STRPOS(ErrorText,'>');
+      IF (StartPos <> 0) AND (EndPos <> 0) THEN BEGIN
+        Substring := COPYSTR(ErrorText,StartPos + STRLEN(StartMarker),EndPos - STRLEN(StartMarker) - StartPos);
+        ErrorText := COPYSTR(ErrorText,EndPos + 1);
+      END;
     END;
 
     BEGIN

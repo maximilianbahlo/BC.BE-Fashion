@@ -2,14 +2,14 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=07.09.12;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW17.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
     TableNo=254;
-    Permissions=TableData 254=imd;
+    Permissions=TableData 254=m;
     OnRun=BEGIN
             VATEntry := Rec;
             VATEntry.LOCKTABLE;
@@ -20,6 +20,8 @@
             VATEntry."EU 3-Party Trade" := "EU 3-Party Trade";
             VATEntry."Country/Region Code" := "Country/Region Code";
             VATEntry."VAT Registration No." := "VAT Registration No.";
+            OnBeforeVATEntryModify(VATEntry,Rec);
+            VATEntry.TESTFIELD("Entry No.","Entry No.");
             VATEntry.MODIFY;
             Rec := VATEntry;
           END;
@@ -29,6 +31,11 @@
   {
     VAR
       VATEntry@1000 : Record 254;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeVATEntryModify@1(VAR VATEntry@1000 : Record 254;FromVATEntry@1001 : Record 254);
+    BEGIN
+    END;
 
     BEGIN
     END.

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=30.10.16;
+    Date=21.12.17;
     Time=12:00:00;
-    Version List=NAVW110.00,FN7.05;
+    Version List=NAVW111.00.00.19846;
   }
   PROPERTIES
   {
@@ -29,6 +29,7 @@
                                  ENU=Dimensions];
                       ToolTipML=[DEU=Anzeigen oder Bearbeiten von Dimensionen, wie etwa eines Bereichs, eines Projekts oder einer Abteilung, die Sie Verkaufs- oder Einkaufsbelegen zuweisen können, um die Kosten zu verteilen und den Transaktionsverlauf zu analysieren.;
                                  ENU=View or edit dimensions, such as area, project, or department, that you can assign to sales and purchase documents to distribute costs and analyze transaction history.];
+                      ApplicationArea=#Dimensions;
                       Image=Dimensions;
                       OnAction=BEGIN
                                  ShowDimensions;
@@ -38,6 +39,9 @@
                       ShortCutKey=Shift+Ctrl+I;
                       CaptionML=[DEU=Artikel&verfolgungszeilen;
                                  ENU=Item &Tracking Lines];
+                      ToolTipML=[DEU=Zeigt Seriennummern und Chargennummern, die dem Artikel im Beleg oder in der Buchungsblattzeile zugewiesen sind, an oder ermöglicht deren Bearbeitung.;
+                                 ENU=View or edit serial numbers and lot numbers that are assigned to the item on the document or journal line.];
+                      ApplicationArea=#ItemTracking;
                       Image=ItemTrackingLines;
                       OnAction=BEGIN
                                  ShowItemTrackingLines;
@@ -54,62 +58,68 @@
                 GroupType=Repeater }
 
     { 2   ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt die Nummer des Artikels an, den Sie umlagern möchten.;
-                           ENU=Specifies the number of the item that you want to transfer.];
+                ToolTipML=[DEU=Gibt die Nummer des Artikels an, der umgelagert wird.;
+                           ENU=Specifies the number of the item that is transferred];
+                ApplicationArea=#Location;
                 SourceExpr="Item No." }
-
-    { 5079200;2;Field     ;
-                SourceExpr="Item No. 2";
-                Visible=FALSE }
 
     { 18  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Variante des Artikels in der Zeile an.;
                            ENU=Specifies the variant of the item on the line.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Variant Code";
                 Visible=FALSE }
 
     { 10  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt die Beschreibung des Artikels an, der gerade umgelagert wird.;
-                           ENU=Specifies the description of the item being transferred.];
+                ToolTipML=[DEU=Gibt die Beschreibung des Artikels an, der umgelagert wird.;
+                           ENU=Specifies the description of the item that is transferred.];
+                ApplicationArea=#Location;
                 SourceExpr=Description }
 
     { 8   ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt den Code des Lagerplatzes an, an den Sie die Artikel umlagern möchten.;
-                           ENU=Specifies the code of the bin code you to which you want to transfer the items.];
+                ToolTipML=[DEU=Gibt den Code für den Lagerplatz an, in dem die Artikel umgelagert werden.;
+                           ENU=Specifies the code for the bin that the items are transferred to.];
+                ApplicationArea=#Warehouse;
                 SourceExpr="Transfer-To Bin Code";
                 Visible=FALSE }
 
     { 4   ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt die Menge des in der Zeile angegebenen Artikels an.;
-                           ENU=Specifies the quantity of the item specified on the line.];
+                ToolTipML=[DEU=Gibt die Menge der Artikel an, die umgelagert werden.;
+                           ENU=Specifies the quantity of the item that is transferred.];
+                ApplicationArea=#Location;
                 BlankZero=Yes;
                 SourceExpr=Quantity }
 
     { 16  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt den Einheitencode der Artikel an, die Sie umlagern.;
-                           ENU=Specifies the unit of measure code of the items you are transferring.];
+                ToolTipML=[DEU=Gibt an, wie eine Einheit des Artikels oder der Ressource gemessen wird (z. B. Stück oder Stunden). Standardmäßig wird der Wert im Feld "Basiseinheitencode" auf der Artikel- oder Ressourcenkarte eingefügt.;
+                           ENU=Specifies how each unit of the item or resource is measured, such as in pieces or hours. By default, the value in the Base Unit of Measure field on the item or resource card is inserted.];
+                ApplicationArea=#Location;
                 SourceExpr="Unit of Measure Code" }
 
     { 6   ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt den Maßeinheitencode des Artikels an.;
-                           ENU=Specifies the unit of measure code of the item.];
+                ToolTipML=[DEU=Gibt den Namen der Basiseinheit für den Artikel oder die Ressource an, z. B. Stück oder Stunde.;
+                           ENU=Specifies the name of the item or resource's unit of measure, such as piece or hour.];
+                ApplicationArea=#Location;
                 SourceExpr="Unit of Measure";
                 Visible=FALSE }
 
     { 24  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt die Transportzeit an, die die Anwendung zur Berechnung des Wareneingangsdatums verwendet.;
-                           ENU=Specifies the shipping time, which the program uses to calculate the receipt date.];
+                ToolTipML=[DEU=Gibt die Zeit zwischen der Warenlieferung aus dem Lager bis zur Auslieferung an.;
+                           ENU=Specifies how long it takes from when the items are shipped from the warehouse to when they are delivered.];
+                ApplicationArea=#Location;
                 SourceExpr="Shipping Time" }
 
     { 12  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt den Dimensionswertcode für die Dimension an, die als Globale Dimension 1 ausgewählt wurde.;
-                           ENU=Specifies the dimension value code for the dimension that has been chosen as Global Dimension 1.];
+                ToolTipML=[DEU=Gibt den Code für Shortcutdimension 1 an (einer der zwei globalen Dimensionscodes, die Sie im Fenster "Finanzbuchhaltung Einrichtung" eingerichtet haben).;
+                           ENU=Specifies the code for Shortcut Dimension 1, which is one of two global dimension codes that you set up in the General Ledger Setup window.];
+                ApplicationArea=#Location;
                 SourceExpr="Shortcut Dimension 1 Code";
                 Visible=FALSE }
 
     { 14  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt den Dimensionswertcode für die Dimension an, die als Globale Dimension 2 ausgewählt wurde.;
-                           ENU=Specifies the dimension value code for the dimension that has been chosen as Global Dimension 2.];
+                ToolTipML=[DEU=Gibt den Code für Shortcutdimension 2 an (einer der zwei globalen Dimensionscodes, die Sie im Fenster "Finanzbuchhaltung Einrichtung" eingerichtet haben).;
+                           ENU=Specifies the code for Shortcut Dimension 2, which is one of two global dimension codes that you set up in the General Ledger Setup window.];
+                ApplicationArea=#Location;
                 SourceExpr="Shortcut Dimension 2 Code";
                 Visible=FALSE }
 

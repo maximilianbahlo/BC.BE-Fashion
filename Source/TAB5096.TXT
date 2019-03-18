@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -29,7 +29,7 @@
                                                    TableRelation="Industry Group";
                                                    CaptionML=[DEU=Branchencodefilter;
                                                               ENU=Industry Group Code Filter] }
-    { 5   ;   ;Salesperson Code Filter;Code10     ;FieldClass=FlowFilter;
+    { 5   ;   ;Salesperson Code Filter;Code20     ;FieldClass=FlowFilter;
                                                    TableRelation=Salesperson/Purchaser;
                                                    CaptionML=[DEU=Verkäufercodefilter;
                                                               ENU=Salesperson Code Filter] }
@@ -50,7 +50,7 @@
                                                    TableRelation="Business Relation";
                                                    CaptionML=[DEU=Geschäftsbeziehungscodefilter;
                                                               ENU=Business Relation Code Filter] }
-    { 10  ;   ;Profile Questn. Code Filter;Code10 ;FieldClass=FlowFilter;
+    { 10  ;   ;Profile Questn. Code Filter;Code20 ;FieldClass=FlowFilter;
                                                    TableRelation="Profile Questionnaire Header";
                                                    CaptionML=[DEU=Profilbefragungscodefilter;
                                                               ENU=Profile Questn. Code Filter] }
@@ -64,7 +64,7 @@
                                                    TableRelation="Job Responsibility";
                                                    CaptionML=[DEU=Verantwortlichkeitscodefilter;
                                                               ENU=Job Responsibility Code Filter] }
-    { 13  ;   ;Profile Questionnaire Code;Code10  ;TableRelation="Profile Questionnaire Header".Code;
+    { 13  ;   ;Profile Questionnaire Code;Code20  ;TableRelation="Profile Questionnaire Header".Code;
                                                    CaptionML=[DEU=Profilbefragungscode;
                                                               ENU=Profile Questionnaire Code] }
     { 15  ;   ;Add Additional Criteria;Boolean    ;CaptionML=[DEU=Zusätzliche Kriterien hinzufügen;
@@ -88,11 +88,13 @@
     VAR
       TempProfileQuestionnaireLine@1000 : TEMPORARY Record 5088;
 
+    [External]
     PROCEDURE SetParametersProfileQnLine@8(VAR FromProfileQuestionnaireLine@1000 : Record 5088);
     BEGIN
       TempProfileQuestionnaireLine.COPYFILTERS(FromProfileQuestionnaireLine);
     END;
 
+    [External]
     PROCEDURE SetProfileQnLine@10(VAR GetProfileQuestionnaireLine@1000 : Record 5088);
     BEGIN
       TempProfileQuestionnaireLine.DELETEALL;

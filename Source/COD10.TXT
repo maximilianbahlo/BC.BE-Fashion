@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=23.11.17;
+    Date=21.12.17;
     Time=12:00:00;
-    Version List=NAVW110.00.00.19421;
+    Version List=NAVW111.00.00.19846;
   }
   PROPERTIES
   {
@@ -19,7 +19,12 @@
       KeyDoesNotExistErr@1001 : TextConst 'DEU=Der angeforderte Schlüssel ist nicht vorhanden.;ENU=The requested key does not exist.';
       InvalidMonthErr@1002 : TextConst 'DEU=Ein ungültiger Monat wurde angegeben.;ENU=An invalid month was specified.';
       StringTooLongErr@1003 : TextConst '@@@="%1=a number, e.g. 1024";DEU=Diese Funktion lässt nur Zeichenfolgen mit einer Länge von bis zu %1 zu.;ENU=This function only allows strings of length up to %1.';
+      UnsupportedNegativesErr@1004 : TextConst '@@@="%1=function name";DEU=Negative Parameter werden von bitweiser Funktion %1 nicht unterstützt.;ENU=Negative parameters are not supported by bitwise function %1.';
+      BitwiseAndTxt@1005 : TextConst '@@@={Locked};DEU=BitwiseAnd;ENU=BitwiseAnd';
+      BitwiseOrTxt@1006 : TextConst '@@@={Locked};DEU=BitwiseOr;ENU=BitwiseOr';
+      BitwiseXorTxt@1007 : TextConst '@@@={Locked};DEU=BitwiseXor;ENU=BitwiseXor';
 
+    [External]
     PROCEDURE Evaluate@3(VAR Variable@1000 : Variant;String@1001 : Text;Format@1002 : Text;CultureName@1003 : Text) : Boolean;
     BEGIN
       // Variable is return type containing the string value
@@ -29,6 +34,8 @@
       CASE TRUE OF
         Variable.ISDATE:
           EXIT(TryEvaluateDate(String,Format,CultureName,Variable));
+        Variable.ISDATETIME:
+          EXIT(TryEvaluateDateTime(String,Format,CultureName,Variable));
         Variable.ISDECIMAL:
           EXIT(TryEvaluateDecimal(String,CultureName,Variable));
         Variable.ISINTEGER:
@@ -64,6 +71,43 @@
       EXIT(TRUE);
     END;
 
+    LOCAL PROCEDURE TryEvaluateDateTime@41(DateTimeText@1000 : Text;Format@1001 : Text;CultureName@1004 : Text;VAR EvaluatedDateTime@1006 : DateTime) : Boolean;
+    VAR
+      CultureInfo@1003 : DotNet "'mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Globalization.CultureInfo";
+      DotNetDateTime@1002 : DotNet "'mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.DateTime";
+      DateTimeStyles@1005 : DotNet "'mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Globalization.DateTimeStyles";
+      EvaluatedTime@1008 : Time;
+    BEGIN
+      DotNetDateTime := DotNetDateTime.DateTime(0);
+      IF CultureName = '' THEN
+        CultureInfo := CultureInfo.InvariantCulture
+      ELSE
+        CultureInfo := CultureInfo.GetCultureInfo(CultureName);
+      CASE Format OF
+        '':
+          IF NOT DotNetDateTime.TryParse(DateTimeText,CultureInfo,DateTimeStyles.None,DotNetDateTime) THEN
+            EXIT(FALSE);
+        ELSE
+          IF NOT DotNetDateTime.TryParseExact(DateTimeText,Format,CultureInfo,DateTimeStyles.None,DotNetDateTime) THEN
+            EXIT(FALSE);
+      END;
+
+      IF NOT EVALUATE(
+           EvaluatedTime,
+           STRSUBSTNO(
+             '%1:%2:%3.%4',
+             DotNetDateTime.Hour,
+             DotNetDateTime.Minute,
+             DotNetDateTime.Second,
+             DotNetDateTime.Millisecond))
+      THEN
+        EXIT(FALSE);
+      EvaluatedDateTime :=
+        CREATEDATETIME(
+          DMY2DATE(DotNetDateTime.Day,DotNetDateTime.Month,DotNetDateTime.Year),EvaluatedTime);
+      EXIT(TRUE);
+    END;
+
     LOCAL PROCEDURE TryEvaluateDecimal@13(DecimalText@1000 : Text;CultureName@1001 : Text;VAR EvaluatedDecimal@1006 : Decimal) : Boolean;
     VAR
       CultureInfo@1003 : DotNet "'mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Globalization.CultureInfo";
@@ -88,6 +132,7 @@
       EXIT(FALSE)
     END;
 
+    [External]
     PROCEDURE GetLocalizedMonthToInt@22(Month@1000 : Text) : Integer;
     VAR
       TestMonth@1002 : Text;
@@ -104,6 +149,34 @@
       ERROR(InvalidMonthErr);
     END;
 
+    [External]
+    PROCEDURE CompareDateTime@37(DateTimeA@1000 : DateTime;DateTimeB@1001 : DateTime) : Integer;
+    BEGIN
+      // Compares the specified DateTime values for equality within a small threshold.
+      // Returns 1 if DateTimeA > DateTimeB, -1 if DateTimeB > DateTimeA, and 0 if they
+      // are equal.
+
+      // The threshold must be used to compensate for the varying levels of precision
+      // when storing DateTime values. An example of this is the T-SQL datetime type,
+      // which has a precision that goes down to the nearest 0, 3, or 7 milliseconds.
+
+      CASE TRUE OF
+        DateTimeA = DateTimeB:
+          EXIT(0);
+        DateTimeA = 0DT:
+          EXIT(-1);
+        DateTimeB = 0DT:
+          EXIT(1);
+        ABS(DateTimeA - DateTimeB) < 10:
+          EXIT(0);
+        DateTimeA > DateTimeB:
+          EXIT(1);
+        ELSE
+          EXIT(-1);
+      END;
+    END;
+
+    [External]
     PROCEDURE FormatDate@25(DateToFormat@1000 : Date;LanguageId@1003 : Integer) : Text;
     VAR
       CultureInfo@1004 : DotNet "'mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Globalization.CultureInfo";
@@ -116,6 +189,15 @@
       EXIT(DotNetDateTime.ToString('d',DateTimeFormatInfo));
     END;
 
+    [External]
+    PROCEDURE IsLeapYear@46(Date@1001 : Date) : Boolean;
+    VAR
+      DateTime@1000 : DotNet "'mscorlib'.System.DateTime";
+    BEGIN
+      EXIT(DateTime.IsLeapYear(DATE2DMY(Date,3)));
+    END;
+
+    [External]
     PROCEDURE LanguageIDToCultureName@4(LanguageID@1001 : Integer) : Text;
     VAR
       CultureInfo@1000 : DotNet "'mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Globalization.CultureInfo";
@@ -124,6 +206,7 @@
       EXIT(CultureInfo.Name);
     END;
 
+    [External]
     PROCEDURE GetOptionNo@20(Value@1007 : Text;OptionString@1006 : Text) : Integer;
     VAR
       OptionNo@1001 : Integer;
@@ -153,6 +236,7 @@
       EXIT(-1);
     END;
 
+    [External]
     PROCEDURE GetNumberOfOptions@11(OptionString@1000 : Text) : Integer;
     BEGIN
       EXIT(STRLEN(OptionString) - STRLEN(DELCHR(OptionString,'=',',')));
@@ -163,6 +247,15 @@
       EXIT((Value = CurrentOption) OR ((Value = '') AND (DELCHR(CurrentOption,'=',' ') = '')));
     END;
 
+    [External]
+    PROCEDURE IsNumeric@47(Text@1000 : Text) : Boolean;
+    VAR
+      Decimal@1001 : Decimal;
+    BEGIN
+      EXIT(EVALUATE(Decimal,Text));
+    END;
+
+    [External]
     PROCEDURE GetFieldLength@1(TableNo@1000 : Integer;FieldNo@1001 : Integer) : Integer;
     VAR
       Field@1002 : Record 2000000041;
@@ -173,6 +266,7 @@
       EXIT(0);
     END;
 
+    [External]
     PROCEDURE Equals@2(ThisRecRef@1000 : RecordRef;OtherRecRef@1003 : RecordRef;SkipBlob@1006 : Boolean) : Boolean;
     VAR
       Field@1004 : Record 2000000041;
@@ -209,25 +303,78 @@
       EXIT(TRUE);
     END;
 
+    [External]
+    PROCEDURE GetBlobString@33(RecordVariant@1000 : Variant;FieldNo@1001 : Integer) : Text;
+    VAR
+      RecordRef@1002 : RecordRef;
+      FieldRef@1003 : FieldRef;
+    BEGIN
+      RecordRef.GETTABLE(RecordVariant);
+      FieldRef := RecordRef.FIELD(FieldNo);
+      EXIT(ReadBlob(FieldRef));
+    END;
+
+    [External]
+    PROCEDURE SetBlobString@35(RecordRef@1000 : RecordRef;FieldNo@1001 : Integer;Value@1004 : Text);
+    VAR
+      FieldRef@1003 : FieldRef;
+    BEGIN
+      FieldRef := RecordRef.FIELD(FieldNo);
+      WriteBlob(FieldRef,Value);
+    END;
+
+    [External]
     PROCEDURE ReadBlob@7(VAR BlobFieldRef@1000 : FieldRef) Content : Text;
     VAR
       TempBlob@1001 : Record 99008535;
       InStream@1002 : InStream;
     BEGIN
-      BlobFieldRef.CALCFIELD;
-
-      TempBlob.INIT;
       TempBlob.Blob := BlobFieldRef.VALUE;
-
-      TempBlob.Blob.CREATEINSTREAM(InStream);
+      IF NOT TempBlob.Blob.HASVALUE THEN BEGIN
+        BlobFieldRef.CALCFIELD;
+        TempBlob.Blob := BlobFieldRef.VALUE;
+      END;
+      TempBlob.Blob.CREATEINSTREAM(InStream,TEXTENCODING::UTF8);
       InStream.READ(Content);
+
+      BlobFieldRef.VALUE := TempBlob.Blob;
     END;
 
+    [External]
     PROCEDURE ReadTextBlob@14(VAR BlobFieldRef@1000 : FieldRef;LineSeparator@1002 : Text) : Text;
     BEGIN
       EXIT(ReadTextBlobWithEncoding(BlobFieldRef,LineSeparator,TEXTENCODING::MSDos));
     END;
 
+    [External]
+    PROCEDURE WriteBlobWithEncoding@38(VAR BlobFieldRef@1004 : FieldRef;NewContent@1003 : Text;TextEncoding@1000 : TextEncoding) : Boolean;
+    VAR
+      TempBlob@1001 : Record 99008535;
+      OutStream@1002 : OutStream;
+    BEGIN
+      BlobFieldRef.CALCFIELD;
+      TempBlob.Blob.CREATEOUTSTREAM(OutStream,TextEncoding);
+      OutStream.WRITE(NewContent);
+      BlobFieldRef.VALUE := TempBlob.Blob;
+
+      EXIT(TRUE);
+    END;
+
+    [External]
+    PROCEDURE WriteBlob@24(VAR BlobFieldRef@1004 : FieldRef;NewContent@1003 : Text) : Boolean;
+    VAR
+      TempBlob@1001 : Record 99008535;
+      OutStream@1002 : OutStream;
+    BEGIN
+      BlobFieldRef.CALCFIELD;
+      TempBlob.Blob.CREATEOUTSTREAM(OutStream,TEXTENCODING::UTF8);
+      OutStream.WRITE(NewContent);
+      BlobFieldRef.VALUE := TempBlob.Blob;
+
+      EXIT(TRUE);
+    END;
+
+    [External]
     PROCEDURE WriteTextToBlobIfChanged@15(VAR BlobFieldRef@1000 : FieldRef;NewContent@1003 : Text;Encoding@1007 : TextEncoding) : Boolean;
     VAR
       TempBlob@1004 : TEMPORARY Record 99008535;
@@ -260,6 +407,7 @@
       EXIT(TempBlob.ReadAsText(LineSeparator,Encoding));
     END;
 
+    [External]
     PROCEDURE IsMatch@6(Input@1000 : Text;RegExExpression@1003 : Text) : Boolean;
     VAR
       Regex@1002 : DotNet "'System, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Text.RegularExpressions.Regex";
@@ -269,11 +417,19 @@
       EXIT(AlphanumericRegEx.IsMatch(Input));
     END;
 
+    [External]
     PROCEDURE IsAlphanumeric@9(Input@1000 : Text) : Boolean;
     BEGIN
       EXIT(IsMatch(Input,'^[a-zA-Z0-9]*$'));
     END;
 
+    [External]
+    PROCEDURE IsPhoneNumber@29(Input@1000 : Text) : Boolean;
+    BEGIN
+      EXIT(IsMatch(Input,'^[\(\)\-\+0-9 ]*$'));
+    END;
+
+    [External]
     PROCEDURE ReadTextBlobWithTextEncoding@17(VAR BlobFieldRef@1002 : FieldRef;Encoding@1000 : TextEncoding) BlobContent : Text;
     VAR
       TempBlob@1001 : Record 99008535;
@@ -287,6 +443,7 @@
     END;
 
     [TryFunction]
+    [External]
     PROCEDURE GetUserTimezoneOffset@5(VAR Duration@1001 : Duration);
     VAR
       UserPersonalization@1004 : Record 2000000073;
@@ -300,6 +457,7 @@
       Duration := TimeZoneInfo.BaseUtcOffset;
     END;
 
+    [External]
     PROCEDURE EvaluateUnixTimestamp@19(Timestamp@1002 : BigInteger) : DateTime;
     VAR
       ResultDateTime@1000 : DateTime;
@@ -319,6 +477,50 @@
       EXIT(ResultDateTime);
     END;
 
+    [External]
+    PROCEDURE EvaluateUTCDateTime@42(DateTimeText@1000 : Text) EvaluatedDateTime : DateTime;
+    VAR
+      TypeHelper@1003 : Codeunit 10;
+      Value@1001 : Variant;
+    BEGIN
+      Value := EvaluatedDateTime;
+      IF TypeHelper.Evaluate(Value,DateTimeText,'R','') THEN
+        EvaluatedDateTime := Value;
+    END;
+
+    [External]
+    PROCEDURE FormatDateTime@44(FormattingDateTime@1001 : DateTime;Format@1000 : Text;CultureName@1004 : Text) : Text;
+    VAR
+      CultureInfo@1002 : DotNet "'mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Globalization.CultureInfo";
+      DateTimeOffset@1010 : DotNet "'mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.DateTimeOffset";
+    BEGIN
+      IF CultureName = '' THEN
+        CultureInfo := CultureInfo.InvariantCulture
+      ELSE
+        CultureInfo := CultureInfo.GetCultureInfo(CultureName);
+
+      DateTimeOffset := DateTimeOffset.DateTimeOffset(FormattingDateTime);
+      DateTimeOffset := DateTimeOffset.ToLocalTime;
+
+      EXIT(DateTimeOffset.ToString(Format,CultureInfo));
+    END;
+
+    [External]
+    PROCEDURE GetCurrUTCDateTime@50() : DateTime;
+    VAR
+      DotNetDateTime@1000 : DotNet "'mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.DateTime";
+    BEGIN
+      DotNetDateTime := DotNetDateTime.UtcNow;
+      EXIT(DotNetDateTime)
+    END;
+
+    [External]
+    PROCEDURE GetCurrUTCDateTimeAsText@49() : Text;
+    BEGIN
+      EXIT(FormatDateTime(GetCurrUTCDateTime,'R',''));
+    END;
+
+    [External]
     PROCEDURE UrlEncode@10(VAR Value@1000 : Text) : Text;
     VAR
       HttpUtility@1001 : DotNet "'System.Web, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a'.System.Web.HttpUtility";
@@ -327,6 +529,16 @@
       EXIT(Value);
     END;
 
+    [External]
+    PROCEDURE HtmlEncode@32(VAR Value@1000 : Text) : Text;
+    VAR
+      HttpUtility@1001 : DotNet "'System.Web, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a'.System.Web.HttpUtility";
+    BEGIN
+      Value := HttpUtility.HtmlEncode(Value);
+      EXIT(Value);
+    END;
+
+    [External]
     PROCEDURE GetKeyAsString@16(RecordVariant@1000 : Variant;KeyIndex@1001 : Integer) : Text;
     VAR
       DataTypeManagement@1008 : Codeunit 701;
@@ -353,6 +565,7 @@
       EXIT(KeyString);
     END;
 
+    [External]
     PROCEDURE SortRecordRef@28(VAR RecRef@1000 : RecordRef;CommaSeparatedFieldsToSort@1001 : Text;Ascending@1002 : Boolean);
     VAR
       OrderString@1003 : Text;
@@ -366,6 +579,7 @@
       IF RecRef.FINDSET THEN ;
     END;
 
+    [External]
     PROCEDURE TextDistance@23(Text1@1000 : Text;Text2@1001 : Text) : Integer;
     VAR
       Array1@1002 : ARRAY [1026] OF Integer;
@@ -409,6 +623,14 @@
       EXIT(Array2[STRLEN(Text2) + 1]);
     END;
 
+    [External]
+    PROCEDURE NewLine@48() : Text;
+    VAR
+      Environment@1000 : DotNet "'mscorlib'.System.Environment";
+    BEGIN
+      EXIT(Environment.NewLine);
+    END;
+
     LOCAL PROCEDURE MinimumInt3@26(i1@1000 : Integer;i2@1001 : Integer;i3@1002 : Integer) : Integer;
     BEGIN
       IF (i1 <= i2) AND (i1 <= i3) THEN
@@ -418,6 +640,7 @@
       EXIT(i3);
     END;
 
+    [External]
     PROCEDURE GetGuidAsString@27(GuidValue@1000 : GUID) : Text[36];
     BEGIN
       // Converts guid to string
@@ -425,7 +648,8 @@
       EXIT(LOWERCASE(COPYSTR(FORMAT(GuidValue),2,36)));
     END;
 
-    PROCEDURE WriteRecordLinkNote@24(VAR RecordLink@1000 : Record 2000000068;Note@1001 : Text);
+    [External]
+    PROCEDURE WriteRecordLinkNote@30(VAR RecordLink@1000 : Record 2000000068;Note@1001 : Text);
     VAR
       BinWriter@1003 : DotNet "'mscorlib'.System.IO.BinaryWriter";
       OStr@1002 : OutStream;
@@ -436,248 +660,166 @@
       BinWriter.Write(Note);
     END;
 
+    [External]
+    PROCEDURE ReadRecordLinkNote@45(RecordLink@1000 : Record 2000000068) Note : Text;
+    VAR
+      BinReader@1003 : DotNet "'mscorlib'.System.IO.BinaryReader";
+      IStr@1002 : InStream;
+    BEGIN
+      // Read the Note BLOB
+      RecordLink.Note.CREATEINSTREAM(IStr,TEXTENCODING::UTF8);
+      BinReader := BinReader.BinaryReader(IStr);
+      // Peek if stream is empty
+      IF BinReader.BaseStream.Position = BinReader.BaseStream.Length THEN
+        EXIT;
+      Note := BinReader.ReadString;
+    END;
+
+    [External]
     PROCEDURE GetMaxNumberOfParametersInSQLQuery@31() : Integer;
     BEGIN
       EXIT(2100);
     END;
 
-    PROCEDURE FindNoFromTypedValue@112(Type@1007 : ' ,G/L Account,Item,Resource,Fixed Asset,Charge (Item)';Value@1000 : Code[20];UseDefaultTableRelationFilters@1001 : Boolean) : Code[20];
+    [External]
+    PROCEDURE BitwiseAnd@40(A@1000 : Integer;B@1001 : Integer) : Integer;
     VAR
-      Item@1005 : Record 27;
-      GLAccount@1004 : Record 15;
-      ResultValue@1002 : Text;
-      RecordView@1003 : Text;
+      Result@1002 : Integer;
+      BitMask@1003 : Integer;
+      BitIndex@1004 : Integer;
+      MaxBitIndex@1005 : Integer;
     BEGIN
-      IF Type = Type::Item THEN
-        EXIT(Item.GetItemNo(Value));
-
-      IF UseDefaultTableRelationFilters AND (Type = Type::"G/L Account") THEN
-        RecordView := GetGLAccountTableRelationView;
-
-      IF FindRecordByDescriptionAndView(ResultValue,Type,Value,RecordView) = 1 THEN
-        EXIT(COPYSTR(ResultValue,1,MAXSTRLEN(GLAccount."No.")));
-
-      EXIT(Value);
+      IF (A < 0) OR (B < 0) THEN
+        ERROR(UnsupportedNegativesErr,BitwiseAndTxt);
+      BitMask := 1;
+      Result := 0;
+      MaxBitIndex := 31; // 1st bit is ignored as it is always equals to 0 for positive Int32 numbers
+      FOR BitIndex := 1 TO MaxBitIndex DO BEGIN
+        IF ((A MOD 2) = 1) AND ((B MOD 2) = 1) THEN
+          Result += BitMask;
+        A := A DIV 2;
+        B := B DIV 2;
+        IF BitIndex < MaxBitIndex THEN
+          BitMask += BitMask;
+      END;
+      EXIT(Result);
     END;
 
-    PROCEDURE FindRecordByDescription@30(VAR Result@1001 : Text;Type@1004 : ' ,G/L Account,Item,Resource,Fixed Asset,Charge (Item)';SearchText@1000 : Text) : Integer;
-    BEGIN
-      EXIT(FindRecordByDescriptionAndView(Result,Type,SearchText,''));
-    END;
-
-    LOCAL PROCEDURE FindRecordByDescriptionAndView@32(VAR Result@1001 : Text;Type@1004 : ' ,G/L Account,Item,Resource,Fixed Asset,Charge (Item)';SearchText@1000 : Text;RecordView@1013 : Text) : Integer;
+    [External]
+    PROCEDURE BitwiseOr@43(A@1000 : Integer;B@1001 : Integer) : Integer;
     VAR
-      RecRef@1014 : RecordRef;
-      SearchFieldRef@1010 : ARRAY [3] OF FieldRef;
-      SearchFieldNo@1011 : ARRAY [3] OF Integer;
-      KeyNoMaxStrLen@1005 : Integer;
-      RecWithoutQuote@1008 : Text;
-      RecFilterFromStart@1007 : Text;
-      RecFilterContains@1006 : Text;
-      HasFilterChars@1002 : Boolean;
+      Result@1002 : Integer;
+      BitMask@1003 : Integer;
+      BitIndex@1004 : Integer;
+      MaxBitIndex@1005 : Integer;
     BEGIN
-      // Try to find a record by SearchText looking into "No." OR "Description" fields
-      // SearchFieldNo[1] - "No."
-      // SearchFieldNo[2] - "Description"/"Name"
-      // SearchFieldNo[3] - "Base Unit of Measure" (used for items)
-      Result := '';
-      IF SearchText = '' THEN
-        EXIT(0);
-
-      IF NOT (Type IN [Type::" "..Type::"Charge (Item)"]) THEN
-        EXIT(0);
-
-      GetRecRefAndFieldsNoByType(RecRef,Type,SearchFieldNo);
-      RecRef.SETVIEW(RecordView);
-
-      SearchFieldRef[1] := RecRef.FIELD(SearchFieldNo[1]);
-      SearchFieldRef[2] := RecRef.FIELD(SearchFieldNo[2]);
-      IF SearchFieldNo[3] <> 0 THEN
-        SearchFieldRef[3] := RecRef.FIELD(SearchFieldNo[3]);
-
-      // Try GET(SearchText)
-      KeyNoMaxStrLen := SearchFieldRef[1].LENGTH;
-      HasFilterChars := StringHasLogicalFilterChars(SearchText);
-      IF NOT HasFilterChars AND (STRLEN(SearchText) <= KeyNoMaxStrLen) THEN BEGIN
-        SearchFieldRef[1].SETFILTER(COPYSTR(SearchText,1,KeyNoMaxStrLen));
-        IF RecRef.FINDFIRST THEN BEGIN
-          Result := SearchFieldRef[1].VALUE;
-          EXIT(1);
-        END;
+      IF (A < 0) OR (B < 0) THEN
+        ERROR(UnsupportedNegativesErr,BitwiseOrTxt);
+      BitMask := 1;
+      Result := 0;
+      MaxBitIndex := 31; // 1st bit is ignored as it is always equals to 0 for positive Int32 numbers
+      FOR BitIndex := 1 TO MaxBitIndex DO BEGIN
+        IF ((A MOD 2) = 1) OR ((B MOD 2) = 1) THEN
+          Result += BitMask;
+        A := A DIV 2;
+        B := B DIV 2;
+        IF BitIndex < MaxBitIndex THEN
+          BitMask += BitMask;
       END;
-      SearchFieldRef[1].SETRANGE;
-
-      // Try FINDFIRST "No." by mask "Search string *"
-      IF NOT HasFilterChars THEN BEGIN
-        RecWithoutQuote := CONVERTSTR(SearchText,'''','?');
-        SearchFieldRef[1].SETFILTER(RecWithoutQuote + '*');
-        IF RecRef.FINDFIRST THEN BEGIN
-          Result := SearchFieldRef[1].VALUE;
-          EXIT(1);
-        END;
-        SearchFieldRef[1].SETRANGE;
-      END;
-
-      // Example of SearchText = "Search string ''";
-      // Try FINDFIRST "Description" by mask "@Search string ?"
-      RecWithoutQuote := CONVERTSTR(SearchText,'''','?');
-      SearchFieldRef[2].SETFILTER('''@' + RecWithoutQuote + '''');
-      IF RecRef.FINDFIRST THEN BEGIN
-        Result := SearchFieldRef[1].VALUE;
-        EXIT(1);
-      END;
-      SearchFieldRef[2].SETRANGE;
-
-      // Try FINDFIRST "No." OR "Description" by mask "@Search string ?*"
-      RecRef.FILTERGROUP := -1;
-      RecFilterFromStart := '''@' + RecWithoutQuote + '*''';
-      SearchFieldRef[1].SETFILTER(RecFilterFromStart);
-      SearchFieldRef[2].SETFILTER(RecFilterFromStart);
-      IF RecRef.FINDFIRST THEN BEGIN
-        Result := SearchFieldRef[1].VALUE;
-        EXIT(1);
-      END;
-
-      // Try FINDFIRST "No." OR "Description" OR additional field by mask "@*Search string ?*"
-      RecFilterContains := '''@*' + RecWithoutQuote + '*''';
-      SearchFieldRef[1].SETFILTER(RecFilterContains);
-      SearchFieldRef[2].SETFILTER(RecFilterContains);
-      IF SearchFieldNo[3] <> 0 THEN
-        SearchFieldRef[3].SETFILTER(RecFilterContains);
-
-      IF RecRef.FINDFIRST THEN BEGIN
-        Result := SearchFieldRef[1].VALUE;
-        EXIT(RecRef.COUNT);
-      END;
-
-      // Try FINDLAST record with similar "Description"
-      IF FindRecordWithSimilarName(RecRef,SearchText,SearchFieldNo[2]) THEN BEGIN
-        Result := SearchFieldRef[1].VALUE;
-        EXIT(1);
-      END;
-
-      // Not found
-      EXIT(0);
+      EXIT(Result);
     END;
 
-    LOCAL PROCEDURE FindRecordWithSimilarName@29(RecRef@1001 : RecordRef;SearchText@1000 : Text;DescriptionFieldNo@1006 : Integer) : Boolean;
+    [External]
+    PROCEDURE BitwiseXor@51(A@1000 : Integer;B@1001 : Integer) : Integer;
     VAR
-      Description@1002 : Text;
-      RecCount@1003 : Integer;
-      TextLength@1004 : Integer;
-      Treshold@1005 : Integer;
+      Result@1002 : Integer;
+      BitMask@1003 : Integer;
+      BitIndex@1004 : Integer;
+      MaxBitIndex@1005 : Integer;
     BEGIN
-      IF SearchText = '' THEN
-        EXIT(FALSE);
-
-      TextLength := STRLEN(SearchText);
-      IF TextLength > RecRef.FIELD(DescriptionFieldNo).LENGTH THEN
-        EXIT(FALSE);
-
-      Treshold := TextLength DIV 5;
-      IF Treshold = 0 THEN
-        EXIT(FALSE);
-
-      RecRef.RESET;
-      RecRef.ASCENDING(FALSE); // most likely to search for newest records
-      IF RecRef.FINDSET THEN
-        REPEAT
-          RecCount += 1;
-          Description := RecRef.FIELD(DescriptionFieldNo).VALUE;
-          IF ABS(TextLength - STRLEN(Description)) <= Treshold THEN
-            IF TextDistance(UPPERCASE(SearchText),UPPERCASE(Description)) <= Treshold THEN
-              EXIT(TRUE);
-        UNTIL (RecRef.NEXT = 0) OR (RecCount > 1000);
-
-      EXIT(FALSE);
-    END;
-
-    LOCAL PROCEDURE GetRecRefAndFieldsNoByType@33(RecRef@1004 : RecordRef;Type@1002 : ' ,G/L Account,Item,Resource,Fixed Asset,Charge (Item)';VAR SearchFieldNo@1003 : ARRAY [3] OF Integer);
-    VAR
-      GLAccount@1005 : Record 15;
-      Item@1006 : Record 27;
-      FixedAsset@1007 : Record 5600;
-      Resource@1008 : Record 156;
-      ItemCharge@1009 : Record 5800;
-      StandardText@1000 : Record 7;
-    BEGIN
-      CASE Type OF
-        Type::"G/L Account":
-          BEGIN
-            RecRef.OPEN(DATABASE::"G/L Account");
-            SearchFieldNo[1] := GLAccount.FIELDNO("No.");
-            SearchFieldNo[2] := GLAccount.FIELDNO(Name);
-            SearchFieldNo[3] := 0;
-          END;
-        Type::Item:
-          BEGIN
-            RecRef.OPEN(DATABASE::Item);
-            SearchFieldNo[1] := Item.FIELDNO("No.");
-            SearchFieldNo[2] := Item.FIELDNO(Description);
-            SearchFieldNo[3] := Item.FIELDNO("Base Unit of Measure");
-          END;
-        Type::Resource:
-          BEGIN
-            RecRef.OPEN(DATABASE::Resource);
-            SearchFieldNo[1] := Resource.FIELDNO("No.");
-            SearchFieldNo[2] := Resource.FIELDNO(Name);
-            SearchFieldNo[3] := 0;
-          END;
-        Type::"Fixed Asset":
-          BEGIN
-            RecRef.OPEN(DATABASE::"Fixed Asset");
-            SearchFieldNo[1] := FixedAsset.FIELDNO("No.");
-            SearchFieldNo[2] := FixedAsset.FIELDNO(Description);
-            SearchFieldNo[3] := 0;
-          END;
-        Type::"Charge (Item)":
-          BEGIN
-            RecRef.OPEN(DATABASE::"Item Charge");
-            SearchFieldNo[1] := ItemCharge.FIELDNO("No.");
-            SearchFieldNo[2] := ItemCharge.FIELDNO(Description);
-            SearchFieldNo[3] := 0;
-          END;
-        Type::" ":
-          BEGIN
-            RecRef.OPEN(DATABASE::"Standard Text");
-            SearchFieldNo[1] := StandardText.FIELDNO(Code);
-            SearchFieldNo[2] := StandardText.FIELDNO(Description);
-            SearchFieldNo[3] := 0;
-          END;
+      IF (A < 0) OR (B < 0) THEN
+        ERROR(UnsupportedNegativesErr,BitwiseXorTxt);
+      BitMask := 1;
+      Result := 0;
+      MaxBitIndex := 31; // 1st bit is ignored as it is always equals to 0 for positive Int32 numbers
+      FOR BitIndex := 1 TO MaxBitIndex DO BEGIN
+        IF (A MOD 2) <> (B MOD 2) THEN
+          Result += BitMask;
+        A := A DIV 2;
+        B := B DIV 2;
+        IF BitIndex < MaxBitIndex THEN
+          BitMask += BitMask;
       END;
+      EXIT(Result);
     END;
 
-    LOCAL PROCEDURE GetGLAccountTableRelationView@36() : Text;
-    VAR
-      GLAccount@1000 : Record 15;
-    BEGIN
-      GLAccount.SETRANGE("Direct Posting",TRUE);
-      GLAccount.SETRANGE("Account Type",GLAccount."Account Type"::Posting);
-      GLAccount.SETRANGE(Blocked,FALSE);
-      EXIT(GLAccount.GETVIEW);
-    END;
-
-    LOCAL PROCEDURE StringHasLogicalFilterChars@35(String@1000 : Text) : Boolean;
-    BEGIN
-      IF STRPOS(String,'&') <> 0 THEN
-        EXIT(TRUE);
-
-      IF STRPOS(String,'|') <> 0 THEN
-        EXIT(TRUE);
-
-      EXIT(FALSE);
-    END;
-
+    [External]
     PROCEDURE GetFormattedCurrentDateTimeInUserTimeZone@34(StringFormat@1000 : Text) : Text;
     VAR
       DateTime@1002 : DotNet "'mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.DateTime";
-      UserDuration@1001 : Duration;
+      TimezoneOffset@1001 : Duration;
     BEGIN
+      IF NOT GetUserTimezoneOffset(TimezoneOffset) THEN
+        TimezoneOffset := 0;
       DateTime := DateTime.Now;
-      IF NOT GetUserTimezoneOffset(UserDuration) THEN
-        EXIT(DateTime.ToString(StringFormat));
-      DateTime := DateTime.ToUniversalTime + UserDuration;
+      DateTime := DateTime.ToUniversalTime + TimezoneOffset;
       EXIT(DateTime.ToString(StringFormat));
+    END;
+
+    [External]
+    PROCEDURE IntToHex@36(IntValue@1000 : Integer) : Text;
+    VAR
+      DotNetIntPtr@1002 : DotNet "'mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.IntPtr";
+    BEGIN
+      DotNetIntPtr := DotNetIntPtr.IntPtr(IntValue);
+      EXIT(DotNetIntPtr.ToString('X'));
+    END;
+
+    PROCEDURE TransferFieldsWithValidate@39(VAR TempFieldBuffer@1000 : TEMPORARY Record 8450;RecordVariant@1001 : Variant;VAR TargetTableRecRef@1002 : RecordRef);
+    VAR
+      DataTypeManagement@1006 : Codeunit 701;
+      SourceRecRef@1004 : RecordRef;
+      TargetFieldRef@1005 : FieldRef;
+      SourceFieldRef@1003 : FieldRef;
+    BEGIN
+      DataTypeManagement.GetRecordRef(RecordVariant,SourceRecRef);
+
+      TempFieldBuffer.RESET;
+      IF NOT TempFieldBuffer.FINDFIRST THEN
+        EXIT;
+
+      REPEAT
+        IF TargetTableRecRef.FIELDEXIST(TempFieldBuffer."Field ID") THEN BEGIN
+          SourceFieldRef := SourceRecRef.FIELD(TempFieldBuffer."Field ID");
+          TargetFieldRef := TargetTableRecRef.FIELD(TempFieldBuffer."Field ID");
+          IF FORMAT(TargetFieldRef.CLASS) = 'Normal' THEN
+            IF TargetFieldRef.VALUE <> SourceFieldRef.VALUE THEN
+              TargetFieldRef.VALIDATE(SourceFieldRef.VALUE);
+        END;
+      UNTIL TempFieldBuffer.NEXT = 0;
+    END;
+
+    [External]
+    PROCEDURE AddMinutesToDateTime@53(SourceDateTime@1000 : DateTime;NoOfMinutes@1001 : Integer) : DateTime;
+    VAR
+      NewDateTime@1002 : DateTime;
+      i@1003 : Integer;
+      Sign@1004 : Boolean;
+    BEGIN
+      IF (NoOfMinutes < 1000) AND (NoOfMinutes > -1000) THEN
+        NewDateTime := SourceDateTime + 60000 * NoOfMinutes
+      ELSE BEGIN
+        NewDateTime := SourceDateTime;
+        Sign := NoOfMinutes > 0;
+        FOR i := 1 TO ABS(ROUND(NoOfMinutes / 1000,1,'<')) DO BEGIN
+          IF Sign THEN
+            NewDateTime += 60000 * 1000
+          ELSE
+            NewDateTime += 60000 * -1000
+        END;
+        NewDateTime += 60000 * (NoOfMinutes MOD 1000)
+      END;
+      EXIT(NewDateTime);
     END;
 
     BEGIN

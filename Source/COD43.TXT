@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=23.01.17;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00.00.15052;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -17,6 +17,7 @@
     VAR
       SavedGlobalLanguageID@1000 : Integer;
 
+    [Internal]
     PROCEDURE SetGlobalLanguage@1();
     VAR
       TempLanguage@1001 : TEMPORARY Record 2000000045;
@@ -30,26 +31,21 @@
       END;
     END;
 
-    LOCAL PROCEDURE GetApplicationLanguages@2(VAR TempLanguage@1034 : TEMPORARY Record 2000000045);
+    PROCEDURE GetApplicationLanguages@2(VAR TempLanguage@1034 : TEMPORARY Record 2000000045);
     VAR
       Language@1035 : Record 2000000045;
-      ApplicationManagement@1000 : Codeunit 1;
     BEGIN
       WITH Language DO BEGIN
-        SETRANGE("Localization Exist",TRUE);
-        SETRANGE("Globally Enabled",TRUE);
+        GetLanguageFilters(Language);
         IF FINDSET THEN
           REPEAT
             TempLanguage := Language;
             TempLanguage.INSERT;
           UNTIL NEXT = 0;
-        IF GET(ApplicationManagement.ApplicationLanguage) THEN BEGIN
-          TempLanguage := Language;
-          IF TempLanguage.INSERT THEN;
-        END;
       END;
     END;
 
+    [Internal]
     PROCEDURE ValidateApplicationLanguage@3(LanguageID@1037 : Integer);
     VAR
       TempLanguage@1038 : TEMPORARY Record 2000000045;
@@ -62,6 +58,7 @@
       END;
     END;
 
+    [Internal]
     PROCEDURE LookupApplicationLanguage@4(VAR LanguageID@1040 : Integer);
     VAR
       TempLanguage@1039 : TEMPORARY Record 2000000045;
@@ -75,6 +72,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE LookupWindowsLocale@5(VAR LocaleID@1000 : Integer);
     VAR
       WindowsLanguage@1002 : Record 2000000045;
@@ -102,6 +100,12 @@
         GLOBALLANGUAGE(SavedGlobalLanguageID);
         SavedGlobalLanguageID := 0;
       END;
+    END;
+
+    LOCAL PROCEDURE GetLanguageFilters@6(VAR WindowsLanguage@1000 : Record 2000000045);
+    BEGIN
+      WindowsLanguage.SETRANGE("Localization Exist",TRUE);
+      WindowsLanguage.SETRANGE("Globally Enabled",TRUE);
     END;
 
     BEGIN

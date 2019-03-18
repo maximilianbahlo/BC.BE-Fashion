@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=27.10.17;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00.00.18976;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -148,6 +148,9 @@
     { 27  ;2   ;Field     ;
                 CaptionML=[DEU=Erweiterungs-ID;
                            ENU=Extension ID];
+                ToolTipML=[DEU=Gibt den eindeutigen Bezeichner für die Erweiterung an. Wenn kein Wert angegeben ist, wird ein eindeutiger Bezeichner generiert.;
+                           ENU=Specifies the unique identifier for the extension. A unique identifier will be generated if a value is not provided.];
+                ApplicationArea=#Advanced;
                 SourceExpr="App ID";
                 Visible=False }
 
@@ -168,6 +171,10 @@
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr=AllGroupsHavePermission;
                 OnValidate=BEGIN
+                             IF AllGroupsHavePermission THEN
+                               IF NOT CONFIRM(AllUserGrpGetsPermissionQst) THEN
+                                 ERROR('');
+
                              SetColumnPermission(0,AllGroupsHavePermission);
                              CurrPage.UPDATE(FALSE);
                            END;
@@ -334,6 +341,7 @@
       AllGroupsHavePermission@1004 : Boolean;
       NoOfRecords@1003 : Integer;
       PermissionEditable@1002 : Boolean;
+      AllUserGrpGetsPermissionQst@1005 : TextConst 'DEU=Möchten Sie diesen Berechtigungssatz wirklich allen Benutzergruppen hinzufügen?;ENU=Are you sure you want to add this permission set to all user groups?';
 
     LOCAL PROCEDURE FindUserGroups@5();
     VAR

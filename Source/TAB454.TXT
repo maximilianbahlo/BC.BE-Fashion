@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -22,7 +22,7 @@
                                                               ENU=Table ID] }
     { 2   ;   ;Document Type       ;Option        ;CaptionML=[DEU=Belegart;
                                                               ENU=Document Type];
-                                                   OptionCaptionML=[DEU=Angebot,Auftrag,Rechnung,Gutschrift,Rahmenauftrag,Reklamation;
+                                                   OptionCaptionML=[DEU="Angebot,Auftrag,Rechnung,Gutschrift,Rahmenauftrag,Reklamation, ";
                                                                     ENU="Quote,Order,Invoice,Credit Memo,Blanket Order,Return Order, "];
                                                    OptionString=[Quote,Order,Invoice,Credit Memo,Blanket Order,Return Order, ] }
     { 3   ;   ;Document No.        ;Code20        ;CaptionML=[DEU=Belegnr.;
@@ -39,7 +39,7 @@
                                                    TestTableRelation=No;
                                                    CaptionML=[DEU=Absender-ID;
                                                               ENU=Sender ID] }
-    { 7   ;   ;Salespers./Purch. Code;Code10      ;CaptionML=[DEU=Verk.-/Einkäufercode;
+    { 7   ;   ;Salespers./Purch. Code;Code20      ;CaptionML=[DEU=Verk.-/Einkäufercode;
                                                               ENU=Salespers./Purch. Code] }
     { 8   ;   ;Approver ID         ;Code50        ;TableRelation=User."User Name";
                                                    OnLookup=BEGIN
@@ -158,6 +158,7 @@
       RecNotExistTxt@1002 : TextConst 'DEU=Der Datensatz ist nicht vorhanden.;ENU=The record does not exist.';
       ChangeRecordDetailsTxt@1003 : TextConst '@@@="Prefix = Record information %1 = field caption %2 = old value %3 = new value. Example: Customer 123455; Credit Limit changed from 100.00 to 200.00";DEU="; %1 geändert von %2 zu %3";ENU="; %1 changed from %2 to %3"';
 
+    [Internal]
     PROCEDURE ShowRecord@1();
     VAR
       RecRef@1000 : RecordRef;
@@ -168,6 +169,7 @@
       PageManagement.PageRun(RecRef);
     END;
 
+    [Internal]
     PROCEDURE RecordCaption@4() : Text;
     VAR
       Object@1000 : Record 2000000001;
@@ -184,6 +186,7 @@
       EXIT(STRSUBSTNO('%1 %2',Object.Caption,"Document No."));
     END;
 
+    [External]
     PROCEDURE RecordDetails@3() : Text;
     VAR
       SalesHeader@1001 : Record 36;
@@ -216,11 +219,13 @@
       END;
     END;
 
+    [External]
     PROCEDURE IsOverdue@5() : Boolean;
     BEGIN
       EXIT((Status IN [Status::Created,Status::Open]) AND ("Due Date" < TODAY));
     END;
 
+    [External]
     PROCEDURE GetCustVendorDetails@6(VAR CustVendorNo@1002 : Code[20];VAR CustVendorName@1003 : Text[50]);
     VAR
       PurchaseHeader@1000 : Record 38;
@@ -253,6 +258,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE GetChangeRecordDetails@2() ChangeDetails : Text;
     VAR
       WorkflowRecordChange@1000 : Record 1525;
@@ -272,6 +278,7 @@
         UNTIL WorkflowRecordChange.NEXT = 0;
     END;
 
+    [External]
     PROCEDURE CanCurrentUserEdit@7() : Boolean;
     VAR
       UserSetup@1000 : Record 91;
@@ -281,6 +288,7 @@
       EXIT((UserSetup."User ID" IN ["Sender ID","Approver ID"]) OR UserSetup."Approval Administrator");
     END;
 
+    [External]
     PROCEDURE MarkAllWhereUserisApproverOrSender@9();
     VAR
       UserSetup@1000 : Record 91;

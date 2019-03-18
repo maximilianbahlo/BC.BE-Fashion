@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -54,6 +54,9 @@
       { 7   ;2   ;Field     ;
                   CaptionML=[DEU=Buchungsdatum;
                              ENU=Posting Date];
+                  ToolTipML=[DEU=Gibt das Datum für die Buchung dieser Stapelverarbeitung an. Standardmäßig wird das Systemdatum eingegeben, Sie können es allerdings ändern.;
+                             ENU=Specifies the date for the posting of this batch job. By default, the system date is entered, but you can change it.];
+                  ApplicationArea=#Warehouse;
                   SourceExpr=PostingDate;
                   OnValidate=BEGIN
                                ValidatePostingDate;
@@ -63,11 +66,17 @@
       { 5   ;2   ;Field     ;
                   CaptionML=[DEU=Belegnr.;
                              ENU=Document No.];
+                  ToolTipML=[DEU=Zeigt die Belegnummer des Postens an, der ausgeglichen werden soll.;
+                             ENU=Specifies the document number of the entry to be applied.];
+                  ApplicationArea=#Warehouse;
                   SourceExpr=NextDocNo }
 
       { 3   ;2   ;Field     ;
                   CaptionML=[DEU=Artikel nicht auf Lager;
                              ENU=Items Not on Inventory];
+                  ToolTipML=[DEU=Gibt an, ob Buch.-Blattzeilen für Artikel erstellt werden sollen, die nicht am Lager sind, also für Artikel, deren Wert im Feld "Menge (berechnet)" 0 ist.;
+                             ENU=Specifies if journal lines should be created for items that are not on inventory, that is, items where the value in the Qty. (Calculated) field is 0.];
+                  ApplicationArea=#Warehouse;
                   SourceExpr=ZeroQty }
 
       { 9   ;2   ;Group     ;
@@ -77,6 +86,9 @@
       { 1   ;3   ;Field     ;
                   CaptionML=[DEU=Liste drucken;
                              ENU=Print List];
+                  ToolTipML=[DEU=Gibt an, dass die Listen gedruckt werden sollen, auf denen Mitarbeiter die Menge der Artikel erfassen, die sie an jedem Lagerplatz zählen.;
+                             ENU=Specifies that you want to print the lists on which employees record the quantity of items they count in each bin.];
+                  ApplicationArea=#Warehouse;
                   SourceExpr=PrintDoc;
                   OnValidate=BEGIN
                                IF NOT PrintDoc THEN BEGIN
@@ -92,6 +104,9 @@
                   Name=ShowQtyCalc;
                   CaptionML=[DEU=Berechnete Menge anzeigen;
                              ENU=Show Qty. Calculated];
+                  ToolTipML=[DEU=Gibt an, dass die berechnete Menge im resultierenden Bericht angezeigt wird.;
+                             ENU=Specifies that the calculated quantity is shown on the resulting report.];
+                  ApplicationArea=#Warehouse;
                   SourceExpr=ShowQtyCalculated;
                   Enabled=ShowQtyCalcEnable }
 
@@ -99,6 +114,9 @@
                   Name=PrintPerItem;
                   CaptionML=[DEU=Nach Artikel;
                              ENU=Per Item];
+                  ToolTipML=[DEU=Gibt an, ob der Lagerwert pro Artikelposten oder pro Artikel summiert werden soll.;
+                             ENU=Specifies if you want to sum up the inventory value per item ledger entry or per item.];
+                  ApplicationArea=#Warehouse;
                   SourceExpr=PrintDocPerItem;
                   Visible=PrintPerItemVisible;
                   Enabled=PrintPerItemEnable }
@@ -107,8 +125,11 @@
                   Name=SortMethod;
                   CaptionML=[DEU=Sortiermethode;
                              ENU=Sorting Method];
+                  ToolTipML=[DEU=Gibt an, wie Artikel im resultierenden Bericht sortiert werden.;
+                             ENU=Specifies how items are sorted on the resulting report.];
                   OptionCaptionML=[DEU=" ,Artikel,Lagerplatz";
                                    ENU=" ,Item,Bin"];
+                  ApplicationArea=#Warehouse;
                   SourceExpr=SortingMethod;
                   Visible=SortMethodVisible }
 
@@ -137,6 +158,7 @@
       SortMethodVisible@19065902 : Boolean INDATASET;
       PrintPerItemVisible@19031923 : Boolean INDATASET;
 
+    [External]
     PROCEDURE GetRequest@1(VAR PostingDate2@1002 : Date;VAR NextDocNo2@1001 : Code[20];VAR SortingMethod2@1006 : ' ,Item,Bin';VAR PrintDoc2@1003 : Boolean;VAR PrintDocPerItem2@1005 : Boolean;VAR ZeroQty2@1000 : Boolean;VAR ShowQtyCalculated2@1004 : Boolean) : Boolean;
     BEGIN
       PostingDate2 := PostingDate;
@@ -167,12 +189,14 @@
         END;
     END;
 
+    [External]
     PROCEDURE SetItemJnlLine@2(NewItemJnlBatch@1001 : Record 233);
     BEGIN
       ItemJnlBatch := NewItemJnlBatch;
       SourceJnl := SourceJnl::ItemJnl;
     END;
 
+    [External]
     PROCEDURE SetWhseJnlLine@5(NewWhseJnlBatch@1001 : Record 7310);
     BEGIN
       WhseJnlBatch := NewWhseJnlBatch;

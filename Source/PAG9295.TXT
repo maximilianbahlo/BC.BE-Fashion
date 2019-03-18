@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -43,15 +43,18 @@
     { 6   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Code für die Arbeitsplatzgruppe an.;
                            ENU=Specifies the code for the work center group.];
+                ApplicationArea=#Manufacturing;
                 SourceExpr=Code }
 
     { 4   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt einen Namen für die Arbeitsplatzgruppe an.;
                            ENU=Specifies a name for the work center group.];
+                ApplicationArea=#Manufacturing;
                 SourceExpr=Name }
 
     { 1012;2   ;Field     ;
                 Name=Field1;
+                ApplicationArea=#Manufacturing;
                 BlankZero=Yes;
                 SourceExpr=MATRIX_CellData[1];
                 CaptionClass='3,' + MATRIX_CaptionSet[1];
@@ -62,6 +65,7 @@
 
     { 1013;2   ;Field     ;
                 Name=Field2;
+                ApplicationArea=#Manufacturing;
                 BlankZero=Yes;
                 SourceExpr=MATRIX_CellData[2];
                 CaptionClass='3,' + MATRIX_CaptionSet[2];
@@ -72,6 +76,7 @@
 
     { 1014;2   ;Field     ;
                 Name=Field3;
+                ApplicationArea=#Manufacturing;
                 BlankZero=Yes;
                 SourceExpr=MATRIX_CellData[3];
                 CaptionClass='3,' + MATRIX_CaptionSet[3];
@@ -82,6 +87,7 @@
 
     { 1015;2   ;Field     ;
                 Name=Field4;
+                ApplicationArea=#Manufacturing;
                 BlankZero=Yes;
                 SourceExpr=MATRIX_CellData[4];
                 CaptionClass='3,' + MATRIX_CaptionSet[4];
@@ -92,6 +98,7 @@
 
     { 1016;2   ;Field     ;
                 Name=Field5;
+                ApplicationArea=#Manufacturing;
                 BlankZero=Yes;
                 SourceExpr=MATRIX_CellData[5];
                 CaptionClass='3,' + MATRIX_CaptionSet[5];
@@ -102,6 +109,7 @@
 
     { 1017;2   ;Field     ;
                 Name=Field6;
+                ApplicationArea=#Manufacturing;
                 BlankZero=Yes;
                 SourceExpr=MATRIX_CellData[6];
                 CaptionClass='3,' + MATRIX_CaptionSet[6];
@@ -112,6 +120,7 @@
 
     { 1018;2   ;Field     ;
                 Name=Field7;
+                ApplicationArea=#Manufacturing;
                 BlankZero=Yes;
                 SourceExpr=MATRIX_CellData[7];
                 CaptionClass='3,' + MATRIX_CaptionSet[7];
@@ -122,6 +131,7 @@
 
     { 1019;2   ;Field     ;
                 Name=Field8;
+                ApplicationArea=#Manufacturing;
                 BlankZero=Yes;
                 SourceExpr=MATRIX_CellData[8];
                 CaptionClass='3,' + MATRIX_CaptionSet[8];
@@ -132,6 +142,7 @@
 
     { 1020;2   ;Field     ;
                 Name=Field9;
+                ApplicationArea=#Manufacturing;
                 BlankZero=Yes;
                 SourceExpr=MATRIX_CellData[9];
                 CaptionClass='3,' + MATRIX_CaptionSet[9];
@@ -142,6 +153,7 @@
 
     { 1021;2   ;Field     ;
                 Name=Field10;
+                ApplicationArea=#Manufacturing;
                 BlankZero=Yes;
                 SourceExpr=MATRIX_CellData[10];
                 CaptionClass='3,' + MATRIX_CaptionSet[10];
@@ -152,6 +164,7 @@
 
     { 1022;2   ;Field     ;
                 Name=Field11;
+                ApplicationArea=#Manufacturing;
                 BlankZero=Yes;
                 SourceExpr=MATRIX_CellData[11];
                 CaptionClass='3,' + MATRIX_CaptionSet[11];
@@ -162,6 +175,7 @@
 
     { 1023;2   ;Field     ;
                 Name=Field12;
+                ApplicationArea=#Manufacturing;
                 BlankZero=Yes;
                 SourceExpr=MATRIX_CellData[12];
                 CaptionClass='3,' + MATRIX_CaptionSet[12];
@@ -172,6 +186,7 @@
 
     { 1024;2   ;Field     ;
                 Name=Field13;
+                ApplicationArea=#Manufacturing;
                 BlankZero=Yes;
                 SourceExpr=MATRIX_CellData[13];
                 CaptionClass='3,' + MATRIX_CaptionSet[13];
@@ -182,6 +197,7 @@
 
     { 1025;2   ;Field     ;
                 Name=Field14;
+                ApplicationArea=#Manufacturing;
                 BlankZero=Yes;
                 SourceExpr=MATRIX_CellData[14];
                 CaptionClass='3,' + MATRIX_CaptionSet[14];
@@ -192,6 +208,7 @@
 
     { 1026;2   ;Field     ;
                 Name=Field15;
+                ApplicationArea=#Manufacturing;
                 BlankZero=Yes;
                 SourceExpr=MATRIX_CellData[15];
                 CaptionClass='3,' + MATRIX_CaptionSet[15];
@@ -202,6 +219,7 @@
 
     { 1027;2   ;Field     ;
                 Name=Field16;
+                ApplicationArea=#Manufacturing;
                 BlankZero=Yes;
                 SourceExpr=MATRIX_CellData[16];
                 CaptionClass='3,' + MATRIX_CaptionSet[16];
@@ -212,6 +230,7 @@
 
     { 1028;2   ;Field     ;
                 Name=Field17;
+                ApplicationArea=#Manufacturing;
                 BlankZero=Yes;
                 SourceExpr=MATRIX_CellData[17];
                 CaptionClass='3,' + MATRIX_CaptionSet[17];
@@ -222,6 +241,7 @@
 
     { 1029;2   ;Field     ;
                 Name=Field18;
+                ApplicationArea=#Manufacturing;
                 BlankZero=Yes;
                 SourceExpr=MATRIX_CellData[18];
                 CaptionClass='3,' + MATRIX_CaptionSet[18];
@@ -232,6 +252,7 @@
 
     { 1030;2   ;Field     ;
                 Name=Field19;
+                ApplicationArea=#Manufacturing;
                 BlankZero=Yes;
                 SourceExpr=MATRIX_CellData[19];
                 CaptionClass='3,' + MATRIX_CaptionSet[19];
@@ -242,6 +263,7 @@
 
     { 1031;2   ;Field     ;
                 Name=Field20;
+                ApplicationArea=#Manufacturing;
                 BlankZero=Yes;
                 SourceExpr=MATRIX_CellData[20];
                 CaptionClass='3,' + MATRIX_CaptionSet[20];
@@ -252,6 +274,7 @@
 
     { 1032;2   ;Field     ;
                 Name=Field21;
+                ApplicationArea=#Manufacturing;
                 BlankZero=Yes;
                 SourceExpr=MATRIX_CellData[21];
                 CaptionClass='3,' + MATRIX_CaptionSet[21];
@@ -262,6 +285,7 @@
 
     { 1033;2   ;Field     ;
                 Name=Field22;
+                ApplicationArea=#Manufacturing;
                 BlankZero=Yes;
                 SourceExpr=MATRIX_CellData[22];
                 CaptionClass='3,' + MATRIX_CaptionSet[22];
@@ -272,6 +296,7 @@
 
     { 1034;2   ;Field     ;
                 Name=Field23;
+                ApplicationArea=#Manufacturing;
                 BlankZero=Yes;
                 SourceExpr=MATRIX_CellData[23];
                 CaptionClass='3,' + MATRIX_CaptionSet[23];
@@ -282,6 +307,7 @@
 
     { 1035;2   ;Field     ;
                 Name=Field24;
+                ApplicationArea=#Manufacturing;
                 BlankZero=Yes;
                 SourceExpr=MATRIX_CellData[24];
                 CaptionClass='3,' + MATRIX_CaptionSet[24];
@@ -292,6 +318,7 @@
 
     { 1036;2   ;Field     ;
                 Name=Field25;
+                ApplicationArea=#Manufacturing;
                 BlankZero=Yes;
                 SourceExpr=MATRIX_CellData[25];
                 CaptionClass='3,' + MATRIX_CaptionSet[25];
@@ -302,6 +329,7 @@
 
     { 1037;2   ;Field     ;
                 Name=Field26;
+                ApplicationArea=#Manufacturing;
                 BlankZero=Yes;
                 SourceExpr=MATRIX_CellData[26];
                 CaptionClass='3,' + MATRIX_CaptionSet[26];
@@ -312,6 +340,7 @@
 
     { 1038;2   ;Field     ;
                 Name=Field27;
+                ApplicationArea=#Manufacturing;
                 BlankZero=Yes;
                 SourceExpr=MATRIX_CellData[27];
                 CaptionClass='3,' + MATRIX_CaptionSet[27];
@@ -322,6 +351,7 @@
 
     { 1039;2   ;Field     ;
                 Name=Field28;
+                ApplicationArea=#Manufacturing;
                 BlankZero=Yes;
                 SourceExpr=MATRIX_CellData[28];
                 CaptionClass='3,' + MATRIX_CaptionSet[28];
@@ -332,6 +362,7 @@
 
     { 1040;2   ;Field     ;
                 Name=Field29;
+                ApplicationArea=#Manufacturing;
                 BlankZero=Yes;
                 SourceExpr=MATRIX_CellData[29];
                 CaptionClass='3,' + MATRIX_CaptionSet[29];
@@ -342,6 +373,7 @@
 
     { 1041;2   ;Field     ;
                 Name=Field30;
+                ApplicationArea=#Manufacturing;
                 BlankZero=Yes;
                 SourceExpr=MATRIX_CellData[30];
                 CaptionClass='3,' + MATRIX_CaptionSet[30];
@@ -352,6 +384,7 @@
 
     { 1042;2   ;Field     ;
                 Name=Field31;
+                ApplicationArea=#Manufacturing;
                 BlankZero=Yes;
                 SourceExpr=MATRIX_CellData[31];
                 CaptionClass='3,' + MATRIX_CaptionSet[31];
@@ -362,6 +395,7 @@
 
     { 1043;2   ;Field     ;
                 Name=Field32;
+                ApplicationArea=#Manufacturing;
                 BlankZero=Yes;
                 SourceExpr=MATRIX_CellData[32];
                 CaptionClass='3,' + MATRIX_CaptionSet[32];
@@ -378,7 +412,7 @@
       MatrixRecords@1081 : ARRAY [32] OF Record 2000000007;
       MATRIX_CurrentNoOfMatrixColumn@1082 : Integer;
       MATRIX_CellData@1083 : ARRAY [32] OF Decimal;
-      MATRIX_CaptionSet@1084 : ARRAY [32] OF Text[1024];
+      MATRIX_CaptionSet@1084 : ARRAY [32] OF Text[80];
       CapacityUoM@1000 : Code[10];
 
     LOCAL PROCEDURE SetDateFilter@1085(MATRIX_ColumnOrdinal@1000 : Integer);
@@ -389,6 +423,7 @@
         SETRANGE("Date Filter",MatrixRecords[MATRIX_ColumnOrdinal]."Period Start",MatrixRecords[MATRIX_ColumnOrdinal]."Period End")
     END;
 
+    [Internal]
     PROCEDURE Load@1086(MatrixColumns1@1005 : ARRAY [32] OF Text[1024];VAR MatrixRecords1@1006 : ARRAY [32] OF Record 2000000007;CurrentNoOfMatrixColumns@1007 : Integer;SetCapacityUoM@1000 : Code[10]);
     BEGIN
       COPYARRAY(MATRIX_CaptionSet,MatrixColumns1,1);

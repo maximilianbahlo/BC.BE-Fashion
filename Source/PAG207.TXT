@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=21.12.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00.00.19846;
   }
   PROPERTIES
   {
@@ -16,9 +16,16 @@
     DataCaptionFields=Journal Batch Name;
     PageType=Worksheet;
     AutoSplitKey=Yes;
+    PromotedActionCategoriesML=[DEU=Neu,Verarbeiten,Bericht,Seite;
+                                ENU=New,Process,Report,Page];
     OnOpenPage=VAR
+                 ServerConfigSettingHandler@1001 : Codeunit 6723;
                  JnlSelected@1000 : Boolean;
                BEGIN
+                 IsSaasExcelAddinEnabled := ServerConfigSettingHandler.GetIsSaasExcelAddinEnabled;
+                 IF ClientTypeManagement.GetCurrentClientType = CLIENTTYPE::ODataV4 THEN
+                   EXIT;
+
                  IF IsOpenedFromBatch THEN BEGIN
                    CurrentJnlBatchName := "Journal Batch Name";
                    ResJnlManagement.OpenJnl(CurrentJnlBatchName,Rec);
@@ -56,8 +63,8 @@
                       ShortCutKey=Shift+Ctrl+D;
                       CaptionML=[DEU=Dimensionen;
                                  ENU=Dimensions];
-                      ToolTipML=[DEU=Zeigt Dimensionen an oder bearbeitet sie, wie etwa einen Bereich, ein Projekt oder eine Abteilung, die Sie Verkaufs- oder Einkaufsbelegen zuweisen können, um die Kosten zu verteilen und den Transaktionsverlauf zu analysieren.;
-                                 ENU=View or edits dimensions, such as area, project, or department, that you can assign to sales and purchase documents to distribute costs and analyze transaction history.];
+                      ToolTipML=[DEU=Zeigt Dimensionen an oder bearbeitet Dimensionen, wie etwa eines Bereichs, eines Projekts oder einer Abteilung, die Sie Verkaufs- oder Einkaufsbelegen zuweisen können, um die Kosten zu verteilen und den Transaktionsverlauf zu analysieren.;
+                                 ENU=View or edit dimensions, such as area, project, or department, that you can assign to sales and purchase documents to distribute costs and analyze transaction history.];
                       ApplicationArea=#Jobs;
                       Image=Dimensions;
                       OnAction=BEGIN
@@ -73,8 +80,8 @@
                       ShortCutKey=Shift+F7;
                       CaptionML=[DEU=Karte;
                                  ENU=Card];
-                      ToolTipML=[DEU=Zeigt detaillierte Informationen über den in der Buch.-Blattzeile verarbeiteten Datensatz an oder ändert sie.;
-                                 ENU=View or change detailed information about the record that is being processed on the journal line.];
+                      ToolTipML=[DEU=Zeigt detaillierte Informationen über den in der Belegzeile oder Buchungsblattzeile befindlichen Datensatz an oder ändert diese.;
+                                 ENU=View or change detailed information about the record on the document or journal line.];
                       ApplicationArea=#Jobs;
                       RunObject=Page 76;
                       RunPageLink=No.=FIELD(Resource No.);
@@ -115,7 +122,7 @@
                       ShortCutKey=F9;
                       CaptionML=[DEU=Bu&chen;
                                  ENU=P&ost];
-                      ToolTipML=[DEU=Schließt den Beleg oder das Buch.-Blatt durch Buchen der Beträge und Mengen auf den entsprechenden Konten in den Firmenbüchern ab.;
+                      ToolTipML=[DEU=Schließt den Beleg oder das Buch.-Blatt durch Buchen der Beträge und Mengen auf die entsprechenden Konten in den Firmenbüchern ab.;
                                  ENU=Finalize the document or journal by posting the amounts and quantities to the related accounts in your company books.];
                       ApplicationArea=#Jobs;
                       Promoted=Yes;
@@ -132,7 +139,7 @@
                       ShortCutKey=Shift+F9;
                       CaptionML=[DEU=Buchen und d&rucken;
                                  ENU=Post and &Print];
-                      ToolTipML=[DEU=Schließt den Beleg oder das Buch.-Blatt ab und bereitet das Drucken vor. Die Werte und Mengen werden auf den entsprechenden Konten gebucht. Ein Berichtanforderungsfenster wird geöffnet, in dem Sie angeben können, was auf dem Ausdruck enthalten sein soll.;
+                      ToolTipML=[DEU=Schließt den Beleg oder das Buch.-Blatt ab und bereitet das Drucken vor. Die Werte und Mengen werden auf die entsprechenden Konten gebucht. Ein Berichtanforderungsfenster wird geöffnet, in dem Sie angeben können, was auf dem Ausdruck enthalten sein soll.;
                                  ENU=Finalize and prepare to print the document or journal. The values and quantities are posted to the related accounts. A report request window where you can specify what to include on the print-out.];
                       ApplicationArea=#Jobs;
                       Promoted=Yes;
@@ -152,9 +159,9 @@
       { 11      ;2   ;Action    ;
                       Name=SuggestLinesFromTimeSheets;
                       Ellipsis=Yes;
-                      CaptionML=[DEU=Zeilen anhand von Arbeitszeittabellen vorschlagen;
+                      CaptionML=[DEU=Zeilen anhand von Arbeitszeitnachweisen vorschlagen;
                                  ENU=Suggest Lines from Time Sheets];
-                      ToolTipML=[DEU=Füllen Sie das Buch.-Blatt mit Zeilen aus, die in den Arbeitszeittabellen vorhanden sind.;
+                      ToolTipML=[DEU=Füllen Sie das Buch.-Blatt mit Zeilen aus, die in den Arbeitszeitnachweisen vorhanden sind.;
                                  ENU=Fill the journal with lines that exist in the time sheets.];
                       ApplicationArea=#Jobs;
                       Promoted=Yes;
@@ -165,6 +172,28 @@
                                BEGIN
                                  SuggestResJnlLines.SetResJnlLine(Rec);
                                  SuggestResJnlLines.RUNMODAL;
+                               END;
+                                }
+      { 15      ;1   ;ActionGroup;
+                      CaptionML=[DEU=Seite;
+                                 ENU=Page] }
+      { 13      ;2   ;Action    ;
+                      Name=EditInExcel;
+                      CaptionML=[DEU=In Excel bearbeiten;
+                                 ENU=Edit in Excel];
+                      ToolTipML=[DEU=Sendet die Daten im Buch.-Blatt zur Analyse oder Bearbeitung an eine Excel-Datei.;
+                                 ENU=Send the data in the journal to an Excel file for analysis or editing.];
+                      ApplicationArea=#Basic,#Suite;
+                      Promoted=Yes;
+                      Visible=IsSaasExcelAddinEnabled;
+                      PromotedIsBig=Yes;
+                      Image=Excel;
+                      PromotedCategory=Category4;
+                      PromotedOnly=Yes;
+                      OnAction=VAR
+                                 ODataUtility@1000 : Codeunit 6710;
+                               BEGIN
+                                 ODataUtility.EditJournalWorksheetInExcel(CurrPage.CAPTION,CurrPage.OBJECTID(FALSE),"Journal Batch Name","Journal Template Name");
                                END;
                                 }
     }
@@ -178,8 +207,8 @@
                 Lookup=Yes;
                 CaptionML=[DEU=Buch.-Blattname;
                            ENU=Batch Name];
-                ToolTipML=[DEU=Gibt den Namen des Buch.-Blattnamens an.;
-                           ENU=Specifies the name of the journal batch.];
+                ToolTipML=[DEU=Gibt den Namen des Buch.-Blattnamens an, eines personalisierten Buch.-Blattlayouts, auf dem die Erfassung basiert.;
+                           ENU=Specifies the name of the journal batch, a personalized journal layout, that the journal is based on.];
                 ApplicationArea=#Jobs;
                 SourceExpr=CurrentJnlBatchName;
                 OnValidate=BEGIN
@@ -204,8 +233,8 @@
                 SourceExpr="Posting Date" }
 
     { 53  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt das Datum des Belegs an, der als Grundlage für den Posten in der Ressourcen Buch.-Blattzeile dient.;
-                           ENU=Specifies the date on the document that provides the basis for the entry on the resource journal line.];
+                ToolTipML=[DEU=Gibt das Datum an, an dem der zugehörige Beleg erstellt wurde.;
+                           ENU=Specifies the date when the related document was created.];
                 ApplicationArea=#Jobs;
                 SourceExpr="Document Date";
                 Visible=FALSE }
@@ -223,8 +252,8 @@
                 SourceExpr="Document No." }
 
     { 59  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt eine externe Belegnummer an, die mit der Ressourcentransaktion in dieser Buch.-Blattzeile verknüpft ist.;
-                           ENU=Specifies an external document number that is related to the resource transaction on this journal line.];
+                ToolTipML=[DEU=Gibt eine Belegnummer an, die sich auf das vom Debitor bzw. Kreditor verwendete Nummerierungssystem bezieht.;
+                           ENU=Specifies a document number that refers to the customer's or vendor's numbering system.];
                 ApplicationArea=#Jobs;
                 SourceExpr="External Document No.";
                 Visible=FALSE }
@@ -258,15 +287,15 @@
                 SourceExpr=Description }
 
     { 30  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt den Code für die Shortcutdimension 1 an.;
-                           ENU=Specifies the code for Shortcut Dimension 1.];
+                ToolTipML=[DEU=Gibt den Code für Shortcutdimension 1 an (einer der zwei globalen Dimensionscodes, die Sie im Fenster "Finanzbuchhaltung Einrichtung" eingerichtet haben).;
+                           ENU=Specifies the code for Shortcut Dimension 1, which is one of two global dimension codes that you set up in the General Ledger Setup window.];
                 ApplicationArea=#Jobs;
                 SourceExpr="Shortcut Dimension 1 Code";
                 Visible=FALSE }
 
     { 32  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt den Code für die Shortcutdimension 2 an.;
-                           ENU=Specifies the code for Shortcut Dimension 2.];
+                ToolTipML=[DEU=Gibt den Code für Shortcutdimension 2 an (einer der zwei globalen Dimensionscodes, die Sie im Fenster "Finanzbuchhaltung Einrichtung" eingerichtet haben).;
+                           ENU=Specifies the code for Shortcut Dimension 2, which is one of two global dimension codes that you set up in the General Ledger Setup window.];
                 ApplicationArea=#Jobs;
                 SourceExpr="Shortcut Dimension 2 Code";
                 Visible=FALSE }
@@ -356,40 +385,40 @@
                 SourceExpr="Work Type Code" }
 
     { 55  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt die Geschäftsbuchungsgruppe an, die bei der Buchung des Postens in der Buch.-Blattzeile verwendet wird.;
-                           ENU=Specifies the general business posting group that will be used when you post the entry on the journal line.];
+                ToolTipML=[DEU=Gibt den Handelstyp des Kreditors oder Debitors an, um Transaktionen für diesen Geschäftspartner mit dem entsprechenden Sachkonto entsprechend der Buchungsmatrix Einrichtung zu verknüpfen.;
+                           ENU=Specifies the vendor's or customer's trade type to link transactions made for this business partner with the appropriate general ledger account according to the general posting setup.];
                 ApplicationArea=#Jobs;
                 SourceExpr="Gen. Bus. Posting Group";
                 Visible=FALSE }
 
     { 57  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt die Produktbuchungsgruppe an, die bei der Buchung des Postens in der Buch.-Blattzeile verwendet wird.;
-                           ENU=Specifies the general product posting group that will be used when you post the entry on the journal line.];
+                ToolTipML=[DEU=Gibt den Produkttyp des Artikels an, um Transaktionen für diesen Artikel mit dem entsprechenden Sachkonto entsprechend der Buchungsmatrix Einrichtung zu verknüpfen.;
+                           ENU=Specifies the item's product type to link transactions made for this item with the appropriate general ledger account according to the general posting setup.];
                 ApplicationArea=#Jobs;
                 SourceExpr="Gen. Prod. Posting Group";
                 Visible=FALSE }
 
     { 20  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt an, wie viele Einheiten Sie buchen möchten.;
-                           ENU=Specifies the quantity of units you intend to post.];
+                ToolTipML=[DEU=Gibt die Anzahl der Einheiten des Artikels oder der Ressource an, der oder die in der Zeile angegeben ist.;
+                           ENU=Specifies the number of units of the item or resource specified on the line.];
                 ApplicationArea=#Jobs;
                 SourceExpr=Quantity }
 
     { 18  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt an, wie die Ressource gemessen wird.;
-                           ENU=Specifies how the resource is measured.];
+                ToolTipML=[DEU=Gibt an, wie eine Einheit des Artikels oder der Ressource gemessen wird (z. B. Stück oder Stunden). Standardmäßig wird der Wert im Feld "Basiseinheitencode" auf der Artikel- oder Ressourcenkarte eingefügt.;
+                           ENU=Specifies how each unit of the item or resource is measured, such as in pieces or hours. By default, the value in the Base Unit of Measure field on the item or resource card is inserted.];
                 ApplicationArea=#Jobs;
                 SourceExpr="Unit of Measure Code" }
 
     { 51  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt den EK-Preis an. Als Vorgabewert wird der Betrag aus der Ressourcenkarte oder aus der Tabelle "Ressourcen-EK-Preis" abgerufen.;
-                           ENU=Specifies the direct unit cost. As a default value, the amount is retrieved from the resource card or Resource Cost table.];
+                ToolTipML=[DEU=Gibt den Einkaufspreis einer Einheit des gewählten Artikels oder der Ressource an.;
+                           ENU=Specifies the cost of one unit of the selected item or resource.];
                 ApplicationArea=#Jobs;
                 SourceExpr="Direct Unit Cost" }
 
     { 22  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt den Einstandspreis an.;
-                           ENU=Specifies the unit cost.];
+                ToolTipML=[DEU=Gibt den die Kosten einer Einheit des Artikels oder der Ressourcen in der Zeile an.;
+                           ENU=Specifies the cost of one unit of the item or resource on the line.];
                 ApplicationArea=#Jobs;
                 SourceExpr="Unit Cost" }
 
@@ -400,8 +429,8 @@
                 SourceExpr="Total Cost" }
 
     { 26  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt den VK-Preis an.;
-                           ENU=Specifies the unit price.];
+                ToolTipML=[DEU=Gibt den Preis einer Einheit des Artikels oder der Ressource an. Sie können einen Preis manuell eingeben oder ihn entsprechend dem Feld "VK-Preis/DB - Berechnung" auf der entsprechenden Karte eingeben lassen.;
+                           ENU=Specifies the price of one unit of the item or resource. You can enter a price manually or have it entered according to the Price/Profit Calculation field on the related card.];
                 ApplicationArea=#Jobs;
                 SourceExpr="Unit Price" }
 
@@ -412,28 +441,28 @@
                 SourceExpr="Total Price" }
 
     { 2   ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt den Ursachencode an, der in die Buch.-Blattzeilen eingegeben wurde.;
-                           ENU=Specifies the reason code that has been entered on the journal lines.];
+                ToolTipML=[DEU=Gibt den Ursachencode an, einen zusätzlichen Code, der Sie in die Lage versetzt, den Posten zu verfolgen.;
+                           ENU=Specifies the reason code, a supplementary source code that enables you to trace the entry.];
                 ApplicationArea=#Jobs;
                 SourceExpr="Reason Code";
                 Visible=FALSE }
 
     { 3   ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt die Nummer einer Arbeitszeittabelle an.;
+                ToolTipML=[DEU=Gibt die Nummer eines Arbeitszeitnachweises an.;
                            ENU=Specifies the number of a time sheet.];
                 ApplicationArea=#Jobs;
                 SourceExpr="Time Sheet No.";
                 Visible=FALSE }
 
     { 5   ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt die Zeilennummer für eine Arbeitszeittabelle an.;
+                ToolTipML=[DEU=Gibt die Zeilennummer für einen Arbeitszeitnachweis an.;
                            ENU=Specifies the line number for a time sheet.];
                 ApplicationArea=#Jobs;
                 SourceExpr="Time Sheet Line No.";
                 Visible=FALSE }
 
     { 7   ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt das Datum an, an dem eine Arbeitszeittabelle erstellt wurde.;
+                ToolTipML=[DEU=Gibt das Datum an, an dem ein Arbeitszeitnachweis erstellt wurde.;
                            ENU=Specifies the date when a time sheet is created.];
                 ApplicationArea=#Jobs;
                 SourceExpr="Time Sheet Date";
@@ -473,9 +502,11 @@
     VAR
       ResJnlManagement@1000 : Codeunit 270;
       ReportPrint@1001 : Codeunit 228;
+      ClientTypeManagement@1006 : Codeunit 4;
       CurrentJnlBatchName@1002 : Code[10];
       ResName@1003 : Text[50];
       ShortcutDimCode@1004 : ARRAY [8] OF Code[20];
+      IsSaasExcelAddinEnabled@1005 : Boolean;
 
     LOCAL PROCEDURE CurrentJnlBatchNameOnAfterVali@19002411();
     BEGIN

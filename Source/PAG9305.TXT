@@ -2,21 +2,20 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=26.09.17;
+    Date=21.12.17;
     Time=12:00:00;
-    Version List=NAVW110.00.00.18609,FN10.04,KS;
+    Version List=NAVW111.00.00.19846;
   }
   PROPERTIES
   {
     Editable=No;
     CaptionML=[DEU=Verkaufsaufträge;
                ENU=Sales Orders];
-    Description=FN CardPageID changed;
     SourceTable=Table36;
     SourceTableView=WHERE(Document Type=CONST(Order));
     DataCaptionFields=Sell-to Customer No.;
     PageType=List;
-    CardPageID=Fashion Sales Order;
+    CardPageID=Sales Order;
     RefreshOnActivate=Yes;
     PromotedActionCategoriesML=[DEU=Neu,Verarbeiten,Bericht,Genehmigung anfordern,Auftrag;
                                 ENU=New,Process,Report,Request Approval,Order];
@@ -38,6 +37,11 @@
                  IsOfficeAddin := OfficeMgt.IsAvailable;
 
                  CopySellToCustomerFilter;
+
+                 // Contextual Power BI FactBox: filtering available reports, setting context, loading Power BI related user settings
+                 CurrPage."Power BI Report FactBox".PAGE.SetNameFilter(CurrPage.CAPTION);
+                 CurrPage."Power BI Report FactBox".PAGE.SetContext(CurrPage.OBJECTID(FALSE));
+                 PowerBIVisible := SetPowerBIUserConfig.SetUserConfig(PowerBIUserConfiguration,CurrPage.OBJECTID(FALSE));
                END;
 
     OnFindRecord=BEGIN
@@ -54,16 +58,12 @@
                    EXIT(NewStepCount);
                  END;
 
-    OnAfterGetRecord=BEGIN
-                       // Fashion...
-                       NoAttention_G := Status = Status::Open;
-                       ShipDateStyle_G := SetShipDateStyle_FN;
-                       // ...Fashion
-                     END;
-
     OnAfterGetCurrRecord=BEGIN
                            SetControlVisibility;
                            CurrPage.IncomingDocAttachFactBox.PAGE.LoadDataFromRecord(Rec);
+
+                           // Contextual Power BI FactBox: send data to filter the report in the FactBox
+                           CurrPage."Power BI Report FactBox".PAGE.SetCurrentListSelection("No.",FALSE);
                          END;
 
     ActionList=ACTIONS
@@ -79,8 +79,8 @@
                       ShortCutKey=Shift+Ctrl+D;
                       CaptionML=[DEU=Dimensionen;
                                  ENU=Dimensions];
-                      ToolTipML=[DEU=Zeigt Dimensionen an oder bearbeitet sie, wie etwa einen Bereich, ein Projekt oder eine Abteilung, die Sie Verkaufs- oder Einkaufsbelegen zuweisen können, um die Kosten zu verteilen und den Transaktionsverlauf zu analysieren.;
-                                 ENU=View or edits dimensions, such as area, project, or department, that you can assign to sales and purchase documents to distribute costs and analyze transaction history.];
+                      ToolTipML=[DEU=Zeigt Dimensionen an oder bearbeitet Dimensionen, wie etwa eines Bereichs, eines Projekts oder einer Abteilung, die Sie Verkaufs- oder Einkaufsbelegen zuweisen können, um die Kosten zu verteilen und den Transaktionsverlauf zu analysieren.;
+                                 ENU=View or edit dimensions, such as area, project, or department, that you can assign to sales and purchase documents to distribute costs and analyze transaction history.];
                       ApplicationArea=#Suite;
                       Image=Dimensions;
                       OnAction=BEGIN
@@ -94,6 +94,7 @@
                                  ENU=Statistics];
                       ToolTipML=[DEU=Zeigt statistische Informationen für den Datensatz an, wie etwa den Wert der gebuchten Posten.;
                                  ENU=View statistical information, such as the value of posted entries, for the record.];
+                      ApplicationArea=#Advanced;
                       Promoted=Yes;
                       Image=Statistics;
                       PromotedCategory=Process;
@@ -113,17 +114,17 @@
                       PromotedCategory=Category5;
                       PromotedOnly=Yes;
                       OnAction=VAR
-                                 ApprovalEntries@1001 : Page 658;
+                                 WorkflowsEntriesBuffer@1000 : Record 832;
                                BEGIN
-                                 ApprovalEntries.Setfilters(DATABASE::"Sales Header","Document Type","No.");
-                                 ApprovalEntries.RUN;
+                                 WorkflowsEntriesBuffer.RunWorkflowEntriesPage(RECORDID,DATABASE::"Sales Header","Document Type","No.");
                                END;
                                 }
       { 1102601008;2 ;Action    ;
                       CaptionML=[DEU=Be&merkungen;
                                  ENU=Co&mments];
-                      ToolTipML=[DEU=Dient zum Anzeigen oder Hinzufügen von Notizen zum Verkaufsauftrag.;
-                                 ENU=View or add notes about the sales order.];
+                      ToolTipML=[DEU=Zeigen Sie Bemerkungen an, oder fügen Sie sie dem Datensatz hinzu.;
+                                 ENU=View or add comments for the record.];
+                      ApplicationArea=#Advanced;
                       RunObject=Page 67;
                       RunPageLink=Document Type=FIELD(Document Type),
                                   No.=FIELD(No.),
@@ -136,8 +137,8 @@
       { 1102601009;2 ;Action    ;
                       CaptionML=[DEU=L&ieferungen;
                                  ENU=S&hipments];
-                      ToolTipML=[DEU=Zeigt die Historie gebuchter Verkaufslieferungen an, die für den Beleg gebucht wurden.;
-                                 ENU=View the history of posted sales shipments that have been posted for the document.];
+                      ToolTipML=[DEU=Zeigt verknüpfte gebuchte Verkaufslieferungen an.;
+                                 ENU=View related posted sales shipments.];
                       ApplicationArea=#Basic,#Suite;
                       RunObject=Page 142;
                       RunPageView=SORTING(Order No.);
@@ -147,21 +148,20 @@
                       Name=PostedSalesInvoices;
                       CaptionML=[DEU=Rechnungen;
                                  ENU=Invoices];
-                      ToolTipML=[DEU=Zeigt die Historie gebuchter Verkaufsrechnungen an, die für den Beleg gebucht wurden.;
-                                 ENU=View the history of posted sales invoices that have been posted for the document.];
+                      ToolTipML=[DEU=Zeigt eine Liste laufender Verkaufsrechnungen für den Auftrag an.;
+                                 ENU=View a list of ongoing sales invoices for the order.];
                       ApplicationArea=#Basic,#Suite;
-                      Image=Invoice;
-                      OnAction=VAR
-                                 AvailabilityCalcMgt_LC@5079200 : Codeunit 5079201;
-                               BEGIN
-                                 // Fashion BEDAV LT 17.04.15
-                                 AvailabilityCalcMgt_LC.ShowSalesInvoicesFromOrder("No.");
-                               END;
-                                }
+                      RunObject=Page 143;
+                      RunPageView=SORTING(Order No.);
+                      RunPageLink=Order No.=FIELD(No.);
+                      Image=Invoice }
       { 1102601011;2 ;Action    ;
                       Name=PostedSalesPrepmtInvoices;
                       CaptionML=[DEU=&Vorauszahlungsrechnungen;
                                  ENU=Prepa&yment Invoices];
+                      ToolTipML=[DEU="Zeigt zugehörige gebuchte Verkaufsrechnungen an, die eine Vorauszahlung benötigen. ";
+                                 ENU="View related posted sales invoices that involve a prepayment. "];
+                      ApplicationArea=#Prepayments;
                       RunObject=Page 143;
                       RunPageView=SORTING(Prepayment Order No.);
                       RunPageLink=Prepayment Order No.=FIELD(No.);
@@ -169,15 +169,13 @@
       { 1102601012;2 ;Action    ;
                       CaptionML=[DEU=Vorauszahlungsgu&tschriften;
                                  ENU=Prepayment Credi&t Memos];
+                      ToolTipML=[DEU="Zeigt zugehörige gebuchte Verkaufsgutschriften an, die eine Vorauszahlung benötigen. ";
+                                 ENU="View related posted sales credit memos that involve a prepayment. "];
+                      ApplicationArea=#Prepayments;
                       RunObject=Page 144;
                       RunPageView=SORTING(Prepayment Order No.);
                       RunPageLink=Prepayment Order No.=FIELD(No.);
                       Image=PrepaymentCreditMemo }
-      { 5079201 ;2   ;Action    ;
-                      CaptionML=[DEU=Debitorenstrukturliste;
-                                 ENU=Customer Structure List];
-                      RunObject=Page 5407529;
-                      Image=Hierarchy }
       { 10      ;1   ;ActionGroup;
                       CaptionML=[DEU=Lager;
                                  ENU=Warehouse];
@@ -185,6 +183,9 @@
       { 1102601016;2 ;Action    ;
                       CaptionML=[DEU=Warenausgangszeilen;
                                  ENU=Whse. Shipment Lines];
+                      ToolTipML=[DEU=Zeigt laufende Lagerausgänge für den Beleg in erweiterten Lagerkonfigurationen an.;
+                                 ENU=View ongoing warehouse shipments for the document, in advanced warehouse configurations.];
+                      ApplicationArea=#Warehouse;
                       RunObject=Page 7341;
                       RunPageView=SORTING(Source Type,Source Subtype,Source No.,Source Line No.);
                       RunPageLink=Source Type=CONST(37),
@@ -194,6 +195,9 @@
       { 1102601017;2 ;Action    ;
                       CaptionML=[DEU=Lager&belegzeilen;
                                  ENU=In&vt. Put-away/Pick Lines];
+                      ToolTipML=[DEU=Zeigt Artikel an, die bei gebuchten Lagereinlagerungen oder Lagerkommissionierungen für den Umlagerungsauftrag ein- oder ausgehend sind.;
+                                 ENU=View items that are inbound or outbound on inventory put-away or inventory pick documents for the transfer order.];
+                      ApplicationArea=#Warehouse;
                       RunObject=Page 5774;
                       RunPageView=SORTING(Source Document,Source No.,Location Code);
                       RunPageLink=Source Document=CONST(Sales Order),
@@ -201,15 +205,15 @@
                       Image=PickLines }
       { 32      ;1   ;ActionGroup;
                       Name=ActionGroupCRM;
-                      CaptionML=[DEU=Dynamics CRM;
-                                 ENU=Dynamics CRM];
+                      CaptionML=[DEU=Dynamics 365 for Sales;
+                                 ENU=Dynamics 365 for Sales];
                       Visible=CRMIntegrationEnabled }
       { 31      ;2   ;Action    ;
                       Name=CRMGoToSalesOrderListInNAV;
                       CaptionML=[DEU=Auftragsliste;
                                  ENU=Sales Order List];
-                      ToolTipML=[DEU=Öffnet die Dynamics CRM-Auftragsliste in Dynamics NAV.;
-                                 ENU=Open the Dynamics CRM Sales Order List page in Dynamics NAV];
+                      ToolTipML=[DEU=Öffnet die Seite "Auftragsliste - Dynamics 365 for Sales" in Dynamics NAV;
+                                 ENU=Open the Sales Order List - Dynamics 365 for Sales page in Dynamics NAV];
                       ApplicationArea=#Basic,#Suite;
                       Visible=CRMIntegrationEnabled;
                       Enabled=CRMIntegrationEnabled;
@@ -231,6 +235,9 @@
                       ShortCutKey=Ctrl+F9;
                       CaptionML=[DEU=&Freigeben;
                                  ENU=Re&lease];
+                      ToolTipML=[DEU=Gibt den Beleg für die nächste Stufe der Verarbeitung frei. Wenn ein Beleg freigegeben wird, wird er in alle Verfügbarkeitsberechnungen ab dem erwarteten Eingangsdatum der Artikel einbezogen. Sie müssen den Beleg erneut öffnen, bevor Sie an Ihm Änderungen vornehmen können.;
+                                 ENU=Release the document to the next stage of processing. When a document is released, it will be included in all availability calculations from the expected receipt date of the items. You must reopen the document before you can make changes to it.];
+                      ApplicationArea=#Advanced;
                       Promoted=Yes;
                       Image=ReleaseDoc;
                       PromotedCategory=Process;
@@ -246,6 +253,7 @@
                                  ENU=Re&open];
                       ToolTipML=[DEU=Öffnet den Beleg erneut, um ihn nach der Genehmigung zu ändern. Genehmigte Belege haben den Status "Freigegeben" und müssen geöffnet werden, bevor sie geändert werden können.;
                                  ENU=Reopen the document to change it after it has been approved. Approved documents have the Released status and must be opened before they can be changed.];
+                      ApplicationArea=#Advanced;
                       Promoted=Yes;
                       Image=ReOpen;
                       PromotedCategory=Process;
@@ -262,6 +270,9 @@
       { 102     ;2   ;Action    ;
                       CaptionML=[DEU=Pla&nung;
                                  ENU=Pla&nning];
+                      ToolTipML=[DEU=Öffnet ein Werkzeug für die manuelle Planung, das den gesamten neuen Bedarf zusammen mit Informationen über die Verfügbarkeit und mit Vorschlägen für die Beschaffung anzeigt. Es stellt alle Daten und Werkzeuge bereit, die erforderlich sind, um den Bedarf aus Verkaufszeilen und Komponentenzeilen zu planen und direkt unterschiedliche Arten von Beschaffungsaufträgen zu erstellen.;
+                                 ENU=Open a tool for manual supply planning that displays all new demand along with availability information and suggestions for supply. It provides the visibility and tools needed to plan for demand from sales lines and component lines and then create different types of supply orders directly.];
+                      ApplicationArea=#Planning;
                       Image=Planning;
                       OnAction=VAR
                                  SalesOrderPlanningForm@1001 : Page 99000883;
@@ -274,6 +285,9 @@
                       AccessByPermission=TableData 99000880=R;
                       CaptionML=[DEU=Lie&ferterminzusagen;
                                  ENU=Order &Promising];
+                      ToolTipML=[DEU=Berechnet das Warenausgangs- und Lieferdatum auf Grundlage der bekannten und erwarteten Verfügbarkeitsdaten und sagt dem Debitor die Daten anschließend zu.;
+                                 ENU=Calculate the shipment and delivery dates based on the item's known and expected availability dates, and then promise the dates to the customer.];
+                      ApplicationArea=#Planning;
                       Image=OrderPromising;
                       OnAction=VAR
                                  OrderPromisingLine@1000 : TEMPORARY Record 99000880;
@@ -287,6 +301,9 @@
                       AccessByPermission=TableData 410=R;
                       CaptionML=[DEU=IC-Auftragsbestät. senden;
                                  ENU=Send IC Sales Order Cnfmn.];
+                      ToolTipML=[DEU=Den Beleg an den Intercompanyausgang oder direkt an den Intercompanypartner senden, sofern das automatische Senden von Transaktionen aktiviert ist.;
+                                 ENU=Send the document to the intercompany outbox or directly to the intercompany partner if automatic transaction sending is enabled.];
+                      ApplicationArea=#Intercompany;
                       Image=IntercompanyOrder;
                       OnAction=VAR
                                  ICInOutboxMgt@1000 : Codeunit 427;
@@ -303,10 +320,11 @@
                       Name=SendApprovalRequest;
                       CaptionML=[DEU=&Genehmigungsanforderung senden;
                                  ENU=Send A&pproval Request];
-                      ToolTipML=[DEU=Sendet eine Genehmigungsanforderung.;
-                                 ENU=Send an approval request.];
+                      ToolTipML=[DEU=Fordert eine Genehmigung für den Beleg an.;
+                                 ENU=Request approval of the document.];
+                      ApplicationArea=#Advanced;
                       Promoted=Yes;
-                      Enabled=NOT OpenApprovalEntriesExist;
+                      Enabled=NOT OpenApprovalEntriesExist AND CanRequestApprovalForFlow;
                       PromotedIsBig=Yes;
                       Image=SendApprovalRequest;
                       PromotedCategory=Category4;
@@ -324,16 +342,19 @@
                                  ENU=Cancel Approval Re&quest];
                       ToolTipML=[DEU=Storniert die Genehmigungsanforderung.;
                                  ENU=Cancel the approval request.];
+                      ApplicationArea=#Advanced;
                       Promoted=Yes;
-                      Enabled=CanCancelApprovalForRecord;
+                      Enabled=CanCancelApprovalForRecord OR CanCancelApprovalForFlow;
                       PromotedIsBig=Yes;
                       Image=CancelApprovalRequest;
                       PromotedCategory=Category4;
                       PromotedOnly=Yes;
                       OnAction=VAR
                                  ApprovalsMgmt@1001 : Codeunit 1535;
+                                 WorkflowWebhookManagement@1000 : Codeunit 1543;
                                BEGIN
                                  ApprovalsMgmt.OnCancelSalesApprovalRequest(Rec);
+                                 WorkflowWebhookManagement.FindAndCancel(RECORDID);
                                END;
                                 }
       { 3       ;1   ;ActionGroup;
@@ -345,6 +366,9 @@
                       Ellipsis=Yes;
                       CaptionML=[DEU=La&gerbelege erstellen;
                                  ENU=Create Inventor&y Put-away/Pick];
+                      ToolTipML=[DEU=Erstellt eine Lagereinlagerung oder Lagerkommissionierung, um Artikel auf dem Beleg gemäß der grundlegenden Lagerkonfiguration zu bewegen, was keine Wareneingangs- oder Warenausgangsbelege erfordert.;
+                                 ENU=Create an inventory put-away or inventory pick to handle items on the document according to a basic warehouse configuration that does not require warehouse receipt or shipment documents.];
+                      ApplicationArea=#Warehouse;
                       Image=CreatePutawayPick;
                       OnAction=BEGIN
                                  CreateInvtPutAwayPick;
@@ -357,6 +381,9 @@
                       AccessByPermission=TableData 7320=R;
                       CaptionML=[DEU=&Warenausgang erstellen;
                                  ENU=Create &Whse. Shipment];
+                      ToolTipML=[DEU=Erstellt einen Warenausgang, um einen Entnahme- und Versendungsprozess gemäß einer erweiterten Lagerkonfiguration zu starten.;
+                                 ENU=Create a warehouse shipment to start a pick a ship process according to an advanced warehouse configuration.];
+                      ApplicationArea=#Warehouse;
                       Image=NewShipment;
                       OnAction=VAR
                                  GetSourceDocOutbound@1001 : Codeunit 5752;
@@ -377,14 +404,28 @@
                       Ellipsis=Yes;
                       CaptionML=[DEU=Bu&chen;
                                  ENU=P&ost];
-                      ToolTipML=[DEU=Schließt den Beleg oder das Buch.-Blatt durch Buchen der Beträge und Mengen auf den entsprechenden Konten in den Firmenbüchern ab.;
+                      ToolTipML=[DEU=Schließt den Beleg oder das Buch.-Blatt durch Buchen der Beträge und Mengen auf die entsprechenden Konten in den Firmenbüchern ab.;
                                  ENU=Finalize the document or journal by posting the amounts and quantities to the related accounts in your company books.];
+                      ApplicationArea=#Advanced;
                       Promoted=Yes;
                       PromotedIsBig=Yes;
                       Image=PostOrder;
                       PromotedCategory=Process;
-                      OnAction=BEGIN
-                                 Post(CODEUNIT::"Sales-Post (Yes/No)");
+                      OnAction=VAR
+                                 SalesHeader@1003 : Record 36;
+                                 SalesBatchPostMgt@1002 : Codeunit 1371;
+                                 BatchProcessingMgt@1001 : Codeunit 1380;
+                                 BatchPostParameterTypes@1000 : Codeunit 1370;
+                               BEGIN
+                                 CurrPage.SETSELECTIONFILTER(SalesHeader);
+                                 IF SalesHeader.COUNT > 1 THEN BEGIN
+                                   BatchProcessingMgt.AddParameter(BatchPostParameterTypes.Invoice,TRUE);
+                                   BatchProcessingMgt.AddParameter(BatchPostParameterTypes.Ship,TRUE);
+
+                                   SalesBatchPostMgt.SetBatchProcessor(BatchProcessingMgt);
+                                   SalesBatchPostMgt.RunWithUI(SalesHeader,COUNT,ReadyToPostQst);
+                                 END ELSE
+                                   Post(CODEUNIT::"Sales-Post (Yes/No)");
                                END;
                                 }
       { 25      ;2   ;Action    ;
@@ -394,6 +435,7 @@
                                  ENU=Post and Send];
                       ToolTipML=[DEU=Schließt den Beleg ab und bereitet das Senden des Belegs entsprechend dem Sendeprofil des Debitors vor, z. B. an eine E-Mail angehängt. Das Fenster "Beleg senden an" wird geöffnet, in dem Sie ein Sendeprofil bestätigen oder auswählen können.;
                                  ENU=Finalize and prepare to send the document according to the customer's sending profile, such as attached to an email. The Send document to window opens where you can confirm or select a sending profile.];
+                      ApplicationArea=#Advanced;
                       Promoted=Yes;
                       PromotedIsBig=Yes;
                       Image=PostMail;
@@ -408,6 +450,7 @@
                                  ENU=Test Report];
                       ToolTipML=[DEU=Zeigt einen Testbericht an, damit Sie mögliche Fehler vor dem Buchen des Buch.-Blatts oder Belegs finden und korrigieren können.;
                                  ENU=View a test report so that you can find and correct any errors before you perform the actual posting of the journal or document.];
+                      ApplicationArea=#Advanced;
                       Image=TestReport;
                       OnAction=BEGIN
                                  ReportPrint.PrintSalesHeader(Rec);
@@ -417,6 +460,9 @@
                       Ellipsis=Yes;
                       CaptionML=[DEU=&Stapelbuchen;
                                  ENU=Post &Batch];
+                      ToolTipML=[DEU=Bucht mehrere Belege gleichzeitig. Ein Berichtanforderungsfenster wird geöffnet, in dem Sie angeben können, welche Belege gebucht werden sollen.;
+                                 ENU=Post several documents at once. A report request window opens where you can specify which documents to post.];
+                      ApplicationArea=#Advanced;
                       Promoted=Yes;
                       Image=PostBatch;
                       PromotedCategory=Process;
@@ -442,6 +488,7 @@
                                  ENU=Preview Posting];
                       ToolTipML=[DEU=Prüft die verschiedenen Postenarten, die beim Buchen des Belegs oder Buch.-Blatts erstellt werden.;
                                  ENU=Review the different types of entries that will be created when you post the document or journal.];
+                      ApplicationArea=#Advanced;
                       Image=ViewPostedOrder;
                       OnAction=BEGIN
                                  ShowPreview
@@ -455,6 +502,9 @@
                       Ellipsis=Yes;
                       CaptionML=[DEU=Arbeitsschein;
                                  ENU=Work Order];
+                      ToolTipML=[DEU=Bereitet darauf vor, tatsächliche Artikelmengen oder Zeiten in Verbindung mit dem Verkaufsauftrag zu erfassen. Der Beleg kann beispielsweise von Mitarbeitern verwendet werden, die beliebige Verarbeitungstätigkeiten im Zusammenhang mit dem Verkaufsauftrag ausführen. Der Beleg kann zur weiteren Verarbeitung der Verkaufszeilendaten nach Excel exportiert werden.;
+                                 ENU=Prepare to registers actual item quantities or time used in connection with the sales order. For example, the document can be used by staff who perform any kind of processing work in connection with the sales order. It can also be exported to Excel if you need to process the sales line data further.];
+                      ApplicationArea=#Advanced;
                       Image=Print;
                       OnAction=BEGIN
                                  DocPrint.PrintSalesOrder(Rec,Usage::"Work Order");
@@ -463,6 +513,9 @@
       { 7       ;2   ;Action    ;
                       CaptionML=[DEU=Kommissionieranweisung;
                                  ENU=Pick Instruction];
+                      ToolTipML=[DEU=Druckt eine Kommissionierliste, die anzeigt, welche Artikel für den Verkaufsauftrag zu kommissionieren und auszuliefern sind. Wenn ein Artikel nach Auftrag montiert wird, enthält der Bericht Zeilen für die Montagekomponenten, die kommissioniert werden müssen. Verwenden Sie diesen Bericht als Kommissionieranweisung für Mitarbeiter, die für das Kommissionieren von Verkaufsartikeln oder die Montage von Komponenten für den Verkaufsauftrag zuständig sind.;
+                                 ENU=Print a picking list that shows which items to pick and ship for the sales order. If an item is assembled to order, then the report includes rows for the assembly components that must be picked. Use this report as a pick instruction to employees in charge of picking sales items or assembly components for the sales order.];
+                      ApplicationArea=#Warehouse;
                       Image=Print;
                       OnAction=BEGIN
                                  DocPrint.PrintSalesOrder(Rec,Usage::"Pick Instruction");
@@ -478,6 +531,7 @@
                                  ENU=Email Confirmation];
                       ToolTipML=[DEU=Sendet eine Auftragsbestätigung per E-Mail. Das Fenster "E-Mail senden" wird mit bereits eingetragener E-Mail-Adresse des Debitors geöffnet, sodass Sie vor dem Senden der E-Mail Informationen hinzufügen oder ändern können;
                                  ENU=Send an order confirmation by email. The Send Email window opens prefilled for the customer so you can add or change information before you send the email.];
+                      ApplicationArea=#Advanced;
                       Image=Email;
                       OnAction=BEGIN
                                  DocPrint.EmailSalesHeader(Rec);
@@ -489,6 +543,7 @@
                                  ENU=Print Confirmation];
                       ToolTipML=[DEU=Druckt eine Auftragsbestätigung. Ein Berichtanforderungsfenster wird geöffnet, in dem Sie angeben können, was auf dem Ausdruck enthalten sein soll.;
                                  ENU=Print an order confirmation. A report request window opens where you can specify what to include on the print-out.];
+                      ApplicationArea=#Advanced;
                       Promoted=Yes;
                       Visible=NOT IsOfficeAddin;
                       Image=Print;
@@ -497,11 +552,34 @@
                                  DocPrint.PrintSalesOrder(Rec,Usage::"Order Confirmation");
                                END;
                                 }
+      { 40      ;1   ;ActionGroup;
+                      CaptionML=[DEU=Bildschirm;
+                                 ENU=Display] }
+      { 38      ;2   ;Action    ;
+                      Name=ReportFactBoxVisibility;
+                      CaptionML=[DEU=Power BI-Berichte anzeigen/ausblenden;
+                                 ENU=Show/Hide Power BI Reports];
+                      ToolTipML=[DEU=Wählt aus, ob die Power BI-Infobox angezeigt wird oder nicht.;
+                                 ENU=Select if the Power BI FactBox is visible or not.];
+                      ApplicationArea=#Basic,#Suite;
+                      Image=Report;
+                      OnAction=BEGIN
+                                 IF PowerBIVisible THEN
+                                   PowerBIVisible := FALSE
+                                 ELSE
+                                   PowerBIVisible := TRUE;
+                                 // save visibility value into the table
+                                 CurrPage."Power BI Report FactBox".PAGE.SetFactBoxVisibility(PowerBIVisible);
+                               END;
+                                }
       { 1900000006;0 ;ActionContainer;
                       ActionContainerType=Reports }
       { 1904702706;1 ;Action    ;
                       CaptionML=[DEU=Verk.-Reserv.-Verfügbarkeit;
                                  ENU=Sales Reservation Avail.];
+                      ToolTipML=[DEU=Zeigen Sie einen Überblick über die Verfügbarkeit von Artikeln zur Lieferung in Verkaufsbelegen an, gefiltert nach Lieferstatus, drucken oder speichern Sie ihn.;
+                                 ENU=View, print, or save an overview of availability of items for shipment on sales documents, filtered on shipment status.];
+                      ApplicationArea=#Advanced;
                       RunObject=Report 209;
                       Promoted=Yes;
                       Image=Report;
@@ -517,134 +595,117 @@
                 GroupType=Repeater }
 
     { 2   ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt die Nummer des Verkaufsbelegs an.;
-                           ENU=Specifies the number of the sales document.];
+                ToolTipML=[DEU=Gibt die Nummer des beteiligten Postens oder Datensatz entsprechend der festgelegten Nummernserie an.;
+                           ENU=Specifies the number of the involved entry or record, according to the specified number series.];
                 ApplicationArea=#Basic,#Suite;
-                SourceExpr="No.";
-                Style=Attention;
-                StyleExpr=NoAttention_G }
-
-    { 5079248;2;Field     ;
-                SourceExpr="Prices Including VAT" }
-
-    { 5079247;2;Field     ;
-                SourceExpr="Substitute Order" }
-
-    { 1102601029;2;Field  ;
-                ToolTipML=[DEU=Gibt an, ob der Beleg offen ist, noch genehmigt werden muss, für die Vorauszahlung fakturiert oder zur Weiterbearbeitung freigegeben wurde.;
-                           ENU=Specifies whether the document is open, waiting to be approved, has been invoiced for prepayment, or has been released to the next stage of processing.];
-                SourceExpr=Status }
-
-    { 5079245;2;Field     ;
-                SourceExpr="Attached to Block Order No." }
+                SourceExpr="No." }
 
     { 4   ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt die Nummer des Debitors an, der die Produkte erhält und standardmäßig fakturiert wird.;
-                           ENU=Specifies the number of the customer who will receive the products and be billed by default.];
+                ToolTipML=[DEU=Gibt die Nummer des Debitors an.;
+                           ENU=Specifies the number of the customer.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Sell-to Customer No." }
 
     { 6   ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt den Namen des Debitors an, der die Produkte erhält und standardmäßig fakturiert wird.;
-                           ENU=Specifies the name of the customer who will receive the products and be billed by default.];
+                ToolTipML=[DEU=Gibt den Namen des Debitors an.;
+                           ENU=Specifies the name of the customer.];
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr="Sell-to Customer Name" }
 
-    { 5079242;2;Field     ;
-                SourceExpr="Order Season" }
-
-    { 5079241;2;Field     ;
-                SourceExpr="Order Type (variable)" }
-
-    { 5079240;2;Field     ;
-                SourceExpr="Order Date" }
-
-    { 1102601031;2;Field  ;
-                ToolTipML=[DEU=Gibt das Datum an, an dem Artikel auf dem Verkaufsbeleg voraussichtlich geliefert werden.;
-                           ENU=Specifies the date you expect to ship items on the sales document.];
-                SourceExpr="Shipment Date";
-                StyleExpr=ShipDateStyle_G }
-
     { 17  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt die Nummer an, die der Debitor im eigenen System verwendet, um auf diesen Verkaufsbeleg zu verweisen.;
-                           ENU=Specifies the number that the customer uses in their own system to refer to this sales document.];
+                ToolTipML=[DEU=Gibt eine Belegnummer an, die sich auf das vom Debitor bzw. Kreditor verwendete Nummerierungssystem bezieht.;
+                           ENU=Specifies a document number that refers to the customer's or vendor's numbering system.];
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr="External Document No." }
 
     { 33  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt die Postleitzahl der Adresse an.;
-                           ENU=Specifies the postal code of the address.];
+                ToolTipML=[DEU=Gibt die Postleitzahl der Hauptadresse des Debitors an.;
+                           ENU=Specifies the postal code of the customer's main address.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Sell-to Post Code";
                 Visible=FALSE }
 
     { 29  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt den Länder-/Regionscode der Adresse an.;
-                           ENU=Specifies the country/region code of the address.];
+                ToolTipML=[DEU=Gibt den Länder-/Regionscode der Hauptadresse des Debitors an.;
+                           ENU=Specifies the country/region code of the customer's main address.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Sell-to Country/Region Code";
                 Visible=FALSE }
 
     { 41  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt den Namen der Kontaktperson beim Debitor an.;
-                           ENU=Specifies the name of the person to contact at the customer.];
+                ToolTipML=[DEU=Gibt den Namen der Kontaktperson an der Hauptadresse des Debitors an.;
+                           ENU=Specifies the name of the contact person at the customer's main address.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Sell-to Contact";
                 Visible=FALSE }
 
     { 13  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt den Debitor an, an den Sie die Verkaufsrechnung senden, wenn dies nicht der Debitor ist, an den verkauft wird.;
-                           ENU=Specifies the customer to whom you will send the sales invoice when this customer is different from the sell-to customer.];
+                ToolTipML=[DEU=Gibt die Nummer des Debitors an, an den Sie die Rechnung oder Gutschrift senden oder gesendet haben.;
+                           ENU=Specifies the number of the customer that you send or sent the invoice or credit memo to.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Bill-to Customer No.";
                 Visible=FALSE }
 
     { 15  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt den Debitor an, an den Sie die Verkaufsrechnung senden, wenn dies nicht der Debitor ist, an den Sie verkaufen.;
-                           ENU=Specifies the customer to whom you will send the sales invoice, when different from the customer that you are selling to.];
+                ToolTipML=[DEU=Gibt den Namen des Debitors an, an den Sie die Rechnung oder Gutschrift senden oder gesendet haben.;
+                           ENU=Specifies the name of the customer that you send or sent the invoice or credit memo to.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Bill-to Name";
                 Visible=FALSE }
 
     { 39  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt die Postleitzahl der Adresse an.;
-                           ENU=Specifies the postal code of the address.];
+                ToolTipML=[DEU=Gibt die PLZ der Rechnungsadresse des Debitors an.;
+                           ENU=Specifies the postal code of the customer's billing address.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Bill-to Post Code";
                 Visible=FALSE }
 
     { 35  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt den Länder-/Regionscode der Adresse an.;
-                           ENU=Specifies the country/region code of the address.];
+                ToolTipML=[DEU=Gibt den Länder-/Regionscode der Rechnungsadresse des Debitors an.;
+                           ENU=Specifies the country/region code of the customer's billing address.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Bill-to Country/Region Code";
                 Visible=FALSE }
 
     { 159 ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt den Namen der Kontaktperson beim Debitor an, an die Sie die Rechnung senden.;
-                           ENU=Specifies the name of the person you should contact at the customer who you are sending the invoice to.];
+                ToolTipML=[DEU=Gibt den Namen der Kontaktperson des Debitors an der Rechnungsadresse an.;
+                           ENU=Specifies the name of the contact person at the customer's billing address.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Bill-to Contact";
                 Visible=FALSE }
 
     { 155 ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt den Code für eine andere Lieferadresse als die eigene Adresse des Debitors an, die standardmäßig eingegeben wird.;
-                           ENU=Specifies the code for another shipment address than the customer's own address, which is entered by default.];
+                ToolTipML=[DEU=Gibt einen Code für eine alternative Lieferadresse an, um zu einer anderen Adresse als der automatisch eingegebenen zu liefern. Dieses Feld wird auch im Falle von Direktlieferungen verwendet.;
+                           ENU=Specifies a code for an alternate shipment address if you want to ship to another address than the one that has been entered automatically. This field is also used in case of drop shipment.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Ship-to Code";
                 Visible=FALSE }
 
     { 153 ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt den Namen an, an den die Produkte im Verkaufsbeleg geliefert werden.;
-                           ENU=Specifies the name that products on the sales document will be shipped to.];
+                ToolTipML=[DEU=Gibt den Namen des Debitors an der Adresse an, an den die Artikel geliefert werden.;
+                           ENU=Specifies the name of the customer at the address that the items are shipped to.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Ship-to Name";
                 Visible=FALSE }
 
     { 27  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt die Postleitzahl der Adresse an.;
-                           ENU=Specifies the postal code of the address.];
+                ToolTipML=[DEU=Gibt die Postleitzahl der Lieferadresse für die Artikel an.;
+                           ENU=Specifies the postal code of the address that the items are shipped to.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Ship-to Post Code";
                 Visible=FALSE }
 
     { 23  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt den Länder-/Regionscode der Adresse an.;
-                           ENU=Specifies the country/region code of the address.];
+                ToolTipML=[DEU=Gibt den Länder-/Regionscode der Lieferadresse für die Artikel an.;
+                           ENU=Specifies the country/region code of the address that the items are shipped to.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Ship-to Country/Region Code";
                 Visible=FALSE }
 
     { 143 ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt den Namen der Kontaktperson an der Adresse an, an die Produkte geliefert werden.;
-                           ENU=Specifies the name of the contact person at the address that products will be shipped to.];
+                ToolTipML=[DEU=Gibt den Namen der Kontaktperson an der Adresse an, an die die Artikel geliefert werden.;
+                           ENU=Specifies the name of the contact person at the address that the items are shipped to.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Ship-to Contact";
                 Visible=FALSE }
 
@@ -656,15 +717,15 @@
                 Visible=FALSE }
 
     { 121 ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt den Code für die Shortcutdimension 1 an.;
-                           ENU=Specifies the code for Shortcut Dimension 1.];
+                ToolTipML=[DEU=Gibt den Code für Shortcutdimension 1 an (einer der zwei globalen Dimensionscodes, die Sie im Fenster "Finanzbuchhaltung Einrichtung" eingerichtet haben).;
+                           ENU=Specifies the code for Shortcut Dimension 1, which is one of two global dimension codes that you set up in the General Ledger Setup window.];
                 ApplicationArea=#Suite;
                 SourceExpr="Shortcut Dimension 1 Code";
                 Visible=FALSE }
 
     { 119 ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt den Code für die Shortcutdimension 2 an.;
-                           ENU=Specifies the code for Shortcut Dimension 2.];
+                ToolTipML=[DEU=Gibt den Code für Shortcutdimension 2 an (einer der zwei globalen Dimensionscodes, die Sie im Fenster "Finanzbuchhaltung Einrichtung" eingerichtet haben).;
+                           ENU=Specifies the code for Shortcut Dimension 2, which is one of two global dimension codes that you set up in the General Ledger Setup window.];
                 ApplicationArea=#Suite;
                 SourceExpr="Shortcut Dimension 2 Code";
                 Visible=FALSE }
@@ -672,6 +733,7 @@
     { 123 ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Lagerort an, von dem Lagerartikel an den Debitor im Verkaufsbeleg standardmäßig geliefert werden sollen.;
                            ENU=Specifies the location from where inventory items to the customer on the sales document are to be shipped by default.];
+                ApplicationArea=#Location;
                 SourceExpr="Location Code" }
 
     { 99  ;2   ;Field     ;
@@ -681,79 +743,22 @@
                 SourceExpr="Salesperson Code";
                 Visible=FALSE }
 
-    { 5079217;2;Field     ;
-                SourceExpr="Agent No." }
-
     { 21  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die ID des Benutzers an, der für den Beleg verantwortlich ist.;
                            ENU=Specifies the ID of the user who is responsible for the document.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Assigned User ID" }
 
     { 11  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Währung von Beträgen im Verkaufsbeleg an.;
                            ENU=Specifies the currency of amounts on the sales document.];
                 ApplicationArea=#Suite;
-                SourceExpr="Currency Code" }
-
-    { 5079213;2;Field     ;
-                SourceExpr="Order Quantity" }
-
-    { 28  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt die Summe der Beträge im Feld "Zeilenbetrag" in den Auftragszeilen an.;
-                           ENU=Specifies the sum of amounts in the Line Amount field on the sales order lines.];
-                ApplicationArea=#Basic,#Suite;
-                SourceExpr=Amount }
-
-    { 30  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt die Gesamtsumme der Beträge aller Betragsfelder der Bestellung in der Währung der Bestellung an. Im Betrag ist die MwSt. enthalten.;
-                           ENU=Specifies the total of the amounts in all the amount fields on the order, in the currency of the order. The amount includes VAT.];
-                ApplicationArea=#Basic,#Suite;
-                SourceExpr="Amount Including VAT" }
-
-    { 5079210;2;Field     ;
-                SourceExpr="Outstanding Order Quantity" }
-
-    { 5079209;2;Field     ;
-                BlankZero=Yes;
-                SourceExpr="Net Outstanding Order Amount" }
-
-    { 5079208;2;Field     ;
-                SourceExpr="Block Order" }
-
-    { 1102601039;2;Field  ;
-                ToolTipML=[DEU=Gibt eine Formel an, die das Fälligkeitsdatum, das Skontodatum und den Skontobetrag auf dem Verkaufsbeleg berechnet.;
-                           ENU=Specifies a formula that calculates the payment due date, payment discount date, and payment discount amount on the sales document.];
-                ApplicationArea=#Basic,#Suite;
-                SourceExpr="Payment Terms Code" }
-
-    { 5079206;2;Field     ;
-                SourceExpr="Payment Method Code" }
-
-    { 1102601054;2;Field  ;
-                ToolTipML=[DEU=Gibt den Skontosatz an, der gewährt wird, wenn der Debitor am oder bis zum im Feld "Skontodatum" eingegebenen Datum bezahlt. Der Skontosatz wird im Feld "Zlg.-Bedingungscode" angegeben.;
-                           ENU=Specifies the payment discount percentage that is granted if the customer pays on or before the date entered in the Pmt. Discount Date field. The discount percentage is specified in the Payment Terms Code field.];
-                ApplicationArea=#Basic,#Suite;
-                SourceExpr="Payment Discount %";
+                SourceExpr="Currency Code";
                 Visible=FALSE }
 
-    { 1102601035;2;Field  ;
-                ToolTipML=[DEU=Gibt an, wie Artikel im Verkaufsbeleg an den Debitor ausgeliefert werden.;
-                           ENU=Specifies how items on the sales document are shipped to the customer.];
-                ApplicationArea=#Basic,#Suite;
-                SourceExpr="Shipment Method Code" }
-
-    { 1102601033;2;Field  ;
-                ToolTipML=[DEU=Gibt an, welcher Zusteller verwendet wird, um die Artikel im Verkaufsbeleg zum Debitor zu transportieren.;
-                           ENU=Specifies which shipping agent is used to transport the items on the sales document to the customer.];
-                ApplicationArea=#Suite;
-                SourceExpr="Shipping Agent Code" }
-
-    { 5079200;2;Field     ;
-                SourceExpr="Collective Delivery" }
-
     { 1102601025;2;Field  ;
-                ToolTipML=[DEU=Gibt das Datum an, an dem Sie den Verkaufsbeleg erstellt haben.;
-                           ENU=Specifies the date on which you created the sales document.];
+                ToolTipML=[DEU=Gibt das Datum an, an dem der zugehörige Beleg erstellt wurde.;
+                           ENU=Specifies the date when the related document was created.];
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr="Document Date" }
 
@@ -767,7 +772,21 @@
     { 1102601005;2;Field  ;
                 ToolTipML=[DEU=Gibt die Kampagnennummer an, mit der der Beleg verknüpft ist.;
                            ENU=Specifies the campaign number the document is linked to.];
+                ApplicationArea=#RelationshipMgmt;
                 SourceExpr="Campaign No.";
+                Visible=FALSE }
+
+    { 1102601029;2;Field  ;
+                ToolTipML=[DEU=Gibt an, ob der Beleg offen ist, noch genehmigt werden muss, für die Vorauszahlung fakturiert oder zur Weiterbearbeitung freigegeben wurde.;
+                           ENU=Specifies whether the document is open, waiting to be approved, has been invoiced for prepayment, or has been released to the next stage of processing.];
+                ApplicationArea=#Advanced;
+                SourceExpr=Status }
+
+    { 1102601039;2;Field  ;
+                ToolTipML=[DEU=Gibt eine Formel an, die das Fälligkeitsdatum, das Skontodatum und den Skontobetrag berechnet.;
+                           ENU=Specifies a formula that calculates the payment due date, payment discount date, and payment discount amount.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Payment Terms Code";
                 Visible=FALSE }
 
     { 1102601041;2;Field  ;
@@ -777,9 +796,30 @@
                 SourceExpr="Due Date";
                 Visible=FALSE }
 
+    { 1102601054;2;Field  ;
+                ToolTipML=[DEU=Gibt den Skontosatz an, der gewährt wird, wenn der Debitor am oder bis zum im Feld "Skontodatum" eingegebenen Datum bezahlt. Der Skontosatz wird im Feld "Zlg.-Bedingungscode" angegeben.;
+                           ENU=Specifies the payment discount percentage that is granted if the customer pays on or before the date entered in the Pmt. Discount Date field. The discount percentage is specified in the Payment Terms Code field.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Payment Discount %";
+                Visible=FALSE }
+
+    { 1102601035;2;Field  ;
+                ToolTipML=[DEU=Gibt die Lieferbedingungen der zugehörigen Lieferung an, z. B. "Frei an Bord" (FOB).;
+                           ENU=Specifies the delivery conditions of the related shipment, such as free on board (FOB).];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Shipment Method Code";
+                Visible=FALSE }
+
+    { 1102601033;2;Field  ;
+                ToolTipML=[DEU=Gibt den Code des Zustellers an, der diese Artikel befördert.;
+                           ENU=Specifies the code for the shipping agent who is transporting the items.];
+                ApplicationArea=#Suite;
+                SourceExpr="Shipping Agent Code";
+                Visible=FALSE }
+
     { 14  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt an, welche Zustellertransportart verwendet wird, um die Artikel im Verkaufsbeleg zum Debitor zu transportieren.;
-                           ENU=Specifies which shipping agent service is used to transport the items on the sales document to the customer.];
+                ToolTipML=[DEU=Gibt den Code für den Service an, wie etwa 24 St.-Lieferung, den der Zusteller anbietet.;
+                           ENU=Specifies the code for the service, such as a one-day delivery, that is offered by the shipping agent.];
                 ApplicationArea=#Suite;
                 SourceExpr="Shipping Agent Service Code";
                 Visible=FALSE }
@@ -791,9 +831,17 @@
                 SourceExpr="Package Tracking No.";
                 Visible=FALSE }
 
+    { 1102601031;2;Field  ;
+                ToolTipML=[DEU=Gibt an, wann die Artikel auf dem Beleg geliefert werden oder geliefert wurden. Ein Lieferdatum wird normalerweise über das gewünschte Datum plus der Beschaffungszeit berechnet.;
+                           ENU=Specifies when items on the document are shipped or were shipped. A shipment date is usually calculated from a requested delivery date plus lead time.];
+                ApplicationArea=#Advanced;
+                SourceExpr="Shipment Date";
+                Visible=FALSE }
+
     { 1102601037;2;Field  ;
                 ToolTipML=[DEU=Gibt an, ob der Debitor Teillieferungen von Aufträgen akzeptiert.;
                            ENU=Specifies if the customer accepts partial shipment of orders.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Shipping Advice";
                 Visible=FALSE }
 
@@ -810,8 +858,41 @@
                 SourceExpr="Job Queue Status";
                 Visible=JobQueueActive }
 
+    { 34  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Summe in MW für Artikel an, die geliefert, aber noch nicht fakturiert wurden. Der Betrag wird folgendermaßen berechnet: Betrag inkl. MwSt. x Lief. nicht fakt. Menge / Menge.;
+                           ENU=Specifies the sum, in LCY, for items that have been shipped but not yet been invoiced. The amount is calculated as Amount Including VAT x Qty. Shipped Not Invoiced / Quantity.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Amt. Ship. Not Inv. (LCY) Base" }
+
+    { 36  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Summe in MW für Artikel an, die geliefert, aber noch nicht fakturiert wurden. Der Betrag wird folgendermaßen berechnet: Betrag inkl. MwSt. x Lief. nicht fakt. Menge / Menge.;
+                           ENU=Specifies the sum, in LCY, for items that have been shipped but not yet been invoiced. The amount is calculated as Amount Including VAT x Qty. Shipped Not Invoiced / Quantity.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Amt. Ship. Not Inv. (LCY)" }
+
+    { 28  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Summe der Beträge im Feld "Zeilenbetrag" in den Auftragszeilen an.;
+                           ENU=Specifies the sum of amounts in the Line Amount field on the sales order lines.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr=Amount }
+
+    { 30  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Summe der Beträge einschließlich MwSt. für alle Positionen des Belegs an.;
+                           ENU=Specifies the total of the amounts, including VAT, on all the lines on the document.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Amount Including VAT" }
+
     { 1900000007;0;Container;
                 ContainerType=FactBoxArea }
+
+    { 37  ;1   ;Part      ;
+                Name=Power BI Report FactBox;
+                CaptionML=[DEU=Power BI-Berichte;
+                           ENU=Power BI Reports];
+                ApplicationArea=#Basic,#Suite;
+                PagePartID=Page6306;
+                Visible=PowerBIVisible;
+                PartType=Page }
 
     { 1902018507;1;Part   ;
                 ApplicationArea=#Basic,#Suite;
@@ -849,41 +930,24 @@
   {
     VAR
       ApplicationAreaSetup@1007 : Record 9178;
-      DocPrint@1102601000 : Codeunit 229;
-      ReportPrint@1102601002 : Codeunit 228;
-      UserMgt@1000 : Codeunit 5700;
-      Usage@1001 : 'Order Confirmation,Work Order,Pick Instruction';
-      ShipDateStyle_G@5079201 : Text;
-      JobQueueActive@1004 : Boolean INDATASET;
-      NoAttention_G@5079200 : Boolean INDATASET;
-      OpenApprovalEntriesExist@1006 : Boolean;
-      CRMIntegrationEnabled@1002 : Boolean;
+      PowerBIUserConfiguration@1011 : Record 6304;
+      SetPowerBIUserConfig@1010 : Codeunit 6305;
+      DocPrint@1013 : Codeunit 229;
+      ReportPrint@1012 : Codeunit 228;
+      UserMgt@1009 : Codeunit 5700;
+      Usage@1008 : 'Order Confirmation,Work Order,Pick Instruction';
+      JobQueueActive@1006 : Boolean INDATASET;
+      OpenApprovalEntriesExist@1005 : Boolean;
+      CRMIntegrationEnabled@1004 : Boolean;
       IsOfficeAddin@1003 : Boolean;
-      CanCancelApprovalForRecord@1005 : Boolean;
-      SkipLinesWithoutVAT@1008 : Boolean;
-      SalesHeaderExtended_GT@5079202 : Record 5232540;
+      CanCancelApprovalForRecord@1002 : Boolean;
+      SkipLinesWithoutVAT@1001 : Boolean;
+      PowerBIVisible@1014 : Boolean;
+      ReadyToPostQst@1000 : TextConst '@@@=%1 - selected count, %2 - total count;DEU=%1 von %2 ausgewählten Aufträgen sind für die Buchung bereit. \Möchten Sie fortfahren und diese buchen?;ENU=%1 out of %2 selected orders are ready for post. \Do you want to continue and post them?';
+      CanRequestApprovalForFlow@1015 : Boolean;
+      CanCancelApprovalForFlow@1016 : Boolean;
 
-    PROCEDURE "###FASHION###"@5079200();
-    BEGIN
-    END;
-
-    PROCEDURE GetSelectionFilter_FN@5079203() : Text;
-    VAR
-      SalesHeader_LT@5079201 : Record 36;
-      SelectionFilterManagement_LC@5079200 : Codeunit 46;
-    BEGIN
-      // Fashion..
-      CurrPage.SETSELECTIONFILTER(SalesHeader_LT);
-      EXIT(SelectionFilterManagement_LC.GetSelectionFilterForSalesHeader_FN(SalesHeader_LT));
-      // ..Fashion
-    END;
-
-    PROCEDURE SetSelection_FN@5079201(VAR SalesHeader_PT@5079200 : Record 36);
-    BEGIN
-      // Fashion
-      CurrPage.SETSELECTIONFILTER(SalesHeader_PT);
-    END;
-
+    [Internal]
     PROCEDURE ShowPreview@1();
     VAR
       SalesPostYesNo@1001 : Codeunit 81;
@@ -894,10 +958,13 @@
     LOCAL PROCEDURE SetControlVisibility@5();
     VAR
       ApprovalsMgmt@1000 : Codeunit 1535;
+      WorkflowWebhookManagement@1001 : Codeunit 1543;
     BEGIN
       OpenApprovalEntriesExist := ApprovalsMgmt.HasOpenApprovalEntries(RECORDID);
 
       CanCancelApprovalForRecord := ApprovalsMgmt.CanCancelApprovalForRecord(RECORDID);
+
+      WorkflowWebhookManagement.GetCanRequestAndCanCancel(RECORDID,CanRequestApprovalForFlow,CanCancelApprovalForFlow);
     END;
 
     LOCAL PROCEDURE Post@4(PostingCodeunitID@1000 : Integer);
@@ -912,6 +979,7 @@
       CurrPage.UPDATE(FALSE);
     END;
 
+    [External]
     PROCEDURE SkipShowingLinesWithoutVAT@2();
     BEGIN
       SkipLinesWithoutVAT := TRUE;
@@ -928,15 +996,6 @@
     END;
 
     BEGIN
-    {
-      Fashion KS
-
-      BEDAV USC 22.07.14 Fktn. GetSelectionFilter_FN, SetSelection_FN
-      BEDAV SF 20.03.15 Felder ein/aus
-      BEDAV LT 17.04.15 Aufruf Rechnung über FN-Funktion analog Auftragskarte
-      BEDAV SF 14.03.16 Aufruf Debitorenstruktur
-      beterna USC 05.05.2017 SalesHeaderExtended_GT ergänzt für die Anzeige von ausgelagerten Feldern (#901)
-    }
     END.
   }
 }

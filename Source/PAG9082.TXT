@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=23.11.17;
+    Date=21.12.17;
     Time=12:00:00;
-    Version List=NAVW110.00.00.19421;
+    Version List=NAVW111.00.00.19846;
   }
   PROPERTIES
   {
@@ -95,21 +95,21 @@
     { 7   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt Ihren erwarteten Serviceerlös vom Debitor in Mandantenwährung auf Grundlage laufender Serviceaufträge an.;
                            ENU=Specifies your expected service income from the customer in LCY based on ongoing service orders.];
-                ApplicationArea=#Basic,#Suite;
+                ApplicationArea=#Service;
                 SourceExpr="Outstanding Serv. Orders (LCY)";
                 HideValue=DateFilterSet }
 
     { 6   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt Ihren erwarteten Serviceerlös für den Debitor in dessen Währung an, basierend auf Serviceaufträgen, die geliefert, jedoch nicht fakturiert wurden.;
                            ENU=Specifies your expected service income from the customer in LCY based on service orders that are shipped but not invoiced.];
-                ApplicationArea=#Basic,#Suite;
+                ApplicationArea=#Service;
                 SourceExpr="Serv Shipped Not Invoiced(LCY)";
                 HideValue=DateFilterSet }
 
     { 3   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt Ihren erwarteten Serviceerlös vom Debitor in Mandantenwährung auf Grundlage nicht bezahlter Servicerechnungen an.;
                            ENU=Specifies your expected service income from the customer in LCY based on unpaid service invoices.];
-                ApplicationArea=#Basic,#Suite;
+                ApplicationArea=#Service;
                 SourceExpr="Outstanding Serv.Invoices(LCY)";
                 HideValue=DateFilterSet }
 
@@ -136,8 +136,7 @@
 
     { 12  ;1   ;Field     ;
                 Name=Balance Due (LCY);
-                CaptionML=[DEU=Fälliger Saldo (MW);
-                           ENU=Balance Due (LCY)];
+                CaptionML=ENG=Balance Due (LCY);
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr=CalcOverdueBalance;
                 CaptionClass=FORMAT(STRSUBSTNO(Text000,FORMAT(WORKDATE)));
@@ -177,7 +176,9 @@
                 AccessByPermission=TableData 37=R;
                 CaptionML=[DEU=Fakturierter Vorauszahlungsbetrag (MW);
                            ENU=Invoiced Prepayment Amount (LCY)];
-                ApplicationArea=#Basic,#Suite;
+                ToolTipML=[DEU=Gibt Ihre Verkaufserlöse vom Debitor auf Grundlage der fakturierten Vorauszahlungen an.;
+                           ENU=Specifies your sales income from the customer, based on invoiced prepayments.];
+                ApplicationArea=#Prepayments;
                 SourceExpr=GetInvoicedPrepmtAmountLCY;
                 HideValue=DateFilterSet }
 
@@ -194,6 +195,7 @@
       PAGE.RUN(PAGE::"Customer Card",Rec);
     END;
 
+    [External]
     PROCEDURE SetCustomerNoVisibility@1(Visible@1000 : Boolean);
     BEGIN
       ShowCustomerNo := Visible;

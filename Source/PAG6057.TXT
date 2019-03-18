@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=21.12.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00.00.19846;
   }
   PROPERTIES
   {
@@ -59,6 +59,9 @@
                       ShortCutKey=Shift+F7;
                       CaptionML=[DEU=&Karte;
                                  ENU=&Card];
+                      ToolTipML=[DEU=Zeigt detaillierte Informationen für den Servicevertrag an oder bearbeitet diese.;
+                                 ENU=View or edit detailed information for the service contract.];
+                      ApplicationArea=#Service;
                       RunObject=Page 5980;
                       RunPageOnRec=Yes;
                       RunPageLink=No.=FIELD(No.);
@@ -77,6 +80,7 @@
                            ENU=Specifies a selection filter.];
                 OptionCaptionML=[DEU=Alle Serviceartikel,Serviceartikel ohne Vertrag;
                                  ENU=All Service Items,Service Items without Contract];
+                ApplicationArea=#Service;
                 SourceExpr=SelectionFilter;
                 OnValidate=BEGIN
                              SelectionFilterOnAfterValidate;
@@ -88,8 +92,9 @@
                 GroupType=Repeater }
 
     { 6   ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt die Nummer des Artikels an.;
-                           ENU=Specifies the number of the item.];
+                ToolTipML=[DEU=Gibt die Nummer des beteiligten Postens oder Datensatz entsprechend der festgelegten Nummernserie an.;
+                           ENU=Specifies the number of the involved entry or record, according to the specified number series.];
+                ApplicationArea=#Service;
                 SourceExpr="No." }
 
     { 18  ;2   ;Field     ;
@@ -97,37 +102,44 @@
                            ENU=Item No.];
                 ToolTipML=[DEU=Gibt die mit dem Serviceartikel verknüpfte Artikelnummer an.;
                            ENU=Specifies the item number linked to the service item.];
+                ApplicationArea=#Service;
                 SourceExpr="Item No." }
 
     { 4   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Seriennummer dieses Artikels an.;
                            ENU=Specifies the serial number of this item.];
+                ApplicationArea=#ItemTracking;
                 SourceExpr="Serial No." }
 
     { 22  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt eine Beschreibung dieses Artikels an.;
                            ENU=Specifies a description of this item.];
+                ApplicationArea=#Service;
                 SourceExpr=Description }
 
     { 28  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Nummer des Debitors an, dem dieser Artikel gehört.;
                            ENU=Specifies the number of the customer who owns this item.];
+                ApplicationArea=#Service;
                 SourceExpr="Customer No." }
 
     { 10  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt den Lief. an Code des Debitors an, dem dieser Artikel gehört.;
-                           ENU=Specifies the ship-to code for the customer who owns this item.];
+                ToolTipML=[DEU=Gibt einen Code für eine alternative Lieferadresse an, um zu einer anderen Adresse als der automatisch eingegebenen zu liefern. Dieses Feld wird auch im Falle von Direktlieferungen verwendet.;
+                           ENU=Specifies a code for an alternate shipment address if you want to ship to another address than the one that has been entered automatically. This field is also used in case of drop shipment.];
+                ApplicationArea=#Service;
                 SourceExpr="Ship-to Code" }
 
     { 14  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Nummer des Kreditors für diesen Artikel an.;
                            ENU=Specifies the number of the vendor for this item.];
+                ApplicationArea=#Service;
                 SourceExpr="Vendor No.";
                 Visible=FALSE }
 
     { 8   ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt die Nummer an, die diesem Serviceartikel vom Kreditor zugeordnet wurde.;
-                           ENU=Specifies the number assigned to this service item by its vendor.];
+                ToolTipML=[DEU=Gibt die Nummer an, die der Kreditor für diesen Artikel verwendet.;
+                           ENU=Specifies the number that the vendor uses for this item.];
+                ApplicationArea=#Service;
                 SourceExpr="Vendor Item No.";
                 Visible=FALSE }
 
@@ -162,6 +174,7 @@
       Text002@1011 : TextConst '@@@=Service Item 1 has a different ship-to code for this customer.\\Do you want to include this service item into the document?;DEU=Beim %1 %2 wurde für diesen Debitor ein anderer Lief. an Code hinterlegt.\\Möchten Sie diesen Serviceartikel in den Beleg aufnehmen?;ENU=%1 %2 has a different ship-to code for this customer.\\Do you want to include this service item into the document?';
       SelectionFilter@1013 : 'All Service Items,Service Items without Contract';
 
+    [External]
     PROCEDURE SetSelection@1(CustNo@1000 : Code[20];ShipNo@1001 : Code[10];CtrType@1004 : Integer;CtrNo@1002 : Code[20]);
     BEGIN
       CustomerNo := CustNo;
@@ -242,6 +255,7 @@
         UNTIL TempServItem.NEXT = 0
     END;
 
+    [External]
     PROCEDURE SetSelectionFilter@5();
     BEGIN
       CASE SelectionFilter OF

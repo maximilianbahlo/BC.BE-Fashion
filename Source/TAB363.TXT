@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=15.09.15;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW19.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -297,6 +297,7 @@
       Dim@1020 : Record 348;
       Text016@1003 : TextConst 'DEU=''%1'' gilt nicht für die Herkunftsart ''%2''.;ENU=%1 is not applicable for source type %2.';
       Text017@1006 : TextConst 'DEU=Wenn Sie %1 aktivieren, müssen Sie die Analyseansicht aktualisieren. Möchten Sie die Analyseansicht jetzt aktualisieren?;ENU=When you enable %1, you need to update the analysis view. Do you want to update the analysis view now?';
+      SkipConfirmationDialogue@1021 : Boolean;
 
     LOCAL PROCEDURE ModifyDim@2(DimFieldName@1000 : Text[100];DimValue@1001 : Code[20];xDimValue@1002 : Code[20]);
     BEGIN
@@ -401,6 +402,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE AnalysisViewReset@5();
     VAR
       AnalysisViewEntry@1000 : Record 365;
@@ -412,6 +414,7 @@
       AnalysisviewBudgetReset;
     END;
 
+    [External]
     PROCEDURE CheckDimensionsAreRetained@3(ObjectType@1000 : Integer;ObjectID@1001 : Integer;OnlyIfIncludeBudgets@1002 : Boolean);
     BEGIN
       RESET;
@@ -438,6 +441,7 @@
             DimCode,AnalysisViewCode,AnalysisViewName);
     END;
 
+    [External]
     PROCEDURE CheckViewsAreUpdated@4();
     VAR
       GLEntry@1000 : Record 17;
@@ -485,6 +489,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE UpdateLastEntryNo@7();
     VAR
       GLEntry@1000 : Record 17;
@@ -500,6 +505,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE ValidateDelete@10(FieldName@1000 : Text);
     VAR
       Question@1001 : Text;
@@ -507,10 +513,13 @@
       Question := STRSUBSTNO(
           Text011 +
           Text012,FieldName);
+      IF SkipConfirmationDialogue THEN
+        EXIT;
       IF NOT DIALOG.CONFIRM(Question,TRUE) THEN
         ERROR(Text013);
     END;
 
+    [External]
     PROCEDURE AnalysisviewBudgetReset@9();
     VAR
       AnalysisViewBudgetEntry@1000 : Record 366;
@@ -527,10 +536,13 @@
       Question := STRSUBSTNO(
           Text014 +
           Text015,FieldName);
+      IF SkipConfirmationDialogue THEN
+        EXIT;
       IF NOT DIALOG.CONFIRM(Question,TRUE) THEN
         ERROR(Text013);
     END;
 
+    [External]
     PROCEDURE CopyAnalysisViewFilters@12(ObjectType@1000 : Integer;ObjectID@1001 : Integer;AnalysisViewCode@1002 : Code[10]);
     VAR
       SelectedDim@1003 : Record 369;
@@ -605,6 +617,7 @@
       EXIT("Last Date Updated" <> 0D);
     END;
 
+    [External]
     PROCEDURE SetUpdateOnPosting@13(NewUpdateOnPosting@1000 : Boolean);
     BEGIN
       IF "Update on Posting" = NewUpdateOnPosting THEN
@@ -620,6 +633,11 @@
         CODEUNIT.RUN(CODEUNIT::"Update Analysis View",Rec);
         FIND;
       END;
+    END;
+
+    PROCEDURE SetSkipConfirmationDialogue@16();
+    BEGIN
+      SkipConfirmationDialogue := TRUE;
     END;
 
     BEGIN

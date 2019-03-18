@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -40,17 +40,26 @@
           IF (COUNT > 1) AND (TempOfficeAddinContext.Command <> '') THEN
             SETRANGE("Associated Table",TempOfficeAddinContext.CommandType);
 
-          IF COUNT = 1 THEN
-            IF (Contact.Type = Contact.Type::Person) AND (Contact."Company No." = '') THEN
-              PAGE.RUN(PAGE::"Office No Company Dlg",Contact)
-            ELSE
-              IF FINDFIRST THEN
-                ShowCustomerVendor(TempOfficeAddinContext,Contact,"Associated Table",GetContactNo);
+          IF COUNT = 1 THEN BEGIN
+            FINDFIRST;
+            ShowCustomerVendor(TempOfficeAddinContext,Contact,"Associated Table",GetContactNo);
+            EXIT;
+          END;
+
+          SETRANGE(Type,Type::"Contact Person");
+          IF COUNT = 1 THEN BEGIN
+            FINDFIRST;
+            ShowCustomerVendor(TempOfficeAddinContext,Contact,"Associated Table",GetContactNo);
+            EXIT;
+          END;
+
+          SETRANGE(Type);
           IF COUNT > 1 THEN
             PAGE.RUN(PAGE::"Office Contact Associations",TempOfficeContactAssociations);
         END;
     END;
 
+    [External]
     PROCEDURE ShowContactSelection@2(OfficeAddinContext@1000 : Record 1600);
     VAR
       Contact@1002 : Record 5050;
@@ -64,6 +73,7 @@
       ContactList.RUN;
     END;
 
+    [External]
     PROCEDURE ShowCustomerVendor@8(TempOfficeAddinContext@1006 : TEMPORARY Record 1600;Contact@1005 : Record 5050;AssociatedTable@1000 : Option;LinkNo@1001 : Code[20]);
     VAR
       OfficeContactAssociations@1002 : Record 1625;
@@ -107,70 +117,77 @@
     LOCAL PROCEDURE CollectMultipleContacts@7(VAR Contact@1000 : Record 5050;VAR TempOfficeContactAssociations@1001 : TEMPORARY Record 1625;TempOfficeAddinContext@1005 : TEMPORARY Record 1600);
     VAR
       ContactBusinessRelation@1002 : Record 5054;
-      CompanyRecords@1003 : Boolean;
     BEGIN
-      Contact.SETRANGE(Type,Contact.Type::Person);
-      CompanyRecords := Contact.ISEMPTY;
-      Contact.SETRANGE(Type,Contact.Type::Company);
-      CompanyRecords := CompanyRecords OR (Contact.COUNT <> 1);
-      Contact.SETRANGE(Type);
-
-      REPEAT
-        ContactBusinessRelation.SETRANGE("Contact No.",Contact."Company No.");
-        IF TempOfficeAddinContext.IsAppointment THEN
-          ContactBusinessRelation.SETRANGE("Link to Table",ContactBusinessRelation."Link to Table"::Customer);
-        IF ((Contact.Type = Contact.Type::Person) OR CompanyRecords) AND
-           (Contact."Company No." <> '') AND ContactBusinessRelation.FINDSET
-        THEN
-          REPEAT
-            ContactBusinessRelation.CALCFIELDS("Business Relation Description");
-            WITH TempOfficeContactAssociations DO
-              IF NOT GET(ContactBusinessRelation."Contact No.",Contact.Type,ContactBusinessRelation."Link to Table") THEN BEGIN
-                CLEAR(TempOfficeContactAssociations);
-                INIT;
-                TRANSFERFIELDS(ContactBusinessRelation);
-                "Contact Name" := Contact.Name;
-                Type := Contact.Type;
-                "Business Relation Description" := ContactBusinessRelation."Business Relation Description";
-                IF "No." = '' THEN BEGIN
-                  "No." := Contact."Company No.";
-                  "Associated Table" := "Associated Table"::Company;
-                END;
-
-                IF ContactBusinessRelation."Link to Table" = TempOfficeAddinContext.CommandType THEN BEGIN
-                  "Contact No." := Contact."No.";
-                  "Associated Table" := TempOfficeAddinContext.CommandType;
-                END;
-                INSERT;
+      FilterContactBusinessRelations(Contact,ContactBusinessRelation);
+      IF TempOfficeAddinContext.IsAppointment THEN
+        ContactBusinessRelation.SETRANGE("Link to Table",ContactBusinessRelation."Link to Table"::Customer);
+      IF ContactBusinessRelation.FINDSET THEN
+        REPEAT
+          ContactBusinessRelation.CALCFIELDS("Business Relation Description");
+          WITH TempOfficeContactAssociations DO
+            IF NOT GET(ContactBusinessRelation."Contact No.",Contact.Type,ContactBusinessRelation."Link to Table") THEN BEGIN
+              CLEAR(TempOfficeContactAssociations);
+              INIT;
+              TRANSFERFIELDS(ContactBusinessRelation);
+              "Contact Name" := Contact.Name;
+              Type := Contact.Type;
+              "Business Relation Description" := ContactBusinessRelation."Business Relation Description";
+              IF ContactBusinessRelation."Link to Table" = TempOfficeAddinContext.CommandType THEN BEGIN
+                "Contact No." := Contact."No.";
+                "Associated Table" := TempOfficeAddinContext.CommandType;
               END;
-          UNTIL ContactBusinessRelation.NEXT = 0
-        ELSE
-          CreateUnlinkedContactAssociation(TempOfficeContactAssociations,Contact);
-      UNTIL Contact.NEXT = 0;
+              INSERT;
+            END;
+        UNTIL ContactBusinessRelation.NEXT = 0
+      ELSE
+        IF Contact.FINDSET THEN
+          REPEAT
+            CreateUnlinkedContactAssociation(TempOfficeContactAssociations,Contact);
+          UNTIL Contact.NEXT = 0;
     END;
 
     LOCAL PROCEDURE CreateUnlinkedContactAssociation@5(VAR TempOfficeContactAssociations@1000 : TEMPORARY Record 1625;Contact@1001 : Record 5050);
     BEGIN
       CLEAR(TempOfficeContactAssociations);
-      TempOfficeContactAssociations.SETRANGE("No.",Contact."Company No.");
-      IF TempOfficeContactAssociations.FINDFIRST AND (TempOfficeContactAssociations.Type = Contact.Type::Company) THEN
-        TempOfficeContactAssociations.DELETE;
+      WITH TempOfficeContactAssociations DO BEGIN
+        SETRANGE("No.",Contact."Company No.");
+        IF FINDFIRST AND (Type = Contact.Type::Company) THEN
+          DELETE;
 
-      IF TempOfficeContactAssociations.COUNT = 0 THEN BEGIN
-        TempOfficeContactAssociations.INIT;
-        TempOfficeContactAssociations."No." := Contact."Company No.";
-        TempOfficeContactAssociations."Contact No." := Contact."No.";
-        TempOfficeContactAssociations."Contact Name" := Contact.Name;
-        TempOfficeContactAssociations.Type := Contact.Type;
-        TempOfficeContactAssociations.INSERT;
+        IF ISEMPTY THEN BEGIN
+          INIT;
+          "No." := Contact."Company No.";
+          IF "No." = '' THEN
+            "No." := Contact."No.";
+          "Contact No." := Contact."No.";
+          "Contact Name" := Contact.Name;
+          Type := Contact.Type;
+          INSERT;
+        END;
+
+        SETRANGE("No.");
       END;
-      TempOfficeContactAssociations.SETRANGE("No.");
+    END;
+
+    LOCAL PROCEDURE FilterContactBusinessRelations@4(VAR Contact@1000 : Record 5050;VAR ContactBusinessRelation@1001 : Record 5054);
+    VAR
+      ContactFilter@1002 : Text;
+    BEGIN
+      // Filter contact business relations based on the specified list of contacts
+      IF Contact.FINDSET THEN
+        REPEAT
+          IF STRPOS(ContactFilter,Contact."No.") = 0 THEN
+            ContactFilter += Contact."No." + '|';
+          IF (STRPOS(ContactFilter,Contact."Company No.") = 0) AND (Contact."Company No." <> '') THEN
+            ContactFilter += Contact."Company No." + '|';
+        UNTIL Contact.NEXT = 0;
+
+      ContactBusinessRelation.SETFILTER("Contact No.",DELCHR(ContactFilter,'>','|'));
     END;
 
     LOCAL PROCEDURE FilterContacts@1(OfficeAddinContext@1001 : Record 1600;VAR Contact@1000 : Record 5050);
     VAR
       ContactBusinessRelation@1002 : Record 5054;
-      CompanyNoFilter@1003 : Text;
     BEGIN
       WITH ContactBusinessRelation DO
         CASE TRUE OF
@@ -179,15 +196,21 @@
           OfficeAddinContext.IsAppointment:
             SETRANGE("Link to Table","Link to Table"::Customer);
           ELSE
-            SETFILTER("Link to Table",'%1|%2',"Link to Table"::Customer,"Link to Table"::Vendor);
+            EXIT;
         END;
 
       IF ContactBusinessRelation.FINDSET THEN BEGIN
+        Contact.FILTERGROUP(-1);
         REPEAT
-          CompanyNoFilter += ContactBusinessRelation."Contact No." + '|';
+          Contact.SETRANGE("Company No.",ContactBusinessRelation."Contact No.");
+          Contact.SETRANGE("No.",ContactBusinessRelation."Contact No.");
+          IF Contact.FINDSET THEN
+            REPEAT
+              Contact.MARK(TRUE);
+            UNTIL Contact.NEXT = 0;
         UNTIL ContactBusinessRelation.NEXT = 0;
-        CompanyNoFilter := DELCHR(CompanyNoFilter,'>','|');
-        Contact.SETFILTER("Company No.",CompanyNoFilter);
+
+        Contact.MARKEDONLY(TRUE);
       END;
     END;
 

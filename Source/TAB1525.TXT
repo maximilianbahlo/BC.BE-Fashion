@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=15.09.15;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW19.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -46,16 +46,19 @@
   CODE
   {
 
+    [External]
     PROCEDURE GetFormattedNewValue@4(FormatOptionString@1000 : Boolean) : Text;
     BEGIN
       EXIT(FormatValue("New Value",FormatOptionString));
     END;
 
+    [External]
     PROCEDURE GetFormattedOldValue@5(FormatOptionString@1000 : Boolean) : Text;
     BEGIN
       EXIT(FormatValue("Old Value",FormatOptionString));
     END;
 
+    [External]
     PROCEDURE FormatValue@2(Value@1001 : Text;FormatOptionString@1002 : Boolean) : Text;
     VAR
       RecRef@1000 : RecordRef;

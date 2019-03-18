@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=27.10.17;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00.00.18976;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -245,6 +245,9 @@
                                                               ENU=Total Negative Difference];
                                                    Editable=No;
                                                    AutoFormatExpr=GetCurrencyCode }
+    { 33  ;   ;Copy VAT Setup to Jnl. Line;Boolean;InitValue=Yes;
+                                                   CaptionML=[DEU=MwSt.Einr. in Bu.Bl.Zeile kop.;
+                                                              ENU=Copy VAT Setup to Jnl. Line] }
     { 480 ;   ;Dimension Set ID    ;Integer       ;TableRelation="Dimension Set Entry";
                                                    OnValidate=BEGIN
                                                                 DimMgt.UpdateGlobalDimFromDimSetID("Dimension Set ID","Shortcut Dimension 1 Code","Shortcut Dimension 2 Code");
@@ -294,12 +297,15 @@
       SourceCodeSetup.GET;
       TableID[1] := Type1;
       No[1] := No1;
+      OnAfterCreateDimTableIDs(Rec,CurrFieldNo,TableID,No);
+
       "Shortcut Dimension 1 Code" := '';
       "Shortcut Dimension 2 Code" := '';
       OldDimSetID := "Dimension Set ID";
       "Dimension Set ID" :=
-        DimMgt.GetDefaultDimID(
-          TableID,No,SourceCodeSetup."Payment Reconciliation Journal","Shortcut Dimension 1 Code","Shortcut Dimension 2 Code",0,0);
+        DimMgt.GetRecDefaultDimID(
+          Rec,CurrFieldNo,TableID,No,SourceCodeSetup."Payment Reconciliation Journal",
+          "Shortcut Dimension 1 Code","Shortcut Dimension 2 Code",0,0);
 
       IF (OldDimSetID <> "Dimension Set ID") AND LinesExist THEN BEGIN
         MODIFY;
@@ -320,6 +326,7 @@
       EXIT('');
     END;
 
+    [External]
     PROCEDURE MatchSingle@5(DateRange@1008 : Integer);
     VAR
       MatchBankRecLines@1000 : Codeunit 1252;
@@ -327,6 +334,7 @@
       MatchBankRecLines.MatchSingle(Rec,DateRange);
     END;
 
+    [Internal]
     PROCEDURE ImportBankStatement@6();
     VAR
       DataExch@1001 : Record 1220;
@@ -352,6 +360,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE ShowDocDim@3();
     VAR
       OldDimSetID@1000 : Integer;
@@ -397,6 +406,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE OpenNewWorksheet@19();
     VAR
       BankAccount@1000 : Record 270;
@@ -409,6 +419,7 @@
       OpenWorksheet(BankAccReconciliation);
     END;
 
+    [Internal]
     PROCEDURE ImportAndProcessToNewStatement@8();
     VAR
       BankAccount@1000 : Record 270;
@@ -455,6 +466,7 @@
       COMMIT;
     END;
 
+    [Internal]
     PROCEDURE ImportStatement@13(VAR BankAccReconciliation@1000 : Record 273;DataExch@1002 : Record 1220) : Boolean;
     VAR
       ProcessBankAccRecLines@1001 : Codeunit 1248;
@@ -462,6 +474,7 @@
       EXIT(ProcessBankAccRecLines.ImportBankStatement(BankAccReconciliation,DataExch))
     END;
 
+    [External]
     PROCEDURE ProcessStatement@20(VAR BankAccReconciliation@1000 : Record 273);
     BEGIN
       CODEUNIT.RUN(CODEUNIT::"Match Bank Pmt. Appl.",BankAccReconciliation);
@@ -473,6 +486,7 @@
           OpenWorksheet(BankAccReconciliation);
     END;
 
+    [External]
     PROCEDURE CreateNewBankPaymentAppBatch@16(BankAccountNo@1001 : Code[20];VAR BankAccReconciliation@1000 : Record 273);
     BEGIN
       BankAccReconciliation.INIT;
@@ -481,7 +495,7 @@
       BankAccReconciliation.INSERT(TRUE);
     END;
 
-    LOCAL PROCEDURE SelectBankAccountToUse@4(VAR BankAccount@1000 : Record 270;OnlyWithImportFormatSet@1002 : Boolean) : Boolean;
+    PROCEDURE SelectBankAccountToUse@4(VAR BankAccount@1000 : Record 270;OnlyWithImportFormatSet@1002 : Boolean) : Boolean;
     VAR
       TempBankAccount@1003 : TEMPORARY Record 270;
       TempLinkedBankAccount@1001 : TEMPORARY Record 270;
@@ -534,6 +548,7 @@
       EXIT(TRUE);
     END;
 
+    [External]
     PROCEDURE OpenWorksheet@14(BankAccReconciliation@1001 : Record 273);
     VAR
       BankAccReconciliationLine@1000 : Record 274;
@@ -542,6 +557,7 @@
       PAGE.RUN(PAGE::"Payment Reconciliation Journal",BankAccReconciliationLine);
     END;
 
+    [External]
     PROCEDURE OpenList@12(BankAccReconciliation@1001 : Record 273);
     VAR
       BankAccReconciliationLine@1000 : Record 274;
@@ -584,6 +600,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE SetFiltersOnBankAccReconLineTable@10(BankAccReconciliation@1001 : Record 273;VAR BankAccReconciliationLine@1000 : Record 274);
     BEGIN
       BankAccReconciliationLine.FILTERGROUP := 2;
@@ -639,6 +656,7 @@
       EXIT(FALSE);
     END;
 
+    [External]
     PROCEDURE DrillDownOnBalanceOnBankAccount@38();
     VAR
       BankAccountLedgerEntry@1000 : Record 271;
@@ -653,8 +671,13 @@
       IF FromBankAccount.FINDSET THEN
         REPEAT
           TempBankAccount := FromBankAccount;
-          TempBankAccount.INSERT;
+          IF TempBankAccount.INSERT THEN;
         UNTIL FromBankAccount.NEXT = 0;
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterCreateDimTableIDs@164(VAR BankAccReconciliation@1000 : Record 273;FieldNo@1001 : Integer;TableID@1003 : ARRAY [10] OF Integer;No@1002 : ARRAY [10] OF Code[20]);
+    BEGIN
     END;
 
     BEGIN

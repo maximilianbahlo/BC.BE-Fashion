@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=05.11.08;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW16.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -18,7 +18,7 @@
     { 2   ;   ;Currency code       ;Code10        ;TableRelation=Currency;
                                                    CaptionML=[DEU=Währungscode;
                                                               ENU=Currency code] }
-    { 3   ;   ;Posting Group       ;Code10        ;CaptionML=[DEU=Buchungsgruppe;
+    { 3   ;   ;Posting Group       ;Code20        ;CaptionML=[DEU=Buchungsgruppe;
                                                               ENU=Posting Group] }
     { 6   ;   ;Field No.           ;Integer       ;CaptionML=[DEU=Feldnr.;
                                                               ENU=Field No.] }

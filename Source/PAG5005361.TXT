@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVDACH10.00;
+    Version List=NAVDACH11.00;
   }
   PROPERTIES
   {
@@ -39,99 +39,99 @@
                 GroupType=Repeater }
 
     { 1140001;2;Field     ;
-                ToolTipML=[DEU=Enthält die Belegnummer der Tabelle "Inventurauftragszeile".;
-                           ENU=Contains the Document No. of the table physical inventory order line.];
+                ToolTipML=[DEU=Gibt die Belegnummer der Tabelle "Inventurauftragszeile" an.;
+                           ENU=Specifies the Document No. of the table physical inventory order line.];
                 SourceExpr="Document No." }
 
     { 1140003;2;Field     ;
-                ToolTipML=[DEU=Enthält die Lfd. Nr. der Tabelle "Inventurauftragszeile".;
-                           ENU=Contains the Line No. of the table physical inventory order line.];
+                ToolTipML=[DEU=Gibt die Zeilennummer der Tabelle "Inventurauftragszeile" an.;
+                           ENU=Specifies the Line No. of the table physical inventory order line.];
                 SourceExpr="Line No.";
                 Visible=FALSE }
 
     { 1140005;2;Field     ;
-                ToolTipML=[DEU=Enthält die Artikelnummer der Tabelle "Inventurauftragszeile".;
-                           ENU=Contains the Item No. of the table physical inventory order line.];
+                ToolTipML=[DEU=Gibt die Artikelnummer der Tabelle "Inventurauftragszeile" an.;
+                           ENU=Specifies the Item No. of the table physical inventory order line.];
                 SourceExpr="Item No." }
 
     { 1140007;2;Field     ;
-                ToolTipML=[DEU=Enthält den Variantencode der Tabelle "Inventurauftragszeile".;
-                           ENU=Contains the Variant Code of the table physical inventory order line.];
+                ToolTipML=[DEU=Gibt die Variante des Artikels in der Zeile an.;
+                           ENU=Specifies the variant of the item on the line.];
                 SourceExpr="Variant Code";
                 Visible=FALSE }
 
     { 1140009;2;Field     ;
-                ToolTipML=[DEU=Enthält die Beschreibung der Tabelle "Inventurauftragszeile".;
-                           ENU=Contains the Description of the table physical inventory order line.];
+                ToolTipML=[DEU=Gibt die Beschreibung der Tabelle "Inventurauftragszeile" an.;
+                           ENU=Specifies the Description of the table physical inventory order line.];
                 SourceExpr=Description }
 
     { 1140011;2;Field     ;
-                ToolTipML=[DEU=Enthält die Beschreibung 2 der Tabelle "Inventurauftragszeile".;
-                           ENU=Contains the Description 2 of the table physical inventory order line.];
+                ToolTipML=[DEU=Gibt die Beschreibung 2 der Tabelle "Inventurauftragszeile" an.;
+                           ENU=Specifies the Description 2 of the table physical inventory order line.];
                 SourceExpr="Description 2";
                 Visible=FALSE }
 
     { 1140013;2;Field     ;
-                ToolTipML=[DEU=Enthält den Lagerortcode der Tabelle "Inventurauftragszeile".;
-                           ENU=Contains the Location Code of the table physical inventory order line.];
+                ToolTipML=[DEU=Gibt den Lagerortcode der Tabelle "Inventurauftragszeile" an.;
+                           ENU=Specifies the Location Code of the table physical inventory order line.];
                 SourceExpr="Location Code" }
 
     { 1140015;2;Field     ;
-                ToolTipML=[DEU=Enthält die Einheit der Tabelle "Inventurauftragszeile".;
-                           ENU=Contains the Unit of Measure of the table physical inventory order line.];
+                ToolTipML=[DEU=Gibt die für den Artikel verwendete Einheit an, z. B. Flasche oder Stück.;
+                           ENU=Specifies the unit of measure used for the item, for example bottle or piece.];
                 SourceExpr="Unit of Measure";
                 Visible=FALSE }
 
     { 1140017;2;Field     ;
-                ToolTipML=[DEU=Enthält den Basiseinheitencode der Tabelle "Inventurauftragszeile".;
-                           ENU=Contains the Base Unit of Measure Code of the table physical inventory order line.];
+                ToolTipML=[DEU=Gibt den Basiseinheitencode der Tabelle "Inventurauftragszeile" an.;
+                           ENU=Specifies the Base Unit of Measure Code of the table physical inventory order line.];
                 SourceExpr="Base Unit of Measure Code" }
 
     { 1140019;2;Field     ;
-                ToolTipML=[DEU=Enthält die "Erwartete Menge (Basis)" der Tabelle "Inventurauftragszeile".;
-                           ENU=Contains the Qty. Expected (Base) of the table physical inventory order line.];
+                ToolTipML=[DEU=Gibt den Wert von "Erwartete Menge (Basis)" der Tabelle "Inventurauftragszeile" an.;
+                           ENU=Specifies the Qty. Expected (Base) of the table physical inventory order line.];
                 SourceExpr="Qty. Expected (Base)" }
 
     { 1140021;2;Field     ;
-                ToolTipML=[DEU=Enthält die "Erfasste Menge (Basis)" der Tabelle "Inventurauftragszeile".;
-                           ENU=Contains the Qty. Recorded (Base) of the table physical inventory order line.];
+                ToolTipML=[DEU=Gibt den Wert von "Erfasste Menge (Basis)" der Tabelle "Inventurauftragszeile" an.;
+                           ENU=Specifies the Qty. Recorded (Base) of the table physical inventory order line.];
                 SourceExpr="Qty. Recorded (Base)" }
 
     { 1140023;2;Field     ;
-                ToolTipML=[DEU=Enthält die Postenart der Tabelle "Inventurauftragszeile".;
-                           ENU=Contains the Entry Type of the table physical inventory order line.];
+                ToolTipML=[DEU=Gibt die Postenart der Tabelle "Inventurauftragszeile" an.;
+                           ENU=Specifies the Entry Type of the table physical inventory order line.];
                 SourceExpr="Entry Type" }
 
     { 1140025;2;Field     ;
-                ToolTipML=[DEU=Enthält die "Menge (Basis)" der Tabelle "Inventurauftragszeile".;
-                           ENU=Contains the Quantity (Base) of the table physical inventory order line.];
+                ToolTipML=[DEU=Gibt den Wert von "Menge (Basis)" der Tabelle "Inventurauftragszeile" an.;
+                           ENU=Specifies the Quantity (Base) of the table physical inventory order line.];
                 SourceExpr="Quantity (Base)" }
 
     { 1140027;2;Field     ;
-                ToolTipML=[DEU=Enthält "Anzahl beendete Erfassungszeilen" der Tabelle "Inventurauftragszeile".;
-                           ENU=Contains the No. Finished Rec.-Lines of the table physical inventory order line.];
+                ToolTipML=[DEU=Gibt den Wert von "Anzahl beendete Erfassungszeilen" der Tabelle "Inventurauftragszeile" an.;
+                           ENU=Specifies the No. Finished Rec.-Lines of the table physical inventory order line.];
                 SourceExpr="No. Finished Rec.-Lines" }
 
     { 1140029;2;Field     ;
-                ToolTipML=[DEU=Enthält die "Ohne Auftrag erfasst" der Tabelle "Inventurauftragszeile".;
-                           ENU=Contains the Recorded without Order of the table physical inventory order line.];
+                ToolTipML=[DEU=Gibt den Wert von "Ohne Auftrag erfasst" der Tabelle "Inventurauftragszeile" an.;
+                           ENU=Specifies the Recorded without Order of the table physical inventory order line.];
                 SourceExpr="Recorded without Order";
                 Visible=FALSE }
 
     { 1140031;2;Field     ;
-                ToolTipML=[DEU=Enthält den Stückpreis der Tabelle "Inventurauftragszeile".;
-                           ENU=Contains the Unit Amount of the table physical inventory order line.];
+                ToolTipML=[DEU=Gibt den Stückpreis der Tabelle "Inventurauftragszeile" an.;
+                           ENU=Specifies the Unit Amount of the table physical inventory order line.];
                 SourceExpr="Unit Amount" }
 
     { 1140033;2;Field     ;
-                ToolTipML=[DEU=Enthält den Einstandspreis der Tabelle "Inventurauftragszeile".;
-                           ENU=Contains the Unit Cost of the table physical inventory order line.];
+                ToolTipML=[DEU=Gibt den Einstandspreis der Tabelle "Inventurauftragszeile" an.;
+                           ENU=Specifies the Unit Cost of the table physical inventory order line.];
                 SourceExpr="Unit Cost";
                 Visible=FALSE }
 
     { 1140035;2;Field     ;
-                ToolTipML=[DEU=Enthält die Regalnummer oder den Lagerplatz der Tabelle "Inventurauftragszeile".;
-                           ENU=Contains the Shelf/Bin No. of the table physical inventory order line.];
+                ToolTipML=[DEU=Gibt die Regal- oder Lagerplatznummer der Tabelle "Inventurauftragszeile" an.;
+                           ENU=Specifies the Shelf/Bin No. of the table physical inventory order line.];
                 SourceExpr="Shelf/Bin No.";
                 Visible=FALSE }
 

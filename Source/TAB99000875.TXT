@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=05.11.08;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW16.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -18,7 +18,7 @@
                                                    Editable=No }
     { 2   ;   ;Offset (Time)       ;DateFormula   ;CaptionML=[DEU=Verschiebung (Zeit);
                                                               ENU=Offset (Time)] }
-    { 8   ;   ;Order Promising Nos.;Code10        ;TableRelation="No. Series";
+    { 8   ;   ;Order Promising Nos.;Code20        ;TableRelation="No. Series";
                                                    CaptionML=[DEU=Lieferterminzusagennummern;
                                                               ENU=Order Promising Nos.] }
     { 9   ;   ;Order Promising Template;Code10    ;TableRelation="Req. Wksh. Template";

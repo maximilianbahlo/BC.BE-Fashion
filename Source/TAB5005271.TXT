@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=07.09.12;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVDACH7.00;
+    Version List=NAVDACH11.00;
   }
   PROPERTIES
   {
@@ -21,7 +21,7 @@
                DeliveryReminderLine.DELETEALL;
              END;
 
-    CaptionML=[DEU=Lieferanmahnungszeile;
+    CaptionML=[DEU=Lieferbenachrichtigungszeile;
                ENU=Delivery Reminder Line];
   }
   FIELDS

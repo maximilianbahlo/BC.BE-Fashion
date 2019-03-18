@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=30.06.17;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00.00.17501,NAVDACH10.00.00.17501,FN8.02;
+    Version List=NAVW111.00,NAVDACH11.00;
   }
   PROPERTIES
   {
@@ -177,31 +177,12 @@
                                                                     ENU=None,Lot No.,Lot and Serial No.,Serial No.];
                                                    OptionString=None,Lot No.,Lot and Serial No.,Serial No.;
                                                    Editable=No }
-    { 5079205;;Size Run            ;Code10        ;TableRelation="Size Runs Total";
-                                                   CaptionML=[DEU=Größengangcode;
-                                                              ENU=Size Run Code];
-                                                   Description=FN }
-    { 5079207;;Size                ;Code10        ;TableRelation="Sizes Assigned".Size WHERE (Size Run=FIELD(Size Run));
-                                                   CaptionML=[DEU=Größe;
-                                                              ENU=Size];
-                                                   Description=FN }
-    { 5079215;;Colour              ;Code35        ;TableRelation="Colours Assigned"."Colour Code" WHERE (Item No.=FIELD(Item No.));
-                                                   CaptionML=[DEU=Farbcode;
-                                                              ENU=Colour Code];
-                                                   Description=FN BEDAV USC 15.10.15 Code10 => Code35 }
-    { 5079315;;Gross Sales Price (LCY);Decimal    ;CaptionML=[DEU=Brutto-VK (MW);
-                                                              ENU=Gross Sales Price (LCY)];
-                                                   Description=FN }
-    { 5079340;;Printed             ;Integer       ;CaptionML=[DEU=Gedruckt;
-                                                              ENU=Printed];
-                                                   Description=FN }
   }
   KEYS
   {
     {    ;Entry No.,Positive                      ;Clustered=Yes }
     {    ;Source ID,Source Ref. No.,Source Type,Source Subtype,Source Batch Name,Source Prod. Order Line,Reservation Status,Shipment Date,Expected Receipt Date;
-                                                   SumIndexFields=Quantity (Base),Quantity,Qty. to Handle (Base),Qty. to Invoice (Base);
-                                                   MaintainSIFTIndex=No }
+                                                   SumIndexFields=Quantity (Base),Quantity,Qty. to Handle (Base),Qty. to Invoice (Base) }
     {    ;Item No.,Variant Code,Location Code     ;MaintainSIFTIndex=No }
     {    ;Item No.,Variant Code,Location Code,Reservation Status,Shipment Date,Expected Receipt Date,Serial No.,Lot No.;
                                                    SumIndexFields=Quantity (Base);
@@ -217,10 +198,6 @@
     { No ;Lot No.                                  }
     { No ;Serial No.                               }
     {    ;Source Type,Source Subtype,Source ID,Source Batch Name,Source Prod. Order Line,Source Ref. No. }
-    {    ;Source Type,Source Subtype,Source ID,Source Batch Name,Source Prod. Order Line,Source Ref. No.,Reservation Status,Expected Receipt Date }
-    {    ;Item No.,Variant Code,Location Code,Source Type,Source Subtype,Reservation Status,Expected Receipt Date }
-    {    ;Lot No.,Serial No.                       }
-    {    ;Reservation Status,Item No.,Variant Code,Location Code }
   }
   FIELDGROUPS
   {
@@ -231,6 +208,7 @@
     VAR
       Text001@1000 : TextConst 'DEU=Zeile;ENU=Line';
 
+    [External]
     PROCEDURE TextCaption@1() : Text[255];
     VAR
       ItemLedgEntry@1000 : Record 32;
@@ -276,6 +254,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE SummEntryNo@3() : Integer;
     BEGIN
       CASE "Source Type" OF
@@ -308,6 +287,31 @@
       END;
     END;
 
+    [External]
+    PROCEDURE HasSamePointer@24(ReservEntry@1000 : Record 337) : Boolean;
+    BEGIN
+      EXIT(
+        ("Source Type" = ReservEntry."Source Type") AND
+        ("Source Subtype" = ReservEntry."Source Subtype") AND
+        ("Source ID" = ReservEntry."Source ID") AND
+        ("Source Batch Name" = ReservEntry."Source Batch Name") AND
+        ("Source Prod. Order Line" = ReservEntry."Source Prod. Order Line") AND
+        ("Source Ref. No." = ReservEntry."Source Ref. No."));
+    END;
+
+    [External]
+    PROCEDURE HasSamePointerWithSpec@58(TrackingSpecification@1000 : Record 336) : Boolean;
+    BEGIN
+      EXIT(
+        ("Source Type" = TrackingSpecification."Source Type") AND
+        ("Source Subtype" = TrackingSpecification."Source Subtype") AND
+        ("Source ID" = TrackingSpecification."Source ID") AND
+        ("Source Batch Name" = TrackingSpecification."Source Batch Name") AND
+        ("Source Prod. Order Line" = TrackingSpecification."Source Prod. Order Line") AND
+        ("Source Ref. No." = TrackingSpecification."Source Ref. No."));
+    END;
+
+    [External]
     PROCEDURE SetPointer@2(RowID@1000 : Text[250]);
     VAR
       ItemTrackingMgt@1001 : Codeunit 6500;
@@ -322,6 +326,22 @@
       EVALUATE("Source Ref. No.",StrArray[6]);
     END;
 
+    [External]
+    PROCEDURE SetPointerFilter@15();
+    BEGIN
+      SETCURRENTKEY(
+        "Source ID","Source Ref. No.","Source Type","Source Subtype",
+        "Source Batch Name","Source Prod. Order Line","Reservation Status",
+        "Shipment Date","Expected Receipt Date");
+      SETRANGE("Source ID","Source ID");
+      SETRANGE("Source Ref. No.","Source Ref. No.");
+      SETRANGE("Source Type","Source Type");
+      SETRANGE("Source Subtype","Source Subtype");
+      SETRANGE("Source Batch Name","Source Batch Name");
+      SETRANGE("Source Prod. Order Line","Source Prod. Order Line");
+    END;
+
+    [External]
     PROCEDURE Lock@4();
     VAR
       Rec2@1000 : Record 337;
@@ -333,6 +353,139 @@
       IF Rec2.FINDLAST THEN;
     END;
 
+    [External]
+    PROCEDURE SetItemData@29(ItemNo@1000 : Code[20];ItemDescription@1001 : Text[50];LocationCode@1002 : Code[10];VariantCode@1003 : Code[10];QtyPerUoM@1004 : Decimal);
+    BEGIN
+      "Item No." := ItemNo;
+      Description := ItemDescription;
+      "Location Code" := LocationCode;
+      "Variant Code" := VariantCode;
+      "Qty. per Unit of Measure" := QtyPerUoM;
+    END;
+
+    [External]
+    PROCEDURE SetSource@21(SourceType@1000 : Integer;SourceSubtype@1001 : Integer;SourceID@1002 : Code[20];SourceRefNo@1003 : Integer;SourceBatchName@1004 : Code[10];SourceProdOrderLine@1005 : Integer);
+    BEGIN
+      "Source Type" := SourceType;
+      "Source Subtype" := SourceSubtype;
+      "Source ID" := SourceID;
+      "Source Ref. No." := SourceRefNo;
+      "Source Batch Name" := SourceBatchName;
+      "Source Prod. Order Line" := SourceProdOrderLine;
+    END;
+
+    [External]
+    PROCEDURE SetSourceFilter@31(SourceType@1011 : Integer;SourceSubtype@1010 : Integer;SourceID@1009 : Code[20];SourceRefNo@1008 : Integer;SourceKey@1000 : Boolean);
+    BEGIN
+      IF SourceKey THEN
+        SETCURRENTKEY(
+          "Source ID","Source Ref. No.","Source Type","Source Subtype",
+          "Source Batch Name","Source Prod. Order Line");
+      SETRANGE("Source Type",SourceType);
+      IF SourceSubtype >= 0 THEN
+        SETRANGE("Source Subtype",SourceSubtype);
+      SETRANGE("Source ID",SourceID);
+      IF SourceRefNo >= 0 THEN
+        SETRANGE("Source Ref. No.",SourceRefNo);
+    END;
+
+    [External]
+    PROCEDURE SetSourceFilter2@9(SourceBatchName@1007 : Code[10];SourceProdOrderLine@1006 : Integer);
+    BEGIN
+      SETRANGE("Source Batch Name",SourceBatchName);
+      SETRANGE("Source Prod. Order Line",SourceProdOrderLine);
+    END;
+
+    [External]
+    PROCEDURE ClearTracking@20();
+    BEGIN
+      "Serial No." := '';
+      "Lot No." := '';
+      "Warranty Date" := 0D;
+      "Expiration Date" := 0D;
+    END;
+
+    [External]
+    PROCEDURE ClearTrackingFilter@14();
+    BEGIN
+      SETRANGE("Serial No.");
+      SETRANGE("Lot No.");
+    END;
+
+    [External]
+    PROCEDURE CopyTrackingFromItemLedgEntry@25(ItemLedgerEntry@1000 : Record 32);
+    BEGIN
+      "Serial No." := ItemLedgerEntry."Serial No.";
+      "Lot No." := ItemLedgerEntry."Lot No.";
+    END;
+
+    [External]
+    PROCEDURE CopyTrackingFromReservEntry@26(ReservationEntry@1000 : Record 337);
+    BEGIN
+      "Serial No." := ReservationEntry."Serial No.";
+      "Lot No." := ReservationEntry."Lot No.";
+    END;
+
+    [External]
+    PROCEDURE CopyTrackingFromSpec@19(TrackingSpecification@1000 : Record 336);
+    BEGIN
+      "Serial No." := TrackingSpecification."Serial No.";
+      "Lot No." := TrackingSpecification."Lot No.";
+      "Warranty Date" := TrackingSpecification."Warranty Date";
+      "Expiration Date" := TrackingSpecification."Expiration Date";
+    END;
+
+    [External]
+    PROCEDURE CopyTrackingFromWhseActivLine@27(WarehouseActivityLine@1000 : Record 5767);
+    BEGIN
+      "Serial No." := WarehouseActivityLine."Serial No.";
+      "Lot No." := WarehouseActivityLine."Lot No.";
+      "Expiration Date" := WarehouseActivityLine."Expiration Date";
+    END;
+
+    [External]
+    PROCEDURE SetTrackingFilter@12(SerialNo@1007 : Code[20];LotNo@1006 : Code[20]);
+    BEGIN
+      SETRANGE("Serial No.",SerialNo);
+      SETRANGE("Lot No.",LotNo);
+    END;
+
+    [External]
+    PROCEDURE SetTrackingFilterBlank@23();
+    BEGIN
+      SETRANGE("Serial No.",'');
+      SETRANGE("Lot No.",'');
+    END;
+
+    [External]
+    PROCEDURE SetTrackingFilterFromItemJnlLine@8(ItemJournalLine@1000 : Record 83);
+    BEGIN
+      SETRANGE("Serial No.",ItemJournalLine."Serial No.");
+      SETRANGE("Lot No.",ItemJournalLine."Lot No.");
+    END;
+
+    [External]
+    PROCEDURE SetTrackingFilterFromReservEntry@17(ReservEntry@1000 : Record 337);
+    BEGIN
+      SETRANGE("Serial No.",ReservEntry."Serial No.");
+      SETRANGE("Lot No.",ReservEntry."Lot No.");
+    END;
+
+    [External]
+    PROCEDURE SetTrackingFilterFromSpec@16(TrackingSpecification@1000 : Record 336);
+    BEGIN
+      SETRANGE("Serial No.",TrackingSpecification."Serial No.");
+      SETRANGE("Lot No.",TrackingSpecification."Lot No.");
+    END;
+
+    [External]
+    PROCEDURE SetTrackingFilterFromWhseSpec@18(WhseItemTrackingLine@1000 : Record 6550);
+    BEGIN
+      SETRANGE("Serial No.",WhseItemTrackingLine."Serial No.");
+      SETRANGE("Lot No.",WhseItemTrackingLine."Lot No.");
+    END;
+
+    [External]
     PROCEDURE UpdateItemTracking@5();
     VAR
       ItemTrackingMgt@1000 : Codeunit 6500;
@@ -340,6 +493,34 @@
       "Item Tracking" := ItemTrackingMgt.ItemTrackingOption("Lot No.","Serial No.");
     END;
 
+    [External]
+    PROCEDURE UpdateActionMessageEntries@13(OldReservEntry@1000 : Record 337);
+    VAR
+      ActionMessageEntry@1002 : Record 99000849;
+      ActionMessageEntry2@1003 : Record 99000849;
+      OldReservEntry2@1004 : Record 337;
+    BEGIN
+      IF OldReservEntry."Reservation Status" = OldReservEntry."Reservation Status"::Surplus THEN BEGIN
+        ActionMessageEntry.FilterFromReservEntry(OldReservEntry);
+        IF ActionMessageEntry.FINDSET THEN
+          REPEAT
+            ActionMessageEntry2 := ActionMessageEntry;
+            ActionMessageEntry2.TransferFromReservEntry(Rec);
+            ActionMessageEntry2.MODIFY;
+          UNTIL ActionMessageEntry.NEXT = 0;
+        MODIFY;
+      END ELSE
+        IF OldReservEntry2.GET(OldReservEntry."Entry No.",NOT OldReservEntry.Positive) THEN BEGIN
+          IF HasSamePointer(OldReservEntry2) THEN BEGIN
+            OldReservEntry2.DELETE;
+            DELETE;
+          END ELSE
+            MODIFY;
+        END ELSE
+          MODIFY;
+    END;
+
+    [External]
     PROCEDURE ClearItemTrackingFields@7();
     BEGIN
       "Lot No." := '';
@@ -355,12 +536,8 @@
         EXIT("Quantity (Base)");
 
       ReservEntry.SETFILTER("Entry No.",'<>%1',"Entry No.");
-      ReservEntry.SETRANGE("Source ID","Source ID");
-      ReservEntry.SETRANGE("Source Batch Name","Source Batch Name");
-      ReservEntry.SETRANGE("Source Ref. No.","Source Ref. No.");
-      ReservEntry.SETRANGE("Source Type","Source Type");
-      ReservEntry.SETRANGE("Source Subtype","Source Subtype");
-      ReservEntry.SETRANGE("Source Prod. Order Line","Source Prod. Order Line");
+      ReservEntry.SetSourceFilter("Source Type","Source Subtype","Source ID","Source Ref. No.",FALSE);
+      ReservEntry.SetSourceFilter2("Source Batch Name","Source Prod. Order Line");
       ReservEntry.SETRANGE("Reservation Status","Reservation Status"::Reservation);
       ReservEntry.CALCSUMS("Quantity (Base)",Quantity);
       EXIT(
@@ -368,6 +545,7 @@
         ReservEntry.Quantity);
     END;
 
+    [External]
     PROCEDURE ClearApplFromToItemEntry@6();
     BEGIN
       IF Positive THEN
@@ -376,20 +554,56 @@
         "Appl.-from Item Entry" := 0;
     END;
 
+    [External]
+    PROCEDURE TestItemFields@10(ItemNo@1000 : Code[20];VariantCode@1001 : Code[10];LocationCode@1002 : Code[10]);
+    BEGIN
+      TESTFIELD("Item No.",ItemNo);
+      TESTFIELD("Variant Code",VariantCode);
+      TESTFIELD("Location Code",LocationCode);
+    END;
+
+    [External]
     PROCEDURE TrackingExists@11() : Boolean;
     BEGIN
       EXIT(("Serial No." <> '') OR ("Lot No." <> ''));
     END;
 
+    [External]
+    PROCEDURE TransferReservations@22(VAR OldReservEntry@1006 : Record 337;ItemNo@1000 : Code[20];VariantCode@1002 : Code[10];LocationCode@1003 : Code[10];TransferAll@1007 : Boolean;TransferQty@1015 : Decimal;QtyPerUOM@1008 : Decimal;SourceType@1009 : Integer;SourceSubtype@1010 : Option;SourceID@1011 : Code[20];SourceBatchName@1012 : Code[10];SourceProdOrderLine@1013 : Integer;SourceRefNo@1014 : Integer);
+    VAR
+      NewReservEntry@1004 : Record 337;
+      CreateReservEntry@1005 : Codeunit 99000830;
+      Status@1001 : 'Reservation,Tracking,Surplus,Prospect';
     BEGIN
-    {
-      Fashion Keys:  Source Type,Source Subtype,Source ID,Source Batch Name,Source Prod. Order Line,Source Ref. No.,Reservation Status,Expected Receipt Date  => CU 5079304
-                     Item No.,Variant Code,Location Code,Source Type,Source Subtype,Reservation Status,Expected Receipt Date  => CU 5079303
-                     Lot No.,Serial No.
-                     Reservation Status,Item No.,Variant Code,Location Code
+      IF TransferAll THEN BEGIN
+        OldReservEntry.FINDSET;
+        OldReservEntry.TESTFIELD("Qty. per Unit of Measure",QtyPerUOM);
+        REPEAT
+          OldReservEntry.TestItemFields(ItemNo,VariantCode,LocationCode);
 
-      BEDAV USC 15.10.15 Anpassungen an neues Farbdatenmodell
-    }
+          NewReservEntry := OldReservEntry;
+          NewReservEntry.SetSource(SourceType,SourceSubtype,SourceID,SourceRefNo,SourceBatchName,SourceProdOrderLine);
+
+          NewReservEntry.UpdateActionMessageEntries(OldReservEntry);
+        UNTIL OldReservEntry.NEXT = 0;
+      END ELSE
+        FOR Status := Status::Reservation TO Status::Prospect DO BEGIN
+          IF TransferQty = 0 THEN
+            EXIT;
+          OldReservEntry.SETRANGE("Reservation Status",Status);
+          IF OldReservEntry.FINDSET THEN
+            REPEAT
+              OldReservEntry.TestItemFields(ItemNo,VariantCode,LocationCode);
+
+              TransferQty :=
+                CreateReservEntry.TransferReservEntry(
+                  SourceType,SourceSubtype,SourceID,SourceBatchName,SourceProdOrderLine,SourceRefNo,
+                  QtyPerUOM,OldReservEntry,TransferQty);
+            UNTIL (OldReservEntry.NEXT = 0) OR (TransferQty = 0);
+        END;
+    END;
+
+    BEGIN
     END.
   }
 }

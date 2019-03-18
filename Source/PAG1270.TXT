@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=30.06.17;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00.00.17501;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -136,7 +136,7 @@
                                  ENU=Encryption Management];
                       ToolTipML=[DEU=Aktivieren oder deaktivieren Sie die Datenverschlüsselung. Mit der Datenverschlüsselung wird sichergestellt, dass nicht autorisierte Benutzer keine Unternehmensdaten lesen können.;
                                  ENU=Enable or disable data encryption. Data encryption helps make sure that unauthorized users cannot read business data.];
-                      ApplicationArea=#Basic,#Suite;
+                      ApplicationArea=#Advanced;
                       RunObject=Page 9905;
                       Promoted=Yes;
                       Enabled=EditableByNotEnabled;
@@ -236,6 +236,8 @@
                 GroupType=Group }
 
     { 32  ;3   ;Field     ;
+                ToolTipML=[DEU=Gibt an, ob die Masterdaten-Synchronisierung aktiviert ist.;
+                           ENU=Specifies whether or not the master data sync has been enabled.];
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr="Master Data Sync Enabled";
                 Editable=EditableByNotEnabled;
@@ -245,6 +247,8 @@
                             }
 
     { 28  ;3   ;Field     ;
+                ToolTipML=[DEU=Gibt den letzten Zeitpunkt an, an dem die Masterdaten synchronisiert wurden.;
+                           ENU=Specifies the last time when the master data was synched.];
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr="Master Data Last Sync";
                 Editable=False }

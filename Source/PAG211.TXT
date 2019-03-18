@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -22,10 +22,16 @@
                 GroupType=Repeater }
 
     { 2   ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt einen Code für diese Buchungsgruppe an.;
-                           ENU=Specifies a code for this posting group.];
+                ToolTipML=[DEU=Gibt einen Code für die Buchungsgruppe an, der definiert, auf welchem Sachkonto Projekttransaktionen gebucht werden, wenn die Projektkarte die Projektbuchungsgruppe enthält.;
+                           ENU=Specifies a code for the posting group that defines to which G/L account you post job transactions when the job card contains the job posting group.];
                 ApplicationArea=#Jobs;
                 SourceExpr=Code }
+
+    { 9   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt eine Beschreibung der Projektbuchungsgruppen an.;
+                           ENU=Specifies a description of job posting groups.];
+                ApplicationArea=#Jobs;
+                SourceExpr=Description }
 
     { 4   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt das Umlaufbestandskonto für die berechneten Kosten der Projekt-WIP für Projektaufgaben mit dieser Buchungsgruppe an. Bei dem Konto handelt es sich normalerweise um ein Bilanz-Aktivkonto.;
@@ -40,26 +46,26 @@
                 SourceExpr="WIP Accrued Costs Account" }
 
     { 8   ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt das Gegenkonto zum Konto für Kosten nicht abgeschlossener Arbeiten an. Das Konto ist normalerweise ein Aufwandsgegenkonto (Habenkonto).;
-                           ENU=Specifies the balancing account to WIP Cost Account. The account is normally a contra (or Credit) expense account.];
+                ToolTipML=[DEU=Gibt das Gegenkonto zum Konto für Kosten nicht abgeschlossener Arbeiten für Projekte an. Das Konto ist normalerweise ein Aufwandsgegenkonto (Habenkonto).;
+                           ENU=Specifies the balancing account for WIP Cost account for jobs. The account is normally an expense (credit) account.];
                 ApplicationArea=#Jobs;
                 SourceExpr="Job Costs Applied Account" }
 
     { 3   ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt das Gegenkonto zum Konto für Kosten nicht abgeschlossener Arbeiten an.;
-                           ENU=Specifies the balancing account to the WIP Cost Account.];
+                ToolTipML=[DEU=Gibt das Gegenkonto zum Projektkonto der Kosten nicht abgeschlossener Arbeiten für im Projekt verwendete Artikel an. Das Konto ist normalerweise ein Aufwandsgegenkonto (Habenkonto).;
+                           ENU=Specifies the balancing account for the WIP Costs account for items used in jobs. The account is normally an expense (credit) account.];
                 ApplicationArea=#Jobs;
                 SourceExpr="Item Costs Applied Account" }
 
     { 5   ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt das Gegenkonto für das Feld "Konto f. Kosten n. abgs. Arb." im Fenster "Projektbuchungsgruppen" an.;
-                           ENU=Specifies the balancing account for the WIP Costs Account field in the Job Posting Groups window.];
+                ToolTipML=[DEU=Gibt das Gegenkonto zum Projektkonto der Kosten nicht abgeschlossener Arbeiten für im Projekt verwendete Ressourcen an. Das Konto ist normalerweise ein Aufwandskonto (Habenkonto).;
+                           ENU=Specifies the balancing account for the WIP Costs account for resources used in jobs. The account is normally an expense (credit) account.];
                 ApplicationArea=#Jobs;
                 SourceExpr="Resource Costs Applied Account" }
 
     { 7   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt das Gegenkonto zum Konto für Kosten nicht abgeschlossener Arbeiten an.;
-                           ENU=Specifies the balancing account to the WIP Cost Account.];
+                           ENU=Specifies the balancing account for the WIP Costs account.];
                 ApplicationArea=#Jobs;
                 SourceExpr="G/L Costs Applied Account" }
 

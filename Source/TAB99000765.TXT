@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -29,31 +29,31 @@
                                                               ENU=Dynamic Low-Level Code] }
     { 18  ;   ;Planning Warning    ;Boolean       ;CaptionML=[DEU=Warnung bei Planung;
                                                               ENU=Planning Warning] }
-    { 20  ;   ;Simulated Order Nos.;Code10        ;TableRelation="No. Series";
+    { 20  ;   ;Simulated Order Nos.;Code20        ;TableRelation="No. Series";
                                                    CaptionML=[DEU=Simulierte FA-Nummern;
                                                               ENU=Simulated Order Nos.] }
-    { 21  ;   ;Planned Order Nos.  ;Code10        ;TableRelation="No. Series";
+    { 21  ;   ;Planned Order Nos.  ;Code20        ;TableRelation="No. Series";
                                                    CaptionML=[DEU=Geplante FA-Nummern;
                                                               ENU=Planned Order Nos.] }
-    { 22  ;   ;Firm Planned Order Nos.;Code10     ;TableRelation="No. Series";
+    { 22  ;   ;Firm Planned Order Nos.;Code20     ;TableRelation="No. Series";
                                                    CaptionML=[DEU=Fest geplante FA-Nummern;
                                                               ENU=Firm Planned Order Nos.] }
-    { 23  ;   ;Released Order Nos. ;Code10        ;TableRelation="No. Series";
+    { 23  ;   ;Released Order Nos. ;Code20        ;TableRelation="No. Series";
                                                    CaptionML=[DEU=Freigegebene FA-Nummern;
                                                               ENU=Released Order Nos.] }
-    { 29  ;   ;Work Center Nos.    ;Code10        ;TableRelation="No. Series";
+    { 29  ;   ;Work Center Nos.    ;Code20        ;TableRelation="No. Series";
                                                    AccessByPermission=TableData 99000758=R;
                                                    CaptionML=[DEU=Arbeitsplatzgruppennummern;
                                                               ENU=Work Center Nos.] }
-    { 30  ;   ;Machine Center Nos. ;Code10        ;TableRelation="No. Series";
+    { 30  ;   ;Machine Center Nos. ;Code20        ;TableRelation="No. Series";
                                                    AccessByPermission=TableData 99000758=R;
                                                    CaptionML=[DEU=Arbeitsplatznummern;
                                                               ENU=Machine Center Nos.] }
-    { 31  ;   ;Production BOM Nos. ;Code10        ;TableRelation="No. Series";
+    { 31  ;   ;Production BOM Nos. ;Code20        ;TableRelation="No. Series";
                                                    AccessByPermission=TableData 99000771=R;
                                                    CaptionML=[DEU=Fert.-Stücklistennummern;
                                                               ENU=Production BOM Nos.] }
-    { 32  ;   ;Routing Nos.        ;Code10        ;TableRelation="No. Series";
+    { 32  ;   ;Routing Nos.        ;Code20        ;TableRelation="No. Series";
                                                    AccessByPermission=TableData 99000760=R;
                                                    CaptionML=[DEU=Arbeitsplannummern;
                                                               ENU=Routing Nos.] }

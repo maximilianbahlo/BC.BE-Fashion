@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=07.09.12;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW17.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -31,6 +31,13 @@
                   VendLedgEntry.SETRANGE("Vendor No.","Account No.");
                   IF VendLedgEntry.FINDLAST THEN;
                   PAGE.RUN(PAGE::"Vendor Ledger Entries",VendLedgEntry);
+                END;
+              "Account Type"::Employee:
+                BEGIN
+                  EmplLedgEntry.SETCURRENTKEY("Employee No.","Posting Date");
+                  EmplLedgEntry.SETRANGE("Employee No.","Account No.");
+                  IF EmplLedgEntry.FINDLAST THEN;
+                  PAGE.RUN(PAGE::"Employee Ledger Entries",EmplLedgEntry);
                 END;
               "Account Type"::"Bank Account":
                 BEGIN
@@ -65,6 +72,7 @@
   {
     VAR
       GLEntry@1000 : Record 17;
+      EmplLedgEntry@1007 : Record 5222;
       CustLedgEntry@1001 : Record 21;
       VendLedgEntry@1002 : Record 25;
       BankAccLedgEntry@1003 : Record 271;

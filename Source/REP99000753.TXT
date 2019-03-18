@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -28,7 +28,7 @@
                SourceExpr=Text000 + FORMAT(CalculateDate) }
 
     { 14  ;1   ;Column  ;CompanyName         ;
-               SourceExpr=COMPANYNAME }
+               SourceExpr=COMPANYPROPERTY.DISPLAYNAME }
 
     { 7   ;1   ;Column  ;TodayFormatted      ;
                SourceExpr=FORMAT(TODAY,0,4) }
@@ -217,6 +217,9 @@
       { 6   ;2   ;Field     ;
                   CaptionML=[DEU=Berechnungsdatum;
                              ENU=Calculation Date];
+                  ToolTipML=[DEU=Gibt das Datum an, das die Anwendung zur Ermittlung der Stücklistenzeilen verwenden soll.;
+                             ENU=Specifies the date you want the program to calculate the quantity of the BOM lines.];
+                  ApplicationArea=#Manufacturing;
                   SourceExpr=CalculateDate }
 
     }
@@ -259,7 +262,7 @@
   RDLDATA
   {
     <?xml version="1.0" encoding="utf-8"?>
-<Report xmlns:rd="http://schemas.microsoft.com/SQLServer/reporting/reportdesigner" xmlns="http://schemas.microsoft.com/sqlserver/reporting/2010/01/reportdefinition">
+<Report xmlns="http://schemas.microsoft.com/sqlserver/reporting/2016/01/reportdefinition" xmlns:rd="http://schemas.microsoft.com/SQLServer/reporting/reportdesigner">
   <AutoRefresh>0</AutoRefresh>
   <DataSources>
     <DataSource Name="DataSource">

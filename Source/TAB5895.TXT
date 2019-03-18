@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=15.09.15;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW19.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -91,6 +91,7 @@
       EXIT(GLSetup."Additional Reporting Currency");
     END;
 
+    [External]
     PROCEDURE CalcItemLedgEntryCost@5(ItemLedgEntryNo@1000 : Integer;Expected@1001 : Boolean);
     VAR
       ItemLedgEntryQty@1006 : Decimal;
@@ -120,6 +121,7 @@
       "Cost Amount (Expected) (ACY)" := CostAmtExpectedACY;
     END;
 
+    [Internal]
     PROCEDURE SumCostsTillValuationDate@4(VAR ValueEntry@1000 : Record 5802);
     VAR
       AccountingPeriod@1009 : Record 50;
@@ -179,6 +181,7 @@
       UNTIL FromDate = 0D;
     END;
 
+    [External]
     PROCEDURE AddActualCostBuf@2(ValueEntry@1000 : Record 5802;NewAdjustedCost@1002 : Decimal;NewAdjustedCostACY@1003 : Decimal;ItemLedgEntryPostingDate@1001 : Date);
     BEGIN
       RESET;
@@ -218,6 +221,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE AddBalanceExpectedCostBuf@6(ValueEntry@1002 : Record 5802;NewAdjustedCost@1001 : Decimal;NewAdjustedCostACY@1000 : Decimal);
     BEGIN
       IF ValueEntry."Expected Cost" OR
@@ -233,6 +237,7 @@
       MODIFY;
     END;
 
+    [External]
     PROCEDURE AddOrderCost@3(ItemLedgEntryNo@1000 : Integer;EntryType@1002 : Option;VarianceType@1001 : Option;CostAmt@1003 : Decimal;CostAmtLCY@1004 : Decimal);
     VAR
       CopyOfInvtAdjmtBuf@1005 : Record 5895;

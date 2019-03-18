@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=15.09.15;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW19.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -17,6 +17,7 @@
     VAR
       Remove@1000 : Boolean;
 
+    [External]
     PROCEDURE UpdateAbsence@1(VAR CalAbsentEntry@1000 : Record 99000760);
     VAR
       CalendarEntry@1001 : Record 99000757;
@@ -85,8 +86,11 @@
         CalAbsentEntry.MODIFY;
 
       GatherEntries(CalendarEntry3);
+
+      OnAfterUpdateAbsence(CalAbsentEntry);
     END;
 
+    [External]
     PROCEDURE RemoveAbsence@2(VAR CalAbsentEntry@1000 : Record 99000760);
     BEGIN
       IF NOT CalAbsentEntry.Updated THEN
@@ -129,6 +133,11 @@
           CalendarEntry := CalendarEntry2;
         UNTIL CalendarEntry2.NEXT = 0;
       END;
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterUpdateAbsence@1001(VAR CalendarAbsenceEntry@1000 : Record 99000760);
+    BEGIN
     END;
 
     BEGIN

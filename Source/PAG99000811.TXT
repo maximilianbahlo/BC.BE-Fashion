@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -45,7 +45,8 @@
                 CaptionML=[DEU=Berechnungsdatum;
                            ENU=Calculation Date];
                 ToolTipML=[DEU=Legt das Datum fest, für das die Verwendungsliste angezeigt werden soll.;
-                           ENU=Specifies a date for which you want to show the where-used lines.];
+                           ENU=Specifies the date for which you want to show the where-used lines.];
+                ApplicationArea=#Manufacturing;
                 SourceExpr=CalculateDate;
                 OnValidate=BEGIN
                              CalculateDateOnAfterValidate;
@@ -59,6 +60,7 @@
                            ENU=Specifies the level of detail for the where-used lines.];
                 OptionCaptionML=[DEU=Eine,Mehrere;
                                  ENU=Single,Multi];
+                ApplicationArea=#Manufacturing;
                 SourceExpr=ShowLevel;
                 OnValidate=BEGIN
                              ShowLevelOnAfterValidate;
@@ -74,21 +76,25 @@
     { 4   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Nummer des Artikels an, dem der Basisartikel oder die Fertigungsstückliste zugeordnet ist.;
                            ENU=Specifies the number of the item that the base item or production BOM is assigned to.];
+                ApplicationArea=#Manufacturing;
                 SourceExpr="Item No." }
 
     { 6   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Versionscode der Fertigungsstückliste an, dem der Artikel oder die Fertigungsstückliste zugeordnet ist.;
                            ENU=Specifies the version code of the production BOM that the item or production BOM component is assigned to.];
+                ApplicationArea=#Manufacturing;
                 SourceExpr="Version Code" }
 
     { 8   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Beschreibung des Artikels an, dem der Artikel oder die Fertigungsstückliste zugeordnet ist.;
                            ENU=Specifies the description of the item to which the item or production BOM component is assigned.];
+                ApplicationArea=#Manufacturing;
                 SourceExpr=Description }
 
     { 10  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Menge des Artikels oder der Fertigungsstücklistenkomponente an, die für den zugeordneten Artikel benötigt wird.;
                            ENU=Specifies the quantity of the item or the production BOM component that is needed for the assigned item.];
+                ApplicationArea=#Manufacturing;
                 SourceExpr="Quantity Needed" }
 
     { 1900000007;0;Container;
@@ -115,12 +121,14 @@
       CalculateDate@1004 : Date;
       DescriptionIndent@19057867 : Integer INDATASET;
 
+    [External]
     PROCEDURE SetProdBOM@2(NewProdBOM@1000 : Record 99000771;NewCalcDate@1001 : Date);
     BEGIN
       ProdBOM := NewProdBOM;
       CalculateDate := NewCalcDate;
     END;
 
+    [External]
     PROCEDURE SetItem@4(NewItem@1000 : Record 27;NewCalcDate@1001 : Date);
     BEGIN
       Item := NewItem;
@@ -135,6 +143,7 @@
         WhereUsedMgt.WhereUsedFromItem(Item,CalculateDate,ShowLevel = ShowLevel::Multi);
     END;
 
+    [External]
     PROCEDURE SetCaption@1() : Text[80];
     BEGIN
       IF ProdBOM."No." <> '' THEN

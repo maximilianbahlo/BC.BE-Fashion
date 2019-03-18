@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -47,15 +47,13 @@
       END;
     END;
 
+    [External]
     PROCEDURE EnqueuePurchDoc@1(VAR PurchHeader@1000 : Record 38);
     VAR
-      PurchSetup@1003 : Record 312;
-      JobQueueEntry@1002 : Record 472;
       TempInvoice@1004 : Boolean;
       TempRcpt@1005 : Boolean;
       TempShip@1006 : Boolean;
     BEGIN
-      PurchSetup.GET;
       WITH PurchHeader DO BEGIN
         IF NOT ("Job Queue Status" IN ["Job Queue Status"::" ","Job Queue Status"::Error]) THEN
           ERROR(WrongJobQueueStatus,"Document Type","No.");
@@ -68,42 +66,77 @@
         Receive := TempRcpt;
         Ship := TempShip;
         "Job Queue Status" := "Job Queue Status"::"Scheduled for Posting";
-        "Job Queue Entry ID" := CREATEGUID;
+        "Job Queue Entry ID" := EnqueueJobEntry(PurchHeader);
         MODIFY;
-        JobQueueEntry.ID := "Job Queue Entry ID";
-        JobQueueEntry."Object Type to Run" := JobQueueEntry."Object Type to Run"::Codeunit;
-        JobQueueEntry."Object ID to Run" := CODEUNIT::"Purchase Post via Job Queue";
-        JobQueueEntry."Record ID to Process" := RECORDID;
-        JobQueueEntry."Job Queue Category Code" := PurchSetup."Job Queue Category Code";
-        IF "Print Posted Documents" THEN BEGIN
-          JobQueueEntry.Priority := PurchSetup."Job Q. Prio. for Post & Print";
-          JobQueueEntry.Description :=
-            COPYSTR(STRSUBSTNO(PostAndPrintDescription,"Document Type","No."),1,MAXSTRLEN(JobQueueEntry.Description));
-        END ELSE BEGIN
-          JobQueueEntry.Priority := PurchSetup."Job Queue Priority for Post";
-          JobQueueEntry.Description :=
-            COPYSTR(STRSUBSTNO(PostDescription,"Document Type","No."),1,MAXSTRLEN(JobQueueEntry.Description));
-        END;
-        JobQueueEntry."Notify On Success" := PurchSetup."Notify On Success";
-        CODEUNIT.RUN(CODEUNIT::"Job Queue - Enqueue",JobQueueEntry);
+
         MESSAGE(Confirmation,"Document Type","No.");
       END;
     END;
 
-    PROCEDURE CancelQueueEntry@2(VAR PurchHeader@1000 : Record 38);
+    LOCAL PROCEDURE EnqueueJobEntry@3(PurchHeader@1000 : Record 38) : GUID;
     VAR
-      JobQueueEntry@1002 : Record 472;
+      JobQueueEntry@1001 : Record 472;
+    BEGIN
+      WITH JobQueueEntry DO BEGIN
+        CLEAR(ID);
+        "Object Type to Run" := "Object Type to Run"::Codeunit;
+        "Object ID to Run" := CODEUNIT::"Purchase Post via Job Queue";
+        "Record ID to Process" := PurchHeader.RECORDID;
+        FillJobEntryFromPurchSetup(JobQueueEntry,PurchHeader."Print Posted Documents");
+        FillJobEntryPurchDescription(JobQueueEntry,PurchHeader);
+        CODEUNIT.RUN(CODEUNIT::"Job Queue - Enqueue",JobQueueEntry);
+        EXIT(ID);
+      END;
+    END;
+
+    LOCAL PROCEDURE FillJobEntryFromPurchSetup@4(VAR JobQueueEntry@1001 : Record 472;PostAndPrint@1000 : Boolean);
+    VAR
+      PurchSetup@1002 : Record 312;
+    BEGIN
+      PurchSetup.GET;
+      WITH JobQueueEntry DO BEGIN
+        "Notify On Success" := PurchSetup."Notify On Success";
+        "Job Queue Category Code" := PurchSetup."Job Queue Category Code";
+        IF PostAndPrint THEN
+          Priority := PurchSetup."Job Q. Prio. for Post & Print"
+        ELSE
+          Priority := PurchSetup."Job Queue Priority for Post";
+      END;
+    END;
+
+    LOCAL PROCEDURE FillJobEntryPurchDescription@6(VAR JobQueueEntry@1001 : Record 472;PurchHeader@1000 : Record 38);
+    BEGIN
+      WITH JobQueueEntry DO BEGIN
+        IF PurchHeader."Print Posted Documents" THEN
+          Description := PostAndPrintDescription
+        ELSE
+          Description := PostDescription;
+        Description :=
+          COPYSTR(STRSUBSTNO(Description,PurchHeader."Document Type",PurchHeader."No."),1,MAXSTRLEN(Description));
+      END;
+    END;
+
+    [External]
+    PROCEDURE CancelQueueEntry@2(VAR PurchHeader@1000 : Record 38);
+    BEGIN
+      WITH PurchHeader DO
+        IF "Job Queue Status" <> "Job Queue Status"::" " THEN BEGIN
+          DeleteJobs(PurchHeader);
+          "Job Queue Status" := "Job Queue Status"::" ";
+          MODIFY;
+        END;
+    END;
+
+    LOCAL PROCEDURE DeleteJobs@9(PurchHeader@1001 : Record 38);
+    VAR
+      JobQueueEntry@1000 : Record 472;
     BEGIN
       WITH PurchHeader DO BEGIN
-        IF "Job Queue Status" = "Job Queue Status"::" " THEN
-          EXIT;
         IF NOT ISNULLGUID("Job Queue Entry ID") THEN
           JobQueueEntry.SETRANGE(ID,"Job Queue Entry ID");
         JobQueueEntry.SETRANGE("Record ID to Process",RECORDID);
         IF NOT JobQueueEntry.ISEMPTY THEN
           JobQueueEntry.DELETEALL(TRUE);
-        "Job Queue Status" := "Job Queue Status"::" ";
-        MODIFY;
       END;
     END;
 
