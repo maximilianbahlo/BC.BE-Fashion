@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.11.16;
+    Date=19.02.17;
     Time=12:00:00;
-    Version List=NAVW110.00.00.14199;
+    Version List=NAVW110.00.00.14199,FN6.02;
   }
   PROPERTIES
   {
@@ -294,6 +294,22 @@
     { 5086;   ;E-Mail 2            ;Text80        ;ExtendedDatatype=E-Mail;
                                                    CaptionML=[DEU=E-Mail 2;
                                                               ENU=Email 2] }
+    { 5079200;;First Name          ;Text30        ;CaptionML=[DEU=Vorname;
+                                                              ENU=First Name];
+                                                   Description=FN }
+    { 5079201;;Purchaser Y/N       ;Boolean       ;CaptionML=[DEU=Einkäufer J/N;
+                                                              ENU=Purchaser Y/N];
+                                                   Description=FN }
+    { 5079202;;Regular Branch      ;Code10        ;TableRelation=Location;
+                                                   CaptionML=[DEU=Stammfiliale;
+                                                              ENU=Regular Branch];
+                                                   Description=FN }
+    { 5079203;;Function            ;Option        ;CaptionML=[DEU=Funktion;
+                                                              ENU=Function];
+                                                   OptionCaptionML=[DEU=" ,Kassierer,Verkäufer,Einkäufer,Filialleitung,Bezirksleiter,Innendienst,Gesch.-Führung";
+                                                                    ENU=" ,Cashier,Salesperson,Purchaser,Store Manager,District Manager,Office Representative,Executive"];
+                                                   OptionString=[ ,Kassierer,Verkäufer,Einkäufer,Filialleitung,Bezirksleiter,Innendienst,Gesch.-Führung];
+                                                   Description=FN }
   }
   KEYS
   {

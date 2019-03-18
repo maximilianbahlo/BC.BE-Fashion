@@ -1,0 +1,113 @@
+﻿OBJECT Page 5157962 Payment Provider List
+{
+  OBJECT-PROPERTIES
+  {
+    Date=24.11.17;
+    Time=12:00:00;
+    Version List=OPP11.00;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Zahlungsprovider;
+               ENU=Payment Provider List];
+    SourceTable=Table5157827;
+    PageType=List;
+    ActionList=ACTIONS
+    {
+      { 5157817 ;    ;ActionContainer;
+                      ActionContainerType=ActionItems }
+      { 5157818 ;1   ;Action    ;
+                      Name=Protocol;
+                      CaptionML=[DEU=Protokoll;
+                                 ENU=Protocol];
+                      RunObject=Page 5157965;
+                      RunPageView=SORTING(Payment Provider Code);
+                      RunPageLink=Payment Provider Code=FIELD(Code);
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=Log;
+                      PromotedCategory=Process;
+                      PromotedOnly=Yes }
+      { 5157822 ;1   ;Action    ;
+                      Name=Run;
+                      CaptionML=[DEU=Ausführen;
+                                 ENU=Run];
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=Web;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 TESTFIELD("Codeunit Webservice");
+                                 CODEUNIT.RUN("Codeunit Webservice",Rec);
+                               END;
+                                }
+    }
+  }
+  CONTROLS
+  {
+    { 5157802;0;Container ;
+                ContainerType=ContentArea }
+
+    { 5157803;1;Group     ;
+                Name=Group;
+                GroupType=Repeater;
+                FreezeColumnID=Description }
+
+    { 5157804;2;Field     ;
+                SourceExpr=Code }
+
+    { 5157805;2;Field     ;
+                SourceExpr=Description }
+
+    { 5157806;2;Field     ;
+                SourceExpr="User ID" }
+
+    { 5157807;2;Field     ;
+                SourceExpr=Password }
+
+    { 5157808;2;Field     ;
+                SourceExpr=Credential }
+
+    { 5157809;2;Field     ;
+                SourceExpr=Signature }
+
+    { 5157810;2;Field     ;
+                SourceExpr=Type }
+
+    { 5157811;2;Field     ;
+                SourceExpr=Protocol }
+
+    { 5157819;2;Field     ;
+                SourceExpr=Testmode }
+
+    { 5157820;2;Field     ;
+                SourceExpr="Request Bank Account List" }
+
+    { 5157821;2;Field     ;
+                SourceExpr="Log Streams" }
+
+    { 5157812;2;Field     ;
+                SourceExpr="Webservice URL" }
+
+    { 5157813;2;Field     ;
+                SourceExpr="Codeunit Webservice" }
+
+  }
+  CODE
+  {
+
+    BEGIN
+    {
+      -----------------------------------------------------
+      (c) gbedv, OPplus, All rights reserved
+
+      No.  Date       changed
+      -----------------------------------------------------
+      EA   24.11.17   Extended Application
+                      - Object created
+      -----------------------------------------------------
+    }
+    END.
+  }
+}
+

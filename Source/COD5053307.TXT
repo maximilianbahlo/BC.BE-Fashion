@@ -1,0 +1,293 @@
+﻿OBJECT Codeunit 5053307 POS Customer Receipt Mgmt
+{
+  OBJECT-PROPERTIES
+  {
+    Date=02.08.17;
+    Time=12:00:00;
+    Version List=BE.POS 10.00 SIL;
+  }
+  PROPERTIES
+  {
+    Permissions=TableData 32=rm,
+                TableData 203=rm,
+                TableData 5802=rm,
+                TableData 5053251=rm,
+                TableData 5053252=rm;
+    OnRun=BEGIN
+          END;
+
+  }
+  CODE
+  {
+
+    PROCEDURE FillReceipt@5079204(VAR Receipt_PT@5079200 : Record 5053252;Scanfield_P@5079201 : Code[20]);
+    VAR
+      CashRegisterSetup_LT@5079205 : Record 5053250;
+      Customer_LT@5079206 : Record 18;
+      Contact_LT@5079204 : Record 5050;
+      Customer_L@5079202 : Code[20];
+      Contact_L@5079203 : Code[20];
+      Text001_L@62000 : TextConst 'DEU=Möchten sie Kunde %1 mit Kundennummer %2  in Bon %3 eintragen?;ESP=Iban a entrar al cliente %1 con ID %2 %3 en Bon?;FRA=Seraient-ils entrer client %1 avec ID %2 %3 Bon?;ITA=Avrebbero entrare cliente %1 con ID %2 %3 a Bon?;DES=Möchten sie Kunde %1 mit Kundennummer %2  in Bon %3 eintragen?;DEA=Möchten sie Kunde %1 mit Kundennummer %2  in Bon %3 eintragen?';
+      Text_L@62001 : Text[500];
+      Text002_L@62002 : TextConst 'DEU=Kunde %1 mit Kundennummer %2 wurde Bon %3 zugeordnet.;ESP=Cliente %1 %2 con ID Bon %3 se ha asignado.;FRA=% Client %1 2 avec ID Bon %3 a été attribué.;ITA=Cliente %1 %2 con ID Bon %3 è stato assegnato.;DES=Kunde %1 mit Kundennummer %2 wurde Bon %3 zugeordnet.;DEA=Kunde %1 mit Kundennummer %2 wurde Bon %3 zugeordnet.';
+      Text003_L@62003 : TextConst 'DEU=Vorgang abgebrochen!;ESP=Operación anulada!;FRA=Opération annulée!;ITA=Operazione interrotta!;DES=Vorgang abgebrochen!;DEA=Vorgang abgebrochen!';
+    BEGIN
+
+      IF Scanfield_P <> '' THEN BEGIN
+        IF CheckContactNo(Scanfield_P,Customer_L) THEN BEGIN
+          CASE CashRegisterSetup_LT."Customer Type" OF
+            CashRegisterSetup_LT."Customer Type"::Contact : BEGIN
+              Receipt_PT.VALIDATE("Customer No.",Scanfield_P);
+              Contact_LT.RESET();
+              IF Contact_LT.GET(Scanfield_P) THEN
+                Receipt_PT."Customer Name" := Contact_LT.Name;
+              Receipt_PT."Contact No." := Customer_L;
+            END;
+            CashRegisterSetup_LT."Customer Type"::Customer : BEGIN
+              Receipt_PT.VALIDATE("Customer No.",Customer_L);
+              Customer_LT.RESET();
+              IF Customer_LT.GET(Customer_L) THEN
+                Receipt_PT."Customer Name" := Customer_LT.Name;
+            END;
+          END;
+          Receipt_PT.MODIFY();
+          FillArchiv(Receipt_PT,Scanfield_P);
+          FillItemEntries(Receipt_PT);
+          MESSAGE(STRSUBSTNO(Text002_L,Receipt_PT."Customer Name",Receipt_PT."Customer No.",Receipt_PT."Receipt No."));
+          EXIT;
+        END;
+        IF CheckCustomerNo(Scanfield_P,Contact_L) THEN BEGIN
+          CASE CashRegisterSetup_LT."Customer Type" OF
+            CashRegisterSetup_LT."Customer Type"::Contact : BEGIN
+              Receipt_PT.VALIDATE("Customer No.",Contact_L);
+              Contact_LT.RESET();
+              IF Contact_LT.GET(Contact_L) THEN
+                Receipt_PT."Customer Name" := Contact_LT.Name;
+              Receipt_PT."Contact No." := Scanfield_P;
+            END;
+            CashRegisterSetup_LT."Customer Type"::Customer : BEGIN
+              Receipt_PT.VALIDATE("Customer No.",Scanfield_P);
+              Customer_LT.RESET();
+              IF Customer_LT.GET(Scanfield_P) THEN
+                Receipt_PT."Customer Name" := Customer_LT.Name;
+            END;
+          END;
+          Receipt_PT.MODIFY();
+          FillArchiv(Receipt_PT,Scanfield_P);
+          FillItemEntries(Receipt_PT);
+          MESSAGE(STRSUBSTNO(Text002_L,Receipt_PT."Customer Name",Receipt_PT."Customer No.",Receipt_PT."Receipt No."));
+          EXIT;
+        END;
+      END;
+    END;
+
+    PROCEDURE FillItemEntries@5079205(Receipt_PT@5079200 : Record 5053252);
+    VAR
+      ReceiptLine_LT@5079204 : Record 5053251;
+      ItemLedgerEntry_LT@5079205 : Record 32;
+      ValueEntry_LT@5079201 : Record 5802;
+      ItemJournalLine_LT@5079202 : Record 83;
+      CashRegisterSetup_LT@5079203 : Record 5053250;
+    BEGIN
+      {
+      CashRegisterSetup_LT.RESET();
+      CashRegisterSetup_LT.GET(Receipt_PT.Location,Receipt_PT.POS);
+
+      ReceiptLine_LT.RESET();
+      ReceiptLine_LT.SETRANGE(Location,Receipt_PT.Location);
+      ReceiptLine_LT.SETRANGE(POS,Receipt_PT.POS);
+      ReceiptLine_LT.SETRANGE("POS Process No.",Receipt_PT."POS Process No.");
+      ReceiptLine_LT.SETRANGE("Receipt No.",Receipt_PT."Receipt No.");
+      ReceiptLine_LT.SETRANGE("Action Type",ReceiptLine_LT."Action Type"::Sale);
+      ReceiptLine_LT.SETRANGE("Line Type",ReceiptLine_LT."Line Type"::Idno);
+      ReceiptLine_LT.SETRANGE(Reversal,FALSE);
+      IF ReceiptLine_LT.FIND('-') THEN BEGIN
+        REPEAT
+          ItemJournalLine_LT.RESET();
+          ItemJournalLine_LT.SETRANGE("Journal Template Name",CashRegisterSetup_LT."Item Journal Template");
+          ItemJournalLine_LT.SETRANGE("Journal Batch Name",CashRegisterSetup_LT."Item Journal Batch");
+          ItemJournalLine_LT.SETRANGE("Location Code",Receipt_PT.Location);
+          ItemJournalLine_LT.SETRANGE("Cash Register No.",Receipt_PT.POS);
+          ItemJournalLine_LT.SETRANGE("POS Process No.",Receipt_PT."POS Process No.");
+          ItemJournalLine_LT.SETRANGE("Receipt No.",Receipt_PT."Receipt No.");
+          ItemJournalLine_LT.SETRANGE("Receipt Line No.",ReceiptLine_LT."Ser. No.");
+          IF ItemJournalLine_LT.FINDFIRST() THEN BEGIN
+            ItemJournalLine_LT."Source Type" := ItemJournalLine_LT."Source Type"::Contact;
+            ItemJournalLine_LT.VALIDATE("Source No.",Receipt_PT."Customer No.");
+            ItemJournalLine_LT.MODIFY();
+          END;
+
+          ItemLedgerEntry_LT.RESET();
+          ItemLedgerEntry_LT.SETRANGE("Entry Type",ItemLedgerEntry_LT."Entry Type"::Sale);
+          ItemLedgerEntry_LT.SETRANGE("Location Code",Receipt_PT.Location);
+          ItemLedgerEntry_LT.SETRANGE("Cash Register No.",Receipt_PT.POS);
+          ItemLedgerEntry_LT.SETRANGE("POS Process No.",Receipt_PT."POS Process No.");
+          ItemLedgerEntry_LT.SETRANGE("Receipt No.",Receipt_PT."Receipt No.");
+          ItemLedgerEntry_LT.SETRANGE("Receipt Line No.",ReceiptLine_LT."Ser. No.");
+          IF ItemLedgerEntry_LT.FINDFIRST() THEN BEGIN
+            ItemLedgerEntry_LT."Source Type" := ItemJournalLine_LT."Source Type"::Contact;
+            ItemLedgerEntry_LT.VALIDATE("Source No.",Receipt_PT."Customer No.");
+            ItemLedgerEntry_LT.MODIFY();
+          END;
+
+          ValueEntry_LT.RESET();
+          ValueEntry_LT.SETRANGE("Item Ledger Entry Type",ItemLedgerEntry_LT."Entry Type"::Sale);
+          ValueEntry_LT.SETRANGE("Location Code",Receipt_PT.Location);
+          ValueEntry_LT.SETRANGE("Cash Register No.",Receipt_PT.POS);
+          ValueEntry_LT.SETRANGE("POS Process No.",Receipt_PT."POS Process No.");
+          ValueEntry_LT.SETRANGE("Receipt No.",Receipt_PT."Receipt No.");
+          ValueEntry_LT.SETRANGE("Receipt Line No.",ReceiptLine_LT."Ser. No.");
+          IF ValueEntry_LT.FINDFIRST() THEN BEGIN
+            ValueEntry_LT."Source Type" := ItemJournalLine_LT."Source Type"::Contact;
+            ValueEntry_LT.VALIDATE("Source No.",Receipt_PT."Customer No.");
+            ValueEntry_LT.MODIFY();
+          END;
+        UNTIL ReceiptLine_LT.NEXT = 0;
+      END;
+      }
+    END;
+
+    PROCEDURE FillArchiv@62000(Receipt_PT@62002 : Record 5053252;Scanfield_P@62001 : Code[20]);
+    VAR
+      CustNoProtocol_LT@62000 : Record 5053309;
+    BEGIN
+      CustNoProtocol_LT.RESET();
+      CustNoProtocol_LT.INIT();
+      CustNoProtocol_LT.Location := Receipt_PT.Location;
+      CustNoProtocol_LT.POS := Receipt_PT.POS;
+      CustNoProtocol_LT."Process No." := Receipt_PT."POS Process No.";
+      CustNoProtocol_LT."Receipt No." := Receipt_PT."Receipt No.";
+      CustNoProtocol_LT.Scanfield := Scanfield_P;
+      CustNoProtocol_LT."Cont No." := Receipt_PT."Customer No.";
+      CustNoProtocol_LT."User ID" := USERID;
+      CustNoProtocol_LT.Date := TODAY;
+      CustNoProtocol_LT.Time := TIME;
+      IF NOT CustNoProtocol_LT.INSERT() THEN
+        CustNoProtocol_LT.MODIFY();
+    END;
+
+    PROCEDURE DeleteCustomerNo@62001(VAR Receipt_PT@62000 : Record 5053252);
+    VAR
+      CashRegisterSetup_LT@62003 : Record 5053250;
+      ReceiptLine_LT@62001 : Record 5053251;
+      ItemJournalLine_LT@62002 : Record 83;
+      ItemLedgerEntry_LT@62004 : Record 32;
+      ValueEntry_LT@62005 : Record 5802;
+      Text001_L@62006 : TextConst 'DEU=Kundennummer %1 von Bon %2 entfernen?;ENU=Delete Customer No.?;ESP=Elimine el ID %1 %2 Bon?;FRA=Retirer ID %1 %2 Bon?;ITA=Rimuovere ID %1 %2 Bon?;DES=Kundennummer %1 von Bon %2 entfernen?;DEA=Kundennummer %1 von Bon %2 entfernen?';
+      Text002_L@62007 : TextConst 'DEU=Kundenzuordnung wurde entfernt.;ENU=Customer no. has been removed.;ESP=Se elimina la asignación de clientes.;FRA=Répartition des clients a été supprimée.;ITA=ripartizione della clientela è stato rimosso.;DES=Kundenzuordnung wurde entfernt.;DEA=Kundenzuordnung wurde entfernt.';
+    BEGIN
+      {IF NOT CONFIRM(Text001_L,FALSE,Receipt_PT."Customer No.",Receipt_PT."Receipt No.") THEN
+        EXIT;
+
+      CashRegisterSetup_LT.RESET();
+      CashRegisterSetup_LT.GET(Receipt_PT.Location,Receipt_PT.POS);
+
+      Receipt_PT."Customer No." := '';
+      Receipt_PT."Customer Name" := '';
+      Receipt_PT.MODIFY();
+
+      ReceiptLine_LT.RESET();
+      ReceiptLine_LT.SETRANGE(Location,Receipt_PT.Location);
+      ReceiptLine_LT.SETRANGE(POS,Receipt_PT.POS);
+      ReceiptLine_LT.SETRANGE("POS Process No.",Receipt_PT."POS Process No.");
+      ReceiptLine_LT.SETRANGE("Receipt No.",Receipt_PT."Receipt No.");
+      ReceiptLine_LT.MODIFYALL("Customer No.",'');
+
+      ReceiptLine_LT.SETRANGE("Action Type",ReceiptLine_LT."Action Type"::Sale);
+      ReceiptLine_LT.SETRANGE("Line Type",ReceiptLine_LT."Line Type"::Idno);
+      ReceiptLine_LT.SETRANGE(Reversal,FALSE);
+      IF ReceiptLine_LT.FIND('-') THEN BEGIN
+        REPEAT
+          ItemJournalLine_LT.RESET();
+          ItemJournalLine_LT.SETRANGE("Journal Template Name",CashRegisterSetup_LT."Item Journal Template");
+          ItemJournalLine_LT.SETRANGE("Journal Batch Name",CashRegisterSetup_LT."Item Journal Batch");
+          ItemJournalLine_LT.SETRANGE("Location Code",Receipt_PT.Location);
+          ItemJournalLine_LT.SETRANGE("Cash Register No.",Receipt_PT.POS);
+          ItemJournalLine_LT.SETRANGE("POS Process No.",Receipt_PT."POS Process No.");
+          ItemJournalLine_LT.SETRANGE("Receipt No.",Receipt_PT."Receipt No.");
+          ItemJournalLine_LT.SETRANGE("Receipt Line No.",ReceiptLine_LT."Ser. No.");
+          IF ItemJournalLine_LT.FINDFIRST() THEN BEGIN
+            ItemJournalLine_LT."Source Type" := 0;
+            ItemJournalLine_LT.VALIDATE("Source No.",'');
+            ItemJournalLine_LT.MODIFY();
+          END;
+          ItemLedgerEntry_LT.RESET();
+          ItemLedgerEntry_LT.SETRANGE("Entry Type",ItemLedgerEntry_LT."Entry Type"::Sale);
+          ItemLedgerEntry_LT.SETRANGE("Location Code",Receipt_PT.Location);
+          ItemLedgerEntry_LT.SETRANGE("Cash Register No.",Receipt_PT.POS);
+          ItemLedgerEntry_LT.SETRANGE("POS Process No.",Receipt_PT."POS Process No.");
+          ItemLedgerEntry_LT.SETRANGE("Receipt No.",Receipt_PT."Receipt No.");
+          ItemLedgerEntry_LT.SETRANGE("Receipt Line No.",ReceiptLine_LT."Ser. No.");
+          IF ItemLedgerEntry_LT.FINDFIRST() THEN BEGIN
+            ItemLedgerEntry_LT."Source Type" := 0;
+            ItemLedgerEntry_LT."Source No." := '';
+            ItemLedgerEntry_LT.MODIFY();
+          END;
+          ValueEntry_LT.RESET();
+          ValueEntry_LT.SETRANGE("Item Ledger Entry Type",ItemLedgerEntry_LT."Entry Type"::Sale);
+          ValueEntry_LT.SETRANGE("Location Code",Receipt_PT.Location);
+          ValueEntry_LT.SETRANGE("Cash Register No.",Receipt_PT.POS);
+          ValueEntry_LT.SETRANGE("POS Process No.",Receipt_PT."POS Process No.");
+          ValueEntry_LT.SETRANGE("Receipt No.",Receipt_PT."Receipt No.");
+          ValueEntry_LT.SETRANGE("Receipt Line No.",ReceiptLine_LT."Ser. No.");
+          IF ValueEntry_LT.FINDFIRST() THEN BEGIN
+            ValueEntry_LT."Source Type" := 0;
+            ValueEntry_LT."Source No." := '';
+            ValueEntry_LT.MODIFY();
+          END;
+        UNTIL ReceiptLine_LT.NEXT = 0;
+      END;
+      FillArchiv(Receipt_PT,'');
+      MESSAGE(Text002_L);
+      }
+    END;
+
+    PROCEDURE CheckContactNo@5079201(ContactNo_P@5079200 : Code[20];VAR CustomerNo_P@5079202 : Code[20]) : Boolean;
+    VAR
+      Customer_LT@5079205 : Record 18;
+      Contact_LT@5079204 : Record 5050;
+    BEGIN
+      {
+      CLEAR(CustomerNo_P);
+      IF ContactNo_P <> '' THEN BEGIN
+        Contact_LT.RESET();
+        IF Contact_LT.GET(ContactNo_P) THEN BEGIN
+          Customer_LT.RESET();
+          IF (Contact_LT."Customer No." <> '') AND Customer_LT.GET(Contact_LT."Customer No.") THEN
+            CustomerNo_P := Customer_LT."No.";
+          EXIT(TRUE);
+        END ELSE
+          EXIT(FALSE);
+      END ELSE
+        EXIT(FALSE);
+      }
+    END;
+
+    PROCEDURE CheckCustomerNo@5079202(CustomerNo_P@5079202 : Code[20];VAR ContactNo_P@5079201 : Code[20]) : Boolean;
+    VAR
+      Customer_LT@5079205 : Record 18;
+      Contact_LT@5079204 : Record 5050;
+    BEGIN
+      {
+      CLEAR(ContactNo_P);
+      IF CustomerNo_P <> '' THEN BEGIN
+        Customer_LT.RESET();
+        IF Customer_LT.GET(CustomerNo_P) THEN BEGIN
+          Contact_LT.RESET();
+          Contact_LT.SETCURRENTKEY("Customer No.");
+          Contact_LT.SETRANGE("Customer No.",Customer_LT."No.");
+          IF Contact_LT.FINDFIRST() THEN
+            ContactNo_P := Contact_LT."No.";
+          EXIT(TRUE);
+        END ELSE
+          EXIT(FALSE);
+      END ELSE
+        EXIT(FALSE);
+      }
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

@@ -1,0 +1,170 @@
+﻿OBJECT Page 5407725 Two Step Pick List Doc. MDE
+{
+  OBJECT-PROPERTIES
+  {
+    Date=01.05.16;
+    Time=12:00:00;
+    Version List=FN9.02,MDE;
+  }
+  PROPERTIES
+  {
+    Editable=No;
+    CaptionML=[DEU=2. Stufige Kommissionierung Auswahl Übersicht;
+               ENU=2. Step Pick List Doc. MDE];
+    InsertAllowed=No;
+    DeleteAllowed=No;
+    SourceTable=Table5766;
+    DataCaptionExpr=DataCaptionExpr_G;
+    SourceTableView=SORTING(MDE Sorting Sequence);
+    PageType=List;
+    SourceTableTemporary=Yes;
+    CardPageID=Two Step Picking Card Doc. MDE;
+    OnOpenPage=BEGIN
+                 DataCaptionExpr_G := Text001_G;
+                 InfoText_G := Text002_G;
+
+                 GeneralMDE_GC.GetBeWarehouseSetupExternal(BEWarehouseSetup_GT);
+
+                 // UA Auswahl anzeigen.......
+                 MovementMDE_GC.SelectWhseAcitivitytHeaders(Rec,LocationCode_G,FALSE,ProcessType_G);
+
+                 // Vorbelegung der Style Expression um leere / erfasste Felder farbig darzustellen...
+                 MovementMDE_GC.SetStyleExpressionMDEPageSingleStepSingleWhseActivityCard(InfoText_G,InfoTextStyleExpression_G);
+               END;
+
+    OnAfterGetRecord=BEGIN
+                       CalcFieldsInPage;
+                     END;
+
+    ActionList=ACTIONS
+    {
+      { 5079204 ;0   ;ActionContainer;
+                      ActionContainerType=RelatedInformation }
+    }
+  }
+  CONTROLS
+  {
+    { 5079200;0;Container ;
+                ContainerType=ContentArea }
+
+    { 5079208;1;Group     ;
+                GroupType=Group }
+
+    { 5079214;2;Field     ;
+                Name=BeMobileControl;
+                ControlAddIn=[BE.Mobile.NAV.Addin;PublicKeyToken=5bb4cbbbaf6ce6a2] }
+
+    { 5079206;2;Field     ;
+                SourceExpr=InfoText_G;
+                Editable=false;
+                StyleExpr=InfoTextStyleExpression_G;
+                ShowCaption=No }
+
+    { 5079219;1;Group     ;
+                GroupType=Repeater }
+
+    { 5079215;2;Field     ;
+                SourceExpr="No." }
+
+    { 5079203;2;Field     ;
+                SourceExpr="Assigned User ID" }
+
+    { 5079201;2;Field     ;
+                SourceExpr="Process Type";
+                Visible=false }
+
+    { 5079209;2;Field     ;
+                SourceExpr="No. of 2. Step Whse. Shpt. Doc" }
+
+    { 5079210;2;Field     ;
+                SourceExpr="Total Quantity Repl.";
+                Visible=false }
+
+    { 5079207;2;Field     ;
+                SourceExpr=STRSUBSTNO('%1: %2',Text004_G,"Qty. of Whse. Activity Req.");
+                Style=Favorable;
+                StyleExpr=TRUE }
+
+    { 5079218;0;Container ;
+                ContainerType=FactBoxArea }
+
+    { 5079205;1;Part      ;
+                PartType=System;
+                SystemPartID=Notes }
+
+    { 5079217;1;Part      ;
+                PartType=System;
+                SystemPartID=RecordLinks }
+
+  }
+  CODE
+  {
+    VAR
+      BEWarehouseSetup_GT@5079206 : Record 5232650;
+      GeneralMDE_GC@5079200 : Codeunit 5407672;
+      MovementMDE_GC@5079205 : Codeunit 5407676;
+      LocationCode_G@5079203 : Code[10];
+      Input_G@5079208 : Text;
+      ProcessType_G@5079202 : ' ,Stacking,Whse. Replenishment,Transfer,Pick';
+      "----Info Texte zu den Werten----"@5079219 : Integer;
+      InfoText_G@5079201 : Text;
+      "---Style Expression zu den Werten----"@5079220 : Integer;
+      InfoTextStyleExpression_G@5079227 : Text;
+      DataCaptionExpr_G@5079235 : Text;
+      "---------------------"@5079214 : Integer;
+      Text001_G@5079234 : TextConst 'DEU=2. Stufige Kommis.;ENU=2. Step Picking';
+      Text002_G@5079207 : TextConst 'DEU=Beleg auswählen.;ENU=Select Document';
+      Text003_G@5079209 : TextConst 'DEU=Beleg Nr. %1 nicht gefunden.;ENU=Whse. Shpt. Doc. No. %1 not found.';
+      Text004_G@5079212 : TextConst 'DEU=Menge zu entnehmen;ENU=Qty. to take';
+
+    PROCEDURE SetPickingSingeStepSingleWhseDoc@5079200(LocationCode_P@5079201 : Code[10];ProcessType_P@5079200 : ' ,Stacking,Whse. Replenishment,Transfer,Pick');
+    BEGIN
+      // Übergabe von Parametern, wie UserID,...
+      // weitere Fkt. um die gleiche Maske für verschiedene KOM Einstiege zu verwenden
+      LocationCode_G := LocationCode_P;
+      ProcessType_G := ProcessType_P;
+    END;
+
+    LOCAL PROCEDURE ProcessInput@5079203();
+    VAR
+      WhseReplCardDocMDE_LP@5079200 : Page 5407706;
+    BEGIN
+      CurrPage.BeMobileControl.Deactivate;
+
+      IF NOT GET(Type::Movement,Input_G) THEN
+        GeneralMDE_GC.ShowErrorText(STRSUBSTNO(Text003_G,Input_G));
+
+      CLEAR(WhseReplCardDocMDE_LP);
+      WhseReplCardDocMDE_LP.SETRECORD(Rec);
+      WhseReplCardDocMDE_LP.RUN;
+
+      //CurrPage.BeMobileControl.Activate;
+
+      CurrPage.CLOSE;
+    END;
+
+    LOCAL PROCEDURE CalcFieldsInPage@5079201();
+    BEGIN
+      CALCFIELDS("No. of Whse. Activity Requests","Qty. of Whse. Activity Req.");
+    END;
+
+    EVENT BeMobileControl@-5079214::OnAddInReady@3();
+    BEGIN
+      CurrPage.BeMobileControl.SetControllContainerHeight(BEWarehouseSetup_GT."Phone Client Control Size");
+    END;
+
+    EVENT BeMobileControl@-5079214::OnScan@4(barcode@5079200 : Text);
+    BEGIN
+      Input_G := barcode;
+      ProcessInput;
+    END;
+
+    EVENT BeMobileControl@-5079214::OnError@5(message@5079200 : Text);
+    BEGIN
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

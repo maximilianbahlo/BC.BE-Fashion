@@ -1,0 +1,40 @@
+﻿OBJECT Table 82102 Scouring Filterfield Container
+{
+  OBJECT-PROPERTIES
+  {
+    Date=17.06.13;
+    Time=10:17:34;
+    Version List=Scouring;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Scouring Filter Container;
+               ENU=Scouring Filterfield Container];
+    LookupPageID=Page82103;
+    DrillDownPageID=Page82103;
+  }
+  FIELDS
+  {
+    { 1   ;   ;Table Name          ;Text30         }
+    { 2   ;   ;Table Field         ;Text30         }
+    { 3   ;   ;Filter              ;Text250        }
+    { 4   ;   ;Field No.           ;Integer        }
+  }
+  KEYS
+  {
+    {    ;Table Name,Table Field                  ;MaintainSIFTIndex=No;
+                                                   Clustered=Yes }
+    {    ;Field No.                               ;MaintainSQLIndex=No;
+                                                   MaintainSIFTIndex=No }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+}
+

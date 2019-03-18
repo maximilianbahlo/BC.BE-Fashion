@@ -1,0 +1,421 @@
+﻿OBJECT Page 5053289 POS Receipt List Search
+{
+  OBJECT-PROPERTIES
+  {
+    Date=02.08.17;
+    Time=12:00:00;
+    Version List=BE.POS 10.00 SIL;
+  }
+  PROPERTIES
+  {
+    Editable=Yes;
+    CaptionML=[DEU=Bon Übersicht Suche;
+               ENU="POS Receipt Search ";
+               ESP=Bon general Buscar;
+               FRA=Bon aperçu Rechercher;
+               ITA=Bon Panoramica Ricerca;
+               DES=Bon Übersicht Suche;
+               DEA=Bon Übersicht Suche];
+    InsertAllowed=No;
+    DeleteAllowed=No;
+    ModifyAllowed=Yes;
+    SourceTable=Table5053252;
+    PageType=List;
+    CardPageID=POS Receipt Card;
+    OnOpenPage=BEGIN
+                 SELECTLATESTVERSION();
+                 ResetFilter();
+               END;
+
+    ActionList=ACTIONS
+    {
+      { 1117300050;  ;ActionContainer;
+                      ActionContainerType=ActionItems }
+      { 1117300019;1 ;ActionGroup;
+                      Visible=FALSE }
+      { 1117300049;2 ;Action    ;
+                      Name=Reset;
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=Delete;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 ResetFilter();
+                               END;
+                                }
+      { 1117300048;2 ;Action    ;
+                      Name=Karte;
+                      CaptionML=[DEU=Karte öffnen;
+                                 ENU=Open Card;
+                                 ESP=mapa abierto;
+                                 FRA=Ouvrir la carte;
+                                 ITA=mappa aperto;
+                                 DES=Karte öffnen;
+                                 DEA=Karte öffnen];
+                      RunObject=Page 5053282;
+                      RunPageLink=Location=FIELD(Location),
+                                  POS=FIELD(POS),
+                                  POS Process No.=FIELD(POS Process No.),
+                                  Receipt No.=FIELD(Receipt No.);
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=Accounts;
+                      PromotedCategory=Process }
+    }
+  }
+  CONTROLS
+  {
+    { 1117300000;0;Container;
+                ContainerType=ContentArea }
+
+    { 1117300041;1;Group  ;
+                CaptionML=[DEU=Filter;
+                           ENU=Filter;
+                           ESP=Filter;
+                           FRA=Filter;
+                           ITA=Filter;
+                           DES=Filter;
+                           DEA=Filter];
+                GroupType=Group }
+
+    { 1117300046;2;Field  ;
+                CaptionML=[DEU=Datum;
+                           ENU=Date;
+                           ESP=Fecha recibo;
+                           FRA=Date bon;
+                           ITA=Data scontrino;
+                           DES=Datum;
+                           DEA=Datum];
+                SourceExpr=DateFilter_G;
+                OnValidate=BEGIN
+                             SetPageFilter();
+                           END;
+                            }
+
+    { 1117300043;2;Field  ;
+                CaptionML=[DEU=Lagerort;
+                           ENU=Location;
+                           ESP=Ubicación;
+                           FRA=Site;
+                           ITA=Ubicazione;
+                           DES=Lagerort;
+                           DEA=Lagerort];
+                SourceExpr=LocationFilter_G;
+                OnValidate=BEGIN
+                             SetPageFilter();
+                           END;
+
+                OnLookup=VAR
+                           Location_LT@5079200 : Record 14;
+                         BEGIN
+                           Location_LT.RESET;
+
+                           IF Location_LT.FINDFIRST THEN BEGIN
+                             IF PAGE.RUNMODAL(15,Location_LT) = ACTION::LookupOK THEN BEGIN
+                               LocationFilter_G := Location_LT.Code;
+                             END;
+                           END;
+
+                           SetPageFilter();
+                         END;
+                          }
+
+    { 1117300052;2;Field  ;
+                CaptionML=[DEU=Kasse;
+                           ENU=Cash;
+                           ESP=TPV;
+                           FRA=Caisse;
+                           ITA=POS;
+                           DES=Kasse;
+                           DEA=Kasse];
+                SourceExpr=POSFilter_G;
+                OnValidate=BEGIN
+                             SetPageFilter();
+                           END;
+
+                OnLookup=VAR
+                           CashRegSet_LT@1117300000 : Record 5053250;
+                         BEGIN
+                           CashRegSet_LT.RESET;
+
+                           IF LocationFilter_G <> '' THEN
+                             CashRegSet_LT.SETRANGE(Location,LocationFilter_G)
+                           ELSE
+                             CashRegSet_LT.SETRANGE(Location);
+
+                           IF CashRegSet_LT.FINDFIRST THEN BEGIN
+                             IF PAGE.RUNMODAL(5053261,CashRegSet_LT) = ACTION::LookupOK THEN BEGIN
+                               POSFilter_G := CashRegSet_LT.POS;
+                             END;
+                           END;
+
+                           SetPageFilter();
+                         END;
+                          }
+
+    { 1117300042;2;Field  ;
+                Name=Receipt_G;
+                CaptionML=[DEU=Bonnummer;
+                           ENU=Receipt No.;
+                           ESP=Nº recibo;
+                           FRA=Nº bon;
+                           ITA=Num. scontrino;
+                           DES=Bonnummer;
+                           DEA=Bonnummer];
+                SourceExpr=Receipt_G;
+                OnValidate=BEGIN
+                             SetPageFilter();
+                           END;
+
+                OnLookup=VAR
+                           Receipt_LT@5079200 : Record 5053252;
+                         BEGIN
+                           Receipt_LT.RESET;
+
+                           IF LocationFilter_G <> '' THEN
+                             Receipt_LT.SETRANGE(Location,LocationFilter_G)
+                           ELSE
+                             Receipt_LT.SETRANGE(Location);
+
+                           IF POSFilter_G <> '' THEN
+                             Receipt_LT.SETRANGE(POS,POSFilter_G)
+                           ELSE
+                             Receipt_LT.SETRANGE(POS);
+
+                           IF Receipt_LT.FINDFIRST THEN BEGIN
+                             IF PAGE.RUNMODAL(5053283,Receipt_LT) = ACTION::LookupOK THEN BEGIN
+                               Receipt_G := FORMAT(Receipt_LT."Receipt No.");
+                             END;
+                           END;
+
+                           SetPageFilter();
+                         END;
+                          }
+
+    { 1117300044;2;Field  ;
+                Name=ReceiptID_G;
+                CaptionML=[DEU=Barcode;
+                           ENU=Barcode;
+                           ESP=Barcode;
+                           FRA=Barcode;
+                           ITA=Barcode;
+                           DES=Barcode;
+                           DEA=Barcode];
+                SourceExpr=ReceiptID_G;
+                OnValidate=BEGIN
+                             SetPageFilter();
+                           END;
+                            }
+
+    { 1117300016;2;Field  ;
+                Name=CustomerNo_G;
+                CaptionML=[DEU=Kundennummer;
+                           ENU=Customer No.;
+                           ESP=Nº cliente;
+                           FRA=Nº client;
+                           ITA=Num. cliente;
+                           DES=Kundennummer;
+                           DEA=Kundennummer];
+                SourceExpr=CustomerNo_G;
+                OnValidate=BEGIN
+                               SetPageFilter();
+                           END;
+
+                OnLookup=VAR
+                           Customer_LT@5079200 : Record 18;
+                         BEGIN
+                           Customer_LT.RESET;
+
+                           IF Customer_LT.FINDFIRST THEN BEGIN
+                             IF PAGE.RUNMODAL(22,Customer_LT) = ACTION::LookupOK THEN BEGIN
+                               CustomerNo_G := FORMAT(Customer_LT."No.");
+                             END;
+                           END;
+
+                           SetPageFilter();
+                         END;
+                          }
+
+    { 1117300020;2;Field  ;
+                Name=CustomerName_G;
+                CaptionML=[DEU=Kundenname;
+                           ENU=Customer Name;
+                           ESP=Nombre cliente;
+                           FRA=Nom client;
+                           ITA=Nome cliente;
+                           DES=Kundenname;
+                           DEA=Kundenname];
+                SourceExpr=CustomerName_G;
+                OnValidate=BEGIN
+                             SetPageFilter();
+                           END;
+                            }
+
+    { 1117300017;2;Field  ;
+                Name=Cashier_G;
+                CaptionML=[DEU=Kassierer Code;
+                           ENU=Cashier Code;
+                           ESP=código de cajero;
+                           FRA=Code caissier;
+                           ITA=codice cassiere;
+                           DES=Kassierer Code;
+                           DEA=Kassierer Code];
+                SourceExpr=Cashier_G;
+                OnValidate=BEGIN
+                             SetPageFilter();
+                           END;
+
+                OnLookup=VAR
+                           SalespersonCashierPOS_LT@5079200 : Record 5053305;
+                         BEGIN
+                           SalespersonCashierPOS_LT.RESET;
+
+                           IF SalespersonCashierPOS_LT.FINDFIRST THEN BEGIN
+                             IF PAGE.RUNMODAL(5053340,SalespersonCashierPOS_LT) = ACTION::LookupOK THEN BEGIN
+                               Cashier_G := FORMAT(SalespersonCashierPOS_LT.Code);
+                             END;
+                           END;
+
+                           SetPageFilter();
+                         END;
+                          }
+
+    { 1117300051;1;Group  ;
+                Editable=false;
+                GroupType=Group }
+
+    { 1117300001;2;Group  ;
+                Name=Group;
+                Editable=false;
+                GroupType=Repeater }
+
+    { 1117300015;3;Field  ;
+                SourceExpr=Location }
+
+    { 1117300014;3;Field  ;
+                SourceExpr=POS;
+                Editable=false }
+
+    { 1117300013;3;Field  ;
+                SourceExpr="POS Process No." }
+
+    { 1117300012;3;Field  ;
+                SourceExpr="Receipt No." }
+
+    { 1117300011;3;Field  ;
+                SourceExpr=Date;
+                Editable=false }
+
+    { 1117300010;3;Field  ;
+                SourceExpr="Clock Time" }
+
+    { 1117300009;3;Field  ;
+                SourceExpr="Cashier Code";
+                Editable=false }
+
+    { 1117300008;3;Field  ;
+                SourceExpr="Receipt ID" }
+
+    { 1117300007;3;Field  ;
+                SourceExpr="Receipt Type";
+                Editable=false }
+
+    { 1117300006;3;Field  ;
+                SourceExpr="Number of Items#" }
+
+    { 1117300005;3;Field  ;
+                SourceExpr="Customer No." }
+
+    { 1117300004;3;Field  ;
+                SourceExpr="Customer Name" }
+
+    { 1117300003;3;Field  ;
+                SourceExpr="Only Sale Sum#" }
+
+    { 1117300002;3;Field  ;
+                SourceExpr="Receipt Total#" }
+
+    { 1117300018;3;Field  ;
+                SourceExpr=Reversal }
+
+  }
+  CODE
+  {
+    VAR
+      ReceiptID_G@1117300000 : Code[20];
+      DateFilter_G@1117300003 : Text[30];
+      LocationFilter_G@1117300002 : Code[10];
+      POSFilter_G@1117300001 : Code[10];
+      Receipt_G@1117300004 : Code[10];
+      POSTextManagement_GC@1117300005 : Codeunit 5053333;
+      CustomerNo_G@1117300006 : Code[20];
+      Cashier_G@1117300007 : Code[10];
+      CustomerName_G@1117300008 : Text[50];
+
+    PROCEDURE SetPageFilter@1117300001();
+    VAR
+      POSReceipt_L@1117300000 : Record 5053252;
+    BEGIN
+      RESET();
+
+      IF ReceiptID_G = '' THEN
+        SETRANGE("Receipt ID")
+      ELSE
+        SETFILTER("Receipt ID",ReceiptID_G);
+
+      POSTextManagement_GC.MakeDateFilter(DateFilter_G);
+      IF DateFilter_G <> '' THEN
+        SETFILTER(Date,DateFilter_G)
+      ELSE
+        SETRANGE(Date);
+
+      IF LocationFilter_G = '' THEN
+        SETRANGE(Location)
+      ELSE
+        SETFILTER(Location,LocationFilter_G);
+
+      IF Receipt_G = '' THEN
+        SETRANGE("Receipt No.")
+      ELSE
+        SETFILTER("Receipt No.",Receipt_G);
+
+      IF POSFilter_G <> '' THEN
+        SETFILTER(POS,POSFilter_G)
+      ELSE
+        SETRANGE(POS);
+
+      IF CustomerNo_G <> '' THEN
+        SETFILTER("Customer No.",CustomerNo_G)
+      ELSE
+        SETRANGE("Customer No.");
+
+      IF Cashier_G <> '' THEN
+        SETFILTER("Cashier Code",Cashier_G)
+      ELSE
+        SETRANGE("Cashier Code");
+      IF CustomerName_G <> '' THEN
+        SETFILTER("Customer Name",'@*'+CustomerName_G+'*')
+      ELSE
+        SETRANGE("Customer Name");
+
+      CurrPage.UPDATE(FALSE);
+    END;
+
+    PROCEDURE ResetFilter@1117300000();
+    BEGIN
+      ReceiptID_G := '';
+      DateFilter_G := '';
+      LocationFilter_G := '';
+      Receipt_G := '';
+      POSFilter_G := '';
+      CLEAR(CustomerNo_G);
+      CLEAR(Cashier_G);
+      CLEAR(CustomerName_G);
+      SetPageFilter();
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

@@ -1,0 +1,67 @@
+﻿OBJECT Page 5053293 Data Transfer Trans List
+{
+  OBJECT-PROPERTIES
+  {
+    Date=02.08.17;
+    Time=12:00:00;
+    Version List=BE.POS 10.00 SIL;
+  }
+  PROPERTIES
+  {
+    Editable=No;
+    CaptionML=[DEU=Data Transfer Trans Liste;
+               ENU=Data Transfer Trans List;
+               ESP=Transferencia de datos Translist;
+               FRA=Liste trans transfert données;
+               ITA=Trasferimento dati Lista Trans;
+               DES=Data Transfer Trans Liste;
+               DEA=Data Transfer Trans Liste];
+    SourceTable=Table5053377;
+    PageType=List;
+    OnOpenPage=BEGIN
+                 SELECTLATESTVERSION();
+               END;
+
+  }
+  CONTROLS
+  {
+    { 1117300000;0;Container;
+                ContainerType=ContentArea }
+
+    { 1117300001;1;Group  ;
+                Name=Group;
+                GroupType=Repeater }
+
+    { 1117300002;2;Field  ;
+                SourceExpr="Location Code" }
+
+    { 1117300003;2;Field  ;
+                SourceExpr=POS }
+
+    { 1117300004;2;Field  ;
+                SourceExpr="Line No." }
+
+    { 1117300005;2;Field  ;
+                SourceExpr=Value1 }
+
+    { 1117300006;2;Field  ;
+                SourceExpr=Value2 }
+
+    { 1117300007;2;Field  ;
+                SourceExpr=Value3 }
+
+    { 1117300008;2;Field  ;
+                SourceExpr=Value4 }
+
+    { 1117300009;2;Field  ;
+                SourceExpr=SQLarchived }
+
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+}
+

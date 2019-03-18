@@ -1,0 +1,205 @@
+﻿OBJECT Codeunit 5483208 Installment Events
+{
+  OBJECT-PROPERTIES
+  {
+    Date=24.11.16;
+    Time=12:00:00;
+    Version List=DELETE;
+  }
+  PROPERTIES
+  {
+    OnRun=BEGIN
+          END;
+
+  }
+  CODE
+  {
+    VAR
+      OPPLicenseInfo@5157802 : Codeunit 5158000;
+      InsTools@5157803 : Codeunit 5483207;
+
+    [EventSubscriber(Table,18,OnAfterValidateEvent,"Installment Template",Skip,Skip)]
+    LOCAL PROCEDURE OnAfterValidateCustomerInstallmentTemplate@5157803(VAR Rec@5157802 : Record 18;VAR xRec@5157803 : Record 18;CurrFieldNo@5157804 : Integer);
+    VAR
+      InstallmentTemplate@5157805 : Record 5483208;
+      InstallmentTemplateNotFoundErr@5157806 : TextConst 'DEU=Die Ratenzahlungsvorlage %1 konnte nicht gefunden werden.;ENU=The Installment Template %1 could not be found.';
+    BEGIN
+      IF Rec."Installment Template" <> '' THEN BEGIN
+        InstallmentTemplate.SETFILTER(Type,'%1|%2',InstallmentTemplate.Type::General,InstallmentTemplate.Type::Customer);
+        InstallmentTemplate.SETRANGE(Code,Rec."Installment Template");
+        IF InstallmentTemplate.FINDFIRST THEN BEGIN
+          Rec."Installment Template" := InstallmentTemplate.Code;
+          Rec."Installment Template Type" := InstallmentTemplate.Type;
+        END ELSE
+          ERROR(InstallmentTemplateNotFoundErr,Rec."Installment Template");
+      END;
+    END;
+
+    [EventSubscriber(Table,23,OnAfterValidateEvent,"Installment Template",Skip,Skip)]
+    LOCAL PROCEDURE OnAfterValidateVendorInstallmentTemplate@5157804(VAR Rec@5157802 : Record 23;VAR xRec@5157803 : Record 23;CurrFieldNo@5157804 : Integer);
+    VAR
+      InstallmentTemplateNotFoundErr@5157805 : TextConst 'DEU=Die Ratenzahlungsvorlage %1 konnte nicht gefunden werden.;ENU=The Installment Template %1 could not be found.';
+      InstallmentTemplate@5157806 : Record 5483208;
+    BEGIN
+      IF Rec."Installment Template" <> '' THEN BEGIN
+        InstallmentTemplate.SETFILTER(Type,'%1|%2',InstallmentTemplate.Type::General,InstallmentTemplate.Type::Vendor);
+        InstallmentTemplate.SETRANGE(Code,Rec."Installment Template");
+        IF InstallmentTemplate.FINDFIRST THEN BEGIN
+          Rec."Installment Template" := InstallmentTemplate.Code;
+          Rec."Installment Template Type" := InstallmentTemplate.Type;
+        END ELSE
+          ERROR(InstallmentTemplateNotFoundErr,Rec."Installment Template");
+      END;
+    END;
+
+    [EventSubscriber(Table,36,OnAfterValidateEvent,"Bill-to Customer No.",Skip,Skip)]
+    LOCAL PROCEDURE OnAfterValidateSalesHeaderBilltoCustomerNo@5157802(VAR Rec@5157802 : Record 36;VAR xRec@5157803 : Record 36;CurrFieldNo@5157804 : Integer);
+    VAR
+      Cust@5157805 : Record 18;
+    BEGIN
+      IF NOT OPPLicenseInfo.IsINS THEN
+        EXIT;
+      IF Rec."Bill-to Customer No." = '' THEN
+        EXIT;
+      Cust.GET(Rec."Bill-to Customer No.");
+      Rec."Installment Template" := Cust."Installment Template";
+      Rec."Installment Template Type" := Cust."Installment Template Type";
+    END;
+
+    [EventSubscriber(Table,38,OnAfterValidateEvent,"Pay-to Vendor No.",Skip,Skip)]
+    LOCAL PROCEDURE OnAfterValidatePurchHeaderPaytoVendorNo@5157806(VAR Rec@5157802 : Record 38;VAR xRec@5157803 : Record 38;CurrFieldNo@5157804 : Integer);
+    VAR
+      Vend@5157805 : Record 23;
+    BEGIN
+      IF NOT OPPLicenseInfo.IsINS THEN
+        EXIT;
+      IF Rec."Pay-to Vendor No." = '' THEN
+        EXIT;
+      Vend.GET(Rec."Pay-to Vendor No.");
+      Rec."Installment Template" := Vend."Installment Template";
+      Rec."Installment Template Type" := Vend."Installment Template Type";
+    END;
+
+    [EventSubscriber(Page,25,OnAfterActionEvent,ReverseInstallment,Skip,Skip)]
+    LOCAL PROCEDURE OnAfterActionReverseInstCustEntry@5157814(VAR Rec@5157802 : Record 21);
+    BEGIN
+      IF NOT OPPLicenseInfo.IsINS THEN
+        EXIT;
+      InsTools.CheckUnapplyCustomer(Rec);
+    END;
+
+    [EventSubscriber(Page,29,OnAfterActionEvent,ReverseInstallment,Skip,Skip)]
+    LOCAL PROCEDURE OnAfterActionReverseInstVendEntry@5157816(VAR Rec@5157802 : Record 25);
+    BEGIN
+      IF NOT OPPLicenseInfo.IsINS THEN
+        EXIT;
+      InsTools.CheckUnapplyVendor(Rec);
+    END;
+
+    [EventSubscriber(Page,25,OnAfterActionEvent,ToggleShowInstEntries,Skip,Skip)]
+    LOCAL PROCEDURE OnAfterActionToggleCustEntry@5157815(VAR Rec@5157802 : Record 21);
+    BEGIN
+      IF Rec.GETFILTER("Installment Show Control") <> '' THEN
+        Rec.SETRANGE("Installment Show Control")
+      ELSE
+        Rec.SETRANGE("Installment Show Control",FALSE);
+    END;
+
+    [EventSubscriber(Page,29,OnAfterActionEvent,ToggleShowInstEntries,Skip,Skip)]
+    LOCAL PROCEDURE OnAfterActionToggleVendEntry@5157818(VAR Rec@5157802 : Record 25);
+    BEGIN
+      IF Rec.GETFILTER("Installment Show Control") <> '' THEN
+        Rec.SETRANGE("Installment Show Control")
+      ELSE
+        Rec.SETRANGE("Installment Show Control",FALSE);
+    END;
+
+    [EventSubscriber(Codeunit,414,OnAfterReleaseSalesDoc,"",Skip,Skip)]
+    LOCAL PROCEDURE OnAfterReleaseSalesDoc@5157980(VAR SalesHeader@5157802 : Record 36);
+    BEGIN
+      IF NOT OPPLicenseInfo.IsINS THEN
+        EXIT;
+      InsTools.GetTemplateSales(SalesHeader);
+    END;
+
+    [EventSubscriber(Codeunit,415,OnAfterReleasePurchaseDoc,"",Skip,Skip)]
+    LOCAL PROCEDURE OnAfterReleasePurchDoc@5157981(VAR PurchaseHeader@5157802 : Record 38);
+    BEGIN
+      IF NOT OPPLicenseInfo.IsINS THEN
+        EXIT;
+      InsTools.GetTemplatePurch(PurchaseHeader);
+    END;
+
+    [EventSubscriber(Codeunit,414,OnAfterReopenSalesDoc,"",Skip,Skip)]
+    LOCAL PROCEDURE OnAfterReopenSalesDoc@5157982(VAR SalesHeader@5157802 : Record 36);
+    BEGIN
+      IF NOT OPPLicenseInfo.IsINS THEN
+        EXIT;
+      InsTools.DeleteTemplateSales(SalesHeader);
+    END;
+
+    [EventSubscriber(Codeunit,415,OnAfterReopenPurchaseDoc,"",Skip,Skip)]
+    LOCAL PROCEDURE OnAfterReopenPurchDoc@5157983(VAR PurchaseHeader@5157802 : Record 38);
+    BEGIN
+      IF NOT OPPLicenseInfo.IsINS THEN
+        EXIT;
+      InsTools.DeleteTemplatePurch(PurchaseHeader);
+    END;
+
+    [EventSubscriber(Codeunit,5158001,OnAfterUpdateOPPCLEntry,"",Skip,Skip)]
+    LOCAL PROCEDURE OnAfterUpdateOPPCLEntry@5157843(VAR CLEntry@5157802 : Record 21;GenJnlLine@5157803 : Record 81);
+    BEGIN
+      IF NOT OPPLicenseInfo.IsINS THEN
+        EXIT;
+      InsTools.UpdateCLEntry(CLEntry,GenJnlLine);
+    END;
+
+    [EventSubscriber(Codeunit,5158001,OnAfterUpdateOPPVLEntry,"",Skip,Skip)]
+    LOCAL PROCEDURE OnAfterUpdateOPPVLEntry@5157844(VAR VLEntry@5157802 : Record 25;GenJnlLine@5157803 : Record 81);
+    BEGIN
+      IF NOT OPPLicenseInfo.IsINS THEN
+        EXIT;
+      InsTools.UpdateVLEntry(VLEntry,GenJnlLine);
+    END;
+
+    [EventSubscriber(Codeunit,5158001,OnAfterUpdateOPPCustGenJnlLineFromSalesHead,"",Skip,Skip)]
+    LOCAL PROCEDURE OnAfterUpdateOPPGJLFromSales@5157853(VAR GenJnlLine@5157802 : Record 81;SalesHeader@5157803 : Record 36;EverythingInvoiced@5157804 : Boolean;IsBalanceAccount@5157805 : Boolean);
+    BEGIN
+      IF NOT OPPLicenseInfo.IsINS THEN
+        EXIT;
+      InsTools.SetGenJnlLineValuesSales(SalesHeader,GenJnlLine);
+    END;
+
+    [EventSubscriber(Codeunit,5158001,OnAfterUpdateOPPVendGenJnlLineFromPurchHead,"",Skip,Skip)]
+    LOCAL PROCEDURE OnAfterUpdateOPPGJLFromVend@5157852(VAR GenJnlLine@5157802 : Record 81;PurchHeader@5157803 : Record 38;EverythingInvoiced@5157804 : Boolean;Invoice@5157805 : Boolean;IsBalanceAccount@5157806 : Boolean);
+    BEGIN
+      IF NOT OPPLicenseInfo.IsINS THEN
+        EXIT;
+      InsTools.SetGenJnlLineValuesPurch(PurchHeader,GenJnlLine);
+    END;
+
+    [EventSubscriber(Codeunit,5158000,OnAfterCreateRoles,"",Skip,Skip)]
+    LOCAL PROCEDURE OnAfterCreateRoles@5157845();
+    VAR
+      LicPermission@5157802 : Record 2000000043;
+    BEGIN
+      IF LicPermission.GET(LicPermission."Object Type"::Table,DATABASE::"Installment Setup") THEN
+        IF (LicPermission."Execute Permission" = LicPermission."Execute Permission"::Yes) THEN
+          InsTools.CreateRoleINS;
+    END;
+
+    BEGIN
+    {
+      -----------------------------------------------------
+      (c) gbedv, OPplus, All rights reserved
+
+      No.  Date       changed
+      -----------------------------------------------------
+      INS  24.11.16   OPplus Installments
+                      - Object created
+      -----------------------------------------------------
+    }
+    END.
+  }
+}
+

@@ -1,0 +1,110 @@
+﻿OBJECT Page 5232594 IN REMADV List
+{
+  OBJECT-PROPERTIES
+  {
+    Date=22.06.13;
+    Time=12:00:00;
+    Version List=FN7.01;
+  }
+  PROPERTIES
+  {
+    Editable=No;
+    CaptionML=[DEU=IN REMADV Übersicht;
+               ENU=IN REMADV List];
+    InsertAllowed=No;
+    DeleteAllowed=No;
+    ModifyAllowed=No;
+    SourceTable=Table5232532;
+    PageType=List;
+    CardPageID=IN REMADV;
+  }
+  CONTROLS
+  {
+    { 1900000001;0;Container;
+                ContainerType=ContentArea }
+
+    { 1   ;1   ;Group     ;
+                GroupType=Repeater }
+
+    { 1117300002;2;Field  ;
+                SourceExpr="No." }
+
+    { 1117300004;2;Field  ;
+                SourceExpr="Has Error" }
+
+    { 1117300006;2;Field  ;
+                SourceExpr="Error Text" }
+
+    { 1117300008;2;Field  ;
+                SourceExpr="Import Date" }
+
+    { 1117300010;2;Field  ;
+                SourceExpr="Import Time" }
+
+    { 1117300012;2;Field  ;
+                SourceExpr="File Name" }
+
+    { 1117300014;2;Field  ;
+                SourceExpr="Event No." }
+
+    { 1117300016;2;Field  ;
+                SourceExpr="Record Key" }
+
+    { 1117300018;2;Field  ;
+                SourceExpr="Message Name" }
+
+    { 1117300020;2;Field  ;
+                SourceExpr="ID Receiver" }
+
+    { 1117300022;2;Field  ;
+                SourceExpr="ID Sender" }
+
+    { 1117300024;2;Field  ;
+                SourceExpr="Record Key 2" }
+
+    { 1117300026;2;Field  ;
+                SourceExpr="Payment Advice No." }
+
+    { 1117300028;2;Field  ;
+                SourceExpr="Payment Advice Date" }
+
+    { 1117300030;2;Field  ;
+                SourceExpr="Payment Period" }
+
+    { 1117300032;2;Field  ;
+                SourceExpr="ILN Payee" }
+
+    { 1117300034;2;Field  ;
+                SourceExpr="ILN Payer" }
+
+    { 1117300036;2;Field  ;
+                SourceExpr="Vendor No. Association" }
+
+    { 1117300038;2;Field  ;
+                SourceExpr="Currency Code" }
+
+    { 1117300116;2;Field  ;
+                SourceExpr="Record Key 3" }
+
+    { 1117300040;2;Field  ;
+                SourceExpr="Amount Remitted" }
+
+    { 1117300042;2;Field  ;
+                SourceExpr="Total Discount Amount" }
+
+    { 1117300044;2;Field  ;
+                SourceExpr="Total Commission Amount" }
+
+  }
+  CODE
+  {
+
+    BEGIN
+    {
+      BEDAV FLB 29.03.11 Objekt angelegt
+      BEDAV USC 27.05.13 in NAV 2013 eingebaut und im Nummernereich verschoben
+    }
+    END.
+  }
+}
+

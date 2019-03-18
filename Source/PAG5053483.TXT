@@ -1,0 +1,68 @@
+﻿OBJECT Page 5053483 Items Assigned SubPage Arch
+{
+  OBJECT-PROPERTIES
+  {
+    Date=02.08.17;
+    Time=12:00:00;
+    Version List=BE.POS 10.00 SIL;
+  }
+  PROPERTIES
+  {
+    Editable=No;
+    CaptionML=[DEU=Zugeordnete Artikel Archiv;
+               ENU=Item Assigned SubPage Archive;
+               ESP=Archivo de artículos relacionados;
+               FRA=Articles connexes Archive;
+               ITA=Articoli correlati Archivio;
+               DES=Zugeordnete Artikel Archiv;
+               DEA=Zugeordnete Artikel Archiv];
+    InsertAllowed=No;
+    DeleteAllowed=No;
+    ModifyAllowed=No;
+    SourceTable=Table5053389;
+    PageType=ListPart;
+    OnOpenPage=BEGIN
+                 SELECTLATESTVERSION();
+               END;
+
+  }
+  CONTROLS
+  {
+    { 1117300000;0;Container;
+                ContainerType=ContentArea }
+
+    { 1117300001;1;Group  ;
+                Name=Group;
+                GroupType=Repeater }
+
+    { 1117300002;2;Field  ;
+                SourceExpr="Item No." }
+
+    { 1117300003;2;Field  ;
+                SourceExpr=Campaign;
+                Visible=False }
+
+    { 1117300004;2;Field  ;
+                SourceExpr="Item Description" }
+
+    { 1117300005;2;Field  ;
+                SourceExpr="Variant Code" }
+
+    { 1117300006;2;Field  ;
+                SourceExpr="Vendor Colour" }
+
+    { 1117300008;2;Field  ;
+                SourceExpr="Vendor Colour Desription" }
+
+    { 1117300007;2;Field  ;
+                SourceExpr=EAN }
+
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+}
+

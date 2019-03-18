@@ -1,0 +1,76 @@
+﻿OBJECT Page 5138662 Dependency Matrix Templates
+{
+  OBJECT-PROPERTIES
+  {
+    Date=07.02.16;
+    Time=12:00:00;
+    Version List=FN9.01,PL5,PL6-obsolet;
+  }
+  PROPERTIES
+  {
+    Editable=No;
+    CaptionML=[DEU=Abhängigkeitsmatrix Vorlagen;
+               ENU=Dependency Matrix Templates];
+    InsertAllowed=No;
+    DeleteAllowed=No;
+    ModifyAllowed=No;
+    SourceTable=Table5138655;
+    PageType=List;
+    CardPageID=Dependency Matrix Template;
+  }
+  CONTROLS
+  {
+    { 1900000001;0;Container;
+                ContainerType=ContentArea }
+
+    { 1117300000;1;Group  ;
+                GroupType=Repeater }
+
+    { 1117300001;2;Field  ;
+                SourceExpr=Code }
+
+    { 1117300003;2;Field  ;
+                SourceExpr=Description }
+
+    { 1117300005;2;Field  ;
+                SourceExpr="Sales Value" }
+
+    { 1117300007;2;Field  ;
+                SourceExpr="Cost Value" }
+
+    { 1117300009;2;Field  ;
+                SourceExpr=Quantity }
+
+    { 1117300011;2;Field  ;
+                SourceExpr="Sales Price" }
+
+    { 1117300013;2;Field  ;
+                SourceExpr="Unit Price" }
+
+    { 1117300027;2;Field  ;
+                SourceExpr="Sales Value (Margin)" }
+
+    { 1117300030;2;Field  ;
+                SourceExpr="Cost Value (Margin)" }
+
+    { 1117300015;2;Field  ;
+                SourceExpr=Margin }
+
+    { 1117300017;2;Field  ;
+                SourceExpr="CiP Sales Value" }
+
+    { 1117300021;2;Field  ;
+                SourceExpr="CiP Sales Value incl. CiP" }
+
+    { 1117300019;2;Field  ;
+                SourceExpr="CiP Change in Prices" }
+
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+}
+

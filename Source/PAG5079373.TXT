@@ -1,0 +1,1130 @@
+﻿OBJECT Page 5079373 Purch. Line Matrix
+{
+  OBJECT-PROPERTIES
+  {
+    Date=24.09.17;
+    Time=12:00:00;
+    Version List=FN10.05,EKM;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Einkaufszeile Matrix;
+               ENU=Purch. Line Matrix];
+    InsertAllowed=No;
+    DeleteAllowed=No;
+    SourceTable=Table5079202;
+    PageType=Worksheet;
+    SourceTableTemporary=Yes;
+    OnInit=BEGIN
+             Field1Visible_G := TRUE;
+             Field2Visible_G := TRUE;
+             Field3Visible_G := TRUE;
+             Field4Visible_G := TRUE;
+             Field5Visible_G := TRUE;
+             Field6Visible_G := TRUE;
+             Field7Visible_G := TRUE;
+             Field8Visible_G := TRUE;
+             Field9Visible_G := TRUE;
+             Field10Visible_G := TRUE;
+             Field11Visible_G := TRUE;
+             Field12Visible_G := TRUE;
+             Field13Visible_G := TRUE;
+             Field14Visible_G := TRUE;
+             Field15Visible_G := TRUE;
+             Field16Visible_G := TRUE;
+             Field17Visible_G := TRUE;
+             Field18Visible_G := TRUE;
+             Field19Visible_G := TRUE;
+             Field20Visible_G := TRUE;
+             QuantityTotalVisible_G := TRUE;
+             Field1Editable_G := TRUE;
+             Field2Editable_G := TRUE;
+             Field3Editable_G := TRUE;
+             Field4Editable_G := TRUE;
+             Field5Editable_G := TRUE;
+             Field6Editable_G := TRUE;
+             Field7Editable_G := TRUE;
+             Field8Editable_G := TRUE;
+             Field9Editable_G := TRUE;
+             Field10Editable_G := TRUE;
+             Field11Editable_G := TRUE;
+             Field12Editable_G := TRUE;
+             Field13Editable_G := TRUE;
+             Field14Editable_G := TRUE;
+             Field15Editable_G := TRUE;
+             Field16Editable_G := TRUE;
+             Field17Editable_G := TRUE;
+             Field18Editable_G := TRUE;
+             Field19Editable_G := TRUE;
+             Field20Editable_G := TRUE;
+             ItemDescriptionVisible_G := TRUE;
+             ItemNoVisible_G := TRUE;
+             ItemLineNoVisible_G := TRUE;          // BEDAV THK 22.01.16
+             ItemLineDescriptionVisible_G := TRUE; // BEDAV THK 22.01.16
+           END;
+
+    OnOpenPage=VAR
+                 LotHeader_LT@5079200 : Record 5079211;
+                 NextExtryNo_L@5079201 : Integer;
+               BEGIN
+                 ColourEntryBuffer_GTT.RESET;
+                 GetItemColours(PurchaseLine_GT);
+
+                 MatrixMgt_GC.SetPurchaseHeader(PurchaseHeader_GT); // BEDAV THK 29.12.15
+                 MatrixMgt_GC.SetColours(ColourEntryBuffer_GTT);    // BEDAV THK 30.12.15
+                 IF IsCompleteDocument_G THEN
+                   MatrixMgt_GC.CreateMatrixCompleteDocument(Rec,DATABASE::"Purchase Line",PurchaseLine_GT."Document Type",
+                     PurchaseLine_GT."Document No.")
+                 ELSE BEGIN
+                   //BEDAV CLI 09.03.16 ...
+                   //statt:  IF PurchLinesExist() THEN
+                   //statt:  MatrixMgt_GC.CreateMatrixFromPurchaseLine(PurchaseLine_GT,Rec,IsCompleteDocument_G,ShowAllColours_G)
+                   IF PurchLinesExist() THEN BEGIN
+                     MatrixMgt_GC.CreateMatrixFromPurchaseLineSize(PurchaseLine_GT,Rec,NextExtryNo_L);
+                     LotHeader_LT.RESET;
+                     LotHeader_LT.SETRANGE("Item No.",PurchaseLine_GT."No.");
+                      IF NOT LotHeader_LT.ISEMPTY THEN
+                        MatrixMgt_GC.GetLotHeader(PurchaseLine_GT,Rec);
+                   END;
+                   //... BEDAV CLI 09.03.16
+                 END;
+
+                 MatrixBufferTemp_GTT.COPY(Rec,TRUE);
+                 SetupMatrixForm;
+                 IF PurchLinesExist() THEN
+                   DisplaySizes;
+
+                 DisbandMatrixFromActionMenü_G :=FALSE;//BEDAV SF 18.03.16
+               END;
+
+    OnClosePage=BEGIN
+                  //BEDAV SF 18.03.16...
+                  IF NOT DisbandMatrixFromActionMenü_G THEN
+                    DisbandMatrix(TRUE);
+                  //...BEDAV SF 18.03.16
+                END;
+
+    OnAfterGetRecord=VAR
+                       RecRef_LRR@5079200 : RecordRef;
+                       PictureMgt_LC@5079201 : Codeunit 5079206;
+                     BEGIN
+                       SetFieldsEditable();
+                       CheckIfLineTypeBold(Rec);
+
+                       SizeRunHide_G := NOT ("Line Type" IN["Line Type"::Quantity,"Line Type"::"Quantity to Receive","Line Type"::"Quantity Lot Base"]);
+                       Description2StyleExpr_G := "Line Type" = "Line Type"::Space;
+                       LotCountEditable_G := ("Lot Code" <> '') AND ("Line Type" = "Line Type"::Quantity);
+
+                       RecRef_LRR.GETTABLE(Rec);
+                       PictureMgt_LC.GetColourPicture(RecRef_LRR);
+                       RecRef_LRR.SETTABLE(Rec);
+                     END;
+
+    OnAfterGetCurrRecord=BEGIN
+                           IF MatrixBufferTemp_GTT.GET("Entry No. Size") AND ("Line Type" <> "Line Type"::Space) THEN
+                             MatrixMgt_GC.UpdateSizeCaptions(SizeCaptions_G,MatrixBufferTemp_GTT)
+                           ELSE
+                             CLEAR(SizeCaptions_G);
+                         END;
+
+    ActionList=ACTIONS
+    {
+      { 1900000004;0 ;ActionContainer;
+                      ActionContainerType=ActionItems }
+      { 1117300052;1 ;ActionGroup;
+                      CaptionML=[DEU=F&unktion;
+                                 ENU=F&unctions] }
+      { 1117300112;2 ;Action    ;
+                      ShortCutKey=Alt+F7;
+                      CaptionML=[DEU=Matrix auflösen;
+                                 ENU=Disband Matrix];
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=RefreshLines;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 //ML FD 29.01.13...
+                                 // Bedav LW 31.05.2013 auskommentiert -> Farbthema  ...
+                                 {
+                                 CurrPage.ColourBuffer_Ctrl.PAGE.GetColours(ColoursAssigned_GTT);
+                                 MatrixMgt_LC.SetColours(ColoursAssigned_GTT);
+                                  }
+                                 // ... Bedav LW 31.05.2013
+                                 //...ML FD 29.01.13
+
+
+                                 //BEDAV SF 18.03.16...
+                                 DisbandMatrix(FALSE);
+                                 DisbandMatrixFromActionMenü_G := TRUE;
+                                 //...BEDAV SF 18.03.16
+                                 //STATT:
+                                 {
+                                 MatrixMgt_LC.SetPurchaseHeader(PurchaseHeader_GT); //BEDAV THK 17.12.15
+                                 MatrixMgt_LC.DisbandMatrixIntoPurchaseLine(Rec,PurchaseLine_GT);
+                                 }
+                                 //MatrixBufferTemp_GTT.RESET; //ML FD 16.01.13
+                                 //MatrixBufferTemp_GTT.DELETEALL; //ML FD 16.01.13
+                                 //CurrPage.EDITABLE(FALSE); //ML FD 16.01.13
+                                 CurrPage.CLOSE;
+                               END;
+                                }
+      { 5079207 ;1   ;ActionGroup;
+                      CaptionML=[DEU=Aktualisieren;
+                                 ENU=Refresh];
+                      ActionContainerType=ActionItems }
+      { 5079205 ;2   ;Action    ;
+                      CaptionML=[DEU=Matrix aktualisieren;
+                                 ENU=Refresh Matrix];
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=EditLines;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 CreateNewLine(1);
+                               END;
+                                }
+      { 5079206 ;1   ;ActionGroup;
+                      CaptionML=[DEU=Erstellen;
+                                 ENU=Create] }
+      { 5079203 ;2   ;Action    ;
+                      CaptionML=[DEU=Vorhandene Lotierung;
+                                 ENU=Used Lots];
+                      Promoted=Yes;
+                      PromotedIsBig=No;
+                      Image=ChangeToLines;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 CreateNewLine(2);
+                               END;
+                                }
+      { 5079204 ;2   ;Action    ;
+                      CaptionML=[DEU=Neues Einfarblot;
+                                 ENU=New Lot Single Colour];
+                      Promoted=Yes;
+                      PromotedIsBig=No;
+                      Image=NewLotProperties;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 CreateNewLine(3);
+                               END;
+                                }
+      { 5079202 ;2   ;Action    ;
+                      CaptionML=[DEU=Neues Mehrfarblot;
+                                 ENU=New Lot Multi Colour];
+                      Promoted=Yes;
+                      PromotedIsBig=No;
+                      Image=NewLotProperties;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 CreateNewLine(4);
+                               END;
+                                }
+      { 5079201 ;2   ;Action    ;
+                      CaptionML=[DEU=Neues Lot je Farbe;
+                                 ENU=New Lot per Colour];
+                      Promoted=Yes;
+                      PromotedIsBig=No;
+                      Image=NewLotProperties;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 CreateNewLine(5);
+                               END;
+                                }
+    }
+  }
+  CONTROLS
+  {
+    { 1900000001;0;Container;
+                ContainerType=ContentArea }
+
+    { 1117300010;1;Group  ;
+                GroupType=Group }
+
+    { 1119402014;2;Group   }
+
+    { 1119402008;3;Field  ;
+                CaptionML=[DEU=Bestellung;
+                           ENU=Purchase Order No.];
+                SourceExpr=PurchaseHeader_GT."No.";
+                Editable=FALSE }
+
+    { 1119402010;3;Field  ;
+                CaptionML=[DEU=Kred.-Nr.;
+                           ENU=Vendor No.];
+                SourceExpr=PurchaseHeader_GT."Buy-from Vendor No.";
+                Editable=FALSE }
+
+    { 1119402011;3;Field  ;
+                CaptionML=[DEU=Name;
+                           ENU=Name];
+                SourceExpr=PurchaseHeader_GT."Buy-from Vendor Name";
+                Editable=FALSE }
+
+    { 1119402015;2;Group   }
+
+    { 1119402000;3;Field  ;
+                SourceExpr="Item No.";
+                Visible=ItemNoVisible_G;
+                Editable=FALSE }
+
+    { 1119402006;3;Field  ;
+                SourceExpr="Description 3";
+                Visible=FALSE;
+                Editable=FALSE }
+
+    { 1119402004;3;Field  ;
+                SourceExpr=Description;
+                Visible=ItemDescriptionVisible_G;
+                Editable=FALSE }
+
+    { 1117300012;1;Part   ;
+                Name=ColourBuffer_Ctrl;
+                CaptionML=DEU=Farben;
+                PagePartID=Page5232544;
+                PartType=Page;
+                ShowFilter=No;
+                UpdatePropagation=SubPart }
+
+    { 1117300000;1;Group  ;
+                CaptionML=DEU=Matrix;
+                GroupType=Repeater;
+                FreezeColumnID=Line Type }
+
+    { 1119402001;2;Field  ;
+                Name=ItemNo;
+                SourceExpr="Item No.";
+                Visible=ItemLineNoVisible_G;
+                Editable=FALSE }
+
+    { 1119402007;2;Field  ;
+                Name=ItemDescription;
+                Width=30;
+                SourceExpr=Description;
+                Visible=ItemLineDescriptionVisible_G;
+                Editable=FALSE }
+
+    { 1117300003;2;Field  ;
+                Width=5;
+                SourceExpr=Colour;
+                Visible=FALSE;
+                Editable=FALSE }
+
+    { 5079200;2;Field     ;
+                SourceExpr=Picture;
+                Editable=FALSE }
+
+    { 1119402002;2;Field  ;
+                Width=25;
+                CaptionML=[DEU=Farbbeschreibung;
+                           ENU=Colour Description];
+                SourceExpr="Description 2";
+                Editable=FALSE;
+                Style=Favorable;
+                StyleExpr=Description2StyleExpr_G;
+                OnValidate=BEGIN
+                             FillForAllColourCode(Rec);
+                           END;
+                            }
+
+    { 1117300005;2;Field  ;
+                Width=5;
+                SourceExpr="Size Run";
+                Editable=FALSE;
+                HideValue=SizeRunHide_G }
+
+    { 1117300057;2;Field  ;
+                SourceExpr="Location Code";
+                Visible=FALSE;
+                Enabled=FALSE;
+                Editable=FALSE }
+
+    { 1117300055;2;Field  ;
+                SourceExpr="Delivery Date";
+                Visible=FALSE;
+                Enabled=FALSE;
+                Editable=FALSE }
+
+    { 1117300059;2;Field  ;
+                DecimalPlaces=0:0;
+                SourceExpr=Price;
+                Visible=false;
+                Editable=FALSE }
+
+    { 1117300061;2;Field  ;
+                SourceExpr="Discount %";
+                Visible=false;
+                Editable=FALSE }
+
+    { 1117300050;2;Field  ;
+                SourceExpr="Line Type";
+                Editable=FALSE;
+                Style=Strong;
+                StyleExpr=LineTypeEmphasize_G }
+
+    { 1117300007;2;Field  ;
+                Width=8;
+                SourceExpr="Field 1";
+                CaptionClass=GetCaptionClassValue(1);
+                Visible=Field1Visible_G;
+                Editable=Field1Editable_G;
+                Style=Strong;
+                StyleExpr=Field1Emphasize_G;
+                OnValidate=BEGIN
+                             MatrixMgt_GC.FormatValue("Field 1",("Line Type" = "Line Type"::Quantity) OR ("Line Type" = "Line Type"::"Quantity Lot Base"));
+                             ModifyTempRecord;
+
+                             UpdateTotalsField(FIELDNO("Field 1"));
+                           END;
+                            }
+
+    { 1117300009;2;Field  ;
+                Width=8;
+                SourceExpr="Field 2";
+                CaptionClass=GetCaptionClassValue(2);
+                Visible=Field2Visible_G;
+                Editable=Field2Editable_G;
+                Style=Strong;
+                StyleExpr=Field2Emphasize_G;
+                OnValidate=BEGIN
+                             MatrixMgt_GC.FormatValue("Field 2",("Line Type" = "Line Type"::Quantity) OR ("Line Type" = "Line Type"::"Quantity Lot Base"));
+                             ModifyTempRecord;
+
+                             UpdateTotalsField(FIELDNO("Field 2"));
+                           END;
+                            }
+
+    { 1117300011;2;Field  ;
+                Width=8;
+                SourceExpr="Field 3";
+                CaptionClass=GetCaptionClassValue(3);
+                Visible=Field3Visible_G;
+                Editable=Field3Editable_G;
+                Style=Strong;
+                StyleExpr=Field3Emphasize_G;
+                OnValidate=BEGIN
+                             MatrixMgt_GC.FormatValue("Field 3",("Line Type" = "Line Type"::Quantity) OR ("Line Type" = "Line Type"::"Quantity Lot Base"));
+                             ModifyTempRecord;
+
+                             UpdateTotalsField(FIELDNO("Field 3"));
+                           END;
+                            }
+
+    { 1117300013;2;Field  ;
+                Width=8;
+                SourceExpr="Field 4";
+                CaptionClass=GetCaptionClassValue(4);
+                Visible=Field4Visible_G;
+                Editable=Field4Editable_G;
+                Style=Strong;
+                StyleExpr=Field4Emphasize_G;
+                OnValidate=BEGIN
+                             MatrixMgt_GC.FormatValue("Field 4",("Line Type" = "Line Type"::Quantity) OR ("Line Type" = "Line Type"::"Quantity Lot Base"));
+                             ModifyTempRecord;
+
+                             UpdateTotalsField(FIELDNO("Field 4"));
+                           END;
+                            }
+
+    { 1117300015;2;Field  ;
+                Width=8;
+                SourceExpr="Field 5";
+                CaptionClass=GetCaptionClassValue(5);
+                Visible=Field5Visible_G;
+                Editable=Field5Editable_G;
+                Style=Strong;
+                StyleExpr=Field5Emphasize_G;
+                OnValidate=BEGIN
+                             MatrixMgt_GC.FormatValue("Field 5",("Line Type" = "Line Type"::Quantity) OR ("Line Type" = "Line Type"::"Quantity Lot Base"));
+                             ModifyTempRecord;
+
+                             UpdateTotalsField(FIELDNO("Field 5"));
+                           END;
+                            }
+
+    { 1117300017;2;Field  ;
+                Width=8;
+                SourceExpr="Field 6";
+                CaptionClass=GetCaptionClassValue(6);
+                Visible=Field6Visible_G;
+                Editable=Field6Editable_G;
+                Style=Strong;
+                StyleExpr=Field6Emphasize_G;
+                OnValidate=BEGIN
+                             MatrixMgt_GC.FormatValue("Field 6",("Line Type" = "Line Type"::Quantity) OR ("Line Type" = "Line Type"::"Quantity Lot Base"));
+                             ModifyTempRecord;
+
+                             UpdateTotalsField(FIELDNO("Field 6"));
+                           END;
+                            }
+
+    { 1117300019;2;Field  ;
+                Width=8;
+                SourceExpr="Field 7";
+                CaptionClass=GetCaptionClassValue(7);
+                Visible=Field7Visible_G;
+                Editable=Field7Editable_G;
+                Style=Strong;
+                StyleExpr=Field7Emphasize_G;
+                OnValidate=BEGIN
+                             MatrixMgt_GC.FormatValue("Field 7",("Line Type" = "Line Type"::Quantity) OR ("Line Type" = "Line Type"::"Quantity Lot Base"));
+                             ModifyTempRecord;
+
+                             UpdateTotalsField(FIELDNO("Field 7"));
+                           END;
+                            }
+
+    { 1117300021;2;Field  ;
+                Width=8;
+                SourceExpr="Field 8";
+                CaptionClass=GetCaptionClassValue(8);
+                Visible=Field8Visible_G;
+                Editable=Field8Editable_G;
+                Style=Strong;
+                StyleExpr=Field8Emphasize_G;
+                OnValidate=BEGIN
+                             MatrixMgt_GC.FormatValue("Field 8",("Line Type" = "Line Type"::Quantity) OR ("Line Type" = "Line Type"::"Quantity Lot Base"));
+                             ModifyTempRecord;
+
+                             UpdateTotalsField(FIELDNO("Field 8"));
+                           END;
+                            }
+
+    { 1117300023;2;Field  ;
+                Width=8;
+                SourceExpr="Field 9";
+                CaptionClass=GetCaptionClassValue(9);
+                Visible=Field9Visible_G;
+                Editable=Field9Editable_G;
+                Style=Strong;
+                StyleExpr=Field9Emphasize_G;
+                OnValidate=BEGIN
+                             MatrixMgt_GC.FormatValue("Field 9",("Line Type" = "Line Type"::Quantity) OR ("Line Type" = "Line Type"::"Quantity Lot Base"));
+                             ModifyTempRecord;
+
+                             UpdateTotalsField(FIELDNO("Field 9"));
+                           END;
+                            }
+
+    { 1117300025;2;Field  ;
+                Width=8;
+                SourceExpr="Field 10";
+                CaptionClass=GetCaptionClassValue(10);
+                Visible=Field10Visible_G;
+                Editable=Field10Editable_G;
+                Style=Strong;
+                StyleExpr=Field10Emphasize_G;
+                OnValidate=BEGIN
+                             MatrixMgt_GC.FormatValue("Field 10",("Line Type" = "Line Type"::Quantity) OR ("Line Type" = "Line Type"::"Quantity Lot Base"));
+                             ModifyTempRecord;
+
+                             UpdateTotalsField(FIELDNO("Field 10"));
+                           END;
+                            }
+
+    { 1117300027;2;Field  ;
+                Width=8;
+                SourceExpr="Field 11";
+                CaptionClass=GetCaptionClassValue(11);
+                Visible=Field11Visible_G;
+                Editable=Field11Editable_G;
+                Style=Strong;
+                StyleExpr=Field11Emphasize_G;
+                OnValidate=BEGIN
+                             MatrixMgt_GC.FormatValue("Field 11",("Line Type" = "Line Type"::Quantity) OR ("Line Type" = "Line Type"::"Quantity Lot Base"));
+                             ModifyTempRecord;
+
+                             UpdateTotalsField(FIELDNO("Field 11"));
+                           END;
+                            }
+
+    { 1117300029;2;Field  ;
+                Width=8;
+                SourceExpr="Field 12";
+                CaptionClass=GetCaptionClassValue(12);
+                Visible=Field12Visible_G;
+                Editable=Field12Editable_G;
+                Style=Strong;
+                StyleExpr=Field12Emphasize_G;
+                OnValidate=BEGIN
+                             MatrixMgt_GC.FormatValue("Field 12",("Line Type" = "Line Type"::Quantity) OR ("Line Type" = "Line Type"::"Quantity Lot Base"));
+                             ModifyTempRecord;
+
+                             UpdateTotalsField(FIELDNO("Field 12"));
+                           END;
+                            }
+
+    { 1117300031;2;Field  ;
+                Width=8;
+                SourceExpr="Field 13";
+                CaptionClass=GetCaptionClassValue(13);
+                Visible=Field13Visible_G;
+                Editable=Field13Editable_G;
+                Style=Strong;
+                StyleExpr=Field13Emphasize_G;
+                OnValidate=BEGIN
+                             MatrixMgt_GC.FormatValue("Field 13",("Line Type" = "Line Type"::Quantity) OR ("Line Type" = "Line Type"::"Quantity Lot Base"));
+                             ModifyTempRecord;
+
+                             UpdateTotalsField(FIELDNO("Field 13"));
+                           END;
+                            }
+
+    { 1117300033;2;Field  ;
+                Width=8;
+                SourceExpr="Field 14";
+                CaptionClass=GetCaptionClassValue(14);
+                Visible=Field14Visible_G;
+                Editable=Field14Editable_G;
+                Style=Strong;
+                StyleExpr=Field14Emphasize_G;
+                OnValidate=BEGIN
+                             MatrixMgt_GC.FormatValue("Field 14",("Line Type" = "Line Type"::Quantity) OR ("Line Type" = "Line Type"::"Quantity Lot Base"));
+                             ModifyTempRecord;
+
+                             UpdateTotalsField(FIELDNO("Field 14"));
+                           END;
+                            }
+
+    { 1117300035;2;Field  ;
+                Width=8;
+                SourceExpr="Field 15";
+                CaptionClass=GetCaptionClassValue(15);
+                Visible=Field15Visible_G;
+                Editable=Field15Editable_G;
+                Style=Strong;
+                StyleExpr=Field15Emphasize_G;
+                OnValidate=BEGIN
+                             MatrixMgt_GC.FormatValue("Field 15",("Line Type" = "Line Type"::Quantity) OR ("Line Type" = "Line Type"::"Quantity Lot Base"));
+                             ModifyTempRecord;
+
+                             UpdateTotalsField(FIELDNO("Field 15"));
+                           END;
+                            }
+
+    { 1117300037;2;Field  ;
+                Width=8;
+                SourceExpr="Field 16";
+                CaptionClass=GetCaptionClassValue(16);
+                Visible=Field16Visible_G;
+                Editable=Field16Editable_G;
+                Style=Strong;
+                StyleExpr=Field16Emphasize_G;
+                OnValidate=BEGIN
+                             MatrixMgt_GC.FormatValue("Field 16",("Line Type" = "Line Type"::Quantity) OR ("Line Type" = "Line Type"::"Quantity Lot Base"));
+                             ModifyTempRecord;
+
+                             UpdateTotalsField(FIELDNO("Field 16"));
+                           END;
+                            }
+
+    { 1117300039;2;Field  ;
+                Width=8;
+                SourceExpr="Field 17";
+                CaptionClass=GetCaptionClassValue(17);
+                Visible=Field16Visible_G;
+                Editable=Field17Editable_G;
+                Style=Strong;
+                StyleExpr=Field17Emphasize_G;
+                OnValidate=BEGIN
+                             MatrixMgt_GC.FormatValue("Field 17",("Line Type" = "Line Type"::Quantity) OR ("Line Type" = "Line Type"::"Quantity Lot Base"));
+                             ModifyTempRecord;
+
+                             UpdateTotalsField(FIELDNO("Field 17"));
+                           END;
+                            }
+
+    { 1117300041;2;Field  ;
+                Width=8;
+                SourceExpr="Field 18";
+                CaptionClass=GetCaptionClassValue(18);
+                Visible=Field18Visible_G;
+                Editable=Field18Editable_G;
+                Style=Strong;
+                StyleExpr=Field18Emphasize_G;
+                OnValidate=BEGIN
+                             MatrixMgt_GC.FormatValue("Field 18",("Line Type" = "Line Type"::Quantity) OR ("Line Type" = "Line Type"::"Quantity Lot Base"));
+                             ModifyTempRecord;
+
+                             UpdateTotalsField(FIELDNO("Field 18"));
+                           END;
+                            }
+
+    { 1117300043;2;Field  ;
+                Width=8;
+                SourceExpr="Field 19";
+                CaptionClass=GetCaptionClassValue(19);
+                Visible=Field19Visible_G;
+                Editable=Field19Editable_G;
+                Style=Strong;
+                StyleExpr=Field19Emphasize_G;
+                OnValidate=BEGIN
+                             MatrixMgt_GC.FormatValue("Field 19",("Line Type" = "Line Type"::Quantity) OR ("Line Type" = "Line Type"::"Quantity Lot Base"));
+                             ModifyTempRecord;
+
+                             UpdateTotalsField(FIELDNO("Field 19"));
+                           END;
+                            }
+
+    { 1117300045;2;Field  ;
+                Width=8;
+                SourceExpr="Field 20";
+                CaptionClass=GetCaptionClassValue(20);
+                Visible=Field20Visible_G;
+                Editable=Field20Editable_G;
+                Style=Strong;
+                StyleExpr=Field20Emphasize_G;
+                OnValidate=BEGIN
+                             MatrixMgt_GC.FormatValue("Field 20",("Line Type" = "Line Type"::Quantity) OR ("Line Type" = "Line Type"::"Quantity Lot Base"));
+                             ModifyTempRecord;
+
+                             UpdateTotalsField(FIELDNO("Field 20"));
+                           END;
+                            }
+
+    { 1117300002;2;Field  ;
+                Width=8;
+                SourceExpr="Lot Code";
+                Editable=FALSE;
+                Style=Strong;
+                StyleExpr=TRUE }
+
+    { 1117300001;2;Field  ;
+                Width=8;
+                SourceExpr="Lot Quantity";
+                Editable=LotCountEditable_G;
+                OnValidate=BEGIN
+                             UpdateFromLotQty(MatrixBufferTemp_GTT,Rec,xRec,"Entry No. Size");
+                           END;
+                            }
+
+    { 1117300053;2;Field  ;
+                BlankZero=Yes;
+                SourceExpr="Quantity Total";
+                Visible=QuantityTotalVisible_G;
+                Editable=FALSE;
+                Style=Strong;
+                StyleExpr=QuantityTotalEmphasize_G }
+
+    { 1119402012;2;Field  ;
+                SourceExpr="Amount Total";
+                Editable=FALSE;
+                Style=Strong;
+                StyleExpr=AmountTotalEmphasize_G }
+
+  }
+  CODE
+  {
+    VAR
+      MatrixBufferTemp_GTT@5079281 : TEMPORARY Record 5079202;
+      PurchaseLine_GT@5079280 : Record 39;
+      PurchaseHeader_GT@5079279 : Record 38;
+      ColourEntryBuffer_GTT@5079278 : TEMPORARY Record 5079329;
+      MatrixMgt_GC@5079277 : Codeunit 5079202;
+      SizeCaptions_G@5079276 : ARRAY [20] OF Code[30];
+      ActiveFieldNo_G@5079275 : Integer;
+      IsCompleteDocument_G@5079274 : Boolean;
+      ShowAllColours_G@5079273 : Boolean;
+      Field1Emphasize_G@5079272 : Boolean INDATASET;
+      Field2Emphasize_G@5079271 : Boolean INDATASET;
+      Field3Emphasize_G@5079270 : Boolean INDATASET;
+      Field4Emphasize_G@5079269 : Boolean INDATASET;
+      Field5Emphasize_G@5079268 : Boolean INDATASET;
+      Field6Emphasize_G@5079267 : Boolean INDATASET;
+      Field7Emphasize_G@5079266 : Boolean INDATASET;
+      Field8Emphasize_G@5079265 : Boolean INDATASET;
+      Field9Emphasize_G@5079264 : Boolean INDATASET;
+      Field10Emphasize_G@5079263 : Boolean INDATASET;
+      Field11Emphasize_G@5079262 : Boolean INDATASET;
+      Field12Emphasize_G@5079261 : Boolean INDATASET;
+      Field13Emphasize_G@5079260 : Boolean INDATASET;
+      Field14Emphasize_G@5079259 : Boolean INDATASET;
+      Field15Emphasize_G@5079258 : Boolean INDATASET;
+      Field16Emphasize_G@5079257 : Boolean INDATASET;
+      Field17Emphasize_G@5079256 : Boolean INDATASET;
+      Field18Emphasize_G@5079255 : Boolean INDATASET;
+      Field19Emphasize_G@5079254 : Boolean INDATASET;
+      Field20Emphasize_G@5079253 : Boolean INDATASET;
+      LineTypeEmphasize_G@5079252 : Boolean;
+      QuantityTotalEmphasize_G@5079251 : Boolean INDATASET;
+      AmountTotalEmphasize_G@5079250 : Boolean INDATASET;
+      ItemNoVisible_G@5079249 : Boolean INDATASET;
+      ItemDescriptionVisible_G@5079248 : Boolean INDATASET;
+      ItemLineNoVisible_G@5079284 : Boolean INDATASET;
+      ItemLineDescriptionVisible_G@5079283 : Boolean INDATASET;
+      Field1Editable_G@5079247 : Boolean INDATASET;
+      Field2Editable_G@5079246 : Boolean INDATASET;
+      Field3Editable_G@5079245 : Boolean INDATASET;
+      Field4Editable_G@5079244 : Boolean INDATASET;
+      Field5Editable_G@5079243 : Boolean INDATASET;
+      Field6Editable_G@5079242 : Boolean INDATASET;
+      Field7Editable_G@5079241 : Boolean INDATASET;
+      Field8Editable_G@5079240 : Boolean INDATASET;
+      Field9Editable_G@5079239 : Boolean INDATASET;
+      Field10Editable_G@5079238 : Boolean INDATASET;
+      Field11Editable_G@5079237 : Boolean INDATASET;
+      Field12Editable_G@5079236 : Boolean INDATASET;
+      Field13Editable_G@5079235 : Boolean INDATASET;
+      Field14Editable_G@5079234 : Boolean INDATASET;
+      Field15Editable_G@5079233 : Boolean INDATASET;
+      Field16Editable_G@5079232 : Boolean INDATASET;
+      Field17Editable_G@5079231 : Boolean INDATASET;
+      Field18Editable_G@5079230 : Boolean INDATASET;
+      Field19Editable_G@5079229 : Boolean INDATASET;
+      Field20Editable_G@5079228 : Boolean INDATASET;
+      QuantityTotalVisible_G@5079227 : Boolean INDATASET;
+      Field1Visible_G@5079226 : Boolean;
+      Field2Visible_G@5079225 : Boolean INDATASET;
+      Field3Visible_G@5079224 : Boolean INDATASET;
+      Field4Visible_G@5079223 : Boolean INDATASET;
+      Field5Visible_G@5079222 : Boolean INDATASET;
+      Field6Visible_G@5079221 : Boolean INDATASET;
+      Field7Visible_G@5079220 : Boolean INDATASET;
+      Field8Visible_G@5079219 : Boolean INDATASET;
+      Field9Visible_G@5079218 : Boolean INDATASET;
+      Field10Visible_G@5079217 : Boolean INDATASET;
+      Field11Visible_G@5079216 : Boolean INDATASET;
+      Field12Visible_G@5079215 : Boolean INDATASET;
+      Field13Visible_G@5079214 : Boolean INDATASET;
+      Field14Visible_G@5079213 : Boolean INDATASET;
+      Field15Visible_G@5079212 : Boolean INDATASET;
+      Field16Visible_G@5079211 : Boolean INDATASET;
+      Field17Visible_G@5079210 : Boolean INDATASET;
+      Field18Visible_G@5079209 : Boolean INDATASET;
+      Field19Visible_G@5079208 : Boolean INDATASET;
+      Field20Visible_G@5079207 : Boolean INDATASET;
+      LotCodeVisible_G@5079206 : Boolean INDATASET;
+      LotQuantVisible_G@5079205 : Boolean INDATASET;
+      Descr2Editable_G@5079204 : Boolean INDATASET;
+      HouseColourEditable_G@5079203 : Boolean INDATASET;
+      LotCountEditable_G@5079202 : Boolean;
+      SizeRunHide_G@5079201 : Boolean;
+      Description2StyleExpr_G@5079200 : Boolean;
+      Text65200_G@5079282 : TextConst 'DEU=Sie müssen zuerst eine Lotierung festlegen.';
+      "DisbandMatrixFromActionMenü_G"@5079285 : Boolean;
+
+    PROCEDURE SetupMatrixForm@1117300004();
+    BEGIN
+      FILTERGROUP(2);
+      SETFILTER("Line Type",'<>%1',"Line Type"::Size);
+      FILTERGROUP(0);
+
+      PurchaseHeader_GT.GET(PurchaseLine_GT."Document Type",PurchaseLine_GT."Document No.");
+      CurrPage.EDITABLE(PurchaseHeader_GT.Status = PurchaseHeader_GT.Status::Open);
+
+      ItemNoVisible_G := NOT IsCompleteDocument_G;          // BEDAV THK 22.01.16 NOT
+      ItemDescriptionVisible_G := NOT IsCompleteDocument_G; // BEDAV THK 22.01.16 NOT
+      ItemLineNoVisible_G := IsCompleteDocument_G;          // BEDAV THK 22.01.16
+      ItemLineDescriptionVisible_G := IsCompleteDocument_G; // BEDAV THK 22.01.16
+    END;
+
+    PROCEDURE CheckIfLineTypeBold@1117300005(MatrixBuffer_PT@1117300000 : Record 5079202) : Boolean;
+    VAR
+      Emphasize_L@5079200 : Boolean;
+    BEGIN
+      Emphasize_L := MatrixBuffer_PT."Line Type" IN [MatrixBuffer_PT."Line Type"::Size,MatrixBuffer_PT."Line Type"::Total,MatrixBuffer_PT."Line Type"::Space];
+
+      Field1Emphasize_G := Emphasize_L;
+      Field2Emphasize_G := Emphasize_L;
+      Field3Emphasize_G := Emphasize_L;
+      Field4Emphasize_G := Emphasize_L;
+      Field5Emphasize_G := Emphasize_L;
+      Field6Emphasize_G := Emphasize_L;
+      Field7Emphasize_G := Emphasize_L;
+      Field8Emphasize_G := Emphasize_L;
+      Field9Emphasize_G := Emphasize_L;
+      Field10Emphasize_G := Emphasize_L;
+      Field11Emphasize_G := Emphasize_L;
+      Field12Emphasize_G := Emphasize_L;
+      Field13Emphasize_G := Emphasize_L;
+      Field14Emphasize_G := Emphasize_L;
+      Field15Emphasize_G := Emphasize_L;
+      Field16Emphasize_G := Emphasize_L;
+      Field17Emphasize_G := Emphasize_L;
+      Field18Emphasize_G := Emphasize_L;
+      Field19Emphasize_G := Emphasize_L;
+      Field20Emphasize_G := Emphasize_L;
+
+      QuantityTotalEmphasize_G := Emphasize_L;
+      AmountTotalEmphasize_G := Emphasize_L;
+      LineTypeEmphasize_G := Emphasize_L;
+
+      EXIT(Emphasize_L);
+    END;
+
+    LOCAL PROCEDURE ModifyTempRecord@3();
+    BEGIN
+      "Line Modified" := TRUE;
+      MODIFY;
+    END;
+
+    PROCEDURE SetPurchaseLine@1117300002(PurchaseLine_PT@1117300000 : Record 39;IsCompleteDocument_P@1119402001 : Boolean;ShowAllColours_P@1119402000 : Boolean);
+    BEGIN
+      PurchaseLine_GT := PurchaseLine_PT;
+      IsCompleteDocument_G := IsCompleteDocument_P;
+      ShowAllColours_G := ShowAllColours_P;
+      PurchaseHeader_GT.GET(PurchaseLine_PT."Document Type",PurchaseLine_PT."Document No."); // BEDAV THK 29.12.15
+    END;
+
+    PROCEDURE UpdateTotals@1117300003(VAR MatrixBuffer_PT@1117300001 : Record 5079202;EntryNoSize_P@1117300000 : Integer);
+    VAR
+      MatrixMgt_LC@1117300002 : Codeunit 5079202;
+    BEGIN
+      MatrixMgt_LC.CreateTotals(MatrixBuffer_PT,EntryNoSize_P);
+      CurrPage.UPDATE(FALSE);
+    END;
+
+    PROCEDURE DisplaySizes@1119402000();
+    VAR
+      IntegerBuffer_L@1119402001 : Integer;
+      MatrixMgt_LC@1119402000 : Codeunit 5079202;
+      FieldIndex_L@1117300000 : Integer;
+      Index_L@1117300001 : Integer;
+    BEGIN
+      IntegerBuffer_L := MatrixMgt_LC.GetMaxSizeRange(MatrixBufferTemp_GTT);
+
+      QuantityTotalVisible_G := IntegerBuffer_L > 1;
+      Field1Visible_G := IntegerBuffer_L > 0;
+      Field2Visible_G := IntegerBuffer_L > 1;
+      Field3Visible_G := IntegerBuffer_L > 2;
+      Field4Visible_G := IntegerBuffer_L > 3;
+      Field5Visible_G := IntegerBuffer_L > 4;
+      Field6Visible_G := IntegerBuffer_L > 5;
+      Field7Visible_G := IntegerBuffer_L > 6;
+      Field8Visible_G := IntegerBuffer_L > 7;
+      Field9Visible_G := IntegerBuffer_L > 8;
+      Field10Visible_G := IntegerBuffer_L > 9;
+      Field11Visible_G := IntegerBuffer_L > 10;
+      Field12Visible_G := IntegerBuffer_L > 11;
+      Field13Visible_G := IntegerBuffer_L > 12;
+      Field14Visible_G := IntegerBuffer_L > 13;
+      Field15Visible_G := IntegerBuffer_L > 14;
+      Field16Visible_G := IntegerBuffer_L > 15;
+      Field17Visible_G := IntegerBuffer_L > 16;
+      Field18Visible_G := IntegerBuffer_L > 17;
+      Field19Visible_G := IntegerBuffer_L > 18;
+      Field20Visible_G := IntegerBuffer_L > 19;
+    END;
+
+    LOCAL PROCEDURE SetFieldsEditable@1119402001();
+    BEGIN
+      Field1Editable_G := MatrixMgt_GC.CheckIfVariantExists(MatrixBufferTemp_GTT,Rec,FIELDNO("Field 1"));
+      Field2Editable_G := MatrixMgt_GC.CheckIfVariantExists(MatrixBufferTemp_GTT,Rec,FIELDNO("Field 2"));
+      Field3Editable_G := MatrixMgt_GC.CheckIfVariantExists(MatrixBufferTemp_GTT,Rec,FIELDNO("Field 3"));
+      Field4Editable_G := MatrixMgt_GC.CheckIfVariantExists(MatrixBufferTemp_GTT,Rec,FIELDNO("Field 4"));
+      Field5Editable_G := MatrixMgt_GC.CheckIfVariantExists(MatrixBufferTemp_GTT,Rec,FIELDNO("Field 5"));
+      Field6Editable_G := MatrixMgt_GC.CheckIfVariantExists(MatrixBufferTemp_GTT,Rec,FIELDNO("Field 6"));
+      Field7Editable_G := MatrixMgt_GC.CheckIfVariantExists(MatrixBufferTemp_GTT,Rec,FIELDNO("Field 7"));
+      Field8Editable_G := MatrixMgt_GC.CheckIfVariantExists(MatrixBufferTemp_GTT,Rec,FIELDNO("Field 8"));
+      Field9Editable_G := MatrixMgt_GC.CheckIfVariantExists(MatrixBufferTemp_GTT,Rec,FIELDNO("Field 9"));
+      Field10Editable_G := MatrixMgt_GC.CheckIfVariantExists(MatrixBufferTemp_GTT,Rec,FIELDNO("Field 10"));
+      Field11Editable_G := MatrixMgt_GC.CheckIfVariantExists(MatrixBufferTemp_GTT,Rec,FIELDNO("Field 11"));
+      Field12Editable_G := MatrixMgt_GC.CheckIfVariantExists(MatrixBufferTemp_GTT,Rec,FIELDNO("Field 12"));
+      Field13Editable_G := MatrixMgt_GC.CheckIfVariantExists(MatrixBufferTemp_GTT,Rec,FIELDNO("Field 13"));
+      Field14Editable_G := MatrixMgt_GC.CheckIfVariantExists(MatrixBufferTemp_GTT,Rec,FIELDNO("Field 14"));
+      Field15Editable_G := MatrixMgt_GC.CheckIfVariantExists(MatrixBufferTemp_GTT,Rec,FIELDNO("Field 15"));
+      Field16Editable_G := MatrixMgt_GC.CheckIfVariantExists(MatrixBufferTemp_GTT,Rec,FIELDNO("Field 16"));
+      Field17Editable_G := MatrixMgt_GC.CheckIfVariantExists(MatrixBufferTemp_GTT,Rec,FIELDNO("Field 17"));
+      Field18Editable_G := MatrixMgt_GC.CheckIfVariantExists(MatrixBufferTemp_GTT,Rec,FIELDNO("Field 18"));
+      Field19Editable_G := MatrixMgt_GC.CheckIfVariantExists(MatrixBufferTemp_GTT,Rec,FIELDNO("Field 19"));
+      Field20Editable_G := MatrixMgt_GC.CheckIfVariantExists(MatrixBufferTemp_GTT,Rec,FIELDNO("Field 20"));
+    END;
+
+    PROCEDURE UpdateTotalsField@1117300008(FieldNo_P@1117300003 : Integer);
+    VAR
+      MatrixBufferTemp_LTT@5079200 : TEMPORARY Record 5079202;
+    BEGIN
+      MatrixMgt_GC.CreateTotalsForField(Rec,"Entry No. Size",xRec,FieldNo_P);
+
+      //Lotsummen neu rechnen
+      IF "Line Type" = "Line Type"::"Quantity Lot Base" THEN BEGIN
+        MatrixBufferTemp_LTT.COPY(MatrixBufferTemp_GTT,TRUE);
+        MatrixBufferTemp_LTT.RESET;
+        MatrixBufferTemp_LTT.SETRANGE("Item No.","Item No.");
+        MatrixBufferTemp_LTT.SETRANGE("Lot Code","Lot Code");
+        MatrixBufferTemp_LTT.SETRANGE(Colour,Colour);
+        MatrixBufferTemp_LTT.SETRANGE("Line Type",MatrixBufferTemp_LTT."Line Type"::Quantity);
+        IF MatrixBufferTemp_LTT.FINDFIRST THEN
+          MatrixMgt_GC.UpdateLineFromLot(MatrixBufferTemp_GTT,MatrixBufferTemp_LTT,MatrixBufferTemp_LTT,"Entry No. Size",TRUE);
+      END;
+
+      CurrPage.UPDATE(FALSE);
+    END;
+
+    PROCEDURE UpdateFromLotQty@1117300010(VAR MatrixBufferTemp_PT@1119402003 : Record 5079202;VAR MatrixBuffer_PT@1117300000 : Record 5079202;xMatrixBuffer_PT@1119402001 : Record 5079202;EntryNoSize_P@1117300001 : Integer);
+    BEGIN
+      MatrixMgt_GC.UpdateLineFromLot(MatrixBufferTemp_PT,MatrixBuffer_PT,xMatrixBuffer_PT,EntryNoSize_P,FALSE);
+      CurrPage.UPDATE(FALSE);
+    END;
+
+    PROCEDURE CreateNewLine@1117300007(HowCreate_P@1117300004 : Integer);
+    VAR
+      HowCreate_L@1117300001 : Integer;
+      HowToCreate_L@1117300000 : Integer;
+      NextExtryNo_L@5079202 : Integer;
+      Text001_L@5079200 : TextConst 'DEU=Einzelmenge,Vorhandene Lotierung,Neues Einfarblot,Neues Mehrfarblot,Neues Lot je Farbe;ENU=Single Quantity,Used Lots,New Lot single colour,New Lot multi colour,New Lot per colour';
+    BEGIN
+      // BEDAV THK 29.12.15 überarbeitet
+      IF NOT CurrPage.EDITABLE THEN
+        EXIT;
+
+      CurrPage.ColourBuffer_Ctrl.PAGE.GetColours(ColourEntryBuffer_GTT);
+      ColourEntryBuffer_GTT.RESET;
+      IF ColourEntryBuffer_GTT.ISEMPTY THEN
+        EXIT;
+
+      MatrixMgt_GC.SetColours(ColourEntryBuffer_GTT);
+      MatrixMgt_GC.SetPurchLine(PurchaseLine_GT);
+
+      CLEAR(HowCreate_L);
+      IF HowCreate_P <> 0 THEN
+        HowCreate_L := HowCreate_P
+      ELSE
+        HowCreate_L := STRMENU(Text001_L,1);
+
+      CASE HowCreate_L OF
+        1: MatrixMgt_GC.CreateMatrixFromPurchaseLineSize(PurchaseLine_GT,Rec,NextExtryNo_L);
+        2: MatrixMgt_GC.GetLotHeader(PurchaseLine_GT,Rec);
+        3,4,5: MatrixMgt_GC.CreateLotFromPurchaseMatrix(Rec,PurchaseLine_GT,HowCreate_L);
+      END;
+
+      MatrixBufferTemp_GTT.RESET;
+      MatrixBufferTemp_GTT.SETRANGE("Line Type",MatrixBufferTemp_GTT."Line Type"::Quantity);
+      DisplaySizes();
+      SetupMatrixForm();
+      CurrPage.UPDATE(FALSE);
+    END;
+
+    PROCEDURE FillForAllColourCode@1117300009(Rec_PT@1117300000 : Record 5079202);
+    VAR
+      Colours_LT@1117300001 : Record 5079215;
+      PantoneDescription_L@1117300003 : Text[30];
+      ColourDescription_L@1117300004 : Text[30];
+    BEGIN
+      MatrixBufferTemp_GTT.RESET;
+      MatrixBufferTemp_GTT.SETRANGE(Colour,Rec_PT.Colour);
+
+      IF Colours_LT.GET(Rec_PT.Colour) THEN  // BEDAV USC 16.10.15
+        ColourDescription_L := Colours_LT.Description;
+
+      IF MatrixBufferTemp_GTT.FIND('-') AND (MatrixBufferTemp_GTT.COUNT > 1) THEN BEGIN
+        REPEAT
+          MatrixBufferTemp_GTT."Statistic Colour Code" := Rec_PT."Statistic Colour Code";  // BEDAV USC 16.10.15
+          MatrixBufferTemp_GTT."Description 2" := ColourDescription_L;
+
+          MatrixBufferTemp_GTT.MODIFY;
+        UNTIL MatrixBufferTemp_GTT.NEXT = 0;
+        MatrixMgt_GC.CopyMatrixBufferTemp(MatrixBufferTemp_GTT,Rec);
+
+        FILTERGROUP(2);
+        SETFILTER("Line Type",'<>%1',"Line Type"::Size);
+        FILTERGROUP(0);
+        CurrPage.UPDATE(FALSE);
+      END;
+    END;
+
+    PROCEDURE GetColourDescription@1117300011(VAR MatrixBuffer_PT@1117300000 : Record 5079202);
+    VAR
+      ColoursAssigned_LT@1117300002 : Record 5079216;
+      Colour_LT@1117300001 : Record 5079215;
+    BEGIN
+      IF ColoursAssigned_LT.GET(MatrixBuffer_PT."Item No.",MatrixBuffer_PT.Colour) THEN BEGIN
+        MatrixBuffer_PT.VALIDATE("Description 2",ColoursAssigned_LT."Colour Description");
+      END;
+    END;
+
+    PROCEDURE GetItemColours@1117300012(VAR PurchLine_PT@1117300000 : Record 39);
+    VAR
+      PurchHeader_LT@1117300004 : Record 38;
+      PurchLine_LT@1117300002 : Record 39;
+      ColoursAssigned_LT@1117300001 : Record 5079216;
+      VendorColoursAssigned_LT@5079200 : Record 5079217;
+    BEGIN
+      ColourEntryBuffer_GTT.RESET;
+      ColourEntryBuffer_GTT.DELETEALL;
+
+      ColoursAssigned_LT.RESET;
+      ColoursAssigned_LT.SETRANGE("Item No.",PurchLine_PT."No.");
+      IF ColoursAssigned_LT.FIND('-') THEN BEGIN
+        PurchHeader_LT.GET(PurchLine_PT."Document Type",PurchLine_PT."Document No.");
+
+        REPEAT
+          ColourEntryBuffer_GTT.INIT;
+          ColourEntryBuffer_GTT.TRANSFERFIELDS(ColoursAssigned_LT);
+
+          ColourEntryBuffer_GTT.VALIDATE("Statistic Colour Code",ColoursAssigned_LT."Statistic Colour Code"); // BEDAV THK 29.12.15
+          //ColourEntryBuffer_GTT.VALIDATE("Statistic Colour Code");  // BEDAV USC 16.10.15                   // BEDAV THK 29.12.15
+          ColourEntryBuffer_GTT."Colour Description" := ColoursAssigned_LT."Colour Description";
+
+          // BEDAV THK 30.12.15...
+          ColourEntryBuffer_GTT."Vendor No." := PurchLine_PT."Buy-from Vendor No.";
+          VendorColoursAssigned_LT.RESET;
+          VendorColoursAssigned_LT.SETRANGE("Item No.",ColoursAssigned_LT."Item No.");
+          VendorColoursAssigned_LT.SETRANGE("Colour Code",ColoursAssigned_LT."Colour Code");
+          VendorColoursAssigned_LT.SETRANGE("Vendor No.",PurchLine_PT."Buy-from Vendor No.");
+          IF VendorColoursAssigned_LT.FINDFIRST THEN BEGIN
+            ColourEntryBuffer_GTT."Vendor Colour Code" := VendorColoursAssigned_LT."Vendor Colour Code";
+            ColourEntryBuffer_GTT."Vendor Colour Description" := VendorColoursAssigned_LT."Vendor Colour Description";
+          END;
+          // ...BEDAV THK 30.12.15
+
+          ColourEntryBuffer_GTT.INSERT;
+        UNTIL ColoursAssigned_LT.NEXT = 0;
+      END;
+
+      CurrPage.ColourBuffer_Ctrl.PAGE.SetItem(PurchLine_PT."No.");
+      CurrPage.ColourBuffer_Ctrl.PAGE.SetColours(ColourEntryBuffer_GTT);
+      CurrPage.ColourBuffer_Ctrl.PAGE.SetOrderNo(PurchLine_PT."Document No.");
+    END;
+
+    PROCEDURE PurchLinesExist@1117300013() : Boolean;
+    VAR
+      PurchLine_LT@1117300000 : Record 39;
+    BEGIN
+      PurchLine_LT.RESET;
+      PurchLine_LT.SETRANGE("Document Type",PurchaseLine_GT."Document Type");
+      PurchLine_LT.SETRANGE("Document No.",PurchaseLine_GT."Document No.");
+      PurchLine_LT.SETRANGE(Type,PurchLine_LT.Type::Item);
+      PurchLine_LT.SETRANGE("No.",PurchaseLine_GT."No.");
+      //PurchLine_LT.SETFILTER("Variant Code",'<>%1',''); // BEDAV THK 22.01.16
+      EXIT(NOT PurchLine_LT.ISEMPTY);
+    END;
+
+    PROCEDURE GetCaptionClassValue@50001(FieldNo_P@50000 : Integer) : Text;
+    BEGIN
+      IF SizeCaptions_G[FieldNo_P] = '' THEN
+        EXIT(' ')
+      ELSE
+        EXIT(SizeCaptions_G[FieldNo_P]);
+    END;
+
+    LOCAL PROCEDURE DisbandMatrix@5079200(AskConfirm_P@5079201 : Boolean);
+    VAR
+      MatrixMgt_LC@5079200 : Codeunit 5079202;
+      Text001_L@5079202 : TextConst 'DEU=Wollen Sie die Matrix auflösen?;ENU=Would you like to disband the Matrix?';
+    BEGIN
+      //BEDAV SF 18.03.16
+      IF AskConfirm_P THEN BEGIN
+        IF NOT CONFIRM(Text001_L) THEN
+          EXIT;
+      END;
+
+      MatrixMgt_LC.SetPurchaseHeader(PurchaseHeader_GT);
+      MatrixMgt_LC.DisbandMatrixIntoPurchaseLine(Rec,PurchaseLine_GT);
+    END;
+
+    BEGIN
+    {
+      BEDAV USC 16.10.15 Anpassungen an neues Farbdatenmodell
+      BEDAV THK 29.12.15 - EK-Kopf übergeben
+                         - Fkt. "Neue Zeile" überarbeitet
+      BEDAV THK 30.12.15 - Kred.-Farben in Farbpuffer befüllen
+      BEDAV THK 22.01.16 - Artikelnr. + Beschreibung sichtbar
+      BEDAV CLI 02.02.16 - PageActions 5079201, 5079202, 5079203, 5079205, 5079206 ersetzen Fkt. "Neue Zeile"
+      BEDAV CLI 09.03.16 - OnOpenPage-Trigger erweitert
+      BEDAV SF 18.03.16 neue Fkt. DisbandMatrix und Trigger OnClosePage() angefügt
+      beterna CLI 30.06.17 - auskommentierten Code vom 02.02.16 aus OnOpenPage-Trigger gelöscht
+    }
+    END.
+  }
+}
+

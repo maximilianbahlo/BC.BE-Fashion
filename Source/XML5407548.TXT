@@ -1,0 +1,138 @@
+﻿OBJECT XMLport 5407548 Vendor Export
+{
+  OBJECT-PROPERTIES
+  {
+    Date=12.04.15;
+    Time=12:00:00;
+    Version List=FN7.05,BC;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Kreditorexport;
+               ENU=Export Vendor];
+    Direction=Export;
+    Encoding=UTF-8;
+    Format/Evaluate=XML Format/Evaluate;
+    UseDefaultNamespace=Yes;
+    OnPreXMLport=BEGIN
+                   CLEAR(WebshopEventJournal_GT);
+                   WebshopMgt_GC.CreateWebshopEventJournalEntry(WebshopEventJournal_GT,FALSE,6,XMLPORT::"Vendor Export",WebshopChannel_G);
+                 END;
+
+    OnPostXMLport=BEGIN
+                    WebshopMgt_GC.FinishWebshopEventJournalEntry(WebshopEventJournal_GT,FALSE,'');
+                    DialogMgt_GC.CloseDialog;
+                  END;
+
+  }
+  ELEMENTS
+  {
+    { [{7D696C6D-78CC-4902-9F14-7F81E1A33CEC}];  ;vendors             ;Element ;Text    ;
+                                                  MaxOccurs=Once }
+
+    { [{70F4F693-58CA-48CB-9AC7-DFB9CE103480}];1 ;vendor              ;Element ;Table   ;
+                                                  ReqFilterFields=Field1;
+                                                  SourceTable=Table23;
+                                                  SourceTableView=SORTING(Field1);
+                                                  Export::OnPreXMLItem=VAR
+                                                                         Text01_L@50000 : TextConst 'DEU=Exportiere Kreditoren:;ENU=Export Vendors:';
+                                                                       BEGIN
+                                                                         WebshopEventJournal_GT.Filter := Vendor.GETFILTERS;
+                                                                         DialogMgt_GC.OpenDialog(Vendor.COUNT,Text01_L);
+                                                                       END;
+
+                                                  Export::OnAfterGetRecord=BEGIN
+                                                                             DialogMgt_GC.UpdateDialog(0);
+                                                                           END;
+                                                                            }
+
+    { [{293AB72C-3A5C-40F3-824F-8D5A8D0D7A8B}];2 ;name                ;Element ;Field   ;
+                                                  DataType=Text;
+                                                  SourceField=Vendor::Name }
+
+    { [{8BBC01DF-FB17-4BAB-B6E8-7EC02E3EDEDA}];2 ;name2               ;Element ;Field   ;
+                                                  DataType=Text;
+                                                  SourceField=Vendor::Name 2 }
+
+    { [{63BB55B2-BB41-4195-A062-63F82B458922}];2 ;address             ;Element ;Field   ;
+                                                  DataType=Text;
+                                                  SourceField=Vendor::Address }
+
+    { [{B058117F-A426-45AE-BE6B-456DC0357E75}];2 ;address2            ;Element ;Field   ;
+                                                  DataType=Text;
+                                                  SourceField=Vendor::Address 2 }
+
+    { [{0E622A90-CFE0-47C9-BC1C-9CDA4DA844EA}];2 ;postCode            ;Element ;Field   ;
+                                                  DataType=Code;
+                                                  SourceField=Vendor::Post Code }
+
+    { [{E880991D-BF59-493D-A2D3-8D2B69E780CC}];2 ;city                ;Element ;Field   ;
+                                                  DataType=Text;
+                                                  SourceField=Vendor::City }
+
+    { [{DCE10C4E-A755-405A-AF72-9DA0E6EFA8A1}];2 ;countryRegionCode   ;Element ;Field   ;
+                                                  DataType=Code;
+                                                  SourceField=Vendor::Country/Region Code }
+
+    { [{1AF01D23-56FE-4259-B2C5-E1ECE0C9A848}];2 ;phoneNo             ;Element ;Field   ;
+                                                  DataType=Text;
+                                                  SourceField=Vendor::Phone No. }
+
+    { [{90287884-FCF2-467E-9311-D57CF7E45F76}];2 ;eMail               ;Element ;Field   ;
+                                                  DataType=Text;
+                                                  SourceField=Vendor::E-Mail }
+
+    { [{78E6A91C-83C1-445E-848C-68C19EB7EF62}];2 ;currencyCode        ;Element ;Field   ;
+                                                  DataType=Code;
+                                                  SourceField=Vendor::Currency Code }
+
+    { [{42A892FC-59D7-437B-A653-142508AE5B04}];2 ;languageCode        ;Element ;Field   ;
+                                                  DataType=Code;
+                                                  SourceField=Vendor::Language Code }
+
+    { [{3EEF2F73-2BED-46EC-B625-6600BA1CD2AA}];2 ;paymentTermsCode    ;Element ;Field   ;
+                                                  DataType=Code;
+                                                  SourceField=Vendor::Payment Terms Code }
+
+    { [{C56BAC25-B2F1-4F57-877C-50263B7A5F68}];2 ;shipmentMethodCode  ;Element ;Field   ;
+                                                  DataType=Code;
+                                                  SourceField=Vendor::Shipment Method Code }
+
+    { [{CE9E03C3-2B3F-409F-92EE-75D79EA15BBF}];2 ;blocked             ;Element ;Field   ;
+                                                  DataType=Option;
+                                                  SourceField=Vendor::Blocked }
+
+  }
+  EVENTS
+  {
+  }
+  REQUESTPAGE
+  {
+    PROPERTIES
+    {
+    }
+    CONTROLS
+    {
+    }
+  }
+  CODE
+  {
+    VAR
+      WebshopEventJournal_GT@5079203 : Record 5407551;
+      DialogMgt_GC@5079202 : Codeunit 5232540;
+      WebshopMgt_GC@5079201 : Codeunit 5407541;
+      WebshopChannel_G@5079200 : Code[10];
+
+    PROCEDURE SetWebshopChannel@5079200(WebshopChannel_P@50000 : Code[10]);
+    BEGIN
+      WebshopChannel_G := WebshopChannel_P;
+    END;
+
+    BEGIN
+    {
+      Fashion BE.Commerce
+    }
+    END.
+  }
+}
+

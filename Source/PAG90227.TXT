@@ -1,0 +1,88 @@
+﻿OBJECT Page 90227 SQL Mig. Company Mappings
+{
+  OBJECT-PROPERTIES
+  {
+    Date=07.04.17;
+    Time=14:42:07;
+    Version List=SQL Mig;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Migration Mandantemappings;
+               ENU=Migration Company Mappings];
+    SourceTable=Table90218;
+    DelayedInsert=Yes;
+    PageType=List;
+    ActionList=ACTIONS
+    {
+      { 5079208 ;    ;ActionContainer;
+                      ActionContainerType=ActionItems }
+      { 5079209 ;1   ;Action    ;
+                      CaptionML=[DEU=Dimensionssets errichten;
+                                 ENU=Create Dimension Sets];
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=MapDimensions;
+                      PromotedCategory=Process;
+                      OnAction=VAR
+                                 SQLMigCreateDimensionset_LC@5079200 : Codeunit 90205;
+                               BEGIN
+                                 SQLMigCreateDimensionset_LC.CreateDimSets(TRUE,TRUE);
+                               END;
+                                }
+      { 5079211 ;1   ;Action    ;
+                      CaptionML=[DEU=Mapping kopieren;
+                                 ENU=Copy Mapping];
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=CopyBOMHeader;
+                      PromotedCategory=Process;
+                      OnAction=VAR
+                                 SQLMigrationMgt_LC@5079200 : Codeunit 90201;
+                               BEGIN
+                                 SQLMigrationMgt_LC.CopyMappingToTargetCompany;
+                               END;
+                                }
+    }
+  }
+  CONTROLS
+  {
+    { 5079200;0;Container ;
+                ContainerType=ContentArea }
+
+    { 5079201;1;Group     ;
+                Name=Group;
+                GroupType=Repeater }
+
+    { 5079202;2;Field     ;
+                SourceExpr="Target Company" }
+
+    { 5079203;2;Field     ;
+                SourceExpr="Source Company" }
+
+    { 5079204;2;Field     ;
+                SourceExpr="Table Mapping Count" }
+
+    { 5079205;2;Field     ;
+                SourceExpr="Build Dimension Sets" }
+
+    { 5079206;2;Field     ;
+                SourceExpr="Global Dimension 1 Code";
+                Editable=FALSE }
+
+    { 5079207;2;Field     ;
+                SourceExpr="Global Dimension 2 Code";
+                Editable=FALSE }
+
+    { 5079210;2;Field     ;
+                SourceExpr="Dim. Set Count" }
+
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+}
+

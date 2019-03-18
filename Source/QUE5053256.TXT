@@ -1,0 +1,142 @@
+﻿OBJECT Query 5053256 POS Receipt Line Query
+{
+  OBJECT-PROPERTIES
+  {
+    Date=02.08.17;
+    Time=12:00:00;
+    Version List=BE.POS 10.00 SIL;
+  }
+  PROPERTIES
+  {
+  }
+  ELEMENTS
+  {
+    { 71036;   ;DataItem;POSReceiptLine      ;
+               DataItemTable=Table5053251 }
+
+    { 71035;1  ;Column  ;                    ;
+               DataSource=Location }
+
+    { 71034;1  ;Column  ;                    ;
+               DataSource=POS }
+
+    { 71033;1  ;Column  ;                    ;
+               DataSource=POS Process No. }
+
+    { 71032;1  ;Column  ;                    ;
+               DataSource=Receipt No. }
+
+    { 71031;1  ;Column  ;                    ;
+               DataSource=Action Type }
+
+    { 71030;1  ;Column  ;                    ;
+               DataSource=Line Type }
+
+    { 71029;1  ;Column  ;                    ;
+               DataSource=Ser. No. }
+
+    { 71028;1  ;Column  ;                    ;
+               DataSource=Salesperson Code }
+
+    { 71027;1  ;Column  ;                    ;
+               DataSource=Item No. }
+
+    { 71026;1  ;Column  ;                    ;
+               DataSource=Variant Code }
+
+    { 71025;1  ;Column  ;                    ;
+               DataSource=Colour }
+
+    { 71024;1  ;Column  ;                    ;
+               DataSource=Size }
+
+    { 71023;1  ;Column  ;                    ;
+               DataSource=Discount Reason }
+
+    { 71022;1  ;Column  ;                    ;
+               DataSource=Customer No. }
+
+    { 71021;1  ;Column  ;                    ;
+               DataSource=Quantity }
+
+    { 71020;1  ;Column  ;                    ;
+               DataSource=PLU-Price }
+
+    { 71019;1  ;Column  ;                    ;
+               DataSource=Realised Cross Sales Amount }
+
+    { 71018;1  ;Column  ;                    ;
+               DataSource=Description }
+
+    { 71017;1  ;Column  ;                    ;
+               DataSource=Description 2 }
+
+    { 71016;1  ;Column  ;                    ;
+               DataSource=New Location }
+
+    { 71015;1  ;Column  ;                    ;
+               DataSource=Identification No. }
+
+    { 71014;1  ;Column  ;                    ;
+               DataSource=Ident No. }
+
+    { 71013;1  ;Column  ;                    ;
+               DataSource=EAN }
+
+    { 71012;1  ;Column  ;                    ;
+               DataSource=Entry No. }
+
+    { 71011;1  ;Column  ;                    ;
+               DataSource=Reversal }
+
+    { 71010;1  ;Column  ;                    ;
+               DataSource=Addition Item }
+
+    { 71009;1  ;Column  ;                    ;
+               DataSource=Posted Return Quantity }
+
+    { 71008;1  ;Column  ;                    ;
+               DataSource=Employee Discount Amount (LCY) }
+
+    { 71007;1  ;Column  ;                    ;
+               DataSource=Selection Sale }
+
+    { 71006;1  ;Column  ;                    ;
+               DataSource=Price (LCY) }
+
+    { 71005;1  ;Column  ;                    ;
+               DataSource=Campaign Code }
+
+    { 71004;1  ;Column  ;                    ;
+               DataSource=Price Change }
+
+    { 71003;1  ;Column  ;                    ;
+               DataSource=EPC }
+
+    { 71002;1  ;Column  ;                    ;
+               DataSource=Brand }
+
+    { 71001;1  ;Column  ;                    ;
+               DataSource=Receipt Date }
+
+    { 71000;1  ;Column  ;                    ;
+               DataSource=Repl Reserve Code2 }
+
+    { 1117300000;1;Column;                   ;
+               DataSource=Name }
+
+    { 1117300001;1;Column;                   ;
+               DataSource=Discount Receiver }
+
+  }
+  CODE
+  {
+
+    BEGIN
+    {
+      ^
+    }
+    END.
+  }
+}
+

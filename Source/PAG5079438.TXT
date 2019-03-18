@@ -1,0 +1,235 @@
+﻿OBJECT Page 5079438 Ident Card
+{
+  OBJECT-PROPERTIES
+  {
+    Date=10.12.17;
+    Time=12:00:00;
+    Version List=FN10.06;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Ident-Karte;
+               ENU=Ident-Card];
+    InsertAllowed=No;
+    DeleteAllowed=No;
+    ModifyAllowed=No;
+    SourceTable=Table5079201;
+    DataCaptionFields=No.;
+    PageType=Card;
+    OnAfterGetRecord=BEGIN
+                       ShowDim();
+                     END;
+
+    ActionList=ACTIONS
+    {
+      { 1900000003;0 ;ActionContainer;
+                      ActionContainerType=RelatedInformation }
+      { 31      ;1   ;ActionGroup;
+                      CaptionML=[DEU=&Identnummer;
+                                 ENU=&Identnumber] }
+      { 1117300000;2 ;Action    ;
+                      ShortCutKey=F7;
+                      CaptionML=[DEU=&Statistik;
+                                 ENU=&Statistics];
+                      RunObject=Page 5079279;
+                      RunPageView=SORTING(No.);
+                      RunPageLink=No.=FIELD(No.);
+                      Promoted=Yes;
+                      Image=Statistics;
+                      PromotedCategory=Process }
+      { 46      ;2   ;ActionGroup;
+                      CaptionML=[DEU=Posten;
+                                 ENU=Entries];
+                      Image=Entries }
+      { 20      ;3   ;Action    ;
+                      CaptionML=[DEU=&Offene Posten;
+                                 ENU=&Remaining Quantity];
+                      Promoted=Yes;
+                      Image=ItemLedger;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 ShowEntries(TRUE);
+                               END;
+                                }
+      { 5079200 ;3   ;Action    ;
+                      CaptionML=[DEU=&Alle Posten;
+                                 ENU=&All Entries];
+                      Promoted=Yes;
+                      Image=ItemLedger;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 ShowEntries(FALSE);
+                               END;
+                                }
+    }
+  }
+  CONTROLS
+  {
+    { 1900000001;0;Container;
+                ContainerType=ContentArea }
+
+    { 1   ;1   ;Group     ;
+                CaptionML=[DEU=Allgemein;
+                           ENU=General] }
+
+    { 2   ;2   ;Field     ;
+                SourceExpr="No.";
+                TableRelation="Ident Card";
+                Editable=FALSE }
+
+    { 21  ;2   ;Field     ;
+                SourceExpr="Ident Numbers Type";
+                Editable=FALSE }
+
+    { 23  ;2   ;Field     ;
+                SourceExpr="Main Ident No.";
+                Editable=FALSE }
+
+    { 4   ;2   ;Field     ;
+                SourceExpr="Document No.";
+                Editable=FALSE }
+
+    { 6   ;2   ;Field     ;
+                SourceExpr="Posting Date";
+                Editable=FALSE }
+
+    { 8   ;2   ;Field     ;
+                SourceExpr="Vendor No.";
+                Editable=FALSE }
+
+    { 10  ;2   ;Field     ;
+                SourceExpr="Item No.";
+                Editable=FALSE }
+
+    { 86  ;2   ;Field     ;
+                SourceExpr="Vendor Item No.";
+                Editable=FALSE }
+
+    { 12  ;2   ;Field     ;
+                SourceExpr=Description;
+                Editable=FALSE }
+
+    { 42  ;2   ;Field     ;
+                SourceExpr="Variant Code";
+                Editable=FALSE }
+
+    { 18  ;2   ;Field     ;
+                SourceExpr=Colour;
+                Visible=TRUE;
+                Editable=FALSE }
+
+    { 14  ;2   ;Field     ;
+                SourceExpr="Size Run";
+                Editable=FALSE }
+
+    { 16  ;2   ;Field     ;
+                SourceExpr=Size;
+                Editable=FALSE }
+
+    { 1117300006;2;Field  ;
+                SourceExpr=Season }
+
+    { 1117300008;2;Field  ;
+                SourceExpr="Campaign No." }
+
+    { 1117300010;2;Field  ;
+                SourceExpr=Brand }
+
+    { 1117300012;2;Field  ;
+                SourceExpr=Division }
+
+    { 1117300014;2;Field  ;
+                SourceExpr="Main Waregroup" }
+
+    { 1117300016;2;Field  ;
+                SourceExpr="Item Category Code" }
+
+    { 1900309501;1;Group  ;
+                CaptionML=[DEU=Dimensionen;
+                           ENU=Dimensions] }
+
+    { 1117300032;2;Field  ;
+                SourceExpr=FDim1;
+                CaptionClass=DimCaption_G[1];
+                Editable=FALSE }
+
+    { 1117300030;2;Field  ;
+                SourceExpr=FDim2;
+                CaptionClass=DimCaption_G[2];
+                Editable=FALSE }
+
+    { 1117300028;2;Field  ;
+                SourceExpr=FDim3;
+                CaptionClass=DimCaption_G[3];
+                Editable=FALSE }
+
+    { 1117300026;2;Field  ;
+                SourceExpr=FDim4;
+                CaptionClass=DimCaption_G[4];
+                Editable=FALSE }
+
+    { 1117300024;2;Field  ;
+                SourceExpr=FDim5;
+                CaptionClass=DimCaption_G[5];
+                Editable=FALSE }
+
+    { 1117300022;2;Field  ;
+                SourceExpr=FDim6;
+                CaptionClass=DimCaption_G[6];
+                Editable=FALSE }
+
+    { 1117300020;2;Field  ;
+                SourceExpr=FDim7;
+                CaptionClass=DimCaption_G[7];
+                Editable=FALSE }
+
+    { 1117300018;2;Field  ;
+                SourceExpr=FDim8;
+                CaptionClass=DimCaption_G[8];
+                Editable=FALSE }
+
+    { 1117300004;2;Field  ;
+                SourceExpr=FDim9;
+                CaptionClass=DimCaption_G[9];
+                Editable=FALSE }
+
+    { 1117300002;2;Field  ;
+                SourceExpr=FDim10;
+                CaptionClass=DimCaption_G[10];
+                Editable=FALSE }
+
+    { 1900000007;0;Container;
+                ContainerType=FactBoxArea }
+
+    { 1900383207;1;Part   ;
+                Visible=FALSE;
+                PartType=System;
+                SystemPartID=RecordLinks }
+
+    { 1905767507;1;Part   ;
+                Visible=TRUE;
+                PartType=System;
+                SystemPartID=Notes }
+
+  }
+  CODE
+  {
+    VAR
+      GrossSalesPriceRedEntry_GT@1117300001 : Record 5079253;
+      DimCaption_G@1117300003 : ARRAY [10] OF Text[30];
+
+    PROCEDURE ShowDim@1119402000();
+    VAR
+      FashionDefDim_LT@1119402000 : Record 5079368;
+    BEGIN
+      FashionDefDim_LT.FashDimCaptions(DimCaption_G);
+    END;
+
+    BEGIN
+    {
+      beterna DAN 27.09.17 #1011 Neu wiederhergestellt für Identnummern
+    }
+    END.
+  }
+}
+

@@ -1,0 +1,74 @@
+﻿OBJECT Table 5157918 Payment Comment Line
+{
+  OBJECT-PROPERTIES
+  {
+    Date=24.11.17;
+    Time=12:00:00;
+    Version List=OPP11.00;
+  }
+  PROPERTIES
+  {
+    OnInsert=BEGIN
+               IF Date = 0D THEN
+                 Date := TODAY;
+               "User ID" := USERID;
+             END;
+
+    CaptionML=[DEU=Bemerkungszeile;
+               ENU=Comment Line];
+  }
+  FIELDS
+  {
+    { 1   ;   ;Table Name          ;Option        ;CaptionML=[DEU=Tabellenname;
+                                                              ENU=Table Name];
+                                                   OptionCaptionML=[DEU=Bankkonto Mandat;
+                                                                    ENU=Bank Account Mandat];
+                                                   OptionString=Bank Account Mandat }
+    { 2   ;   ;No.                 ;Code35        ;TableRelation=IF (Table Name=CONST(Bank Account Mandat)) "Bank Account Mandate" WHERE (Mandate ID=FIELD(No.));
+                                                   CaptionML=[DEU=Nr.;
+                                                              ENU=No.] }
+    { 3   ;   ;Line No.            ;Integer       ;CaptionML=[DEU=Zeilennr.;
+                                                              ENU=Line No.] }
+    { 4   ;   ;Date                ;Date          ;CaptionML=[DEU=Datum;
+                                                              ENU=Date] }
+    { 5   ;   ;Code                ;Code10        ;CaptionML=[DEU=Code;
+                                                              ENU=Code] }
+    { 6   ;   ;Comment             ;Text80        ;CaptionML=[DEU=Bemerkung;
+                                                              ENU=Comment] }
+    { 7   ;   ;User ID             ;Code50        ;TableRelation=User."User Name";
+                                                   OnLookup=VAR
+                                                              LoginMgt@5157802 : Codeunit 418;
+                                                            BEGIN
+                                                              LoginMgt.LookupUserID("User ID");
+                                                            END;
+
+                                                   ValidateTableRelation=No;
+                                                   TestTableRelation=No;
+                                                   CaptionML=[DEU=Benutzer-ID;
+                                                              ENU=User ID] }
+  }
+  KEYS
+  {
+    {    ;Table Name,No.,Line No.                 ;Clustered=Yes }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+
+    BEGIN
+    {
+      -----------------------------------------------------
+      (c) gbedv, OPplus, All rights reserved
+
+      No.  Date       changed
+      -----------------------------------------------------
+      PMT  05.05.15   OPplus Payment
+                      - Object created
+      -----------------------------------------------------
+    }
+    END.
+  }
+}
+

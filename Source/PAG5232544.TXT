@@ -1,0 +1,225 @@
+﻿OBJECT Page 5232544 Colour Entry Buffer
+{
+  OBJECT-PROPERTIES
+  {
+    Date=10.12.17;
+    Time=12:00:00;
+    Version List=FN10.06,EKM;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Farbeingabepuffer;
+               ENU=Colour Entry Buffer];
+    DeleteAllowed=No;
+    ModifyAllowed=No;
+    SourceTable=Table5079329;
+    PageType=List;
+    SourceTableTemporary=Yes;
+    OnOpenPage=VAR
+                 RecRef_LRR@5079201 : RecordRef;
+                 PictureMgt_LC@5079200 : Codeunit 5079206;
+               BEGIN
+               END;
+
+    OnAfterGetRecord=VAR
+                       RecRef_LRR@5079201 : RecordRef;
+                       PictureMgt_LC@5079200 : Codeunit 5079206;
+                     BEGIN
+                       RecRef_LRR.GETTABLE(Rec);
+                       PictureMgt_LC.GetColourPicture(RecRef_LRR);
+                       RecRef_LRR.SETTABLE(Rec);
+                       SetVisibility(Rec); // BEDAV THK 30.12.15
+                     END;
+
+    OnAfterGetCurrRecord=VAR
+                           PurchHeader_LT@1117300000 : Record 38;
+                         BEGIN
+                         END;
+
+  }
+  CONTROLS
+  {
+    { 1117300000;0;Container;
+                ContainerType=ContentArea }
+
+    { 1117300001;1;Group  ;
+                Name=Group;
+                GroupType=Repeater }
+
+    { 1117300002;2;Field  ;
+                SourceExpr="Item No.";
+                Visible=FALSE;
+                Editable=FALSE }
+
+    { 1117300003;2;Field  ;
+                SourceExpr="Colour Code";
+                OnValidate=BEGIN
+                             CurrPage.UPDATE;
+                           END;
+
+                OnAssistEdit=VAR
+                               Item_LT@5079209 : Record 27;
+                               FashionSetup_LT@5079207 : Record 5079200;
+                               Vendor_LT@5079208 : Record 23;
+                               VendorColour_LT@5079210 : Record 5079214;
+                               VendorColoursAssigned_LT@5079211 : Record 5079217;
+                               Colour_LT@5079200 : Record 5079215;
+                               PictureMgt_LC@5079202 : Codeunit 5079206;
+                               RecRef_LTR@5079201 : RecordRef;
+                               MatrixMgt_LC@5079203 : Codeunit 5079202;
+                               PurchLineMatrix_LP@5079204 : Page 5079373;
+                               TEMPVARColourEntryBuffer_LTT@5079205 : TEMPORARY Record 5079329;
+                               ColoursAssigned_LT@5079206 : Record 5079216;
+                             BEGIN
+                               "Item No." := ItemNo_G;
+                               Item_LT.GET("Item No.");
+                               FashionSetup_LT.GET;
+
+                               IF Vendor_LT.GET(Item_LT."Vendor No.") AND Vendor_LT."Use Vendor Colours" AND FashionSetup_LT."Use Vendor Colour as Internal" THEN BEGIN
+                                 IF PAGE.RUNMODAL(0,VendorColour_LT) = ACTION::LookupOK THEN BEGIN
+                                   VALIDATE("Colour Code",VendorColour_LT."Vendor Colour Code");
+                                 END ELSE
+                                   EXIT;
+                               END ELSE BEGIN
+                                 IF PAGE.RUNMODAL(PAGE::Colours,Colour_LT) = ACTION::LookupOK THEN BEGIN
+                                   VALIDATE("Colour Code",Colour_LT.Code);
+                                   RecRef_LTR.GETTABLE(Rec);
+                                   PictureMgt_LC.GetColourPicture(RecRef_LTR);
+                                   RecRef_LTR.SETTABLE(Rec);
+                                 END ELSE
+                                   EXIT;
+                               END;
+
+                               //BEDAV CLI 09.03.16 ...
+                               IF NOT ColoursAssigned_LT.GET("Item No.","Colour Code") THEN BEGIN
+                                 ColoursAssigned_LT.INIT;
+                                 ColoursAssigned_LT."Item No." := "Item No.";
+                                 ColoursAssigned_LT."Colour Code" := "Colour Code";
+                                 ColoursAssigned_LT."Colour Description" := "Colour Description";
+                                 ColoursAssigned_LT."Statistic Colour Code" := "Statistic Colour Code";
+                                 ColoursAssigned_LT.Picture := Picture;
+                                 ColoursAssigned_LT."RGB Value (Red)" := "RGB Value (Red)";
+                                 ColoursAssigned_LT."RGB Value (Green)" := "RGB Value (Green)";
+                                 ColoursAssigned_LT."RGB Value (Blue)" := "RGB Value (Blue)";
+                                 ColoursAssigned_LT."RGB Value" := "RGB Value";
+                                 ColoursAssigned_LT."Item Description" := "Item Description";
+                                 ColoursAssigned_LT.INSERT;
+                               END;
+                               //... BEDAV CLI 09.03.16
+
+                               IF Vendor_LT."Use Vendor Colours" THEN BEGIN
+                                 IF NOT VendorColoursAssigned_LT.GET("Item No.","Colour Code",Item_LT."Vendor No.","Vendor Colour Code") THEN BEGIN
+                                   VendorColoursAssigned_LT.INIT;
+                                   VendorColoursAssigned_LT."Item No." := "Item No.";
+                                   VendorColoursAssigned_LT."Colour Code" := "Colour Code";
+                                   VendorColoursAssigned_LT."Vendor No." := Item_LT."Vendor No.";
+                                   VendorColoursAssigned_LT."Vendor Colour Code" := "Vendor Colour Code";
+                                   VendorColoursAssigned_LT."Vendor Colour Description" := "Vendor Colour Description";
+                                   VendorColoursAssigned_LT."Colour Description" := "Colour Description";
+                                   VendorColoursAssigned_LT."Statistic Colour Code" := "Statistic Colour Code";
+                                   VendorColoursAssigned_LT.INSERT;
+                                 END;
+                               END;
+                             END;
+                              }
+
+    { 5079200;2;Field     ;
+                SourceExpr=Picture;
+                Enabled=FALSE;
+                Editable=FALSE }
+
+    { 1117300004;2;Field  ;
+                SourceExpr="Statistic Colour Code" }
+
+    { 1117300006;2;Field  ;
+                SourceExpr="Colour Description" }
+
+    { 5079201;2;Field     ;
+                SourceExpr="Vendor Colour Code";
+                Visible=VendorColourVisible_G;
+                Editable=FALSE }
+
+    { 5079202;2;Field     ;
+                SourceExpr="Vendor Colour Description";
+                Visible=VendorColourVisible_G;
+                Editable=FALSE }
+
+  }
+  CODE
+  {
+    VAR
+      VendorColourVisible_G@5079200 : Boolean;
+      ColourTextEditable_G@1117300000 : Boolean;
+      ItemNo_G@1117300001 : Code[20];
+      OrderNo_G@1117300003 : Code[20];
+      PurchaseLine_GT@5079202 : Record 39;
+
+    PROCEDURE SetColours@1117300000(VAR ColourEntryBuffer_PT@1117300000 : Record 5079329);
+    BEGIN
+      RESET;
+      DELETEALL;
+
+      ColourEntryBuffer_PT.RESET;
+      IF ColourEntryBuffer_PT.FIND('-') THEN BEGIN
+        REPEAT
+          INIT;
+          TRANSFERFIELDS(ColourEntryBuffer_PT);
+          INSERT;
+        UNTIL ColourEntryBuffer_PT.NEXT = 0;
+      END;
+
+      CurrPage.UPDATE(FALSE);
+    END;
+
+    PROCEDURE GetColours@1117300002(VAR ColourEntryBuffer_PT@1117300000 : Record 5079329);
+    BEGIN
+      ColourEntryBuffer_PT.RESET;
+      ColourEntryBuffer_PT.DELETEALL;
+
+      RESET;
+      IF FIND('-') THEN BEGIN
+        REPEAT
+          ColourEntryBuffer_PT.INIT;
+          ColourEntryBuffer_PT.TRANSFERFIELDS(Rec);
+          ColourEntryBuffer_PT.INSERT;
+        UNTIL NEXT = 0;
+      END;
+    END;
+
+    PROCEDURE SetItem@1117300003(ItemNo_P@1117300000 : Code[20]);
+    BEGIN
+      ItemNo_G := ItemNo_P;
+    END;
+
+    PROCEDURE SetOrderNo@1117300004(OrderNo_P@1117300000 : Code[20]);
+    BEGIN
+      OrderNo_G := OrderNo_P;
+    END;
+
+    LOCAL PROCEDURE SetVisibility@5079201(ColourEntryBuffer_PT@5079200 : Record 5079329);
+    VAR
+      Vendor_LT@5079201 : Record 23;
+    BEGIN
+      // BEDAV THK 30.12.15
+      IF Vendor_LT.GET(ColourEntryBuffer_PT."Vendor No.") THEN
+        VendorColourVisible_G := Vendor_LT."Use Vendor Colours";
+    END;
+
+    PROCEDURE SetPurchline@5079200(PurchaseLine_PT@5079200 : Record 39);
+    BEGIN
+      PurchaseLine_GT := PurchaseLine_PT;
+    END;
+
+    BEGIN
+    {
+      BEDAV USC 16.10.15 Anpassungen an neues Farbdatenmodell
+      BEDAV THK 15.12.15 - Farbauswahl aus Farbtabelle
+                         - div. Pageeigenschaften geändert
+      BEDAV THK 30.12.15 - "Vendor Colour Code" und "Vendor Colour Description" hinzugefügt + Sichtbarkeit
+      BEDAV CLI 09.03.16 - Anpassungen zugeordnete Farben
+      beterna DAN 20.11.17 - Überarbeitet für Kreditorfarben
+    }
+    END.
+  }
+}
+

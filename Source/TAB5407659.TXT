@@ -1,0 +1,50 @@
+﻿OBJECT Table 5407659 Results Daily Sales Comparison
+{
+  OBJECT-PROPERTIES
+  {
+    Date=01.05.16;
+    Time=12:00:00;
+    Version List=FN9.02,OLAP1.00;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Ergebnisse Tagesvergleich;
+               ENU=Results Daily Sales Comparison];
+  }
+  FIELDS
+  {
+    { 1   ;   ;Rec ID              ;Integer       ;CaptionML=[DEU=Rec ID;
+                                                              ENU=Rec ID] }
+    { 2   ;   ;Request ID          ;Integer       ;CaptionML=[DEU=Aufruf ID;
+                                                              ENU=Request ID] }
+    { 3   ;   ;Location Code       ;Code20        ;CaptionML=[DEU=Lagerort Code;
+                                                              ENU=Location Code] }
+    { 4   ;   ;Date CY             ;Date          ;CaptionML=[DEU=Datum GJ;
+                                                              ENU=Start Date CY] }
+    { 10  ;   ;Net Sales Amount CY ;Decimal       ;CaptionML=[DEU=Nettoumsatz GJ;
+                                                              ENU=Net Sales Amount CY] }
+    { 11  ;   ;Net Sales Amount PY ;Decimal       ;CaptionML=[DEU=Nettoumsatz VJ;
+                                                              ENU=Net Sales Amount PY] }
+    { 12  ;   ;Sales Gross Profit CY;Decimal      ;CaptionML=[DEU=Verkauf Rohertrag GJ;
+                                                              ENU=Sales Gross Profit CY] }
+    { 13  ;   ;Sales Gross Profit PY;Decimal      ;CaptionML=[DEU=Verkauf Rohertrag VJ;
+                                                              ENU=Sales Gross Profit PY] }
+  }
+  KEYS
+  {
+    {    ;Rec ID                                  ;Clustered=Yes }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+
+    BEGIN
+    {
+      FN CLI 22.02.16 Objekt angelegt
+    }
+    END.
+  }
+}
+

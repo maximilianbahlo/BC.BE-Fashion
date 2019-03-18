@@ -1,0 +1,279 @@
+﻿OBJECT Page 5157810 Reopen Payback Entries
+{
+  OBJECT-PROPERTIES
+  {
+    Date=24.11.17;
+    Time=12:00:00;
+    Version List=OPP11.00;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Rücküberweisungsposten öffnen;
+               ENU=Reopen Payback Entries];
+    InsertAllowed=No;
+    DeleteAllowed=No;
+    SourceTable=Table21;
+    DataCaptionFields=Customer No.;
+    PageType=List;
+    OnModifyRecord=BEGIN
+                     CODEUNIT.RUN(CODEUNIT::"Cust. Entry-Edit",Rec);
+                     EXIT(FALSE);
+                   END;
+
+    ActionList=ACTIONS
+    {
+      { 5157813 ;0   ;ActionContainer;
+                      ActionContainerType=RelatedInformation }
+      { 5157812 ;1   ;ActionGroup;
+                      CaptionML=[DEU=&Posten;
+                                 ENU=Ent&ry] }
+      { 5157811 ;2   ;Action    ;
+                      CaptionML=[DEU=Mahnungs-/Zinsrechnungsposten;
+                                 ENU=Reminder/Fin. Charge Entries];
+                      RunObject=Page 444;
+                      RunPageView=SORTING(Customer Entry No.);
+                      RunPageLink=Customer Entry No.=FIELD(Entry No.);
+                      Image=Reminder }
+      { 5157810 ;2   ;Action    ;
+                      CaptionML=[DEU=&Ausgeglichene Posten;
+                                 ENU=Applied E&ntries];
+                      RunObject=Page 61;
+                      RunPageOnRec=Yes;
+                      Image=Track }
+      { 5157809 ;2   ;Action    ;
+                      ShortCutKey=Shift+Ctrl+D;
+                      CaptionML=[DEU=Dimensionen;
+                                 ENU=Dimensions];
+                      Image=Dimensions;
+                      OnAction=BEGIN
+                                 ShowDimensions;
+                               END;
+                                }
+      { 5157808 ;2   ;Action    ;
+                      ShortCutKey=Ctrl+F7;
+                      CaptionML=[DEU=Det&aillierte Posten;
+                                 ENU=Detailed &Ledger Entries];
+                      RunObject=Page 573;
+                      RunPageView=SORTING(Cust. Ledger Entry No.,Posting Date);
+                      RunPageLink=Cust. Ledger Entry No.=FIELD(Entry No.),
+                                  Customer No.=FIELD(Customer No.);
+                      Image=View }
+      { 5157807 ;0   ;ActionContainer;
+                      ActionContainerType=ActionItems }
+      { 5157805 ;1   ;ActionGroup;
+                      CaptionML=[DEU=F&unktion;
+                                 ENU=F&unctions] }
+      { 5157804 ;2   ;Action    ;
+                      ShortCutKey=F7;
+                      CaptionML=[DEU=ID &setzen;
+                                 ENU=Set Applies-to ID];
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=ApplyEntries;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 SetCustApplId;
+                               END;
+                                }
+      { 5157803 ;1   ;Action    ;
+                      CaptionML=[DEU=&Navigate;
+                                 ENU=&Navigate];
+                      Promoted=Yes;
+                      Image=Navigate;
+                      PromotedCategory=Process;
+                      OnAction=VAR
+                                 Navigate@5157802 : Page 344;
+                               BEGIN
+                                 Navigate.SetDoc("Posting Date","Document No.");
+                                 Navigate.RUN;
+                               END;
+                                }
+    }
+  }
+  CONTROLS
+  {
+    { 5157815; ;Container ;
+                ContainerType=ContentArea }
+
+    { 5157814;1;Group     ;
+                GroupType=Repeater }
+
+    { 5157802;2;Field     ;
+                SourceExpr="Reopen-to ID" }
+
+    { 5157817;2;Field     ;
+                SourceExpr="Posting Date";
+                Editable=FALSE }
+
+    { 5157816;2;Field     ;
+                SourceExpr="Document Type";
+                Editable=FALSE }
+
+    { 5157806;2;Field     ;
+                SourceExpr=Payback }
+
+    { 5157845;2;Field     ;
+                SourceExpr="Document No.";
+                Editable=FALSE }
+
+    { 5157844;2;Field     ;
+                SourceExpr="Customer No.";
+                Editable=FALSE }
+
+    { 5157843;2;Field     ;
+                SourceExpr=Description;
+                Editable=FALSE }
+
+    { 5157842;2;Field     ;
+                SourceExpr="Global Dimension 1 Code";
+                Visible=FALSE;
+                Editable=FALSE }
+
+    { 5157841;2;Field     ;
+                SourceExpr="Global Dimension 2 Code";
+                Visible=FALSE;
+                Editable=FALSE }
+
+    { 5157840;2;Field     ;
+                SourceExpr="Currency Code";
+                Editable=FALSE }
+
+    { 5157839;2;Field     ;
+                SourceExpr="Original Amount";
+                Editable=FALSE }
+
+    { 5157838;2;Field     ;
+                SourceExpr="Original Amt. (LCY)";
+                Visible=FALSE;
+                Editable=FALSE }
+
+    { 5157837;2;Field     ;
+                SourceExpr=Amount;
+                Editable=FALSE }
+
+    { 5157836;2;Field     ;
+                SourceExpr="Amount (LCY)";
+                Visible=FALSE;
+                Editable=FALSE }
+
+    { 5157835;2;Field     ;
+                SourceExpr="Remaining Amount";
+                Editable=FALSE }
+
+    { 5157834;2;Field     ;
+                SourceExpr="Remaining Amt. (LCY)";
+                Visible=FALSE;
+                Editable=FALSE }
+
+    { 5157833;2;Field     ;
+                SourceExpr="Bal. Account Type";
+                Visible=FALSE;
+                Editable=FALSE }
+
+    { 5157832;2;Field     ;
+                SourceExpr="Bal. Account No.";
+                Visible=FALSE;
+                Editable=FALSE }
+
+    { 5157831;2;Field     ;
+                SourceExpr="Due Date";
+                Editable=FALSE }
+
+    { 5157830;2;Field     ;
+                SourceExpr=Open;
+                Editable=FALSE }
+
+    { 5157829;2;Field     ;
+                SourceExpr="On Hold" }
+
+    { 5157828;2;Field     ;
+                SourceExpr="User ID";
+                Visible=FALSE;
+                Editable=FALSE }
+
+    { 5157827;2;Field     ;
+                SourceExpr="Source Code";
+                Visible=FALSE;
+                Editable=FALSE }
+
+    { 5157826;2;Field     ;
+                SourceExpr="Reason Code";
+                Visible=FALSE;
+                Editable=FALSE }
+
+    { 5157825;2;Field     ;
+                SourceExpr=Reversed;
+                Visible=FALSE;
+                Editable=FALSE }
+
+    { 5157824;2;Field     ;
+                SourceExpr="Reversed by Entry No.";
+                Visible=FALSE;
+                Editable=FALSE }
+
+    { 5157823;2;Field     ;
+                SourceExpr="Reversed Entry No.";
+                Visible=FALSE;
+                Editable=FALSE }
+
+    { 5157822;2;Field     ;
+                SourceExpr="Entry No.";
+                Editable=FALSE }
+
+    { 5157821;0;Container ;
+                ContainerType=FactBoxArea }
+
+    { 5157820;1;Part      ;
+                SubPageLink=Entry No.=FIELD(Entry No.);
+                PagePartID=Page9106;
+                PartType=Page }
+
+    { 5157819;1;Part      ;
+                Visible=FALSE;
+                PartType=System;
+                SystemPartID=RecordLinks }
+
+    { 5157818;1;Part      ;
+                Visible=FALSE;
+                PartType=System;
+                SystemPartID=Notes }
+
+  }
+  CODE
+  {
+    VAR
+      GenJnlLine@5157807 : Record 81;
+      CustLedgEntry@5157806 : Record 21;
+      CustEntrySetApplID@5157804 : Codeunit 101;
+
+    LOCAL PROCEDURE SetCustApplId@5157803();
+    BEGIN
+      CustLedgEntry.COPY(Rec);
+      CurrPage.SETSELECTIONFILTER(CustLedgEntry);
+      CustEntrySetApplID.SetReopenID(CustLedgEntry,GenJnlLine."Document No.");
+    END;
+
+    PROCEDURE SetGenJnlLine@5157802(NewGenJnlLine@5157802 : Record 81);
+    BEGIN
+      GenJnlLine := NewGenJnlLine;
+    END;
+
+    BEGIN
+    {
+      -----------------------------------------------------
+      (c) gbedv, OPplus, All rights reserved
+
+      No.  Date       changed
+      -----------------------------------------------------
+      EA   01.11.08   Extended Application
+                      - New Menuitem
+
+      PMT  01.11.08   OPplus Payment
+                      - New Menuitem
+                      - New Field added
+      -----------------------------------------------------
+    }
+    END.
+  }
+}
+

@@ -4,7 +4,7 @@
   {
     Date=30.06.17;
     Time=12:00:00;
-    Version List=NAVW110.00.00.17501,NAVDACH10.00.00.17501;
+    Version List=NAVW110.00.00.17501,NAVDACH10.00.00.17501,FN10.00;
   }
   PROPERTIES
   {
@@ -87,6 +87,43 @@
                       Image=OrderTracking;
                       OnAction=BEGIN
                                  ShowTracking;
+                               END;
+                                }
+      { 5079201 ;2   ;Action    ;
+                      CaptionML=[DEU=Ersatzauftrag erstellen;
+                                 ENU=Create Substitute Order];
+                      Description=FN;
+                      OnAction=VAR
+                                 SalesHeader_LT@5079201 : Record 36;
+                                 SalesLine_LT@5079200 : Record 37;
+                                 SubstitureOrderMgt_LC@5079202 : Codeunit 5079393;
+                               BEGIN
+                                 // Fashion...
+                                 SalesLine_LT.RESET;
+                                 GetSelectionFilter_FN(SalesLine_LT);
+                                 SalesHeader_LT.GET("Document Type","Document No.");
+                                 CLEAR(SubstitureOrderMgt_LC);
+                                 SubstitureOrderMgt_LC.CreateSubstOrderFromReturnOrd(SalesHeader_LT,SalesLine_LT);
+                                 // ...Fashion
+                               END;
+                                }
+      { 5079200 ;2   ;Action    ;
+                      ShortCutKey=Alt+F7;
+                      CaptionML=[DEU=Matrixerfassung;
+                                 ENU=Matrix Input];
+                      Description=FN;
+                      Promoted=Yes;
+                      Image=CalculateLines;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 MatrixOpenPrefacing_FN(Rec);  // Fashion
+                               END;
+                                }
+      { 5079213 ;2   ;Action    ;
+                      CaptionML=[DEU=Reklamationsgründe ändern;
+                                 ENU=Change Return Reason];
+                      OnAction=BEGIN
+                                 ChangeReturnReasonOnPush; //BEDAV SF 04.05.15
                                END;
                                 }
       { 1907935204;1 ;ActionGroup;
@@ -264,6 +301,13 @@
                 SourceExpr="Variant Code";
                 Visible=FALSE }
 
+    { 5079202;2;Field     ;
+                SourceExpr="EAN-Code";
+                OnValidate=BEGIN
+                             EANCodeNoOnAfterValidate;  // Fashion
+                           END;
+                            }
+
     { 38  ;2   ;Field     ;
                 SourceExpr=Nonstock;
                 Visible=FALSE }
@@ -280,8 +324,35 @@
                 SourceExpr=Description;
                 QuickEntry=FALSE }
 
+    { 5079205;2;Field     ;
+                SourceExpr="Lot Code";
+                Visible=FALSE }
+
+    { 5079206;2;Field     ;
+                SourceExpr="Lot Quantity";
+                Visible=FALSE }
+
+    { 5079207;2;Field     ;
+                SourceExpr="Lot Quantity (Base)";
+                Visible=FALSE }
+
+    { 5079208;2;Field     ;
+                SourceExpr=Colour }
+
+    { 5079209;2;Field     ;
+                SourceExpr="Colour Description" }
+
+    { 5079210;2;Field     ;
+                SourceExpr="Size Run" }
+
+    { 5079211;2;Field     ;
+                SourceExpr=Size }
+
     { 66  ;2   ;Field     ;
                 SourceExpr="Return Reason Code" }
+
+    { 5079214;2;Field     ;
+                SourceExpr="Return Reason Description" }
 
     { 72  ;2   ;Field     ;
                 SourceExpr="Location Code";
@@ -308,6 +379,10 @@
                            END;
 
                 ShowMandatory=TypeChosen }
+
+    { 5079212;2;Field     ;
+                SourceExpr="Gross Sales Price (LCY)";
+                Editable=false }
 
     { 26  ;2   ;Field     ;
                 Name=Reserved Quantity;
@@ -726,8 +801,19 @@
     END;
 
     LOCAL PROCEDURE NoOnAfterValidate@19066594();
+    VAR
+      CommissionMgt_LC@5079200 : Codeunit 5079326;
     BEGIN
       InsertExtendedText(FALSE);
+
+      // Fashion PROV ...
+      IF "Agent No." <> '' THEN BEGIN
+        CurrPage.SAVERECORD;
+        CLEAR(CommissionMgt_LC);
+        CommissionMgt_LC.CreateSalesCommissionLines(Rec);
+      END;
+      // ... Fashion PROV
+
       IF (Type = Type::"Charge (Item)") AND ("No." <> xRec."No.") AND
          (xRec."No." <> '')
       THEN
@@ -788,7 +874,77 @@
       CurrPage.UPDATE;
     END;
 
+    PROCEDURE "####Fashion#####"@5079201();
     BEGIN
+    END;
+
+    PROCEDURE GetSelectionFilter_FN@5079200(VAR SalesLine_PT@5079210 : Record 37);
+    BEGIN
+      // Fashion...
+      CLEAR(SalesLine_PT);
+      CurrPage.SETSELECTIONFILTER(SalesLine_PT);
+      // ...Fashion
+    END;
+
+    PROCEDURE FindLastRecord_FN@5079202();
+    BEGIN
+      // Fashion...
+      CurrPage.SAVERECORD;
+      IF FINDLAST THEN;
+      CurrPage.UPDATE(FALSE);
+      // ...Fashion
+    END;
+
+    LOCAL PROCEDURE EANCodeNoOnAfterValidate@66003();
+    VAR
+      CommissionMgt_LC@5079200 : Codeunit 5079326;
+    BEGIN
+      InsertExtendedText(FALSE);
+
+      // Fashion
+      // PROV ...
+      IF "Agent No." <> '' THEN BEGIN
+        CurrPage.SAVERECORD;
+        CLEAR(CommissionMgt_LC);
+        CommissionMgt_LC.CreateSalesCommissionLines(Rec);
+      END;
+      // ...PROV
+
+      IF (Type = Type::"Charge (Item)") AND ("EAN-Code" <> xRec."EAN-Code") AND
+         (xRec."EAN-Code" <> '')
+      THEN
+        CurrPage.SAVERECORD;
+
+
+      IF (Reserve = Reserve::Always) AND
+         ("Outstanding Qty. (Base)" <> 0) AND
+         ("EAN-Code" <> xRec."EAN-Code")
+      THEN BEGIN
+        CurrPage.SAVERECORD;
+        AutoReserve;
+        CurrPage.UPDATE(FALSE);
+      END;
+      // ...Fashion
+    END;
+
+    PROCEDURE ChangeReturnReasonOnPush@5079203();
+    VAR
+      SalesLine_LT@66000 : Record 37;
+    BEGIN
+      //BEDAV SF 04.05.15...
+      CurrPage.SETSELECTIONFILTER(SalesLine_LT);
+      IF SalesLine_LT.FINDSET THEN BEGIN
+        ChangeReturnReason_FN(SalesLine_LT);
+      END;
+      //...BEDAV SF 04.05.15
+    END;
+
+    BEGIN
+    {
+      Fashion
+      BEDAV SF 04.05.15 Rekl.Gründe im Stapel ändern
+      BEDAV LT 11.08.15 "Return Reason description"
+    }
     END.
   }
 }

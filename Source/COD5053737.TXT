@@ -1,0 +1,832 @@
+﻿OBJECT Codeunit 5053737 Tax Free Request Management
+{
+  OBJECT-PROPERTIES
+  {
+    Date=14.08.17;
+    Time=14:26:03;
+    Version List=BE.POS 10.00 SIL,TAX;
+  }
+  PROPERTIES
+  {
+    OnRun=BEGIN
+          END;
+
+  }
+  CODE
+  {
+
+    PROCEDURE BRT_Search_Request@1117300011() : Text;
+    BEGIN
+
+      EXIT('<?xml version="1.0" encoding="utf-8" ?>' +
+           '<BRTSearchRequest>' +
+             Get_Version_Data() +
+             Get_Terminal_Data() +
+             Get_Encryption_Data() +
+             Get_Operator_Data() +
+             '<card_number></card_number>' +
+             '<respond_in_language></respond_in_language>' +
+           '</BRTSearchRequest>');
+    END;
+
+    PROCEDURE Get_Refund_Amount_Request@1117300001() : Text;
+    BEGIN
+
+      EXIT('<?xml version="1.0" encoding="utf-8"?>' +
+           '<ClientRefundData>' +
+             Get_Version_Data() +
+             Get_Terminal_Data() +
+             Get_Encryption_Data() +
+             Get_Operator_Data() +
+             '<vat_items>' +
+             '</vat_items>' +
+             Get_Voucher_Info_Data() +
+           '</ClientRefundData>');
+    END;
+
+    PROCEDURE Insert_Invoice_Request@1117300000() : Text;
+    BEGIN
+
+      EXIT('<?xml version="1.0" encoding="utf-8"?>' +
+           '<taxfree_transaction_data>' +
+             Get_Version_Data() +
+             Get_Merchant_Data() +
+             Get_Terminal_Data() +
+             Get_Operator_Data() +
+             Get_Transaction_Header_Data() +
+             Get_Original_Invoice_Data() +
+             '<invoice_line_items>' +
+             '</invoice_line_items>' +
+             Get_Transaction_Total_Data() +
+             '<payment_method_details>' +
+             '</payment_method_details>' +
+             Get_Encryption_Data() +
+           '</taxfree_transaction_data>');
+    END;
+
+    PROCEDURE Get_Invoice_Request@1117300006() : Text;
+    BEGIN
+
+      EXIT('<?xml version="1.0" encoding="utf-8"?>' +
+           '<get_invoice>' +
+             Get_Version_Data() +
+             Get_Terminal_Data() +
+             Get_Encryption_Data() +
+             Get_Operator_Data() +
+             '<barcode_data></barcode_data>' +
+           '</get_invoice>');
+    END;
+
+    PROCEDURE Update_Invoice_Request@1117300002() : Text;
+    BEGIN
+
+      EXIT('<?xml version="1.0" encoding="utf-8"?>' +
+           '<update_invoice_data>' +
+             Get_Version_Data() +
+             Get_Terminal_Data() +
+             Get_Transaction_Header_Data() +
+             '<invoice_line_items>' +
+               Get_Invoice_Line_Item_Data() +
+             '</invoice_line_items>' +
+             Get_Transaction_Total_Data() +
+           '</update_invoice_data>');
+    END;
+
+    PROCEDURE Create_Voucher_Request@1117300003() : Text;
+    BEGIN
+
+      EXIT('<?xml version="1.0" encoding="utf-8"?>' +
+           '<create_voucher>' +
+             Get_Version_Data() +
+             Get_Terminal_Data() +
+             Get_Encryption_Data() +
+             Get_Operator_Data() +
+             '<sales_date></sales_date>' +
+             '<refund_option></refund_option>' +
+             '<number_of_invoices></number_of_invoices>' +
+             '<voucher_fiscal_number></voucher_fiscal_number>' +
+             '<fiscal_register_number></fiscal_register_number>' +
+             Get_Voucher_Info_Data() +
+           '</create_voucher>');
+    END;
+
+    PROCEDURE Update_Voucher_Request@1117300040() : Text;
+    BEGIN
+
+      EXIT('<?xml version="1.0" encoding="utf-8"?>' +
+           '<update_voucher>' +
+             Get_Version_Data() +
+             Get_Terminal_Data() +
+             Get_Encryption_Data() +
+             Get_Operator_Data() +
+             '<voucher_number></voucher_number>' +
+             '<refund_option></refund_option>' +
+             '<number_of_invoices></number_of_invoices>' +
+             '<voucher_fiscal_number></voucher_fiscal_number>' +
+             '<fiscal_register_number></fiscal_register_number>' +
+             '<voucher_formula></voucher_formula>' +
+             Get_Voucher_Info_Data() +
+           '</update_voucher>');
+    END;
+
+    PROCEDURE Reprint_Voucher_Request@1117300050() : Text;
+    BEGIN
+
+      EXIT('<?xml version="1.0" encoding="utf-8"?>' +
+           '<reprint_voucher>' +
+             Get_Version_Data() +
+             Get_Terminal_Data() +
+             Get_Encryption_Data() +
+             Get_Operator_Data() +
+             '<voucher_number></voucher_number>' +
+             '<voucher_barcode></voucher_barcode>' +
+           '</reprint_voucher>');
+    END;
+
+    PROCEDURE Retrieve_Voucher_Request@1117300056() : Text;
+    BEGIN
+
+      EXIT('<?xml version="1.0" encoding="utf-8"?>' +
+           '<retrieve_voucher>' +
+             Get_Version_Data() +
+             Get_Terminal_Data() +
+             Get_Encryption_Data() +
+             Get_Operator_Data() +
+             '<voucher_number></voucher_number>' +
+             '<voucher_barcode></voucher_barcode>' +
+             '<retrieve_voided_voucher></retrieve_voided_voucher>' +
+             '<retrieve_expired_voucher></retrieve_expired_voucher>' +
+             '<telebig_voucher></telebig_voucher>' +
+           '</retrieve_voucher>');
+    END;
+
+    PROCEDURE Void_Voucher_Request@1117300059() : Text;
+    BEGIN
+
+      EXIT('<?xml version="1.0" encoding="utf-8"?>' +
+           '<void_voucher>' +
+             Get_Version_Data() +
+             Get_Terminal_Data() +
+             Get_Operator_Data() +
+             '<voucher_number></voucher_number>' +
+             '<voucher_barcode></voucher_barcode>' +
+             '<invoice_barcodes>' +
+               '<invoice_barcode></invoice_barcode>' +
+             '</invoice_barcodes>' +
+           '</void_voucher>');
+    END;
+
+    PROCEDURE Retrieve_Voucher_Data_Request@1117300066() : Text;
+    BEGIN
+
+      EXIT('<?xml version="1.0" encoding="utf-8"?>' +
+           '<retrieve_voucher>' +
+             Get_Version_Data() +
+             Get_Terminal_Data() +
+             Get_Encryption_Data() +
+             Get_Operator_Data() +
+             '<voucher_number></voucher_number>' +
+             '<voucher_barcode></voucher_barcode>' +
+             '<retrieve_voided_voucher></retrieve_voided_voucher>' +
+             '<retrieve_expired_voucher></retrieve_expired_voucher>' +
+             '<telebig_voucher></telebig_voucher>' +
+           '</retrieve_voucher>');
+    END;
+
+    PROCEDURE Insert_Voucher_Request@1117300069() : Text;
+    BEGIN
+
+      EXIT('<?xml version="1.0" encoding="utf-8"?>' +
+           '<insert_voucher>' +
+             Get_Version_Data() +
+             Get_Merchant_Data() +
+             Get_Terminal_Data() +
+             Get_Encryption_Data() +
+             Get_Voucher_Data() +
+             Get_Operator_Data() +
+             '<invoices>' +
+               //Get_Invoice_Data() +
+             '</invoices>' +
+             '<loyality>' +
+               '<customer_loyalty_number></customer_loyalty_number>' +
+             '</loyality>' +
+           '</insert_voucher>');
+    END;
+
+    PROCEDURE Search_Customer_Request@1117300087() : Text;
+    BEGIN
+
+      EXIT('<?xml version="1.0" encoding="utf-8"?>' +
+           '<search_customer>' +
+             Get_Version_Data() +
+             Get_Terminal_Data() +
+             Get_Operator_Data() +
+             Get_Search_Customer_Parameter_Data() +
+           '</search_customer>');
+    END;
+
+    PROCEDURE Get_Store_Config_Request@1117300027() : Text;
+    BEGIN
+
+      EXIT('<?xml version="1.0" encoding="utf-8"?>' +
+           '<GetStoreConfig>' +
+             Get_Version_Data() +
+             Get_Terminal_Data() +
+           '</GetStoreConfig>');
+    END;
+
+    PROCEDURE Get_Voucher_Range_For_Ploff_Line_Request@1117300033() : Text;
+    BEGIN
+
+      EXIT('<?xml version="1.0" encoding="utf-8"?>' +
+           '<GetVoucherRangeForPIoffLine>' +
+             Get_Version_Data() +
+             Get_Terminal_Data() +
+           '</GetVoucherRangeForPIoffLine>');
+    END;
+
+    PROCEDURE Get_PAOL_Config_File_Request@1117300042() : Text;
+    BEGIN
+
+      EXIT('<?xml version="1.0" encoding="utf-8"?>' +
+           '<PAOLconfigFileRequest>' +
+             Get_Version_Data() +
+             Get_Terminal_Data() +
+             Get_Operator_Data() +
+           '</PAOLconfigFileRequest>');
+    END;
+
+    PROCEDURE Get_Consolidation_Data_Request@1117300046() : Text;
+    BEGIN
+
+      EXIT('<?xml version="1.0" encoding="utf-8"?>' +
+           '<get_consolidation_data>' +
+             Get_Version_Data() +
+             Get_Terminal_Data() +
+             Get_Operator_Data() +
+             '<passport_number></passport_number>' +
+             '<premier_pass_id></premier_pass_id>' +
+             '<invoice_trip_id></invoice_trip_id>' +
+             '<card_token></card_token>' +
+             '<customer_loyalty_number></customer_loyalty_number>' +
+           '</get_consolidation_data>');
+    END;
+
+    PROCEDURE Search_Voucher_Request@1117300049() : Text;
+    BEGIN
+
+      EXIT('<?xml version="1.0" encoding="utf-8"?>' +
+           '<ClientSearchVoucherData>' +
+             Get_Version_Data() +
+             Get_Terminal_Data() +
+             Get_Operator_Data() +
+             Get_Search_Voucher_Parameter_Data() +
+           '</ClientSearchVoucherData>');
+    END;
+
+    LOCAL PROCEDURE "====================="@1117300024();
+    BEGIN
+    END;
+
+    PROCEDURE Get_Version_Data@1117300005() : Text;
+    BEGIN
+
+      EXIT('<xml_message_type></xml_message_type>' +
+           '<version>' +
+             '<xml_version></xml_version>' +
+             '<pos_application_version></pos_application_version>' +
+             '<client_version></client_version>' +
+           '</version>');
+    END;
+
+    PROCEDURE Get_Refund_Details_Data@1117300012() : Text;
+    BEGIN
+
+      EXIT('<refund_details>' +
+             '<card_details>' +
+               '<type></type>' +
+               '<brand></brand>' +
+               '<card_number></card_number>' +
+               '<card_number_encrypted></card_number_encrypted>' +
+               '<start_date></start_date>' +
+               '<expiry_date></expiry_date>' +
+               '<card_token></card_token>' +
+               '<card_number_masked></card_number_masked>' +
+               '<authorisation_code></authorisation_code>' +
+               '<card_additional_info>' +
+                 '<card_issuer_country_code></card_issuer_country_code>' +
+                 '<card_currency_code></card_currency_code>' +
+                 '<card_scheme_code></card_scheme_code>' +
+                 '<card_eligibility_flag></card_eligibility_flag>' +
+               '</card_additional_info>' +
+             '</card_details>' +
+             '<loyalty_card_details>' +
+               '<holder_name></holder_name>' +
+               '<card_number></card_number>' +
+               '<expiry_date></expiry_date>' +
+             '</loyalty_card_details>' +
+             '<cheque>' +
+               '<currency></currency>' +
+               '<amount></amount>' +
+             '</cheque>' +
+             '<alternative_refund_person>' +
+               '<first_name></first_name>' +
+               '<last_name></last_name>' +
+               '<address_one></address_one>' +
+               '<address_two></address_two>' +
+               '<address_three></address_three>' +
+               '<postcode></postcode>' +
+               '<city></city>' +
+               '<country></country>' +
+             '</alternative_refund_person>' +
+             '<bank_details>' +
+               '<bank_name></bank_name>' +
+               '<bank_address></bank_address>' +
+               '<bic></bic>' +
+               '<branch_code></branch_code>' +
+               '<account_number></account_number>' +
+               '<key></key>' +
+               '<account_holder_name></account_holder_name>' +
+               '<iban></iban>' +
+             '</bank_details>' +
+             '<vatoff_service_fee></vatoff_service_fee>' +
+             '<mobile_no></mobile_no>' +
+           '</refund_details>');
+    END;
+
+    PROCEDURE Get_Customer_Data@1117300015() : Text;
+    BEGIN
+
+      EXIT('<customer_data>' +
+             '<customer_id></customer_id>' +
+             '<customer_name>' +
+               '<customer_title></customer_title>' +
+               '<customer_first_name></customer_first_name>' +
+               '<customer_last_name></customer_last_name>' +
+             '</customer_name>' +
+             '<customer_address>' +
+               '<customer_address_line_one></customer_address_line_one>' +
+               '<customer_address_line_two></customer_address_line_two>' +
+               '<customer_address_line_three></customer_address_line_three>' +
+               '<customer_address_line_four></customer_address_line_four>' +
+               '<customer_address_line_five></customer_address_line_five>' +
+               '<customer_address_line_six></customer_address_line_six>' +
+             '</customer_address>' +
+             '<zip_code></zip_code>' +
+             '<gender></gender>' +
+             '<mobile_no></mobile_no>' +
+             '<premier_pass_id></premier_pass_id>' +
+             '<passport_number></passport_number>' +
+             '<issued_by_government></issued_by_government>' +
+             '<country_of_origin></country_of_origin>' +
+             '<iso_country_of_origin></iso_country_of_origin>' +
+             '<email></email>' +
+             '<arrival_date></arrival_date>' +
+             '<departure_date></departure_date>' +
+             '<final_destination></final_destination>' +
+             '<allow_marketing></allow_marketing>' +
+             '<date_of_birth></date_of_birth>' +
+             '<age></age>' +
+             '<exit_point></exit_point>' +
+             '<flight_number></flight_number>' +
+             '<contact_prior_to_flight></contact_prior_to_flight>' +
+             '<nearest_store></nearest_store>' +
+             '<nationality></nationality>' +
+             '<diplomat_card></diplomat_card>' +
+             '<visa></visa>' +
+             '<tourist_document></tourist_document>' +
+             '<number></number>' +
+             '<visiting_address>' +
+               '<line_one></line_one>' +
+               '<line_two></line_two>' +
+               '<line_three></line_three>' +
+               '<line_four></line_four>' +
+               '<line_five></line_five>' +
+               '<line_six></line_six>' +
+               '<accommodation_id></accommodation_id>' +
+             '</visiting_address>' +
+             '<loyalty>' +
+               '<customer_loyalty_number></customer_loyalty_number>' +
+             '</loyalty>' +
+             '<country_of_birth></country_of_birth>' +
+             '<city_of_birth></city_of_birth>' +
+             '<fiscal_code></fiscal_code>' +
+             '<iso_country_of_birth></iso_country_of_birth>' +
+           '</customer_data>');
+    END;
+
+    LOCAL PROCEDURE Get_Terminal_Data@1117300017() : Text;
+    BEGIN
+
+      EXIT('<terminal>' +
+             '<terminal_id></terminal_id>' +
+             '<merchant_id></merchant_id>' +
+             '<merchant_vat_number></merchant_vat_number>' +
+             '<training_mode></training_mode>' +
+             '<merchant_country_code></merchant_country_code>' +
+             '<merchant_iso_country_code></merchant_iso_country_code>' +
+             '<OrderVolume></OrderVolume>' +
+             '<endvoucherrange></endvoucherrange>' +
+             '<terminal_id_Retailer></terminal_id_Retailer>' +
+           '</terminal>');
+    END;
+
+    LOCAL PROCEDURE Get_Encryption_Data@1117300026() : Text;
+    BEGIN
+
+      EXIT('<encryption_method_detail>' +
+             '<credit_card_number_encrypted></credit_card_number_encrypted>' +
+             '<encryption_cert_subject></encryption_cert_subject>' +
+           '</encryption_method_detail>');
+    END;
+
+    LOCAL PROCEDURE Get_Operator_Data@1117300030() : Text;
+    BEGIN
+
+      EXIT('<operator_info>' +
+             '<operator_id></operator_id>' +
+             '<operator_name>' +
+               '<operator_title></operator_title>' +
+               '<operator_first_name></operator_first_name>' +
+               '<operator_last_name></operator_last_name>' +
+             '</operator_name>' +
+           '</operator_info>');
+    END;
+
+    LOCAL PROCEDURE Get_Merchant_Data@1117300034() : Text;
+    BEGIN
+
+      EXIT('<merchant_data>' +
+             '<merchant_name></merchant_name>' +
+             '<merchant_address_line_one></merchant_address_line_one>' +
+             '<merchant_address_line_two></merchant_address_line_two>' +
+             '<merchant_address_line_three></merchant_address_line_three>' +
+             '<merchant_address_line_four></merchant_address_line_four>' +
+             '<merchant_address_line_five></merchant_address_line_five>' +
+             '<merchant_address_line_six></merchant_address_line_six>' +
+             '<merchant_vat_number></merchant_vat_number>' +
+             '<merchant_currency_code></merchant_currency_code>' +
+             '<merchant_country_code></merchant_country_code>' +
+             '<merchant_id></merchant_id>' +
+           '</merchant_data>');
+    END;
+
+    LOCAL PROCEDURE Get_Transaction_Header_Data@1117300004() : Text;
+    BEGIN
+
+      EXIT('<transaction_header>' +
+             '<transaction_type></transaction_type>' +
+             '<transaction_date></transaction_date>' +
+             '<transaction_time></transaction_time>' +
+             '<invoice_number></invoice_number>' +
+             '<barcode_data></barcode_data>' +
+             '<fiscal_number></fiscal_number>' +
+             '<fiscal_register_number></fiscal_register_number>' +
+             '<number_of_items></number_of_items>' +
+             '<trip_id></trip_id>' +
+           '</transaction_header>');
+    END;
+
+    LOCAL PROCEDURE Get_Transaction_Total_Data@1117300014() : Text;
+    BEGIN
+
+      EXIT('<transaction_totals>' +
+              '<transaction_net_amount></transaction_net_amount>' +
+              '<transaction_gross_amount></transaction_gross_amount>' +
+              '<transaction_vat_amount></transaction_vat_amount>' +
+            '</transaction_totals>');
+    END;
+
+    PROCEDURE Get_Invoice_Line_Item_Data@1117300009() : Text;
+    BEGIN
+
+      EXIT('<line_item>' +
+             '<item_number></item_number>' +
+             '<item_description></item_description>' +
+             '<item_vat_rate></item_vat_rate>' +
+             '<item_net_amount></item_net_amount>' +
+             '<item_gross_amount></item_gross_amount>' +
+             '<item_vat_amount></item_vat_amount>' +
+             '<individual_item_value></individual_item_value>' +
+             '<department_id></department_id>' +
+             '<merchandise_group></merchandise_group>' +
+             '<item_quantity></item_quantity>' +
+             '<line_item_eligible></line_item_eligible>' +
+             '<extra_information>' +
+               '<article_code></article_code>' +
+               '<family>' +
+                 '<code></code>' +
+                 '<description></description>' +
+               '</family>' +
+               '<brand>' +
+                 '<code></code>' +
+                 '<description></description>' +
+               '</brand>' +
+               '<product_group>' +
+                 '<code></code>' +
+                 '<description></description>' +
+               '</product_group>' +
+               '<discount_amount></discount_amount>' +
+               '<vat_code></vat_code>' +
+               '<sales_group></sales_group>' +
+               '<markdown></markdown>' +
+               '<fashion></fashion>' +
+               '<fashion_description></fashion_description>' +
+               '<merchandise_category></merchandise_category>' +
+               '<merchandise_category_description></merchandise_category_description>' +
+             '</extra_information>' +
+             '<original_invoice_barcode_data></original_invoice_barcode_data>' +
+           '</line_item>');
+    END;
+
+    LOCAL PROCEDURE Get_Original_Invoice_Data@1117300020() : Text;
+    BEGIN
+
+      EXIT('<original_invoice>' +
+             '<original_invoice_barcode_data></original_invoice_barcode_data>' +
+             '<original_invoice_number></original_invoice_number>' +
+             '<original_invoice_date></original_invoice_date>' +
+             '<original_invoice_time></original_invoice_time>' +
+             '<original_invoice_value></original_invoice_value>' +
+           '</original_invoice>');
+    END;
+
+    LOCAL PROCEDURE Get_Voucher_Info_Data@1117300023() : Text;
+    BEGIN
+
+      EXIT('<voucher_info>' +
+             '<barcodes>' +
+               '<barcode_data></barcode_data>' +
+             '</barcodes>' +
+             '<voucher_formula_code></voucher_formula_code>' +
+             '<voucher_comments></voucher_comments>' +
+             '<voucher_design></voucher_design>' +
+             '<antenne></antenne>' +
+             '<agent_id></agent_id>' +
+             '<guide_id></guide_id>' +
+             '<agent_isocountrycode></agent_isocountrycode>' +
+             '<user_name></user_name>' +
+             '<vo_guide_id></vo_guide_id>' +
+           '</voucher_info>');
+    END;
+
+    PROCEDURE Get_Payment_Method_Detail_Data@1117300028() : Text;
+    BEGIN
+
+      EXIT('<payment_method_detail>' +
+             '<payment_method></payment_method>' +
+             '<amount></amount>' +
+             '<debit_credit_card></debit_credit_card>' +
+             '<card_type></card_type>' +
+             '<credit_card_number></credit_card_number>' +
+             '<credit_card_number_masked></credit_card_number_masked>' +
+             '<card_start_date></card_start_date>' +
+             '<card_expiry_date></card_expiry_date>' +
+             '<card_token></card_token>' +
+             '<card_additional_info>' +
+               '<card_issuer_country_code></card_issuer_country_code>' +
+               '<card_currency_code></card_currency_code>' +
+               '<card_scheme_code></card_scheme_code>' +
+               '<card_eligibility_flag></card_eligibility_flag>' +
+             '</card_additional_info>' +
+             '<other_payment_description></other_payment_description>' +
+           '</payment_method_detail>');
+    END;
+
+    PROCEDURE Get_Vat_Item_Data@1117300032() : Text;
+    BEGIN
+
+      EXIT('<vat_item>' +
+             '<vat_rate></vat_rate>' +
+             '<vat_gross_amount></vat_gross_amount>' +
+             '<vat_net_amount></vat_net_amount>' +
+             '<vat_vat_amount></vat_vat_amount>' +
+             '<refund_option_code></refund_option_code>' +
+           '</vat_item>');
+    END;
+
+    LOCAL PROCEDURE Get_Voucher_Data@1117300077() : Text;
+    BEGIN
+
+      EXIT('<voucher_data>' +
+             '<refund_option></refund_option>' +
+             '<refund_option_code></refund_option_code>' +
+             '<refund_details>' +
+               '<card_details>' +
+                 '<type></type>' +
+                 '<brand></brand>' +
+                 '<card_number></card_number>' +
+                 '<card_number_encrypted></card_number_encrypted>' +
+                 '<start_date></start_date>' +
+                 '<expiry_date></expiry_date>' +
+                 '<card_token></card_token>' +
+                 '<card_number_masked></card_number_masked>' +
+                 '<authorisation_code></authorisation_code>' +
+                 '<card_additional_info>' +
+                   '<card_issuer_country_code></card_issuer_country_code>' +
+                   '<card_currency_code></card_currency_code>' +
+                   '<card_scheme_code></card_scheme_code>' +
+                   '<card_eligibility_flag></card_eligibility_flag>' +
+                 '</card_additional_info>' +
+               '</card_details>' +
+               '<loyalty_card_details>' +
+                 '<holder_name></holder_name>' +
+                 '<card_number></card_number>' +
+                 '<expiry_date></expiry_date>' +
+               '</loyalty_card_details>' +
+               '<cheque>' +
+                 '<currency></currency>' +
+                 '<amount></amount>' +
+               '</cheque>' +
+               '<alternative_refund_person>' +
+                 '<first_name></first_name>' +
+                 '<last_name></last_name>' +
+                 '<address_one></address_one>' +
+                 '<address_two></address_two>' +
+                 '<address_three></address_three>' +
+                 '<postcode></postcode>' +
+                 '<city></city>' +
+                 '<country></country>' +
+               '</alternative_refund_person>' +
+               '<bank_details>' +
+                 '<bank_name></bank_name>' +
+                 '<bank_address></bank_address>' +
+                 '<bic></bic>' +
+                 '<branch_code></branch_code>' +
+                 '<account_number></account_number>' +
+                 '<key></key>' +
+                 '<account_holder_name></account_holder_name>' +
+                 '<iban></iban>' +
+               '</bank_details>' +
+               '<vatoff_service_fee></vatoff_service_fee>' +
+               '<mobile_no></mobile_no>' +
+             '</refund_details>' +
+             '<voucher_fiscal_number></voucher_fiscal_number>' +
+             '<credit_card_number_encrypted></credit_card_number_encrypted>' +
+             '<credit_card_number></credit_card_number>' +
+             '<voucher_number></voucher_number>' +
+             '<barcode_data></barcode_data>' +
+             '<sale_type></sale_type>' +
+             '<date_time></date_time>' +
+             '<number_of_invoices></number_of_invoices>' +
+             '<price_incl_vat></price_incl_vat>' +
+             '<price_excl_vat></price_excl_vat>' +
+             '<vat_eligible_amount></vat_eligible_amount>' +
+             '<vat_amount></vat_amount>' +
+             '<admin_fee></admin_fee>' +
+             '<refund_amount></refund_amount>' +
+             '<topos_amount></topos_amount>' +
+             '<voucher_formula></voucher_formula>' +
+             '<antenne></antenne>' +
+             '<agent_id></agent_id>' +
+             '<guide_id></guide_id>' +
+             '<agent_isocountrycode></agent_isocountrycode>' +
+             '<user_name></user_name>' +
+             '<sales_date></sales_date>' +
+             '<is_offline></is_offline>' +
+             '<vo_guide_id></vo_guide_id>' +
+           '</voucher_data>');
+    END;
+
+    PROCEDURE Get_Invoice_Data@1117300081() : Text;
+    BEGIN
+
+      EXIT('<invoice>' +
+             '<transaction_header>' +
+               '<transaction_type></transaction_type>' +
+               '<transaction_date></transaction_date>' +
+               '<transaction_time></transaction_time>' +
+               '<invoice_number></invoice_number>' +
+               '<barcode_data></barcode_data>' +
+               '<fiscal_number></fiscal_number>' +
+               '<fiscal_register_number></fiscal_register_number>' +
+               '<number_of_items></number_of_items>' +
+               '<offline_invoice></offline_invoice>' +
+               '<trip_id></trip_id>' +
+             '</transaction_header>' +
+             '<invoice_line_items>' +
+               '<line_item>' +
+                 '<item_number></item_number>' +
+                 '<item_description></item_description>' +
+                 '<item_vat_rate></item_vat_rate>' +
+                 '<item_net_amount></item_net_amount>' +
+                 '<item_gross_amount></item_gross_amount>' +
+                 '<item_vat_amount></item_vat_amount>' +
+                 '<individual_item_value></individual_item_value>' +
+                 '<department_id></department_id>' +
+                 '<department_name></department_name>' +
+                 '<merchandise_group></merchandise_group>' +
+                 '<item_quantity></item_quantity>' +
+                 '<line_item_eligible></line_item_eligible>' +
+                 '<item_amount_is_discounted></item_amount_is_discounted>' +
+                 '<unitID></unitID>' +
+                 '<unit_Description></unit_Description>' +
+                 '<extra_information>' +
+                   '<article_code></article_code>' +
+                   '<family>' +
+                     '<code></code>' +
+                     '<description></description>' +
+                   '</family>' +
+                   '<brand>' +
+                     '<code></code>' +
+                     '<description></description>' +
+                   '</brand>' +
+                   '<discount_amount></discount_amount>' +
+                   '<vat_code></vat_code>' +
+                   '<sales_group></sales_group>' +
+                   '<markdown></markdown>' +
+                   '<fashion></fashion>' +
+                   '<fashion_description></fashion_description>' +
+                   '<merchandise_category></merchandise_category>' +
+                   '<merchandise_category_description></merchandise_category_description>' +
+                 '</extra_information>' +
+                 '<original_invoice_barcode_data></original_invoice_barcode_data>' +
+               '</line_item>' +
+             '</invoice_line_items>' +
+             '<concession_merchant_data>' +
+               '<concession_merchant_name></concession_merchant_name>' +
+               '<concession_merchant_vat_number></concession_merchant_vat_number>' +
+               '<concession_merchant_country_code></concession_merchant_country_code>' +
+               '<merchant_id></merchant_id>' +
+             '</concession_merchant_data>' +
+             '<transaction_totals>' +
+               '<transaction_net_amount></transaction_net_amount>' +
+               '<transaction_gross_amount></transaction_gross_amount>' +
+               '<transaction_vat_amount></transaction_vat_amount>' +
+             '</transaction_totals>' +
+             '<payment_method_details>' +
+               '<payment_method_detail>' +
+                 '<payment_method></payment_method>' +
+                 '<amount></amount>' +
+                 '<debit_credit_card></debit_credit_card>' +
+                 '<card_type></card_type>' +
+                 '<credit_card_number></credit_card_number>' +
+                 '<credit_card_number_encrypted></credit_card_number_encrypted>' +
+                 '<card_token></card_token>' +
+                 '<credit_card_number_masked></credit_card_number_masked>' +
+                 '<card_start_date></card_start_date>' +
+                 '<card_expiry_date></card_expiry_date>' +
+                 '<other_payment_description></other_payment_description>' +
+                 '<card_additional_info>' +
+                   '<card_issuer_country_code></card_issuer_country_code>' +
+                   '<card_currency_code></card_currency_code>' +
+                   '<card_scheme_code></card_scheme_code>' +
+                   '<card_eligibility_flag></card_eligibility_flag>' +
+                 '</card_additional_info>' +
+               '</payment_method_detail>' +
+             '</payment_method_details>' +
+           '</invoice>');
+    END;
+
+    PROCEDURE Get_Search_Customer_Parameter_Data@1117300018() : Text;
+    BEGIN
+
+      EXIT('<search_parameters>' +
+             '<customer_id></customer_id>' +
+             '<premier_pass_id></premier_pass_id>' +
+             '<passport_number></passport_number>' +
+             '<diplomat_card></diplomat_card>' +
+             '<visa></visa>' +
+             '<tourist_document></tourist_document>' +
+             '<voucher_number></voucher_number>' +
+             '<voucher_barcode></voucher_barcode>' +
+             '<invoice_barcode></invoice_barcode>' +
+             '<invoice_number></invoice_number>' +
+           '</search_parameters>');
+    END;
+
+    PROCEDURE Get_Search_Voucher_Parameter_Data@1117300053() : Text;
+    BEGIN
+
+      EXIT('<search_parameters>' +
+             '<voucher_number></voucher_number>' +
+             '<invoice_number></invoice_number>' +
+             '<customer_first_name></customer_first_name>' +
+             '<customer_last_name></customer_last_name>' +
+             '<invoice_date></invoice_date>' +
+             '<voucher_date></voucher_date>' +
+             '<passport_number></passport_number>' +
+             '<premier_pass_id></premier_pass_id>' +
+             '<invoice_trip_id></invoice_trip_id>' +
+             '<card_token></card_token>' +
+             '<customer_loyalty_number></customer_loyalty_number>' +
+             '<accommodation_id></accommodation_id>' +
+             '<invoice_min_amount></invoice_min_amount>' +
+             '<invoice_max_amount></invoice_max_amount>' +
+             '<customer_nationality_country_code></customer_nationality_country_code>' +
+             '<customer_iso_country_code></customer_iso_country_code>' +
+             '<search_across_stores></search_across_stores>' +
+             '<search_across_countries></search_across_countries>' +
+             '<voucher_barcode></voucher_barcode>' +
+           '</search_parameters>');
+    END;
+
+    BEGIN
+    {
+
+      TC100022
+    }
+    END.
+  }
+}
+

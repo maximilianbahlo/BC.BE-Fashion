@@ -1,0 +1,82 @@
+﻿OBJECT Table 93023 UPG Vendor OPplus 11
+{
+  OBJECT-PROPERTIES
+  {
+    Date=23.11.17;
+    Time=12:00:00;
+    Version List=OPP11.00,Upgrade Tool;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=UPG Kreditor OPplus 11;
+               ENU=UPG Vendor OPplus 11];
+  }
+  FIELDS
+  {
+    { 1   ;   ;No.                 ;Code20        ;CaptionML=[DEU=Nr.;
+                                                              ENU=No.] }
+    { 5157802;;Skip Bank Acc. in Bank Import;Boolean;
+                                                   CaptionML=[DEU=Bankkonto beim Bankimport überlesen;
+                                                              ENU=Skip Bank Account in Bank Import];
+                                                   Description=EA }
+    { 5157803;;Disable Auto Application;Boolean   ;CaptionML=[DEU=Autom. Ausgleich unterdrücken;
+                                                              ENU=Disable Auto Application];
+                                                   Description=EA }
+    { 5157804;;Alt. Application Method;Option     ;CaptionML=[DEU=Abw. Ausgleichsmethode;
+                                                              ENU=Alt. Application Method];
+                                                   OptionCaptionML=[DEU=" ,Standard,Erweitert,Erweitert auf Posten";
+                                                                    ENU=" ,Standard,Extended,Extended on Entries"];
+                                                   OptionString=[ ,Standard,Extended,Extended on Entries];
+                                                   Description=EA }
+    { 5157893;;Min. Pos. Payment Note;Integer     ;CaptionML=[DEU=Avis ab Posten;
+                                                              ENU=Min. Pos. Payment Note];
+                                                   Description=PMT }
+    { 5157895;;Limit Lines per Head;Integer       ;CaptionML=[DEU=Neuer Kopf ab Posten;
+                                                              ENU=New Head per Entry];
+                                                   Description=PMT }
+    { 5157900;;Trading Type        ;Option        ;CaptionML=[DEU=Handelsart;
+                                                              ENU=Trading Type];
+                                                   OptionCaptionML=[DEU=" ,Transithandel,Dienstleistung,Kapitalverkehr";
+                                                                    ENU=" ,Transit Trade,Service,Capital Trade"];
+                                                   OptionString=[ ,Transit,Service,Capital];
+                                                   Description=PMT }
+    { 5157901;;Service No.         ;Code10        ;TableRelation="Bundesbank Code";
+                                                   CaptionML=[DEU=Leistungsnummer;
+                                                              ENU=Service No.];
+                                                   Description=PMT }
+    { 5157902;;Default Instruction Code;Code10    ;TableRelation="Payment Supp. Code".Code WHERE (Type=CONST(Instruction));
+                                                   OnLookup=VAR
+                                                              "+++OPplus+++"@5157811 : Integer;
+                                                              PmtTools@5157810 : Codeunit 5157892;
+                                                            BEGIN
+                                                            END;
+
+                                                   CaptionML=[DEU=Vorgabe Weisungsschlüssel;
+                                                              ENU=Default Instruction Code];
+                                                   Description=PMT }
+  }
+  KEYS
+  {
+    {    ;No.                                     ;Clustered=Yes }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+
+    BEGIN
+    {
+      -----------------------------------------------------
+      (c) gbedv, OPplus, All rights reserved
+
+      No.  Date       changed
+      -----------------------------------------------------
+      OPP  01.11.16   All Modules
+                      - Update Functions
+      -----------------------------------------------------
+    }
+    END.
+  }
+}
+

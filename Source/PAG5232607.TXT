@@ -1,0 +1,100 @@
+﻿OBJECT Page 5232607 Store Manager Activities
+{
+  OBJECT-PROPERTIES
+  {
+    Date=24.09.17;
+    Time=12:00:00;
+    Version List=FN10.05;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Aktivitäten;
+               ENU=Activities];
+    SourceTable=Table5232580;
+    PageType=CardPart;
+    OnOpenPage=BEGIN
+                 RESET;
+                 IF NOT GET THEN BEGIN
+                   INIT;
+                   INSERT;
+                 END;
+               END;
+
+    ActionList=ACTIONS
+    {
+      { 5079200 ;    ;ActionContainer;
+                      ActionContainerType=ActionItems }
+      { 5079201 ;1   ;Action    ;
+                      Name=Set Up Cues;
+                      CaptionML=[DEU=Stapel einrichten;
+                                 ENU=Set Up Cues];
+                      ToolTipML=[DEU=Richtet die Stapel (Statuskacheln) ein, die mit der Rolle in Verbindung stehen.;
+                                 ENU=Set up the cues (status tiles) related to the role.];
+                      ApplicationArea=#Basic,#Suite;
+                      Image=Setup;
+                      OnAction=VAR
+                                 CueSetup_LC@5079200 : Codeunit 9701;
+                                 CueRecordRef_L@1000 : RecordRef;
+                               BEGIN
+                                 CueRecordRef_L.GETTABLE(Rec);
+                                 CueSetup_LC.OpenCustomizePageForCurrentUser(CueRecordRef_L.NUMBER);
+                               END;
+                                }
+    }
+  }
+  CONTROLS
+  {
+    { 5079208;0;Container ;
+                ContainerType=ContentArea }
+
+    { 5079207;1;Group     ;
+                CaptionML=[DEU=Artikel;
+                           ENU=Items];
+                GroupType=CueGroup;
+                ActionList=ACTIONS
+                {
+                  { 5079206 ;    ;Action    ;
+                                  CaptionML=[DEU=Neue Artikelaktion;
+                                             ENU=New Campaign];
+                                  RunObject=Page 5086;
+                                  RunPageMode=Create }
+                }
+                 }
+
+    { 5079205;2;Field     ;
+                SourceExpr=Campaigns;
+                DrillDownPageID=Campaign List }
+
+    { 5079204;1;Group     ;
+                CaptionML=[DEU=Verkäufer;
+                           ENU=Salesperson];
+                GroupType=CueGroup;
+                ActionList=ACTIONS
+                {
+                  { 5079203 ;    ;Action    ;
+                                  CaptionML=[DEU=Neuer Verkäufer;
+                                             ENU=New Salesperson];
+                                  RunObject=Page 5116;
+                                  RunPageMode=Create }
+                }
+                 }
+
+    { 5079202;2;Field     ;
+                SourceExpr=Salesperson;
+                DrillDownPageID=Salespersons/Purchasers }
+
+  }
+  CODE
+  {
+
+    BEGIN
+    {
+      Form 9073
+      BEDAV CLI 18.12.15 Drilldown-PageID für Verkäufer und Artikelaktionen hinzugefügt
+      beterna USC 05.07.17 Action "Stapel einrichten" eingebaut (#960)
+                           CueGroup-Actions korrigiert (RunPageMode Create statt Edit)
+    }
+    END.
+  }
+}
+

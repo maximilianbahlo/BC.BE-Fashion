@@ -1,0 +1,189 @@
+﻿OBJECT Table 5053283 POS Counting Header
+{
+  OBJECT-PROPERTIES
+  {
+    Date=02.08.17;
+    Time=12:00:00;
+    Version List=BE.POS 10.00 SIL;
+  }
+  PROPERTIES
+  {
+    OnDelete=VAR
+               CountingLines_LT@1117300000 : Record 5053284;
+               POSCountingHeaderTrans_LT@1117300001 : Record 5053285;
+             BEGIN
+               CountingLines_LT.RESET;
+               CountingLines_LT.SETRANGE(Location,Location);
+               CountingLines_LT.SETRANGE(POS,POS);
+               CountingLines_LT.SETRANGE("POS Process No.","POS Process No.");
+               CountingLines_LT.SETRANGE("Counting No.","Counting No.");
+               CountingLines_LT.DELETEALL(TRUE);
+
+               POSCountingHeaderTrans_LT.RESET();
+               POSCountingHeaderTrans_LT.SETRANGE(Location,Location);
+               POSCountingHeaderTrans_LT.SETRANGE(POS,POS);
+               POSCountingHeaderTrans_LT.SETRANGE("POS Process No.","POS Process No.");
+               POSCountingHeaderTrans_LT.SETRANGE("Counting No.","Counting No.");
+               POSCountingHeaderTrans_LT.DELETEALL();
+             END;
+
+    CaptionML=[DEU=Kassensturz Kopf;
+               ENU=POS Counting Header;
+               ESP=Encabezado recuento TPV;
+               FRA=En-tête comptage caisse;
+               ITA=Intestazione conteggio POS;
+               DES=Kassensturz Kopf;
+               DEA=Kassensturz Kopf];
+    LookupPageID=Page5053455;
+    DrillDownPageID=Page5053455;
+  }
+  FIELDS
+  {
+    { 1   ;   ;Location            ;Code10        ;TableRelation=Location;
+                                                   CaptionML=[DEU=Lagerort;
+                                                              ENU=Location;
+                                                              ESP=Ubicación;
+                                                              FRA=Site;
+                                                              ITA=Ubicazione;
+                                                              DES=Lagerort;
+                                                              DEA=Lagerort];
+                                                   NotBlank=Yes }
+    { 2   ;   ;POS                 ;Code10        ;TableRelation="Cash Register Setup".POS WHERE (Location=FIELD(Location));
+                                                   CaptionML=[DEU=Kasse;
+                                                              ENU=POS;
+                                                              ESP=TPV;
+                                                              FRA=Caisse;
+                                                              ITA=POS;
+                                                              DES=Kasse;
+                                                              DEA=Kasse];
+                                                   NotBlank=Yes }
+    { 3   ;   ;POS Process No.     ;Integer       ;TableRelation="POS Process"."POS Process No." WHERE (Location=FIELD(Location),
+                                                                                                        POS=FIELD(POS));
+                                                   CaptionML=[DEU=Kassenvorgangsnr.;
+                                                              ENU=POS Process No.;
+                                                              ESP=Nº proceso TPV;
+                                                              FRA=Nº processus caisse;
+                                                              ITA=Processo POS num.;
+                                                              DES=Kassenvorgangsnr.;
+                                                              DEA=Kassenvorgangsnr.];
+                                                   NotBlank=Yes }
+    { 4   ;   ;Counting No.        ;Integer       ;CaptionML=[DEU=Zählungsnummer;
+                                                              ENU=Counting No.;
+                                                              ESP=Nº recuento;
+                                                              FRA=Nº comptage;
+                                                              ITA=Conteggio num.;
+                                                              DES=Zählungsnummer;
+                                                              DEA=Zählungsnummer] }
+    { 5   ;   ;Cashier Code        ;Code10        ;TableRelation="Salesperson/Cashier POS".Code;
+                                                   CaptionML=[DEU=Kassierercode;
+                                                              ENU=Cashier Code;
+                                                              ESP=Código cajero;
+                                                              FRA=Code caissier;
+                                                              ITA=Codice cassiere;
+                                                              DES=Kassierercode;
+                                                              DEA=Kassierercode] }
+    { 6   ;   ;Counting Date       ;Date          ;CaptionML=[DEU=Datum;
+                                                              ENU=Date;
+                                                              ESP=Fecha recibo;
+                                                              FRA=Date bon;
+                                                              ITA=Data scontrino;
+                                                              DES=Datum;
+                                                              DEA=Datum] }
+    { 7   ;   ;Counting Time       ;Time          ;CaptionML=[DEU=Zeit;
+                                                              ENU=Time;
+                                                              ESP=Hora reloj;
+                                                              FRA=Heure;
+                                                              ITA=Orario;
+                                                              DES=Zeit;
+                                                              DEA=Zeit] }
+    { 8   ;   ;Counting to Receipt No.;Integer    ;CaptionML=[DEU=Zählung bis Bonnummer;
+                                                              ENU=Counting to Receipt No.;
+                                                              ESP=Recuento a nº recibo;
+                                                              FRA=Comptage jusqu'à nº bon;
+                                                              ITA=Conteggio per scontrino num.;
+                                                              DES=Zählung bis Bonnummer;
+                                                              DEA=Zählung bis Bonnummer] }
+    { 9   ;   ;Reversal            ;Boolean       ;CaptionML=[DEU=Storniert;
+                                                              ENU=Reversal;
+                                                              ESP=Cancelado;
+                                                              FRA=Annulé;
+                                                              ITA=Cancellato;
+                                                              DES=Storniert;
+                                                              DEA=Storniert] }
+    { 10  ;   ;Estimated Balance   ;Decimal       ;CaptionML=[DEU=Sollbestand;
+                                                              ENU=Estimated Balance;
+                                                              ESP=Balance estimado;
+                                                              FRA=Solde attendu;
+                                                              ITA=Saldo stimato;
+                                                              DES=Sollbestand;
+                                                              DEA=Sollbestand];
+                                                   DecimalPlaces=2:2;
+                                                   Editable=No }
+    { 11  ;   ;Cash Money Balance  ;Decimal       ;CaptionML=[DEU=Zählbestand;
+                                                              ENU=Cash Money Balance;
+                                                              ESP=Balance dinero efectivo;
+                                                              FRA=Solde liquide;
+                                                              ITA=Saldo denaro contante;
+                                                              DES=Zählbestand;
+                                                              DEA=Zählbestand];
+                                                   DecimalPlaces=2:2;
+                                                   Editable=No }
+    { 15  ;   ;POS Close           ;Boolean       ;CaptionML=[DEU=Kassenabschlusszählung;
+                                                              ENU=POS Close;
+                                                              ESP=Cerrar TPV;
+                                                              FRA=Clôture caisse;
+                                                              ITA=Chiusura POS;
+                                                              DES=Kassenabschlusszählung;
+                                                              DEA=Kassenabschlusszählung] }
+    { 16  ;   ;POS Start           ;Boolean       ;CaptionML=[DEU=Kassenstart;
+                                                              ENU=POS Start;
+                                                              ESP=Inicio TPV;
+                                                              FRA=Ouverture caisse;
+                                                              ITA=Apertura POS;
+                                                              DES=Kassenstart;
+                                                              DEA=Kassenstart] }
+    { 20  ;   ;Transferred         ;Boolean       ;CaptionML=[DEU=Übertragen;
+                                                              ENU=Transferred;
+                                                              ESP=Transferido;
+                                                              FRA=Transféré;
+                                                              ITA=Trasferito;
+                                                              DES=Übertragen;
+                                                              DEA=Übertragen] }
+    { 5053398;;ExportToSQL         ;Boolean       ;CaptionML=[DEU=ZuExportierenSQL;
+                                                              ENU=ExportToSQL;
+                                                              ESP=ExportarASQL;
+                                                              FRA=ExportationVersSQL;
+                                                              ITA=Esportare a SQL;
+                                                              DES=ZuExportierenSQL;
+                                                              DEA=ZuExportierenSQL] }
+    { 5053399;;Exported            ;Boolean       ;CaptionML=[DEU=Exportiert;
+                                                              ENU=Exported;
+                                                              ESP=Exportado;
+                                                              FRA=Exporté;
+                                                              ITA=Esportato;
+                                                              DES=Exportiert;
+                                                              DEA=Exportiert] }
+    { 5053400;;SQLarchived         ;Boolean       ;CaptionML=[DEU=SQL archiviert;
+                                                              ENU=SQL archived;
+                                                              ESP=Archivado en SQL;
+                                                              FRA=SQL archivé;
+                                                              ITA=Archiviato SQL;
+                                                              DES=SQL archiviert;
+                                                              DEA=SQL archiviert] }
+  }
+  KEYS
+  {
+    {    ;Location,POS,POS Process No.,Counting No.;
+                                                   Clustered=Yes }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+}
+

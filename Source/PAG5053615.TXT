@@ -1,0 +1,66 @@
+﻿OBJECT Page 5053615 POS Item Picture Part
+{
+  OBJECT-PROPERTIES
+  {
+    Date=12.09.17;
+    Time=12:46:47;
+    Version List=BE.POS 10.00 SIL,WC;
+  }
+  PROPERTIES
+  {
+    Editable=No;
+    CaptionML=[DEU=Artikelbild;
+               ENU=Item Picture];
+    InsertAllowed=No;
+    DeleteAllowed=No;
+    ModifyAllowed=No;
+    LinksAllowed=No;
+    SourceTable=Table27;
+    PageType=CardPart;
+    OnOpenPage=VAR
+                 UserSetup_LT@5079200 : Record 91;
+               BEGIN
+                 IF UserSetup_LT.GET(USERID) AND UserSetup_LT."Hide Fashion Documents" THEN
+                   UserHideAttachment_G := TRUE;
+               END;
+
+    OnAfterGetRecord=VAR
+                       FashionDocumentMgt_LC@50001 : Codeunit 5232724;
+                       RecRef_LTR@50000 : RecordRef;
+                     BEGIN
+                       IF NOT UserHideAttachment_G THEN BEGIN
+                         CLEAR(TempBlob_GTT);
+                         RecRef_LTR.GETTABLE(Rec);
+                         FashionDocumentMgt_LC.GetPictureForRecord(TempBlob_GTT,RecRef_LTR);
+                         "Preview Picture" := TempBlob_GTT.Blob;
+                       END;
+                     END;
+
+  }
+  CONTROLS
+  {
+    { 1900000001;0;Container;
+                ContainerType=ContentArea }
+
+    { 1   ;1   ;Field     ;
+                Name=Picture;
+                SourceExpr=Picture }
+
+  }
+  CODE
+  {
+    VAR
+      TempBlob_GTT@1117300001 : TEMPORARY Record 99008535;
+      UserHideAttachment_G@5079200 : Boolean;
+
+    PROCEDURE SetItemFilter@50000(ItemNo_P@50000 : Code[20]);
+    BEGIN
+      SETRANGE("No.",ItemNo_P);
+      CurrPage.UPDATE(FALSE);
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

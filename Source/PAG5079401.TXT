@@ -1,0 +1,1424 @@
+﻿OBJECT Page 5079401 Fashion Sales Order Subform
+{
+  OBJECT-PROPERTIES
+  {
+    Date=10.12.17;
+    Time=12:00:00;
+    Version List=FN10.06,PROV,Search,TB;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Zeilen;
+               ENU=Lines];
+    MultipleNewLines=Yes;
+    LinksAllowed=No;
+    SourceTable=Table37;
+    DelayedInsert=Yes;
+    SourceTableView=WHERE(Document Type=FILTER(Order));
+    PageType=ListPart;
+    AutoSplitKey=Yes;
+    OnAfterGetRecord=BEGIN
+                       ShowShortcutDimCode(ShortcutDimCode);
+                     END;
+
+    OnNewRecord=BEGIN
+                  IF xRec."Line No." = 0 THEN
+                    Type := Type::Item
+                  ELSE
+                    InitType;
+                  CLEAR(ShortcutDimCode);
+                END;
+
+    OnDeleteRecord=VAR
+                     ReserveSalesLine@1000 : Codeunit 99000832;
+                   BEGIN
+                     IF (Quantity <> 0) AND ItemExists("No.") THEN BEGIN
+                       COMMIT;
+                       IF NOT ReserveSalesLine.DeleteLineConfirm(Rec) THEN
+                         EXIT(FALSE);
+                       ReserveSalesLine.DeleteLine(Rec);
+                     END;
+                   END;
+
+    ActionList=ACTIONS
+    {
+      { 1900000004;0 ;ActionContainer;
+                      ActionContainerType=ActionItems }
+      { 1907935204;1 ;ActionGroup;
+                      CaptionML=[DEU=&Zeile;
+                                 ENU=&Line];
+                      Image=Line }
+      { 1900580804;2 ;ActionGroup;
+                      CaptionML=[DEU=Artikelverfügbarkeit nach;
+                                 ENU=Item Availability by];
+                      Image=ItemAvailability }
+      { 5       ;3   ;Action    ;
+                      Name=<Action3>;
+                      CaptionML=[DEU=Ereignis;
+                                 ENU=Event];
+                      Image=Event;
+                      OnAction=BEGIN
+                                 ItemAvailFormsMgt.ShowItemAvailFromSalesLine(Rec,ItemAvailFormsMgt.ByEvent)
+                               END;
+                                }
+      { 1904522204;3 ;Action    ;
+                      CaptionML=[DEU=Periode;
+                                 ENU=Period];
+                      Image=ItemAvailabilitybyPeriod;
+                      OnAction=BEGIN
+                                 ItemAvailFormsMgt.ShowItemAvailFromSalesLine(Rec,ItemAvailFormsMgt.ByPeriod)
+                               END;
+                                }
+      { 1902056104;3 ;Action    ;
+                      CaptionML=[DEU=Variante;
+                                 ENU=Variant];
+                      Image=ItemVariant;
+                      OnAction=BEGIN
+                                 ItemAvailFormsMgt.ShowItemAvailFromSalesLine(Rec,ItemAvailFormsMgt.ByVariant)
+                               END;
+                                }
+      { 1900639404;3 ;Action    ;
+                      CaptionML=[DEU=Lagerort;
+                                 ENU=Location];
+                      Image=ItemAvailbyLoc;
+                      OnAction=BEGIN
+                                 ItemAvailFormsMgt.ShowItemAvailFromSalesLine(Rec,ItemAvailFormsMgt.ByLocation)
+                               END;
+                                }
+      { 15      ;3   ;Action    ;
+                      CaptionML=[DEU=Stücklistenebene;
+                                 ENU=BOM Level];
+                      Image=BOMLevel;
+                      OnAction=BEGIN
+                                 ItemAvailFormsMgt.ShowItemAvailFromSalesLine(Rec,ItemAvailFormsMgt.ByBOM)
+                               END;
+                                }
+      { 1900186704;2 ;Action    ;
+                      CaptionML=[DEU=Reservierungsposten;
+                                 ENU=Reservation Entries];
+                      Image=ReservationLedger;
+                      OnAction=BEGIN
+                                 ShowReservationEntries(TRUE);
+                               END;
+                                }
+      { 1905987604;2 ;Action    ;
+                      Name=ItemTrackingLines;
+                      ShortCutKey=Shift+Ctrl+I;
+                      CaptionML=[DEU=Artikel&verfolgungszeilen;
+                                 ENU=Item &Tracking Lines];
+                      Image=ItemTrackingLines;
+                      OnAction=BEGIN
+                                 OpenItemTrackingLines;
+                               END;
+                                }
+      { 5079200 ;2   ;Action    ;
+                      Name=DocCommissionLines;
+                      CaptionML=[DEU=Provisionszeilen;
+                                 ENU=Commission Lines];
+                      RunObject=Page 5232630;
+                      RunPageLink=Type=CONST(Sale),
+                                  Document Type=FIELD(Document Type),
+                                  Document No.=FIELD(Document No.),
+                                  Document Line No.=FIELD(Line No.);
+                      Image=WageLines;
+                      RunPageMode=View }
+      { 1901633104;2 ;Action    ;
+                      CaptionML=[DEU=Ersatzartikel auswählen;
+                                 ENU=Select Item Substitution];
+                      Image=SelectItemSubstitution;
+                      OnAction=BEGIN
+                                 ShowItemSub;
+                               END;
+                                }
+      { 1902085804;2 ;Action    ;
+                      ShortCutKey=Shift+Ctrl+D;
+                      CaptionML=[DEU=Dimensionen;
+                                 ENU=Dimensions];
+                      Image=Dimensions;
+                      OnAction=BEGIN
+                                 ShowDimensions;
+                               END;
+                                }
+      { 1903418704;2 ;Action    ;
+                      CaptionML=[DEU=Be&merkungen;
+                                 ENU=Co&mments];
+                      Image=ViewComments;
+                      OnAction=BEGIN
+                                 ShowLineComments;
+                               END;
+                                }
+      { 1907184504;2 ;Action    ;
+                      CaptionML=[DEU=Artikel &Zu-/Abschlagszuweisung;
+                                 ENU=Item Charge &Assignment];
+                      OnAction=BEGIN
+                                 ItemChargeAssgnt;
+                               END;
+                                }
+      { 1905403704;2 ;Action    ;
+                      Name=OrderPromising;
+                      CaptionML=[DEU=Lie&ferterminzusagen;
+                                 ENU=Order &Promising];
+                      Image=OrderPromising;
+                      OnAction=BEGIN
+                                 OrderPromisingLine;
+                               END;
+                                }
+      { 7       ;2   ;ActionGroup;
+                      CaptionML=[DEU=Auftragsmontage;
+                                 ENU=Assemble to Order];
+                      ActionContainerType=NewDocumentItems;
+                      Image=AssemblyBOM }
+      { 9       ;3   ;Action    ;
+                      Name=AssembleToOrderLines;
+                      CaptionML=[DEU=Programmfertigungszeilen;
+                                 ENU=Assemble-to-Order Lines];
+                      OnAction=BEGIN
+                                 ShowAsmToOrderLines;
+                               END;
+                                }
+      { 11      ;3   ;Action    ;
+                      Ellipsis=Yes;
+                      CaptionML=[DEU=Mehrstufigen &Preis berechnen;
+                                 ENU=Roll Up &Price];
+                      OnAction=BEGIN
+                                 RollupAsmPrice;
+                               END;
+                                }
+      { 13      ;3   ;Action    ;
+                      Ellipsis=Yes;
+                      CaptionML=[DEU=Mehrstufige &Kosten berechnen;
+                                 ENU=Roll Up &Cost];
+                      OnAction=BEGIN
+                                 RollUpAsmCost;
+                               END;
+                                }
+      { 1905483604;2 ;Action    ;
+                      Name=DocumentLineTracking;
+                      CaptionML=[DEU=&Belegzeilenverfolgung;
+                                 ENU=Document &Line Tracking];
+                      Image=Navigate;
+                      OnAction=BEGIN
+                                 ShowDocumentLineTracking;
+                               END;
+                                }
+      { 1906587504;1 ;ActionGroup;
+                      CaptionML=[DEU=F&unktionen;
+                                 ENU=F&unctions];
+                      Image=Action }
+      { 1905623604;2 ;Action    ;
+                      Name=GetPrice;
+                      Ellipsis=Yes;
+                      CaptionML=[DEU=Preis abrufen;
+                                 ENU=Get Price];
+                      Image=Price;
+                      OnAction=BEGIN
+                                 ShowPrices;
+                               END;
+                                }
+      { 1901770504;2 ;Action    ;
+                      Ellipsis=Yes;
+                      CaptionML=[DEU=Zeile&nrabatt abrufen;
+                                 ENU=Get Li&ne Discount];
+                      Image=LineDiscount;
+                      OnAction=BEGIN
+                                 ShowLineDisc
+                               END;
+                                }
+      { 1901741804;2 ;Action    ;
+                      Name=ExplodeBOM_Functions;
+                      CaptionML=[DEU=St&ückliste entfalten;
+                                 ENU=E&xplode BOM];
+                      Image=ExplodeBOM;
+                      OnAction=BEGIN
+                                 ExplodeBOM;
+                               END;
+                                }
+      { 5079220 ;2   ;Action    ;
+                      Name=InsertAdvancedTexts;
+                      CaptionML=[DEU=Textbausteine einfügen;
+                                 ENU=Insert Advanced Texts];
+                      Image=Text;
+                      OnAction=VAR
+                                 RecRef_LRR@5079201 : RecordRef;
+                                 AdvancedTextMgt_LC@5079200 : Codeunit 5232600;
+                               BEGIN
+                                 // Fashion TB
+                                 CurrPage.SAVERECORD;
+                                 RecRef_LRR.GETTABLE(Rec);
+                                 AdvancedTextMgt_LC.InsertAdvancedTexts(RecRef_LRR,FALSE,FIELDNO("No."),TRUE);
+                               END;
+                                }
+      { 5079221 ;2   ;Action    ;
+                      Name=EditAdvancedTexts;
+                      CaptionML=[DEU=Textbausteine bearbeiten;
+                                 ENU=Edit Advanced Texts];
+                      Image=TransferToLines;
+                      OnAction=VAR
+                                 RecRef_LRR@5079200 : RecordRef;
+                                 AdvancedTextMgt_LC@5079201 : Codeunit 5232600;
+                               BEGIN
+                                 // Fashion TB
+                                 RecRef_LRR.GETTABLE(Rec);
+                                 AdvancedTextMgt_LC.EditAdvancedText(RecRef_LRR,FALSE);
+                               END;
+                                }
+      { 1905427504;2 ;Action    ;
+                      Name=Reserve;
+                      Ellipsis=Yes;
+                      CaptionML=[DEU=Re&servieren;
+                                 ENU=&Reserve];
+                      Image=Reserve;
+                      OnAction=BEGIN
+                                 FIND;
+                                 ShowReservation;
+                               END;
+                                }
+      { 1903502504;2 ;Action    ;
+                      Name=OrderTracking;
+                      CaptionML=[DEU=&Bedarfsverursacher;
+                                 ENU=Order &Tracking];
+                      Image=OrderTracking;
+                      OnAction=BEGIN
+                                 ShowTracking;
+                               END;
+                                }
+      { 1905475804;2 ;Action    ;
+                      CaptionML=[DEU=Verteiler Liefertermine;
+                                 ENU=Distribution Shipment Dates];
+                      Image=Track;
+                      OnAction=BEGIN
+                                 CallDistribShipDate;
+                               END;
+                                }
+      { 1905136604;2 ;Action    ;
+                      ShortCutKey=Alt+F7;
+                      CaptionML=[DEU=Matrixerfassung;
+                                 ENU=Matrix Input];
+                      Image=CalculateLines;
+                      OnAction=BEGIN
+                                 CallSalesLineMatrix(FALSE,TRUE);
+                               END;
+                                }
+      { 1904368804;2 ;Action    ;
+                      ShortCutKey=Alt+F8;
+                      CaptionML=[DEU=Matrix Lieferung;
+                                 ENU=Matrix Delivery];
+                      OnAction=BEGIN
+                                 MatrixOpenStockReceipt();
+                               END;
+                                }
+      { 1905136804;2 ;Action    ;
+                      CaptionML=[DEU=Storno aktivieren;
+                                 ENU=Activate cancel];
+                      OnAction=BEGIN
+                                 CancelSelectedLines(TRUE);
+                               END;
+                                }
+      { 1905476004;2 ;Action    ;
+                      CaptionML=[DEU=Storno deaktivieren;
+                                 ENU=Deactivate cancel];
+                      OnAction=BEGIN
+                                 CancelSelectedLines(FALSE);
+                               END;
+                                }
+      { 5079205 ;2   ;Action    ;
+                      Name=Provision % ändern;
+                      CaptionML=[DEU=Provision % ändern;
+                                 ENU=Change Commission %];
+                      OnAction=BEGIN
+                                 ChangeCommission; //BEDAV SF 04.05.15...
+                               END;
+                                }
+      { 5079204 ;2   ;Action    ;
+                      CaptionML=[DEU=Warenausgangsdatum ändern;
+                                 ENU=Change Warehouse Shipment Dates];
+                      OnAction=BEGIN
+                                 ChangeWhseShipmentDate; //BEDAV SF 04.05.15
+                               END;
+                                }
+      { 1905926804;1 ;ActionGroup;
+                      CaptionML=[DEU=Auft&rag;
+                                 ENU=O&rder];
+                      Image=Order }
+      { 1903645604;2 ;ActionGroup;
+                      CaptionML=[DEU=Dir&ektlieferung;
+                                 ENU=Dr&op Shipment];
+                      Image=Delivery }
+      { 1907981104;3 ;Action    ;
+                      CaptionML=[DEU=&Bestellung;
+                                 ENU=Purchase &Order];
+                      Image=Document;
+                      OnAction=BEGIN
+                                 OpenPurchOrderPage;
+                               END;
+                                }
+      { 1903587004;2 ;ActionGroup;
+                      CaptionML=[DEU=Spezi&alauftrag;
+                                 ENU=Speci&al Order];
+                      Image=SpecialOrder }
+      { 1903192904;3 ;Action    ;
+                      Name=OpenSpecialPurchaseOrder;
+                      CaptionML=[DEU=&Bestellung;
+                                 ENU=Purchase &Order];
+                      Image=Document;
+                      OnAction=BEGIN
+                                 OpenSpecialPurchOrderPage;
+                               END;
+                                }
+    }
+  }
+  CONTROLS
+  {
+    { 1900000001;0;Container;
+                ContainerType=ContentArea }
+
+    { 1   ;1   ;Group     ;
+                GroupType=Repeater;
+                FreezeColumnID=Description }
+
+    { 2   ;2   ;Field     ;
+                SourceExpr=Type;
+                OnValidate=BEGIN
+                             TypeOnAfterValidate;
+                           END;
+                            }
+
+    { 4   ;2   ;Field     ;
+                SourceExpr="No.";
+                OnValidate=BEGIN
+                             ShowShortcutDimCode(ShortcutDimCode);
+                             NoOnAfterValidate;
+                           END;
+
+                OnAssistEdit=VAR
+                               ItemSearch_LP@5079200 : Page 5407520;
+                             BEGIN
+                               // BEDAV USC 24.07.14..
+                               IF Type <> Type::Item THEN
+                                 EXIT;
+
+                               ItemSearch_LP.LOOKUPMODE(TRUE);
+                               IF ItemSearch_LP.RUNMODAL = ACTION::LookupOK THEN
+                                 VALIDATE("No.",ItemSearch_LP.GetSelectedItemNo);
+                               CurrPage.UPDATE(TRUE);
+
+                               ShowShortcutDimCode(ShortcutDimCode);
+                               NoOnAfterValidate;
+                               // ..BEDAV USC 24.07.14
+                             END;
+                              }
+
+    { 5079203;2;Field     ;
+                SourceExpr="No. 2";
+                Visible=FALSE }
+
+    { 68  ;2   ;Field     ;
+                SourceExpr="Cross-Reference No.";
+                Visible=FALSE;
+                OnValidate=BEGIN
+                             CrossReferenceNoOnAfterValidat;
+                           END;
+
+                OnLookup=BEGIN
+                           CrossReferenceNoLookUp;
+                           InsertExtendedText(FALSE);
+                         END;
+                          }
+
+    { 1136;2   ;Field     ;
+                SourceExpr="IC Partner Code";
+                Visible=FALSE }
+
+    { 130 ;2   ;Field     ;
+                SourceExpr="IC Partner Ref. Type";
+                Visible=FALSE }
+
+    { 132 ;2   ;Field     ;
+                SourceExpr="IC Partner Reference";
+                Visible=FALSE }
+
+    { 30  ;2   ;Field     ;
+                SourceExpr="Variant Code";
+                Visible=FALSE;
+                OnValidate=BEGIN
+                             VariantCodeOnAfterValidate;
+                           END;
+                            }
+
+    { 1119402024;2;Field  ;
+                SourceExpr="EAN-Code";
+                Visible=FALSE;
+                OnValidate=VAR
+                             CommissionMgt_LC@5079200 : Codeunit 5079326;
+                           BEGIN
+                             // Fashion PROV BEDAV USC 07.11.14...
+                             IF "Agent No." <> '' THEN BEGIN
+                               CurrPage.SAVERECORD;
+                               CLEAR(CommissionMgt_LC);
+                               CommissionMgt_LC.CreateSalesCommissionLines(Rec);
+                             END;
+                             // ... Fashion PROV BEDAV USC 07.11.14
+                           END;
+                            }
+
+    { 104 ;2   ;Field     ;
+                SourceExpr="Substitution Available";
+                Visible=FALSE }
+
+    { 74  ;2   ;Field     ;
+                SourceExpr="Purchasing Code";
+                Visible=FALSE }
+
+    { 70  ;2   ;Field     ;
+                SourceExpr=Nonstock;
+                Visible=FALSE }
+
+    { 78  ;2   ;Field     ;
+                SourceExpr="VAT Prod. Posting Group";
+                Visible=FALSE }
+
+    { 6   ;2   ;Field     ;
+                SourceExpr=Description;
+                QuickEntry=FALSE }
+
+    { 1119402004;2;Field  ;
+                SourceExpr="Lot Code";
+                Visible=FALSE;
+                OnValidate=BEGIN
+                             LotCodeOnAfterValidate;
+                           END;
+                            }
+
+    { 1119402006;2;Field  ;
+                SourceExpr="Lot Quantity";
+                Visible=FALSE;
+                OnValidate=BEGIN
+                             LotQuantityOnAfterValidate;
+                           END;
+                            }
+
+    { 1119402008;2;Field  ;
+                SourceExpr="Lot Quantity (Base)";
+                Visible=FALSE }
+
+    { 1119402010;2;Field  ;
+                SourceExpr=Colour }
+
+    { 1119402012;2;Field  ;
+                SourceExpr="Colour Description" }
+
+    { 1119402014;2;Field  ;
+                SourceExpr="Size Run" }
+
+    { 1119402016;2;Field  ;
+                SourceExpr=Size }
+
+    { 26  ;2   ;Field     ;
+                SourceExpr="Drop Shipment";
+                Visible=FALSE }
+
+    { 106 ;2   ;Field     ;
+                SourceExpr="Special Order";
+                Visible=FALSE }
+
+    { 110 ;2   ;Field     ;
+                SourceExpr="Return Reason Code";
+                Visible=FALSE }
+
+    { 42  ;2   ;Field     ;
+                SourceExpr="Location Code";
+                OnValidate=BEGIN
+                             LocationCodeOnAfterValidate;
+                           END;
+
+                QuickEntry=FALSE }
+
+    { 114 ;2   ;Field     ;
+                SourceExpr="Bin Code";
+                Visible=FALSE }
+
+    { 50  ;2   ;Field     ;
+                SourceExpr=Reserve;
+                Visible=FALSE;
+                OnValidate=BEGIN
+                             ReserveOnAfterValidate;
+                           END;
+                            }
+
+    { 8   ;2   ;Field     ;
+                BlankZero=Yes;
+                SourceExpr=Quantity;
+                OnValidate=BEGIN
+                             QuantityOnAfterValidate;
+                           END;
+                            }
+
+    { 3   ;2   ;Field     ;
+                BlankZero=Yes;
+                SourceExpr="Qty. to Assemble to Order";
+                Visible=FALSE;
+                OnValidate=BEGIN
+                             QtyToAsmToOrderOnAfterValidate;
+                           END;
+
+                OnDrillDown=BEGIN
+                              ShowAsmToOrderLines;
+                            END;
+                             }
+
+    { 48  ;2   ;Field     ;
+                BlankZero=Yes;
+                SourceExpr="Reserved Quantity";
+                QuickEntry=FALSE }
+
+    { 44  ;2   ;Field     ;
+                SourceExpr="Unit of Measure Code";
+                OnValidate=BEGIN
+                             UnitofMeasureCodeOnAfterValida;
+                           END;
+
+                QuickEntry=FALSE }
+
+    { 10  ;2   ;Field     ;
+                SourceExpr="Unit of Measure";
+                Visible=FALSE }
+
+    { 38  ;2   ;Field     ;
+                SourceExpr="Unit Cost (LCY)";
+                Visible=FALSE }
+
+    { 112 ;2   ;Field     ;
+                Name=SalesPriceExist;
+                CaptionML=[DEU=VK-Preis vorhanden;
+                           ENU=Sales Price Exists];
+                SourceExpr=PriceExists;
+                Visible=FALSE;
+                Editable=FALSE }
+
+    { 12  ;2   ;Field     ;
+                BlankZero=Yes;
+                SourceExpr="Unit Price" }
+
+    { 1119402018;2;Field  ;
+                SourceExpr="Suggested Retail Price";
+                Visible=FALSE }
+
+    { 76  ;2   ;Field     ;
+                BlankZero=Yes;
+                SourceExpr="Line Amount" }
+
+    { 116 ;2   ;Field     ;
+                Name=SalesLineDiscExists;
+                CaptionML=[DEU=VK-Zeilenrabatt vorhanden;
+                           ENU=Sales Line Disc. Exists];
+                SourceExpr=LineDiscExists;
+                Visible=FALSE;
+                Editable=FALSE }
+
+    { 16  ;2   ;Field     ;
+                BlankZero=Yes;
+                SourceExpr="Line Discount %" }
+
+    { 52  ;2   ;Field     ;
+                SourceExpr="Line Discount Amount";
+                Visible=FALSE }
+
+    { 136 ;2   ;Field     ;
+                SourceExpr="Prepayment %";
+                Visible=FALSE }
+
+    { 138 ;2   ;Field     ;
+                SourceExpr="Prepmt. Line Amount";
+                Visible=FALSE }
+
+    { 140 ;2   ;Field     ;
+                SourceExpr="Prepmt. Amt. Inv.";
+                Visible=FALSE }
+
+    { 54  ;2   ;Field     ;
+                SourceExpr="Allow Invoice Disc.";
+                Visible=FALSE }
+
+    { 90  ;2   ;Field     ;
+                SourceExpr="Inv. Discount Amount";
+                Visible=FALSE }
+
+    { 18  ;2   ;Field     ;
+                BlankZero=Yes;
+                SourceExpr="Qty. to Ship";
+                OnValidate=BEGIN
+                             IF "Qty. to Asm. to Order (Base)" <> 0 THEN BEGIN
+                               CurrPage.SAVERECORD;
+                               CurrPage.UPDATE(FALSE);
+                             END;
+                           END;
+                            }
+
+    { 20  ;2   ;Field     ;
+                BlankZero=Yes;
+                SourceExpr="Quantity Shipped";
+                QuickEntry=FALSE }
+
+    { 22  ;2   ;Field     ;
+                BlankZero=Yes;
+                SourceExpr="Qty. to Invoice" }
+
+    { 24  ;2   ;Field     ;
+                BlankZero=Yes;
+                SourceExpr="Quantity Invoiced" }
+
+    { 142 ;2   ;Field     ;
+                SourceExpr="Prepmt Amt to Deduct";
+                Visible=FALSE }
+
+    { 144 ;2   ;Field     ;
+                SourceExpr="Prepmt Amt Deducted";
+                Visible=FALSE }
+
+    { 46  ;2   ;Field     ;
+                SourceExpr="Allow Item Charge Assignment";
+                Visible=FALSE }
+
+    { 5800;2   ;Field     ;
+                BlankZero=Yes;
+                SourceExpr="Qty. to Assign";
+                OnDrillDown=BEGIN
+                              CurrPage.SAVERECORD;
+                              ShowItemChargeAssgnt;
+                              UpdatePage(FALSE);
+                            END;
+
+                QuickEntry=FALSE }
+
+    { 102 ;2   ;Field     ;
+                BlankZero=Yes;
+                SourceExpr="Qty. Assigned";
+                OnDrillDown=BEGIN
+                              CurrPage.SAVERECORD;
+                              ShowItemChargeAssgnt;
+                              CurrPage.UPDATE(FALSE);
+                            END;
+
+                QuickEntry=FALSE }
+
+    { 1119402030;2;Field  ;
+                SourceExpr=Canceled }
+
+    { 1119402032;2;Field  ;
+                SourceExpr="Cancel Date" }
+
+    { 1119402034;2;Field  ;
+                BlankZero=Yes;
+                SourceExpr="Canceled Quantity" }
+
+    { 82  ;2   ;Field     ;
+                SourceExpr="Requested Delivery Date";
+                Visible=FALSE }
+
+    { 84  ;2   ;Field     ;
+                SourceExpr="Promised Delivery Date";
+                Visible=FALSE }
+
+    { 86  ;2   ;Field     ;
+                SourceExpr="Planned Delivery Date";
+                QuickEntry=FALSE }
+
+    { 88  ;2   ;Field     ;
+                SourceExpr="Planned Shipment Date" }
+
+    { 100 ;2   ;Field     ;
+                SourceExpr="Shipment Date";
+                OnValidate=BEGIN
+                             ShipmentDateOnAfterValidate;
+                           END;
+
+                QuickEntry=FALSE }
+
+    { 92  ;2   ;Field     ;
+                SourceExpr="Shipping Agent Code";
+                Visible=FALSE }
+
+    { 94  ;2   ;Field     ;
+                SourceExpr="Shipping Agent Service Code";
+                Visible=FALSE }
+
+    { 96  ;2   ;Field     ;
+                SourceExpr="Shipping Time";
+                Visible=FALSE }
+
+    { 134 ;2   ;Field     ;
+                SourceExpr="Work Type Code";
+                Visible=FALSE }
+
+    { 17  ;2   ;Field     ;
+                SourceExpr="Whse. Outstanding Qty.";
+                Visible=FALSE }
+
+    { 58  ;2   ;Field     ;
+                SourceExpr="Whse. Outstanding Qty. (Base)";
+                Visible=FALSE }
+
+    { 19  ;2   ;Field     ;
+                SourceExpr="ATO Whse. Outstanding Qty.";
+                Visible=FALSE }
+
+    { 21  ;2   ;Field     ;
+                SourceExpr="ATO Whse. Outstd. Qty. (Base)";
+                Visible=FALSE }
+
+    { 98  ;2   ;Field     ;
+                SourceExpr="Outbound Whse. Handling Time";
+                Visible=FALSE }
+
+    { 62  ;2   ;Field     ;
+                SourceExpr="Blanket Order No.";
+                Visible=FALSE }
+
+    { 66  ;2   ;Field     ;
+                SourceExpr="Blanket Order Line No.";
+                Visible=FALSE }
+
+    { 14  ;2   ;Field     ;
+                SourceExpr="FA Posting Date";
+                Visible=FALSE }
+
+    { 40  ;2   ;Field     ;
+                SourceExpr="Depr. until FA Posting Date";
+                Visible=FALSE }
+
+    { 36  ;2   ;Field     ;
+                SourceExpr="Depreciation Book Code";
+                Visible=FALSE }
+
+    { 80  ;2   ;Field     ;
+                SourceExpr="Use Duplication List";
+                Visible=FALSE }
+
+    { 56  ;2   ;Field     ;
+                SourceExpr="Duplicate in Depreciation Book";
+                Visible=FALSE }
+
+    { 108 ;2   ;Field     ;
+                SourceExpr="Appl.-from Item Entry";
+                Visible=FALSE }
+
+    { 60  ;2   ;Field     ;
+                SourceExpr="Appl.-to Item Entry";
+                Visible=FALSE }
+
+    { 32  ;2   ;Field     ;
+                SourceExpr="Shortcut Dimension 1 Code";
+                Visible=FALSE }
+
+    { 34  ;2   ;Field     ;
+                SourceExpr="Shortcut Dimension 2 Code";
+                Visible=FALSE }
+
+    { 300 ;2   ;Field     ;
+                SourceExpr=ShortcutDimCode[3];
+                CaptionClass='1,2,3';
+                Visible=FALSE;
+                OnValidate=BEGIN
+                             ValidateShortcutDimCode(3,ShortcutDimCode[3]);
+                           END;
+
+                OnLookup=BEGIN
+                           LookupShortcutDimCode(3,ShortcutDimCode[3]);
+                         END;
+                          }
+
+    { 302 ;2   ;Field     ;
+                SourceExpr=ShortcutDimCode[4];
+                CaptionClass='1,2,4';
+                Visible=FALSE;
+                OnValidate=BEGIN
+                             ValidateShortcutDimCode(4,ShortcutDimCode[4]);
+                           END;
+
+                OnLookup=BEGIN
+                           LookupShortcutDimCode(4,ShortcutDimCode[4]);
+                         END;
+                          }
+
+    { 304 ;2   ;Field     ;
+                SourceExpr=ShortcutDimCode[5];
+                CaptionClass='1,2,5';
+                Visible=FALSE;
+                OnValidate=BEGIN
+                             ValidateShortcutDimCode(5,ShortcutDimCode[5]);
+                           END;
+
+                OnLookup=BEGIN
+                           LookupShortcutDimCode(5,ShortcutDimCode[5]);
+                         END;
+                          }
+
+    { 306 ;2   ;Field     ;
+                SourceExpr=ShortcutDimCode[6];
+                CaptionClass='1,2,6';
+                Visible=FALSE;
+                OnValidate=BEGIN
+                             ValidateShortcutDimCode(6,ShortcutDimCode[6]);
+                           END;
+
+                OnLookup=BEGIN
+                           LookupShortcutDimCode(6,ShortcutDimCode[6]);
+                         END;
+                          }
+
+    { 308 ;2   ;Field     ;
+                SourceExpr=ShortcutDimCode[7];
+                CaptionClass='1,2,7';
+                Visible=FALSE;
+                OnValidate=BEGIN
+                             ValidateShortcutDimCode(7,ShortcutDimCode[7]);
+                           END;
+
+                OnLookup=BEGIN
+                           LookupShortcutDimCode(7,ShortcutDimCode[7]);
+                         END;
+                          }
+
+    { 310 ;2   ;Field     ;
+                SourceExpr=ShortcutDimCode[8];
+                CaptionClass='1,2,8';
+                Visible=FALSE;
+                OnValidate=BEGIN
+                             ValidateShortcutDimCode(8,ShortcutDimCode[8]);
+                           END;
+
+                OnLookup=BEGIN
+                           LookupShortcutDimCode(8,ShortcutDimCode[8]);
+                         END;
+                          }
+
+    { 1119402028;2;Field  ;
+                SourceExpr="Agent No.";
+                Visible=FALSE }
+
+    { 5079201;2;Field     ;
+                SourceExpr="Commission Code";
+                Visible=false }
+
+    { 5079202;2;Field     ;
+                SourceExpr="No. of Commission Lines";
+                Visible=false }
+
+  }
+  CODE
+  {
+    VAR
+      SalesHeader@1000 : Record 36;
+      SalesPriceCalcMgt@1006 : Codeunit 7000;
+      TransferExtendedText@1002 : Codeunit 378;
+      ItemAvailFormsMgt@1001 : Codeunit 353;
+      ShortcutDimCode@1003 : ARRAY [8] OF Code[20];
+      Text001@1004 : TextConst 'DEU=Die Funktion zum Entfalten von Stücklisten kann nicht verwendet werden, da eine Vorauszahlung des Verkaufsauftrags fakturiert wurde.;ENU=You cannot use the Explode BOM function because a prepayment of the sales order has been invoiced.';
+      DocumentLineTracking@1140000 : Page 5005399;
+      ItemPanelVisible@19014573 : Boolean INDATASET;
+
+    PROCEDURE ApproveCalcInvDisc@1();
+    BEGIN
+      CODEUNIT.RUN(CODEUNIT::"Sales-Disc. (Yes/No)",Rec);
+    END;
+
+    PROCEDURE CalcInvDisc@6();
+    BEGIN
+      CODEUNIT.RUN(CODEUNIT::"Sales-Calc. Discount",Rec);
+    END;
+
+    PROCEDURE ExplodeBOM@3();
+    BEGIN
+      IF "Prepmt. Amt. Inv." <> 0 THEN
+        ERROR(Text001);
+      CODEUNIT.RUN(CODEUNIT::"Sales-Explode BOM",Rec);
+    END;
+
+    PROCEDURE OpenPurchOrderPage@4();
+    VAR
+      PurchHeader@1000 : Record 38;
+      PurchOrder@1001 : Page 5079403;
+    BEGIN
+      TESTFIELD("Purchase Order No.");
+      PurchHeader.SETRANGE("No.","Purchase Order No.");
+      PurchOrder.SETTABLEVIEW(PurchHeader);
+      PurchOrder.EDITABLE := FALSE;
+      PurchOrder.RUN;
+    END;
+
+    PROCEDURE OpenSpecialPurchOrderPage@14();
+    VAR
+      PurchHeader@1001 : Record 38;
+      PurchRcptHeader@1002 : Record 120;
+      PurchOrder@1000 : Page 5079403;
+    BEGIN
+      TESTFIELD("Special Order Purchase No.");
+      PurchHeader.SETRANGE("No.","Special Order Purchase No.");
+      IF NOT PurchHeader.ISEMPTY THEN BEGIN
+        PurchOrder.SETTABLEVIEW(PurchHeader);
+        PurchOrder.EDITABLE := FALSE;
+        PurchOrder.RUN;
+      END ELSE BEGIN
+        PurchRcptHeader.SETRANGE("Order No.","Special Order Purchase No.");
+        IF PurchRcptHeader.COUNT = 1 THEN
+          PAGE.RUN(PAGE::"Posted Purchase Receipt",PurchRcptHeader)
+        ELSE
+          PAGE.RUN(PAGE::"Posted Purchase Receipts",PurchRcptHeader);
+      END;
+    END;
+
+    PROCEDURE InsertExtendedText@5(Unconditionally@1000 : Boolean);
+    BEGIN
+      IF TransferExtendedText.SalesCheckIfAnyExtText(Rec,Unconditionally) THEN BEGIN
+        CurrPage.SAVERECORD;
+        COMMIT;
+        TransferExtendedText.InsertSalesExtText(Rec);
+      END;
+      IF TransferExtendedText.MakeUpdate THEN
+        UpdatePage(TRUE);
+    END;
+
+    PROCEDURE ShowNonstockItems@11();
+    BEGIN
+      ShowNonstock;
+    END;
+
+    PROCEDURE ShowTracking@13();
+    VAR
+      TrackingPage@1000 : Page 99000822;
+    BEGIN
+      TrackingPage.SetSalesLine(Rec);
+      TrackingPage.RUNMODAL;
+    END;
+
+    PROCEDURE ItemChargeAssgnt@5800();
+    BEGIN
+      ShowItemChargeAssgnt;
+    END;
+
+    PROCEDURE UpdatePage@12(SetSaveRecord@1000 : Boolean);
+    BEGIN
+      CurrPage.UPDATE(SetSaveRecord);
+    END;
+
+    PROCEDURE ShowPrices@15();
+    BEGIN
+      SalesHeader.GET("Document Type","Document No.");
+      CLEAR(SalesPriceCalcMgt);
+      SalesPriceCalcMgt.GetSalesLinePrice(SalesHeader,Rec);
+    END;
+
+    PROCEDURE ShowLineDisc@16();
+    BEGIN
+      SalesHeader.GET("Document Type","Document No.");
+      CLEAR(SalesPriceCalcMgt);
+      SalesPriceCalcMgt.GetSalesLineLineDisc(SalesHeader,Rec);
+    END;
+
+    PROCEDURE OrderPromisingLine@17();
+    VAR
+      OrderPromisingLine@1000 : TEMPORARY Record 99000880;
+      OrderPromisingLines@1001 : Page 99000959;
+    BEGIN
+      OrderPromisingLine.SETRANGE("Source Type","Document Type");
+      OrderPromisingLine.SETRANGE("Source ID","Document No.");
+      OrderPromisingLine.SETRANGE("Source Line No.","Line No.");
+
+      OrderPromisingLines.SetSourceType(OrderPromisingLine."Source Type"::Sales);
+      OrderPromisingLines.SETTABLEVIEW(OrderPromisingLine);
+      OrderPromisingLines.RUNMODAL;
+    END;
+
+    PROCEDURE MatrixOpenPrefacing@5079200();
+    VAR
+      MatrixLine_LT@1000 : Record 5079331;
+      SalesLineMatrix_LP@1117300000 : Page 5079331;
+    BEGIN
+      TESTFIELD(Type,Type::Item);
+
+      TESTFIELD("No.");
+      MatrixLine_LT.CreateLines(Rec,TRUE);
+      COMMIT;
+      MatrixLine_LT.SETRANGE("Document Class",MatrixLine_LT."Document Class"::Sale);
+      MatrixLine_LT.SETRANGE("Document Type",MatrixLine_LT."Document Type"::Order);
+      MatrixLine_LT.SETRANGE("Document No.","Document No.");
+      MatrixLine_LT.SETFILTER("Line Type",'<>%1&<>%2',MatrixLine_LT."Line Type"::"Unit Cost",
+                                                           MatrixLine_LT."Line Type"::"Gross S. Price");
+
+      SalesLineMatrix_LP.DefPrefacing(Rec,TRUE);
+      SalesLineMatrix_LP.RUNMODAL;
+      CLEAR(SalesLineMatrix_LP);
+    END;
+
+    PROCEDURE MatrixOpenStockReceipt@5079201();
+    VAR
+      MatrixLine_LT@1000 : Record 5079331;
+      SalesLineMatrix_LP@1117300000 : Page 5079331;
+    BEGIN
+      TESTFIELD(Type,Type::Item);
+
+      TESTFIELD("No.");
+      MatrixLine_LT.CreateLines(Rec,FALSE);
+      COMMIT;
+      MatrixLine_LT.SETRANGE("Document Class",MatrixLine_LT."Document Class"::Sale);
+      MatrixLine_LT.SETRANGE("Document Type",MatrixLine_LT."Document Type"::Order);
+      MatrixLine_LT.SETRANGE("Document No.","Document No.");
+      MatrixLine_LT.SETFILTER("Line Type",'<>%1&<>%2',MatrixLine_LT."Line Type"::"Unit Cost",MatrixLine_LT."Line Type"::"Gross S. Price");
+
+      SalesLineMatrix_LP.DefPrefacing(Rec,FALSE);
+      SalesLineMatrix_LP.RUNMODAL;
+      CLEAR(SalesLineMatrix_LP);
+    END;
+
+    PROCEDURE CancelSelectedLines@1117300006(IsCancel_P@1119402001 : Boolean);
+    VAR
+      SalesLine_LT@1117300000 : Record 37;
+      SalesHeader_LT@1117300001 : Record 36;
+      CancelReason_LT@1119402000 : Record 5079404;
+      Text001_L@1119402003 : TextConst 'DEU=Aktiviere Storno auf %1 Zeile(n). Fortfahren?;ENU=Activating Cancel for %1 line(s). Continue?';
+      Text002_L@1119402002 : TextConst 'DEU=Deaktiviere Storno auf %1 Zeile(n). Fortfahren?;ENU=Deactivating Cancel for %1 line(s). Continue?';
+      DialogMgt_LC@5079200 : Codeunit 5232540;
+      Text003_L@5079201 : TextConst 'DEU=Stornieren...;ENU=Canceled...';
+    BEGIN
+      SalesLine_LT.RESET;
+      CurrPage.SETSELECTIONFILTER(SalesLine_LT);
+      IF SalesLine_LT.FINDFIRST THEN BEGIN
+        SalesHeader_LT.GET(SalesLine_LT."Document Type",SalesLine_LT."Document No.");
+        SalesHeader_LT.TESTFIELD(Status,SalesHeader_LT.Status::Open);
+
+        IF IsCancel_P THEN
+          IF NOT (PAGE.RUNMODAL(PAGE::"Cancel Reason",CancelReason_LT) = ACTION::LookupOK) THEN
+            EXIT;
+
+        IF IsCancel_P THEN BEGIN
+          IF NOT CONFIRM(Text001_L,FALSE,SalesLine_LT.COUNT) THEN
+            EXIT;
+        END ELSE
+          IF NOT CONFIRM(Text002_L,FALSE,SalesLine_LT.COUNT) THEN
+            EXIT;
+
+        SalesLine_LT.FINDSET(TRUE,FALSE);
+        //BEDAV LT 20.04.15...
+        CLEAR(DialogMgt_LC);
+        DialogMgt_LC.OpenDialog(SalesLine_LT.COUNT,Text003_L);
+        //...BEDAV LT 20.04.15
+        REPEAT
+          DialogMgt_LC.UpdateDialog(50); //BEDAV LT 20.04.15
+          IF IsCancel_P THEN BEGIN
+            SalesLine_LT.VALIDATE(Canceled,TRUE);
+            IF SalesLine_LT."Canceled Quantity" > 0 THEN //BEDAV LT 20.04.15
+              SalesLine_LT."Cancel Reason Code" := CancelReason_LT.Code;
+          END ELSE BEGIN
+            SalesLine_LT.VALIDATE(Canceled,FALSE);
+            SalesLine_LT."Cancel Reason Code" := '';
+          END;
+
+          SalesLine_LT.MODIFY;
+        UNTIL SalesLine_LT.NEXT = 0;
+        DialogMgt_LC.CloseDialog;  //BEDAV 20.04.15
+      END;
+    END;
+
+    PROCEDURE CallSalesLineMatrix@1117300005(IsCompleteDocument_P@1119402001 : Boolean;ShowAllColours_P@1119402000 : Boolean);
+    VAR
+      SlsLineMatrix_LP@1117300000 : Page 5079313;
+    BEGIN
+      SlsLineMatrix_LP.SetSalesLine(Rec,IsCompleteDocument_P,ShowAllColours_P);
+      SlsLineMatrix_LP.RUNMODAL;
+
+      FindLastRecord;
+    END;
+
+    PROCEDURE FindLastRecord@1117300002();
+    BEGIN
+      CurrPage.SAVERECORD;
+      IF FINDLAST THEN;
+      CurrPage.UPDATE(FALSE);
+    END;
+
+    PROCEDURE CallDistribShipDate@1117300000();
+    VAR
+      SalesLine_LT@1117300003 : Record 37;
+      DistribHeader_LT@1117300002 : Record 5079291;
+      DistribShipDate_LF@1117300001 : Page 5079295;
+    BEGIN
+      TESTFIELD("Block Order");
+      CLEAR(DistribShipDate_LF);
+      CLEAR(DistribHeader_LT);
+      SalesLine_LT := Rec;
+      SalesLine_LT.TESTFIELD(Type,SalesLine_LT.Type::Item);
+      DistribHeader_LT.SETRANGE("Document Type",SalesLine_LT."Document Type");
+      DistribHeader_LT.SETRANGE("Document No.",SalesLine_LT."Document No.");
+      DistribHeader_LT.SETRANGE("Item No.",SalesLine_LT."No.");
+      IF SalesLine_LT."Lot Code" = '' THEN BEGIN
+        SalesLine_LT.TESTFIELD(Colour);
+        SalesLine_LT.TESTFIELD("Size Run");
+        DistribHeader_LT.SETRANGE("Size Run",SalesLine_LT."Size Run");
+        DistribHeader_LT.SETRANGE(Colour,SalesLine_LT.Colour);
+      END;
+      DistribHeader_LT.SETRANGE("Allocation Type",DistribHeader_LT."Allocation Type"::Receivable);
+      DistribShipDate_LF.SETTABLEVIEW(DistribHeader_LT);
+      DistribShipDate_LF.EDITABLE(TRUE);
+      DistribShipDate_LF.RUN;
+    END;
+
+    PROCEDURE GetNewLineNo@1119402002(SalesLine_PT@1119402000 : Record 37) : Integer;
+    VAR
+      SalesLine_LT@1119402001 : Record 37;
+    BEGIN
+      SalesLine_LT.RESET;
+      SalesLine_LT.SETRANGE("Document Type",SalesLine_PT."Document Type");
+      SalesLine_LT.SETRANGE("Document No.",SalesLine_PT."Document No.");
+      IF SalesLine_LT.FINDLAST THEN
+        EXIT(SalesLine_LT."Line No." + 10000)
+      ELSE
+        EXIT(10000);
+    END;
+
+    LOCAL PROCEDURE TypeOnAfterValidate@19069045();
+    BEGIN
+      ItemPanelVisible := Type = Type::Item;
+    END;
+
+    LOCAL PROCEDURE NoOnAfterValidate@19066594();
+    VAR
+      CommissionMgt_LC@5079200 : Codeunit 5079326;
+    BEGIN
+      InsertExtendedText(FALSE);
+
+      // Fashion PROV ...
+      IF "Agent No." <> '' THEN BEGIN
+        CurrPage.SAVERECORD;
+        CLEAR(CommissionMgt_LC);
+        CommissionMgt_LC.CreateSalesCommissionLines(Rec);
+      END;
+      // ... Fashion PROV
+
+      IF (Type = Type::"Charge (Item)") AND ("No." <> xRec."No.") AND
+         (xRec."No." <> '')
+      THEN
+        CurrPage.SAVERECORD;
+
+      SaveAndAutoAsmToOrder;
+
+      IF (Reserve = Reserve::Always) AND
+         ("Outstanding Qty. (Base)" <> 0) AND
+         ("No." <> xRec."No.")
+      THEN BEGIN
+        CurrPage.SAVERECORD;
+        AutoReserve;
+        CurrPage.UPDATE(FALSE);
+      END;
+    END;
+
+    LOCAL PROCEDURE CrossReferenceNoOnAfterValidat@19048248();
+    VAR
+      CommissionMgt_LC@5079200 : Codeunit 5079326;
+    BEGIN
+      //beterna MTH 15.11.17...
+      IF "Agent No." <> '' THEN BEGIN
+        CurrPage.SAVERECORD;
+        CLEAR(CommissionMgt_LC);
+        CommissionMgt_LC.CreateSalesCommissionLines(Rec);
+      END;
+      //...beterna MTH 15.11.17
+
+      InsertExtendedText(FALSE);
+    END;
+
+    LOCAL PROCEDURE VariantCodeOnAfterValidate@21();
+    BEGIN
+      SaveAndAutoAsmToOrder;
+    END;
+
+    LOCAL PROCEDURE LotCodeOnAfterValidate@19014046();
+    BEGIN
+      CurrPage.UPDATE(TRUE);
+    END;
+
+    LOCAL PROCEDURE LotQuantityOnAfterValidate@19074001();
+    BEGIN
+      UpdateLotQuantity_FN(Rec);
+      CurrPage.UPDATE(TRUE);
+    END;
+
+    LOCAL PROCEDURE LocationCodeOnAfterValidate@19034787();
+    BEGIN
+      SaveAndAutoAsmToOrder;
+
+      IF (Reserve = Reserve::Always) AND
+         ("Outstanding Qty. (Base)" <> 0) AND
+         ("Location Code" <> xRec."Location Code")
+      THEN BEGIN
+        CurrPage.SAVERECORD;
+        AutoReserve;
+        CurrPage.UPDATE(FALSE);
+      END;
+    END;
+
+    LOCAL PROCEDURE ReserveOnAfterValidate@19004502();
+    BEGIN
+      IF (Reserve = Reserve::Always) AND ("Outstanding Qty. (Base)" <> 0) THEN BEGIN
+        CurrPage.SAVERECORD;
+        AutoReserve;
+        CurrPage.UPDATE(FALSE);
+      END;
+    END;
+
+    LOCAL PROCEDURE QuantityOnAfterValidate@19032465();
+    VAR
+      UpdateIsDone@1001 : Boolean;
+    BEGIN
+      IF Type = Type::Item THEN
+        CASE Reserve OF
+          Reserve::Always:
+            BEGIN
+              CurrPage.SAVERECORD;
+              AutoReserve;
+              CurrPage.UPDATE(FALSE);
+              UpdateIsDone := TRUE;
+            END;
+          Reserve::Optional:
+            IF (Quantity < xRec.Quantity) AND (xRec.Quantity > 0) THEN BEGIN
+              CurrPage.SAVERECORD;
+              CurrPage.UPDATE(FALSE);
+              UpdateIsDone := TRUE;
+            END;
+        END;
+
+      IF (Type = Type::Item) AND
+         (Quantity <> xRec.Quantity) AND
+         NOT UpdateIsDone
+      THEN
+        CurrPage.UPDATE(TRUE);
+    END;
+
+    LOCAL PROCEDURE QtyToAsmToOrderOnAfterValidate@19();
+    BEGIN
+      CurrPage.SAVERECORD;
+      IF Reserve = Reserve::Always THEN
+        AutoReserve;
+      CurrPage.UPDATE(TRUE);
+    END;
+
+    LOCAL PROCEDURE UnitofMeasureCodeOnAfterValida@19057939();
+    BEGIN
+      IF Reserve = Reserve::Always THEN BEGIN
+        CurrPage.SAVERECORD;
+        AutoReserve;
+        CurrPage.UPDATE(FALSE);
+      END;
+    END;
+
+    LOCAL PROCEDURE ShipmentDateOnAfterValidate@19068710();
+    BEGIN
+      IF (Reserve = Reserve::Always) AND
+         ("Outstanding Qty. (Base)" <> 0) AND
+         ("Shipment Date" <> xRec."Shipment Date")
+      THEN BEGIN
+        CurrPage.SAVERECORD;
+        AutoReserve;
+        CurrPage.UPDATE(FALSE);
+      END;
+    END;
+
+    LOCAL PROCEDURE LotCodeOnBeforeInput@19001783();
+    BEGIN
+      CurrPage.SAVERECORD;
+    END;
+
+    LOCAL PROCEDURE SaveAndAutoAsmToOrder@20();
+    BEGIN
+      IF (Type = Type::Item) AND IsAsmToOrderRequired THEN BEGIN
+        CurrPage.SAVERECORD;
+        AutoAsmToOrder;
+        CurrPage.UPDATE(FALSE);
+      END;
+    END;
+
+    PROCEDURE ShowDocumentLineTracking@1140000();
+    BEGIN
+      CLEAR(DocumentLineTracking);
+      DocumentLineTracking.SetDoc(0,"Document No.","Line No.","Blanket Order No.","Blanket Order Line No.",'',0);
+      DocumentLineTracking.RUNMODAL;
+    END;
+
+    PROCEDURE ChangeCommission@62300();
+    VAR
+      SalesLine_LT@62300 : Record 37;
+      Skipped_L@62304 : Integer;
+      Changed_L@62305 : Integer;
+      DotNetDialogFunctions_LC@5079200 : Codeunit 5232532;
+      Text001_L@5079201 : TextConst 'DEU=Bitte geben Sie ein neuen Provisionssatz an (Anzahl Zeilen %1):;ENU=Please, give an new Commission Value (No of. Lines):';
+      CommissionValue_L@5079202 : Decimal;
+      Text002_L@5079203 : TextConst 'DEU=Der neue Provisionssatz %1% wurde auf die Provisionszeilen der markierten Verkaufszeilen angewendet.\\Geändert: %2\Übersprungen: %3;ENU=The new commission rate %1% has been applied to the marked sale lines.\\Modified: %2\Skipped: %3';
+    BEGIN
+      //BEDAV SF 04.05.15...
+      CurrPage.SETSELECTIONFILTER(SalesLine_LT);
+
+      //IF ManualCommissionChange_LP.RUNMODAL <> ACTION::OK THEN
+      //  EXIT;
+
+      CLEAR(DotNetDialogFunctions_LC);
+      IF (NOT EVALUATE(CommissionValue_L,DotNetDialogFunctions_LC.InputDialog(STRSUBSTNO(Text001_L,SalesLine_LT.COUNT)))) AND
+         (CommissionValue_L <= 0 )
+      THEN
+        EXIT;
+
+
+      IF SalesLine_LT.FINDSET THEN BEGIN
+        REPEAT
+          IF ProvManualChange_FN(SalesLine_LT,CommissionValue_L) THEN
+            Changed_L += 1
+          ELSE
+            Skipped_L += 1;
+        UNTIL SalesLine_LT.NEXT=0;
+      END;
+      MESSAGE(Text002_L,CommissionValue_L,Changed_L,Skipped_L);
+      //...BEDAV SF 04.05.15
+    END;
+
+    PROCEDURE ChangeWhseShipmentDate@66001();
+    VAR
+      SalesLine_LT@66000 : Record 37;
+      DotNetDialogFunctions_LC@66002 : Codeunit 5232532;
+      Text002_L@66005 : TextConst 'DEU=Die Eingabe wurde verhindert, weil die Auftragsart %1 eine Bestandsprüfung voraussetzt.\\Eingaben in einer Auftragsart ohne Bestandsführung sind erlaubt.;ENU=The Input was prevented because the order type %1 requires an inventory check.\\Input in an order type without inventory check are allowed.';
+      Text001_L@66004 : TextConst 'DEU=Bitte geben Sie ein neues Warenausgangdatum an (Anzahl Zeilen %1):;ENU=Please, give an new Warehouse Shipment Daten (No of. Lines):';
+      WhsShipmentDate_L@66003 : Date;
+      SalesHeader_LT@66006 : Record 36;
+      Text003_L@5079200 : TextConst 'DEU=Warenausgangsdatum wurde geändert.;ENU=Whse. Shipment Date was changed.';
+    BEGIN
+      //BEDAV SF 04.05.15...
+      CurrPage.SETSELECTIONFILTER(SalesLine_LT);
+      IF SalesLine_LT.FINDSET THEN BEGIN
+        SalesHeader_LT.GET(SalesLine_LT."Document Type",SalesLine_LT."Document No.");
+        IF SalesHeader_LT.IsReorder_FN(SalesHeader_LT) THEN
+          ERROR(Text002_L,"Order Type (variable)");
+
+        CLEAR(DotNetDialogFunctions_LC);
+        IF (EVALUATE(WhsShipmentDate_L,DotNetDialogFunctions_LC.InputDialog(STRSUBSTNO(Text001_L,SalesLine_LT.COUNT)))) AND
+           (WhsShipmentDate_L <> 0D )
+        THEN BEGIN
+          ChangeWhseShipmentDateOnSalesLines_FN(SalesLine_LT,WhsShipmentDate_L);
+        END;
+        MESSAGE(Text003_L);
+      END;
+      //...BEDAV SF 04.05.15
+    END;
+
+    BEGIN
+    {
+      Fashion PROV MTH Provisionsabrechnung
+      Fashion TB
+
+      BEDAV USC 24.07.14 - OnAssistEdit von "No."
+      BEDAV USC 07.11.14 - OnValidate EAN-Code: Erzeugennder Provisionszeile
+      BEDAV USC 26.11.14 - "No. 2" mit Visible FALSE eingebaut
+      BEDAV LT 20.04.15 CancelSelectedLines dialog etc. / Stornogrund nur wenn auch storniert wurde
+      BEDAV SF 04.05.15 Provision manuell ändern, WA Datum im Stapel ändern
+      beterna MTH 15.11.17 Provision auch bei Referenznummer-Eingabe
+    }
+    END.
+  }
+}
+

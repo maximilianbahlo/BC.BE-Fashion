@@ -1,0 +1,185 @@
+﻿OBJECT Page 5157902 Payment Type Codes
+{
+  OBJECT-PROPERTIES
+  {
+    Date=24.11.17;
+    Time=12:00:00;
+    Version List=OPP11.00;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Zahlungsartencodes;
+               ENU=Payment Type Codes];
+    InsertAllowed=No;
+    DeleteAllowed=No;
+    SourceTable=Table5157893;
+    PageType=List;
+    OnOpenPage=BEGIN
+                 SETRANGE(Inactive,FALSE);
+               END;
+
+    ActionList=ACTIONS
+    {
+      { 5157818 ;    ;ActionContainer;
+                      ActionContainerType=RelatedInformation }
+      { 5157817 ;1   ;Action    ;
+                      CaptionML=[DEU=Weisungsschlüssel;
+                                 ENU=Instruction Codes];
+                      Promoted=Yes;
+                      Image=Event;
+                      PromotedCategory=Process;
+                      OnAction=VAR
+                                 PaymentSuppCode@5157803 : Record 5157902;
+                                 PaymentSuppCodes@5157802 : Page 5157918;
+                               BEGIN
+                                 TESTFIELD("Instruction Codes Evaluated",TRUE);
+                                 PaymentSuppCode.RESET;
+                                 PaymentSuppCode.SETRANGE(Type,PaymentSuppCode.Type::Instruction);
+                                 PaymentSuppCode.SETRANGE("Payment Type Code",Code);
+                                 PaymentSuppCodes.SETTABLEVIEW(PaymentSuppCode);
+                                 PaymentSuppCodes.RUNMODAL;
+                                 CLEAR(PaymentSuppCodes);
+                               END;
+                                }
+    }
+  }
+  CONTROLS
+  {
+    { 5157820;0;Container ;
+                ContainerType=ContentArea }
+
+    { 5157802;1;Group     ;
+                GroupType=Repeater;
+                FreezeColumnID=Description }
+
+    { 5157803;2;Field     ;
+                SourceExpr=Code }
+
+    { 5157805;2;Field     ;
+                SourceExpr=Description }
+
+    { 5157808;2;Field     ;
+                SourceExpr="Vendor Purpose Text Header";
+                OnAssistEdit=BEGIN
+                               PaymentTools.ShowPurposeTextHead;
+                             END;
+                              }
+
+    { 5157804;2;Field     ;
+                SourceExpr="Vendor Purpose Text";
+                OnAssistEdit=BEGIN
+                               PaymentTools.ShowPurposeTextLine;
+                             END;
+                              }
+
+    { 5157827;2;Field     ;
+                SourceExpr="Customer Purpose Text Header";
+                OnAssistEdit=BEGIN
+                               PaymentTools.ShowPurposeTextHead;
+                             END;
+                              }
+
+    { 5157810;2;Field     ;
+                SourceExpr="Customer Purpose Text";
+                OnAssistEdit=BEGIN
+                               PaymentTools.ShowPurposeTextLine;
+                             END;
+                              }
+
+    { 5157812;2;Field     ;
+                SourceExpr="Payment Note Purpose Text";
+                OnAssistEdit=BEGIN
+                               PaymentTools.ShowPurposeTextHead;
+                             END;
+                              }
+
+    { 5157814;2;Field     ;
+                SourceExpr="Purpose Text Footer" }
+
+    { 5157809;2;Field     ;
+                SourceExpr="Text Application";
+                OnAssistEdit=BEGIN
+                               PaymentTools.ShowPurposeTextLine;
+                             END;
+                              }
+
+    { 5157807;2;Field     ;
+                SourceExpr="Limit Lines per Head" }
+
+    { 5157806;2;Field     ;
+                SourceExpr="Max. Pos. Payment Note" }
+
+    { 5157816;2;Field     ;
+                SourceExpr="Limit Payment Amount (LCY)" }
+
+    { 5157824;2;Field     ;
+                AssistEdit=Yes;
+                SourceExpr="Pmt. File Path";
+                OnAssistEdit=BEGIN
+                               "Pmt. File Path" := OPPTriggerMgt.BrowseFolder(FIELDCAPTION("Pmt. File Path"),"Pmt. File Path",TRUE);
+                             END;
+                              }
+
+    { 5157825;2;Field     ;
+                SourceExpr="File Supplement" }
+
+    { 5157826;2;Field     ;
+                SourceExpr="File Prefix" }
+
+    { 5157960;2;Field     ;
+                SourceExpr="Min. Amount for Pmt. Split" }
+
+    { 5157961;2;Field     ;
+                SourceExpr="Max. Amount for Pmt. Split" }
+
+    { 5157829;2;Field     ;
+                SourceExpr="Settled Payment Type Code" }
+
+    { 5157813;2;Field     ;
+                SourceExpr="ISO Pmt. Header SvcLvl" }
+
+    { 5157815;2;Field     ;
+                SourceExpr="ISO Pmt. Default Trans. SvcLvl" }
+
+    { 5157811;2;Field     ;
+                SourceExpr=Inactive }
+
+    { 5157819;2;Field     ;
+                SourceExpr="Default Instruction Code" }
+
+    { 5157823;0;Container ;
+                ContainerType=FactBoxArea }
+
+    { 5157822;1;Part      ;
+                Visible=FALSE;
+                PartType=System;
+                SystemPartID=RecordLinks }
+
+    { 5157821;1;Part      ;
+                Visible=FALSE;
+                PartType=System;
+                SystemPartID=Notes }
+
+  }
+  CODE
+  {
+    VAR
+      PaymentTools@5157802 : Codeunit 5157892;
+      OPPTriggerMgt@5157803 : Codeunit 5158001;
+
+    BEGIN
+    {
+      -----------------------------------------------------
+      (c) gbedv, OPplus, All rights reserved
+
+      No.  Date       changed
+      -----------------------------------------------------
+      PMT  01.11.08   OPplus Payment
+                      - Object created
+      AT   01.11.09   OPplus Payment AT
+      -----------------------------------------------------
+    }
+    END.
+  }
+}
+

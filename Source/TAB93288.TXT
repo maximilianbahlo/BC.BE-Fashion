@@ -1,0 +1,74 @@
+﻿OBJECT Table 93288 UPG Vend. Bank Acc. OPplus 11
+{
+  OBJECT-PROPERTIES
+  {
+    Date=23.11.17;
+    Time=12:00:00;
+    Version List=OPP11.00,Upgrade Tool;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=UPG Kreditor Bankkonto OPplus 11;
+               ENU=UPG Vend. Bank Acc. OPplus 11];
+  }
+  FIELDS
+  {
+    { 1   ;   ;Vendor No.          ;Code20        ;CaptionML=[DEU=Kreditorennr.;
+                                                              ENU=Vendor No.];
+                                                   NotBlank=Yes }
+    { 2   ;   ;Code                ;Code10        ;CaptionML=[DEU=Code;
+                                                              ENU=Code];
+                                                   NotBlank=Yes }
+    { 3   ;   ;Name                ;Text50        ;CaptionML=[DEU=Name;
+                                                              ENU=Name] }
+    { 5   ;   ;Name 2              ;Text50        ;CaptionML=[DEU=Name 2;
+                                                              ENU=Name 2] }
+    { 6   ;   ;Description         ;Text50        ;CaptionML=[DEU=Beschreibung;
+                                                              ENU=Description] }
+    { 7   ;   ;Description 2       ;Text50        ;CaptionML=[DEU=Beschreibung 2;
+                                                              ENU=Description 2] }
+    { 13  ;   ;Bank Branch No.     ;Text20        ;CaptionML=[DEU=BLZ;
+                                                              ENU=Bank Branch No.] }
+    { 14  ;   ;Bank Account No.    ;Text34        ;CaptionML=[DEU=Bankkontonummer;
+                                                              ENU=Bank Account No.] }
+    { 24  ;   ;IBAN                ;Code50        ;OnValidate=VAR
+                                                                CompanyInfo@1000 : Record 79;
+                                                              BEGIN
+                                                              END;
+
+                                                   CaptionML=[DEU=IBAN;
+                                                              ENU=IBAN] }
+    { 25  ;   ;SWIFT Code          ;Code20        ;CaptionML=[DEU=SWIFT-Code;
+                                                              ENU=SWIFT Code] }
+    { 5157908;;Hash Value Branch / Acc. No.;Text50;CaptionML=[DEU=Suchfeld BLZ / Konto;
+                                                              ENU=Hash Value Branch / Acc. No.] }
+    { 5157909;;Hash Value IBAN     ;Text50        ;CaptionML=[DEU=Suchfeld IBAN;
+                                                              ENU=Hash Value IBAN] }
+    { 5157910;;Hash Value SWIFT / Acc. No.;Text50 ;CaptionML=[DEU=Suchfeld BIC / Konto;
+                                                              ENU=Hash Value SWIFT / Acc. No.] }
+  }
+  KEYS
+  {
+    {    ;Vendor No.,Code                         ;Clustered=Yes }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+
+    BEGIN
+    {
+      -----------------------------------------------------
+      (c) gbedv, OPplus, All rights reserved
+
+      No.  Date       changed
+      -----------------------------------------------------
+      OPP  01.11.16   All Modules
+                      - Update Functions
+      -----------------------------------------------------
+    }
+    END.
+  }
+}
+

@@ -1,0 +1,60 @@
+﻿OBJECT Table 90209 Unused Source Table
+{
+  OBJECT-PROPERTIES
+  {
+    Date=24.03.17;
+    Time=07:50:45;
+    Version List=SQL Mig;
+  }
+  PROPERTIES
+  {
+    DataPerCompany=No;
+    CaptionML=[DEU=Ungenutzte Quelldatenbank Tabelle;
+               ENU=Unused Source Table];
+    LookupPageID=Page90209;
+    DrillDownPageID=Page90209;
+  }
+  FIELDS
+  {
+    { 10  ;   ;SQL Source DB       ;Text100        }
+    { 30  ;   ;ID                  ;Integer       ;CaptionML=[DEU=ID;
+                                                              ENU=ID] }
+    { 40  ;   ;Name                ;Text100        }
+    { 50  ;   ;Data per Company    ;Boolean        }
+    { 60  ;   ;Modified            ;Boolean       ;CaptionML=[DEU=Geändert;
+                                                              ENU=Modified] }
+    { 61  ;   ;BLOB Size           ;Integer       ;CaptionML=[DEU=BLOB Größe;
+                                                              ENU=BLOB Size] }
+    { 62  ;   ;Object Date         ;Date          ;CaptionML=[DEU=Datum;
+                                                              ENU=Date] }
+    { 64  ;   ;Object Time         ;Time          ;CaptionML=[DEU=Zeit;
+                                                              ENU=Time] }
+    { 65  ;   ;Version List        ;Text250       ;CaptionML=[DEU=Versionsliste;
+                                                              ENU=Version List] }
+    { 100 ;   ;SQL Table Name      ;Text100       ;CaptionML=[DEU=SQL Tabellenname;
+                                                              ENU=SQL Table Name] }
+    { 103 ;   ;No. of Records      ;Integer       ;CaptionML=[DEU=Anzahl Datensätze;
+                                                              ENU=No. of Records];
+                                                   BlankZero=Yes }
+    { 200 ;   ;Insertion Timestamp ;DateTime      ;CaptionML=[DEU=Zeitstempel eingefügt;
+                                                              ENU=Insertion Timestamp] }
+    { 210 ;   ;Update Timestamp    ;DateTime      ;CaptionML=[DEU=Zeitstempel eingefügt;
+                                                              ENU=Insertion Timestamp] }
+  }
+  KEYS
+  {
+    {    ;SQL Source DB,ID                        ;Clustered=Yes }
+    {    ;Name                                     }
+    {    ;ID                                       }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+}
+

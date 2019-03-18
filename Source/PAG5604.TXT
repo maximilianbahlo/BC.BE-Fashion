@@ -180,6 +180,9 @@
                 ApplicationArea=#FixedAssets;
                 SourceExpr=Amount }
 
+    { 5483220;2;Field     ;
+                SourceExpr=Quantity }
+
     { 30  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt an, ob der Posten erzeugt wurde, um die Anlage neu einzustufen, zum Beispiel bei der Änderung der mit der Anlage verbundenen Kostenstelle.;
                            ENU=Specifies whether the entry was made to reclassify a fixed asset, for example, to change the dimension the fixed asset is linked to.];
@@ -297,6 +300,15 @@
       Text001@1004 : TextConst 'DEU=Sie können die Transaktion nicht stornieren, weil die Anlage verkauft wurde.;ENU=You cannot reverse the transaction because the fixed asset has been sold.';
 
     BEGIN
+    {
+      -----------------------------------------------------
+      (c) gbedv, OPplus, All rights reserved
+
+      No.  Date       changed
+      -----------------------------------------------------
+      FA   01.01.17   Fixed Asset
+      -----------------------------------------------------
+    }
     END.
   }
 }

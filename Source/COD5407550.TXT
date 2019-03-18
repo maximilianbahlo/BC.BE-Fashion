@@ -1,0 +1,77 @@
+﻿OBJECT Codeunit 5407550 Webshop Import Error Mgt.
+{
+  OBJECT-PROPERTIES
+  {
+    Date=01.05.16;
+    Time=12:00:00;
+    Version List=FN9.02,BC,NAS;
+  }
+  PROPERTIES
+  {
+    OnRun=BEGIN
+            SendErrorMessage;
+          END;
+
+  }
+  CODE
+  {
+
+    PROCEDURE SendErrorMessage@66003();
+    VAR
+      NotificationTemplateHeader_LT@66013 : Record 5232610;
+      RecRef_L@66012 : RecordRef;
+      CommentLine_LTT@66011 : TEMPORARY Record 97;
+      WebshopDocumentHeader_LT@66010 : Record 5407560;
+      WebshopContact_LT@66009 : Record 5407568;
+      WebshopChannel_LT@66008 : Record 5407543;
+      SendErrorMessage_L@66007 : Boolean;
+    BEGIN
+      // Fehlerbenachrichtigung wenn Kontakt / oder Auftrag fehlerhaft sind.
+      WebshopChannel_LT.RESET;
+      WebshopChannel_LT.SETFILTER("Error Notification Order/Cont.",'<>%1','');
+      IF WebshopChannel_LT.FINDSET THEN BEGIN
+        REPEAT
+          // Prüfung Aufträge
+          CLEAR(SendErrorMessage_L);
+          WebshopDocumentHeader_LT.RESET;
+          WebshopDocumentHeader_LT.SETCURRENTKEY("Has Error","Error Notification sent",Skip,"Webshop Channel Code");
+          WebshopDocumentHeader_LT.SETRANGE("Has Error",TRUE);
+          WebshopDocumentHeader_LT.SETRANGE("Error Notification sent",FALSE);
+          WebshopDocumentHeader_LT.SETRANGE(Skip,FALSE);
+          WebshopDocumentHeader_LT.SETRANGE("Webshop Channel Code",WebshopChannel_LT.Code);
+          IF NOT WebshopDocumentHeader_LT.ISEMPTY THEN BEGIN
+            WebshopDocumentHeader_LT.MODIFYALL("Error Notification sent",TRUE);
+            SendErrorMessage_L :=TRUE;
+          END;
+
+          // Prüfung Kontakte
+          WebshopContact_LT.RESET;
+          WebshopContact_LT.SETCURRENTKEY("Has Error","Error Notification sent",Skip,"Webshop Channel Code");
+          WebshopContact_LT.SETRANGE("Has Error",TRUE);
+          WebshopContact_LT.SETRANGE("Error Notification sent",FALSE);
+          WebshopContact_LT.SETRANGE(Skip,FALSE);
+          WebshopContact_LT.SETRANGE("Webshop Channel Code",WebshopChannel_LT.Code);
+          IF NOT WebshopContact_LT.ISEMPTY THEN BEGIN
+            WebshopContact_LT.MODIFYALL("Error Notification sent",TRUE);
+            SendErrorMessage_L :=TRUE;
+          END;
+
+          IF SendErrorMessage_L THEN BEGIN
+            CLEAR(RecRef_L);
+            RecRef_L.GETTABLE(WebshopChannel_LT);
+            NotificationTemplateHeader_LT.SendNOT(WebshopChannel_LT."Error Notification Order/Cont.",RecRef_L,CommentLine_LTT);
+          END;
+        UNTIL WebshopChannel_LT.NEXT = 0;
+      END;
+    END;
+
+    BEGIN
+    {
+      Fashion BE.Commerce
+
+      TODO NotificationTemplateHeader_LT ist nicht in DEMO vorhanden!!!!
+    }
+    END.
+  }
+}
+

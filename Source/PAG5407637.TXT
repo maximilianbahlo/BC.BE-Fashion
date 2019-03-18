@@ -1,0 +1,277 @@
+﻿OBJECT Page 5407637 Master Data Companies
+{
+  OBJECT-PROPERTIES
+  {
+    Date=27.01.16;
+    Time=12:00:00;
+    Version List=FN,MDM4.0.6;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Stammdatenmandanten;
+               ENU=Master Data Companies];
+    SourceTable=Table5407632;
+    PageType=List;
+    OnInit=VAR
+             MasterDataMgt_LC@5407620 : Codeunit 5407620;
+           BEGIN
+             MasterDataMgt_LC.TestCompany();
+
+             //BEDAV-GH 17.07.15..
+             CurrDatabase_G := MasterDataMgt_LC.GetCurrDatabaseName;
+             EnableLinkedServer_G := FALSE;
+             ShowEnableServerAction_G := TRUE;
+             EnumNotAssignedCompanies_G := FALSE;
+             //..BEDAV-GH 17.07.15
+           END;
+
+    OnOpenPage=VAR
+                 MasterDataCompany_LT@1117300000 : Record 5407632;
+               BEGIN
+                 //BEDAV-GH 13.08.15..
+                 IF EnumNotAssignedCompanies_G THEN
+                   GetCompaniesNotAssigned;
+                 Editable_G := CurrPage.EDITABLE;
+                 IF CurrPage.LOOKUPMODE THEN
+                   Editable_G := FALSE;
+                 MasterDataCompany_LT.SETFILTER("Linked Server",'<>%1','');
+                 EnableLinkedServer_G := NOT MasterDataCompany_LT.ISEMPTY;
+                 //..BEDAV-GH 13.08.15
+               END;
+
+    OnClosePage=VAR
+                  MasterDataCompany_LT@5407620 : Record 5407632;
+                BEGIN
+                  CurrPage.SETSELECTIONFILTER(MasterDataCompany_LT);
+                  IF MasterDataCompany_LT.FINDSET(FALSE,FALSE) THEN
+                    REPEAT
+                      TmpMasterDataCompany_GTT.TRANSFERFIELDS(MasterDataCompany_LT);
+                      TmpMasterDataCompany_GTT.INSERT;
+                    UNTIL MasterDataCompany_LT.NEXT = 0;
+                END;
+
+    OnAfterGetRecord=BEGIN
+                       Editable_G := NOT "Master Data Company";
+
+                       //BEDAV-GH 17.07.15..
+                       IF NOT EnableLinkedServer_G AND ("Linked Server" <> '') THEN
+                         EnableLinkedServer_G := TRUE;
+                       //..BEDAV-GH 17.07.15
+
+                       //BEDAV-GH 01.09.15..
+                       HasRelations_G := "Relation Count" > 0;
+                       //..BEDAV-GH 01.09.15
+                     END;
+
+    OnNewRecord=BEGIN
+                  Editable_G := TRUE;
+                END;
+
+    OnInsertRecord=BEGIN
+                     //BEDAV-GH 20.07.15..
+                     IF EnumNotAssignedCompanies_G THEN
+                       GetCompaniesNotAssigned;
+                     //..BEDAV-GH 20.07.15
+                   END;
+
+    OnDeleteRecord=BEGIN
+                     //BEDAV-GH 20.07.15..
+                     IF EnumNotAssignedCompanies_G THEN BEGIN
+                       DELETE(TRUE);
+                       GetCompaniesNotAssigned;
+                       EXIT(FALSE);
+                     END;
+                     //..BEDAV-GH 20.07.15
+                   END;
+
+    OnAfterGetCurrRecord=BEGIN
+                           //BEDAV-GH 17.07.15..
+                           ShowEnableServerAction_G := NOT EnableLinkedServer_G;
+                           //..BEDAV-GH 17.07.15
+                         END;
+
+    ActionList=ACTIONS
+    {
+      { 1117300000;  ;ActionContainer;
+                      ActionContainerType=NewDocumentItems }
+      { 1117300001;1 ;Action    ;
+                      CaptionML=[DEU=Neuer Mandant (akt. DB);
+                                 ENU=New Company (curr. DB)];
+                      Promoted=Yes;
+                      Visible=EnumNotAssignedCompanies_G;
+                      Enabled=NotAssignedCompaniesExist_G;
+                      PromotedIsBig=Yes;
+                      Image=NewDocument;
+                      OnAction=VAR
+                                 MasterDataCompany_LT@1117300001 : Record 5407632;
+                               BEGIN
+                                 //BEDAV-GH 09.07.15..
+                                 GetCompaniesNotAssigned;
+                                 IF PAGE.RUNMODAL(PAGE::Companies,CompaniesNotAssigned_GT) = ACTION::LookupOK THEN BEGIN
+                                   MasterDataCompany_LT.INIT;
+                                   MasterDataCompany_LT.VALIDATE(Database,CurrDatabase_G);
+                                   MasterDataCompany_LT.Name := CompaniesNotAssigned_GT.Name;
+                                   MasterDataCompany_LT.TESTFIELD(Database);
+                                   MasterDataCompany_LT.TESTFIELD(Name);
+                                   MasterDataCompany_LT.INSERT(TRUE);
+                                   GetCompaniesNotAssigned;
+                                   CurrPage.UPDATE;
+                                 END;
+                                 //..BEDAV-GH 09.07.15
+                               END;
+                                }
+      { 1117300004;  ;ActionContainer;
+                      ActionContainerType=ActionItems }
+      { 64200   ;1   ;Action    ;
+                      Name=MenuItem_DeleteCompany;
+                      CaptionML=[DEU=Lösche Relationen;
+                                 ENU=Delete company settings];
+                      Promoted=Yes;
+                      Image=Delete;
+                      PromotedCategory=Process;
+                      OnAction=VAR
+                                 MasterDataRelationHead_LT@1117300000 : Record 5407625;
+                                 MasterDataMgt_LC@64200 : Codeunit 5407620;
+                                 Text001_L@1117300001 : TextConst 'DEU=Möchten Sie alle Relationen für %1 "%2" löschen?;ENU=Do You want to delete all relations for %1 "%2"?';
+                               BEGIN
+                                 //BEDAV-GH 05.08.2015..
+                                 IF CONFIRM(Text001_L,FALSE,MasterDataRelationHead_LT.FIELDCAPTION(Company),Name) THEN BEGIN
+                                   MasterDataRelationHead_LT.RESET;
+                                   MasterDataRelationHead_LT.SETRANGE("Linked Server","Linked Server");
+                                   MasterDataRelationHead_LT.SETRANGE(Database,Database);
+                                   MasterDataRelationHead_LT.SETRANGE(Company,Name);
+                                   MasterDataRelationHead_LT.DELETEALL(TRUE);
+                                 END;
+                                 //..BEDAV-GH 05.08.2015
+                               END;
+                                }
+      { 64201   ;1   ;Action    ;
+                      Name=MenuItem_CopyCompany;
+                      CaptionML=[DEU=Kopiere Relationen;
+                                 ENU=Copy company settings];
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=Copy;
+                      PromotedCategory=Process;
+                      OnAction=VAR
+                                 CopyCompany_LP@5407620 : Page 5407623;
+                               BEGIN
+                                 //BEDAV-GH 05.08.2015..
+                                 CopyCompany_LP.SetSource(Database,Name);
+                                 CopyCompany_LP.RUNMODAL;
+                                 //..BEDAV-GH 05.08.2015
+                               END;
+                                }
+      { 1117300003;1 ;Action    ;
+                      CaptionML=[DEU=Linked Server anzeigen;
+                                 ENU=Show Linked Server];
+                      Enabled=ShowEnableServerAction_G;
+                      Image=Server;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 //BEDAV-GH 17.07.15..
+                                 EnableLinkedServer_G := TRUE;
+                                 CurrPage.UPDATE;
+                                 //..BEDAV-GH 17.07.15
+                               END;
+                                }
+    }
+  }
+  CONTROLS
+  {
+    { 5407624;0;Container ;
+                ContainerType=ContentArea }
+
+    { 5407623;1;Group     ;
+                Editable=Editable_G;
+                GroupType=Repeater }
+
+    { 1117300002;2;Field  ;
+                SourceExpr="Linked Server";
+                Importance=Additional;
+                Visible=EnableLinkedServer_G;
+                Editable=FALSE }
+
+    { 5407622;2;Field     ;
+                SourceExpr=Database;
+                Enabled=Editable_G;
+                Editable=Editable_G }
+
+    { 5407621;2;Field     ;
+                SourceExpr=Name;
+                Enabled=Editable_G;
+                Editable=Editable_G;
+                Style=Strong;
+                StyleExpr="Master Data Company";
+                OnLookup=VAR
+                           MasterDataMgt_LC@1117300002 : Codeunit 5407620;
+                           Company_L@1117300000 : Text[50];
+                         BEGIN
+                           //BEDAV-GH 13.08.15..
+                           Company_L := MasterDataMgt_LC.LookUpCompany("Linked Server",Database,Name);
+                           IF CurrPage.EDITABLE AND (Company_L <> '') THEN
+                             VALIDATE(Name,Company_L);
+                           //..BEDAV-GH 13.08.15
+                         END;
+                          }
+
+    { 5407620;2;Field     ;
+                SourceExpr="Master Data Company";
+                Editable=FALSE }
+
+    { 1117300005;2;Field  ;
+                BlankZero=Yes;
+                SourceExpr="Relation Count";
+                StyleExpr=HasRelations_G }
+
+  }
+  CODE
+  {
+    VAR
+      TmpMasterDataCompany_GTT@5407620 : TEMPORARY Record 5407632;
+      CompaniesNotAssigned_GT@1117300002 : Record 2000000006;
+      Editable_G@5407621 : Boolean INDATASET;
+      EnableLinkedServer_G@1117300000 : Boolean;
+      ShowEnableServerAction_G@1117300001 : Boolean;
+      NotAssignedCompaniesExist_G@1117300004 : Boolean;
+      EnumNotAssignedCompanies_G@1117300003 : Boolean;
+      CurrDatabase_G@1117300005 : Text;
+      HasRelations_G@1117300007 : Boolean;
+
+    PROCEDURE GetMarkedCompanies@5407622(VAR TmpMasterDataCompany_PT@5407620 : Record 5407632);
+    BEGIN
+      IF TmpMasterDataCompany_GTT.FINDSET(FALSE,FALSE) THEN
+        REPEAT
+          TmpMasterDataCompany_PT.TRANSFERFIELDS(TmpMasterDataCompany_GTT);
+          TmpMasterDataCompany_PT.INSERT;
+        UNTIL TmpMasterDataCompany_GTT.NEXT = 0;
+    END;
+
+    LOCAL PROCEDURE GetCompaniesNotAssigned@1117300000();
+    VAR
+      MasterDataCompany_LT@1117300001 : Record 5407632;
+    BEGIN
+      //BEDAV-GH 20.07.15..
+      CompaniesNotAssigned_GT.RESET;
+      IF CompaniesNotAssigned_GT.FINDSET THEN BEGIN
+        MasterDataCompany_LT.RESET;
+        MasterDataCompany_LT.SETRANGE("Linked Server",'');
+        MasterDataCompany_LT.SETRANGE(Database,CurrDatabase_G);
+        REPEAT
+          MasterDataCompany_LT.SETRANGE(Name,CompaniesNotAssigned_GT.Name);
+          CompaniesNotAssigned_GT.MARK(MasterDataCompany_LT.ISEMPTY);
+        UNTIL CompaniesNotAssigned_GT.NEXT = 0;
+        CompaniesNotAssigned_GT.MARKEDONLY(TRUE);
+        NotAssignedCompaniesExist_G := NOT CompaniesNotAssigned_GT.ISEMPTY;
+      END;
+      //..BEDAV-GH 20.07.15
+    END;
+
+    BEGIN
+    {
+      BEDAV RK 28.05.2014 : TestCompany
+    }
+    END.
+  }
+}
+

@@ -1,0 +1,447 @@
+﻿OBJECT Page 5407624 Master Data Setup
+{
+  OBJECT-PROPERTIES
+  {
+    Date=27.01.16;
+    Time=12:00:00;
+    Version List=FN,MDM4.0.6;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Stammdateneinrichtung;
+               ENU=Master Data Setup];
+    InsertAllowed=No;
+    DeleteAllowed=No;
+    SourceTable=Table5407633;
+    RefreshOnActivate=Yes;
+    OnInit=BEGIN
+             MasterDataMgt_GC.TestCompany();
+           END;
+
+    OnOpenPage=VAR
+                 ActiveSession_LT@1117300000 : Record 2000000110;
+                 IdentityManagement_LC@1117300001 : Codeunit 9801;
+               BEGIN
+                 //BEDAV-GH 23.10.15..
+                 IF ActiveSession_LT.GET(SERVICEINSTANCEID,SESSIONID) THEN BEGIN
+                   ServerInstanceName_G := ActiveSession_LT."Server Instance Name";
+                   ServerComputerName_G := ActiveSession_LT."Server Computer Name";
+                   ClientType_G := FORMAT(ActiveSession_LT."Client Type");
+                   ClientComputerName_G := ActiveSession_LT."Client Computer Name";
+                 END;
+                 WinUserName_G := IdentityManagement_LC.UserName(SID);
+                 URL_G := GETURL(CLIENTTYPE::Current);
+                 //..BEDAV-GH 23.10.15
+               END;
+
+    OnAfterGetCurrRecord=BEGIN
+                           Server_G := ("Installed On Server" <> "Current Server");
+                           Database_G := ("Installed On Database" <> "Current Database");
+                           UserSID_G := ("MDM User SID Match" = "MDM User SID Match"::No);
+                           UserDBowner_G := ("MDM User Permissions" = 0);
+                           Trustworthy_G := ("Trustworthy On" = "Trustworthy On"::No);
+                           ResultsFromTrigger_G := ("Disallow Results From Triggers" = 0);
+                           OwnerSID_G := ("DB Owner SID Match" = "DB Owner SID Match"::No);
+                           Assembly_G := ("Assembly Status" = "Assembly Status"::Required);
+                           CLREnabled_G := ("CLR Enabled" = "CLR Enabled"::"Not Required");
+
+                           //BEDAV-GH 04.08.2015..
+                           CALCFIELDS("Current MDM Company","Enabled SQL Triggers");
+                           MDMActive_G := "Enabled SQL Triggers" > 1;
+                           WarnMDMNotActive_G := NOT MDMActive_G;
+                           //..BEDAV-GH 04.08.2015
+                         END;
+
+    ActionList=ACTIONS
+    {
+      { 5407641 ;    ;ActionContainer;
+                      ActionContainerType=ActionItems }
+      { 5407642 ;1   ;ActionGroup;
+                      CaptionML=[DEU=F&unktion;
+                                 ENU=F&unctions];
+                      Image=Action }
+      { 5407640 ;2   ;Action    ;
+                      Name=CheckMDM;
+                      CaptionML=[DEU=Prüfe MDM;
+                                 ENU=Check MDM];
+                      Promoted=Yes;
+                      Image=CheckRulesSyntax;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 MasterDataMgt_GC.CheckMasterDataSetup();
+                                 //BEDAV-GH 04.08.2015..
+                                 SELECTLATESTVERSION;
+                                 CurrPage.UPDATE;
+                                 //..BEDAV-GH 04.08.2015
+                               END;
+                                }
+      { 5407639 ;2   ;Action    ;
+                      Name=Enable;
+                      CaptionML=[DEU=Aktiviere das gesamte MDM-System;
+                                 ENU=Enable the complete MDM system];
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=Completed;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 MasterDataMgt_GC.EnableAllTrigger();
+                                 MasterDataMgt_GC.CreateTriggerInfo(TRUE);
+                                 //BEDAV-GH 04.08.2015..
+                                 SELECTLATESTVERSION;
+                                 CurrPage.UPDATE;
+                                 //..BEDAV-GH 04.08.2015
+                               END;
+                                }
+      { 5407638 ;2   ;Action    ;
+                      Name=Disable;
+                      CaptionML=[DEU=Deaktiviere das gesamte MDM-System;
+                                 ENU=Disable the complete MDM system];
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=Reject;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 MasterDataMgt_GC.DisableAllTrigger();
+                                 MasterDataMgt_GC.CreateTriggerInfo(TRUE);
+                                 //BEDAV-GH 04.08.2015..
+                                 SELECTLATESTVERSION;
+                                 CurrPage.UPDATE;
+                                 //..BEDAV-GH 04.08.2015
+                               END;
+                                }
+      { 1117300000;2 ;Action    ;
+                      Name=SqlTriggerControl;
+                      CaptionML=[DEU=SQL-Trigger-Kontrolle;
+                                 ENU=SQL Trigger Control];
+                      RunObject=Page 5407639;
+                      Image=CheckList;
+                      PromotedCategory=Process }
+      { 1117300006;1 ;ActionGroup;
+                      CaptionML=[DEU=Installation;
+                                 ENU=Installation] }
+      { 1117300005;2 ;Action    ;
+                      CaptionML=[DEU=SQL-Installationsskript exportieren;
+                                 ENU=Export SQL Installation Script];
+                      Image=ExportFile;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 ExportSqlScriptText('');
+                               END;
+                                }
+      { 1117300007;2 ;Action    ;
+                      CaptionML=[DEU=SQL-Installation;
+                                 ENU=SQL Installation];
+                      RunObject=Page 5407647;
+                      Image=Components;
+                      PromotedCategory=Process;
+                      RunPageMode=View }
+      { 1117300008;2 ;Action    ;
+                      CaptionML=[DEU=SQL-Trigger und -Funktionen entfernen;
+                                 ENU=Remove SQL triggers and functions];
+                      Image=DeleteExpiredComponents;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 //BEDAV-GH 04.08.15..
+                                 MasterDataMgt_GC.RemoveMDMSqlObjects;
+                                 SELECTLATESTVERSION;
+                                 CurrPage.UPDATE
+                                 //..BEDAV-GH 04.08.15
+                               END;
+                                }
+      { 64202   ;1   ;ActionGroup;
+                      CaptionML=[DEU=Import/Export;
+                                 ENU=Import/Export] }
+      { 64201   ;2   ;Action    ;
+                      Name=Master Data Import/Export;
+                      CaptionML=[DEU=Stammdaten Import/Export;
+                                 ENG=Master Data Import/Export];
+                      RunObject=XMLport 5407620;
+                      Image=ImportExport;
+                      PromotedCategory=Category6 }
+      { 1117300001;  ;ActionContainer;
+                      ActionContainerType=RelatedInformation }
+      { 1117300002;1 ;ActionGroup;
+                      CaptionML=[DEU=Information;
+                                 ENU=Information] }
+      { 1117300003;2 ;Action    ;
+                      CaptionML=[DEU=MDM-Trace;
+                                 ENU=MDM Trace];
+                      RunObject=Page 5407646;
+                      Image=Log }
+    }
+  }
+  CONTROLS
+  {
+    { 5407637;0;Container ;
+                ContainerType=ContentArea }
+
+    { 5407636;1;Group     ;
+                CaptionML=[DEU=Allgemein;
+                           ENU=General];
+                GroupType=Group }
+
+    { 1117300009;2;Group  ;
+                CaptionML=[DEU=MDM-Konfiguration;
+                           ENU=MDM Configuration];
+                GroupType=Group }
+
+    { 1117300010;3;Group  ;
+                Editable=FALSE;
+                GroupType=Group }
+
+    { 5407632;4;Field     ;
+                Lookup=No;
+                DrillDown=No;
+                AssistEdit=No;
+                SourceExpr="Installed On Server";
+                Importance=Promoted;
+                Style=Attention;
+                StyleExpr=Server_G }
+
+    { 5407631;4;Field     ;
+                Lookup=No;
+                DrillDown=No;
+                AssistEdit=No;
+                SourceExpr="Installed On Database";
+                Importance=Promoted;
+                Style=Attention;
+                StyleExpr=Database_G }
+
+    { 5407630;4;Field     ;
+                Lookup=No;
+                DrillDown=No;
+                AssistEdit=No;
+                SourceExpr="Installed On Company";
+                Importance=Promoted }
+
+    { 5407622;4;Field     ;
+                SourceExpr=Version }
+
+    { 1117300011;3;Group  ;
+                GroupType=Group }
+
+    { 5407635;4;Field     ;
+                SourceExpr="MDM User";
+                Importance=Promoted }
+
+    { 5407634;4;Field     ;
+                SourceExpr=Language }
+
+    { 1117300004;4;Field  ;
+                SourceExpr=Debug;
+                Importance=Additional }
+
+    { 5407633;2;Group     ;
+                CaptionML=[DEU=Aktuelle Umgebung;
+                           ENU=Current Environment];
+                Editable=FALSE;
+                GroupType=Group }
+
+    { 5407629;3;Field     ;
+                Lookup=No;
+                DrillDown=No;
+                AssistEdit=No;
+                SourceExpr="Current Server" }
+
+    { 1117300012;3;Field  ;
+                SourceExpr="Current Instance";
+                Importance=Additional;
+                Visible=FALSE }
+
+    { 1117300013;3;Field  ;
+                SourceExpr="Current SPID";
+                Importance=Additional }
+
+    { 1117300014;3;Field  ;
+                SourceExpr="Current Login Name";
+                Importance=Additional }
+
+    { 5407628;3;Field     ;
+                Lookup=No;
+                DrillDown=No;
+                AssistEdit=No;
+                SourceExpr="Current Database" }
+
+    { 5407627;3;Field     ;
+                CaptionML=[DEU=Aktueller Stammdatenmandant;
+                           ENU=Current MDM Company];
+                SourceExpr=FORMAT("Current MDM Company") }
+
+    { 70807;3  ;Field     ;
+                Lookup=No;
+                DrillDown=No;
+                AssistEdit=No;
+                SourceExpr="MDM User SID Match";
+                Style=Attention;
+                StyleExpr=UserSID_G }
+
+    { 5407624;3;Field     ;
+                Lookup=No;
+                DrillDown=No;
+                AssistEdit=No;
+                SourceExpr="DB Owner SID Match";
+                Style=Attention;
+                StyleExpr=OwnerSID_G }
+
+    { 5407623;3;Field     ;
+                Lookup=No;
+                DrillDown=No;
+                AssistEdit=No;
+                SourceExpr="MDM User Permissions";
+                Style=Attention;
+                StyleExpr=OwnerSID_G }
+
+    { 5407626;3;Field     ;
+                Lookup=No;
+                DrillDown=No;
+                AssistEdit=No;
+                SourceExpr="Trustworthy On";
+                Style=Attention;
+                StyleExpr=Trustworthy_G }
+
+    { 5407625;3;Field     ;
+                Lookup=No;
+                DrillDown=No;
+                AssistEdit=No;
+                SourceExpr="Disallow Results From Triggers";
+                Style=Attention;
+                StyleExpr=ResultsFromTrigger_G }
+
+    { 5407621;3;Field     ;
+                SourceExpr="Assembly Status";
+                Style=Attention;
+                StyleExpr=Assembly_G }
+
+    { 5407620;3;Field     ;
+                SourceExpr="CLR Enabled" }
+
+    { 64200;3  ;Field     ;
+                CaptionML=[DEU=MDM Aktiviert;
+                           ENU=MDM Active];
+                SourceExpr=FORMAT(MDMActive_G);
+                Style=Unfavorable;
+                StyleExpr=WarnMDMNotActive_G }
+
+    { 1117300018;1;Group  ;
+                CaptionML=[DEU=Aktuelle Servicetier-Session;
+                           ENU=Active Service Tier Session];
+                Editable=FALSE;
+                GroupType=Group }
+
+    { 1117300030;2;Group  ;
+                GroupType=Group }
+
+    { 1117300017;3;Field  ;
+                CaptionML=[DEU=Serviceinstanz-ID;
+                           ENU=Server Instance ID];
+                SourceExpr=SERVICEINSTANCEID;
+                Importance=Additional;
+                Editable=FALSE }
+
+    { 1117300026;3;Field  ;
+                CaptionML=[DEU=Serviceinstanz-Name;
+                           ENU=Server Instance Name];
+                SourceExpr=ServerInstanceName_G;
+                Importance=Promoted;
+                Editable=FALSE }
+
+    { 1117300027;3;Field  ;
+                CaptionML=[DEU=Serviceinstanz-Computername;
+                           ENU=Server Computer Name];
+                SourceExpr=ServerComputerName_G;
+                Importance=Promoted;
+                Editable=FALSE }
+
+    { 1117300029;3;Field  ;
+                CaptionML=[DEU=URL;
+                           ENU=URL];
+                SourceExpr=URL_G;
+                Importance=Additional;
+                Editable=FALSE }
+
+    { 1117300024;3;Field  ;
+                CaptionML=[DEU=Art des Client-Computer;
+                           ENU=Client Type];
+                SourceExpr=ClientType_G;
+                Importance=Additional;
+                Editable=FALSE }
+
+    { 1117300025;3;Field  ;
+                CaptionML=[DEU=Client-Computername;
+                           ENU=Client Computer Name];
+                SourceExpr=ClientComputerName_G;
+                Importance=Additional;
+                Editable=FALSE }
+
+    { 1117300031;2;Group  ;
+                GroupType=Group }
+
+    { 1117300020;3;Field  ;
+                CaptionML=[DEU=Tenant-ID;
+                           ENU=Tenant ID];
+                SourceExpr=TENANTID;
+                Importance=Additional;
+                Editable=FALSE }
+
+    { 1117300019;3;Field  ;
+                CaptionML=[DEU=Session-ID;
+                           ENU=Session ID];
+                SourceExpr=SESSIONID;
+                Importance=Additional;
+                Editable=FALSE }
+
+    { 1117300021;3;Field  ;
+                CaptionML=[DEU=SID (Windows);
+                           ENU=SID];
+                SourceExpr=SID;
+                Importance=Additional;
+                Editable=FALSE }
+
+    { 1117300028;3;Field  ;
+                CaptionML=[DEU=Benutzername (Windows);
+                           ENU=User Name (Windows)];
+                SourceExpr=WinUserName_G;
+                Editable=FALSE }
+
+    { 1117300022;3;Field  ;
+                CaptionML=[DEU=User-SID (NAV);
+                           ENU=User SID (NAV)];
+                SourceExpr=USERSECURITYID;
+                Importance=Additional;
+                Editable=FALSE }
+
+    { 1117300023;3;Field  ;
+                CaptionML=[DEU=User-ID (NAV);
+                           ENU=User ID (NAV)];
+                SourceExpr=USERID;
+                Importance=Promoted;
+                Editable=FALSE }
+
+  }
+  CODE
+  {
+    VAR
+      MasterDataMgt_GC@5407620 : Codeunit 5407620;
+      Server_G@5407629 : Boolean INDATASET;
+      Database_G@5407628 : Boolean INDATASET;
+      UserSID_G@5407627 : Boolean INDATASET;
+      UserDBowner_G@5407626 : Boolean INDATASET;
+      Trustworthy_G@5407625 : Boolean INDATASET;
+      ResultsFromTrigger_G@5407624 : Boolean INDATASET;
+      OwnerSID_G@5407623 : Boolean INDATASET;
+      Assembly_G@5407622 : Boolean;
+      CLREnabled_G@5407621 : Boolean;
+      MDMActive_G@64200 : Boolean;
+      WarnMDMNotActive_G@64201 : Boolean;
+      ServerInstanceName_G@1117300000 : Text;
+      ServerComputerName_G@1117300001 : Text;
+      ClientType_G@1117300002 : Text;
+      ClientComputerName_G@1117300003 : Text;
+      WinUserName_G@1117300004 : Text;
+      URL_G@1117300005 : Text;
+
+    BEGIN
+    END.
+  }
+}
+

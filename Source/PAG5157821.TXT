@@ -1,0 +1,224 @@
+﻿OBJECT Page 5157821 Accounting Rules
+{
+  OBJECT-PROPERTIES
+  {
+    Date=24.11.17;
+    Time=12:00:00;
+    Version List=OPP11.00;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Kontierungsregeln;
+               ENU=Accounting Rules];
+    SourceTable=Table5157811;
+    SourceTableView=SORTING(No.)
+                    WHERE(Field No.=FILTER(<>42));
+    PageType=List;
+    CardPageID=Accounting Rule;
+    OnAfterGetRecord=BEGIN
+                       CalcTotals;
+                     END;
+
+    OnAfterGetCurrRecord=BEGIN
+                           CalcTotals;
+                         END;
+
+    ActionList=ACTIONS
+    {
+      { 5157805 ;    ;ActionContainer;
+                      ActionContainerType=ActionItems }
+      { 5157806 ;1   ;ActionGroup }
+      { 5157807 ;2   ;Action    ;
+                      ShortCutKey=Ctrl+F7;
+                      CaptionML=[DEU=Erw. Kontierungsregeln;
+                                 ENU=Adv. Accounting Rules];
+                      RunObject=Page 5157996;
+                      RunPageView=SORTING(No.,Line No.)
+                                  ORDER(Ascending);
+                      RunPageLink=No.=FIELD(No.);
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=GetLines;
+                      PromotedCategory=Process }
+      { 5157813 ;2   ;Action    ;
+                      CaptionML=[DEU=Eigene Feldwerte einrichten;
+                                 ENU=Setup Own Field Values];
+                      RunObject=Page 5157966;
+                      RunPageView=SORTING(No.,Field No.);
+                      RunPageLink=No.=FIELD(No.);
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=SelectField;
+                      PromotedCategory=Process }
+    }
+  }
+  CONTROLS
+  {
+    { 5157817;0;Container ;
+                ContainerType=ContentArea }
+
+    { 5157816;1;Group     ;
+                GroupType=Repeater;
+                FreezeColumnID=Import to Account No. }
+
+    { 5157815;2;Field     ;
+                SourceExpr=Catchword }
+
+    { 5157814;2;Field     ;
+                SourceExpr="Catchword 2" }
+
+    { 5157823;2;Field     ;
+                SourceExpr="Import to Account Type";
+                Visible=FALSE }
+
+    { 5157822;2;Field     ;
+                SourceExpr="Import to Account No.";
+                Visible=FALSE }
+
+    { 5157821;2;Field     ;
+                SourceExpr="Pmt. Import Interface Code" }
+
+    { 5157820;2;Field     ;
+                SourceExpr="Document Type" }
+
+    { 5157819;2;Field     ;
+                SourceExpr="Account Type" }
+
+    { 5157818;2;Field     ;
+                SourceExpr="Account No." }
+
+    { 5157812;2;Field     ;
+                SourceExpr="Posting Description";
+                OnAssistEdit=BEGIN
+                               OPplusSetup.ShowPmtImpPurposeText;
+                             END;
+                              }
+
+    { 5157810;2;Field     ;
+                SourceExpr="Shortcut Dimension 1 Code" }
+
+    { 5157803;2;Field     ;
+                SourceExpr="Shortcut Dimension 2 Code" }
+
+    { 5157804;2;Field     ;
+                SourceExpr="Document Type 2nd Line" }
+
+    { 5157824;2;Field     ;
+                SourceExpr="Account Type 2nd Line" }
+
+    { 5157825;2;Field     ;
+                SourceExpr="Account No. 2nd Line" }
+
+    { 5157802;2;Field     ;
+                SourceExpr="Posting Description 2nd Line";
+                OnAssistEdit=BEGIN
+                               OPplusSetup.ShowPmtImpPurposeText;
+                             END;
+                              }
+
+    { 5157826;2;Field     ;
+                SourceExpr="Amount 2nd Line" }
+
+    { 5157828;2;Field     ;
+                SourceExpr="Shortcut Dim. 1 Code 2nd Line" }
+
+    { 5157827;2;Field     ;
+                SourceExpr="Shortcut Dim. 2 Code 2nd Line" }
+
+    { 5157808;2;Field     ;
+                CaptionML=[DEU=Zuletzt benutzt am;
+                           ENU=Last Date Used];
+                SourceExpr=LastDateUsed;
+                Editable=FALSE;
+                OnDrillDown=VAR
+                              PmtImportLine@5157802 : Record 5157809;
+                              PmtImportLineArchive@5157803 : Record 5157824;
+                            BEGIN
+                              CalcTotals;
+                              PmtImportLine.SETCURRENTKEY("Accounting Rule No.");
+                              PmtImportLineArchive.SETCURRENTKEY("Accounting Rule No.");
+                              PmtImportLine.SETRANGE("Accounting Rule No.","No.");
+                              PmtImportLineArchive.SETRANGE("Accounting Rule No.","No.");
+                              IF "Last Date Used (in Archive)" > "Last Date Used" THEN
+                                PAGE.RUNMODAL(0,PmtImportLineArchive)
+                              ELSE
+                                PAGE.RUNMODAL(0,PmtImportLine);
+                            END;
+                             }
+
+    { 5157809;2;Field     ;
+                CaptionML=[DEU=Anzahl benutzt;
+                           ENU=Quantity Used];
+                BlankZero=Yes;
+                SourceExpr=QtyUsed;
+                Editable=FALSE;
+                OnDrillDown=VAR
+                              PmtImportLine@5157803 : Record 5157809;
+                              PmtImportLineArchive@5157802 : Record 5157824;
+                            BEGIN
+                              CalcTotals;
+                              PmtImportLine.SETCURRENTKEY("Accounting Rule No.");
+                              PmtImportLineArchive.SETCURRENTKEY("Accounting Rule No.");
+                              PmtImportLine.SETRANGE("Accounting Rule No.","No.");
+                              PmtImportLineArchive.SETRANGE("Accounting Rule No.","No.");
+                              IF "Quantity Used (in Archive)" > "Quantity Used" THEN
+                                PAGE.RUNMODAL(0,PmtImportLineArchive)
+                              ELSE
+                                PAGE.RUNMODAL(0,PmtImportLine);
+                            END;
+                             }
+
+    { 5157811;2;Field     ;
+                SourceExpr="No. of Adv. Accounting Rules";
+                Visible=False }
+
+    { 5157831;0;Container ;
+                ContainerType=FactBoxArea }
+
+    { 5157830;1;Part      ;
+                Visible=FALSE;
+                PartType=System;
+                SystemPartID=RecordLinks }
+
+    { 5157829;1;Part      ;
+                Visible=FALSE;
+                PartType=System;
+                SystemPartID=Notes }
+
+  }
+  CODE
+  {
+    VAR
+      OPplusSetup@5157802 : Record 5157802;
+      LastDateUsed@5157803 : Date;
+      QtyUsed@5157804 : Integer;
+
+    LOCAL PROCEDURE CalcTotals@5157802();
+    BEGIN
+      CLEAR(QtyUsed);
+      CLEAR(LastDateUsed);
+      IF "No." = 0 THEN
+        EXIT;
+      CALCFIELDS("Last Date Used","Quantity Used","Last Date Used (in Archive)","Quantity Used (in Archive)");
+      QtyUsed := "Quantity Used" + "Quantity Used (in Archive)";
+      IF "Last Date Used" > LastDateUsed THEN
+        LastDateUsed := "Last Date Used";
+      IF "Last Date Used (in Archive)" > LastDateUsed THEN
+        LastDateUsed := "Last Date Used (in Archive)";
+    END;
+
+    BEGIN
+    {
+      -----------------------------------------------------
+      (c) gbedv, OPplus, All rights reserved
+
+      No.  Date       changed
+      -----------------------------------------------------
+      EA   01.11.08   Extended Application
+                      - Object created
+      -----------------------------------------------------
+    }
+    END.
+  }
+}
+

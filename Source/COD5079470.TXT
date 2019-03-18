@@ -1,0 +1,944 @@
+﻿OBJECT Codeunit 5079470 OUT INVRPT Mgt.
+{
+  OBJECT-PROPERTIES
+  {
+    Date=24.09.17;
+    Time=12:00:00;
+    Version List=FN10.05,EDI;
+  }
+  PROPERTIES
+  {
+    OnRun=VAR
+            EDIMgt_LC@5079200 : Codeunit 5079459;
+            OUTINVRPTHeader_LT@1117300000 : Record 5079467;
+          BEGIN
+            EDIMgt_LC.StartEdiProcessMgt(DATABASE::"OUT INVRPT Header",'',0,FALSE,HideDialog_G);
+          END;
+
+  }
+  CODE
+  {
+    VAR
+      OUTINVRPTHeaderTemp_GT@1117300000 : TEMPORARY Record 5079467;
+      HideDialog_G@5079200 : Boolean;
+      ExportEntryNo_G@5079201 : Integer;
+
+    PROCEDURE ExportGlobalTempRecToFile@1117300003(SummarizedExport_P@5079212 : Boolean);
+    VAR
+      EDISetup_LT@5079205 : Record 5079440;
+      OUTINVRPTLine_LT@5079203 : Record 5079468;
+      OUTINVRPTHeader_LT@5079201 : Record 5079467;
+      OUTINVRPTHeader2_LT@5079204 : Record 5079467;
+      EDIEventJournal_LT@5079202 : Record 5079487;
+      GLN_LTT@5079200 : TEMPORARY Record 5407701;
+      EDIExportHandler_LT@5079218 : Record 5407710;
+      EDIExportEntry_LT@5079213 : Record 5407709;
+      DialogMgt_LC@5079220 : Codeunit 5232540;
+      EDIExportMgt_LC@5079217 : Codeunit 5407707;
+      EDIMgt_LC@5079206 : Codeunit 5079459;
+      File_L@1117300002 : File;
+      RecRef_LTR@1117300007 : RecordRef;
+      FieldRef_LFR@1117300009 : FieldRef;
+      Text001_L@1117300012 : TextConst 'DEU=Datei bereits vorhanden;ENU=File already exists';
+      Text002_L@1117300016 : TextConst 'DEU=Exportiere in Datei;ENU=Exporting to file';
+      FileDate_L@1117300021 : Date;
+      FileTime_L@1117300022 : Time;
+      FileName_L@5079210 : Text;
+      Line_L@5079209 : Text;
+      ConstSeparator_L@5079208 : Text;
+      TempFileName_L@5079207 : Text;
+      LastFieldNo_L@5079211 : Integer;
+      FileCreated_L@5079215 : Boolean;
+    BEGIN
+      IF OUTINVRPTHeaderTemp_GT.ISEMPTY THEN
+        EXIT;
+
+      EDISetup_LT.GET;
+      EDISetup_LT.TESTFIELD(Separator);
+      ConstSeparator_L := EDISetup_LT.Separator;
+
+      OUTINVRPTHeaderTemp_GT.RESET;
+      OUTINVRPTHeaderTemp_GT.SETCURRENTKEY("ID Receiver");
+      IF OUTINVRPTHeaderTemp_GT.FINDSET(TRUE,FALSE) THEN BEGIN
+        REPEAT
+          IF (NOT GLN_LTT.GET(OUTINVRPTHeaderTemp_GT."ID Receiver")) OR
+             (NOT SummarizedExport_P)
+          THEN BEGIN
+            EDIMgt_LC.CopyTempFile2File(File_L,FileName_L,TempFileName_L,EDIEventJournal_LT,EDIEventJournal_LT."Document Type"::"OUT INVRPT",FileCreated_L);
+
+            IF NOT EDIMgt_LC.CheckCreateFile(FileName_L,TempFileName_L,OUTINVRPTHeaderTemp_GT."Message Name",OUTINVRPTHeaderTemp_GT."ID Receiver",OUTINVRPTHeaderTemp_GT."No.",
+                                             EDIEventJournal_LT."Document Type"::"OUT INVRPT",File_L,FileCreated_L,FileDate_L,FileTime_L,EDIEventJournal_LT)
+            THEN
+              EXIT;
+
+            // Datei Kopfsatz
+            RecRef_LTR.GETTABLE(OUTINVRPTHeaderTemp_GT);
+            LastFieldNo_L := OUTINVRPTHeaderTemp_GT.FIELDNO("ID Sender");
+            IF EDIMgt_LC.CreateLine(RecRef_LTR,Line_L,OUTINVRPTHeaderTemp_GT.FIELDNO("Record Key"),LastFieldNo_L,ConstSeparator_L,TRUE,FALSE) THEN
+              File_L.WRITE(Line_L);
+
+            IF SummarizedExport_P THEN BEGIN      //beterna DAN 18.09.17
+              GLN_LTT.INIT;
+              GLN_LTT.GLN := OUTINVRPTHeaderTemp_GT."ID Receiver";
+              GLN_LTT.INSERT;
+            END;                                  //beterna DAN 18.09.17
+          END;
+
+          // Kopfsatz des Beleges
+          RecRef_LTR.GETTABLE(OUTINVRPTHeaderTemp_GT);
+          LastFieldNo_L := EDIMgt_LC.GetLastFieldNo(OUTINVRPTHeaderTemp_GT);
+          IF EDIMgt_LC.CreateLine(RecRef_LTR,Line_L,OUTINVRPTHeaderTemp_GT.FIELDNO("Record Key 2"),LastFieldNo_L,ConstSeparator_L,FALSE,FALSE) THEN
+            File_L.WRITE(Line_L);
+
+          // Positionsdaten
+          OUTINVRPTLine_LT.RESET;
+          OUTINVRPTLine_LT.SETRANGE("Document No.",OUTINVRPTHeaderTemp_GT."No.");
+          IF OUTINVRPTLine_LT.FINDSET THEN BEGIN
+            LastFieldNo_L := EDIMgt_LC.GetLastFieldNo(OUTINVRPTLine_LT);
+            IF NOT HideDialog_G THEN
+              DialogMgt_LC.OpenDialog(OUTINVRPTLine_LT.COUNT,Text002_L);
+            REPEAT
+              RecRef_LTR.GETTABLE(OUTINVRPTLine_LT);
+              IF EDIMgt_LC.CreateLine(RecRef_LTR,Line_L,OUTINVRPTLine_LT.FIELDNO("Record Key"),LastFieldNo_L,ConstSeparator_L,FALSE,TRUE) THEN
+                File_L.WRITE(Line_L);
+              IF NOT HideDialog_G THEN
+                DialogMgt_LC.UpdateDialog(0);
+            UNTIL OUTINVRPTLine_LT.NEXT = 0;
+            IF NOT HideDialog_G THEN
+              DialogMgt_LC.CloseDialog();
+          END;
+
+          OUTINVRPTHeader_LT.GET(OUTINVRPTHeaderTemp_GT."No.");
+          OUTINVRPTHeader_LT."File created" := TRUE;
+          OUTINVRPTHeader_LT."File Creation Date" := FileDate_L;
+          OUTINVRPTHeader_LT."File Creation Time" := FileTime_L;
+          OUTINVRPTHeader_LT."File Name" := FileName_L;
+          OUTINVRPTHeader_LT."Event No." := EDIEventJournal_LT."Event No.";
+          OUTINVRPTHeader_LT.MODIFY;
+
+          EDIExportEntry_LT.RESET;
+          EDIExportEntry_LT.SETRANGE("OUT Document No.",OUTINVRPTHeaderTemp_GT."No.");
+          IF NOT EDIExportEntry_LT.ISEMPTY THEN
+            EDIExportEntry_LT.MODIFYALL("OUT Document Exported",TRUE);
+
+          OUTINVRPTHeader2_LT.RESET;
+          OUTINVRPTHeader2_LT.SETFILTER("No.",'<>%1',OUTINVRPTHeader_LT."No.");
+          OUTINVRPTHeader2_LT.SETRANGE("Export Entry No.",OUTINVRPTHeader_LT."Export Entry No.");
+          OUTINVRPTHeader2_LT.SETRANGE("File created",FALSE);
+          IF OUTINVRPTHeader2_LT.ISEMPTY THEN BEGIN
+            EDIExportMgt_LC.UpdateStatusEdiExportHandler(OUTINVRPTHeader_LT."Export Entry No.",EDIExportHandler_LT.Status::Processed);
+          END;
+
+        UNTIL OUTINVRPTHeaderTemp_GT.NEXT = 0;
+      END;
+
+      EDIMgt_LC.CopyTempFile2File(File_L,FileName_L,TempFileName_L,EDIEventJournal_LT,EDIEventJournal_LT."Document Type"::"OUT INVRPT",FileCreated_L);
+    END;
+
+    PROCEDURE AddINVRPTToGlobalTempRec@1117300006(OUTINVRPTHeader_PT@1117300000 : Record 5079467);
+    VAR
+      OUTINVRPTHeader_LT@1117300001 : Record 5079467;
+      EDIExportHandler_LT@5079200 : Record 5407710;
+    BEGIN
+      IF NOT OUTINVRPTHeader_LT.GET(OUTINVRPTHeader_PT."No.") THEN
+        EXIT;
+
+      OUTINVRPTHeader_LT.TESTFIELD("File created",FALSE);
+
+      EDIExportHandler_LT.GET(OUTINVRPTHeader_LT."Export Entry No.");
+      EDIExportHandler_LT.TESTFIELD(Status,EDIExportHandler_LT.Status::Export);
+
+      OUTINVRPTHeaderTemp_GT.INIT;
+      OUTINVRPTHeaderTemp_GT.TRANSFERFIELDS(OUTINVRPTHeader_LT);
+      OUTINVRPTHeaderTemp_GT.INSERT;
+    END;
+
+    PROCEDURE "---CreateEntry---"@71503();
+    BEGIN
+    END;
+
+    PROCEDURE CreateOutInvrptEntryTransferFromItemLedgerEntry@5079203(ItemLedgerEntry_PT@5079203 : Record 32);
+    VAR
+      EDIExportEntry_LT@71501 : Record 5407709;
+      Item_LT@71506 : Record 27;
+      Vendor_LT@72300 : Record 23;
+      VATPostingSetup_LT@72301 : Record 325;
+      EDIPartner_LT@5079200 : Record 5407700;
+      Location_LT@5079201 : Record 14;
+      TransferShipmentHeader_LT@5079202 : Record 5744;
+      EDIMgt_LC@71504 : Codeunit 5079459;
+      ConsignmentMgt_LC@72303 : Codeunit 5407705;
+      EDIPartnerMgt_LC@5079204 : Codeunit 5407709;
+      NextEntryNo_L@71503 : Integer;
+      VatFactor_L@72302 : Decimal;
+    BEGIN
+      // BEDAV CZ 22.02.16 ...
+      WITH ItemLedgerEntry_PT DO BEGIN
+        // Prüfung ob überhaupt ein INVRPT Posten erstellt werden soll..............
+        IF NOT CheckIfOutInvrptEntryTransferShouldBeCreateFromItemLedgerEntry(ItemLedgerEntry_PT,ItemLedgerEntry_PT."Item No.",ItemLedgerEntry_PT."Location Code") THEN
+          EXIT;
+
+        EDIExportEntry_LT.RESET;
+        IF EDIExportEntry_LT.FINDLAST THEN
+          NextEntryNo_L := EDIExportEntry_LT."Entry No." + 1
+        ELSE
+          NextEntryNo_L := 1;
+
+        EDIExportEntry_LT.RESET;
+        EDIExportEntry_LT.INIT;
+        EDIExportEntry_LT."Entry No." := NextEntryNo_L;
+        EDIExportEntry_LT."EDI Export Entry Type" := EDIExportEntry_LT."EDI Export Entry Type"::"OUT INVRPT";
+        EDIExportEntry_LT."OUT INVRPT Type" := EDIExportEntry_LT."OUT INVRPT Type"::Transfer;
+        EDIExportEntry_LT."Source Type" := DATABASE::"Value Entry";
+        EDIExportEntry_LT."Item Ledger Entry Type" := ItemLedgerEntry_PT."Entry Type";
+        EDIExportEntry_LT."Item No." := ItemLedgerEntry_PT."Item No.";
+        EDIExportEntry_LT."Vendor Item No." := ItemLedgerEntry_PT."Vendor Item No.";
+        EDIExportEntry_LT."Variant Code" := ItemLedgerEntry_PT."Variant Code";
+        EDIExportEntry_LT.EAN := ItemLedgerEntry_PT."EAN-Code";
+        EDIExportEntry_LT."Size Run" := ItemLedgerEntry_PT."Size Run";
+        EDIExportEntry_LT.Size := ItemLedgerEntry_PT.Size;
+        EDIExportEntry_LT.Colour := ItemLedgerEntry_PT.Colour;
+        EDIExportEntry_LT.Division := ItemLedgerEntry_PT.Division;
+        EDIExportEntry_LT."Main Waregroup" := ItemLedgerEntry_PT."Main Waregroup";
+        EDIExportEntry_LT."Item Category Code" := ItemLedgerEntry_PT."Item Category Code";
+
+        IF NOT Item_LT.GET(ItemLedgerEntry_PT."Item No.") THEN
+          EXIT;
+
+        EDIExportEntry_LT."Vendor No." := Item_LT."Vendor No.";
+        EDIExportEntry_LT.Brand := Item_LT.Brand;
+        EDIExportEntry_LT."EDI Partner Code" := EDIPartnerMgt_LC.GetEdiPartnerCode(Item_LT."Vendor No.",1);
+
+        EDIPartner_LT.GET(EDIExportEntry_LT."EDI Partner Code");
+        EDIExportEntry_LT."OUT INVRPT Document Type" := EDIPartner_LT."OUT INVRPT Tr. Document Type";
+
+        EDIExportEntry_LT."Posting Date" := ItemLedgerEntry_PT."Posting Date";
+        EDIExportEntry_LT."Document No." := ItemLedgerEntry_PT."Document No.";
+        EDIExportEntry_LT."Location Code" := ItemLedgerEntry_PT."Location Code";
+        EDIExportEntry_LT."Item Ledger Entry No." := ItemLedgerEntry_PT."Entry No.";
+        EDIExportEntry_LT.Quantity := ItemLedgerEntry_PT.Quantity;
+
+        EDIExportEntry_LT."Retail Consigment Type" := ItemLedgerEntry_PT."Retail Consigment Type";
+
+        EDIExportEntry_LT."Phys. Inventory" := ItemLedgerEntry_PT."Phys. Inventory";
+
+        EDIExportEntry_LT."Transfer-from Code" := ItemLedgerEntry_PT."Location Code";
+        EDIExportEntry_LT."Transfer-to Code" := ItemLedgerEntry_PT."Equation Location Code";
+
+        // Prüfen, ob OUT INVRPT auch für Transitläger zu erstellen sind
+        // Diese Möglichkeit geht nur, wenn Umlagerungsaufträge verwendet werden
+        Location_LT.GET(ItemLedgerEntry_PT."Equation Location Code");
+        IF Location_LT."Use As In-Transit" THEN BEGIN
+          IF NOT EDIPartner_LT."Create OUT INVRPT from Transit" AND
+             TransferShipmentHeader_LT.GET(ItemLedgerEntry_PT."Document No.")
+          THEN BEGIN
+            EDIExportEntry_LT."Transfer-to Code" := TransferShipmentHeader_LT."Transfer-to Code";
+          END;
+        END;
+
+        EDIExportEntry_LT.INSERT;
+      END;
+    END;
+
+    PROCEDURE CheckIfOutInvrptEntryTransferShouldBeCreateFromItemLedgerEntry@5079202(VAR ItemLedgerEntry_PT@5079202 : Record 32;ItemNo_P@71500 : Code[20];LocationCode_P@71501 : Code[10]) : Boolean;
+    VAR
+      EDIExportEntry_LT@72302 : Record 5407709;
+      Item_LT@71502 : Record 27;
+      ExportSchedule_LT@71503 : Record 5407708;
+      EDIPartner_LT@5079200 : Record 5407700;
+      Location_LT@5079201 : Record 14;
+      EDIMgt_LC@71504 : Codeunit 5079459;
+      ConsignmentMgt_LC@72300 : Codeunit 5407705;
+      EDIPartnerMgt_LC@5079203 : Codeunit 5407709;
+    BEGIN
+      // Nur Posten vom Typ Umlagerung zulassen
+      IF NOT (ItemLedgerEntry_PT."Entry Type" IN [ItemLedgerEntry_PT."Entry Type"::Transfer]) THEN
+        EXIT(FALSE);
+
+      // Nur Umlagerungsabgänge zulassen
+      IF ItemLedgerEntry_PT.Quantity >= 0 THEN
+        EXIT(FALSE);
+
+      // Pro Artikelposten darf es nur einen Export Posten vom Typ OUT INVRPT Posten geben...
+      EDIExportEntry_LT.RESET;
+      EDIExportEntry_LT.SETCURRENTKEY("Item Ledger Entry No.");
+      EDIExportEntry_LT.SETRANGE("Item Ledger Entry No.",ItemLedgerEntry_PT."Entry No.");
+      EDIExportEntry_LT.SETRANGE("EDI Export Entry Type",EDIExportEntry_LT."EDI Export Entry Type"::"OUT INVRPT");
+      EDIExportEntry_LT.SETRANGE("OUT INVRPT Type",EDIExportEntry_LT."OUT INVRPT Type"::Transfer);
+      IF NOT EDIExportEntry_LT.ISEMPTY THEN
+        EXIT(FALSE);
+
+      // Nur für Posten die eine Bestandsveränderung verursachen,
+      // KEINE reinen BEWERTUNGSPOSTEN
+      IF NOT Item_LT.GET(ItemNo_P) THEN
+        EXIT(FALSE);
+
+      IF NOT EDIPartner_LT.GET(EDIPartnerMgt_LC.GetEdiPartnerCode(Item_LT."Vendor No.",1)) THEN
+        EXIT(FALSE);
+
+      // Prüfen, ob OUT INVRPT Umlagerung auch die Transitlagerbuchungen
+      Location_LT.GET(ItemLedgerEntry_PT."Location Code");
+      IF Location_LT."Use As In-Transit" THEN BEGIN
+        EDIPartner_LT.GET(EDIPartnerMgt_LC.GetEdiPartnerCode(Item_LT."Vendor No.",1));
+        IF NOT EDIPartner_LT."Create OUT INVRPT from Transit" THEN
+          EXIT(FALSE);
+      END;
+
+      EXIT(EDIPartner_LT."Create OUT INVRPT Transfer");
+    END;
+
+    PROCEDURE CreateOutInvrptEntryTransferFromValueEntry@71507(ValueEntry_PT@71502 : Record 5802);
+    VAR
+      EDIExportEntry_LT@71501 : Record 5407709;
+      Item_LT@71506 : Record 27;
+      Vendor_LT@72300 : Record 23;
+      VATPostingSetup_LT@72301 : Record 325;
+      EDIPartner_LT@5079200 : Record 5407700;
+      Location_LT@5079201 : Record 14;
+      TransferShipmentHeader_LT@5079202 : Record 5744;
+      EDIMgt_LC@71504 : Codeunit 5079459;
+      ConsignmentMgt_LC@72303 : Codeunit 5407705;
+      EDIPartnerMgt_LC@5079203 : Codeunit 5407709;
+      NextEntryNo_L@71503 : Integer;
+      VatFactor_L@72302 : Decimal;
+    BEGIN
+      // BEDAV CZ 22.02.16 ...
+      WITH ValueEntry_PT DO BEGIN
+        // Prüfung ob überhaupt ein INVRPT Posten erstellt werden soll..............
+        IF NOT CheckIfOutInvrptEntryTransferShouldBeCreate(ValueEntry_PT,ValueEntry_PT."Item No.",ValueEntry_PT."Location Code") THEN
+          EXIT;
+
+        EDIExportEntry_LT.RESET;
+        IF EDIExportEntry_LT.FINDLAST THEN
+          NextEntryNo_L := EDIExportEntry_LT."Entry No." + 1
+        ELSE
+          NextEntryNo_L := 1;
+
+        EDIExportEntry_LT.RESET;
+        EDIExportEntry_LT.INIT;
+        EDIExportEntry_LT."Entry No." := NextEntryNo_L;
+        EDIExportEntry_LT."EDI Export Entry Type" := EDIExportEntry_LT."EDI Export Entry Type"::"OUT INVRPT";
+        EDIExportEntry_LT."OUT INVRPT Type" := EDIExportEntry_LT."OUT INVRPT Type"::Transfer;
+        EDIExportEntry_LT."Source Type" := DATABASE::"Value Entry";
+        EDIExportEntry_LT."Value Entry No." := ValueEntry_PT."Entry No.";
+        EDIExportEntry_LT."Item Ledger Entry Type" := ValueEntry_PT."Item Ledger Entry Type";
+        EDIExportEntry_LT."Item No." := ValueEntry_PT."Item No.";
+        EDIExportEntry_LT."Vendor Item No." := ValueEntry_PT."Vendor Item No.";
+        EDIExportEntry_LT."Variant Code" := ValueEntry_PT."Variant Code";
+        EDIExportEntry_LT.EAN := ValueEntry_PT."EAN-Code";
+        EDIExportEntry_LT."Size Run" := ValueEntry_PT."Size Run";
+        EDIExportEntry_LT.Size := ValueEntry_PT.Size;
+        EDIExportEntry_LT.Colour := ValueEntry_PT.Colour;
+        EDIExportEntry_LT.Division := ValueEntry_PT.Division;
+        EDIExportEntry_LT."Main Waregroup" := ValueEntry_PT."Main Waregroup";
+        EDIExportEntry_LT."Item Category Code" := ValueEntry_PT."Item Category Code";
+
+        IF NOT Item_LT.GET(ValueEntry_PT."Item No.") THEN
+          EXIT;
+
+        EDIExportEntry_LT."Vendor No." := Item_LT."Vendor No.";
+        EDIExportEntry_LT.Brand := Item_LT.Brand;
+        EDIExportEntry_LT."EDI Partner Code" := EDIPartnerMgt_LC.GetEdiPartnerCode(Item_LT."Vendor No.",1);
+
+        EDIPartner_LT.GET(EDIExportEntry_LT."EDI Partner Code");
+        EDIExportEntry_LT."OUT INVRPT Document Type" := EDIPartner_LT."OUT INVRPT Tr. Document Type";
+
+        EDIExportEntry_LT."Posting Date" := ValueEntry_PT."Posting Date";
+        EDIExportEntry_LT."Document No." := ValueEntry_PT."Document No.";
+        EDIExportEntry_LT."Location Code" := ValueEntry_PT."Location Code";
+        EDIExportEntry_LT."Item Ledger Entry No." := ValueEntry_PT."Item Ledger Entry No.";
+        EDIExportEntry_LT.Quantity := ValueEntry_PT."Item Ledger Entry Quantity";
+
+        EDIExportEntry_LT."VAT Bus. Posting Gr. (Price)" := ValueEntry_PT."VAT Bus. Posting Gr. (Price)";
+        EDIExportEntry_LT."VAT Prod. Posting Group" := ValueEntry_PT."VAT Prod. Posting Group";
+        EDIExportEntry_LT."Retail Consigment Type" := ValueEntry_PT."Retail Consigment Type";
+
+        EDIExportEntry_LT."Phys. Inventory" := ValueEntry_PT."Phys. Inventory";
+
+        EDIExportEntry_LT."Transfer-from Code" := ValueEntry_PT."Location Code";
+        EDIExportEntry_LT."Transfer-to Code" := ValueEntry_PT."Equation Location Code";
+
+        // Prüfen, ob OUT INVRPT auch für Transitläger zu erstellen sind
+        // Diese Möglichkeit geht nur, wenn Umlagerungsaufträge verwendet werden
+        Location_LT.GET(ValueEntry_PT."Equation Location Code");
+        IF Location_LT."Use As In-Transit" THEN BEGIN
+          IF NOT EDIPartner_LT."Create OUT INVRPT from Transit" AND
+             TransferShipmentHeader_LT.GET(ValueEntry_PT."Document No.")
+          THEN BEGIN
+            EDIExportEntry_LT."Transfer-to Code" := TransferShipmentHeader_LT."Transfer-to Code";
+          END;
+        END;
+
+        EDIExportEntry_LT.INSERT;
+      END;
+    END;
+
+    PROCEDURE CheckIfOutInvrptEntryTransferShouldBeCreate@71508(VAR ValueEntry_PT@72301 : Record 5802;ItemNo_P@71500 : Code[20];LocationCode_P@71501 : Code[10]) : Boolean;
+    VAR
+      EDIExportEntry_LT@72302 : Record 5407709;
+      Item_LT@71502 : Record 27;
+      ExportSchedule_LT@71503 : Record 5407708;
+      EDIPartner_LT@5079200 : Record 5407700;
+      Location_LT@5079201 : Record 14;
+      EDIMgt_LC@71504 : Codeunit 5079459;
+      ConsignmentMgt_LC@72300 : Codeunit 5407705;
+      EDIPartnerMgt_LC@5079202 : Codeunit 5407709;
+    BEGIN
+      // Nur Posten vom Typ Umlagerung zulassen
+      IF NOT (ValueEntry_PT."Item Ledger Entry Type" IN [ValueEntry_PT."Item Ledger Entry Type"::Transfer]) THEN
+        EXIT(FALSE);
+
+      // Nur Umlagerungsabgänge zulassen
+      IF ValueEntry_PT."Item Ledger Entry Quantity" >= 0 THEN
+        EXIT(FALSE);
+
+      // Pro Artikelposten darf es nur einen Export Posten vom Typ OUT INVRPT Posten geben...
+      EDIExportEntry_LT.RESET;
+      EDIExportEntry_LT.SETCURRENTKEY("Item Ledger Entry No.");
+      EDIExportEntry_LT.SETRANGE("Item Ledger Entry No.",ValueEntry_PT."Item Ledger Entry No.");
+      EDIExportEntry_LT.SETRANGE("EDI Export Entry Type",EDIExportEntry_LT."EDI Export Entry Type"::"OUT INVRPT");
+      EDIExportEntry_LT.SETRANGE("OUT INVRPT Type",EDIExportEntry_LT."OUT INVRPT Type"::Transfer);
+      IF NOT EDIExportEntry_LT.ISEMPTY THEN
+        EXIT(FALSE);
+
+      // Nur für Posten die eine Bestandsveränderung verursachen,
+      // KEINE reinen BEWERTUNGSPOSTEN
+      IF ValueEntry_PT.Adjustment THEN
+        EXIT(FALSE);
+
+      IF NOT Item_LT.GET(ItemNo_P) THEN
+        EXIT(FALSE);
+
+      IF NOT EDIPartner_LT.GET(EDIPartnerMgt_LC.GetEdiPartnerCode(Item_LT."Vendor No.",1)) THEN
+        EXIT(FALSE);
+
+      // Prüfen, ob OUT INVRPT Umlagerung auch die Transitlagerbuchungen
+      Location_LT.GET(ValueEntry_PT."Location Code");
+      IF Location_LT."Use As In-Transit" THEN BEGIN
+        EDIPartner_LT.GET(EDIPartnerMgt_LC.GetEdiPartnerCode(Item_LT."Vendor No.",1));
+        IF NOT EDIPartner_LT."Create OUT INVRPT from Transit" THEN
+          EXIT(FALSE);
+      END;
+
+      EXIT(EDIPartner_LT."Create OUT INVRPT Transfer");
+    END;
+
+    PROCEDURE CreateOutInvrptEntryPhysInventoryFromPhysEntry@5079201(VAR PhysInventoryLedgerEntry_PT@71502 : Record 281);
+    VAR
+      EDIExportEntry_LT@71501 : Record 5407709;
+      Item_LT@71506 : Record 27;
+      Vendor_LT@72300 : Record 23;
+      VATPostingSetup_LT@72301 : Record 325;
+      EDIPartner_LT@5079200 : Record 5407700;
+      Location_LT@5079201 : Record 14;
+      TransferShipmentHeader_LT@5079202 : Record 5744;
+      EDIMgt_LC@71504 : Codeunit 5079459;
+      ConsignmentMgt_LC@72303 : Codeunit 5407705;
+      EDIPartnerMgt_LC@5079203 : Codeunit 5407709;
+      NextEntryNo_L@71503 : Integer;
+      VatFactor_L@72302 : Decimal;
+    BEGIN
+      // BEDAV CZ 22.02.16 ...
+      WITH PhysInventoryLedgerEntry_PT DO BEGIN
+        // Prüfung ob überhaupt ein INVRPT Posten erstellt werden soll..............
+        IF NOT CheckIfOutInvrptEntryPhysInventoryShouldBeCreate(PhysInventoryLedgerEntry_PT,PhysInventoryLedgerEntry_PT."Item No.",PhysInventoryLedgerEntry_PT."Location Code") THEN
+          EXIT;
+
+        EDIExportEntry_LT.RESET;
+        IF EDIExportEntry_LT.FINDLAST THEN
+          NextEntryNo_L := EDIExportEntry_LT."Entry No." + 1
+        ELSE
+          NextEntryNo_L := 1;
+
+        EDIExportEntry_LT.RESET;
+        EDIExportEntry_LT.INIT;
+        EDIExportEntry_LT."Entry No." := NextEntryNo_L;
+        EDIExportEntry_LT."EDI Export Entry Type" := EDIExportEntry_LT."EDI Export Entry Type"::"OUT INVRPT";
+        EDIExportEntry_LT."OUT INVRPT Type" := EDIExportEntry_LT."OUT INVRPT Type"::Inventory;
+        EDIExportEntry_LT."Source Type" := DATABASE::"Value Entry";
+        EDIExportEntry_LT."Item Ledger Entry Type" := PhysInventoryLedgerEntry_PT."Entry Type";
+        EDIExportEntry_LT."Item No." := PhysInventoryLedgerEntry_PT."Item No.";
+        EDIExportEntry_LT."Vendor Item No." := PhysInventoryLedgerEntry_PT."Vendor Item No.";
+        EDIExportEntry_LT."Variant Code" := PhysInventoryLedgerEntry_PT."Variant Code";
+        EDIExportEntry_LT.EAN := PhysInventoryLedgerEntry_PT."EAN-Code";
+        EDIExportEntry_LT."Size Run" := PhysInventoryLedgerEntry_PT."Size Run";
+        EDIExportEntry_LT.Size := PhysInventoryLedgerEntry_PT.Size;
+        EDIExportEntry_LT.Colour := PhysInventoryLedgerEntry_PT.Colour;
+        EDIExportEntry_LT.Division := PhysInventoryLedgerEntry_PT.Division;
+        EDIExportEntry_LT."Main Waregroup" := PhysInventoryLedgerEntry_PT."Main Waregroup";
+        EDIExportEntry_LT."Item Category Code" := PhysInventoryLedgerEntry_PT."Item Category Code";
+
+        IF NOT Item_LT.GET(PhysInventoryLedgerEntry_PT."Item No.") THEN
+          EXIT;
+
+        EDIExportEntry_LT."Vendor No." := Item_LT."Vendor No.";
+        EDIExportEntry_LT.Brand := Item_LT.Brand;
+        EDIExportEntry_LT."EDI Partner Code" := EDIPartnerMgt_LC.GetEdiPartnerCode(Item_LT."Vendor No.",1);
+
+        EDIPartner_LT.GET(EDIExportEntry_LT."EDI Partner Code");
+        EDIExportEntry_LT."OUT INVRPT Document Type" := EDIPartner_LT."OUT INVRPT Phy. Inv. Doc Type";
+
+        EDIExportEntry_LT."Posting Date" := PhysInventoryLedgerEntry_PT."Posting Date";
+        EDIExportEntry_LT."Document No." := PhysInventoryLedgerEntry_PT."Document No.";
+        EDIExportEntry_LT."Location Code" := PhysInventoryLedgerEntry_PT."Location Code";
+
+        EDIExportEntry_LT.Quantity := PhysInventoryLedgerEntry_PT."Qty. (Phys. Inventory)";
+        EDIExportEntry_LT."Retail Consigment Type" := PhysInventoryLedgerEntry_PT."Retail Consigment Type";
+        EDIExportEntry_LT."Phys. Inventory" := TRUE;
+
+        EDIExportEntry_LT.INSERT;
+      END;
+    END;
+
+    PROCEDURE CheckIfOutInvrptEntryPhysInventoryShouldBeCreate@5079200(VAR PhysInventoryLedgerEntry_PT@5079202 : Record 281;ItemNo_P@71500 : Code[20];LocationCode_P@71501 : Code[10]) : Boolean;
+    VAR
+      EDIExportEntry_LT@72302 : Record 5407709;
+      Item_LT@71502 : Record 27;
+      ExportSchedule_LT@71503 : Record 5407708;
+      EDIPartner_LT@5079200 : Record 5407700;
+      Location_LT@5079201 : Record 14;
+      EDIMgt_LC@71504 : Codeunit 5079459;
+      ConsignmentMgt_LC@72300 : Codeunit 5407705;
+      EDIPartnerMgt_LC@5079203 : Codeunit 5407709;
+    BEGIN
+      // Pro Artikelposten darf es nur einen Export Posten vom Typ OUT INVRPT Posten geben...
+      EDIExportEntry_LT.RESET;
+      EDIExportEntry_LT.SETCURRENTKEY("Phys. Inv. Ledger Entry No.");
+      EDIExportEntry_LT.SETRANGE("Phys. Inv. Ledger Entry No.",PhysInventoryLedgerEntry_PT."Entry No.");
+      EDIExportEntry_LT.SETRANGE("EDI Export Entry Type",EDIExportEntry_LT."EDI Export Entry Type"::"OUT INVRPT");
+      EDIExportEntry_LT.SETRANGE("OUT INVRPT Type",EDIExportEntry_LT."OUT INVRPT Type"::Inventory);
+      IF NOT EDIExportEntry_LT.ISEMPTY THEN
+        EXIT(FALSE);
+
+      // Nur für Posten die eine Bestandsveränderung verursachen,
+      // KEINE reinen BEWERTUNGSPOSTEN
+      IF NOT Item_LT.GET(ItemNo_P) THEN
+        EXIT(FALSE);
+
+      IF NOT EDIPartner_LT.GET(EDIPartnerMgt_LC.GetEdiPartnerCode(Item_LT."Vendor No.",1)) THEN
+        EXIT(FALSE);
+
+      EXIT(EDIPartner_LT."Create OUT INVRPT Inventory");
+    END;
+
+    PROCEDURE CreateOutInvrptEntryAdjustmentFromItemLedgerEntry@5079205(ItemLedgerEntry_PT@5079203 : Record 32);
+    VAR
+      EDIExportEntry_LT@71501 : Record 5407709;
+      Item_LT@71506 : Record 27;
+      Vendor_LT@72300 : Record 23;
+      VATPostingSetup_LT@72301 : Record 325;
+      EDIPartner_LT@5079200 : Record 5407700;
+      TransferShipmentHeader_LT@5079202 : Record 5744;
+      EDIMgt_LC@71504 : Codeunit 5079459;
+      EDIPartnerMgt_LC@5079204 : Codeunit 5407709;
+      NextEntryNo_L@71503 : Integer;
+      VatFactor_L@72302 : Decimal;
+    BEGIN
+      // beterna TSC 22.08.2017 ...
+      WITH ItemLedgerEntry_PT DO BEGIN
+        // Prüfung ob überhaupt ein INVRPT Posten erstellt werden soll..............
+        IF NOT CheckIfOutInvrptEntryAdjShouldBeCreateFromItemLedgerEntry(ItemLedgerEntry_PT,ItemLedgerEntry_PT."Item No.",ItemLedgerEntry_PT."Location Code") THEN
+          EXIT;
+
+        EDIExportEntry_LT.RESET;
+        IF EDIExportEntry_LT.FINDLAST THEN
+          NextEntryNo_L := EDIExportEntry_LT."Entry No." + 1
+        ELSE
+          NextEntryNo_L := 1;
+
+        EDIExportEntry_LT.RESET;
+        EDIExportEntry_LT.INIT;
+        EDIExportEntry_LT."Entry No." := NextEntryNo_L;
+        EDIExportEntry_LT."EDI Export Entry Type" := EDIExportEntry_LT."EDI Export Entry Type"::"OUT INVRPT";
+        EDIExportEntry_LT."OUT INVRPT Type" := EDIExportEntry_LT."OUT INVRPT Type"::Adjustment;
+        EDIExportEntry_LT."Source Type" := DATABASE::"Value Entry";
+        EDIExportEntry_LT."Item Ledger Entry Type" := ItemLedgerEntry_PT."Entry Type";
+        EDIExportEntry_LT."Item No." := ItemLedgerEntry_PT."Item No.";
+        EDIExportEntry_LT."Vendor Item No." := ItemLedgerEntry_PT."Vendor Item No.";
+        EDIExportEntry_LT."Variant Code" := ItemLedgerEntry_PT."Variant Code";
+        EDIExportEntry_LT.EAN := ItemLedgerEntry_PT."EAN-Code";
+        EDIExportEntry_LT."Size Run" := ItemLedgerEntry_PT."Size Run";
+        EDIExportEntry_LT.Size := ItemLedgerEntry_PT.Size;
+        EDIExportEntry_LT.Colour := ItemLedgerEntry_PT.Colour;
+        EDIExportEntry_LT.Division := ItemLedgerEntry_PT.Division;
+        EDIExportEntry_LT."Main Waregroup" := ItemLedgerEntry_PT."Main Waregroup";
+        EDIExportEntry_LT."Item Category Code" := ItemLedgerEntry_PT."Item Category Code";
+
+        IF NOT Item_LT.GET(ItemLedgerEntry_PT."Item No.") THEN
+          EXIT;
+
+        EDIExportEntry_LT."Vendor No." := Item_LT."Vendor No.";
+        EDIExportEntry_LT.Brand := Item_LT.Brand;
+        EDIExportEntry_LT."EDI Partner Code" := EDIPartnerMgt_LC.GetEdiPartnerCode(Item_LT."Vendor No.",1);
+
+        EDIPartner_LT.GET(EDIExportEntry_LT."EDI Partner Code");
+        EDIExportEntry_LT."OUT INVRPT Document Type" := EDIPartner_LT."OUT INVRPT Adj. Document Type";
+
+        EDIExportEntry_LT."Posting Date" := ItemLedgerEntry_PT."Posting Date";
+        EDIExportEntry_LT."Document No." := ItemLedgerEntry_PT."Document No.";
+        EDIExportEntry_LT."Location Code" := ItemLedgerEntry_PT."Location Code";
+        EDIExportEntry_LT."Item Ledger Entry No." := ItemLedgerEntry_PT."Entry No.";
+        EDIExportEntry_LT.Quantity := ItemLedgerEntry_PT.Quantity;
+
+        EDIExportEntry_LT."Retail Consigment Type" := ItemLedgerEntry_PT."Retail Consigment Type";
+        EDIExportEntry_LT."Phys. Inventory" := ItemLedgerEntry_PT."Phys. Inventory";
+
+        EDIExportEntry_LT.INSERT;
+      END;
+    END;
+
+    PROCEDURE CheckIfOutInvrptEntryAdjShouldBeCreateFromItemLedgerEntry@5079204(VAR ItemLedgerEntry_PT@5079202 : Record 32;ItemNo_P@71500 : Code[20];LocationCode_P@71501 : Code[10]) : Boolean;
+    VAR
+      EDIExportEntry_LT@72302 : Record 5407709;
+      Item_LT@71502 : Record 27;
+      ExportSchedule_LT@71503 : Record 5407708;
+      EDIPartner_LT@5079200 : Record 5407700;
+      EDIMgt_LC@71504 : Codeunit 5079459;
+      EDIPartnerMgt_LC@5079203 : Codeunit 5407709;
+    BEGIN
+      // beterna TSC 22.08.2017 ...
+
+      // Nur Posten vom Typ Zu-/Abgang zulassen
+      IF NOT (ItemLedgerEntry_PT."Entry Type" IN [ItemLedgerEntry_PT."Entry Type"::"Negative Adjmt.",ItemLedgerEntry_PT."Entry Type"::"Positive Adjmt."]) THEN
+        EXIT(FALSE);
+
+      //Keine Inventurposten
+      IF ItemLedgerEntry_PT."Phys. Inventory" THEN
+        EXIT(FALSE);
+
+      //Nur Posten mit Menge
+      IF ItemLedgerEntry_PT.Quantity = 0 THEN
+        EXIT(FALSE);
+
+      // Pro Artikelposten darf es nur einen Export Posten vom Typ OUT INVRPT Posten geben...
+      EDIExportEntry_LT.RESET;
+      EDIExportEntry_LT.SETCURRENTKEY("Item Ledger Entry No.");
+      EDIExportEntry_LT.SETRANGE("Item Ledger Entry No.",ItemLedgerEntry_PT."Entry No.");
+      EDIExportEntry_LT.SETRANGE("EDI Export Entry Type",EDIExportEntry_LT."EDI Export Entry Type"::"OUT INVRPT");
+      EDIExportEntry_LT.SETRANGE("OUT INVRPT Type",EDIExportEntry_LT."OUT INVRPT Type"::Adjustment);
+      IF NOT EDIExportEntry_LT.ISEMPTY THEN
+        EXIT(FALSE);
+
+      // Nur für Posten die eine Bestandsveränderung verursachen,
+      // KEINE reinen BEWERTUNGSPOSTEN
+      IF NOT Item_LT.GET(ItemNo_P) THEN
+        EXIT(FALSE);
+
+      IF NOT EDIPartner_LT.GET(EDIPartnerMgt_LC.GetEdiPartnerCode(Item_LT."Vendor No.",1)) THEN
+        EXIT(FALSE);
+
+      EXIT(EDIPartner_LT."Create OUT INVRPT Adjustment");
+    END;
+
+    PROCEDURE "---CreateOutInvrpt---"@71506();
+    BEGIN
+    END;
+
+    PROCEDURE CreateINVRPTFromEDIExport@72301(VAR EDIExportHeader_PT@72301 : Record 5407711;VAR EDIExportHandler_PT@72300 : Record 5407710);
+    VAR
+      EDISetup_LT@72308 : Record 5079440;
+      EDIExportLine_LT@72306 : Record 5407712;
+      OUTINVRPTHeader_LT@72305 : Record 5079467;
+      EDIMgt_LC@72304 : Codeunit 5079459;
+      NextLineNo_L@72303 : Integer;
+      NextPosNo_L@72302 : Integer;
+    BEGIN
+      EDIExportLine_LT.RESET;
+      EDIExportLine_LT.SETRANGE("Document No.",EDIExportHeader_PT."No.");
+      IF EDIExportLine_LT.FINDSET THEN BEGIN
+        CreateOutInvrptHeader(OUTINVRPTHeader_LT,EDIExportHeader_PT,EDIExportHandler_PT);
+        CLEAR(NextLineNo_L);
+        CLEAR(NextPosNo_L);
+        REPEAT
+          NextLineNo_L := NextLineNo_L + 10000;
+          NextPosNo_L := NextPosNo_L + 1;
+          CreateOutInvrptLineFromEdiExportLine(OUTINVRPTHeader_LT,EDIExportHeader_PT,EDIExportLine_LT,NextLineNo_L,NextPosNo_L);
+        UNTIL EDIExportLine_LT.NEXT = 0;
+      END;
+    END;
+
+    PROCEDURE CreateOutInvrptHeader@72303(VAR OUTINVRPTHeader_PT@72302 : Record 5079467;VAR EDIExportHeader_PT@72301 : Record 5407711;VAR EDIExportHandler_PT@72300 : Record 5407710);
+    VAR
+      EDISetup_LT@72303 : Record 5079440;
+      EDIMgt_LC@72304 : Codeunit 5079459;
+      Parameter_L@72306 : Code[10];
+      ErrorText_L@72307 : Text;
+    BEGIN
+      EDISetup_LT.GET;
+
+      Parameter_L := EDIExportHeader_PT.Brand;
+
+      OUTINVRPTHeader_PT.INIT;
+      OUTINVRPTHeader_PT."No." := '';
+      OUTINVRPTHeader_PT.INSERT(TRUE);
+      OUTINVRPTHeader_PT."Creation Date" := WORKDATE;
+      OUTINVRPTHeader_PT."Creation Time" := TIME;
+
+      OUTINVRPTHeader_PT."Record Key" := 'BTEEDI';
+      OUTINVRPTHeader_PT."Message Name" := EDISetup_LT."INVRPT Message name";
+      OUTINVRPTHeader_PT."Message Version" := 'D';
+      OUTINVRPTHeader_PT."Message Release" := '96A';
+      OUTINVRPTHeader_PT."ID Receiver" := EDIMgt_LC.GetReceiverFromEdiPartnerCode(EDIExportHeader_PT."EDI Partner Code",Parameter_L,ErrorText_L);
+      IF OUTINVRPTHeader_PT."ID Receiver" = '' THEN
+        OUTINVRPTHeader_PT."ID Receiver" := EDIMgt_LC.GetGLN(0,EDIExportHeader_PT."Vendor No.",'',Parameter_L,ErrorText_L);
+      OUTINVRPTHeader_PT."ID Sender" := EDIMgt_LC.GetGLN(5,'','',Parameter_L,ErrorText_L);
+
+      OUTINVRPTHeader_PT."Record Key 2" := 'KOPINR';
+      OUTINVRPTHeader_PT."Inventory Report No." := EDIExportHeader_PT."OUT INVRPT Document No.";
+      OUTINVRPTHeader_PT."Document Date" := EDIMgt_LC.ConvertInternalDate(WORKDATE);
+
+      OUTINVRPTHeader_PT."GLN Supplier" := EDIMgt_LC.GetGLN(0,EDIExportHeader_PT."Vendor No.",'',Parameter_L,ErrorText_L);
+      OUTINVRPTHeader_PT."Purchasing Department" := '';
+
+      OUTINVRPTHeader_PT."Report Document Type" := EDIExportHeader_PT."OUT INVRPT Document Type";
+
+      CASE EDIExportHeader_PT."OUT INVRPT Type" OF
+        EDIExportHeader_PT."OUT INVRPT Type"::Inventory:
+          BEGIN
+            OUTINVRPTHeader_PT."GLN Seller" := EDIMgt_LC.GetGLN(2,EDIExportHeader_PT."Inventory Location Code",'',Parameter_L,ErrorText_L);
+            OUTINVRPTHeader_PT."GLN Reporter" := EDIMgt_LC.GetGLN(2,EDIExportHeader_PT."Inventory Location Code",'',Parameter_L,ErrorText_L);
+            OUTINVRPTHeader_PT."GLN Location" := EDIMgt_LC.GetGLN(2,EDIExportHeader_PT."Inventory Location Code",'',Parameter_L,ErrorText_L);
+            OUTINVRPTHeader_PT."Inventory Report Date" := EDIMgt_LC.ConvertInternalDate(EDIExportHeader_PT."Posting Date From");
+          END;
+        EDIExportHeader_PT."OUT INVRPT Type"::Transfer:
+          BEGIN
+            OUTINVRPTHeader_PT."GLN Seller" := EDIMgt_LC.GetGLN(2,EDIExportHeader_PT."Transfer from Location Code",'',Parameter_L,ErrorText_L);
+            OUTINVRPTHeader_PT."GLN Reporter" := EDIMgt_LC.GetGLN(2,EDIExportHeader_PT."Transfer from Location Code",'',Parameter_L,ErrorText_L);
+            OUTINVRPTHeader_PT."GLN Sender Location" := EDIMgt_LC.GetGLN(2,EDIExportHeader_PT."Transfer from Location Code",'',Parameter_L,ErrorText_L);
+            OUTINVRPTHeader_PT."GLN Receiver Location" := EDIMgt_LC.GetGLN(2,EDIExportHeader_PT."Transfer To Location Code",'',Parameter_L,ErrorText_L);
+            OUTINVRPTHeader_PT."Transfer Date" := EDIMgt_LC.ConvertInternalDate(EDIExportHeader_PT."Posting Date From");
+          END;
+        //beterna TSC 22.08.2017...
+        EDIExportHeader_PT."OUT INVRPT Type"::Adjustment:
+          BEGIN
+            OUTINVRPTHeader_PT."GLN Seller" := EDIMgt_LC.GetGLN(2,EDIExportHeader_PT."Inventory Location Code",'',Parameter_L,ErrorText_L);
+            OUTINVRPTHeader_PT."GLN Reporter" := EDIMgt_LC.GetGLN(2,EDIExportHeader_PT."Inventory Location Code",'',Parameter_L,ErrorText_L);
+            OUTINVRPTHeader_PT."GLN Location" := EDIMgt_LC.GetGLN(2,EDIExportHeader_PT."Inventory Location Code",'',Parameter_L,ErrorText_L);
+            OUTINVRPTHeader_PT."Inventory Report Date" := EDIMgt_LC.ConvertInternalDate(EDIExportHeader_PT."Posting Date From");
+          END;
+        //...beterna TSC 22.08.2017
+      END;
+
+      // Referenzen merken!!
+      OUTINVRPTHeader_PT."Source Type" := EDIExportHandler_PT."Source Type";
+      OUTINVRPTHeader_PT."Source Subtype" := EDIExportHandler_PT."Source Subtype";
+      OUTINVRPTHeader_PT."Source No." := EDIExportHandler_PT."Source No.";
+      OUTINVRPTHeader_PT."Export Entry No." := EDIExportHandler_PT."Entry No.";
+
+      OUTINVRPTHeader_PT.MODIFY;
+    END;
+
+    PROCEDURE CreateOutInvrptLineFromEdiExportLine@72304(VAR OUTINVRPTHeader_PT@72300 : Record 5079467;VAR EDIExportHeader_PT@72304 : Record 5407711;EDIExportLine_PT@72303 : Record 5407712;VAR NextLineNo_P@72302 : Integer;VAR NextPosNo_P@72301 : Integer);
+    VAR
+      OUTINVRPTLine_LT@72305 : Record 5079468;
+      EDIExportEntry_LT@72307 : Record 5407709;
+      EDIMgt_LC@72306 : Codeunit 5079459;
+    BEGIN
+      // Neue Funktion zu Erstellung von OUT SLSRPT
+
+      OUTINVRPTLine_LT.INIT;
+      OUTINVRPTLine_LT."Document No." := OUTINVRPTHeader_PT."No.";
+      OUTINVRPTLine_LT."Line No." := NextLineNo_P;
+      NextLineNo_P := NextLineNo_P + 10000;
+      OUTINVRPTLine_LT."Record Key" := 'POSINR';
+      OUTINVRPTLine_LT.EAN := EDIExportLine_PT.EAN;
+
+      CASE EDIExportHeader_PT."OUT INVRPT Type" OF
+        EDIExportHeader_PT."OUT INVRPT Type"::Transfer:
+          BEGIN
+            OUTINVRPTLine_LT."Inventory Movement Quantity" := EDIMgt_LC.ConvertInternalQuantity(EDIExportLine_PT.Quantity);
+          END;
+        EDIExportHeader_PT."OUT INVRPT Type"::Inventory:
+          BEGIN
+            OUTINVRPTLine_LT."Current Inventory" := EDIMgt_LC.ConvertInternalQuantity(EDIExportLine_PT.Quantity);
+          END;
+        //beterna TSC 22.08.2017...
+        EDIExportHeader_PT."OUT INVRPT Type"::Adjustment:
+          BEGIN
+            OUTINVRPTLine_LT."Inventory Correction Quantity" := EDIMgt_LC.ConvertInternalQuantity(EDIExportLine_PT.Quantity);
+          END;
+        //...beterna TSC 22.08.2017
+      END;
+
+      OUTINVRPTLine_LT."EDI Export Entry No." := EDIExportLine_PT."Source Entry No.";
+
+      IF EDIExportEntry_LT.GET(OUTINVRPTLine_LT."EDI Export Entry No.") THEN BEGIN
+        EDIExportEntry_LT."OUT Document Created" := TRUE;
+        EDIExportEntry_LT."OUT Document No." := OUTINVRPTHeader_PT."No.";
+        EDIExportEntry_LT."OUT Document Creation Date" := WORKDATE;
+        EDIExportEntry_LT.MODIFY;
+      END;
+
+      OUTINVRPTLine_LT.INSERT;
+    END;
+
+    PROCEDURE "---Check---"@71515();
+    BEGIN
+    END;
+
+    PROCEDURE CheckEDIInformation@71516(VAR EDIExportHandler_PT@71506 : Record 5407710;EDIExportHeader_PT@71500 : Record 5407711) : Boolean;
+    VAR
+      EDISLSRPTExportLine_LT@71501 : Record 5407712;
+      EDIErrorCodesSetup_LT@71505 : Record 5407704;
+      OUTINVRPTHeader_LT@71509 : Record 5079467;
+      EDIMgt_LC@71504 : Codeunit 5079459;
+      Parameter_L@71502 : Code[10];
+      xLocationCode_L@71503 : Code[10];
+      EdiPartnerCode_L@71508 : Code[10];
+      ErrorText_L@71507 : Text;
+      Text001_L@71510 : TextConst 'DEU=Die Einkaufsbestellung %1 ist nicht im Status %2.;ENU=Puchase Order %2 status is not %2.';
+      Text002_L@71511 : TextConst 'DEU=Es gibt keine zu exportierenden Zeilen.;ENU=No Export existing export lines.';
+      Text003_L@71512 : TextConst 'DEU=Beleg %1, Zeile %2, Feld %3 ist leer.;ENU=Document %1, Line %2, Field %3 is empty.';
+    BEGIN
+      // Prüft den Export Entry auf Fehler
+      EDIMgt_LC.ClearAssignedErrorCodes(DATABASE::"EDI Export Handler",'',EDIExportHandler_PT."Entry No.");
+      EDIErrorCodesSetup_LT.GET;
+
+      CLEAR(EDIMgt_LC);
+      EDIMgt_LC.SetSkipError(TRUE);
+      EDIExportHandler_PT."Has Error" := FALSE;
+
+      EDISLSRPTExportLine_LT.RESET;
+      EDISLSRPTExportLine_LT.SETRANGE("Document No.",EDIExportHeader_PT."No.");
+      IF EDISLSRPTExportLine_LT.FINDSET THEN BEGIN
+        Parameter_L := EDIExportHeader_PT.Brand;
+
+        //beterna TSC 22.08.2017...
+        CASE EDIExportHeader_PT."OUT INVRPT Type" OF
+          EDIExportHeader_PT."OUT INVRPT Type"::Transfer:
+            BEGIN
+              // GLN Umlagerung von überprüfen !!
+              EDIMgt_LC.GetGLN(2,EDIExportHeader_PT."Transfer from Location Code",'',Parameter_L,ErrorText_L);
+              IF ErrorText_L <> '' THEN BEGIN
+                EDIExportHandler_PT."Has Error" := TRUE;
+                EDIMgt_LC.CreateAssignedErrorCode(DATABASE::"EDI Export Handler",'',EDIExportHandler_PT."Entry No.",
+                                                    EDIErrorCodesSetup_LT."Default Error Code",ErrorText_L,OUTINVRPTHeader_LT.FIELDCAPTION("GLN Sender Location"));
+              END;
+
+              // GLN Umlagerung nach überprüfen !!
+              EDIMgt_LC.GetGLN(2,EDIExportHeader_PT."Transfer To Location Code",'',Parameter_L,ErrorText_L);
+              IF ErrorText_L <> '' THEN BEGIN
+                EDIExportHandler_PT."Has Error" := TRUE;
+                EDIMgt_LC.CreateAssignedErrorCode(DATABASE::"EDI Export Handler",'',EDIExportHandler_PT."Entry No.",
+                                                    EDIErrorCodesSetup_LT."Default Error Code",ErrorText_L,OUTINVRPTHeader_LT.FIELDCAPTION("GLN Receiver Location"));
+              END;
+            END;
+          EDIExportHeader_PT."OUT INVRPT Type"::Inventory:
+            BEGIN
+              // GLN Lagerort überprüfen !!
+              EDIMgt_LC.GetGLN(2,EDIExportHeader_PT."Inventory Location Code",'',Parameter_L,ErrorText_L);
+              IF ErrorText_L <> '' THEN BEGIN
+                EDIExportHandler_PT."Has Error" := TRUE;
+                EDIMgt_LC.CreateAssignedErrorCode(DATABASE::"EDI Export Handler",'',EDIExportHandler_PT."Entry No.",
+                                                    EDIErrorCodesSetup_LT."Default Error Code",ErrorText_L,OUTINVRPTHeader_LT.FIELDCAPTION("GLN Location"));
+              END;
+            END;
+          EDIExportHeader_PT."OUT INVRPT Type"::Adjustment:
+            BEGIN
+              // GLN Lagerort überprüfen !!
+              EDIMgt_LC.GetGLN(2,EDIExportHeader_PT."Location Code",'',Parameter_L,ErrorText_L);
+              IF ErrorText_L <> '' THEN BEGIN
+                EDIExportHandler_PT."Has Error" := TRUE;
+                EDIMgt_LC.CreateAssignedErrorCode(DATABASE::"EDI Export Handler",'',EDIExportHandler_PT."Entry No.",
+                                                    EDIErrorCodesSetup_LT."Default Error Code",ErrorText_L,OUTINVRPTHeader_LT.FIELDCAPTION("GLN Location"));
+              END;
+            END;
+        END;
+
+        {statt:
+        IF EDIExportHeader_PT."OUT INVRPT Type" = EDIExportHeader_PT."OUT INVRPT Type"::Transfer THEN BEGIN
+          // GLN Umlagerung von überprüfen !!
+          EDIMgt_LC.GetGLN(2,EDIExportHeader_PT."Transfer from Location Code",'',Parameter_L,ErrorText_L);
+          IF ErrorText_L <> '' THEN BEGIN
+            EDIExportHandler_PT."Has Error" := TRUE;
+            EDIMgt_LC.CreateAssignedErrorCode(DATABASE::"EDI Export Handler",'',EDIExportHandler_PT."Entry No.",
+                                                EDIErrorCodesSetup_LT."Default Error Code",ErrorText_L,OUTINVRPTHeader_LT.FIELDCAPTION("GLN Sender Location"));
+          END;
+
+          // GLN Umlagerung nach überprüfen !!
+          EDIMgt_LC.GetGLN(2,EDIExportHeader_PT."Transfer To Location Code",'',Parameter_L,ErrorText_L);
+          IF ErrorText_L <> '' THEN BEGIN
+            EDIExportHandler_PT."Has Error" := TRUE;
+            EDIMgt_LC.CreateAssignedErrorCode(DATABASE::"EDI Export Handler",'',EDIExportHandler_PT."Entry No.",
+                                                EDIErrorCodesSetup_LT."Default Error Code",ErrorText_L,OUTINVRPTHeader_LT.FIELDCAPTION("GLN Receiver Location"));
+          END;
+
+        END ELSE IF EDIExportHeader_PT."OUT INVRPT Type" = EDIExportHeader_PT."OUT INVRPT Type"::Inventory THEN BEGIN
+          // GLN Lagerort überprüfen !!
+          EDIMgt_LC.GetGLN(2,EDIExportHeader_PT."Inventory Location Code",'',Parameter_L,ErrorText_L);
+          IF ErrorText_L <> '' THEN BEGIN
+            EDIExportHandler_PT."Has Error" := TRUE;
+            EDIMgt_LC.CreateAssignedErrorCode(DATABASE::"EDI Export Handler",'',EDIExportHandler_PT."Entry No.",
+                                                EDIErrorCodesSetup_LT."Default Error Code",ErrorText_L,OUTINVRPTHeader_LT.FIELDCAPTION("GLN Location"));
+          END;
+        END;
+        }
+        //...beterna TSC 22.08.2017
+
+        // GLN Empfänger überprüfen !!
+        EDIMgt_LC.GetGLN(0,EDIExportHeader_PT."Vendor No.",'',Parameter_L,ErrorText_L);
+        IF EDIMgt_LC.GetReceiverFromEdiPartnerCode(EDIExportHeader_PT."EDI Partner Code",Parameter_L,ErrorText_L) = '' THEN
+          EDIMgt_LC.GetGLN(0,EDIExportHeader_PT."Vendor No.",'',Parameter_L,ErrorText_L);
+
+        IF ErrorText_L <> '' THEN BEGIN
+          EDIExportHandler_PT."Has Error" := TRUE;
+          EDIMgt_LC.CreateAssignedErrorCode(DATABASE::"EDI Export Handler",'',EDIExportHandler_PT."Entry No.",
+                                              EDIErrorCodesSetup_LT."Default Error Code",ErrorText_L,OUTINVRPTHeader_LT.FIELDCAPTION("ID Receiver"));
+        END;
+
+        // GLN Absender überprüfen !!
+        EDIMgt_LC.GetGLN(5,'','',Parameter_L,ErrorText_L);
+        IF ErrorText_L <> '' THEN BEGIN
+          EDIExportHandler_PT."Has Error" := TRUE;
+          EDIMgt_LC.CreateAssignedErrorCode(DATABASE::"EDI Export Handler",'',EDIExportHandler_PT."Entry No.",
+                                              EDIErrorCodesSetup_LT."Default Error Code",ErrorText_L,OUTINVRPTHeader_LT.FIELDCAPTION("ID Sender"));
+        END;
+
+
+        REPEAT
+
+          // EAN Prüfen, ob gefüllt !!
+          IF EDISLSRPTExportLine_LT.EAN = '' THEN BEGIN
+            EDIExportHandler_PT."Has Error" := TRUE;
+            ErrorText_L := STRSUBSTNO(Text003_L,EDISLSRPTExportLine_LT."Document No.",EDISLSRPTExportLine_LT."Line No.",EDISLSRPTExportLine_LT.FIELDCAPTION(EAN));
+            EDIMgt_LC.CreateAssignedErrorCode(DATABASE::"EDI Export Handler",'',EDIExportHandler_PT."Entry No.",
+                                                EDIErrorCodesSetup_LT."Default Error Code",ErrorText_L,EDISLSRPTExportLine_LT.FIELDCAPTION(EAN));
+          END;
+
+          // VK-Menge prüfen !!
+          IF EDISLSRPTExportLine_LT.Quantity = 0 THEN BEGIN
+            EDIExportHandler_PT."Has Error" := TRUE;
+            ErrorText_L := STRSUBSTNO(Text003_L,EDISLSRPTExportLine_LT."Document No.",EDISLSRPTExportLine_LT."Line No.",EDISLSRPTExportLine_LT.FIELDCAPTION(Quantity));
+            EDIMgt_LC.CreateAssignedErrorCode(DATABASE::"EDI Export Handler",'',EDIExportHandler_PT."Entry No.",
+                                                EDIErrorCodesSetup_LT."Default Error Code",ErrorText_L,EDISLSRPTExportLine_LT.FIELDCAPTION(Quantity));
+          END;
+
+        UNTIL EDISLSRPTExportLine_LT.NEXT = 0;
+      END ELSE BEGIN
+        EDIExportHandler_PT."Has Error" := TRUE;
+        EDIMgt_LC.CreateAssignedErrorCode(DATABASE::"EDI Export Handler",'',EDIExportHandler_PT."Entry No.",
+                                            EDIErrorCodesSetup_LT."Default Error Code",Text002_L,'');
+      END;
+
+      EDIExportHandler_PT.MODIFY;
+      EXIT(NOT EDIExportHandler_PT."Has Error");
+    END;
+
+    PROCEDURE "---Default---"@71530();
+    BEGIN
+    END;
+
+    PROCEDURE SetHideDialog@71514(HideDialog_P@71500 : Boolean);
+    BEGIN
+      HideDialog_G := HideDialog_P;
+    END;
+
+    BEGIN
+    {
+      beterna TSC 22.08.2017 OUT INVRPT auch für Zu-/Abgänge
+      beterna DAN 18.09.17 Fehlerhebung bei Export ohne Zusammenfassen.
+    }
+    END.
+  }
+}
+

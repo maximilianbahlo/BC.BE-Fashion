@@ -1,0 +1,117 @@
+﻿OBJECT Page 5232579 Model Assigned Colours FactBox
+{
+  OBJECT-PROPERTIES
+  {
+    Date=10.12.17;
+    Time=12:00:00;
+    Version List=FN10.06;
+  }
+  PROPERTIES
+  {
+    Editable=No;
+    CaptionML=[DEU=Modell zugeordnete Farben;
+               ENU=Model assigned Colours];
+    SourceTable=Table5079216;
+    DataCaptionFields=Item No.,Colour Code;
+    PageType=ListPart;
+    OnAfterGetRecord=VAR
+                       Colour_LT@5079200 : Record 5079215;
+                     BEGIN
+                       IF NOT Rec.Picture.HASVALUE THEN BEGIN  //beterna DAN 23.11.17
+                         // beterna YB 05.04.17
+                          Colour_LT.RESET;
+                          IF Colour_LT.GET("Colour Code") THEN BEGIN
+                           VALIDATE("RGB Value (Red)",Colour_LT."RGB Value (Red)");
+                           VALIDATE("RGB Value (Green)",Colour_LT."RGB Value (Green)");
+                           VALIDATE("RGB Value (Blue)",Colour_LT."RGB Value (Blue)");
+                         END;
+                       END;
+                     END;
+
+    ActionList=ACTIONS
+    {
+      { 1900000004;0 ;ActionContainer;
+                      ActionContainerType=ActionItems }
+      { 1117300002;1 ;ActionGroup;
+                      CaptionML=[DEU=&Farbe;
+                                 ENU=&Colour] }
+      { 1117300007;2 ;Action    ;
+                      CaptionML=[DEU=Neu;
+                                 ENU=New];
+                      RunObject=Page 5232578;
+                      RunPageLink=Item No.=FIELD(Item No.);
+                      Visible=FALSE;
+                      RunPageMode=Create }
+      { 1117300012;2 ;Action    ;
+                      CaptionML=[DEU=&Bearbeiten;
+                                 ENU=Edit];
+                      RunObject=Page 5232578;
+                      RunPageLink=Item No.=FIELD(Item No.) }
+      { 1117300001;2 ;Separator  }
+      { 1117300003;2 ;Action    ;
+                      CaptionML=[DEU=&Saison;
+                                 ENU=&Season];
+                      RunObject=Page 5232535;
+                      RunPageView=SORTING(Item No.,Colour Code,Season Code);
+                      RunPageLink=Item No.=FIELD(Item No.),
+                                  Colour Code=FIELD(Colour Code) }
+    }
+  }
+  CONTROLS
+  {
+    { 1900000001;0;Container;
+                ContainerType=ContentArea }
+
+    { 1   ;1   ;Group     ;
+                GroupType=Repeater }
+
+    { 2   ;2   ;Field     ;
+                SourceExpr="Item No.";
+                Visible=FALSE }
+
+    { 1117300004;2;Field  ;
+                SourceExpr=Picture }
+
+    { 4   ;2   ;Field     ;
+                SourceExpr="Colour Code" }
+
+    { 6   ;2   ;Field     ;
+                SourceExpr="Colour Description" }
+
+    { 1117300000;2;Field  ;
+                SourceExpr="Statistic Colour Code" }
+
+    { 1119402008;2;Field  ;
+                SourceExpr="RGB Value";
+                Visible=FALSE;
+                OnAssistEdit=BEGIN
+                               GetColour();
+                             END;
+                              }
+
+    { 1117300006;2;Field  ;
+                SourceExpr="RGB Value (Red)";
+                Visible=FALSE }
+
+    { 1117300008;2;Field  ;
+                SourceExpr="RGB Value (Green)";
+                Visible=FALSE }
+
+    { 1117300010;2;Field  ;
+                SourceExpr="RGB Value (Blue)";
+                Visible=FALSE }
+
+  }
+  CODE
+  {
+
+    BEGIN
+    {
+      BEDAV USC 16.10.15 Anpassungen an neues Farbdatenmodell
+      BEDAV FD 17.03.16 Editable = No
+      beterna YB 05.04.17  Farbenbild
+    }
+    END.
+  }
+}
+

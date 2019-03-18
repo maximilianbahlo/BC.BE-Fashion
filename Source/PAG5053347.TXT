@@ -1,0 +1,57 @@
+﻿OBJECT Page 5053347 POS Barcode Prefix List
+{
+  OBJECT-PROPERTIES
+  {
+    Date=02.08.17;
+    Time=12:00:00;
+    Version List=BE.POS 10.00 SIL;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Kassen Barcode Präfix;
+               ENU=POS Barcode Prefix;
+               ESP=prefijo de código de barra de efectivo;
+               FRA=préfixe Cash code à barres;
+               ITA=prefisso Cash codice a barre;
+               DES=Kassen Barcode Präfix;
+               DEA=Kassen Barcode Präfix];
+    SourceTable=Table5053280;
+    PageType=Worksheet;
+    OnOpenPage=BEGIN
+                 SELECTLATESTVERSION();
+               END;
+
+  }
+  CONTROLS
+  {
+    { 1117300000;0;Container;
+                ContainerType=ContentArea }
+
+    { 1117300001;1;Group  ;
+                Name=Group;
+                GroupType=Repeater }
+
+    { 1117300002;2;Field  ;
+                SourceExpr=Code }
+
+    { 1117300003;2;Field  ;
+                SourceExpr=Description }
+
+    { 1117300006;2;Field  ;
+                SourceExpr="Barcode Type" }
+
+    { 1117300004;2;Field  ;
+                SourceExpr=Delimiter }
+
+    { 1117300005;2;Field  ;
+                SourceExpr="Barcode Length" }
+
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+}
+

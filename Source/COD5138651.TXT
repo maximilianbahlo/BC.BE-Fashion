@@ -1,0 +1,851 @@
+﻿OBJECT Codeunit 5138651 Calculation Mgt.
+{
+  OBJECT-PROPERTIES
+  {
+    Date=21.08.16;
+    Time=12:00:00;
+    Version List=FN9.03;
+  }
+  PROPERTIES
+  {
+    OnRun=BEGIN
+          END;
+
+  }
+  CODE
+  {
+    VAR
+      CallLevel@1117300000 : Integer;
+      Text001@1117300002 : TextConst 'DEU=Keine Zeilen für Berechnung gefunden.;ENU=Found no lines for calculation.';
+      Text002@1117300003 : TextConst 'DEU=Keine Zeilen für Kalkulationsvorlage %1 gefunden.;ENU=No lines found for calculation template %1.';
+      Text003@1117300004 : TextConst 'DEU=Zielwert für die folgenden Spalten nicht erreicht:;ENU=Target value in following rows not received:';
+      Text005@1117300006 : TextConst 'DEU=Bei Kalkulation %1 hat sich die Struktur der Vorlage geändert.;ENU=Structur of Calculation Template %1 has changed.';
+      Text006@1117300007 : TextConst 'DEU=Aktualisierung beendet.;ENU=Finished actualizing.';
+
+    PROCEDURE CalculateTemplImpToCalculation@1117300002(VAR CalcHead_PT@1117300000 : Record 5138666;CalcTempl_PT@1117300001 : Record 5138668);
+    VAR
+      CalcLine_LT@1117300002 : Record 5138667;
+      CalcLineTemplate_LT@1117300003 : Record 5138669;
+    BEGIN
+      CalcHead_PT.TESTFIELD(Status,CalcHead_PT.Status::Preparation);
+
+      CalcLine_LT.RESET;
+      CalcLine_LT.SETRANGE("No.",CalcHead_PT."No.");
+      CalcLine_LT.DELETEALL(TRUE);
+
+      CalcLineTemplate_LT.RESET;
+      CalcLineTemplate_LT.SETRANGE(Code,CalcTempl_PT.Code);
+      IF CalcLineTemplate_LT.FIND('-') THEN BEGIN
+        REPEAT
+          CalcLine_LT.INIT;
+          CalcLine_LT."No." := CalcHead_PT."No.";
+          CalcLine_LT."Line No." := CalcLineTemplate_LT."Line No.";
+          CalcLine_LT."Row No." := CalcLineTemplate_LT."Row No.";
+          CalcLine_LT."Row Description" := CalcLineTemplate_LT."Row Description";
+          CalcLine_LT."Line Type" := CalcLineTemplate_LT."Line Type";
+          CalcLine_LT."Amount / %" := CalcLineTemplate_LT."Amount / %";
+          CalcLine_LT.Currency := CalcLineTemplate_LT.Currency;
+          CalcLine_LT."Currency Factor" := CalcLineTemplate_LT."Currency Factor";
+          CalcLine_LT.Totaling  := CalcLineTemplate_LT.Totaling;
+          CalcLine_LT."Target Value" := CalcLineTemplate_LT."Target Value";
+          CalcLine_LT."Calculation 1" := CalcLineTemplate_LT."Template Amount 1";
+          CalcLine_LT."Calculation 2" := CalcLineTemplate_LT."Template Amount 2";
+          CalcLine_LT."Calculation 3" := CalcLineTemplate_LT."Template Amount 3";
+          CalcLine_LT."Calculation 4" := CalcLineTemplate_LT."Template Amount 4";
+          CalcLine_LT."Calculation 5" := CalcLineTemplate_LT."Template Amount 5";
+          CalcLine_LT."Comment from Template" := CalcLineTemplate_LT.Comment;
+
+          //BEDAV SF 18.07.16...
+          CalcLine_LT."Sales Type" := CalcLineTemplate_LT."Sales Type";
+          CalcLine_LT."Sales Code" := CalcLineTemplate_LT."Sales Code";
+          CalcLine_LT."For Calc.List is Purch Price" := CalcLineTemplate_LT."For Calc.List is Purch Price";
+          CalcLine_LT."For Calc.List is Sales Price" := CalcLineTemplate_LT."For Calc.List is Sales Price";
+          CalcLine_LT."For Calc.List is GrSales Price" := CalcLineTemplate_LT."For Calc.List is GrSales Price";
+          CalcLine_LT."For Calc.List is Margin" := CalcLineTemplate_LT."For Calc.List is Margin";
+          //...BEDAV SF 18.07.16
+
+          CalcLine_LT.INSERT(TRUE);
+        UNTIL CalcLineTemplate_LT.NEXT = 0;
+      END ELSE BEGIN
+        MESSAGE(Text002,CalcTempl_PT.Code);
+      END;
+
+      IF CalcHead_PT."Description Calculation 1" = '' THEN  BEGIN
+        CalcHead_PT."Compare Type" := CalcTempl_PT."Compare Type";
+        CalcHead_PT."Description Calculation 1" := CalcTempl_PT."Description Calculation 1";
+        CalcHead_PT."Compare Code 1" := CalcTempl_PT."Compare Code 1";
+      END;
+      IF CalcHead_PT."Description Calculation 2" = '' THEN  BEGIN
+        CalcHead_PT."Description Calculation 2" := CalcTempl_PT."Description Calculation 2";
+        CalcHead_PT."Compare Code 2" := CalcTempl_PT."Compare Code 2";
+      END;
+
+      IF CalcHead_PT."Description Calculation 3" = '' THEN  BEGIN
+        CalcHead_PT."Description Calculation 3" := CalcTempl_PT."Description Calculation 3";
+        CalcHead_PT."Compare Code 3" := CalcTempl_PT."Compare Code 3";
+      END;
+      IF CalcHead_PT."Description Calculation 4" = '' THEN  BEGIN
+        CalcHead_PT."Description Calculation 4" := CalcTempl_PT."Description Calculation 4";
+        CalcHead_PT."Compare Code 4" := CalcTempl_PT."Compare Code 4";
+      END;
+      IF CalcHead_PT."Description Calculation 5" = '' THEN  BEGIN
+        CalcHead_PT."Description Calculation 5" := CalcTempl_PT."Description Calculation 5";
+        CalcHead_PT."Compare Code 5" := CalcTempl_PT."Compare Code 5";
+      END;
+
+      CalcHead_PT."Calculation from Template" := CalcTempl_PT.Code;
+      CalcHead_PT."Calculation Templ. Descr." := CalcTempl_PT.Description;
+      CalcHead_PT.MODIFY;
+    END;
+
+    PROCEDURE ActualizeTemplateAtItem@1117300007(VAR CalcHeader_PT@1117300000 : Record 5138666);
+    VAR
+      CalcTempl_LT@1117300001 : Record 5138668;
+      CalcTemplLine_LT@1117300002 : Record 5138669;
+      CalcLine_LT@1117300003 : Record 5138667;
+      SourceCalcLineTmp_LT@1117300004 : TEMPORARY Record 5138667;
+      CalcLineNew_LT@1117300005 : Record 5138667;
+      F_L@1117300006 : Dialog;
+      I_L@1117300007 : Integer;
+      Ges_L@1117300008 : Integer;
+      Text001_L@1140000 : TextConst 'DEU=Kalkulation #1####################\;ENU=Calculation #1####################\';
+    BEGIN
+      IF CalcHeader_PT.FIND('-') THEN BEGIN
+        F_L.OPEN(Text001_L+
+                 '@2@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@');
+
+        Ges_L := CalcHeader_PT.COUNT;
+        REPEAT
+          I_L := I_L + 1;
+          F_L.UPDATE(1,CalcHeader_PT."No.");
+          F_L.UPDATE(2,ROUND(I_L / Ges_L * 10000,1));
+
+
+          CalcHeader_PT.TESTFIELD(Status,CalcHeader_PT.Status::Preparation);
+          CalcHeader_PT.TESTFIELD("Calculation from Template");
+          CalcTempl_LT.GET(CalcHeader_PT."Calculation from Template");
+
+          SourceCalcLineTmp_LT.DELETEALL;
+
+          CalcLine_LT.RESET;
+          CalcLine_LT.SETRANGE("No.",CalcHeader_PT."No.");
+          IF CalcLine_LT.FIND('-') THEN BEGIN
+            REPEAT
+              IF (CalcLine_LT."Line Type" <> CalcLine_LT."Line Type"::Text) THEN BEGIN
+                // prüfen, d. Struktur gleich ist
+                // Zeilen mit Rubrik, Zeilenart, Zusammenszählung müssen gleich sein mit Vorlage
+                CalcTemplLine_LT.RESET;
+                CalcTemplLine_LT.SETRANGE(Code,CalcHeader_PT."Calculation from Template");
+                CalcTemplLine_LT.SETRANGE("Row No.",CalcLine_LT."Row No.");
+                CalcTemplLine_LT.SETRANGE(Totaling,CalcLine_LT.Totaling);
+                CalcTemplLine_LT.SETRANGE("Line Type",CalcLine_LT."Line Type");
+                IF NOT CalcTemplLine_LT.FIND('-') THEN
+                  ERROR(Text005,CalcHeader_PT."No.");
+
+                // alte manuelle Eingaben merken
+                SourceCalcLineTmp_LT.INIT;
+                SourceCalcLineTmp_LT.TRANSFERFIELDS(CalcLine_LT);
+                SourceCalcLineTmp_LT.INSERT;
+              END;
+            UNTIL  CalcLine_LT.NEXT = 0;
+          END;
+
+          CalculateTemplImpToCalculation(CalcHeader_PT,CalcTempl_LT);
+
+          // alte manuelle Eingaben wieder zurück holen
+          SourceCalcLineTmp_LT.RESET;
+          IF SourceCalcLineTmp_LT.FIND('-') THEN BEGIN
+            REPEAT
+              IF SourceCalcLineTmp_LT."Line Type" IN [SourceCalcLineTmp_LT."Line Type"::"Manueller Betrag",
+                                                      SourceCalcLineTmp_LT."Line Type"::"Manuelle %",
+                                                      SourceCalcLineTmp_LT."Line Type"::Ausgangswert]
+              THEN BEGIN
+                CalcLineNew_LT.RESET;
+                CalcLineNew_LT.SETRANGE("No.",SourceCalcLineTmp_LT."No.");
+                CalcLineNew_LT.SETRANGE("Row No.",SourceCalcLineTmp_LT."Row No.");
+                CalcLineNew_LT.FIND('-');
+                CalcLineNew_LT."Calculation 1" := SourceCalcLineTmp_LT."Calculation 1";
+                CalcLineNew_LT."Calculation 2" := SourceCalcLineTmp_LT."Calculation 2";
+                CalcLineNew_LT."Calculation 3" := SourceCalcLineTmp_LT."Calculation 3";
+                CalcLineNew_LT."Calculation 4" := SourceCalcLineTmp_LT."Calculation 4";
+                CalcLineNew_LT."Calculation 5" := SourceCalcLineTmp_LT."Calculation 5";
+                CalcLineNew_LT.MODIFY;
+              END;
+            UNTIL SourceCalcLineTmp_LT.NEXT = 0;
+          END;
+
+          // Kalkulation neu durchrechnen
+          CalculateTopDown(CalcHeader_PT);
+        UNTIL CalcHeader_PT.NEXT = 0;
+        F_L.CLOSE;
+        MESSAGE(Text006);
+      END;
+    END;
+
+    PROCEDURE CalculateTopDown@1117300001(CalcHeader_PT@1117300000 : Record 5138666);
+    VAR
+      CalcLine_LT@1117300007 : Record 5138667;
+      CalcLine2_LT@1117300008 : Record 5138667;
+      ValueBase_L@1117300006 : Decimal;
+      CurrExchangeReate_LT@1117300009 : Record 330;
+      i@1117300005 : Integer;
+      RecRef_L@1117300004 : RecordRef;
+      FieldRef_L@1117300003 : FieldRef;
+      LineAmount_L@1117300002 : Decimal;
+      CalcColumn_L@1117300001 : Integer;
+    BEGIN
+      CalcLine2_LT.RESET;
+      CalcLine2_LT.SETRANGE("No.",CalcHeader_PT."No.");
+      IF CalcLine2_LT.FIND('-') THEN
+        ResetAmounts(CalcLine2_LT);
+
+      TransferMatCostToLine(CalcHeader_PT);
+
+      CalcLine_LT.RESET;
+      CalcLine_LT.SETRANGE("No.",CalcHeader_PT."No.");
+      CalcLine_LT.SETFILTER(Totaling,'<>%1','');
+      CalcLine_LT.SETFILTER(CalcLine_LT."Line Type",'<>%1&<>%2&<>%3',CalcLine_LT."Line Type"::"Manueller Betrag",
+      CalcLine_LT."Line Type"::"Manuelle %",CalcLine_LT."Line Type"::Ausgangswert);
+      IF CalcLine_LT.FIND('-') THEN BEGIN
+        REPEAT
+          CLEAR(RecRef_L);
+          CLEAR(FieldRef_L);
+          CLEAR(LineAmount_L);
+          CLEAR(CalcColumn_L);
+          RecRef_L.GETTABLE(CalcLine_LT);
+
+          FOR i:= 200 TO 204 DO BEGIN
+            CLEAR(ValueBase_L);
+            CalcColumn_L := CalcColumn_L + 1;
+            ValueBase_L := EvaluateExpression(CalcLine_LT.Totaling,CalcLine_LT,CalcColumn_L);
+            CASE CalcLine_LT."Line Type" OF
+              CalcLine_LT."Line Type"::"Zuschlag Betrag":  // "Zuschlag Betrag"
+                BEGIN
+                  IF (CalcLine_LT.Currency <> '') AND (CalcLine_LT."Currency Factor" <> 0) THEN BEGIN
+                    LineAmount_L := CurrExchangeReate_LT.ExchangeAmtFCYToLCY(WORKDATE,
+                                                                             CalcLine_LT.Currency,
+                                                                             CalcLine_LT."Amount / %",
+                                                                             CalcLine_LT."Currency Factor");
+                  END ELSE BEGIN
+                    LineAmount_L := CalcLine_LT."Amount / %";
+                  END;
+                END;
+              CalcLine_LT."Line Type"::"Zuschlag %":       // "Zuschlag %"
+                LineAmount_L := ROUND(ValueBase_L * CalcLine_LT."Amount / %" / 100);
+              CalcLine_LT."Line Type"::"Ergebnis Betrag":  // "Ergebnis Betrag"
+                  LineAmount_L := ValueBase_L;
+              CalcLine_LT."Line Type"::"Ergebnis %":       // "Ergebnis %"
+                LineAmount_L := ValueBase_L* 100;
+            END;
+
+            FieldRef_L := RecRef_L.FIELD(i);
+            FieldRef_L.VALUE(LineAmount_L);
+            RecRef_L.MODIFY;
+          END;
+        UNTIL CalcLine_LT.NEXT = 0;
+        TargetComment(CalcHeader_PT);
+      END ELSE BEGIN
+        MESSAGE(Text001);
+      END;
+    END;
+
+    LOCAL PROCEDURE EvaluateExpression@9(Expression@1001 : Text[80];CalcLine_PT@1002 : Record 5138667;CalculationRow@1117300001 : Integer) : Decimal;
+    VAR
+      Result@1005 : Decimal;
+      Parantheses@1006 : Integer;
+      Operator@1007 : Char;
+      LeftOperand@1008 : Text[80];
+      RightOperand@1009 : Text[80];
+      LeftResult@1010 : Decimal;
+      RightResult@1011 : Decimal;
+      i@1012 : Integer;
+      IsExpression@1013 : Boolean;
+      IsFilter@1014 : Boolean;
+      Operators@1015 : Text[8];
+      OperatorNo@1016 : Integer;
+      CalcLine_LT@1117300000 : Record 5138667;
+    BEGIN
+      Result := 0;
+
+      CallLevel := CallLevel + 1;
+      Expression := DELCHR(Expression,'<>',' ');
+      IF STRLEN(Expression) > 0 THEN BEGIN
+        Parantheses := 0;
+        IsExpression := FALSE;
+        Operators := '+-*/^';
+        OperatorNo := 1;
+        REPEAT
+          i := STRLEN(Expression);
+          REPEAT
+            IF Expression[i] = '(' THEN
+              Parantheses := Parantheses + 1
+            ELSE
+              IF Expression[i] = ')' THEN
+                Parantheses := Parantheses - 1;
+            IF (Parantheses = 0) AND (Expression[i] = Operators[OperatorNo]) THEN
+              IsExpression := TRUE
+            ELSE
+              i := i - 1;
+          UNTIL IsExpression OR (i <= 0);
+          IF NOT IsExpression THEN
+            OperatorNo := OperatorNo + 1;
+        UNTIL (OperatorNo > STRLEN(Operators)) OR IsExpression;
+
+        IF IsExpression THEN BEGIN
+          IF i > 1 THEN
+            LeftOperand := COPYSTR(Expression,1,i - 1)
+          ELSE
+            LeftOperand := '';
+          IF i < STRLEN(Expression) THEN
+            RightOperand := COPYSTR(Expression,i + 1)
+          ELSE
+            RightOperand := '';
+          Operator := Expression[i];
+
+
+          LeftResult := EvaluateExpression(LeftOperand,CalcLine_PT,CalculationRow);
+
+          RightResult := EvaluateExpression(RightOperand,CalcLine_PT,CalculationRow);
+
+          CASE Operator OF
+            '^':
+              Result := POWER(LeftResult,RightResult);
+            '*':
+              Result := LeftResult * RightResult;
+            '/':
+              IF RightResult = 0 THEN BEGIN
+
+                Result := LeftResult;   // damit bei Währung Spalte mit 0 gefüllt werden kann
+              END ELSE
+                Result := LeftResult / RightResult;
+            '+':
+              Result := LeftResult + RightResult;
+            '-':
+              Result := LeftResult - RightResult;
+          END;
+        END ELSE
+          IF (Expression[1] = '(') AND (Expression[STRLEN(Expression)] = ')') THEN
+
+            Result :=
+              EvaluateExpression(
+                COPYSTR(Expression,2,STRLEN(Expression) - 2),
+                CalcLine_PT,CalculationRow)
+
+          ELSE BEGIN
+            IsFilter :=
+               (STRPOS(Expression,'..') +
+                STRPOS(Expression,'|') +
+                STRPOS(Expression,'<') +
+                STRPOS(Expression,'>') +
+                STRPOS(Expression,'&') +
+                STRPOS(Expression,'=') > 0);
+            IF (STRLEN(Expression) > 10) AND (NOT IsFilter) THEN
+              EVALUATE(Result,Expression)
+            ELSE BEGIN
+              CalcLine_LT.RESET;
+              CalcLine_LT.SETRANGE("No.",CalcLine_PT."No.");
+              CalcLine_LT.SETFILTER("Row No.",Expression);
+              CalcLine_LT.FIND('-');
+              REPEAT
+                IF CalcLine_LT."Line Type" = CalcLine_LT."Line Type"::"Manuelle %" THEN BEGIN
+                  CASE CalculationRow OF
+                    1:
+                     Result := Result * (1 + CalcLine_LT."Calculation 1"/100);
+                    2:
+                     Result := Result * (1 + CalcLine_LT."Calculation 2"/100);
+                    3:
+                     Result := Result * (1 + CalcLine_LT."Calculation 3"/100);
+                    4:
+                     Result := Result * (1 + CalcLine_LT."Calculation 4"/100);
+                    5:
+                     Result := Result * (1 + CalcLine_LT."Calculation 5"/100);
+                  END;
+                END ELSE BEGIN
+                  CASE CalculationRow OF
+                    1:
+                     Result := Result + CalcLine_LT."Calculation 1";
+                    2:
+                     Result := Result + CalcLine_LT."Calculation 2";
+                    3:
+                     Result := Result + CalcLine_LT."Calculation 3";
+                    4:
+                     Result := Result + CalcLine_LT."Calculation 4";
+                    5:
+                     Result := Result + CalcLine_LT."Calculation 5";
+                  END;
+                END;
+              UNTIL CalcLine_LT.NEXT = 0;
+            END;
+          END;
+      END;
+      CallLevel := CallLevel - 1;
+      EXIT(Result);
+    END;
+
+    PROCEDURE ResetAmounts@1117300000(VAR CalculationLine_PT@1117300000 : Record 5138667);
+    VAR
+      CalcLine_LT@1117300001 : Record 5138667;
+    BEGIN
+      IF CalculationLine_PT.MODIFY THEN; // Aufruf aus Form
+
+      CalcLine_LT.RESET;
+      CalcLine_LT.SETRANGE("No.",CalculationLine_PT."No.");
+      CalcLine_LT.SETFILTER(CalcLine_LT."Line Type",'<>%1&<>%2&<>%3',CalcLine_LT."Line Type"::"Manueller Betrag",
+      CalcLine_LT."Line Type"::"Manuelle %",
+      CalcLine_LT."Line Type"::Ausgangswert);
+      CalcLine_LT.MODIFYALL("Calculation 1",0);
+      CalcLine_LT.MODIFYALL("Calculation 2",0);
+      CalcLine_LT.MODIFYALL("Calculation 3",0);
+      CalcLine_LT.MODIFYALL("Calculation 4",0);
+      CalcLine_LT.MODIFYALL("Calculation 5",0);
+      CalcLine_LT.MODIFYALL("Target Value Comment",'');
+
+      IF CalculationLine_PT.GET(CalculationLine_PT."No.",CalculationLine_PT."Line No.") THEN;
+    END;
+
+    PROCEDURE CreateCalculationInBatch@1117300003(ItemNo@1117300000 : Code[20];CalcTemplHeader@1117300001 : Code[20];SeasonNewCalc@1117300002 : Code[10];CopyCalcBOM@1117300003 : Boolean;SeasonFromCalcBOM@1117300004 : Code[10]);
+    VAR
+      CalcTemplateHeader_LT@1117300005 : Record 5138668;
+      CalcHeader_LT@1117300006 : Record 5138666;
+      CalcHeaderCopyFromBOM_LT@1117300010 : Record 5138666;
+      CalcBOM_LT@1117300007 : Record 5138670;
+      CalcBOMNew_LT@1117300011 : Record 5138670;
+      PDM_Production_Setup_LT@1117300008 : Record 5138661;
+      NoSeriesMgt_LC@1117300009 : Codeunit 396;
+    BEGIN
+      PDM_Production_Setup_LT.GET;
+
+      CalcHeader_LT.INIT;
+      CalcHeader_LT."No." := NoSeriesMgt_LC.GetNextNo(PDM_Production_Setup_LT.Calculations,WORKDATE,TRUE);
+      CalcHeader_LT."Item No." := ItemNo;
+      CalcHeader_LT.Season := SeasonNewCalc;
+      CalcHeader_LT.INSERT(TRUE);
+
+      CalcTemplateHeader_LT.GET(CalcTemplHeader);
+      CalculateTemplImpToCalculation(CalcHeader_LT,CalcTemplateHeader_LT);
+
+      IF CopyCalcBOM THEN BEGIN
+        CalcHeaderCopyFromBOM_LT.RESET;
+        CalcHeaderCopyFromBOM_LT.SETCURRENTKEY("Item No.",Season);
+        CalcHeaderCopyFromBOM_LT.SETRANGE("Item No.",ItemNo);
+        CalcHeaderCopyFromBOM_LT.SETRANGE(Season,SeasonFromCalcBOM);
+        IF CalcHeaderCopyFromBOM_LT.FIND('-') THEN BEGIN
+          CalcBOM_LT.RESET;
+          CalcBOM_LT.SETRANGE("No.",CalcHeaderCopyFromBOM_LT."No.");
+          IF CalcBOM_LT.FIND('-') THEN BEGIN
+            REPEAT
+              CalcBOMNew_LT.INIT;
+              CalcBOMNew_LT.TRANSFERFIELDS(CalcBOM_LT);
+              CalcBOMNew_LT."No." := CalcHeader_LT."No.";
+              CalcBOMNew_LT.INSERT(TRUE);
+            UNTIL CalcBOM_LT.NEXT = 0;
+          END;
+        END;
+
+        TransferMatCostToLine(CalcHeader_LT);
+      END;
+    END;
+
+    PROCEDURE TransferMatCostToLine@1117300004(CalculationHeader_PT@1117300000 : Record 5138666);
+    VAR
+      TempPurchPrice_LT@1140005 : TEMPORARY Record 7012;
+      CalculationLine_LT@1117300001 : Record 5138667;
+      PurchPriceFind_CT@1140001 : Codeunit 7010;
+      FashionSetup_LT@1140003 : Record 5079200;
+      Vend_LT@1140004 : Record 23;
+      VendNo_L@1140000 : Code[20];
+      Price_L@1140006 : Decimal;
+      i@1140002 : Integer;
+    BEGIN
+      CalculationLine_LT.RESET;
+      CalculationLine_LT.SETRANGE("No.",CalculationHeader_PT."No.");
+      CalculationLine_LT.SETRANGE("Line Type",CalculationLine_LT."Line Type"::Ausgangswert);
+
+      // Wenn in der Kalkulation "Kreditor" eingetragen ist, kann entschieden werden,
+      // ob die Ausgangswerte aus der Kalkulationstückliste oder als EK's von der "Purches Price" geholt werden
+      IF CalculationHeader_PT."Base Amount Source" = CalculationHeader_PT."Base Amount Source"::"Purchase Price" THEN BEGIN
+        IF CalculationLine_LT.FIND('-') THEN BEGIN
+          FashionSetup_LT.GET;
+          CalculationHeader_PT.TESTFIELD(CalculationHeader_PT."Item No.");
+          FOR i := 1 TO 5 DO BEGIN
+            VendNo_L := '';
+            CASE i OF
+              1: BEGIN
+                IF CalculationHeader_PT."Compare Code 1" <> '' THEN BEGIN
+                  Vend_LT.GET(CalculationHeader_PT."Compare Code 1");
+                  VendNo_L := Vend_LT."No.";
+                END;
+              END;
+              2: BEGIN
+                IF CalculationHeader_PT."Compare Code 2" <> '' THEN BEGIN
+                  Vend_LT.GET(CalculationHeader_PT."Compare Code 2");
+                  VendNo_L := Vend_LT."No.";
+                END;
+              END;
+              3: BEGIN
+                IF CalculationHeader_PT."Compare Code 3" <> '' THEN BEGIN
+                  Vend_LT.GET(CalculationHeader_PT."Compare Code 3");
+                  VendNo_L := Vend_LT."No.";
+                END;
+              END;
+              4: BEGIN
+                IF CalculationHeader_PT."Compare Code 4" <> '' THEN BEGIN
+                  Vend_LT.GET(CalculationHeader_PT."Compare Code 4");
+                  VendNo_L := Vend_LT."No.";
+                END;
+              END;
+              5: BEGIN
+                IF CalculationHeader_PT."Compare Code 5" <> '' THEN BEGIN
+                  Vend_LT.GET(CalculationHeader_PT."Compare Code 5");
+                  VendNo_L := Vend_LT."No.";
+                END;
+              END;
+            END;
+            Price_L := 0;
+            PurchPriceFind_CT.FindPurchPrice(TempPurchPrice_LT,
+              VendNo_L,                         // VendorNo
+              CalculationHeader_PT."Item No.",  // ItemNo
+              '',                               // VariantCode
+              '',                               // UOM
+              Vend_LT."Currency Code",          // CurrencyCode
+              WORKDATE,                         // StartingDate
+              TRUE);                            // ShowAll
+              IF TempPurchPrice_LT.FINDFIRST THEN BEGIN
+                Price_L := TempPurchPrice_LT."Direct Unit Cost";
+                TempPurchPrice_LT.DELETEALL;
+              END;
+
+            CASE i OF
+              1: BEGIN
+                IF CalculationLine_LT."Calculation 1" = 0 THEN
+                  CalculationLine_LT."Calculation 1" := Price_L;
+              END;
+              2: BEGIN
+                IF CalculationLine_LT."Calculation 2" = 0 THEN
+                  CalculationLine_LT."Calculation 2" := Price_L;
+              END;
+              3: BEGIN
+                IF CalculationLine_LT."Calculation 3" = 0 THEN
+                  CalculationLine_LT."Calculation 3" := Price_L;
+              END;
+              4: BEGIN
+                IF CalculationLine_LT."Calculation 4" = 0 THEN
+                  CalculationLine_LT."Calculation 4" := Price_L;
+              END;
+              5: BEGIN
+                IF CalculationLine_LT."Calculation 5" = 0 THEN
+                  CalculationLine_LT."Calculation 5" := Price_L;
+              END;
+            END;
+          END;
+          CalculationLine_LT.MODIFY;
+        END;
+      END ELSE BEGIN
+        // Ausgangswert kommt aus Kalkulationstückliste
+        IF CalculationLine_LT.FIND('-') THEN BEGIN
+          CalculationHeader_PT.CALCFIELDS("Total BOM Amount (LCY) 1","Total BOM Amount (LCY) 2","Total BOM Amount (LCY) 3",
+                                          "Total BOM Amount (LCY) 4","Total BOM Amount (LCY) 5");
+          IF CalculationLine_LT."Calculation 1" = 0 THEN // nur, wenn nicht manuell geändert
+            CalculationLine_LT."Calculation 1" := CalculationHeader_PT."Total BOM Amount (LCY) 1";
+          IF CalculationLine_LT."Calculation 2" = 0 THEN
+            CalculationLine_LT."Calculation 2" := CalculationHeader_PT."Total BOM Amount (LCY) 2";
+          IF CalculationLine_LT."Calculation 3" = 0 THEN
+            CalculationLine_LT."Calculation 3" := CalculationHeader_PT."Total BOM Amount (LCY) 3";
+          IF CalculationLine_LT."Calculation 4" = 0 THEN
+            CalculationLine_LT."Calculation 4" := CalculationHeader_PT."Total BOM Amount (LCY) 4";
+          IF CalculationLine_LT."Calculation 5" = 0 THEN
+            CalculationLine_LT."Calculation 5" := CalculationHeader_PT."Total BOM Amount (LCY) 5";
+          CalculationLine_LT.MODIFY;
+        END;
+      END;
+    END;
+
+    PROCEDURE TargetComment@1117300005(CalcHeader@1117300000 : Record 5138666);
+    VAR
+      CalcLine_LT@1117300001 : Record 5138667;
+    BEGIN
+      // prüfen des Zielwertes
+      CalcLine_LT.RESET;
+      CalcLine_LT.SETRANGE("No.",CalcHeader."No.");
+      CalcLine_LT.SETFILTER("Target Value",'<>%1',0);
+      IF CalcLine_LT.FIND('-') THEN BEGIN
+        REPEAT
+          IF CalcLine_LT."Target Value" <> 0 THEN BEGIN
+            // Spalte 1
+            IF CalcLine_LT."Target Value" > CalcLine_LT."Calculation 1" THEN BEGIN
+              IF CalcLine_LT."Target Value Comment" = '' THEN
+                CalcLine_LT."Target Value Comment" := Text003 + ' ' + '1'
+              ELSE
+                CalcLine_LT."Target Value Comment" := CalcLine_LT."Target Value Comment" + ' / ' + '1';
+
+              CalcLine_LT.MODIFY;
+            END;
+
+          END;
+        UNTIL CalcLine_LT.NEXT = 0;
+      END;
+    END;
+
+    PROCEDURE FillCalculationBOMFromBOM@1140000(CalculationHeader_PT@1140000 : Record 5138666);
+    VAR
+      CalculationBOM_LT@1140001 : Record 5138670;
+      ProductionBOMHeader_LT@1140002 : Record 99000771;
+      Text002_L@1140004 : TextConst 'DEU=Zeile #1########## @2@@@@@@@@@@@@@@@@@@@@;ENU=Line #1########## @2@@@@@@@@@@@@@@@@@@@@';
+      ProductionBOMLine_LT@1140006 : Record 99000772;
+      Window_L@1140007 : Dialog;
+      Count1@1140008 : Integer;
+      Count2@1140009 : Integer;
+      a@1140010 : Integer;
+      Text003_L@1140011 : TextConst 'DEU=Es existieren Zeilen! Diese löschen?;ENU=Lines existing! Delete these lines?';
+      NextCounter_L@1140012 : Integer;
+      BOMSelector_LR@1119402000 : Report 5138643;
+      Canceled_L@1119402001 : Boolean;
+    BEGIN
+      CLEAR(ProductionBOMHeader_LT);
+
+      Canceled_L := FALSE;
+
+      BOMSelector_LR.RUNMODAL;
+      BOMSelector_LR.IfCanceled(Canceled_L);
+      IF Canceled_L THEN
+        EXIT;
+      BOMSelector_LR.SetRecord(ProductionBOMHeader_LT);
+
+      CalculationBOM_LT.RESET;
+      CalculationBOM_LT.SETRANGE("No.",CalculationHeader_PT."No.");
+      IF NOT CalculationBOM_LT.ISEMPTY THEN BEGIN
+        IF CONFIRM(Text003_L,FALSE) THEN BEGIN
+          CalculationBOM_LT.DELETEALL(TRUE);
+          NextCounter_L := 10000;
+        END ELSE BEGIN
+          CalculationBOM_LT.FINDLAST;
+          NextCounter_L := CalculationBOM_LT."Line No." + 10000;
+        END;
+      END ELSE
+       NextCounter_L := 10000;
+
+      ProductionBOMLine_LT.RESET;
+      ProductionBOMLine_LT.SETRANGE("Production BOM No.",ProductionBOMHeader_LT."No.");
+      ProductionBOMLine_LT.SETRANGE(Type,ProductionBOMLine_LT.Type::Item);
+      IF (ProductionBOMHeader_LT.GETFILTER("Model Size Run Filter") = '') AND
+       (ProductionBOMHeader_LT.GETFILTER("Model Size Filter") = '') AND
+       (ProductionBOMHeader_LT.GETFILTER("Model Colour Filter") = '')
+      THEN
+        ProductionBOMLine_LT.SETRANGE("Base BOM",TRUE)
+      ELSE BEGIN
+        ProductionBOMLine_LT.SETRANGE("Base BOM",FALSE);
+        ProductionBOMLine_LT.SETFILTER("Ingredient Size Run",ProductionBOMHeader_LT.GETFILTER("Model Size Run Filter"));
+        ProductionBOMLine_LT.SETFILTER("Ingredient Size",ProductionBOMHeader_LT.GETFILTER("Model Size Filter"));
+        ProductionBOMLine_LT.SETFILTER("Ingredient Colour",ProductionBOMHeader_LT.GETFILTER("Model Colour Filter"));
+      END;
+      Window_L.OPEN(Text002_L);
+      Count1 := ProductionBOMLine_LT.COUNT;
+      Count2 := Count1 DIV 100;
+      IF Count2 = 0 THEN
+        Count2 := 1;
+      a :=0;
+      IF ProductionBOMLine_LT.FIND('-') THEN
+        REPEAT
+          a+=1;
+          IF a MOD Count2 = 0 THEN BEGIN
+            Window_L.UPDATE(1,ProductionBOMLine_LT."Line No.");
+            Window_L.UPDATE(2,ROUND(a/Count1*9999,1));
+          END;
+
+          CLEAR(CalculationBOM_LT);
+          CalculationBOM_LT.INIT;
+          CalculationBOM_LT.VALIDATE("No.",CalculationHeader_PT."No.");
+          CalculationBOM_LT.VALIDATE("Line No.",NextCounter_L);
+          NextCounter_L += 10000;
+          CalculationBOM_LT.VALIDATE(Type,CalculationBOM_LT.Type::Item);
+          CalculationBOM_LT.VALIDATE("Component No.",ProductionBOMLine_LT."No.");
+          CalculationBOM_LT.INSERT;
+          CalculationBOM_LT.VALIDATE("Using 1",ProductionBOMLine_LT."Quantity per");
+          CalculationBOM_LT.VALIDATE("Price 1",ProductionBOMLine_LT."Calc. Price");
+          CalculationBOM_LT.MODIFY;
+        UNTIL ProductionBOMLine_LT.NEXT = 0;
+      Window_L.CLOSE;
+    END;
+
+    PROCEDURE SetUncalculated@1140001(VAR CalculationLine_PT@1117300000 : Record 5138667;Value_P@1140000 : Boolean);
+    VAR
+      CalcLine_LT@1117300001 : Record 5138667;
+    BEGIN
+      IF CalculationLine_PT.MODIFY THEN; // Aufruf aus Form
+      CalcLine_LT.RESET;
+      CalcLine_LT.SETRANGE("No.",CalculationLine_PT."No.");
+      CalcLine_LT.SETFILTER(CalcLine_LT."Line Type",'<>%1&<>%2&<>%3',
+        CalcLine_LT."Line Type"::"Manueller Betrag",
+        CalcLine_LT."Line Type"::"Manuelle %",
+        CalcLine_LT."Line Type"::Ausgangswert);
+      CalcLine_LT.MODIFYALL(CalcLine_LT.Uncalculated,Value_P);
+    END;
+
+    PROCEDURE CreateSalesPrice@62307(CalculationHeader_PT@62300 : Record 5138666;AskConfirm_P@62301 : Boolean);
+    VAR
+      Text001_L@62302 : TextConst 'DEU=Wollen Sie die VK-Preise anlegen? Eventuell vorhandene VK-Preise werden zuvor gelöscht!;ENU=Would you like to create the sales prices? Existins sales prices are delete before!';
+      Item_LT@66000 : Record 27;
+      Season_LT@62303 : Record 5079230;
+      CalculationLine_LT@62304 : Record 5138667;
+      Text002_L@62306 : TextConst 'DEU=VK-Preise für Typ %1 angelegt!;ENU=Sales Prices for Typ %1 created!';
+      CustomerPriceGroup_LT@62307 : Record 6;
+      Text003_L@62308 : TextConst 'DEU=Keine Kalkulationszeile mit Debitorenpreisgruppe gefunden.;ENU=Found no calculation lines with customer price group.';
+      Text004_L@5079200 : TextConst 'DEU=Preise übernehmen für Kalkulationstypen ist nicht aktiviert wurden.;ENU=Take Price from Calculation Typ are not activated.';
+      Text005_L@5079201 : TextConst 'DEU=Kein VK-Preise für Typ %1 gefunden!;ENU=Not Sales Prices for Typ %1 founded!';
+    BEGIN
+      //BEDAV SF 18.07.16
+      IF AskConfirm_P THEN
+        IF NOT CONFIRM(Text001_L) THEN
+          EXIT;
+
+      IF (CalculationHeader_PT."Create Sales Price Calc 1" =FALSE) AND
+         (CalculationHeader_PT."Create Sales Price Calc 2" =FALSE) AND
+         (CalculationHeader_PT."Create Sales Price Calc 3" =FALSE) AND
+         (CalculationHeader_PT."Create Sales Price Calc 4" =FALSE) AND
+         (CalculationHeader_PT."Create Sales Price Calc 4" =FALSE)
+      THEN
+        ERROR(Text004_L);
+
+      CalculationHeader_PT.TESTFIELD("Start Date for Sales Price");
+      Item_LT.GET(CalculationHeader_PT."Item No.");
+      CalculationLine_LT.RESET;
+      CalculationLine_LT.SETRANGE("No.",CalculationHeader_PT."No.");
+      CalculationLine_LT.SETRANGE("Sales Type",CalculationLine_LT."Sales Type" :: "Customer Price Group");
+      CalculationLine_LT.SETFILTER("Sales Code",'<>%1','');
+      IF CalculationLine_LT.ISEMPTY THEN
+        ERROR(Text003_L);
+
+      //Calculation 1
+      IF CalculationHeader_PT."Create Sales Price Calc 1" THEN BEGIN
+        CalculationLine_LT.SETFILTER("Calculation 1",'>%1',0);
+        IF CalculationLine_LT.FINDSET(FALSE,FALSE) THEN BEGIN
+          REPEAT
+            CustomerPriceGroup_LT.GET(CalculationLine_LT."Sales Code");
+            InsertSalesPrice(CalculationHeader_PT."Item No.",
+                             CalculationLine_LT."Sales Type",
+                             CalculationLine_LT."Sales Code",
+                             CalculationHeader_PT."Start Date for Sales Price",
+                             CustomerPriceGroup_LT."Currency Code",
+                             CalculationLine_LT."Calculation 1"
+                              );
+          UNTIL CalculationLine_LT.NEXT = 0;
+          MESSAGE(Text002_L,CalculationHeader_PT."Description Calculation 1");
+        END ELSE
+          MESSAGE(Text005_L,CalculationHeader_PT."Description Calculation 1");
+      END;
+
+      //Calculation 2
+      IF CalculationHeader_PT."Create Sales Price Calc 2" THEN BEGIN
+        CalculationLine_LT.SETFILTER("Calculation 2",'>%1',0);
+        IF CalculationLine_LT.FINDSET(FALSE,FALSE) THEN BEGIN
+          REPEAT
+            CustomerPriceGroup_LT.GET(CalculationLine_LT."Sales Code");
+            InsertSalesPrice(CalculationHeader_PT."Item No.",
+                             CalculationLine_LT."Sales Type",
+                             CalculationLine_LT."Sales Code",
+                             CalculationHeader_PT."Start Date for Sales Price",
+                             CustomerPriceGroup_LT."Currency Code",
+                             CalculationLine_LT."Calculation 2"
+                              );
+          UNTIL CalculationLine_LT.NEXT = 0;
+          MESSAGE(Text002_L,CalculationHeader_PT."Description Calculation 2");
+        END ELSE
+          MESSAGE(Text005_L,CalculationHeader_PT."Description Calculation 2");
+      END;
+
+      //Calculation 3
+      IF CalculationHeader_PT."Create Sales Price Calc 3" THEN BEGIN
+        CalculationLine_LT.SETFILTER("Calculation 3",'>%1',0);
+        IF CalculationLine_LT.FINDSET(FALSE,FALSE) THEN BEGIN
+          REPEAT
+            CustomerPriceGroup_LT.GET(CalculationLine_LT."Sales Code");
+            InsertSalesPrice(CalculationHeader_PT."Item No.",
+                             CalculationLine_LT."Sales Type",
+                             CalculationLine_LT."Sales Code",
+                             CalculationHeader_PT."Start Date for Sales Price",
+                             CustomerPriceGroup_LT."Currency Code",
+                             CalculationLine_LT."Calculation 3"
+                              );
+          UNTIL CalculationLine_LT.NEXT = 0;
+          MESSAGE(Text002_L,CalculationHeader_PT."Description Calculation 3");
+        END ELSE
+          MESSAGE(Text005_L,CalculationHeader_PT."Description Calculation 3");
+      END;
+
+      //Calculation 4
+      IF CalculationHeader_PT."Create Sales Price Calc 4" THEN BEGIN
+        CalculationLine_LT.SETFILTER("Calculation 4",'>%1',0);
+        IF CalculationLine_LT.FINDSET(FALSE,FALSE) THEN BEGIN
+          REPEAT
+            CustomerPriceGroup_LT.GET(CalculationLine_LT."Sales Code");
+            InsertSalesPrice(CalculationHeader_PT."Item No.",
+                             CalculationLine_LT."Sales Type",
+                             CalculationLine_LT."Sales Code",
+                             CalculationHeader_PT."Start Date for Sales Price",
+                             CustomerPriceGroup_LT."Currency Code",
+                             CalculationLine_LT."Calculation 4"
+                              );
+          UNTIL CalculationLine_LT.NEXT = 0;
+          MESSAGE(Text002_L,CalculationHeader_PT."Description Calculation 4");
+        END ELSE
+          MESSAGE(Text005_L,CalculationHeader_PT."Description Calculation 4");
+      END;
+
+      //Calculation 5
+      IF CalculationHeader_PT."Create Sales Price Calc 5" THEN BEGIN
+        CalculationLine_LT.SETFILTER("Calculation 5",'>%1',0);
+        IF CalculationLine_LT.FINDSET(FALSE,FALSE) THEN BEGIN
+          REPEAT
+            CustomerPriceGroup_LT.GET(CalculationLine_LT."Sales Code");
+            InsertSalesPrice(CalculationHeader_PT."Item No.",
+                             CalculationLine_LT."Sales Type",
+                             CalculationLine_LT."Sales Code",
+                             CalculationHeader_PT."Start Date for Sales Price",
+                             CustomerPriceGroup_LT."Currency Code",
+                             CalculationLine_LT."Calculation 5"
+                              );
+          UNTIL CalculationLine_LT.NEXT = 0;
+          MESSAGE(Text002_L,CalculationHeader_PT."Description Calculation 5");
+        END ELSE
+          MESSAGE(Text005_L,CalculationHeader_PT."Description Calculation 5");
+      END;
+    END;
+
+    LOCAL PROCEDURE InsertSalesPrice@5079201(ItemNo_P@5079201 : Code[20];SalesType_P@5079202 : Option;SalesCode_P@5079203 : Code[20];Start_P@5079204 : Date;Currency_P@5079205 : Code[10];UnitPrice_P@5079206 : Decimal);
+    VAR
+      SalesPrice_LT@5079200 : Record 7002;
+    BEGIN
+
+      IF SalesPrice_LT.GET(ItemNo_P,
+                           SalesType_P,
+                           SalesCode_P,
+                           Start_P,
+                           Currency_P,
+                           '',
+                           '',
+                           0)
+      THEN
+        SalesPrice_LT.DELETE(TRUE);
+
+      SalesPrice_LT.INIT;
+      SalesPrice_LT.VALIDATE("Item No.",ItemNo_P);
+      SalesPrice_LT."Sales Type" := SalesType_P;
+      SalesPrice_LT.VALIDATE("Sales Code",SalesCode_P);
+      SalesPrice_LT."Starting Date" := Start_P;
+      SalesPrice_LT."Currency Code" := Currency_P;
+      SalesPrice_LT."Variant Code" := '';
+      SalesPrice_LT."Unit of Measure Code" := '';
+      SalesPrice_LT."Minimum Quantity" := 0;
+      SalesPrice_LT."Unit Price" := UnitPrice_P;
+      SalesPrice_LT.INSERT(TRUE);
+    END;
+
+    BEGIN
+    {
+      BEDAV SF 18.07.16 #682 Feler zuweisen von Template
+                             new fkt. CreateSalesPrice, CreatePurchasePrice
+    }
+    END.
+  }
+}
+

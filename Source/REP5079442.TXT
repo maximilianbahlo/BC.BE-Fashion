@@ -1,0 +1,44 @@
+﻿OBJECT Report 5079442 FASHION FREIER REPORT 7
+{
+  OBJECT-PROPERTIES
+  {
+    Date=21.08.16;
+    Time=12:00:00;
+    Version List=FN FREI;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=FASHION FREIER REPORT 7;
+               ENU=FASHION FREIER REPORT 7];
+    ProcessingOnly=Yes;
+  }
+  DATASET
+  {
+    { 3182;    ;DataItem;                    ;
+               DataItemTable=Table27;
+               ReqFilterFields=No. }
+
+  }
+  REQUESTPAGE
+  {
+    PROPERTIES
+    {
+    }
+    CONTROLS
+    {
+    }
+  }
+  LABELS
+  {
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+  RDLDATA
+  {
+  }
+}
+

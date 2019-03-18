@@ -1,0 +1,115 @@
+﻿OBJECT Page 5053269 Denomination
+{
+  OBJECT-PROPERTIES
+  {
+    Date=02.08.17;
+    Time=12:00:00;
+    Version List=BE.POS 10.00 SIL;
+  }
+  PROPERTIES
+  {
+    Editable=Yes;
+    CaptionML=[DEU=Stückelung;
+               ENU=Denomination;
+               ESP=Denominación;
+               FRA=Valeur unitaire;
+               ITA=Denominazione;
+               DES=Stückelung;
+               DEA=Stückelung];
+    SourceTable=Table5053254;
+    PageType=Worksheet;
+    OnOpenPage=BEGIN
+                 SELECTLATESTVERSION();
+               END;
+
+    ActionList=ACTIONS
+    {
+      { 1117300013;  ;ActionContainer;
+                      ActionContainerType=RelatedInformation }
+      { 1117300014;1 ;Action    ;
+                      CaptionML=[DEU=Zählung zurücksetzen;
+                                 ENU=Reset Count;
+                                 ESP=Restablecer recuento;
+                                 FRA=Réinitialiser le compteur;
+                                 ITA=conteggio reset;
+                                 DES=Zählung zurücksetzen;
+                                 DEA=Zählung zurücksetzen];
+                      Image=Return;
+                      OnAction=BEGIN
+                                 ResetCount(Rec);
+                                 CurrPage.UPDATE(TRUE);
+                               END;
+                                }
+    }
+  }
+  CONTROLS
+  {
+    { 1117300000;0;Container;
+                ContainerType=ContentArea }
+
+    { 1117300001;1;Group  ;
+                Name=Group;
+                GroupType=Repeater }
+
+    { 1117300002;2;Field  ;
+                SourceExpr=Tender;
+                Editable=False }
+
+    { 1117300015;2;Field  ;
+                SourceExpr=Branch;
+                Visible=false;
+                Editable=False }
+
+    { 1117300012;2;Field  ;
+                SourceExpr=POS }
+
+    { 1117300003;2;Field  ;
+                SourceExpr=Currency;
+                Editable=False }
+
+    { 1117300004;2;Field  ;
+                SourceExpr=Value;
+                Editable=False }
+
+    { 1117300005;2;Field  ;
+                SourceExpr=Type;
+                Editable=False }
+
+    { 1117300006;2;Field  ;
+                SourceExpr=Description;
+                Editable=False }
+
+    { 1117300007;2;Field  ;
+                SourceExpr=Usage;
+                Visible=false;
+                Editable=false }
+
+    { 1117300008;2;Field  ;
+                SourceExpr="Tender Description" }
+
+    { 1117300009;2;Field  ;
+                SourceExpr="Number Of";
+                OnValidate=BEGIN
+                             CurrPage.UPDATE(TRUE);
+                           END;
+                            }
+
+    { 1117300010;2;Field  ;
+                SourceExpr=Amount;
+                Editable=False }
+
+    { 1117300011;2;Field  ;
+                SourceExpr="Page Sum Tender" }
+
+    { 1117300016;2;Field  ;
+                SourceExpr="Tender Button" }
+
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+}
+

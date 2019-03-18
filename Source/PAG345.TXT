@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=24.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW110.00,OPP11.00;
   }
   PROPERTIES
   {
@@ -38,6 +38,9 @@
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr=Name }
 
+    { 5157803;2;Field     ;
+                SourceExpr="Balance before Posting" }
+
     { 10  ;2   ;Field     ;
                 ToolTipML=[DEU=Legt die Bewegung auf dem Bankkonto fest, die erfolgt, wenn Sie das Buch.-Blatt buchen.;
                            ENU=Specifies the net change that will occur on the bank when you post the journal.];
@@ -61,6 +64,9 @@
       BankAccPostingGr@1002 : Record 277;
       BankAcc@1003 : Record 270;
       Heading@1005 : Code[10];
+      "+++OPplus+++"@5157802 : Integer;
+      OPPLicInfo@5157803 : Codeunit 5158000;
+      FinanceTools@5157804 : Codeunit 5157802;
 
     PROCEDURE SetGenJnlLine@1(VAR NewGenJnlLine@1000 : Record 81);
     BEGIN
@@ -124,6 +130,9 @@
       "No." := GLAcc."No.";
       Name := GLAcc.Name;
       "Balance after Posting" := GLAcc."Balance at Date";
+      // gbedv EA -------------------------------------------------- BEGIN
+      "Balance before Posting" := GLAcc."Balance at Date";
+      // gbedv EA -------------------------------------------------- END
       INSERT;
     END;
 
@@ -143,6 +152,15 @@
     END;
 
     BEGIN
+    {
+      -----------------------------------------------------
+      (c) gbedv, OPplus, All rights reserved
+
+      No.  Date       changed
+      -----------------------------------------------------
+      OPP  01.07.15   - new Fields added
+      -----------------------------------------------------
+    }
     END.
   }
 }

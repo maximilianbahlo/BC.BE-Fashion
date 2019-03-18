@@ -1,0 +1,242 @@
+﻿OBJECT Table 5079390 Receipt Book
+{
+  OBJECT-PROPERTIES
+  {
+    Date=01.05.16;
+    Time=12:00:00;
+    Version List=FN9.02,SM;
+  }
+  PROPERTIES
+  {
+    OnInsert=BEGIN
+               FashionSetup_GT.GET;
+               IF "No." = '' THEN BEGIN
+                 FashionSetup_GT.TESTFIELD("Receipt Book");
+                 NoSeriesMgmt_GC.InitSeries(FashionSetup_GT."Receipt Book",xRec."No. Series",0D,"No.","No. Series");
+               END;
+               IF "Receipt Date" = 0D THEN
+                 "Receipt Date" := WORKDATE;
+               Time:=Time;
+               "User ID" := USERID;
+             END;
+
+    CaptionML=[DEU=Wareneingangsbuch;
+               ENU=Receipt Book];
+    LookupPageID=Page5079394;
+    DrillDownPageID=Page5079394;
+  }
+  FIELDS
+  {
+    { 1   ;   ;Receipt Date        ;Date          ;CaptionML=[DEU=Wareneingangsdatum;
+                                                              ENU=Receipt Date] }
+    { 2   ;   ;No.                 ;Code20        ;OnValidate=BEGIN
+                                                                IF "No." <> xRec."No." THEN BEGIN
+                                                                  FashionSetup_GT.GET;
+                                                                  NoSeriesMgmt_GC.TestManual(FashionSetup_GT."Receipt Book");
+                                                                  "No. Series" := '';
+                                                                END;
+                                                              END;
+
+                                                   CaptionML=[DEU=Nr.;
+                                                              ENU=No.] }
+    { 4   ;   ;Vendor/Customer No. ;Code20        ;TableRelation=IF (Vendor/Customer=CONST(Vendor)) Vendor
+                                                                 ELSE IF (Vendor/Customer=CONST(Customer)) Customer;
+                                                   OnValidate=BEGIN
+                                                                CALCFIELDS(Name);
+                                                              END;
+
+                                                   CaptionML=[DEU=Kreditor-/Debitornr.;
+                                                              ENU=Vendor/Customer No.];
+                                                   Description=FD 17.12.15 Feldname wg. Customer }
+    { 5   ;   ;Name                ;Text50        ;FieldClass=FlowField;
+                                                   CalcFormula=Lookup(Vendor.Name WHERE (No.=FIELD(Vendor/Customer No.)));
+                                                   CaptionML=[DEU=Name;
+                                                              ENU=Name];
+                                                   Description=30->50;
+                                                   Editable=No }
+    { 6   ;   ;No. Series          ;Code10        ;TableRelation="No. Series";
+                                                   CaptionML=[DEU=Nummernserie;
+                                                              ENU=No. Series];
+                                                   Editable=No }
+    { 9   ;   ;Qty. Units Of Measure;Decimal      ;CaptionML=[DEU=Packungsmenge;
+                                                              ENU=Qty. Units Of Measure];
+                                                   DecimalPlaces=0:3 }
+    { 10  ;   ;Units Of Measure    ;Code10        ;TableRelation="Unit of Measure";
+                                                   CaptionML=[DEU=Packungseinheit;
+                                                              ENU=Units Of Measure] }
+    { 11  ;   ;Receipt Qty.        ;Decimal       ;CaptionML=[DEU=Istmenge gezählt;
+                                                              ENU=Receipt Qty.];
+                                                   DecimalPlaces=0:3 }
+    { 12  ;   ;Description         ;Code20        ;CaptionML=[DEU=Beschreibung;
+                                                              ENU=Description] }
+    { 13  ;   ;Hang/Lie Goods      ;Option        ;InitValue=Lie;
+                                                   CaptionML=[DEU=Hänge-/Liegeware;
+                                                              ENU=Hang/Lie Goods];
+                                                   OptionCaptionML=[DEU=Hängend,Liegend;
+                                                                    ENU=Hang,Lie];
+                                                   OptionString=Hang,Lie }
+    { 15  ;   ;Status              ;Option        ;OnValidate=BEGIN
+                                                                IF Status=Status::Finished THEN
+                                                                  "End Date":=WORKDATE;
+                                                              END;
+
+                                                   CaptionML=[DEU=Status;
+                                                              ENU=Status];
+                                                   OptionCaptionML=[DEU=Offen,In Bearbeitung,Abgeschlossen;
+                                                                    ENU=Open,In Process,Finished];
+                                                   OptionString=Open,In Process,Finished }
+    { 16  ;   ;Location Code       ;Code10        ;TableRelation=Location;
+                                                   CaptionML=[DEU=Lagerortcode;
+                                                              ENU=Location Code] }
+    { 28  ;   ;Purchaser Code      ;Code10        ;TableRelation=Salesperson/Purchaser;
+                                                   CaptionML=[DEU=Einkäufercode;
+                                                              ENU=Purchaser Code] }
+    { 29  ;   ;Comment             ;Text80        ;CaptionML=[DEU=Bemerkung;
+                                                              ENU=Comment] }
+    { 30  ;   ;Package Nos.        ;Text80        ;CaptionML=[DEU=Paketnummern;
+                                                              ENU=Package Nos.] }
+    { 31  ;   ;End Date            ;Date          ;CaptionML=[DEU=Endedatum;
+                                                              ENU=End Date] }
+    { 32  ;   ;Shipping Agent Code ;Code20        ;TableRelation="Shipping Agent";
+                                                   CaptionML=[DEU=Zusteller;
+                                                              ENU=Shipping Agent Code] }
+    { 33  ;   ;Costs               ;Decimal       ;CaptionML=[DEU=Kosten;
+                                                              ENU=Costs] }
+    { 34  ;   ;Vendor/Customer     ;Option        ;CaptionML=[DEU=Lieferant/Kunde;
+                                                              ENU=Vendor/Debitor];
+                                                   OptionCaptionML=[DEU=Lieferant,Kunde;
+                                                                    ENU=Vendor,Customer];
+                                                   OptionString=Vendor,Customer;
+                                                   Description=USC 13.04.11 Field Name, OptionString }
+    { 35  ;   ;Time                ;Time          ;CaptionML=[DEU=Zeit;
+                                                              ENU=Time];
+                                                   Editable=No }
+    { 36  ;   ;User ID             ;Code50        ;CaptionML=[DEU=Benutzer ID;
+                                                              ENU=User ID];
+                                                   Editable=No }
+    { 37  ;   ;Source Document     ;Option        ;CaptionML=[DEU=Herkunftsbeleg;
+                                                              ENU=Source Document];
+                                                   OptionCaptionML=[DEU=" ,Bestellung,Avis,Reklamation";
+                                                                    ENU=" ,Purchase Order,Advice,Sales Return Order"];
+                                                   OptionString=[ ,Purchase Order,Advice,Sales Return Order];
+                                                   Description=FD 17.12.15 SM }
+    { 38  ;   ;Source Document No. ;Code20        ;TableRelation=IF (Source Document=CONST(Purchase Order),
+                                                                     Vendor/Customer=CONST(Vendor)) "Purchase Header".No. WHERE (Document Type=CONST(Order),
+                                                                                                                                 Buy-from Vendor No.=FIELD(Vendor/Customer No.))
+                                                                                                                                 ELSE IF (Source Document=CONST(Advice),
+                                                                                                                                          Vendor/Customer=CONST(Vendor)) "Advice Header".No. WHERE (Buy-from Vendor No.=FIELD(Vendor/Customer No.))
+                                                                                                                                          ELSE IF (Source Document=CONST(Sales Return Order),
+                                                                                                                                                   Vendor/Customer=CONST(Customer)) "Sales Header".No. WHERE (Document Type=CONST(Return Order),
+                                                                                                                                                                                                              Sell-to Customer No.=FIELD(Vendor/Customer No.));
+                                                   OnValidate=VAR
+                                                                PurchHeader_LT@5079200 : Record 38;
+                                                                AdviceHeader_LT@5079201 : Record 5079418;
+                                                                SalesHeader_LT@5079202 : Record 36;
+                                                              BEGIN
+                                                                IF "Vendor/Customer No." = '' THEN BEGIN
+                                                                  CASE "Source Document" OF
+                                                                    "Source Document"::"Purchase Order":
+                                                                      BEGIN
+                                                                        PurchHeader_LT.GET(PurchHeader_LT."Document Type"::Order,"Source Document No.");
+                                                                        "Vendor/Customer" := "Vendor/Customer"::Vendor;
+                                                                        "Vendor/Customer No." := PurchHeader_LT."Buy-from Vendor No.";
+                                                                      END;
+                                                                    "Source Document"::Advice:
+                                                                      BEGIN
+                                                                        AdviceHeader_LT.GET("Source Document No.");
+                                                                        "Vendor/Customer" := "Vendor/Customer"::Vendor;
+                                                                        "Vendor/Customer No." := AdviceHeader_LT."Buy-from Vendor No.";
+                                                                      END;
+                                                                    "Source Document"::"Sales Return Order":
+                                                                      BEGIN
+                                                                        SalesHeader_LT.GET(SalesHeader_LT."Document Type"::"Return Order","Source Document No.");
+                                                                        "Vendor/Customer" := "Vendor/Customer"::Customer;
+                                                                        "Vendor/Customer No." := SalesHeader_LT."Sell-to Customer No.";
+                                                                      END;
+                                                                  END;
+                                                                END;
+                                                              END;
+
+                                                   CaptionML=[DEU=Herkunftsbelegnr.;
+                                                              ENU=Source Document No.];
+                                                   Description=FD 17.12.15 SM }
+  }
+  KEYS
+  {
+    {    ;No.                                     ;Clustered=Yes }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+    VAR
+      ReceiptBook_GT@1000 : Record 5079390;
+      NoSeriesMgmt_GC@1003 : Codeunit 396;
+      FashionSetup_GT@1117300000 : Record 5079200;
+
+    PROCEDURE AssistEdit@5079200(OldReceiptBook_PT@1000 : Record 5079390) : Boolean;
+    BEGIN
+      WITH ReceiptBook_GT DO BEGIN
+        ReceiptBook_GT := Rec;
+        FashionSetup_GT.GET;
+        FashionSetup_GT.TESTFIELD("Receipt Book");
+        IF NoSeriesMgmt_GC.SelectSeries(FashionSetup_GT."Receipt Book",OldReceiptBook_PT."No. Series",
+           "No. Series")
+        THEN BEGIN
+          FashionSetup_GT.GET;
+          FashionSetup_GT.TESTFIELD("Receipt Book");
+          NoSeriesMgmt_GC.SetSeries("No.");
+          Rec := ReceiptBook_GT;
+          EXIT(TRUE);
+        END;
+      END;
+    END;
+
+    PROCEDURE CreateWhseReceipt@5079201(VAR ReceiptBook_PT@5079200 : Record 5079390);
+    VAR
+      PurchHeader_LT@5079202 : Record 38;
+      SalesHeader_LT@5079203 : Record 36;
+      AdviceHeader_LT@5079204 : Record 5079418;
+      GetSourceDocInbound_LC@5079201 : Codeunit 5751;
+    BEGIN
+      // BEDAV FD 17.12.15
+      ReceiptBook_PT.TESTFIELD("Source Document No.");
+
+      CASE ReceiptBook_PT."Source Document" OF
+        ReceiptBook_PT."Source Document"::Advice:
+          BEGIN
+            AdviceHeader_LT.GET(ReceiptBook_PT."Source Document No.");
+            GetSourceDocInbound_LC.CreateFromAdvice(AdviceHeader_LT);
+          END;
+        ReceiptBook_PT."Source Document"::"Purchase Order":
+          BEGIN
+            PurchHeader_LT.GET(PurchHeader_LT."Document Type"::Order,ReceiptBook_PT."Source Document No.");
+            GetSourceDocInbound_LC.CreateFromPurchOrder(PurchHeader_LT);
+          END;
+        ReceiptBook_PT."Source Document"::"Sales Return Order":
+          BEGIN
+            SalesHeader_LT.GET(SalesHeader_LT."Document Type"::"Return Order",ReceiptBook_PT."Source Document No.");
+            GetSourceDocInbound_LC.CreateFromSalesReturnOrder(SalesHeader_LT);
+          END;
+        ELSE
+          EXIT;
+      END;
+
+      IF ReceiptBook_PT.Status < ReceiptBook_PT.Status::"In Process" THEN BEGIN
+        ReceiptBook_PT.Status := ReceiptBook_PT.Status::"In Process";
+        ReceiptBook_PT.MODIFY;
+      END;
+    END;
+
+    BEGIN
+    {
+      BEDAV LT 27.07.09 Vendor Name 30->50
+      BEDAV FD 17.12.15 - Feldname Feld 4 von "Vendor No." auf "Vendor/Customer No." geändert
+                        - Herkunftsbelegnr. für belegbezogene Warenannahme (Bestellung, Avis, Reklamation)
+                        - Wareneingang aus Wareneingangsbuch errichten
+    }
+    END.
+  }
+}
+

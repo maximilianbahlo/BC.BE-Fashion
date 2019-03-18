@@ -1,0 +1,200 @@
+﻿OBJECT Table 5138651 Reference Value Cube
+{
+  OBJECT-PROPERTIES
+  {
+    Date=07.02.16;
+    Time=12:00:00;
+    Version List=FN9.01,PL5;
+  }
+  PROPERTIES
+  {
+  }
+  FIELDS
+  {
+    { 1   ;   ;Index 1             ;Code20        ;NotBlank=No }
+    { 2   ;   ;Index 2             ;Code20        ;NotBlank=No }
+    { 3   ;   ;Index 3             ;Code20        ;NotBlank=No }
+    { 4   ;   ;Index 4             ;Code20         }
+    { 5   ;   ;Index 5             ;Code20         }
+    { 6   ;   ;Index 6             ;Code20         }
+    { 11  ;   ;Date                ;Date          ;CaptionML=[DEU=Datum;
+                                                              ENU=Date] }
+    { 12  ;   ;Entry No.           ;Integer       ;AutoIncrement=Yes;
+                                                   CaptionML=[DEU=Zeilennr.;
+                                                              ENU=Entry No.];
+                                                   Description=PK }
+    { 101 ;   ;Planning Document No.;Code20       ;TableRelation="Planning Document";
+                                                   CaptionML=[DEU=Planungsbelegnummer;
+                                                              ENU=Planning Document No.];
+                                                   NotBlank=Yes }
+    { 302 ;   ;Fixed               ;Boolean       ;CaptionML=[DEU=Fixiert;
+                                                              ENU=Fixed] }
+    { 310 ;   ;First Month         ;Boolean       ;CaptionML=[DEU=Erster Monat;
+                                                              ENU=First Month] }
+    { 311 ;   ;Last Month          ;Boolean       ;CaptionML=[DEU=Letzter Monat;
+                                                              ENU=Last Month] }
+    { 321 ;   ;Time-Stamp          ;DateTime      ;CaptionML=[DEU=Zeitstempel;
+                                                              ENU=Time Stamp];
+                                                   Editable=No }
+    { 2010;   ;Ref. Sales Amount   ;Decimal       ;OnValidate=VAR
+                                                                UmsatzGesLoc@1000 : Decimal;
+                                                              BEGIN
+                                                              END;
+
+                                                   CaptionML=[DEU=Vgl. VK Umsatz;
+                                                              ENU=Ref. Sales Amount];
+                                                   DecimalPlaces=0:5;
+                                                   Description=Vorjahr }
+    { 2011;   ;Ref. Sales Amount Net;Decimal      ;CaptionML=[DEU=Vgl. VK Umsatz netto;
+                                                              ENU=Ref. Sales Amount Net];
+                                                   Description=Vorjahr }
+    { 2020;   ;Ref. Sal. Am. Discount;Decimal     ;OnValidate=VAR
+                                                                UmsatzGesLoc@1000 : Decimal;
+                                                              BEGIN
+                                                              END;
+
+                                                   CaptionML=[DEU=Vgl. VK Rabatt;
+                                                              ENU=Ref. Sal. Am. Discount];
+                                                   DecimalPlaces=0:5;
+                                                   Description=Vorjahr }
+    { 2021;   ;Ref. Discount Net   ;Decimal       ;CaptionML=[DEU=Vgl. VK Rabatt netto;
+                                                              ENU=Ref. Discount Net];
+                                                   Description=Vorjahr }
+    { 2030;   ;Ref. Sales Init. Inv.;Decimal      ;CaptionML=[DEU=Vgl. VK Anfangsbestand;
+                                                              ENU=Ref. Sales Init. Inv.];
+                                                   Description=Vorjahr }
+    { 2035;   ;Ref. Sales Closing Inv.;Decimal    ;CaptionML=[DEU=Vgl. VK Endbestand;
+                                                              ENU=Ref. Sales Closing Inv.];
+                                                   Description=Vorjahr }
+    { 2040;   ;Ref. Gross Sales Pr. Reduction;Decimal;
+                                                   CaptionML=[DEU=Vgl. VK Abschrift;
+                                                              ENU=Ref. Gross Sales Pr. Reduction];
+                                                   Description=Vorjahr }
+    { 2050;   ;Ref. Sales Am. Purchase;Decimal    ;CaptionML=[DEU=Vgl. VK WE (Limit);
+                                                              ENU=Ref. Sales Am. Purchase];
+                                                   Description=Vorjahr }
+    { 2110;   ;Ref. Qty. Sale      ;Decimal       ;CaptionML=[DEU=Vgl. Menge Umsatz;
+                                                              ENU=Ref. Qty. Sale];
+                                                   Description=Vorjahr }
+    { 2130;   ;Ref. Qty. Init. Inv.;Decimal       ;CaptionML=[DEU=Vgl. Menge Anfangsbestand;
+                                                              ENU=Ref. Qty. Init. Inv.];
+                                                   Description=Vorjahr }
+    { 2135;   ;Ref. Qty. Closing Inv.;Decimal     ;CaptionML=[DEU=Vgl. Menge Endbestand;
+                                                              ENU=Ref. Qty. Closing Inv.];
+                                                   Description=Vorjahr }
+    { 2150;   ;Ref. Qty. Purchase  ;Decimal       ;CaptionML=[DEU=Vgl. Menge WE (Limit);
+                                                              ENU=Ref. Qty. Purchase];
+                                                   Description=Vorjahr }
+    { 2210;   ;Ref. Cost of Sales  ;Decimal       ;CaptionML=[DEU=Vgl. EK Umsatz;
+                                                              ENU=Ref. Cost of Sales];
+                                                   Description=Vorjahr }
+    { 2230;   ;Ref. Cost Init. Inv.;Decimal       ;CaptionML=[DEU=Vgl. EK Anfangsbestand;
+                                                              ENU=Ref. Cost Init. Inv.];
+                                                   Description=Vorjahr }
+    { 2235;   ;Ref. Cost Closing Inv.;Decimal     ;CaptionML=[DEU=Vgl. EK Endbestand;
+                                                              ENU=Ref. Cost Closing Inv.];
+                                                   Description=Vorjahr }
+    { 2250;   ;Ref. Cost Val. Purchase;Decimal    ;CaptionML=[DEU=Vgl. EK WE (Limit);
+                                                              ENU=Ref. Cost Val. Purchase];
+                                                   Description=Vorjahr }
+    { 2400;   ;Purch. Order Outst. Qty.;Decimal   ;CaptionML=[DEU=Restmenge EK-Bestellung;
+                                                              ENU=Purch. Order Outst. Qty.];
+                                                   Description=Order }
+    { 2410;   ;Purch. Order Outst. Amt.;Decimal   ;CaptionML=[DEU=Restbetrag VK EK-Bestellung;
+                                                              ENU=Purch. Order Outst. Amt.];
+                                                   Description=Order }
+    { 2420;   ;Purch. Order Outst. Amt. Net.;Decimal;
+                                                   CaptionML=[DEU=Restbetrag EK EK-Bestellung;
+                                                              ENU=Purch. Order Outst. Amt. Net.];
+                                                   Description=Order }
+    { 3010;   ;Actual Sales Amount ;Decimal       ;OnValidate=VAR
+                                                                UmsatzGesLoc@1000 : Decimal;
+                                                              BEGIN
+                                                              END;
+
+                                                   CaptionML=[DEU=Ist VK Umsatz;
+                                                              ENU=Ref. Sales Amount];
+                                                   DecimalPlaces=0:5;
+                                                   Description=Ist }
+    { 3011;   ;Actual Sales Amount Net;Decimal    ;CaptionML=[DEU=Ist VK Umsatz netto;
+                                                              ENU=Ref. Sales Amount Net];
+                                                   Description=Ist }
+    { 3020;   ;Actual Sal. Am. Discount;Decimal   ;OnValidate=VAR
+                                                                UmsatzGesLoc@1000 : Decimal;
+                                                              BEGIN
+                                                              END;
+
+                                                   CaptionML=[DEU=Ist VK Rabatt;
+                                                              ENU=Ref. Sal. Am. Discount];
+                                                   DecimalPlaces=0:5;
+                                                   Description=Ist }
+    { 3021;   ;Actual Discount Net ;Decimal       ;CaptionML=[DEU=Ist VK Rabatt netto;
+                                                              ENU=Ref. Discount Net];
+                                                   Description=Ist }
+    { 3030;   ;Actual Sales Init. Inv.;Decimal    ;CaptionML=[DEU=Ist VK Anfangsbestand;
+                                                              ENU=Ref. Sales Init. Inv.];
+                                                   Description=Ist }
+    { 3035;   ;Actual Sales Closing Inv.;Decimal  ;CaptionML=[DEU=Ist VK Endbestand;
+                                                              ENU=Ref. Sales Closing Inv.];
+                                                   Description=Ist }
+    { 3040;   ;Actual Gross Sales Pr. Red.;Decimal;CaptionML=[DEU=Ist VK Abschrift;
+                                                              ENU=Ref. Gross Sales Pr. Reduction];
+                                                   Description=Ist }
+    { 3050;   ;Actual Sales Am. Purchase;Decimal  ;CaptionML=[DEU=Ist VK WE (Limit);
+                                                              ENU=Ref. Sales Am. Purchase];
+                                                   Description=Ist }
+    { 3110;   ;Actual Qty. Sale    ;Decimal       ;CaptionML=[DEU=Ist Menge Umsatz;
+                                                              ENU=Ref. Qty. Sale];
+                                                   Description=Ist }
+    { 3130;   ;Actual Qty. Init. Inv.;Decimal     ;CaptionML=[DEU=Ist Menge Anfangsbestand;
+                                                              ENU=Ref. Qty. Init. Inv.];
+                                                   Description=Ist }
+    { 3135;   ;Actual Qty. Closing Inv.;Decimal   ;CaptionML=[DEU=Ist Menge Endbestand;
+                                                              ENU=Ref. Qty. Closing Inv.];
+                                                   Description=Ist }
+    { 3150;   ;Actual Qty. Purchase;Decimal       ;CaptionML=[DEU=Ist Menge WE (Limit);
+                                                              ENU=Ref. Qty. Purchase];
+                                                   Description=Ist }
+    { 3210;   ;Actual Cost of Sales;Decimal       ;CaptionML=[DEU=Ist EK Umsatz;
+                                                              ENU=Ref. Cost of Sales];
+                                                   Description=Ist }
+    { 3230;   ;Actual Cost Init. Inv.;Decimal     ;CaptionML=[DEU=Ist EK Anfangsbestand;
+                                                              ENU=Ref. Cost Init. Inv.];
+                                                   Description=Ist }
+    { 3235;   ;Actual Cost Closing Inv.;Decimal   ;CaptionML=[DEU=Ist EK Endbestand;
+                                                              ENU=Ref. Cost Closing Inv.];
+                                                   Description=Ist }
+    { 3250;   ;Actual Cost Am. Purchase;Decimal   ;CaptionML=[DEU=Ist EK WE (Limit);
+                                                              ENU=Ref. Cost Val. Purchase];
+                                                   Description=Ist }
+  }
+  KEYS
+  {
+    {    ;Entry No.                               ;Clustered=Yes }
+    {    ;Planning Document No.,Date,Index 1,Index 2,Index 3,Index 4,Index 5,Index 6;
+                                                   SumIndexFields=Ref. Sales Amount,Ref. Sal. Am. Discount,Ref. Sales Init. Inv.,Ref. Gross Sales Pr. Reduction,Ref. Sales Am. Purchase,Ref. Qty. Sale;
+                                                   MaintainSIFTIndex=No }
+    {    ;Planning Document No.,Index 1,Index 2,Index 3,Index 4,Index 5,Index 6,Date;
+                                                   SumIndexFields=Ref. Cost of Sales,Ref. Cost Init. Inv.,Ref. Cost Val. Purchase,Purch. Order Outst. Qty.,Purch. Order Outst. Amt.,Purch. Order Outst. Amt. Net.;
+                                                   MaintainSIFTIndex=No;
+                                                   SIFTLevelsToMaintain=[{Planning Document No.,Index 1,Index 2,Index 3,Index 4,Index 5,Index 6,Date:Day}] }
+    {    ;Planning Document No.,Index 2,Index 1,Index 3,Index 4,Index 5,Index 6,Date;
+                                                   SumIndexFields=Ref. Qty. Init. Inv.,Ref. Qty. Purchase,Ref. Sales Closing Inv.,Ref. Qty. Closing Inv.,Ref. Cost Closing Inv.;
+                                                   MaintainSIFTIndex=No }
+    {    ;Planning Document No.,Date,Index 2,Index 1,Index 3,Index 4,Index 5,Index 6;
+                                                   MaintainSIFTIndex=No }
+    {    ;Planning Document No.                   ;MaintainSIFTIndex=No }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+    VAR
+      Text001@1117300000 : TextConst 'DEU=Planungsbeleg %1 nicht vorhanden!';
+
+    BEGIN
+    END.
+  }
+}
+

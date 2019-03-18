@@ -1,0 +1,129 @@
+﻿OBJECT Page 5157992 Pmt. Import Register Archive
+{
+  OBJECT-PROPERTIES
+  {
+    Date=22.04.16;
+    Time=12:00:00;
+    Version List=OPP9.10;
+  }
+  PROPERTIES
+  {
+    Editable=No;
+    CaptionML=[DEU=Zlg. Importjournal Archiv;
+               ENU=Pmt. Import Register Archive];
+    InsertAllowed=No;
+    DeleteAllowed=No;
+    ModifyAllowed=No;
+    SourceTable=Table5157823;
+    PageType=List;
+    ActionList=ACTIONS
+    {
+      { 5157844 ;0   ;ActionContainer;
+                      ActionContainerType=RelatedInformation }
+      { 5157841 ;    ;ActionContainer;
+                      ActionContainerType=ActionItems }
+      { 5157840 ;1   ;ActionGroup;
+                      CaptionML=[DEU=F&unktion;
+                                 ENU=F&unction] }
+      { 5157822 ;2   ;Action    ;
+                      CaptionML=[DEU=Archivierte Zlg. Import Journale löschen;
+                                 ENU=Delete Archived Pmt. Import Registers];
+                      Image=Delete;
+                      PromotedCategory=Process;
+                      OnAction=VAR
+                                 PmtImportRegister@5157802 : Record 5157823;
+                                 DeletePmtImportRegister@5157803 : Report 5157820;
+                               BEGIN
+                                 IF GETFILTERS = '' THEN
+                                   PmtImportRegister.SETRANGE("No.","No.")
+                                 ELSE
+                                   PmtImportRegister.COPYFILTERS(Rec);
+                                 DeletePmtImportRegister.SETTABLEVIEW(PmtImportRegister);
+                                 DeletePmtImportRegister.RUNMODAL;
+                                 CLEAR(DeletePmtImportRegister);
+                               END;
+                                }
+    }
+  }
+  CONTROLS
+  {
+    { 5157802;0;Container ;
+                ContainerType=ContentArea }
+
+    { 5157803;1;Group     ;
+                Name=Group;
+                GroupType=Repeater }
+
+    { 5157804;2;Field     ;
+                SourceExpr="No." }
+
+    { 5157805;2;Field     ;
+                SourceExpr="Port Code" }
+
+    { 5157806;2;Field     ;
+                SourceExpr=Filename }
+
+    { 5157807;2;Field     ;
+                SourceExpr="No. of Entries" }
+
+    { 5157808;2;Field     ;
+                SourceExpr=Amount }
+
+    { 5157809;2;Field     ;
+                SourceExpr="Import Date" }
+
+    { 5157810;2;Field     ;
+                SourceExpr=Time }
+
+    { 5157811;2;Field     ;
+                SourceExpr="User ID" }
+
+    { 5157812;2;Field     ;
+                SourceExpr="No. Series" }
+
+    { 5157813;2;Field     ;
+                SourceExpr="Import in Acc. No." }
+
+    { 5157814;2;Field     ;
+                SourceExpr="Statement No." }
+
+    { 5157815;2;Field     ;
+                SourceExpr="Statement Ending Balance" }
+
+    { 5157816;2;Field     ;
+                SourceExpr="Statement Date" }
+
+    { 5157817;2;Field     ;
+                SourceExpr="Balance Last Statement" }
+
+    { 5157818;2;Field     ;
+                SourceExpr="Currency Code" }
+
+    { 5157819;2;Field     ;
+                SourceExpr=Interim }
+
+    { 5157820;2;Field     ;
+                SourceExpr="Data from Company" }
+
+    { 5157821;2;Field     ;
+                SourceExpr="Actual Statement No." }
+
+  }
+  CODE
+  {
+
+    BEGIN
+    {
+      -----------------------------------------------------
+      (c) gbedv, OPplus, All rights reserved
+
+      No.  Date       changed
+      -----------------------------------------------------
+      EA   01.02.15   Extended Application
+                      - Object created
+      -----------------------------------------------------
+    }
+    END.
+  }
+}
+

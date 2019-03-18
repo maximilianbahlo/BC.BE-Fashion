@@ -1,0 +1,197 @@
+﻿OBJECT Table 5407534 Temp. Phys. Inventory Deviance
+{
+  OBJECT-PROPERTIES
+  {
+    Date=08.11.15;
+    Time=12:00:00;
+    Version List=FN8.02,INV;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Temp. Inventurdifferenzen;
+               ENU=Temp. Phys. Inventory Deviances];
+  }
+  FIELDS
+  {
+    { 1   ;   ;Location Code       ;Code10        ;TableRelation=Location;
+                                                   CaptionML=[DEU=Lagerortcode;
+                                                              ENU=Location Code] }
+    { 2   ;   ;Source Type         ;Option        ;CaptionML=[DEU=Ursprungstyp;
+                                                              ENU=Source Type];
+                                                   OptionCaptionML=[DEU=Inventurauftrag,Geb. Inventurauftrag;
+                                                                    ENU=Phys. Invt. Order,Post. Phys. Invt. Order];
+                                                   OptionString=Phys. Invt. Order,Post. Phys. Invt. Order }
+    { 3   ;   ;Source Doc. No      ;Code20        ;TableRelation=IF (Source Type=CONST(Post. Phys. Invt. Order)) "Post. Phys. Invt. Order Header"
+                                                                 ELSE IF (Source Type=CONST(Phys. Invt. Order)) "Phys. Inventory Order Header";
+                                                   OnLookup=VAR
+                                                              PhysInventoryOrderHeader_LT@1117300003 : Record 5005350;
+                                                              PostPhysInvtOrderHeader_LT@1117300002 : Record 5005354;
+                                                              PhysInventoryOrder_LP@1117300001 : Page 5005350;
+                                                              PostedPhysInvtOrder_LP@1117300000 : Page 5005358;
+                                                            BEGIN
+                                                              IF "Source Type" = "Source Type"::"Phys. Invt. Order" THEN BEGIN
+                                                                PhysInventoryOrderHeader_LT.RESET;
+                                                                PhysInventoryOrderHeader_LT.SETRANGE("No.","Source Doc. No");
+                                                                PhysInventoryOrder_LP.SETTABLEVIEW(PhysInventoryOrderHeader_LT);
+                                                                PhysInventoryOrder_LP.RUNMODAL;
+                                                              END ELSE IF "Source Type" = "Source Type"::"Post. Phys. Invt. Order" THEN BEGIN
+                                                                PostPhysInvtOrderHeader_LT.RESET;
+                                                                PostPhysInvtOrderHeader_LT.SETRANGE("No.","Source Doc. No");
+                                                                PostedPhysInvtOrder_LP.SETTABLEVIEW(PostPhysInvtOrderHeader_LT);
+                                                                PostedPhysInvtOrder_LP.RUNMODAL;
+                                                              END;
+                                                            END;
+
+                                                   CaptionML=[DEU=Ursprungsbelegnr.;
+                                                              ENU=Source Doc. No];
+                                                   Editable=No }
+    { 4   ;   ;Entry No.           ;Integer       ;CaptionML=[DEU=Lfd. Nr.;
+                                                              ENU=Entry No.] }
+    { 5   ;   ;Description         ;Text250       ;CaptionML=DEU=Beschreibung }
+    { 6   ;   ;Purchase Area       ;Code10        ;TableRelation=Purchasing;
+                                                   CaptionML=[DEU=Einkaufsbereich;
+                                                              ENU=Purchase Area] }
+    { 7   ;   ;Item Category Code  ;Code10        ;TableRelation="Item Category";
+                                                   CaptionML=[DEU=Artikelkategorie;
+                                                              ENU=Item Category Code] }
+    { 8   ;   ;Item No.            ;Code20        ;TableRelation=Item;
+                                                   CaptionML=[DEU=Artikelnr.;
+                                                              ENU=Item No.] }
+    { 9   ;   ;Variant Code        ;Code10        ;TableRelation="Item Variant".Code WHERE (Item No.=FIELD(Item No.));
+                                                   CaptionML=[DEU=Variantencode;
+                                                              ENU=Variant Code] }
+    { 10  ;   ;Size Run Code       ;Code10        ;CaptionML=[DEU=Größengang;
+                                                              ENU=Size Run Code] }
+    { 11  ;   ;Size Run            ;Code10        ;CaptionML=[DEU=Größe;
+                                                              ENU=Size Run] }
+    { 12  ;   ;Item Description    ;Text50        ;FieldClass=FlowField;
+                                                   CalcFormula=Lookup(Item.Description WHERE (No.=FIELD(Item No.)));
+                                                   CaptionML=[DEU=Artikelbeschreibung;
+                                                              ENU=Item Description];
+                                                   Editable=No }
+    { 13  ;   ;Indentation         ;Integer       ;CaptionML=[DEU=Einrückung;
+                                                              ENU=Indentation] }
+    { 14  ;   ;Qty. Expected (Base);Decimal       ;CaptionML=[DEU=Erwartete Menge (Basis);
+                                                              ENU=Qty. Expected (Base)];
+                                                   DecimalPlaces=0:5;
+                                                   Editable=No }
+    { 15  ;   ;Qty. Recorded (Base);Decimal       ;CaptionML=[DEU=Erfasste Menge (Basis);
+                                                              ENU=Qty. Recorded (Base)];
+                                                   DecimalPlaces=0:5;
+                                                   Editable=No }
+    { 16  ;   ;Quantity (Base)     ;Decimal       ;CaptionML=[DEU=Menge (Basis);
+                                                              ENU=Quantity (Base)];
+                                                   DecimalPlaces=0:5;
+                                                   Editable=No }
+    { 17  ;   ;Entry Type          ;Option        ;CaptionML=[DEU=Postenart;
+                                                              ENU=Entry Type];
+                                                   OptionCaptionML=[DEU=" ,Zugang,Abgang";
+                                                                    ENU=" ,Positive Adjmt.,Negative Adjmt."];
+                                                   OptionString=[ ,Positive Adjmt.,Negative Adjmt.];
+                                                   Editable=No }
+    { 18  ;   ;Pos. Qty. (Base)    ;Decimal       ;CaptionML=[DEU=Positive Menge (Basis);
+                                                              ENU=Pos. Qty. (Base)];
+                                                   DecimalPlaces=0:5;
+                                                   Editable=No }
+    { 19  ;   ;Neg. Qty. (Base)    ;Decimal       ;CaptionML=[DEU=Negative Menge (Basis);
+                                                              ENU=Neg. Qty. (Base)];
+                                                   DecimalPlaces=0:5;
+                                                   Editable=No }
+    { 20  ;   ;Colour              ;Code35        ;TableRelation="Colours Assigned";
+                                                   CaptionML=[DEU=Farbe;
+                                                              ENU=Colour];
+                                                   Description=BEDAV USC 21.10.15 Code10 => Code35;
+                                                   Editable=No }
+    { 21  ;   ;Level               ;Option        ;CaptionML=DEU=Verdichtungsebene;
+                                                   OptionCaptionML=[DEU=Beleg,Abteilung,Hauptwarengruppe,Artikelkategorie,Artikel,Artikelfarbe,Artikelvariante;
+                                                                    ENU=Document,Division,Main Waregroup,Item Category,Item,Item Colour,Item Variant];
+                                                   OptionString=Document,Division,Main Waregroup,Item Category,Item,Item Colour,Item Variant;
+                                                   Editable=No }
+    { 22  ;   ;Purchase Amount     ;Decimal       ;CaptionML=[DEU=Einstandswert;
+                                                              ENU=Purchase Amount];
+                                                   DecimalPlaces=2:5;
+                                                   Editable=No;
+                                                   AutoFormatType=1 }
+    { 23  ;   ;Sales Amount        ;Decimal       ;CaptionML=[DEU=Umsatz;
+                                                              ENU=Sales Amount];
+                                                   DecimalPlaces=2:5;
+                                                   Editable=No;
+                                                   AutoFormatType=1 }
+    { 24  ;   ;Deviance Amount     ;Decimal       ;CaptionML=[DEU=Differenzbetrag;
+                                                              ENU=Deviance Amount];
+                                                   DecimalPlaces=2:5;
+                                                   Editable=No;
+                                                   AutoFormatType=1 }
+    { 25  ;   ;Has Difference      ;Boolean       ;CaptionML=[DEU=Differenz vorh.;
+                                                              ENU=Has Difference];
+                                                   Editable=No }
+    { 26  ;   ;Deviance            ;Decimal       ;CaptionML=[DEU=Differenz;
+                                                              ENU=Deviance];
+                                                   DecimalPlaces=0:5 }
+    { 100 ;   ;Shop Code           ;Code10        ;CaptionML=[DEU=Shop;
+                                                              ENU=Shop] }
+    { 101 ;   ;Brand               ;Code10        ;CaptionML=[DEU=Label;
+                                                              ENU=Brand] }
+    { 102 ;   ;Sales Amount Past   ;Decimal       ;CaptionML=[DEU=Umsatz Vergangenheit;
+                                                              ENU=Sales Amount Past];
+                                                   AutoFormatType=1 }
+    { 103 ;   ;Deviation Sales Amount;Decimal     ;CaptionML=[DEU=Verhältnis Differenz;
+                                                              ENU=Deviation Sales Amount];
+                                                   DecimalPlaces=2:2 }
+    { 104 ;   ;Item No. Filter     ;Text250       ;FieldClass=FlowFilter;
+                                                   CaptionML=DEU=Artikelnr. Filter }
+    { 105 ;   ;Item Category Filter;Text250       ;FieldClass=FlowFilter;
+                                                   CaptionML=DEU=Artikelkategorien Filter }
+    { 106 ;   ;Colour Filter       ;Text250       ;FieldClass=FlowFilter;
+                                                   CaptionML=[DEU=Farben Filter;
+                                                              ENU=Colour Filter] }
+    { 107 ;   ;Applies to Entry No.;Integer       ;CaptionML=[DEU=Gehört zu Lfd. Nr.;
+                                                              ENU=Assigned to Entry No.] }
+    { 108 ;   ;Sales Quantity      ;Decimal       ;CaptionML=DEU=Abverkaufsmenge;
+                                                   DecimalPlaces=0:5 }
+    { 109 ;   ;Purchase - Sales Amount;Decimal    ;CaptionML=DEU=EK-Umsatz }
+    { 110 ;   ;Item No.2 Filter    ;Text250       ;FieldClass=FlowFilter;
+                                                   CaptionML=[DEU=Artikelnr.2 Filter;
+                                                              ENU=Item No.2 Filter] }
+  }
+  KEYS
+  {
+    {    ;Entry No.                               ;Clustered=Yes }
+    {    ;Source Type,Source Doc. No,Entry No.    ;MaintainSIFTIndex=No }
+    {    ;Location Code                           ;MaintainSIFTIndex=No }
+    {    ;Item No.,Variant Code,Location Code      }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+
+    PROCEDURE InitNextRecord@1117300000(VAR TempPhysInventoryDeviances_PTT@1117300000 : TEMPORARY Record 5407534;VAR EntryNo_P@1117300001 : Integer;ApplyToEntryNo_P@1117300002 : Integer);
+    VAR
+      Indentation_L@1117300004 : Integer;
+    BEGIN
+      Indentation_L := GetIndentation(TempPhysInventoryDeviances_PTT,ApplyToEntryNo_P);
+      TempPhysInventoryDeviances_PTT.INIT;
+      EntryNo_P := EntryNo_P + 1;
+      TempPhysInventoryDeviances_PTT."Entry No." := EntryNo_P;
+      TempPhysInventoryDeviances_PTT.Indentation := Indentation_L;
+      TempPhysInventoryDeviances_PTT."Applies to Entry No." := ApplyToEntryNo_P;
+      TempPhysInventoryDeviances_PTT.INSERT;
+    END;
+
+    PROCEDURE GetIndentation@1117300001(VAR TempPhysInventoryDeviances_PTT@1117300000 : TEMPORARY Record 5407534;ApplyToEntryNo_P@1117300001 : Integer) : Integer;
+    BEGIN
+      IF TempPhysInventoryDeviances_PTT.GET(ApplyToEntryNo_P) THEN
+        EXIT(TempPhysInventoryDeviances_PTT.Indentation + 1);
+      EXIT(0);
+    END;
+
+    BEGIN
+    {
+      BEDAV USC 21.10.15 Anpassungen an neues Farbdatenmodell
+    }
+    END.
+  }
+}
+

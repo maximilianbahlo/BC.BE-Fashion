@@ -1,0 +1,241 @@
+﻿OBJECT XMLport 5053251 Export EFSTA Log
+{
+  OBJECT-PROPERTIES
+  {
+    Date=11.08.17;
+    Time=11:29:49;
+    Version List=BE.POS 10.00 SIL,EFSTA;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Export EFSTA Log;
+               ENU=Export EFSTA Log;
+               DES=Export EFSTA Log;
+               DEA=Export EFSTA Log];
+    Direction=Export;
+    Encoding=UTF-8;
+    Format/Evaluate=XML Format/Evaluate;
+    PreserveWhiteSpace=Yes;
+    OnPreXMLport=BEGIN
+                   NewLine_G[1] := 13;
+                   NewLine_G[2] := 10;
+                 END;
+
+  }
+  ELEMENTS
+  {
+    { [{8BD2BB92-3395-4665-BC1A-15B710788AEC}];  ;EFSTALog            ;Element ;Table   ;
+                                                  SourceTable=Table5053530 }
+
+    { [{8CF37364-1607-4F8A-BF6C-CEBE7D173D15}];1 ;Location            ;Element ;Field   ;
+                                                  DataType=Code;
+                                                  SourceField=EFSTA Log::Location }
+
+    { [{A157E473-34D7-4F5F-B04F-2F94892A0907}];1 ;POS                 ;Element ;Field   ;
+                                                  DataType=Code;
+                                                  SourceField=EFSTA Log::POS }
+
+    { [{88D2A03A-CEF1-452E-A11B-9641E71B9D16}];1 ;SerNo               ;Element ;Field   ;
+                                                  DataType=Integer;
+                                                  SourceField=EFSTA Log::Ser. No. }
+
+    { [{7313FFDB-540F-4DDB-B138-B85213462FF0}];1 ;Module              ;Element ;Field   ;
+                                                  DataType=Option;
+                                                  SourceField=EFSTA Log::Module }
+
+    { [{23D6ACAE-8143-4FA1-B0E5-47D821964642}];1 ;ReceiptLocation     ;Element ;Field   ;
+                                                  DataType=Code;
+                                                  SourceField=EFSTA Log::Receipt Location }
+
+    { [{62F02CA5-1F6B-4B68-B67F-EFACFE51EEC1}];1 ;ReceiptPOS          ;Element ;Field   ;
+                                                  DataType=Code;
+                                                  SourceField=EFSTA Log::Receipt POS }
+
+    { [{1A5A8FF0-2F1C-4CE5-BA2F-2C5F09AF2D87}];1 ;POSProcessNo        ;Element ;Field   ;
+                                                  DataType=Integer;
+                                                  SourceField=EFSTA Log::Process No. }
+
+    { [{321F537E-E7CA-48D1-BA39-38230D3F9714}];1 ;ReceiptNo           ;Element ;Field   ;
+                                                  DataType=Integer;
+                                                  SourceField=EFSTA Log::Receipt No. }
+
+    { [{92F68798-2A72-486E-86BD-6D31098A4CD5}];1 ;OriginalReceipt     ;Element ;Text    ;
+                                                  VariableName=OriginalReceipt;
+                                                  TextType=BigText;
+                                                  Export::OnBeforePassVariable=VAR
+                                                                                 ReceiptSlip_LT@1117300000 : Record 5053292;
+                                                                                 ReceiptSlipXmlConverter_LC@1117300001 : Codeunit 5053258;
+                                                                                 Line_L@1117300002 : Text;
+                                                                               BEGIN
+                                                                                 CLEAR(OriginalReceipt);
+
+                                                                                 IF ReceiptSlip_LT.GET("EFSTA Log"."Receipt Location", "EFSTA Log"."Receipt POS", "EFSTA Log"."Process No.", "EFSTA Log"."Receipt No.") THEN BEGIN
+                                                                                   ReceiptSlipXmlConverter_LC.ConvertToTextLines(ReceiptSlip_LT.GetReceiptSlip(), 40, '');
+                                                                                   WHILE ReceiptSlipXmlConverter_LC.GetNextTextLine(Line_L) DO BEGIN
+                                                                                     OriginalReceipt.ADDTEXT(NewLine_G);
+                                                                                     OriginalReceipt.ADDTEXT(Line_L);
+                                                                                   END;
+                                                                                 END;
+                                                                               END;
+                                                                                }
+
+    { [{0628CE28-35A8-4951-BADF-D3308A9BAB41}];1 ;Transmitted         ;Element ;Field   ;
+                                                  DataType=Boolean;
+                                                  SourceField=EFSTA Log::Transmitted }
+
+    { [{CC227049-8FE5-4B96-8E51-1C7CE2F3291B}];1 ;Processed           ;Element ;Field   ;
+                                                  DataType=Boolean;
+                                                  SourceField=EFSTA Log::Processed }
+
+    { [{B9D4FC0B-E47A-4BC0-9CA2-7384561ED241}];1 ;RequestDate         ;Element ;Field   ;
+                                                  DataType=Date;
+                                                  SourceField=EFSTA Log::Request Date }
+
+    { [{E80A72C5-3B7A-4833-B483-B2DEC3EE8D2A}];1 ;RequestTime         ;Element ;Field   ;
+                                                  DataType=Time;
+                                                  SourceField=EFSTA Log::Request Time }
+
+    { [{1B84424E-EE83-4127-9005-57BA42AC8C06}];1 ;RequestXML          ;Element ;Text    ;
+                                                  VariableName=RequestXML;
+                                                  TextType=BigText;
+                                                  Export::OnBeforePassVariable=VAR
+                                                                                 BigText_L@1117300000 : BigText;
+                                                                               BEGIN
+                                                                                 CLEAR(RequestXML);
+                                                                                 "EFSTA Log".GetRequest(BigText_L);
+                                                                                 RequestXML.ADDTEXT(BigText_L);
+                                                                               END;
+                                                                                }
+
+    { [{17849D25-FC57-46A3-9C6E-1D5F3847592E}];1 ;ResponseDate        ;Element ;Field   ;
+                                                  DataType=Date;
+                                                  SourceField=EFSTA Log::Response Date }
+
+    { [{46988508-20F3-4EB3-8029-20710DFEB398}];1 ;ResponseTime        ;Element ;Field   ;
+                                                  DataType=Time;
+                                                  SourceField=EFSTA Log::Response Time }
+
+    { [{F7F52759-8F80-450F-82D5-B22381555653}];1 ;ResponseXML         ;Element ;Text    ;
+                                                  VariableName=ResponseXML;
+                                                  TextType=BigText;
+                                                  Export::OnBeforePassVariable=VAR
+                                                                                 BigText_L@1117300000 : BigText;
+                                                                               BEGIN
+                                                                                 CLEAR(ResponseXML);
+                                                                                 "EFSTA Log".GetResponse(BigText_L);
+                                                                                 ResponseXML.ADDTEXT(BigText_L);
+                                                                               END;
+                                                                                }
+
+    { [{93FAFDC9-60E8-4483-A86E-1DE32A397081}];1 ;ResultCode          ;Element ;Field   ;
+                                                  DataType=Text;
+                                                  SourceField=EFSTA Log::Result Code }
+
+    { [{8D070E09-DA2D-4B7F-94C7-AB1EFACDB482}];1 ;ErrorMessage        ;Element ;Field   ;
+                                                  DataType=Text;
+                                                  SourceField=EFSTA Log::Error Message }
+
+    { [{3F528074-FE6C-4C8C-AD92-D0548E6459FD}];1 ;HttpStatusCode      ;Element ;Field   ;
+                                                  DataType=Integer;
+                                                  SourceField=EFSTA Log::Http Status Code }
+
+    { [{8D4AFD89-C216-4BA0-94A2-69F4B5A36018}];1 ;HttpStatusCodeName  ;Element ;Field   ;
+                                                  DataType=Text;
+                                                  SourceField=EFSTA Log::Http Status Code Name }
+
+    { [{1A4A808B-DB25-4BE8-8E87-16A70C04ADE3}];1 ;SequenceNumber      ;Element ;Field   ;
+                                                  DataType=Integer;
+                                                  SourceField=EFSTA Log::Sequence Number }
+
+    { [{AB6E0164-EF76-4976-8B55-5419F98A1F35}];1 ;SignatureCode       ;Element ;Text    ;
+                                                  VariableName=SignatureCode;
+                                                  TextType=BigText;
+                                                  Export::OnBeforePassVariable=VAR
+                                                                                 BigText_L@1117300001 : BigText;
+                                                                               BEGIN
+                                                                                 CLEAR(SignatureCode);
+                                                                                 "EFSTA Log".GetSignatureCode(BigText_L);
+                                                                                 SignatureCode.ADDTEXT(BigText_L);
+                                                                               END;
+                                                                                }
+
+    { [{3B09DF8D-2454-49CF-98A1-2E42386F0E0B}];1 ;SignatureLink       ;Element ;Text    ;
+                                                  VariableName=SignatureLink;
+                                                  TextType=BigText;
+                                                  Export::OnBeforePassVariable=VAR
+                                                                                 BigText_L@1117300001 : BigText;
+                                                                               BEGIN
+                                                                                 CLEAR(SignatureLink);
+                                                                                 "EFSTA Log".GetSignatureLink(BigText_L);
+                                                                                 SignatureLink.ADDTEXT(BigText_L);
+                                                                               END;
+                                                                                }
+
+    { [{77B8D686-558B-45D8-A48D-5A8FB1C0535F}];1 ;FiscalTags          ;Element ;Text    ;
+                                                  VariableName=FiscalTags;
+                                                  TextType=BigText;
+                                                  Export::OnBeforePassVariable=VAR
+                                                                                 BigText_L@1117300001 : BigText;
+                                                                               BEGIN
+                                                                                 CLEAR(FiscalTags);
+                                                                                 "EFSTA Log".GetFiscalTags(BigText_L);
+                                                                                 FiscalTags.ADDTEXT(BigText_L);
+                                                                               END;
+                                                                                }
+
+    { [{D0E5695B-FB54-40B6-A8E4-59DF7A921A5C}];1 ;AdditionalData      ;Element ;Text    ;
+                                                  VariableName=AdditionalData;
+                                                  TextType=BigText;
+                                                  Export::OnBeforePassVariable=VAR
+                                                                                 BigText_L@1117300001 : BigText;
+                                                                               BEGIN
+                                                                                 CLEAR(AdditionalData);
+                                                                                 "EFSTA Log".GetAdditionalData(BigText_L);
+                                                                                 AdditionalData.ADDTEXT(BigText_L);
+                                                                               END;
+                                                                                }
+
+    { [{934F9903-90A1-4080-ADAA-16238CE6ED18}];1 ;AdditionalPrintData ;Element ;Text    ;
+                                                  VariableName=PrintData;
+                                                  TextType=BigText;
+                                                  Export::OnBeforePassVariable=VAR
+                                                                                 ReceiptSlipXmlConverter_LC@1117300005 : Codeunit 5053258;
+                                                                                 BigText_L@1117300001 : BigText;
+                                                                                 XmlText_L@1117300002 : Text;
+                                                                                 Line_L@1117300003 : Text;
+                                                                               BEGIN
+                                                                                 CLEAR(PrintData);
+                                                                                 "EFSTA Log".GetPrintData(BigText_L);
+
+                                                                                 BigText_L.GETSUBTEXT(XmlText_L, 1);
+                                                                                 ReceiptSlipXmlConverter_LC.ConvertToTextLines(XmlText_L, 40, '');
+                                                                                 WHILE ReceiptSlipXmlConverter_LC.GetNextTextLine(Line_L) DO BEGIN
+                                                                                   PrintData.ADDTEXT(NewLine_G);
+                                                                                   PrintData.ADDTEXT(Line_L);
+                                                                                 END;
+                                                                               END;
+                                                                                }
+
+  }
+  EVENTS
+  {
+  }
+  REQUESTPAGE
+  {
+    PROPERTIES
+    {
+    }
+    CONTROLS
+    {
+    }
+  }
+  CODE
+  {
+    VAR
+      NewLine_G@1117300000 : Text[2];
+
+    BEGIN
+    END.
+  }
+}
+

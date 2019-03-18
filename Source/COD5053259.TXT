@@ -1,0 +1,701 @@
+﻿OBJECT Codeunit 5053259 EC-Cash Management
+{
+  OBJECT-PROPERTIES
+  {
+    Date=02.08.17;
+    Time=12:00:00;
+    Version List=BE.POS 10.00 SIL;
+  }
+  PROPERTIES
+  {
+    SingleInstance=Yes;
+    OnRun=BEGIN
+          END;
+
+  }
+  CODE
+  {
+    VAR
+      Text7000@1117300011 : TextConst 'DEU=Belegnummer ungültig!;ESP=Número de documento no válido!;FRA=Numéro de document incorrect!;ITA=Numero documento valido!;DES=Belegnummer ungültig!;DEA=Belegnummer ungültig!';
+      Text7001@1117300012 : TextConst 'DEU=Betrag negativ eingeben!;ENU=Enter Amount negative!;ESP=Introduzca la cantidad es negativa!;FRA=Entrez le montant est négatif!;ITA=Inserire importo è negativo!;DES=Betrag negativ eingeben!;DEA=Betrag negativ eingeben!';
+      Text7002@1117300013 : TextConst 'DEU=Betrag muss %1 sein!;ENU=Amount must be %1!;ESP=El importe debe ser %1!;FRA=Le montant doit être %1!;ITA=L''importo deve essere %1!;DES=Betrag muss %1 sein!;DEA=Betrag muss %1 sein!';
+      Text7003@1117300016 : TextConst 'DEU=Nochmal versuchen?;ESP=Inténtelo de nuevo?;FRA=Essayez à nouveau?;ITA=Prova di nuovo?;DES=Nochmal versuchen?;DEA=Nochmal versuchen?';
+      Text7005@1117300014 : TextConst 'DEU=Storno von Kartengutschriften ist nicht erlaubt!;ESP=No se permite la cancelación de la tarjeta de crédito!;FRA=Annulation du crédit de la carte n''est pas permis!;ITA=Annullamento di una carta di credito non è permesso!;DES=Storno von Kartengutschriften ist nicht erlaubt!;DEA=Storno von Kartengutschriften ist nicht erlaubt!';
+      Text7006@1117300017 : TextConst 'DEU=Vorgang wurde ans Terminal übergeben,\bitte warten...;ESP=La operación se ha entregado al panel \ favor espere ...;FRA=L''opération a été remis au panneau \ s''il vous plaît patienter ...;ITA=L''operazione è stata consegnata al pannello \ attendere prego ...;DES=Vorgang wurde ans Terminal übergeben,\bitte warten...;DEA=Vorgang wurde ans Terminal übergeben,\bitte warten...';
+      Text7007@1117300018 : TextConst 'DEU=Vorgang wurde ans Terminal übergeben,\bitte Karte %1 benutzen!;ESP=La operación se ha entregado al panel \ por favor utilice un mapa %1!;FRA=L''opération a été remis au panneau \ s''il vous plaît utiliser la carte %1!;ITA=L''operazione è stata consegnata al pannello \ utilizzare mappa %1!;DES=Vorgang wurde ans Terminal übergeben,\bitte Karte %1 benutzen!;DEA=Vorgang wurde ans Terminal übergeben,\bitte Karte %1 benutzen!';
+      Text7008@1117300005 : TextConst 'DEU=Kassenschnittbefehl wurde ans Terminal übergeben,\bitte warten...;ESP=interfaz de comandos de control y caja fue entregada al panel \ favor espere ...;FRA=commande d''interface de caisse enregistreuse a été remis au panneau \ s''il vous plaît patienter ...;ITA=comando di interfaccia registratore di cassa è stato consegnato al pannello \ attendere prego ...;DES=Kassenschnittbefehl wurde ans Terminal übergeben,\bitte warten...;DEA=Kassenschnittbefehl wurde ans Terminal übergeben,\bitte warten...';
+      Text7010@1117300019 : TextConst 'DEU=EC-Cash-Terminal Fehler:\;ESP=CE de error terminal de efectivo: \;FRA=CE erreur terminal de trésorerie: \;ITA=Errore di terminale EC cash: \;DES=EC-Cash-Terminal Fehler:\;DEA=EC-Cash-Terminal Fehler:\';
+      Text7011@1117300020 : TextConst 'DEU=Systemfehler;ESP=error del sistema;FRA=erreur système;ITA=errore di sistema;DES=Systemfehler;DEA=Systemfehler';
+      Text7012@1140000 : TextConst 'DEU=Storno am Terminal erfolgreich durchgeführt?;ESP=Cancelación llevó a cabo con éxito en la terminal?;FRA=Annulation effectuée avec succès au terminal?;ITA=Annullamento effettuato con successo presso il terminale?;DES=Storno am Terminal erfolgreich durchgeführt?;DEA=Storno am Terminal erfolgreich durchgeführt?';
+      Text5053250@1140006 : TextConst 'DEU=Prüfsumme falsch!;ESP=Suma de comprobación incorrecta!;FRA=Checksum tort!;ITA=Checksum sbagliato!;DES=Prüfsumme falsch!;DEA=Prüfsumme falsch!';
+      Text5053251@1140005 : TextConst 'DEU=Karte konnte nicht identifiziert werden!;ESP=La tarjeta no pudo ser identificado!;FRA=Carte n''a pas pu être identifié!;ITA=La scheda non poteva essere identificato!;DES=Karte konnte nicht identifiziert werden!;DEA=Karte konnte nicht identifiziert werden!';
+      Text5053252@1140004 : TextConst 'DEU=Kartennummer darf nur aus Zahlen bestehen!;ESP=número de la tarjeta sólo debe contener números!;FRA=numéro de carte ne doit contenir que des chiffres!;ITA=Il numero della carta può consistere solo in numeri!;DES=Kartennummer darf nur aus Zahlen bestehen!;DEA=Kartennummer darf nur aus Zahlen bestehen!';
+      Text5053253@1140003 : TextConst 'DEU=Fehler bei der Prüfsumme!;ESP=Error en la suma de control!;FRA=Erreur dans la somme de contrôle!;ITA=Problemi con la somma di controllo!;DES=Fehler bei der Prüfsumme!;DEA=Fehler bei der Prüfsumme!';
+      Text5053254@1140002 : TextConst 'DEU=Kartendaten konnten nicht ausgewertet werden!;ESP=datos de los mapas no se pudieron evaluar!;FRA=Les données cartographiques ne peuvent pas être évaluées!;ITA=I dati della mappa non potevano essere valutati!;DES=Kartendaten konnten nicht ausgewertet werden!;DEA=Kartendaten konnten nicht ausgewertet werden!';
+      ECLoginOccurred_G@1140001 : Boolean;
+      Wrapper_GD@1117300001 : DotNet "'Bedav.Bepos.Extern, Version=1.0.0.0, Culture=neutral, PublicKeyToken=be0406228f9750b1'.Bedav.Bepos.Extern.ZVT.NAV" RUNONCLIENT;
+      Text8000_G@5079200 : TextConst 'DEU=Unterschrift;ENU=Signature;ESP=firma;FRA=signature;ITA=firma;DES=Unterschrift;DEA=Unterschrift';
+
+    PROCEDURE DoLogin@1117300006(EFTCashRegisterSetup_PT@1117300000 : Record 5053268) : Boolean;
+    VAR
+      Text001_L@1117300001 : TextConst 'DEU=EC-Cash Anmeldung fehlgeschlagen,\bitte Gerät und Verbindung prüfen!;ENU=No connection to the ec-cash terminal,\please check the cabels!;ESP=EC-Cash Error de acceso, \ compruebe dispositivo y el contacto!;FRA=CE-Cash Échec de la connexion, \ vérifiez appareil et connecté!;ITA=EC-Cash Accesso non riuscito, \ verificare dispositivo e collegato!;DES=EC-Cash Anmeldung fehlgeschlagen,\bitte Gerät und Verbindung prüfen!;DEA=EC-Cash Anmeldung fehlgeschlagen,\bitte Gerät und Verbindung prüfen!';
+      Baud_L@1117300002 : Integer;
+      Parity_L@1117300003 : Integer;
+      DataBits_L@1117300004 : Integer;
+      StopBits_L@1117300005 : Integer;
+      Currency_L@1117300006 : Text[4];
+      LicenseMgt_LC@1117300007 : Codeunit 5053405;
+      TerminalProviderEnum_LD@5079200 : DotNet "'Bedav.Bepos.Extern, Version=1.0.0.0, Culture=neutral, PublicKeyToken=be0406228f9750b1'.Bedav.Bepos.Extern.ZVT.TTYPE" RUNONCLIENT;
+    BEGIN
+      IF NOT LicenseMgt_LC.IsValidLicense THEN
+        EXIT(FALSE);
+
+
+      IF NOT ECLoginOccurred_G THEN BEGIN
+        IF (EFTCashRegisterSetup_PT."Terminal Connected") AND
+          (EFTCashRegisterSetup_PT."Terminal-Type" = EFTCashRegisterSetup_PT."Terminal-Type"::ZVT)
+        THEN BEGIN
+          EVALUATE(Baud_L, FORMAT(EFTCashRegisterSetup_PT."EC-Cash Baudrate"));
+          Parity_L := EFTCashRegisterSetup_PT."EC-Cash Parity";
+          EVALUATE(DataBits_L, FORMAT(EFTCashRegisterSetup_PT."EC-Cash Data Bits"));
+          StopBits_L := EFTCashRegisterSetup_PT."EC-Cash Stop Bits";
+
+          CASE EFTCashRegisterSetup_PT."EC-Cash Currency" OF
+            EFTCashRegisterSetup_PT."EC-Cash Currency"::PLN :
+              Currency_L := '0985'; // Polen
+            ELSE
+              Currency_L := '0978'; // Euro
+          END;
+
+          TerminalProviderEnum_LD := 0;
+          CASE EFTCashRegisterSetup_PT."Terminal Provider" OF
+            EFTCashRegisterSetup_PT."Terminal Provider"::Artema:
+              TerminalProviderEnum_LD := TerminalProviderEnum_LD.Parse(TerminalProviderEnum_LD.GetType,'ARTHEMA1',TRUE);
+            EFTCashRegisterSetup_PT."Terminal Provider"::Ingenico:
+              TerminalProviderEnum_LD := TerminalProviderEnum_LD.Parse(TerminalProviderEnum_LD.GetType,'INGENICO',TRUE);
+            EFTCashRegisterSetup_PT."Terminal Provider"::Douglas:
+              TerminalProviderEnum_LD := TerminalProviderEnum_LD.Parse(TerminalProviderEnum_LD.GetType,'DOUGLAS',TRUE);
+            ELSE
+              TerminalProviderEnum_LD := TerminalProviderEnum_LD.Parse(TerminalProviderEnum_LD.GetType,'DEFAULT',TRUE);
+          END;
+
+          Wrapper_GD := Wrapper_GD.NAV(FORMAT(EFTCashRegisterSetup_PT."EC-Cash Port"),
+                                       Baud_L,
+                                       Parity_L,
+                                       DataBits_L,
+                                       StopBits_L,
+                                       EFTCashRegisterSetup_PT."EC-Cash ACK Timeout",
+                                       EFTCashRegisterSetup_PT."EC-Cash Frame Timeout",
+                                       EFTCashRegisterSetup_PT."EC-Cash Logging",
+                                       EFTCashRegisterSetup_PT."EC-Cash Block Terminal",
+                                       EFTCashRegisterSetup_PT."EC-Cash Show Status",
+                                       Currency_L,
+                                       EFTCashRegisterSetup_PT."EC-Cash False by Abort",
+                                       EFTCashRegisterSetup_PT."EC-Cash Print on POS",
+                                       TerminalProviderEnum_LD);
+
+          Wrapper_GD.LoadSepaSettingsFromConfig;
+
+          ECLoginOccurred_G := Wrapper_GD.Login(GetPassword(EFTCashRegisterSetup_PT."Terminal Password"), 0);
+          IF NOT ECLoginOccurred_G THEN
+            MESSAGE(Text001_L);
+        END;
+      END;
+
+      EXIT(ECLoginOccurred_G);
+    END;
+
+    PROCEDURE DoTransaction@1117300018(Kassenstamm_PT@1117300000 : Record 5053250;VAR BonzeileSchreiben_P@1117300001 : Boolean;VAR Bon_PT@1117300002 : Record 5053252;VAR BonZeile_PT@1117300003 : Record 5053251;VAR Zahlungsmittel_PT@1117300004 : Record 5053256);
+    VAR
+      Window_L@1117300005 : Dialog;
+      Text_L@1117300007 : Text[250];
+    BEGIN
+
+      IF ECLoginOccurred_G THEN BEGIN
+        BonzeileSchreiben_P := TRUE;
+        IF (Bon_PT."Balance (LCY)#" < 0) AND (BonZeile_PT."Amount (LCY)" < 0) THEN BEGIN
+          MESSAGE(Text7001);
+          BonzeileSchreiben_P := FALSE;
+        END ELSE BEGIN
+          IF (Bon_PT."Balance (LCY)#" < 0) AND (ABS(BonZeile_PT."Amount (LCY)") <> ABS(Bon_PT."Balance (LCY)#")) THEN BEGIN
+            CLEAR(Text_L);
+            Text_L := STRSUBSTNO(Text7002,Bon_PT."Balance (LCY)#");
+            MESSAGE(Text_L);
+            BonzeileSchreiben_P := FALSE;
+          END ELSE BEGIN
+            IF ECLoginOccurred_G THEN
+              Window_L.OPEN(Text7006);
+            IF BonZeile_PT."Amount (LCY)" < 0 THEN BEGIN
+              BonzeileSchreiben_P := ECZahlungStarten(Kassenstamm_PT,BonZeile_PT,Zahlungsmittel_PT);
+            END ELSE BEGIN
+              IF BonZeile_PT."Amount (LCY)" > 0 THEN BEGIN
+                BonzeileSchreiben_P := ECGutschriftStarten(Kassenstamm_PT,BonZeile_PT,Zahlungsmittel_PT);
+              END;
+            END;
+            IF ECLoginOccurred_G THEN
+              Window_L.CLOSE;
+          END;
+        END;
+      END;
+    END;
+
+    PROCEDURE DoClosing@1140001(EFTCashRegisterSetup_PT@1117300001 : Record 5053268) Result : Boolean;
+    VAR
+      Window_L@1117300004 : Dialog;
+    BEGIN
+
+      IF ECLoginOccurred_G THEN BEGIN
+        Window_L.OPEN(Text7008);
+        Result := Wrapper_GD.Closing(GetPassword(EFTCashRegisterSetup_PT."Terminal Password"));
+        ECSchreibeBon(FALSE,2); // 2 = Abschluss
+        Window_L.CLOSE;
+      END;
+    END;
+
+    PROCEDURE DoLogout@1117300007() Result : Boolean;
+    VAR
+      KasseEinrichtung_LT@1117300003 : Record 5053260;
+    BEGIN
+
+      IF ECLoginOccurred_G THEN BEGIN
+        IF Wrapper_GD.Logout(0) THEN
+          ECLoginOccurred_G := FALSE;
+      END;
+
+      EXIT(NOT ECLoginOccurred_G);
+    END;
+
+    PROCEDURE ECZahlungStarten@1117300005(Kassenstamm_PT@1117300005 : Record 5053250;VAR Bonzeile_PT@1117300001 : Record 5053251;VAR Zahlungsmittel_PT@1117300004 : Record 5053256) Result : Boolean;
+    VAR
+      EFTCashRegisterSetup_LT@1117300000 : Record 5053268;
+      Vorgang_L@1117300002 : Integer;
+      TerminalArray_LA@1117300003 : ARRAY [20] OF Text[50];
+    BEGIN
+
+      Result := FALSE;
+      IF ECLoginOccurred_G THEN BEGIN
+        Vorgang_L := Zahlungsmittel_PT."EC-Cash Card Type offline";
+        IF EFTCashRegisterSetup_LT.GET(Kassenstamm_PT.Location, Kassenstamm_PT.POS) THEN BEGIN
+          IF ABS(Bonzeile_PT."Amount (LCY)") >= EFTCashRegisterSetup_LT."EC-Cash PIN as Amount" THEN BEGIN
+            Vorgang_L := Zahlungsmittel_PT."EC-Cash Card Type online";
+          END;
+        END;
+        IF ECZahlungV2(ABS(Bonzeile_PT."Amount (LCY)"),Vorgang_L,TerminalArray_LA) THEN BEGIN
+          ECErgebnis(Bonzeile_PT,TerminalArray_LA);
+          ECZahlungsmittelSchreiben(Bonzeile_PT,Zahlungsmittel_PT);
+          Result := TRUE;
+        END;
+      END;
+    END;
+
+    PROCEDURE ECGutschriftStarten@1117300020(Kassenstamm_PT@1117300005 : Record 5053250;VAR Bonzeile_PT@1117300001 : Record 5053251;VAR Zahlungsmittel_PT@1117300004 : Record 5053256) Result : Boolean;
+    VAR
+      EFTCashRegisterSetup_LT@1117300000 : Record 5053268;
+      TerminalArray_LA@1117300003 : ARRAY [20] OF Text[50];
+    BEGIN
+      Result := TRUE;
+      Result := FALSE;
+      IF ECLoginOccurred_G AND EFTCashRegisterSetup_LT.GET(Kassenstamm_PT.Location, Kassenstamm_PT.POS) THEN BEGIN
+        IF ECGutschrift(GetPassword(EFTCashRegisterSetup_LT."Terminal Password"), ABS(Bonzeile_PT."Amount (LCY)"),TerminalArray_LA)
+        THEN BEGIN
+          ECErgebnis(Bonzeile_PT,TerminalArray_LA);
+          Bonzeile_PT."EC-Cash Re-Credit" := TRUE;
+          ECZahlungsmittelSchreiben(Bonzeile_PT,Zahlungsmittel_PT);
+          Result := TRUE;
+        END;
+      END;
+    END;
+
+    PROCEDURE ECStornoStarten@1117300015(Kassenstamm_PT@1117300001 : Record 5053250;VAR Bonzeile_PT@1117300000 : Record 5053251) Result : Boolean;
+    VAR
+      EFTCashRegisterSetup_LT@1117300002 : Record 5053268;
+      TerminalArray_LA@1117300004 : ARRAY [20] OF Text[50];
+      Window_L@1117300006 : Dialog;
+    BEGIN
+      Result := FALSE;
+
+      IF EFTCashRegisterSetup_LT.GET(Kassenstamm_PT.Location, Kassenstamm_PT.POS) AND EFTCashRegisterSetup_LT."EC-Cash Reversal"THEN BEGIN
+        IF (Bonzeile_PT."Line Type" = Bonzeile_PT."Line Type"::"Card No.") THEN BEGIN
+          Result := FALSE;
+          IF Bonzeile_PT."EC-Cash Document No." <> '' THEN BEGIN
+            Window_L.OPEN(STRSUBSTNO(Text7007,Bonzeile_PT.Name));
+            IF ECStorno(GetPassword(EFTCashRegisterSetup_LT."Terminal Password"), Bonzeile_PT."EC-Cash Document No.", TerminalArray_LA) THEN BEGIN
+              ECErgebnis(Bonzeile_PT,TerminalArray_LA);
+              Bonzeile_PT."EC- Cash Reversal" := TRUE;
+              Result := TRUE;
+            END;
+            Window_L.CLOSE;
+          END;
+        END;
+      END;
+    END;
+
+    PROCEDURE ECZahlungsmittelSchreiben@1117300013(VAR Bonzeile_PT@1117300000 : Record 5053251;VAR Zahlungsmittel_PT@1117300003 : Record 5053256);
+    VAR
+      Zahlungsmittel_LT@1117300002 : Record 5053256;
+      SchreibeZami_L@1117300001 : Boolean;
+    BEGIN
+      IF Zahlungsmittel_PT."EC-Cash Card Type" <> Bonzeile_PT."EC-Cash Card Type" THEN BEGIN
+        SchreibeZami_L := FALSE;
+
+        Zahlungsmittel_LT.RESET;
+        Zahlungsmittel_LT.SETCURRENTKEY(Branch);
+        Zahlungsmittel_LT.SETRANGE(Branch,Zahlungsmittel_PT.Branch);
+        Zahlungsmittel_LT.SETRANGE(POS,Zahlungsmittel_PT.POS);
+        Zahlungsmittel_LT.SETRANGE("Tender Group",Zahlungsmittel_LT."Tender Group"::Card);
+        Zahlungsmittel_LT.SETRANGE("EC-Cash Card Type",Bonzeile_PT."EC-Cash Card Type");
+        Zahlungsmittel_LT.SETRANGE(Allowed,TRUE);
+        IF Zahlungsmittel_LT.FIND('-') THEN BEGIN
+          SchreibeZami_L := TRUE;
+          IF Bonzeile_PT."EC-Cash Card Type" = '2' THEN BEGIN
+            Zahlungsmittel_LT.SETFILTER("EC-Cash Card Type online",'%1|%2',Zahlungsmittel_LT."EC-Cash Card Type online"::NONE,
+                                                                           Zahlungsmittel_LT."EC-Cash Card Type online"::TerminalLimit);
+            IF NOT Zahlungsmittel_LT.FINDFIRST THEN BEGIN
+              Zahlungsmittel_LT.SETRANGE("EC-Cash Card Type online");
+              Zahlungsmittel_LT.FINDFIRST;
+            END;
+          END;
+        END ELSE BEGIN
+          Zahlungsmittel_LT.RESET;
+          Zahlungsmittel_LT.SETCURRENTKEY(Branch);
+          Zahlungsmittel_LT.SETRANGE(Branch,Zahlungsmittel_PT.Branch);
+          Zahlungsmittel_LT.SETRANGE(POS,Zahlungsmittel_PT.POS);
+          Zahlungsmittel_LT.SETRANGE("EC-Cash Universal Card",TRUE);
+          IF Zahlungsmittel_LT.FIND('-') THEN BEGIN
+            SchreibeZami_L := TRUE;
+          END;
+        END;
+
+        IF SchreibeZami_L THEN BEGIN
+          Zahlungsmittel_PT.GET(Zahlungsmittel_LT.Tender,Zahlungsmittel_LT.Branch,Zahlungsmittel_LT.POS);
+
+          Bonzeile_PT."Identification No." := FORMAT(Zahlungsmittel_PT.Tender);
+          Bonzeile_PT.Name := Zahlungsmittel_PT.Description;
+          Bonzeile_PT."Currency Code" := Zahlungsmittel_PT."Currency Code";
+          Bonzeile_PT."G/L Account Tender" := Zahlungsmittel_PT."G/L Account";
+          CASE Zahlungsmittel_PT."Tender Group" OF
+            Zahlungsmittel_PT."Tender Group"::Check : BEGIN
+              Bonzeile_PT."Identification No. Type" := Bonzeile_PT."Identification No. Type"::"CheckNo.";
+              Bonzeile_PT."Line Type" := Bonzeile_PT."Line Type"::"Check No.";
+            END;
+            Zahlungsmittel_PT."Tender Group"::Card : BEGIN
+              Bonzeile_PT."Identification No. Type" := Bonzeile_PT."Identification No. Type"::"CardNo.";
+              Bonzeile_PT."Line Type" := Bonzeile_PT."Line Type"::"Card No.";
+            END;
+            Zahlungsmittel_PT."Tender Group"::Voucher : BEGIN
+              Bonzeile_PT."Identification No. Type" := Bonzeile_PT."Identification No. Type"::"VoucherNo.";
+              Bonzeile_PT."Line Type" := Bonzeile_PT."Line Type"::"V-No.";
+            END;
+            Zahlungsmittel_PT."Tender Group"::Cash : BEGIN
+              Bonzeile_PT."Identification No. Type" := Bonzeile_PT."Identification No. Type"::"G/L Account";
+              Bonzeile_PT."Line Type" := Bonzeile_PT."Line Type"::Cash;
+            END;
+            Zahlungsmittel_PT."Tender Group"::"Amount Left" : BEGIN
+              Bonzeile_PT."Identification No. Type" := Bonzeile_PT."Identification No. Type"::"G/L Account";
+              Bonzeile_PT."Line Type" := Bonzeile_PT."Line Type"::Remainder;
+             END;
+          END;
+        END;
+      END;
+    END;
+
+    PROCEDURE ECErgebnis@1117300000(VAR Bonzeile_PT@1117300000 : Record 5053251;VAR TerminalArray_PA@1117300001 : ARRAY [20] OF Text[50]);
+    BEGIN
+      Bonzeile_PT."EC-Cash Result Code" := TerminalArray_PA[1];
+      EVALUATE(Bonzeile_PT."EC-Cash Amount",TerminalArray_PA[2]);
+      Bonzeile_PT."EC-Cash Currency Sign" := TerminalArray_PA[3];
+      Bonzeile_PT."EC-Cash Time" := TerminalArray_PA[4];
+      Bonzeile_PT."EC-Cash Date" := TerminalArray_PA[5];
+      Bonzeile_PT."EC-Cash PAN EFID" := TerminalArray_PA[6];
+      Bonzeile_PT."EC-Cash Bank Code" := TerminalArray_PA[7];
+      IF STRLEN(TerminalArray_PA[8]) > 1 THEN
+        Bonzeile_PT."EC-Cash Bank Id" := COPYSTR(TerminalArray_PA[8],1,STRLEN(TerminalArray_PA[8])-1)
+      ELSE
+        Bonzeile_PT."EC-Cash Bank Id" := TerminalArray_PA[8];
+      Bonzeile_PT."EC-Cash Card Result No." := TerminalArray_PA[9];
+      Bonzeile_PT."EC-Cash Document No." := TerminalArray_PA[10];
+      Bonzeile_PT."EC-Cash Traceid" := TerminalArray_PA[11];
+      Bonzeile_PT."EC-Cash Sale Type" := TerminalArray_PA[12];
+      Bonzeile_PT."EC-Cash TerminalID" := TerminalArray_PA[13];
+      Bonzeile_PT."EC-Cash Card Type" := TerminalArray_PA[15];
+      Bonzeile_PT."EC-Cash Expiration Date" := TerminalArray_PA[14];
+    END;
+
+    PROCEDURE ECBonStornoErlaubt@1117300017(Bon_PT@1117300000 : Record 5053252) Result : Boolean;
+    VAR
+      Bonzeile_LT@1117300001 : Record 5053251;
+      Kassenstamm_PT@1140000 : Record 5053250;
+    BEGIN
+      Result := TRUE;
+      Bonzeile_LT.RESET;
+      Bonzeile_LT.SETRANGE(Location,Bon_PT.Location);
+      Bonzeile_LT.SETRANGE(POS,Bon_PT.POS);
+      Bonzeile_LT.SETRANGE("POS Process No.",Bon_PT."POS Process No.");
+      Bonzeile_LT.SETRANGE("Receipt No.",Bon_PT."Receipt No.");
+      Bonzeile_LT.SETRANGE("Action Type",Bonzeile_LT."Action Type"::Payment);
+      Bonzeile_LT.SETRANGE("Line Type",Bonzeile_LT."Line Type"::"Card No.");
+      IF Bonzeile_LT.FIND('-') THEN BEGIN
+        IF Bonzeile_LT."Amount (LCY)" > 0 THEN BEGIN
+          MESSAGE(Text7005);
+          Result := FALSE;
+        END;
+      END;
+    END;
+
+    LOCAL PROCEDURE ECZahlungV2@1117300001(Betrag@1117300000 : Decimal;VorgangLoc@1117300004 : Integer;VAR "RückgabeArray"@1117300001 : ARRAY [20] OF Text[50]) TerminalZahlungErfolgt : Boolean;
+    VAR
+      TerminalStatus@1117300021 : Text[30];
+      TerminalPreis@1117300022 : Decimal;
+      "TerminalWährung"@1117300023 : Code[4];
+      TerminalUhrzeit@1117300024 : Text[30];
+      TerminalDatum@1117300025 : Text[30];
+      TerminalPAN@1117300026 : Text[30];
+      TerminalBLZ@1117300027 : Code[8];
+      TerminalKTONr@1117300028 : Code[20];
+      TerminalKartenFolgenr@1117300029 : Code[4];
+      TerminalBelegnr@1117300030 : Code[6];
+      TerminalTraceNummer@1117300031 : Code[6];
+      TerminalZahlart@1117300032 : Code[7];
+      TerminalTerminalID@1117300033 : Code[8];
+      TerminalAblaufdatum@1117300034 : Text[30];
+      TerminalZahlungsmittel@1117300035 : Text[30];
+      TerminalPANEFID@1117300002 : Text[50];
+      Zahlart@1117300007 : 'NONE,ELV,GELDKARTE,ONLINEOPIN,ONLINEWPIN,BZTLIMIT';
+      BetragI_L@1117300010 : Integer;
+      Text_L@1117300006 : Text[250];
+      KasseEinrichtung_LT@1117300008 : Record 5053260;
+    BEGIN
+      // @ECTerminalZahlungNeuV2
+
+      CLEAR(RückgabeArray);
+
+      //BZTLIMIT, ELV, GELDKARTE, NONE(Default), ONLINEOPIN, ONLINEWPIN
+
+      BetragI_L := Betrag * 100;
+      TerminalZahlungErfolgt := Wrapper_GD.Payment(BetragI_L, VorgangLoc, 0, 0);
+
+      IF NOT TerminalZahlungErfolgt THEN BEGIN
+        CLEAR(Text_L);
+        Text_L := STRSUBSTNO(Text7010 +'\' + Wrapper_GD.ErrorString() + ' ' + Text7011);
+        IF STRLEN(Wrapper_GD.ErrorString) <= 5 THEN BEGIN
+          MESSAGE(Text_L);
+        END ELSE
+          MESSAGE(Text_L);
+        EXIT;
+      END ELSE BEGIN
+        TerminalStatus := COPYSTR(Wrapper_GD.Results.ErgebnisCode,1,30);
+        IF NOT EVALUATE(TerminalPreis,Wrapper_GD.Results.Betrag) THEN;
+        TerminalPreis := TerminalPreis / 100;
+        TerminalWährung := COPYSTR(Wrapper_GD.Results.WKZ,1,4);
+        TerminalUhrzeit := COPYSTR(Wrapper_GD.Results.Zeit,1,10);
+        TerminalDatum := COPYSTR(Wrapper_GD.Results.Datum,1,12);
+        TerminalPAN := '';
+        TerminalBLZ := COPYSTR(Wrapper_GD.Results.PAN_EFID,3,8);
+        TerminalKTONr := COPYSTR(Wrapper_GD.Results.PAN_EFID,13,20);
+        TerminalKartenFolgenr := COPYSTR(Wrapper_GD.Results.Kartenfolgenummer,1,4);
+        TerminalBelegnr := COPYSTR(Wrapper_GD.Results.Belegnummer,1,6);
+        TerminalTraceNummer := COPYSTR(Wrapper_GD.Results.TraceID,1,6);
+        TerminalZahlart := COPYSTR(Wrapper_GD.Results.Zahlart,1,7);
+        TerminalTerminalID := COPYSTR(Wrapper_GD.Results.TerminalID,1,8);
+        TerminalAblaufdatum := Wrapper_GD.Results.AblaufDatum;
+        TerminalZahlungsmittel := COPYSTR(Wrapper_GD.Results.Kartentyp,1,30);
+        TerminalPANEFID := COPYSTR(Wrapper_GD.Results.PAN_EFID,1,50);
+
+        IF TerminalPreis = 0 THEN BEGIN
+          TerminalPreis := Betrag;
+          TerminalWährung := '0978';
+          TerminalUhrzeit := FORMAT(TIME);
+          TerminalDatum := FORMAT(WORKDATE);
+        END;
+      END;
+
+      RückgabeArray[1] := FORMAT(TerminalStatus);
+      RückgabeArray[2] := FORMAT(TerminalPreis);
+      RückgabeArray[3] := FORMAT(TerminalWährung);
+      RückgabeArray[4] := FORMAT(TerminalUhrzeit);
+      RückgabeArray[5] := FORMAT(TerminalDatum);
+      RückgabeArray[6] := FORMAT(TerminalPANEFID);
+      RückgabeArray[7] := FORMAT(TerminalBLZ);
+      RückgabeArray[8] := FORMAT(TerminalKTONr);
+      RückgabeArray[9] := FORMAT(TerminalKartenFolgenr);
+      RückgabeArray[10] := FORMAT(TerminalBelegnr);
+      RückgabeArray[11] := FORMAT(TerminalTraceNummer);
+      RückgabeArray[12] := FORMAT(TerminalZahlart);
+      RückgabeArray[13] := FORMAT(TerminalTerminalID);
+      RückgabeArray[14] := FORMAT(TerminalAblaufdatum);
+      RückgabeArray[15] := FORMAT(TerminalZahlungsmittel);
+
+      ECSchreibeBon(TerminalZahlungErfolgt,0); // 0 = Zahlung
+    END;
+
+    LOCAL PROCEDURE ECStorno@1117300002(Passwort_P@1117300002 : Text[6];Belegnummer_P@1117300000 : Text[30];VAR "RückgabeArray"@1117300003 : ARRAY [20] OF Text[50]) Result : Boolean;
+    VAR
+      TerminalStatus@1117300018 : Text[30];
+      TerminalPreis@1117300017 : Decimal;
+      "TerminalWährung"@1117300016 : Code[4];
+      TerminalUhrzeit@1117300015 : Text[30];
+      TerminalDatum@1117300014 : Text[30];
+      TerminalPAN@1117300013 : Text[30];
+      TerminalBLZ@1117300012 : Code[8];
+      TerminalKTONr@1117300011 : Code[20];
+      TerminalKartenFolgenr@1117300010 : Code[4];
+      TerminalBelegnr@1117300009 : Code[6];
+      TerminalTraceNummer@1117300008 : Code[6];
+      TerminalZahlart@1117300007 : Code[7];
+      TerminalTerminalID@1117300006 : Code[8];
+      TerminalAblaufdatum@1117300005 : Text[30];
+      TerminalZahlungsmittel@1117300004 : Text[30];
+      TerminalPANEFID@1117300019 : Text[50];
+      TerminalStornoErfolgt@1117300020 : Boolean;
+    BEGIN
+      Result := FALSE;
+
+      CLEAR(RückgabeArray);
+
+      IF Belegnummer_P = '' THEN BEGIN
+        MESSAGE(Text7000);
+      END ELSE BEGIN
+        Wrapper_GD.Results.Clear();
+        TerminalStornoErfolgt := Wrapper_GD.Cancel(Passwort_P,Belegnummer_P, 0);
+        IF NOT TerminalStornoErfolgt THEN BEGIN
+          MESSAGE(Wrapper_GD.ErrorString());
+          EXIT;
+        END ELSE BEGIN
+          TerminalStatus := COPYSTR(Wrapper_GD.Results.ErgebnisCode,1,30);
+          IF NOT EVALUATE(TerminalPreis,Wrapper_GD.Results.Betrag) THEN;
+          TerminalPreis := TerminalPreis / 100;
+          TerminalWährung := COPYSTR(Wrapper_GD.Results.WKZ,1,4);
+          TerminalUhrzeit := COPYSTR(Wrapper_GD.Results.Zeit,1,10);
+          TerminalDatum := COPYSTR(Wrapper_GD.Results.Datum,1,12);
+          TerminalPAN := '';
+          TerminalBLZ := COPYSTR(Wrapper_GD.Results.PAN_EFID,3,8);
+          TerminalKTONr := COPYSTR(Wrapper_GD.Results.PAN_EFID,13,20);
+          TerminalKartenFolgenr := COPYSTR(Wrapper_GD.Results.Kartenfolgenummer,1,4);
+          TerminalBelegnr := COPYSTR(Wrapper_GD.Results.Belegnummer,1,6);
+          TerminalTraceNummer := COPYSTR(Wrapper_GD.Results.TraceID,1,6);
+          TerminalZahlart := COPYSTR(Wrapper_GD.Results.Zahlart,1,7);
+          TerminalTerminalID := COPYSTR(Wrapper_GD.Results.TerminalID,1,8);
+          TerminalAblaufdatum := Wrapper_GD.Results.AblaufDatum;
+          TerminalZahlungsmittel := COPYSTR(Wrapper_GD.Results.Kartentyp,1,30);
+          TerminalPANEFID := COPYSTR(Wrapper_GD.Results.PAN_EFID,1,50);
+          Result := TRUE;
+        END;
+
+        RückgabeArray[1] := FORMAT(TerminalStatus);
+        RückgabeArray[2] := FORMAT(TerminalPreis);
+        RückgabeArray[3] := FORMAT(TerminalWährung);
+        RückgabeArray[4] := FORMAT(TerminalUhrzeit);
+        RückgabeArray[5] := FORMAT(TerminalDatum);
+        RückgabeArray[6] := FORMAT(TerminalPANEFID);
+        RückgabeArray[7] := FORMAT(TerminalBLZ);
+        RückgabeArray[8] := FORMAT(TerminalKTONr);
+        RückgabeArray[9] := FORMAT(TerminalKartenFolgenr);
+        RückgabeArray[10] := FORMAT(TerminalBelegnr);
+        RückgabeArray[11] := FORMAT(TerminalTraceNummer);
+        RückgabeArray[12] := FORMAT(TerminalZahlart);
+        RückgabeArray[13] := FORMAT(TerminalTerminalID);
+        RückgabeArray[14] := FORMAT(TerminalAblaufdatum);
+        RückgabeArray[15] := FORMAT(TerminalZahlungsmittel);
+        ECSchreibeBon(TerminalStornoErfolgt,1); // 1 = Storno
+      END;
+    END;
+
+    PROCEDURE ECSchreibeBon@1117300009(PaymentDone_P@1117300000 : Boolean;PaymentType_P@5079200 : Integer);
+    VAR
+      EFTCashRegisterSetup_LT@1117300009 : Record 5053268;
+      ReceiptTerminalText_LT@1117300008 : Record 5053269;
+      CashRegisterSetup_LT@1117300007 : Record 5053250;
+      POSProcess_LT@1117300006 : Record 5053253;
+      POSReceipt_LT@1117300005 : Record 5053252;
+      POSFormTextInfo_LT@1117300004 : Record 5053500;
+      POSManagement_LC@1117300003 : Codeunit 5053250;
+      POSFormFunction_LC@1117300002 : Codeunit 5053281;
+      Line_L@1117300001 : Integer;
+    BEGIN
+      IF ECLoginOccurred_G THEN BEGIN
+        IF POSManagement_LC.GetCashRegister(CashRegisterSetup_LT) AND
+           EFTCashRegisterSetup_LT.GET(CashRegisterSetup_LT.Location, CashRegisterSetup_LT.POS)
+        THEN BEGIN
+          POSFormFunction_LC.GetProcessAndReceipt(CashRegisterSetup_LT, POSFormTextInfo_LT, POSProcess_LT, POSReceipt_LT);
+
+          ReceiptTerminalText_LT.RESET();
+          ReceiptTerminalText_LT.SETRANGE(Location, POSReceipt_LT.Location);
+          ReceiptTerminalText_LT.SETRANGE(POS, POSReceipt_LT.POS);
+          ReceiptTerminalText_LT.SETRANGE("POS Process No.", POSReceipt_LT."POS Process No.");
+          ReceiptTerminalText_LT.SETRANGE("Receipt No.", POSReceipt_LT."Receipt No.");
+
+          IF ReceiptTerminalText_LT.FINDLAST() THEN
+            Line_L := ReceiptTerminalText_LT."Line No."
+          ELSE
+            Line_L := 0;
+
+          IF NOT PaymentDone_P THEN BEGIN
+            ECSchreibeBonzeilen(ReceiptTerminalText_LT, POSReceipt_LT, 2, Line_L, PaymentType_P);
+          END ELSE BEGIN
+            IF Wrapper_GD.PrintLastCreditorReceipt(GetPassword(EFTCashRegisterSetup_LT."Terminal Password"), FALSE) THEN
+              ECSchreibeBonzeilen(ReceiptTerminalText_LT, POSReceipt_LT, 0, Line_L, PaymentType_P);
+            IF Wrapper_GD.PrintLastDebitorReceipt(GetPassword(EFTCashRegisterSetup_LT."Terminal Password"), FALSE) THEN
+              ECSchreibeBonzeilen(ReceiptTerminalText_LT, POSReceipt_LT, 1, Line_L, PaymentType_P);
+          END;
+        END;
+      END;
+    END;
+
+    PROCEDURE ECSchreibeBonzeilen@1117300010(ReceiptTerminalText_PT@1117300004 : Record 5053269;POSReceipt_PT@1117300003 : Record 5053252;Mark_P@1117300001 : Integer;VAR Line_P@1117300000 : Integer;PaymentType_P@5079200 : Integer);
+    VAR
+      Position_L@1117300002 : Integer;
+    BEGIN
+      IF (ECLoginOccurred_G) AND (Wrapper_GD.NumPrintLines > 1) THEN BEGIN
+        FOR Position_L := 1 TO Wrapper_GD.NumPrintLines - 1 DO BEGIN
+          Line_P += 1000;
+          ReceiptTerminalText_PT.RESET();
+          ReceiptTerminalText_PT.INIT();
+          ReceiptTerminalText_PT.Location := POSReceipt_PT.Location;
+          ReceiptTerminalText_PT.POS := POSReceipt_PT.POS;
+          ReceiptTerminalText_PT."POS Process No." := POSReceipt_PT."POS Process No.";
+          ReceiptTerminalText_PT."Receipt No." := POSReceipt_PT."Receipt No.";
+          ReceiptTerminalText_PT."Line No." := Line_P;
+          ReceiptTerminalText_PT."EFT Text" := Wrapper_GD.GetPrintLine(Position_L);
+          ReceiptTerminalText_PT.Mark := Mark_P;
+          ReceiptTerminalText_PT.INSERT(TRUE);
+        END;
+
+        IF (Mark_P = 0) AND (PaymentType_P = 0) AND (Wrapper_GD.Results.PrintSepaMandate) THEN BEGIN
+          IF (Wrapper_GD.Results.SepaMandateLineCount > 0) THEN BEGIN
+            FOR Position_L := 0 TO Wrapper_GD.Results.SepaMandateLineCount - 1 DO BEGIN
+              Line_P += 1000;
+              ReceiptTerminalText_PT.RESET();
+              ReceiptTerminalText_PT.INIT();
+              ReceiptTerminalText_PT.Location := POSReceipt_PT.Location;
+              ReceiptTerminalText_PT.POS := POSReceipt_PT.POS;
+              ReceiptTerminalText_PT."POS Process No." := POSReceipt_PT."POS Process No.";
+              ReceiptTerminalText_PT."Receipt No." := POSReceipt_PT."Receipt No.";
+              ReceiptTerminalText_PT."Line No." := Line_P;
+              ReceiptTerminalText_PT."EFT Text" := Wrapper_GD.Results.SepaMandateLine(Position_L);
+              ReceiptTerminalText_PT.Mark := Mark_P;
+              ReceiptTerminalText_PT.INSERT(TRUE);
+            END;
+            Line_P += 1000;
+            ReceiptTerminalText_PT.RESET();
+            ReceiptTerminalText_PT.INIT();
+            ReceiptTerminalText_PT.Location := POSReceipt_PT.Location;
+            ReceiptTerminalText_PT.POS := POSReceipt_PT.POS;
+            ReceiptTerminalText_PT."POS Process No." := POSReceipt_PT."POS Process No.";
+            ReceiptTerminalText_PT."Receipt No." := POSReceipt_PT."Receipt No.";
+            ReceiptTerminalText_PT."Line No." := Line_P;
+            ReceiptTerminalText_PT."EFT Text" := '';
+            ReceiptTerminalText_PT.Mark := Mark_P;
+            ReceiptTerminalText_PT.INSERT(TRUE);
+
+            Line_P += 1000;
+            ReceiptTerminalText_PT.RESET();
+            ReceiptTerminalText_PT.INIT();
+            ReceiptTerminalText_PT.Location := POSReceipt_PT.Location;
+            ReceiptTerminalText_PT.POS := POSReceipt_PT.POS;
+            ReceiptTerminalText_PT."POS Process No." := POSReceipt_PT."POS Process No.";
+            ReceiptTerminalText_PT."Receipt No." := POSReceipt_PT."Receipt No.";
+            ReceiptTerminalText_PT."Line No." := Line_P;
+            ReceiptTerminalText_PT."EFT Text" := PADSTR('',32,'_');
+            ReceiptTerminalText_PT.Mark := Mark_P;
+            ReceiptTerminalText_PT.INSERT(TRUE);
+
+            Line_P += 1000;
+            ReceiptTerminalText_PT.RESET();
+            ReceiptTerminalText_PT.INIT();
+            ReceiptTerminalText_PT.Location := POSReceipt_PT.Location;
+            ReceiptTerminalText_PT.POS := POSReceipt_PT.POS;
+            ReceiptTerminalText_PT."POS Process No." := POSReceipt_PT."POS Process No.";
+            ReceiptTerminalText_PT."Receipt No." := POSReceipt_PT."Receipt No.";
+            ReceiptTerminalText_PT."Line No." := Line_P;
+            ReceiptTerminalText_PT."EFT Text" := Text8000_G;
+            ReceiptTerminalText_PT.Mark := Mark_P;
+            ReceiptTerminalText_PT.INSERT(TRUE);
+          END;
+        END;
+      END;
+    END;
+
+    LOCAL PROCEDURE ECGutschrift@1117300004(Passwort_P@1117300003 : Text[6];Betrag_P@1117300002 : Decimal;VAR "RückgabeArray"@1117300001 : ARRAY [20] OF Text[50]) Result : Boolean;
+    VAR
+      TerminalStatus@1117300018 : Text[30];
+      TerminalPreis@1117300017 : Decimal;
+      "TerminalWährung"@1117300016 : Code[4];
+      TerminalUhrzeit@1117300015 : Text[30];
+      TerminalDatum@1117300014 : Text[30];
+      TerminalPAN@1117300013 : Text[30];
+      TerminalBLZ@1117300012 : Code[8];
+      TerminalKTONr@1117300011 : Code[20];
+      TerminalKartenFolgenr@1117300010 : Code[4];
+      TerminalBelegnr@1117300009 : Code[6];
+      TerminalTraceNummer@1117300008 : Code[6];
+      TerminalZahlart@1117300007 : Code[7];
+      TerminalTerminalID@1117300006 : Code[8];
+      TerminalAblaufdatum@1117300005 : Text[30];
+      TerminalZahlungsmittel@1117300004 : Text[30];
+      TerminalPANEFID@1117300019 : Text[50];
+    BEGIN
+      Result := FALSE;
+
+      CLEAR(RückgabeArray);
+
+      Wrapper_GD.Results.Clear();
+      Betrag_P := Betrag_P * 100;
+
+      Result := Wrapper_GD.Credit(Passwort_P,Betrag_P, 0);
+      IF NOT Result THEN BEGIN
+        MESSAGE(Wrapper_GD.ErrorString());
+        EXIT;
+      END;
+
+      TerminalStatus := COPYSTR(Wrapper_GD.Results.ErgebnisCode,1,30);
+      IF NOT EVALUATE(TerminalPreis,Wrapper_GD.Results.Betrag) THEN;
+      TerminalPreis := TerminalPreis / 100;
+      TerminalWährung := COPYSTR(Wrapper_GD.Results.WKZ,1,4);
+      TerminalUhrzeit := COPYSTR(Wrapper_GD.Results.Zeit,1,10);
+      TerminalDatum := COPYSTR(Wrapper_GD.Results.Datum,1,12);
+      TerminalPAN := '';
+      TerminalBLZ := COPYSTR(Wrapper_GD.Results.PAN_EFID,3,8);
+      TerminalKTONr := COPYSTR(Wrapper_GD.Results.PAN_EFID,13,20);
+      TerminalKartenFolgenr := COPYSTR(Wrapper_GD.Results.Kartenfolgenummer,1,4);
+      TerminalBelegnr := COPYSTR(Wrapper_GD.Results.Belegnummer,1,6);
+      TerminalTraceNummer := COPYSTR(Wrapper_GD.Results.TraceID,1,6);
+      TerminalZahlart := COPYSTR(Wrapper_GD.Results.Zahlart,1,7);
+      TerminalTerminalID := COPYSTR(Wrapper_GD.Results.TerminalID,1,8);
+      TerminalAblaufdatum := Wrapper_GD.Results.AblaufDatum;
+      TerminalZahlungsmittel := COPYSTR(Wrapper_GD.Results.Kartentyp,1,30);
+      TerminalPANEFID := COPYSTR(Wrapper_GD.Results.PAN_EFID,1,50);
+
+      RückgabeArray[1] := FORMAT(TerminalStatus);
+      RückgabeArray[2] := FORMAT(TerminalPreis);
+      RückgabeArray[3] := FORMAT(TerminalWährung);
+      RückgabeArray[4] := FORMAT(TerminalUhrzeit);
+      RückgabeArray[5] := FORMAT(TerminalDatum);
+      RückgabeArray[6] := FORMAT(TerminalPANEFID);
+      RückgabeArray[7] := FORMAT(TerminalBLZ);
+      RückgabeArray[8] := FORMAT(TerminalKTONr);
+      RückgabeArray[9] := FORMAT(TerminalKartenFolgenr);
+      RückgabeArray[10] := FORMAT(TerminalBelegnr);
+      RückgabeArray[11] := FORMAT(TerminalTraceNummer);
+      RückgabeArray[12] := FORMAT(TerminalZahlart);
+      RückgabeArray[13] := FORMAT(TerminalTerminalID);
+      RückgabeArray[14] := FORMAT(TerminalAblaufdatum);
+      RückgabeArray[15] := FORMAT(TerminalZahlungsmittel);
+
+      ECSchreibeBon(Result,3); // 3 = Gutschrift
+    END;
+
+    PROCEDURE GetPassword@1117300003(Password_P@1117300000 : Code[10]) : Code[10];
+    BEGIN
+      // @GetPassword()
+
+      WHILE STRLEN(Password_P) < 6 DO
+        Password_P := '0' + Password_P;
+
+      EXIT(Password_P);
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

@@ -1,0 +1,519 @@
+﻿OBJECT Table 5407624 Master Data Substitution
+{
+  OBJECT-PROPERTIES
+  {
+    Date=27.01.16;
+    Time=12:00:00;
+    Version List=FN,MDM4.0.6;
+  }
+  PROPERTIES
+  {
+    OnInsert=BEGIN
+               MasterDataToolkit_GC.TestCompany();
+
+               //BEDAV-GH 16.07.2015..
+               TESTFIELD(Database);
+               TESTFIELD("Table No.");
+               TESTFIELD("Source Field No.");
+               TESTFIELD("Destination Field No.");
+               //..BEDAV-GH 16.07.2015
+
+               CheckUnique_inSourceFields(Rec);
+
+               Status := Status::New;
+
+               //BEDAV-GH 04.09.15..
+               VALIDATE("Source Field No.");
+               VALIDATE("Destination Field No.");
+               VALIDATE(Source);
+               VALIDATE(Substitution);
+               //..BEDAV-GH 04.09.15
+               //BEDAV-GH 30.09.15..
+               IF "Partial Replacement" THEN
+                 IF (Source = '') OR NOT ("Source Data Type" IN ['Text','Code']) THEN
+                   "Partial Replacement" := FALSE;
+               //..BEDAV-GH 30.09.15
+
+               "Created from" := USERID;
+               "Created at (Date)" := TODAY;
+               "Created at (Time)" := TIME;
+               "Modified from" := USERID;
+               "Modified at (Date)" := TODAY;
+               "Modified at (Time)" := TIME;
+             END;
+
+    OnModify=VAR
+               Text001_L@5407622 : TextConst 'DEU=Status:Neu wird nur bei Insert vergeben.;ENU=Status:New is only be given on insert.';
+               Text002_L@5407621 : TextConst 'DEU=Status:Neu darf nur zu Status:Löschen geändert werden.;ENU=Status:New can be change to Status:Delete.';
+             BEGIN
+               MasterDataToolkit_GC.TestCompany();
+               CheckUnique_inSourceFields(Rec);
+
+               // Status:New(0) wird bei Insert vergeben, und nicht geändert, oder selbst gesetzt
+               IF (xRec.Status <> Status::New) AND (Status = Status::New) THEN
+                 ERROR(Text001_L);   // Status:Neu wird nur bei Insert vergeben!
+               IF (xRec.Status = Status::New) AND (Status <> Status::New) AND (Status <> Status::Delete) THEN
+                 ERROR(Text002_L);   // Status:Neu darf nur zu löschen verändert werden
+
+               IF (Status <> Status::New) AND (Status <> Status::Delete) THEN
+                 Status := Status::Change;  // = if(<>New)&(<>Delete) then Change
+
+               //BEDAV-GH 04.09.15..
+               VALIDATE("Source Field No.");
+               VALIDATE("Destination Field No.");
+               VALIDATE(Source);
+               VALIDATE(Substitution);
+               //..BEDAV-GH 04.09.15
+               //BEDAV-GH 30.09.15..
+               IF "Partial Replacement" THEN
+                 IF (Source = '') OR NOT ("Source Data Type" IN ['Text','Code']) THEN
+                   "Partial Replacement" := FALSE;
+               //..BEDAV-GH 30.09.15
+
+               "Modified from" := USERID;
+               "Modified at (Date)" := TODAY;
+               "Modified at (Time)" := TIME;
+             END;
+
+    OnDelete=VAR
+               Text001_L@5407620 : TextConst 'DEU=Bitte Feld:Status benutzen.;ENU=Please use the field: Status.';
+             BEGIN
+               MasterDataToolkit_GC.TestCompany();
+
+               IF Status <> Status::New THEN
+                 ERROR(Text001_L);
+             END;
+
+    OnRename=VAR
+               Text001_L@5407620 : TextConst 'DEU=Umbenennen ist nicht erlaubt.;ENU=Renaming is not allowed.';
+             BEGIN
+               MasterDataToolkit_GC.TestCompany();
+               ERROR(Text001_L);
+             END;
+
+    CaptionML=[DEU=Stammdatenersetzung;
+               ENU=Master Data Substitution];
+    LookupPageID=Page5407635;
+    DrillDownPageID=Page5407635;
+  }
+  FIELDS
+  {
+    { 1   ;   ;No.                 ;Integer       ;AutoIncrement=Yes;
+                                                   CaptionML=[DEU=Nr.;
+                                                              ENU=No.];
+                                                   Description=PK;
+                                                   Editable=No }
+    { 2   ;   ;Table No.           ;Integer       ;TableRelation=Object.ID WHERE (Type=CONST(Table),
+                                                                                  Company Name=CONST());
+                                                   OnValidate=VAR
+                                                                Object_LT@5407621 : Record 2000000001;
+                                                              BEGIN
+                                                                IF Object_LT.GET(Object_LT.Type::Table,'',"Table No.") THEN BEGIN
+                                                                  "Table Name" := Object_LT.Name;
+                                                                END;
+                                                              END;
+
+                                                   OnLookup=VAR
+                                                              Object_LT@5407620 : Record 2000000001;
+                                                            BEGIN
+                                                              MasterDataToolkit_GC.GetRelationTables(Object_LT);
+
+                                                              //BEDAV-GH 12.08.2015..
+                                                              //IF PAGE.RUNMODAL(70801,Object_LT) = ACTION::LookupOK THEN
+                                                              Object_LT.Type := Object_LT.Type::Table;
+                                                              Object_LT.ID := "Table No.";
+                                                              IF PAGE.RUNMODAL(PAGE::"Extended Table List",Object_LT) = ACTION::LookupOK THEN
+                                                              //..BEDAV-GH 12.08.2015
+                                                                VALIDATE("Table No.",Object_LT.ID);
+                                                            END;
+
+                                                   CaptionML=[DEU=Tabellennr.;
+                                                              ENU=Table No.];
+                                                   NotBlank=Yes;
+                                                   Description=PK }
+    { 3   ;   ;Table Name          ;Text50        ;CaptionML=[DEU=Tabellenname;
+                                                              ENU=Table Name];
+                                                   Editable=No }
+    { 4   ;   ;Destination Company ;Text50        ;TableRelation="Master Data Company".Name WHERE (Database=FIELD(Database),
+                                                                                                   Master Data Company=FILTER(<>Yes));
+                                                   OnValidate=VAR
+                                                                MasterDataCompany_LT@1117300000 : Record 5407632;
+                                                              BEGIN
+                                                                //BEDAV-GH 22.10.15..
+                                                                IF (CurrFieldNo = FIELDNO("Destination Company")) AND ("Destination Company" <> xRec."Destination Company") THEN BEGIN
+                                                                  MasterDataCompany_LT.GET(Database,"Destination Company");
+                                                                  IF MasterDataCompany_LT."Master Data Company" THEN
+                                                                    MESSAGE(Text001_G,MasterDataCompany_LT.Name);
+                                                                END;
+                                                                //..BEDAV-GH 22.10.15
+                                                              END;
+
+                                                   ValidateTableRelation=No;
+                                                   CaptionML=[DEU=Zielmandant;
+                                                              ENU=Destination Company];
+                                                   NotBlank=Yes;
+                                                   Description=PK }
+    { 5   ;   ;Source Field No.    ;Integer       ;TableRelation=Field.No. WHERE (TableNo=FIELD(Table No.),
+                                                                                  Enabled=CONST(Yes),
+                                                                                  Class=CONST(Normal),
+                                                                                  Type=FILTER(Text|Code|Integer|Decimal|BigInteger|Option));
+                                                   OnValidate=VAR
+                                                                Field_LT@5407621 : Record 2000000041;
+                                                                Text001_L@5407620 : TextConst 'DEU=Der Datentyp %1 wird nicht unterstützt.;ENU=Data type %1 is not supported. Only data type TEXT and CODE supported.';
+                                                              BEGIN
+                                                                //BEDAV-GH 09.09.15..
+                                                                IF "Source Field No." <> xRec."Source Field No." THEN BEGIN
+                                                                  "Source Field Name" := '';
+                                                                  "Source Data Type" := '';
+                                                                END;
+                                                                //..BEDAV-GH 09.09.15
+                                                                IF Field_LT.GET("Table No.","Source Field No.") THEN BEGIN
+                                                                  "Source Field Name" := Field_LT.FieldName;
+                                                                  "Source Data Type" := FORMAT(Field_LT.Type);
+                                                                //BEDAV-GH 04.09.15..
+                                                                {
+                                                                  IF ("Source Data Type" <> 'Text') AND
+                                                                     ("Source Data Type" <> 'Code') THEN BEGIN
+                                                                }
+                                                                  IF NOT ("Source Data Type" IN ['Text','Code','Integer','Decimal','BigInteger','Option']) THEN BEGIN
+                                                                //..BEDAV-GH 04.09.15
+                                                                    ERROR(Text001_L,"Source Data Type");
+                                                                  END;
+                                                                //BEDAV-GH 30.09.15..
+                                                                  IF ("Source Field No." <> 0) AND ("Destination Field No." = 0) AND
+                                                                    ("Substitution Type" = "Substitution Type"::" ")
+                                                                  THEN
+                                                                    VALIDATE("Substitution Type","Substitution Type"::"Same Field");
+                                                                //..BEDAV-GH 30.09.15
+                                                                END;
+                                                              END;
+
+                                                   CaptionML=[DEU=Quellfeldnr.;
+                                                              ENU=Source Field No.];
+                                                   NotBlank=Yes;
+                                                   Description=PK }
+    { 6   ;   ;Source Field Name   ;Text50        ;CaptionML=[DEU=Quellfeldname;
+                                                              ENU=Source Field Name];
+                                                   Editable=No }
+    { 7   ;   ;Destination Field No.;Integer      ;TableRelation=Field.No. WHERE (TableNo=FIELD(Table No.),
+                                                                                  Enabled=CONST(Yes),
+                                                                                  Class=CONST(Normal),
+                                                                                  Type=FILTER(Text|Code|Integer|Decimal|BigInteger|Option));
+                                                   OnValidate=VAR
+                                                                Field_LT@5407621 : Record 2000000041;
+                                                                MasterDataSubstitution_LT@5407623 : Record 5407624;
+                                                                MasterDataRelationHead_LT@5407626 : Record 5407625;
+                                                                Text001_L@5407630 : TextConst 'DEU=Ungültiger Datentyp %1.;ENU=Data type %1 is not valid.';
+                                                                Text002_L@5407632 : TextConst 'DEU=Falls Zielmandant einer Substitution gleich dem Quellmandanten einer Relation muss das Zielfeld ungleich dem Quellfeld sein.;ENU=In case the destination company equals source company destination field and source field must differ.';
+                                                                Text003_L@5407635 : TextConst 'DEU=Dieses Zielfeld ist bereits als Quellfeld in einer anderen Substitution definiert.;ENU=This destination field is defined as a source field in an another substitution.';
+                                                                Text004_L@5407637 : TextConst 'DEU=Es existiert bereits eine Substitution mit Quellfeld gleich Zielfeld.;ENU=There already exists a sustitution where source field and destination field is equal.';
+                                                                Compatible_L@1117300001 : Boolean;
+                                                              BEGIN
+                                                                CheckFieldNo("Source Field No.","Destination Field No.");
+
+                                                                IF "Destination Field No." <> "Source Field No." THEN BEGIN
+                                                                  MasterDataSubstitution_LT.SETRANGE(Database,Database);
+                                                                  MasterDataSubstitution_LT.SETRANGE("Table No.","Table No.");
+                                                                  MasterDataSubstitution_LT.SETRANGE("Destination Company","Destination Company");
+
+                                                                  MasterDataSubstitution_LT.SETRANGE("Source Field No.","Destination Field No.");
+                                                                  IF NOT MasterDataSubstitution_LT.ISEMPTY THEN
+                                                                    ERROR(Text003_L);
+
+                                                                  MasterDataSubstitution_LT.SETRANGE("Source Field No.","Source Field No.");
+                                                                  MasterDataSubstitution_LT.SETRANGE("Destination Field No.","Source Field No.");
+                                                                  IF NOT MasterDataSubstitution_LT.ISEMPTY THEN
+                                                                    ERROR(Text004_L);
+
+                                                                //BEDAV-GH 04.09.15..
+                                                                //END ELSE BEGIN
+                                                                END ELSE IF Database = MasterDataToolkit_GC.GetCurrDatabaseName THEN BEGIN
+                                                                //..BEDAV-GH 04.09.15
+                                                                  MasterDataRelationHead_LT.SETRANGE("Source Company","Destination Company");
+                                                                  IF NOT MasterDataRelationHead_LT.ISEMPTY THEN
+                                                                    ERROR(Text002_L);
+                                                                END;
+
+                                                                //BEDAV-GH 09.09.15..
+                                                                IF "Destination Field No." <> xRec."Destination Field No." THEN BEGIN
+                                                                  "Destination Field Name" := '';
+                                                                  "Substitution Data Type" := '';
+                                                                END;
+                                                                CASE TRUE OF
+                                                                  ("Destination Field No." = "Source Field No.") :
+                                                                    "Substitution Type" := "Substitution Type"::"Same Field";
+                                                                  ("Destination Field No." <> "Source Field No.") AND ("Destination Field No." <> 0) :
+                                                                    IF NOT ("Substitution Type" IN ["Substitution Type"::"Different Field (Source Field + Subst.)","Substitution Type"::"Different Field (Dest. Field + Subst.)"]) THEN
+                                                                      "Substitution Type" := "Substitution Type"::"Different Field (Source Field + Subst.)";
+                                                                  ELSE
+                                                                    "Substitution Type" := "Substitution Type"::" ";
+                                                                END;
+                                                                //..BEDAV-GH 09.09.15
+                                                                IF Field_LT.GET("Table No.","Destination Field No.") THEN BEGIN
+                                                                  "Destination Field Name" := Field_LT.FieldName;
+                                                                  "Substitution Data Type" := FORMAT(Field_LT.Type);
+                                                                //BEDAV-GH 04.09.15..
+                                                                {
+                                                                  IF ("Substitution Data Type" <> 'Text') AND
+                                                                     ("Source Data Type" <> 'Code') THEN BEGIN
+                                                                }
+                                                                  Compatible_L := FALSE;
+                                                                  CASE TRUE OF
+                                                                    ("Source Data Type" IN ['Text','Code']) AND ("Substitution Data Type" IN ['Text','Code']) :
+                                                                      Compatible_L := TRUE;
+                                                                    ("Source Data Type" IN ['Integer','Decimal','BigInteger','Option']) AND ("Substitution Data Type" = "Source Data Type"):
+                                                                      Compatible_L := TRUE;
+                                                                  END;
+                                                                  IF NOT Compatible_L THEN BEGIN
+                                                                //..BEDAV-GH 04.09.15
+                                                                    ERROR(Text001_L,"Substitution Data Type");
+                                                                  END;
+                                                                END;
+                                                              END;
+
+                                                   CaptionML=[DEU=Zielfeldnr.;
+                                                              ENU=Destination Field No.];
+                                                   NotBlank=Yes;
+                                                   Description=PK }
+    { 8   ;   ;Destination Field Name;Text50      ;CaptionML=[DEU=Zielfeldname;
+                                                              ENU=Destination Field Name];
+                                                   Editable=No }
+    { 30  ;   ;Substitution Type   ;Option        ;OnValidate=BEGIN
+                                                                //BEDAV-GH 09.09.15..
+                                                                CASE "Substitution Type" OF
+                                                                  "Substitution Type"::"Same Field" :
+                                                                    BEGIN
+                                                                      IF "Destination Field No." <> "Source Field No." THEN
+                                                                        VALIDATE("Destination Field No.","Source Field No.");
+                                                                      VALIDATE(Substitution);
+                                                                    END;
+                                                                  "Substitution Type"::"Different Field (Source Field + Subst.)", "Substitution Type"::"Different Field (Dest. Field + Subst.)" :
+                                                                    BEGIN
+                                                                      IF "Destination Field No." = "Source Field No." THEN
+                                                                        VALIDATE("Destination Field No.",0);
+                                                                      VALIDATE(Substitution);
+                                                                    END;
+                                                                END;
+                                                                //..BEDAV-GH 09.09.15
+                                                              END;
+
+                                                   CaptionML=[DEU=Ersetzungsart;
+                                                              ENU=Substitution Type];
+                                                   OptionCaptionML=[DEU=" ,Gleiches Feld,Untersch. Felder (Quellfeld + Ersetzg.),Untersch. Felder (Zielfeld + Ersetzg.)";
+                                                                    ENU=" ,Same Field,Different Field (Source Field + Subst.),Different Field (Destination Field + Subst.)"];
+                                                   OptionString=[ ,Same Field,Different Field (Source Field + Subst.),Different Field (Dest. Field + Subst.)] }
+    { 31  ;   ;Source              ;Text50        ;OnValidate=BEGIN
+                                                                //BEDAV-GH 04.09.15..
+                                                                {
+                                                                IF "Source Data Type" = 'Code' THEN
+                                                                  Source := UPPERCASE(Source);
+                                                                }
+                                                                Source := EvaluateInput(Source,"Source Data Type");
+                                                                //..BEDAV-GH 04.09.15
+                                                              END;
+
+                                                   CaptionML=[DEU=Quelle;
+                                                              ENU=Source];
+                                                   NotBlank=No;
+                                                   Description=PK }
+    { 32  ;   ;Substitution        ;Text50        ;OnValidate=VAR
+                                                                MasterDataSubstitution_LTT@5407620 : Record 5407624;
+                                                              BEGIN
+                                                                //BEDAV-GH 04.09.15..
+                                                                {
+                                                                IF "Substitution Data Type" = 'Code' THEN
+                                                                  Substitution := UPPERCASE(Substitution);
+                                                                }
+                                                                Substitution := EvaluateInput(Substitution,"Substitution Data Type");
+                                                                //..BEDAV-GH 04.09.15
+                                                              END;
+
+                                                   CaptionML=[DEU=Ersetzung;
+                                                              ENU=Subtitution] }
+    { 33  ;   ;Source Data Type    ;Text30        ;CaptionML=[DEU=Quelldatentyp;
+                                                              ENU=Source Data Type];
+                                                   Editable=No }
+    { 34  ;   ;Substitution Data Type;Text30      ;CaptionML=[DEU=Ersetzungsdatentyp;
+                                                              ENU=Substitution Data Type];
+                                                   Editable=No }
+    { 35  ;   ;Status              ;Option        ;CaptionML=[DEU=Status;
+                                                              ENU=Status];
+                                                   OptionCaptionML=[DEU=Neu,Aktiv,Ändern,Löschen;
+                                                                    ENU=New,Activ,Changed,Delete];
+                                                   OptionString=New,Ignore,Change,Delete }
+    { 36  ;   ;Database            ;Text50        ;TableRelation="Master Data Database";
+                                                   CaptionML=[DEU=Datenbank;
+                                                              ENU=Database];
+                                                   NotBlank=Yes;
+                                                   Description=PK }
+    { 37  ;   ;Partial Replacement ;Boolean       ;OnValidate=BEGIN
+                                                                //BEDAV-GH 30.09.15..
+                                                                IF "Partial Replacement" THEN
+                                                                  IF NOT ("Source Data Type" IN ['Text','Code']) THEN
+                                                                    FIELDERROR("Partial Replacement");
+                                                                //..BEDAV-GH 30.09.15
+                                                              END;
+
+                                                   CaptionML=[DEU=Teilwertersetzung;
+                                                              ENU=Partial Replacement] }
+    { 38  ;   ;Sequence No.        ;Integer       ;CaptionML=[DEU=Sortierung;
+                                                              ENU=Sequence No.] }
+    { 40  ;   ;Created from        ;Code30        ;TableRelation=User;
+                                                   CaptionML=[DEU=Angelegt von;
+                                                              ENU=Applied from];
+                                                   Editable=No }
+    { 41  ;   ;Created at (Date)   ;Date          ;CaptionML=[DEU=Angelegt am;
+                                                              ENU=Applied at (Date)];
+                                                   Editable=No }
+    { 42  ;   ;Created at (Time)   ;Time          ;CaptionML=[DEU=Angelegt um;
+                                                              ENU=Applied at (Time)];
+                                                   Editable=No }
+    { 43  ;   ;Modified from       ;Code30        ;TableRelation=User;
+                                                   CaptionML=[DEU=Geändert von;
+                                                              ENU=Modified from];
+                                                   Editable=No }
+    { 44  ;   ;Modified at (Date)  ;Date          ;CaptionML=[DEU=Geändert am;
+                                                              ENU=Modified at (Date)];
+                                                   Editable=No }
+    { 45  ;   ;Modified at (Time)  ;Time          ;CaptionML=[DEU=Geändert um;
+                                                              ENU=Modified at (Time)];
+                                                   Editable=No }
+  }
+  KEYS
+  {
+    {    ;Database,Table No.,Destination Company,Source Field No.,Destination Field No.,Source,No.;
+                                                   Clustered=Yes }
+    {    ;Table No.,Table Name,Destination Field No.,Destination Field Name }
+    {    ;Destination Field No.,Sequence No.       }
+    {    ;Table No.,Database,Destination Company,Source Field No.,Destination Field No. }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+    VAR
+      MasterDataToolkit_GC@5407620 : Codeunit 5407620;
+      Text001_G@1117300000 : TextConst 'DEU=Die Einrichtung einer Ersetzung innerhalb des eigenen Mandanten ("%1") ist nicht zu empfehlen, da die resultierende zusätzliche Änderung des geänderten Datensatzes zu Problemen und Fehlermeldungen führen wird. \Bei gleichzeitigem Vorhandensein einer MDM-Relation wird die Ersetzung nicht funktionieren.;ENU=Setting up a substitution within the same Company can inflict problems and errors because of the additional modification of the modified record and is therefore not recommended. \When a MDM relation for the same source exists the substitution will not work.';
+
+    PROCEDURE CheckUnique_inSourceFields@5407620(VAR MasterDataSubstitution_PT@5407620 : Record 5407624);
+    VAR
+      MasterDataSubstitution_LT@5407621 : Record 5407624;
+      Text001_L@5407630 : TextConst 'DEU=Diese Ersetzung existiert bereits.;ENU=This substitution already exists.';
+    BEGIN
+      MasterDataSubstitution_LT.SETRANGE(Source,MasterDataSubstitution_PT.Source);
+      MasterDataSubstitution_LT.SETRANGE(Database,MasterDataSubstitution_PT.Database);
+      MasterDataSubstitution_LT.SETRANGE("Destination Company",MasterDataSubstitution_PT."Destination Company");
+      MasterDataSubstitution_LT.SETRANGE("Table No.",MasterDataSubstitution_PT."Table No.");
+      MasterDataSubstitution_LT.SETRANGE("Source Field No.",MasterDataSubstitution_PT."Source Field No.");
+      MasterDataSubstitution_LT.SETRANGE("Destination Field No.",MasterDataSubstitution_PT."Destination Field No.");
+      MasterDataSubstitution_LT.SETFILTER("No.",'<>%1',"No.");
+
+      IF NOT MasterDataSubstitution_LT.ISEMPTY THEN
+        ERROR(Text001_L);
+    END;
+
+    PROCEDURE SetSubstitution@5407621();
+    VAR
+      Text001_L@5407622 : TextConst 'DEU=Bitte Warten, Datenbank wird geändert.;ENU=Please Wait, Database is modified.';
+      MasterDataRelation_LT@5407624 : Record 5407623;
+      MasterDataSubstitution_LT@5407623 : Record 5407624;
+      Window_L@5407621 : Dialog;
+    BEGIN
+      Window_L.OPEN(Text001_L);
+
+      MasterDataRelation_LT.SETRANGE(Database,Database);
+      MasterDataRelation_LT.SETRANGE(Company,"Destination Company");
+      MasterDataRelation_LT.SETRANGE("Table No.","Table No.");
+      MasterDataRelation_LT.SETRANGE("Field No.","Source Field No.");
+      MasterDataRelation_LT.FINDFIRST;
+      MasterDataRelation_LT.CALCFIELDS("Execute Changes","Source Company");  // SSC 080430
+
+      IF (MasterDataRelation_LT."Execute Changes") THEN BEGIN   // SSC 080430
+        MasterDataToolkit_GC.ReBuildTriggerAndSend(Database,"Table No.","Destination Company",MasterDataRelation_LT."Source Company",FALSE);
+
+        MasterDataSubstitution_LT.SETRANGE(Database,Database);
+        MasterDataSubstitution_LT.SETRANGE("Destination Company","Destination Company");
+        MasterDataSubstitution_LT.SETRANGE("Table No.","Table No.");
+        MasterDataSubstitution_LT.SETRANGE("Source Field No.","Source Field No.");
+
+        MasterDataSubstitution_LT.MODIFYALL(Status,Status::Ignore);  // nach erfolgreichen Triggeraufbau Status::New nicht mehr notwendig
+      END;
+
+      Window_L.CLOSE();
+    END;
+
+    PROCEDURE CheckFieldNo@5407622(SourceFieldNo_P@5407621 : Integer;DestinationFieldNo_P@5407622 : Integer);
+    VAR
+      MasterDataSubstitution_LT@5407620 : Record 5407624;
+      Text001_L@5407623 : TextConst 'DEU=Das Zielfeld %1 wird bereits von einer anderen Substitution benutzt.;ENU=Destination Field  % 1 is used by an another substitution.';
+    BEGIN
+      MasterDataSubstitution_LT.SETRANGE(Database,Database);
+      MasterDataSubstitution_LT.SETRANGE("Destination Company","Destination Company");
+      MasterDataSubstitution_LT.SETRANGE("Table No.","Table No.");
+      MasterDataSubstitution_LT.SETFILTER("Source Field No.",'<>%1',SourceFieldNo_P);
+      MasterDataSubstitution_LT.SETRANGE("Destination Field No.",DestinationFieldNo_P);
+
+      IF MasterDataSubstitution_LT.FINDFIRST THEN
+        ERROR(Text001_L,MasterDataSubstitution_LT."Destination Field Name");
+    END;
+
+    PROCEDURE CheckSourceValue@5407625();
+    VAR
+      Text001_L@5407621 : TextConst 'DEU=Falls Zielmandant einer Substitution gleich dem Quellmandanten einer Relation muss das Zielfeld ungleich dem Quellfeld sein.;ENU=In case the destination company equals source company destination field and source field must differ.';
+    BEGIN
+      {
+      IF Source = '' THEN
+        ERROR(Text001_L);
+      }
+    END;
+
+    PROCEDURE CheckRelation@5407626(MasterDataSubstitution_PT@5407620 : Record 5407624);
+    BEGIN
+    END;
+
+    LOCAL PROCEDURE EvaluateInput@1117300006(Value_P@1117300000 : Text[50];DataType_P@1117300001 : Text[30]) : Text[50];
+    VAR
+      EvalText_L@1117300002 : Text[50];
+      EvalCode_L@1117300003 : Code[50];
+      EvalDec_L@1117300004 : Decimal;
+      Evalint_L@1117300005 : Integer;
+      EvalBigint_L@1117300006 : BigInteger;
+    BEGIN
+      //BEDAV-GH 04.09.15..
+      CASE DataType_P OF
+        'Text' :
+          EXIT(Value_P);
+        'Code' :
+          IF EVALUATE(EvalCode_L,Value_P) THEN
+            EXIT(UPPERCASE(FORMAT(EvalCode_L)));
+        'Decimal' :
+          IF EVALUATE(EvalDec_L,CONVERTSTR(Value_P,'.',FORMAT(FORMAT(1.1)[2]))) THEN //Konv. int. Dez.-Trenner -> lok. Dez.-Trenner
+            EXIT(FORMAT(EvalDec_L,0,9)) //Ausgabe mit internationalem Dez.-Trenner
+          ELSE
+            EXIT('0');
+        'Integer', 'Option' :
+          IF EVALUATE(Evalint_L,Value_P) THEN
+            EXIT(FORMAT(Evalint_L))
+          ELSE
+            EXIT('0');
+        'BigInteger' :
+          IF EVALUATE(EvalBigint_L,Value_P) THEN
+            EXIT(FORMAT(EvalBigint_L))
+          ELSE
+            EXIT('0');
+      END;
+      //..BEDAV-GH 04.09.15
+    END;
+
+    BEGIN
+    {
+      WIP SM ,Schulze Sven 2007
+      BEDAV RK 25.09.2012 : Codestyleverbesserung
+      BEDAV RK 12.11.2012 : Konzeptionelle Änderungen (Zielfelder, Merge mit Tabelle Subst. Overview)
+      BEDAV-GH 09.09.2015 : Field "Substitution Type"
+    }
+    END.
+  }
+}
+

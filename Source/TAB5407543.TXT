@@ -1,0 +1,161 @@
+﻿OBJECT Table 5407543 Webshop Channel
+{
+  OBJECT-PROPERTIES
+  {
+    Date=01.05.16;
+    Time=12:00:00;
+    Version List=FN9.02,BC,FK;
+  }
+  PROPERTIES
+  {
+    OnInsert=BEGIN
+               TESTFIELD(Code);
+             END;
+
+    OnRename=BEGIN
+               ERROR(Text001_G);
+             END;
+
+    CaptionML=[DEU=Webshopkanal;
+               ENU=Webshop Channel];
+    LookupPageID=Page5407559;
+    DrillDownPageID=Page5407559;
+  }
+  FIELDS
+  {
+    { 1   ;   ;Code                ;Code20        ;CaptionML=[DEU=Code;
+                                                              ENU=Code] }
+    { 2   ;   ;Description         ;Text50        ;CaptionML=[DEU=Beschreibung;
+                                                              ENU=Description] }
+    { 10  ;   ;No. of ass. Attachment Types;Integer;
+                                                   FieldClass=FlowField;
+                                                   CalcFormula=Count("Webshop Properties Assigned" WHERE (Source Type=CONST(5407543),
+                                                                                                          Source Code 1=FIELD(Code),
+                                                                                                          Destination Type=CONST(5138719)));
+                                                   CaptionML=[DEU=zugeord. Dateianhangstypen;
+                                                              ENU=No. of ass. Attachment Types];
+                                                   Editable=No }
+    { 12  ;   ;No. of ass. Languages;Integer      ;FieldClass=FlowField;
+                                                   CalcFormula=Count("Webshop Properties Assigned" WHERE (Source Type=CONST(5407543),
+                                                                                                          Source Code 1=FIELD(Code),
+                                                                                                          Destination Type=CONST(8)));
+                                                   CaptionML=[DEU=zugeord. Sprachen;
+                                                              ENU=No. of assigned Languages];
+                                                   Editable=No }
+    { 13  ;   ;Location Group Webshop;Code10      ;TableRelation="Location Group";
+                                                   CaptionML=[DEU=Lagerortgr. Webshop;
+                                                              ENU=Location Group Inventory Sale] }
+    { 14  ;   ;Order Type Webshop  ;Code10        ;TableRelation="Order Type".Code WHERE (Type=CONST(Sale));
+                                                   CaptionML=[DEU=Auftragsart Webshop;
+                                                              ENU=Order Type Webshop] }
+    { 15  ;   ;Sales Location Code Webshop;Code10 ;TableRelation=Location;
+                                                   CaptionML=[DEU=Auftragslagerortcode Webshop;
+                                                              ENU=Sales Location Code Webshop] }
+    { 16  ;   ;Allow Create/Update Contact;Boolean;CaptionML=[DEU=Erlaube Kontaktänderungen;
+                                                              ENU=Allow Create/Update Contact] }
+    { 17  ;   ;No. of ass. Country PostGroups;Integer;
+                                                   FieldClass=FlowField;
+                                                   CalcFormula=Count("Webshop Properties Assigned" WHERE (Source Type=CONST(5407543),
+                                                                                                          Source Code 1=FIELD(Code),
+                                                                                                          Destination Type=CONST(9)));
+                                                   OnLookup=VAR
+                                                              WebshopPropertiesAssigned_LT@50001 : Record 5407557;
+                                                              WebshopCountryDefPostInf_LP@50000 : Page 5407596;
+                                                            BEGIN
+                                                              CLEAR(WebshopCountryDefPostInf_LP);
+                                                              CLEAR(WebshopPropertiesAssigned_LT);
+                                                              WebshopPropertiesAssigned_LT.SETRANGE("Source Type",DATABASE::"Webshop Channel");
+                                                              WebshopPropertiesAssigned_LT.SETRANGE("Source Code 1",Code);
+                                                              WebshopPropertiesAssigned_LT.SETRANGE("Destination Type",DATABASE::"Country/Region");
+                                                              WebshopCountryDefPostInf_LP.SETTABLEVIEW(WebshopPropertiesAssigned_LT);
+                                                              WebshopCountryDefPostInf_LP.RUNMODAL;
+                                                            END;
+
+                                                   CaptionML=[DEU=zugeord. Länder Einrichtungen;
+                                                              ENU=No. of ass. Country PostGroups];
+                                                   Editable=No }
+    { 19  ;   ;Loc. Group Branch Inventory;Code10 ;TableRelation="Location Group";
+                                                   CaptionML=[DEU=Lagerortgr. Filialbestände;
+                                                              ENU=Loc. Group Branch Inventory] }
+    { 20  ;   ;No. of ass. Webshop Line Types;Integer;
+                                                   FieldClass=FlowField;
+                                                   CalcFormula=Count("Webshop Properties Assigned" WHERE (Source Type=CONST(5407543),
+                                                                                                          Source Code 1=FIELD(Code),
+                                                                                                          Destination Type=CONST(5407559)));
+                                                   CaptionML=[DEU=Anzahl zugeordnete Webshop Zeilenarten;
+                                                              ENU=No. of ass. Webshop Line Types];
+                                                   Editable=No }
+    { 21  ;   ;Use Internal Editor ;Boolean       ;CaptionML=[DEU=Internen Editor verwenden;
+                                                              ENU=Use Internal Editor];
+                                                   Description=BEDAV BE.Commerce ROP 09.02.15 }
+    { 22  ;   ;Confirm Ext.Type Conversion;Boolean;CaptionML=[DEU=Bestätigung externer Typumwandlungen;
+                                                              ENU=Confirm Ext.Type Conversion];
+                                                   Description=BEDAV BE.Commerce ROP 10.02.15 }
+    { 23  ;   ;Release Document    ;Boolean       ;CaptionML=[DEU=Beleg freigeben;
+                                                              ENU=Release Document] }
+    { 24  ;   ;Release Warehouse Shipment;Boolean ;CaptionML=[DEU=Warenausgang freigeben;
+                                                              ENU=Release Warehouse Shipment] }
+    { 25  ;   ;Check Availability by Import;Boolean;
+                                                   CaptionML=[DEU=Prüfen Verfügbarkeiten bei Import;
+                                                              ENU=Check Availability by Import] }
+    { 26  ;   ;Use Origin Document No.;Boolean    ;CaptionML=[DEU=Ursprüngliche Belegnr. verwenden;
+                                                              ENU=Use Origin Document No.] }
+    { 27  ;   ;Allocate Orders     ;Boolean       ;CaptionML=[DEU=Aufträge zuteilen;
+                                                              ENU=Allocate Orders] }
+    { 28  ;   ;Error Notification Order/Cont.;Code20;
+                                                   TableRelation="Notification Use Setup".Code WHERE (Type of Use=CONST(Webshop));
+                                                   CaptionML=[DEU=Fehlerbenachrichtung Auftrag/Kontakt;
+                                                              ENU=Error Notification Order/Cont.] }
+    { 29  ;   ;Check Start With Document No.;Code20;
+                                                   CaptionML=[DEU=Prüfe Belegstart ab Belegnr.;
+                                                              ENU=Start With Document No.];
+                                                   Description=BEDAV SF 17.04.15 }
+    { 30  ;   ;Doc.Date Retroactive to read;DateFormula;
+                                                   CaptionML=[DEU=Belegdatum Rückwirkend bis einlesen;
+                                                              ENU=Doc.Date Retroactive to read];
+                                                   Description=BEDAV SF 17.04.15 }
+    { 31  ;   ;Import deactivate   ;Boolean       ;CaptionML=[DEU=Import deaktivieren;
+                                                              ENU=Import deactivate];
+                                                   Description=BEDAV SF 27.04.15 }
+    { 32  ;   ;Export deactivate   ;Boolean       ;CaptionML=[DEU=Export deaktivieren;
+                                                              ENU=Export deactivate];
+                                                   Description=BEDAV SF 27.04.15 }
+    { 33  ;   ;Successful Response ;Text10        ;CaptionML=[DEU=Erfolgreiche Antwort;
+                                                              ENU=Successful Response];
+                                                   Description=BEDAV SF 28.07.15 }
+    { 34  ;   ;Start Small Check Lines;Boolean    ;CaptionML=[DEU=Kleine Zeilenprüfung ausführen;
+                                                              ENU=Start Small Check Lines];
+                                                   Description=BEDAV SF 16.02.16 }
+    { 35  ;   ;Per Order one Whs.Shipment;Boolean ;CaptionML=[DEU=Pro Auftrag ein Warenausgang;
+                                                              ENU=Per Order one Whs.Shipment];
+                                                   Description=BEDAV SF 19.02.16 }
+    { 36  ;   ;Freight Cost From Shop;Boolean     ;CaptionML=[DEU=Frachtkosten vom Shop;
+                                                              ENU=Freight Cost From Shop];
+                                                   Description=BEDAV SF 01.03.16 }
+  }
+  KEYS
+  {
+    {    ;Code                                    ;Clustered=Yes }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+    VAR
+      Text001_G@50000 : TextConst 'DEU=Umbenennen nicht erlaubt!;ENU=Rename not allowed!';
+
+    BEGIN
+    {
+      BE.Commerce
+      BEDAV SF 17.04.15 new field 29..30
+      BEDAV SF 27.04.15 new fields 31..32
+      BEDAV SF 16.02.16 notficiation
+      BEDAV SF 16.02.16 new field 34
+      BEDAV SF 19.02.16 new field 35
+      BEDAV SF 01.03.16 new field 36
+    }
+    END.
+  }
+}
+

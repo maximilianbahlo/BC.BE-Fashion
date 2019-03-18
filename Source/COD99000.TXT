@@ -1,0 +1,384 @@
+﻿OBJECT Codeunit 99000 Version List Comparison
+{
+  OBJECT-PROPERTIES
+  {
+    Date=07.12.15;
+    Time=11:53:16;
+    Version List=FN;
+  }
+  PROPERTIES
+  {
+    OnRun=BEGIN
+            //FillAndExportTableVersionListComparison;
+            //ProcessXmlFile;
+            //ImportAndUpdate;
+            SetDateTime;
+          END;
+
+  }
+  CODE
+  {
+    VAR
+      NoOfChangedObjects_G@5079200 : Integer;
+      Text001_G@5079201 : TextConst 'DEU=Anzahl geänderter Objekte;ENU=No. of changed Objects';
+
+    LOCAL PROCEDURE FillAndExportTableVersionListComparison@5079216();
+    VAR
+      Text001_L@5079200 : TextConst 'DEU=Tabelle %1 auslesen und XML-Datei erstellen?;ENU=Read table %1 and create xml file?';
+      Object_LT@5079201 : Record 2000000001;
+    BEGIN
+      IF CONFIRM(STRSUBSTNO(Text001_L,Object_LT.TABLECAPTION),FALSE) THEN BEGIN
+        FillTableVersionListComparison;
+        ExportTableVersionListComparison;
+      END ELSE
+        EXIT;
+    END;
+
+    LOCAL PROCEDURE ProcessXmlFile@5079217();
+    VAR
+      Text001_L@5079200 : TextConst 'DEU=XML-Datei verarbeiten und neue XML-Datei erstellen?;ENU=Process XML file and create new XML file?';
+    BEGIN
+      IF CONFIRM(Text001_L,FALSE) THEN BEGIN
+        ImportFile;
+        GetOldVersionList;
+        CompareVersionList;
+        ExportTableVersionListComparison;
+      END ELSE
+        EXIT;
+    END;
+
+    LOCAL PROCEDURE ImportAndUpdate@5079218();
+    VAR
+      Text001_L@5079200 : TextConst 'DEU=XML-Datei importieren und Versionsliste aktualisieren?;ENU=Import XML file and update version list?';
+    BEGIN
+      IF CONFIRM(Text001_L,FALSE) THEN BEGIN
+        ImportFile;
+        UpdateVersionHistory;
+      END ELSE
+        EXIT;
+    END;
+
+    LOCAL PROCEDURE FillTableVersionListComparison@5079204();
+    VAR
+      Object_LT@5079200 : Record 2000000001;
+      VersionListComparison_LT@5079201 : Record 99000;
+    BEGIN
+      //Füllen der Tabelle "Version List Comparison" aus Systemtabelle "Object"
+      VersionListComparison_LT.RESET;
+      VersionListComparison_LT.DELETEALL;
+
+      Object_LT.RESET;
+      Object_LT.SETFILTER(Object_LT.Type,'<>%1',0);
+      IF Object_LT.FINDSET THEN BEGIN
+        REPEAT
+          VersionListComparison_LT.INIT;
+          VersionListComparison_LT.Type := Object_LT.Type;
+          VersionListComparison_LT.ID := Object_LT.ID;
+          VersionListComparison_LT."NEW Name" := Object_LT.Name;
+          VersionListComparison_LT."NEW Version List" := Object_LT."Version List";
+          VersionListComparison_LT."NEW Date" := Object_LT.Date;
+          VersionListComparison_LT."NEW Time" := Object_LT.Time;
+          VersionListComparison_LT.INSERT;
+        UNTIL Object_LT.NEXT = 0;
+      END;
+    END;
+
+    LOCAL PROCEDURE ExportTableVersionListComparison@5079210();
+    VAR
+      ExportXmlFile_L@5079204 : File;
+      Path_L@5079203 : Text;
+      OutStream_L@5079202 : OutStream;
+      IsExported_L@5079201 : Boolean;
+      Text001_L@5079200 : TextConst 'DEU=Export war erfolgreich. XML-Datei wurde im Verzeichnis %1 erstellt.;ENU=Export was successful. XML file was created in directory %1.';
+    BEGIN
+      //Exportieren der Tabelle "Version List Comparison" als .xml-Datei
+      Path_L := 'C:\Temp\VersionListComparison\Export\';
+      ExportXmlFile_L.CREATE(Path_L + 'VersionList.xml');
+      ExportXmlFile_L.CREATEOUTSTREAM(OutStream_L);
+      IsExported_L := XMLPORT.EXPORT(XMLPORT::"Ex-/Import Version List",OutStream_L);
+      ExportXmlFile_L.CLOSE;
+      IF IsExported_L THEN
+        MESSAGE(Text001_L,Path_L)
+      ELSE
+        MESSAGE(GETLASTERRORTEXT);
+    END;
+
+    LOCAL PROCEDURE ImportFile@5079201();
+    VAR
+      VersionListComparison_LT@5079206 : Record 99000;
+      ImportXmlFile_L@5079203 : File;
+      Path_L@5079202 : Text;
+      InStream_L@5079201 : InStream;
+      IsImported_L@5079200 : Boolean;
+      Text001_L@5079207 : TextConst 'DEU=XML-Datei importieren?;ENU=Import XML file?';
+      Text002_L@5079204 : TextConst 'DEU=Import der XML-Datei war erfolgreich;ENU=The import from XML was succesfull';
+    BEGIN
+      //importieren der .xml-Datei
+      VersionListComparison_LT.RESET;
+      VersionListComparison_LT.DELETEALL;
+
+      Path_L := 'C:\Temp\VersionListComparison\Import\VersionList.xml';
+      ImportXmlFile_L.OPEN(Path_L);
+      ImportXmlFile_L.CREATEINSTREAM(InStream_L);
+      IsImported_L := XMLPORT.IMPORT(XMLPORT::"Ex-/Import Version List",InStream_L);
+      IF (IsImported_L = TRUE) THEN
+        MESSAGE(Text002_L)
+      ELSE
+        MESSAGE(GETLASTERRORTEXT);
+      ImportXmlFile_L.CLOSE;
+    END;
+
+    LOCAL PROCEDURE GetOldVersionList@5079202();
+    VAR
+      VersionListComparison_LT@5079201 : Record 99000;
+      Object_LT@5079200 : Record 2000000001;
+    BEGIN
+      //holen der alten Werte der Versionsübersicht, Datum und Zeit
+      VersionListComparison_LT.RESET;
+      IF VersionListComparison_LT.FINDSET THEN BEGIN
+        REPEAT
+          IF Object_LT.GET(VersionListComparison_LT.Type,
+                           '',
+                           VersionListComparison_LT.ID) THEN BEGIN
+            VersionListComparison_LT."CUSTOM Name" := Object_LT.Name;
+            VersionListComparison_LT."CUSTOM Version List" := Object_LT."Version List";
+            VersionListComparison_LT."CUSTOM Date" := Object_LT.Date;
+            VersionListComparison_LT."CUSTOM Time" := Object_LT.Time;
+            VersionListComparison_LT.MODIFY;
+          END;
+        UNTIL VersionListComparison_LT.NEXT = 0;
+      END;
+    END;
+
+    LOCAL PROCEDURE CompareVersionList@5079203();
+    VAR
+      VersionListComparison_LT@5079200 : Record 99000;
+    BEGIN
+      //lesen der Datensätze aus Tabelle "Version List Comparison" und Abgleich der Werte für Versionsübersicht, Datum und Zeit
+      VersionListComparison_LT.RESET;
+      IF VersionListComparison_LT.FINDSET THEN BEGIN
+        REPEAT
+
+          IF VersionListComparison_LT."NEW Name" <> VersionListComparison_LT."CUSTOM Name" THEN BEGIN
+            VersionListComparison_LT."Name changed" := TRUE;
+            VersionListComparison_LT.MODIFY;
+          END;
+
+          IF VersionListComparison_LT."NEW Version List" <> VersionListComparison_LT."CUSTOM Version List" THEN BEGIN
+            VersionListComparison_LT."Version List changed" := TRUE;
+            VersionListComparison_LT.MODIFY;
+          END;
+
+          IF VersionListComparison_LT."NEW Date" <> VersionListComparison_LT."CUSTOM Date" THEN BEGIN
+            IF VersionListComparison_LT."NEW Date" < VersionListComparison_LT."CUSTOM Date" THEN BEGIN
+              VersionListComparison_LT."NEW Date" := VersionListComparison_LT."CUSTOM Date";
+              VersionListComparison_LT."NEW Time" := VersionListComparison_LT."CUSTOM Time";
+            VersionListComparison_LT."Date changed" := TRUE;
+            VersionListComparison_LT."Time changed" := TRUE;
+            VersionListComparison_LT.MODIFY;
+            END;
+          END;
+
+        UNTIL VersionListComparison_LT.NEXT = 0;
+      END;
+    END;
+
+    LOCAL PROCEDURE UpdateVersionHistory@5079205();
+    VAR
+      Object_LT@5079201 : Record 2000000001;
+      TEMPObject_LTT@5079205 : TEMPORARY Record 2000000001;
+      VersionListComparison_LT@5079204 : Record 99000;
+      Async_L@5079203 : Boolean;
+      SQLString_L@5079202 : Text;
+    BEGIN
+      //füllen einer temporären Systemtabelle "Object" mit den neuen Werten aus der Tabelle "Version List Comparison"
+      NoOfChangedObjects_G := 0;
+      VersionListComparison_LT.RESET;
+      IF VersionListComparison_LT.FINDSET THEN BEGIN
+        REPEAT
+          IF Object_LT.GET(VersionListComparison_LT.Type,VersionListComparison_LT."Company Name",VersionListComparison_LT.ID) THEN BEGIN
+            TEMPObject_LTT.INIT;
+            TEMPObject_LTT.Type := VersionListComparison_LT.Type;
+            TEMPObject_LTT.ID := VersionListComparison_LT.ID;
+            TEMPObject_LTT."Version List" := VersionListComparison_LT."NEW Version List";
+            TEMPObject_LTT.Date := VersionListComparison_LT."NEW Date";
+            TEMPObject_LTT.Time := VersionListComparison_LT."NEW Time";
+            TEMPObject_LTT.INSERT;
+          END;
+        UNTIL VersionListComparison_LT.NEXT = 0;
+      END;
+
+      TEMPObject_LTT.RESET;
+      TEMPObject_LTT.FINDSET;
+      REPEAT
+
+        //SQL-Statement zum aktualisieren des Datensatzes ausführen
+        SQLString_L := '';
+        SQLString_L :=
+          'UPDATE [dbo].[Object] ' +
+          '   SET [Date] = ' + SQLDate(TEMPObject_LTT.Date) + ', ' +
+          '       [Time] = ' + SQLTime(TEMPObject_LTT.Time) + ', ' +
+          '       [Version List] = ''' + SQLText(TEMPObject_LTT."Version List") + ''' ';
+
+        IF TEMPObject_LTT.Type = TEMPObject_LTT.Type::Table THEN
+          SQLString_L := SQLString_L + ' WHERE [Type] IN (0, 1) '
+        ELSE
+          SQLString_L := SQLString_L + ' WHERE [Type] = ' + FORMAT(TEMPObject_LTT.Type + 0) + ' ';
+
+        SQLString_L := SQLString_L + ' AND   [ID] = ' + FORMAT(TEMPObject_LTT.ID);
+
+        ExecuteSQLStatement(SQLString_L);
+      UNTIL TEMPObject_LTT.NEXT = 0;
+
+      MESSAGE(STRSUBSTNO('%1: %2',Text001_G,NoOfChangedObjects_G));
+    END;
+
+    LOCAL PROCEDURE ExecuteSQLStatement@5079213(SQLString_P@5079200 : Text);
+    VAR
+      SQLCommand_L@5079201 : DotNet "'System.Data, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Data.SqlClient.SqlCommand";
+      SQLConnection_L@5079203 : DotNet "'System.Data, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Data.SqlClient.SqlConnection";
+      ConnectionString_L@5079202 : Text;
+    BEGIN
+      //ConnectionString erstellen und SQL-Statement absetzen
+      ConnectionString_L := '';
+      ConnectionString_L := CreateConnectionString;
+
+      SQLConnection_L := SQLConnection_L.SqlConnection(ConnectionString_L);
+      SQLConnection_L.Open;
+      SQLCommand_L := SQLConnection_L.CreateCommand;
+
+      SQLCommand_L.CommandText(SQLString_P);
+
+      NoOfChangedObjects_G := NoOfChangedObjects_G + SQLCommand_L.ExecuteNonQuery;
+    END;
+
+    LOCAL PROCEDURE SetDateTime@5079200();
+    VAR
+      VersionListComparison_LT@5079200 : Record 99000;
+      VersionList_L@5079202 : Text;
+      Text001_L@5079203 : TextConst 'DEU=NAVW19.;ENU=NAVW19.';
+      Text002_L@5079204 : TextConst 'DEU=FN;ENU=FN';
+      StringPosNAV_L@5079205 : Integer;
+      StringPosFN_L@5079206 : Integer;
+    BEGIN
+      FillTableVersionListComparison;
+
+      VersionListComparison_LT.RESET;
+      VersionListComparison_LT.FINDSET;
+      REPEAT
+        VersionList_L := '';
+        StringPosNAV_L := 0;
+        StringPosFN_L := 0;
+        VersionList_L := UPPERCASE(VersionListComparison_LT."NEW Version List");
+        StringPosNAV_L := STRPOS(VersionList_L,Text001_L);
+        StringPosFN_L := STRPOS(VersionList_L,Text002_L);
+        IF (StringPosNAV_L <> 0) AND (StringPosFN_L <> 0) THEN BEGIN
+          VersionListComparison_LT."NEW Date" := 221115D;
+          VersionListComparison_LT."NEW Time" := 120000T;
+          VersionListComparison_LT.MODIFY;
+        END;
+      UNTIL VersionListComparison_LT.NEXT = 0;
+      UpdateVersionHistory;
+    END;
+
+    LOCAL PROCEDURE "###Hilfsfunktionen###"@5079214();
+    BEGIN
+    END;
+
+    LOCAL PROCEDURE CreateConnectionString@5079220() ConnectionString_R : Text[1024];
+    VAR
+      ActiveSession_LT@5079201 : Record 2000000110;
+      DatabaseServerName_L@5079200 : Text[1024];
+    BEGIN
+      //Funktion zum Aufbau der Serververbindung
+      ConnectionString_R := '';
+
+      ActiveSession_LT.RESET;
+      ActiveSession_LT.SETRANGE(ActiveSession_LT."Server Instance ID",SERVICEINSTANCEID);
+      ActiveSession_LT.SETRANGE(ActiveSession_LT."Session ID",SESSIONID);
+      ActiveSession_LT.FINDFIRST;
+
+      DatabaseServerName_L := '';
+      DatabaseServerName_L := GetDatabaseServerName;
+
+      //Connection String erstellen
+      ConnectionString_R := STRSUBSTNO('Server=%1;Database=%2;Trusted_Connection=True;',
+                                       DatabaseServerName_L,
+                                       ActiveSession_LT."Database Name");
+    END;
+
+    PROCEDURE GetDatabaseServerName@5079221() DatabaseServerName : Text;
+    VAR
+      ActiveSession@5079205 : Record 2000000110;
+      ServerFile@5079204 : DotNet "'mscorlib, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.IO.File";
+      XMLDoc@5079203 : DotNet "'System.Xml, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Xml.XmlDocument";
+      XMLNode@5079202 : DotNet "'System.Xml, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Xml.XmlNode";
+      DatabaseServer@5079201 : Text[1024];
+      DatabaseInstance@5079200 : Text[1023];
+    BEGIN
+      //holen des Namens vom Datenbankserver
+      ActiveSession.SETRANGE("Session ID",SESSIONID);
+      ActiveSession.FINDFIRST;
+
+      XMLDoc := XMLDoc.XmlDocument;
+      IF ServerFile.Exists(APPLICATIONPATH + 'Instances\' + ActiveSession."Server Instance Name" + '\CustomSettings.config') THEN
+        XMLDoc.Load(APPLICATIONPATH + 'Instances\' + ActiveSession."Server Instance Name" + '\CustomSettings.config')
+      ELSE
+        XMLDoc.Load(APPLICATIONPATH + 'CustomSettings.config');
+
+      XMLNode := XMLDoc.SelectSingleNode('//appSettings/add[@key=''DatabaseServer'']');
+      DatabaseServer := XMLNode.Attributes.Item(1).InnerText;
+
+      XMLNode := XMLDoc.SelectSingleNode('//appSettings/add[@key=''DatabaseInstance'']');
+      DatabaseInstance := XMLNode.Attributes.Item(1).InnerText;
+
+      CLEAR(XMLDoc);
+
+      IF DatabaseInstance = '' THEN
+        DatabaseServerName := DatabaseServer
+      ELSE
+        DatabaseServerName := DatabaseServer + '\' + DatabaseInstance;
+    END;
+
+    LOCAL PROCEDURE SQLInt@5079208(IsBoolean_P@5079200 : Boolean) : Text;
+    BEGIN
+      BEGIN
+        IF IsBoolean_P THEN
+          EXIT('1')
+        ELSE
+          EXIT('0');
+      END;
+    END;
+
+    LOCAL PROCEDURE SQLText@5079209(Text_P@5079200 : Text) Text_R : Text;
+    VAR
+      i@5079201 : Integer;
+    BEGIN
+      BEGIN
+        FOR i := 1 TO STRLEN(Text_P) DO
+          IF Text_P[i] = '''' THEN
+            Text_R := Text_R + ''''''
+          ELSE
+            Text_R := Text_R + FORMAT(Text_P[i]);
+      END;
+    END;
+
+    LOCAL PROCEDURE SQLDate@5079211(Date_P@5079200 : Date) : Text[1024];
+    BEGIN
+      BEGIN
+        EXIT(STRSUBSTNO('CONVERT(DATETIME, ''%1 00:00:00'', 120)', FORMAT(Date_P, 0, 9)));
+      END;
+    END;
+
+    LOCAL PROCEDURE SQLTime@5079212(Time_P@5079200 : Time) : Text;
+    BEGIN
+      BEGIN
+        EXIT(STRSUBSTNO('CONVERT(DATETIME, ''1754-01-01 %1'', 121)', FORMAT(Time_P, 0, '<Hours24>:<Minutes,2>:<Seconds,2><Second dec.><Comma,.>')));
+      END;
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

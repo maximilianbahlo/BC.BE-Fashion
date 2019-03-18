@@ -4,7 +4,7 @@
   {
     Date=27.10.17;
     Time=12:00:00;
-    Version List=NAVW110.00.00.18976;
+    Version List=NAVW110.00.00.18976,FN10.04;
   }
   PROPERTIES
   {
@@ -396,6 +396,9 @@
                 SourceExpr="Payment Terms Code";
                 Visible=FALSE }
 
+    { 5079202;2;Field     ;
+                SourceExpr="Payment Terms Description" }
+
     { 1102601005;2;Field  ;
                 ToolTipML=[DEU=Gibt das Fälligkeitsdatum der Rechnung an. Die Anwendung berechnet das Datum unter Verwendung der Felder "Zlg.-Bedingungscode" und "Belegdatum".;
                            ENU=Specifies when the invoice is due. The program calculates the date using the Payment Terms Code and Document Date fields on the purchase header.];
@@ -413,6 +416,9 @@
                            ENU=Specifies the method of payment for payments to vendors.];
                 SourceExpr="Payment Method Code";
                 Visible=FALSE }
+
+    { 5079200;2;Field     ;
+                SourceExpr="Payment Method Description" }
 
     { 1102601011;2;Field  ;
                 ToolTipML=[DEU=Gibt den Code zum Auffinden der Lieferbedingungen für diese Rechnung an.;
@@ -485,9 +491,15 @@
   {
     VAR
       IsOfficeAddin@1000 : Boolean;
+      PurchInvHeaderExtended_GT@5079200 : Record 5232547;
       IsFoundationEnabled@1001 : Boolean;
 
     BEGIN
+    {
+      Fashion
+      BEDAV SF 20.04.15 Felder ein/ausgeblendet
+      beterna USC 05.05.2017 PurchInvHeaderExtended_GT ergänzt für die Anzeige von ausgelagerten Feldern (#901)
+    }
     END.
   }
 }

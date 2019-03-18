@@ -264,6 +264,10 @@
                 ApplicationArea=#FixedAssets;
                 SourceExpr="Losses Acc. on Disposal" }
 
+    { 5483221;2;Field     ;
+                ApplicationArea=#FixedAssets;
+                SourceExpr="Losses Acc. on Scrapping" }
+
     { 1907531001;1;Group  ;
                 CaptionML=[DEU=Gegenkonto;
                            ENU=Balancing Account] }
@@ -383,6 +387,17 @@
                            ENU=Specifies the G/L account number to which to post assets' book value, when you dispose of fixed assets at a loss on book value.];
                 ApplicationArea=#FixedAssets;
                 SourceExpr="Book Val. Acc. on Disp. (Loss)" }
+
+    { 5483222;2;Group     ;
+                CaptionML=[DEU=Kto. Buchwert b. Verschr.;
+                           ENU=Book Value Acc. on Disposal];
+                GroupType=Group }
+
+    { 5483223;3;Field     ;
+                CaptionML=[DEU=Verlustkonto;
+                           ENU=Loss Account];
+                ApplicationArea=#FixedAssets;
+                SourceExpr="Book Val. Acc. on Scrap (Loss)" }
 
     { 1905646001;1;Group  ;
                 CaptionML=[DEU=Verteilung;
@@ -505,6 +520,15 @@
       Text19080001@19069732 : TextConst 'DEU=Verteilt %;ENU=Allocated %';
 
     BEGIN
+    {
+      -----------------------------------------------------
+      (c) gbedv, OPplus, All rights reserved
+
+      No.  Date       changed
+      -----------------------------------------------------
+      FA   01.01.17   Fixed Asset
+      -----------------------------------------------------
+    }
     END.
   }
 }

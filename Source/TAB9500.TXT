@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.11.16;
+    Date=24.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00.00.14199;
+    Version List=NAVW110.00.00.14199,OPP11.00;
   }
   PROPERTIES
   {
@@ -77,6 +77,12 @@
                                                    OptionCaptionML=[DEU=Benutzerdefinierte Nachricht,Von E-Mail-Textvorlage;
                                                                     ENU=Custom Message,From Email Body Template];
                                                    OptionString=Custom Message,From Email Body Template }
+    { 5157802;;Report Usage        ;Integer       ;CaptionML=[DEU=Verwendeter Bericht;
+                                                              ENU=Report Usage];
+                                                   Description=OPP }
+    { 5157803;;Report Record ID    ;RecordID      ;CaptionML=[DEU=Berichts Record ID;
+                                                              ENU=Report Record ID];
+                                                   Description=OPP }
   }
   KEYS
   {
@@ -158,6 +164,16 @@
     END;
 
     BEGIN
+    {
+      -----------------------------------------------------
+      (c) gbedv, OPplus, All rights reserved
+
+      No.  Date       changed
+      -----------------------------------------------------
+      PMT  24.11.17   OPplus Payment
+      VAL  24.11.17   Views and Lists
+      -----------------------------------------------------
+    }
     END.
   }
 }

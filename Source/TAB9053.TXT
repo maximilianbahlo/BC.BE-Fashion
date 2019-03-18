@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=30.10.16;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW110.00,FN9.02,FK,QS;
   }
   PROPERTIES
   {
@@ -105,6 +105,91 @@
     { 22  ;   ;Responsibility Center Filter;Code10;FieldClass=FlowFilter;
                                                    CaptionML=[DEU=Zuständigkeitseinheitenfilter;
                                                               ENU=Responsibility Center Filter];
+                                                   Editable=No }
+    { 5079200;;Overdue Date Filter ;Date          ;FieldClass=FlowFilter;
+                                                   CaptionML=[DEU=Überfälligkeitsdatumsfilter;
+                                                              ENU=Overdue Date Filter];
+                                                   Description=FN;
+                                                   Editable=No }
+    { 5079250;;Sales Orders - All  ;Integer       ;FieldClass=FlowField;
+                                                   CalcFormula=Count("Sales Header" WHERE (Document Type=FILTER(Order)));
+                                                   CaptionML=[DEU=Verkaufsaufträge - Alle;
+                                                              ENU=Sales Orders - All];
+                                                   Description=FN;
+                                                   Editable=No }
+    { 5079251;;Sales Orders - Overdue;Integer     ;FieldClass=FlowField;
+                                                   CalcFormula=Count("Sales Header" WHERE (Document Type=FILTER(Order),
+                                                                                           Shipment Date=FIELD(Overdue Date Filter),
+                                                                                           Completely Shipped=FILTER(No)));
+                                                   CaptionML=[DEU=Verkaufsaufträge - überfällig;
+                                                              ENU=Sales Orders - Overdue];
+                                                   Description=FN;
+                                                   Editable=No }
+    { 5079255;;Sales Invoices - All;Integer       ;FieldClass=FlowField;
+                                                   CalcFormula=Count("Sales Header" WHERE (Document Type=CONST(Invoice)));
+                                                   CaptionML=[DEU=Verkaufsrechnungen - Alle;
+                                                              ENU=Sales Invoices - All];
+                                                   Description=FN;
+                                                   Editable=No }
+    { 5079256;;Shipped Not Invoiced;Integer       ;FieldClass=FlowField;
+                                                   CalcFormula=Count("Sales Shipment Header" WHERE (Shipped Not Invoiced=FILTER(Yes)));
+                                                   CaptionML=[DEU=Lieferungen nicht fakturiert;
+                                                              ENU=Shipped Not Invoiced];
+                                                   Description=FN BEDAV LT 20.04.15;
+                                                   Editable=No }
+    { 5079257;;Inv. need Freight Cost Check;Integer;
+                                                   FieldClass=FlowField;
+                                                   CalcFormula=Count("Sales Header" WHERE (Document Type=CONST(Invoice),
+                                                                                           Need Freight Cost Check=CONST(Yes),
+                                                                                           Freight Cost Checked=CONST(No)));
+                                                   CaptionML=[DEU=Rechnung - Frachtkostenprüfung notwendig;
+                                                              ENU=Invoice need Freight Cost Check];
+                                                   Description=FN FK BEDAV SF 26.02.16;
+                                                   Editable=No }
+    { 5079258;;Whse.Ship.Prepayment to Create;Integer;
+                                                   FieldClass=FlowField;
+                                                   CalcFormula=Count("Warehouse Shipment Header" WHERE (Prepayment Necessary=CONST(Yes),
+                                                                                                        Prepayment Invoice Posted=CONST(No)));
+                                                   CaptionML=[DEU=WA - Vorauszahlungs- rechnung zu erstellen;
+                                                              ENU=Whse.Ship.Prepayment to Create];
+                                                   Description=FN BEDAV SF 16.03.16;
+                                                   Editable=No }
+    { 5079259;;Whse.Ship.Prepayment not Payed;Integer;
+                                                   FieldClass=FlowField;
+                                                   CalcFormula=Count("Warehouse Shipment Header" WHERE (Prepayment Necessary=CONST(Yes),
+                                                                                                        Prepayment Invoice Posted=CONST(Yes),
+                                                                                                        Advance Prepayments=CONST(No)));
+                                                   CaptionML=[DEU=WA - Vorauszahlungs- rechnung nicht gezahlt;
+                                                              ENU=Whse.Ship.Prepayment not Payed];
+                                                   Description=FN BEDAV SF 16.03.16;
+                                                   Editable=No }
+    { 5079260;;Posted Invoices to Print;Integer   ;FieldClass=FlowField;
+                                                   CalcFormula=Count("Sales Invoice Header" WHERE (To Print=CONST(Yes),
+                                                                                                   Printed=CONST(No)));
+                                                   CaptionML=[DEU=Geb. Rechnungen zu drucken;
+                                                              ENU=Posted Invoices to Print];
+                                                   Description=FN BEDAV SF 24.03.16;
+                                                   Editable=No }
+    { 5079261;;Posted Cr.Memos to Print;Integer   ;FieldClass=FlowField;
+                                                   CalcFormula=Count("Sales Cr.Memo Header" WHERE (To Print=CONST(Yes),
+                                                                                                   Printed=CONST(No)));
+                                                   CaptionML=[DEU=Geb. Gutschriften zu drucken;
+                                                              ENU=Posted Invoices to Print];
+                                                   Description=FN BEDAV SF 24.03.16;
+                                                   Editable=No }
+    { 5079262;;Not Relased QC Documents;Integer   ;FieldClass=FlowField;
+                                                   CalcFormula=Count("Quality Check Header" WHERE (QM Released (Yes/No)=CONST(No),
+                                                                                                   Finished=CONST(No)));
+                                                   CaptionML=[DEU=Nicht freigegebene QS Belege;
+                                                              ENU=Not Relased QC Documents];
+                                                   Description=BEDAV SF 30.05.16;
+                                                   Editable=No }
+    { 5079263;;Not Finished QC Documents;Integer  ;FieldClass=FlowField;
+                                                   CalcFormula=Count("Quality Check Header" WHERE (QM Released (Yes/No)=CONST(Yes),
+                                                                                                   Finished=CONST(No)));
+                                                   CaptionML=[DEU=Nicht abgeschlossene QS Belege;
+                                                              ENU=Not Finished QC Documents];
+                                                   Description=BEDAV SF 30.05.16;
                                                    Editable=No }
   }
   KEYS
@@ -207,7 +292,7 @@
           END;
         FIELDNO("Partially Shipped"):
           BEGIN
-            SalesHeader.SETRANGE(Shipped,TRUE);
+            SalesHeader.SETRANGE(Ship,TRUE);
             SalesHeader.SETFILTER("Shipment Date",GETFILTER("Date Filter2"));
           END;
         FIELDNO(Delayed):
@@ -231,6 +316,14 @@
     END;
 
     BEGIN
+    {
+      Fashion FK
+
+      BEDAV LT 20.04.15 Field 5079256
+      BEDAV SF 26.02.16 new field 5079257 Frachtkosten
+      BEDAV SF 16.03.16 new fields 5079258..5079259
+      BEDAV SF 30.05.16 new field 5079262..5079263
+    }
     END.
   }
 }

@@ -1,0 +1,52 @@
+﻿OBJECT Table 5079209 Item Category Size Run
+{
+  OBJECT-PROPERTIES
+  {
+    Date=22.06.13;
+    Time=12:00:00;
+    Version List=FN6.02;
+  }
+  PROPERTIES
+  {
+    DataCaptionFields=Item Category Code,Size Run;
+    OnRename=BEGIN
+               ERROR(Text5079200);
+             END;
+
+    CaptionML=[DEU=Artikelkategorie Größengang;
+               ENU=Item Category Size Run];
+    LookupPageID=Page5079210;
+    DrillDownPageID=Page5079210;
+  }
+  FIELDS
+  {
+    { 1   ;   ;Item Category Code  ;Code10        ;TableRelation="Item Category";
+                                                   CaptionML=[DEU=Artikelkategoriencode;
+                                                              ENU=Item Category Code] }
+    { 2   ;   ;Size Run            ;Code10        ;TableRelation="Size Runs Total";
+                                                   CaptionML=[DEU=Größengangcode;
+                                                              ENU=Size Run Code] }
+    { 4   ;   ;Description Size Run;Text30        ;FieldClass=FlowField;
+                                                   CalcFormula=Lookup("Size Runs Total".Description WHERE (Code=FIELD(Size Run)));
+                                                   CaptionML=[DEU=Beschreibung Größengang Code;
+                                                              ENU=Description Size Run];
+                                                   Description=nicht benutzt;
+                                                   Editable=No }
+  }
+  KEYS
+  {
+    {    ;Item Category Code,Size Run             ;Clustered=Yes }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+    VAR
+      Text5079200@1117300000 : TextConst 'DEU=Umbenennen nicht erlaubt.;ENU=Rename is not allowed.';
+
+    BEGIN
+    END.
+  }
+}
+

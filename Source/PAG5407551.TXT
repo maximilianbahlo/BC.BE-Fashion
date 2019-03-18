@@ -1,0 +1,105 @@
+﻿OBJECT Page 5407551 IT Activities
+{
+  OBJECT-PROPERTIES
+  {
+    Date=24.09.17;
+    Time=12:00:00;
+    Version List=FN10.05,IT,EMail;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Aktivitäten;
+               ENU=Activities];
+    SourceTable=Table5232580;
+    PageType=CardPart;
+    ActionList=ACTIONS
+    {
+      { 5079210 ;    ;ActionContainer;
+                      ActionContainerType=ActionItems }
+      { 5079214 ;1   ;Action    ;
+                      Name=Set Up Cues;
+                      CaptionML=[DEU=Stapel einrichten;
+                                 ENU=Set Up Cues];
+                      ToolTipML=[DEU=Richtet die Stapel (Statuskacheln) ein, die mit der Rolle in Verbindung stehen.;
+                                 ENU=Set up the cues (status tiles) related to the role.];
+                      ApplicationArea=#Basic,#Suite;
+                      Image=Setup;
+                      OnAction=VAR
+                                 CueSetup_LC@5079200 : Codeunit 9701;
+                                 CueRecordRef_L@1000 : RecordRef;
+                               BEGIN
+                                 CueRecordRef_L.GETTABLE(Rec);
+                                 CueSetup_LC.OpenCustomizePageForCurrentUser(CueRecordRef_L.NUMBER);
+                               END;
+                                }
+    }
+  }
+  CONTROLS
+  {
+    { 5079205;0;Container ;
+                ContainerType=ContentArea }
+
+    { 5079204;1;Group     ;
+                CaptionML=[DEU=NAS;
+                           ENU=NAS];
+                GroupType=CueGroup }
+
+    { 5079203;2;Field     ;
+                SourceExpr="Job Que Entry Ready" }
+
+    { 5079202;2;Field     ;
+                SourceExpr="Job Que Entry In Process" }
+
+    { 5079201;2;Field     ;
+                SourceExpr="Job Que Entry On Hold" }
+
+    { 5079200;2;Field     ;
+                SourceExpr="Job Que Entry Error" }
+
+    { 5079206;1;Group     ;
+                CaptionML=[DEU=Allgemein;
+                           ENU=General];
+                GroupType=CueGroup }
+
+    { 5079207;2;Field     ;
+                SourceExpr="Active Sessions";
+                LookupPageID=Active Session List;
+                DrillDownPageID=Active Session List }
+
+    { 5079208;1;Group     ;
+                CaptionML=[DEU=E-Mail;
+                           ENU=E-Mail];
+                GroupType=CueGroup }
+
+    { 5079211;2;Field     ;
+                SourceExpr="No. of Open EMail Invoiced";
+                LookupPageID=E - Mail Document Entries;
+                DrillDownPageID=E - Mail Document Entries }
+
+    { 5079213;2;Field     ;
+                SourceExpr="No. of Open EMail Credit Memo";
+                LookupPageID=E - Mail Document Entries;
+                DrillDownPageID=E - Mail Document Entries }
+
+    { 5079209;2;Field     ;
+                SourceExpr="No. of Errors EMail Invoiced";
+                LookupPageID=E - Mail Document Entries;
+                DrillDownPageID=E - Mail Document Entries }
+
+    { 5079212;2;Field     ;
+                SourceExpr="No. of Errors EMail CrMemo";
+                LookupPageID=E - Mail Document Entries;
+                DrillDownPageID=E - Mail Document Entries }
+
+  }
+  CODE
+  {
+
+    BEGIN
+    {
+      beterna USC 05.07.17 Fkt. "Stapel einrichten" eingebaut (#960)
+    }
+    END.
+  }
+}
+

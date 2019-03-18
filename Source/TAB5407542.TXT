@@ -1,0 +1,145 @@
+﻿OBJECT Table 5407542 Webshop Cue
+{
+  OBJECT-PROPERTIES
+  {
+    Date=01.05.16;
+    Time=12:00:00;
+    Version List=FN9.02,BC;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Webshopstapel;
+               ENU=Webshop Cue];
+  }
+  FIELDS
+  {
+    { 1   ;   ;Primary Key         ;Code10        ;CaptionML=[DEU=Primärschlüssel;
+                                                              ENU=Primary Key] }
+    { 1000;   ;No. of Item Release Errors;Integer ;FieldClass=FlowField;
+                                                   CalcFormula=Count("Item Event Journal" WHERE (Error=CONST(Yes),
+                                                                                                 Checked=CONST(No)));
+                                                   CaptionML=[DEU=Anzahl Freigabefehler Artikel;
+                                                              ENU=No. of Item Release Errors];
+                                                   Editable=No }
+    { 1001;   ;No. of open Webshop Changes;Integer;FieldClass=FlowField;
+                                                   CalcFormula=Count("Webshop Change Queue" WHERE (Skip=CONST(No),
+                                                                                                   Sent Count=CONST(0)));
+                                                   CaptionML=[DEU=Offene Webshopänderungen;
+                                                              ENU=No. of open Webshop Changes];
+                                                   Editable=No }
+    { 2000;   ;No. of created Webshop Orders;Integer;
+                                                   FieldClass=FlowField;
+                                                   CalcFormula=Count("Webshop Document Header Arch." WHERE (Has Error=CONST(No),
+                                                                                                            Document created=CONST(Yes),
+                                                                                                            Document Type=CONST(Order)));
+                                                   CaptionML=[DEU=Anzahl angelegte Webshopaufträge;
+                                                              ENU=No. of created Webshop Orders];
+                                                   Editable=No }
+    { 2001;   ;No. of created Webshop Returns;Integer;
+                                                   FieldClass=FlowField;
+                                                   CalcFormula=Count("Webshop Document Header Arch." WHERE (Has Error=CONST(No),
+                                                                                                            Document created=CONST(Yes),
+                                                                                                            Document Type=CONST(Return Order)));
+                                                   CaptionML=[DEU=Anzahl angelegte Webshopretouren;
+                                                              ENU=No. of created Webshop Returns];
+                                                   Editable=No }
+    { 2002;   ;No. of Errors Webshop Orders;Integer;
+                                                   FieldClass=FlowField;
+                                                   CalcFormula=Count("Webshop Document Header" WHERE (Has Error=CONST(Yes),
+                                                                                                      Order Type=CONST(1)));
+                                                   CaptionML=[DEU=Anzahl fehlerhafte Webshopaufträge;
+                                                              ENU=No. of Errors Webshop Orders];
+                                                   Editable=No }
+    { 2003;   ;No. of Errors Webshop Returns;Integer;
+                                                   FieldClass=FlowField;
+                                                   CalcFormula=Count("Webshop Document Header" WHERE (Has Error=CONST(Yes),
+                                                                                                      Order Type=CONST(2)));
+                                                   CaptionML=[DEU=Anzahl fehlerhafte Webshopretouren;
+                                                              ENU=No. of Errors Webshop Returns];
+                                                   Editable=No }
+    { 2004;   ;No. of Errors Webshop Contacts;Integer;
+                                                   FieldClass=FlowField;
+                                                   CalcFormula=Count("Webshop Contact" WHERE (Has Error=CONST(Yes),
+                                                                                              Skip=CONST(No)));
+                                                   CaptionML=[DEU=Anzahl fehlerhafte Webshopkontakte;
+                                                              ENU=No. of Errors Webshop Contacts];
+                                                   Editable=No }
+    { 2005;   ;No. of created Webshop Res.;Integer;FieldClass=FlowField;
+                                                   CalcFormula=Count("Webshop Document Header Arch." WHERE (Has Error=CONST(No),
+                                                                                                            Document created=CONST(Yes),
+                                                                                                            Document Type=CONST(Reservation)));
+                                                   CaptionML=[DEU=Anzahl angelegte Webshopreservierungen;
+                                                              ENU=No. of created Webshop Reservations];
+                                                   Editable=No }
+    { 2006;   ;No. of Errors Webshop Res.;Integer ;FieldClass=FlowField;
+                                                   CalcFormula=Count("Webshop Document Header" WHERE (Has Error=CONST(Yes),
+                                                                                                      Order Type=CONST(3)));
+                                                   CaptionML=[DEU=Anzahl fehlerhafte Webshopreservierungen;
+                                                              ENU=No. of Errors Webshop Reservations];
+                                                   Editable=No }
+    { 2007;   ;No. Webshop Orders to create;Integer;
+                                                   FieldClass=FlowField;
+                                                   CalcFormula=Count("Webshop Document Header" WHERE (orderType=CONST(1),
+                                                                                                      Has Error=CONST(No),
+                                                                                                      Skip=CONST(No)));
+                                                   CaptionML=[DEU=Webshopaufträge zu errichten;
+                                                              ENU=No. Webshop Orders to create];
+                                                   Description=BEDAV SF 17.04.15;
+                                                   Editable=No }
+    { 2008;   ;No. Webshop Contacts to create;Integer;
+                                                   FieldClass=FlowField;
+                                                   CalcFormula=Count("Webshop Contact" WHERE (Has Error=CONST(No),
+                                                                                              Skip=CONST(No),
+                                                                                              Contact Created=CONST(No),
+                                                                                              Contact Modified=CONST(No)));
+                                                   CaptionML=[DEU=Webshopkontakte zu errichten;
+                                                              ENU=No. Webshop Contacts to create];
+                                                   Description=BEDAV SF 17.04.15;
+                                                   Editable=No }
+    { 2009;   ;No. Webshop Returns to create;Integer;
+                                                   FieldClass=FlowField;
+                                                   CalcFormula=Count("Webshop Document Header" WHERE (orderType=CONST(2),
+                                                                                                      Has Error=CONST(No),
+                                                                                                      Skip=CONST(No)));
+                                                   CaptionML=[DEU=Webshopretouren zu errichten;
+                                                              ENU=No. Webshop Returnsto create];
+                                                   Description=BEDAV SF 17.04.15;
+                                                   Editable=No }
+    { 2010;   ;No. Webshop Res. to create;Integer ;FieldClass=FlowField;
+                                                   CalcFormula=Count("Webshop Document Header" WHERE (orderType=CONST(3),
+                                                                                                      Has Error=CONST(No),
+                                                                                                      Skip=CONST(No)));
+                                                   CaptionML=[DEU=Webshopreservierungen zu errichten;
+                                                              ENU=No. Webshop Res. to create];
+                                                   Description=BEDAV SF 17.04.15;
+                                                   Editable=No }
+    { 2011;   ;No.of Error Webshop Import Try;Integer;
+                                                   FieldClass=FlowField;
+                                                   CalcFormula=Count("Webshop Event Journal" WHERE (Has Error=CONST(Yes),
+                                                                                                    Error Checked=CONST(No)));
+                                                   CaptionML=[DEU=Anzahl Fehlerhafte Webshop Import Versuche;
+                                                              ENU=No.of Error Webshop Import Try];
+                                                   BlankZero=Yes;
+                                                   Description=BEDAV SF 16.02.16;
+                                                   Editable=No }
+  }
+  KEYS
+  {
+    {    ;Primary Key                             ;Clustered=Yes }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+
+    BEGIN
+    {
+      BE.Commerce
+      BEDAV SF 17.04.15 new fields 2007..2010
+      BEDAV SF 16.02.16 new fields 2011
+    }
+    END.
+  }
+}
+

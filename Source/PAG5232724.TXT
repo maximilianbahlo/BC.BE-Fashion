@@ -1,0 +1,127 @@
+﻿OBJECT Page 5232724 Picking Proposal Item Presel.
+{
+  OBJECT-PROPERTIES
+  {
+    Date=04.12.14;
+    Time=12:00:00;
+    Version List=FN7.04;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Kommissioniervorschlag Artikelvorauswahl;
+               ENU=Picking Proposal Item Presel.];
+    SourceTable=Table5232725;
+    PageType=List;
+    AutoSplitKey=Yes;
+    OnAfterGetRecord=VAR
+                       Object_LT@5079200 : Record 2000000001;
+                     BEGIN
+                       IF Object_LT.GET(Object_LT.Type::Table,'',"Source Type") THEN
+                         Object_LT.CALCFIELDS(Caption)
+                       ELSE
+                         CLEAR(Object_LT);
+                       SourceTypeDescr_G := Object_LT.Caption;
+                     END;
+
+    ActionList=ACTIONS
+    {
+      { 5079210 ;    ;ActionContainer;
+                      ActionContainerType=ActionItems }
+      { 5079209 ;1   ;Action    ;
+                      Name=Geb. Wareneingang holen;
+                      CaptionML=[DEU=Geb. Wareneingang holen;
+                                 ENU=Get posted Whse. Receipt];
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=PostedReturnReceipt;
+                      PromotedCategory=Process;
+                      OnAction=VAR
+                                 PickingProposalMgt_LC@5079200 : Codeunit 5232714;
+                               BEGIN
+                                 CLEAR(PickingProposalMgt_LC);
+                                 PickingProposalMgt_LC.PickPropItemPresGetPostedWhsRec(Rec);
+                               END;
+                                }
+    }
+  }
+  CONTROLS
+  {
+    { 5079225;0;Container ;
+                ContainerType=ContentArea }
+
+    { 5079224;1;Group     ;
+                Name=Group;
+                GroupType=Repeater }
+
+    { 5079222;2;Field     ;
+                SourceExpr="Item No." }
+
+    { 5079221;2;Field     ;
+                SourceExpr="Item No. 2" }
+
+    { 5079220;2;Field     ;
+                SourceExpr=Description }
+
+    { 5079219;2;Field     ;
+                SourceExpr="Description 2";
+                Visible=FALSE }
+
+    { 5079218;2;Field     ;
+                SourceExpr="Variant Code";
+                Visible=FALSE }
+
+    { 5079217;2;Field     ;
+                SourceExpr="Size Run" }
+
+    { 5079216;2;Field     ;
+                SourceExpr=Size }
+
+    { 5079215;2;Field     ;
+                SourceExpr="Colour Code" }
+
+    { 5079214;2;Field     ;
+                SourceExpr="Colour Description" }
+
+    { 5079208;2;Field     ;
+                SourceExpr="Location Code" }
+
+    { 5079207;2;Field     ;
+                CaptionML=[DEU=Herkunftstyp;
+                           ENU=Source Type Description];
+                SourceExpr=SourceTypeDescr_G;
+                Editable=FALSE }
+
+    { 5079206;2;Field     ;
+                SourceExpr="Source Type";
+                Visible=FALSE }
+
+    { 5079205;2;Field     ;
+                SourceExpr="Source Subtype";
+                Visible=FALSE }
+
+    { 5079204;2;Field     ;
+                SourceExpr="Source No." }
+
+    { 5079203;2;Field     ;
+                SourceExpr="Source Line No." }
+
+    { 5079202;2;Field     ;
+                SourceExpr="Created from User" }
+
+    { 5079201;2;Field     ;
+                SourceExpr="Created Date" }
+
+    { 5079200;2;Field     ;
+                SourceExpr="Created Time" }
+
+  }
+  CODE
+  {
+    VAR
+      SourceTypeDescr_G@5079200 : Text;
+
+    BEGIN
+    END.
+  }
+}
+

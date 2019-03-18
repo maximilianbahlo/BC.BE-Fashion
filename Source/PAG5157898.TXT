@@ -1,0 +1,814 @@
+﻿OBJECT Page 5157898 Ext. Payment Journal
+{
+  OBJECT-PROPERTIES
+  {
+    Date=24.11.17;
+    Time=12:00:00;
+    Version List=OPP11.00;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Erw. Zahlungsausgangs Buch.-Blatt;
+               ENU=Ext. Payment Journal];
+    SaveValues=Yes;
+    SourceTable=Table81;
+    DelayedInsert=Yes;
+    DataCaptionFields=Journal Batch Name;
+    PageType=Worksheet;
+    AutoSplitKey=Yes;
+    OnOpenPage=VAR
+                 JnlSelected@5157802 : Boolean;
+               BEGIN
+                 IF "Journal Batch Name" <> '' THEN
+                   CurrentJnlBatchName := "Journal Batch Name";
+                 BalAccName := '';
+                 OpenedFromBatch := ("Journal Batch Name" <> '') AND ("Journal Template Name" = '');
+                 IF OpenedFromBatch THEN BEGIN
+                   CurrentJnlBatchName := "Journal Batch Name";
+                   GenJnlManagement.OpenJnl(CurrentJnlBatchName,Rec);
+                   EXIT;
+                 END;
+                 GenJnlTemplate.SETRANGE("Page ID",PAGE::"Ext. Payment Journal");
+                 IF GenJnlTemplate.ISEMPTY THEN
+                   ERROR(Text001);
+                 GenJnlManagement.TemplateSelection(PAGE::"Ext. Payment Journal",4,FALSE,Rec,JnlSelected);
+                 IF NOT JnlSelected THEN
+                   ERROR('');
+                 GenJnlManagement.OpenJnl(CurrentJnlBatchName,Rec);
+                 PmtDiscPercent := 0;
+                 PmtDiscount := 0;
+                 IF FINDFIRST THEN;
+
+                 OPplusEnabled := OPPLicenseInfo.IsBasics;
+               END;
+
+    OnAfterGetRecord=BEGIN
+                       ShowShortcutDimCode(ShortcutDimCode);
+                       // gbedv EA -------------------------------------------------- BEGIN
+                       PmtDiscPercent := 0;
+                       IF "ID Applied-Entry" <> 0 THEN BEGIN
+                         IF "Posting Payment Discount Amt." + Amount <> 0 THEN
+                           PmtDiscPercent := ROUND(ABS("Posting Payment Discount Amt." * 100 / ("Posting Payment Discount Amt." + Amount)));
+                       END;
+                       // gbedv EA -------------------------------------------------- END
+                     END;
+
+    OnNewRecord=BEGIN
+                  UpdateBalance;
+                  SetUpNewLine(xRec,Balance,BelowxRec);
+                  CLEAR(ShortcutDimCode);
+
+                  IF "Document Type" = "Document Type"::" " THEN BEGIN
+                    "Document Type" := "Document Type"::Payment;
+                    "Account Type" := "Account Type"::Vendor;
+                  END;
+                END;
+
+    OnAfterGetCurrRecord=BEGIN
+                           GenJnlManagement.GetAccounts(Rec,AccName,BalAccName);
+                           UpdateBalance;
+
+                           UpdateInfoBox;
+                         END;
+
+    ActionList=ACTIONS
+    {
+      { 5157810 ;0   ;ActionContainer;
+                      ActionContainerType=RelatedInformation }
+      { 5157809 ;1   ;ActionGroup;
+                      CaptionML=[DEU=&Zeile;
+                                 ENU=&Line] }
+      { 5157808 ;2   ;Action    ;
+                      ShortCutKey=Shift+Ctrl+D;
+                      CaptionML=[DEU=Dimensionen;
+                                 ENU=Dimensions];
+                      Promoted=Yes;
+                      Image=Dimensions;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 ShowDimensions;
+                               END;
+                                }
+      { 5157807 ;1   ;ActionGroup;
+                      CaptionML=[DEU=&Konto;
+                                 ENU=A&ccount] }
+      { 5157806 ;2   ;Action    ;
+                      ShortCutKey=Shift+F7;
+                      CaptionML=[DEU=Karte;
+                                 ENU=Card];
+                      RunObject=Codeunit 15;
+                      Image=EditLines }
+      { 5157805 ;2   ;Action    ;
+                      ShortCutKey=Ctrl+F7;
+                      CaptionML=[DEU=Posten;
+                                 ENU=Ledger E&ntries];
+                      RunObject=Codeunit 14;
+                      Image=GLRegisters;
+                      PromotedCategory=Process }
+      { 5157804 ;2   ;Separator  }
+      { 5157803 ;2   ;Action    ;
+                      ShortCutKey=Shift+Ctrl+F;
+                      CaptionML=[DEU=Posten &suchen;
+                                 ENU=Search Ledger Entries];
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=Find;
+                      PromotedCategory=Process;
+                      OnAction=VAR
+                                 CustLedgEntry2@5157803 : Record 21;
+                                 VendLedgEntry2@5157802 : Record 25;
+                                 MustBeErr@5157804 : TextConst 'DEU=%1 oder %2 muss Debitor oder Kreditor sein.;ENU=%1 or %2 must be Customer or Vendor.';
+                               BEGIN
+                                 IF ("Account Type" IN ["Account Type"::Customer, "Account Type"::Vendor]) OR
+                                    ("Bal. Account Type" IN ["Account Type"::Customer, "Account Type"::Vendor])
+                                 THEN BEGIN
+                                   IF ("Account Type" = "Account Type"::Customer) OR
+                                      ("Bal. Account Type" = "Account Type"::Customer)
+                                   THEN BEGIN
+                                     IF PAGE.RUNMODAL(PAGE::"Customer Ledger Entries",CustLedgEntry2) = ACTION::LookupOK THEN BEGIN
+                                       IF "Account Type" = "Account Type"::Customer THEN BEGIN
+                                         "Account No." := CustLedgEntry2."Customer No.";
+                                         VALIDATE("Account No.");
+                                       END ELSE BEGIN
+                                         "Bal. Account No." := CustLedgEntry2."Customer No.";
+                                         VALIDATE("Bal. Account No.");
+                                       END;
+                                       CurrPage.UPDATE (TRUE);
+                                     END ;
+                                   END ELSE BEGIN
+                                     IF PAGE.RUNMODAL(PAGE::"Vendor Ledger Entries",VendLedgEntry2) = ACTION::LookupOK THEN BEGIN
+                                       IF "Account Type" = "Account Type"::Vendor THEN BEGIN
+                                         "Account No." := VendLedgEntry2."Vendor No.";
+                                         VALIDATE("Account No.");
+                                       END ELSE BEGIN
+                                         "Bal. Account No." := VendLedgEntry2."Vendor No.";
+                                         VALIDATE("Bal. Account No.");
+                                       END;
+                                       CurrPage.UPDATE(TRUE);
+                                     END;
+                                   END;
+                                 END ELSE
+                                   ERROR(MustBeErr, FIELDCAPTION("Account Type"),FIELDCAPTION("Bal. Account Type"));
+                               END;
+                                }
+    }
+  }
+  CONTROLS
+  {
+    { 5157813;0;Container ;
+                ContainerType=ContentArea }
+
+    { 5157812;1;Field     ;
+                Lookup=Yes;
+                CaptionML=[DEU=Buch.-Blattname;
+                           ENU=Batch Name];
+                SourceExpr=CurrentJnlBatchName;
+                OnValidate=BEGIN
+                             GenJnlManagement.CheckName(CurrentJnlBatchName,Rec);
+                             CurrentJnlBatchNameOnAfterValidate;
+                           END;
+
+                OnLookup=BEGIN
+                           CurrPage.SAVERECORD;
+                           COMMIT;
+                           GenJnlBatch."Journal Template Name" := GETRANGEMAX("Journal Template Name");
+                           GenJnlBatch.Name := GETRANGEMAX("Journal Batch Name");
+                           GenJnlBatch.FILTERGROUP := 2;
+                           GenJnlBatch.SETRANGE("Journal Template Name",GenJnlBatch."Journal Template Name");
+                           GenJnlBatch.FILTERGROUP := 0;
+                           IF PAGE.RUNMODAL(PAGE::"General Journal Batches",GenJnlBatch) = ACTION::LookupOK THEN BEGIN
+                             CurrentJnlBatchName := GenJnlBatch.Name;
+                             FILTERGROUP := 2;
+                             SETRANGE("Journal Batch Name",GenJnlBatch.Name);
+                             FILTERGROUP := 0;
+                             IF FINDFIRST THEN;
+                           END;
+                           CurrPage.UPDATE(FALSE);
+                         END;
+                          }
+
+    { 5157811;1;Group     ;
+                GroupType=Repeater }
+
+    { 5157831;2;Field     ;
+                SourceExpr="Line No.";
+                Visible=FALSE;
+                Editable=FALSE }
+
+    { 5157830;2;Field     ;
+                SourceExpr="Posting Date" }
+
+    { 5157829;2;Field     ;
+                SourceExpr="Document Date";
+                Visible=FALSE }
+
+    { 5157828;2;Field     ;
+                SourceExpr="Document Type" }
+
+    { 5157827;2;Field     ;
+                SourceExpr="Document No." }
+
+    { 5157826;2;Field     ;
+                SourceExpr="External Document No." }
+
+    { 5157825;2;Field     ;
+                SourceExpr="Account Type";
+                OnValidate=BEGIN
+                             GenJnlManagement.GetAccounts(Rec,AccName,BalAccName);
+                           END;
+                            }
+
+    { 5157824;2;Field     ;
+                SourceExpr="Account No.";
+                OnValidate=BEGIN
+                             GenJnlManagement.GetAccounts(Rec,AccName,BalAccName);
+                             ShowShortcutDimCode(ShortcutDimCode);
+                           END;
+                            }
+
+    { 5157823;2;Field     ;
+                SourceExpr=Description }
+
+    { 5157822;2;Field     ;
+                SourceExpr="Salespers./Purch. Code";
+                Visible=FALSE }
+
+    { 5157821;2;Field     ;
+                SourceExpr="Campaign No.";
+                Visible=FALSE }
+
+    { 5157820;2;Field     ;
+                AssistEdit=Yes;
+                SourceExpr="Currency Code";
+                OnAssistEdit=BEGIN
+                               ChangeExchangeRate.SetParameter("Currency Code","Currency Factor","Posting Date");
+                               IF ChangeExchangeRate.RUNMODAL = ACTION::OK THEN BEGIN
+                                 VALIDATE("Currency Factor",ChangeExchangeRate.GetParameter);
+                               END;
+                               CLEAR(ChangeExchangeRate);
+                             END;
+                              }
+
+    { 5157819;2;Field     ;
+                SourceExpr="Gen. Posting Type";
+                Visible=FALSE }
+
+    { 5157818;2;Field     ;
+                SourceExpr="Gen. Bus. Posting Group";
+                Visible=FALSE }
+
+    { 5157817;2;Field     ;
+                SourceExpr="Gen. Prod. Posting Group";
+                Visible=FALSE }
+
+    { 5157816;2;Field     ;
+                SourceExpr="VAT Bus. Posting Group";
+                Visible=FALSE }
+
+    { 5157815;2;Field     ;
+                SourceExpr="VAT Prod. Posting Group";
+                Visible=FALSE }
+
+    { 5157814;2;Field     ;
+                SourceExpr=Amount }
+
+    { 5157802;2;Field     ;
+                SourceExpr="Amount (LCY)";
+                Visible=FALSE }
+
+    { 5157865;2;Field     ;
+                Name=OPPmtDisc;
+                CaptionML=[DEU=Skonto %;
+                           ENU=Payment Discount %];
+                SourceExpr=PmtDiscPercent;
+                MinValue=0;
+                MaxValue=100;
+                OnValidate=BEGIN
+                             PmtDiscOnAfterValidate;
+                           END;
+                            }
+
+    { 5157864;2;Field     ;
+                SourceExpr="Posting Payment Discount Amt.";
+                OnValidate=BEGIN
+                             PostingPaymentDiscountOnAfterValidate;
+                           END;
+                            }
+
+    { 5157863;2;Field     ;
+                SourceExpr="VAT Amount";
+                Visible=FALSE }
+
+    { 5157862;2;Field     ;
+                SourceExpr="VAT Difference";
+                Visible=FALSE }
+
+    { 5157861;2;Field     ;
+                SourceExpr="Bal. VAT Amount";
+                Visible=FALSE }
+
+    { 5157860;2;Field     ;
+                SourceExpr="Bal. VAT Difference";
+                Visible=FALSE }
+
+    { 5157859;2;Field     ;
+                SourceExpr="Bal. Account Type" }
+
+    { 5157858;2;Field     ;
+                SourceExpr="Bal. Account No.";
+                OnValidate=BEGIN
+                             GenJnlManagement.GetAccounts(Rec,AccName,BalAccName);
+                             ShowShortcutDimCode(ShortcutDimCode);
+                           END;
+                            }
+
+    { 5157857;2;Field     ;
+                SourceExpr="Bal. Gen. Posting Type";
+                Visible=FALSE }
+
+    { 5157856;2;Field     ;
+                SourceExpr="Bal. Gen. Bus. Posting Group";
+                Visible=FALSE }
+
+    { 5157855;2;Field     ;
+                SourceExpr="Bal. Gen. Prod. Posting Group";
+                Visible=FALSE }
+
+    { 5157854;2;Field     ;
+                SourceExpr="Bal. VAT Bus. Posting Group";
+                Visible=FALSE }
+
+    { 5157853;2;Field     ;
+                SourceExpr="Bal. VAT Prod. Posting Group";
+                Visible=FALSE }
+
+    { 5157852;2;Field     ;
+                SourceExpr="Shortcut Dimension 1 Code";
+                Visible=FALSE }
+
+    { 5157851;2;Field     ;
+                SourceExpr="Shortcut Dimension 2 Code";
+                Visible=FALSE }
+
+    { 5157850;2;Field     ;
+                SourceExpr=ShortcutDimCode[3];
+                CaptionClass='1,2,3';
+                Visible=FALSE;
+                OnValidate=BEGIN
+                             ValidateShortcutDimCode(3,ShortcutDimCode[3]);
+                           END;
+
+                OnLookup=BEGIN
+                           LookupShortcutDimCode(3,ShortcutDimCode[3]);
+                         END;
+                          }
+
+    { 5157849;2;Field     ;
+                SourceExpr=ShortcutDimCode[4];
+                CaptionClass='1,2,4';
+                Visible=FALSE;
+                OnValidate=BEGIN
+                             ValidateShortcutDimCode(4,ShortcutDimCode[4]);
+                           END;
+
+                OnLookup=BEGIN
+                           LookupShortcutDimCode(4,ShortcutDimCode[4]);
+                         END;
+                          }
+
+    { 5157848;2;Field     ;
+                SourceExpr=ShortcutDimCode[5];
+                CaptionClass='1,2,5';
+                Visible=FALSE;
+                OnValidate=BEGIN
+                             ValidateShortcutDimCode(5,ShortcutDimCode[5]);
+                           END;
+
+                OnLookup=BEGIN
+                           LookupShortcutDimCode(5,ShortcutDimCode[5]);
+                         END;
+                          }
+
+    { 5157847;2;Field     ;
+                SourceExpr=ShortcutDimCode[6];
+                CaptionClass='1,2,6';
+                Visible=FALSE;
+                OnValidate=BEGIN
+                             ValidateShortcutDimCode(6,ShortcutDimCode[6]);
+                           END;
+
+                OnLookup=BEGIN
+                           LookupShortcutDimCode(6,ShortcutDimCode[6]);
+                         END;
+                          }
+
+    { 5157846;2;Field     ;
+                SourceExpr=ShortcutDimCode[7];
+                CaptionClass='1,2,7';
+                Visible=FALSE;
+                OnValidate=BEGIN
+                             ValidateShortcutDimCode(7,ShortcutDimCode[7]);
+                           END;
+
+                OnLookup=BEGIN
+                           LookupShortcutDimCode(7,ShortcutDimCode[7]);
+                         END;
+                          }
+
+    { 5157845;2;Field     ;
+                SourceExpr=ShortcutDimCode[8];
+                CaptionClass='1,2,8';
+                Visible=FALSE;
+                OnValidate=BEGIN
+                             ValidateShortcutDimCode(8,ShortcutDimCode[8]);
+                           END;
+
+                OnLookup=BEGIN
+                           LookupShortcutDimCode(8,ShortcutDimCode[8]);
+                         END;
+                          }
+
+    { 5157844;2;Field     ;
+                SourceExpr=Correction }
+
+    { 5157843;2;Field     ;
+                SourceExpr="Applies-to Doc. Type" }
+
+    { 5157842;2;Field     ;
+                SourceExpr="Applies-to Doc. No." }
+
+    { 5157841;2;Field     ;
+                SourceExpr="Applies-to ID";
+                Visible=FALSE }
+
+    { 5157840;2;Field     ;
+                SourceExpr="Bank Payment Type" }
+
+    { 5157839;2;Field     ;
+                SourceExpr="Allocated Application Amount";
+                Visible=OPplusEnabled;
+                Enabled=OPplusEnabled }
+
+    { 5157838;2;Field     ;
+                SourceExpr="Allocated Pmt. Disc. Amount";
+                Visible=OPplusEnabled;
+                Enabled=OPplusEnabled }
+
+    { 5157837;2;Field     ;
+                SourceExpr="Check Printed";
+                Visible=FALSE }
+
+    { 5157836;2;Field     ;
+                SourceExpr="Reason Code";
+                Visible=FALSE }
+
+    { 5157835;0;Container ;
+                ContainerType=FactBoxArea }
+
+    { 5157834;1;Part      ;
+                SubPageLink=Journal Template Name=FIELD(Journal Template Name),
+                            Journal Batch Name=FIELD(Journal Batch Name),
+                            Line No.=FIELD(Line No.);
+                PagePartID=Page35517;
+                PartType=Page }
+
+    { 5157833;1;Part      ;
+                Visible=FALSE;
+                PartType=System;
+                SystemPartID=RecordLinks }
+
+    { 5157832;1;Part      ;
+                Visible=FALSE;
+                PartType=System;
+                SystemPartID=Notes }
+
+  }
+  CODE
+  {
+    VAR
+      GenJnlBatch@5157803 : Record 232;
+      ChangeExchangeRate@5157802 : Page 511;
+      GenJnlManagement@5157805 : Codeunit 230;
+      CurrentJnlBatchName@5157809 : Code[10];
+      AccName@5157810 : Text[50];
+      BalAccName@5157811 : Text[50];
+      Balance@5157812 : Decimal;
+      TotalBalance@5157813 : Decimal;
+      ShowBalance@5157814 : Boolean;
+      ShowTotalBalance@5157815 : Boolean;
+      ShortcutDimCode@5157816 : ARRAY [8] OF Code[20];
+      VendLedgEntry@5157817 : Record 25;
+      Vend@5157818 : Record 23;
+      AgeDays@5157819 : Integer;
+      PaymDiscDays@5157820 : Integer;
+      DueDays@5157821 : Integer;
+      OeRemainAmountFC@5157822 : Decimal;
+      PaymDiscDeductAmount@5157823 : Decimal;
+      RemainAfterPayment@5157824 : Decimal;
+      TotalPayAmount@5157825 : Decimal;
+      PmtDiscount@5157826 : Decimal;
+      AcceptedPaymentTol@5157827 : Decimal;
+      PmtDiscPercent@5157828 : Decimal;
+      GenJnlTemplate@5157829 : Record 80;
+      Text001@5157804 : TextConst 'DEU=Bitte zunächst OPplus Zahlungsverkehr Einrichtung starten.;ENU=Please start the OPplus Payment Setup first.';
+      Cust@5157830 : Record 18;
+      CustLedgEntry@5157831 : Record 21;
+      OPPLicenseInfo@5157808 : Codeunit 5158000;
+      PaymentTermscode@5157832 : Code[10];
+      PostingDate@5157833 : Date;
+      DueDate@5157834 : Date;
+      DiscountDate@5157835 : Date;
+      BalanceVisible@5157836 : Boolean INDATASET;
+      TotalBalanceVisible@5157837 : Boolean INDATASET;
+      TotalPaymentVisible@5157838 : Boolean INDATASET;
+      RemainAfterPaymentVisible@5157839 : Boolean INDATASET;
+      OPplusEnabled@5157806 : Boolean INDATASET;
+      OpenedFromBatch@5157807 : Boolean;
+
+    LOCAL PROCEDURE UpdateBalance@5157802();
+    VAR
+      GenJnlLine2@5157803 : Record 81;
+      TmpLineNo@5157802 : Integer;
+    BEGIN
+      GenJnlManagement.CalcBalance(
+        Rec,xRec,Balance,TotalBalance,ShowBalance,ShowTotalBalance);
+      BalanceVisible := ShowBalance;
+      TotalBalanceVisible := ShowTotalBalance;
+
+      TotalPayAmount := 0;
+      GenJnlLine2.COPY(Rec);
+
+      IF "Line No." = 0 THEN
+        TmpLineNo := xRec."Line No."
+      ELSE
+        TmpLineNo := "Line No.";
+
+      GenJnlLine2.MARKEDONLY(TRUE);
+      IF GenJnlLine2.FINDSET THEN
+        REPEAT
+          TotalBalance := TotalBalance - GenJnlLine2."Balance (LCY)";
+          IF GenJnlLine2."Line No." <= TmpLineNo THEN
+            Balance := Balance - GenJnlLine2."Balance (LCY)";
+          IF (GenJnlLine2."Document Type" = GenJnlLine2."Document Type"::Payment) AND
+             (GenJnlLine2."Account Type" = GenJnlLine2."Account Type"::Vendor)
+          THEN
+            TotalPayAmount := TotalPayAmount - (-GenJnlLine2."Amount (LCY)");
+          // gbedv CVP -------------------------------------------------- BEGIN
+          IF (GenJnlLine2."Document Type" = GenJnlLine2."Document Type"::Payment) AND
+             (GenJnlLine2."Account Type" = GenJnlLine2."Account Type"::Customer)
+          THEN
+            TotalPayAmount := TotalPayAmount - (-GenJnlLine2."Amount (LCY)");
+          // gbedv CVP -------------------------------------------------- END
+        UNTIL GenJnlLine2.NEXT = 0;
+      GenJnlLine2.MARKEDONLY(FALSE);
+
+      IF NOT GenJnlLine2.FINDFIRST THEN BEGIN
+        Balance := 0;
+        TotalBalance := 0;
+      END;
+
+      GenJnlLine2.SETCURRENTKEY("Journal Template Name","Journal Batch Name","Account Type","Document Type");
+      GenJnlLine2.SETRANGE("Document Type",GenJnlLine2."Document Type"::Payment);
+      GenJnlLine2.SETRANGE("Account Type",GenJnlLine2."Account Type"::Vendor);
+      // gbedv CVP -------------------------------------------------- BEGIN
+      GenJnlLine2.SETFILTER("Account Type",'%1|%2',"Account Type"::Vendor,"Account Type"::Customer);
+      // gbedv CVP -------------------------------------------------- END
+      IF GenJnlLine2.CALCSUMS("Amount (LCY)") THEN BEGIN
+        TotalPayAmount := TotalPayAmount + (-GenJnlLine2."Amount (LCY)");
+        TotalPaymentVisible := TRUE;
+      END ELSE
+        TotalPaymentVisible := FALSE;
+    END;
+
+    PROCEDURE UpdateInfoBox@5157803();
+    VAR
+      ExchRate@5157803 : Record 330;
+      Currency@5157802 : Record 4;
+    BEGIN
+      AgeDays := 0;
+      PaymDiscDays := 0;
+      DueDays := 0;
+      OeRemainAmountFC := 0;
+      PaymDiscDeductAmount := 0;
+      RemainAfterPayment := 0;
+      PmtDiscount := 0;
+      AcceptedPaymentTol := 0;
+
+      VendLedgEntry.INIT;
+      Vend.INIT;
+      CustLedgEntry.INIT;
+      Cust.INIT;
+      PaymentTermscode := '';
+      PostingDate := 0D;
+      DueDate := 0D;
+      DiscountDate := 0D;
+
+      IF "Applies-to Doc. No." = '' THEN
+        EXIT;
+
+      IF "Applied Account Type" = "Applied Account Type"::Vendor THEN BEGIN
+        IF "ID Applied-Entry" <> 0 THEN BEGIN
+          IF NOT VendLedgEntry.GET("ID Applied-Entry") THEN
+            EXIT;
+        END ELSE BEGIN
+          VendLedgEntry.SETCURRENTKEY("Document No.");
+          VendLedgEntry.SETRANGE("Document Type","Applies-to Doc. Type");
+          VendLedgEntry.SETRANGE("Document No.","Applies-to Doc. No.");
+          IF NOT VendLedgEntry.FINDFIRST THEN
+            EXIT;
+        END;
+
+        IF Currency.READPERMISSION THEN
+          IF Currency.GET("Currency Code") THEN
+            Currency.InitRoundingPrecision;
+        // Get standard Payment Terms
+        IF NOT Vend.GET(VendLedgEntry."Vendor No.") THEN;
+
+        // Calculate Days for Age, Payment Discount
+        IF "Posting Date" > 0D THEN BEGIN
+          IF VendLedgEntry."Posting Date" > 0D THEN
+            AgeDays := "Posting Date" - VendLedgEntry."Posting Date";
+          IF VendLedgEntry."Pmt. Discount Date" > 0D THEN
+            PaymDiscDays := VendLedgEntry."Pmt. Discount Date" - "Posting Date";
+          IF VendLedgEntry."Due Date" > 0D THEN
+            DueDays := VendLedgEntry."Due Date" - "Posting Date";
+        END;
+
+        VendLedgEntry.CALCFIELDS("Remaining Amount","Remaining Amt. (LCY)");
+        OeRemainAmountFC := -VendLedgEntry."Remaining Amount";
+        PmtDiscount := -VendLedgEntry."Remaining Pmt. Disc. Possible";
+        PmtDiscount :=
+          ExchRate.ExchangeAmtFCYToFCY("Posting Date",VendLedgEntry."Currency Code",
+            "Currency Code",-VendLedgEntry."Remaining Pmt. Disc. Possible");
+        PmtDiscount := ROUND(PmtDiscount,Currency."Amount Rounding Precision");
+
+        // calculate FC-amount of open entries and remaining amount
+        IF VendLedgEntry."Currency Code" <> "Currency Code" THEN BEGIN
+          OeRemainAmountFC :=
+            ExchRate.ExchangeAmtLCYToFCY(
+            "Posting Date","Currency Code",-VendLedgEntry."Remaining Amt. (LCY)","Currency Factor");
+          OeRemainAmountFC := ROUND(OeRemainAmountFC,Currency."Amount Rounding Precision");
+        END;
+
+        IF (VendLedgEntry."Pmt. Discount Date" >= "Posting Date") OR
+           ((VendLedgEntry."Pmt. Disc. Tolerance Date" >= "Posting Date") AND
+           (VendLedgEntry."Accepted Pmt. Disc. Tolerance"))
+        THEN BEGIN
+          PaymDiscDeductAmount := -VendLedgEntry."Remaining Pmt. Disc. Possible";
+          IF VendLedgEntry."Currency Code" <> "Currency Code" THEN
+            PaymDiscDeductAmount :=
+              ExchRate.ExchangeAmtFCYToFCY(
+                "Posting Date",VendLedgEntry."Currency Code","Currency Code",PaymDiscDeductAmount);
+        END;
+        IF "ID Applied-Entry" <> 0 THEN
+          PaymDiscDeductAmount := "Posting Payment Discount Amt.";
+        PaymDiscDeductAmount := ROUND(PaymDiscDeductAmount,Currency."Amount Rounding Precision");
+
+        AcceptedPaymentTol := -VendLedgEntry."Accepted Payment Tolerance";
+        IF VendLedgEntry."Currency Code" <> "Currency Code" THEN
+          AcceptedPaymentTol :=
+            ExchRate.ExchangeAmtFCYToFCY(
+              "Posting Date",VendLedgEntry."Currency Code","Currency Code",AcceptedPaymentTol);
+        AcceptedPaymentTol := ROUND(AcceptedPaymentTol,Currency."Amount Rounding Precision");
+
+        RemainAfterPayment := OeRemainAmountFC - Amount - PaymDiscDeductAmount -
+          AcceptedPaymentTol;
+
+        RemainAfterPaymentVisible := TRUE;
+        IF ("Currency Code" <> VendLedgEntry."Currency Code") AND
+           (("Currency Code" <> '') AND (VendLedgEntry."Currency Code" <> ''))
+        THEN BEGIN
+          RemainAfterPaymentVisible := FALSE;
+          EXIT;
+        END;
+
+        PaymentTermscode := Vend."Payment Terms Code";
+        PostingDate := VendLedgEntry."Posting Date";
+        DueDate := VendLedgEntry."Due Date";
+        DiscountDate := VendLedgEntry."Pmt. Discount Date";
+      END ELSE IF "Applied Account Type" = "Applied Account Type"::Customer THEN BEGIN
+
+        IF "ID Applied-Entry" <> 0 THEN BEGIN
+          IF NOT CustLedgEntry.GET("ID Applied-Entry") THEN
+            EXIT;
+        END ELSE BEGIN
+          CustLedgEntry.SETCURRENTKEY("Document No.");
+          CustLedgEntry.SETRANGE("Document Type","Applies-to Doc. Type");
+          CustLedgEntry.SETRANGE("Document No.","Applies-to Doc. No.");
+          IF NOT CustLedgEntry.FINDFIRST THEN
+            EXIT;
+        END;
+
+        IF Currency.READPERMISSION THEN
+          IF Currency.GET("Currency Code") THEN
+            Currency.InitRoundingPrecision;
+        // Get standard Payment Terms
+        IF NOT Cust.GET(CustLedgEntry."Customer No.") THEN;
+
+        // Calculate Days for Age, Payment Discount
+        IF "Posting Date" > 0D THEN BEGIN
+          IF CustLedgEntry."Posting Date" > 0D THEN
+            AgeDays := "Posting Date" - CustLedgEntry."Posting Date";
+          IF CustLedgEntry."Pmt. Discount Date" > 0D THEN
+            PaymDiscDays := CustLedgEntry."Pmt. Discount Date" - "Posting Date";
+          IF CustLedgEntry."Due Date" > 0D THEN
+            DueDays := CustLedgEntry."Due Date" - "Posting Date";
+        END;
+
+        CustLedgEntry.CALCFIELDS("Remaining Amount","Remaining Amt. (LCY)");
+        OeRemainAmountFC := -CustLedgEntry."Remaining Amount";
+        PmtDiscount := -CustLedgEntry."Remaining Pmt. Disc. Possible";
+        PmtDiscount :=
+          ExchRate.ExchangeAmtFCYToFCY("Posting Date",CustLedgEntry."Currency Code",
+            "Currency Code",-CustLedgEntry."Remaining Pmt. Disc. Possible");
+        PmtDiscount := ROUND(PmtDiscount,Currency."Amount Rounding Precision");
+
+        // calculate FC-amount of open entries and remaining amount
+        IF CustLedgEntry."Currency Code" <> "Currency Code" THEN BEGIN
+          OeRemainAmountFC :=
+            ExchRate.ExchangeAmtLCYToFCY(
+            "Posting Date","Currency Code",-CustLedgEntry."Remaining Amt. (LCY)","Currency Factor");
+          OeRemainAmountFC := ROUND(OeRemainAmountFC,Currency."Amount Rounding Precision");
+        END;
+
+        IF (CustLedgEntry."Pmt. Discount Date" >= "Posting Date") OR
+           ((CustLedgEntry."Pmt. Disc. Tolerance Date" >= "Posting Date") AND
+           (CustLedgEntry."Accepted Pmt. Disc. Tolerance"))
+        THEN BEGIN
+          PaymDiscDeductAmount := -CustLedgEntry."Remaining Pmt. Disc. Possible";
+          IF CustLedgEntry."Currency Code" <> "Currency Code" THEN
+            PaymDiscDeductAmount :=
+              ExchRate.ExchangeAmtFCYToFCY(
+                "Posting Date",CustLedgEntry."Currency Code","Currency Code",PaymDiscDeductAmount);
+        END;
+        IF "ID Applied-Entry" <> 0 THEN
+          PaymDiscDeductAmount := "Posting Payment Discount Amt.";
+        PaymDiscDeductAmount := ROUND(PaymDiscDeductAmount,Currency."Amount Rounding Precision");
+
+        AcceptedPaymentTol := -CustLedgEntry."Accepted Payment Tolerance";
+        IF CustLedgEntry."Currency Code" <> "Currency Code" THEN
+          AcceptedPaymentTol :=
+            ExchRate.ExchangeAmtFCYToFCY(
+              "Posting Date",CustLedgEntry."Currency Code","Currency Code",AcceptedPaymentTol);
+        AcceptedPaymentTol := ROUND(AcceptedPaymentTol,Currency."Amount Rounding Precision");
+
+        RemainAfterPayment := OeRemainAmountFC - Amount - PaymDiscDeductAmount -
+          AcceptedPaymentTol;
+
+        RemainAfterPaymentVisible := TRUE;
+        IF ("Currency Code" <> CustLedgEntry."Currency Code") AND
+           (("Currency Code" <> '') AND (CustLedgEntry."Currency Code" <> ''))
+        THEN BEGIN
+          RemainAfterPaymentVisible := FALSE;
+          EXIT;
+        END;
+
+        PaymentTermscode := Cust."Payment Terms Code";
+        PostingDate := CustLedgEntry."Posting Date";
+        DueDate := CustLedgEntry."Due Date";
+        DiscountDate := CustLedgEntry."Pmt. Discount Date";
+
+      END;
+    END;
+
+    LOCAL PROCEDURE PmtDiscOnAfterValidate@5157804();
+    BEGIN
+      // gbedv EA -------------------------------------------------- BEGIN
+      TESTFIELD("ID Applied-Entry");
+      VALIDATE("Posting Payment Discount Amt.",ROUND(("Posting Payment Discount Amt." + Amount) * PmtDiscPercent / 100));
+      UpdateInfoBox;
+      // gbedv EA -------------------------------------------------- END
+    END;
+
+    LOCAL PROCEDURE PostingPaymentDiscountOnAfterValidate@5157805();
+    BEGIN
+      // gbedv EA -------------------------------------------------- BEGIN
+      PmtDiscPercent := 0;
+      IF "Posting Payment Discount Amt." + Amount <> 0 THEN
+        PmtDiscPercent := ROUND(ABS("Posting Payment Discount Amt." * 100 / ("Posting Payment Discount Amt." + Amount)));
+      UpdateInfoBox;
+      // gbedv EA -------------------------------------------------- END
+    END;
+
+    LOCAL PROCEDURE CurrentJnlBatchNameOnAfterValidate@5157806();
+    BEGIN
+      CurrPage.SAVERECORD;
+      GenJnlManagement.SetName(CurrentJnlBatchName,Rec);
+      CurrPage.UPDATE(FALSE);
+    END;
+
+    BEGIN
+    {
+      -----------------------------------------------------
+      (c) gbedv, OPplus, All rights reserved
+
+      No.  Date       changed
+      -----------------------------------------------------
+      PMT  01.11.08   OPplus Payment
+                      - Object created
+      -----------------------------------------------------
+    }
+    END.
+  }
+}
+

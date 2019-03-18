@@ -1,0 +1,190 @@
+﻿OBJECT Report 5079410 Select Item Printjob
+{
+  OBJECT-PROPERTIES
+  {
+    Date=12.04.15;
+    Time=12:00:00;
+    Version List=FN7.05;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Auswahl Artikel für Druckauftrag;
+               ENU=Select Item Printjob];
+    ProcessingOnly=Yes;
+    OnInitReport=BEGIN
+                   QtyOption_G := QtyOption_G::Vorgabemenge; //BEDAV LT 24.03.15
+                 END;
+
+    OnPreReport=VAR
+                  CreatePrintjob_LC@1140000 : Codeunit 5079245;
+                BEGIN
+                  CLEAR(CreatePrintjob_LC);
+                  CreatePrintjob_LC.InsertItemToPrintjob(Printjob_GT,Item_G,Location_G,ColourFilter_G,SizeRunFilter_G,SizeFilter_G,QtyOption_G,
+                                                         DefaultQty_G);
+                END;
+
+  }
+  DATASET
+  {
+  }
+  REQUESTPAGE
+  {
+    PROPERTIES
+    {
+      OnInit=BEGIN
+               DefaultQtyVisible := TRUE;
+             END;
+
+      OnOpenPage=BEGIN
+                   DefaultQty_G := 1;   //BEDAV LT 24.03.15 initial 1 statt 0
+                   IF QtyOption_G = QtyOption_G::Bestand THEN
+                     DefaultQtyVisible := FALSE
+                   ELSE
+                     DefaultQtyVisible := TRUE;
+                 END;
+
+    }
+    CONTROLS
+    {
+      { 1900000001;0;Container;
+                  ContainerType=ContentArea }
+
+      { 1900000002;1;Group  ;
+                  CaptionML=[DEU=Optionen;
+                             ENU=Options] }
+
+      { 1140000;2;Field     ;
+                  CaptionML=[DEU=Artikelnr.;
+                             ENU=Itemno.];
+                  SourceExpr=Item_G;
+                  OnLookup=VAR
+                             Item_LT@1140000 : Record 27;
+                           BEGIN
+                             Item_G := '';
+                             Item_LT.RESET;
+                             IF PAGE.RUNMODAL(0,Item_LT) = ACTION::LookupOK THEN
+                               Item_G := Item_LT."No.";
+                           END;
+                            }
+
+      { 1140004;2;Field     ;
+                  CaptionML=[DEU=Farbfilter;
+                             ENU=Colourfilter];
+                  SourceExpr=ColourFilter_G;
+                  OnLookup=VAR
+                             ColAss_LT@1140000 : Record 5079216;
+                           BEGIN
+                             ColourFilter_G := '';
+                             ColAss_LT.RESET;
+                             ColAss_LT.SETRANGE("Item No.",Item_G);
+                             IF PAGE.RUNMODAL(0,ColAss_LT) = ACTION::LookupOK THEN
+                               ColourFilter_G := ColAss_LT."Colour Code";
+                           END;
+                            }
+
+      { 1140006;2;Field     ;
+                  CaptionML=[DEU=Größengangfilter;
+                             ENU=Size Run Filter];
+                  SourceExpr=SizeRunFilter_G;
+                  OnLookup=VAR
+                             SizeRunsAss_LT@1140000 : Record 5079206;
+                           BEGIN
+                             SizeRunFilter_G := '';
+                             SizeRunsAss_LT.RESET;
+                             SizeRunsAss_LT.SETRANGE("Item No.",Item_G);
+                             IF PAGE.RUNMODAL(0,SizeRunsAss_LT) = ACTION::LookupOK THEN
+                               SizeRunFilter_G := SizeRunsAss_LT."Size Run";
+                           END;
+                            }
+
+      { 1140008;2;Field     ;
+                  CaptionML=[DEU=Größenfilter;
+                             ENU=Size Filter];
+                  SourceExpr=SizeFilter_G;
+                  OnLookup=VAR
+                             SizesAss_LT@1140000 : Record 5079208;
+                           BEGIN
+                             SizeFilter_G := '';
+                             SizesAss_LT.RESET;
+                             SizesAss_LT.SETRANGE("Size Run",SizeRunFilter_G);
+                             IF PAGE.RUNMODAL(0,SizesAss_LT) = ACTION::LookupOK THEN
+                               SizeFilter_G := SizesAss_LT.Size;
+                           END;
+                            }
+
+      { 1140002;2;Field     ;
+                  CaptionML=[DEU=Lagerort;
+                             ENU=Location];
+                  SourceExpr=Location_G;
+                  OnLookup=VAR
+                             Location_LT@1140000 : Record 14;
+                           BEGIN
+                             Location_G := '';
+                             Location_LT.RESET;
+                             IF PAGE.RUNMODAL(0,Location_LT) = ACTION::LookupOK THEN
+                               Location_G := Location_LT.Code;
+                           END;
+                            }
+
+      { 1140010;2;Field     ;
+                  Name=Qty;
+                  CaptionML=[DEU=Menge;
+                             ENU=Quantity];
+                  SourceExpr=QtyOption_G;
+                  OnValidate=BEGIN
+                               QtyOptionGOnAfterValidate;
+                             END;
+                              }
+
+      { 1140012;2;Field     ;
+                  Name=DefaultQty;
+                  CaptionML=[DEU=Vorgabemenge;
+                             ENU=Default Quantity];
+                  SourceExpr=DefaultQty_G;
+                  MinValue=0;
+                  Visible=DefaultQtyVisible }
+
+    }
+  }
+  LABELS
+  {
+  }
+  CODE
+  {
+    VAR
+      Item_G@1140000 : Code[20];
+      Location_G@1140001 : Code[10];
+      Printjob_GT@1140002 : Record 5079320;
+      ColourFilter_G@1140003 : Code[50];
+      SizeRunFilter_G@1140004 : Code[10];
+      SizeFilter_G@1140005 : Code[10];
+      QtyOption_G@1140006 : 'Bestand,Vorgabemenge';
+      DefaultQty_G@1140007 : Integer;
+      DefaultQtyVisible@19069346 : Boolean INDATASET;
+
+    PROCEDURE SetPrintjob@1140000(Printjob_PT@1140000 : Record 5079320);
+    BEGIN
+      Printjob_GT := Printjob_PT;
+    END;
+
+    LOCAL PROCEDURE QtyOptionGOnAfterValidate@19010961();
+    BEGIN
+      DefaultQty_G := 0;
+      IF QtyOption_G = QtyOption_G::Bestand THEN
+        DefaultQtyVisible := FALSE
+      ELSE
+        DefaultQtyVisible := TRUE;
+    END;
+
+    BEGIN
+    {
+      BEDAV LT 24.03.15 Vorgabemenge auf 1 belegen
+      BEDAV LT 24.03.15 OnInitReport Option initial auf Vorgabemenge
+    }
+    END.
+  }
+  RDLDATA
+  {
+  }
+}
+

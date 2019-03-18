@@ -1,0 +1,66 @@
+﻿OBJECT Query 5407672 Package Line per Item Variant
+{
+  OBJECT-PROPERTIES
+  {
+    Date=01.05.16;
+    Time=12:00:00;
+    Version List=FN9.02,MDE;
+  }
+  PROPERTIES
+  {
+  }
+  ELEMENTS
+  {
+    { 5079200; ;DataItem;                    ;
+               DataItemTable=Table5079416 }
+
+    { 5079201;1;Filter  ;Document_No_Filter  ;
+               DataSource=Document No. }
+
+    { 5079215;1;Filter  ;Shipment_No_Filter  ;
+               DataSource=Shipment No. }
+
+    { 5079211;1;Filter  ;Item_No_Filter      ;
+               DataSource=Item No. }
+
+    { 5079212;1;Filter  ;Variant_Code_Filter ;
+               DataSource=Variant Code }
+
+    { 5079202;1;Column  ;                    ;
+               DataSource=Document No. }
+
+    { 5079214;1;Column  ;                    ;
+               DataSource=Shipment No. }
+
+    { 5079203;1;Column  ;                    ;
+               DataSource=Item No. }
+
+    { 5079209;1;Column  ;                    ;
+               DataSource=Item No. 2 }
+
+    { 5079204;1;Column  ;                    ;
+               DataSource=Variant Code }
+
+    { 5079205;1;Column  ;                    ;
+               DataSource=Colour }
+
+    { 5079206;1;Column  ;                    ;
+               DataSource=Size Run }
+
+    { 5079207;1;Column  ;                    ;
+               DataSource=Size }
+
+    { 5079208;1;Column  ;                    ;
+               DataSource=Quantity;
+               MethodType=Totals;
+               Method=Sum }
+
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+}
+

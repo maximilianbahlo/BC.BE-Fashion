@@ -4,7 +4,7 @@
   {
     Date=04.08.17;
     Time=12:00:00;
-    Version List=NAVW110.00.00.17972,NAVDACH10.00.00.17972;
+    Version List=NAVW110.00.00.17972,NAVDACH10.00.00.17972,OPP10.00,FN7.02,IC;
   }
   PROPERTIES
   {
@@ -208,6 +208,87 @@
                                                    CaptionML=[DEU=Anlagenposten Lfd. Nr.;
                                                               ENU=FA Entry No.];
                                                    BlankZero=Yes }
+    { 5157802;;Pmt. Import Entry No.;Integer      ;CaptionML=[DEU=Imp. Zahlungsbeleg;
+                                                              ENU=Pmt. Import Entry No.];
+                                                   Description=EA;
+                                                   Editable=No }
+    { 5157803;;Orig. Currency Code ;Code10        ;CaptionML=[DEU=Urspr. Währungscode;
+                                                              ENU=Orig. Currency Code];
+                                                   Description=EA;
+                                                   Editable=No }
+    { 5157804;;Original Amount (FCY);Decimal      ;CaptionML=[DEU=Ursprungsbetrag (FW);
+                                                              ENU=Original Amount (FCY)];
+                                                   Description=EA;
+                                                   Editable=No }
+    { 5157805;;Posted at           ;Date          ;CaptionML=[DEU=Gebucht am;
+                                                              ENU=Posted on];
+                                                   Description=EA }
+    { 5157806;;Applying Entry      ;Boolean       ;CaptionML=[DEU=Ausgleichsposten;
+                                                              ENU=Applying Entry];
+                                                   Description=GLOE }
+    { 5157807;;Amount to Apply     ;Decimal       ;CaptionML=[DEU=Ausgleichsbetrag;
+                                                              ENU=Amount to Apply];
+                                                   Description=GLOE }
+    { 5157852;;Date Filter         ;Date          ;FieldClass=FlowFilter;
+                                                   CaptionML=[DEU=Datumsfilter;
+                                                              ENU=Date Filter];
+                                                   Description=GLOE }
+    { 5157853;;Remaining Amount    ;Decimal       ;FieldClass=FlowField;
+                                                   CalcFormula=Sum("Detailed Gen. Ledg. Entry".Amount WHERE (Gen. Ledger Entry No.=FIELD(Entry No.),
+                                                                                                             Posting Date=FIELD(Date Filter)));
+                                                   CaptionML=[DEU=Restbetrag;
+                                                              ENU=Remaining Amount];
+                                                   Description=GLOE;
+                                                   Editable=No;
+                                                   AutoFormatType=1 }
+    { 5157854;;Applies-to Doc. Type;Option        ;CaptionML=[DEU=Ausgleich-mit Belegart;
+                                                              ENU=Applies-to Doc. Type];
+                                                   OptionCaptionML=[DEU=" ,Zahlung,Rechnung,Gutschrift,Zinsrechnung,Mahnung,Erstattung";
+                                                                    ENU=" ,Payment,Invoice,Credit Memo,Finance Charge Memo,Reminder,Refund"];
+                                                   OptionString=[ ,Payment,Invoice,Credit Memo,Finance Charge Memo,Reminder,Refund];
+                                                   Description=GLOE }
+    { 5157855;;Applies-to Doc. No. ;Code20        ;CaptionML=[DEU=Ausgleich-mit Belegnr.;
+                                                              ENU=Applies-to Doc. No.];
+                                                   Description=GLOE }
+    { 5157856;;Open                ;Boolean       ;CaptionML=[DEU=Offen;
+                                                              ENU=Open];
+                                                   Description=GLOE }
+    { 5157857;;Closed by Entry No. ;Integer       ;TableRelation="G/L Entry";
+                                                   CaptionML=[DEU=Geschlossen von Lfd. Nr.;
+                                                              ENU=Closed by Entry No.];
+                                                   Description=GLOE }
+    { 5157858;;Closed at Date      ;Date          ;CaptionML=[DEU=Geschlossen am;
+                                                              ENU=Closed at Date];
+                                                   Description=GLOE }
+    { 5157859;;Closed by Amount    ;Decimal       ;CaptionML=[DEU=Geschlossen mit Betrag;
+                                                              ENU=Closed by Amount];
+                                                   Description=GLOE;
+                                                   AutoFormatType=1 }
+    { 5157860;;Applies-to ID       ;Code50        ;OnValidate=BEGIN
+                                                                TESTFIELD(Open,TRUE);
+                                                              END;
+
+                                                   CaptionML=[DEU=Ausgleichs ID;
+                                                              ENU=Applies-to ID];
+                                                   Description=GLOE }
+    { 5157861;;Positive            ;Boolean       ;CaptionML=[DEU=Positiv;
+                                                              ENU=Positive];
+                                                   Description=GLOE }
+    { 5157862;;Entry Comment       ;Boolean       ;FieldClass=FlowField;
+                                                   CalcFormula=Exist("Ledger Entry Comment Line" WHERE (Table Name=CONST(G/L Account),
+                                                                                                        No.=FIELD(G/L Account No.),
+                                                                                                        Entry No.=FIELD(Entry No.)));
+                                                   CaptionML=[DEU=Postenbemerkung;
+                                                              ENU=Entry Comment];
+                                                   Description=VAL;
+                                                   Editable=No }
+    { 5157882;;Invoice Entrance Date;Date         ;CaptionML=[DEU=Belegeingangsdatum;
+                                                              ENU=Document Entrance Date];
+                                                   Description=TAX }
+    { 5232600;;IC Transaction No.  ;Integer       ;CaptionML=[DEU=IC Transaktionsnr.;
+                                                              ENU=IC Transaction No.];
+                                                   Description=FN IC;
+                                                   Editable=No }
   }
   KEYS
   {
@@ -225,6 +306,12 @@
     {    ;G/L Account No.,Job No.,Posting Date    ;SumIndexFields=Amount }
     {    ;Posting Date,G/L Account No.,Dimension Set ID;
                                                    SumIndexFields=Amount }
+    {    ;G/L Account No.,Applies-to ID,Open,Positive;
+                                                   KeyGroups=GLOE }
+    {    ;Document No.,Document Type,G/L Account No.;
+                                                   KeyGroups=GLOE }
+    {    ;Closed by Entry No.                     ;KeyGroups=GLOE }
+    {    ;G/L Account No.,Open,Posting Date       ;KeyGroups=GLOE }
   }
   FIELDGROUPS
   {
@@ -400,6 +487,23 @@
     END;
 
     BEGIN
+    {
+      -----------------------------------------------------
+      (c) gbedv, OPplus, All rights reserved
+
+      No.  Date       changed
+      -----------------------------------------------------
+      EA   01.11.08   Extended Application
+                      - New Field added
+      GLOE 01.11.08   Gen. Ledger Open Entries
+                      - New Fields added
+                      - New Keys added
+      VAL  01.11.08   Views and Lists
+                      - New Field added
+      TAX  01.11.08   Tax and Balance
+                      - New Field added
+      -----------------------------------------------------
+    }
     END.
   }
 }

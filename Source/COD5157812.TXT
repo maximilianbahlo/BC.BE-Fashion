@@ -1,0 +1,1222 @@
+﻿OBJECT Codeunit 5157812 OPplus DimensionTools
+{
+  OBJECT-PROPERTIES
+  {
+    Date=24.11.17;
+    Time=12:00:00;
+    Version List=OPP11.00;
+  }
+  PROPERTIES
+  {
+    Permissions=TableData 15=r,
+                TableData 17=rim,
+                TableData 21=rm,
+                TableData 25=rm,
+                TableData 254=rim,
+                TableData 271=rm,
+                TableData 275=rim,
+                TableData 276=rim,
+                TableData 287=rim,
+                TableData 288=rim,
+                TableData 379=rimd,
+                TableData 383=r,
+                TableData 5157809=rm;
+    OnRun=BEGIN
+          END;
+
+  }
+  CODE
+  {
+    VAR
+      OPPSetup@5157814 : Record 5157802;
+      GLSetup@5157813 : Record 98;
+      GenJnlLine@5157812 : Record 81;
+      OPplusLicInfo@5157808 : Codeunit 5158000;
+      OPPSetupRead@5157805 : Boolean;
+      CalledByProcess@5157803 : ',UnapplyEntries';
+
+    PROCEDURE GET_OPPSetup@5157815();
+    BEGIN
+      IF OPPSetupRead THEN
+        EXIT;
+      IF NOT OPPSetupRead THEN BEGIN
+        OPPSetup.GET;
+        GLSetup.GET;
+      END;
+      OPPSetupRead := TRUE;
+    END;
+
+    PROCEDURE UpdateVATEntry@5157809(VAR VATEntry@5157802 : Record 254;GenJnlLine@5157803 : Record 81);
+    BEGIN
+      VATEntry."Global Dimension 1 Code" := GenJnlLine."Shortcut Dimension 1 Code";
+      VATEntry."Global Dimension 2 Code" := GenJnlLine."Shortcut Dimension 2 Code";
+      VATEntry."Dimension Set ID" := GenJnlLine."Dimension Set ID";
+    END;
+
+    PROCEDURE UpdateNewVATEntry@5157802(VAR NewVATEntry@5157802 : Record 254;VATEntry@5157803 : Record 254);
+    BEGIN
+      NewVATEntry."Global Dimension 1 Code" := VATEntry."Global Dimension 1 Code";
+      NewVATEntry."Global Dimension 2 Code" := VATEntry."Global Dimension 2 Code";
+      NewVATEntry."Dimension Set ID" := VATEntry."Dimension Set ID";
+    END;
+
+    PROCEDURE UpdateDtldCVBuffer@5157803(VAR DtldCVLedgEntryBuf@5157802 : Record 383;VATEntry2@5157803 : Record 254);
+    BEGIN
+      DtldCVLedgEntryBuf."VAT Entry Global Dim. 1" := VATEntry2."Global Dimension 1 Code";
+      DtldCVLedgEntryBuf."VAT Entry Global Dim. 2" := VATEntry2."Global Dimension 2 Code";
+      DtldCVLedgEntryBuf."VAT Entry No." := VATEntry2."Entry No.";
+      DtldCVLedgEntryBuf."Dimension Set ID" := VATEntry2."Dimension Set ID";
+    END;
+
+    PROCEDURE UpdateNewDtldCustLedgEntry@5157806(VAR NewDtldCustLedgEntry@5157802 : Record 379;DtldCustLedgEntry2@5157803 : Record 379);
+    BEGIN
+      NewDtldCustLedgEntry."VAT Entry Global Dim. 1" := DtldCustLedgEntry2."VAT Entry Global Dim. 1";
+      NewDtldCustLedgEntry."VAT Entry Global Dim. 2" := DtldCustLedgEntry2."VAT Entry Global Dim. 2";
+      NewDtldCustLedgEntry."VAT Entry No." := DtldCustLedgEntry2."VAT Entry No.";
+      NewDtldCustLedgEntry."Dimension Set ID" := DtldCustLedgEntry2."Dimension Set ID";
+    END;
+
+    PROCEDURE UpdateNewDtldVendLedgEntry@5157807(VAR NewDtldVendLedgEntry@5157802 : Record 380;DtldVendLedgEntry2@5157803 : Record 380);
+    BEGIN
+      NewDtldVendLedgEntry."VAT Entry Global Dim. 1" := DtldVendLedgEntry2."VAT Entry Global Dim. 1";
+      NewDtldVendLedgEntry."VAT Entry Global Dim. 2" := DtldVendLedgEntry2."VAT Entry Global Dim. 2";
+      NewDtldVendLedgEntry."VAT Entry No." := DtldVendLedgEntry2."VAT Entry No.";
+      NewDtldVendLedgEntry."Dimension Set ID" := DtldVendLedgEntry2."Dimension Set ID";
+    END;
+
+    LOCAL PROCEDURE UpdateLedgEntryDimToJnlLineDim@5157808();
+    BEGIN
+      // not used for NAV > 2009
+    END;
+
+    PROCEDURE DimCheckSystemEntry@5157804(GLAcc@5157805 : Record 15;VAR GLEntry@5157802 : Record 17;GenJnlLine2@5157807 : Record 81;VAR TempGLEntryUpdate@5157808 : TEMPORARY Record 17);
+    VAR
+      DefDim@5157803 : Record 352;
+      JnlDimSetEntry@5157804 : Record 480;
+    BEGIN
+      // gbedv DC -------------------------------------------------- BEGIN
+      GET_OPPSetup;
+      IF GLAcc."Dim. for System Entries" = GLAcc."Dim. for System Entries"::"Gen. Jnl. Line (Always)" THEN
+        EXIT;
+
+      DefDim.RESET;
+      DefDim.SETCURRENTKEY("Table ID","No.","Dimension Code");
+      DefDim.SETRANGE("Table ID",DATABASE::"G/L Account");
+      DefDim.SETRANGE("No.",GLAcc."No.");
+      DefDim.SETFILTER("Dimension Value Code",'<>%1','');
+
+      JnlDimSetEntry.RESET;
+      JnlDimSetEntry.SETRANGE("Dimension Set ID",GenJnlLine2."Dimension Set ID");
+
+      IF DefDim.FINDSET(FALSE,FALSE) THEN
+        REPEAT
+          JnlDimSetEntry.SETRANGE("Dimension Code",DefDim."Dimension Code");
+          IF JnlDimSetEntry.FINDFIRST THEN BEGIN
+            IF GLAcc."Dim. for System Entries" = GLAcc."Dim. for System Entries"::"G/L Account (Always)"
+            THEN BEGIN
+              IF DefDim."Dimension Value Code" <> JnlDimSetEntry."Dimension Value Code" THEN BEGIN
+                TempGLEntryUpdate := GLEntry;
+                TempGLEntryUpdate."Transaction No." := 0;
+                IF TempGLEntryUpdate.INSERT THEN
+                  EXIT;
+              END;
+            END;
+          END ELSE BEGIN
+            TempGLEntryUpdate := GLEntry;
+            TempGLEntryUpdate."Transaction No." := 0;
+            IF TempGLEntryUpdate.INSERT THEN
+              EXIT;
+          END;
+        UNTIL DefDim.NEXT = 0;
+      // gbedv DC -------------------------------------------------- END
+    END;
+
+    PROCEDURE DimCheckVATEntry@5157829(GLAccNo@5157805 : Code[20];GLEntryNo@5157802 : Integer;GenJnlLine2@5157807 : Record 81;VAR TempGLEntryUpdate@5157808 : TEMPORARY Record 17;VATEntryNo@5157809 : Integer);
+    BEGIN
+      // gbedv DC -------------------------------------------------- BEGIN
+      GET_OPPSetup;
+
+      IF TempGLEntryUpdate.GET(GLEntryNo) THEN BEGIN
+        TempGLEntryUpdate."G/L Account No." := GLAccNo;
+        TempGLEntryUpdate."Transaction No." := VATEntryNo;
+        TempGLEntryUpdate.MODIFY;
+      END ELSE BEGIN
+        TempGLEntryUpdate.INIT;
+        TempGLEntryUpdate."Entry No." := GLEntryNo;
+        TempGLEntryUpdate."G/L Account No." := GLAccNo;
+        TempGLEntryUpdate."Transaction No." := VATEntryNo;
+        TempGLEntryUpdate.INSERT;
+      END;
+      // gbedv DC -------------------------------------------------- END
+    END;
+
+    PROCEDURE DimensionUpdate@5157805(VAR GLEntryJnlDim@5157803 : Record 17;VAR GLEntryPmtCorr@5157802 : Record 17;VAR GLEntry@5157805 : Record 17;GenJnlLine2@5157809 : Record 81);
+    VAR
+      GLAcc@5157810 : Record 15;
+      VatEntry2@5157816 : Record 254;
+      DefDim@5157808 : Record 352;
+      TempDimBuf1@5157804 : TEMPORARY Record 360;
+      LedgDimSetEntry@5157806 : Record 480;
+      JnlDimSetEntry@5157815 : Record 480;
+      VATDimSetEntry@5157812 : Record 480;
+      DimMgt@5157807 : Codeunit 408;
+      TableID@5157813 : ARRAY [10] OF Integer;
+      AccNo@5157811 : ARRAY [10] OF Code[20];
+      Text001@5157814 : TextConst 'DEU=Eine im %1 %2, %3, %4 verwendete Dimension hat einen Fehler bei Konto %6 hervorgerufen. %5;ENU=A dimension used in %1 %2, %3, %4 has caused an error for account no. %6. %5';
+    BEGIN
+      // gbedv DC -------------------------------------------------- BEGIN
+      GET_OPPSetup;
+
+      // Update all System Entries
+      GLAcc.GET(GLEntry."G/L Account No.");
+      IF (GLEntryPmtCorr."Transaction No." = 0) THEN BEGIN
+        DefDim.RESET;
+        DefDim.SETCURRENTKEY("Table ID","No.","Dimension Code");
+        DefDim.SETRANGE("Table ID",DATABASE::"G/L Account");
+        DefDim.SETRANGE("No.",GLEntry."G/L Account No.");
+        DefDim.SETFILTER("Dimension Value Code",'<>%1','');
+
+        LedgDimSetEntry.RESET;
+        LedgDimSetEntry.SETRANGE("Dimension Set ID",GLEntry."Dimension Set ID");
+
+        TempDimBuf1.RESET;
+        TempDimBuf1.DELETEALL;
+
+        IF LedgDimSetEntry.FINDSET THEN
+          REPEAT
+            TempDimBuf1.INIT;
+            TempDimBuf1."Table ID" := DATABASE::"Dimension Buffer";
+            TempDimBuf1."Entry No." := 0;
+            TempDimBuf1."Dimension Code" := LedgDimSetEntry."Dimension Code";
+            TempDimBuf1."Dimension Value Code" := LedgDimSetEntry."Dimension Value Code";
+            TempDimBuf1.INSERT;
+          UNTIL LedgDimSetEntry.NEXT = 0;
+
+        IF DefDim.FINDSET(FALSE,FALSE) THEN
+          REPEAT
+            IF TempDimBuf1.GET(DATABASE::"Dimension Buffer",0,DefDim."Dimension Code")
+            THEN BEGIN
+              IF GLAcc."Dim. for System Entries" = GLAcc."Dim. for System Entries"::"G/L Account (Always)"
+              THEN BEGIN
+                IF DefDim."Dimension Value Code" <> TempDimBuf1."Dimension Value Code" THEN BEGIN
+                  TempDimBuf1."Dimension Value Code" := DefDim."Dimension Value Code";
+                  TempDimBuf1.MODIFY;
+                END;
+                IF DefDim."Dimension Code" = GLSetup."Global Dimension 1 Code" THEN
+                  GLEntry."Global Dimension 1 Code" := DefDim."Dimension Value Code";
+                IF DefDim."Dimension Code" = GLSetup."Global Dimension 2 Code" THEN
+                  GLEntry."Global Dimension 2 Code" := DefDim."Dimension Value Code";
+              END;
+            END ELSE BEGIN
+              TempDimBuf1.INIT;
+              TempDimBuf1."Table ID" := DATABASE::"Dimension Buffer";
+              TempDimBuf1."Entry No." := 0;
+              TempDimBuf1."Dimension Code" := DefDim."Dimension Code";
+              TempDimBuf1."Dimension Value Code" := DefDim."Dimension Value Code";
+              IF TempDimBuf1.INSERT THEN;
+              IF DefDim."Dimension Code" = GLSetup."Global Dimension 1 Code" THEN
+                GLEntry."Global Dimension 1 Code" := DefDim."Dimension Value Code";
+              IF DefDim."Dimension Code" = GLSetup."Global Dimension 2 Code" THEN
+                GLEntry."Global Dimension 2 Code" := DefDim."Dimension Value Code";
+            END;
+          UNTIL DefDim.NEXT = 0;
+
+        GLEntry."Dimension Set ID" := DimMgt.CreateDimSetIDFromDimBuf(TempDimBuf1);
+      END;
+
+      // Update Dimensions for VAT Entries from Pmt. Discount
+      IF (GLEntryPmtCorr."Transaction No." <> 0) THEN BEGIN
+        VatEntry2.GET(GLEntryPmtCorr."Transaction No.");
+        IF OPPSetup."Dim. for Pmt. Disc. Corr." IN [
+           OPPSetup."Dim. for Pmt. Disc. Corr."::"G/L Account (if empty VAT Entry)",
+           OPPSetup."Dim. for Pmt. Disc. Corr."::"Not Empty Gen. Jnl. Line",
+           OPPSetup."Dim. for Pmt. Disc. Corr."::"Gen. Jnl. Line (if empty VAT Entry)"]
+        THEN BEGIN
+
+          IF OPPSetup."Dim. for Pmt. Disc. Corr." = OPPSetup."Dim. for Pmt. Disc. Corr."::"G/L Account (if empty VAT Entry)" THEN BEGIN
+            GLEntry."Global Dimension 1 Code" := VatEntry2."Global Dimension 1 Code";
+            GLEntry."Global Dimension 2 Code" := VatEntry2."Global Dimension 2 Code";
+            GLEntry."Dimension Set ID" := VatEntry2."Dimension Set ID";
+          END;
+
+          VATDimSetEntry.RESET;
+          VATDimSetEntry.SETRANGE("Dimension Set ID",VatEntry2."Dimension Set ID");
+
+          LedgDimSetEntry.RESET;
+          LedgDimSetEntry.SETRANGE("Dimension Set ID",GLEntry."Dimension Set ID");
+
+          TempDimBuf1.RESET;
+          TempDimBuf1.DELETEALL;
+
+          IF LedgDimSetEntry.FINDSET THEN
+            REPEAT
+              TempDimBuf1.INIT;
+              TempDimBuf1."Table ID" := DATABASE::"Dimension Buffer";
+              TempDimBuf1."Entry No." := 0;
+              TempDimBuf1."Dimension Code" := LedgDimSetEntry."Dimension Code";
+              TempDimBuf1."Dimension Value Code" := LedgDimSetEntry."Dimension Value Code";
+              TempDimBuf1.INSERT;
+            UNTIL LedgDimSetEntry.NEXT = 0;
+
+          IF VATDimSetEntry.FINDSET(FALSE,FALSE) THEN
+            REPEAT
+              IF TempDimBuf1.GET(DATABASE::"Dimension Buffer",0,VATDimSetEntry."Dimension Code")
+              THEN BEGIN
+                IF VATDimSetEntry."Dimension Value Code" <> TempDimBuf1."Dimension Value Code" THEN BEGIN
+                  TempDimBuf1."Dimension Value Code" := VATDimSetEntry."Dimension Value Code";
+                  TempDimBuf1.MODIFY;
+                  IF VATDimSetEntry."Dimension Code" = GLSetup."Global Dimension 1 Code" THEN
+                    GLEntry."Global Dimension 1 Code" := VATDimSetEntry."Dimension Value Code";
+                  IF VATDimSetEntry."Dimension Code" = GLSetup."Global Dimension 2 Code" THEN
+                    GLEntry."Global Dimension 2 Code" := VATDimSetEntry."Dimension Value Code";
+                END;
+              END ELSE BEGIN
+                TempDimBuf1.INIT;
+                TempDimBuf1."Table ID" := DATABASE::"Dimension Buffer";
+                TempDimBuf1."Entry No." := 0;
+                TempDimBuf1."Dimension Code" := VATDimSetEntry."Dimension Code";
+                TempDimBuf1."Dimension Value Code" := VATDimSetEntry."Dimension Value Code";
+                IF TempDimBuf1.INSERT THEN;
+                IF VATDimSetEntry."Dimension Code" = GLSetup."Global Dimension 1 Code" THEN
+                  GLEntry."Global Dimension 1 Code" := VATDimSetEntry."Dimension Value Code";
+                IF VATDimSetEntry."Dimension Code" = GLSetup."Global Dimension 2 Code" THEN
+                  GLEntry."Global Dimension 2 Code" := VATDimSetEntry."Dimension Value Code";
+              END;
+            UNTIL VATDimSetEntry.NEXT = 0;
+
+          GLEntry."Dimension Set ID" := DimMgt.CreateDimSetIDFromDimBuf(TempDimBuf1);
+        END;
+
+        IF OPPSetup."Dim. for Pmt. Disc. Corr." = OPPSetup."Dim. for Pmt. Disc. Corr."::"Gen. Jnl. Line (Always)"
+        THEN BEGIN
+          GLEntry."Dimension Set ID" := GenJnlLine2."Dimension Set ID";
+          GLEntry."Global Dimension 1 Code" := GenJnlLine2."Shortcut Dimension 1 Code";
+          GLEntry."Global Dimension 2 Code" := GenJnlLine2."Shortcut Dimension 2 Code";
+        END;
+        IF OPPSetup."Dim. for Pmt. Disc. Corr." = OPPSetup."Dim. for Pmt. Disc. Corr."::"VAT Entries"
+        THEN BEGIN
+          GLEntry."Dimension Set ID" := VatEntry2."Dimension Set ID";
+          GLEntry."Global Dimension 1 Code" := VatEntry2."Global Dimension 1 Code";
+          GLEntry."Global Dimension 2 Code" := VatEntry2."Global Dimension 2 Code";
+        END;
+
+        IF OPPSetup."Dim. for Pmt. Disc. Corr." = OPPSetup."Dim. for Pmt. Disc. Corr."::"G/L Account (Always)" THEN BEGIN
+
+          GLEntry."Global Dimension 1 Code" := '';
+          GLEntry."Global Dimension 2 Code" := '';
+          GLEntry."Dimension Set ID" := 0;
+
+          DefDim.RESET;
+          DefDim.SETCURRENTKEY("Table ID","No.","Dimension Code");
+          DefDim.SETRANGE("Table ID",DATABASE::"G/L Account");
+          DefDim.SETRANGE("No.",GLEntryPmtCorr."G/L Account No.");
+          DefDim.SETFILTER("Dimension Value Code",'<>%1','');
+
+          TempDimBuf1.RESET;
+          TempDimBuf1.DELETEALL;
+
+          IF DefDim.FINDSET(FALSE,FALSE) THEN
+            REPEAT
+              TempDimBuf1.INIT;
+              TempDimBuf1."Table ID" := DATABASE::"Dimension Buffer";
+              TempDimBuf1."Entry No." := 0;
+              TempDimBuf1."Dimension Code" := DefDim."Dimension Code";
+              TempDimBuf1."Dimension Value Code" := DefDim."Dimension Value Code";
+              IF TempDimBuf1.INSERT THEN;
+              IF DefDim."Dimension Code" = GLSetup."Global Dimension 1 Code" THEN
+                GLEntry."Global Dimension 1 Code" := DefDim."Dimension Value Code";
+              IF DefDim."Dimension Code" = GLSetup."Global Dimension 2 Code" THEN
+                GLEntry."Global Dimension 2 Code" := DefDim."Dimension Value Code";
+            UNTIL DefDim.NEXT = 0;
+
+          GLEntry."Dimension Set ID" := DimMgt.CreateDimSetIDFromDimBuf(TempDimBuf1);
+        END;
+
+        IF OPPSetup."Dim. for Pmt. Disc. Corr." = OPPSetup."Dim. for Pmt. Disc. Corr."::"G/L Account (if empty VAT Entry)"
+        THEN BEGIN
+
+          LedgDimSetEntry.RESET;
+          LedgDimSetEntry.SETRANGE("Dimension Set ID",GLEntry."Dimension Set ID");
+
+          TempDimBuf1.RESET;
+          TempDimBuf1.DELETEALL;
+
+          IF LedgDimSetEntry.FINDSET THEN
+            REPEAT
+              TempDimBuf1.INIT;
+              TempDimBuf1."Table ID" := DATABASE::"Dimension Buffer";
+              TempDimBuf1."Entry No." := 0;
+              TempDimBuf1."Dimension Code" := LedgDimSetEntry."Dimension Code";
+              TempDimBuf1."Dimension Value Code" := LedgDimSetEntry."Dimension Value Code";
+              TempDimBuf1.INSERT;
+            UNTIL LedgDimSetEntry.NEXT = 0;
+
+          DefDim.RESET;
+          DefDim.SETCURRENTKEY("Table ID","No.","Dimension Code");
+          DefDim.SETRANGE("Table ID",DATABASE::"G/L Account");
+          DefDim.SETRANGE("No.",GLEntryPmtCorr."G/L Account No.");
+          DefDim.SETFILTER("Dimension Value Code",'<>%1','');
+          IF DefDim.FINDSET(FALSE,FALSE) THEN
+            REPEAT
+              IF NOT TempDimBuf1.GET(DATABASE::"Dimension Buffer",0,DefDim."Dimension Code") THEN BEGIN
+                TempDimBuf1.INIT;
+                TempDimBuf1."Table ID" := DATABASE::"Dimension Buffer";
+                TempDimBuf1."Entry No." := 0;
+                TempDimBuf1."Dimension Code" := DefDim."Dimension Code";
+                TempDimBuf1."Dimension Value Code" := DefDim."Dimension Value Code";
+                IF TempDimBuf1.INSERT THEN;
+                IF DefDim."Dimension Code" = GLSetup."Global Dimension 1 Code" THEN
+                  GLEntry."Global Dimension 1 Code" := DefDim."Dimension Value Code";
+                IF DefDim."Dimension Code" = GLSetup."Global Dimension 2 Code" THEN
+                  GLEntry."Global Dimension 2 Code" := DefDim."Dimension Value Code";
+              END;
+            UNTIL DefDim.NEXT = 0;
+
+          GLEntry."Dimension Set ID" := DimMgt.CreateDimSetIDFromDimBuf(TempDimBuf1);
+
+        END;
+
+        IF OPPSetup."Dim. for Pmt. Disc. Corr." IN [
+           OPPSetup."Dim. for Pmt. Disc. Corr."::"Not Empty Gen. Jnl. Line",
+           OPPSetup."Dim. for Pmt. Disc. Corr."::"Gen. Jnl. Line (if empty VAT Entry)"]
+        THEN BEGIN
+
+          LedgDimSetEntry.RESET;
+          LedgDimSetEntry.SETRANGE("Dimension Set ID",GLEntry."Dimension Set ID");
+
+          TempDimBuf1.RESET;
+          TempDimBuf1.DELETEALL;
+
+          IF LedgDimSetEntry.FINDSET THEN
+            REPEAT
+              TempDimBuf1.INIT;
+              TempDimBuf1."Table ID" := DATABASE::"Dimension Buffer";
+              TempDimBuf1."Entry No." := 0;
+              TempDimBuf1."Dimension Code" := LedgDimSetEntry."Dimension Code";
+              TempDimBuf1."Dimension Value Code" := LedgDimSetEntry."Dimension Value Code";
+              TempDimBuf1.INSERT;
+            UNTIL LedgDimSetEntry.NEXT = 0;
+
+          JnlDimSetEntry.RESET;
+          JnlDimSetEntry.SETRANGE("Dimension Set ID",GenJnlLine2."Dimension Set ID");
+
+          IF JnlDimSetEntry.FINDSET(FALSE,FALSE) THEN
+            REPEAT
+              IF NOT TempDimBuf1.GET(DATABASE::"Dimension Buffer",0,JnlDimSetEntry."Dimension Code") THEN BEGIN
+                TempDimBuf1.INIT;
+                TempDimBuf1."Table ID" := DATABASE::"Dimension Buffer";
+                TempDimBuf1."Entry No." := 0;
+                TempDimBuf1."Dimension Code" := JnlDimSetEntry."Dimension Code";
+                TempDimBuf1."Dimension Value Code" := JnlDimSetEntry."Dimension Value Code";
+                IF TempDimBuf1.INSERT THEN;
+                IF JnlDimSetEntry."Dimension Code" = GLSetup."Global Dimension 1 Code" THEN
+                  GLEntry."Global Dimension 1 Code" := JnlDimSetEntry."Dimension Value Code";
+                IF JnlDimSetEntry."Dimension Code" = GLSetup."Global Dimension 2 Code" THEN
+                  GLEntry."Global Dimension 2 Code" := JnlDimSetEntry."Dimension Value Code";
+              END ELSE BEGIN
+                IF OPPSetup."Dim. for Pmt. Disc. Corr." = OPPSetup."Dim. for Pmt. Disc. Corr."::"Not Empty Gen. Jnl. Line" THEN BEGIN
+                  TempDimBuf1."Dimension Code" := JnlDimSetEntry."Dimension Code";
+                  TempDimBuf1."Dimension Value Code" := JnlDimSetEntry."Dimension Value Code";
+                  TempDimBuf1.MODIFY;
+                  IF JnlDimSetEntry."Dimension Code" = GLSetup."Global Dimension 1 Code" THEN
+                    GLEntry."Global Dimension 1 Code" := JnlDimSetEntry."Dimension Value Code";
+                  IF JnlDimSetEntry."Dimension Code" = GLSetup."Global Dimension 2 Code" THEN
+                    GLEntry."Global Dimension 2 Code" := JnlDimSetEntry."Dimension Value Code";
+                END;
+              END;
+            UNTIL JnlDimSetEntry.NEXT = 0;
+
+          GLEntry."Dimension Set ID" := DimMgt.CreateDimSetIDFromDimBuf(TempDimBuf1);
+        END;
+        IF GLAcc."Dim. for System Entries" = GLAcc."Dim. for System Entries"::"G/L Account (Always)" THEN BEGIN
+          LedgDimSetEntry.RESET;
+          LedgDimSetEntry.SETRANGE("Dimension Set ID",GLEntry."Dimension Set ID");
+
+          TempDimBuf1.RESET;
+          TempDimBuf1.DELETEALL;
+          IF LedgDimSetEntry.FINDSET THEN
+            REPEAT
+              TempDimBuf1.INIT;
+              TempDimBuf1."Table ID" := DATABASE::"Dimension Buffer";
+              TempDimBuf1."Entry No." := 0;
+              TempDimBuf1."Dimension Code" := LedgDimSetEntry."Dimension Code";
+              TempDimBuf1."Dimension Value Code" := LedgDimSetEntry."Dimension Value Code";
+              TempDimBuf1.INSERT;
+            UNTIL LedgDimSetEntry.NEXT = 0;
+
+            DefDim.RESET;
+            DefDim.SETCURRENTKEY("Table ID","No.","Dimension Code");
+            DefDim.SETRANGE("Table ID",DATABASE::"G/L Account");
+            DefDim.SETRANGE("No.",GLEntry."G/L Account No.");
+            IF DefDim.FINDSET THEN
+              REPEAT
+                IF TempDimBuf1.GET(DATABASE::"Dimension Buffer",0,DefDim."Dimension Code") THEN BEGIN
+                  IF DefDim."Dimension Value Code" <> TempDimBuf1."Dimension Value Code" THEN BEGIN
+                    TempDimBuf1."Dimension Value Code" := DefDim."Dimension Value Code";
+                    TempDimBuf1.MODIFY;
+                  END;
+                END ELSE BEGIN
+                  TempDimBuf1.INIT;
+                  TempDimBuf1."Table ID" := DATABASE::"Dimension Buffer";
+                  TempDimBuf1."Entry No." := 0;
+                  TempDimBuf1."Dimension Code" := DefDim."Dimension Code";
+                  TempDimBuf1."Dimension Value Code" := DefDim."Dimension Value Code";
+                  TempDimBuf1.INSERT;
+                END;
+                IF DefDim."Dimension Code" = GLSetup."Global Dimension 1 Code" THEN
+                  GLEntry."Global Dimension 1 Code" := DefDim."Dimension Value Code";
+                IF DefDim."Dimension Code" = GLSetup."Global Dimension 2 Code" THEN
+                  GLEntry."Global Dimension 2 Code" := DefDim."Dimension Value Code";
+              UNTIL DefDim.NEXT = 0;
+            GLEntry."Dimension Set ID" := DimMgt.CreateDimSetIDFromDimBuf(TempDimBuf1);
+        END;
+      END;
+      TableID[1] := DimMgt.TypeToTableID1(GenJnlLine2."Account Type"::"G/L Account");
+      AccNo[1] := GLEntry."G/L Account No.";
+      IF NOT DimMgt.CheckDimValuePosting(TableID,AccNo,GLEntry."Dimension Set ID") THEN
+        ERROR(
+          Text001,
+          GenJnlLine2.TABLECAPTION,GenJnlLine2."Journal Template Name",
+          GenJnlLine2."Journal Batch Name",GenJnlLine2."Line No.",
+          DimMgt.GetDimValuePostingErr,GLAcc."No.");
+      // gbedv DC -------------------------------------------------- END
+    END;
+
+    PROCEDURE VATDimensionUpdate@5157835(VAR GLEntryPmtCorr@5157803 : Record 17;VAR VATEntry@5157802 : Record 254;GenJnlLine2@5157809 : Record 81);
+    VAR
+      VatEntry2@5157807 : Record 254;
+      DefDim@5157805 : Record 352;
+      TempDimBuf1@5157808 : TEMPORARY Record 360;
+      LedgDimSetEntry@5157806 : Record 480;
+      VATDimSetEntry@5157804 : Record 480;
+      JnlDimSetEntry@5157811 : Record 480;
+      DimMgt@5157810 : Codeunit 408;
+    BEGIN
+      // gbedv DC -------------------------------------------------- BEGIN
+      GET_OPPSetup;
+
+      // Update Dimensions for VAT Entries from Pmt. Discount
+      IF (GLEntryPmtCorr."Transaction No." <> 0) THEN BEGIN
+        VatEntry2.GET(GLEntryPmtCorr."Transaction No.");
+        IF OPPSetup."Dim. for Pmt. Disc. Corr." IN [
+           OPPSetup."Dim. for Pmt. Disc. Corr."::"G/L Account (if empty VAT Entry)",
+           OPPSetup."Dim. for Pmt. Disc. Corr."::"Not Empty Gen. Jnl. Line",
+           OPPSetup."Dim. for Pmt. Disc. Corr."::"Gen. Jnl. Line (if empty VAT Entry)"]
+        THEN BEGIN
+
+          IF OPPSetup."Dim. for Pmt. Disc. Corr." = OPPSetup."Dim. for Pmt. Disc. Corr."::"G/L Account (if empty VAT Entry)" THEN BEGIN
+            VATEntry."Global Dimension 1 Code" := VatEntry2."Global Dimension 1 Code";
+            VATEntry."Global Dimension 2 Code" := VatEntry2."Global Dimension 2 Code";
+            VATEntry."Dimension Set ID" := VatEntry2."Dimension Set ID";
+          END;
+
+          VATDimSetEntry.RESET;
+          VATDimSetEntry.SETRANGE("Dimension Set ID",VatEntry2."Dimension Set ID");
+
+          LedgDimSetEntry.RESET;
+          LedgDimSetEntry.SETRANGE("Dimension Set ID",VATEntry."Dimension Set ID");
+
+          TempDimBuf1.RESET;
+          TempDimBuf1.DELETEALL;
+
+          IF LedgDimSetEntry.FINDSET THEN
+            REPEAT
+              TempDimBuf1.INIT;
+              TempDimBuf1."Table ID" := DATABASE::"Dimension Buffer";
+              TempDimBuf1."Entry No." := 0;
+              TempDimBuf1."Dimension Code" := LedgDimSetEntry."Dimension Code";
+              TempDimBuf1."Dimension Value Code" := LedgDimSetEntry."Dimension Value Code";
+              TempDimBuf1.INSERT;
+            UNTIL LedgDimSetEntry.NEXT = 0;
+
+          IF VATDimSetEntry.FINDSET(FALSE,FALSE) THEN
+            REPEAT
+              IF TempDimBuf1.GET(DATABASE::"Dimension Buffer",0,VATDimSetEntry."Dimension Code")
+              THEN BEGIN
+                IF VATDimSetEntry."Dimension Value Code" <> TempDimBuf1."Dimension Value Code" THEN BEGIN
+                  TempDimBuf1."Dimension Value Code" := VATDimSetEntry."Dimension Value Code";
+                  TempDimBuf1.MODIFY;
+                  IF VATDimSetEntry."Dimension Code" = GLSetup."Global Dimension 1 Code" THEN BEGIN
+                    VATEntry."Global Dimension 1 Code" := VATDimSetEntry."Dimension Value Code";
+                    VATEntry.MODIFY;
+                  END;
+                  IF VATDimSetEntry."Dimension Code" = GLSetup."Global Dimension 2 Code" THEN BEGIN
+                    VATEntry."Global Dimension 2 Code" := VATDimSetEntry."Dimension Value Code";
+                    VATEntry.MODIFY;
+                  END;
+                END;
+              END ELSE BEGIN
+                TempDimBuf1.INIT;
+                TempDimBuf1."Table ID" := DATABASE::"Dimension Buffer";
+                TempDimBuf1."Entry No." := 0;
+                TempDimBuf1."Dimension Code" := VATDimSetEntry."Dimension Code";
+                TempDimBuf1."Dimension Value Code" := VATDimSetEntry."Dimension Value Code";
+                IF TempDimBuf1.INSERT THEN;
+                IF VATDimSetEntry."Dimension Code" = GLSetup."Global Dimension 1 Code" THEN BEGIN
+                  VATEntry."Global Dimension 1 Code" := VATDimSetEntry."Dimension Value Code";
+                  VATEntry.MODIFY;
+                END;
+                IF VATDimSetEntry."Dimension Code" = GLSetup."Global Dimension 2 Code" THEN BEGIN
+                  VATEntry."Global Dimension 2 Code" := VATDimSetEntry."Dimension Value Code";
+                  VATEntry.MODIFY;
+                END;
+              END;
+            UNTIL VATDimSetEntry.NEXT = 0;
+
+          VATEntry."Dimension Set ID" := DimMgt.CreateDimSetIDFromDimBuf(TempDimBuf1);
+          VATEntry.MODIFY;
+        END;
+
+        IF OPPSetup."Dim. for Pmt. Disc. Corr." = OPPSetup."Dim. for Pmt. Disc. Corr."::"VAT Entries" THEN BEGIN
+          VATEntry."Dimension Set ID" := VatEntry2."Dimension Set ID";
+          VATEntry."Global Dimension 1 Code" := VatEntry2."Global Dimension 1 Code";
+          VATEntry."Global Dimension 2 Code" := VatEntry2."Global Dimension 2 Code";
+          VATEntry.MODIFY;
+        END;
+        IF OPPSetup."Dim. for Pmt. Disc. Corr." = OPPSetup."Dim. for Pmt. Disc. Corr."::"Gen. Jnl. Line (Always)" THEN BEGIN
+          VATEntry."Dimension Set ID" := GenJnlLine2."Dimension Set ID";
+          VATEntry."Global Dimension 1 Code" := GenJnlLine2."Shortcut Dimension 1 Code";
+          VATEntry."Global Dimension 2 Code" := GenJnlLine2."Shortcut Dimension 2 Code";
+          VATEntry.MODIFY;
+        END;
+
+        IF OPPSetup."Dim. for Pmt. Disc. Corr." = OPPSetup."Dim. for Pmt. Disc. Corr."::"G/L Account (Always)" THEN BEGIN
+
+          VATEntry."Global Dimension 1 Code" := '';
+          VATEntry."Global Dimension 2 Code" := '';
+          VATEntry."Dimension Set ID" := 0;
+          VATEntry.MODIFY;
+
+          DefDim.RESET;
+          DefDim.SETCURRENTKEY("Table ID","No.","Dimension Code");
+          DefDim.SETRANGE("Table ID",DATABASE::"G/L Account");
+          DefDim.SETRANGE("No.",GLEntryPmtCorr."G/L Account No.");
+          DefDim.SETFILTER("Dimension Value Code",'<>%1','');
+
+          TempDimBuf1.RESET;
+          TempDimBuf1.DELETEALL;
+
+          IF DefDim.FINDSET(FALSE,FALSE) THEN
+            REPEAT
+              TempDimBuf1.INIT;
+              TempDimBuf1."Table ID" := DATABASE::"Dimension Buffer";
+              TempDimBuf1."Entry No." := 0;
+              TempDimBuf1."Dimension Code" := DefDim."Dimension Code";
+              TempDimBuf1."Dimension Value Code" := DefDim."Dimension Value Code";
+              IF TempDimBuf1.INSERT THEN;
+              IF DefDim."Dimension Code" = GLSetup."Global Dimension 1 Code" THEN BEGIN
+                VATEntry."Global Dimension 1 Code" := DefDim."Dimension Value Code";
+                VATEntry.MODIFY;
+              END;
+              IF DefDim."Dimension Code" = GLSetup."Global Dimension 2 Code" THEN BEGIN
+                VATEntry."Global Dimension 2 Code" := DefDim."Dimension Value Code";
+                VATEntry.MODIFY;
+              END;
+            UNTIL DefDim.NEXT = 0;
+
+          VATEntry."Dimension Set ID" := DimMgt.CreateDimSetIDFromDimBuf(TempDimBuf1);
+          VATEntry.MODIFY;
+        END;
+
+        IF OPPSetup."Dim. for Pmt. Disc. Corr." = OPPSetup."Dim. for Pmt. Disc. Corr."::"G/L Account (if empty VAT Entry)"
+        THEN BEGIN
+          LedgDimSetEntry.RESET;
+          LedgDimSetEntry.SETRANGE("Dimension Set ID",VATEntry."Dimension Set ID");
+
+          TempDimBuf1.RESET;
+          TempDimBuf1.DELETEALL;
+
+          IF LedgDimSetEntry.FINDSET THEN
+            REPEAT
+              TempDimBuf1.INIT;
+              TempDimBuf1."Table ID" := DATABASE::"Dimension Buffer";
+              TempDimBuf1."Entry No." := 0;
+              TempDimBuf1."Dimension Code" := LedgDimSetEntry."Dimension Code";
+              TempDimBuf1."Dimension Value Code" := LedgDimSetEntry."Dimension Value Code";
+              TempDimBuf1.INSERT;
+            UNTIL LedgDimSetEntry.NEXT = 0;
+
+          DefDim.RESET;
+          DefDim.SETCURRENTKEY("Table ID","No.","Dimension Code");
+          DefDim.SETRANGE("Table ID",DATABASE::"G/L Account");
+          DefDim.SETRANGE("No.",GLEntryPmtCorr."G/L Account No.");
+          DefDim.SETFILTER("Dimension Value Code",'<>%1','');
+          IF DefDim.FINDSET(FALSE,FALSE) THEN
+            REPEAT
+              IF NOT TempDimBuf1.GET(DATABASE::"Dimension Buffer",0,DefDim."Dimension Code") THEN BEGIN
+                TempDimBuf1.INIT;
+                TempDimBuf1."Table ID" := DATABASE::"Dimension Buffer";
+                TempDimBuf1."Entry No." := 0;
+                TempDimBuf1."Dimension Code" := DefDim."Dimension Code";
+                TempDimBuf1."Dimension Value Code" := DefDim."Dimension Value Code";
+                IF TempDimBuf1.INSERT THEN;
+                IF DefDim."Dimension Code" = GLSetup."Global Dimension 1 Code" THEN BEGIN
+                  VATEntry."Global Dimension 1 Code" := DefDim."Dimension Value Code";
+                  VATEntry.MODIFY;
+                END;
+                IF DefDim."Dimension Code" = GLSetup."Global Dimension 2 Code" THEN BEGIN
+                  VATEntry."Global Dimension 2 Code" := DefDim."Dimension Value Code";
+                  VATEntry.MODIFY;
+                END;
+              END;
+            UNTIL DefDim.NEXT = 0;
+
+          VATEntry."Dimension Set ID" := DimMgt.CreateDimSetIDFromDimBuf(TempDimBuf1);
+          VATEntry.MODIFY;
+
+        END;
+
+        IF OPPSetup."Dim. for Pmt. Disc. Corr." IN [
+           OPPSetup."Dim. for Pmt. Disc. Corr."::"Not Empty Gen. Jnl. Line",
+           OPPSetup."Dim. for Pmt. Disc. Corr."::"Gen. Jnl. Line (if empty VAT Entry)"]
+        THEN BEGIN
+
+          LedgDimSetEntry.RESET;
+          LedgDimSetEntry.SETRANGE("Dimension Set ID",VATEntry."Dimension Set ID");
+
+          TempDimBuf1.RESET;
+          TempDimBuf1.DELETEALL;
+
+          IF LedgDimSetEntry.FINDSET THEN
+            REPEAT
+              TempDimBuf1.INIT;
+              TempDimBuf1."Table ID" := DATABASE::"Dimension Buffer";
+              TempDimBuf1."Entry No." := 0;
+              TempDimBuf1."Dimension Code" := LedgDimSetEntry."Dimension Code";
+              TempDimBuf1."Dimension Value Code" := LedgDimSetEntry."Dimension Value Code";
+              TempDimBuf1.INSERT;
+            UNTIL LedgDimSetEntry.NEXT = 0;
+
+          JnlDimSetEntry.RESET;
+          JnlDimSetEntry.SETRANGE("Dimension Set ID",GenJnlLine2."Dimension Set ID");
+
+          IF JnlDimSetEntry.FINDSET(FALSE,FALSE) THEN
+            REPEAT
+              IF NOT TempDimBuf1.GET(DATABASE::"Dimension Buffer",0,JnlDimSetEntry."Dimension Code") THEN BEGIN
+                TempDimBuf1.INIT;
+                TempDimBuf1."Table ID" := DATABASE::"Dimension Buffer";
+                TempDimBuf1."Entry No." := 0;
+                TempDimBuf1."Dimension Code" := JnlDimSetEntry."Dimension Code";
+                TempDimBuf1."Dimension Value Code" := JnlDimSetEntry."Dimension Value Code";
+                IF TempDimBuf1.INSERT THEN;
+                IF JnlDimSetEntry."Dimension Code" = GLSetup."Global Dimension 1 Code" THEN BEGIN
+                  VATEntry."Global Dimension 1 Code" := JnlDimSetEntry."Dimension Value Code";
+                  VATEntry.MODIFY;
+                END;
+                IF JnlDimSetEntry."Dimension Code" = GLSetup."Global Dimension 2 Code" THEN BEGIN
+                  VATEntry."Global Dimension 2 Code" := JnlDimSetEntry."Dimension Value Code";
+                  VATEntry.MODIFY;
+                END;
+              END ELSE BEGIN
+                IF OPPSetup."Dim. for Pmt. Disc. Corr." = OPPSetup."Dim. for Pmt. Disc. Corr."::"Not Empty Gen. Jnl. Line" THEN BEGIN
+                  TempDimBuf1."Dimension Code" := JnlDimSetEntry."Dimension Code";
+                  TempDimBuf1."Dimension Value Code" := JnlDimSetEntry."Dimension Value Code";
+                  TempDimBuf1.MODIFY;
+                  IF JnlDimSetEntry."Dimension Code" = GLSetup."Global Dimension 1 Code" THEN BEGIN
+                    VATEntry."Global Dimension 1 Code" := JnlDimSetEntry."Dimension Value Code";
+                    VATEntry.MODIFY;
+                  END;
+                  IF JnlDimSetEntry."Dimension Code" = GLSetup."Global Dimension 2 Code" THEN BEGIN
+                    VATEntry."Global Dimension 2 Code" := JnlDimSetEntry."Dimension Value Code";
+                    VATEntry.MODIFY;
+                  END;
+                END;
+              END;
+            UNTIL JnlDimSetEntry.NEXT = 0;
+
+          VATEntry."Dimension Set ID" := DimMgt.CreateDimSetIDFromDimBuf(TempDimBuf1);
+          VATEntry.MODIFY;
+
+        END;
+
+      END;
+      // gbedv DC -------------------------------------------------- END
+    END;
+
+    PROCEDURE SetProcessParameters@5157846(_CalledByProcess@5157802 : ',UnapplyEntries');
+    BEGIN
+      // gbedv DC -------------------------------------------------- BEGIN
+      // Function to set processing flags in the codeunit
+      CalledByProcess := _CalledByProcess;
+      // gbedv DC -------------------------------------------------- END
+    END;
+
+    PROCEDURE InsertUnapplyEntryBuffer@5157843(VAR UnapplyEntryBufferTmp@5157805 : TEMPORARY Record 383;TableID@5157802 : Integer;TableEntryNo@5157803 : Integer;EntryType@5157804 : ',Initial Entry,Application,Unrealized Loss,Unrealized Gain,Realized Loss,Realized Gain,Payment Discount,Payment Discount (VAT Excl.),Payment Discount (VAT Adjustment),Appln. Rounding,Correction of Remaining Amount,Payment Tolerance,Payment Discount Tolerance,Payment Tolerance (VAT Excl.),Payment Tolerance (VAT Adjustment),Payment Discount Tolerance (VAT Excl.),Payment Discount Tolerance (VAT Adjustment)');
+    VAR
+      NextEntryNo@5157806 : Integer;
+    BEGIN
+      // gbedv DC -------------------------------------------------- BEGIN
+      // function to add records into the UnapplyBuffer, which are necessary for the dimension transfer
+      // only for "Unapply"-processes
+      IF CalledByProcess <> CalledByProcess::UnapplyEntries THEN
+        EXIT;
+
+      WITH UnapplyEntryBufferTmp DO BEGIN
+        RESET;
+        IF FINDLAST THEN
+          NextEntryNo := "Entry No.";
+
+        NextEntryNo := NextEntryNo + 1;
+        INIT;
+        "Entry No." := NextEntryNo;
+        "CV Ledger Entry No." := TableEntryNo;
+        "Transaction No." := TableID;  // field is used for another information
+        "Entry Type" := EntryType;
+        INSERT;
+      END;
+      // gbedv DC -------------------------------------------------- END
+    END;
+
+    PROCEDURE FillUnApplyVATEntryBuffer@5157849(VAR DtldCustLedgEntry@5157802 : Record 379;VAR UnApplyVATBuffer@5157803 : Record 254);
+    VAR
+      UnApplyVATEntry@5157804 : Record 254;
+      GLEntryVATEntryLink@5157806 : Record 253;
+      GLEntry@5157805 : Record 17;
+    BEGIN
+      UnApplyVATBuffer.DELETEALL;
+      DtldCustLedgEntry.FINDSET;
+      REPEAT
+        IF (DtldCustLedgEntry."Entry Type" IN
+            [DtldCustLedgEntry."Entry Type"::"Payment Discount (VAT Excl.)",
+             DtldCustLedgEntry."Entry Type"::"Payment Tolerance (VAT Excl.)",
+             DtldCustLedgEntry."Entry Type"::"Payment Discount Tolerance (VAT Excl.)"])
+        THEN
+          IF DtldCustLedgEntry."VAT Entry No." <> 0 THEN BEGIN
+            UnApplyVATEntry.GET(DtldCustLedgEntry."VAT Entry No.");
+            UnApplyVATBuffer := UnApplyVATEntry;
+            UnApplyVATBuffer.Amount := DtldCustLedgEntry."Amount (LCY)" * - 1;
+            OPPSetup.GET;
+            IF OPPSetup."Dim. for Pmt. Disc. Corr." <> OPPSetup."Dim. for Pmt. Disc. Corr."::"VAT Entries" THEN BEGIN
+              GLEntryVATEntryLink.SETFILTER("G/L Entry No.",'>=%1',DtldCustLedgEntry."Cust. Ledger Entry No.");
+              IF GLEntryVATEntryLink.FINDFIRST THEN BEGIN
+                IF GLEntry.GET(GLEntryVATEntryLink."G/L Entry No.") THEN BEGIN
+                  IF GLEntry."Transaction No." = DtldCustLedgEntry."Transaction No." THEN BEGIN
+                    UnApplyVATBuffer."Global Dimension 1 Code" := GLEntry."Global Dimension 1 Code";
+                    UnApplyVATBuffer."Global Dimension 2 Code" := GLEntry."Global Dimension 2 Code";
+                    UnApplyVATBuffer."Dimension Set ID" := GLEntry."Dimension Set ID";
+                  END;
+                END;
+              END;
+            END;
+            UnApplyVATBuffer.INSERT;
+          END;
+      UNTIL DtldCustLedgEntry.NEXT = 0;
+    END;
+
+    PROCEDURE CheckUnApplyThisVATEntry@5157854(VAR UnApplyVATBuffer@5157803 : Record 254;VATEntry@5157802 : Record 254) : Boolean;
+    BEGIN
+      UnApplyVATBuffer.SETRANGE(Amount,VATEntry.Base);
+      UnApplyVATBuffer.SETRANGE("Gen. Bus. Posting Group",VATEntry."Gen. Bus. Posting Group");
+      UnApplyVATBuffer.SETRANGE("Gen. Prod. Posting Group",VATEntry."Gen. Prod. Posting Group");
+      UnApplyVATBuffer.SETRANGE("VAT Bus. Posting Group",VATEntry."VAT Bus. Posting Group");
+      UnApplyVATBuffer.SETRANGE("VAT Prod. Posting Group",VATEntry."VAT Prod. Posting Group");
+      UnApplyVATBuffer.SETRANGE("Global Dimension 1 Code",VATEntry."Global Dimension 1 Code");
+      UnApplyVATBuffer.SETRANGE("Global Dimension 2 Code",VATEntry."Global Dimension 2 Code");
+      UnApplyVATBuffer.SETRANGE("Dimension Set ID",VATEntry."Dimension Set ID");
+      IF UnApplyVATBuffer.FINDFIRST THEN
+        EXIT(TRUE);
+      EXIT(FALSE);
+    END;
+
+    PROCEDURE UpdateUnapplyEntryBuffer@5157842(VAR UnapplyEntryBufferTmp@5157803 : TEMPORARY Record 383;AppliedWithEntryNo@5157802 : Integer);
+    BEGIN
+      // gbedv DC -------------------------------------------------- BEGIN
+      // Function to add the application entry no. into the UnApplyBuffer
+      // Only for "Unapply"-Processes
+      IF CalledByProcess <> CalledByProcess::UnapplyEntries THEN
+        EXIT;
+
+      WITH UnapplyEntryBufferTmp DO BEGIN
+        // Transaction No. contains the Table ID (filed only used for that)
+        IF "Transaction No." IN [DATABASE::"Detailed Cust. Ledg. Entry",DATABASE::"Detailed Vendor Ledg. Entry"] THEN BEGIN
+          "Applied CV Ledger Entry No." := AppliedWithEntryNo;
+          IF MODIFY THEN;
+        END;
+      END;
+      // gbedv DC -------------------------------------------------- END
+    END;
+
+    PROCEDURE UpdateGLEntryGlobalDim@5157847(GLEntryNo@5157804 : Integer;GlobalDim@5157803 : Integer;DimensionValue@5157802 : Code[20]);
+    BEGIN
+      // gbedv DC -------------------------------------------------- BEGIN
+      // not used after 2009
+      // gbedv DC -------------------------------------------------- END
+    END;
+
+    PROCEDURE CopyApplicationDimensions@5157841(VAR UnapplyEntryBufferTmp@5157802 : TEMPORARY Record 383);
+    VAR
+      DetCustLedgEntry@5157813 : Record 379;
+      DetVendLedgEntry@5157812 : Record 380;
+      GLEntry@5157811 : Record 17;
+      GLEntryNew@5157814 : Record 17;
+      GLEntryTemp@5157810 : TEMPORARY Record 17;
+      VATEntry@5157809 : Record 254;
+      VATEntryBuffer@5157816 : TEMPORARY Record 254;
+      GLEntryVATEntryLink@5157817 : Record 253;
+      TableID@5157806 : Integer;
+      EntryNo@5157805 : Integer;
+      EntryNoToProcess@5157815 : Integer;
+      ProcessRecord@5157803 : Boolean;
+    BEGIN
+      // gbedv DC -------------------------------------------------- BEGIN
+      // function to transfer the dimension from the original posting,
+      // which result from an unapply, into the new postings
+
+      // process Only if unapply
+      IF CalledByProcess <> CalledByProcess::UnapplyEntries THEN
+        EXIT;
+      // Read Setup
+      GET_OPPSetup();
+      // Read all protocoll entries with this application information
+      WITH UnapplyEntryBufferTmp DO BEGIN
+        RESET;
+        IF FINDSET THEN REPEAT
+          // Field "Transaction No." containts the Table ID (used for this caase)
+          TableID := "Transaction No.";
+          // Field "Cust. Ledger Entry No." contains the Entry No. of TableID
+          EntryNo := "CV Ledger Entry No.";
+          // empty buffer
+          CLEAR(GLEntryTemp);
+          CLEAR(ProcessRecord);
+          CLEAR(EntryNoToProcess);
+          CASE TableID OF
+            DATABASE::"Detailed Cust. Ledg. Entry" :
+              IF "Applied CV Ledger Entry No." <> 0 THEN BEGIN
+                // get detailed customer entries
+                DetCustLedgEntry.GET(EntryNo);
+                // application entry ==> Old G/L Entry Exists ==> No Dimension management
+                IF "Entry Type" <> "Entry Type"::Application THEN BEGIN
+                  // get the original g/l entry for the det. cust. ledger entry
+                  GLEntry.RESET;
+                  GLEntry.SETCURRENTKEY("Transaction No.");
+                  GLEntry.SETRANGE("Posting Date",DetCustLedgEntry."Posting Date");
+                  GLEntry.SETRANGE("Document Type",DetCustLedgEntry."Document Type");
+                  GLEntry.SETRANGE("Document No.",DetCustLedgEntry."Document No.");
+                  GLEntry.SETRANGE(Amount,-DetCustLedgEntry."Amount (LCY)");
+                  IF DetCustLedgEntry."Unapply this Block" THEN
+                    GLEntry.SETFILTER("Entry No.",'>=%1',DetCustLedgEntry."Cust. Ledger Entry No.");
+                  GLEntry.SETRANGE("Transaction No.",DetCustLedgEntry."Transaction No.");
+                  // check, if entry is already processed (identical entries for multiple application)
+                  IF GLEntry.FINDSET THEN REPEAT
+                    IF NOT GLEntryTemp.GET(GLEntry."Entry No.") THEN BEGIN
+                      GLEntryTemp := GLEntry;
+                      GLEntryTemp.INSERT;
+                      ProcessRecord := TRUE;
+                    END;
+                  UNTIL (GLEntry.NEXT = 0) OR ProcessRecord;
+                  // One G/L Entry found for the application
+                  IF ProcessRecord THEN BEGIN
+                    // Use the newest Record from the buffer ==> not processed
+                    GLEntry := GLEntryTemp;
+                    //Since only the compensation is canceled, all dimension values generated by the
+                    //posting are invalid / unnecessary
+
+                    // transfer the dimension from the original entry to the new entries
+                    GLEntryNew.GET("Applied CV Ledger Entry No.");
+                    GLEntryNew."Dimension Set ID" := GLEntry."Dimension Set ID";
+                    GLEntryNew."Global Dimension 1 Code" := GLEntry."Global Dimension 1 Code";
+                    GLEntryNew."Global Dimension 2 Code" := GLEntry."Global Dimension 2 Code";
+                    GLEntryNew.MODIFY;
+
+                  END; // IF ProcessRecord THEN BEGIN
+                END;  // IF "Entry Type" <> "Entry Type"::Application
+              END;
+
+            DATABASE::"Detailed Vendor Ledg. Entry" :
+              IF "Applied CV Ledger Entry No." <> 0 THEN BEGIN
+                // get detailed vendor ledger entry
+                DetVendLedgEntry.GET(EntryNo);
+                // application entry ==> Old G/L Entry Exists ==> No Dimension management
+                IF "Entry Type" <> "Entry Type"::Application THEN BEGIN
+                  // get the original g/l entry for the det. vend. ledger entry
+                  GLEntry.RESET;
+                  GLEntry.SETCURRENTKEY("Transaction No.");
+                  GLEntry.SETRANGE("Posting Date",DetVendLedgEntry."Posting Date");
+                  GLEntry.SETRANGE("Document Type",DetVendLedgEntry."Document Type");
+                  GLEntry.SETRANGE("Document No.",DetVendLedgEntry."Document No.");
+                  GLEntry.SETRANGE(Amount,-DetVendLedgEntry."Amount (LCY)");
+                  GLEntry.SETRANGE("Transaction No.",DetVendLedgEntry."Transaction No.");
+                  // check, if entry is already processed (identical entries for multiple application)
+                  IF GLEntry.FINDSET THEN REPEAT
+                    IF NOT GLEntryTemp.GET(GLEntry."Entry No.") THEN BEGIN
+                      GLEntryTemp := GLEntry;
+                      GLEntryTemp.INSERT;
+                      ProcessRecord := TRUE;
+                    END;
+                  UNTIL (GLEntry.NEXT = 0) OR ProcessRecord;
+                  // One G/L Entry found for the application
+                  IF ProcessRecord THEN BEGIN
+                    // Use the newest Record from the buffer ==> not processed
+                    GLEntry := GLEntryTemp;
+                    //Since only the compensation is canceled, all dimension values generated by the
+                    //posting are invalid / unnecessary
+                    // transfer the dimension from the original entry to the new entries
+                    GLEntryNew.GET("Applied CV Ledger Entry No.");
+                    GLEntryNew."Dimension Set ID" := GLEntry."Dimension Set ID";
+                    GLEntryNew."Global Dimension 1 Code" := GLEntry."Global Dimension 1 Code";
+                    GLEntryNew."Global Dimension 2 Code" := GLEntry."Global Dimension 2 Code";
+                    GLEntryNew.MODIFY;
+
+                  END; // IF ProcessRecord THEN BEGIN
+                END;  // IF "Entry Type" <> "Entry Type"::Application
+              END;
+
+            DATABASE::"VAT Entry" :
+              BEGIN
+                // get the newest vat entry
+                VATEntry.GET(EntryNo);
+                // Search original vat entry
+                VATEntry.RESET;
+                VATEntry.SETRANGE("Posting Date",VATEntry."Posting Date");
+                VATEntry.SETRANGE("Document No.",VATEntry."Document No.");
+                VATEntry.SETRANGE("Document Type",VATEntry."Document Type");
+                VATEntry.SETRANGE("Gen. Bus. Posting Group",VATEntry."Gen. Bus. Posting Group");
+                VATEntry.SETRANGE("Gen. Prod. Posting Group",VATEntry."Gen. Prod. Posting Group");
+                VATEntry.SETRANGE("VAT Bus. Posting Group",VATEntry."VAT Bus. Posting Group");
+                VATEntry.SETRANGE("VAT Prod. Posting Group",VATEntry."VAT Prod. Posting Group");
+                VATEntry.SETRANGE("VAT Calculation Type",VATEntry."VAT Calculation Type");
+                VATEntry.SETRANGE(Base,-VATEntry.Base);
+                // Check buffer: found entry should not be in the buffer
+                IF VATEntry.FINDSET THEN REPEAT
+                  // record not found in buffer: save pointer to the vat entry
+                  IF NOT VATEntryBuffer.GET(VATEntry."Entry No.") THEN BEGIN
+                    ProcessRecord := TRUE;
+                    EntryNoToProcess := VATEntry."Entry No.";
+
+                    // transfer original entry to the buffer (buffer = processed entries)
+                    VATEntryBuffer := VATEntry;
+                    VATEntryBuffer.INSERT;
+                  END;
+                UNTIL ProcessRecord OR (VATEntry.NEXT = 0);
+                IF ProcessRecord THEN BEGIN
+                  // get the newest vat entry
+                  VATEntry.GET(EntryNo);
+                  //Since only the compensation is canceled, all dimension values generated by the
+                  //posting are invalid / unnecessary
+                  // transfer the dimension from the original entry to the new entries
+                  GLEntryVATEntryLink.SETCURRENTKEY("VAT Entry No.");
+                  GLEntryVATEntryLink.SETRANGE("VAT Entry No.",EntryNo);
+                  IF GLEntryVATEntryLink.FINDFIRST THEN BEGIN
+                    GLEntry.GET(GLEntryVATEntryLink."G/L Entry No.");
+                    VATEntry."Dimension Set ID" := GLEntry."Dimension Set ID";
+                    VATEntry."Global Dimension 1 Code" := GLEntry."Global Dimension 1 Code";
+                    VATEntry."Global Dimension 2 Code" := GLEntry."Global Dimension 2 Code";
+                    VATEntry.MODIFY;
+                  END ELSE BEGIN
+                    VATEntry."Dimension Set ID" := VATEntryBuffer."Dimension Set ID";
+                    VATEntry."Global Dimension 1 Code" := VATEntryBuffer."Global Dimension 1 Code";
+                    VATEntry."Global Dimension 2 Code" := VATEntryBuffer."Global Dimension 2 Code";
+                    VATEntry.MODIFY;
+                  END;
+                END;  // IF VATEntry.FINDSET THEN BEGIN
+              END;
+          END; // CASE _Test."Table ID"
+
+        UNTIL NEXT = 0;
+        RESET;
+        DELETEALL;
+      END;  // WITH UnapplyEntryBufferTmp
+      // gbedv DC -------------------------------------------------- END
+    END;
+
+    PROCEDURE ApplyGetDimValues@5157839(VAR GenJnlLine@5157802 : Record 81);
+    VAR
+      GLEntry@5157805 : Record 17;
+      CustLedgEntry@5157806 : Record 21;
+      VendLedgEntry@5157807 : Record 25;
+    BEGIN
+      IF GenJnlLine."Applies-to Doc. No." = '' THEN
+        EXIT;
+      IF NOT OPplusLicInfo.IsBasics THEN
+        EXIT;
+      GET_OPPSetup;
+      IF NOT CheckIfDimFromAppliedEntry(GenJnlLine) THEN
+        EXIT;
+
+      WITH GenJnlLine DO
+        CASE "Applied Account Type" OF
+          "Applied Account Type"::"G/L Account":
+            BEGIN
+              GLEntry.SETCURRENTKEY("Document No.","Document Type","G/L Account No.");
+              GLEntry.SETRANGE("Document No.","Applies-to Doc. No.");
+              GLEntry.SETRANGE("Document Type","Applies-to Doc. Type");
+              GLEntry.SETRANGE("G/L Account No.","Applied Account No.");
+              IF "ID Applied-Entry" > 0 THEN
+                GLEntry.SETRANGE("Entry No.","ID Applied-Entry");
+              IF GLEntry.FINDFIRST THEN BEGIN
+                "Dimension Set ID" := GLEntry."Dimension Set ID";
+                "Shortcut Dimension 1 Code" := GLEntry."Global Dimension 1 Code";
+                "Shortcut Dimension 2 Code" := GLEntry."Global Dimension 2 Code";
+              END;
+            END;
+          "Applied Account Type"::Customer:
+            BEGIN
+              CustLedgEntry.SETCURRENTKEY("Document No.","Document Type","Customer No.");
+              CustLedgEntry.SETRANGE("Document No.","Applies-to Doc. No.");
+              CustLedgEntry.SETRANGE("Document Type","Applies-to Doc. Type");
+              CustLedgEntry.SETRANGE("Customer No.","Applied Account No.");
+              IF "ID Applied-Entry" > 0 THEN
+                CustLedgEntry.SETRANGE("Entry No.","ID Applied-Entry");
+              IF CustLedgEntry.FINDFIRST THEN BEGIN
+                "Dimension Set ID" := CustLedgEntry."Dimension Set ID";
+                "Shortcut Dimension 1 Code" := CustLedgEntry."Global Dimension 1 Code";
+                "Shortcut Dimension 2 Code" := CustLedgEntry."Global Dimension 2 Code";
+              END;
+            END;
+          "Applied Account Type"::Vendor:
+            BEGIN
+              VendLedgEntry.SETCURRENTKEY("Document No.","Document Type","Vendor No.");
+              VendLedgEntry.SETRANGE("Document No.","Applies-to Doc. No.");
+              VendLedgEntry.SETRANGE("Document Type","Applies-to Doc. Type");
+              VendLedgEntry.SETRANGE("Vendor No.","Applied Account No.");
+              IF "ID Applied-Entry" > 0 THEN
+                VendLedgEntry.SETRANGE("Entry No.","ID Applied-Entry");
+              IF VendLedgEntry.FINDFIRST THEN BEGIN
+                "Dimension Set ID" := VendLedgEntry."Dimension Set ID";
+                "Shortcut Dimension 1 Code" := VendLedgEntry."Global Dimension 1 Code";
+                "Shortcut Dimension 2 Code" := VendLedgEntry."Global Dimension 2 Code";
+              END;
+            END;
+        END;
+    END;
+
+    PROCEDURE CheckIfDimFromAppliedEntry@5157852(GenJnlLine@5157802 : Record 81) DimExsist : Boolean;
+    BEGIN
+      OPPSetup.GET;
+      IF OPPSetup."Dim. for Apply Line Details" = OPPSetup."Dim. for Apply Line Details"::"Applied Entry" THEN
+        EXIT(TRUE)
+      ELSE IF OPPSetup."Dim. for Apply Line Details" = OPPSetup."Dim. for Apply Line Details"::"Not Empty Gen. Jnl. Line" THEN BEGIN
+        EXIT(GenJnlLine."Dimension Set ID" = 0);
+      END ELSE
+        EXIT(FALSE);
+    END;
+
+    PROCEDURE CheckIfDimFromAccount@5157856(GenJnlLine@5157802 : Record 81) : Boolean;
+    VAR
+      GLAccount@5157803 : Record 15;
+    BEGIN
+      IF GenJnlLine."System-Created Entry" THEN
+        IF GenJnlLine."Account Type" = GenJnlLine."Account Type"::"G/L Account" THEN
+          IF GLAccount.GET(GenJnlLine."Account No.") THEN
+            IF GLAccount."Dim. for System Entries" > 0 THEN
+              EXIT(TRUE);
+      EXIT(FALSE);
+    END;
+
+    PROCEDURE ExtApplyCheckDimValuePosting@5157811(GenJnlLine2@5157803 : Record 81);
+    VAR
+      ApplyLineDetail@5157802 : Record 5157804;
+      GLEntry@5157805 : Record 17;
+      CustLedgEntry@5157806 : Record 21;
+      VendLedgEntry@5157807 : Record 25;
+      BankAccLedgEntry@5157808 : Record 271;
+    BEGIN
+      // gbedv EA -------------------------------------------------- BEGIN
+      IF NOT OPplusLicInfo.IsBasics THEN
+        EXIT;
+      IF NOT CheckIfDimFromAppliedEntry(GenJnlLine2) THEN
+        EXIT;
+      ApplyLineDetail.SETRANGE("Journal Template Name",GenJnlLine2."Journal Template Name");
+      ApplyLineDetail.SETRANGE("Journal Batch Name",GenJnlLine2."Journal Batch Name");
+      ApplyLineDetail.SETRANGE("Line No.", GenJnlLine2."Line No.");
+      IF ApplyLineDetail.FINDSET THEN BEGIN
+        REPEAT
+          CASE ApplyLineDetail."Account Type" OF
+            ApplyLineDetail."Account Type"::"G/L Account":
+              BEGIN
+                GLEntry.GET(ApplyLineDetail."ID Applied-Entry");
+                GenJnlLine2."Account Type" := GenJnlLine2."Account Type"::"G/L Account";;
+                GenJnlLine2."Account No." := GLEntry."G/L Account No.";
+                GenJnlLine2."Bal. Account No." := GLEntry."Bal. Account No.";
+                GenJnlLine2."Job No." := GLEntry."Job No.";
+                GenJnlLine2."Salespers./Purch. Code" := '';
+                GenJnlLine2."Campaign No." := '';
+                GenJnlLine2."Dimension Set ID" := GLEntry."Dimension Set ID";
+              END;
+            ApplyLineDetail."Account Type"::Customer:
+              BEGIN
+                CustLedgEntry.GET(ApplyLineDetail."ID Applied-Entry");
+                GenJnlLine2."Account Type" := GenJnlLine2."Account Type"::Customer;
+                GenJnlLine2."Account No." := CustLedgEntry."Customer No.";
+                GenJnlLine2."Bal. Account No." := CustLedgEntry."Bal. Account No.";
+                GenJnlLine2."Job No." := '';
+                GenJnlLine2."Salespers./Purch. Code" := CustLedgEntry."Salesperson Code";
+                GenJnlLine2."Campaign No." := '';
+                GenJnlLine2."Dimension Set ID" := CustLedgEntry."Dimension Set ID";
+              END;
+            ApplyLineDetail."Account Type"::Vendor:
+              BEGIN
+                VendLedgEntry.GET(ApplyLineDetail."ID Applied-Entry");
+                GenJnlLine2."Account Type" := GenJnlLine2."Account Type"::Vendor;
+                GenJnlLine2."Account No." := VendLedgEntry."Vendor No.";
+                GenJnlLine2."Bal. Account No." := VendLedgEntry."Bal. Account No.";
+                GenJnlLine2."Job No." := '';
+                GenJnlLine2."Salespers./Purch. Code" := VendLedgEntry."Purchaser Code";
+                GenJnlLine2."Campaign No." := '';
+                GenJnlLine2."Dimension Set ID" := VendLedgEntry."Dimension Set ID";
+              END;
+            ApplyLineDetail."Account Type"::"Bank Account":
+              BEGIN
+                BankAccLedgEntry.GET(ApplyLineDetail."ID Applied-Entry");
+                GenJnlLine2."Account Type" := GenJnlLine2."Account Type"::"Bank Account";
+                GenJnlLine2."Account No." := BankAccLedgEntry."Bank Account No.";
+                GenJnlLine2."Bal. Account No." := BankAccLedgEntry."Bal. Account No.";
+                GenJnlLine2."Job No." := '';
+                GenJnlLine2."Salespers./Purch. Code" := '';
+                GenJnlLine2."Campaign No." := '';
+                GenJnlLine2."Dimension Set ID" := BankAccLedgEntry."Dimension Set ID";
+              END;
+          END;
+          CheckDimValue(GenJnlLine2);
+        UNTIL ApplyLineDetail.NEXT = 0;
+        EXIT;
+      END;
+      // gbedv EA -------------------------------------------------- END
+    END;
+
+    LOCAL PROCEDURE CheckDimValue@5157812(GenJnlLine2@5157802 : Record 81);
+    VAR
+      TableID@5157804 : ARRAY [10] OF Integer;
+      No@5157805 : ARRAY [10] OF Code[20];
+      DimMgt@5157803 : Codeunit 408;
+      TextDimError@5157806 : TextConst 'DEU=Eine im %1 %2, %3, %4 verwendete Dimension hat einen Fehler hervorgerufen. %5;ENU=A dimension used in %1 %2, %3, %4 has caused an error. %5';
+    BEGIN
+      // gbedv EA -------------------------------------------------- BEGIN
+      WITH GenJnlLine2 DO BEGIN
+        TableID[1] := DimMgt.TypeToTableID1("Account Type");
+        No[1] := "Account No.";
+        TableID[2] := DimMgt.TypeToTableID1("Bal. Account Type");
+        No[2] := "Bal. Account No.";
+        TableID[3] := DATABASE::Job;
+        No[3] := "Job No.";
+        TableID[4] := DATABASE::"Salesperson/Purchaser";
+        No[4] := "Salespers./Purch. Code";
+        TableID[5] := DATABASE::Campaign;
+        No[5] := "Campaign No.";
+        IF NOT DimMgt.CheckDimValuePosting(TableID,No,GenJnlLine2."Dimension Set ID") THEN
+          IF "Line No." <> 0 THEN
+            ERROR(
+              TextDimError,
+              TABLECAPTION,"Journal Template Name","Journal Batch Name","Line No.",
+              DimMgt.GetDimValuePostingErr)
+          ELSE
+            ERROR(DimMgt.GetDimValuePostingErr);
+      END;
+      // gbedv EA -------------------------------------------------- END
+    END;
+
+    BEGIN
+    {
+      -----------------------------------------------------
+      (c) gbedv, OPplus, All rights reserved
+
+      No.  Date       changed
+      -----------------------------------------------------
+      EA   01.11.08   Extended Application
+                      - Object created
+      -----------------------------------------------------
+    }
+    END.
+  }
+}
+

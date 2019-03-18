@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.11.16;
+    Date=24.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00.00.14199;
+    Version List=NAVW110.00.00.14199,OPP11.00;
   }
   PROPERTIES
   {
@@ -359,7 +359,13 @@
                                                    BlankZero=Yes;
                                                    Editable=No;
                                                    AutoFormatType=1 }
-    { 101 ;   ;Bank Branch No.     ;Text20        ;CaptionML=[DEU=BLZ;
+    { 101 ;   ;Bank Branch No.     ;Text20        ;OnLookup=BEGIN
+                                                              // gbedv PMT -------------------------------------------------- BEGIN
+                                                              OPPTriggerMgt.OnLookupBBranchSwiftCode(Rec,FALSE,xRec,CurrFieldNo);
+                                                              // gbedv PMT -------------------------------------------------- END
+                                                            END;
+
+                                                   CaptionML=[DEU=BLZ;
                                                               ENU=Bank Branch No.] }
     { 102 ;   ;E-Mail              ;Text80        ;ExtendedDatatype=E-Mail;
                                                    CaptionML=[DEU=E-Mail;
@@ -388,7 +394,13 @@
 
                                                    CaptionML=[DEU=IBAN;
                                                               ENU=IBAN] }
-    { 111 ;   ;SWIFT Code          ;Code20        ;CaptionML=[DEU=SWIFT-Code;
+    { 111 ;   ;SWIFT Code          ;Code20        ;OnLookup=BEGIN
+                                                              // gbedv PMT -------------------------------------------------- BEGIN
+                                                              OPPTriggerMgt.OnLookupBBranchSwiftCode(Rec,TRUE,xRec,CurrFieldNo);
+                                                              // gbedv PMT -------------------------------------------------- END
+                                                            END;
+
+                                                   CaptionML=[DEU=SWIFT-Code;
                                                               ENU=SWIFT Code] }
     { 113 ;   ;Bank Statement Import Format;Code20;TableRelation="Bank Export/Import Setup".Code WHERE (Direction=CONST(Import));
                                                    CaptionML=[DEU=Format Bankauszugimport;
@@ -478,6 +490,96 @@
     { 1260;   ;Positive Pay Export Code;Code20    ;TableRelation="Bank Export/Import Setup".Code WHERE (Direction=CONST(Export-Positive Pay));
                                                    CaptionML=[DEU=Positive Pay-Exportcode;
                                                               ENU=Positive Pay Export Code] }
+    { 5157892;;Total Payment Amount;Decimal       ;FieldClass=FlowField;
+                                                   CalcFormula=Sum("Payment Proposal Head"."Total Amount" WHERE (Gen. Journal Template=FIELD(Journal Template Filter),
+                                                                                                                 Gen. Journal Batch=FIELD(Journal Batch Filter),
+                                                                                                                 Bal. Account No.=FIELD(No.)));
+                                                   CaptionML=[DEU=Zahlungssumme;
+                                                              ENU=Total Payment Amount];
+                                                   Description=PMT;
+                                                   Editable=No }
+    { 5157893;;Journal Template Filter;Code10     ;FieldClass=FlowFilter;
+                                                   CaptionML=[DEU=Buch.-Blattvorlage Filter;
+                                                              ENU=Gen. Journal Template Filter];
+                                                   Description=PMT }
+    { 5157894;;Journal Batch Filter;Code10        ;FieldClass=FlowFilter;
+                                                   CaptionML=[DEU=Buch.-Blattname Filter;
+                                                              ENU=Journal Batch Filter];
+                                                   Description=PMT }
+    { 5157895;;OPp AZV Cust. No.   ;Code10        ;CaptionML=[DEU=Kundennummer;
+                                                              ENU=Customer No.];
+                                                   Description=AZV }
+    { 5157896;;Account To Charge   ;Code20        ;TableRelation="Bank Account";
+                                                   CaptionML=[DEU=Abw. Gebührenkonto;
+                                                              ENU=Charge To Acc. No.];
+                                                   Description=PMT }
+    { 5157897;;Payment File Path   ;Text250       ;CaptionML=[DEU=Ausgabepfad Zahlungsdatei;
+                                                              ENU=Pmt. File Path];
+                                                   Description=PMT }
+    { 5157898;;Payment File Prefix ;Code10        ;CaptionML=[DEU=Präfix Name Zahlungsdatei;
+                                                              ENU=Pmt. File Prefix];
+                                                   Description=PMT }
+    { 5157899;;MT103 Address       ;Code30        ;CaptionML=[DEU=MT103 Empfänger;
+                                                              ENU=MT103 Address];
+                                                   Description=PMT }
+    { 5157900;;MT101 Address       ;Code30        ;CaptionML=[DEU=MT101 Empfänger;
+                                                              ENU=MT101 Address];
+                                                   Description=PMT }
+    { 5157901;;SepaCCT             ;Boolean       ;CaptionML=[DEU=SEPA: CCT Format erstellen;
+                                                              ENU=SEPA: create CCT format];
+                                                   Description=PMT }
+    { 5157902;;PIP Amount          ;Decimal       ;FieldClass=FlowField;
+                                                   CalcFormula=Sum("PIP Entry"."Bank Amount" WHERE (Bank Account No.=FIELD(No.),
+                                                                                                    Open=CONST(Yes)));
+                                                   CaptionML=[DEU=Zahlbetrag im Transit;
+                                                              ENU=Payment in Process Amount];
+                                                   Description=PMT;
+                                                   Editable=No;
+                                                   AutoFormatExpr="Currency Code" }
+    { 5157903;;PIP Amount (LCY)    ;Decimal       ;FieldClass=FlowField;
+                                                   CalcFormula=Sum("PIP Entry"."Amount (LCY)" WHERE (Bank Account No.=FIELD(No.),
+                                                                                                     Open=CONST(Yes)));
+                                                   CaptionML=[DEU=Zahlbetrag (MW) im Transit;
+                                                              ENU=Payment in Process Amount (LCY)];
+                                                   Description=PMT;
+                                                   Editable=No }
+    { 5157904;;Alt. Creditor Identifier;Code38    ;CaptionML=[DEU=Abw. Gläubiger-Identifikationsnummer;
+                                                              ENU=Alt. Creditor Identifier];
+                                                   Description=PMT }
+    { 5157905;;Clearing Sender ID  ;Code50        ;CaptionML=[DEU=Clearing Absender ID;
+                                                              ENU=Clearing Sender ID];
+                                                   Description=PMT }
+    { 5157906;;Report ID for Check ;Integer       ;TableRelation=Object.ID WHERE (Type=CONST(Report));
+                                                   CaptionML=[DEU=Scheck Report ID;
+                                                              ENU=Check Report ID];
+                                                   Description=PMT }
+    { 5157907;;Split Amount (LCY)  ;Decimal       ;CaptionML=[DEU=Betrag für Aufteilung (MW);
+                                                              ENU=Split Amount (LCY)];
+                                                   Description=PMT;
+                                                   Editable=Yes }
+    { 5157908;;Priority            ;Integer       ;CaptionML=[DEU=Priorität;
+                                                              ENU=Priority];
+                                                   MinValue=1;
+                                                   Description=PMT }
+    { 5157910;;Supplemental Branch Code;Code10    ;CaptionML=[DEU=Zusätzliche Filialnr.;
+                                                              ENU=Supplemental Branch Code];
+                                                   Description=PMT }
+    { 5157911;;Payment Provider Code Output;Code20;TableRelation="Payment Provider" WHERE (Type=FILTER(SEPA));
+                                                   CaptionML=[DEU=Zahlungsprovider Code Ausgang;
+                                                              ENU=Payment Provider Code Output];
+                                                   Description=PMT }
+    { 5157960;;EDI Sender ID       ;Code35        ;CaptionML=[DEU=EDI-Absenderkennung;
+                                                              ENU=EDI Sender ID];
+                                                   Description=PMT AT }
+    { 5157961;;EDI Recipient ID    ;Code35        ;CaptionML=[DEU=EDI-Bankrechnerkennung;
+                                                              ENU=EDI Recipient ID];
+                                                   Description=PMT AT }
+    { 5157962;;EDI Sender Name     ;Text35        ;CaptionML=[DEU=EDI-Absendername;
+                                                              ENU=EDI Sender Name];
+                                                   Description=PMT AT }
+    { 5157963;;EDI Account ID      ;Code30        ;CaptionML=[DEU=EDI-Kontonummer;
+                                                              ENU=EDI Account No.];
+                                                   Description=PMT AT }
   }
   KEYS
   {
@@ -486,6 +588,7 @@
     {    ;Bank Acc. Posting Group                  }
     {    ;Currency Code                            }
     {    ;Country/Region Code                      }
+    {    ;Priority                                 }
   }
   FIELDGROUPS
   {
@@ -520,6 +623,10 @@
       AutoLogonNotPossibleErr@1024 : TextConst 'DEU=Die automatische Anmeldung ist für dieses Bankkonto nicht möglich.;ENU=Automatic logon is not possible for this bank account.';
       CancelTxt@1017 : TextConst 'DEU=Abbrechen;ENU=Cancel';
       OnlineFeedStatementStatus@1022 : 'Not Linked,Linked,Linked and Auto. Bank Statement Enabled';
+      Text5157892@5157803 : TextConst 'DEU=Sie haben das Feld %1 geändert. Möchten Sie auch die Bankkontonummer ändern?;ENU=You changed the field %1. Do you want to change the bank account information too?';
+      OPPLicenseInfo@5157809 : Codeunit 5158000;
+      "+++OPplus+++"@5157807 : Integer;
+      OPPTriggerMgt@5157805 : Codeunit 5158001;
 
     PROCEDURE AssistEdit@2(OldBankAcc@1000 : Record 270) : Boolean;
     BEGIN
@@ -952,7 +1059,34 @@
       // The subscriber of this event should insert a unique identifier (Name) and friendly name of the provider (Value)
     END;
 
+    PROCEDURE "++++OPplus++++"@5157802();
     BEGIN
+    END;
+
+    PROCEDURE CreateIBANSWIFT@5157803();
+    VAR
+      PmtTools@5157802 : Codeunit 5157892;
+    BEGIN
+      // gbedv PMT -------------------------------------------------- BEGIN
+      PmtTools.CreateIBANSWIFT(IBAN,"SWIFT Code","Country/Region Code","Bank Branch No.","Bank Account No.");
+      MODIFY(TRUE);
+      // gbedv PMT -------------------------------------------------- END
+    END;
+
+    BEGIN
+    {
+      -----------------------------------------------------
+      (c) gbedv, OPplus, All rights reserved
+
+      No.  Date       changed
+      -----------------------------------------------------
+      PMT  01.11.08   OPplus Payment
+                      - Lookup Bank Branch No.
+                      - New Fields added
+      AZV  13.01.10   OPplus DTAZV
+      AT   01.11.09   OPplus Payment AT
+      -----------------------------------------------------
+    }
     END.
   }
 }

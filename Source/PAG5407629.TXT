@@ -1,0 +1,125 @@
+﻿OBJECT Page 5407629 Master Data Dependencies
+{
+  OBJECT-PROPERTIES
+  {
+    Date=27.01.16;
+    Time=12:00:00;
+    Version List=FN,MDM4.0.6;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Stammdatenabhängigkeiten;
+               ENU=Master Data Dependencies];
+    SourceTable=Table5407627;
+    PageType=List;
+    CardPageID=Master Data Dependency;
+    OnInit=BEGIN
+             MasterDataToolkit_GC.TestCompany();
+             //BEDAV-GH 13.11.15..
+             EnableActions_G := FALSE;
+             //..BEDAV-GH 13.11.15
+           END;
+
+    OnOpenPage=VAR
+                 MasterDataRelationHead_LT@1117300000 : Record 5407625;
+               BEGIN
+                 //BEDAV-GH 13.11.15..
+                 EnableActions_G := NOT MasterDataRelationHead_LT.ISEMPTY;
+                 //..BEDAV-GH 13.11.15
+               END;
+
+    OnAfterGetRecord=VAR
+                       Object_LT@5407620 : Record 2000000001;
+                     BEGIN
+                       IF Object_LT.GET(Object_LT.Type::Table,'',"Table No.") THEN BEGIN
+                          Object_LT.CALCFIELDS(Object_LT.Caption);
+                          TableCaption_G := Object_LT.Caption;
+                       END;
+                     END;
+
+    OnDeleteRecord=VAR
+                     MasterDataDependencyHead_LT@1117300000 : Record 5407627;
+                     MasterDataDependency_LT@1117300001 : Record 5407626;
+                     MasterDataMgt_LC@1117300002 : Codeunit 5407620;
+                     Text001_L@1117300003 : TextConst 'DEU=%1 %2 löschen?;ENU=Delete %1 %2?';
+                   BEGIN
+                     //BEDAV-GH 25.11.15..
+                     CurrPage.SETSELECTIONFILTER(MasterDataDependencyHead_LT);
+                     IF NOT MasterDataDependencyHead_LT.ISEMPTY THEN
+                       IF MasterDataDependencyHead_LT.COUNT > 1 THEN
+                         IF CONFIRM(Text001_L,FALSE,MasterDataDependencyHead_LT.COUNT,CurrPage.CAPTION) THEN BEGIN
+                           MasterDataDependencyHead_LT.FINDSET(TRUE);
+                           REPEAT
+                             MasterDataDependency_LT.RESET;
+                             MasterDataDependency_LT.SETRANGE("Table No.",MasterDataDependencyHead_LT."Table No.");
+                             IF NOT MasterDataDependency_LT.ISEMPTY THEN
+                               MasterDataDependency_LT.DELETEALL;
+                             MasterDataDependencyHead_LT.DELETE;
+                           UNTIL MasterDataDependencyHead_LT.NEXT = 0;
+                           MasterDataMgt_LC.CreateTriggerInfo(FALSE);
+                           EXIT(FALSE);
+                         END ELSE
+                           ERROR('');
+                     //BEDAV-GH 25.11.15..
+                   END;
+
+    ActionList=ACTIONS
+    {
+      { 1117300000;  ;ActionContainer;
+                      ActionContainerType=ActionItems }
+      { 1117300002;1 ;Action    ;
+                      CaptionML=[DEU=Abhängigkeiten für Relationen initialisieren;
+                                 ENU=Init Dependencies for Relations];
+                      Promoted=Yes;
+                      Enabled=EnableActions_G;
+                      PromotedIsBig=Yes;
+                      Image=SuggestTables;
+                      PromotedCategory=New;
+                      OnAction=BEGIN
+                                 //BEDAV-GH 30.10.15..
+                                 SuggestDependenciesForAllRelations;
+                                 CurrPage.UPDATE;
+                                 //..BEDAV-GH 30.10.15
+                               END;
+                                }
+    }
+  }
+  CONTROLS
+  {
+    { 5407625;0;Container ;
+                ContainerType=ContentArea }
+
+    { 5407624;1;Group     ;
+                Editable=FALSE;
+                GroupType=Repeater }
+
+    { 5407623;2;Field     ;
+                SourceExpr="Table No." }
+
+    { 5407622;2;Field     ;
+                SourceExpr="Table Name" }
+
+    { 5407621;2;Field     ;
+                Name=Table Caption;
+                CaptionML=[DEU=Tabellenbezeichnung;
+                           ENU=Table Caption];
+                SourceExpr=TableCaption_G;
+                Editable=FALSE }
+
+    { 5407620;2;Field     ;
+                Name=<Dependency Count>;
+                SourceExpr="Dependency Count" }
+
+  }
+  CODE
+  {
+    VAR
+      MasterDataToolkit_GC@5407620 : Codeunit 5407620;
+      TableCaption_G@5407621 : Text[80] INDATASET;
+      EnableActions_G@1117300000 : Boolean;
+
+    BEGIN
+    END.
+  }
+}
+

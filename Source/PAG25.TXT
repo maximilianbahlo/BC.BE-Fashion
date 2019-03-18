@@ -4,7 +4,7 @@
   {
     Date=26.09.17;
     Time=12:00:00;
-    Version List=NAVW110.00.00.18609;
+    Version List=NAVW110.00.00.18609,OPP10.00;
   }
   PROPERTIES
   {
@@ -88,6 +88,17 @@
                                   Customer No.=FIELD(Customer No.);
                       Image=View;
                       Scope=Repeater }
+      { 5157802 ;2   ;Separator  }
+      { 5157803 ;2   ;Action    ;
+                      Name=ShowBankDoc;
+                      CaptionML=[DEU=Bankbeleg &zeigen;
+                                 ENU=Bank Statement];
+                      Image=BankAccountStatement }
+      { 5157804 ;2   ;Action    ;
+                      Name=SinglePmtBankAccount;
+                      CaptionML=[DEU=Einzelzahlung Bankverbindung;
+                                 ENU=Single Pmt. Bank Account];
+                      Image=BankAccount }
       { 1900000004;0 ;ActionContainer;
                       ActionContainerType=ActionItems }
       { 34      ;1   ;ActionGroup;
@@ -129,6 +140,17 @@
                                  CustEntryApplyPostedEntries@1000 : Codeunit 226;
                                BEGIN
                                  CustEntryApplyPostedEntries.UnApplyCustLedgEntry("Entry No.");
+                               END;
+                                }
+      { 5157809 ;2   ;Action    ;
+                      Ellipsis=Yes;
+                      CaptionML=[DEU=Einzelnen Ausgleich für &Zahlung aufheben;
+                                 ENU=Unapply &Dedicated Payment Entries];
+                      Image=UnApply;
+                      OnAction=VAR
+                                 GLTools@5157802 : Codeunit 5157802;
+                               BEGIN
+                                 GLTools.UnApplyCustLedgEntry("Entry No.");
                                END;
                                 }
       { 65      ;2   ;Separator  }
@@ -437,6 +459,18 @@
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr="On Hold" }
 
+    { 5157806;2;Field     ;
+                SourceExpr="Recipient Bank Account";
+                Visible=FALSE }
+
+    { 5157808;2;Field     ;
+                SourceExpr="Mandate ID";
+                Visible=FALSE }
+
+    { 5157807;2;Field     ;
+                SourceExpr=Payback;
+                Editable=FALSE }
+
     { 83  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die ID des Benutzers an, der mit dem Posten verknüpft ist.;
                            ENU=Specifies the ID of the user associated with the entry.];
@@ -531,6 +565,20 @@
       HasIncomingDocument@1003 : Boolean;
 
     BEGIN
+    {
+      -----------------------------------------------------
+      (c) gbedv, OPplus, All rights reserved
+
+      No.  Date       changed
+      -----------------------------------------------------
+      EA   01.11.08   Extended Application
+                      - New Menuitem
+
+      PMT  01.11.08   OPplus Payment
+                      - New Menuitem
+                      - New Field added
+      -----------------------------------------------------
+    }
     END.
   }
 }

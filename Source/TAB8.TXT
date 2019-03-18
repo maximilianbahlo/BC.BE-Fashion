@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=15.09.15;
+    Date=22.11.15;
     Time=12:00:00;
-    Version List=NAVW19.00;
+    Version List=NAVW19.00,FN7.05,BC;
   }
   PROPERTIES
   {
@@ -32,6 +32,10 @@
                                                    CaptionML=[DEU=Windows Sprachenname;
                                                               ENU=Windows Language Name];
                                                    Editable=No }
+    { 5407541;;Webshop Description Language;Boolean;
+                                                   CaptionML=[DEU=Webshopbeschreibungssprache;
+                                                              ENU=Webshop Description Language];
+                                                   Description=FN BE.Commerce }
   }
   KEYS
   {
@@ -64,6 +68,9 @@
     END;
 
     BEGIN
+    {
+      Fashion BE.Commerce (BC)
+    }
     END.
   }
 }

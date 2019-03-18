@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=26.09.17;
+    Date=24.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00.00.18609;
+    Version List=NAVW110.00.00.18609,OPP11.00,FN10.03,EDI,KS,WHS;
   }
   PROPERTIES
   {
@@ -80,6 +80,9 @@
                ServHeader@1009 : Record 5900;
                CampaignTargetGrMgmt@1002 : Codeunit 7030;
                VATRegistrationLogMgt@1006 : Codeunit 249;
+               Contact_LT@5079200 : Record 5050;
+               SupplierCondition_LT@5079201 : Record 5079255;
+               Customer_LT@5079202 : Record 18;
              BEGIN
                ApprovalsMgmt.OnCancelCustomerApprovalRequest(Rec);
 
@@ -101,6 +104,17 @@
                  ERROR(Text015,TABLECAPTION,"No.",Job.TABLECAPTION);
 
                MoveEntries.MoveCustEntries(Rec);
+
+               // Fashion...
+               Contact_LT.SETCURRENTKEY("Customer No.");
+               Contact_LT.SETRANGE("Customer No.","No.");
+               Contact_LT.MODIFYALL("Customer No.",'');
+
+               SupplierCondition_LT.RESET;
+               SupplierCondition_LT.SETRANGE(Type,SupplierCondition_LT.Type::Customer);
+               SupplierCondition_LT.SETRANGE("Source No.","No.");
+               SupplierCondition_LT.DELETEALL(TRUE);
+               // ...Fashion
 
                CommentLine.SETRANGE("Table Name",CommentLine."Table Name"::Customer);
                CommentLine.SETRANGE("No.","No.");
@@ -211,6 +225,27 @@
                VATRegistrationLogMgt.DeleteCustomerLog(Rec);
 
                DimMgt.DeleteDefaultDim(DATABASE::Customer,"No.");
+               // Fashion BEDAV SF 14.03.16...
+               Customer_LT.RESET;
+               Customer_LT.SETCURRENTKEY("Head Establishment","Organization Unit No.");
+               Customer_LT.SETRANGE("Head Establishment","No.");
+               Customer_LT.SETFILTER("No.",'<>%1',"No.");
+               IF NOT Customer_LT.ISEMPTY THEN
+                 ERROR(Text000,TABLECAPTION,"No.",FIELDCAPTION("Head Establishment"));
+
+               Customer_LT.RESET;
+               Customer_LT.SETCURRENTKEY("Head Establishment","Organization Unit No.");
+               Customer_LT.SETRANGE("Organization Unit No.","No.");
+               Customer_LT.SETFILTER("No.",'<>%1',"No.");
+               IF NOT Customer_LT.ISEMPTY THEN
+                 ERROR(Text000,TABLECAPTION,"No.",FIELDCAPTION("Organization Unit No."));
+
+               Customer_LT.RESET;
+               Customer_LT.SETRANGE("Bill-to Customer No.","No.");
+               Customer_LT.SETFILTER("No.",'<>%1',"No.");
+               IF NOT Customer_LT.ISEMPTY THEN
+                 ERROR(Text000,TABLECAPTION,"No.",FIELDCAPTION("Bill-to Customer No."));
+               // ... Fashion BEDAV SF 14.03.16
              END;
 
     OnRename=VAR
@@ -1294,6 +1329,478 @@
                                                    OptionCaptionML=[DEU=Unternehmen,Person;
                                                                     ENU=Company,Person];
                                                    OptionString=Company,Person }
+    { 5079243;;Only One Shipment allowed;Boolean  ;CaptionML=[DEU=Einmal-Lieferung gewünscht;
+                                                              ENU=Only One Shipment allowed];
+                                                   Description=FN }
+    { 5079245;;Transfer Customer   ;Boolean       ;OnValidate=BEGIN
+                                                                // Fashion..
+                                                                IF CurrFieldNo = FIELDNO("Transfer Customer") THEN BEGIN
+                                                                  IF NOT "Transfer Customer" THEN
+                                                                    VALIDATE("Transfer Cust. Location Code",'');
+                                                                END;
+                                                                // ..Fashion
+                                                              END;
+
+                                                   CaptionML=[DEU=Umlagerungsdebitor;
+                                                              ENU=Transfer Customer];
+                                                   Description=FN }
+    { 5079246;;Transfer Cust. Location Code;Code10;TableRelation=Location WHERE (Use As In-Transit=CONST(No));
+                                                   OnValidate=BEGIN
+                                                                // Fashion..
+                                                                IF CurrFieldNo = FIELDNO("Transfer Cust. Location Code") THEN
+                                                                  VALIDATE("Transfer Customer","Transfer Cust. Location Code" <> '');
+                                                                // ..Fashion
+                                                              END;
+
+                                                   CaptionML=[DEU=Umlagerungsdebitor Lagerortcode;
+                                                              ENU=Transfer Cust. Location Code];
+                                                   Description=FN }
+    { 5079247;;Is Head Establishment;Boolean      ;OnValidate=VAR
+                                                                ShipToAddress_LT@71000 : Record 222;
+                                                                CustomerStructureMgt_LC@5079200 : Codeunit 5407529;
+                                                              BEGIN
+                                                                // Fashion KS BEDAV SF 14.03.16 Struktur
+                                                                IF "Is Head Establishment" THEN BEGIN
+                                                                  IF "Head Establishment" = '' THEN
+                                                                    "Head Establishment" := "No."
+                                                                  ELSE
+                                                                    TESTFIELD("Head Establishment","No.");
+                                                                END;
+
+                                                                CustomerStructureMgt_LC.SetCustomerStructureSorting(Rec);
+
+                                                                IF ("Head Establishment" <> "No.")
+                                                                   AND (xRec."Head Establishment" <> Rec."Head Establishment")
+                                                                THEN BEGIN
+                                                                  ShipToAddress_LT.RESET;
+                                                                  ShipToAddress_LT.SETRANGE("Customer No.","Head Establishment");
+                                                                  ShipToAddress_LT.SETRANGE("Distribution Center",TRUE);
+                                                                  IF NOT ShipToAddress_LT.ISEMPTY THEN
+                                                                    CustomerStructureMgt_LC.SetDCAddress(Rec);
+                                                                END;
+                                                              END;
+
+                                                   CaptionML=[DEU=Stammhaus;
+                                                              ENU=Is Head Establishment];
+                                                   Description=FN KS SF 14.03.16 Struktur }
+    { 5079248;;Is Organization Unit;Boolean       ;OnValidate=VAR
+                                                                ShipToAddress_LT@71000 : Record 222;
+                                                                CustomerStructureMgt_LC@5079200 : Codeunit 5407529;
+                                                              BEGIN
+                                                                // Fashion KS BEDAV SF 14.03.16 Struktur
+                                                                IF "Is Organization Unit" THEN BEGIN
+                                                                  IF "Organization Unit No." = '' THEN
+                                                                    "Organization Unit No." := "No."
+                                                                  ELSE
+                                                                    TESTFIELD("Organization Unit No.","No.");
+                                                                END;
+                                                                TESTFIELD("Head Establishment");
+
+                                                                CustomerStructureMgt_LC.SetCustomerStructureSorting(Rec);
+
+                                                                IF ("Organization Unit No." <> "No.")
+                                                                   AND (xRec."Organization Unit No." <> Rec."Organization Unit No.")
+                                                                THEN BEGIN
+                                                                  ShipToAddress_LT.RESET;
+                                                                  ShipToAddress_LT.SETRANGE("Customer No.","Organization Unit No.");
+                                                                  ShipToAddress_LT.SETRANGE("Distribution Center",TRUE);
+                                                                  IF NOT ShipToAddress_LT.ISEMPTY THEN
+                                                                    CustomerStructureMgt_LC.SetDCAddress(Rec);
+                                                                END;
+                                                              END;
+
+                                                   CaptionML=[DEU=Organisationseinheit;
+                                                              ENU=Is Organization Unit];
+                                                   Description=FN KS SF 14.03.16 Struktur }
+    { 5079249;;Is Customer         ;Boolean       ;OnValidate=VAR
+                                                                CustomerStructureMgt_LC@5079200 : Codeunit 5407529;
+                                                              BEGIN
+                                                                // Fashion KS BEDAV SF 14.03.16 Struktur
+                                                                TESTFIELD("Head Establishment");
+                                                                TESTFIELD("Organization Unit No.");
+
+                                                                CustomerStructureMgt_LC.SetCustomerStructureSorting(Rec);
+                                                              END;
+
+                                                   CaptionML=[DEU=Kunde;
+                                                              ENU=Is Customer];
+                                                   Description=FN KS SF 14.03.16 Struktur }
+    { 5079250;;Organization Unit No.;Code20       ;TableRelation=Customer.No. WHERE (Is Organization Unit=CONST(Yes));
+                                                   OnValidate=VAR
+                                                                ShipToAddress_LT@5079201 : Record 222;
+                                                                CustomerStructureMgt_LC@5079200 : Codeunit 5407529;
+                                                              BEGIN
+                                                                // Fashion KS BEDAV SF 14.03.16 Struktur
+                                                                CustomerStructureMgt_LC.SetDCAddress(Rec);
+
+                                                                // prüfen ob IsKunde gleich gesetzt werden kann
+                                                                IF ("Organization Unit No." <> "No.") AND
+                                                                   ("Head Establishment" <> "No.") AND
+                                                                   ("Organization Unit No." <> '') AND
+                                                                   ("Head Establishment" <> '')
+                                                                THEN
+                                                                  VALIDATE("Is Customer",TRUE);
+                                                              END;
+
+                                                   CaptionML=[DEU=Organisationseinheitennr.;
+                                                              ENU=Organization Unit No.];
+                                                   Description=FN KS SF 14.03.16 Struktur }
+    { 5079251;;Division No.        ;Code10        ;OnValidate=BEGIN
+                                                                // Fashion KS BEDAV SF 14.03.16 Struktur
+                                                              END;
+
+                                                   CaptionML=[DEU=Abteilungsnr.;
+                                                              ENU=Division No.];
+                                                   Description=FN KS SF 14.03.16 Struktur }
+    { 5079252;;Customer Structure Sorting;Integer ;InitValue=90;
+                                                   OnValidate=BEGIN
+                                                                // Fashion KS BEDAV SF 14.03.16 Struktur
+                                                              END;
+
+                                                   CaptionML=[DEU=Debitorenstruktursortierung;
+                                                              ENU=Customer Structure Sorting];
+                                                   Description=FN KS SF 14.03.16 Struktur }
+    { 5079259;;Type of Send Cr.Memo;Code10        ;TableRelation="Type of Send Document" WHERE (Type=CONST(Cr.Memo));
+                                                   OnValidate=VAR
+                                                                TypeofSendDocument_LT@5079201 : Record 5079430;
+                                                                EDIPartner_LT@5079200 : Record 5407700;
+                                                              BEGIN
+                                                                IF "Type of Send Cr.Memo" <> '' THEN BEGIN
+                                                                  TypeofSendDocument_LT.GET("Type of Send Cr.Memo");
+                                                                  CASE TypeofSendDocument_LT.Type OF
+                                                                    TypeofSendDocument_LT.Type::"Cr.Memo":
+                                                                      BEGIN
+                                                                        //BEDAV LT 21.06.16 Bedingung
+                                                                        IF TypeofSendDocument_LT.EDI THEN BEGIN
+                                                                          TESTFIELD("EDI Partner Code");
+                                                                          EDIPartner_LT.GET("EDI Partner Code");
+                                                                          // vll. Testfield auf Out Invoic?
+                                                                        END;
+                                                                      END;
+                                                                  END;
+                                                                END;
+                                                              END;
+
+                                                   CaptionML=[DEU=Art der Gutschriftszustellung;
+                                                              ENU=Type of Send Cr.Memo];
+                                                   Description=FN SF 24.03.16 }
+    { 5079260;;Type of Send Invoice;Code10        ;TableRelation="Type of Send Document" WHERE (Type=CONST(Invoice));
+                                                   OnValidate=VAR
+                                                                TypeofSendDocument_LT@5079200 : Record 5079430;
+                                                                EDIPartner_LT@5079201 : Record 5407700;
+                                                              BEGIN
+                                                                IF "Type of Send Invoice" <> '' THEN BEGIN
+                                                                  TypeofSendDocument_LT.GET("Type of Send Invoice");
+                                                                  CASE TypeofSendDocument_LT.Type OF
+                                                                    TypeofSendDocument_LT.Type::Invoice:
+                                                                      BEGIN
+                                                                        //BEDAV LT 21.06.16 Bedingung
+                                                                        IF TypeofSendDocument_LT.EDI THEN BEGIN
+                                                                          TESTFIELD("EDI Partner Code");
+                                                                          EDIPartner_LT.GET("EDI Partner Code");
+                                                                          // vll. Testfield auf Out Invoic?
+                                                                        END;
+                                                                      END;
+                                                                  END;
+                                                                END;
+                                                              END;
+
+                                                   CaptionML=[DEU=Art der Rechnungszustellung;
+                                                              ENU=Type of Send Invoice];
+                                                   Description=FN SF 24.03.16 }
+    { 5079261;;Package List        ;Option        ;CaptionML=[DEU=Paketinhaltsliste;
+                                                              ENU=Package List];
+                                                   OptionCaptionML=[DEU=" ,Etikett,Beleg,Etikett und Beleg";
+                                                                    ENU=" ,Label,Document,Label and Document"];
+                                                   OptionString=[ ,Label,Document,Label and Document];
+                                                   Description=FN WHS FL 30.03.16 }
+    { 5079361;;Agent No.           ;Code20        ;TableRelation=Agent;
+                                                   CaptionML=[DEU=Vertreternr.;
+                                                              ENU=Agent No.];
+                                                   Description=FN }
+    { 5079364;;Customer Type       ;Option        ;CaptionML=[DEU=Kundenart;
+                                                              ENU=Customer Type];
+                                                   OptionCaptionML=[DEU=Großhandelskunde,Einzelhandelskunde,Vertreter,Untervertreter,Lizenznehmer,Franchisepartner,Diverse;
+                                                                    ENU=Whole Sale Customer,Retail Customer,Agent,Sub Agent,Licence Partner,Franchise Partner,Diverse];
+                                                   OptionString=Whole Sale Customer,Retail Customer,Agent,Sub Agent,Licence Partner,Franchise Partner,Diverse;
+                                                   Description=FN }
+    { 5079365;;Business Type       ;Option        ;CaptionML=[DEU=Geschäftstyp;
+                                                              ENU=Business Type];
+                                                   OptionCaptionML=[DEU=Großhandel,Einzelhandel;
+                                                                    ENU=Whole Sale,Retail];
+                                                   OptionString=Whole Sale,Retail;
+                                                   Description=FN }
+    { 5079366;;Head Establishment  ;Code20        ;TableRelation=Customer.No. WHERE (Is Head Establishment=CONST(Yes));
+                                                   OnValidate=VAR
+                                                                Customer_LT@5079200 : Record 18;
+                                                                Text001_L@5079201 : TextConst 'DEU=Kunde %1 ist selbst Stammhaus für %2 und darf deshalb kein Stammhaus zugeordnet bekommen.;ENU=Customer %1 is head establishment for %2 and must not be get a head establishment.';
+                                                                CustomerStructureMgt_LC@5079202 : Codeunit 5407529;
+                                                              BEGIN
+                                                                // Fashion...
+                                                                IF "Head Establishment" <> '' THEN BEGIN
+                                                                  Customer_LT.RESET;
+                                                                  Customer_LT.SETRANGE("Head Establishment","No.");
+                                                                  IF NOT Customer_LT.ISEMPTY THEN BEGIN
+                                                                    Customer_LT.FINDFIRST;
+                                                                    ERROR(Text001_L,"No.",Customer_LT."No.");
+                                                                  END;
+                                                                END;
+
+                                                                // KS BEDAV SF 14.03.16 Struktur...
+                                                                CustomerStructureMgt_LC.SetDCAddress(Rec);
+
+                                                                Customer_LT.GET("Head Establishment");
+                                                                IF Customer_LT."Is Organization Unit" AND (Customer_LT."Organization Unit No." <> '') THEN
+                                                                  VALIDATE("Organization Unit No.",Customer_LT."Organization Unit No.");
+                                                                // ...KS BEDAV SF 14.03.16 Struktur
+                                                                // ...Fashion
+                                                              END;
+
+                                                   CaptionML=[DEU=Stammhaus;
+                                                              ENU=Head Establishment];
+                                                   Description=FN }
+    { 5079367;;Branch No.          ;Code10        ;CaptionML=[DEU=Filialnr.;
+                                                              ENU=Branch No.];
+                                                   Description=FN }
+    { 5079368;;Get Invoice from    ;Integer       ;FieldClass=FlowField;
+                                                   CalcFormula=Count(Customer WHERE (Bill-to Customer No.=FIELD(No.)));
+                                                   CaptionML=[DEU=Empfängt Rechn. von;
+                                                              ENU=Get Invoice from];
+                                                   Description=FN;
+                                                   Editable=No }
+    { 5079369;;No. of Ship-To-Addresses;Integer   ;FieldClass=FlowField;
+                                                   CalcFormula=Count("Ship-to Address" WHERE (Customer No.=FIELD(No.)));
+                                                   CaptionML=[DEU=Anz. Lieferanschriften;
+                                                              ENU=Nos. Shipp-To-Addresses];
+                                                   Description=FN;
+                                                   Editable=No }
+    { 5079370;;Def. Ship-To-Address;Code10        ;TableRelation="Ship-to Address".Code WHERE (Customer No.=FIELD(No.));
+                                                   CaptionML=[DEU=Standard-Lieferanschrift;
+                                                              ENU=Def. Ship-To-Address];
+                                                   Description=FN }
+    { 5079371;;Def. Condition      ;Code10        ;TableRelation="Supplier Condition".Code WHERE (Type=CONST(Customer),
+                                                                                                  Source No.=FIELD(No.));
+                                                   CaptionML=[DEU=Standard-Kondition;
+                                                              ENU=Def. Condition];
+                                                   Description=FN }
+    { 5079373;;Block Order         ;Boolean       ;CaptionML=[DEU=Blockauftrag;
+                                                              ENU=Block Order];
+                                                   Description=FN }
+    { 5079374;;No. of  Branches    ;Integer       ;FieldClass=FlowField;
+                                                   CalcFormula=Count(Customer WHERE (Head Establishment=FIELD(No.)));
+                                                   CaptionML=[DEU=Anz. Filialen;
+                                                              ENU=Nos.of Branches];
+                                                   Description=FN;
+                                                   Editable=No }
+    { 5079377;;Ring                ;Code20        ;TableRelation=Ring;
+                                                   CaptionML=[DEU=Ring;
+                                                              ENU=Ring];
+                                                   Description=FN }
+    { 5079378;;Customer Group      ;Code20        ;TableRelation="Customer Group";
+                                                   CaptionML=[DEU=Kundengruppe;
+                                                              ENU=Customer Group];
+                                                   Description=FN }
+    { 5079379;;Customer Group Description;Text50  ;FieldClass=FlowField;
+                                                   CalcFormula=Lookup("Customer Group".Description WHERE (Code=FIELD(Customer Group)));
+                                                   CaptionML=[DEU=Kundengruppenbeschreibung;
+                                                              ENU=Customer Group Description];
+                                                   Description=FN;
+                                                   Editable=No }
+    { 5079380;;Payment Terms Description;Text50   ;FieldClass=FlowField;
+                                                   CalcFormula=Lookup("Payment Terms".Description WHERE (Code=FIELD(Payment Terms Code)));
+                                                   CaptionML=[DEU=Zahlungsbedingung Beschreibung;
+                                                              ENU=Payment Terms Description];
+                                                   Description=FN;
+                                                   Editable=No }
+    { 5079381;;Payment Method Description;Text50  ;FieldClass=FlowField;
+                                                   CalcFormula=Lookup("Payment Method".Description WHERE (Code=FIELD(Payment Method Code)));
+                                                   CaptionML=[DEU=Zahlungsform Beschreibung;
+                                                              ENU=Payment Method Description];
+                                                   Description=FN;
+                                                   Editable=No }
+    { 5079382;;Shipping Agent Name ;Text50        ;FieldClass=FlowField;
+                                                   CalcFormula=Lookup("Shipping Agent".Name WHERE (Code=FIELD(Shipping Agent Code)));
+                                                   CaptionML=[DEU=Zusteller Name;
+                                                              ENU=Shipping Agent Name];
+                                                   Description=FN;
+                                                   Editable=No }
+    { 5079383;;Transfer Cust. Location Descr.;Text50;
+                                                   FieldClass=FlowField;
+                                                   CalcFormula=Lookup(Location.Name WHERE (Code=FIELD(Transfer Cust. Location Code)));
+                                                   CaptionML=[DEU=Umlagerungsdebitor Lagerortbeschreibung;
+                                                              ENU=Transfer Cust. Location Descr.];
+                                                   Description=FN;
+                                                   Editable=No }
+    { 5079384;;Shipment Method Description;Text50 ;FieldClass=FlowField;
+                                                   CalcFormula=Lookup("Shipment Method".Description WHERE (Code=FIELD(Shipment Method Code)));
+                                                   CaptionML=[DEU=Lieferbedingung Beschreibung;
+                                                              ENU=Shipment Method Description];
+                                                   Description=FN;
+                                                   Editable=No }
+    { 5079385;;Sales Person Name   ;Text50        ;FieldClass=FlowField;
+                                                   CalcFormula=Lookup(Salesperson/Purchaser.Name WHERE (Code=FIELD(Salesperson Code)));
+                                                   CaptionML=[DEU=Verkäufer Name;
+                                                              ENU=Sales Person Name];
+                                                   Description=FN;
+                                                   Editable=No }
+    { 5079389;;Collective Delivery ;Boolean       ;CaptionML=[DEU=Sammellieferung;
+                                                              ENU=Collective Delivery];
+                                                   Description=FN WHS }
+    { 5079459;;No. of Customer GLN ;Integer       ;FieldClass=FlowField;
+                                                   CalcFormula=Count("GLN Participants" WHERE (Source Type=FILTER(Customer),
+                                                                                               Source No.=FIELD(No.)));
+                                                   CaptionML=[DEU=Anzahl GLN-Nummern;
+                                                              ENU=No. of Customer GLN];
+                                                   Description=FN;
+                                                   Editable=No }
+    { 5079460;;Per Order one Whs.Shipment;Boolean ;CaptionML=[DEU=Pro Auftrag ein Warenausgang;
+                                                              ENU=Per Order one Whs.Shipment];
+                                                   Description=FN LT 27.04.15 }
+    { 5157802;;Skip Bank Acc. in Bank Import;Boolean;
+                                                   CaptionML=[DEU=Bankkonto beim Bankimport überlesen;
+                                                              ENU=Skip Bank Account in Bank Import];
+                                                   Description=EA }
+    { 5157803;;Disable Auto Application;Boolean   ;CaptionML=[DEU=Autom. Ausgleich unterdrücken;
+                                                              ENU=Disable Auto Application];
+                                                   Description=EA }
+    { 5157804;;Alt. Application Method;Option     ;CaptionML=[DEU=Abw. Ausgleichsmethode;
+                                                              ENU=Alt. Application Method];
+                                                   OptionCaptionML=[DEU=" ,Standard,Erweitert,Erweitert auf Posten";
+                                                                    ENU=" ,Standard,Extended,Extended on Entries"];
+                                                   OptionString=[ ,Standard,Extended,Extended on Entries];
+                                                   Description=EA }
+    { 5157840;;Linked Vendors      ;Code20        ;FieldClass=FlowField;
+                                                   CalcFormula=Lookup("Customer / Vendor Link"."Vendor No." WHERE (Customer No.=FIELD(No.)));
+                                                   CaptionML=[DEU=Verbundene Kreditoren;
+                                                              ENU=Linked Vendors];
+                                                   Description=EXT;
+                                                   Editable=No }
+    { 5157841;;Association No.     ;Code20        ;TableRelation=Association.No. WHERE (Type=CONST(Customer));
+                                                   CaptionML=[DEU=Verbandsnr.;
+                                                              ENU=Association No.];
+                                                   Description=EXT }
+    { 5157842;;Association Sort Code;Code20       ;CaptionML=[DEU=Verbandsschlüssel;
+                                                              ENU=Association Sort Code];
+                                                   Description=EXT }
+    { 5157862;;SearchCity          ;Code30        ;CaptionML=[DEU=SuchOrt;
+                                                              ENU=SearchCity];
+                                                   Description=VAL }
+    { 5157863;;Balance Acknowledgement Code;Code10;TableRelation="Reminder Terms";
+                                                   CaptionML=[DEU=Saldobestätigungscode;
+                                                              ENU=Balance Acknowledgement Code];
+                                                   Description=VAL }
+    { 5157864;;Last Posting at     ;Date          ;CaptionML=[DEU=Letzte Buchung am;
+                                                              ENU=Last Posting at];
+                                                   Description=VAL }
+    { 5157865;;Highest Reminder Level;Integer     ;FieldClass=FlowField;
+                                                   CalcFormula=Max("Cust. Ledger Entry"."Last Issued Reminder Level" WHERE (Open=CONST(Yes),
+                                                                                                                            Customer No.=FIELD(No.)));
+                                                   CaptionML=[DEU=Höchste Mahnstufe;
+                                                              ENU=Highest Reminder Level];
+                                                   Description=VAL;
+                                                   Editable=No }
+    { 5157866;;Bal. Ack. Shipping Address;Code20  ;TableRelation=Contact;
+                                                   CaptionML=[DEU=Saldenbestätigungsversandadresse;
+                                                              ENU=Balance Acknowledgement Shipping Address];
+                                                   Description=VAL }
+    { 5157867;;Bal. Ack. Shipping Type;Option     ;CaptionML=[DEU=Saldenbestätigungsversandart;
+                                                              ENU=Bal. Ack. Shipping Type];
+                                                   OptionCaptionML=[DEU=" ,Brief,E-Mail";
+                                                                    ENU=" ,Letter,Email"];
+                                                   OptionString=[ ,Letter,Email];
+                                                   Description=VAL }
+    { 5157893;;Min. Pos. Payment Note;Integer     ;CaptionML=[DEU=Avis ab Posten;
+                                                              ENU=Min. Pos. Payment Note];
+                                                   Description=PMT }
+    { 5157894;;Default Charges     ;Option        ;CaptionML=[DEU=Std.-Entgeltregelung;
+                                                              ENU=Default Charges];
+                                                   OptionCaptionML=[DEU=" ,Gebührenteilung,Auftraggeber,Begünstigter";
+                                                                    ENU=" ,Share,Orderer,Beneficiary"];
+                                                   OptionString=[ ,Share,Orderer,Beneficiary];
+                                                   Description=PMT }
+    { 5157895;;Limit Lines per Head;Integer       ;CaptionML=[DEU=Neuer Kopf ab Posten;
+                                                              ENU=New Head per Entry];
+                                                   Description=PMT }
+    { 5157900;;Trading Type        ;Option        ;CaptionML=[DEU=Handelsart;
+                                                              ENU=Trading Type];
+                                                   OptionCaptionML=[DEU=" ,Transithandel,Dienstleistung,Kapitalverkehr";
+                                                                    ENU=" ,Transit Trade,Service,Capital Trade"];
+                                                   OptionString=[ ,Transit,Service,Capital];
+                                                   Description=PMT }
+    { 5157901;;Service No.         ;Code10        ;TableRelation="Bundesbank Code";
+                                                   CaptionML=[DEU=Leistungsnummer;
+                                                              ENU=Service No.];
+                                                   Description=PMT }
+    { 5157902;;Default Instruction Code;Code10    ;TableRelation="Payment Supp. Code".Code WHERE (Type=CONST(Instruction));
+                                                   OnLookup=VAR
+                                                              "+++OPplus+++"@5157811 : Integer;
+                                                              PmtTools@5157810 : Codeunit 5157892;
+                                                            BEGIN
+                                                              // gbedv PMT -------------------------------------------------- BEGIN
+                                                              TESTFIELD("Payment Method Code");
+                                                              PmtTools.CV_LookUpDefInstCode("Payment Method Code","Default Instruction Code");
+                                                              // gbedv PMT -------------------------------------------------- END
+                                                            END;
+
+                                                   CaptionML=[DEU=Vorgabe Weisungsschlüssel;
+                                                              ENU=Default Instruction Code];
+                                                   Description=PMT }
+    { 5157903;;Advice Shipping Type;Option        ;CaptionML=[DEU=Avisversandart;
+                                                              ENU=Advice Shipping Type];
+                                                   OptionCaptionML=[DEU=" ,Brief,Fax,E-Mail";
+                                                                    ENU=" ,Letter,Fax,Email"];
+                                                   OptionString=[ ,Letter,Fax,Email];
+                                                   Description=PMT }
+    { 5157904;;Advice Shipping Address;Code20     ;TableRelation=Contact;
+                                                   CaptionML=[DEU=Avisversandadresse;
+                                                              ENU=Advice Shipping Address];
+                                                   Description=PMT }
+    { 5407700;;EDI Partner Code    ;Code10        ;TableRelation="EDI Partner";
+                                                   CaptionML=[DEU=EDI Partner Code;
+                                                              ENU=EDI Partner Code];
+                                                   Description=FN EDI }
+    { 5407701;;Customer Block Reason Code;Code10  ;TableRelation="Customer Block Reason";
+                                                   CaptionML=[DEU=Debitorensperrgrund Code;
+                                                              ENU=Customer Block Reason Code];
+                                                   Description=FN FD 26.01.17 }
+    { 5407702;;Customer Block Reason Descript;Text50;
+                                                   FieldClass=FlowField;
+                                                   CalcFormula=Lookup("Customer Block Reason".Description WHERE (Code=FIELD(Customer Block Reason Code)));
+                                                   CaptionML=[DEU=Debitorensperrgrund;
+                                                              ENU=Customer Block Reason Description];
+                                                   Description=FN FD 26.01.17;
+                                                   Editable=No }
+    { 5483207;;Installment Template;Code10        ;TableRelation="Installment Template".Code WHERE (Type=FIELD(Installment Template Type));
+                                                   OnLookup=VAR
+                                                              InstallmentTemplateOverview@5157803 : Page 5483208;
+                                                              InstallmentTemplate@5157802 : Record 5483208;
+                                                            BEGIN
+                                                              // gbedv INS -------------------------------------------------- BEGIN
+                                                              InstallmentTemplate.SETFILTER(Type,'%1|%2',InstallmentTemplate.Type::General,InstallmentTemplate.Type::Customer);
+                                                              CLEAR(InstallmentTemplateOverview);
+                                                              InstallmentTemplateOverview.LOOKUPMODE(TRUE);
+                                                              InstallmentTemplateOverview.SETTABLEVIEW(InstallmentTemplate);
+                                                              IF InstallmentTemplateOverview.RUNMODAL = ACTION::LookupOK THEN BEGIN
+                                                                InstallmentTemplateOverview.GETRECORD(InstallmentTemplate);
+                                                                "Installment Template" := InstallmentTemplate.Code;
+                                                                "Installment Template Type" := InstallmentTemplate.Type;
+                                                              END;
+                                                              // gbedv INS -------------------------------------------------- END
+                                                            END;
+
+                                                   TestTableRelation=No;
+                                                   CaptionML=[DEU=Ratenzahlungsvorlage;
+                                                              ENU=Installment Template];
+                                                   Description=INS }
+    { 5483208;;Installment Template Type;Option   ;CaptionML=[DEU=Ratenzahlungsvorlagenart;
+                                                              ENU=Installment Template Type];
+                                                   OptionCaptionML=[DEU=Allgemein,Debitor,Kreditor;
+                                                                    ENU=General,Customer,Vendor];
+                                                   OptionString=General,Customer,Vendor;
+                                                   Description=INS }
+    { 5483212;;Value Date Calculation;DateFormula ;CaptionML=[DEU=Valutaformel;
+                                                              ENU=Value Date Calculation];
+                                                   Description=MP }
   }
   KEYS
   {
@@ -1310,6 +1817,10 @@
     {    ;Post Code                                }
     {    ;Phone No.                                }
     {    ;Contact                                  }
+    {    ;Head Establishment,Branch No.            }
+    {    ;Head Establishment,Organization Unit No.,Customer Structure Sorting,Branch No. }
+    {    ;SearchCity                              ;KeyGroups=VAL }
+    {    ;Association No.                         ;KeyGroups=EXT }
   }
   FIELDGROUPS
   {
@@ -1879,6 +2390,40 @@
     END;
 
     BEGIN
+    {
+      -----------------------------------------------------
+      (c) gbedv, OPplus, All rights reserved
+
+      No.  Date       changed
+      -----------------------------------------------------
+      OPP  01.11.08   OPplus Modules
+                      - New Fields added
+                      - New Keys added
+      INS  24.11.16   OPplus Installments
+      MP   24.11.16   Multiple Payment Discount
+      -----------------------------------------------------
+      Fashion Key: Head Establishment,Branch No.
+
+      Fashion EDI, KS, WHS
+
+      BEDAV LT 27.04.15 Field 5079460
+      BEDAV SF 14.03.16 Field 5079247..5079252, Feld "Head Establishment" --> Table Relation erweitert
+                        Key : Head Establishment,Organization Unit No.,Customer Structure Sorting,Branch No.
+      BEDAV FL 30.03.16 Feld 5079460 "Not print Package Content List" --> Verwendung im Waage Prozess --> Druck Paketinhaltsliste
+      BEDAV CZ 24.05.16 Felder 5079445..5079458 gelöscht
+      BEDAV LT 21.06.16 Art der RG-Zustellung -->Prüfung EDI Partner nur Art RG-Zustellung EDI angehakt ist
+      BEDAV FD 26.01.17 Field 5407701 Customer Block Reason Code, Änderung in CU5138653 mit Subscriber Event abgefangen
+                        Field 5407702 Customer Block Reason Description
+      -----------------------------------------------------
+      (c) gbedv, OPplus, All rights reserved
+
+      No.  Date       changed
+      -----------------------------------------------------
+      OPP  01.11.08   OPplus Modules
+                      - New Fields added
+                      - New Keys added
+      -----------------------------------------------------
+    }
     END.
   }
 }

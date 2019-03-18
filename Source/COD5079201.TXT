@@ -1,0 +1,2754 @@
+﻿OBJECT Codeunit 5079201 Availability Calc. Mgt.
+{
+  OBJECT-PROPERTIES
+  {
+    Date=21.08.16;
+    Time=12:00:00;
+    Version List=FN9.03,NAS,WHS;
+  }
+  PROPERTIES
+  {
+    OnRun=VAR
+            WholeSaleAvailDummy1_LT@1140002 : Record 5079306;
+            WholeSaleAvailDummy2_LT@1140000 : Record 5079306;
+          BEGIN
+            CreatePrecalculation(TRUE,FALSE,WholeSaleAvailDummy1_LT,WholeSaleAvailDummy2_LT);
+          END;
+
+  }
+  CODE
+  {
+    VAR
+      Text001@1117300031 : TextConst 'DEU=Nicht Lieferbar;ENU=Not able to ship';
+      Text003@1117300028 : TextConst 'DEU=Größen;ENU=Sizes';
+      Text004@1117300023 : TextConst 'DEU=Auftrag;ENU=Sales Order';
+      Text008@1117300011 : TextConst 'DEU=Verfügbar;ENU=Available';
+      Text009@1117300010 : TextConst 'DEU=Lieferbar;ENU=May be shipped';
+      Text012@1117300007 : TextConst 'DEU=(Planverfügbar);ENU=(Avail. by Plan)';
+      Text013@1117300005 : TextConst 'DEU=(Planlieferbar);ENU=(To ship from Plan)';
+      Text014@1140002 : TextConst 'DEU=Plan;ENU=Plan';
+      IsAvailPerLatestShipDate_G@1140004 : Boolean;
+      DebugLevel_G@1119402000 : Integer;
+      ToSkipSkipCalculation_G@5079200 : Boolean;
+
+    PROCEDURE InitCalculation@1117300001(SalesLine_PT@1117300000 : Record 37;VAR AvailabilityMatrixLineTemp_PT@1117300011 : Record 5079313;IsEditable_P@1117300012 : Boolean;SizeCode_P@1117300014 : Code[10]);
+    VAR
+      SizeBufferTemp_LTT@1117300001 : TEMPORARY Record 5079208;
+      FullAvailDate_L@1117300003 : Date;
+      PlanCode_L@1117300002 : Code[20];
+      AvailDateBufferTemp_LTT@1117300004 : TEMPORARY Record 5079307;
+      FromDate_L@1117300005 : Date;
+      ToDate_L@1117300007 : Date;
+      NextWeek_L@1117300006 : Date;
+      EmptyCodeArray_L@1117300008 : ARRAY [20] OF Code[10];
+      SizeArray_L@1117300009 : ARRAY [20] OF Code[10];
+      Index_L@1117300010 : Integer;
+      NextLineNo_L@1117300013 : Integer;
+      CompanyName_L@1140000 : Text[30];
+    BEGIN
+      NextLineNo_L := 10000;
+      FromDate_L := CALCDATE('<-CW>',WORKDATE);
+      ToDate_L := CALCDATE('<CW>',WORKDATE);
+
+      NextWeek_L := ToDate_L + 1;
+
+      CLEAR(FullAvailDate_L);
+      CLEAR(PlanCode_L);
+
+      GetFullAvailDate(FullAvailDate_L,PlanCode_L,SalesLine_PT."No.",SalesLine_PT.Colour,'',SalesLine_PT."Product Group Code",
+        SalesLine_PT.Division,SalesLine_PT."Item Category Code",SalesLine_PT."Order Season",NextWeek_L,
+        CompanyName_L);
+
+      CreateDateBuffer(AvailDateBufferTemp_LTT,SalesLine_PT."No.",SalesLine_PT.Colour,SalesLine_PT."Size Run",
+        FullAvailDate_L,PlanCode_L,CompanyName_L,SalesLine_PT."Location Code");
+
+      CreateSizeBuffer(SizeBufferTemp_LTT,SalesLine_PT."No.",SalesLine_PT."Size Run",SizeCode_P);
+      Index_L := 1;
+      SizeBufferTemp_LTT.RESET;
+      SizeBufferTemp_LTT.SETCURRENTKEY("Size Run",Sequence,Size);
+      IF SizeBufferTemp_LTT.FIND('-') THEN BEGIN
+        REPEAT
+          SizeArray_L[Index_L] := SizeBufferTemp_LTT.Size;
+          Index_L := Index_L + 1;
+        UNTIL SizeBufferTemp_LTT.NEXT = 0;
+      END;
+
+      CreateQtyLine(AvailabilityMatrixLineTemp_PT,NextLineNo_L,0,0D,SizeArray_L,FromDate_L,ToDate_L,Text003,SalesLine_PT);
+
+      IF SkipCalculation(AvailDateBufferTemp_LTT,SalesLine_PT,SizeCode_P,CompanyName_L) THEN BEGIN
+        CreateQtyLine(AvailabilityMatrixLineTemp_PT,NextLineNo_L,1,SalesLine_PT."Shipment Date",EmptyCodeArray_L,
+          CALCDATE('<-CW>',SalesLine_PT."Shipment Date"),CALCDATE('<CW>',SalesLine_PT."Shipment Date"),Text004,SalesLine_PT);
+        DeleteEmptyAvailLine(AvailabilityMatrixLineTemp_PT,IsEditable_P);
+        EXIT;
+      END;
+
+      AvailDateBufferTemp_LTT.RESET;
+
+      CalculateValues(CompanyName_L,SizeBufferTemp_LTT,ToDate_L,AvailDateBufferTemp_LTT,NextWeek_L,
+        FullAvailDate_L,PlanCode_L,SalesLine_PT,AvailabilityMatrixLineTemp_PT,NextLineNo_L);
+
+      IF DebugLevel_G = 1 THEN
+        EXIT;
+
+      IF IsEditable_P THEN
+        CreateQtyLine(AvailabilityMatrixLineTemp_PT,NextLineNo_L,5,0D,EmptyCodeArray_L,0D,0D,Text001,SalesLine_PT);
+
+      SumAvailability(AvailabilityMatrixLineTemp_PT,SizeCode_P);
+
+      IF DebugLevel_G = 2 THEN
+        EXIT;
+
+      CalculateAvailability(AvailabilityMatrixLineTemp_PT,SizeCode_P);
+
+      IF DebugLevel_G = 3 THEN
+        EXIT;
+
+      AvailabilityMatrixLineTemp_PT.RESET;
+      AvailabilityMatrixLineTemp_PT.SETRANGE("Line Type",AvailabilityMatrixLineTemp_PT."Line Type"::Available);
+      IF AvailabilityMatrixLineTemp_PT.FIND('-') THEN BEGIN
+        REPEAT
+          AvailabilityMatrixLineTemp_PT."Total Quantity" := AvailabilityMatrixLineTemp_PT.CalculateSum(AvailabilityMatrixLineTemp_PT);
+          AvailabilityMatrixLineTemp_PT.MODIFY;
+        UNTIL AvailabilityMatrixLineTemp_PT.NEXT = 0;
+      END;
+
+      DeleteEmptyAvailLine(AvailabilityMatrixLineTemp_PT,IsEditable_P);
+    END;
+
+    PROCEDURE CreateSizeBuffer@1(VAR SizeBuffer_PT@1117300000 : Record 5079208;ItemNo_P@1117300002 : Code[20];SizeRunCode_P@1117300001 : Code[10];SizeCode_P@1117300003 : Code[10]);
+    VAR
+      SizeRunsAssigned_LT@1000000001 : Record 5079206;
+      SizesAssigned_LT@1000000000 : Record 5079208;
+      Index_L@1140000 : Integer;
+      Item_LT@1119402001 : Record 27;
+      ItemVariant_LT@1119402002 : Record 5401;
+    BEGIN
+      SizeBuffer_PT.RESET;
+      SizeBuffer_PT.DELETEALL;
+
+      Item_LT.GET(ItemNo_P);
+      IF Item_LT."Ident Numbers Type" = Item_LT."Ident Numbers Type"::Default THEN BEGIN
+        ItemVariant_LT.RESET;
+        ItemVariant_LT.SETCURRENTKEY("Item No.",Code);
+        ItemVariant_LT.SETRANGE("Item No.",Item_LT."No.");
+        ItemVariant_LT.SETFILTER(Code,SizeCode_P);
+        IF ItemVariant_LT.FIND('-') THEN BEGIN
+          REPEAT
+            SizeBuffer_PT.INIT;
+            SizeBuffer_PT."Size Run" := '';
+            SizeBuffer_PT.Size := ItemVariant_LT.Code;
+            SizeBuffer_PT.Sequence := 1;
+            SizeBuffer_PT.INSERT;
+          UNTIL ItemVariant_LT.NEXT = 0;
+        END ELSE BEGIN
+          SizeBuffer_PT.INIT;
+          SizeBuffer_PT."Size Run" := '';
+          SizeBuffer_PT.Size := '';
+          SizeBuffer_PT.Sequence := 1;
+          SizeBuffer_PT.INSERT;
+        END;
+      END ELSE BEGIN
+
+        SizeRunsAssigned_LT.RESET;
+        SizeRunsAssigned_LT.SETRANGE("Item No.",ItemNo_P);
+        SizeRunsAssigned_LT.SETRANGE("Size Run",SizeRunCode_P);
+        IF SizeRunsAssigned_LT.FIND('-') THEN BEGIN
+          SizesAssigned_LT.RESET;
+          SizesAssigned_LT.SETCURRENTKEY("Size Run",Sequence,Size);
+          SizesAssigned_LT.SETRANGE("Size Run",SizeRunCode_P);
+
+          IF SizeCode_P <> '' THEN
+            SizesAssigned_LT.SETRANGE(Size,SizeCode_P);
+
+          IF SizesAssigned_LT.FIND('-') THEN BEGIN
+            Index_L := 0;
+            REPEAT
+              SizeBuffer_PT.INIT;
+              SizeBuffer_PT."Size Run" := SizesAssigned_LT."Size Run";
+              SizeBuffer_PT.Size := SizesAssigned_LT.Size;
+              SizeBuffer_PT.Sequence := SizesAssigned_LT.Sequence;
+              SizeBuffer_PT.INSERT;
+              Index_L := Index_L + 1;
+            UNTIL (SizesAssigned_LT.NEXT = 0) OR (Index_L = 20);
+          END;
+        END;
+      END;
+    END;
+
+    PROCEDURE GetFullAvailDate@1117300003(VAR FullAvailDate_P@1117300008 : Date;VAR PlanCode_P@1117300009 : Code[20];ItemNo_P@1117300001 : Code[20];ColourCode_P@1117300002 : Code[35];VendorNo_P@1117300003 : Code[20];ProdGroupCode_P@1117300004 : Code[10];DivisionCode_P@1117300005 : Code[10];ItemCatCode_P@1117300006 : Code[10];SeasonCode_P@1117300007 : Code[10];NextWeek_P@1117300010 : Date;CompanyName_P@1140001 : Text[30]);
+    VAR
+      Item_LT@1117300000 : Record 27;
+      ProductPlanning_LT@1000000000 : Record 5079305;
+    BEGIN
+      // Fashion BEDAV USC 02.11.15 ColourCode_P Code 10=>Code35
+      IF NOT Item_LT.GET(ItemNo_P) THEN
+        EXIT
+      ELSE BEGIN
+        DivisionCode_P := Item_LT.Division;
+        ItemCatCode_P := Item_LT."Item Category Code";
+      END;
+
+      ProductPlanning_LT.SetCompanyName(CompanyName_P);
+
+      FullAvailDate_P := ProductPlanning_LT.FindPlan(
+                         ItemNo_P,                           // Artikel
+                         ColourCode_P,                       // Farbe
+                         VendorNo_P,                         // Lieferant
+                         ProdGroupCode_P,                    // Produktgruppe
+                         DivisionCode_P,                     // Abteilung
+                         ItemCatCode_P,                      // Warengruppe
+                         SeasonCode_P,                       // Saison
+                         WORKDATE,                           // Auftragsdatum
+                         PlanCode_P                          // Code der gefundenen Planung
+                         );
+
+      IF FullAvailDate_P <> 0D THEN
+        FullAvailDate_P := CALCDATE('<-CW>',FullAvailDate_P);
+
+      IF FullAvailDate_P < NextWeek_P THEN
+        FullAvailDate_P := 0D;
+    END;
+
+    PROCEDURE CreateDateBuffer@1117300008(VAR AvailDateBuffer_PT@1117300001 : Record 5079307;ItemNo_P@1117300003 : Code[20];ColourCode_P@1117300002 : Code[35];SizeRunCode_P@1117300005 : Code[10];FullAvailDate_P@1117300007 : Date;PlanCode_P@1117300008 : Code[20];CompanyName_P@1117300009 : Text[30];LocationCode_P@1140001 : Code[10]);
+    VAR
+      PurchLine_LT@5079204 : Record 39;
+      AdviceLine_LT@5079203 : Record 5079407;
+      LocationGroup_LT@5079201 : Record 5079408;
+      PurchaseLocationFilter_L@5079200 : Text[1024];
+      FashionSetup_LT@5079205 : Record 5079200;
+      AssemblyHeader_LT@5079202 : Record 900;
+      ProdOrderLine_LT@5079206 : Record 5406;
+      TransferLine_LT@5079207 : Record 5741;
+      "---WHS FN---"@5232650 : Integer;
+      Location_LT@5232651 : Record 14;
+    BEGIN
+      // Fashion USC 08.01.2014 - PurchaseLocationFilter_L auf 1024 erhöht
+      // BEDAV USC 02.11.15 ColourCode_P Code 10=>Code35
+      AvailDateBuffer_PT.RESET;
+      AvailDateBuffer_PT.DELETEALL;
+
+      // Fashion WHS...
+      Location_LT.CHANGECOMPANY(CompanyName_P);
+      Location_LT.GET(LocationCode_P);
+      IF Location_LT."Avail. Loc. Group Purchase" <> '' THEN
+        PurchaseLocationFilter_L := LocationGroup_LT.GetLocationFilter(Location_LT."Avail. Loc. Group Purchase",CompanyName_P)
+      ELSE
+        PurchaseLocationFilter_L := LocationCode_P;
+      // ...Fashion WHS
+
+      IF CompanyName_P <> '' THEN
+        PurchLine_LT.CHANGECOMPANY(CompanyName_P);
+
+      // 1. Aktuelle Order
+      PurchLine_LT.RESET;
+      PurchLine_LT.SETCURRENTKEY("Document Type",Type,"No.",Colour,"Size Run","Expected Receipt Date");
+      PurchLine_LT.SETRANGE("Document Type",PurchLine_LT."Document Type"::Order);
+      PurchLine_LT.SETRANGE(Type,PurchLine_LT.Type::Item);
+      PurchLine_LT.SETRANGE("No.",ItemNo_P);
+      PurchLine_LT.SETRANGE(Colour,ColourCode_P);
+      PurchLine_LT.SETRANGE("Size Run",SizeRunCode_P);
+      PurchLine_LT.SETFILTER("Expected Receipt Date",'>%1',CALCDATE('<CW>',WORKDATE));
+      PurchLine_LT.SETFILTER("Outstanding Quantity",'<>%1',0);
+      PurchLine_LT.SETFILTER("Location Code",PurchaseLocationFilter_L);
+      IF PurchLine_LT.FIND('-') THEN BEGIN
+        REPEAT
+          IF NOT AvailDateBuffer_PT.GET(CALCDATE('<-CW>',PurchLine_LT."Expected Receipt Date")) THEN BEGIN
+            AvailDateBuffer_PT.INIT;
+            AvailDateBuffer_PT.Date  := CALCDATE('<-CW>',PurchLine_LT."Expected Receipt Date");
+            AvailDateBuffer_PT."Last of week" := CALCDATE('<CW>',AvailDateBuffer_PT.Date);
+            AvailDateBuffer_PT."Calendar Week" := DATE2DWY(AvailDateBuffer_PT.Date,2);
+            AvailDateBuffer_PT.Monday := CALCDATE('<-CW>',AvailDateBuffer_PT.Date);
+            AvailDateBuffer_PT.Tuesday := CALCDATE('<-CW+1D>',AvailDateBuffer_PT.Date);
+            AvailDateBuffer_PT.Wednesday := CALCDATE('<-CW+2D>',AvailDateBuffer_PT.Date);
+            AvailDateBuffer_PT.Thursday := CALCDATE('<-CW+3D>',AvailDateBuffer_PT.Date);
+            AvailDateBuffer_PT.Friday := CALCDATE('<-CW+4D>',AvailDateBuffer_PT.Date);
+            AvailDateBuffer_PT.Saturday := CALCDATE('<-CW+5D>',AvailDateBuffer_PT.Date);
+            AvailDateBuffer_PT.Sunday := CALCDATE('<-CW+6D>',AvailDateBuffer_PT.Date);
+            AvailDateBuffer_PT.Description:= 'OT '+FORMAT(PurchLine_LT."Expected Receipt Date");
+            IF ((FullAvailDate_P <> 0D) AND (AvailDateBuffer_PT.Date < FullAvailDate_P)) OR
+              (FullAvailDate_P = 0D)
+            THEN
+              AvailDateBuffer_PT.INSERT;
+          END;
+        UNTIL PurchLine_LT.NEXT = 0;
+      END;
+
+      // 2. Überfällige Order auf Ersten Tag der nächsten Woche stellen
+      PurchLine_LT.RESET;
+      PurchLine_LT.SETCURRENTKEY("Document Type",Type,"No.",Colour,"Size Run","Expected Receipt Date");
+      PurchLine_LT.SETRANGE("Document Type",PurchLine_LT."Document Type"::Order);
+      PurchLine_LT.SETRANGE(Type,PurchLine_LT.Type::Item);
+      PurchLine_LT.SETRANGE("No.",ItemNo_P);
+      PurchLine_LT.SETRANGE(Colour,ColourCode_P);
+      PurchLine_LT.SETRANGE("Size Run",SizeRunCode_P);
+      PurchLine_LT.SETFILTER("Expected Receipt Date",'<=%1',CALCDATE('<CW>',WORKDATE));
+      PurchLine_LT.SETFILTER("Outstanding Quantity",'<>%1',0);
+      PurchLine_LT.SETFILTER("Location Code",PurchaseLocationFilter_L);
+      IF PurchLine_LT.FIND('-') THEN BEGIN
+        IF NOT AvailDateBuffer_PT.GET(CALCDATE('<CW>',WORKDATE)+1) THEN BEGIN
+          AvailDateBuffer_PT.INIT;
+          AvailDateBuffer_PT.Date  := CALCDATE('<CW>',WORKDATE)+1;
+          AvailDateBuffer_PT."Last of week" := CALCDATE('<CW>',AvailDateBuffer_PT.Date);
+          AvailDateBuffer_PT."Calendar Week" := DATE2DWY(AvailDateBuffer_PT.Date,2);
+          AvailDateBuffer_PT.Monday := CALCDATE('<-CW>',AvailDateBuffer_PT.Date);
+          AvailDateBuffer_PT.Tuesday := CALCDATE('<-CW+1D>',AvailDateBuffer_PT.Date);
+          AvailDateBuffer_PT.Wednesday := CALCDATE('<-CW+2D>',AvailDateBuffer_PT.Date);
+          AvailDateBuffer_PT.Thursday := CALCDATE('<-CW+3D>',AvailDateBuffer_PT.Date);
+          AvailDateBuffer_PT.Friday := CALCDATE('<-CW+4D>',AvailDateBuffer_PT.Date);
+          AvailDateBuffer_PT.Saturday := CALCDATE('<-CW+5D>',AvailDateBuffer_PT.Date);
+          AvailDateBuffer_PT.Sunday := CALCDATE('<-CW+6D>',AvailDateBuffer_PT.Date);
+          AvailDateBuffer_PT.Description:= 'ÜF '+FORMAT(PurchLine_LT."Expected Receipt Date");
+          IF ((FullAvailDate_P <> 0D) AND (AvailDateBuffer_PT.Date < FullAvailDate_P)) OR
+            (FullAvailDate_P = 0D)
+          THEN
+            AvailDateBuffer_PT.INSERT;
+        END;
+      END;
+
+      // 3. Planung
+      IF FullAvailDate_P <> 0D THEN BEGIN
+        IF NOT AvailDateBuffer_PT.GET(CALCDATE('<-CW>',FullAvailDate_P)) THEN BEGIN
+          AvailDateBuffer_PT.INIT;
+          AvailDateBuffer_PT.Date  := CALCDATE('<-CW>',FullAvailDate_P);
+          AvailDateBuffer_PT."Last of week" := CALCDATE('<CW>',AvailDateBuffer_PT.Date);
+          AvailDateBuffer_PT."Calendar Week" := DATE2DWY(AvailDateBuffer_PT.Date,2);
+          AvailDateBuffer_PT.Monday := CALCDATE('<-CW>',AvailDateBuffer_PT.Date);
+          AvailDateBuffer_PT.Tuesday := CALCDATE('<-CW+1D>',AvailDateBuffer_PT.Date);
+          AvailDateBuffer_PT.Wednesday := CALCDATE('<-CW+2D>',AvailDateBuffer_PT.Date);
+          AvailDateBuffer_PT.Thursday := CALCDATE('<-CW+3D>',AvailDateBuffer_PT.Date);
+          AvailDateBuffer_PT.Friday := CALCDATE('<-CW+4D>',AvailDateBuffer_PT.Date);
+          AvailDateBuffer_PT.Saturday := CALCDATE('<-CW+5D>',AvailDateBuffer_PT.Date);
+          AvailDateBuffer_PT.Sunday := CALCDATE('<-CW+6D>',AvailDateBuffer_PT.Date);
+          AvailDateBuffer_PT.Description:= 'PL '+ PlanCode_P;
+          AvailDateBuffer_PT.Plan := TRUE;
+          AvailDateBuffer_PT.INSERT;
+        END;
+      END;
+
+      IF CompanyName_P <> '' THEN
+        AdviceLine_LT.CHANGECOMPANY(CompanyName_P);
+
+      // 4. Aktuelle QC-Belege
+      AdviceLine_LT.RESET;
+      AdviceLine_LT.SETCURRENTKEY("Item No.",Colour,"Size Run","Expected Receipt Date");
+      AdviceLine_LT.SETRANGE("Item No.",ItemNo_P);
+      AdviceLine_LT.SETRANGE(Colour,ColourCode_P);
+      AdviceLine_LT.SETRANGE("Size Run",SizeRunCode_P);
+      AdviceLine_LT.SETFILTER("Expected Receipt Date",'>%1',CALCDATE('<CW>',WORKDATE));
+      AdviceLine_LT.SETFILTER("Outstanding Quantity",'<>%1',0);
+      AdviceLine_LT.SETFILTER("Location Code",PurchaseLocationFilter_L);
+      IF AdviceLine_LT.FIND('-') THEN BEGIN
+        REPEAT
+          IF NOT AvailDateBuffer_PT.GET(CALCDATE('<-CW>',AdviceLine_LT."Expected Receipt Date")) THEN BEGIN
+            AvailDateBuffer_PT.INIT;
+            AvailDateBuffer_PT.Date  := CALCDATE('<-CW>',AdviceLine_LT."Expected Receipt Date");
+            AvailDateBuffer_PT."Last of week" := CALCDATE('<CW>',AvailDateBuffer_PT.Date);
+            AvailDateBuffer_PT."Calendar Week" := DATE2DWY(AvailDateBuffer_PT.Date,2);
+            AvailDateBuffer_PT.Monday := CALCDATE('<-CW>',AvailDateBuffer_PT.Date);
+            AvailDateBuffer_PT.Tuesday := CALCDATE('<-CW+1D>',AvailDateBuffer_PT.Date);
+            AvailDateBuffer_PT.Wednesday := CALCDATE('<-CW+2D>',AvailDateBuffer_PT.Date);
+            AvailDateBuffer_PT.Thursday := CALCDATE('<-CW+3D>',AvailDateBuffer_PT.Date);
+            AvailDateBuffer_PT.Friday := CALCDATE('<-CW+4D>',AvailDateBuffer_PT.Date);
+            AvailDateBuffer_PT.Saturday := CALCDATE('<-CW+5D>',AvailDateBuffer_PT.Date);
+            AvailDateBuffer_PT.Sunday := CALCDATE('<-CW+6D>',AvailDateBuffer_PT.Date);
+            AvailDateBuffer_PT.Description:= 'OT '+FORMAT(AdviceLine_LT."Expected Receipt Date");
+            IF ((FullAvailDate_P <> 0D) AND (AvailDateBuffer_PT.Date < FullAvailDate_P)) OR
+              (FullAvailDate_P = 0D)
+            THEN
+              AvailDateBuffer_PT.INSERT;
+          END;
+        UNTIL AdviceLine_LT.NEXT = 0;
+      END;
+
+      // 5. Überfällige QC-Belege auf Ersten Tag der nächsten Woche stellen
+      AdviceLine_LT.RESET;
+      AdviceLine_LT.SETCURRENTKEY("Item No.",Colour,"Size Run","Expected Receipt Date");
+      AdviceLine_LT.SETRANGE("Item No.",ItemNo_P);
+      AdviceLine_LT.SETRANGE(Colour,ColourCode_P);
+      AdviceLine_LT.SETRANGE("Size Run",SizeRunCode_P);
+      AdviceLine_LT.SETFILTER("Expected Receipt Date",'<=%1',CALCDATE('<CW>',WORKDATE));
+      AdviceLine_LT.SETFILTER("Outstanding Quantity",'<>%1',0);
+      AdviceLine_LT.SETFILTER("Location Code",PurchaseLocationFilter_L);
+      IF AdviceLine_LT.FIND('-') THEN BEGIN
+        IF NOT AvailDateBuffer_PT.GET(CALCDATE('<CW>',WORKDATE)+1) THEN BEGIN
+          AvailDateBuffer_PT.INIT;
+          AvailDateBuffer_PT.Date  := CALCDATE('<CW>',WORKDATE)+1;
+          AvailDateBuffer_PT."Last of week" := CALCDATE('<CW>',AvailDateBuffer_PT.Date);
+          AvailDateBuffer_PT."Calendar Week" := DATE2DWY(AvailDateBuffer_PT.Date,2);
+          AvailDateBuffer_PT.Monday := CALCDATE('<-CW>',AvailDateBuffer_PT.Date);
+          AvailDateBuffer_PT.Tuesday := CALCDATE('<-CW+1D>',AvailDateBuffer_PT.Date);
+          AvailDateBuffer_PT.Wednesday := CALCDATE('<-CW+2D>',AvailDateBuffer_PT.Date);
+          AvailDateBuffer_PT.Thursday := CALCDATE('<-CW+3D>',AvailDateBuffer_PT.Date);
+          AvailDateBuffer_PT.Friday := CALCDATE('<-CW+4D>',AvailDateBuffer_PT.Date);
+          AvailDateBuffer_PT.Saturday := CALCDATE('<-CW+5D>',AvailDateBuffer_PT.Date);
+          AvailDateBuffer_PT.Sunday := CALCDATE('<-CW+6D>',AvailDateBuffer_PT.Date);
+          AvailDateBuffer_PT.Description:= 'ÜF '+FORMAT(AdviceLine_LT."Expected Receipt Date");
+          IF ((FullAvailDate_P <> 0D) AND (AvailDateBuffer_PT.Date < FullAvailDate_P)) OR
+            (FullAvailDate_P = 0D)
+          THEN
+            AvailDateBuffer_PT.INSERT;
+        END;
+      END;
+
+      // BEDAV SF 09.05.16 Montageaufträge...
+      FashionSetup_LT.GET;
+      IF FashionSetup_LT."Availability with Assembly Ord" THEN BEGIN
+        IF CompanyName_P <> '' THEN
+          AssemblyHeader_LT.CHANGECOMPANY(CompanyName_P);
+
+        // 6. Aktuelle Montage-Belege
+        AssemblyHeader_LT.RESET;
+        AssemblyHeader_LT.SETCURRENTKEY("Item No.","Variant Code","Location Code",Status,"Due Date",Colour);
+        AssemblyHeader_LT.SETRANGE("Item No.",ItemNo_P);
+        AssemblyHeader_LT.SETRANGE(Colour,ColourCode_P);
+        AssemblyHeader_LT.SETRANGE("Size Run",SizeRunCode_P);
+        AssemblyHeader_LT.SETFILTER("Due Date",'>%1',CALCDATE('<CW>',WORKDATE));
+        AssemblyHeader_LT.SETFILTER("Remaining Quantity (Base)",'<>%1',0);
+        AssemblyHeader_LT.SETFILTER("Location Code",PurchaseLocationFilter_L);
+        IF AssemblyHeader_LT.FIND('-') THEN BEGIN
+          REPEAT
+            IF NOT AvailDateBuffer_PT.GET(CALCDATE('<-CW>',AssemblyHeader_LT."Due Date")) THEN BEGIN
+              AvailDateBuffer_PT.INIT;
+              AvailDateBuffer_PT.Date  := CALCDATE('<-CW>',AssemblyHeader_LT."Due Date");
+              AvailDateBuffer_PT."Last of week" := CALCDATE('<CW>',AvailDateBuffer_PT.Date);
+              AvailDateBuffer_PT."Calendar Week" := DATE2DWY(AvailDateBuffer_PT.Date,2);
+              AvailDateBuffer_PT.Monday := CALCDATE('<-CW>',AvailDateBuffer_PT.Date);
+              AvailDateBuffer_PT.Tuesday := CALCDATE('<-CW+1D>',AvailDateBuffer_PT.Date);
+              AvailDateBuffer_PT.Wednesday := CALCDATE('<-CW+2D>',AvailDateBuffer_PT.Date);
+              AvailDateBuffer_PT.Thursday := CALCDATE('<-CW+3D>',AvailDateBuffer_PT.Date);
+              AvailDateBuffer_PT.Friday := CALCDATE('<-CW+4D>',AvailDateBuffer_PT.Date);
+              AvailDateBuffer_PT.Saturday := CALCDATE('<-CW+5D>',AvailDateBuffer_PT.Date);
+              AvailDateBuffer_PT.Sunday := CALCDATE('<-CW+6D>',AvailDateBuffer_PT.Date);
+              AvailDateBuffer_PT.Description:= 'OT '+FORMAT(AssemblyHeader_LT."Due Date");
+              IF ((FullAvailDate_P <> 0D) AND (AvailDateBuffer_PT.Date < FullAvailDate_P)) OR
+                (FullAvailDate_P = 0D)
+              THEN
+                AvailDateBuffer_PT.INSERT;
+            END;
+          UNTIL AssemblyHeader_LT.NEXT = 0;
+        END;
+
+        // 7. Überfällige Montage-Belege auf Ersten Tag der nächsten Woche stellen
+        AssemblyHeader_LT.RESET;
+        AssemblyHeader_LT.SETCURRENTKEY("Item No.","Variant Code","Location Code",Status,"Due Date",Colour);
+        AssemblyHeader_LT.SETRANGE("Item No.",ItemNo_P);
+        AssemblyHeader_LT.SETRANGE(Colour,ColourCode_P);
+        AssemblyHeader_LT.SETRANGE("Size Run",SizeRunCode_P);
+        AssemblyHeader_LT.SETFILTER("Due Date",'<=%1',CALCDATE('<CW>',WORKDATE));
+        AssemblyHeader_LT.SETFILTER("Remaining Quantity (Base)",'<>%1',0);
+        AssemblyHeader_LT.SETFILTER("Location Code",PurchaseLocationFilter_L);
+        IF AssemblyHeader_LT.FIND('-') THEN BEGIN
+          IF NOT AvailDateBuffer_PT.GET(CALCDATE('<CW>',WORKDATE)+1) THEN BEGIN
+            AvailDateBuffer_PT.INIT;
+            AvailDateBuffer_PT.Date  := CALCDATE('<CW>',WORKDATE)+1;
+            AvailDateBuffer_PT."Last of week" := CALCDATE('<CW>',AvailDateBuffer_PT.Date);
+            AvailDateBuffer_PT."Calendar Week" := DATE2DWY(AvailDateBuffer_PT.Date,2);
+            AvailDateBuffer_PT.Monday := CALCDATE('<-CW>',AvailDateBuffer_PT.Date);
+            AvailDateBuffer_PT.Tuesday := CALCDATE('<-CW+1D>',AvailDateBuffer_PT.Date);
+            AvailDateBuffer_PT.Wednesday := CALCDATE('<-CW+2D>',AvailDateBuffer_PT.Date);
+            AvailDateBuffer_PT.Thursday := CALCDATE('<-CW+3D>',AvailDateBuffer_PT.Date);
+            AvailDateBuffer_PT.Friday := CALCDATE('<-CW+4D>',AvailDateBuffer_PT.Date);
+            AvailDateBuffer_PT.Saturday := CALCDATE('<-CW+5D>',AvailDateBuffer_PT.Date);
+            AvailDateBuffer_PT.Sunday := CALCDATE('<-CW+6D>',AvailDateBuffer_PT.Date);
+            AvailDateBuffer_PT.Description:= 'ÜF '+FORMAT(AssemblyHeader_LT."Due Date");
+            IF ((FullAvailDate_P <> 0D) AND (AvailDateBuffer_PT.Date < FullAvailDate_P)) OR
+              (FullAvailDate_P = 0D)
+            THEN
+              AvailDateBuffer_PT.INSERT;
+          END;
+        END;
+      END;
+      // ...BEDAV SF 09.05.16
+
+      //BEDAV SF 19.05.16 Fertigungsaufträge...
+      IF FashionSetup_LT."Availability with Prod.Orders" THEN BEGIN
+        IF CompanyName_P <> '' THEN
+          ProdOrderLine_LT.CHANGECOMPANY(CompanyName_P);
+
+        // 8. Aktuelle FA-Belege
+        ProdOrderLine_LT.RESET;
+        ProdOrderLine_LT.SETCURRENTKEY("Item No.","Variant Code","Location Code",Status,"Due Date",Colour);
+        ProdOrderLine_LT.SETRANGE("Item No.",ItemNo_P);
+        ProdOrderLine_LT.SETRANGE(Colour,ColourCode_P);
+        ProdOrderLine_LT.SETRANGE("Size Run",SizeRunCode_P);
+        ProdOrderLine_LT.SETFILTER("Due Date",'>%1',CALCDATE('<CW>',WORKDATE));
+        ProdOrderLine_LT.SETFILTER("Remaining Quantity",'<>%1',0);
+        ProdOrderLine_LT.SETFILTER("Location Code",PurchaseLocationFilter_L);
+        IF ProdOrderLine_LT.FIND('-') THEN BEGIN
+          REPEAT
+            IF NOT AvailDateBuffer_PT.GET(CALCDATE('<-CW>',ProdOrderLine_LT."Due Date")) THEN BEGIN
+              AvailDateBuffer_PT.INIT;
+              AvailDateBuffer_PT.Date  := CALCDATE('<-CW>',ProdOrderLine_LT."Due Date");
+              AvailDateBuffer_PT."Last of week" := CALCDATE('<CW>',AvailDateBuffer_PT.Date);
+              AvailDateBuffer_PT."Calendar Week" := DATE2DWY(AvailDateBuffer_PT.Date,2);
+              AvailDateBuffer_PT.Monday := CALCDATE('<-CW>',AvailDateBuffer_PT.Date);
+              AvailDateBuffer_PT.Tuesday := CALCDATE('<-CW+1D>',AvailDateBuffer_PT.Date);
+              AvailDateBuffer_PT.Wednesday := CALCDATE('<-CW+2D>',AvailDateBuffer_PT.Date);
+              AvailDateBuffer_PT.Thursday := CALCDATE('<-CW+3D>',AvailDateBuffer_PT.Date);
+              AvailDateBuffer_PT.Friday := CALCDATE('<-CW+4D>',AvailDateBuffer_PT.Date);
+              AvailDateBuffer_PT.Saturday := CALCDATE('<-CW+5D>',AvailDateBuffer_PT.Date);
+              AvailDateBuffer_PT.Sunday := CALCDATE('<-CW+6D>',AvailDateBuffer_PT.Date);
+              AvailDateBuffer_PT.Description:= 'OT '+FORMAT(ProdOrderLine_LT."Due Date");
+              IF ((FullAvailDate_P <> 0D) AND (AvailDateBuffer_PT.Date < FullAvailDate_P)) OR
+                (FullAvailDate_P = 0D)
+              THEN
+                AvailDateBuffer_PT.INSERT;
+            END;
+          UNTIL ProdOrderLine_LT.NEXT = 0;
+        END;
+
+        // 9. Überfällige FA-Belege auf Ersten Tag der nächsten Woche stellen
+        ProdOrderLine_LT.RESET;
+        ProdOrderLine_LT.SETCURRENTKEY("Item No.","Variant Code","Location Code",Status,"Due Date",Colour);
+        ProdOrderLine_LT.SETRANGE("Item No.",ItemNo_P);
+        ProdOrderLine_LT.SETRANGE(Colour,ColourCode_P);
+        ProdOrderLine_LT.SETRANGE("Size Run",SizeRunCode_P);
+        ProdOrderLine_LT.SETFILTER("Due Date",'<=%1',CALCDATE('<CW>',WORKDATE));
+        ProdOrderLine_LT.SETFILTER("Remaining Quantity",'<>%1',0);
+        ProdOrderLine_LT.SETFILTER("Location Code",PurchaseLocationFilter_L);
+        IF ProdOrderLine_LT.FIND('-') THEN BEGIN
+          IF NOT AvailDateBuffer_PT.GET(CALCDATE('<CW>',WORKDATE)+1) THEN BEGIN
+            AvailDateBuffer_PT.INIT;
+            AvailDateBuffer_PT.Date  := CALCDATE('<CW>',WORKDATE)+1;
+            AvailDateBuffer_PT."Last of week" := CALCDATE('<CW>',AvailDateBuffer_PT.Date);
+            AvailDateBuffer_PT."Calendar Week" := DATE2DWY(AvailDateBuffer_PT.Date,2);
+            AvailDateBuffer_PT.Monday := CALCDATE('<-CW>',AvailDateBuffer_PT.Date);
+            AvailDateBuffer_PT.Tuesday := CALCDATE('<-CW+1D>',AvailDateBuffer_PT.Date);
+            AvailDateBuffer_PT.Wednesday := CALCDATE('<-CW+2D>',AvailDateBuffer_PT.Date);
+            AvailDateBuffer_PT.Thursday := CALCDATE('<-CW+3D>',AvailDateBuffer_PT.Date);
+            AvailDateBuffer_PT.Friday := CALCDATE('<-CW+4D>',AvailDateBuffer_PT.Date);
+            AvailDateBuffer_PT.Saturday := CALCDATE('<-CW+5D>',AvailDateBuffer_PT.Date);
+            AvailDateBuffer_PT.Sunday := CALCDATE('<-CW+6D>',AvailDateBuffer_PT.Date);
+            AvailDateBuffer_PT.Description:= 'ÜF '+FORMAT(ProdOrderLine_LT."Due Date");
+            IF ((FullAvailDate_P <> 0D) AND (AvailDateBuffer_PT.Date < FullAvailDate_P)) OR
+              (FullAvailDate_P = 0D)
+            THEN
+              AvailDateBuffer_PT.INSERT;
+          END;
+        END;
+      END;
+      //...BEDAV SF 19.05.16
+
+
+      //BEDAV SF 14.06.16...TransferLines
+      IF FashionSetup_LT."Availability with Trans.Order" THEN BEGIN
+        IF CompanyName_P <> '' THEN
+          TransferLine_LT.CHANGECOMPANY(CompanyName_P);
+
+        // 10. Aktuelle UA (Transfer-to Code ist Zugang)
+        TransferLine_LT.RESET;
+        TransferLine_LT.SETCURRENTKEY("Transfer-to Code",Status,"Derived From Line No.","Item No.","Variant Code","Shortcut Dimension 1 Code","Shortcut Dimension 2 Code","Receipt Date","In-Transit Code");
+        TransferLine_LT.SETRANGE("Item No.",ItemNo_P);
+        TransferLine_LT.SETRANGE(Colour,ColourCode_P);
+        TransferLine_LT.SETRANGE("Size Run",SizeRunCode_P);
+        TransferLine_LT.SETFILTER("Receipt Date",'>%1',CALCDATE('<CW>',WORKDATE));
+        TransferLine_LT.SETFILTER("Outstanding Quantity",'<>%1',0);
+        TransferLine_LT.SETFILTER("Transfer-to Code",PurchaseLocationFilter_L);
+        IF TransferLine_LT.FIND('-') THEN BEGIN
+          REPEAT
+            IF NOT AvailDateBuffer_PT.GET(CALCDATE('<-CW>',TransferLine_LT."Receipt Date")) THEN BEGIN
+              AvailDateBuffer_PT.INIT;
+              AvailDateBuffer_PT.Date  := CALCDATE('<-CW>',TransferLine_LT."Receipt Date");
+              AvailDateBuffer_PT."Last of week" := CALCDATE('<CW>',AvailDateBuffer_PT.Date);
+              AvailDateBuffer_PT."Calendar Week" := DATE2DWY(AvailDateBuffer_PT.Date,2);
+              AvailDateBuffer_PT.Monday := CALCDATE('<-CW>',AvailDateBuffer_PT.Date);
+              AvailDateBuffer_PT.Tuesday := CALCDATE('<-CW+1D>',AvailDateBuffer_PT.Date);
+              AvailDateBuffer_PT.Wednesday := CALCDATE('<-CW+2D>',AvailDateBuffer_PT.Date);
+              AvailDateBuffer_PT.Thursday := CALCDATE('<-CW+3D>',AvailDateBuffer_PT.Date);
+              AvailDateBuffer_PT.Friday := CALCDATE('<-CW+4D>',AvailDateBuffer_PT.Date);
+              AvailDateBuffer_PT.Saturday := CALCDATE('<-CW+5D>',AvailDateBuffer_PT.Date);
+              AvailDateBuffer_PT.Sunday := CALCDATE('<-CW+6D>',AvailDateBuffer_PT.Date);
+              AvailDateBuffer_PT.Description:= 'OT '+FORMAT(TransferLine_LT."Receipt Date");
+              IF ((FullAvailDate_P <> 0D) AND (AvailDateBuffer_PT.Date < FullAvailDate_P)) OR
+                (FullAvailDate_P = 0D)
+              THEN
+                AvailDateBuffer_PT.INSERT;
+            END;
+          UNTIL TransferLine_LT.NEXT = 0;
+        END;
+
+        // 11. Überfällige UA's (Transfer-to Code ist Zugang)
+        TransferLine_LT.RESET;
+        TransferLine_LT.SETCURRENTKEY("Transfer-to Code",Status,"Derived From Line No.","Item No.","Variant Code","Shortcut Dimension 1 Code","Shortcut Dimension 2 Code","Receipt Date","In-Transit Code");
+        TransferLine_LT.SETRANGE("Item No.",ItemNo_P);
+        TransferLine_LT.SETRANGE(Colour,ColourCode_P);
+        TransferLine_LT.SETRANGE("Size Run",SizeRunCode_P);
+        TransferLine_LT.SETFILTER("Receipt Date",'<=%1',CALCDATE('<CW>',WORKDATE));
+        TransferLine_LT.SETFILTER("Outstanding Quantity",'<>%1',0);
+        TransferLine_LT.SETFILTER("Transfer-to Code",PurchaseLocationFilter_L);
+        IF TransferLine_LT.FIND('-') THEN BEGIN
+          IF NOT AvailDateBuffer_PT.GET(CALCDATE('<CW>',WORKDATE)+1) THEN BEGIN
+            AvailDateBuffer_PT.INIT;
+            AvailDateBuffer_PT.Date  := CALCDATE('<CW>',WORKDATE)+1;
+            AvailDateBuffer_PT."Last of week" := CALCDATE('<CW>',AvailDateBuffer_PT.Date);
+            AvailDateBuffer_PT."Calendar Week" := DATE2DWY(AvailDateBuffer_PT.Date,2);
+            AvailDateBuffer_PT.Monday := CALCDATE('<-CW>',AvailDateBuffer_PT.Date);
+            AvailDateBuffer_PT.Tuesday := CALCDATE('<-CW+1D>',AvailDateBuffer_PT.Date);
+            AvailDateBuffer_PT.Wednesday := CALCDATE('<-CW+2D>',AvailDateBuffer_PT.Date);
+            AvailDateBuffer_PT.Thursday := CALCDATE('<-CW+3D>',AvailDateBuffer_PT.Date);
+            AvailDateBuffer_PT.Friday := CALCDATE('<-CW+4D>',AvailDateBuffer_PT.Date);
+            AvailDateBuffer_PT.Saturday := CALCDATE('<-CW+5D>',AvailDateBuffer_PT.Date);
+            AvailDateBuffer_PT.Sunday := CALCDATE('<-CW+6D>',AvailDateBuffer_PT.Date);
+            AvailDateBuffer_PT.Description:= 'ÜF '+FORMAT(TransferLine_LT."Receipt Date");
+            IF ((FullAvailDate_P <> 0D) AND (AvailDateBuffer_PT.Date < FullAvailDate_P)) OR
+              (FullAvailDate_P = 0D)
+            THEN
+              AvailDateBuffer_PT.INSERT;
+          END;
+        END;
+      END;
+      //...BEDAV SF 14.06.16
+    END;
+
+    PROCEDURE CalculateValues@1117300000(CompanyName_P@5079232 : Text[30];VAR SizeBuffer_PT@5079231 : Record 5079208;ToDate_P@5079230 : Date;VAR AvailDateBuffer_PT@5079229 : Record 5079307;NextWeek_P@5079228 : Date;FullAvailDate_P@5079227 : Date;PlanCode_P@5079226 : Code[20];SalesLine_PT@5079225 : Record 37;VAR AvailabilityMatrixLineTemp_PT@5079224 : Record 5079313;VAR NextLineNo_P@5079223 : Integer);
+    VAR
+      ValueEntry_LT@5079202 : Record 5802;
+      PurchLine_LT@5079201 : Record 39;
+      SalesLine_LT@5079200 : Record 37;
+      AdviceLine_LT@5079205 : Record 5079407;
+      LocationGroup_LT@5079203 : Record 5079408;
+      InventoryCode_L@5079221 : ARRAY [20] OF Code[10];
+      InventoryDec_L@5079222 : ARRAY [20] OF Decimal;
+      Index_L@5079220 : Integer;
+      ExpiredOrdersDec_L@5079219 : ARRAY [20] OF Decimal;
+      SalesOrderDec_L@5079218 : ARRAY [20] OF Decimal;
+      AvailDec_L@5079217 : ARRAY [20] OF Decimal;
+      AvailCode_L@5079216 : ARRAY [20] OF Code[10];
+      FromDate1_L@5079215 : Date;
+      FromDate2_L@5079214 : Date;
+      OrderDec_L@5079211 : ARRAY [20] OF Decimal;
+      EmptyCodeArray_L@5079210 : ARRAY [20] OF Code[10];
+      InventoryLocationFilter_L@5079209 : Text[250];
+      PurchaseLocationFilter_L@5079208 : Text[1024];
+      SalesLocationFilter_L@5079207 : Text[250];
+      VariantCode_L@5079206 : Code[10];
+      FirstReceipt_L@5079213 : Boolean;
+      NewCalculated_L@5079212 : Boolean;
+      "---WHS FN---"@5232651 : Integer;
+      Location_LT@5232650 : Record 14;
+      LocationInventory_LT@5232653 : Record 14;
+      ZoneGroup_LT@5232655 : Record 5232654;
+      WarehouseEntry_LT@5232654 : Record 7312;
+      InventoryQty_L@5232652 : Decimal;
+      ZoneFilter_L@5232656 : Text[100];
+      AssemblyHeader_LT@5079235 : Record 900;
+      AssemblyLine_LT@5079234 : Record 901;
+      AssemblyModelLocationFilter_L@5079233 : Text[250];
+      AssemblyIngredientLocationFilter_L@5079204 : Text[250];
+      ProductionModelLocationFilter_L@5079238 : Text[250];
+      ProductionIngredientLocationFilter_L@5079237 : Text[250];
+      ProdOrderLine_LT@5079239 : Record 5406;
+      ProdOrderComponent_LT@5079240 : Record 5407;
+      FashionSetup_LT@5079236 : Record 5079200;
+      NegAdjTransferLine_LT@5079242 : Record 5741;
+      PosAdjTransferLine_LT@5079241 : Record 5741;
+      NegAdjTransferLocationFilter_L@5079244 : Text[250];
+      PosAdjTransferLocationFilter_L@5079243 : Text[250];
+    BEGIN
+      // Fashion USC 08.01.2014 - PurchaseLocationFilter_L auf 1024 erhöht
+      CLEAR(AvailDec_L);
+      CLEAR(OrderDec_L);
+      CLEAR(ExpiredOrdersDec_L);
+      CLEAR(AvailCode_L);
+      CLEAR(InventoryCode_L);
+
+      FashionSetup_LT.GET;  // BEDAV SF 09.05.16
+
+      // BEDAV SF 19.05.16...
+      CLEAR(AssemblyModelLocationFilter_L);
+      CLEAR(AssemblyIngredientLocationFilter_L);
+      CLEAR(ProductionModelLocationFilter_L);
+      CLEAR(ProductionIngredientLocationFilter_L);
+      CLEAR(PosAdjTransferLocationFilter_L);
+      CLEAR(NegAdjTransferLocationFilter_L);
+      // ...BEDAV SF 19.05.16
+
+      // Fashion WHS...
+      Location_LT.CHANGECOMPANY(CompanyName_P);
+      Location_LT.GET(SalesLine_PT."Location Code");
+      IF Location_LT."Avail. Loc. Group Purchase" <> '' THEN
+        PurchaseLocationFilter_L := LocationGroup_LT.GetLocationFilter(Location_LT."Avail. Loc. Group Purchase",CompanyName_P)
+      ELSE
+        PurchaseLocationFilter_L := SalesLine_PT."Location Code";
+
+      IF Location_LT."Avail. Loc. Group Sales" <> '' THEN
+        SalesLocationFilter_L := LocationGroup_LT.GetLocationFilter(Location_LT."Avail. Loc. Group Sales",CompanyName_P)
+      ELSE
+        SalesLocationFilter_L := SalesLine_PT."Location Code";
+
+      IF Location_LT."Avail. Loc. Group Inventory" <> '' THEN
+        InventoryLocationFilter_L := LocationGroup_LT.GetLocationFilter(Location_LT."Avail. Loc. Group Inventory",CompanyName_P)
+      ELSE
+        InventoryLocationFilter_L := SalesLine_PT."Location Code";
+      // ...Fashion WHS
+
+      // BEDAV SF 09.05.16...
+      IF Location_LT."Avail. Loc. Group Ass. Model" <> '' THEN
+        AssemblyModelLocationFilter_L := LocationGroup_LT.GetLocationFilter(Location_LT."Avail. Loc. Group Ass. Model",CompanyName_P)
+      ELSE
+        AssemblyModelLocationFilter_L := SalesLine_PT."Location Code";
+
+      IF Location_LT."Avail. Loc. Group Ass. Ingred." <> '' THEN
+        AssemblyIngredientLocationFilter_L := LocationGroup_LT.GetLocationFilter(Location_LT."Avail. Loc. Group Ass. Ingred.",CompanyName_P)
+      ELSE
+        AssemblyIngredientLocationFilter_L := SalesLine_PT."Location Code";
+      // ...BEDAV SF 09.05.16
+
+      // BEDAV SF 19.05.16...
+      IF Location_LT."Avail. Loc. Group Prod.Model" <> '' THEN
+        ProductionModelLocationFilter_L := LocationGroup_LT.GetLocationFilter(Location_LT."Avail. Loc. Group Prod.Model",CompanyName_P)
+      ELSE
+        ProductionModelLocationFilter_L := SalesLine_PT."Location Code";
+
+      IF Location_LT."Avail. Loc. Group Prod.Ingred." <> '' THEN
+        ProductionIngredientLocationFilter_L := LocationGroup_LT.GetLocationFilter(Location_LT."Avail. Loc. Group Prod.Ingred.",CompanyName_P)
+      ELSE
+        ProductionIngredientLocationFilter_L := SalesLine_PT."Location Code";
+      // ...BEDAV SF 19.05.16
+
+      //BEDAV bf SF 14.06.16...
+      IF Location_LT."Avail. Loc. Group Pos.Transf." <> '' THEN
+        PosAdjTransferLocationFilter_L := LocationGroup_LT.GetLocationFilter(Location_LT."Avail. Loc. Group Pos.Transf.",CompanyName_P)
+      ELSE
+        PosAdjTransferLocationFilter_L := SalesLine_PT."Location Code";
+
+      IF Location_LT."Avail. Loc. Group Neg.Transf." <> '' THEN
+        NegAdjTransferLocationFilter_L := LocationGroup_LT.GetLocationFilter(Location_LT."Avail. Loc. Group Neg.Transf.",CompanyName_P)
+      ELSE
+        NegAdjTransferLocationFilter_L := SalesLine_PT."Location Code";
+      //...BEDAV bf SF 14.06.16
+
+      InitFilters(ValueEntry_LT,PurchLine_LT,SalesLine_LT,CompanyName_P,AdviceLine_LT,AssemblyHeader_LT,AssemblyLine_LT,ProdOrderLine_LT,ProdOrderComponent_LT,NegAdjTransferLine_LT,PosAdjTransferLine_LT);
+      SetItemFilter(ValueEntry_LT,PurchLine_LT,SalesLine_LT,SalesLine_PT."No.",AdviceLine_LT,AssemblyHeader_LT,AssemblyLine_LT,ProdOrderLine_LT,ProdOrderComponent_LT,NegAdjTransferLine_LT,PosAdjTransferLine_LT);
+
+      SizeBuffer_PT.RESET;
+      SizeBuffer_PT.SETCURRENTKEY("Size Run",Sequence,Size);
+      IF SizeBuffer_PT.FIND('-') THEN BEGIN
+        Index_L := 0;
+        REPEAT
+          Index_L := Index_L + 1;
+          VariantCode_L := GetVariantCode(SalesLine_PT."No.",SalesLine_PT.Colour,SalesLine_PT."Size Run",SizeBuffer_PT.Size);
+
+          IF (VariantCode_L <> '') OR (DefaultItemHasNoItemVariant(SalesLine_PT."No.") AND (Index_L = 1)) THEN BEGIN
+
+            SetVariantFilter(ValueEntry_LT,PurchLine_LT,SalesLine_LT,VariantCode_L,AdviceLine_LT,AssemblyHeader_LT,AssemblyLine_LT,ProdOrderLine_LT,ProdOrderComponent_LT,NegAdjTransferLine_LT,PosAdjTransferLine_LT);
+
+            // 1. Bestand (kein Datumsfilter)
+            SetDateFilter(PurchLine_LT,SalesLine_LT,'',AdviceLine_LT,AssemblyHeader_LT,AssemblyLine_LT,ProdOrderLine_LT,ProdOrderComponent_LT,NegAdjTransferLine_LT,PosAdjTransferLine_LT);
+            SetLocationFilter(ValueEntry_LT,PurchLine_LT,SalesLine_LT,InventoryLocationFilter_L,AdviceLine_LT,AssemblyHeader_LT,AssemblyLine_LT,ProdOrderLine_LT,ProdOrderComponent_LT,NegAdjTransferLine_LT,PosAdjTransferLine_LT);
+            // Fashion WHS...
+            {
+            //statt
+            // ...Fashion WHS
+
+            ValueEntry_LT.CALCSUMS("Item Ledger Entry Quantity");
+
+            // Fashion WHS...
+            }
+
+            InventoryQty_L := 0;
+            LocationInventory_LT.RESET;
+            LocationInventory_LT.SETFILTER(Code,InventoryLocationFilter_L);
+            LocationInventory_LT.FIND('-');
+            REPEAT
+              IF LocationInventory_LT."Avail. Inventory Zone Group" <> '' THEN BEGIN
+                //Bestand über Zonen rechnen
+                ZoneFilter_L := ZoneGroup_LT.GetZoneFilter(LocationInventory_LT."Avail. Inventory Zone Group",'');
+                WarehouseEntry_LT.RESET;
+                WarehouseEntry_LT.SETCURRENTKEY("Item No.","Zone Code","Location Code","Variant Code","Unit of Measure Code");
+                WarehouseEntry_LT.SETRANGE("Item No.",SalesLine_PT."No.");
+                WarehouseEntry_LT.SETFILTER("Zone Code",ZoneFilter_L);
+                WarehouseEntry_LT.SETRANGE("Location Code",LocationInventory_LT.Code);
+                WarehouseEntry_LT.SETRANGE("Variant Code",VariantCode_L);
+                WarehouseEntry_LT.CALCSUMS("Remaining Quantity");
+                InventoryQty_L := InventoryQty_L + WarehouseEntry_LT."Remaining Quantity";
+              END ELSE BEGIN
+                ValueEntry_LT.SETFILTER("Location Code",LocationInventory_LT.Code);
+                ValueEntry_LT.CALCSUMS("Item Ledger Entry Quantity");
+                InventoryQty_L := InventoryQty_L + ValueEntry_LT."Item Ledger Entry Quantity";
+              END;
+            UNTIL LocationInventory_LT.NEXT = 0;
+
+            {
+            //statt:
+            // ...Fashion WHS
+
+            InventoryDec_L[Index_L] := ValueEntry_LT."Item Ledger Entry Quantity" -
+
+            // Fashion WHS...
+            }
+            InventoryDec_L[Index_L] := InventoryQty_L -
+            // ...Fashion WHS
+
+              GetAllocatedQuantity(SalesLine_PT."No.",SalesLine_PT.Colour,SalesLine_PT."Size Run",SizeBuffer_PT.Size,
+                '',SalesLocationFilter_L,CompanyName_P) +
+              GetQuantityInJournalLines(SalesLine_PT."No.",VariantCode_L,SalesLocationFilter_L,
+                CompanyName_P);
+
+            IF InventoryDec_L[Index_L] <> 0 THEN
+              InventoryCode_L[Index_L] := FORMAT(InventoryDec_L[Index_L]);
+
+            // 2. Verfallenen Orders in nächste Woche einordnen
+            SetDateFilter(PurchLine_LT,SalesLine_LT,STRSUBSTNO('<=%1',ToDate_P),AdviceLine_LT,AssemblyHeader_LT,AssemblyLine_LT,ProdOrderLine_LT,ProdOrderComponent_LT,NegAdjTransferLine_LT,PosAdjTransferLine_LT);
+            SetLocationFilter(ValueEntry_LT,PurchLine_LT,SalesLine_LT,PurchaseLocationFilter_L,AdviceLine_LT,AssemblyHeader_LT,AssemblyLine_LT,ProdOrderLine_LT,ProdOrderComponent_LT,NegAdjTransferLine_LT,PosAdjTransferLine_LT);
+            PurchLine_LT.CALCSUMS("Outstanding Qty. (Base)");
+
+            // BEDAV CLI 05.04.16 ...
+            //statt:  AdviceLine_LT.CALCSUMS("Outstanding Quantity");
+            AdviceLine_LT.CALCSUMS("Outstanding Quantity (Base)");
+            // ... BEDAV CLI 05.04.16
+
+            // BEDAV SF 09.05.16...
+            IF FashionSetup_LT."Availability with Assembly Ord" THEN BEGIN
+              SetLocationFilter(ValueEntry_LT,PurchLine_LT,SalesLine_LT,AssemblyModelLocationFilter_L,AdviceLine_LT,AssemblyHeader_LT,AssemblyLine_LT,ProdOrderLine_LT,ProdOrderComponent_LT,NegAdjTransferLine_LT,PosAdjTransferLine_LT);
+              AssemblyHeader_LT.CALCSUMS("Remaining Quantity (Base)");
+              SetLocationFilter(ValueEntry_LT,PurchLine_LT,SalesLine_LT,PurchaseLocationFilter_L,AdviceLine_LT,AssemblyHeader_LT,AssemblyLine_LT,ProdOrderLine_LT,ProdOrderComponent_LT,NegAdjTransferLine_LT,PosAdjTransferLine_LT);
+            END;
+            // ...BEDAV SF 09.05.16
+
+            // BEDAV SF 19.05.16...
+            IF FashionSetup_LT."Availability with Prod.Orders" THEN BEGIN
+              SetLocationFilter(ValueEntry_LT,PurchLine_LT,SalesLine_LT,ProductionModelLocationFilter_L,AdviceLine_LT,AssemblyHeader_LT,AssemblyLine_LT,ProdOrderLine_LT,ProdOrderComponent_LT,NegAdjTransferLine_LT,PosAdjTransferLine_LT);
+              ProdOrderLine_LT.CALCSUMS("Remaining Qty. (Base)");
+              SetLocationFilter(ValueEntry_LT,PurchLine_LT,SalesLine_LT,PurchaseLocationFilter_L,AdviceLine_LT,AssemblyHeader_LT,AssemblyLine_LT,ProdOrderLine_LT,ProdOrderComponent_LT,NegAdjTransferLine_LT,PosAdjTransferLine_LT);
+            END;
+            // ...BEDAV SF 19.05.16
+
+            //BEDAV SF 14.06.16...
+            IF FashionSetup_LT."Availability with Trans.Order" THEN BEGIN
+              SetLocationFilter(ValueEntry_LT,PurchLine_LT,SalesLine_LT,PosAdjTransferLocationFilter_L,AdviceLine_LT,AssemblyHeader_LT,AssemblyLine_LT,ProdOrderLine_LT,ProdOrderComponent_LT,NegAdjTransferLine_LT,PosAdjTransferLine_LT);
+              PosAdjTransferLine_LT.CALCSUMS("Outstanding Qty. (Base)");
+              SetLocationFilter(ValueEntry_LT,PurchLine_LT,SalesLine_LT,PurchaseLocationFilter_L,AdviceLine_LT,AssemblyHeader_LT,AssemblyLine_LT,ProdOrderLine_LT,ProdOrderComponent_LT,NegAdjTransferLine_LT,PosAdjTransferLine_LT);
+            END;
+            //...BEDAV SF 14.06.16
+
+            // BEDAV SF 09.05.16 / 19.05.16 / 14.06.16...
+            ExpiredOrdersDec_L[Index_L] := PurchLine_LT."Outstanding Qty. (Base)"
+                                           +AdviceLine_LT."Outstanding Quantity (Base)"
+                                           +AssemblyHeader_LT."Remaining Quantity (Base)"
+                                           +ProdOrderLine_LT."Remaining Qty. (Base)"
+                                           +PosAdjTransferLine_LT."Outstanding Qty. (Base)";
+            //...BEDAV SF 09.05.16 / 19.05.16 / 14.06.16
+          END;
+        UNTIL SizeBuffer_PT.NEXT = 0;
+      END;
+
+      IF NOT AvailDateBuffer_PT.FIND('-') THEN BEGIN
+        // kein WE und keine Planung, alle Aufträge vom Bestand abziehen
+
+        SizeBuffer_PT.RESET;
+        SizeBuffer_PT.SETCURRENTKEY("Size Run",Sequence,Size);
+        IF SizeBuffer_PT.FIND('-') THEN BEGIN
+          Index_L := 0;
+          REPEAT
+            Index_L := Index_L + 1;
+            VariantCode_L := GetVariantCode(SalesLine_PT."No.",SalesLine_PT.Colour,SalesLine_PT."Size Run",SizeBuffer_PT.Size);
+
+            IF (VariantCode_L <> '') OR (DefaultItemHasNoItemVariant(SalesLine_PT."No.") AND (Index_L = 1)) THEN BEGIN
+
+              SetVariantFilter(ValueEntry_LT,PurchLine_LT,SalesLine_LT,VariantCode_L,AdviceLine_LT,AssemblyHeader_LT,AssemblyLine_LT,ProdOrderLine_LT,ProdOrderComponent_LT,NegAdjTransferLine_LT,PosAdjTransferLine_LT);
+              SetDateFilter(PurchLine_LT,SalesLine_LT,'',AdviceLine_LT,AssemblyHeader_LT,AssemblyLine_LT,ProdOrderLine_LT,ProdOrderComponent_LT,NegAdjTransferLine_LT,PosAdjTransferLine_LT);
+              SetLocationFilter(ValueEntry_LT,PurchLine_LT,SalesLine_LT,SalesLocationFilter_L,AdviceLine_LT,AssemblyHeader_LT,AssemblyLine_LT,ProdOrderLine_LT,ProdOrderComponent_LT,NegAdjTransferLine_LT,PosAdjTransferLine_LT);
+              SalesLine_LT.CALCSUMS("Outstanding Qty. (Base)");
+
+              // BEDAV SF 09.05.16...
+              IF FashionSetup_LT."Availability with Assembly Ord" THEN BEGIN
+                SetLocationFilter(ValueEntry_LT,PurchLine_LT,SalesLine_LT,AssemblyIngredientLocationFilter_L,AdviceLine_LT,AssemblyHeader_LT,AssemblyLine_LT,ProdOrderLine_LT,ProdOrderComponent_LT,NegAdjTransferLine_LT,PosAdjTransferLine_LT);
+                AssemblyLine_LT.CALCSUMS("Remaining Quantity (Base)");
+                SetLocationFilter(ValueEntry_LT,PurchLine_LT,SalesLine_LT,SalesLocationFilter_L,AdviceLine_LT,AssemblyHeader_LT,AssemblyLine_LT,ProdOrderLine_LT,ProdOrderComponent_LT,NegAdjTransferLine_LT,PosAdjTransferLine_LT);
+              END;
+              // ...BEDAV SF 09.05.16
+
+              // BEDAV SF 19.05.16...
+              IF FashionSetup_LT."Availability with Prod.Orders" THEN BEGIN
+                SetLocationFilter(ValueEntry_LT,PurchLine_LT,SalesLine_LT,ProductionIngredientLocationFilter_L,AdviceLine_LT,AssemblyHeader_LT,AssemblyLine_LT,ProdOrderLine_LT,ProdOrderComponent_LT,NegAdjTransferLine_LT,PosAdjTransferLine_LT);
+                ProdOrderComponent_LT.CALCSUMS("Remaining Qty. (Base)");
+                SetLocationFilter(ValueEntry_LT,PurchLine_LT,SalesLine_LT,SalesLocationFilter_L,AdviceLine_LT,AssemblyHeader_LT,AssemblyLine_LT,ProdOrderLine_LT,ProdOrderComponent_LT,NegAdjTransferLine_LT,PosAdjTransferLine_LT);
+              END;
+              // ...BEDAV SF 19.05.16
+
+              //BEDAV SF 14.06.16...
+              IF FashionSetup_LT."Availability with Trans.Order"THEN BEGIN
+                SetLocationFilter(ValueEntry_LT,PurchLine_LT,SalesLine_LT,NegAdjTransferLocationFilter_L,AdviceLine_LT,AssemblyHeader_LT,AssemblyLine_LT,ProdOrderLine_LT,ProdOrderComponent_LT,NegAdjTransferLine_LT,PosAdjTransferLine_LT);
+                NegAdjTransferLine_LT.CALCSUMS("Outstanding Qty. (Base)");
+                SetLocationFilter(ValueEntry_LT,PurchLine_LT,SalesLine_LT,SalesLocationFilter_L,AdviceLine_LT,AssemblyHeader_LT,AssemblyLine_LT,ProdOrderLine_LT,ProdOrderComponent_LT,NegAdjTransferLine_LT,PosAdjTransferLine_LT);
+              END;
+              //...BEDAV SF 14.06.16
+
+              // BEDAV SF 09.05.16 / 19.05.16 / 14.06.16...
+              SalesOrderDec_L[Index_L] := SalesLine_LT."Outstanding Qty. (Base)" +
+                GetQtyFromSalesLineMatrix(SalesLine_PT."No.",SalesLine_PT.Colour,SalesLine_PT."Size Run",SizeBuffer_PT.Size,
+                  '',SalesLine_PT."Document No.",SalesLocationFilter_L,CompanyName_P) + AssemblyLine_LT."Remaining Quantity (Base)"+ProdOrderComponent_LT."Remaining Qty. (Base)"+NegAdjTransferLine_LT."Outstanding Qty. (Base)";
+              //...BEDAV SF 09.05.16 / 19.05.16
+
+              // Verfügbarkeit ohne WE bzw. Planung
+              AvailDec_L[Index_L] := InventoryDec_L[Index_L] - SalesOrderDec_L[Index_L];
+              IF AvailDec_L[Index_L] <> 0 THEN
+                AvailCode_L[Index_L] := FORMAT(AvailDec_L[Index_L]);
+            END;
+          UNTIL SizeBuffer_PT.NEXT = 0;
+        END;
+
+        CreateQtyLine(AvailabilityMatrixLineTemp_PT,NextLineNo_P,1,SalesLine_PT."Shipment Date",EmptyCodeArray_L,
+          CALCDATE('<-CW>',SalesLine_PT."Shipment Date"),CALCDATE('<CW>',SalesLine_PT."Shipment Date"),Text004,SalesLine_PT);
+        CreateQtyLine(AvailabilityMatrixLineTemp_PT,NextLineNo_P,3,SalesLine_PT."Shipment Date",AvailCode_L,0D,ToDate_P,Text008,
+          SalesLine_PT);
+        CreateQtyLine(AvailabilityMatrixLineTemp_PT,NextLineNo_P,4,SalesLine_PT."Shipment Date",EmptyCodeArray_L,
+          0D,ToDate_P,Text009,SalesLine_PT);
+      END ELSE BEGIN
+        //erster WE, alles vorher wird aus Bestand gedeckt
+        //3. Aufträge (Datum bis einen Tag vor dem ersten WE)
+        SizeBuffer_PT.RESET;
+        SizeBuffer_PT.SETCURRENTKEY("Size Run",Sequence,Size);
+        IF SizeBuffer_PT.FIND('-') THEN BEGIN
+          Index_L := 0;
+          REPEAT
+            Index_L := Index_L + 1;
+            VariantCode_L := GetVariantCode(SalesLine_PT."No.",SalesLine_PT.Colour,SalesLine_PT."Size Run",SizeBuffer_PT.Size);
+
+            IF (VariantCode_L <> '') OR (DefaultItemHasNoItemVariant(SalesLine_PT."No.") AND (Index_L = 1)) THEN BEGIN
+
+              SetVariantFilter(ValueEntry_LT,PurchLine_LT,SalesLine_LT,VariantCode_L,AdviceLine_LT,AssemblyHeader_LT,AssemblyLine_LT,ProdOrderLine_LT,ProdOrderComponent_LT,NegAdjTransferLine_LT,PosAdjTransferLine_LT);
+              SetDateFilter(PurchLine_LT,SalesLine_LT,STRSUBSTNO('%1..%2',0D,AvailDateBuffer_PT.Date-1),AdviceLine_LT,AssemblyHeader_LT,AssemblyLine_LT,ProdOrderLine_LT,ProdOrderComponent_LT,NegAdjTransferLine_LT,PosAdjTransferLine_LT);
+              SetLocationFilter(ValueEntry_LT,PurchLine_LT,SalesLine_LT,SalesLocationFilter_L,AdviceLine_LT,AssemblyHeader_LT,AssemblyLine_LT,ProdOrderLine_LT,ProdOrderComponent_LT,NegAdjTransferLine_LT,PosAdjTransferLine_LT);
+              SalesLine_LT.CALCSUMS("Outstanding Qty. (Base)");
+
+              // BEDAV SF 09.05.16...
+              IF FashionSetup_LT."Availability with Assembly Ord" THEN BEGIN
+                SetLocationFilter(ValueEntry_LT,PurchLine_LT,SalesLine_LT,AssemblyIngredientLocationFilter_L,AdviceLine_LT,AssemblyHeader_LT,AssemblyLine_LT,ProdOrderLine_LT,ProdOrderComponent_LT,NegAdjTransferLine_LT,PosAdjTransferLine_LT);
+                AssemblyLine_LT.CALCSUMS("Remaining Quantity (Base)");
+                SetLocationFilter(ValueEntry_LT,PurchLine_LT,SalesLine_LT,SalesLocationFilter_L,AdviceLine_LT,AssemblyHeader_LT,AssemblyLine_LT,ProdOrderLine_LT,ProdOrderComponent_LT,NegAdjTransferLine_LT,PosAdjTransferLine_LT);
+              END;
+              // ...BEDAV SF 09.05.16
+
+              // BEDAV SF 19.05.16...
+              IF FashionSetup_LT."Availability with Prod.Orders" THEN BEGIN
+                SetLocationFilter(ValueEntry_LT,PurchLine_LT,SalesLine_LT,ProductionIngredientLocationFilter_L,AdviceLine_LT,AssemblyHeader_LT,AssemblyLine_LT,ProdOrderLine_LT,ProdOrderComponent_LT,NegAdjTransferLine_LT,PosAdjTransferLine_LT);
+                ProdOrderComponent_LT.CALCSUMS("Remaining Qty. (Base)");
+                SetLocationFilter(ValueEntry_LT,PurchLine_LT,SalesLine_LT,SalesLocationFilter_L,AdviceLine_LT,AssemblyHeader_LT,AssemblyLine_LT,ProdOrderLine_LT,ProdOrderComponent_LT,NegAdjTransferLine_LT,PosAdjTransferLine_LT);
+              END;
+              // ...BEDAV SF 19.05.16
+
+              //BEDAV SF 14.06.16...
+              IF FashionSetup_LT."Availability with Trans.Order"THEN BEGIN
+                SetLocationFilter(ValueEntry_LT,PurchLine_LT,SalesLine_LT,NegAdjTransferLocationFilter_L,AdviceLine_LT,AssemblyHeader_LT,AssemblyLine_LT,ProdOrderLine_LT,ProdOrderComponent_LT,NegAdjTransferLine_LT,PosAdjTransferLine_LT);
+                NegAdjTransferLine_LT.CALCSUMS("Outstanding Qty. (Base)");
+                SetLocationFilter(ValueEntry_LT,PurchLine_LT,SalesLine_LT,SalesLocationFilter_L,AdviceLine_LT,AssemblyHeader_LT,AssemblyLine_LT,ProdOrderLine_LT,ProdOrderComponent_LT,NegAdjTransferLine_LT,PosAdjTransferLine_LT);
+              END;
+              //...BEDAV SF 14.06.16
+
+              // BEDAV SF 09.05.16 / 19.05.16 / 14.06.16...
+              SalesOrderDec_L[Index_L] := SalesLine_LT."Outstanding Qty. (Base)" +
+                GetQtyFromSalesLineMatrix(SalesLine_PT."No.",SalesLine_PT.Colour,SalesLine_PT."Size Run",SizeBuffer_PT.Size,
+                  STRSUBSTNO('%1..%2',0D,AvailDateBuffer_PT.Date-1),SalesLine_PT."Document No.",SalesLocationFilter_L,
+                  CompanyName_P) + AssemblyLine_LT."Remaining Quantity (Base)"+ProdOrderComponent_LT."Remaining Qty. (Base)"+NegAdjTransferLine_LT."Outstanding Qty. (Base)";
+              //...BEDAV SF 09.05.16 / 19.05.16
+
+              // 4. Verfügbarkeit aus Bestand
+              AvailDec_L[Index_L] := InventoryDec_L[Index_L] - SalesOrderDec_L[Index_L];
+              IF AvailDec_L[Index_L] <> 0 THEN
+                AvailCode_L[Index_L] := FORMAT(AvailDec_L[Index_L]);
+            END;
+          UNTIL SizeBuffer_PT.NEXT = 0;
+        END;
+
+        FromDate1_L := 0D;
+        FirstReceipt_L := TRUE;
+        NewCalculated_L := FALSE;
+        REPEAT
+          IF FirstReceipt_L THEN BEGIN
+            CreateQtyLine(AvailabilityMatrixLineTemp_PT,NextLineNo_P,1,SalesLine_PT."Shipment Date",EmptyCodeArray_L,
+              CALCDATE('<-CW>',SalesLine_PT."Shipment Date"),CALCDATE('<CW>',SalesLine_PT."Shipment Date"),Text004,SalesLine_PT);
+
+            IF FromDate1_L = 0D THEN BEGIN
+              CreateQtyLine(AvailabilityMatrixLineTemp_PT,NextLineNo_P,3,SalesLine_PT."Shipment Date",AvailCode_L,FromDate1_L,
+                AvailDateBuffer_PT.Date - 1,Text008,SalesLine_PT);
+              CreateQtyLine(AvailabilityMatrixLineTemp_PT,NextLineNo_P,4,SalesLine_PT."Shipment Date",EmptyCodeArray_L,
+                FromDate1_L,AvailDateBuffer_PT.Date - 1,Text009,SalesLine_PT);
+            END ELSE BEGIN
+              CreateQtyLine(AvailabilityMatrixLineTemp_PT,NextLineNo_P,3,ToDate_P - 2,AvailCode_L,FromDate1_L,
+                AvailDateBuffer_PT.Date - 1,Text008,SalesLine_PT);
+              CreateQtyLine(AvailabilityMatrixLineTemp_PT,NextLineNo_P,4,ToDate_P - 2,EmptyCodeArray_L,
+                FromDate1_L,AvailDateBuffer_PT.Date - 1,Text009,SalesLine_PT);
+            END;
+
+            FirstReceipt_L := FALSE;
+            FromDate1_L := AvailDateBuffer_PT.Date;
+          END ELSE BEGIN
+            IF NewCalculated_L THEN BEGIN
+              CreateQtyLine(AvailabilityMatrixLineTemp_PT,NextLineNo_P,3,FromDate1_L + 4,AvailCode_L,FromDate1_L,ToDate_P,Text008,
+                SalesLine_PT);
+              CreateQtyLine(AvailabilityMatrixLineTemp_PT,NextLineNo_P,4,FromDate1_L + 4,EmptyCodeArray_L,FromDate1_L,ToDate_P,Text009,
+                SalesLine_PT);
+              FromDate1_L := FromDate2_L;
+            END;
+            IF ToDate_P < AvailDateBuffer_PT.Date - 1 THEN BEGIN
+              ToDate_P := AvailDateBuffer_PT.Date - 1;
+              CLEAR(AvailDec_L);
+              CLEAR(SalesOrderDec_L);
+              CLEAR(OrderDec_L);
+              CLEAR(AvailCode_L);
+              // 3. Aufträge und Orders
+              SizeBuffer_PT.RESET;
+              SizeBuffer_PT.SETCURRENTKEY("Size Run",Sequence,Size);
+              IF SizeBuffer_PT.FIND('-') THEN BEGIN
+                Index_L := 0;
+                REPEAT
+                  Index_L := Index_L + 1;
+                  VariantCode_L := GetVariantCode(SalesLine_PT."No.",SalesLine_PT.Colour,SalesLine_PT."Size Run",SizeBuffer_PT.Size);
+
+                  IF (VariantCode_L <> '') OR (DefaultItemHasNoItemVariant(SalesLine_PT."No.") AND (Index_L = 1)) THEN BEGIN
+                    SetVariantFilter(ValueEntry_LT,PurchLine_LT,SalesLine_LT,VariantCode_L,AdviceLine_LT,AssemblyHeader_LT,AssemblyLine_LT,ProdOrderLine_LT,ProdOrderComponent_LT,NegAdjTransferLine_LT,PosAdjTransferLine_LT);
+                    SetDateFilter(PurchLine_LT,SalesLine_LT,STRSUBSTNO('%1..%2',FromDate1_L,ToDate_P),AdviceLine_LT,AssemblyHeader_LT,AssemblyLine_LT,ProdOrderLine_LT,ProdOrderComponent_LT,NegAdjTransferLine_LT,PosAdjTransferLine_LT);
+                    SetLocationFilter(ValueEntry_LT,PurchLine_LT,SalesLine_LT,SalesLocationFilter_L,AdviceLine_LT,AssemblyHeader_LT,AssemblyLine_LT,ProdOrderLine_LT,ProdOrderComponent_LT,NegAdjTransferLine_LT,PosAdjTransferLine_LT);
+                    SalesLine_LT.CALCSUMS("Outstanding Qty. (Base)");
+
+                    // BEDAV SF 09.05.16...
+                    IF FashionSetup_LT."Availability with Assembly Ord" THEN BEGIN
+                      SetLocationFilter(ValueEntry_LT,PurchLine_LT,SalesLine_LT,AssemblyIngredientLocationFilter_L,AdviceLine_LT,AssemblyHeader_LT,AssemblyLine_LT,ProdOrderLine_LT,ProdOrderComponent_LT,NegAdjTransferLine_LT,PosAdjTransferLine_LT);
+                      AssemblyLine_LT.CALCSUMS("Remaining Quantity (Base)");
+                      SetLocationFilter(ValueEntry_LT,PurchLine_LT,SalesLine_LT,SalesLocationFilter_L,AdviceLine_LT,AssemblyHeader_LT,AssemblyLine_LT,ProdOrderLine_LT,ProdOrderComponent_LT,NegAdjTransferLine_LT,PosAdjTransferLine_LT);
+                    END;
+                    // ...BEDAV SF 09.05.16
+
+                    // BEDAV SF 19.05.16...
+                    IF FashionSetup_LT."Availability with Prod.Orders" THEN BEGIN
+                      SetLocationFilter(ValueEntry_LT,PurchLine_LT,SalesLine_LT,ProductionIngredientLocationFilter_L,AdviceLine_LT,AssemblyHeader_LT,AssemblyLine_LT,ProdOrderLine_LT,ProdOrderComponent_LT,NegAdjTransferLine_LT,PosAdjTransferLine_LT);
+                      ProdOrderComponent_LT.CALCSUMS("Remaining Qty. (Base)");
+                      SetLocationFilter(ValueEntry_LT,PurchLine_LT,SalesLine_LT,SalesLocationFilter_L,AdviceLine_LT,AssemblyHeader_LT,AssemblyLine_LT,ProdOrderLine_LT,ProdOrderComponent_LT,NegAdjTransferLine_LT,PosAdjTransferLine_LT);
+                    END;
+                    // ...BEDAV SF 19.05.16
+
+                    //BEDAV SF 14.06.16...
+                    IF FashionSetup_LT."Availability with Trans.Order"THEN BEGIN
+                      SetLocationFilter(ValueEntry_LT,PurchLine_LT,SalesLine_LT,NegAdjTransferLocationFilter_L,AdviceLine_LT,AssemblyHeader_LT,AssemblyLine_LT,ProdOrderLine_LT,ProdOrderComponent_LT,NegAdjTransferLine_LT,PosAdjTransferLine_LT);
+                      NegAdjTransferLine_LT.CALCSUMS("Outstanding Qty. (Base)");
+                      SetLocationFilter(ValueEntry_LT,PurchLine_LT,SalesLine_LT,SalesLocationFilter_L,AdviceLine_LT,AssemblyHeader_LT,AssemblyLine_LT,ProdOrderLine_LT,ProdOrderComponent_LT,NegAdjTransferLine_LT,PosAdjTransferLine_LT);
+                    END;
+                    //...BEDAV SF 14.06.16
+
+                    SetLocationFilter(ValueEntry_LT,PurchLine_LT,SalesLine_LT,PurchaseLocationFilter_L,AdviceLine_LT,AssemblyHeader_LT,AssemblyLine_LT,ProdOrderLine_LT,ProdOrderComponent_LT,NegAdjTransferLine_LT,PosAdjTransferLine_LT);
+                    PurchLine_LT.CALCSUMS("Outstanding Qty. (Base)");
+                    // BEDAV CLI 05.04.16 ...
+                    AdviceLine_LT.CALCSUMS("Outstanding Quantity (Base)");
+                    // ... BEDAV CLI 05.04.16
+
+                    // BEDAV SF 09.05.16...
+                    IF FashionSetup_LT."Availability with Assembly Ord" THEN BEGIN
+                      SetLocationFilter(ValueEntry_LT,PurchLine_LT,SalesLine_LT,AssemblyModelLocationFilter_L,AdviceLine_LT,AssemblyHeader_LT,AssemblyLine_LT,ProdOrderLine_LT,ProdOrderComponent_LT,NegAdjTransferLine_LT,PosAdjTransferLine_LT);
+                      AssemblyHeader_LT.CALCSUMS("Remaining Quantity (Base)");
+                      SetLocationFilter(ValueEntry_LT,PurchLine_LT,SalesLine_LT,PurchaseLocationFilter_L,AdviceLine_LT,AssemblyHeader_LT,AssemblyLine_LT,ProdOrderLine_LT,ProdOrderComponent_LT,NegAdjTransferLine_LT,PosAdjTransferLine_LT);
+                    END;
+                    // ...BEDAV SF 09.05.16
+
+                    // BEDAV SF 19.05.16...
+                    IF FashionSetup_LT."Availability with Prod.Orders" THEN BEGIN
+                      SetLocationFilter(ValueEntry_LT,PurchLine_LT,SalesLine_LT,ProductionModelLocationFilter_L,AdviceLine_LT,AssemblyHeader_LT,AssemblyLine_LT,ProdOrderLine_LT,ProdOrderComponent_LT,NegAdjTransferLine_LT,PosAdjTransferLine_LT);
+                      ProdOrderLine_LT.CALCSUMS("Remaining Qty. (Base)");
+                      SetLocationFilter(ValueEntry_LT,PurchLine_LT,SalesLine_LT,PurchaseLocationFilter_L,AdviceLine_LT,AssemblyHeader_LT,AssemblyLine_LT,ProdOrderLine_LT,ProdOrderComponent_LT,NegAdjTransferLine_LT,PosAdjTransferLine_LT);
+                    END;
+                    // ...BEDAV SF 19.05.16
+
+                    //BEDAV SF 14.06.16...
+                    IF FashionSetup_LT."Availability with Trans.Order" THEN BEGIN
+                      SetLocationFilter(ValueEntry_LT,PurchLine_LT,SalesLine_LT,PosAdjTransferLocationFilter_L,AdviceLine_LT,AssemblyHeader_LT,AssemblyLine_LT,ProdOrderLine_LT,ProdOrderComponent_LT,NegAdjTransferLine_LT,PosAdjTransferLine_LT);
+                      PosAdjTransferLine_LT.CALCSUMS("Outstanding Qty. (Base)");
+                      SetLocationFilter(ValueEntry_LT,PurchLine_LT,SalesLine_LT,PurchaseLocationFilter_L,AdviceLine_LT,AssemblyHeader_LT,AssemblyLine_LT,ProdOrderLine_LT,ProdOrderComponent_LT,NegAdjTransferLine_LT,PosAdjTransferLine_LT);
+                    END;
+                    //...BEDAV SF 14.06.16
+
+                    // BEDAV SF 09.05.16 / 19.05.16 / 14.06.16...
+                    SalesOrderDec_L[Index_L] := SalesLine_LT."Outstanding Qty. (Base)" +
+                      GetQtyFromSalesLineMatrix(SalesLine_PT."No.",SalesLine_PT.Colour,SalesLine_PT."Size Run",SizeBuffer_PT.Size,
+                        STRSUBSTNO('%1..%2',FromDate1_L,ToDate_P),SalesLine_PT."Document No.",SalesLocationFilter_L,
+                        CompanyName_P) + AssemblyLine_LT."Remaining Quantity (Base)"+ ProdOrderComponent_LT."Remaining Qty. (Base)"+NegAdjTransferLine_LT."Outstanding Qty. (Base)";
+                    //...BEDAV SF 09.05.16 / 19.05.16
+
+                    //BEDAV SF 09.05.16 / 19.05.16 / 14.06.16...
+                    OrderDec_L[Index_L] := PurchLine_LT."Outstanding Qty. (Base)"
+                                           + AdviceLine_LT."Outstanding Quantity (Base)"
+                                           + AssemblyHeader_LT."Remaining Quantity (Base)"
+                                           + ProdOrderLine_LT."Remaining Qty. (Base)"
+                                           + PosAdjTransferLine_LT."Outstanding Qty. (Base)";
+                    //...BEDAV SF 09.05.16 / 19.05.16
+
+                    // 4. Verfügbarkeit
+                    IF FromDate1_L = NextWeek_P THEN BEGIN
+                      IF FullAvailDate_P <> NextWeek_P THEN
+                        AvailDec_L[Index_L] := ExpiredOrdersDec_L[Index_L] + OrderDec_L[Index_L] - SalesOrderDec_L[Index_L]
+                      ELSE
+                        AvailDec_L[Index_L] := 999999;
+                    END ELSE BEGIN
+                      IF FullAvailDate_P <> NextWeek_P THEN
+                        AvailDec_L[Index_L] := OrderDec_L[Index_L] - SalesOrderDec_L[Index_L]
+                      ELSE
+                        AvailDec_L[Index_L] := 999999;
+                    END;
+                    IF AvailDec_L[Index_L] <> 0 THEN
+                      AvailCode_L[Index_L] := FORMAT(AvailDec_L[Index_L]);
+                    NewCalculated_L := TRUE;
+                  END;
+                UNTIL SizeBuffer_PT.NEXT = 0;
+              END;
+              FromDate2_L := AvailDateBuffer_PT.Date;
+            END;
+          END;
+        UNTIL AvailDateBuffer_PT.NEXT = 0;
+
+        // Einfügen voletzter We
+        IF NewCalculated_L THEN BEGIN
+          CreateQtyLine(AvailabilityMatrixLineTemp_PT,NextLineNo_P,3,FromDate1_L + 4,AvailCode_L,FromDate1_L,ToDate_P,Text008,
+            SalesLine_PT);
+          CreateQtyLine(AvailabilityMatrixLineTemp_PT,NextLineNo_P,4,FromDate1_L + 4,EmptyCodeArray_L,FromDate1_L,ToDate_P,Text009,
+            SalesLine_PT);
+
+        END;
+        // nach letztem WE
+        CLEAR(AvailDec_L);
+        CLEAR(SalesOrderDec_L);
+        CLEAR(OrderDec_L);
+        CLEAR(AvailCode_L);
+        FromDate1_L := AvailDateBuffer_PT.Date;
+        SetDateFilter(PurchLine_LT,SalesLine_LT,STRSUBSTNO('>=%1',FromDate1_L),AdviceLine_LT,AssemblyHeader_LT,AssemblyLine_LT,ProdOrderLine_LT,ProdOrderComponent_LT,NegAdjTransferLine_LT,PosAdjTransferLine_LT);
+
+        SizeBuffer_PT.RESET;
+        SizeBuffer_PT.SETCURRENTKEY("Size Run",Sequence,Size);
+        IF SizeBuffer_PT.FIND('-') THEN BEGIN
+          Index_L := 0;
+          REPEAT
+            Index_L := Index_L + 1;
+            VariantCode_L := GetVariantCode(SalesLine_PT."No.",SalesLine_PT.Colour,SalesLine_PT."Size Run",SizeBuffer_PT.Size);
+
+            IF (VariantCode_L <> '') OR (DefaultItemHasNoItemVariant(SalesLine_PT."No.") AND (Index_L = 1)) THEN BEGIN
+              SetVariantFilter(ValueEntry_LT,PurchLine_LT,SalesLine_LT,VariantCode_L,AdviceLine_LT,AssemblyHeader_LT,AssemblyLine_LT,ProdOrderLine_LT,ProdOrderComponent_LT,NegAdjTransferLine_LT,PosAdjTransferLine_LT);
+              SetLocationFilter(ValueEntry_LT,PurchLine_LT,SalesLine_LT,SalesLocationFilter_L,AdviceLine_LT,AssemblyHeader_LT,AssemblyLine_LT,ProdOrderLine_LT,ProdOrderComponent_LT,NegAdjTransferLine_LT,PosAdjTransferLine_LT);
+              SalesLine_LT.CALCSUMS("Outstanding Qty. (Base)");
+
+              // BEDAV SF 09.05.16...
+              IF FashionSetup_LT."Availability with Assembly Ord" THEN BEGIN
+                SetLocationFilter(ValueEntry_LT,PurchLine_LT,SalesLine_LT,AssemblyIngredientLocationFilter_L,AdviceLine_LT,AssemblyHeader_LT,AssemblyLine_LT,ProdOrderLine_LT,ProdOrderComponent_LT,NegAdjTransferLine_LT,PosAdjTransferLine_LT);
+                AssemblyLine_LT.CALCSUMS("Remaining Quantity (Base)");
+                SetLocationFilter(ValueEntry_LT,PurchLine_LT,SalesLine_LT,SalesLocationFilter_L,AdviceLine_LT,AssemblyHeader_LT,AssemblyLine_LT,ProdOrderLine_LT,ProdOrderComponent_LT,NegAdjTransferLine_LT,PosAdjTransferLine_LT);
+              END;
+              // ...BEDAV SF 09.05.16
+
+              // BEDAV SF 19.05.16...
+              IF FashionSetup_LT."Availability with Prod.Orders" THEN BEGIN
+                SetLocationFilter(ValueEntry_LT,PurchLine_LT,SalesLine_LT,ProductionIngredientLocationFilter_L,AdviceLine_LT,AssemblyHeader_LT,AssemblyLine_LT,ProdOrderLine_LT,ProdOrderComponent_LT,NegAdjTransferLine_LT,PosAdjTransferLine_LT);
+                ProdOrderComponent_LT.CALCSUMS("Remaining Qty. (Base)");
+                SetLocationFilter(ValueEntry_LT,PurchLine_LT,SalesLine_LT,SalesLocationFilter_L,AdviceLine_LT,AssemblyHeader_LT,AssemblyLine_LT,ProdOrderLine_LT,ProdOrderComponent_LT,NegAdjTransferLine_LT,PosAdjTransferLine_LT);
+              END;
+              // ...BEDAV SF 19.05.16
+
+              //BEDAV SF 14.06.16...
+              IF FashionSetup_LT."Availability with Trans.Order"THEN BEGIN
+                SetLocationFilter(ValueEntry_LT,PurchLine_LT,SalesLine_LT,NegAdjTransferLocationFilter_L,AdviceLine_LT,AssemblyHeader_LT,AssemblyLine_LT,ProdOrderLine_LT,ProdOrderComponent_LT,NegAdjTransferLine_LT,PosAdjTransferLine_LT);
+                NegAdjTransferLine_LT.CALCSUMS("Outstanding Qty. (Base)");
+                SetLocationFilter(ValueEntry_LT,PurchLine_LT,SalesLine_LT,SalesLocationFilter_L,AdviceLine_LT,AssemblyHeader_LT,AssemblyLine_LT,ProdOrderLine_LT,ProdOrderComponent_LT,NegAdjTransferLine_LT,PosAdjTransferLine_LT);
+              END;
+              //...BEDAV SF 14.06.16
+
+              SetLocationFilter(ValueEntry_LT,PurchLine_LT,SalesLine_LT,PurchaseLocationFilter_L,AdviceLine_LT,AssemblyHeader_LT,AssemblyLine_LT,ProdOrderLine_LT,ProdOrderComponent_LT,NegAdjTransferLine_LT,PosAdjTransferLine_LT);
+              PurchLine_LT.CALCSUMS("Outstanding Qty. (Base)");
+
+              // BEDAV CLI 05.04.16 ...
+              AdviceLine_LT.CALCSUMS("Outstanding Quantity (Base)");
+              // ... BEDAV CLI 05.04.16
+
+              // BEDAV SF 09.05.16...
+              IF FashionSetup_LT."Availability with Assembly Ord" THEN BEGIN
+                SetLocationFilter(ValueEntry_LT,PurchLine_LT,SalesLine_LT,AssemblyModelLocationFilter_L,AdviceLine_LT,AssemblyHeader_LT,AssemblyLine_LT,ProdOrderLine_LT,ProdOrderComponent_LT,NegAdjTransferLine_LT,PosAdjTransferLine_LT);
+                AssemblyHeader_LT.CALCSUMS("Remaining Quantity (Base)");
+                SetLocationFilter(ValueEntry_LT,PurchLine_LT,SalesLine_LT,PurchaseLocationFilter_L,AdviceLine_LT,AssemblyHeader_LT,AssemblyLine_LT,ProdOrderLine_LT,ProdOrderComponent_LT,NegAdjTransferLine_LT,PosAdjTransferLine_LT);
+              END;
+              // ...BEDAV SF 09.05.16
+
+              // BEDAV SF 19.05.16...
+              IF FashionSetup_LT."Availability with Prod.Orders" THEN BEGIN
+                SetLocationFilter(ValueEntry_LT,PurchLine_LT,SalesLine_LT,ProductionModelLocationFilter_L,AdviceLine_LT,AssemblyHeader_LT,AssemblyLine_LT,ProdOrderLine_LT,ProdOrderComponent_LT,NegAdjTransferLine_LT,PosAdjTransferLine_LT);
+                ProdOrderLine_LT.CALCSUMS("Remaining Qty. (Base)");
+                SetLocationFilter(ValueEntry_LT,PurchLine_LT,SalesLine_LT,PurchaseLocationFilter_L,AdviceLine_LT,AssemblyHeader_LT,AssemblyLine_LT,ProdOrderLine_LT,ProdOrderComponent_LT,NegAdjTransferLine_LT,PosAdjTransferLine_LT);
+              END;
+              // ...BEDAV SF 19.05.16
+
+              //BEDAV SF 14.06.16...
+              IF FashionSetup_LT."Availability with Trans.Order" THEN BEGIN
+                SetLocationFilter(ValueEntry_LT,PurchLine_LT,SalesLine_LT,PosAdjTransferLocationFilter_L,AdviceLine_LT,AssemblyHeader_LT,AssemblyLine_LT,ProdOrderLine_LT,ProdOrderComponent_LT,NegAdjTransferLine_LT,PosAdjTransferLine_LT);
+                PosAdjTransferLine_LT.CALCSUMS("Outstanding Qty. (Base)");
+                SetLocationFilter(ValueEntry_LT,PurchLine_LT,SalesLine_LT,PurchaseLocationFilter_L,AdviceLine_LT,AssemblyHeader_LT,AssemblyLine_LT,ProdOrderLine_LT,ProdOrderComponent_LT,NegAdjTransferLine_LT,PosAdjTransferLine_LT);
+              END;
+              //...BEDAV SF 14.06.16
+
+              // BEDAV SF 09.05.16 / 19.05.16 / 14.06.16...
+              SalesOrderDec_L[Index_L] := SalesLine_LT."Outstanding Qty. (Base)" +
+                GetQtyFromSalesLineMatrix(SalesLine_PT."No.",SalesLine_PT.Colour,SalesLine_PT."Size Run",SizeBuffer_PT.Size,
+                  STRSUBSTNO('>=%1',FromDate1_L),SalesLine_PT."Document No.",SalesLocationFilter_L,
+                  CompanyName_P) + AssemblyLine_LT."Remaining Quantity (Base)"+ProdOrderComponent_LT."Remaining Qty. (Base)"+NegAdjTransferLine_LT."Outstanding Qty. (Base)";
+              //...BEDAV SF 09.05.16 / 19.05.16
+
+              // BEDAV SF 09.05.16 / 19.05.16 / 14.06.16 ...
+              OrderDec_L[Index_L] := PurchLine_LT."Outstanding Qty. (Base)"
+                                     + AdviceLine_LT."Outstanding Quantity (Base)"
+                                     + AssemblyHeader_LT."Remaining Quantity (Base)"
+                                     + ProdOrderLine_LT."Remaining Qty. (Base)"
+                                     + PosAdjTransferLine_LT."Outstanding Qty. (Base)";
+              // ...BEDAV SF 09.05.16 / 19.05.16
+
+              // 4. Verfügbarkeit
+              IF AvailDateBuffer_PT.Date = NextWeek_P THEN
+                AvailDec_L[Index_L] := ExpiredOrdersDec_L[Index_L] + OrderDec_L[Index_L] - SalesOrderDec_L[Index_L]
+              ELSE
+                AvailDec_L[Index_L] := OrderDec_L[Index_L] - SalesOrderDec_L[Index_L];
+              IF AvailDateBuffer_PT.Date = FullAvailDate_P THEN
+                AvailDec_L[Index_L] := 999999;
+
+              IF AvailDec_L[Index_L] <> 0 THEN
+                AvailCode_L[Index_L] := FORMAT(AvailDec_L[Index_L]);
+            END;
+          UNTIL SizeBuffer_PT.NEXT = 0;
+        END;
+        IF PlanCode_P = '' THEN BEGIN
+          CreateQtyLine(AvailabilityMatrixLineTemp_PT,NextLineNo_P,3,FromDate1_L + 4,AvailCode_L,FromDate1_L,0D,Text008,
+            SalesLine_PT);
+          CreateQtyLine(AvailabilityMatrixLineTemp_PT,NextLineNo_P,4,FromDate1_L + 4,EmptyCodeArray_L,FromDate1_L,0D,Text009,
+            SalesLine_PT);
+        END ELSE BEGIN
+          CreateQtyLine(AvailabilityMatrixLineTemp_PT,NextLineNo_P,3,FromDate1_L + 4,AvailCode_L,FromDate1_L,0D,
+            PlanCode_P + ' ' + Text012,SalesLine_PT);
+
+          CreateQtyLine(AvailabilityMatrixLineTemp_PT,NextLineNo_P,4,FromDate1_L + 4,EmptyCodeArray_L,FromDate1_L,0D,
+            PlanCode_P + ' ' + Text013,SalesLine_PT);
+
+        END;
+      END;
+    END;
+
+    PROCEDURE CreateQtyLine@1117300002(VAR AvailabilityMatrixLine_PT@1117300004 : Record 5079313;VAR NextLineNo_P@1117300005 : Integer;TypeOfLine_P@1117300000 : Integer;LineDate_P@1117300001 : Date;QtyArray_P@1117300002 : ARRAY [20] OF Code[10];FromDate_P@1000000000 : Date;ToDate_P@1000000001 : Date;Description_P@1117300003 : Text[50];SalesLine_PT@1117300013 : Record 37);
+    VAR
+      Item_LT@1140000 : Record 27;
+      ColoursAssigned_LT@1140001 : Record 5079216;
+      Index_L@1140002 : Integer;
+      DecimalBuffer_L@1140003 : Decimal;
+    BEGIN
+      AvailabilityMatrixLine_PT.INIT;
+      AvailabilityMatrixLine_PT."Line Type" := TypeOfLine_P;
+      AvailabilityMatrixLine_PT.Date := LineDate_P;
+      AvailabilityMatrixLine_PT.Text := Description_P;
+      AvailabilityMatrixLine_PT."Item No." := SalesLine_PT."No.";
+      AvailabilityMatrixLine_PT."Item No. 2" := SalesLine_PT."No. 2"; //BEDAV LT 20.04.15
+      AvailabilityMatrixLine_PT."Size Run" := SalesLine_PT."Size Run";
+      AvailabilityMatrixLine_PT.Colour := SalesLine_PT.Colour;
+
+      Item_LT.GET(AvailabilityMatrixLine_PT."Item No.");
+      AvailabilityMatrixLine_PT.Description := Item_LT.Description;
+
+      IF Item_LT."Ident Numbers Type" <> Item_LT."Ident Numbers Type"::Default THEN BEGIN
+        ColoursAssigned_LT.GET(AvailabilityMatrixLine_PT."Item No.",AvailabilityMatrixLine_PT.Colour);
+        AvailabilityMatrixLine_PT."Description 2" := ColoursAssigned_LT."Colour Description";
+      END;
+
+      AvailabilityMatrixLine_PT."Line No." := NextLineNo_P;
+      NextLineNo_P := NextLineNo_P + 10000;
+
+      AvailabilityMatrixLine_PT."Source Type" := AvailabilityMatrixLine_PT."Source Type"::"Sales Order";
+      AvailabilityMatrixLine_PT."Source Document Type" := SalesLine_PT."Document Type";
+      AvailabilityMatrixLine_PT."Source Document No.":= SalesLine_PT."Document No.";
+      AvailabilityMatrixLine_PT."Assigned Sales Line No." := SalesLine_PT."Line No.";
+      AvailabilityMatrixLine_PT."Field 1" := QtyArray_P[1];
+      AvailabilityMatrixLine_PT."Field 2" := QtyArray_P[2];
+      AvailabilityMatrixLine_PT."Field 3" := QtyArray_P[3];
+      AvailabilityMatrixLine_PT."Field 4" := QtyArray_P[4];
+      AvailabilityMatrixLine_PT."Field 5" := QtyArray_P[5];
+      AvailabilityMatrixLine_PT."Field 6" := QtyArray_P[6];
+      AvailabilityMatrixLine_PT."Field 7" := QtyArray_P[7];
+      AvailabilityMatrixLine_PT."Field 8" := QtyArray_P[8];
+      AvailabilityMatrixLine_PT."Field 9" := QtyArray_P[9];
+      AvailabilityMatrixLine_PT."Field 10" := QtyArray_P[10];
+      AvailabilityMatrixLine_PT."Field 11" := QtyArray_P[11];
+      AvailabilityMatrixLine_PT."Field 12" := QtyArray_P[12];
+      AvailabilityMatrixLine_PT."Field 13" := QtyArray_P[13];
+      AvailabilityMatrixLine_PT."Field 14" := QtyArray_P[14];
+      AvailabilityMatrixLine_PT."Field 15" := QtyArray_P[15];
+      AvailabilityMatrixLine_PT."Field 16" := QtyArray_P[16];
+      AvailabilityMatrixLine_PT."Field 17" := QtyArray_P[17];
+      AvailabilityMatrixLine_PT."Field 18" := QtyArray_P[18];
+      AvailabilityMatrixLine_PT."Field 19" := QtyArray_P[19];
+      AvailabilityMatrixLine_PT."Field 20" := QtyArray_P[20];
+      AvailabilityMatrixLine_PT."Start Date" := FromDate_P;
+      AvailabilityMatrixLine_PT."End Date" := ToDate_P;
+      AvailabilityMatrixLine_PT."Additional Date Line" := TRUE;
+
+      IF AvailabilityMatrixLine_PT."Line Type" = AvailabilityMatrixLine_PT."Line Type"::Available THEN BEGIN
+        FOR Index_L := 1 TO ARRAYLEN(QtyArray_P) DO BEGIN
+          IF NOT EVALUATE(DecimalBuffer_L,QtyArray_P[Index_L]) THEN
+            DecimalBuffer_L := 0;
+
+          IF DecimalBuffer_L < 0 THEN BEGIN
+            AvailabilityMatrixLine_PT.Negative := TRUE;
+            Index_L := ARRAYLEN(QtyArray_P);
+          END;
+        END;
+      END;
+
+      AvailabilityMatrixLine_PT.Plan := AvailabilityMatrixLine_PT.Text = Text014;
+      AvailabilityMatrixLine_PT.INSERT;
+    END;
+
+    PROCEDURE CopyAvailabilityMatrixLineTemp@1117300004(VAR CopyFromRecord_PT@1117300000 : Record 5079313;VAR CopyToRecord_PT@1117300001 : Record 5079313);
+    BEGIN
+      CopyToRecord_PT.RESET;
+      CopyToRecord_PT.DELETEALL;
+
+      CopyFromRecord_PT.RESET;
+      IF CopyFromRecord_PT.FIND('-') THEN BEGIN
+        REPEAT
+          CopyToRecord_PT.INIT;
+          CopyToRecord_PT.TRANSFERFIELDS(CopyFromRecord_PT);
+          CopyToRecord_PT.INSERT;
+        UNTIL CopyFromRecord_PT.NEXT = 0;
+      END;
+    END;
+
+    PROCEDURE SumAvailability@1117300006(VAR AvailabilityMatrixLine_PT@1117300000 : Record 5079313;SizeCode_P@1117300013 : Code[10]);
+    VAR
+      AMLineTempOrder_LTT@1117300001 : TEMPORARY Record 5079313;
+      AMLineTempAvail_LTT@1117300002 : TEMPORARY Record 5079313;
+      AMLineTempPrev_LTT@1117300003 : TEMPORARY Record 5079313;
+      RecRefAvail_LTR@1117300004 : RecordRef;
+      RecRefPrev_LTR@1117300005 : RecordRef;
+      RecRefWrite_LTR@1117300006 : RecordRef;
+      Index_L@1117300007 : Integer;
+      FieldRefAvail_LFR@1117300008 : FieldRef;
+      FieldRefPrev_LFR@1117300009 : FieldRef;
+      FieldRefWrite_LFR@1117300012 : FieldRef;
+      Amount_L@1117300010 : Decimal;
+      PrevAmount_L@1117300011 : Decimal;
+      LastIndex_L@1117300014 : Integer;
+    BEGIN
+      CopyAvailabilityMatrixLineTemp(AvailabilityMatrixLine_PT,AMLineTempOrder_LTT);
+      CopyAvailabilityMatrixLineTemp(AvailabilityMatrixLine_PT,AMLineTempAvail_LTT);
+      CopyAvailabilityMatrixLineTemp(AvailabilityMatrixLine_PT,AMLineTempPrev_LTT);
+
+      IF SizeCode_P <> '' THEN
+        LastIndex_L := AMLineTempAvail_LTT.FIELDNO("Field 1")
+      ELSE
+        LastIndex_L := AMLineTempAvail_LTT.FIELDNO("Field 20");
+
+      AMLineTempOrder_LTT.RESET;
+      AMLineTempOrder_LTT.SETRANGE("Line Type",AMLineTempOrder_LTT."Line Type"::Order);
+      IF AMLineTempOrder_LTT.FIND('-') THEN BEGIN
+        AMLineTempAvail_LTT.RESET;
+        AMLineTempAvail_LTT.SETRANGE("Line Type",AMLineTempAvail_LTT."Line Type"::Available);
+        AMLineTempAvail_LTT.SETFILTER("Start Date",'<=%1',AMLineTempOrder_LTT."Start Date");
+        IF AMLineTempAvail_LTT.FINDLAST THEN BEGIN
+          AMLineTempPrev_LTT.RESET;
+          AMLineTempPrev_LTT.SETRANGE("Line Type",AMLineTempPrev_LTT."Line Type"::Available);
+          AMLineTempPrev_LTT.SETFILTER("Start Date",'<%1',AMLineTempAvail_LTT."Start Date");
+          IF AMLineTempPrev_LTT.FIND('-') THEN BEGIN
+            REPEAT
+
+              AMLineTempAvail_LTT.FINDLAST;
+
+              RecRefAvail_LTR.GETTABLE(AMLineTempAvail_LTT);
+              RecRefPrev_LTR.GETTABLE(AMLineTempPrev_LTT);
+
+              FOR Index_L := AMLineTempAvail_LTT.FIELDNO("Field 1") TO LastIndex_L DO BEGIN
+                FieldRefAvail_LFR := RecRefAvail_LTR.FIELD(Index_L);
+                FieldRefPrev_LFR := RecRefPrev_LTR.FIELD(Index_L);
+
+                IF NOT EVALUATE(Amount_L,FORMAT(FieldRefAvail_LFR.VALUE)) THEN
+                  Amount_L := 0;
+                IF NOT EVALUATE(PrevAmount_L,FORMAT(FieldRefPrev_LFR.VALUE)) THEN
+                  PrevAmount_L := 0;
+
+                IF PrevAmount_L <> 0 THEN BEGIN
+                  Amount_L := Amount_L + PrevAmount_L;
+                  PrevAmount_L := 0;
+
+                  FieldRefPrev_LFR.VALUE(FORMAT(PrevAmount_L));
+                  FieldRefAvail_LFR.VALUE(FORMAT(Amount_L));
+
+                  AvailabilityMatrixLine_PT.GET(AMLineTempAvail_LTT."Source Type",AMLineTempAvail_LTT."Source Document Type",
+                    AMLineTempAvail_LTT."Source Document No.",AMLineTempAvail_LTT."Item No.",AMLineTempAvail_LTT."Size Run",
+                    AMLineTempAvail_LTT.Colour,AMLineTempAvail_LTT."Line No.");
+                  RecRefWrite_LTR.GETTABLE(AvailabilityMatrixLine_PT);
+                  FieldRefWrite_LFR := RecRefWrite_LTR.FIELD(Index_L);
+                  FieldRefWrite_LFR.VALUE := FORMAT(Amount_L);
+                  RecRefWrite_LTR.MODIFY;
+
+                  ModifyTempRecord(AvailabilityMatrixLine_PT,FieldRefWrite_LFR);
+
+                  AMLineTempAvail_LTT := AvailabilityMatrixLine_PT;
+                  AMLineTempAvail_LTT.MODIFY;
+
+                  AvailabilityMatrixLine_PT.GET(AMLineTempPrev_LTT."Source Type",AMLineTempPrev_LTT."Source Document Type",
+                    AMLineTempPrev_LTT."Source Document No.",AMLineTempPrev_LTT."Item No.",AMLineTempPrev_LTT."Size Run",
+                    AMLineTempPrev_LTT.Colour,AMLineTempPrev_LTT."Line No.");
+                  RecRefWrite_LTR.GETTABLE(AvailabilityMatrixLine_PT);
+                  FieldRefWrite_LFR := RecRefWrite_LTR.FIELD(Index_L);
+                  FieldRefWrite_LFR.VALUE := FORMAT(PrevAmount_L);
+                  RecRefWrite_LTR.MODIFY;
+
+                  ModifyTempRecord(AvailabilityMatrixLine_PT,FieldRefWrite_LFR);
+
+                  AMLineTempPrev_LTT := AvailabilityMatrixLine_PT;
+                  AMLineTempPrev_LTT.MODIFY;
+                END;
+              END;
+              RecRefAvail_LTR.MODIFY;
+              RecRefPrev_LTR.MODIFY;
+            UNTIL AMLineTempPrev_LTT.NEXT = 0;
+
+            AvailabilityMatrixLine_PT.RESET;
+            AvailabilityMatrixLine_PT.SETRANGE("Line Type",AvailabilityMatrixLine_PT."Line Type"::"To ship");
+            AvailabilityMatrixLine_PT.SETRANGE("Start Date",AMLineTempAvail_LTT."Start Date");
+            AvailabilityMatrixLine_PT.SETRANGE("End Date",AMLineTempAvail_LTT."End Date");
+            AvailabilityMatrixLine_PT.FIND('-');
+            AvailabilityMatrixLine_PT.Date := AMLineTempOrder_LTT.Date;
+            AvailabilityMatrixLine_PT.MODIFY;
+
+            AvailabilityMatrixLine_PT.RESET;
+            AvailabilityMatrixLine_PT.SETRANGE("Line Type",AvailabilityMatrixLine_PT."Line Type"::Available);
+            AvailabilityMatrixLine_PT.SETRANGE("Start Date",AMLineTempAvail_LTT."Start Date");
+            AvailabilityMatrixLine_PT.SETRANGE("End Date",AMLineTempAvail_LTT."End Date");
+            AvailabilityMatrixLine_PT.FIND('-');
+            AvailabilityMatrixLine_PT.Date := AMLineTempOrder_LTT.Date;
+            AvailabilityMatrixLine_PT.MODIFY;
+          END;
+        END;
+      END;
+
+      AMLineTempOrder_LTT.RESET;
+      AMLineTempOrder_LTT.DELETEALL;
+      AMLineTempAvail_LTT.RESET;
+      AMLineTempAvail_LTT.DELETEALL;
+      AMLineTempPrev_LTT.RESET;
+      AMLineTempPrev_LTT.DELETEALL;
+    END;
+
+    PROCEDURE CalculateAvailability@1117300012(VAR AvailabilityMatrixLine_PT@1117300000 : Record 5079313;SizeCode_P@1117300018 : Code[10]);
+    VAR
+      AMLineTempAvail_LTT@1117300003 : TEMPORARY Record 5079313;
+      AMLineTempPrev_LTT@1117300002 : TEMPORARY Record 5079313;
+      AMLineTempNext_LTT@1117300001 : TEMPORARY Record 5079313;
+      RecRefAvail_LTR@1117300005 : RecordRef;
+      RecRefPrev_LTR@1117300009 : RecordRef;
+      RecRefNext_LTR@1117300015 : RecordRef;
+      RecRefWrite_LTR@1117300013 : RecordRef;
+      FieldRefAvail_LFR@1117300004 : FieldRef;
+      FieldRefPrev_LFR@1117300010 : FieldRef;
+      FieldRefNext_LFR@1117300014 : FieldRef;
+      FieldRefWrite_LFR@1117300012 : FieldRef;
+      Index_L@1117300006 : Integer;
+      Amount_L@1117300007 : Decimal;
+      RemainingAmount_L@1117300008 : Decimal;
+      PrevAmount_L@1117300011 : Decimal;
+      NextAmount_L@1117300016 : Decimal;
+      LastIndex_L@1117300017 : Integer;
+    BEGIN
+      CopyAvailabilityMatrixLineTemp(AvailabilityMatrixLine_PT,AMLineTempAvail_LTT);
+      CopyAvailabilityMatrixLineTemp(AvailabilityMatrixLine_PT,AMLineTempPrev_LTT);
+      CopyAvailabilityMatrixLineTemp(AvailabilityMatrixLine_PT,AMLineTempNext_LTT);
+
+      AMLineTempAvail_LTT.RESET;
+      AMLineTempAvail_LTT.SETRANGE("Line Type",AMLineTempAvail_LTT."Line Type"::Available);
+      AMLineTempPrev_LTT.RESET;
+      AMLineTempPrev_LTT.SETRANGE("Line Type",AMLineTempAvail_LTT."Line Type"::Available);
+      AMLineTempNext_LTT.RESET;
+      AMLineTempNext_LTT.SETRANGE("Line Type",AMLineTempAvail_LTT."Line Type"::Available);
+
+      IF SizeCode_P <> '' THEN
+        LastIndex_L := AMLineTempAvail_LTT.FIELDNO("Field 1")
+      ELSE
+        LastIndex_L := AMLineTempAvail_LTT.FIELDNO("Field 20");
+
+      IF AMLineTempAvail_LTT.FIND('-') THEN BEGIN
+        REPEAT
+          RecRefAvail_LTR.GETTABLE(AMLineTempAvail_LTT);
+          FOR Index_L := AMLineTempAvail_LTT.FIELDNO("Field 1") TO LastIndex_L DO BEGIN
+            FieldRefAvail_LFR := RecRefAvail_LTR.FIELD(Index_L);
+            IF NOT EVALUATE(Amount_L,FORMAT(FieldRefAvail_LFR.VALUE)) THEN
+              Amount_L := 0;
+            IF Amount_L < 0 THEN BEGIN
+              RemainingAmount_L := Amount_L;
+              AMLineTempPrev_LTT.SETFILTER(Date,'<%1',AMLineTempAvail_LTT.Date);
+              IF AMLineTempPrev_LTT.FIND('+') THEN BEGIN
+                REPEAT
+                  RecRefPrev_LTR.GETTABLE(AMLineTempPrev_LTT);
+                  FieldRefPrev_LFR := RecRefPrev_LTR.FIELD(Index_L);
+                  IF NOT EVALUATE(PrevAmount_L,FORMAT(FieldRefPrev_LFR.VALUE)) THEN
+                    PrevAmount_L :=0;
+                  IF PrevAmount_L > 0 THEN BEGIN
+                    IF PrevAmount_L + RemainingAmount_L > 0 THEN BEGIN
+                      PrevAmount_L := PrevAmount_L + RemainingAmount_L;
+                      RemainingAmount_L := 0;
+                    END ELSE BEGIN
+                      RemainingAmount_L := PrevAmount_L + RemainingAmount_L;
+                      PrevAmount_L := 0;
+                    END;
+
+                    AvailabilityMatrixLine_PT.GET(AMLineTempAvail_LTT."Source Type",AMLineTempAvail_LTT."Source Document Type",
+                      AMLineTempAvail_LTT."Source Document No.",AMLineTempAvail_LTT."Item No.",AMLineTempAvail_LTT."Size Run",
+                      AMLineTempAvail_LTT.Colour,AMLineTempAvail_LTT."Line No.");
+                    RecRefWrite_LTR.GETTABLE(AvailabilityMatrixLine_PT);
+                    FieldRefWrite_LFR := RecRefWrite_LTR.FIELD(Index_L);
+                    FieldRefWrite_LFR.VALUE := FORMAT(RemainingAmount_L);
+                    RecRefWrite_LTR.MODIFY;
+
+                    ModifyTempRecord(AvailabilityMatrixLine_PT,FieldRefWrite_LFR);
+
+                    AMLineTempAvail_LTT := AvailabilityMatrixLine_PT;
+                    AMLineTempAvail_LTT.MODIFY;
+
+                    AMLineTempNext_LTT.GET(AMLineTempAvail_LTT."Source Type",AMLineTempAvail_LTT."Source Document Type",
+                      AMLineTempAvail_LTT."Source Document No.",AMLineTempAvail_LTT."Item No.",AMLineTempAvail_LTT."Size Run",
+                      AMLineTempAvail_LTT.Colour,AMLineTempAvail_LTT."Line No.");
+                    AMLineTempNext_LTT := AvailabilityMatrixLine_PT;
+                    AMLineTempNext_LTT.MODIFY;
+
+                    AvailabilityMatrixLine_PT.GET(AMLineTempPrev_LTT."Source Type",AMLineTempPrev_LTT."Source Document Type",
+                      AMLineTempPrev_LTT."Source Document No.",AMLineTempPrev_LTT."Item No.",AMLineTempPrev_LTT."Size Run",
+                      AMLineTempPrev_LTT.Colour,AMLineTempPrev_LTT."Line No.");
+                    RecRefWrite_LTR.GETTABLE(AvailabilityMatrixLine_PT);
+                    FieldRefWrite_LFR := RecRefWrite_LTR.FIELD(Index_L);
+                    FieldRefWrite_LFR.VALUE := FORMAT(PrevAmount_L);
+                    RecRefWrite_LTR.MODIFY;
+
+                    ModifyTempRecord(AvailabilityMatrixLine_PT,FieldRefWrite_LFR);
+
+                    AMLineTempPrev_LTT := AvailabilityMatrixLine_PT;
+                    AMLineTempPrev_LTT.MODIFY;
+
+                    AMLineTempNext_LTT.GET(AMLineTempPrev_LTT."Source Type",AMLineTempPrev_LTT."Source Document Type",
+                      AMLineTempPrev_LTT."Source Document No.",AMLineTempPrev_LTT."Item No.",AMLineTempPrev_LTT."Size Run",
+                      AMLineTempPrev_LTT.Colour,AMLineTempPrev_LTT."Line No.");
+                    AMLineTempNext_LTT := AvailabilityMatrixLine_PT;
+                    AMLineTempNext_LTT.MODIFY;
+                  END;
+                UNTIL (RemainingAmount_L = 0) OR (AMLineTempPrev_LTT.NEXT(-1) = 0);
+              END;
+              IF RemainingAmount_L < 0 THEN BEGIN
+                AMLineTempNext_LTT.SETFILTER(Date,'>%1',AMLineTempAvail_LTT.Date);
+                IF AMLineTempNext_LTT.FIND('-') THEN BEGIN
+                  REPEAT
+                    RecRefNext_LTR.GETTABLE(AMLineTempNext_LTT);
+                    FieldRefNext_LFR := RecRefNext_LTR.FIELD(Index_L);
+                    IF NOT EVALUATE(NextAmount_L,FORMAT(FieldRefNext_LFR.VALUE)) THEN
+                      NextAmount_L :=0;
+                    IF NextAmount_L > 0 THEN BEGIN
+                      IF NextAmount_L + RemainingAmount_L > 0 THEN BEGIN
+                        NextAmount_L := NextAmount_L + RemainingAmount_L;
+                        RemainingAmount_L := 0;
+                      END ELSE BEGIN
+                        RemainingAmount_L := NextAmount_L + RemainingAmount_L;
+                        NextAmount_L := 0;
+                      END;
+
+                      AvailabilityMatrixLine_PT.GET(AMLineTempAvail_LTT."Source Type",AMLineTempAvail_LTT."Source Document Type",
+                        AMLineTempAvail_LTT."Source Document No.",AMLineTempAvail_LTT."Item No.",AMLineTempAvail_LTT."Size Run",
+                        AMLineTempAvail_LTT.Colour,AMLineTempAvail_LTT."Line No.");
+                      RecRefWrite_LTR.GETTABLE(AvailabilityMatrixLine_PT);
+                      FieldRefWrite_LFR := RecRefWrite_LTR.FIELD(Index_L);
+                      FieldRefWrite_LFR.VALUE := FORMAT(RemainingAmount_L);
+                      RecRefWrite_LTR.MODIFY;
+
+                      ModifyTempRecord(AvailabilityMatrixLine_PT,FieldRefWrite_LFR);
+
+                      AMLineTempAvail_LTT := AvailabilityMatrixLine_PT;
+                      AMLineTempAvail_LTT.MODIFY;
+
+                      AMLineTempPrev_LTT.GET(AMLineTempAvail_LTT."Source Type",AMLineTempAvail_LTT."Source Document Type",
+                        AMLineTempAvail_LTT."Source Document No.",AMLineTempAvail_LTT."Item No.",AMLineTempAvail_LTT."Size Run",
+                        AMLineTempAvail_LTT.Colour,AMLineTempAvail_LTT."Line No.");
+                      AMLineTempPrev_LTT := AvailabilityMatrixLine_PT;
+                      AMLineTempPrev_LTT.MODIFY;
+
+                      AvailabilityMatrixLine_PT.GET(AMLineTempNext_LTT."Source Type",AMLineTempNext_LTT."Source Document Type",
+                        AMLineTempNext_LTT."Source Document No.",AMLineTempNext_LTT."Item No.",AMLineTempNext_LTT."Size Run",
+                        AMLineTempNext_LTT.Colour,AMLineTempNext_LTT."Line No.");
+                      RecRefWrite_LTR.GETTABLE(AvailabilityMatrixLine_PT);
+                      FieldRefWrite_LFR := RecRefWrite_LTR.FIELD(Index_L);
+                      FieldRefWrite_LFR.VALUE := FORMAT(NextAmount_L);
+                      RecRefWrite_LTR.MODIFY;
+
+                      ModifyTempRecord(AvailabilityMatrixLine_PT,FieldRefWrite_LFR);
+
+                      AMLineTempNext_LTT := AvailabilityMatrixLine_PT;
+                      AMLineTempNext_LTT.MODIFY;
+
+                      AMLineTempPrev_LTT.GET(AMLineTempNext_LTT."Source Type",AMLineTempNext_LTT."Source Document Type",
+                        AMLineTempNext_LTT."Source Document No.",AMLineTempNext_LTT."Item No.",AMLineTempNext_LTT."Size Run",
+                        AMLineTempNext_LTT.Colour,AMLineTempNext_LTT."Line No.");
+                      AMLineTempPrev_LTT := AvailabilityMatrixLine_PT;
+                      AMLineTempPrev_LTT.MODIFY;
+                    END;
+                  UNTIL (RemainingAmount_L = 0) OR (AMLineTempNext_LTT.NEXT = 0);
+                END;
+              END;
+            END;
+          END;
+        UNTIL AMLineTempAvail_LTT.NEXT = 0;
+      END;
+
+      AMLineTempAvail_LTT.RESET;
+      AMLineTempAvail_LTT.DELETEALL;
+      AMLineTempPrev_LTT.RESET;
+      AMLineTempPrev_LTT.DELETEALL;
+      AMLineTempNext_LTT.RESET;
+      AMLineTempNext_LTT.DELETEALL;
+    END;
+
+    PROCEDURE DeleteEmptyAvailLine@1117300005(VAR AvailabilityMatrixLine_PT@1117300000 : Record 5079313;IsEditable_P@1117300003 : Boolean);
+    VAR
+      AMLineTempAvail_LTT@1117300002 : TEMPORARY Record 5079313;
+      AMLineTempShip_LTT@1117300001 : TEMPORARY Record 5079313;
+    BEGIN
+      CopyAvailabilityMatrixLineTemp(AvailabilityMatrixLine_PT,AMLineTempAvail_LTT);
+      CopyAvailabilityMatrixLineTemp(AvailabilityMatrixLine_PT,AMLineTempShip_LTT);
+
+      AMLineTempAvail_LTT.RESET;
+      AMLineTempAvail_LTT.SETRANGE("Line Type",AMLineTempAvail_LTT."Line Type"::Available);
+      IF AMLineTempAvail_LTT.FIND('-') THEN BEGIN
+        REPEAT
+          IF AMLineTempAvail_LTT."No Values" THEN BEGIN
+            AMLineTempShip_LTT.RESET;
+            AMLineTempShip_LTT.SETRANGE("Line Type",AMLineTempShip_LTT."Line Type"::"To ship");
+            AMLineTempShip_LTT.SETRANGE("Start Date",AMLineTempAvail_LTT."Start Date");
+            AMLineTempShip_LTT.SETRANGE("End Date",AMLineTempAvail_LTT."End Date");
+            IF AMLineTempShip_LTT.FIND('-') THEN BEGIN
+              AvailabilityMatrixLine_PT.GET(AMLineTempAvail_LTT."Source Type",AMLineTempAvail_LTT."Source Document Type",
+                AMLineTempAvail_LTT."Source Document No.",AMLineTempAvail_LTT."Item No.",AMLineTempAvail_LTT."Size Run",
+                AMLineTempAvail_LTT.Colour,AMLineTempAvail_LTT."Line No.");
+              AvailabilityMatrixLine_PT.DELETE;
+
+              AvailabilityMatrixLine_PT.GET(AMLineTempShip_LTT."Source Type",AMLineTempShip_LTT."Source Document Type",
+                AMLineTempShip_LTT."Source Document No.",AMLineTempShip_LTT."Item No.",AMLineTempShip_LTT."Size Run",
+                AMLineTempShip_LTT.Colour,AMLineTempShip_LTT."Line No.");
+              AvailabilityMatrixLine_PT.DELETE;
+            END;
+          END;
+        UNTIL AMLineTempAvail_LTT.NEXT = 0;
+      END;
+
+      IF NOT IsEditable_P THEN BEGIN
+        AvailabilityMatrixLine_PT.RESET;
+        AvailabilityMatrixLine_PT.SETFILTER("Line Type",'%1|%2',AvailabilityMatrixLine_PT."Line Type"::"To ship",
+          AvailabilityMatrixLine_PT."Line Type"::Order);
+        AvailabilityMatrixLine_PT.DELETEALL;
+        AvailabilityMatrixLine_PT.RESET;
+      END;
+    END;
+
+    PROCEDURE GetQtyFromSalesLineMatrix@1117300007(ItemNo_P@1117300000 : Code[20];ColourCode_P@1117300001 : Code[35];SizeRunCode_P@1117300002 : Code[10];SizeCode_P@1117300003 : Code[10];DateFilter_P@1117300004 : Text[250];ActiveSalesOrderNo_P@1117300014 : Code[20];LocationFilter_P@1117300015 : Text[250];CompanyName_P@1140001 : Text[30]) : Decimal;
+    VAR
+      DecimalSumBuffer_L@1117300012 : Decimal;
+      SalesLine_LT@1117300013 : Record 37;
+      VariantCode_L@1140000 : Code[10];
+      Item_LT@1119402000 : Record 27;
+    BEGIN
+      // BEDAV USC 02.11.15 ColourCode_P Code 10=>Code35
+      Item_LT.GET(ItemNo_P);
+      IF (SizeCode_P = '') AND (NOT DefaultItemHasNoItemVariant(ItemNo_P)) THEN
+        EXIT(0);
+
+      IF ActiveSalesOrderNo_P <> '' THEN BEGIN
+        SalesLine_LT.RESET;
+        SalesLine_LT.SETCURRENTKEY("No.","Variant Code","Location Code","Shipment Date");
+        SalesLine_LT.SETRANGE("Document Type",SalesLine_LT."Document Type"::Order);
+        SalesLine_LT.SETRANGE("Document No.",ActiveSalesOrderNo_P);
+        SalesLine_LT.SETRANGE(Type,SalesLine_LT.Type::Item);
+        SalesLine_LT.SETRANGE("No.",ItemNo_P);
+
+        VariantCode_L := GetVariantCode(ItemNo_P,ColourCode_P,SizeRunCode_P,SizeCode_P);
+        SalesLine_LT.SETRANGE("Variant Code",VariantCode_L);
+
+        IF IsAvailPerLatestShipDate_G THEN
+          SalesLine_LT.SETFILTER("Latest Shipment Date",DateFilter_P)
+        ELSE
+          SalesLine_LT.SETFILTER("Shipment Date",DateFilter_P);
+
+        SalesLine_LT.SETFILTER("Location Code",LocationFilter_P);
+
+        //BEDAV CLI 06.04.16 ...
+        //statt:  SalesLine_LT.CALCSUMS("Outstanding Quantity");
+        SalesLine_LT.CALCSUMS("Outstanding Qty. (Base)");
+        //... BEDAV CLI 06.04.16
+
+        //BEDAV CLI 06.04.16 ...
+        //statt:  DecimalSumBuffer_L := DecimalSumBuffer_L - SalesLine_LT."Outstanding Quantity";
+        DecimalSumBuffer_L := DecimalSumBuffer_L - SalesLine_LT."Outstanding Qty. (Base)";
+        //... BEDAV CLI 06.04.16
+
+      END;
+
+      DecimalSumBuffer_L := DecimalSumBuffer_L - GetAllocatedQuantity(ItemNo_P,ColourCode_P,SizeRunCode_P,
+        SizeCode_P,DateFilter_P,LocationFilter_P,CompanyName_P);
+
+      EXIT(DecimalSumBuffer_L);
+    END;
+
+    PROCEDURE GetFirstShpmtDateFromSlsMatrix@1117300009(CurrentMatrixBuffer_PT@1140000 : Record 5079202;VAR MatrixBuffer_PT@1117300000 : Record 5079202) : Date;
+    BEGIN
+      MatrixBuffer_PT.RESET;
+      MatrixBuffer_PT.SETCURRENTKEY("Item No.",Colour,"Size Run","Delivery Date");
+      MatrixBuffer_PT.SETRANGE("Item No.",CurrentMatrixBuffer_PT."Item No.");
+      MatrixBuffer_PT.SETRANGE(Colour,CurrentMatrixBuffer_PT.Colour);
+      MatrixBuffer_PT.SETRANGE("Size Run",CurrentMatrixBuffer_PT."Size Run");
+      MatrixBuffer_PT.SETRANGE("Line Type",MatrixBuffer_PT."Line Type"::Quantity);
+      MatrixBuffer_PT.FINDFIRST;
+
+      EXIT(MatrixBuffer_PT."Delivery Date");
+    END;
+
+    PROCEDURE SetLastShpmtDate@1117300010(VAR SalesHeader_PT@1117300000 : Record 36);
+    VAR
+      SalesLine_LT@1117300001 : Record 37;
+      LastShipmentDate_L@1117300002 : Date;
+      SalesLineDel_LT@1117300003 : Record 37;
+    BEGIN
+      SalesLine_LT.RESET;
+      SalesLine_LT.SETCURRENTKEY("Document Type",Type,"Shipment Date",Division,"Main Waregroup","Item Category Code",
+        "Location Code",Size,"No.","Size Run",Colour,"Sell-to Customer No.");
+      SalesLine_LT.SETRANGE("Document Type",SalesHeader_PT."Document Type");
+      SalesLine_LT.SETRANGE("Document No.",SalesHeader_PT."No.");
+      SalesLine_LT.SETRANGE(Type,SalesLine_LT.Type::Item);
+      IF NOT SalesLine_LT.FINDLAST THEN
+        EXIT;
+
+      LastShipmentDate_L := SalesLine_LT."Shipment Date";
+
+      SalesLine_LT.SETCURRENTKEY("Document Type","Document No.","Line No.");
+      SalesLine_LT.FINDSET(TRUE,FALSE);
+      REPEAT
+        SalesLineDel_LT.RESET;
+        SalesLineDel_LT.SETRANGE("Document Type",SalesLine_LT."Document Type");
+        SalesLineDel_LT.SETRANGE("Document No.",SalesLine_LT."Document No.");
+        SalesLineDel_LT.SETRANGE(Type,SalesLine_LT.Type);
+        SalesLineDel_LT.SETRANGE("No.",SalesLine_LT."No.");
+        SalesLineDel_LT.SETRANGE("Size Run",SalesLine_LT."Size Run");
+        SalesLineDel_LT.SETRANGE(Colour,SalesLine_LT.Colour);
+        SalesLineDel_LT.SETRANGE(Size,SalesLine_LT.Size);
+        SalesLineDel_LT.SETRANGE("Location Code",SalesLine_LT."Location Code");
+        SalesLineDel_LT.SETFILTER("Line No.",'<>%1',SalesLine_LT."Line No.");
+        IF SalesLineDel_LT.FINDSET(TRUE,FALSE) THEN BEGIN
+          REPEAT
+            SalesLineDel_LT.TESTFIELD("Quantity Shipped",0);
+
+            SalesLine_LT.VALIDATE(Quantity,SalesLine_LT.Quantity + SalesLineDel_LT.Quantity);
+            SalesLine_LT.VALIDATE("Shipment Date",LastShipmentDate_L);
+            SalesLine_LT.MODIFY;
+
+            SalesLineDel_LT.DELETE(TRUE);
+          UNTIL SalesLineDel_LT.NEXT = 0;
+        END;
+      UNTIL SalesLine_LT.NEXT = 0;
+    END;
+
+    PROCEDURE ModifyTempRecord@1117300013(VAR AvailabilityMatrixLine_PT@1117300000 : Record 5079313;FieldRef_PFR@1117300001 : FieldRef);
+    BEGIN
+      CASE FieldRef_PFR.NUMBER OF
+        AvailabilityMatrixLine_PT.FIELDNO("Field 1") : AvailabilityMatrixLine_PT."Field 1" := FORMAT(FieldRef_PFR.VALUE);
+        AvailabilityMatrixLine_PT.FIELDNO("Field 2") : AvailabilityMatrixLine_PT."Field 2" := FORMAT(FieldRef_PFR.VALUE);
+        AvailabilityMatrixLine_PT.FIELDNO("Field 3") : AvailabilityMatrixLine_PT."Field 3" := FORMAT(FieldRef_PFR.VALUE);
+        AvailabilityMatrixLine_PT.FIELDNO("Field 4") : AvailabilityMatrixLine_PT."Field 4" := FORMAT(FieldRef_PFR.VALUE);
+        AvailabilityMatrixLine_PT.FIELDNO("Field 5") : AvailabilityMatrixLine_PT."Field 5" := FORMAT(FieldRef_PFR.VALUE);
+        AvailabilityMatrixLine_PT.FIELDNO("Field 6") : AvailabilityMatrixLine_PT."Field 6" := FORMAT(FieldRef_PFR.VALUE);
+        AvailabilityMatrixLine_PT.FIELDNO("Field 7") : AvailabilityMatrixLine_PT."Field 7" := FORMAT(FieldRef_PFR.VALUE);
+        AvailabilityMatrixLine_PT.FIELDNO("Field 8") : AvailabilityMatrixLine_PT."Field 8" := FORMAT(FieldRef_PFR.VALUE);
+        AvailabilityMatrixLine_PT.FIELDNO("Field 9") : AvailabilityMatrixLine_PT."Field 9" := FORMAT(FieldRef_PFR.VALUE);
+        AvailabilityMatrixLine_PT.FIELDNO("Field 10") : AvailabilityMatrixLine_PT."Field 10" := FORMAT(FieldRef_PFR.VALUE);
+        AvailabilityMatrixLine_PT.FIELDNO("Field 11") : AvailabilityMatrixLine_PT."Field 11" := FORMAT(FieldRef_PFR.VALUE);
+        AvailabilityMatrixLine_PT.FIELDNO("Field 12") : AvailabilityMatrixLine_PT."Field 12" := FORMAT(FieldRef_PFR.VALUE);
+        AvailabilityMatrixLine_PT.FIELDNO("Field 13") : AvailabilityMatrixLine_PT."Field 13" := FORMAT(FieldRef_PFR.VALUE);
+        AvailabilityMatrixLine_PT.FIELDNO("Field 14") : AvailabilityMatrixLine_PT."Field 14" := FORMAT(FieldRef_PFR.VALUE);
+        AvailabilityMatrixLine_PT.FIELDNO("Field 15") : AvailabilityMatrixLine_PT."Field 15" := FORMAT(FieldRef_PFR.VALUE);
+        AvailabilityMatrixLine_PT.FIELDNO("Field 16") : AvailabilityMatrixLine_PT."Field 16" := FORMAT(FieldRef_PFR.VALUE);
+        AvailabilityMatrixLine_PT.FIELDNO("Field 17") : AvailabilityMatrixLine_PT."Field 17" := FORMAT(FieldRef_PFR.VALUE);
+        AvailabilityMatrixLine_PT.FIELDNO("Field 18") : AvailabilityMatrixLine_PT."Field 18" := FORMAT(FieldRef_PFR.VALUE);
+        AvailabilityMatrixLine_PT.FIELDNO("Field 19") : AvailabilityMatrixLine_PT."Field 19" := FORMAT(FieldRef_PFR.VALUE);
+        AvailabilityMatrixLine_PT.FIELDNO("Field 20") : AvailabilityMatrixLine_PT."Field 20" := FORMAT(FieldRef_PFR.VALUE);
+      END;
+
+      AvailabilityMatrixLine_PT.MODIFY;
+    END;
+
+    PROCEDURE ShowSalesInvoicesFromOrder@1117300014(SalesOrderNo_P@1117300000 : Code[20]);
+    VAR
+      SalesInvoiceHeaderTemp_LTT@1117300001 : TEMPORARY Record 112;
+      SalesInvoiceHeader_LT@1117300003 : Record 112;
+      SalesInvoiceLine_LT@1117300002 : Record 113;
+    BEGIN
+      SalesInvoiceLine_LT.RESET;
+      SalesInvoiceLine_LT.SETCURRENTKEY("Order No.","Order Line No.","Posting Date");
+      SalesInvoiceLine_LT.SETRANGE("Order No.",SalesOrderNo_P);
+      IF SalesInvoiceLine_LT.FIND('-') THEN BEGIN
+        REPEAT
+          SalesInvoiceHeader_LT.GET(SalesInvoiceLine_LT."Document No.");
+          IF NOT SalesInvoiceHeaderTemp_LTT.GET(SalesInvoiceHeader_LT."No.") THEN BEGIN
+            SalesInvoiceHeaderTemp_LTT.INIT;
+            SalesInvoiceHeaderTemp_LTT.TRANSFERFIELDS(SalesInvoiceHeader_LT);
+            SalesInvoiceHeaderTemp_LTT.INSERT;
+          END;
+        UNTIL SalesInvoiceLine_LT.NEXT = 0;
+      END;
+
+      PAGE.RUN(PAGE::"Posted Sales Invoices",SalesInvoiceHeaderTemp_LTT);
+    END;
+
+    PROCEDURE ShowPostWhsShipFromOrder@1119402001(SalesOrderNo_P@1117300000 : Code[20]);
+    VAR
+      PostedWhseShipmentHeader_LT@1119402001 : Record 7322;
+      PostedWhseShipmentHeader_LTT@1119402002 : TEMPORARY Record 7322;
+      PostedWhseShipmentLine_LT@1119402000 : Record 7323;
+    BEGIN
+      PostedWhseShipmentLine_LT.RESET;
+      PostedWhseShipmentLine_LT.SETCURRENTKEY("Source Type","Source Subtype","Source No.");
+      PostedWhseShipmentLine_LT.SETRANGE("Source Type",37);
+      PostedWhseShipmentLine_LT.SETRANGE("Source Subtype",1);
+      PostedWhseShipmentLine_LT.SETRANGE("Source No.",SalesOrderNo_P);
+      IF PostedWhseShipmentLine_LT.FIND('-') THEN BEGIN
+        REPEAT
+          PostedWhseShipmentHeader_LT.GET(PostedWhseShipmentLine_LT."No.");
+          IF NOT PostedWhseShipmentHeader_LTT.GET(PostedWhseShipmentHeader_LT."No.") THEN BEGIN
+            PostedWhseShipmentHeader_LTT.INIT;
+            PostedWhseShipmentHeader_LTT.TRANSFERFIELDS(PostedWhseShipmentHeader_LT);
+            PostedWhseShipmentHeader_LTT.INSERT;
+          END;
+        UNTIL PostedWhseShipmentLine_LT.NEXT = 0;
+      END;
+
+      PAGE.RUN(PAGE::"Posted Whse. Shipment List",PostedWhseShipmentHeader_LTT);
+    END;
+
+    PROCEDURE ShowSalesOrdersFromInvoice@1117300015(InvoiceNo_P@1117300000 : Code[20]);
+    VAR
+      SalesHeaderTemp_LTT@1117300001 : TEMPORARY Record 36;
+      SalesHeader_LT@1117300003 : Record 36;
+      SalesInvoiceLine_LT@1117300002 : Record 113;
+    BEGIN
+      SalesInvoiceLine_LT.RESET;
+      SalesInvoiceLine_LT.SETRANGE("Document No.",InvoiceNo_P);
+      IF SalesInvoiceLine_LT.FIND('-') THEN BEGIN
+        REPEAT
+          IF SalesHeader_LT.GET(SalesHeader_LT."Document Type"::Order,SalesInvoiceLine_LT."Order No.") THEN BEGIN
+            IF NOT SalesHeaderTemp_LTT.GET(SalesHeaderTemp_LTT."Document Type"::Order,SalesHeader_LT."No.") THEN BEGIN
+              SalesHeaderTemp_LTT.INIT;
+              SalesHeaderTemp_LTT.TRANSFERFIELDS(SalesHeader_LT);
+              SalesHeaderTemp_LTT.INSERT;
+            END;
+          END;
+        UNTIL SalesInvoiceLine_LT.NEXT = 0;
+      END;
+
+      PAGE.RUN(PAGE::"Sales List",SalesHeaderTemp_LTT);
+    END;
+
+    PROCEDURE ShowArchSalesOrdersFromInvoice@1117300016(InvoiceNo_P@1117300000 : Code[20]);
+    VAR
+      SalesHeaderArchiveTemp_LTT@1117300001 : TEMPORARY Record 5107;
+      SalesHeaderArchive_LT@1117300003 : Record 5107;
+      SalesInvoiceLine_LT@1117300002 : Record 113;
+    BEGIN
+      SalesInvoiceLine_LT.RESET;
+      SalesInvoiceLine_LT.SETRANGE("Document No.",InvoiceNo_P);
+      IF SalesInvoiceLine_LT.FIND('-') THEN BEGIN
+        REPEAT
+          SalesHeaderArchive_LT.RESET;
+          SalesHeaderArchive_LT.SETRANGE("Document Type",SalesHeaderArchive_LT."Document Type"::Order);
+          SalesHeaderArchive_LT.SETRANGE("No.",SalesInvoiceLine_LT."Order No.");
+          IF SalesHeaderArchive_LT.FIND('-') THEN BEGIN
+            REPEAT
+              IF NOT SalesHeaderArchiveTemp_LTT.GET(SalesHeaderArchiveTemp_LTT."Document Type"::Order,
+                 SalesHeaderArchive_LT."No.",SalesHeaderArchive_LT."Doc. No. Occurrence",SalesHeaderArchive_LT."Version No.")
+              THEN BEGIN
+                SalesHeaderArchiveTemp_LTT.INIT;
+                SalesHeaderArchiveTemp_LTT.TRANSFERFIELDS(SalesHeaderArchive_LT);
+                SalesHeaderArchiveTemp_LTT.INSERT;
+              END;
+            UNTIL SalesHeaderArchive_LT.NEXT = 0;
+          END;
+        UNTIL SalesInvoiceLine_LT.NEXT = 0;
+      END;
+
+      PAGE.RUN(PAGE::"Sales List Archive",SalesHeaderArchiveTemp_LTT);
+    END;
+
+    PROCEDURE ShowPurchInvoicesFromOrder@1117300020(PurchOrderNo_P@1117300000 : Code[20]);
+    VAR
+      PurchInvoiceHeaderTemp_LTT@1117300001 : TEMPORARY Record 122;
+      PurchInvoiceHeader_LT@1117300003 : Record 122;
+      PurchInvoiceLine_LT@1117300002 : Record 123;
+    BEGIN
+      PurchInvoiceLine_LT.RESET;
+      PurchInvoiceLine_LT.SETCURRENTKEY("Order No.","Order Line No.","Posting Date");
+      PurchInvoiceLine_LT.SETRANGE("Order No.",PurchOrderNo_P);
+      IF PurchInvoiceLine_LT.FIND('-') THEN BEGIN
+        REPEAT
+          PurchInvoiceHeader_LT.GET(PurchInvoiceLine_LT."Document No.");
+          IF NOT PurchInvoiceHeaderTemp_LTT.GET(PurchInvoiceHeader_LT."No.") THEN BEGIN
+            PurchInvoiceHeaderTemp_LTT.INIT;
+            PurchInvoiceHeaderTemp_LTT.TRANSFERFIELDS(PurchInvoiceHeader_LT);
+            PurchInvoiceHeaderTemp_LTT.INSERT;
+          END;
+        UNTIL PurchInvoiceLine_LT.NEXT = 0;
+      END;
+
+      PAGE.RUN(PAGE::"Posted Purchase Invoices",PurchInvoiceHeaderTemp_LTT);
+    END;
+
+    PROCEDURE ShowPurchOrdersFromInvoice@1117300019(InvoiceNo_P@1117300000 : Code[20]);
+    VAR
+      PurchHeaderTemp_LTT@1117300001 : TEMPORARY Record 38;
+      PurchHeader_LT@1117300003 : Record 38;
+      PurchInvoiceLine_LT@1117300002 : Record 123;
+    BEGIN
+      PurchInvoiceLine_LT.RESET;
+      PurchInvoiceLine_LT.SETRANGE("Document No.",InvoiceNo_P);
+      IF PurchInvoiceLine_LT.FIND('-') THEN BEGIN
+        REPEAT
+          IF PurchHeader_LT.GET(PurchHeader_LT."Document Type"::Order,PurchInvoiceLine_LT."Order No.") THEN BEGIN
+            IF NOT PurchHeaderTemp_LTT.GET(PurchHeaderTemp_LTT."Document Type"::Order,PurchHeader_LT."No.") THEN BEGIN
+              PurchHeaderTemp_LTT.INIT;
+              PurchHeaderTemp_LTT.TRANSFERFIELDS(PurchHeader_LT);
+              PurchHeaderTemp_LTT.INSERT;
+            END;
+          END;
+        UNTIL PurchInvoiceLine_LT.NEXT = 0;
+      END;
+
+      PAGE.RUN(PAGE::"Purchase List",PurchHeaderTemp_LTT);
+    END;
+
+    PROCEDURE ShowArchPurchOrdersFromInvoice@1117300018(InvoiceNo_P@1117300000 : Code[20]);
+    VAR
+      PurchHeaderArchiveTemp_LTT@1117300001 : TEMPORARY Record 5109;
+      PurchHeaderArchive_LT@1117300003 : Record 5109;
+      PurchInvoiceLine_LT@1117300002 : Record 123;
+    BEGIN
+      PurchInvoiceLine_LT.RESET;
+      PurchInvoiceLine_LT.SETRANGE("Document No.",InvoiceNo_P);
+      IF PurchInvoiceLine_LT.FIND('-') THEN BEGIN
+        REPEAT
+          PurchHeaderArchive_LT.RESET;
+          PurchHeaderArchive_LT.SETRANGE("Document Type",PurchHeaderArchive_LT."Document Type"::Order);
+          PurchHeaderArchive_LT.SETRANGE("No.",PurchInvoiceLine_LT."Order No.");
+          IF PurchHeaderArchive_LT.FIND('-') THEN BEGIN
+            REPEAT
+              IF NOT PurchHeaderArchiveTemp_LTT.GET(PurchHeaderArchiveTemp_LTT."Document Type"::Order,
+                 PurchHeaderArchive_LT."No.",PurchHeaderArchive_LT."Doc. No. Occurrence",PurchHeaderArchive_LT."Version No.")
+              THEN BEGIN
+                PurchHeaderArchiveTemp_LTT.INIT;
+                PurchHeaderArchiveTemp_LTT.TRANSFERFIELDS(PurchHeaderArchive_LT);
+                PurchHeaderArchiveTemp_LTT.INSERT;
+              END;
+            UNTIL PurchHeaderArchive_LT.NEXT = 0;
+          END;
+        UNTIL PurchInvoiceLine_LT.NEXT = 0;
+      END;
+
+      PAGE.RUN(PAGE::"Purchase List Archive",PurchHeaderArchiveTemp_LTT);
+    END;
+
+    PROCEDURE GetVariantAvailability@1117300017(ItemVariant_PT@1117300000 : Record 5401;ShipmentDate_P@1117300001 : Date;LocationCode_P@1117300007 : Code[10]) : Decimal;
+    VAR
+      SalesLine_LT@1117300002 : Record 37;
+      AvailabilityMatrixLineTemp_LTT@1117300003 : TEMPORARY Record 5079313;
+      FashionSetup_LT@1117300004 : Record 5079200;
+      QtyAvailable_L@1117300005 : Decimal;
+      DecimalBuffer_L@1117300006 : Decimal;
+    BEGIN
+      FashionSetup_LT.GET;
+
+      SalesLine_LT.INIT;
+      SalesLine_LT."No." := ItemVariant_PT."Item No.";
+      SalesLine_LT.Colour := ItemVariant_PT.Colour;
+      SalesLine_LT."Size Run" := ItemVariant_PT."Size Run";
+      SalesLine_LT."Shipment Date" := ShipmentDate_P;
+      SalesLine_LT."Order Season" := FashionSetup_LT."Current Sales Season";
+      SalesLine_LT."Location Code" := LocationCode_P;
+
+      ToSkipSkipCalculation_G := TRUE;
+
+      InitCalculation(SalesLine_LT,AvailabilityMatrixLineTemp_LTT,FALSE,ItemVariant_PT.Size);
+
+      AvailabilityMatrixLineTemp_LTT.RESET;
+      AvailabilityMatrixLineTemp_LTT.SETRANGE("Line Type",AvailabilityMatrixLineTemp_LTT."Line Type"::Available);
+      AvailabilityMatrixLineTemp_LTT.SETFILTER("Start Date",'..%1',ShipmentDate_P);
+      IF AvailabilityMatrixLineTemp_LTT.FIND('-') THEN BEGIN
+        REPEAT
+          IF NOT EVALUATE(DecimalBuffer_L,AvailabilityMatrixLineTemp_LTT."Field 1") THEN
+            DecimalBuffer_L := 0;
+          QtyAvailable_L := QtyAvailable_L + DecimalBuffer_L;
+        UNTIL AvailabilityMatrixLineTemp_LTT.NEXT = 0;
+      END;
+
+      EXIT(QtyAvailable_L);
+    END;
+
+    PROCEDURE GetAllocatedQuantity@1117300021(ItemNo_P@1117300007 : Code[20];ColourCode_P@1117300006 : Code[35];SizeRunCode_P@1117300005 : Code[10];SizeCode_P@1117300004 : Code[10];DateFilter_P@1117300003 : Text[250];LocationFilter_P@1117300000 : Text[250];CompanyName_P@1140000 : Text[30]) : Decimal;
+    VAR
+      WhseShpmtLine_LT@1117300001 : Record 7321;
+      Item_LT@1119402001 : Record 27;
+    BEGIN
+      // BEDAV USC 02.11.15 ColourCode_P Code 10=>Code35
+      Item_LT.GET(ItemNo_P);
+      IF (SizeCode_P = '') AND (NOT DefaultItemHasNoItemVariant(ItemNo_P)) THEN
+        EXIT(0);
+
+      WhseShpmtLine_LT.RESET;
+
+      IF CompanyName_P <> '' THEN
+        WhseShpmtLine_LT.CHANGECOMPANY(CompanyName_P);
+
+      WhseShpmtLine_LT.SETCURRENTKEY("Item No.","Location Code","Size Run",Size,Colour,"Header Status","Shipment Date");
+      WhseShpmtLine_LT.SETRANGE("Item No.",ItemNo_P);
+      WhseShpmtLine_LT.SETRANGE(Colour,ColourCode_P);
+      WhseShpmtLine_LT.SETRANGE("Size Run",SizeRunCode_P);
+      WhseShpmtLine_LT.SETFILTER("Location Code",LocationFilter_P);
+
+      IF Item_LT."Ident Numbers Type" = Item_LT."Ident Numbers Type"::Default THEN BEGIN
+        WhseShpmtLine_LT.SETCURRENTKEY("Item No.","Location Code","Variant Code","Header Status","Shipment Date");
+        WhseShpmtLine_LT.SETFILTER("Variant Code",SizeCode_P);
+      END ELSE
+
+        WhseShpmtLine_LT.SETFILTER(Size,SizeCode_P);
+
+      IF DateFilter_P <> '' THEN BEGIN
+        IF IsAvailPerLatestShipDate_G THEN
+          WhseShpmtLine_LT.SETFILTER("Latest Shipment Date",DateFilter_P)
+        ELSE
+          WhseShpmtLine_LT.SETFILTER("Shipment Date",DateFilter_P);
+      END;
+
+      WhseShpmtLine_LT.CALCSUMS("Qty. Outstanding");
+      EXIT(WhseShpmtLine_LT."Qty. Outstanding");
+    END;
+
+    PROCEDURE CheckIfVariantExists@1140000(VAR AvailabilityMatrixLine_PT@1140000 : Record 5079313;CurrentAvailMatrixLine_PT@1117300004 : Record 5079313;FieldNo_P@1117300001 : Integer) : Boolean;
+    VAR
+      RecRef_LTR@1117300002 : RecordRef;
+      ItemVariant_LT@1117300003 : Record 5401;
+      Item_LT@1119402001 : Record 27;
+    BEGIN
+      IF NOT (CurrentAvailMatrixLine_PT."Line Type" IN [CurrentAvailMatrixLine_PT."Line Type"::Order,
+         CurrentAvailMatrixLine_PT."Line Type"::"To ship"])
+      THEN
+        EXIT(FALSE);
+
+      AvailabilityMatrixLine_PT.RESET;
+      AvailabilityMatrixLine_PT.SETRANGE("Size Run",CurrentAvailMatrixLine_PT."Size Run");
+      AvailabilityMatrixLine_PT.SETRANGE("Line Type",AvailabilityMatrixLine_PT."Line Type"::Size);
+      AvailabilityMatrixLine_PT.FINDFIRST;
+      RecRef_LTR.GETTABLE(AvailabilityMatrixLine_PT);
+
+      Item_LT.GET(CurrentAvailMatrixLine_PT."Item No.");
+      IF Item_LT."Ident Numbers Type" = Item_LT."Ident Numbers Type"::Default THEN BEGIN
+        ItemVariant_LT.RESET;
+        ItemVariant_LT.SETCURRENTKEY("Item No.",Code);
+        ItemVariant_LT.SETRANGE("Item No.",CurrentAvailMatrixLine_PT."Item No.");
+
+        IF ItemVariant_LT.ISEMPTY AND (FieldNo_P = AvailabilityMatrixLine_PT.FIELDNO("Field 1")) THEN
+          EXIT(TRUE);
+
+        ItemVariant_LT.SETRANGE(Code,FORMAT(RecRef_LTR.FIELD(FieldNo_P)));
+      END ELSE BEGIN
+        ItemVariant_LT.RESET;
+        ItemVariant_LT.SETCURRENTKEY("Item No.",Colour);
+        ItemVariant_LT.SETRANGE("Item No.",CurrentAvailMatrixLine_PT."Item No.");
+        ItemVariant_LT.SETRANGE(Colour,CurrentAvailMatrixLine_PT.Colour);
+        ItemVariant_LT.SETRANGE("Size Run",CurrentAvailMatrixLine_PT."Size Run");
+        ItemVariant_LT.SETRANGE(Size,FORMAT(RecRef_LTR.FIELD(FieldNo_P)));
+      END;
+
+      EXIT(NOT ItemVariant_LT.ISEMPTY);
+    END;
+
+    PROCEDURE InitFilters@1140002(VAR ValueEntry_PT@1140000 : Record 5802;VAR PurchLine_PT@1140001 : Record 39;VAR SalesLine_PT@1140002 : Record 37;CompanyName_P@1140003 : Text[30];VAR AdviceLine_PT@1140004 : Record 5079407;VAR AssemblyHeader_PT@5079201 : Record 900;VAR AssemblyLine_PT@5079200 : Record 901;VAR ProdOrderLine_PT@5079202 : Record 5406;VAR ProdOrderComponent_PT@5079203 : Record 5407;VAR NegAdjTransferLine_LT@5079205 : Record 5741;VAR PosAdjTransferLine_LT@5079204 : Record 5741);
+    BEGIN
+      ValueEntry_PT.RESET;
+      ValueEntry_PT.CHANGECOMPANY(CompanyName_P);
+      ValueEntry_PT.SETCURRENTKEY("Item No.","Variant Code");
+
+      PurchLine_PT.RESET;
+      PurchLine_PT.CHANGECOMPANY(CompanyName_P);
+      PurchLine_PT.SETCURRENTKEY("No.","Variant Code","Location Code","Expected Receipt Date");
+      PurchLine_PT.SETRANGE("Document Type",PurchLine_PT."Document Type"::Order);
+      PurchLine_PT.SETRANGE(Type,PurchLine_PT.Type::Item);
+
+      SalesLine_PT.RESET;
+      SalesLine_PT.CHANGECOMPANY(CompanyName_P);
+      SalesLine_PT.SETCURRENTKEY("No.","Variant Code","Location Code","Shipment Date");
+      SalesLine_PT.SETRANGE("Document Type",SalesLine_PT."Document Type"::Order);
+      SalesLine_PT.SETRANGE(Type,SalesLine_PT.Type::Item);
+
+      AdviceLine_PT.RESET;
+      AdviceLine_PT.CHANGECOMPANY(CompanyName_P);
+      AdviceLine_PT.SETCURRENTKEY("Item No.","Variant Code","Location Code","Expected Receipt Date","Ignore in Availability");
+      AdviceLine_PT.SETRANGE("Ignore in Availability",FALSE);
+
+      // BEDAV SF 09.05.16...
+      AssemblyHeader_PT.RESET;
+      AssemblyHeader_PT.CHANGECOMPANY(CompanyName_P);
+      AssemblyHeader_PT.SETCURRENTKEY("Item No.","Variant Code","Location Code",Status,"Due Date",Colour);
+
+      AssemblyLine_PT.RESET;
+      AssemblyLine_PT.CHANGECOMPANY(CompanyName_P);
+      AssemblyLine_PT.SETCURRENTKEY("No.","Variant Code","Location Code","Due Date",Colour);
+      AssemblyLine_PT.SETRANGE(Type,AssemblyLine_PT.Type::Item);
+      // ...BEDAV SF 09.05.16
+
+      // BEDAV SF 19.05.16...
+      ProdOrderLine_PT.RESET;
+      ProdOrderLine_PT.CHANGECOMPANY(COMPANYNAME);
+      ProdOrderLine_PT.SETCURRENTKEY("Item No.","Variant Code","Location Code",Status,"Due Date");
+      ProdOrderLine_PT.SETFILTER(Status,'%1|%2',ProdOrderLine_PT.Status::"Firm Planned",ProdOrderLine_PT.Status::Released);
+
+      ProdOrderComponent_PT.RESET;
+      ProdOrderComponent_PT.CHANGECOMPANY(COMPANYNAME);
+      ProdOrderComponent_PT.SETCURRENTKEY("Item No.","Variant Code","Location Code",Status,"Due Date");
+      ProdOrderComponent_PT.SETFILTER(Status,'%1|%2',ProdOrderLine_PT.Status::"Firm Planned",ProdOrderLine_PT.Status::Released);
+      // ...BEDAV SF 19.05.16
+
+      //BEDAV SF 14.06.16...
+      NegAdjTransferLine_LT.RESET;
+      NegAdjTransferLine_LT.CHANGECOMPANY(CompanyName_P);
+      NegAdjTransferLine_LT.SETCURRENTKEY("Transfer-from Code",Status,"Derived From Line No.","Item No.","Variant Code","Shortcut Dimension 1 Code","Shortcut Dimension 2 Code","Shipment Date","In-Transit Code");
+
+      PosAdjTransferLine_LT.RESET;
+      PosAdjTransferLine_LT.CHANGECOMPANY(CompanyName_P);
+      PosAdjTransferLine_LT.SETCURRENTKEY("Transfer-to Code",Status,"Derived From Line No.","Item No.","Variant Code","Shortcut Dimension 1 Code","Shortcut Dimension 2 Code","Receipt Date","In-Transit Code");
+      //...BEDAV SF 14.06.16
+    END;
+
+    PROCEDURE SetItemFilter@1140003(VAR ValueEntry_PT@1140000 : Record 5802;VAR PurchLine_PT@1140001 : Record 39;VAR SalesLine_PT@1140002 : Record 37;ItemNo_P@1140003 : Code[20];VAR AdviceLine_PT@1140004 : Record 5079407;VAR AssemblyHeader_PT@5079201 : Record 900;VAR AssemblyLine_PT@5079200 : Record 901;VAR ProdOrderLine_PT@5079202 : Record 5406;VAR ProdOrderComponent_PT@5079203 : Record 5407;VAR NegAdjTransferLine_LT@5079205 : Record 5741;VAR PosAdjTransferLine_LT@5079204 : Record 5741);
+    BEGIN
+      ValueEntry_PT.SETRANGE("Item No.",ItemNo_P);
+      PurchLine_PT.SETRANGE("No.",ItemNo_P);
+      SalesLine_PT.SETRANGE("No.",ItemNo_P);
+      AdviceLine_PT.SETRANGE("Item No.",ItemNo_P);
+
+      // BEDAV SF 09.05.16...
+      AssemblyHeader_PT.SETRANGE("Item No.",ItemNo_P);
+      AssemblyLine_PT.SETRANGE("No.",ItemNo_P);
+      // ...BEDAV SF 09.05.16
+
+      // BEDAV SF 19.05.16...
+      ProdOrderLine_PT.SETRANGE("Item No.",ItemNo_P);
+      ProdOrderComponent_PT.SETRANGE("Item No.",ItemNo_P);
+      // ...BEDAV SF 19.05.16
+
+      //BEDAV SF 14.06.16...
+      NegAdjTransferLine_LT.SETRANGE("Item No.",ItemNo_P);
+      PosAdjTransferLine_LT.SETRANGE("Item No.",ItemNo_P);
+      //...BEDAV SF 14.06.16
+    END;
+
+    PROCEDURE SetVariantFilter@1140006(VAR ValueEntry_PT@1140000 : Record 5802;VAR PurchLine_PT@1140001 : Record 39;VAR SalesLine_PT@1140002 : Record 37;VariantCode_P@1140003 : Code[10];VAR AdviceLine_PT@1140004 : Record 5079407;VAR AssemblyHeader_PT@5079201 : Record 900;VAR AssemblyLine_PT@5079200 : Record 901;VAR ProdOrderLine_PT@5079203 : Record 5406;VAR ProdOrderComponent_PT@5079202 : Record 5407;VAR NegAdjTransferLine_LT@5079205 : Record 5741;VAR PosAdjTransferLine_LT@5079204 : Record 5741);
+    BEGIN
+      ValueEntry_PT.SETRANGE("Variant Code",VariantCode_P);
+      PurchLine_PT.SETRANGE("Variant Code",VariantCode_P);
+      SalesLine_PT.SETRANGE("Variant Code",VariantCode_P);
+      AdviceLine_PT.SETRANGE("Variant Code",VariantCode_P);
+
+      // BEDAV SF 09.05.16...
+      AssemblyHeader_PT.SETRANGE("Variant Code",VariantCode_P);
+      AssemblyLine_PT.SETRANGE("Variant Code",VariantCode_P);
+      // ...BEDAV SF 09.05.16
+
+      // BEDAV SF 19.05.16...
+      ProdOrderLine_PT.SETRANGE("Variant Code",VariantCode_P);
+      ProdOrderComponent_PT.SETRANGE("Variant Code",VariantCode_P);
+      // ...BEDAV SF 19.05.16
+
+      //BEDAV SF 14.06.16...
+      NegAdjTransferLine_LT.SETRANGE("Variant Code",VariantCode_P);
+      PosAdjTransferLine_LT.SETRANGE("Variant Code",VariantCode_P);
+      //...BEDAV SF 14.06.16
+    END;
+
+    PROCEDURE SetLocationFilter@1140008(VAR ValueEntry_PT@1140000 : Record 5802;VAR PurchLine_PT@1140001 : Record 39;VAR SalesLine_PT@1140002 : Record 37;LocationFilter_P@1140003 : Text[250];VAR AdviceLine_PT@1140004 : Record 5079407;VAR AssemblyHeader_PT@5079201 : Record 900;VAR AssemblyLine_PT@5079200 : Record 901;VAR ProdOrderLine_PT@5079202 : Record 5406;VAR ProdOrderComponent_PT@5079203 : Record 5407;VAR NegAdjTransferLine_LT@5079205 : Record 5741;VAR PosAdjTransferLine_LT@5079204 : Record 5741);
+    BEGIN
+      ValueEntry_PT.SETFILTER("Location Code",LocationFilter_P);
+      PurchLine_PT.SETFILTER("Location Code",LocationFilter_P);
+      SalesLine_PT.SETFILTER("Location Code",LocationFilter_P);
+      AdviceLine_PT.SETFILTER("Location Code",LocationFilter_P);
+
+      // BEDAV SF 09.05.16...
+      AssemblyHeader_PT.SETFILTER("Location Code",LocationFilter_P);
+      AssemblyLine_PT.SETFILTER("Location Code",LocationFilter_P);
+      // ...BEDAV SF 09.05.16
+
+      // BEDAV SF 19.05.16...
+      ProdOrderLine_PT.SETFILTER("Location Code",LocationFilter_P);
+      ProdOrderComponent_PT.SETFILTER("Location Code",LocationFilter_P);
+      // ...BEDAV SF 19.05.16
+
+      //BEDAV SF 14.06.16...
+      NegAdjTransferLine_LT.SETFILTER("Transfer-from Code",LocationFilter_P);
+      PosAdjTransferLine_LT.SETFILTER("Transfer-to Code",LocationFilter_P);
+      //...BEDAV SF 14.06.16
+    END;
+
+    PROCEDURE SetDateFilter@1140009(VAR PurchLine_PT@1140001 : Record 39;VAR SalesLine_PT@1140002 : Record 37;DateFilter_P@1140003 : Text[250];VAR AdviceLine_PT@1140000 : Record 5079407;VAR AssemblyHeader_PT@5079201 : Record 900;VAR AssemblyLine_PT@5079200 : Record 901;VAR ProdOrderLine_PT@5079203 : Record 5406;VAR ProdOrderComponent_PT@5079202 : Record 5407;VAR NegAdjTransferLine_LT@5079205 : Record 5741;VAR PosAdjTransferLine_LT@5079204 : Record 5741);
+    BEGIN
+      IF DateFilter_P <> '' THEN BEGIN
+        PurchLine_PT.SETFILTER("Expected Receipt Date",DateFilter_P);
+
+        IF IsAvailPerLatestShipDate_G THEN
+          SalesLine_PT.SETFILTER("Latest Shipment Date",DateFilter_P)
+        ELSE
+          SalesLine_PT.SETFILTER("Shipment Date",DateFilter_P);
+
+        AdviceLine_PT.SETFILTER("Expected Receipt Date",DateFilter_P);
+
+        // BEDAV SF 09.05.16...
+        AssemblyHeader_PT.SETFILTER("Due Date",DateFilter_P);
+        AssemblyLine_PT.SETFILTER("Due Date",DateFilter_P);
+        // ...BEDAV SF 09.05.16
+
+        // BEDAV SF 19.05.16...
+        ProdOrderLine_PT.SETFILTER("Due Date",DateFilter_P);
+        ProdOrderComponent_PT.SETFILTER("Due Date",DateFilter_P);
+        // ...BEDAV SF 19.05.16
+
+        //BEDAV SF 14.06.16...
+        NegAdjTransferLine_LT.SETFILTER("Shipment Date",DateFilter_P);
+        PosAdjTransferLine_LT.SETFILTER("Receipt Date",DateFilter_P);
+        //...BEDAV SF 14.06.16
+      END ELSE BEGIN
+        PurchLine_PT.SETRANGE("Expected Receipt Date");
+        SalesLine_PT.SETRANGE("Shipment Date");
+        SalesLine_PT.SETRANGE("Latest Shipment Date");
+        AdviceLine_PT.SETRANGE("Expected Receipt Date");
+
+        // BEDAV SF 09.05.16...
+        AssemblyHeader_PT.SETRANGE("Due Date");
+        AssemblyLine_PT.SETRANGE("Due Date");
+        // ...BEDAV SF 09.05.16
+
+        // BEDAV SF 19.05.16...
+        ProdOrderLine_PT.SETRANGE("Due Date");
+        ProdOrderComponent_PT.SETRANGE("Due Date");
+        // ...BEDAV SF 19.05.16
+
+        //BEDAV SF 14.06.16...
+        NegAdjTransferLine_LT.SETRANGE("Shipment Date");
+        PosAdjTransferLine_LT.SETRANGE("Receipt Date");
+        //...BEDAV SF 14.06.16
+      END;
+    END;
+
+    PROCEDURE GetVariantCode@1140010(ItemNo_P@1117300000 : Code[20];ColourCode_P@1117300001 : Code[35];SizeRunCode_P@1117300002 : Code[10];SizeCode_P@1117300003 : Code[10]) : Code[10];
+    VAR
+      ItemVariant_LT@1117300004 : Record 5401;
+      Item_LT@1119402001 : Record 27;
+    BEGIN
+      // BEDAV USC 02.11.15 ColourCode_P Code 10=>Code35
+      Item_LT.GET(ItemNo_P);
+      IF Item_LT."Ident Numbers Type" = Item_LT."Ident Numbers Type"::Default THEN BEGIN
+        ItemVariant_LT.RESET;
+        ItemVariant_LT.SETCURRENTKEY("Item No.",Code);
+        ItemVariant_LT.SETRANGE("Item No.",ItemNo_P);
+        ItemVariant_LT.SETRANGE(Code,SizeCode_P);
+      END ELSE BEGIN
+        ItemVariant_LT.RESET;
+        ItemVariant_LT.SETCURRENTKEY("Item No.","Size Run",Size,Colour);
+        ItemVariant_LT.SETRANGE("Item No.",ItemNo_P);
+        ItemVariant_LT.SETRANGE(Colour,ColourCode_P);
+        ItemVariant_LT.SETRANGE("Size Run",SizeRunCode_P);
+        ItemVariant_LT.SETRANGE(Size,SizeCode_P);
+      END;
+
+      IF ItemVariant_LT.FINDFIRST THEN
+        EXIT(ItemVariant_LT.Code)
+      ELSE
+        EXIT('');
+    END;
+
+    PROCEDURE CreatePrecalculation@1140004(ShowAllColours_P@1140004 : Boolean;IsCalledFromTempAvailMatrix_P@1140015 : Boolean;VAR WholeSaleAvailabilityFilter_PT@1140016 : Record 5079306;VAR WholeSaleAvailabilityTemp_PT@1140017 : Record 5079306);
+    VAR
+      Item_LT@1140000 : Record 27;
+      ColoursAssigned_LT@1140001 : Record 5079216;
+      SizeRunsAssigned_LT@1140002 : Record 5079206;
+      SeasonColour_LT@1140003 : Record 5079405;
+      FashionSetup_LT@1140005 : Record 5079200;
+      ColoursAssignedTemp_LTT@1140006 : TEMPORARY Record 5079216;
+      SalesLine_LT@1140007 : Record 37;
+      AvailMatrixLineTemp_LTT@1140008 : TEMPORARY Record 5079313;
+      AvailMatrixLine_LT@1140009 : Record 5079313;
+      NextLineNo_L@1140010 : Integer;
+      Window_L@1140011 : Dialog;
+      ItemIndex_L@1140012 : Integer;
+      ItemCount_L@1140013 : Integer;
+      Text001_L@1140018 : TextConst 'DEU=----------;ENU=----------';
+      AvailMatrixLineShowTemp_LTT@1140019 : TEMPORARY Record 5079313;
+      RecRefShow_LTR@1140020 : RecordRef;
+      RecRef_LTR@1140021 : RecordRef;
+      Index_L@1140022 : Integer;
+      DecimalBuffer_L@1140023 : Decimal;
+      DecimalBufferShow_L@1140024 : Decimal;
+      FieldRef_LFR@1140025 : FieldRef;
+      SalesLineBuffer_LT@1140029 : Record 37;
+      ItemVariant_LT@1140031 : Record 5401;
+      SalesPriceCalcMgt_LC@1140033 : Codeunit 7000;
+      IsDefaultItem_L@1119402001 : Boolean;
+      SizeMatrixLine_LT@1119402002 : Record 5079313;
+    BEGIN
+      IF NOT IsCalledFromTempAvailMatrix_P THEN BEGIN
+        AvailMatrixLine_LT.RESET;
+        AvailMatrixLine_LT.SETRANGE("Source Document No.",'');
+        AvailMatrixLine_LT.DELETEALL;
+      END ELSE BEGIN
+        WholeSaleAvailabilityTemp_PT.RESET;
+        WholeSaleAvailabilityTemp_PT.DELETEALL;
+      END;
+
+      FashionSetup_LT.GET;
+      NextLineNo_L := 1;
+
+      Item_LT.RESET;
+
+      IF WholeSaleAvailabilityFilter_PT.GETFILTER("Item No. Filter") <> '' THEN
+        Item_LT.SETFILTER("No.",WholeSaleAvailabilityFilter_PT.GETFILTER("Item No. Filter"));
+
+      IF WholeSaleAvailabilityFilter_PT.GETFILTER("Item No. 2 Filter") <> '' THEN
+        Item_LT.SETFILTER("No. 2",WholeSaleAvailabilityFilter_PT.GETFILTER("Item No. 2 Filter"));
+
+      Item_LT.FIND('-');
+
+      Window_L.OPEN('@1@@@@@@@@@@@@@@@@@@@@');
+      ItemCount_L := Item_LT.COUNT;
+
+      REPEAT
+        IsDefaultItem_L := Item_LT."Ident Numbers Type" = Item_LT."Ident Numbers Type"::Default;
+
+        ColoursAssigned_LT.RESET;
+        ColoursAssigned_LT.SETRANGE("Item No.",Item_LT."No.");
+
+        IF WholeSaleAvailabilityFilter_PT.GETFILTER("Colour Filter") <> '' THEN
+          ColoursAssigned_LT.SETFILTER("Colour Code",WholeSaleAvailabilityFilter_PT.GETFILTER("Colour Filter"));
+
+        IF ColoursAssigned_LT.FIND('-') OR IsDefaultItem_L THEN BEGIN
+          ColoursAssignedTemp_LTT.RESET;
+          ColoursAssignedTemp_LTT.DELETEALL;
+
+          REPEAT
+            IF ShowAllColours_P THEN BEGIN
+              ColoursAssignedTemp_LTT.INIT;
+              ColoursAssignedTemp_LTT.TRANSFERFIELDS(ColoursAssigned_LT);
+              ColoursAssignedTemp_LTT.INSERT;
+            END ELSE BEGIN
+              IF SeasonColour_LT.GET(Item_LT."No.",ColoursAssigned_LT."Colour Code",FashionSetup_LT."Current Sales Season") THEN BEGIN
+                ColoursAssignedTemp_LTT.INIT;
+                ColoursAssignedTemp_LTT.TRANSFERFIELDS(ColoursAssigned_LT);
+                ColoursAssignedTemp_LTT.INSERT;
+              END;
+            END;
+          UNTIL ColoursAssigned_LT.NEXT = 0;
+
+
+          IF ColoursAssignedTemp_LTT.FIND('-') OR IsDefaultItem_L THEN BEGIN
+            REPEAT
+              SizeRunsAssigned_LT.RESET;
+              SizeRunsAssigned_LT.SETCURRENTKEY("Item No.");
+              SizeRunsAssigned_LT.SETRANGE("Item No.",ColoursAssigned_LT."Item No.");
+
+              IF WholeSaleAvailabilityFilter_PT.GETFILTER("Size Run Filter") <> '' THEN
+                SizeRunsAssigned_LT.SETFILTER("Size Run",WholeSaleAvailabilityFilter_PT.GETFILTER("Size Run Filter"));
+
+              IF SizeRunsAssigned_LT.FIND('-') OR IsDefaultItem_L THEN BEGIN
+                REPEAT
+                  SalesLine_LT.INIT;
+                  SalesLine_LT."Document Type" := SalesLine_LT."Document Type"::Order;
+                  SalesLine_LT."Document No." := '';
+                  SalesLine_LT.Type := SalesLine_LT.Type::Item;
+
+                  SalesLine_LT."No." := Item_LT."No.";
+                  SalesLine_LT."No. 2" := Item_LT."No. 2"; //BEDAV LT 20.04.15
+
+                  SalesLine_LT.Colour := ColoursAssignedTemp_LTT."Colour Code";
+                  SalesLine_LT."Size Run" := SizeRunsAssigned_LT."Size Run";
+
+                  IF IsCalledFromTempAvailMatrix_P AND (WholeSaleAvailabilityFilter_PT."Location Code" <> '') THEN
+                    SalesLine_LT."Location Code" := WholeSaleAvailabilityFilter_PT."Location Code"
+                  ELSE
+                    SalesLine_LT."Location Code" := FashionSetup_LT."Central Warehouse Whole Sale";
+
+                  FashionSetup_LT.TESTFIELD("Current Sales Season");
+                  SalesLine_LT."Order Season" := FashionSetup_LT."Current Sales Season";
+                  SalesLine_LT."Shipment Date" := WORKDATE;
+
+                  AvailMatrixLineTemp_LTT.RESET;
+                  AvailMatrixLineTemp_LTT.DELETEALL;
+
+                  InitCalculation(SalesLine_LT,AvailMatrixLineTemp_LTT,FALSE,'');
+
+                  AvailMatrixLineTemp_LTT.RESET;
+                  AvailMatrixLineTemp_LTT.SETFILTER(Text,'<>%1',Text014);
+                  AvailMatrixLineTemp_LTT.SETRANGE("Line Type",AvailMatrixLineTemp_LTT."Line Type"::Available);
+                  IF NOT AvailMatrixLineTemp_LTT.ISEMPTY THEN BEGIN
+                    AvailMatrixLineShowTemp_LTT.RESET;
+                    AvailMatrixLineShowTemp_LTT.DELETEALL;
+
+                    AvailMatrixLineTemp_LTT.RESET;
+                    IF AvailMatrixLineTemp_LTT.FIND('-') THEN BEGIN
+                      REPEAT
+                        AvailMatrixLineShowTemp_LTT.INIT;
+                        AvailMatrixLineShowTemp_LTT.TRANSFERFIELDS(AvailMatrixLineTemp_LTT);
+
+                        IF AvailMatrixLineShowTemp_LTT."Line Type" = AvailMatrixLineShowTemp_LTT."Line Type"::Available THEN BEGIN
+                          AvailMatrixLineShowTemp_LTT."Item Category Code" := Item_LT."Item Category Code";
+                          AvailMatrixLineShowTemp_LTT."Main Waregroup" := Item_LT."Main Waregroup";
+                          AvailMatrixLineShowTemp_LTT.Location := SalesLine_LT."Location Code";  //BEDAV LT 20.04.15
+                        END;
+
+                        AvailMatrixLineShowTemp_LTT.INSERT;
+                      UNTIL AvailMatrixLineTemp_LTT.NEXT = 0;
+                    END;
+
+                    IF FashionSetup_LT."Cumulative Availability" THEN BEGIN
+                      AvailMatrixLineShowTemp_LTT.RESET;
+                      AvailMatrixLineShowTemp_LTT.SETRANGE("Line Type",AvailMatrixLineShowTemp_LTT."Line Type"::Available);
+                      IF AvailMatrixLineShowTemp_LTT.FIND('+') THEN BEGIN
+                        REPEAT
+                          RecRefShow_LTR.GETTABLE(AvailMatrixLineShowTemp_LTT);
+
+                          AvailMatrixLineTemp_LTT.RESET;
+                          AvailMatrixLineTemp_LTT.SETRANGE("Line Type",AvailMatrixLineTemp_LTT."Line Type"::Available);
+                          AvailMatrixLineTemp_LTT.SETFILTER(Date,'<%1',AvailMatrixLineShowTemp_LTT.Date);
+                          IF AvailMatrixLineTemp_LTT.FIND('-') THEN BEGIN
+                            REPEAT
+                              RecRef_LTR.GETTABLE(AvailMatrixLineTemp_LTT);
+
+                              FOR Index_L := AvailMatrixLineShowTemp_LTT.FIELDNO("Field 1") TO
+                                  AvailMatrixLineShowTemp_LTT.FIELDNO("Field 20") DO BEGIN
+                                IF NOT EVALUATE(DecimalBuffer_L,FORMAT(RecRef_LTR.FIELD(Index_L))) THEN
+                                  DecimalBuffer_L := 0;
+                                IF NOT EVALUATE(DecimalBufferShow_L,FORMAT(RecRefShow_LTR.FIELD(Index_L))) THEN
+                                  DecimalBufferShow_L := 0;
+
+                                IF DecimalBuffer_L + DecimalBufferShow_L <> 0 THEN BEGIN
+                                  FieldRef_LFR := RecRefShow_LTR.FIELD(Index_L);
+                                  FieldRef_LFR.VALUE(FORMAT(DecimalBuffer_L + DecimalBufferShow_L));
+                                END;
+                              END;
+
+                              FieldRef_LFR := RecRefShow_LTR.FIELD(AvailMatrixLineShowTemp_LTT.FIELDNO("Total Quantity"));
+                              IF NOT EVALUATE(DecimalBufferShow_L,FORMAT(FieldRef_LFR.VALUE)) THEN
+                                DecimalBufferShow_L := 0;
+
+                              FieldRef_LFR.VALUE(DecimalBufferShow_L + AvailMatrixLineTemp_LTT."Total Quantity");
+                            UNTIL AvailMatrixLineTemp_LTT.NEXT = 0;
+                            RecRefShow_LTR.MODIFY;
+                          END;
+                        UNTIL AvailMatrixLineShowTemp_LTT.NEXT(-1) = 0;
+                      END;
+                    END;
+
+                    IF IsCalledFromTempAvailMatrix_P THEN BEGIN
+                      AvailMatrixLineShowTemp_LTT.RESET;
+                      IF AvailMatrixLineShowTemp_LTT.FIND('-') THEN BEGIN
+                        REPEAT
+                          WholeSaleAvailabilityTemp_PT.INIT;
+                          WholeSaleAvailabilityTemp_PT.TRANSFERFIELDS(AvailMatrixLineShowTemp_LTT);
+                          WholeSaleAvailabilityTemp_PT."Line No." := NextLineNo_L;
+                          WholeSaleAvailabilityTemp_PT."Item Description" := AvailMatrixLineShowTemp_LTT.Description;
+                          WholeSaleAvailabilityTemp_PT."Location Code" := SalesLine_LT."Location Code";
+                          NextLineNo_L := NextLineNo_L + 1;
+                          WholeSaleAvailabilityTemp_PT.INSERT;
+                        UNTIL AvailMatrixLineShowTemp_LTT.NEXT = 0;
+                      END;
+
+                      WholeSaleAvailabilityTemp_PT.INIT;
+                      WholeSaleAvailabilityTemp_PT."Source Type" := AvailMatrixLineShowTemp_LTT."Source Type";
+                      WholeSaleAvailabilityTemp_PT."Source Document Type" := AvailMatrixLineShowTemp_LTT."Source Document Type";
+                      WholeSaleAvailabilityTemp_PT."Source Document No." := AvailMatrixLineShowTemp_LTT."Source Document No.";
+                      WholeSaleAvailabilityTemp_PT."Item No." := '';
+                      WholeSaleAvailabilityTemp_PT."Size Run" := '';
+                      WholeSaleAvailabilityTemp_PT.Colour := '';
+                      WholeSaleAvailabilityTemp_PT."Line Type" := WholeSaleAvailabilityTemp_PT."Line Type"::Remaining;
+                      WholeSaleAvailabilityTemp_PT."Line No." := NextLineNo_L;
+                      NextLineNo_L := NextLineNo_L + 1;
+                      WholeSaleAvailabilityTemp_PT.Text := Text001_L;
+                      WholeSaleAvailabilityTemp_PT.INSERT;
+                    END ELSE BEGIN
+                      AvailMatrixLineShowTemp_LTT.RESET;
+                      IF AvailMatrixLineShowTemp_LTT.FIND('-') THEN BEGIN
+                        REPEAT
+                          AvailMatrixLine_LT.INIT;
+                          AvailMatrixLine_LT.TRANSFERFIELDS(AvailMatrixLineShowTemp_LTT);
+                          AvailMatrixLine_LT."Line No." := NextLineNo_L;
+                          NextLineNo_L := NextLineNo_L + 1;
+                          AvailMatrixLine_LT."Creation Date" := WORKDATE;
+                          AvailMatrixLine_LT."Creation Time" := TIME;
+
+                          IF NOT AvailMatrixLine_LT.Plan THEN BEGIN
+                            // ACHTUNG --> keine Standardartikelpreisfindung, es könnte unterschiedl. Preise geben!!!
+
+                            ItemVariant_LT.RESET;
+                            ItemVariant_LT.SETRANGE("Item No.",AvailMatrixLine_LT."Item No.");
+                            ItemVariant_LT.SETRANGE(Colour,AvailMatrixLine_LT.Colour);
+                            ItemVariant_LT.SETRANGE("Size Run",AvailMatrixLine_LT."Size Run");
+                            ItemVariant_LT.FINDFIRST;
+
+                            SalesPriceCalcMgt_LC.GetSalesPrice_FN(SalesLineBuffer_LT,'',AvailMatrixLine_LT."Item No.",
+                              ItemVariant_LT,'',FashionSetup_LT."Current Sales Season",'',WORKDATE);
+
+                            AvailMatrixLine_LT."Unit Price" := SalesLineBuffer_LT."Unit Price";
+                            AvailMatrixLine_LT."Suggested retail price" := SalesLineBuffer_LT."Suggested Retail Price";
+                          END;
+                          AvailMatrixLine_LT.INSERT;
+                          IF AvailMatrixLine_LT."Line Type" = AvailMatrixLine_LT."Line Type"::Size THEN
+                            SizeMatrixLine_LT := AvailMatrixLine_LT;
+                          IF (AvailMatrixLine_LT."Line Type" = AvailMatrixLine_LT."Line Type"::Available) AND
+                            AvailMatrixLine_LT.Negative AND
+                            (NOT SizeMatrixLine_LT.Negative)
+                          THEN BEGIN
+                            SizeMatrixLine_LT.Negative := TRUE;
+                            SizeMatrixLine_LT.MODIFY;
+                          END;
+                        UNTIL AvailMatrixLineShowTemp_LTT.NEXT = 0;
+                      END;
+
+                      AvailMatrixLine_LT.INIT;
+                      AvailMatrixLine_LT."Source Type" := AvailMatrixLineShowTemp_LTT."Source Type";
+                      AvailMatrixLine_LT."Source Document Type" := AvailMatrixLineShowTemp_LTT."Source Document Type";
+                      AvailMatrixLine_LT."Source Document No." := AvailMatrixLineShowTemp_LTT."Source Document No.";
+                      AvailMatrixLine_LT."Item No." := Text001_L;
+                      AvailMatrixLine_LT."Size Run" := '';
+                      AvailMatrixLine_LT.Colour := '';
+                      AvailMatrixLine_LT."Line Type" := AvailMatrixLine_LT."Line Type"::Remaining;
+                      AvailMatrixLine_LT."Line No." := NextLineNo_L;
+                      NextLineNo_L := NextLineNo_L + 1;
+                      AvailMatrixLine_LT."Creation Date" := WORKDATE;
+                      AvailMatrixLine_LT."Creation Time" := TIME;
+                      AvailMatrixLine_LT.INSERT;
+                    END;
+                  END;
+                UNTIL SizeRunsAssigned_LT.NEXT = 0;
+              END;
+            UNTIL ColoursAssignedTemp_LTT.NEXT = 0;
+          END;
+        END;
+
+        ItemIndex_L := ItemIndex_L + 1;
+        Window_L.UPDATE(1,ROUND(ItemIndex_L / ItemCount_L * 10000,1));
+      UNTIL Item_LT.NEXT = 0;
+    END;
+
+    PROCEDURE SkipCalculation@1140011(VAR AvailDateBuffer_PT@1140001 : Record 5079307;SalesLine_PT@1140000 : Record 37;SizeCode_P@1140003 : Code[10];CompanyName_P@1140004 : Text[30]) : Boolean;
+    VAR
+      ItemLedgerEntry_LT@1140002 : Record 32;
+      SalesLine_LT@1140005 : Record 37;
+      FashionSetup_LT@1140006 : Record 5079200;
+      InventoryLocationFilter_L@1140007 : Text[250];
+      SalesLocationFilter_L@1140008 : Text[250];
+      Item_LT@1119402001 : Record 27;
+      "---WHS FN---"@5232651 : Integer;
+      Location_LT@5232650 : Record 14;
+      LocationGroup_LT@5232652 : Record 5079408;
+    BEGIN
+      FashionSetup_LT.CHANGECOMPANY(CompanyName_P);
+
+      Item_LT.GET(SalesLine_PT."No.");
+
+      FashionSetup_LT.GET;
+      IF SalesLine_PT."Location Code" <> FashionSetup_LT."Central Warehouse Whole Sale" THEN BEGIN
+        InventoryLocationFilter_L := SalesLine_PT."Location Code";
+        SalesLocationFilter_L := SalesLine_PT."Location Code";
+      END ELSE BEGIN
+        InventoryLocationFilter_L := SalesLine_PT."Location Code";
+        SalesLocationFilter_L := SalesLine_PT."Location Code";
+      END;
+
+      // Fashion WHS...
+      Location_LT.CHANGECOMPANY(CompanyName_P);
+      Location_LT.GET(SalesLine_PT."Location Code");
+
+      IF Location_LT."Avail. Loc. Group Inventory" <> '' THEN
+        InventoryLocationFilter_L := LocationGroup_LT.GetLocationFilter(Location_LT."Avail. Loc. Group Inventory",CompanyName_P);
+      IF Location_LT."Avail. Loc. Group Sales" <> '' THEN
+        SalesLocationFilter_L := LocationGroup_LT.GetLocationFilter(Location_LT."Avail. Loc. Group Sales",CompanyName_P);
+      // ...Fashion WHS
+
+      ItemLedgerEntry_LT.RESET;
+
+      IF CompanyName_P <> '' THEN
+        ItemLedgerEntry_LT.CHANGECOMPANY(CompanyName_P);
+
+      ItemLedgerEntry_LT.SETCURRENTKEY("Item No.",Open);
+      ItemLedgerEntry_LT.SETRANGE("Item No.",SalesLine_PT."No.");
+      ItemLedgerEntry_LT.SETRANGE(Colour,SalesLine_PT.Colour);
+      ItemLedgerEntry_LT.SETRANGE("Size Run",SalesLine_PT."Size Run");
+
+      IF SizeCode_P <> '' THEN
+        IF Item_LT."Ident Numbers Type" = Item_LT."Ident Numbers Type"::Default THEN
+          ItemLedgerEntry_LT.SETFILTER("Variant Code",SizeCode_P)
+        ELSE
+          ItemLedgerEntry_LT.SETRANGE(Size,SizeCode_P);
+
+      ItemLedgerEntry_LT.SETRANGE(Open,TRUE);
+      ItemLedgerEntry_LT.SETRANGE(Positive,TRUE);
+      ItemLedgerEntry_LT.SETFILTER("Location Code",InventoryLocationFilter_L);
+
+      SalesLine_LT.RESET;
+
+      IF CompanyName_P <> '' THEN
+        SalesLine_LT.CHANGECOMPANY(CompanyName_P);
+
+      SalesLine_LT.SETCURRENTKEY("No.");
+      SalesLine_LT.SETRANGE("Document Type",SalesLine_PT."Document Type");
+      SalesLine_LT.SETRANGE(Type,SalesLine_PT.Type);
+      SalesLine_LT.SETRANGE("No.",SalesLine_PT."No.");
+      SalesLine_LT.SETRANGE(Colour,SalesLine_PT.Colour);
+      SalesLine_LT.SETRANGE("Size Run",SalesLine_PT."Size Run");
+
+      IF SizeCode_P <> '' THEN
+        IF Item_LT."Ident Numbers Type" = Item_LT."Ident Numbers Type"::Default THEN
+          SalesLine_LT.SETFILTER("Variant Code",SizeCode_P)
+        ELSE
+        SalesLine_LT.SETRANGE(Size,SizeCode_P);
+
+      SalesLine_LT.SETFILTER("Location Code",SalesLocationFilter_L);
+
+      IF NOT ToSkipSkipCalculation_G THEN BEGIN
+        IF AvailDateBuffer_PT.ISEMPTY THEN
+          IF ItemLedgerEntry_LT.ISEMPTY THEN
+            IF SalesLine_LT.ISEMPTY THEN
+              EXIT(TRUE);
+      END;
+    END;
+
+    PROCEDURE GetQuantityInJournalLines@1140012(ItemNo_P@1117300007 : Code[20];VariantCode_P@1140002 : Code[10];LocationFilter_P@1117300000 : Text[250];CompanyName_P@1140003 : Text[30]) : Decimal;
+    VAR
+      ItemJnlLinePosTrans_LT@1140000 : Record 83;
+      ItemJnlLineNegTrans_LT@1140001 : Record 83;
+    BEGIN
+      EXIT(0);
+
+      // !!ACHTUNG --> Wenn es eingebaut werden soll, bitte Standardartikel beachten
+
+      {statt:
+      ItemJnlLinePosTrans_LT.RESET;
+
+      IF CompanyName_P <> '' THEN
+        ItemJnlLinePosTrans_LT.CHANGECOMPANY(CompanyName_P);
+
+      ItemJnlLinePosTrans_LT.SETCURRENTKEY("Item No.","Variant Code","Location Code","New Location Code","Entry Type");
+      ItemJnlLinePosTrans_LT.SETRANGE("Entry Type",ItemJnlLinePosTrans_LT."Entry Type"::Transfer);
+      ItemJnlLinePosTrans_LT.SETRANGE("Item No.",ItemNo_P);
+      ItemJnlLinePosTrans_LT.SETRANGE("Variant Code",VariantCode_P);
+      ItemJnlLinePosTrans_LT.SETFILTER("New Location Code",LocationFilter_P);
+      ItemJnlLinePosTrans_LT.CALCSUMS("Quantity (Base)");
+
+      ItemJnlLineNegTrans_LT.RESET;
+
+      IF CompanyName_P <> '' THEN
+        ItemJnlLineNegTrans_LT.CHANGECOMPANY(CompanyName_P);
+
+      ItemJnlLineNegTrans_LT.SETCURRENTKEY("Item No.","Variant Code","Location Code","New Location Code","Entry Type");
+      ItemJnlLineNegTrans_LT.SETRANGE("Entry Type",ItemJnlLineNegTrans_LT."Entry Type"::Transfer);
+      ItemJnlLineNegTrans_LT.SETRANGE("Item No.",ItemNo_P);
+      ItemJnlLineNegTrans_LT.SETRANGE("Variant Code",VariantCode_P);
+      ItemJnlLineNegTrans_LT.SETFILTER("Location Code",LocationFilter_P);
+      ItemJnlLineNegTrans_LT.CALCSUMS("Quantity (Base)");
+
+      EXIT(ItemJnlLinePosTrans_LT."Quantity (Base)" - ItemJnlLineNegTrans_LT."Quantity (Base)");
+      }
+    END;
+
+    PROCEDURE SetFullAvail@1140015(VAR Text_P@1140000 : Text[1024]);
+    VAR
+      DecimalBuffer_L@1140001 : Decimal;
+      Text001_L@1140002 : TextConst 'DEU=---;ENU=---';
+    BEGIN
+      IF NOT EVALUATE(DecimalBuffer_L,Text_P) THEN
+        DecimalBuffer_L := 0;
+
+      IF DecimalBuffer_L > 100000 THEN
+        Text_P := Text001_L;
+    END;
+
+    PROCEDURE SetDebugLevel@1119402000(DebugLevel_P@1119402000 : Integer);
+    BEGIN
+      DebugLevel_G := DebugLevel_P;
+    END;
+
+    PROCEDURE "-----Standard----"@1119402004();
+    BEGIN
+    END;
+
+    PROCEDURE DefaultItemHasNoItemVariant@1119402005(ItemNo_P@1119402000 : Code[20]) : Boolean;
+    VAR
+      Item_LT@1119402001 : Record 27;
+      ItemVariant_LT@1119402002 : Record 5401;
+    BEGIN
+      Item_LT.GET(ItemNo_P);
+      IF Item_LT."Ident Numbers Type" <> Item_LT."Ident Numbers Type"::Default THEN
+        EXIT(FALSE);
+
+      ItemVariant_LT.RESET;
+      ItemVariant_LT.SETCURRENTKEY("Item No.");
+      ItemVariant_LT.SETRANGE("Item No.",Item_LT."No.");
+      EXIT(ItemVariant_LT.ISEMPTY);
+    END;
+
+    PROCEDURE ShowSalesCrMemoFromReturnOrder@5079200(SalesReturnOrderNo_P@1117300000 : Code[20]);
+    VAR
+      SalesCrMemoHeader_LTT@1117300001 : TEMPORARY Record 114;
+      SalesCrMemoHeader_LT@1117300003 : Record 114;
+      SalesCrMemoLine_LT@1117300002 : Record 115;
+      ReturnReceiptHeader_LT@63001 : Record 6660;
+    BEGIN
+      //BEDAV SF 18.02.16
+      ReturnReceiptHeader_LT.RESET;
+      ReturnReceiptHeader_LT.SETCURRENTKEY("Return Order No.");
+      ReturnReceiptHeader_LT.SETRANGE("Return Order No.",SalesReturnOrderNo_P);
+      IF ReturnReceiptHeader_LT.FINDSET THEN BEGIN
+        REPEAT
+          SalesCrMemoLine_LT.RESET;
+          SalesCrMemoLine_LT.SETCURRENTKEY("Return Receipt No.","Return Receipt Line No.");
+          SalesCrMemoLine_LT.SETRANGE("Return Receipt No.",ReturnReceiptHeader_LT."No.");
+          IF SalesCrMemoLine_LT.FINDSET THEN BEGIN
+            REPEAT
+              SalesCrMemoHeader_LT.GET(SalesCrMemoLine_LT."Document No.");
+              IF NOT SalesCrMemoHeader_LTT.GET(SalesCrMemoHeader_LT."No.") THEN BEGIN
+                SalesCrMemoHeader_LTT.INIT;
+                SalesCrMemoHeader_LTT.TRANSFERFIELDS(SalesCrMemoHeader_LT);
+                SalesCrMemoHeader_LTT.INSERT;
+              END;
+            UNTIL SalesCrMemoLine_LT.NEXT = 0;
+          END;
+        UNTIL ReturnReceiptHeader_LT.NEXT = 0;
+      END;
+
+      PAGE.RUN(PAGE::"Posted Sales Credit Memos",SalesCrMemoHeader_LTT);
+    END;
+
+    BEGIN
+    {
+      Fashion NAS,WHS
+
+      BEDAV USC 08.01.14 Fkt. CreateDateBuffer und CalculateValues: PurchaseLocationFilter_L in Fkt. auf 1024 erhöht
+      BEDAV LT 06.01.15 GetVariantAvailability -->Exit in Calculation deaktiviert, da sonst keine Verfügbkt. angezeigt, wenn es keine Posten/Bestellungen gibt (nur Aufträge)
+      BEDAV LT 26.03.15 CreatePrecalculation -->Filter Artikel Nr. 2
+      BEDAV LT 20.04.15 Verfügbarkeit im Stapel berechnen Feld Lagerort füllen
+      BEDAV USC 02.11.15 Anpassung an neues Farbdatenmodell
+      BEDAV SF 18.02.16 new fkt. ShowSalesCrMemoFromReturnOrder
+      BEDAV CLI 05.04.16 Ticket 636 - Berechnung Basismengen für Aviszeile angepasst ("Outstanding Quantity" -> "Outstanding Quantity (Base)")
+      BEDAV CLI 06.04.16 Berechnung Basismengen für Verkaufszeile angepasst ("Outstanding Quantity" -> "Outstanding Quantity (Base)")
+      BEDAV SF 09.05.16 Verfügbarkeit Montageaufträge beachten: Anhand Einrichtung im Fashion aktivierbar
+                           - Montageauftragskopf --> Zugänge erhöhen Verfügbarkeit (analog Avise)
+                           - Montageauftragszeilen --> Abgänge reduzieren Verfügbarkeit (analog Aufträgen)
+      BEDAV SF 19.05.16 Verfügbarkeit optional mit Fertigungsaufträgen
+                           - Fertigungszeilen --> Zugänge erhöhen Verfügbarkeit (analog Avise)
+                           - Fertigungskomponenten --> Abgänge reduzieren Verfügbarkeit (analog Aufträgen)
+
+      BEDAV SF 14.06.16 Verfügbarkeit optional mit Umlagerungen
+                           - Transfer Line --> Transfer To Location --> Zugänge erhöhen Verfügbarkeit
+                           - Transfer Line --> Transfer From Location --> Abgänge reduzieren Verfügbarkeit
+    }
+    END.
+  }
+}
+

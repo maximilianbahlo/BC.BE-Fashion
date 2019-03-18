@@ -1,0 +1,73 @@
+﻿OBJECT Table 5232607 IC Cue
+{
+  OBJECT-PROPERTIES
+  {
+    Date=15.12.13;
+    Time=12:00:00;
+    Version List=FN7.02,IC;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Intercompany Stapel;
+               ENU=IC Cue];
+  }
+  FIELDS
+  {
+    { 1   ;   ;Primary Key         ;Code10        ;CaptionML=[DEU=Primärschlüssel;
+                                                              ENU=Primary Key] }
+    { 20  ;   ;Date Filter         ;Date          ;FieldClass=FlowFilter;
+                                                   CaptionML=[DEU=Datumsfilter;
+                                                              ENU=Date Filter];
+                                                   Editable=No }
+    { 100 ;   ;No. of IC Sales Orders;Integer     ;FieldClass=FlowField;
+                                                   CalcFormula=Count("Sales Header" WHERE (IC Source Company=FILTER(<>''),
+                                                                                           Posting Date=FIELD(Date Filter)));
+                                                   CaptionML=[DEU=IC Verkaufsaufträge;
+                                                              ENU=No. of IC Sales Orders];
+                                                   Editable=No }
+    { 101 ;   ;No. of IC Purch Orders;Integer     ;FieldClass=FlowField;
+                                                   CalcFormula=Count("Purchase Header" WHERE (IC Destination Company=FILTER(<>''),
+                                                                                              Posting Date=FIELD(Date Filter)));
+                                                   CaptionML=[DEU=IC Einkaufsbestellungen;
+                                                              ENU=No. of IC Purch Orders];
+                                                   Editable=No }
+    { 102 ;   ;No. of IC Inbound Transactions;Integer;
+                                                   FieldClass=FlowField;
+                                                   CalcFormula=Count("IC Inbox Transaction" WHERE (Posting Date=FIELD(Date Filter)));
+                                                   CaptionML=[DEU=IC Eingehende Transaktionen;
+                                                              ENU=No. of IC Inbound Transactions];
+                                                   Editable=No }
+    { 103 ;   ;No. of IC Outbound Transaction;Integer;
+                                                   FieldClass=FlowField;
+                                                   CalcFormula=Count("IC Outbox Transaction" WHERE (Posting Date=FIELD(Date Filter)));
+                                                   CaptionML=[DEU=IC Ausgehende Transaktionen;
+                                                              ENU=No. of IC Outbound Transaction];
+                                                   Editable=No }
+    { 104 ;   ;No. of hand. IC Inb. Transac.;Integer;
+                                                   FieldClass=FlowField;
+                                                   CalcFormula=Count("Handled IC Inbox Trans." WHERE (Posting Date=FIELD(Date Filter)));
+                                                   CaptionML=[DEU=IC Verarb. Eing. Transaktionen;
+                                                              ENU=No. of hand. IC Inb. Transac.];
+                                                   Editable=No }
+    { 105 ;   ;No. of hand. IC Outb. Transac.;Integer;
+                                                   FieldClass=FlowField;
+                                                   CalcFormula=Count("Handled IC Outbox Trans." WHERE (Posting Date=FIELD(Date Filter)));
+                                                   CaptionML=[DEU=IC Verarb. Ausg. Transaktionen;
+                                                              ENU=No. of hand. IC Outb. Transac.];
+                                                   Editable=No }
+  }
+  KEYS
+  {
+    {    ;Primary Key                             ;Clustered=Yes }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+}
+
