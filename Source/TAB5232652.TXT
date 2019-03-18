@@ -1,0 +1,110 @@
+﻿OBJECT Table 5232652 MDE Scan Field Expression
+{
+  OBJECT-PROPERTIES
+  {
+    Date=07.02.16;
+    Time=12:00:00;
+    Version List=FN9.01,WHS,MDE;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=MDE Scanfelder Feldlängen und Ausdrücke;
+               ENU=MDE Scan Field Expression];
+    LookupPageID=Page5232654;
+    DrillDownPageID=Page5232654;
+  }
+  FIELDS
+  {
+    { 1   ;   ;Barcode Type        ;Option        ;OnValidate=BEGIN
+                                                                "Barcode Type Description" := FORMAT("Barcode Type");
+                                                              END;
+
+                                                   CaptionML=[DEU=Barcode Typ;
+                                                              ENU=Barcode Type];
+                                                   OptionCaptionML=[DEU=",,Lagerort,Zone,Stellplatz,Behälter,Transportmedium,Paket,Barcode (EAN; Seriennr.;...),Ursachencode";
+                                                                    ENU=,,Location Code,Zone Code,Bin Code,Container No.,Transport Medium,Package No.,Barcode,Reason Code];
+                                                   OptionString=[ ,Quantity,Location Code,Zone Code,Bin Code,Container No.,Transport Medium,Package No.,Barcode,Reason Code] }
+    { 5   ;   ;Barcode Length      ;Integer       ;OnValidate=BEGIN
+                                                                CheckFieldLengthIsUnique(Rec);
+                                                              END;
+
+                                                   CaptionML=[DEU=Barcode Feldlänge;
+                                                              ENU=Table Name] }
+    { 6   ;   ;Altern. Barcode Length Text;Text30 ;OnValidate=BEGIN
+                                                                CheckFieldLengthIsUnique(Rec);
+                                                              END;
+
+                                                   CaptionML=[DEU=Alternative Barcode Feldlänge als Text (z.Bsp. für EAN mit Wert 8|12|13);
+                                                              ENU=Altern. Barcode Length Text] }
+    { 10  ;   ;Barcode Type Description;Text30    ;CaptionML=[DEU=Barcode Typ Beschreibung;
+                                                              ENU=Barcode Type Description] }
+  }
+  KEYS
+  {
+    {    ;Barcode Type                            ;Clustered=Yes }
+    {    ;Barcode Length                           }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+
+    PROCEDURE CheckFieldLengthIsUnique@5232650(BarcodeExpression_PT@5232650 : Record 5232652);
+    VAR
+      BarcodeExpression_LT@5232651 : Record 5232652;
+      Text001_L@5232652 : TextConst 'DEU=Die Feldlänge muss über alle Zeilen eineindeutig sein!;ENU=The fieldlength has to be unique!';
+      Integer_LT@5079200 : Record 2000000026;
+      Integer_LTT@5079201 : TEMPORARY Record 2000000026;
+    BEGIN
+      WITH BarcodeExpression_PT DO BEGIN
+        IF ("Barcode Length" = 0) AND ("Altern. Barcode Length Text" = '') THEN
+          EXIT;
+
+
+        // Bestehende Werte prüfen.....
+        BarcodeExpression_LT.RESET;
+        BarcodeExpression_LT.SETFILTER("Barcode Type",'<>%1',"Barcode Type");
+        IF BarcodeExpression_LT.FINDSET(FALSE,FALSE) THEN
+          REPEAT
+            IF BarcodeExpression_LT."Barcode Length" <> 0 THEN BEGIN
+              Integer_LTT.Number := BarcodeExpression_LT."Barcode Length";
+              IF NOT Integer_LTT.INSERT THEN
+                ERROR(Text001_L);
+            END;
+            IF BarcodeExpression_LT."Altern. Barcode Length Text" <> '' THEN BEGIN
+              Integer_LT.RESET;
+              Integer_LT.SETFILTER(Number,BarcodeExpression_LT."Altern. Barcode Length Text");
+              IF Integer_LT.FINDSET(FALSE,FALSE) THEN
+                REPEAT
+                  Integer_LTT.Number := Integer_LT.Number;
+                  IF NOT Integer_LTT.INSERT THEN
+                    ERROR(Text001_L);
+                UNTIL Integer_LT.NEXT = 0;
+            END;
+          UNTIL BarcodeExpression_LT.NEXT = 0;
+
+        // neu erfassten Wert prüfen.....
+        IF "Barcode Length" <> 0 THEN BEGIN
+          Integer_LTT.Number := "Barcode Length";
+          IF NOT Integer_LTT.INSERT THEN
+            ERROR(Text001_L);
+        END;
+        IF "Altern. Barcode Length Text" <> '' THEN BEGIN
+          Integer_LT.RESET;
+          Integer_LT.SETFILTER(Number,"Altern. Barcode Length Text");
+          IF Integer_LT.FINDSET(FALSE,FALSE) THEN
+            REPEAT
+              Integer_LTT.Number := Integer_LT.Number;
+              IF NOT Integer_LTT.INSERT THEN
+                ERROR(Text001_L);
+            UNTIL Integer_LT.NEXT = 0;
+        END;
+      END;
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

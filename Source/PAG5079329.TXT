@@ -1,0 +1,291 @@
+﻿OBJECT Page 5079329 Commission Calculation Subform
+{
+  OBJECT-PROPERTIES
+  {
+    Date=04.12.14;
+    Time=12:00:00;
+    Version List=FN7.04,PROV;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Zeilen;
+               ENU=Lines];
+    InsertAllowed=No;
+    DeleteAllowed=No;
+    SourceTable=Table5079328;
+    SourceTableView=SORTING(Source Document Type,Source Document No.,Source Document Line No.);
+    PageType=ListPart;
+    ShowFilter=No;
+    OnAfterGetRecord=BEGIN
+                       ControlOnFormat();
+                     END;
+
+    ActionList=ACTIONS
+    {
+      { 5079237 ;0   ;ActionGroup;
+                      CaptionML=[DEU=&Zeile;
+                                 ENU=&Line] }
+      { 5079236 ;1   ;Action    ;
+                      CaptionML=[DEU=&Herkunftsbeleg;
+                                 ENU=&Source Document];
+                      Image=SourceDocLine;
+                      OnAction=VAR
+                                 SalesInvoiceHeader_LT@1119402000 : Record 112;
+                                 SalesCrMemoHeader_LT@1119402001 : Record 114;
+                               BEGIN
+                               END;
+                                }
+    }
+  }
+  CONTROLS
+  {
+    { 5079200;0;Container ;
+                ContainerType=ContentArea }
+
+    { 5079235;1;Group     ;
+                CaptionML=[DEU=Zeilen;
+                           ENU=Lines];
+                Editable=LinesEditable_G;
+                IndentationColumnName=Indentation;
+                ShowAsTree=Yes;
+                GroupType=Repeater;
+                Layout=Columns }
+
+    { 5079223;2;Field     ;
+                SourceExpr="Source Document No.";
+                Editable=false;
+                Style=Strong;
+                StyleExpr=FontBold_G }
+
+    { 5079222;2;Field     ;
+                SourceExpr="Source Document Type";
+                Editable=false }
+
+    { 5079224;2;Field     ;
+                SourceExpr="Source Document Line No.";
+                Editable=false }
+
+    { 5079203;2;Field     ;
+                SourceExpr="Currency Code";
+                Editable=false }
+
+    { 5079204;2;Field     ;
+                SourceExpr=Amount;
+                Editable=false }
+
+    { 5079205;2;Field     ;
+                SourceExpr="Amount (LCY)";
+                Editable=false }
+
+    { 5079206;2;Field     ;
+                SourceExpr="Amount Including VAT";
+                Editable=false }
+
+    { 5079207;2;Field     ;
+                SourceExpr="Amount Including VAT (LCY)";
+                Editable=false }
+
+    { 5079208;2;Field     ;
+                SourceExpr="Discount Amount";
+                Editable=false }
+
+    { 5079209;2;Field     ;
+                SourceExpr="Discount Amount (LCY)";
+                Editable=false }
+
+    { 5079255;2;Field     ;
+                SourceExpr="Discount Amount incl. VAT";
+                Visible=false;
+                Editable=false }
+
+    { 5079254;2;Field     ;
+                SourceExpr="Disc. Amount incl. VAT (LCY)";
+                Visible=false;
+                Editable=false }
+
+    { 5079201;2;Field     ;
+                SourceExpr="Base Amount";
+                Editable=Editable_G }
+
+    { 5079202;2;Field     ;
+                SourceExpr="Base Amount (LCY)";
+                Editable=Editable_G }
+
+    { 5079218;2;Field     ;
+                SourceExpr="Cash Discount Regarded";
+                Editable=false }
+
+    { 5079210;2;Field     ;
+                SourceExpr="Commission %";
+                Editable=Editable_G }
+
+    { 5079211;2;Field     ;
+                SourceExpr="Commission Code";
+                Editable=false }
+
+    { 5079248;2;Field     ;
+                SourceExpr="Commission Allowed" }
+
+    { 5079212;2;Field     ;
+                SourceExpr="Manual Commission";
+                Editable=false }
+
+    { 5079247;2;Field     ;
+                SourceExpr="No Commission % found";
+                Editable=false }
+
+    { 5079213;2;Field     ;
+                SourceExpr="Commission (Document)";
+                Editable=false }
+
+    { 5079214;2;Field     ;
+                SourceExpr="Commission (LCY)";
+                Editable=false }
+
+    { 5079215;2;Field     ;
+                SourceExpr="Commission (Agent)";
+                Editable=false }
+
+    { 5079216;2;Field     ;
+                SourceExpr="Original Commission %";
+                Visible=false }
+
+    { 5079217;2;Field     ;
+                SourceExpr="Original Commission Code";
+                Visible=false }
+
+    { 5079252;2;Field     ;
+                SourceExpr="Original Base Amount";
+                Visible=false }
+
+    { 5079253;2;Field     ;
+                SourceExpr="Original Base Amount (LCY)";
+                Visible=false }
+
+    { 5079245;2;Field     ;
+                SourceExpr=Paid;
+                Editable=false }
+
+    { 5079244;2;Field     ;
+                SourceExpr="Paid on";
+                Editable=false }
+
+    { 5079219;2;Field     ;
+                SourceExpr=Description;
+                Editable=false }
+
+    { 5079220;2;Field     ;
+                SourceExpr="Sell-to Customer No.";
+                Editable=false }
+
+    { 5079221;2;Field     ;
+                SourceExpr="Bill-to Customer No.";
+                Editable=false }
+
+    { 5079225;2;Field     ;
+                SourceExpr="Sell-to Customer Name";
+                Editable=false }
+
+    { 5079226;2;Field     ;
+                SourceExpr="Currency Factor (Agent)";
+                Editable=false }
+
+    { 5079227;2;Field     ;
+                SourceExpr="Currency Factor (Document)";
+                Editable=false }
+
+    { 5079228;2;Field     ;
+                SourceExpr="Source Doc. Posting Date";
+                Editable=false }
+
+    { 5079229;2;Field     ;
+                SourceExpr="Sales Person";
+                Editable=false }
+
+    { 5079230;2;Field     ;
+                SourceExpr="Order No.";
+                Editable=false }
+
+    { 5079231;2;Field     ;
+                SourceExpr="Order Date";
+                Editable=false }
+
+    { 5079232;2;Field     ;
+                SourceExpr="Shipment Date";
+                Editable=false }
+
+    { 5079233;2;Field     ;
+                SourceExpr=Quantity;
+                Editable=false }
+
+    { 5079234;2;Field     ;
+                SourceExpr="Item No.";
+                Editable=false }
+
+    { 5079238;2;Field     ;
+                SourceExpr="Variant Code";
+                Editable=false }
+
+    { 5079239;2;Field     ;
+                SourceExpr="Size Run";
+                Editable=false }
+
+    { 5079240;2;Field     ;
+                SourceExpr=Size;
+                Editable=false }
+
+    { 5079241;2;Field     ;
+                SourceExpr=Colour;
+                Editable=false }
+
+    { 5079242;2;Field     ;
+                SourceExpr="Order Season";
+                Editable=false }
+
+    { 5079243;2;Field     ;
+                SourceExpr="Commission Entry No.";
+                Editable=false }
+
+    { 5079246;2;Field     ;
+                SourceExpr="Agent No.";
+                Editable=false }
+
+    { 5079249;2;Field     ;
+                SourceExpr="Applies to Document Type";
+                Editable=false }
+
+    { 5079250;2;Field     ;
+                SourceExpr="Applies to Document No.";
+                Editable=false }
+
+    { 5079251;2;Field     ;
+                SourceExpr="Applies to Document Line No.";
+                Editable=false }
+
+  }
+  CODE
+  {
+    VAR
+      FontBold_G@5079200 : Boolean;
+      Editable_G@5079201 : Boolean;
+      LinesEditable_G@67400 : Boolean;
+
+    PROCEDURE ControlOnFormat@1117300000();
+    VAR
+      ComCalculationHeader_LT@67400 : Record 5079327;
+    BEGIN
+      IF ComCalculationHeader_LT.GET("Document No.") THEN  // BEDAV USC 14.11.14 IF .. THEN ergänzt
+        LinesEditable_G := ComCalculationHeader_LT.Status = ComCalculationHeader_LT.Status::open;
+
+      FontBold_G := Indentation = 0;
+      Editable_G := Indentation <> 0;
+    END;
+
+    BEGIN
+    {
+      BEDAV USC 14.11.14
+    }
+    END.
+  }
+}
+

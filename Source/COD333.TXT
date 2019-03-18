@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=28.05.17;
+    Date=31.05.17;
     Time=12:00:00;
-    Version List=NAVW110.00.00.16996;
+    Version List=NAVW110.00.00.16996,FN6.02;
   }
   PROPERTIES
   {
@@ -429,7 +429,12 @@
         PurchOrderLine."Line No." := NextLineNo;
         PurchOrderLine.VALIDATE(Type,Type);
         PurchOrderLine.VALIDATE("No.","No.");
-        PurchOrderLine."Variant Code" := "Variant Code";
+
+        // Fashion...
+        // statt: PurchOrderLine."Variant Code" := "Variant Code";
+        PurchOrderLine.VALIDATE("Variant Code","Variant Code");
+        // ...Fashion
+
         PurchOrderLine.VALIDATE("Location Code","Location Code");
         PurchOrderLine.VALIDATE("Unit of Measure Code","Unit of Measure Code");
         PurchOrderLine."Qty. per Unit of Measure" := "Qty. per Unit of Measure";

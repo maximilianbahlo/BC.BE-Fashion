@@ -1,0 +1,269 @@
+﻿OBJECT Table 5157806 CSV Port Line
+{
+  OBJECT-PROPERTIES
+  {
+    Date=24.11.16;
+    Time=12:00:00;
+    Version List=OPP10.00;
+  }
+  PROPERTIES
+  {
+    OnDelete=VAR
+               Mappings@5157802 : Record 5157818;
+             BEGIN
+               Mappings.SETRANGE("CSV Port Code",Rec.Code);
+               Mappings.SETRANGE("CSV Port Line No.","Line No.");
+               IF Mappings.FINDSET THEN
+                 IF CONFIRM(Text007) THEN BEGIN
+                   Mappings.DELETEALL;
+                 END ELSE
+                   ERROR(Text008);
+             END;
+
+    CaptionML=[DEU=CSV Port Zeile;
+               ENU=CSV Port Line];
+  }
+  FIELDS
+  {
+    { 1   ;   ;Code                ;Code20        ;TableRelation="CSV Port";
+                                                   OnValidate=VAR
+                                                                CSVPort@5157803 : Record 5157805;
+                                                                Rec2@5157802 : Record 5157806;
+                                                              BEGIN
+                                                                IF CSVPort.GET(Code) THEN
+                                                                  "Table No." := CSVPort."Table No.";
+
+                                                                IF "Line No." = 0 THEN BEGIN
+                                                                  Rec2.SETRANGE(Code,Code);
+                                                                  IF Rec2.FINDLAST THEN;
+                                                                  "Line No." := Rec2."Line No." + 1;
+                                                                  Rec2.SETCURRENTKEY(Code,"Table No.",Position);
+                                                                  IF Rec2.FINDLAST THEN;
+                                                                  Rec.Position := Rec2.Position + 1;
+                                                                END;
+                                                              END;
+
+                                                   CaptionML=[DEU=Code;
+                                                              ENU=Code];
+                                                   NotBlank=Yes }
+    { 2   ;   ;Line No.            ;Integer       ;CaptionML=[DEU=Zeilennr.;
+                                                              ENU=Line No.];
+                                                   NotBlank=Yes }
+    { 3   ;   ;Table No.           ;Integer       ;CaptionML=[DEU=Tabellennr.;
+                                                              ENU=Table No.];
+                                                   Editable=No }
+    { 4   ;   ;Field No.           ;Integer       ;OnValidate=BEGIN
+                                                                ValidateFieldNo(FALSE);
+                                                              END;
+
+                                                   OnLookup=BEGIN
+                                                              ValidateFieldNo(TRUE);
+                                                            END;
+
+                                                   CaptionML=[DEU=Feldnr.;
+                                                              ENU=Field No.] }
+    { 5   ;   ;Processing Only     ;Boolean       ;CaptionML=[DEU=Unterdrücken;
+                                                              ENU=Process only] }
+    { 6   ;   ;Position            ;Integer       ;CaptionML=[DEU=Spalte;
+                                                              ENU=Column] }
+    { 7   ;   ;Field Name          ;Text30        ;CaptionML=[DEU=Feldname;
+                                                              ENU=Field Name];
+                                                   Editable=No }
+    { 10  ;   ;Amounts             ;Option        ;InitValue=Default;
+                                                   CaptionML=[DEU=Beträge;
+                                                              ENU=Amounts];
+                                                   OptionCaptionML=[DEU=Wie gespeichert,Absolut,Umkehren,<Standard>;
+                                                                    ENU=As Saved,Absolute,Change Sign,<Default>];
+                                                   OptionString=AsSaved,Absolute,Invert,Default }
+    { 12  ;   ;Text before         ;Text30        ;CaptionML=[DEU=Präfix;
+                                                              ENU=Prefix] }
+    { 13  ;   ;Text after          ;Text30        ;CaptionML=[DEU=Suffix;
+                                                              ENU=Suffix] }
+    { 14  ;   ;Inc/Dec             ;Integer       ;CaptionML=[DEU=erhöhen/verringern;
+                                                              ENU=increase/decrease] }
+    { 15  ;   ;Factor              ;Decimal       ;CaptionML=[DEU=Faktor;
+                                                              ENU=Factor] }
+    { 16  ;   ;Column Description  ;Text30        ;CaptionML=[DEU=Beschreibung;
+                                                              ENU=Description] }
+    { 17  ;   ;Space before Field  ;Boolean       ;CaptionML=[DEU=Leerstelle vor Feldinhalt;
+                                                              ENU=Space before Field] }
+    { 18  ;   ;Space after Field   ;Boolean       ;CaptionML=[DEU=Leerstelle nach Feldinhalt;
+                                                              ENU=Space after Field] }
+    { 20  ;   ;Colwidth            ;Integer       ;OnValidate=BEGIN
+                                                                IF StartPos >= 0 THEN
+                                                                  EndPos := StartPos + Colwidth - 1;
+                                                                IF Colwidth = 0 THEN
+                                                                  EndPos := 0;
+                                                              END;
+
+                                                   CaptionML=[DEU=Spaltenbreite;
+                                                              ENU=Column Width];
+                                                   MinValue=0 }
+    { 21  ;   ;Padding             ;Option        ;CaptionML=[DEU=Auffüllen;
+                                                              ENU=Padding];
+                                                   OptionCaptionML=[DEU=" ,Links,Rechts";
+                                                                    ENU=" ,Left,Right"];
+                                                   OptionString=[ ,Left,Right] }
+    { 22  ;   ;PadChar             ;Text1         ;CaptionML=[DEU=Zeichen z. Auffüllen;
+                                                              ENU=Padding Char.] }
+    { 23  ;   ;LeftDrop            ;Integer       ;CaptionML=[DEU=Links abschneiden;
+                                                              ENU=Drop Left] }
+    { 24  ;   ;RightDrop           ;Integer       ;CaptionML=[DEU=Rechts abschneiden;
+                                                              ENU=Drop Right] }
+    { 34  ;   ;FieldClass          ;Text30        ;CaptionML=[DEU=Feldklasse;
+                                                              ENU=Field Class];
+                                                   Editable=No }
+    { 35  ;   ;FieldType           ;Text30        ;CaptionML=[DEU=Feldtyp;
+                                                              ENU=FieldType];
+                                                   Editable=No }
+    { 43  ;   ;TextCase            ;Option        ;InitValue=Default;
+                                                   CaptionML=[DEU=Groß-/Kleinschreibung Textfelder;
+                                                              ENU=Case of Text Fields];
+                                                   OptionCaptionML=[DEU=Wie gespeichert,Klein,Groß,<Standard>;
+                                                                    ENU=As Saved,Lowercase,Uppercase,<Default>];
+                                                   OptionString=AsSaved,Lower,Upper,Default }
+    { 50  ;   ;Formatstring        ;Text30        ;OnValidate=VAR
+                                                                TestDec@1140001 : Decimal;
+                                                                TestInt@1140002 : Integer;
+                                                                TempText@1140003 : Text[50];
+                                                              BEGIN
+                                                                IF FieldType <> '' THEN BEGIN
+                                                                  CASE FieldType OF
+                                                                    'Date': TempText := FORMAT(TODAY,0,Formatstring);
+                                                                    'Decimal': IF EVALUATE(TestDec,FORMAT(-12.34,0,Formatstring)) THEN;
+                                                                    'Integer': IF EVALUATE(TestInt,FORMAT(-1234,0,Formatstring)) THEN;
+                                                                //    'Boolean': TempText := FORMAT(TRUE,0,Formatstring);
+                                                                  END;
+                                                                END;
+                                                              END;
+
+                                                   CaptionML=[DEU=Formatstring / Fixtext;
+                                                              ENU=Format String / Fixed Text] }
+    { 51  ;   ;Exportfilter        ;Text250       ;CaptionML=[DEU=Exportfilter;
+                                                              ENU=Exportfilter];
+                                                   Description=Exportfilter }
+    { 55  ;   ;ContentLength       ;Integer       ;CaptionML=[DEU=Feldlänge;
+                                                              ENU=Fieldlength] }
+    { 56  ;   ;StartPos            ;Integer       ;OnValidate=BEGIN
+                                                                IF (StartPos > EndPos) AND (EndPos > 0) THEN
+                                                                  ERROR(TextNotLower,FIELDCAPTION(EndPos),FIELDCAPTION(StartPos));
+                                                                IF EndPos > 0 THEN
+                                                                  Colwidth := EndPos - StartPos + 1
+                                                                ELSE IF Colwidth > 0 THEN
+                                                                  EndPos := StartPos + Colwidth - 1;
+                                                              END;
+
+                                                   CaptionML=[DEU=Von Spalte;
+                                                              ENU=From Column];
+                                                   MinValue=0 }
+    { 57  ;   ;EndPos              ;Integer       ;OnValidate=BEGIN
+                                                                IF (StartPos > EndPos) AND (EndPos > 0) THEN
+                                                                  ERROR(TextNotLower,FIELDCAPTION(EndPos),FIELDCAPTION(StartPos));
+                                                                IF EndPos = 0 THEN
+                                                                  Colwidth := 0
+                                                                ELSE IF StartPos >= 0 THEN
+                                                                  Colwidth := EndPos - StartPos + 1;
+                                                              END;
+
+                                                   CaptionML=[DEU=Bis Spalte;
+                                                              ENU=To Column];
+                                                   MinValue=0 }
+    { 58  ;   ;SkipTrigger         ;Boolean       ;CaptionML=[DEU=Nicht validieren;
+                                                              ENU=Don∩t Validate] }
+    { 59  ;   ;CustomProcID        ;Integer       ;CaptionML=[DEU=Kunden-Funktionsnr.;
+                                                              ENU=Custom. Proc. ID];
+                                                   Description=Future use / Customization }
+    { 60  ;   ;Auto Increment      ;Boolean       ;CaptionML=[DEU=Automatisch hochzählen;
+                                                              ENU=Auto Increment] }
+    { 61  ;   ;Increment Value     ;Integer       ;CaptionML=[DEU=Wert für automatisches Hochzählen;
+                                                              ENU=Increment Value] }
+    { 62  ;   ;Fieldlinking        ;Boolean       ;CaptionML=[DEU=Verwendung für Feldverknüpfung;
+                                                              ENU=Used for Fieldlink] }
+    { 63  ;   ;Importfilter        ;Text250       ;CaptionML=[DEU=Import Filter;
+                                                              ENU=Import Filter] }
+    { 64  ;   ;Formula included    ;Boolean       ;CaptionML=[DEU=Formel enthalten;
+                                                              ENU=Formula included] }
+    { 65  ;   ;ValidatePosition    ;Integer       ;CaptionML=[DEU=Reihenfolgepos. Validate;
+                                                              ENU=Validate on Position] }
+    { 66  ;   ;Ext. Mapping        ;Boolean       ;CaptionML=[DEU=Erw. Mapping;
+                                                              ENU=Ext. Mapping] }
+  }
+  KEYS
+  {
+    {    ;Code,Line No.                           ;Clustered=Yes }
+    {    ;Code,Table No.,Position                  }
+    {    ;Code,ValidatePosition                    }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+    VAR
+      Text007@5157803 : TextConst 'DEU=Es sind Mappings eingerichtet. Trotzdem fortfahren?;ENU=There are Mappings configured, Continue anyway?';
+      Text008@5157802 : TextConst 'DEU=Löschvorgang abgebrochen;ENU=Deleting aborted';
+      TextNotLower@5157804 : TextConst 'DEU=%1 darf nicht kleiner als %2 sein.;ENU=%1 must not be lower than %2.';
+
+    PROCEDURE ValidateFieldNo@1140000(LookUp@1140000 : Boolean);
+    VAR
+      Fields@1140001 : Record 2000000041;
+      Text001@1140002 : TextConst 'DEU=Feld %1 in Tabelle %2 nicht definiert.;ENU=Field %1 not defined in Table %2.';
+      FieldPage@5157802 : Page 5157814;
+      Text002@5157803 : TextConst 'DEU=<Platzhalter>;ENU=<Dummy>';
+    BEGIN
+      IF LookUp THEN BEGIN
+        Fields.SETRANGE(TableNo,"Table No.");
+        FieldPage.SetPortView(Code);
+        FieldPage.SETTABLEVIEW(Fields);
+        IF FieldPage.RUNMODAL <> ACTION::LookupOK THEN
+          EXIT
+        ELSE
+          FieldPage.GETRECORD(Fields);
+      END ELSE IF "Field No." > 0 THEN
+        IF NOT Fields.GET("Table No.","Field No.") THEN
+          ERROR(Text001,"Field No.","Table No.");
+
+      "Field No." := Fields."No.";
+      IF "Field No." > 0 THEN BEGIN
+        "Field Name" := COPYSTR(Fields."Field Caption",1,MAXSTRLEN("Field Name"));
+        FieldType := FORMAT(Fields.Type);
+        FieldClass := FORMAT(Fields.Class);
+      END ELSE BEGIN
+        "Field Name" := '';
+        FieldType := '';
+        FieldClass := '';
+        IF xRec."Column Description" = '' THEN
+          "Column Description" := Text002
+        ELSE
+          "Column Description" := xRec."Column Description";
+      END;
+    END;
+
+    PROCEDURE ShowMapping@5157874();
+    VAR
+      CSVPortLineMapping@5157875 : Record 5157818;
+      CSVPortLineMappings@5157876 : Page 5157838;
+    BEGIN
+      TESTFIELD(Code);
+      TESTFIELD("Line No.");
+      CSVPortLineMapping.SETRANGE("CSV Port Code",Code);
+      CSVPortLineMapping.SETRANGE("CSV Port Line No.","Line No.");
+      CSVPortLineMappings.SETTABLEVIEW(CSVPortLineMapping);
+      CSVPortLineMappings.RUNMODAL;
+    END;
+
+    BEGIN
+    {
+      -----------------------------------------------------
+      (c) gbedv, OPplus, All rights reserved
+
+      No.  Date       changed
+      -----------------------------------------------------
+      EA   01.11.08   Extended Application
+                      - Object created
+      -----------------------------------------------------
+    }
+    END.
+  }
+}
+

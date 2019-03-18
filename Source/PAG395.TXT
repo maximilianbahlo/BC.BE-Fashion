@@ -4,7 +4,7 @@
   {
     Date=24.08.17;
     Time=12:00:00;
-    Version List=NAVW110.00.00.18197;
+    Version List=NAVW110.00.00.18197,OPP10.00,INS;
   }
   PROPERTIES
   {
@@ -13,6 +13,12 @@
     SourceTable=Table252;
     DataCaptionFields=Gen. Bus. Posting Group,Gen. Prod. Posting Group;
     PageType=Card;
+    OnOpenPage=BEGIN
+                 // gbedv OPP ------------------------------------------------- BEGIN
+                 INSEnabled := OPPLicenseInfo.IsINS;
+                 // gbedv OPP ------------------------------------------------- END
+               END;
+
     ActionList=ACTIONS
     {
       { 1900000004;0 ;ActionContainer;
@@ -58,6 +64,10 @@
                            ENU=Specifies a general product posting group.];
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr="Gen. Prod. Posting Group" }
+
+    { 5157802;2;Field     ;
+                SourceExpr="Installment Account";
+                Enabled=INSEnabled }
 
     { 1904305601;1;Group  ;
                 CaptionML=[DEU=Verkauf;
@@ -245,8 +255,19 @@
   {
     VAR
       CopyGenPostingSetup@1000 : Report 87;
+      "+++OPplus+++"@5157804 : Integer;
+      INSEnabled@5157803 : Boolean INDATASET;
+      OPPLicenseInfo@5157802 : Codeunit 5158000;
 
     BEGIN
+    {
+      -----------------------------------------------------
+      (c) gbedv, OPplus, All rights reserved
+      No.  Date       changed
+      -----------------------------------------------------
+      INS  24.11.16   OPplus Installments
+      -----------------------------------------------------
+    }
     END.
   }
 }

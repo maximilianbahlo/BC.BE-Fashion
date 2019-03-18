@@ -1,0 +1,830 @@
+﻿OBJECT Page 5079314 Availability Information
+{
+  OBJECT-PROPERTIES
+  {
+    Date=24.09.17;
+    Time=12:00:00;
+    Version List=FN10.05;
+  }
+  PROPERTIES
+  {
+    Editable=No;
+    CaptionML=[DEU=Nach Kalenderwoche;
+               ENU=By Calendar Week];
+    SourceTable=Table5079313;
+    DataCaptionExpr=GetDataCaptionExpr;
+    PageType=ListPart;
+    SourceTableTemporary=Yes;
+    AutoSplitKey=Yes;
+    OnInit=BEGIN
+             "Field 20Visible" := TRUE;
+             "Field 19Visible" := TRUE;
+             "Field 18Visible" := TRUE;
+             "Field 17Visible" := TRUE;
+             "Field 16Visible" := TRUE;
+             "Field 15Visible" := TRUE;
+             "Field 14Visible" := TRUE;
+             "Field 13Visible" := TRUE;
+             "Field 12Visible" := TRUE;
+             "Field 11Visible" := TRUE;
+             "Field 10Visible" := TRUE;
+             "Field 9Visible" := TRUE;
+             "Field 8Visible" := TRUE;
+             "Field 7Visible" := TRUE;
+             "Field 6Visible" := TRUE;
+             "Field 5Visible" := TRUE;
+             "Field 4Visible" := TRUE;
+             "Field 3Visible" := TRUE;
+             "Field 2Visible" := TRUE;
+             "Total QuantityVisible" := TRUE;
+           END;
+
+    OnOpenPage=BEGIN
+                 AvailMatrixLineShowTemp_GTT.COPY(Rec,TRUE);  //beterna DAN 11.05.17
+               END;
+
+    OnAfterGetRecord=BEGIN
+                       SetCWText;
+                       Field1OnFormat(FORMAT("Field 1"));
+                       Field2OnFormat(FORMAT("Field 2"));
+                       Field3OnFormat(FORMAT("Field 3"));
+                       Field4OnFormat(FORMAT("Field 4"));
+                       Field5OnFormat(FORMAT("Field 5"));
+                       Field6OnFormat(FORMAT("Field 6"));
+                       Field7OnFormat(FORMAT("Field 7"));
+                       Field8OnFormat(FORMAT("Field 8"));
+                       Field9OnFormat(FORMAT("Field 9"));
+                       Field10OnFormat(FORMAT("Field 10"));
+                       Field11OnFormat(FORMAT("Field 11"));
+                       Field12OnFormat(FORMAT("Field 12"));
+                       Field13OnFormat(FORMAT("Field 13"));
+                       Field14OnFormat(FORMAT("Field 14"));
+                       Field15OnFormat(FORMAT("Field 15"));
+                       Field16OnFormat(FORMAT("Field 16"));
+                       Field17OnFormat(FORMAT("Field 17"));
+                       Field18OnFormat(FORMAT("Field 18"));
+                       Field19OnFormat(FORMAT("Field 19"));
+                       Field20OnFormat(FORMAT("Field 20"));
+                       TotalQuantityOnFormat(FORMAT("Total Quantity"));
+                     END;
+
+    OnAfterGetCurrRecord=BEGIN
+                           AvailMatrixLineShowTemp_GTT.RESET;
+                           AvailMatrixLineShowTemp_GTT.SETRANGE("Line Type",AvailabilityMatrixLineTemp_GTT."Line Type"::Size);
+                           IF AvailMatrixLineShowTemp_GTT.FINDFIRST THEN
+                             UpdateSizeCaptions(SizeCaptions_G,AvailMatrixLineShowTemp_GTT);
+                         END;
+
+  }
+  CONTROLS
+  {
+    { 1900000001;0;Container;
+                ContainerType=ContentArea }
+
+    { 1000000000;1;Group  ;
+                GroupType=Repeater;
+                FreezeColumnID=Text }
+
+    { 1000000009;2;Field  ;
+                SourceExpr=Date;
+                Editable=FALSE }
+
+    { 1000000055;2;Field  ;
+                SourceExpr="Start Date";
+                Visible=FALSE;
+                Editable=FALSE }
+
+    { 1000000057;2;Field  ;
+                SourceExpr="End Date";
+                Visible=FALSE;
+                Editable=FALSE }
+
+    { 1000000053;2;Field  ;
+                Name=CW;
+                CaptionML=[DEU=Woche;
+                           ENU=Week];
+                SourceExpr=CWText_G }
+
+    { 1117300014;2;Field  ;
+                Width=25;
+                SourceExpr=Text;
+                Editable=FALSE }
+
+    { 1000000013;2;Field  ;
+                Width=5;
+                SourceExpr="Field 1";
+                CaptionClass=GetCaptionClassValue(1) }
+
+    { 1000000015;2;Field  ;
+                Width=5;
+                SourceExpr="Field 2";
+                CaptionClass=GetCaptionClassValue(2);
+                Visible="Field 2Visible" }
+
+    { 1000000017;2;Field  ;
+                Width=5;
+                SourceExpr="Field 3";
+                CaptionClass=GetCaptionClassValue(3);
+                Visible="Field 3Visible" }
+
+    { 1000000019;2;Field  ;
+                Width=5;
+                SourceExpr="Field 4";
+                CaptionClass=GetCaptionClassValue(4);
+                Visible="Field 4Visible" }
+
+    { 1000000021;2;Field  ;
+                Width=5;
+                SourceExpr="Field 5";
+                CaptionClass=GetCaptionClassValue(5);
+                Visible="Field 5Visible" }
+
+    { 1000000023;2;Field  ;
+                Width=5;
+                SourceExpr="Field 6";
+                CaptionClass=GetCaptionClassValue(6);
+                Visible="Field 6Visible" }
+
+    { 1000000025;2;Field  ;
+                Width=5;
+                SourceExpr="Field 7";
+                CaptionClass=GetCaptionClassValue(7);
+                Visible="Field 7Visible" }
+
+    { 1000000027;2;Field  ;
+                Width=5;
+                SourceExpr="Field 8";
+                CaptionClass=GetCaptionClassValue(8);
+                Visible="Field 8Visible" }
+
+    { 1000000029;2;Field  ;
+                Width=5;
+                SourceExpr="Field 9";
+                CaptionClass=GetCaptionClassValue(9);
+                Visible="Field 9Visible" }
+
+    { 1000000031;2;Field  ;
+                Width=5;
+                SourceExpr="Field 10";
+                CaptionClass=GetCaptionClassValue(10);
+                Visible="Field 10Visible" }
+
+    { 1000000033;2;Field  ;
+                Width=5;
+                SourceExpr="Field 11";
+                CaptionClass=GetCaptionClassValue(11);
+                Visible="Field 11Visible" }
+
+    { 1000000035;2;Field  ;
+                Width=5;
+                SourceExpr="Field 12";
+                CaptionClass=GetCaptionClassValue(12);
+                Visible="Field 12Visible" }
+
+    { 1000000037;2;Field  ;
+                Width=5;
+                SourceExpr="Field 13";
+                CaptionClass=GetCaptionClassValue(13);
+                Visible="Field 13Visible" }
+
+    { 1000000039;2;Field  ;
+                Width=5;
+                SourceExpr="Field 14";
+                CaptionClass=GetCaptionClassValue(14);
+                Visible="Field 14Visible" }
+
+    { 1000000041;2;Field  ;
+                Width=5;
+                SourceExpr="Field 15";
+                CaptionClass=GetCaptionClassValue(15);
+                Visible="Field 15Visible" }
+
+    { 1000000043;2;Field  ;
+                Width=5;
+                SourceExpr="Field 16";
+                CaptionClass=GetCaptionClassValue(16);
+                Visible="Field 16Visible" }
+
+    { 1000000045;2;Field  ;
+                Width=5;
+                SourceExpr="Field 17";
+                CaptionClass=GetCaptionClassValue(17);
+                Visible="Field 17Visible" }
+
+    { 1000000047;2;Field  ;
+                Width=5;
+                SourceExpr="Field 18";
+                CaptionClass=GetCaptionClassValue(18);
+                Visible="Field 18Visible" }
+
+    { 1000000049;2;Field  ;
+                Width=5;
+                SourceExpr="Field 19";
+                CaptionClass=GetCaptionClassValue(19);
+                Visible="Field 19Visible" }
+
+    { 1000000051;2;Field  ;
+                Width=5;
+                SourceExpr="Field 20";
+                CaptionClass=GetCaptionClassValue(20);
+                Visible="Field 20Visible" }
+
+    { 1000000011;2;Field  ;
+                Width=10;
+                BlankZero=Yes;
+                SourceExpr="Total Quantity";
+                Visible="Total QuantityVisible" }
+
+  }
+  CODE
+  {
+    VAR
+      AvailMatrixLineShowTemp_GTT@5079200 : TEMPORARY Record 5079313;
+      CWText_G@1000000000 : Text[30];
+      AvailabilityMatrixLineTemp_GTT@1117300006 : TEMPORARY Record 5079313;
+      SizeCaptions_G@1140000 : ARRAY [20] OF Code[30];
+      AvailabilityCalcMgt_GC@1140004 : Codeunit 5079201;
+      "Total QuantityVisible"@19013119 : Boolean INDATASET;
+      "Field 2Visible"@19024234 : Boolean INDATASET;
+      "Field 3Visible"@19013866 : Boolean INDATASET;
+      "Field 4Visible"@19038570 : Boolean INDATASET;
+      "Field 5Visible"@19034282 : Boolean INDATASET;
+      "Field 6Visible"@19009962 : Boolean INDATASET;
+      "Field 7Visible"@19046890 : Boolean INDATASET;
+      "Field 8Visible"@19010026 : Boolean INDATASET;
+      "Field 9Visible"@19005738 : Boolean INDATASET;
+      "Field 10Visible"@19077857 : Boolean INDATASET;
+      "Field 11Visible"@19078942 : Boolean INDATASET;
+      "Field 12Visible"@19044255 : Boolean INDATASET;
+      "Field 13Visible"@19045348 : Boolean INDATASET;
+      "Field 14Visible"@19073501 : Boolean INDATASET;
+      "Field 15Visible"@19074586 : Boolean INDATASET;
+      "Field 16Visible"@19079899 : Boolean INDATASET;
+      "Field 17Visible"@19040992 : Boolean INDATASET;
+      "Field 18Visible"@19047097 : Boolean INDATASET;
+      "Field 19Visible"@19048182 : Boolean INDATASET;
+      "Field 20Visible"@19011105 : Boolean INDATASET;
+
+    PROCEDURE CreateAvailabilityInfo@1117300005(SalesLine_PT@1117300000 : Record 37;VAR AvailabilityMatrixLine_PT@1117300002 : Record 5079313;SizeCode_P@1117300003 : Code[10];CalledFromExtern_P@1117300008 : Boolean;IsEditable_P@1140004 : Boolean);
+    VAR
+      AvailabilityCalcMgt_LC@1117300001 : Codeunit 5079201;
+      RecRef_LTR@1117300004 : RecordRef;
+      FieldRef_LFR@1117300005 : FieldRef;
+      Index_L@1117300006 : Integer;
+      SizeIndex_L@1117300007 : Integer;
+      RecRefShow_LTR@1140000 : RecordRef;
+      DecimalBuffer_L@1140001 : Decimal;
+      DecimalBufferShow_L@1140002 : Decimal;
+      FashionSetup_LT@1140003 : Record 5079200;
+    BEGIN
+      AvailabilityMatrixLineTemp_GTT.RESET;
+      AvailabilityMatrixLineTemp_GTT.DELETEALL;
+
+      AvailabilityCalcMgt_LC.InitCalculation(SalesLine_PT,AvailabilityMatrixLineTemp_GTT,IsEditable_P,SizeCode_P);
+
+      IF CalledFromExtern_P OR (SizeCode_P = '') THEN BEGIN
+        AvailabilityMatrixLine_PT.RESET;
+        AvailabilityMatrixLine_PT.DELETEALL;
+
+        AvailabilityMatrixLineTemp_GTT.RESET;
+        IF AvailabilityMatrixLineTemp_GTT.FIND('-') THEN BEGIN
+          REPEAT
+            AvailabilityMatrixLine_PT.INIT;
+            AvailabilityMatrixLine_PT.TRANSFERFIELDS(AvailabilityMatrixLineTemp_GTT);
+            AvailabilityMatrixLine_PT.INSERT;
+          UNTIL AvailabilityMatrixLineTemp_GTT.NEXT = 0;
+        END;
+      END ELSE BEGIN
+        AvailabilityMatrixLine_PT.RESET;
+        AvailabilityMatrixLine_PT.SETRANGE("Line Type",AvailabilityMatrixLine_PT."Line Type"::Size);
+        IF AvailabilityMatrixLine_PT.FIND('-') THEN BEGIN
+          RecRef_LTR.GETTABLE(AvailabilityMatrixLine_PT);
+          FOR Index_L := AvailabilityMatrixLine_PT.FIELDNO("Field 1") TO AvailabilityMatrixLine_PT.FIELDNO("Field 20") DO BEGIN
+            FieldRef_LFR := RecRef_LTR.FIELD(Index_L);
+            IF FORMAT(FieldRef_LFR.VALUE) = SizeCode_P THEN BEGIN
+              SizeIndex_L := Index_L;
+              Index_L := AvailabilityMatrixLine_PT.FIELDNO("Field 20");
+            END;
+          END;
+
+          AvailabilityMatrixLine_PT.RESET;
+          AvailabilityMatrixLine_PT.FIND('-');
+          REPEAT
+            RecRef_LTR.GETTABLE(AvailabilityMatrixLine_PT);
+            FieldRef_LFR := RecRef_LTR.FIELD(SizeIndex_L);
+
+            AvailabilityMatrixLineTemp_GTT.RESET;
+            AvailabilityMatrixLineTemp_GTT.SETRANGE("Source Type",AvailabilityMatrixLineTemp_GTT."Source Type"::"Sales Order");
+            AvailabilityMatrixLineTemp_GTT.SETRANGE("Source Document Type",AvailabilityMatrixLine_PT."Source Document Type");
+            AvailabilityMatrixLineTemp_GTT.SETRANGE("Source Document No.",AvailabilityMatrixLine_PT."Source Document No.");
+            AvailabilityMatrixLineTemp_GTT.SETRANGE("Item No.",AvailabilityMatrixLine_PT."Item No.");
+            AvailabilityMatrixLineTemp_GTT.SETRANGE(Colour,AvailabilityMatrixLine_PT.Colour);
+            AvailabilityMatrixLineTemp_GTT.SETRANGE("Size Run",AvailabilityMatrixLine_PT."Size Run");
+            AvailabilityMatrixLineTemp_GTT.SETRANGE("Line Type",AvailabilityMatrixLineTemp_GTT."Line Type"::Available);
+            AvailabilityMatrixLineTemp_GTT.SETRANGE("Start Date",AvailabilityMatrixLine_PT."Start Date");
+            IF AvailabilityMatrixLineTemp_GTT.FINDFIRST THEN BEGIN
+              FieldRef_LFR.VALUE(AvailabilityMatrixLineTemp_GTT."Field 1");
+              RecRef_LTR.MODIFY;
+            END ELSE BEGIN
+              IF AvailabilityMatrixLine_PT."Line Type" = AvailabilityMatrixLine_PT."Line Type"::Available THEN BEGIN
+                FieldRef_LFR.VALUE('');
+                RecRef_LTR.MODIFY;
+              END;
+            END;
+          UNTIL AvailabilityMatrixLine_PT.NEXT = 0;
+
+          AvailabilityMatrixLineTemp_GTT.RESET;
+          AvailabilityMatrixLineTemp_GTT.SETRANGE("Line Type",AvailabilityMatrixLineTemp_GTT."Line Type"::Available);
+          IF AvailabilityMatrixLineTemp_GTT.FIND('-') THEN BEGIN
+            REPEAT
+              AvailabilityMatrixLine_PT.RESET;
+              AvailabilityMatrixLine_PT.SETRANGE("Source Type",AvailabilityMatrixLine_PT."Source Type"::"Sales Order");
+              AvailabilityMatrixLine_PT.SETRANGE("Source Document Type",AvailabilityMatrixLineTemp_GTT."Source Document Type");
+              AvailabilityMatrixLine_PT.SETRANGE("Source Document No.",AvailabilityMatrixLineTemp_GTT."Source Document No.");
+              AvailabilityMatrixLine_PT.SETRANGE("Item No.",AvailabilityMatrixLineTemp_GTT."Item No.");
+              AvailabilityMatrixLine_PT.SETRANGE(Colour,AvailabilityMatrixLineTemp_GTT.Colour);
+              AvailabilityMatrixLine_PT.SETRANGE("Size Run",AvailabilityMatrixLineTemp_GTT."Size Run");
+              AvailabilityMatrixLine_PT.SETRANGE("Line Type",AvailabilityMatrixLineTemp_GTT."Line Type");
+              AvailabilityMatrixLine_PT.SETRANGE("Start Date",AvailabilityMatrixLineTemp_GTT."Start Date");
+              IF NOT AvailabilityMatrixLine_PT.FINDFIRST THEN BEGIN
+                AvailabilityMatrixLine_PT.INIT;
+                AvailabilityMatrixLine_PT.TRANSFERFIELDS(AvailabilityMatrixLineTemp_GTT);
+                WHILE NOT AvailabilityMatrixLine_PT.INSERT DO
+                  AvailabilityMatrixLine_PT."Line No." := AvailabilityMatrixLine_PT."Line No." - 1;
+
+                RecRef_LTR.GETTABLE(AvailabilityMatrixLine_PT);
+                FieldRef_LFR := RecRef_LTR.FIELD(SizeIndex_L);
+                FieldRef_LFR.VALUE(AvailabilityMatrixLineTemp_GTT."Field 1");
+                RecRef_LTR.MODIFY;
+
+                AvailabilityCalcMgt_LC.ModifyTempRecord(AvailabilityMatrixLine_PT,FieldRef_LFR);
+
+                AvailabilityMatrixLine_PT."Field 1" := '';
+                AvailabilityMatrixLine_PT.MODIFY;
+              END;
+            UNTIL AvailabilityMatrixLineTemp_GTT.NEXT = 0;
+          END;
+
+          AvailabilityMatrixLineTemp_GTT.RESET;
+          AvailabilityMatrixLineTemp_GTT.DELETEALL;
+
+          AvailabilityMatrixLine_PT.RESET;
+          AvailabilityMatrixLine_PT.FIND('-');
+          REPEAT
+            AvailabilityMatrixLineTemp_GTT.INIT;
+            AvailabilityMatrixLineTemp_GTT.TRANSFERFIELDS(AvailabilityMatrixLine_PT);
+            AvailabilityMatrixLineTemp_GTT.INSERT;
+          UNTIL AvailabilityMatrixLine_PT.NEXT = 0;
+        END;
+      END;
+
+      IF IsEditable_P THEN
+        CreateAdditionalDateLines(AvailabilityMatrixLineTemp_GTT);
+
+      RESET;
+      DELETEALL;
+
+      AvailabilityMatrixLineTemp_GTT.RESET;
+      IF AvailabilityMatrixLineTemp_GTT.FIND('-') THEN BEGIN
+        REPEAT
+          INIT;
+          TRANSFERFIELDS(AvailabilityMatrixLineTemp_GTT);
+          INSERT;
+        UNTIL AvailabilityMatrixLineTemp_GTT.NEXT = 0;
+      END;
+
+      FashionSetup_LT.GET;
+      IF FashionSetup_LT."Cumulative Availability" THEN BEGIN
+        RESET;
+        SETRANGE("Line Type","Line Type"::Available);
+        IF FIND('+') THEN BEGIN
+          REPEAT
+            RecRefShow_LTR.GETTABLE(Rec);
+
+            AvailabilityMatrixLineTemp_GTT.RESET;
+            AvailabilityMatrixLineTemp_GTT.SETRANGE("Line Type",AvailabilityMatrixLineTemp_GTT."Line Type"::Available);
+            AvailabilityMatrixLineTemp_GTT.SETFILTER(Date,'<%1',Date);
+            IF AvailabilityMatrixLineTemp_GTT.FIND('-') THEN BEGIN
+              REPEAT
+                RecRef_LTR.GETTABLE(AvailabilityMatrixLineTemp_GTT);
+
+                FOR Index_L := FIELDNO("Field 1") TO FIELDNO("Field 20")
+                DO BEGIN
+                  IF NOT EVALUATE(DecimalBuffer_L,FORMAT(RecRef_LTR.FIELD(Index_L))) THEN
+                    DecimalBuffer_L := 0;
+                  IF NOT EVALUATE(DecimalBufferShow_L,FORMAT(RecRefShow_LTR.FIELD(Index_L))) THEN
+                    DecimalBufferShow_L := 0;
+
+                  IF DecimalBuffer_L + DecimalBufferShow_L <> 0 THEN BEGIN
+                    FieldRef_LFR := RecRefShow_LTR.FIELD(Index_L);
+                    FieldRef_LFR.VALUE(FORMAT(DecimalBuffer_L + DecimalBufferShow_L));
+                  END;
+                END;
+
+                FieldRef_LFR := RecRefShow_LTR.FIELD(FIELDNO("Total Quantity"));
+                IF NOT EVALUATE(DecimalBufferShow_L,FORMAT(FieldRef_LFR.VALUE)) THEN
+                  DecimalBufferShow_L := 0;
+
+                FieldRef_LFR.VALUE(DecimalBufferShow_L + AvailabilityMatrixLineTemp_GTT."Total Quantity");
+              UNTIL AvailabilityMatrixLineTemp_GTT.NEXT = 0;
+              RecRefShow_LTR.MODIFY;
+            END;
+          UNTIL NEXT(-1) = 0;
+        END;
+      END;
+
+      IF NOT CalledFromExtern_P THEN BEGIN
+        DisplaySizes;
+        CurrPage.UPDATE(FALSE);  // beterna THK 07.07.17 FALSE - kein SaveRecord ausführen
+      END;
+    END;
+
+    PROCEDURE ClearAvailabilityInfo@1117300006();
+    BEGIN
+      AvailabilityMatrixLineTemp_GTT.RESET;
+      AvailabilityMatrixLineTemp_GTT.DELETEALL;
+
+      RESET;
+      DELETEALL;
+
+      CurrPage.UPDATE;
+    END;
+
+    PROCEDURE UpdateSizeCaptions@1117300008(VAR SizeCaptions_P@1117300000 : ARRAY [20] OF Code[30];AvailMatrixLine_PT@1117300003 : Record 5079313);
+    BEGIN
+      CLEAR(SizeCaptions_P);
+      SizeCaptions_P[1] := AvailMatrixLine_PT."Field 1";
+      SizeCaptions_P[2] := AvailMatrixLine_PT."Field 2";
+      SizeCaptions_P[3] := AvailMatrixLine_PT."Field 3";
+      SizeCaptions_P[4] := AvailMatrixLine_PT."Field 4";
+      SizeCaptions_P[5] := AvailMatrixLine_PT."Field 5";
+      SizeCaptions_P[6] := AvailMatrixLine_PT."Field 6";
+      SizeCaptions_P[7] := AvailMatrixLine_PT."Field 7";
+      SizeCaptions_P[8] := AvailMatrixLine_PT."Field 8";
+      SizeCaptions_P[9] := AvailMatrixLine_PT."Field 9";
+      SizeCaptions_P[10] := AvailMatrixLine_PT."Field 10";
+      SizeCaptions_P[11] := AvailMatrixLine_PT."Field 11";
+      SizeCaptions_P[12] := AvailMatrixLine_PT."Field 12";
+      SizeCaptions_P[13] := AvailMatrixLine_PT."Field 13";
+      SizeCaptions_P[14] := AvailMatrixLine_PT."Field 14";
+      SizeCaptions_P[15] := AvailMatrixLine_PT."Field 15";
+      SizeCaptions_P[16] := AvailMatrixLine_PT."Field 16";
+      SizeCaptions_P[17] := AvailMatrixLine_PT."Field 17";
+      SizeCaptions_P[18] := AvailMatrixLine_PT."Field 18";
+      SizeCaptions_P[19] := AvailMatrixLine_PT."Field 19";
+      SizeCaptions_P[20] := AvailMatrixLine_PT."Field 20";
+    END;
+
+    PROCEDURE SetCWText@1140000();
+    VAR
+      Text001_L@1140000 : TextConst 'DEU=KW %1;ENU=CW %1';
+    BEGIN
+      IF Date = 0D THEN
+        CWText_G := ''
+      ELSE
+        CWText_G := STRSUBSTNO(Text001_L,DATE2DWY(Date,2));
+    END;
+
+    PROCEDURE GetGlobalRecords@1140001(VAR AvailabilityMatrixLine_PT@1140001 : Record 5079313;VAR AvailMatrixLineShow_PT@1140000 : Record 5079313);
+    BEGIN
+      AvailabilityMatrixLine_PT.RESET;
+      AvailabilityMatrixLine_PT.DELETEALL;
+
+      AvailMatrixLineShow_PT.RESET;
+      AvailMatrixLineShow_PT.DELETEALL;
+
+      AvailabilityMatrixLineTemp_GTT.RESET;
+      IF AvailabilityMatrixLineTemp_GTT.FIND('-') THEN BEGIN
+        REPEAT
+          AvailabilityMatrixLine_PT.INIT;
+          AvailabilityMatrixLine_PT.TRANSFERFIELDS(AvailabilityMatrixLineTemp_GTT);
+          AvailabilityMatrixLine_PT.INSERT;
+        UNTIL AvailabilityMatrixLineTemp_GTT.NEXT = 0;
+      END;
+
+      RESET;
+      IF FIND('-') THEN BEGIN
+        REPEAT
+          AvailMatrixLineShow_PT.INIT;
+          AvailMatrixLineShow_PT.TRANSFERFIELDS(Rec);
+          AvailMatrixLineShow_PT.INSERT;
+        UNTIL NEXT = 0;
+      END;
+    END;
+
+    PROCEDURE DisplaySizes@1117300016();
+    VAR
+      IntegerBuffer_L@1117300000 : Integer;
+      MatrixMgt_LC@1140000 : Codeunit 5079202;
+      MatrixBufferTemp_LTT@1140001 : TEMPORARY Record 5079202;
+    BEGIN
+      AvailabilityMatrixLineTemp_GTT.RESET;
+      AvailabilityMatrixLineTemp_GTT.SETRANGE("Line Type",AvailabilityMatrixLineTemp_GTT."Line Type"::Size);
+      IF AvailabilityMatrixLineTemp_GTT.FIND('-') THEN BEGIN
+        REPEAT
+          MatrixBufferTemp_LTT.INIT;
+          MatrixBufferTemp_LTT."Entry No." := AvailabilityMatrixLineTemp_GTT."Line No.";
+          MatrixBufferTemp_LTT."Item No." := AvailabilityMatrixLineTemp_GTT."Item No.";
+          MatrixBufferTemp_LTT."Size Run" := AvailabilityMatrixLineTemp_GTT."Size Run";
+          MatrixBufferTemp_LTT.INSERT;
+        UNTIL AvailabilityMatrixLineTemp_GTT.NEXT = 0;
+      END;
+      AvailabilityMatrixLineTemp_GTT.RESET;
+
+      IntegerBuffer_L := MatrixMgt_LC.GetMaxSizeRange(MatrixBufferTemp_LTT);
+
+      "Total QuantityVisible" := IntegerBuffer_L > 1;
+      "Field 2Visible" := IntegerBuffer_L > 1;
+      "Field 3Visible" := IntegerBuffer_L > 2;
+      "Field 4Visible" := IntegerBuffer_L > 3;
+      "Field 5Visible" := IntegerBuffer_L > 4;
+      "Field 6Visible" := IntegerBuffer_L > 5;
+      "Field 7Visible" := IntegerBuffer_L > 6;
+      "Field 8Visible" := IntegerBuffer_L > 7;
+      "Field 9Visible" := IntegerBuffer_L > 8;
+      "Field 10Visible" := IntegerBuffer_L > 9;
+      "Field 11Visible" := IntegerBuffer_L > 10;
+      "Field 12Visible" := IntegerBuffer_L > 11;
+      "Field 13Visible" := IntegerBuffer_L > 12;
+      "Field 14Visible" := IntegerBuffer_L > 13;
+      "Field 15Visible" := IntegerBuffer_L > 14;
+      "Field 16Visible" := IntegerBuffer_L > 15;
+      "Field 17Visible" := IntegerBuffer_L > 16;
+      "Field 18Visible" := IntegerBuffer_L > 17;
+      "Field 19Visible" := IntegerBuffer_L > 18;
+      "Field 20Visible" := IntegerBuffer_L > 19;
+    END;
+
+    PROCEDURE CreateAdditionalDateLines@1140002(VAR AvailMatrixLine_PT@1140000 : Record 5079313);
+    VAR
+      AvailMatrixLineTemp_LTT@1140001 : TEMPORARY Record 5079313;
+      ToDate_L@1140002 : Date;
+      MinDate_L@1140003 : Date;
+      NextDate_L@1140004 : Date;
+      NextLineNo_L@1140005 : Integer;
+      Text001_L@1140006 : TextConst 'DEU=Lieferbar;ENU=May be shipped';
+      Item_LT@1140007 : Record 27;
+      ColoursAssigned_LT@1140008 : Record 5079216;
+      MaxDate_L@1140009 : Date;
+    BEGIN
+      AvailMatrixLine_PT.RESET;
+      AvailMatrixLine_PT.SETRANGE("Line Type",AvailMatrixLine_PT."Line Type"::"To ship");
+      IF AvailMatrixLine_PT.FIND('-') THEN BEGIN
+        REPEAT
+          AvailMatrixLineTemp_LTT.INIT;
+          AvailMatrixLineTemp_LTT.TRANSFERFIELDS(AvailMatrixLine_PT);
+          AvailMatrixLineTemp_LTT.INSERT;
+        UNTIL AvailMatrixLine_PT.NEXT = 0;
+      END;
+
+      AvailMatrixLineTemp_LTT.RESET;
+      IF AvailMatrixLineTemp_LTT.FIND('-') THEN BEGIN
+        MaxDate_L := CALCDATE('<+6M>',AvailMatrixLineTemp_LTT.Date);
+        REPEAT
+          NextLineNo_L := AvailMatrixLineTemp_LTT."Line No." + 1000;
+
+          CreateSpacer(AvailMatrixLine_PT,AvailMatrixLineTemp_LTT,NextLineNo_L);
+
+          AvailMatrixLine_PT.RESET;
+          AvailMatrixLine_PT.SETRANGE("Line Type",AvailMatrixLine_PT."Line Type"::Available);
+          AvailMatrixLine_PT.SETFILTER(Date,'>%1',AvailMatrixLineTemp_LTT.Date);
+          IF AvailMatrixLine_PT.FINDFIRST THEN
+            ToDate_L := AvailMatrixLine_PT.Date
+          ELSE
+            ToDate_L := MaxDate_L;
+
+          MinDate_L := CALCDATE('<-CM + 2M>',AvailMatrixLineTemp_LTT.Date);
+          IF ToDate_L > MinDate_L THEN BEGIN
+            NextDate_L := CALCDATE('<-CM + 1M>',AvailMatrixLineTemp_LTT.Date);
+            REPEAT
+              AvailMatrixLine_PT.INIT;
+              AvailMatrixLine_PT.TRANSFERFIELDS(AvailMatrixLineTemp_LTT);
+              AvailMatrixLine_PT.Date := NextDate_L;
+              AvailMatrixLine_PT."Start Date" := NextDate_L;
+              AvailMatrixLine_PT."End Date" := CALCDATE('<CM>',NextDate_L);
+              AvailMatrixLine_PT."Line No." := NextLineNo_L;
+              NextLineNo_L := NextLineNo_L + 1000;
+              AvailMatrixLine_PT."Additional Date Line" := TRUE;
+              AvailMatrixLine_PT.Text := Text001_L;
+              AvailMatrixLine_PT.INSERT;
+
+              NextDate_L := CALCDATE('<-CM + 1M>',NextDate_L);
+
+            UNTIL NextDate_L >= ToDate_L;
+          END;
+        UNTIL AvailMatrixLineTemp_LTT.NEXT = 0;
+      END ELSE BEGIN
+        AvailMatrixLine_PT.RESET;
+        AvailMatrixLine_PT.SETRANGE("Line Type",AvailMatrixLine_PT."Line Type"::Order);
+        AvailMatrixLine_PT.FINDFIRST;
+
+        AvailMatrixLineTemp_LTT.INIT;
+        AvailMatrixLineTemp_LTT.TRANSFERFIELDS(AvailMatrixLine_PT);
+        AvailMatrixLineTemp_LTT.INSERT;
+
+        NextLineNo_L := AvailMatrixLineTemp_LTT."Line No." + 1000;
+
+        ToDate_L := CALCDATE('<+6M>',AvailMatrixLineTemp_LTT.Date);
+
+        MinDate_L := CALCDATE('<-CM + 2M>',AvailMatrixLineTemp_LTT.Date);
+        IF ToDate_L > MinDate_L THEN BEGIN
+          NextDate_L := CALCDATE('<-CM + 1M>',AvailMatrixLineTemp_LTT.Date);
+          REPEAT
+            AvailMatrixLine_PT.INIT;
+            AvailMatrixLine_PT."Source Type" := AvailMatrixLineTemp_LTT."Source Type";
+            AvailMatrixLine_PT."Source Document Type" := AvailMatrixLineTemp_LTT."Source Document Type";
+            AvailMatrixLine_PT."Source Document No." := AvailMatrixLineTemp_LTT."Source Document No.";
+            AvailMatrixLine_PT."Item No." := AvailMatrixLineTemp_LTT."Item No.";
+            AvailMatrixLine_PT."Size Run" := AvailMatrixLineTemp_LTT."Size Run";
+            AvailMatrixLine_PT.Colour := AvailMatrixLineTemp_LTT.Colour;
+            AvailMatrixLine_PT."Line Type" := AvailMatrixLine_PT."Line Type"::"To ship";
+
+            AvailMatrixLine_PT.Date := NextDate_L;
+            AvailMatrixLine_PT."Start Date" := NextDate_L;
+            AvailMatrixLine_PT."End Date" := CALCDATE('<CM>',NextDate_L);
+            AvailMatrixLine_PT."Line No." := NextLineNo_L;
+            NextLineNo_L := NextLineNo_L + 1000;
+            AvailMatrixLine_PT."Additional Date Line" := TRUE;
+            AvailMatrixLine_PT.Text := Text001_L;
+
+            Item_LT.GET(AvailMatrixLine_PT."Item No.");
+            AvailMatrixLine_PT.Description := Item_LT.Description;
+
+            ColoursAssigned_LT.GET(AvailMatrixLine_PT."Item No.",AvailMatrixLine_PT.Colour);
+            AvailMatrixLine_PT."Description 2" := ColoursAssigned_LT."Colour Description";
+            AvailMatrixLine_PT.INSERT;
+
+            NextDate_L := CALCDATE('<-CM + 1M>',NextDate_L);
+
+          UNTIL NextDate_L >= ToDate_L;
+        END;
+      END;
+    END;
+
+    PROCEDURE CreateSpacer@1140004(VAR AvailMatrixLineWrite_PT@1140000 : Record 5079313;AvailMatrixLine_PT@1140001 : Record 5079313;VAR NextLineNo_P@1140002 : Integer);
+    BEGIN
+      AvailMatrixLineWrite_PT.INIT;
+      AvailMatrixLineWrite_PT."Source Type" := AvailMatrixLine_PT."Source Type";
+      AvailMatrixLineWrite_PT."Source Document Type" := AvailMatrixLine_PT."Source Document Type";
+      AvailMatrixLineWrite_PT."Source Document No." := AvailMatrixLine_PT."Source Document No.";
+      AvailMatrixLineWrite_PT."Item No." := AvailMatrixLine_PT."Item No.";
+      AvailMatrixLineWrite_PT."Size Run" := AvailMatrixLine_PT."Size Run";
+      AvailMatrixLineWrite_PT.Colour := AvailMatrixLine_PT.Colour;
+      AvailMatrixLineWrite_PT."Line Type" := AvailMatrixLineWrite_PT."Line Type"::Spacer;
+
+      AvailMatrixLineWrite_PT."Line No." := NextLineNo_P;
+      NextLineNo_P := NextLineNo_P + 1;
+      AvailMatrixLineWrite_PT."Additional Date Line" := TRUE;
+      AvailMatrixLineWrite_PT.INSERT;
+    END;
+
+    LOCAL PROCEDURE Field1OnFormat@19079265(Text@19011674 : Text[1024]);
+    BEGIN
+      IF "Line Type" = "Line Type"::Available THEN
+        AvailabilityCalcMgt_GC.SetFullAvail(Text);
+    END;
+
+    LOCAL PROCEDURE Field2OnFormat@19045537(Text@19052635 : Text[1024]);
+    BEGIN
+      IF "Line Type" = "Line Type"::Available THEN
+        AvailabilityCalcMgt_GC.SetFullAvail(Text);
+    END;
+
+    LOCAL PROCEDURE Field3OnFormat@19061857(Text@19015887 : Text[1024]);
+    BEGIN
+      IF "Line Type" = "Line Type"::Available THEN
+        AvailabilityCalcMgt_GC.SetFullAvail(Text);
+    END;
+
+    LOCAL PROCEDURE Field4OnFormat@19076065(Text@19009232 : Text[1024]);
+    BEGIN
+      IF "Line Type" = "Line Type"::Available THEN
+        AvailabilityCalcMgt_GC.SetFullAvail(Text);
+    END;
+
+    LOCAL PROCEDURE Field5OnFormat@19073377(Text@19074831 : Text[1024]);
+    BEGIN
+      IF "Line Type" = "Line Type"::Available THEN
+        AvailabilityCalcMgt_GC.SetFullAvail(Text);
+    END;
+
+    LOCAL PROCEDURE Field6OnFormat@19059361(Text@19069145 : Text[1024]);
+    BEGIN
+      IF "Line Type" = "Line Type"::Available THEN
+        AvailabilityCalcMgt_GC.SetFullAvail(Text);
+    END;
+
+    LOCAL PROCEDURE Field7OnFormat@19044257(Text@19018253 : Text[1024]);
+    BEGIN
+      IF "Line Type" = "Line Type"::Available THEN
+        AvailabilityCalcMgt_GC.SetFullAvail(Text);
+    END;
+
+    LOCAL PROCEDURE Field8OnFormat@19045729(Text@19063067 : Text[1024]);
+    BEGIN
+      IF "Line Type" = "Line Type"::Available THEN
+        AvailabilityCalcMgt_GC.SetFullAvail(Text);
+    END;
+
+    LOCAL PROCEDURE Field9OnFormat@19065825(Text@19033238 : Text[1024]);
+    BEGIN
+      IF "Line Type" = "Line Type"::Available THEN
+        AvailabilityCalcMgt_GC.SetFullAvail(Text);
+    END;
+
+    LOCAL PROCEDURE Field10OnFormat@19033607(Text@19045937 : Text[1024]);
+    BEGIN
+      IF "Line Type" = "Line Type"::Available THEN
+        AvailabilityCalcMgt_GC.SetFullAvail(Text);
+    END;
+
+    LOCAL PROCEDURE Field11OnFormat@19046474(Text@19013444 : Text[1024]);
+    BEGIN
+      IF "Line Type" = "Line Type"::Available THEN
+        AvailabilityCalcMgt_GC.SetFullAvail(Text);
+    END;
+
+    LOCAL PROCEDURE Field12OnFormat@19074661(Text@19069503 : Text[1024]);
+    BEGIN
+      IF "Line Type" = "Line Type"::Available THEN
+        AvailabilityCalcMgt_GC.SetFullAvail(Text);
+    END;
+
+    LOCAL PROCEDURE Field13OnFormat@19077888(Text@19073210 : Text[1024]);
+    BEGIN
+      IF "Line Type" = "Line Type"::Available THEN
+        AvailabilityCalcMgt_GC.SetFullAvail(Text);
+    END;
+
+    LOCAL PROCEDURE Field14OnFormat@19004187(Text@19066165 : Text[1024]);
+    BEGIN
+      IF "Line Type" = "Line Type"::Available THEN
+        AvailabilityCalcMgt_GC.SetFullAvail(Text);
+    END;
+
+    LOCAL PROCEDURE Field15OnFormat@19036334(Text@19064760 : Text[1024]);
+    BEGIN
+      IF "Line Type" = "Line Type"::Available THEN
+        AvailabilityCalcMgt_GC.SetFullAvail(Text);
+    END;
+
+    LOCAL PROCEDURE Field16OnFormat@19061449(Text@19030915 : Text[1024]);
+    BEGIN
+      IF "Line Type" = "Line Type"::Available THEN
+        AvailabilityCalcMgt_GC.SetFullAvail(Text);
+    END;
+
+    LOCAL PROCEDURE Field17OnFormat@19067748(Text@19016510 : Text[1024]);
+    BEGIN
+      IF "Line Type" = "Line Type"::Available THEN
+        AvailabilityCalcMgt_GC.SetFullAvail(Text);
+    END;
+
+    LOCAL PROCEDURE Field18OnFormat@19033039(Text@19005737 : Text[1024]);
+    BEGIN
+      IF "Line Type" = "Line Type"::Available THEN
+        AvailabilityCalcMgt_GC.SetFullAvail(Text);
+    END;
+
+    LOCAL PROCEDURE Field19OnFormat@19056274(Text@19072060 : Text[1024]);
+    BEGIN
+      IF "Line Type" = "Line Type"::Available THEN
+        AvailabilityCalcMgt_GC.SetFullAvail(Text);
+    END;
+
+    LOCAL PROCEDURE Field20OnFormat@19008647(Text@19013683 : Text[1024]);
+    BEGIN
+      IF "Line Type" = "Line Type"::Available THEN
+        AvailabilityCalcMgt_GC.SetFullAvail(Text);
+    END;
+
+    LOCAL PROCEDURE TotalQuantityOnFormat@19013623(Text@19013606 : Text[1024]);
+    BEGIN
+      IF "Line Type" = "Line Type"::Available THEN
+        AvailabilityCalcMgt_GC.SetFullAvail(Text);
+    END;
+
+    LOCAL PROCEDURE GetCaptionClassValue@19066725(FieldNo_P@50000 : Integer) : Text;
+    BEGIN
+      // BEDAV USC 08.02.2013
+      IF SizeCaptions_G[FieldNo_P] = '' THEN
+        EXIT(' ')
+      ELSE
+        EXIT(SizeCaptions_G[FieldNo_P]);
+    END;
+
+    LOCAL PROCEDURE GetDataCaptionExpr@50005() : Text;
+    BEGIN
+      EXIT("Size Run" + ' ' + Colour);
+    END;
+
+    BEGIN
+    {
+      BEDAV CLI 31.03.16 Breite für das Feld "Text" geändert (55 -> 25)
+      beterna DAN 11.05.17 #811 Umstellung auf echte temporäre Page + Optimierung
+      beterna THK 07.07.17 - #869: kein SaveRecord bei Update
+    }
+    END.
+  }
+}
+

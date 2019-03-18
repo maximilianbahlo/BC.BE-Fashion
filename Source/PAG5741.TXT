@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=19.02.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW110.00,FN10.03;
   }
   PROPERTIES
   {
@@ -49,6 +49,16 @@
                       OnAction=BEGIN
                                  FIND;
                                  ShowReservation;
+                               END;
+                                }
+      { 5079203 ;2   ;Action    ;
+                      ShortCutKey=Alt+F7;
+                      CaptionML=[DEU=Matrixerfassung;
+                                 ENU=Matrix Input];
+                      Description=FN;
+                      Image=CalculateLines;
+                      OnAction=BEGIN
+                                 CallTransferLineMatrix_FN;   // Fashion
                                END;
                                 }
       { 1907935204;1 ;ActionGroup;
@@ -110,7 +120,7 @@
                                  ENU=View or edit dimensions, such as area, project, or department, that you can assign to sales and purchase documents to distribute costs and analyze transaction history.];
                       Image=Dimensions;
                       OnAction=BEGIN
-                                 ShowDimensions;
+                                 ShowReclasDimensions_FN; //BEDAV HW 30.10.15 statt ShowDimensions;
                                END;
                                 }
       { 1900295404;2 ;ActionGroup;
@@ -133,6 +143,14 @@
                                  OpenItemTrackingLines(1);
                                END;
                                 }
+      { 5079201 ;2   ;Action    ;
+                      CaptionML=[DEU=IDNR-Reservierungsposten;
+                                 ENU=Ident &Reservation Entries];
+                      Description=FN;
+                      OnAction=BEGIN
+                                 ShowIDNREntries_FN;   // Fashion
+                               END;
+                                }
     }
   }
   CONTROLS
@@ -147,6 +165,10 @@
                 ToolTipML=[DEU=Gibt die Nummer des Artikels an, der umgelagert werden soll.;
                            ENU=Specifies the number of the item that will be transferred.];
                 SourceExpr="Item No." }
+
+    { 5079209;2;Field     ;
+                SourceExpr="Item No. 2";
+                Visible=FALSE }
 
     { 24  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt einen Variantencode für den Artikel an.;
@@ -164,6 +186,22 @@
                 ToolTipML=[DEU=Gibt eine Beschreibung des Postens an.;
                            ENU=Specifies a description of the entry.];
                 SourceExpr=Description }
+
+    { 5079200;2;Field     ;
+                SourceExpr="Ident Numbers Type";
+                Visible=FALSE }
+
+    { 5079206;2;Field     ;
+                SourceExpr=Colour }
+
+    { 5079202;2;Field     ;
+                SourceExpr="Size Run" }
+
+    { 5079204;2;Field     ;
+                SourceExpr=Size }
+
+    { 5079208;2;Field     ;
+                SourceExpr="EAN-Code" }
 
     { 42  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Lagerplatzcode an, von dem aus die Artikel umgelagert werden sollen.;
@@ -187,24 +225,28 @@
                 ToolTipML=[DEU=Gibt die reservierte Menge des Artikels am "Umlag. nach Lagerort" an.;
                            ENU=Specifies the quantity of the item reserved at the transfer-to location.];
                 BlankZero=Yes;
-                SourceExpr="Reserved Quantity Inbnd." }
+                SourceExpr="Reserved Quantity Inbnd.";
+                Visible=FALSE }
 
     { 46  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt an, wie viele Einheiten im gelieferten Umlagerungsauftrag reserviert sind.;
                            ENU=Specifies how many units on the shipped transfer order are reserved.];
                 BlankZero=Yes;
-                SourceExpr="Reserved Quantity Shipped" }
+                SourceExpr="Reserved Quantity Shipped";
+                Visible=FALSE }
 
     { 40  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die reservierte Menge des Artikels am "Umlag. von Lagerort" an.;
                            ENU=Specifies the quantity of the item reserved at the transfer-from location.];
                 BlankZero=Yes;
-                SourceExpr="Reserved Quantity Outbnd." }
+                SourceExpr="Reserved Quantity Outbnd.";
+                Visible=FALSE }
 
     { 22  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Einheitencode der Artikel an, die Sie umlagern.;
                            ENU=Specifies the unit of measure code of the items you are transferring.];
-                SourceExpr="Unit of Measure Code" }
+                SourceExpr="Unit of Measure Code";
+                Visible=FALSE }
 
     { 8   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Maßeinheitencode des Artikels an.;
@@ -261,12 +303,22 @@
     { 30  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt das Warenausgangsdatum des Umlagerungsauftrags an.;
                            ENU=Specifies the shipment date of the transfer order.];
-                SourceExpr="Shipment Date" }
+                SourceExpr="Shipment Date";
+                Visible=FALSE }
 
     { 32  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt das Datum an, an dem Sie die Artikel der Zeile am Lagerort von "Umlag. nach Lagerort" erwarten.;
                            ENU=Specifies the date that you expect the transfer-to location to receive the items on this line.];
-                SourceExpr="Receipt Date" }
+                SourceExpr="Receipt Date";
+                Visible=FALSE }
+
+    { 5079205;2;Field     ;
+                SourceExpr="New Gross Sales Price (LCY)";
+                Editable=false }
+
+    { 5079207;2;Field     ;
+                SourceExpr="Tran. Gross Sales Price (LCY)";
+                Editable=false }
 
     { 34  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Code für den Zusteller an, den Sie beauftragen, die Artikel dieser Umlagerungszeile auszuliefern.;
@@ -313,6 +365,13 @@
                            ENU=Specifies the dimension value code for the dimension that has been chosen as Global Dimension 2.];
                 SourceExpr="Shortcut Dimension 2 Code";
                 Visible=FALSE }
+
+    { 5079210;2;Field     ;
+                ToolTipML=[DEU=Gibt den Dimensionswertcode für die Dimension an, die als Globale Dimension 2 ausgewählt wurde.;
+                           ENU=Specifies the dimension value code for the dimension that has been chosen as Global Dimension 2.];
+                SourceExpr="Is Innercompany Posting";
+                Visible=FALSE;
+                Editable=FALSE }
 
     { 300 ;2   ;Field     ;
                 SourceExpr=ShortcutDimCode[3];
@@ -398,7 +457,46 @@
       CurrPage.UPDATE(SetSaveRecord);
     END;
 
+    PROCEDURE "###Fashion###"@5079200();
     BEGIN
+    END;
+
+    PROCEDURE ShowIDNREntries_FN@5079201();
+    VAR
+      ReservationEntry_LT@5079200 : Record 337;
+    BEGIN
+      // Fashion...
+      ReservationEntry_LT.SETFILTER("Source Type",'= %1',DATABASE::"Transfer Line");
+      ReservationEntry_LT.SETFILTER("Source ID","Document No.");
+      ReservationEntry_LT.SETRANGE("Source Ref. No.","Line No.");
+      ReservationEntry_LT.SETRANGE("Reservation Status",ReservationEntry_LT."Reservation Status"::Surplus);
+      PAGE.RUNMODAL(PAGE::"Ident No. Reservation Entries",ReservationEntry_LT);
+      // ...Fashion
+    END;
+
+    PROCEDURE CallTransferLineMatrix_FN@5079202();
+    VAR
+      TransferLineMatrix_LP@5079200 : Page 5079368;
+    BEGIN
+      // Fashion...
+      TransferLineMatrix_LP.SetTransferLine(Rec);
+      TransferLineMatrix_LP.RUNMODAL;
+      // ...Fashion
+    END;
+
+    PROCEDURE FindLastRecord_FN@5079203();
+    BEGIN
+      // Fashion...
+      CurrPage.SAVERECORD;
+      IF FINDLAST THEN;
+      CurrPage.UPDATE(FALSE);
+      // ...Fashion
+    END;
+
+    BEGIN
+    {
+      BEDAV HW 30.10.15 Anp. Action Dimension - ShowReclasDimensions_FN (ID 534)
+    }
     END.
   }
 }

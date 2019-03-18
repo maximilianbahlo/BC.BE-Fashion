@@ -4,7 +4,7 @@
   {
     Date=23.02.17;
     Time=12:00:00;
-    Version List=NAVW110.00.00.15601;
+    Version List=NAVW110.00.00.15601,OPP10.00;
   }
   PROPERTIES
   {
@@ -499,6 +499,30 @@
                                                               ENU=Expected Finishing Date] }
     { 7001;   ;Allow Line Disc.    ;Boolean       ;CaptionML=[DEU=Zeilenrabatt zulassen;
                                                               ENU=Allow Line Disc.] }
+    { 5157894;;Payment Bank Code   ;Code10        ;TableRelation="Customer Bank Account".Code WHERE (Customer No.=FIELD(Bill-to Customer No.),
+                                                                                                     Inserted by Bank Import=CONST(No));
+                                                   OnValidate=BEGIN
+                                                                // gbedv OPP -------------------------------------------------- BEGIN
+                                                                "Mandate ID" := '';
+                                                                // gbedv OPP -------------------------------------------------- END
+                                                              END;
+
+                                                   CaptionML=[DEU=Bankkonto Zahlung;
+                                                              ENU=Payment Bank Code];
+                                                   Description=PMT }
+    { 5157895;;Mandate ID          ;Code35        ;TableRelation="Bank Account Mandate"."Mandate ID" WHERE (Account Type=CONST(Customer),
+                                                                                                            Account No.=FIELD(Bill-to Customer No.));
+                                                   OnValidate=VAR
+                                                                PmtTools@5157802 : Codeunit 5157892;
+                                                              BEGIN
+                                                                // gbedv OPP -------------------------------------------------- BEGIN
+                                                                PmtTools.ValidateMandate("Mandate ID","Posting Date",0,"Payment Bank Code");
+                                                                // gbedv OPP -------------------------------------------------- END
+                                                              END;
+
+                                                   CaptionML=[DEU=Mandatsreferenz;
+                                                              ENU=Mandate ID];
+                                                   Description=PMT }
   }
   KEYS
   {
@@ -606,6 +630,16 @@
     END;
 
     BEGIN
+    {
+      -----------------------------------------------------
+      (c) gbedv, OPplus, All rights reserved
+
+      No.  Date       changed
+      -----------------------------------------------------
+      OPP  01.05.13   OPplus Modules
+                      - New Fields added
+      -----------------------------------------------------
+    }
     END.
   }
 }

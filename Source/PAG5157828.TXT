@@ -1,0 +1,156 @@
+﻿OBJECT Page 5157828 CSV Port Field Card
+{
+  OBJECT-PROPERTIES
+  {
+    Date=24.11.16;
+    Time=12:00:00;
+    Version List=OPP10.00;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=CSV Port Zeile;
+               ENU=CSV Port Line];
+    InsertAllowed=No;
+    DeleteAllowed=No;
+    SourceTable=Table5157806;
+    DataCaptionExpr=FieldString;
+    OnInit=BEGIN
+             CurrPage.LOOKUPMODE := TRUE;
+           END;
+
+    OnAfterGetRecord=BEGIN
+                       IF "Field No." < 1 THEN
+                         FieldString := ''
+                       ELSE BEGIN
+                         FieldString := "Field Name" + ': ' + FieldType + ', ' + FORMAT(Colwidth);
+                         IF FieldClass <> 'Normal' THEN
+                           FieldString += ' (Flowfield)';
+                       END;
+                     END;
+
+  }
+  CONTROLS
+  {
+    { 1900000001;0;Container;
+                ContainerType=ContentArea }
+
+    { 5157802;1;Group     ;
+                CaptionML=[DEU=Allgemein;
+                           ENU=General] }
+
+    { 5157805;2;Field     ;
+                SourceExpr=LeftDrop }
+
+    { 5157803;2;Field     ;
+                SourceExpr=RightDrop }
+
+    { 5157804;2;Field     ;
+                SourceExpr=ContentLength }
+
+    { 5157817;2;Field     ;
+                SourceExpr=Formatstring }
+
+    { 5157813;2;Field     ;
+                SourceExpr="Text before" }
+
+    { 5157821;2;Field     ;
+                CaptionML=[DEU=Leerstelle vorher;
+                           ENU=Space before];
+                SourceExpr="Space before Field" }
+
+    { 5157808;2;Field     ;
+                SourceExpr="Text after" }
+
+    { 5157809;2;Field     ;
+                CaptionML=[DEU=Leerstelle nachher;
+                           ENU=Space after];
+                SourceExpr="Space after Field" }
+
+    { 5157814;2;Field     ;
+                SourceExpr=Padding }
+
+    { 5157810;2;Field     ;
+                SourceExpr=PadChar }
+
+    { 5157831;2;Field     ;
+                SourceExpr=TextCase }
+
+    { 5157822;2;Field     ;
+                SourceExpr=Amounts }
+
+    { 5157818;2;Field     ;
+                SourceExpr="Inc/Dec" }
+
+    { 5157816;2;Field     ;
+                SourceExpr=Factor }
+
+    { 5157820;2;Field     ;
+                SourceExpr=Colwidth }
+
+    { 5157807;2;Field     ;
+                SourceExpr=StartPos }
+
+    { 5157811;2;Field     ;
+                SourceExpr=EndPos }
+
+    { 5157806;2;Field     ;
+                SourceExpr=SkipTrigger }
+
+    { 5157812;2;Field     ;
+                SourceExpr="Processing Only" }
+
+    { 5157819;2;Field     ;
+                SourceExpr="Auto Increment" }
+
+    { 5157823;2;Field     ;
+                SourceExpr="Increment Value" }
+
+    { 5157815;2;Field     ;
+                SourceExpr=Fieldlinking }
+
+    { 5157824;2;Field     ;
+                SourceExpr="Formula included" }
+
+    { 5157825;2;Field     ;
+                SourceExpr=ValidatePosition }
+
+    { 5157826;2;Field     ;
+                SourceExpr=CustomProcID }
+
+    { 5157827;2;Field     ;
+                SourceExpr="Ext. Mapping" }
+
+    { 1900000007;0;Container;
+                ContainerType=FactBoxArea }
+
+    { 1900383207;1;Part   ;
+                Visible=FALSE;
+                PartType=System;
+                SystemPartID=RecordLinks }
+
+    { 1905767507;1;Part   ;
+                Visible=FALSE;
+                PartType=System;
+                SystemPartID=Notes }
+
+  }
+  CODE
+  {
+    VAR
+      FieldString@5157802 : Text[100];
+
+    BEGIN
+    {
+      -----------------------------------------------------
+      (c) gbedv, OPplus, All rights reserved
+
+      No.  Date       changed
+      -----------------------------------------------------
+      EA   01.11.08   Extended Application
+                      - Object created
+      -----------------------------------------------------
+    }
+    END.
+  }
+}
+

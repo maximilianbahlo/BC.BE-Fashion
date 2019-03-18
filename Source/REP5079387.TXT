@@ -1,0 +1,53 @@
+﻿OBJECT Report 5079387 FREE REPORT 7
+{
+  OBJECT-PROPERTIES
+  {
+    Date=15.12.13;
+    Time=12:00:00;
+    Version List=FN FREI;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Errichte Sollmengenzeilen;
+               ENU=NOS Proposal Create];
+    ProcessingOnly=Yes;
+  }
+  DATASET
+  {
+    { 1722;    ;DataItem;                    ;
+               DataItemTable=Table5079374;
+               OnAfterGetRecord=VAR
+                                  KeepInStock_LT@1117300000 : Record 5079395;
+                                  VarCode_L@1117300001 : Code[10];
+                                  LotQtyLineRef_LTR@1117300003 : RecordRef;
+                                  LotQtyLineFieldRef_L@1117300002 : FieldRef;
+                                  QtyCode_L@1117300004 : Code[10];
+                                BEGIN
+                                END;
+
+               ReqFilterFields=No. }
+
+  }
+  REQUESTPAGE
+  {
+    PROPERTIES
+    {
+    }
+    CONTROLS
+    {
+    }
+  }
+  LABELS
+  {
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+  RDLDATA
+  {
+  }
+}
+

@@ -1,0 +1,205 @@
+﻿OBJECT Table 5053502 POS Form Table Info
+{
+  OBJECT-PROPERTIES
+  {
+    Date=02.08.17;
+    Time=12:00:00;
+    Version List=BE.POS 10.00 SIL;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=POS Form Table Info;
+               ENU=POS Form Table Info;
+               ESP=POS Form Table Info;
+               FRA=POS Form Table Info;
+               ITA=POS Form Table Info;
+               DES=POS Form Table Info;
+               DEA=POS Form Table Info];
+  }
+  FIELDS
+  {
+    { 1   ;   ;Location            ;Code10        ;TableRelation=Location;
+                                                   CaptionML=[DEU=Lagerort;
+                                                              ENU=Location;
+                                                              ESP=Ubicación;
+                                                              FRA=Site;
+                                                              ITA=Ubicazione;
+                                                              DES=Lagerort;
+                                                              DEA=Lagerort] }
+    { 2   ;   ;POS                 ;Code10        ;CaptionML=[DEU=Kasse;
+                                                              ENU=POS;
+                                                              ESP=TPV;
+                                                              FRA=Caisse;
+                                                              ITA=POS;
+                                                              DES=Kasse;
+                                                              DEA=Kasse] }
+    { 3   ;   ;Process No.         ;Integer       ;CaptionML=[DEU=VorgangsNr.;
+                                                              ENU=Process No.;
+                                                              ESP=Nº proceso;
+                                                              FRA=Nº processus;
+                                                              ITA=Num. processo;
+                                                              DES=VorgangsNr.;
+                                                              DEA=VorgangsNr.] }
+    { 4   ;   ;Receipt No.         ;Integer       ;OnValidate=VAR
+                                                                Receipt_LT@1117300000 : Record 5053252;
+                                                                POSCountingHeader_LT@1117300001 : Record 5053283;
+                                                              BEGIN
+                                                              END;
+
+                                                   CaptionML=[DEU=Bonnummer;
+                                                              ENU=Receipt No.;
+                                                              ESP=Nº recibo;
+                                                              FRA=Nº bon;
+                                                              ITA=Num. scontrino;
+                                                              DES=Bonnummer;
+                                                              DEA=Bonnummer] }
+    { 5   ;   ;Receipt Line No.    ;Integer       ;CaptionML=[DEU=Bonzeilennr.;
+                                                              ENU=Receipt Line No.;
+                                                              ESP=Nº línea recibo;
+                                                              FRA=Nº ligne bon;
+                                                              ITA=Num. riga scontrino;
+                                                              DES=Bonzeilennr.;
+                                                              DEA=Bonzeilennr.] }
+    { 6   ;   ;Receipt Roll Line No.;Integer      ;CaptionML=[DEU="Bonrollenzeilennr. ";
+                                                              ENU=Receipt Roll Line No.;
+                                                              ESP=Nº línea traspaso recibo;
+                                                              FRA=Nº ligne rouleau de caisse;
+                                                              ITA=Num. riga rotolo scontrino;
+                                                              DES="Bonrollenzeilennr. ";
+                                                              DEA="Bonrollenzeilennr. "] }
+    { 7   ;   ;Entry No.           ;Integer       ;CaptionML=[DEU=Postennummer;
+                                                              ENU=Entry No.;
+                                                              ESP=Nº entrada;
+                                                              FRA=Nº compta.;
+                                                              ITA=Num. voce;
+                                                              DES=Postennummer;
+                                                              DEA=Postennummer] }
+    { 8   ;   ;Next Entry No.      ;Integer       ;CaptionML=[DEU=Nächste Postennr.;
+                                                              ENU=Next Entry No.;
+                                                              ESP=Nº entrada siguiente;
+                                                              FRA=Nº compta. suivant;
+                                                              ITA=Num. prossima voce;
+                                                              DES=Nächste Postennr.;
+                                                              DEA=Nächste Postennr.] }
+    { 300 ;   ;POS Start           ;Boolean       ;CaptionML=[DEU=KassenStartErledigt;
+                                                              ENU=POS Start;
+                                                              ESP=Inicio TPV;
+                                                              FRA=Ouverture caisse;
+                                                              ITA=Apertura POS;
+                                                              DES=KassenStartErledigt;
+                                                              DEA=KassenStartErledigt] }
+    { 301 ;   ;Receipt Start       ;Boolean       ;CaptionML=[DEU=BonStartErledigt;
+                                                              ENU=Receipt Start;
+                                                              ESP=Inicio recibo;
+                                                              FRA=Ouverture bon;
+                                                              ITA=Avvio scontrino;
+                                                              DES=BonStartErledigt;
+                                                              DEA=BonStartErledigt] }
+    { 302 ;   ;Page Close          ;Boolean       ;CaptionML=[DEU=Page Close;
+                                                              ENU=Page Close;
+                                                              ESP=Page Close;
+                                                              FRA=Page Close;
+                                                              ITA=Page Close;
+                                                              DES=Page Close;
+                                                              DEA=Page Close] }
+    { 303 ;   ;Function Button on  ;Boolean       ;CaptionML=[DEU=Funktionbutton ein;
+                                                              ENU=Function Button on;
+                                                              ESP=Función botón activa;
+                                                              FRA=Touche fonction activée;
+                                                              ITA=Pulsante funzione su;
+                                                              DES=Funktionbutton ein;
+                                                              DEA=Funktionbutton ein] }
+    { 400 ;   ;Show Search List    ;Boolean       ;CaptionML=[DEU=Zeige Suchliste;
+                                                              ENU=Show Search List;
+                                                              ESP=Mostrar lista de búsqueda;
+                                                              FRA=Afficher liste recherche;
+                                                              ITA=Mostrare elenco ricerche;
+                                                              DES=Zeige Suchliste;
+                                                              DEA=Zeige Suchliste] }
+    { 401 ;   ;Search List Type    ;Option        ;CaptionML=[DEU=Suchlistenart;
+                                                              ENU=Search List Type;
+                                                              ESP=Buscar tipo de lista;
+                                                              FRA=Type liste recherche;
+                                                              ITA=Tipo elenco ricerche;
+                                                              DES=Suchlistenart;
+                                                              DEA=Suchlistenart];
+                                                   OptionCaptionML=[DEU=Artikel,Kunde,Verkäufer,Zahlungsmittel,Serviceleistungen,GutscheineFrei,Lagerort,Kassenbuchkonten,Kontakt,RabattgründeVkNeu,Mitarbeiter,Artikelvariante,RabattgründeNachlass,RabattgründeRabatt,Debitorenposten,Artikelposten,GutscheineVerkauft,CrossSelling,Stückelung,ZAMIStückelung,DemoskopischeAbfragen,Bon,ItemCrossReference,SuperVisor,Auswahlbon,Bonstorno,Aktionen,Kassensturz,Bonretoure,ZweiteWahl,Mitarbeiterauswahl,Sammelkauf,Paketsuche,Kundenkartenbericht,Artikelbestand,Wechselgeldbestand;
+                                                                    ENU="Item,Customer,Salesperson,Tender,Services,VoucherFree,Location,CashBookAccount,Contact,DiscountReasonsNewPrice,Employee,Item Variant,DiscountReasonsReduce,DiscountReasonsDiscount,CustomerLedgerEntry,ItemLedgerEntry,VoucherSaled,CrossSelling,Denomination,TenderDenomination,DemoscopicQueries,Receipt,ItemCrossReference,SuperVisor,ReceiptSelection,ReceiptReversal,Campain,CashCounting,ReceiptReturn,SecondQuality,EmployeeSelection,CollectiveSale,PackageSearch,CustCardReport,ItemInventory,ChangeWithDrawal  ";
+                                                                    ESP=Artículos, clientes, proveedores, dinero en efectivo, servicios, cupones gratis, almacenamiento, cuentas de libro de caja, el contacto RabattgründeVkNeu, empleados, versión del producto, Descuento Razones descuento, motivos de descuento de descuento, los artículos cliente, artículos artículos, cupones vendidos, venta cruzada, denominación, ZAMIStückelung, DemoskopischeAbfragen, Bon, ItemCrossReference, supervisor, Auswahlbon;
+                                                                    FRA=Articles, clients, fournisseurs, trésorerie, services, des coupons gratuits, le stockage, les comptes de livre de caisse, contactez RabattgründeVkNeu, les employés, la version du produit, Raisons prix discount, motifs prix discount, articles de clients, les objets d'articles, des coupons vendus, la vente croisée, la dénomination, ZAMIStückelung, DemoskopischeAbfragen, Bon, ItemCrossReference, superviseure, Auswahlbon;
+                                                                    ITA=Gli articoli, cliente, fornitore, contanti, servizi, buoni liberi, lo stoccaggio, i conti libro di cassa, il contatto RabattgründeVkNeu, dipendenti, versione del prodotto, sconto Ragioni di sconto, motivi di sconto di sconto, articoli cliente, elementi articoli, tagliandi venduti, cross selling, denominazione, ZAMIStückelung, DemoskopischeAbfragen, Bon, ItemCrossReference, supervisore, Auswahlbon;
+                                                                    DES=Artikel,Kunde,Verkäufer,Zahlungsmittel,Serviceleistungen,GutscheineFrei,Lagerort,Kassenbuchkonten,Kontakt,RabattgründeVkNeu,Mitarbeiter,Artikelvariante,RabattgründeNachlass,RabattgründeRabatt,Debitorenposten,Artikelposten,GutscheineVerkauft,CrossSelling,Stückelung,ZAMIStückelung,DemoskopischeAbfragen,Bon,ItemCrossReference,SuperVisor,Auswahlbon,Bonstorno,Aktionen,Kassensturz,Bonretoure,ZweiteWahl,Mitarbeiterauswahl,Sammelkauf,Paketsuche,Kundenkartenbericht,Artikelbestand,Wechselgeldbestand;
+                                                                    DEA=Artikel,Kunde,Verkäufer,Zahlungsmittel,Serviceleistungen,GutscheineFrei,Lagerort,Kassenbuchkonten,Kontakt,RabattgründeVkNeu,Mitarbeiter,Artikelvariante,RabattgründeNachlass,RabattgründeRabatt,Debitorenposten,Artikelposten,GutscheineVerkauft,CrossSelling,Stückelung,ZAMIStückelung,DemoskopischeAbfragen,Bon,ItemCrossReference,SuperVisor,Auswahlbon,Bonstorno,Aktionen,Kassensturz,Bonretoure,ZweiteWahl,Mitarbeiterauswahl,Sammelkauf,Paketsuche,Kundenkartenbericht,Artikelbestand,Wechselgeldbestand];
+                                                   OptionString=0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37 }
+    { 402 ;   ;Prefilter Search    ;Boolean       ;CaptionML=[DEU=Vorfiltersuche;
+                                                              ENU=Prefilter Search;
+                                                              ESP=Búsqueda prefiltro;
+                                                              FRA=Recherche prefiltre;
+                                                              ITA=Ricerca prefiltro;
+                                                              DES=Vorfiltersuche;
+                                                              DEA=Vorfiltersuche] }
+    { 403 ;   ;Filter              ;Text50        ;CaptionML=[DEU=Filter;
+                                                              ENU=Filter;
+                                                              ESP=Filter;
+                                                              FRA=Filter;
+                                                              ITA=Filter;
+                                                              DES=Filter;
+                                                              DEA=Filter] }
+    { 404 ;   ;Set Break           ;Boolean       ;CaptionML=[DEU=Pause setzen;
+                                                              ENU=Set Break;
+                                                              ESP=Fijar salto;
+                                                              FRA=Définir pause;
+                                                              ITA=Impostare pausa;
+                                                              DES=Pause setzen;
+                                                              DEA=Pause setzen] }
+    { 405 ;   ;Number of parked receipts;Integer  ;CaptionML=[DEU=Anzahl geparkter Bons;
+                                                              ENU=Number of parked receipts;
+                                                              ESP=Número de recibos aparcados;
+                                                              FRA=Nombre de bons en attente;
+                                                              ITA=Numero di scontrini sospesi;
+                                                              DES=Anzahl geparkter Bons;
+                                                              DEA=Anzahl geparkter Bons] }
+    { 406 ;   ;Show Change Icon    ;Boolean       ;CaptionML=[DEU=Zeige Rückgeldbild;
+                                                              ENU=Show Change Icon;
+                                                              ESP=Mostrar icono cambio;
+                                                              FRA=Afficher image monnaie;
+                                                              ITA=Mostrare modifica resto;
+                                                              DES=Zeige Rückgeldbild;
+                                                              DEA=Zeige Rückgeldbild] }
+    { 407 ;   ;Manual Search       ;Boolean       ;CaptionML=[DEU="Manuelle Suche ";
+                                                              ENU=Manual Search;
+                                                              ESP=búsqueda manual;
+                                                              FRA=recherche manuelle;
+                                                              ITA=ricerca manuale;
+                                                              DES="Manuelle Suche ";
+                                                              DEA="Manuelle Suche "] }
+    { 30000;  ;Receipt ID          ;Code20        ;CaptionML=[DEU=Bon ID;
+                                                              ENU=Receipt ID;
+                                                              ESP=ID recibo;
+                                                              FRA=ID bon;
+                                                              ITA=ID scontrino;
+                                                              DES=Bon ID;
+                                                              DEA=Bon ID] }
+    { 30001;  ;Print Receipt ID    ;Boolean       ;CaptionML=[DEU=Drucke Bon ID;
+                                                              ENU=Print Receipt ID;
+                                                              ESP=Imprimir ID recibo;
+                                                              FRA=Imprimer ID bon;
+                                                              ITA=Stampare ID scontrino;
+                                                              DES=Drucke Bon ID;
+                                                              DEA=Drucke Bon ID] }
+  }
+  KEYS
+  {
+    {    ;Location,POS                            ;Clustered=Yes }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+}
+

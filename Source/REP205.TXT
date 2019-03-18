@@ -4,7 +4,7 @@
   {
     Date=24.08.17;
     Time=12:00:00;
-    Version List=NAVW110.00.00.18197,NAVDACH10.00.00.18197;
+    Version List=NAVW110.00.00.18197,NAVDACH10.00.00.18197,FN7.00;
   }
   PROPERTIES
   {
@@ -60,7 +60,7 @@
                                     IF CurrReport.USEREQUESTPAGE AND ArchiveDocument OR
                                        NOT CurrReport.USEREQUESTPAGE AND SalesSetup."Arch. Orders and Ret. Orders"
                                     THEN
-                                      ArchiveManagement.StoreSalesDocument("Sales Header",LogInteraction);
+                                      ArchiveManagement.StoreSalesDocument("Sales Header",LogInteraction,FALSE);  // Fashion: last FALSE added
 
                                     IF LogInteraction THEN BEGIN
                                       CALCFIELDS("No. of Archived Versions");

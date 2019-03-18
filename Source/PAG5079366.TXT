@@ -1,0 +1,61 @@
+﻿OBJECT Page 5079366 Keep in Stock Quantity List
+{
+  OBJECT-PROPERTIES
+  {
+    Date=15.12.13;
+    Time=12:00:00;
+    Version List=FN7.02,NOS;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Sollbestandsübersicht;
+               ENU=Keep in Stock Quantity List];
+    DeleteAllowed=Yes;
+    SourceTable=Table5079395;
+    DataCaptionFields=Item No.;
+    PageType=List;
+  }
+  CONTROLS
+  {
+    { 1900000001;0;Container;
+                ContainerType=ContentArea }
+
+    { 1   ;1   ;Group     ;
+                GroupType=Repeater }
+
+    { 5079200;2;Field     ;
+                SourceExpr="Item No." }
+
+    { 5079201;2;Field     ;
+                SourceExpr="Variant Code" }
+
+    { 5079202;2;Field     ;
+                SourceExpr="Location Code" }
+
+    { 5079203;2;Field     ;
+                SourceExpr="Starting Date" }
+
+    { 5079204;2;Field     ;
+                SourceExpr="Size Run" }
+
+    { 5079205;2;Field     ;
+                SourceExpr=Size }
+
+    { 5079206;2;Field     ;
+                SourceExpr=Colour }
+
+    { 5079207;2;Field     ;
+                SourceExpr="Keep in Stock Quantity" }
+
+  }
+  CODE
+  {
+
+    BEGIN
+    {
+      Fashion NOS
+    }
+    END.
+  }
+}
+

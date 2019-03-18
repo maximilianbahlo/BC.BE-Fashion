@@ -1,0 +1,51 @@
+﻿OBJECT Table 90998 Migration Journal
+{
+  OBJECT-PROPERTIES
+  {
+    Date=30.04.15;
+    Time=12:00:00;
+    Version List=MIG-OA;
+  }
+  PROPERTIES
+  {
+    DataPerCompany=No;
+    OnInsert=VAR
+               MigrationJournal_LT@1117300000 : Record 90998;
+             BEGIN
+               IF "Entry No." = 0 THEN BEGIN
+                 IF MigrationJournal_LT.FINDLAST THEN
+                   "Entry No." := MigrationJournal_LT."Entry No." + 1
+                 ELSE
+                   "Entry No." := 1;
+               END;
+
+               "Creation Date" := WORKDATE;
+               "Creation Time" := TIME;
+             END;
+
+    CaptionML=[DEU=Migration Journal;
+               ENU=Migration Journal];
+  }
+  FIELDS
+  {
+    { 1   ;   ;Entry No.           ;Integer       ;CaptionML=DEU=Lfd. Nr. }
+    { 2   ;   ;Process             ;Text100       ;CaptionML=DEU=Vorgang }
+    { 3   ;   ;Filename            ;Text250       ;CaptionML=DEU=Dateiname }
+    { 4   ;   ;Creation Date       ;Date          ;CaptionML=DEU=Erstelldatum }
+    { 5   ;   ;Creation Time       ;Time          ;CaptionML=DEU=Erstellzeit }
+  }
+  KEYS
+  {
+    {    ;Entry No.                               ;Clustered=Yes }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+}
+

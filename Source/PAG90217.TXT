@@ -1,0 +1,92 @@
+﻿OBJECT Page 90217 SQL Migration Tables
+{
+  OBJECT-PROPERTIES
+  {
+    Date=24.03.17;
+    Time=08:23:40;
+    Version List=SQL Mig;
+  }
+  PROPERTIES
+  {
+    Editable=No;
+    CaptionML=[DEU=Migration Tabellen;
+               ENU=Migration Tables];
+    InsertAllowed=No;
+    SourceTable=Table90213;
+    PageType=List;
+    CardPageID=SQL Migration Table;
+    PromotedActionCategoriesML=DEU=Neu,Verarbeitung,Bericht,Einrichtung;
+    ActionList=ACTIONS
+    {
+      { 1117300002;  ;ActionContainer;
+                      Name=Process;
+                      CaptionML=DEU=Vorgang;
+                      ActionContainerType=RelatedInformation }
+      { 5079215 ;1   ;ActionGroup;
+                      Name=Setting;
+                      CaptionML=DEU=Einrichtung }
+      { 5079203 ;2   ;Action    ;
+                      CaptionML=[DEU=Tablemapping;
+                                 ENU=Tablemapping];
+                      RunObject=Page 90201;
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=MapDimensions;
+                      PromotedCategory=Process }
+      { 5079204 ;2   ;Action    ;
+                      CaptionML=[DEU=SQL Migration Einrichtung;
+                                 ENU=SQL Migration Setup];
+                      RunObject=Page 90203;
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      PromotedCategory=Category4;
+                      PromotedOnly=Yes }
+    }
+  }
+  CONTROLS
+  {
+    { 1900000001;0;Container;
+                ContainerType=ContentArea }
+
+    { 1117300000;1;Group  ;
+                GroupType=Repeater }
+
+    { 1117300001;2;Field  ;
+                SourceExpr="No." }
+
+    { 1117300003;2;Field  ;
+                SourceExpr=Description }
+
+    { 5079205;2;Field     ;
+                SourceExpr="Target Table" }
+
+    { 5079209;2;Field     ;
+                SourceExpr="Target Table Name" }
+
+    { 5079206;2;Field     ;
+                SourceExpr="Source Table ID" }
+
+    { 5079207;2;Field     ;
+                SourceExpr="Source Table Name" }
+
+    { 5079208;2;Field     ;
+                SourceExpr="Source Data per Company" }
+
+    { 5079201;2;Field     ;
+                SourceExpr=Processed }
+
+    { 5079202;1;Field     ;
+                SourceExpr=COUNT;
+                Editable=false }
+
+  }
+  CODE
+  {
+    VAR
+      MigrationDateiImport_GC@5079200 : Codeunit 90203;
+
+    BEGIN
+    END.
+  }
+}
+

@@ -1,0 +1,192 @@
+﻿OBJECT Table 55990 Anwendung
+{
+  OBJECT-PROPERTIES
+  {
+    Date=27.10.15;
+    Time=08:18:44;
+    Version List=FN intern,Lizenz;
+  }
+  PROPERTIES
+  {
+    OnDelete=BEGIN
+               Anwendungsobjekte_GT.SETRANGE(Projekt,Projekt);
+               Anwendungsobjekte_GT.DELETEALL;
+
+               Standardmodule_GT.SETRANGE(Projekt,Projekt);
+               Standardmodule_GT.DELETEALL;
+
+               Programmteile_GT.SETRANGE(Projekt,Projekt);
+               Programmteile_GT.DELETEALL;
+
+               Standardmodulobjekte_GT.SETRANGE(Projekt,Projekt);
+               Standardmodulobjekte_GT.DELETEALL;
+             END;
+
+    LookupPageID=Page55993;
+  }
+  FIELDS
+  {
+    { 1   ;   ;Projekt             ;Code20         }
+    { 2   ;   ;Projektname         ;Text30         }
+    { 3   ;   ;Table Einzelpreis   ;Decimal       ;DecimalPlaces=2:2 }
+    { 4   ;   ;Page Einzelpreis    ;Decimal       ;DecimalPlaces=2:2 }
+    { 5   ;   ;XMLPort  Einzelpreis;Decimal       ;CaptionML=DEU=<XMLPort  Einzelpreis>;
+                                                   DecimalPlaces=2:2 }
+    { 6   ;   ;Report Einzelpreis  ;Decimal       ;DecimalPlaces=2:2 }
+    { 7   ;   ;Codeunit Einzelpreis;Decimal       ;DecimalPlaces=2:2 }
+    { 8   ;   ;Query Einzelpreis   ;Decimal        }
+    { 10  ;   ;Tables Preiseinheit ;Integer        }
+    { 11  ;   ;Page Preiseinheit   ;Integer        }
+    { 12  ;   ;XMLPort Preiseinheit;Integer       ;CaptionML=DEU=<XMLPort Preiseinheit> }
+    { 13  ;   ;Reports Preiseinheit;Integer        }
+    { 14  ;   ;Codeunit Preiseinheit;Integer       }
+    { 15  ;   ;Query Preiseinheit  ;Integer        }
+    { 20  ;   ;Tables Preis        ;Decimal        }
+    { 21  ;   ;Page Preis          ;Decimal        }
+    { 22  ;   ;XMLPorts Preis      ;Decimal        }
+    { 23  ;   ;Reports Preis       ;Decimal        }
+    { 24  ;   ;Codeunit Preis      ;Decimal        }
+    { 25  ;   ;Query Preis         ;Decimal        }
+    { 30  ;   ;Tables gesamt       ;Integer       ;FieldClass=FlowField;
+                                                   CalcFormula=Count(Anwendungsobjekte WHERE (Art=CONST(Table),
+                                                                                              Projekt=FIELD(Projekt)));
+                                                   Editable=No }
+    { 31  ;   ;Page gesamt         ;Integer       ;FieldClass=FlowField;
+                                                   CalcFormula=Count(Anwendungsobjekte WHERE (Art=CONST(Page),
+                                                                                              Projekt=FIELD(Projekt)));
+                                                   Editable=No }
+    { 32  ;   ;Reports gesamt      ;Integer       ;FieldClass=FlowField;
+                                                   CalcFormula=Count(Anwendungsobjekte WHERE (Art=CONST(Report),
+                                                                                              Projekt=FIELD(Projekt)));
+                                                   Editable=No }
+    { 33  ;   ;XMLPorts gesamt     ;Integer       ;FieldClass=FlowField;
+                                                   CalcFormula=Count(Anwendungsobjekte WHERE (Art=CONST(XMLport),
+                                                                                              Projekt=FIELD(Projekt)));
+                                                   Editable=No }
+    { 34  ;   ;Codeunit gesamt     ;Integer       ;FieldClass=FlowField;
+                                                   CalcFormula=Count(Anwendungsobjekte WHERE (Art=CONST(Codeunit),
+                                                                                              Projekt=FIELD(Projekt)));
+                                                   Editable=No }
+    { 35  ;   ;Querys gesamt       ;Integer       ;FieldClass=FlowField;
+                                                   CalcFormula=Count(Anwendungsobjekte WHERE (Art=CONST(Query),
+                                                                                              Projekt=FIELD(Projekt)));
+                                                   Editable=No }
+    { 40  ;   ;Tables benötigt     ;Integer       ;FieldClass=FlowField;
+                                                   CalcFormula=Count(Anwendungsobjekte WHERE (Art=CONST(Table),
+                                                                                              Benötigt=CONST(Yes),
+                                                                                              Projekt=FIELD(Projekt)));
+                                                   Editable=No }
+    { 41  ;   ;Pages benötigt      ;Integer       ;FieldClass=FlowField;
+                                                   CalcFormula=Count(Anwendungsobjekte WHERE (Art=CONST(Page),
+                                                                                              Benötigt=CONST(Yes),
+                                                                                              Projekt=FIELD(Projekt)));
+                                                   Editable=No }
+    { 42  ;   ;Reports benötigt    ;Integer       ;FieldClass=FlowField;
+                                                   CalcFormula=Count(Anwendungsobjekte WHERE (Art=CONST(Report),
+                                                                                              Benötigt=CONST(Yes),
+                                                                                              Projekt=FIELD(Projekt)));
+                                                   Editable=No }
+    { 43  ;   ;XMLPorts benötigt   ;Integer       ;FieldClass=FlowField;
+                                                   CalcFormula=Count(Anwendungsobjekte WHERE (Art=CONST(XMLport),
+                                                                                              Benötigt=CONST(Yes),
+                                                                                              Projekt=FIELD(Projekt)));
+                                                   Editable=No }
+    { 44  ;   ;Codeunits benötigt  ;Integer       ;FieldClass=FlowField;
+                                                   CalcFormula=Count(Anwendungsobjekte WHERE (Art=CONST(Codeunit),
+                                                                                              Benötigt=CONST(Yes),
+                                                                                              Projekt=FIELD(Projekt)));
+                                                   Editable=No }
+    { 45  ;   ;Gesamtpreis Tables  ;Decimal       ;DecimalPlaces=2:2;
+                                                   Editable=No }
+    { 46  ;   ;Gesamtpreis Pages   ;Decimal       ;DecimalPlaces=2:2;
+                                                   Editable=No }
+    { 47  ;   ;Gesamtpreis XMLPorts;Decimal       ;DecimalPlaces=2:2;
+                                                   Editable=No }
+    { 48  ;   ;Gesamtpreis Reports ;Decimal       ;DecimalPlaces=2:2;
+                                                   Editable=No }
+    { 49  ;   ;Gesamtpreis Codeunit;Decimal       ;DecimalPlaces=2:2;
+                                                   Editable=No }
+    { 50  ;   ;Gesamtpreis         ;Decimal       ;Editable=No }
+    { 51  ;   ;Gesamtpreis Standardmodule;Decimal ;FieldClass=FlowField;
+                                                   CalcFormula=Sum(Standardmodule.Betrag WHERE (Benötigt=CONST(Yes),
+                                                                                                Projekt=FIELD(Projekt)));
+                                                   DecimalPlaces=2:2;
+                                                   Editable=No }
+    { 52  ;   ;Gesamtpreis Objekte ;Decimal       ;DecimalPlaces=2:2;
+                                                   Editable=No }
+    { 53  ;   ;Mit fremden Branchenlösungen;Boolean }
+    { 60  ;   ;Tables lizenziert   ;Integer       ;FieldClass=FlowField;
+                                                   CalcFormula=Count(Anwendungsobjekte WHERE (Art=CONST(Table),
+                                                                                              Lizenziert=CONST(Yes),
+                                                                                              Projekt=FIELD(Projekt)));
+                                                   Editable=No }
+    { 61  ;   ;Pages lizenziert    ;Integer       ;FieldClass=FlowField;
+                                                   CalcFormula=Count(Anwendungsobjekte WHERE (Art=CONST(Page),
+                                                                                              Lizenziert=CONST(Yes),
+                                                                                              Projekt=FIELD(Projekt)));
+                                                   Editable=No }
+    { 62  ;   ;Reports lizenziert  ;Integer       ;FieldClass=FlowField;
+                                                   CalcFormula=Count(Anwendungsobjekte WHERE (Art=CONST(Report),
+                                                                                              Lizenziert=CONST(Yes),
+                                                                                              Projekt=FIELD(Projekt)));
+                                                   Editable=No }
+    { 63  ;   ;XMLPorts lizenziert ;Integer       ;FieldClass=FlowField;
+                                                   CalcFormula=Count(Anwendungsobjekte WHERE (Art=CONST(XMLport),
+                                                                                              Lizenziert=CONST(Yes),
+                                                                                              Projekt=FIELD(Projekt)));
+                                                   Editable=No }
+    { 64  ;   ;Codeunits lizenziert;Integer       ;FieldClass=FlowField;
+                                                   CalcFormula=Count(Anwendungsobjekte WHERE (Art=CONST(Codeunit),
+                                                                                              Lizenziert=CONST(Yes),
+                                                                                              Projekt=FIELD(Projekt)));
+                                                   Editable=No }
+    { 65  ;   ;Querys lizensiert   ;Integer       ;FieldClass=FlowField;
+                                                   CalcFormula=Count(Anwendungsobjekte WHERE (Art=CONST(Query),
+                                                                                              Lizenziert=CONST(Yes),
+                                                                                              Projekt=FIELD(Projekt)));
+                                                   Editable=No }
+    { 70  ;   ;Querys benötigt     ;Integer       ;FieldClass=FlowField;
+                                                   CalcFormula=Count(Anwendungsobjekte WHERE (Art=CONST(Query),
+                                                                                              Benötigt=CONST(Yes),
+                                                                                              Projekt=FIELD(Projekt)));
+                                                   Editable=No }
+    { 71  ;   ;Gesamtpreis Querys  ;Decimal        }
+    { 72  ;   ;Objekte gesamt      ;Integer       ;FieldClass=FlowField;
+                                                   CalcFormula=Count(Anwendungsobjekte WHERE (Projekt=FIELD(Projekt)));
+                                                   Description=TK 27.10.2015;
+                                                   Editable=No }
+    { 73  ;   ;Objekte benötigt    ;Integer       ;FieldClass=FlowField;
+                                                   CalcFormula=Count(Anwendungsobjekte WHERE (Benötigt=CONST(Yes),
+                                                                                              Projekt=FIELD(Projekt)));
+                                                   Description=TK 27.10.2015;
+                                                   Editable=No }
+    { 75  ;   ;Objekte neu         ;Integer       ;FieldClass=FlowField;
+                                                   CalcFormula=Count(Anwendungsobjekte WHERE (neu=CONST(Yes),
+                                                                                              Projekt=FIELD(Projekt)));
+                                                   Description=TK 27.10.2015;
+                                                   Editable=No }
+    { 100 ;   ;Lizenznummer        ;Text30         }
+    { 101 ;   ;Lizenziert für      ;Text50         }
+    { 102 ;   ;Erstes Lizenzdatum  ;Date           }
+    { 103 ;   ;Letztes Lizenzdatum ;Date           }
+  }
+  KEYS
+  {
+    {    ;Projekt                                 ;Clustered=Yes }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+    VAR
+      Anwendungsobjekte_GT@5079200 : Record 55991;
+      Standardmodule_GT@5079201 : Record 55992;
+      Programmteile_GT@5079202 : Record 55993;
+      Standardmodulobjekte_GT@5079203 : Record 55994;
+
+    BEGIN
+    END.
+  }
+}
+

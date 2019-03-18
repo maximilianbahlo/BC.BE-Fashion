@@ -1,0 +1,74 @@
+﻿OBJECT Page 5232568 Package Lines Archive Subform
+{
+  OBJECT-PROPERTIES
+  {
+    Date=27.11.16;
+    Time=12:00:00;
+    Version List=FN10.02;
+  }
+  PROPERTIES
+  {
+    Editable=No;
+    CaptionML=[DEU=Zeilen;
+               ENU=Lines];
+    SourceTable=Table5079424;
+    PageType=ListPart;
+  }
+  CONTROLS
+  {
+    { 1900000001;0;Container;
+                ContainerType=ContentArea }
+
+    { 1119402000;1;Group  ;
+                GroupType=Repeater }
+
+    { 1119402005;2;Field  ;
+                SourceExpr="Shipment No." }
+
+    { 1119402007;2;Field  ;
+                SourceExpr="Shipment Line No." }
+
+    { 1119402009;2;Field  ;
+                SourceExpr="EAN-Code" }
+
+    { 1119402011;2;Field  ;
+                SourceExpr="Item No." }
+
+    { 5079200;2;Field     ;
+                SourceExpr="Item No. 2";
+                Editable=false }
+
+    { 1119402013;2;Field  ;
+                SourceExpr="Size Run" }
+
+    { 1119402015;2;Field  ;
+                SourceExpr=Colour }
+
+    { 1119402017;2;Field  ;
+                SourceExpr=Size }
+
+    { 1119402019;2;Field  ;
+                SourceExpr="Variant Code";
+                Visible=FALSE }
+
+    { 1119402021;2;Field  ;
+                SourceExpr="Sequence Size";
+                Visible=FALSE }
+
+    { 1119402023;2;Field  ;
+                DecimalPlaces=0:2;
+                BlankZero=Yes;
+                SourceExpr=Quantity }
+
+    { 5079201;2;Field     ;
+                SourceExpr="Manual Packageline" }
+
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+}
+

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=15.09.15;
+    Date=22.11.15;
     Time=12:00:00;
-    Version List=NAVW19.00;
+    Version List=NAVW19.00,FN8.02;
   }
   PROPERTIES
   {
@@ -21,12 +21,43 @@
       PostedWhseRcptHeader@1002 : Record 7318;
       WhseReceiptLine@1001 : Record 7317;
       Text001@1003 : TextConst 'DEU=Anzahl der gebuchten Wareneingänge, die gedruckt wurden: 1.;ENU=Number of posted whse. receipts printed: 1.';
+      Text000@5079200 : TextConst 'DEU=Möchten Sie den Wareneingang buchen und drucken?;ENU=Do you want to post and print the receipt?';
 
     LOCAL PROCEDURE Code@1();
     VAR
       WhsePostReceipt@1000 : Codeunit 5760;
+      Selection_L@5079203 : Integer;
+      Ship_L@5079202 : Boolean;
+      CreateInvoice_L@5079201 : Boolean;
+      WarehouseReceiptHeader_LT@5079200 : Record 7316;
+      Text001_L@5079204 : TextConst 'DEU=&Liefern,Liefern &und Rechnung errichten;ENU=&Ship,Ship &and Create Invoice';
     BEGIN
       WITH WhseReceiptLine DO BEGIN
+
+        // Fashion...
+        IF FIND THEN BEGIN
+          WarehouseReceiptHeader_LT.GET("No.");
+          IF (WarehouseReceiptHeader_LT."Source Type" <> DATABASE::"Advice Line") AND
+             (WarehouseReceiptHeader_LT."Source Type" <>  DATABASE::"Transfer Line") //BEDAV TK 09.07.2015
+          THEN BEGIN
+            Selection_L := STRMENU(Text001_L,1);
+          END ELSE BEGIN
+            // ..Fashion
+            IF NOT CONFIRM(Text000,FALSE) THEN
+              EXIT;
+            // Fashion...
+            Selection_L := 1;
+          END;
+
+          IF Selection_L = 0 THEN
+            EXIT;
+          Ship_L := Selection_L IN [1,2];
+          CreateInvoice_L := Selection_L IN [2];
+        END; //Fashion IC
+
+        WhsePostReceipt.SetCreateInvoice_FN(CreateInvoice_L);
+        // ...Fashion
+
         WhsePostReceipt.RUN(WhseReceiptLine);
         WhsePostReceipt.GetResultMessage;
 

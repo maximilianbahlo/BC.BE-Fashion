@@ -1,0 +1,46 @@
+﻿OBJECT Table 5138707 Collection Themes
+{
+  OBJECT-PROPERTIES
+  {
+    Date=22.06.13;
+    Time=12:00:00;
+    Version List=FN7.01;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Thema;
+               ENU=Theme];
+    LookupPageID=Page5138723;
+    DrillDownPageID=Page5138723;
+  }
+  FIELDS
+  {
+    { 1   ;   ;Code                ;Code20        ;CaptionML=[DEU=Code;
+                                                              ENU=Code];
+                                                   NotBlank=Yes;
+                                                   Description=BEDAV USC 30.04.2013 Property NotBlank auf YES gesetzt }
+    { 2   ;   ;Description         ;Text250       ;CaptionML=[DEU=Beschreibung;
+                                                              ENU=Description] }
+    { 3   ;   ;First Delivery Date ;Date          ;CaptionML=[DEU=Erstes Lieferdatum;
+                                                              ENU=First Delivery Date] }
+    { 4   ;   ;Last Delivery Date  ;Date          ;CaptionML=[DEU=Letztes Lieferdatum;
+                                                              ENU=Last Delivery Date] }
+  }
+  KEYS
+  {
+    {    ;Code                                    ;Clustered=Yes }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+
+    BEGIN
+    {
+      BEDAV USC 30.04.2013 beim PrimaryKey-Feld Property NotBlank auf YES gesetzt
+    }
+    END.
+  }
+}
+

@@ -4,7 +4,7 @@
   {
     Date=04.08.17;
     Time=12:00:00;
-    Version List=NAVW110.00.00.17972;
+    Version List=NAVW110.00.00.17972,FN6.02;
   }
   PROPERTIES
   {
@@ -104,6 +104,17 @@
             IF NOT CopyFromSalesOrder THEN
               ErrorOccured := TRUE;
           END;
+        // Fashion...
+        ProdOrder."Source Type"::"Item Group":
+          BEGIN
+            InsertNew := TRUE;
+            IF ProdOrder.Status <> ProdOrder.Status::Simulated THEN
+              SalesHeader.GET(SalesHeader."Document Type"::Order,ProdOrder."Source No.")
+            ELSE
+              SalesHeader.GET(SalesHeader."Document Type"::Quote,ProdOrder."Source No.");
+            CopyFromSalesOrder;
+          END;
+        // ...Fashion
       END;
 
       IF NOT ProcessProdOrderLines(Direction,LetDueDateDecrease) THEN
@@ -150,6 +161,11 @@
     BEGIN
       SalesLine.SETRANGE("Document Type",SalesHeader."Document Type");
       SalesLine.SETRANGE("Document No.",SalesHeader."No.");
+      // Fashion...
+      IF ProdOrder."Source Type" = ProdOrder."Source Type"::"Item Group" THEN BEGIN
+        SalesLine.SETRANGE("No.",ProdOrder."Source No. Fashion");
+      END;
+      // ...Fashion
       IF SalesLine.FINDSET THEN
         REPEAT
           SalesLine.CALCFIELDS("Reserved Quantity");
@@ -176,14 +192,23 @@
           SalesLine.CALCFIELDS("Reserved Quantity");
 
           InitProdOrderLine(SalesLine."No.",SalesLine."Variant Code",SalesLine."Location Code");
+          // Fashion...
+          ProdOrderLine."Source Type" := ProdOrder."Source Type";
+          ProdOrderLine."Source No." := ProdOrder."Source No.";
+          ProdOrderLine."Source Ref. No." := SalesLine."Line No.";
+          ProdOrderLine.VALIDATE("Variant Code", SalesLine."Variant Code");
+          // ...Fashion
           ProdOrderLine.Description := SalesLine.Description;
           ProdOrderLine."Description 2" := SalesLine."Description 2";
           SalesLine.CALCFIELDS("Reserved Qty. (Base)");
           ProdOrderLine.VALIDATE("Quantity (Base)",SalesLine."Outstanding Qty. (Base)" - SalesLine."Reserved Qty. (Base)");
-
           IF Location.GET(ProdOrderLine."Location Code") AND NOT Location."Require Pick" AND (SalesLine."Bin Code" <> '') THEN
             ProdOrderLine."Bin Code" := SalesLine."Bin Code";
-
+          // Fashion...
+          ProdOrderLine.Colour := SalesLine.Colour;
+          ProdOrderLine."Size Run" := SalesLine."Size Run";
+          ProdOrderLine.Size := SalesLine.Size;
+          // ...Fashion
           ProdOrderLine."Due Date" := SalesLine."Shipment Date";
           ProdOrderLine."Ending Date" :=
             LeadTimeMgt.PlannedEndingDate(
@@ -224,7 +249,8 @@
       ProdOrderLine."Routing Reference No." := ProdOrderLine."Line No.";
       ProdOrderLine.VALIDATE("Item No.",ItemNo);
       ProdOrderLine."Location Code" := LocationCode;
-      ProdOrderLine."Variant Code" := VariantCode;
+      // Fashion: ProdOrderLine."Variant Code" := VariantCode;
+      ProdOrderLine.VALIDATE("Variant Code",VariantCode);  // Fashion
       IF ProdOrder."Bin Code" <> '' THEN
         ProdOrderLine.VALIDATE("Bin Code",ProdOrder."Bin Code")
       ELSE

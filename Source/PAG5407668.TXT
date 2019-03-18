@@ -1,0 +1,66 @@
+﻿OBJECT Page 5407668 Sanction Template Card
+{
+  OBJECT-PROPERTIES
+  {
+    Date=21.08.16;
+    Time=12:00:00;
+    Version List=FN9.03,SM;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Mängellistenvorlagenkarte;
+               ENU=Sanction Template Card];
+    SourceTable=Table5407667;
+  }
+  CONTROLS
+  {
+    { 5079208;0;Container ;
+                ContainerType=ContentArea }
+
+    { 5079207;1;Group     ;
+                CaptionML=[DEU=Allgemein;
+                           ENU=General] }
+
+    { 5079206;2;Field     ;
+                SourceExpr="No.";
+                OnAssistEdit=BEGIN
+                               IF AssistEdit() THEN
+                                 CurrPage.UPDATE;
+                             END;
+                              }
+
+    { 5079205;2;Field     ;
+                SourceExpr=Description }
+
+    { 5079204;2;Field     ;
+                SourceExpr="Default Template" }
+
+    { 5079203;1;Part      ;
+                Name=Lines_Ctrl;
+                CaptionML=[DEU=Zeilen;
+                           ENU=Lines];
+                SubPageLink=Document No.=FIELD(No.);
+                PagePartID=Page5407669 }
+
+    { 5079202;0;Container ;
+                ContainerType=FactBoxArea }
+
+    { 5079201;1;Part      ;
+                Visible=FALSE;
+                PartType=System;
+                SystemPartID=RecordLinks }
+
+    { 5079200;1;Part      ;
+                Visible=TRUE;
+                PartType=System;
+                SystemPartID=Notes }
+
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+}
+

@@ -4,7 +4,7 @@
   {
     Date=04.08.17;
     Time=12:00:00;
-    Version List=NAVW110.00.00.17972;
+    Version List=NAVW110.00.00.17972,FN7.00;
   }
   PROPERTIES
   {
@@ -130,9 +130,10 @@
 
                                                    CaptionML=[DEU=Herkunftsart;
                                                               ENU=Source Type];
-                                                   OptionCaptionML=[DEU=Artikel,Fertigungsfamilie,Verkaufskopf;
-                                                                    ENU=Item,Family,Sales Header];
-                                                   OptionString=Item,Family,Sales Header }
+                                                   OptionCaptionML=[DEU=Artikel,Fertigungsfamilie,Verkaufskopf,Artikelgruppe;
+                                                                    ENU=Item,Family,Sales Header,Item Group];
+                                                   OptionString=Item,Family,Sales Header,Item Group;
+                                                   Description=FN: Option Item Group added }
     { 10  ;   ;Source No.          ;Code20        ;TableRelation=IF (Source Type=CONST(Item)) Item WHERE (Type=CONST(Inventory))
                                                                  ELSE IF (Source Type=CONST(Family)) Family
                                                                  ELSE IF (Status=CONST(Simulated),
@@ -591,6 +592,90 @@
     { 9000;   ;Assigned User ID    ;Code50        ;TableRelation="User Setup";
                                                    CaptionML=[DEU=Zugewiesene Benutzer-ID;
                                                               ENU=Assigned User ID] }
+    { 5138661;;Remaining Qty. (Base);Decimal      ;FieldClass=FlowField;
+                                                   CalcFormula=Sum("Prod. Order Line"."Remaining Qty. (Base)" WHERE (Status=FIELD(Status),
+                                                                                                                     Prod. Order No.=FIELD(No.)));
+                                                   CaptionML=[DEU=Restmenge (Basis);
+                                                              ENU=Remaining Qty. (Base)];
+                                                   DecimalPlaces=0:5;
+                                                   Description=FN;
+                                                   Editable=No }
+    { 5138662;;Finished Qty. (Base);Decimal       ;FieldClass=FlowField;
+                                                   CalcFormula=Sum("Prod. Order Line"."Finished Qty. (Base)" WHERE (Status=FIELD(Status),
+                                                                                                                    Prod. Order No.=FIELD(No.)));
+                                                   CaptionML=[DEU=Fertig gestellte Menge (Basis);
+                                                              ENU=Finished Qty. (Base)];
+                                                   DecimalPlaces=0:5;
+                                                   Description=FN;
+                                                   Editable=No }
+    { 5138663;;Split               ;Boolean       ;CaptionML=[DEU=Aufgeteilt;
+                                                              ENU=Splitted];
+                                                   Description=FN }
+    { 5138664;;Source No. Fashion  ;Code20        ;OnValidate=VAR
+                                                                Item_LT@5079200 : Record 27;
+                                                                Family_LT@5079201 : Record 99000773;
+                                                                SalesHeader_LT@5079202 : Record 36;
+                                                              BEGIN
+                                                                // Fashion..
+                                                                IF "Source No." <> xRec."Source No." THEN
+                                                                  CheckProdOrderStatus(FIELDCAPTION("Source No."));
+
+                                                                IF "Source No." = '' THEN
+                                                                  EXIT;
+
+                                                                CASE "Source Type" OF
+                                                                  "Source Type"::Item:
+                                                                    BEGIN
+                                                                      Item_LT.GET("Source No.");
+                                                                      Item_LT.TESTFIELD(Blocked,FALSE);
+                                                                      Description := Item_LT.Description;
+                                                                      "Description 2" := Item_LT."Description 2";
+                                                                      "Routing No." := Item_LT."Routing No.";
+                                                                      "Inventory Posting Group" := Item_LT."Inventory Posting Group";
+                                                                      "Gen. Prod. Posting Group" := Item_LT."Gen. Prod. Posting Group";
+                                                                      "Unit Cost" := Item_LT."Unit Cost";
+                                                                      CreateDim(DATABASE::Item,"Source No.");
+                                                                    END;
+                                                                  "Source Type"::Family:
+                                                                    BEGIN
+                                                                      Family_LT.GET("Source No.");
+                                                                      Description := Family_LT.Description;
+                                                                      "Description 2" := Family_LT."Description 2";
+                                                                      "Routing No." := Family_LT."Routing No.";
+                                                                      "Inventory Posting Group" := '';
+                                                                      "Gen. Prod. Posting Group" := '';
+                                                                      "Unit Cost" := 0;
+                                                                    END;
+                                                                  "Source Type"::"Sales Header":
+                                                                    BEGIN
+                                                                      IF Status = Status::Simulated THEN
+                                                                        SalesHeader_LT.GET(SalesHeader_LT."Document Type"::Quote,"Source No.")
+                                                                      ELSE
+                                                                        SalesHeader_LT.GET(SalesHeader_LT."Document Type"::Order,"Source No.");
+                                                                      Description := SalesHeader_LT."Ship-to Name";
+                                                                      "Description 2" := SalesHeader_LT."Ship-to Name 2";
+                                                                      "Routing No." := '';
+                                                                      "Inventory Posting Group" := '';
+                                                                      "Gen. Prod. Posting Group" := '';
+                                                                      "Gen. Bus. Posting Group" := SalesHeader_LT."Gen. Bus. Posting Group";
+                                                                      "Unit Cost" := 0;
+                                                                      "Location Code" := SalesHeader_LT."Location Code";
+                                                                      "Due Date" := SalesHeader_LT."Shipment Date";
+                                                                      "Ending Date" := SalesHeader_LT."Shipment Date";
+                                                                    END;
+                                                                END;
+                                                                VALIDATE(Description);
+                                                                InitRecord;
+                                                                UpdateDatetime;
+                                                                // ..Fashion
+                                                              END;
+
+                                                   CaptionML=[DEU=Herkunftsnr. Fashion;
+                                                              ENU=Source No. Fashion];
+                                                   Description=FN }
+    { 5138665;;Ingredients completed;Boolean      ;CaptionML=[DEU=Zutaten komplett;
+                                                              ENU=Ingredients completed];
+                                                   Description=FN }
   }
   KEYS
   {
@@ -1068,7 +1153,174 @@
         UNTIL ProdOrderLine.NEXT = 0;
     END;
 
+    PROCEDURE "####FASHION####"@5079203();
     BEGIN
+    END;
+
+    PROCEDURE SpltProdOrder_FN@5079202(ProdOrderLine2_PT@5079211 : Record 5406);
+    VAR
+      ProdOrder_LT@5079207 : Record 5405;
+      ProdOrder2_LT@5079206 : Record 5405;
+      ProdOrderLine_LT@5079205 : Record 5406;
+      CalcProdOrder_LC@5079203 : Codeunit 99000773;
+      QuantityDifference_L@5079202 : Decimal;
+      Direction_L@5079200 : 'Forward,Backward';
+      Text01_L@5079210 : TextConst 'DEU="Soll ein neuer Fertigungsauftrag mit ''Menge zu produzieren'' = %1 erstellt werden?";ENU="Should a new production order with ''Quantity to produce'' = %1 be created?"';
+      Text02_L@5079209 : TextConst 'DEU=Neuen Fertigungsauftrag (%1 %2) mit Split-Menge erstellt.;ENU=New production order with split quantity saved.';
+      Text03_L@5079208 : TextConst 'DEU=Keine Menge zum Aufteilen angegeben.;ENU=No quantity to split entered.';
+    BEGIN
+      // Fashion..
+      Direction_L := Direction_L::Backward;
+      QuantityDifference_L := ProdOrderLine2_PT.Quantity - ProdOrderLine2_PT."Quantity to Produce";
+      IF QuantityDifference_L = 0 THEN
+        ERROR(Text03_L);
+
+      IF CONFIRM(Text01_L,FALSE,QuantityDifference_L) THEN BEGIN
+        ProdOrder_LT.INIT;
+        ProdOrder_LT.Status := ProdOrder_LT.Status::"Firm Planned";
+        ProdOrder_LT."No." := '';
+        ProdOrder_LT.INSERT(TRUE);
+
+        // Kopiere aus Herkunkt FA-Auftrag
+        ProdOrder2_LT.GET(ProdOrderLine2_PT.Status,ProdOrderLine2_PT."Prod. Order No.");
+        ProdOrder_LT."Starting Time" := ProdOrder2_LT."Starting Time";
+        ProdOrder_LT."Ending Time" := ProdOrder2_LT."Ending Time";
+        ProdOrder_LT."Starting Date" := ProdOrder2_LT."Starting Date";
+        ProdOrder_LT."Creation Date" := ProdOrder2_LT."Creation Date";
+        ProdOrder_LT."Due Date" := ProdOrder2_LT."Due Date";
+        ProdOrder_LT."Ending Date" := ProdOrder2_LT."Ending Date";
+        ProdOrder_LT."Low-Level Code" := ProdOrder2_LT."Low-Level Code";
+        ProdOrder_LT."Gen. Bus. Posting Group" := ProdOrder2_LT."Gen. Bus. Posting Group";
+        ProdOrder_LT.VALIDATE("Source Type",ProdOrder2_LT."Source Type");
+        ProdOrder_LT.VALIDATE("Source No.",ProdOrder2_LT."Source No.");
+        ProdOrder_LT.VALIDATE(Description,ProdOrder2_LT.Description);
+        ProdOrder_LT."Location Code" := ProdOrder2_LT."Location Code";
+        ProdOrder_LT."Bin Code" := ProdOrder2_LT."Bin Code";
+        ProdOrder_LT.Quantity := QuantityDifference_L;
+        ProdOrder_LT.MODIFY;
+
+        // Zeile erzeugen
+        ProdOrderLine_LT.INIT;
+        ProdOrderLine_LT.SETRANGE(Status,ProdOrder_LT.Status);
+        ProdOrderLine_LT.SETRANGE("Prod. Order No.",ProdOrder_LT."No.");
+        ProdOrderLine_LT.Status := ProdOrder_LT.Status;
+        ProdOrderLine_LT."Prod. Order No." := ProdOrder_LT."No.";
+        ProdOrderLine_LT."Line No." := 10000;
+        ProdOrderLine_LT."Finished Quantity" := 0;
+        ProdOrderLine_LT."Finished Qty. (Base)" := 0;
+        ProdOrderLine_LT.VALIDATE(Quantity,QuantityDifference_L);
+        IF QuantityDifference_L < ProdOrderLine_LT."Quantity to Produce" THEN
+          ProdOrderLine_LT.VALIDATE("Quantity to Produce", QuantityDifference_L);
+
+        ProdOrderLine_LT."Routing Reference No." := ProdOrderLine_LT."Line No.";
+        ProdOrderLine_LT.VALIDATE("Item No.",ProdOrderLine2_PT."Item No.");
+        ProdOrderLine_LT."Location Code" := ProdOrder_LT."Location Code";
+        ProdOrderLine_LT."Shortcut Dimension 1 Code" := ProdOrder_LT."Shortcut Dimension 1 Code";
+        ProdOrderLine_LT."Shortcut Dimension 2 Code" := ProdOrder_LT."Shortcut Dimension 2 Code";
+        IF ProdOrder_LT."Bin Code" <> '' THEN
+          ProdOrderLine_LT."Bin Code" := ProdOrder_LT."Bin Code"
+        ELSE
+          ProdOrderLine_LT.VALIDATE("Location Code");
+        ProdOrderLine_LT."Scrap %" := ProdOrderLine2_PT."Scrap %";
+        ProdOrderLine_LT."Due Date" := ProdOrder_LT."Due Date";
+        ProdOrderLine_LT."Starting Date" := ProdOrder_LT."Starting Date";
+        ProdOrderLine_LT."Starting Time" := ProdOrder_LT."Starting Time";
+        ProdOrderLine_LT."Ending Date" := ProdOrder_LT."Ending Date";
+        ProdOrderLine_LT."Ending Time" := ProdOrder_LT."Ending Time";
+        ProdOrderLine_LT."Planning Level Code" := 0;
+        ProdOrderLine_LT."Inventory Posting Group" := ProdOrderLine2_PT."Inventory Posting Group";
+        ProdOrderLine_LT.UpdateDatetime;
+
+        // Kopieren aus Herkunftszeile
+        ProdOrderLine_LT."Variant Code" := ProdOrderLine2_PT."Variant Code";
+        ProdOrderLine_LT.Size := ProdOrderLine2_PT.Size;
+        ProdOrderLine_LT.Colour := ProdOrderLine2_PT.Colour;
+        ProdOrderLine_LT.INSERT(TRUE);
+
+        // Herkunftszeile modifizieren
+        ProdOrderLine2_PT.VALIDATE(Quantity,ProdOrderLine2_PT."Quantity to Produce");
+        ProdOrderLine2_PT.VALIDATE("Ending Time");
+        ProdOrderLine2_PT.MODIFY;
+
+        // Aktualisierung
+        CalcProdOrder_LC.Calculate(ProdOrderLine,Direction_L,TRUE,TRUE,FALSE,FALSE);
+        MESSAGE(Text02_L,ProdOrder_LT.Status,ProdOrder_LT."No.");
+      END;
+      // ..Fashion
+    END;
+
+    PROCEDURE GetPeriodCapacity_FN@5079201(StartingDate_P@5079205 : Date;StartingTime_P@5079204 : Time;EndingDate_P@5079203 : Date;EndingTime_P@5079202 : Time;CapType_P@5079201 : 'Work Center,Machine Center';CapNo_P@5079200 : Code[20]) Period_L : Decimal;
+    VAR
+      CalEntry_LT@5079208 : Record 99000757;
+      CalEntry2_LT@5079207 : Record 99000757;
+      CalEntry3_LT@5079206 : Record 99000757;
+      Text01_L@5079209 : TextConst 'DEU=Keine Kalenderposten in Filter\%1\gefunden.;ENU=No calendry entries found in filter\%1.';
+    BEGIN
+      // Fashion..
+      CLEAR(Period_L);
+      CLEAR(CalEntry_LT);
+      CalEntry_LT.SETRANGE("Capacity Type",CapType_P);
+      CalEntry_LT.SETRANGE("No.",CapNo_P);
+      CalEntry_LT.SETFILTER(Date,'%1..',StartingDate_P);
+      IF CalEntry_LT.FIND('-') THEN
+        IF CalEntry_LT.Date = StartingDate_P THEN BEGIN
+          CASE TRUE OF
+            StartingTime_P < CalEntry_LT."Starting Time" :
+              ;
+            StartingTime_P > CalEntry_LT."Ending Time" :
+              CalEntry_LT.SETFILTER(Date,'%1..',StartingDate_P + 1);
+          ELSE
+            IF StartingDate_P < EndingDate_P THEN BEGIN
+              Period_L := (CalEntry_LT."Ending Time" - StartingTime_P) * CalEntry_LT."Capacity (Effective)"
+                          / (CalEntry_LT."Ending Time" - CalEntry_LT."Starting Time");
+              CalEntry_LT.SETFILTER(Date,'%1..',StartingDate_P + 1);
+            END;
+          END;
+        END
+      ELSE
+        ERROR(Text01_L, CalEntry_LT.GETFILTERS);
+
+      CalEntry2_LT.SETRANGE("Capacity Type",CapType_P);
+      CalEntry2_LT.SETRANGE("No.",CapNo_P);
+      CalEntry2_LT.SETFILTER(Date,'..%1',EndingDate_P);
+      IF CalEntry2_LT.FIND('+') THEN
+        IF CalEntry2_LT.Date = EndingDate_P THEN BEGIN
+          CASE TRUE OF
+            EndingTime_P < CalEntry2_LT."Starting Time" :
+              CalEntry2_LT.SETFILTER(Date,'..%1',EndingDate_P - 1);
+            EndingTime_P > CalEntry2_LT."Ending Time" :
+              ;
+          ELSE
+            IF StartingDate_P < EndingDate_P THEN BEGIN
+              Period_L += (EndingTime_P - CalEntry2_LT."Starting Time") * CalEntry2_LT."Capacity (Effective)"
+                           / (CalEntry2_LT."Ending Time" - CalEntry2_LT."Starting Time");
+              CalEntry2_LT.SETFILTER(Date,'..%1',EndingDate_P - 1);
+            END;
+          END;
+        END;
+
+      IF (StartingDate_P <> EndingDate_P) THEN
+        IF (CalEntry_LT.GETRANGEMIN(Date) <= CalEntry2_LT.GETRANGEMAX(Date)) THEN BEGIN
+          CalEntry3_LT.SETRANGE("Capacity Type",CapType_P);
+          CalEntry3_LT.SETRANGE("No.",CapNo_P);
+          CalEntry3_LT.SETFILTER(Date,'%1..%2',CalEntry_LT.GETRANGEMIN(Date),CalEntry2_LT.GETRANGEMAX(Date));
+          CalEntry3_LT.CALCSUMS("Capacity (Effective)");
+          EXIT(Period_L + CalEntry3_LT."Capacity (Effective)");
+        END ELSE
+          EXIT(Period_L)
+      ELSE BEGIN
+        IF (CalEntry_LT."Ending Time" - CalEntry_LT."Starting Time") > 0 THEN
+          EXIT((EndingTime_P - StartingTime_P) * CalEntry_LT."Capacity (Effective)"
+              / (CalEntry_LT."Ending Time" - CalEntry_LT."Starting Time"))
+        ELSE
+          EXIT(0);
+      END;
+    END;
+
+    BEGIN
+    {
+      Fashion
+    }
     END.
   }
 }

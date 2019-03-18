@@ -1,0 +1,146 @@
+﻿OBJECT Page 5053705 POS Rebuild Data Card
+{
+  OBJECT-PROPERTIES
+  {
+    Date=02.08.17;
+    Time=12:00:00;
+    Version List=BE.POS 10.00 SIL;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Buchungsnacherzeugung;
+               ENU=Data Rebuilding;
+               ESP=Buchungsnacherzeugung;
+               FRA=Buchungsnacherzeugung;
+               ITA=Buchungsnacherzeugung;
+               DES=Buchungsnacherzeugung;
+               DEA=Buchungsnacherzeugung];
+    InsertAllowed=No;
+    DeleteAllowed=No;
+    ModifyAllowed=Yes;
+    PageType=Worksheet;
+    ShowFilter=No;
+    OnOpenPage=BEGIN
+                 SELECTLATESTVERSION();
+               END;
+
+    ActionList=ACTIONS
+    {
+      { 1117300005;  ;ActionContainer;
+                      Name=<Action1117300005>;
+                      ActionContainerType=ActionItems }
+      { 1117300006;1 ;Action    ;
+                      CaptionML=[DEU=Start;
+                                 ENU=Start;
+                                 ESP=Start;
+                                 FRA=Start;
+                                 ITA=Start;
+                                 DES=Start;
+                                 DEA=Start];
+                      Image=Start;
+                      OnAction=VAR
+                                 SalesDataXml_LC@1117300000 : Codeunit 5053550;
+                                 Text001_L@1117300004 : TextConst 'DEU=Bitte tragen Sie das Datum ein!;ENU=Please enter the date!;ESP=Por favor, introduzca la fecha!;FRA=S''il vous plaît entrer la date!;ITA=Si prega di inserire la data!;DES=Bitte tragen Sie das Datum ein!;DEA=Bitte tragen Sie das Datum ein!';
+                                 Text002_L@72300 : TextConst 'DEU=Bitte tragen Sie die Kennung ein!;ENU=Please enter the password!;ESP=Por favor, introduzca el código!;FRA=S''il vous plaît entrer le code!;ITA=Si prega di inserire il codice!;DES=Bitte tragen Sie die Kennung ein!;DEA=Bitte tragen Sie die Kennung ein!';
+                                 Text003_L@72301 : TextConst 'DEU=BE.POS;ENU=BE.POS;ESP=BE.POS;FRA=BE.POS;ITA=BE.POS;DES=BE.POS;DEA=BE.POS';
+                                 Text004_L@72302 : TextConst 'DEU=Es muss mindestens eine Option selektiert werden.;ENU=Select at least one option.;ESP=Se debe seleccionar al menos una opción.;FRA=Il doit être sélectionné au moins une option.;ITA=Deve essere selezionata almeno un''opzione.;DES=Es muss mindestens eine Option selektiert werden.;DEA=Es muss mindestens eine Option selektiert werden.';
+                                 CashRegisterSetup_LT@72303 : Record 5053250;
+                               BEGIN
+                                 CashRegisterSetup_LT.GET(Location_G,POS_G);
+
+                                 IF Date_G = 0D THEN
+                                   ERROR(Text001_L);
+                                 IF Identification_G <> Text003_L THEN
+                                   ERROR(Text002_L);
+                                 IF NOT PostingGeneralLedgerData_G AND NOT ItemJournalAutomaticPosting_G THEN
+                                   ERROR(Text004_L);
+
+                                 SalesDataXml_LC.Rebuild(Location_G,POS_G,Date_G,PostingGeneralLedgerData_G,ItemJournalAutomaticPosting_G);
+                               END;
+                                }
+    }
+  }
+  CONTROLS
+  {
+    { 1117300000;;Container;
+                ContainerType=ContentArea }
+
+    { 1117300001;1;Field  ;
+                CaptionML=[DEU=Lagerort;
+                           ENU=Location;
+                           ESP=Ubicación;
+                           FRA=Site;
+                           ITA=Ubicazione;
+                           DES=Lagerort;
+                           DEA=Lagerort];
+                SourceExpr=Location_G;
+                TableRelation="Cash Register Setup".Location }
+
+    { 1117300002;1;Field  ;
+                CaptionML=[DEU=Kasse;
+                           ENU=POS;
+                           ESP=TPV;
+                           FRA=Caisse;
+                           ITA=POS;
+                           DES=Kasse;
+                           DEA=Kasse];
+                SourceExpr=POS_G;
+                TableRelation="Cash Register Setup".POS }
+
+    { 1117300003;1;Field  ;
+                CaptionML=[DEU=Datum;
+                           ENU=Date;
+                           ESP=Fecha recibo;
+                           FRA=Date bon;
+                           ITA=Data scontrino;
+                           DES=Datum;
+                           DEA=Datum];
+                SourceExpr=Date_G }
+
+    { 1117300004;1;Field  ;
+                ExtendedDatatype=Masked;
+                CaptionML=[DEU=Kennung;
+                           ENU=Identification;
+                           ESP=identificación;
+                           FRA=ID;
+                           ITA=ID;
+                           DES=Kennung;
+                           DEA=Kennung];
+                SourceExpr=Identification_G }
+
+    { 1117300007;1;Field  ;
+                CaptionML=[DEU=Fibu-Daten verarbeiten;
+                           ENU=Posting General Ledger Data;
+                           ESP=Publicando libro mayor datos;
+                           FRA=Traiter données grand livre;
+                           ITA=Registrazione dati di contabilità generale;
+                           DES=Fibu-Daten verarbeiten;
+                           DEA=Fibu-Daten verarbeiten];
+                SourceExpr=PostingGeneralLedgerData_G }
+
+    { 1117300008;1;Field  ;
+                CaptionML=[DEU=Artikelbuchblatt erstellen;
+                           ENU=Create Item Journal;
+                           ESP=Crear artículo libro Diario;
+                           FRA=Créer l'article livre Journal;
+                           ITA=Creare Articolo Libro ufficiale;
+                           DES=Artikelbuchblatt erstellen;
+                           DEA=Artikelbuchblatt erstellen];
+                SourceExpr=ItemJournalAutomaticPosting_G }
+
+  }
+  CODE
+  {
+    VAR
+      Location_G@1117300000 : Code[10];
+      POS_G@1117300001 : Code[10];
+      Date_G@1117300002 : Date;
+      Identification_G@1117300003 : Text[10];
+      PostingGeneralLedgerData_G@72300 : Boolean;
+      ItemJournalAutomaticPosting_G@72301 : Boolean;
+
+    BEGIN
+    END.
+  }
+}
+

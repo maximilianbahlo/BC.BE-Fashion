@@ -1,0 +1,514 @@
+﻿OBJECT Page 5232625 Price Management Matrix
+{
+  OBJECT-PROPERTIES
+  {
+    Date=12.04.15;
+    Time=12:00:00;
+    Version List=FN7.05,PREV;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Preisverwaltung Matrix;
+               ENU=Price Management Matrix];
+    InsertAllowed=No;
+    DeleteAllowed=No;
+    SourceTable=Table5079202;
+    PageType=Worksheet;
+    SourceTableTemporary=Yes;
+    OnOpenPage=BEGIN
+                 ShowCaption;
+               END;
+
+    OnAfterGetRecord=BEGIN
+                       Editable2_G := ("Source Subtype" = 1) AND (PriceManagement_GT.Status = PriceManagement_GT.Status::Open);
+
+                       SetStyleExpr;
+                     END;
+
+    OnAfterGetCurrRecord=BEGIN
+                           ShowCaption;
+                         END;
+
+    ActionList=ACTIONS
+    {
+      { 5079229 ;    ;ActionContainer;
+                      ActionContainerType=ActionItems }
+      { 5079228 ;1   ;ActionGroup;
+                      CaptionML=[DEU=Funktion;
+                                 ENU=F&unction];
+                      ActionContainerType=NewDocumentItems }
+      { 5079227 ;2   ;Action    ;
+                      Name=Disband Price Matrix;
+                      ShortCutKey=Ctrl+W;
+                      CaptionML=[DEU=Matrix auflösen;
+                                 ENU=Disband Matrix];
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=CalculateLines;
+                      PromotedCategory=Process;
+                      OnAction=VAR
+                                 GrossSalesPriceRedMgt_LC@1117300000 : Codeunit 5079252;
+                               BEGIN
+                                 CLEAR(GrossSalesPriceRedMgt_LC);
+                                 GrossSalesPriceRedMgt_LC.DisbandPriceMatrixIntoDetLine(Rec,PriceManagementLine_GT);
+
+                                 CurrPage.CLOSE;
+                               END;
+                                }
+    }
+  }
+  CONTROLS
+  {
+    { 5079226;0;Container ;
+                ContainerType=ContentArea }
+
+    { 5079225;1;Group     ;
+                GroupType=Group }
+
+    { 5079224;2;Field     ;
+                CaptionML=[DEU=Artikelnr.;
+                           ENU=Item No.];
+                SourceExpr=PriceManagementLine_GT."Item No.";
+                Editable=False }
+
+    { 5079223;1;Group     ;
+                Editable=Editable2_G;
+                GroupType=Repeater;
+                FreezeColumnID=Price }
+
+    { 5079222;2;Field     ;
+                SourceExpr=Description;
+                Editable=False;
+                StyleExpr=StyleVar_G }
+
+    { 5079221;2;Field     ;
+                CaptionML=[DEU=GG;
+                           ENU=Size Run];
+                SourceExpr="Description 2";
+                Editable=False;
+                Style=Strong;
+                StyleExpr=TRUE }
+
+    { 5079220;2;Field     ;
+                SourceExpr=Price;
+                StyleExpr=PriceStyle_G;
+                OnValidate=BEGIN
+                             CLEAR(PriceManagementMgt_GC);
+                             PriceManagementMgt_GC.UpdateSizePricesFromColourPrice(Rec);
+                             IF xRec.Price <> Price THEN
+                               "Line Modified" := TRUE;
+                           END;
+                            }
+
+    { 5079219;2;Field     ;
+                SourceExpr="Field 1";
+                CaptionClass=SizeCaption_G[1];
+                Editable=Field1Edtiable;
+                StyleExpr=PriceStyle_G;
+                OnValidate=BEGIN
+                             CLEAR(MatrixMgt_GC);
+                             MatrixMgt_GC.FormatValue("Field 1",FALSE);
+                             IF xRec."Field 1" <> "Field 1" THEN
+                               "Line Modified" := TRUE;
+                           END;
+                            }
+
+    { 5079218;2;Field     ;
+                SourceExpr="Field 2";
+                CaptionClass=SizeCaption_G[2];
+                Editable=Field2Edtiable;
+                StyleExpr=PriceStyle_G;
+                OnValidate=BEGIN
+                             CLEAR(MatrixMgt_GC);
+                             MatrixMgt_GC.FormatValue("Field 2",FALSE);
+                             IF xRec."Field 2" <> "Field 2" THEN
+                               "Line Modified" := TRUE;
+                           END;
+                            }
+
+    { 5079217;2;Field     ;
+                SourceExpr="Field 3";
+                CaptionClass=SizeCaption_G[3];
+                Editable=Field3Edtiable;
+                StyleExpr=PriceStyle_G;
+                OnValidate=BEGIN
+                             CLEAR(MatrixMgt_GC);
+                             MatrixMgt_GC.FormatValue("Field 3",FALSE);
+                             IF xRec."Field 3" <> "Field 3" THEN
+                               "Line Modified" := TRUE;
+                           END;
+                            }
+
+    { 5079216;2;Field     ;
+                SourceExpr="Field 4";
+                CaptionClass=SizeCaption_G[4];
+                Editable=Field4Edtiable;
+                StyleExpr=PriceStyle_G;
+                OnValidate=BEGIN
+                             CLEAR(MatrixMgt_GC);
+                             MatrixMgt_GC.FormatValue("Field 4",FALSE);
+                             IF xRec."Field 4" <> "Field 4" THEN
+                               "Line Modified" := TRUE;
+                           END;
+                            }
+
+    { 5079215;2;Field     ;
+                SourceExpr="Field 5";
+                CaptionClass=SizeCaption_G[5];
+                Editable=Field5Edtiable;
+                StyleExpr=PriceStyle_G;
+                OnValidate=BEGIN
+                             CLEAR(MatrixMgt_GC);
+                             MatrixMgt_GC.FormatValue("Field 5",FALSE);
+                             IF xRec."Field 5" <> "Field 5" THEN
+                               "Line Modified" := TRUE;
+                           END;
+                            }
+
+    { 5079214;2;Field     ;
+                SourceExpr="Field 6";
+                CaptionClass=SizeCaption_G[6];
+                Editable=Field6Edtiable;
+                StyleExpr=PriceStyle_G;
+                OnValidate=BEGIN
+                             CLEAR(MatrixMgt_GC);
+                             MatrixMgt_GC.FormatValue("Field 6",FALSE);
+                             IF xRec."Field 6" <> "Field 6" THEN
+                               "Line Modified" := TRUE;
+                           END;
+                            }
+
+    { 5079213;2;Field     ;
+                SourceExpr="Field 7";
+                CaptionClass=SizeCaption_G[7];
+                Editable=Field7Edtiable;
+                StyleExpr=PriceStyle_G;
+                OnValidate=BEGIN
+                             CLEAR(MatrixMgt_GC);
+                             MatrixMgt_GC.FormatValue("Field 7",FALSE);
+                             IF xRec."Field 7" <> "Field 7" THEN
+                               "Line Modified" := TRUE;
+                           END;
+                            }
+
+    { 5079212;2;Field     ;
+                SourceExpr="Field 8";
+                CaptionClass=SizeCaption_G[8];
+                Editable=Field8Edtiable;
+                StyleExpr=PriceStyle_G;
+                OnValidate=BEGIN
+                             CLEAR(MatrixMgt_GC);
+                             MatrixMgt_GC.FormatValue("Field 8",FALSE);
+                             IF xRec."Field 8" <> "Field 8" THEN
+                               "Line Modified" := TRUE;
+                           END;
+                            }
+
+    { 5079211;2;Field     ;
+                SourceExpr="Field 9";
+                CaptionClass=SizeCaption_G[9];
+                Editable=Field9Edtiable;
+                StyleExpr=PriceStyle_G;
+                OnValidate=BEGIN
+                             CLEAR(MatrixMgt_GC);
+                             MatrixMgt_GC.FormatValue("Field 9",FALSE);
+                             IF xRec."Field 9" <> "Field 9" THEN
+                               "Line Modified" := TRUE;
+                           END;
+                            }
+
+    { 5079210;2;Field     ;
+                SourceExpr="Field 10";
+                CaptionClass=SizeCaption_G[10];
+                Editable=Field10Edtiable;
+                StyleExpr=PriceStyle_G;
+                OnValidate=BEGIN
+                             CLEAR(MatrixMgt_GC);
+                             MatrixMgt_GC.FormatValue("Field 10",FALSE);
+                             IF xRec."Field 10" <> "Field 10" THEN
+                               "Line Modified" := TRUE;
+                           END;
+                            }
+
+    { 5079209;2;Field     ;
+                SourceExpr="Field 11";
+                CaptionClass=SizeCaption_G[11];
+                Editable=Field11Edtiable;
+                StyleExpr=PriceStyle_G;
+                OnValidate=BEGIN
+                             CLEAR(MatrixMgt_GC);
+                             MatrixMgt_GC.FormatValue("Field 11",FALSE);
+                             IF xRec."Field 11" <> "Field 11" THEN
+                               "Line Modified" := TRUE;
+                           END;
+                            }
+
+    { 5079208;2;Field     ;
+                SourceExpr="Field 12";
+                CaptionClass=SizeCaption_G[12];
+                Editable=Field12Edtiable;
+                StyleExpr=PriceStyle_G;
+                OnValidate=BEGIN
+                             CLEAR(MatrixMgt_GC);
+                             MatrixMgt_GC.FormatValue("Field 12",FALSE);
+                             IF xRec."Field 12" <> "Field 12" THEN
+                               "Line Modified" := TRUE;
+                           END;
+                            }
+
+    { 5079207;2;Field     ;
+                SourceExpr="Field 13";
+                CaptionClass=SizeCaption_G[13];
+                Editable=Field13Edtiable;
+                StyleExpr=PriceStyle_G;
+                OnValidate=BEGIN
+                             CLEAR(MatrixMgt_GC);
+                             MatrixMgt_GC.FormatValue("Field 13",FALSE);
+                             IF xRec."Field 13" <> "Field 13" THEN
+                               "Line Modified" := TRUE;
+                           END;
+                            }
+
+    { 5079206;2;Field     ;
+                SourceExpr="Field 14";
+                CaptionClass=SizeCaption_G[14];
+                Editable=Field14Edtiable;
+                StyleExpr=PriceStyle_G;
+                OnValidate=BEGIN
+                             CLEAR(MatrixMgt_GC);
+                             MatrixMgt_GC.FormatValue("Field 14",FALSE);
+                             IF xRec."Field 14" <> "Field 14" THEN
+                               "Line Modified" := TRUE;
+                           END;
+                            }
+
+    { 5079205;2;Field     ;
+                SourceExpr="Field 15";
+                CaptionClass=SizeCaption_G[15];
+                Editable=Field15Edtiable;
+                StyleExpr=PriceStyle_G;
+                OnValidate=BEGIN
+                             CLEAR(MatrixMgt_GC);
+                             MatrixMgt_GC.FormatValue("Field 15",FALSE);
+                             IF xRec."Field 15" <> "Field 15" THEN
+                               "Line Modified" := TRUE;
+                           END;
+                            }
+
+    { 5079204;2;Field     ;
+                SourceExpr="Field 16";
+                CaptionClass=SizeCaption_G[16];
+                Editable=Field16Edtiable;
+                StyleExpr=PriceStyle_G;
+                OnValidate=BEGIN
+                             CLEAR(MatrixMgt_GC);
+                             MatrixMgt_GC.FormatValue("Field 16",FALSE);
+                             IF xRec."Field 16" <> "Field 16" THEN
+                               "Line Modified" := TRUE;
+                           END;
+                            }
+
+    { 5079203;2;Field     ;
+                SourceExpr="Field 17";
+                CaptionClass=SizeCaption_G[17];
+                Editable=Field17Edtiable;
+                StyleExpr=PriceStyle_G;
+                OnValidate=BEGIN
+                             CLEAR(MatrixMgt_GC);
+                             MatrixMgt_GC.FormatValue("Field 17",FALSE);
+                             IF xRec."Field 17" <> "Field 17" THEN
+                               "Line Modified" := TRUE;
+                           END;
+                            }
+
+    { 5079202;2;Field     ;
+                SourceExpr="Field 18";
+                CaptionClass=SizeCaption_G[18];
+                Editable=Field18Edtiable;
+                StyleExpr=PriceStyle_G;
+                OnValidate=BEGIN
+                             CLEAR(MatrixMgt_GC);
+                             MatrixMgt_GC.FormatValue("Field 18",FALSE);
+                             IF xRec."Field 18" <> "Field 18" THEN
+                               "Line Modified" := TRUE;
+                           END;
+                            }
+
+    { 5079201;2;Field     ;
+                SourceExpr="Field 19";
+                CaptionClass=SizeCaption_G[19];
+                Editable=Field19Edtiable;
+                StyleExpr=PriceStyle_G;
+                OnValidate=BEGIN
+                             CLEAR(MatrixMgt_GC);
+                             MatrixMgt_GC.FormatValue("Field 19",FALSE);
+                             IF xRec."Field 19" <> "Field 19" THEN
+                               "Line Modified" := TRUE;
+                           END;
+                            }
+
+    { 5079200;2;Field     ;
+                SourceExpr="Field 20";
+                CaptionClass=SizeCaption_G[20];
+                Editable=Field20Edtiable;
+                StyleExpr=PriceStyle_G;
+                OnValidate=BEGIN
+                             CLEAR(MatrixMgt_GC);
+                             MatrixMgt_GC.FormatValue("Field 20",FALSE);
+                             IF xRec."Field 20" <> "Field 20" THEN
+                               "Line Modified" := TRUE;
+                           END;
+                            }
+
+  }
+  CODE
+  {
+    VAR
+      PriceManagement_GT@5079226 : Record 5079251;
+      PriceManagementLine_GT@5079225 : Record 5079252;
+      MatrixMgt_GC@5079228 : Codeunit 5079202;
+      PriceManagementMgt_GC@5079227 : Codeunit 5079252;
+      SizeCaption_G@5079224 : ARRAY [20] OF Text;
+      ColourCaption_G@5079223 : Text;
+      StyleVar_G@5079222 : Text INDATASET;
+      PriceStyle_G@5079221 : Text;
+      Editable2_G@5079220 : Boolean;
+      Field1Edtiable@5079219 : Boolean;
+      Field2Edtiable@5079218 : Boolean;
+      Field3Edtiable@5079217 : Boolean;
+      Field4Edtiable@5079216 : Boolean;
+      Field5Edtiable@5079215 : Boolean;
+      Field6Edtiable@5079214 : Boolean;
+      Field7Edtiable@5079213 : Boolean;
+      Field8Edtiable@5079212 : Boolean;
+      Field9Edtiable@5079211 : Boolean;
+      Field10Edtiable@5079210 : Boolean;
+      Field11Edtiable@5079209 : Boolean;
+      Field12Edtiable@5079208 : Boolean;
+      Field13Edtiable@5079207 : Boolean;
+      Field14Edtiable@5079206 : Boolean;
+      Field15Edtiable@5079205 : Boolean;
+      Field16Edtiable@5079204 : Boolean;
+      Field17Edtiable@5079203 : Boolean;
+      Field18Edtiable@5079202 : Boolean;
+      Field19Edtiable@5079201 : Boolean;
+      Field20Edtiable@5079200 : Boolean;
+
+    PROCEDURE CallCalcFunction@1117300000(PriceMgtLine_PT@5079200 : Record 5079252);
+    VAR
+      PriceMgtDetailLine_LT@1117300002 : Record 5079253;
+      Text001_L@1117300003 : TextConst 'DEU=Für den Beleg %1, Zeilennr. %2 sind keine Detailzeilen vorhanden.;ENU=There are no detail lines for Document %1, Line No. %2.';
+    BEGIN
+      PriceMgtDetailLine_LT.RESET;
+      PriceMgtDetailLine_LT.SETRANGE("Document No.",PriceMgtLine_PT."Document No.");
+      PriceMgtDetailLine_LT.SETRANGE("Line No.",PriceMgtLine_PT."Line No.");
+      IF NOT PriceMgtDetailLine_LT.ISEMPTY THEN BEGIN
+        PriceManagementLine_GT := PriceMgtLine_PT;
+        PriceManagement_GT.GET(PriceManagementLine_GT."Document No.");
+        CLEAR(PriceManagementMgt_GC);
+        PriceManagementMgt_GC.CalcPriceMatrix(PriceMgtLine_PT,Rec);
+        RESET;
+        FINDSET;
+      END ELSE BEGIN
+        ERROR(STRSUBSTNO(Text001_L,PriceMgtLine_PT."Document No.",PriceMgtLine_PT."Line No."));
+      END;
+    END;
+
+    PROCEDURE ShowCaption@1117300001();
+    VAR
+      SizesAssigned_LT@5079205 : Record 5079208;
+      RecRef_LTR@5079203 : RecordRef;
+      FieldRef_L@5079202 : FieldRef;
+      FieldNo_L@5079201 : Integer;
+      Counter_L@5079200 : Integer;
+      Text001_L@5079206 : TextConst 'DEU=Farbe;ENU=Colour';
+    BEGIN
+      CLEAR(SizeCaption_G);
+      CLEAR(PriceManagementMgt_GC);
+      SizesAssigned_LT.RESET;
+      SizesAssigned_LT.SETCURRENTKEY("Size Run",Sequence,Size);
+      SizesAssigned_LT.SETRANGE("Size Run","Size Run");
+      IF SizesAssigned_LT.FINDSET THEN BEGIN
+        CLEAR(RecRef_LTR);
+        CLEAR(FieldRef_L);
+        CLEAR(Counter_L);
+        FieldNo_L := FIELDNO("Field 1");
+        Counter_L := 1;
+        REPEAT
+          SizeCaption_G[Counter_L] := '11,' + '' + ',' + '1' + ',' + SizesAssigned_LT.Size;
+          IF "Source Subtype" = "Source Subtype"::"1" THEN   // neue Preiszeile
+            SetEditable(Counter_L,PriceManagementMgt_GC.CheckIfOldPriceExist(Rec,FieldNo_L));
+          Counter_L := Counter_L + 1;
+          FieldNo_L := FieldNo_L + 1;
+        UNTIL SizesAssigned_LT.NEXT = 0;
+
+        FOR FieldNo_L := (FIELDNO("Field 1") + Counter_L) TO (FIELDNO("Field 20") + 1) DO BEGIN
+          SizeCaption_G[Counter_L] := '11,' + '' + ',' + '1' + ',' + ' ';
+          SetEditable(Counter_L,FALSE);
+          Counter_L := Counter_L + 1;
+        END;
+      END;
+
+      ColourCaption_G := '11,' + '' + ',' + '1' + ',' + Text001_L;
+    END;
+
+    PROCEDURE SetEditable@1117300010(Counter_P@1117300000 : Integer;SetEditable_P@1117300001 : Boolean);
+    BEGIN
+      CASE Counter_P OF
+        1: Field1Edtiable := SetEditable_P;
+        2: Field2Edtiable := SetEditable_P;
+        3: Field3Edtiable := SetEditable_P;
+        4: Field4Edtiable := SetEditable_P;
+        5: Field5Edtiable := SetEditable_P;
+        6: Field6Edtiable := SetEditable_P;
+        7: Field7Edtiable := SetEditable_P;
+        8: Field8Edtiable := SetEditable_P;
+        9: Field9Edtiable := SetEditable_P;
+        10: Field10Edtiable := SetEditable_P;
+        11: Field11Edtiable := SetEditable_P;
+        12: Field12Edtiable := SetEditable_P;
+        13: Field13Edtiable := SetEditable_P;
+        14: Field14Edtiable := SetEditable_P;
+        15: Field15Edtiable := SetEditable_P;
+        16: Field16Edtiable := SetEditable_P;
+        17: Field17Edtiable := SetEditable_P;
+        18: Field18Edtiable := SetEditable_P;
+        19: Field19Edtiable := SetEditable_P;
+        20: Field20Edtiable := SetEditable_P;
+      END;
+    END;
+
+    PROCEDURE SetStyleExpr@1117300011();
+    BEGIN
+      CASE "Source Subtype" OF
+        0:  // alte Preiszeile
+          BEGIN
+            StyleVar_G := 'Attention';
+            PriceStyle_G := 'Strong';
+          END;
+        1:  // neue Preiszeile
+          BEGIN
+            StyleVar_G := 'favorable';
+            PriceStyle_G := 'Standard';
+          END;
+        2:  // Colour Header
+          BEGIN
+            StyleVar_G := 'Strong';
+            PriceStyle_G := 'Standard';
+          END;
+        ELSE BEGIN
+          StyleVar_G := 'Standard';
+          PriceStyle_G := 'Standard';
+        END;
+      END;
+    END;
+
+    BEGIN
+    {
+      BEDAV CZ Mai 2013 komplett überarbeitet
+      BEDAV USC 11.06.13 Anpassung für Entwicklungs-DB vorgenommen
+    }
+    END.
+  }
+}
+

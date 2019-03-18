@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=15.09.15;
+    Date=24.11.16;
     Time=12:00:00;
-    Version List=NAVW19.00;
+    Version List=NAVW19.00,OPP10.00,FA;
   }
   PROPERTIES
   {
@@ -373,6 +373,9 @@
     END;
 
     LOCAL PROCEDURE InsertLine@5(GenJnlPosting@1000 : Boolean;DuplicateInGenJnl@1001 : Boolean;GenJnlLine@1002 : Record 81;FAJnlLine@1003 : Record 5621);
+    VAR
+      "+++OPP+++"@5483220 : Integer;
+      OPplusTriggerMgt@5157802 : Codeunit 5158001;
     BEGIN
       IF GenJnlPosting AND DuplicateInGenJnl THEN
         WITH GenJnlLine DO BEGIN
@@ -393,6 +396,9 @@
               DATABASE::"Salesperson/Purchaser","Salespers./Purch. Code",
               DATABASE::Campaign,"Campaign No.");
           "Line No." := GenJnlLine2."Line No." + 10000;
+          // gbedv FA ------------------------------------------------- BEGIN
+          OPplusTriggerMgt.ClearUseDuplicationListFromDuplicate("Use Duplication List");
+          // gbedv FA ------------------------------------------------- END
           INSERT(TRUE);
         END;
 
@@ -410,6 +416,9 @@
           IF DeprBook."Use Default Dimension" THEN
             CreateDim(DATABASE::"Fixed Asset","FA No.");
           "Line No." := FAJnlLine2."Line No." + 10000;
+          // gbedv FA ------------------------------------------------- BEGIN
+          OPplusTriggerMgt.ClearUseDuplicationListFromDuplicate("Use Duplication List");
+          // gbedv FA ------------------------------------------------- END
           INSERT(TRUE);
         END;
 
@@ -433,6 +442,9 @@
               DATABASE::Campaign,"Campaign No.");
 
           "Line No." := GenJnlLine2."Line No." + 10000;
+          // gbedv FA ------------------------------------------------- BEGIN
+          OPplusTriggerMgt.ClearUseDuplicationListFromDuplicate("Use Duplication List");
+          // gbedv FA ------------------------------------------------- END
           INSERT(TRUE);
         END;
 
@@ -450,11 +462,23 @@
           IF DeprBook."Use Default Dimension" THEN
             CreateDim(DATABASE::"Fixed Asset","FA No.");
           "Line No." := FAJnlLine2."Line No." + 10000;
+          // gbedv FA ------------------------------------------------- BEGIN
+          OPplusTriggerMgt.ClearUseDuplicationListFromDuplicate("Use Duplication List");
+          // gbedv FA ------------------------------------------------- END
           INSERT(TRUE);
         END;
     END;
 
     BEGIN
+    {
+      -----------------------------------------------------
+      (c) gbedv, OPplus, All rights reserved
+
+      No.  Date       changed
+      -----------------------------------------------------
+      FA   01.01.17   Fixed Asset
+      -----------------------------------------------------
+    }
     END.
   }
 }

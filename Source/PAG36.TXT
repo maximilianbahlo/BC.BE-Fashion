@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=30.10.16;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW110.00,FN8.02;
   }
   PROPERTIES
   {
@@ -82,26 +82,52 @@
                            END;
                             }
 
+    { 5079200;2;Field     ;
+                SourceExpr="Parent Item No.";
+                Editable=false }
+
+    { 5079201;2;Field     ;
+                SourceExpr="Parent Item No. 2";
+                Editable=false }
+
+    { 5079202;2;Field     ;
+                SourceExpr="Parent Colour" }
+
+    { 5079203;2;Field     ;
+                SourceExpr="Parent Size Run" }
+
+    { 5079204;2;Field     ;
+                SourceExpr="Parent Size" }
+
+    { 5079205;2;Field     ;
+                SourceExpr="Parent Variant Code" }
+
     { 4   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Nummer des Artikels oder der Ressource an, der bzw. die Bestandteil der Montagestückliste ist.;
                            ENU=Specifies the number of the item or resource that is part of the assembly BOM.];
                 SourceExpr="No." }
 
-    { 28  ;2   ;Field     ;
-                ToolTipML=[DEU=Fügt einen Variantencode in diesem Feld ein, falls die Stücklistenkomponente eine Artikelvariante ist.;
-                           ENU=Inserts a variant code in this field if the BOM component is an item variant.];
-                SourceExpr="Variant Code";
-                Visible=FALSE }
+    { 5079206;2;Field     ;
+                SourceExpr="No. 2" }
 
     { 6   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt eine Beschreibung der Montagestücklisten-Komponente an.;
                            ENU=Specifies a description of the assembly BOM component.];
                 SourceExpr=Description }
 
-    { 8   ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt "Ja" an, wenn die Montagestücklisten-Komponente eine Montagestückliste ist.;
-                           ENU=Specifies Yes if the assembly BOM component is an assembly BOM.];
-                SourceExpr="Assembly BOM" }
+    { 5079207;2;Field     ;
+                SourceExpr="Comp. Colour" }
+
+    { 5079208;2;Field     ;
+                SourceExpr="Comp. Size Run" }
+
+    { 5079209;2;Field     ;
+                SourceExpr="Comp. Size" }
+
+    { 28  ;2   ;Field     ;
+                ToolTipML=[DEU=Fügt einen Variantencode in diesem Feld ein, falls die Stücklistenkomponente eine Artikelvariante ist.;
+                           ENU=Inserts a variant code in this field if the BOM component is an item variant.];
+                SourceExpr="Variant Code" }
 
     { 10  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt an, wie viele Einheiten der Montagestücklisten-Komponente in der Montagestückliste erforderlich sind.;
@@ -116,12 +142,14 @@
     { 32  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt an, in welchem Serviceartikel die Komponente in der Zeile verwendet wird.;
                            ENU=Specifies which service item the component on the line is used in.];
-                SourceExpr="Installed in Item No." }
+                SourceExpr="Installed in Item No.";
+                Visible=false }
 
     { 14  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Position der Komponente in der Montagestücklistenstruktur an.;
                            ENU=Specifies the component's position in the assembly BOM structure.];
-                SourceExpr=Position }
+                SourceExpr=Position;
+                Visible=false }
 
     { 16  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Position der Komponente in der Montagestücklistenstruktur an.;
@@ -190,6 +218,10 @@
       IsEmptyOrItem@1000 : Boolean INDATASET;
 
     BEGIN
+    {
+      Fashion
+      BEDAV USC 27.07.15 FN Felder eingebaut (aus BrandsFashion ⁿbernommen)
+    }
     END.
   }
 }

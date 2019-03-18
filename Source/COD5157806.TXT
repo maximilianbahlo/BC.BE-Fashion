@@ -1,0 +1,207 @@
+﻿OBJECT Codeunit 5157806 Extended Tools
+{
+  OBJECT-PROPERTIES
+  {
+    Date=07.04.17;
+    Time=12:00:00;
+    Version List=OPP10.00.03;
+  }
+  PROPERTIES
+  {
+    Permissions=TableData 21=rm,
+                TableData 25=rm,
+                TableData 296=rm,
+                TableData 298=rm;
+    OnRun=BEGIN
+          END;
+
+  }
+  CODE
+  {
+    VAR
+      OPPTriggerMgt@5157802 : Codeunit 5158001;
+      OPPLicInfo@5157803 : Codeunit 5158000;
+
+    PROCEDURE Cust_Update_Association@3(Customer@1000 : Record 18);
+    VAR
+      CustLedgEntries@1001 : Record 21;
+      Dlg@1002 : Dialog;
+    BEGIN
+      CustLedgEntries.SETCURRENTKEY("Customer No.","Posting Date");
+      CustLedgEntries.SETRANGE("Customer No.",Customer."No.");
+      IF CustLedgEntries.FINDSET(TRUE) THEN BEGIN
+        Dlg.OPEN(CustLedgEntries.FIELDCAPTION("Entry No.") + ': #1############');
+        REPEAT
+          Dlg.UPDATE(1,CustLedgEntries."Entry No.");
+          CustLedgEntries."Association No." := Customer."Association No.";
+          CustLedgEntries.MODIFY;
+        UNTIL CustLedgEntries.NEXT = 0;
+        Dlg.CLOSE;
+      END;
+    END;
+
+    PROCEDURE Vend_Update_Association@11(Vendor@1000 : Record 23);
+    VAR
+      VendLedgEntries@1001 : Record 25;
+      Dlg@1002 : Dialog;
+    BEGIN
+      VendLedgEntries.SETCURRENTKEY("Vendor No.","Posting Date");
+      VendLedgEntries.SETRANGE("Vendor No.",Vendor."No.");
+      IF VendLedgEntries.FINDSET(TRUE) THEN BEGIN
+        Dlg.OPEN(VendLedgEntries.FIELDCAPTION("Entry No.") + ': #1############');
+        REPEAT
+          Dlg.UPDATE(1,VendLedgEntries."Entry No.");
+          VendLedgEntries."Association No." := Vendor."Association No.";
+          VendLedgEntries.MODIFY;
+        UNTIL VendLedgEntries.NEXT = 0;
+        Dlg.CLOSE;
+      END;
+    END;
+
+    PROCEDURE Cust_Open_Entries_Assoc@18(No@1001 : Code[20]) Total@1000 : Decimal;
+    VAR
+      CustLedgEntries@1002 : Record 21;
+    BEGIN
+      IF (No = '') OR (No = '<>') THEN
+        EXIT(0);
+      CustLedgEntries.SETCURRENTKEY("Association No.",Open,"Document No.");
+      CustLedgEntries.SETRANGE("Association No.",No);
+      CustLedgEntries.SETRANGE(Open,TRUE);
+      Total := 0;
+      IF CustLedgEntries.FINDSET THEN
+        REPEAT
+          CustLedgEntries.CALCFIELDS("Remaining Amt. (LCY)");
+          Total := Total + CustLedgEntries."Remaining Amt. (LCY)";
+        UNTIL CustLedgEntries.NEXT = 0;
+    END;
+
+    PROCEDURE Vend_Open_Entries_Assoc@12(No@1001 : Code[20]) Total@1000 : Decimal;
+    VAR
+      VendLedgEntries@1002 : Record 25;
+    BEGIN
+      IF (No = '') OR (No = '<>') THEN
+        EXIT(0);
+      VendLedgEntries.SETCURRENTKEY("Association No.",Open,"Document Date");
+      VendLedgEntries.SETRANGE("Association No.",No);
+      VendLedgEntries.SETRANGE(Open,TRUE);
+      Total := 0;
+      IF VendLedgEntries.FINDSET THEN
+        REPEAT
+          VendLedgEntries.CALCFIELDS("Remaining Amt. (LCY)");
+          Total := Total + VendLedgEntries."Remaining Amt. (LCY)";
+        UNTIL VendLedgEntries.NEXT = 0;
+    END;
+
+    PROCEDURE Cust_Due_Entries_Assoc@5157803(VAR Customer2@1001 : Record 18) Total@1000 : Decimal;
+    VAR
+      Customer@1002 : Record 18;
+    BEGIN
+      IF (Customer2."Association No." = '') OR (Customer2."Association No." = '<>') THEN
+        EXIT(0);
+      Customer.SETCURRENTKEY("Association No.");
+      Customer.SETRANGE("Association No.",Customer2."Association No.");
+      Total := 0;
+      IF Customer.FINDSET THEN
+        REPEAT
+          Customer.SETFILTER("Date Filter",'..%1',WORKDATE);
+          Customer.CALCFIELDS("Balance Due (LCY)");
+          Total := Total + Customer."Balance Due (LCY)";
+        UNTIL Customer.NEXT = 0;
+    END;
+
+    PROCEDURE Vend_Due_Entries_Assoc@5157802(VAR Vendor2@1001 : Record 23) Total@1000 : Decimal;
+    VAR
+      Vendor@1002 : Record 23;
+    BEGIN
+      IF (Vendor2."Association No." = '') OR (Vendor2."Association No." = '<>') THEN
+        EXIT(0);
+      Vendor.SETCURRENTKEY("Association No.");
+      Vendor.SETRANGE("Association No.",Vendor2."Association No.");
+      Total := 0;
+      IF Vendor.FINDSET THEN
+        REPEAT
+          Vendor.SETFILTER("Date Filter",'..%1',WORKDATE);
+          Vendor.CALCFIELDS("Balance Due (LCY)");
+          Total := Total - Vendor."Balance Due (LCY)";
+        UNTIL Vendor.NEXT = 0;
+    END;
+
+    PROCEDURE UpgradeExtendedData@5157805();
+    VAR
+      ReminderLine@5157802 : Record 296;
+      IssuedReminderLine@5157803 : Record 298;
+    BEGIN
+      // Switch all Vendor Ledger Entry Values to new Fields
+      ReminderLine.SETCURRENTKEY("Reminder No.",Type,"Line Type");
+      ReminderLine.SETRANGE(Type,6);
+      IF ReminderLine.FINDSET THEN
+        REPEAT
+          ReminderLine."Entry Type" := ReminderLine."Entry Type"::"Vendor Ledger Entry";
+          ReminderLine."Vendor Ledger Entry No." := ReminderLine."Entry No.";
+          ReminderLine.Type := ReminderLine.Type::"Customer Ledger Entry";
+          ReminderLine."Entry No." := 0;
+          ReminderLine.MODIFY;
+        UNTIL ReminderLine.NEXT = 0;
+
+
+      IssuedReminderLine.SETCURRENTKEY("Reminder No.",Type,"Line Type");
+      IssuedReminderLine.SETRANGE(Type,6);
+      IF IssuedReminderLine.FINDSET THEN
+        REPEAT
+          IssuedReminderLine."Entry Type" := IssuedReminderLine."Entry Type"::"Vendor Ledger Entry";
+          IssuedReminderLine."Vendor Ledger Entry No." := IssuedReminderLine."Entry No.";
+          IssuedReminderLine.Type := IssuedReminderLine.Type::"Customer Ledger Entry";
+          IssuedReminderLine."Entry No." := 0;
+          IssuedReminderLine.MODIFY;
+        UNTIL IssuedReminderLine.NEXT = 0;
+    END;
+
+    LOCAL PROCEDURE "+++SUBSCRIBER++++"@5157807();
+    BEGIN
+    END;
+
+    [EventSubscriber(Table,18,OnAfterValidateEvent,"Association No.",Skip,Skip)]
+    LOCAL PROCEDURE OnValidateCustomerAssocNo@5157816(VAR Rec@5157802 : Record 18;VAR xRec@5157803 : Record 18;CurrFieldNo@5157804 : Integer);
+    BEGIN
+      // CHG_001495 -
+      IF NOT OPPLicInfo.IsExtended THEN
+        EXIT;
+      IF Rec.ISTEMPORARY THEN
+        EXIT;
+
+      Cust_Update_Association(Rec);
+      // CHG_001495 +
+    END;
+
+    [EventSubscriber(Table,23,OnAfterValidateEvent,"Association No.",Skip,Skip)]
+    LOCAL PROCEDURE OnValidateVendorAssocNo@5157817(VAR Rec@5157802 : Record 23;VAR xRec@5157803 : Record 23;CurrFieldNo@5157804 : Integer);
+    BEGIN
+      // CHG_001495 -
+      IF NOT OPPLicInfo.IsExtended THEN
+        EXIT;
+      IF Rec.ISTEMPORARY THEN
+        EXIT;
+
+      Vend_Update_Association(Rec);
+      // CHG_001495 +
+    END;
+
+    BEGIN
+    {
+      -----------------------------------------------------
+      (c) gbedv, OPplus, All rights reserved
+
+      No.  Date       changed
+      -----------------------------------------------------
+      EXT  01.11.08   Extended Application (Extension)
+                      - Object created
+      -----------------------------------------------------
+
+      Change-ID   Date        Developer   Description
+      ==============================================================================================================================
+      CHG_001495  24.02.2017  gbedv.ast   Missing Event for Assoc No. in Customer and Vendor - Update Assoc. Entries
+    }
+    END.
+  }
+}
+

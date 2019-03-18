@@ -1,0 +1,107 @@
+﻿OBJECT Table 5483207 Installment Setup
+{
+  OBJECT-PROPERTIES
+  {
+    Date=24.11.16;
+    Time=12:00:00;
+    Version List=OPP10.00,INS;
+  }
+  PROPERTIES
+  {
+    OnInsert=BEGIN
+               OPPLicInfo.SetLicenseRead;
+             END;
+
+    OnModify=BEGIN
+               OPPLicInfo.SetLicenseRead;
+             END;
+
+    OnDelete=BEGIN
+               OPPLicInfo.SetLicenseRead;
+             END;
+
+    CaptionML=[DEU=Ratenzahlung Einrichtung;
+               ENU=Installment Setup];
+  }
+  FIELDS
+  {
+    { 1   ;   ;Primary Key         ;Code20        ;CaptionML=[DEU=Primärschlüssel;
+                                                              ENU=Primary Key] }
+    { 2   ;   ;Document No. Prefix ;Code10        ;OnValidate=VAR
+                                                                CheckStr@5157802 : Code[10];
+                                                              BEGIN
+                                                                IF "Document No. Prefix" = '' THEN
+                                                                  EXIT;
+                                                                IF NOT "Fill Doc. Type in Entries" THEN
+                                                                  ERROR(DocTypePreSufErr,FIELDCAPTION("Document No. Prefix"),FIELDCAPTION("Fill Doc. Type in Entries"));
+                                                                CheckStr := INCSTR("Document No. Prefix");
+                                                                IF CheckStr = '' THEN
+                                                                  ERROR(IncstrPreErr);
+                                                              END;
+
+                                                   CaptionML=[DEU=Belegnummernpräfix;
+                                                              ENU=Document No. Prefix] }
+    { 3   ;   ;Document No. Suffix ;Code10        ;OnValidate=VAR
+                                                                CheckStr@5157802 : Code[10];
+                                                              BEGIN
+                                                                IF "Document No. Suffix" = '' THEN
+                                                                  EXIT;
+                                                                IF NOT "Fill Doc. Type in Entries" THEN
+                                                                  ERROR(DocTypePreSufErr,FIELDCAPTION("Document No. Suffix"),FIELDCAPTION("Fill Doc. Type in Entries"));
+                                                                CheckStr := INCSTR("Document No. Suffix");
+                                                                IF CheckStr = '' THEN
+                                                                  ERROR(IncstrSufErr);
+                                                              END;
+
+                                                   CaptionML=[DEU=Belegnummernsuffix;
+                                                              ENU=Document No. Suffix] }
+    { 4   ;   ;Fill Doc. Type in Entries;Boolean  ;OnValidate=BEGIN
+                                                                IF NOT "Fill Doc. Type in Entries" THEN BEGIN
+                                                                  "Document No. Prefix" := '';
+                                                                  "Document No. Suffix" := '';
+                                                                END;
+                                                              END;
+
+                                                   CaptionML=[DEU=Belegart in Ratenzahlungsposten füllen;
+                                                              ENU=Fill Doc. Type in Installment Entries] }
+    { 5   ;   ;Only Show Installment Entries;Boolean;
+                                                   CaptionML=[DEU=Nur Ratenzahlungsposten anzeigen;
+                                                              ENU=Only Show Installment Entries] }
+    { 6   ;   ;Automatic Split at Rest;Boolean    ;CaptionML=[DEU=Automatische Aufteilung bei Rest;
+                                                              ENU=Automatic Split at Rest] }
+  }
+  KEYS
+  {
+    {    ;Primary Key                             ;Clustered=Yes }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+    VAR
+      OPPLicInfo@5157802 : Codeunit 5158000;
+      IncstrPreErr@5157803 : TextConst 'DEU="Sie haben einen Präfix eingegeben, der nicht hochgezählt werden kann. ";ENU=You have entered a prefix, which can not be counted.';
+      IncstrSufErr@5157804 : TextConst 'DEU="Sie haben einen Suffix eingegeben, der nicht hochgezählt werden kann. ";ENU=You have entered a suffix, which can not be counted.';
+      DocTypePreSufErr@5157805 : TextConst 'DEU=Sie können das Feld %1 nur füllen, wenn Sie %2 auf "Ja" setzen.';
+
+    PROCEDURE GetVersion@5157803();
+    BEGIN
+      OPPLicInfo.GetVersion;
+    END;
+
+    BEGIN
+    {
+      -----------------------------------------------------
+      (c) gbedv, OPplus, All rights reserved
+
+      No.  Date       changed
+      -----------------------------------------------------
+      INS  24.11.16   Installment
+                      - Object created
+      -----------------------------------------------------
+    }
+    END.
+  }
+}
+

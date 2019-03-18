@@ -1,0 +1,796 @@
+﻿OBJECT Codeunit 5157899 OPplus Clearing SWIFT
+{
+  OBJECT-PROPERTIES
+  {
+    Date=24.11.16;
+    Time=12:00:00;
+    Version List=OPP10.00;
+  }
+  PROPERTIES
+  {
+    OnRun=BEGIN
+          END;
+
+  }
+  CODE
+  {
+    VAR
+      GLSetup@5157811 : Record 98;
+      CompInfo@5157810 : Record 79;
+      PmtProposal@5157809 : Record 5157895;
+      PmtHead@5157808 : Record 5157896;
+      PaymentType@5157807 : Record 5157893;
+      BankAcc@5157806 : Record 270;
+      PmtTools@5157804 : Codeunit 5157892;
+      OPPClearing@5157803 : Codeunit 5157893;
+      PmtFile@5157802 : File;
+      Text005@5157814 : TextConst 'DEU=Die Datei %1 wurde erzeugt.;ENU=The File %1 has been created.';
+      Text031@5157812 : TextConst 'DEU=%1: Betrag ist zu groß.;ENU=%1: Amount too large.';
+
+    PROCEDURE Create_MT10n@5157827(VAR _PmtProposal@5157802 : Record 5157895;PmtCode@5157806 : Code[10];New@5157804 : Boolean;VAR FileCreated@5157815 : Boolean) : Boolean;
+    VAR
+      SchemaOrdrBank@5157808 : Record 5157912;
+      Filename@5157803 : Text[1024];
+      Filename2@5157809 : Text[1024];
+      Filename3@5157814 : Text[1024];
+      SilentFilename@5157805 : Text[1024];
+      SplitFile@5157807 : Boolean;
+      i@5157810 : Integer;
+      Extension@5157811 : Text[10];
+      Dummy@5157812 : Text;
+      Continue@5157813 : Boolean;
+    BEGIN
+      PmtProposal := _PmtProposal;
+
+      CompInfo.GET;
+
+      PmtHead.RESET;
+      PmtHead.SETRANGE("Gen. Journal Template",PmtProposal."Journal Template Name");
+      PmtHead.SETRANGE("Gen. Journal Batch",PmtProposal."Journal Batch Name");
+      PmtHead.SETFILTER("Payment Type Code",'%1',PmtCode);
+      PmtHead.SETFILTER("Payment Amount",'<>0');
+      IF NOT PmtHead.FINDSET THEN
+        EXIT(TRUE);
+      SplitFile := FALSE;
+      IF NOT SchemaOrdrBank.GET(
+        PmtHead."Bal. Account No.",PmtHead."Payment Type Code",PmtHead."Orderer Country/Region Code")
+      THEN
+        IF NOT SchemaOrdrBank.GET(PmtHead."Bal. Account No.",PmtHead."Payment Type Code",'') THEN;
+      IF SchemaOrdrBank."MT: one physical file per Head" = SchemaOrdrBank."MT: one physical file per Head"::Yes THEN
+        SplitFile := TRUE;
+
+      PaymentType.GET(PmtCode);
+      IF NOT BankAcc.GET(PmtHead."Bal. Account No.") THEN
+        BankAcc.INIT;
+
+      Filename := PmtTools.GetFileName(BankAcc,PaymentType,PmtProposal."Journal Batch Name",'');
+      Filename2 := Filename;
+      IF SplitFile THEN BEGIN
+        IF STRPOS(Filename,'.') > 0 THEN BEGIN
+          Extension := '';
+          i := STRLEN(Filename);
+          REPEAT
+            Dummy := COPYSTR(Filename,i,1);
+            Extension := Dummy + Extension;
+            i := i - 1;
+          UNTIL Dummy = '.';
+          Filename3 := COPYSTR(Filename,1,i) + '_0000';
+        END;
+      END;
+      Continue := TRUE;
+      WHILE Continue DO BEGIN
+        IF SplitFile THEN BEGIN
+          Filename3 := INCSTR(Filename3);
+          Filename := Filename3 + Extension;
+          PmtHead.SETRANGE("Gen. Journal Line",PmtHead."Gen. Journal Line");
+        END;
+        OPPClearing.CreateFileName(Filename,SilentFilename,PmtFile,PaymentType);
+        PmtFile.WRITEMODE(TRUE);
+        PmtFile.TEXTMODE(TRUE);
+        PmtFile.CREATE(SilentFilename);
+        CASE PmtCode OF
+          PmtTools.GetMT101: MT101File(PmtFile,New,PmtProposal."Execution Date");
+          PmtTools.GetMT103: MT103File(PmtFile,New,PmtProposal."Execution Date");
+          PmtTools.GetMT104: MT104File(PmtFile,New,PmtProposal."Execution Date");
+        END;
+        PmtFile.CLOSE;
+        CLEAR(PmtFile);
+        OPPClearing.WritePmtFile(Filename,SilentFilename);
+        IF SplitFile THEN BEGIN
+          PmtHead.SETRANGE("Gen. Journal Line");
+          IF PmtHead.NEXT = 0 THEN
+            Continue := FALSE;
+        END ELSE
+          Continue := FALSE;
+      END;
+
+      MESSAGE(Text005,Filename2);
+      FileCreated := TRUE;
+      EXIT(TRUE);
+    END;
+
+    PROCEDURE MT101File@5157828(VAR Outfile@5157804 : File;New@5157803 : Boolean;ExecDate@5157802 : Date) : Boolean;
+    VAR
+      SchemaOrdrBank@5157809 : Record 5157912;
+      CustBankAcc@5157810 : Record 287;
+      VendBankAcc@5157808 : Record 288;
+      Amount@5157806 : Decimal;
+      HelpStr@5157805 : Text[100];
+      SwiftHeader@5157814 : Boolean;
+      VIR2000@5157813 : Boolean;
+      Counter@5157812 : Integer;
+      Total@5157811 : Decimal;
+      HelpStr1@5157815 : Text[30];
+      Fill77B@5157816 : ',AltReasonRow';
+      LineNo@5157817 : Integer;
+      UseLineNo@5157807 : Boolean;
+      FirstLineOnly@5157818 : Boolean;
+    BEGIN
+      GLSetup.GET;
+      IF ExecDate = 0D THEN
+        ExecDate := PmtHead."Posting Date";
+
+      SwiftHeader := TRUE;
+
+      IF NOT SchemaOrdrBank.GET(
+        PmtHead."Bal. Account No.",PmtHead."Payment Type Code",PmtHead."Orderer Country/Region Code")
+      THEN
+        IF NOT SchemaOrdrBank.GET(PmtHead."Bal. Account No.",PmtHead."Payment Type Code",'') THEN
+          SchemaOrdrBank."Segment 50H:" := SchemaOrdrBank."Segment 50H:"::"Bank Address";
+
+      IF SchemaOrdrBank."SWIFT Header" = SchemaOrdrBank."SWIFT Header"::No THEN
+        SwiftHeader := FALSE;
+
+      IF SchemaOrdrBank."Format VIR 2000" = SchemaOrdrBank."Format VIR 2000"::Yes THEN BEGIN
+        VIR2000 := TRUE;
+      END;
+      CLEAR(Fill77B);
+      IF SchemaOrdrBank."Segment 77B" > 0 THEN
+        Fill77B := SchemaOrdrBank."Segment 77B";
+      UseLineNo := FALSE;
+      IF SchemaOrdrBank."MT: use line nos. in address" = SchemaOrdrBank."MT: use line nos. in address"::Yes THEN
+        UseLineNo := TRUE;
+      FirstLineOnly := SchemaOrdrBank."SWIFT Header" = SchemaOrdrBank."SWIFT Header"::"First line only";
+
+      IF SwiftHeader THEN
+        BankAcc.TESTFIELD("MT101 Address");
+
+      // Basic Header, Application Header, User Header (opt.), MUG (Message User Group)
+      HelpStr := '{1:F01' + DELCHR(BankAcc."MT101 Address") + PADSTR('0',10,'0') + '}';
+      HelpStr += '{2:I101' + DELCHR(PmtHead."Orderer Bank BIC Code") + 'N}'; // ggf. plus: '3005' + '}';
+      HelpStr += '{3:{113:XXXX}}';
+      HelpStr += '{4:';
+      IF SwiftHeader THEN BEGIN
+        Outfile.WRITE(HelpStr);
+        IF NOT FirstLineOnly THEN BEGIN
+          Outfile.WRITE(DELCHR(BankAcc."MT101 Address"));
+          Outfile.WRITE(DELCHR(PmtHead."Orderer Bank BIC Code"));
+          Outfile.WRITE ('101');
+        END;
+      END;
+
+      // Sequence A
+      IF NOT VIR2000 THEN BEGIN
+        Outfile.WRITE(':20:' + PmtTools.Left_String(PmtHead."Gen. Journal Batch",16));
+        Outfile.WRITE(':28D:' + '1/1');
+      END ELSE BEGIN
+        Outfile.WRITE(':20:' + DELCHR(PmtHead."Orderer Bank BIC Code"));
+        Outfile.WRITE(':21R:' + PmtTools.Left_String(PmtHead."Gen. Journal Batch",16));
+      END;
+
+
+      IF PmtHead."Orderer Bank IBAN Code" <> '' THEN
+        Outfile.WRITE(':50H:/' + DELCHR(PmtHead."Orderer Bank IBAN Code"))
+      ELSE
+        Outfile.WRITE(':50H:/' + DELCHR(PmtHead."Orderer Bank Account No."));
+
+      LineNo := 0;
+      IF SchemaOrdrBank."Segment 50H:" = SchemaOrdrBank."Segment 50H:"::"Company Address" THEN BEGIN
+        IF UseLineNo THEN BEGIN
+          Outfile.WRITE('1/' + MT10nText(CompInfo.Name,FALSE));
+          Outfile.WRITE('2/' + MT10nText(CompInfo.Address,FALSE));
+          Outfile.WRITE('3/' + MT10nText(CompInfo."Post Code" + ' ' + CompInfo.City,FALSE));
+        END ELSE BEGIN
+          Outfile.WRITE(MT10nText(CompInfo.Name,FALSE));
+          Outfile.WRITE(MT10nText(CompInfo.Address,FALSE));
+          Outfile.WRITE(MT10nText(CompInfo."Post Code" + ' ' + CompInfo.City,FALSE));
+        END;
+      END ELSE BEGIN
+        IF BankAcc.Name <> '' THEN BEGIN
+          LineNo := LineNo + 1;
+          HelpStr := '';
+          IF UseLineNo THEN
+            HelpStr := FORMAT(LineNo) + '/';
+          HelpStr := HelpStr + MT10nText(BankAcc.Name,FALSE);
+          Outfile.WRITE(HelpStr);
+        END;
+        IF BankAcc."Name 2" <> '' THEN BEGIN
+          LineNo := LineNo + 1;
+          HelpStr := '';
+          IF UseLineNo THEN
+            HelpStr := FORMAT(LineNo) + '/';
+          HelpStr := HelpStr + MT10nText(BankAcc."Name 2",FALSE);
+          Outfile.WRITE(HelpStr);
+        END;
+        IF BankAcc.Address <> '' THEN BEGIN
+          LineNo := LineNo + 1;
+          HelpStr := '';
+          IF UseLineNo THEN
+            HelpStr := FORMAT(LineNo) + '/';
+          HelpStr := HelpStr + MT10nText(BankAcc.Address,FALSE);
+          Outfile.WRITE(HelpStr);
+        END;
+        IF BankAcc."Address 2" <> '' THEN BEGIN
+          LineNo := LineNo + 1;
+          HelpStr := '';
+          IF UseLineNo THEN
+            HelpStr := FORMAT(LineNo) + '/';
+          HelpStr := HelpStr + MT10nText(BankAcc."Address 2",FALSE);
+          Outfile.WRITE(HelpStr);
+        END;
+        HelpStr := '';
+        IF BankAcc.City <> '' THEN BEGIN
+          LineNo := LineNo + 1;
+          IF BankAcc."Post Code" <> '' THEN
+            HelpStr := BankAcc."Post Code" + ' ';
+          HelpStr += BankAcc.City;
+          IF UseLineNo THEN
+            HelpStr := FORMAT(LineNo) + '/' + HelpStr;
+          IF HelpStr <> '' THEN
+            Outfile.WRITE(MT10nText(HelpStr,FALSE));
+        END;
+      END;
+
+      IF VIR2000 THEN BEGIN
+        IF (SchemaOrdrBank."Segment 52A" <> SchemaOrdrBank."Segment 52A"::No) THEN
+          Outfile.WRITE(':52A:' + DELCHR(PmtHead."Orderer Bank BIC Code"));
+      END ELSE IF SchemaOrdrBank."Segment 52A" = SchemaOrdrBank."Segment 52A"::Yes THEN
+        Outfile.WRITE(':52A:' + DELCHR(PmtHead."Orderer Bank BIC Code"));
+
+      Outfile.WRITE(':30:' + FORMAT(ExecDate,0,'<year,2><month,2><day,2>'));
+
+      // Sequence B
+      REPEAT
+        PmtHead.CALCFIELDS("Payment Amount");
+        Amount := ABS(PmtHead."Payment Amount");
+        Counter += 1;
+        Total += Amount;
+        IF STRLEN(FORMAT(Amount,0,'<integer><decimal,3>')) > 15 THEN
+          ERROR(Text031);
+
+        IF NOT VIR2000 THEN
+          Outfile.WRITE(':21:' + FORMAT(TODAY,0,'<year,2><month,2><day,2>') +
+            PADSTR(FORMAT(PmtHead."Gen. Journal Line"),10));
+
+        // :23E: Instruction Code
+        SwiftInstruction(PmtHead,Outfile);
+
+        IF PmtHead."Pmt. Currency Code" = '' THEN
+          HelpStr := GLSetup."LCY Code"
+        ELSE
+          HelpStr := PmtHead."Pmt. Currency Code";
+        HelpStr += FORMAT(Amount,0,'<integer><decimals,3>');
+        HelpStr := CONVERTSTR(HelpStr,'.',',');
+        Outfile.WRITE(':32B:' + HelpStr);
+
+        HelpStr := GetIntermediaryBank(PmtHead);
+        IF HelpStr <> '' THEN
+          Outfile.WRITE(':56A:' + HelpStr);
+
+        IF PmtHead."Bank BIC Code" <> '' THEN
+          Outfile.WRITE(':57A:' + DELCHR(PmtHead."Bank BIC Code"));
+
+        IF PmtHead."Account Type" = PmtHead."Account Type"::Customer THEN BEGIN
+          IF CustBankAcc.GET(PmtHead."Account No.",PmtHead."Bank Code") THEN
+            IF CustBankAcc."Routing No." <> '' THEN BEGIN
+              Outfile.WRITE(':57D://FW' + CustBankAcc."Routing No.");
+              IF CustBankAcc.Name <> '' THEN
+                Outfile.WRITE(MT10nText(CustBankAcc.Name,FALSE));
+              IF CustBankAcc."Name 2" <> '' THEN
+                Outfile.WRITE(MT10nText(CustBankAcc."Name 2",FALSE));
+              IF CustBankAcc.Address <> '' THEN
+                Outfile.WRITE(MT10nText(CustBankAcc.Address,FALSE));
+              HelpStr := '';
+              IF CustBankAcc.City <> '' THEN BEGIN
+                IF CustBankAcc."Post Code" <> '' THEN
+                  HelpStr := CustBankAcc."Post Code" + ' ';
+                HelpStr += CustBankAcc.City;
+                IF HelpStr <> '' THEN
+                  Outfile.WRITE(MT10nText(HelpStr,FALSE));
+              END;
+            END;
+        END ELSE IF PmtHead."Account Type" = PmtHead."Account Type"::Vendor THEN BEGIN
+          IF VendBankAcc.GET(PmtHead."Account No.",PmtHead."Bank Code") THEN
+            IF VendBankAcc."Routing No." <> '' THEN BEGIN
+              Outfile.WRITE(':57D://FW' + VendBankAcc."Routing No.");
+              IF VendBankAcc.Name <> '' THEN
+                Outfile.WRITE(MT10nText(VendBankAcc.Name,FALSE));
+              IF VendBankAcc."Name 2" <> '' THEN
+                Outfile.WRITE(MT10nText(VendBankAcc."Name 2",FALSE));
+              IF VendBankAcc.Address <> '' THEN
+                Outfile.WRITE(MT10nText(VendBankAcc.Address,FALSE));
+              HelpStr := '';
+              IF VendBankAcc.City <> '' THEN BEGIN
+                IF VendBankAcc."Post Code" <> '' THEN
+                  HelpStr := VendBankAcc."Post Code" + ' ';
+                HelpStr += VendBankAcc.City;
+                IF HelpStr <> '' THEN
+                  Outfile.WRITE(MT10nText(HelpStr,FALSE));
+              END;
+            END;
+        END;
+
+        // :59: Beneficiary
+        SwiftBeneficiary(PmtHead,Outfile,SchemaOrdrBank);
+        // :70: Remittance Information
+        SwiftRemittance(PmtHead,Outfile);
+        IF Fill77B = Fill77B::AltReasonRow THEN
+          SwiftAdditionalInfo(PmtHead,Outfile);
+        // :71A: Charges
+        SwiftCharges(PmtHead,Outfile);
+        IF BankAcc."Account To Charge" <> '' THEN
+          SwiftAdditionalCharge(PmtHead,Outfile,BankAcc);
+      UNTIL PmtHead.NEXT = 0;
+      // Trailer
+
+      IF SwiftHeader THEN
+        Outfile.WRITE('-}');
+
+      IF VIR2000 THEN BEGIN
+        Outfile.WRITE(':19A:' + PmtTools.FillZeroBeforeText(FORMAT(Counter),4));
+        HelpStr1 := FORMAT(Total,0,'<integer><decimals,3>');
+        HelpStr1 := CONVERTSTR(HelpStr1,'.',',');
+        Outfile.WRITE(':19:' + HelpStr1);
+      END;
+
+      IF New THEN
+        PmtHead.MODIFYALL("Payment Done",TRUE);
+    END;
+
+    PROCEDURE MT103File@5157825(VAR Outfile@5157806 : File;New@5157803 : Boolean;ExecDate@5157808 : Date);
+    VAR
+      SchemaOrdrBank@5157807 : Record 5157912;
+      Amount@5157805 : Decimal;
+      HelpStr@5157804 : Text[100];
+      Fill77B@5157802 : ',AltReasonRow';
+      SwiftHeader@5157809 : Boolean;
+      UseLineNo@5157810 : Boolean;
+    BEGIN
+      SwiftHeader := TRUE;
+
+      GLSetup.GET;
+      IF ExecDate = 0D THEN
+        ExecDate := PmtHead."Posting Date";
+
+      CLEAR(SchemaOrdrBank);
+      IF NOT SchemaOrdrBank.GET(
+        PmtHead."Bal. Account No.",PmtHead."Payment Type Code",PmtHead."Orderer Country/Region Code")
+      THEN
+        IF SchemaOrdrBank.GET(PmtHead."Bal. Account No.",PmtHead."Payment Type Code",'') THEN;
+
+      CLEAR(Fill77B);
+      IF SchemaOrdrBank."Segment 77B" > 0 THEN
+        Fill77B := SchemaOrdrBank."Segment 77B";
+      IF SchemaOrdrBank."SWIFT Header" = SchemaOrdrBank."SWIFT Header"::No THEN
+        SwiftHeader := FALSE;
+      IF SwiftHeader THEN
+        BankAcc.TESTFIELD("MT103 Address");
+      UseLineNo := FALSE;
+      IF SchemaOrdrBank."MT: use line nos. in address" = SchemaOrdrBank."MT: use line nos. in address"::Yes THEN
+        UseLineNo := TRUE;
+
+      REPEAT
+        PmtHead.CALCFIELDS("Payment Amount");
+        Amount := ABS(PmtHead."Payment Amount");
+        IF STRLEN(FORMAT(Amount,0,'<integer><decimal,3>')) > 15 THEN
+          ERROR(Text031,PmtTools.GetMT103);
+
+        // Basic Header Block (alle M)
+          // '1:' Block Identifier:
+          // 'F' = FIN
+          // '01': Service Identifier: User to User Message
+          // Sender LT Address: (Österreich: BIC(1-8) + LT(9) + Branch (10-13)
+          // Session Number: 4n
+          // Sequence Number: 6n
+        HelpStr := '{1:F01' + DELCHR(PmtHead."Orderer Bank BIC Code") + PADSTR('0',10,'0') + '}';
+
+        // Application Header Block
+          // '2:' Block Identifier:
+          // I/O Identifier: 'I' = Output
+          // Message Type 3n: 103, 202, 920, 198
+          // Destination Address (Österreich: BIC der OENB)
+          // Message Priority: 'N' normal 'U' Urgent
+        HelpStr += '{2:I103' + DELCHR(BankAcc."MT103 Address") + 'N' + '}'; // 'U' wäre urgent
+        // Rest (Monitoring, Verfallsdatum) optional
+
+        // User Header Block: optional
+
+        // Content Block
+        HelpStr += '{4:';
+        IF SwiftHeader THEN
+          Outfile.WRITE(HelpStr);
+
+        // :20:  Referenz Absender M 16x
+        Outfile.WRITE(':20:' + PmtTools.Left_String(PmtHead."Gen. Journal Batch",16));
+
+        // :23B: Bank Operation Code M 4!c
+        Outfile.WRITE(':23B:CRED');
+
+        // :23E: Instruction Code
+        SwiftInstruction(PmtHead,Outfile);
+
+        // :26T: Transaction Type Code O 3!c
+
+        // :32A: Valutadatum, Währung, Betrag 6n3a15d
+
+        // :33B: Währung, Betrag 3a15d (nur bei Umrechnung)
+        IF PmtHead."Pmt. Currency Code" = '' THEN
+          HelpStr := GLSetup."LCY Code"
+        ELSE
+          HelpStr := PmtHead."Pmt. Currency Code";
+        HelpStr += FORMAT(Amount,0,'<integer><decimals,3>');
+        HelpStr := CONVERTSTR(HelpStr,'.',',');
+        Outfile.WRITE(':32A:' + FORMAT(ExecDate,0,'<year,2><month,2><day,2>') +
+          HelpStr);
+
+        // :50x:  Auftragger: Kontonr., Name u. Adresse [/34x] 4 x 35x
+        // :52x:  Auftraggerbank: Kontonr. Name u. Adresse [/34x] 4 x 35x (opt.)
+        // :53x:  Auftraggeber: Belastungskonto  (opt.)
+        IF PmtHead."Orderer Bank IBAN Code" <> '' THEN BEGIN
+          Outfile.WRITE(':50K:/' + DELCHR(PmtHead."Orderer Bank IBAN Code"));
+          Outfile.WRITE(DELCHR(PmtHead."Orderer Bank BIC Code"));
+          Outfile.WRITE(':53D:/' + DELCHR(PmtHead."Orderer Bank IBAN Code"));
+        END ELSE BEGIN
+          Outfile.WRITE(':50K:/' + DELCHR(PmtHead."Orderer Bank Account No."));
+          Outfile.WRITE(DELCHR(PmtHead."Orderer Bank BIC Code"));
+          Outfile.WRITE(':53D:/' + DELCHR(PmtHead."Orderer Bank Account No."));
+        END;
+
+        // :56x: Zwischenbank Empfänger (opt.)
+        HelpStr := GetIntermediaryBank(PmtHead);
+        IF HelpStr <> '' THEN
+          Outfile.WRITE(':56A:' + HelpStr);
+
+        // :57x: Kontoführende Bank Empfänger (o/m), länderspezfisch
+        IF PmtHead."Bank IBAN Code" <> '' THEN
+          Outfile.WRITE(':57A:/' + DELCHR(PmtHead."Bank IBAN Code"))
+        ELSE
+           Outfile.WRITE(':57A:/' + DELCHR(PmtHead."Bank Account No."));
+        Outfile.WRITE(DELCHR(PmtHead."Bank BIC Code"));
+
+        // :59: Beneficiary
+        SwiftBeneficiary(PmtHead,Outfile,SchemaOrdrBank);
+        // :70: Remittance Information
+        SwiftRemittance(PmtHead,Outfile);
+        IF Fill77B = Fill77B::AltReasonRow THEN
+          SwiftAdditionalInfo(PmtHead,Outfile);
+        // :71A: Charges
+        SwiftCharges(PmtHead,Outfile);
+
+        // :71F: Sender∩s Charges m 3!a 15d
+        // :71G: Receiver∩s Charges m 3!a 15d
+        // :72:  Sender-Empfänger-Info o 6 x 35x
+        // :77B: Regulatory Reporting 0 3 x 35x
+
+        // :Trailer Block
+        IF SwiftHeader THEN
+          Outfile.WRITE('-}');
+
+      UNTIL PmtHead.NEXT = 0;
+
+      IF New THEN
+        PmtHead.MODIFYALL("Payment Done",TRUE);
+    END;
+
+    PROCEDURE MT104File@5157835(VAR Outfile@5157806 : File;New@5157803 : Boolean;ExecDate@5157808 : Date);
+    VAR
+      SchemaOrdrBank@5157809 : Record 5157912;
+      Amount@5157805 : Decimal;
+      HelpStr@5157804 : Text[100];
+      Fill77B@5157811 : ',AltReasonRow';
+      SwiftHeader@5157807 : Boolean;
+      UseLineNo@5157802 : Boolean;
+      FirstLineOnly@5157812 : Boolean;
+    BEGIN
+      SwiftHeader := TRUE;
+      IF NOT SchemaOrdrBank.GET(
+        PmtHead."Bal. Account No.",PmtHead."Payment Type Code",PmtHead."Orderer Country/Region Code")
+      THEN
+        IF NOT SchemaOrdrBank.GET(PmtHead."Bal. Account No.",PmtHead."Payment Type Code",'') THEN;
+      IF SchemaOrdrBank."SWIFT Header" = SchemaOrdrBank."SWIFT Header"::No THEN
+        SwiftHeader := FALSE;
+      IF SwiftHeader THEN
+        BankAcc.TESTFIELD("MT101 Address");
+      CLEAR(Fill77B);
+      IF SchemaOrdrBank."Segment 77B" > 0 THEN
+        Fill77B := SchemaOrdrBank."Segment 77B";
+      UseLineNo := FALSE;
+      IF SchemaOrdrBank."MT: use line nos. in address" = SchemaOrdrBank."MT: use line nos. in address"::Yes THEN
+        UseLineNo := TRUE;
+      FirstLineOnly := SchemaOrdrBank."SWIFT Header" = SchemaOrdrBank."SWIFT Header"::"First line only";
+      GLSetup.GET;
+      IF ExecDate = 0D THEN
+        ExecDate := PmtHead."Posting Date";
+
+      // Basic Header, Application Header, User Header (opt.), MUG (Message User Group)
+      // HelpStr := '{1:F01' + DELCHR(BankAcc."MT101 Address") + PADSTR('0',10,'0') + '}';
+      // HelpStr += '{2:I101' + DELCHR(PmtHead."Orderer Bank BIC Code") + 'N}'; // ggf. plus: '3005' + '}';
+      // HelpStr += '{3:{113:XXXX}}';
+      // HelpStr += '{4:';
+      // Outfile.WRITE(HelpStr);
+      // Outfile.WRITE(DELCHR(BankAcc."MT101 Address"));
+      IF SwiftHeader THEN BEGIN
+        Outfile.WRITE ('{-');
+        IF NOT FirstLineOnly THEN BEGIN
+          Outfile.WRITE(DELCHR(BankAcc."MT101 Address"));
+          Outfile.WRITE(DELCHR(PmtHead."Orderer Bank BIC Code"));
+          Outfile.WRITE ('104');
+        END;
+      END;
+
+      // Sequence A
+      Outfile.WRITE(':20:' + PmtTools.Left_String(PmtHead."Gen. Journal Batch",16));
+      Outfile.WRITE(':23E:RFDD');
+      IF PmtHead."Bank Account Owner" <> '' THEN BEGIN
+        HelpStr := DELCHR(COPYSTR(PmtHead."Bank Account Owner",1,29),'>');
+        HelpStr += FORMAT(PmtHead."Posting Date",0,'<year,2><month,2><day,2>');
+        Outfile.WRITE(':50L:' + HelpStr);
+      END;
+      Outfile.WRITE(':30:' + FORMAT(ExecDate,0,'<year,2><month,2><day,2>'));
+
+      IF PmtHead."Orderer Bank IBAN Code" <> '' THEN
+        Outfile.WRITE(':50K:/' + DELCHR(PmtHead."Orderer Bank IBAN Code"))
+      ELSE
+        Outfile.WRITE(':50K:/' + DELCHR(PmtHead."Orderer Bank Account No."));
+
+      IF UseLineNo THEN BEGIN
+        Outfile.WRITE('1/' + MT10nText(CompInfo.Name,FALSE));
+        Outfile.WRITE('2/' + MT10nText(CompInfo.Address,FALSE));
+        Outfile.WRITE('3/' + MT10nText(CompInfo."Post Code" + ' ' + CompInfo.City,FALSE));
+      END ELSE BEGIN
+        Outfile.WRITE(MT10nText(CompInfo.Name,FALSE));
+        Outfile.WRITE(MT10nText(CompInfo.Address,FALSE));
+        Outfile.WRITE(MT10nText(CompInfo."Post Code" + ' ' + CompInfo.City,FALSE));
+      END;
+      Outfile.WRITE(':52A:' + DELCHR(PmtHead."Orderer Bank BIC Code"));
+
+      // Sequence B
+      REPEAT
+        PmtHead.CALCFIELDS("Payment Amount");
+        Amount := ABS(PmtHead."Payment Amount");
+        IF STRLEN(FORMAT(Amount,0,'<integer><decimal,3>')) > 15 THEN
+          ERROR(Text031);
+
+        Outfile.WRITE(':21:' + FORMAT(TODAY,0,'<year,2><month,2><day,2>') +
+          PADSTR(FORMAT(PmtHead."Gen. Journal Line"),10));
+
+        // :23E: Instruction Code
+        IF PmtHead."Instruction 1" <> '' THEN
+          SwiftInstruction(PmtHead,Outfile)
+        ELSE
+          Outfile.WRITE(':23E:OTHR/TYPE/01');
+
+        Outfile.WRITE(':21D:' + PmtHead."Gen. Journal Batch" + FORMAT(PmtHead."Gen. Journal Line"));
+
+        IF PmtHead."Pmt. Currency Code" = '' THEN
+          HelpStr := GLSetup."LCY Code"
+        ELSE
+          HelpStr := PmtHead."Pmt. Currency Code";
+        HelpStr += FORMAT(Amount,0,'<integer><decimals,3>');
+        HelpStr := CONVERTSTR(HelpStr,'.',',');
+        Outfile.WRITE(':32B:' + HelpStr);
+
+        HelpStr := GetIntermediaryBank(PmtHead);
+        IF HelpStr <> '' THEN
+          Outfile.WRITE(':56A:' + HelpStr);
+        Outfile.WRITE(':57C://' + DELCHR(PmtHead."Country/Region Code") + DELCHR(PmtHead."Bank Branch No."));
+
+        // :59: Beneficiary
+        SwiftBeneficiary(PmtHead,Outfile,SchemaOrdrBank);
+        // :70: Remittance Information
+        SwiftRemittance(PmtHead,Outfile);
+        IF Fill77B = Fill77B::AltReasonRow THEN
+          SwiftAdditionalInfo(PmtHead,Outfile);
+        // :71A: Charges
+        SwiftCharges(PmtHead,Outfile);
+        IF BankAcc."Account To Charge" <> '' THEN
+          SwiftAdditionalCharge(PmtHead,Outfile,BankAcc);
+
+      UNTIL PmtHead.NEXT = 0;
+      // Trailer
+      IF SwiftHeader THEN
+        Outfile.WRITE('-}');
+
+      IF New THEN
+        PmtHead.MODIFYALL("Payment Done",TRUE);
+    END;
+
+    LOCAL PROCEDURE GetIntermediaryBank@5157841(PaymentHead@5157802 : Record 5157896) : Text[30];
+    VAR
+      CustBankAcc@5157804 : Record 287;
+      VendBankAcc@5157803 : Record 288;
+      HelpStr@5157805 : Text[30];
+    BEGIN
+      WITH PaymentHead DO BEGIN
+        IF "Account Type" = "Account Type"::Vendor THEN BEGIN
+          VendBankAcc.GET("Account No.","Bank Code");
+          HelpStr := DELCHR(VendBankAcc."Routing No.");
+        END ELSE IF "Account Type" = "Account Type"::Customer THEN BEGIN
+          CustBankAcc.GET("Account No.","Bank Code");
+          HelpStr := DELCHR(CustBankAcc."Routing No.");
+        END ELSE
+          EXIT('');
+      END;
+      // q.a.d. Test auf BIC
+      IF (STRLEN(HelpStr) IN [8,11]) AND (DELCHR(COPYSTR(HelpStr,1,6),'=','ABCDEFGHIJKLMNOPQRSTUVWXYZ') = '') THEN
+        EXIT(HelpStr)
+      ELSE
+        EXIT('');
+    END;
+
+    LOCAL PROCEDURE MT10nText@5157824(TextPara@5157802 : Text[100];Freetext@5157804 : Boolean) : Text[100];
+    VAR
+      Pos@5157803 : Integer;
+    BEGIN
+      TextPara := UPPERCASE(PmtTools.SEPA_String(TextPara));
+      IF Freetext THEN BEGIN
+        TextPara := DELCHR(TextPara,'<','/');
+        Pos := STRPOS(TextPara,'//');
+        WHILE Pos > 0 DO BEGIN
+          TextPara := COPYSTR(TextPara,1,Pos-1) + '++' + COPYSTR(TextPara,Pos + 2);
+          Pos := STRPOS(TextPara,'//');
+        END;
+      END;
+      EXIT(COPYSTR(TextPara,1,35));
+    END;
+
+    LOCAL PROCEDURE SwiftBeneficiary@5157864(PmtHead@5157802 : Record 5157896;VAR OutFile@5157803 : File;SchemaOrdrBank@5157805 : Record 5157912);
+    VAR
+      HelpStr@5157804 : Text[250];
+      LineNo@5157806 : Integer;
+      UseLineNo@5157807 : Boolean;
+    BEGIN
+      IF PmtHead."Bank IBAN Code" <> '' THEN
+        OutFile.WRITE(':59:/' + DELCHR(PmtHead."Bank IBAN Code"))
+      ELSE
+        OutFile.WRITE(':59:/' + DELCHR(PmtHead."Bank Account No."));
+
+      UseLineNo := FALSE;
+      IF SchemaOrdrBank."MT: use line nos. in address" = SchemaOrdrBank."MT: use line nos. in address"::Yes THEN
+        UseLineNo := TRUE;
+
+      IF (PmtHead.Name <> '') OR (PmtHead."Bank Account Owner" <> '') THEN BEGIN
+        LineNo := LineNo + 1;
+        HelpStr := '';
+        IF UseLineNo THEN
+          HelpStr := FORMAT(LineNo) + '/';
+        IF PmtHead."Bank Account Owner" <> '' THEN
+          HelpStr := HelpStr + MT10nText(PmtHead."Bank Account Owner",FALSE)
+        ELSE
+          HelpStr := HelpStr + MT10nText(PmtHead.Name,FALSE);
+        OutFile.WRITE(HelpStr);
+      END;
+      IF PmtHead.Address <> '' THEN BEGIN
+        LineNo := LineNo + 1;
+        HelpStr := '';
+        IF UseLineNo THEN
+          HelpStr := FORMAT(LineNo) + '/';
+        HelpStr := HelpStr + MT10nText(PmtHead.Address,FALSE);
+        OutFile.WRITE(HelpStr);
+      END;
+
+      HelpStr := PmtHead."Country/Region Code";
+      IF PmtHead."Post Code" <> '' THEN
+        HelpStr += ' ' + PmtHead."Post Code";
+      IF PmtHead.City <> '' THEN
+        HelpStr += ' ' + PmtHead.City;
+      HelpStr := DELCHR(HelpStr,'<>');
+
+      IF HelpStr <> '' THEN BEGIN
+        LineNo := LineNo + 1;
+        IF UseLineNo THEN
+          HelpStr := FORMAT(LineNo) + '/' + HelpStr;
+        OutFile.WRITE(MT10nText(HelpStr,FALSE));
+      END;
+    END;
+
+    LOCAL PROCEDURE SwiftCharges@5157855(PmtHead@5157803 : Record 5157896;VAR OutFile@5157802 : File);
+    BEGIN
+      CASE PmtHead.Charges OF
+        PmtHead.Charges::Beneficiary:
+          OutFile.WRITE(':71A:BEN');
+        PmtHead.Charges::Orderer:
+          OutFile.WRITE(':71A:OUR');
+        ELSE
+          OutFile.WRITE(':71A:SHA');
+      END;
+    END;
+
+    LOCAL PROCEDURE SwiftInstruction@5157856(PmtHead@5157802 : Record 5157896;VAR OutFile@5157803 : File);
+    BEGIN
+      // :23E: Instruction Code
+      IF PmtHead."Instruction 1" <> '' THEN BEGIN
+        OutFile.WRITE(':23E:' + PmtHead."Instruction 1");
+        IF PmtHead."Instruction 2" <> '' THEN
+          OutFile.WRITE(PmtHead."Instruction 2");
+        IF PmtHead."Instruction 3" <> '' THEN
+          OutFile.WRITE(PmtHead."Instruction 3");
+        IF PmtHead."Instruction 4" <> '' THEN
+          OutFile.WRITE(PmtHead."Instruction 4");
+      END;
+    END;
+
+    LOCAL PROCEDURE SwiftRemittance@5157857(PmtHead@5157802 : Record 5157896;VAR OutFile@5157803 : File);
+    BEGIN
+      // :70: Remittance Information
+      IF PmtHead."Reason Row 1" <> '' THEN BEGIN
+        OutFile.WRITE(':70:' + MT10nText(PmtHead."Reason Row 1",TRUE));
+      IF PmtHead."Reason Row 2" <> '' THEN
+        OutFile.WRITE(MT10nText(PmtHead."Reason Row 2",TRUE));
+      IF PmtHead."Reason Row 3" <> '' THEN
+        OutFile.WRITE(MT10nText(PmtHead."Reason Row 3",TRUE));
+      IF PmtHead."Reason Row 4" <> '' THEN
+        OutFile.WRITE(MT10nText(PmtHead."Reason Row 4",TRUE));
+      END;
+    END;
+
+    LOCAL PROCEDURE SwiftAdditionalInfo@5157834(PmtHead@5157802 : Record 5157896;VAR OutFile@5157803 : File);
+    VAR
+      CustBankAcc@5157804 : Record 287;
+      VendBankAcc@5157805 : Record 288;
+    BEGIN
+      IF PmtHead."Account Type" = PmtHead."Account Type"::Customer THEN BEGIN
+        IF CustBankAcc.GET(PmtHead."Account No.",PmtHead."Bank Code") THEN;
+        IF (CustBankAcc."Alt. Reason Row 1" + CustBankAcc."Alt. Reason Row 2" <> '') THEN BEGIN
+          OutFile.WRITE(':77B:' + CustBankAcc."Alt. Reason Row 1");
+          IF CustBankAcc."Alt. Reason Row 2" <> '' THEN
+            OutFile.WRITE(CustBankAcc."Alt. Reason Row 2");
+        END;
+      END ELSE IF PmtHead."Account Type" = PmtHead."Account Type"::Vendor THEN BEGIN
+        IF VendBankAcc.GET(PmtHead."Account No.",PmtHead."Bank Code") THEN;
+        IF (VendBankAcc."Alt. Reason Row 1" + VendBankAcc."Alt. Reason Row 2" <> '') THEN BEGIN
+          OutFile.WRITE(':77B:' + VendBankAcc."Alt. Reason Row 1");
+          IF VendBankAcc."Alt. Reason Row 2" <> '' THEN
+            OutFile.WRITE(VendBankAcc."Alt. Reason Row 2");
+        END;
+      END;
+    END;
+
+    LOCAL PROCEDURE SwiftAdditionalCharge@5157859(PmtHead@5157802 : Record 5157896;VAR OutFile@5157803 : File;BankAcc@5157805 : Record 270);
+    VAR
+      BankAcc2@5157804 : Record 270;
+      HelpStr@5157806 : Text[250];
+    BEGIN
+      BankAcc2.GET(BankAcc."Account To Charge");
+      BankAcc2.IBAN := DELCHR(BankAcc2.IBAN);
+      BankAcc2."Bank Account No." := DELCHR(BankAcc2."Bank Account No.");
+      IF BankAcc2.IBAN <> '' THEN BEGIN
+        HelpStr := DELCHR(BankAcc.IBAN);
+        IF (HelpStr <> '') AND (HelpStr <> BankAcc2.IBAN) THEN
+          OutFile.WRITE(':25A:/' + BankAcc2.IBAN)
+        ELSE IF STRPOS(BankAcc2.IBAN,DELCHR(BankAcc."Bank Account No.")) < 1 THEN
+          OutFile.WRITE(':25A:/' + BankAcc2.IBAN);
+      END ELSE BEGIN
+        HelpStr := DELCHR(BankAcc."Bank Account No.");
+        IF (HelpStr <> '') AND (HelpStr <> BankAcc2."Bank Account No.") THEN
+          OutFile.WRITE(':25A:/' + BankAcc2."Bank Account No.")
+        ELSE IF STRPOS(DELCHR(BankAcc.IBAN),BankAcc2."Bank Account No.") < 1 THEN
+          OutFile.WRITE(':25A:/' + BankAcc2."Bank Account No.");
+      END;
+    END;
+
+    BEGIN
+    {
+      -----------------------------------------------------
+      (c) gbedv, OPplus, All rights reserved
+
+      No.  Date       changed
+      -----------------------------------------------------
+      PMT  01.11.08   OPplus Payment
+                      - Object created
+      -----------------------------------------------------
+    }
+    END.
+  }
+}
+

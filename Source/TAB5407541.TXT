@@ -1,0 +1,70 @@
+﻿OBJECT Table 5407541 Webshop Setup
+{
+  OBJECT-PROPERTIES
+  {
+    Date=08.11.15;
+    Time=12:00:00;
+    Version List=FN8.02,BC;
+  }
+  PROPERTIES
+  {
+    OnInsert=BEGIN
+               IF NOT GET THEN
+                 INSERT;
+             END;
+
+    CaptionML=[ENU=Webshop Setup;
+               DES=Webshop Einrichtung];
+  }
+  FIELDS
+  {
+    { 1   ;   ;Primary Key         ;Code10        ;CaptionML=[DEU=Primärschlüssel;
+                                                              ENU=Primary Key] }
+    { 2   ;   ;Order Type Webshop  ;Code10        ;TableRelation="Order Type".Code WHERE (Type=CONST(Sale));
+                                                   CaptionML=[DEU=Auftragsart Webshop;
+                                                              ENU=Order Type Webshop] }
+    { 3   ;   ;Location Group Webshop;Code10      ;TableRelation="Location Group";
+                                                   CaptionML=[DEU=Lagerortgr. Webshop;
+                                                              ENU=Location Group Inventory Sale] }
+    { 4   ;   ;Default Webshop Language 1;Code10  ;TableRelation=Language WHERE (Webshop Description Language=CONST(Yes));
+                                                   CaptionML=[DEU=Vorgabe Webshopsprache 1;
+                                                              ENU=Default Webshop Language 1] }
+    { 5   ;   ;Default Webshop Language 2;Code10  ;TableRelation=Language WHERE (Webshop Description Language=CONST(Yes));
+                                                   CaptionML=[DEU=Vorgabe Webshopsprache 2;
+                                                              ENU=Default Webshop Language 2] }
+    { 6   ;   ;Default Webshop Channel;Code20     ;TableRelation="Webshop Channel".Code;
+                                                   CaptionML=[DEU=Vorgabe Webshopkanal;
+                                                              ENU=Default Webshop Channel] }
+    { 7   ;   ;Level Item Webshop Release;Option  ;CaptionML=[DEU=Ebene für Artikelfreigabe;
+                                                              ENU=Level Item Webshop Release];
+                                                   OptionCaptionML=[DEU=Artikel,Farbe,,,,Artikelvariante;
+                                                                    ENU=Item,Colour,,,,Item Variant];
+                                                   OptionString=Item,Colour,,,,Item Variant }
+    { 100 ;   ;Webshop Document Nos.;Code10       ;TableRelation="No. Series".Code;
+                                                   CaptionML=[DEU=Nummernserie Webshopbelege;
+                                                              ENU=Webshop Document Nos.] }
+    { 101 ;   ;Webshop Contact Nos.;Code10        ;TableRelation="No. Series".Code;
+                                                   CaptionML=[DEU=Nummernserie Webshopkontakte;
+                                                              ENU=Webshop Contact Nos.] }
+    { 102 ;   ;Extended Webshop Order Check;Boolean;
+                                                   CaptionML=[DEU=Erweiterte Webshopauftragsprüfung;
+                                                              ENU=Extended Webshop Order Check] }
+  }
+  KEYS
+  {
+    {    ;Primary Key                             ;Clustered=Yes }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+
+    BEGIN
+    {
+      BE.Commerce
+    }
+    END.
+  }
+}
+

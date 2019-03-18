@@ -1,0 +1,289 @@
+﻿OBJECT Page 5407582 Webshop Documents
+{
+  OBJECT-PROPERTIES
+  {
+    Date=01.05.16;
+    Time=12:00:00;
+    Version List=FN9.02,BC;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Webshopbelege;
+               ENU=Webshop Documents];
+    SourceTable=Table5407560;
+    PageType=List;
+    CardPageID=Webshop Document;
+    ActionList=ACTIONS
+    {
+      { 5079298 ;0   ;ActionContainer;
+                      ActionContainerType=ActionItems }
+      { 5079299 ;1   ;ActionGroup;
+                      CaptionML=[DEU=Funktionen;
+                                 ENU=Functions] }
+      { 5079300 ;2   ;Action    ;
+                      Name=&Create Sales Order;
+                      CaptionML=[DEU=&Beleg errichten;
+                                 ENU=&Create Document];
+                      Promoted=Yes;
+                      Image=CreateDocument;
+                      PromotedCategory=Process;
+                      OnAction=VAR
+                                 WebshopDocumentImportMgt_LC@50000 : Codeunit 5407552;
+                               BEGIN
+                                 CLEAR(WebshopDocumentImportMgt_LC);
+                                 WebshopDocumentImportMgt_LC.ImportWebshopDocument(Rec);
+                               END;
+                                }
+      { 5079204 ;2   ;Action    ;
+                      Name=&Marked Create Sales Order;
+                      CaptionML=[DEU=&Markierte Beleg errichten;
+                                 ENU=&Marked Create Document];
+                      Promoted=Yes;
+                      Image=CreateDocument;
+                      PromotedCategory=Process;
+                      OnAction=VAR
+                                 WebshopDocumentHeader_LT@5079200 : Record 5407560;
+                                 WebshopDocumentImportMgt_LC@50000 : Codeunit 5407552;
+                               BEGIN
+                                 CLEAR(WebshopDocumentImportMgt_LC);
+                                 CurrPage.SETSELECTIONFILTER(WebshopDocumentHeader_LT);
+                                 WebshopDocumentImportMgt_LC.BatchImportWebshopDocument(WebshopDocumentHeader_LT,TRUE);
+                               END;
+                                }
+      { 50000   ;2   ;Action    ;
+                      CaptionML=[DEU=Export Order XML;
+                                 ENU=Export XML];
+                      Image=XMLFile;
+                      OnAction=VAR
+                                 WebshopOrderImport_LX@50002 : XMLport 5407555;
+                               BEGIN
+                                 CLEAR(WebshopOrderImport_LX);
+                                 WebshopOrderImport_LX.SETTABLEVIEW(Rec);
+                                 WebshopOrderImport_LX.RUN;
+                               END;
+                                }
+      { 50001   ;2   ;Action    ;
+                      CaptionML=[DEU=Export Return XML;
+                                 ENU=Export XML];
+                      Image=XMLFile;
+                      OnAction=VAR
+                                 WebshopReturnImport_LX@50000 : XMLport 5407556;
+                               BEGIN
+                                 CLEAR(WebshopReturnImport_LX);
+                                 WebshopReturnImport_LX.SETTABLEVIEW(Rec);
+                                 WebshopReturnImport_LX.RUN;
+                               END;
+                                }
+      { 5079203 ;2   ;Action    ;
+                      CaptionML=[DEU=Auftrag archivieren;
+                                 ENU=Archive Order];
+                      Image=Archive;
+                      OnAction=VAR
+                                 WebshopDocumentImportMgt_LC@66000 : Codeunit 5407552;
+                               BEGIN
+                                 CLEAR(WebshopDocumentImportMgt_LC);
+                                 WebshopDocumentImportMgt_LC.ManuallyArchiveWebshopDocument(Rec);
+                               END;
+                                }
+    }
+  }
+  CONTROLS
+  {
+    { 5079200;0;Container ;
+                ContainerType=ContentArea }
+
+    { 5079201;1;Group     ;
+                Name=Group;
+                GroupType=Repeater }
+
+    { 5079202;2;Field     ;
+                SourceExpr="No." }
+
+    { 50002;2  ;Field     ;
+                SourceExpr=webshopChannel }
+
+    { 5079211;2;Field     ;
+                SourceExpr="Import Date" }
+
+    { 5079214;2;Field     ;
+                SourceExpr="Import Time" }
+
+    { 5079215;2;Field     ;
+                SourceExpr="Event No." }
+
+    { 5079205;2;Field     ;
+                SourceExpr="Has Error" }
+
+    { 5079206;2;Field     ;
+                SourceExpr="Error Text" }
+
+    { 50005;2  ;Field     ;
+                SourceExpr=Skip }
+
+    { 5079208;2;Field     ;
+                SourceExpr="Document Type" }
+
+    { 5079246;2;Field     ;
+                SourceExpr=orderId }
+
+    { 5079209;2;Field     ;
+                SourceExpr="Document No.";
+                Visible=FALSE }
+
+    { 5079234;2;Field     ;
+                SourceExpr="Order Time" }
+
+    { 50003;2  ;Field     ;
+                SourceExpr="Test Order" }
+
+    { 50004;2  ;Field     ;
+                SourceExpr="registered Customer" }
+
+    { 5079220;2;Field     ;
+                SourceExpr="Sub Total" }
+
+    { 5079221;2;Field     ;
+                SourceExpr="VAT Amount" }
+
+    { 5079223;2;Field     ;
+                SourceExpr="Shipping Cost" }
+
+    { 5079224;2;Field     ;
+                SourceExpr="Total Amount" }
+
+    { 5079247;2;Field     ;
+                SourceExpr=orderType }
+
+    { 5079248;2;Field     ;
+                SourceExpr=orderDate }
+
+    { 5079251;2;Field     ;
+                SourceExpr=subtotal }
+
+    { 5079252;2;Field     ;
+                SourceExpr=tax }
+
+    { 5079254;2;Field     ;
+                SourceExpr=shippingCosts }
+
+    { 5079255;2;Field     ;
+                SourceExpr=totalAmount }
+
+    { 5079256;2;Field     ;
+                SourceExpr=currency }
+
+    { 5079257;2;Field     ;
+                SourceExpr=customerComment }
+
+    { 5079258;2;Field     ;
+                SourceExpr=customerNo }
+
+    { 5079259;2;Field     ;
+                SourceExpr=contactNo }
+
+    { 5079260;2;Field     ;
+                SourceExpr=salutation }
+
+    { 5079261;2;Field     ;
+                SourceExpr=title }
+
+    { 5079262;2;Field     ;
+                SourceExpr=name }
+
+    { 5079263;2;Field     ;
+                SourceExpr=name2 }
+
+    { 5079264;2;Field     ;
+                SourceExpr=street }
+
+    { 5079265;2;Field     ;
+                SourceExpr=housenumber }
+
+    { 5079266;2;Field     ;
+                SourceExpr=addressSecondLine }
+
+    { 5079267;2;Field     ;
+                SourceExpr=zip }
+
+    { 5079268;2;Field     ;
+                SourceExpr=city }
+
+    { 5079269;2;Field     ;
+                SourceExpr=iso_country }
+
+    { 5079270;2;Field     ;
+                SourceExpr=state }
+
+    { 5079271;2;Field     ;
+                SourceExpr="salutation (Shipping)" }
+
+    { 5079272;2;Field     ;
+                SourceExpr="title (Shipping)" }
+
+    { 5079273;2;Field     ;
+                SourceExpr="name (Shipping)" }
+
+    { 5079274;2;Field     ;
+                SourceExpr="name2 (Shipping)" }
+
+    { 5079275;2;Field     ;
+                SourceExpr="street (Shipping)" }
+
+    { 5079276;2;Field     ;
+                SourceExpr="housenumber (Shipping)" }
+
+    { 5079277;2;Field     ;
+                SourceExpr="addressSecondLine (Shipping)" }
+
+    { 5079278;2;Field     ;
+                SourceExpr="zip (Shipping)" }
+
+    { 5079279;2;Field     ;
+                SourceExpr="city (Shipping)" }
+
+    { 5079280;2;Field     ;
+                SourceExpr="iso_country (Shipping)" }
+
+    { 5079281;2;Field     ;
+                SourceExpr=shippingMethodId }
+
+    { 5079283;2;Field     ;
+                SourceExpr=paymentMethodId }
+
+    { 5079284;2;Field     ;
+                SourceExpr=language }
+
+    { 5079285;2;Field     ;
+                SourceExpr="state (Shipping)" }
+
+    { 5079286;2;Field     ;
+                SourceExpr=transactionId }
+
+    { 5079288;2;Field     ;
+                SourceExpr="phone (Shipping)" }
+
+    { 5079293;0;Container ;
+                ContainerType=FactBoxArea }
+
+    { 5079292;1;Part      ;
+                Visible=FALSE;
+                PartType=System;
+                SystemPartID=RecordLinks }
+
+    { 5079291;1;Part      ;
+                Visible=TRUE;
+                PartType=System;
+                SystemPartID=Notes }
+
+  }
+  CODE
+  {
+
+    BEGIN
+    {
+      BE.Commerce
+    }
+    END.
+  }
+}
+

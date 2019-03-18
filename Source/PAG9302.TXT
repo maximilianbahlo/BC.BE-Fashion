@@ -4,7 +4,7 @@
   {
     Date=24.08.17;
     Time=12:00:00;
-    Version List=NAVW110.00.00.18197;
+    Version List=NAVW110.00.00.18197,FN10.04;
   }
   PROPERTIES
   {
@@ -284,6 +284,42 @@
                                  CancelBackgroundPosting;
                                END;
                                 }
+      { 5079201 ;2   ;Action    ;
+                      CaptionML=[DEU=Markierte Gutschriften buchen;
+                                 ENU=Post and print marked Credit Memos];
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=PostOrder;
+                      PromotedCategory=Process;
+                      OnAction=VAR
+                                 SalesHeader_LT@62301 : Record 36;
+                               BEGIN
+                                 //BEDAV SF 17.04.15...
+                                 CLEAR(SalesHeader_LT);
+                                 CurrPage.SETSELECTIONFILTER(SalesHeader_LT);
+
+                                 PostMarkedDocuments_FN(SalesHeader_LT,FALSE,TRUE);
+                                 //...BEDAV SF 17.04.15
+                               END;
+                                }
+      { 5079200 ;2   ;Action    ;
+                      CaptionML=[DEU=Markierte Gutschriften buchen und drucken;
+                                 ENU=Post and print marked Credit Memos];
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=PostPrint;
+                      PromotedCategory=Process;
+                      OnAction=VAR
+                                 SalesHeader_LT@62301 : Record 36;
+                               BEGIN
+                                 //BEDAV SF 17.04.15...
+                                 CLEAR(SalesHeader_LT);
+                                 CurrPage.SETSELECTIONFILTER(SalesHeader_LT);
+
+                                 PostMarkedDocuments_FN(SalesHeader_LT,TRUE,TRUE);
+                                 //...BEDAV SF 17.04.15
+                               END;
+                                }
       { 36      ;1   ;ActionGroup;
                       Name=Reports;
                       CaptionML=[DEU=Berichte;
@@ -560,12 +596,6 @@
                 SourceExpr=Status;
                 Visible=FALSE }
 
-    { 1102601007;2;Field  ;
-                ToolTipML=[DEU=Gibt eine Formel an, die das Fälligkeitsdatum, das Skontodatum und den Skontobetrag auf dem Einkaufsbeleg berechnet.;
-                           ENU=Specifies a formula that calculates the payment due date, payment discount date, and payment discount amount on the purchase document.];
-                SourceExpr="Payment Terms Code";
-                Visible=FALSE }
-
     { 1102601009;2;Field  ;
                 ToolTipML=[DEU=Gibt an, wann die Verkaufsrechnung bezahlt werden muss.;
                            ENU=Specifies when the sales invoice must be paid.];
@@ -591,11 +621,56 @@
                 SourceExpr="Job Queue Status";
                 Visible=JobQueueActive }
 
+    { 5079213;2;Field     ;
+                SourceExpr="Prices Including VAT" }
+
+    { 5079211;2;Field     ;
+                SourceExpr="Order Quantity" }
+
     { 37  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Summe der Beträge im Feld "Zeilenbetrag" in den Auftragszeilen an. Diese wird zum Berechnen des Rechnungsrabatts für den Auftrag verwendet.;
                            ENU=Specifies the sum of amounts in the Line Amount field on the sales order lines. It is used to calculate the invoice discount of the sales order.];
                 ApplicationArea=#Basic,#Suite;
+                BlankZero=Yes;
                 SourceExpr=Amount }
+
+    { 5079209;2;Field     ;
+                BlankZero=Yes;
+                SourceExpr="Amount Including VAT" }
+
+    { 5079208;2;Field     ;
+                SourceExpr="Outstanding Order Quantity" }
+
+    { 5079207;2;Field     ;
+                BlankZero=Yes;
+                SourceExpr="Net Outstanding Order Amount" }
+
+    { 5079204;2;Field     ;
+                SourceExpr="Payment Discount %";
+                Visible=FALSE }
+
+    { 5079202;2;Field     ;
+                SourceExpr="Shipping Agent Code" }
+
+    { 5079217;2;Field     ;
+                SourceExpr="Shipment Method Code" }
+
+    { 5079216;2;Field     ;
+                SourceExpr="Shipment Method Description" }
+
+    { 5079215;2;Field     ;
+                SourceExpr="Payment Method Code" }
+
+    { 5079214;2;Field     ;
+                SourceExpr="Payment Method Description" }
+
+    { 1102601007;2;Field  ;
+                ToolTipML=[DEU=Gibt eine Formel an, die das Fälligkeitsdatum, das Skontodatum und den Skontobetrag auf dem Einkaufsbeleg berechnet.;
+                           ENU=Specifies a formula that calculates the payment due date, payment discount date, and payment discount amount on the purchase document.];
+                SourceExpr="Payment Terms Code" }
+
+    { 5079206;2;Field     ;
+                SourceExpr="Payment Terms Description" }
 
     { 1900000007;0;Container;
                 ContainerType=FactBoxArea }
@@ -639,6 +714,7 @@
       OpenPostedSalesCrMemoQst@1003 : TextConst 'DEU=Die Gutschrift wurde gebucht und archiviert.\\Möchten Sie die gebuchte Gutschrift aus der Liste "Geb. Verkaufsgutschrift" öffnen?;ENU=The credit memo has been posted and archived.\\Do you want to open the posted credit memo from the Posted Sales Credit Memo list?';
       CanCancelApprovalForRecord@1001 : Boolean;
       CustomerSelected@1002 : Boolean;
+      SalesHeaderExtended_GT@5079200 : Record 5232540;
 
     LOCAL PROCEDURE SetControlAppearance@5();
     VAR
@@ -688,6 +764,11 @@
     END;
 
     BEGIN
+    {
+      BEDAV SF 17.04.15 im Stapel buchen / oder buchen und drucken
+      BEDAV SF 20.04.15 Felder ein/ausgeblendet
+      beterna USC 05.05.2017 SalesHeaderExtended_GT ergänzt für die Anzeige von ausgelagerten Feldern (#901)
+    }
     END.
   }
 }

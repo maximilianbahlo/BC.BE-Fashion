@@ -1,0 +1,100 @@
+﻿OBJECT Page 5053262 Count
+{
+  OBJECT-PROPERTIES
+  {
+    Date=02.08.17;
+    Time=12:00:00;
+    Version List=BE.POS 10.00 SIL;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Zählung;
+               ENU=Count;
+               ESP=contar;
+               FRA=compter;
+               ITA=contare;
+               DES=Zählung;
+               DEA=Zählung];
+    SourceTable=Table5053254;
+    PageType=List;
+    OnOpenPage=BEGIN
+                 FibuEinr.GET();
+                 SELECTLATESTVERSION();
+               END;
+
+    OnAfterGetRecord=BEGIN
+                       SETFILTER("Branch Filter",Branch);
+                       CALCFIELDS("Sum Tender");
+                     END;
+
+    ActionList=ACTIONS
+    {
+      { 1117300012;  ;ActionContainer;
+                      ActionContainerType=RelatedInformation }
+      { 1117300013;1 ;Action    ;
+                      CaptionML=[DEU=&Neue Zählung;
+                                 ENU=&New count;
+                                 ESP=nuevo recuento;
+                                 FRA=nouveau décompte;
+                                 ITA=nuovo conteggio;
+                                 DES=&Neue Zählung;
+                                 DEA=&Neue Zählung];
+                      Image=CostEntries;
+                      OnAction=BEGIN
+                                 Denomination_GT.RESET;
+                                 IF Denomination_GT.FIND('-') THEN REPEAT
+                                   Denomination_GT.VALIDATE(Denomination_GT."Number Of",0);
+                                   Denomination_GT.MODIFY;
+                                 UNTIL Denomination_GT.NEXT=0;
+                               END;
+                                }
+    }
+  }
+  CONTROLS
+  {
+    { 1117300000;0;Container;
+                ContainerType=ContentArea }
+
+    { 1117300001;1;Group  ;
+                Name=Group;
+                GroupType=Repeater }
+
+    { 1117300002;2;Field  ;
+                SourceExpr=Tender }
+
+    { 1117300003;2;Field  ;
+                SourceExpr="Tender Description" }
+
+    { 1117300004;2;Field  ;
+                SourceExpr=Description }
+
+    { 1117300005;2;Field  ;
+                SourceExpr=Type }
+
+    { 1117300006;2;Field  ;
+                SourceExpr="Number Of" }
+
+    { 1117300007;2;Field  ;
+                SourceExpr=Value }
+
+    { 1117300008;2;Field  ;
+                SourceExpr="Sum Tender" }
+
+    { 1117300009;2;Field  ;
+                SourceExpr=Amount }
+
+    { 1117300010;2;Field  ;
+                SourceExpr=Currency }
+
+  }
+  CODE
+  {
+    VAR
+      FibuEinr@1117300002 : Record 98;
+      Denomination_GT@1117300000 : Record 5053254;
+
+    BEGIN
+    END.
+  }
+}
+

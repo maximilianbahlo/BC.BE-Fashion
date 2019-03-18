@@ -1,0 +1,55 @@
+﻿OBJECT Page 5407825 TEST Item Colour
+{
+  OBJECT-PROPERTIES
+  {
+    Date=21.08.16;
+    Time=12:00:00;
+    Version List=FN9.03,TEST FL;
+  }
+  PROPERTIES
+  {
+    Editable=No;
+    CaptionML=DEU=Artikel-Farbe;
+    SourceTable=Table5079216;
+    PageType=ListPart;
+  }
+  CONTROLS
+  {
+    { 5079200;0;Container ;
+                ContainerType=ContentArea }
+
+    { 5079201;1;Group     ;
+                Name=Group;
+                GroupType=Repeater }
+
+    { 5079206;2;Field     ;
+                SourceExpr="Item No.";
+                Visible=false }
+
+    { 5079202;2;Field     ;
+                SourceExpr="Colour Code" }
+
+    { 5079203;2;Field     ;
+                SourceExpr="Colour Description" }
+
+    { 5079204;2;Field     ;
+                SourceExpr=NOS }
+
+    { 5079205;2;Field     ;
+                SourceExpr=Picture }
+
+  }
+  CODE
+  {
+
+    PROCEDURE SetFiterOnRecord@5079200(ItemNo_P@5079200 : Code[20]);
+    BEGIN
+      SETFILTER("Item No.",ItemNo_P);
+      CurrPage.UPDATE;
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

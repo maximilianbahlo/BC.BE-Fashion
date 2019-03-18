@@ -1,0 +1,265 @@
+﻿OBJECT Table 5053609 POS Font
+{
+  OBJECT-PROPERTIES
+  {
+    Date=02.08.17;
+    Time=12:00:00;
+    Version List=BE.POS 10.00 SIL;
+  }
+  PROPERTIES
+  {
+  }
+  FIELDS
+  {
+    { 1   ;   ;Code                ;Code100        }
+  }
+  KEYS
+  {
+    {    ;Code                                    ;Clustered=Yes }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+
+    PROCEDURE Initialize@1117300001();
+    BEGIN
+
+      DELETEALL;
+
+      AddFont('Agency FB');
+      AddFont('Algerian');
+      AddFont('Arial');
+      AddFont('Arial Black');
+      AddFont('Arial Narrow');
+      AddFont('Arial Rounded MT Bold');
+      AddFont('Arial Unicode MS');
+      AddFont('Baskerville Old Face');
+      AddFont('Bauhaus 93');
+      AddFont('Bell MT');
+      AddFont('Berlin Sans FB');
+      AddFont('Berlin Sans FB Demi');
+      AddFont('Bernard MT Condensed');
+      AddFont('Blackadder ITC');
+      AddFont('Bodoni MT');
+      AddFont('Bodoni MT Black');
+      AddFont('Bodoni MT Condensed');
+      AddFont('Bodoni MT Poster Compressed');
+      AddFont('Book Antiqua');
+      AddFont('Bookman Old Style');
+      AddFont('Bookshelf Symbol 7');
+      AddFont('Bradley Hand ITC');
+      AddFont('Britannic Bold');
+      AddFont('Broadway');
+      AddFont('Brush Script MT');
+      AddFont('Calibri');
+      AddFont('Calibri Light');
+      AddFont('Californian FB');
+      AddFont('Calisto MT');
+      AddFont('Cambria');
+      AddFont('Cambria Math');
+      AddFont('Candara');
+      AddFont('Castellar');
+      AddFont('Centaur');
+      AddFont('Century');
+      AddFont('Century Gothic');
+      AddFont('Century Schoolbook');
+      AddFont('Chiller');
+      AddFont('Colonna MT');
+      AddFont('Comic Sans MS');
+      AddFont('Consolas');
+      AddFont('Constantia');
+      AddFont('Cooper Black');
+      AddFont('Copperplate Gothic Bold');
+      AddFont('Copperplate Gothic Light');
+      AddFont('Corbel');
+      AddFont('Courier New');
+      AddFont('Curlz MT');
+      AddFont('DengXian');
+      AddFont('DYMO Symbols');
+      AddFont('Ebrima');
+      AddFont('Edwardian Script ITC');
+      AddFont('Elephant');
+      AddFont('Engravers MT');
+      AddFont('Eras Bold ITC');
+      AddFont('Eras Demi ITC');
+      AddFont('Eras Light ITC');
+      AddFont('Eras Medium ITC');
+      AddFont('Felix Titling');
+      AddFont('Footlight MT Light');
+      AddFont('Forte');
+      AddFont('Franklin Gothic Book');
+      AddFont('Franklin Gothic Demi');
+      AddFont('Franklin Gothic Demi Cond');
+      AddFont('Franklin Gothic Heavy');
+      AddFont('Franklin Gothic Medium');
+      AddFont('Franklin Gothic Medium Cond');
+      AddFont('Freestyle Script');
+      AddFont('French Script MT');
+      AddFont('Gabriola');
+      AddFont('Gadugi');
+      AddFont('Garamond');
+      AddFont('Georgia');
+      AddFont('Gigi');
+      AddFont('Gill Sans MT');
+      AddFont('Gill Sans MT Condensed');
+      AddFont('Gill Sans MT Ext Condensed Bold');
+      AddFont('Gill Sans Ultra Bold');
+      AddFont('Gill Sans Ultra Bold Condensed');
+      AddFont('Gloucester MT Extra Condensed');
+      AddFont('Goudy Old Style');
+      AddFont('Goudy Stout');
+      AddFont('Haettenschweiler');
+      AddFont('Harlow Solid Italic');
+      AddFont('Harrington');
+      AddFont('High Tower Text');
+      AddFont('Impact');
+      AddFont('Imprint MT Shadow');
+      AddFont('Informal Roman');
+      AddFont('Javanese Text');
+      AddFont('Jokerman');
+      AddFont('Juice ITC');
+      AddFont('Kristen ITC');
+      AddFont('Kunstler Script');
+      AddFont('Leelawadee UI');
+      AddFont('Leelawadee UI Semilight');
+      AddFont('Lucida Bright');
+      AddFont('Lucida Calligraphy');
+      AddFont('Lucida Console');
+      AddFont('Lucida Fax');
+      AddFont('Lucida Handwriting');
+      AddFont('Lucida Sans');
+      AddFont('Lucida Sans Typewriter');
+      AddFont('Lucida Sans Unicode');
+      AddFont('Magneto');
+      AddFont('Maiandra GD');
+      AddFont('Malgun Gothic');
+      AddFont('Malgun Gothic Semilight');
+      AddFont('Marlett');
+      AddFont('Matura MT Script Capitals');
+      AddFont('Microsoft Himalaya');
+      AddFont('Microsoft JhengHei');
+      AddFont('Microsoft JhengHei Light');
+      AddFont('Microsoft JhengHei UI');
+      AddFont('Microsoft JhengHei UI Light');
+      AddFont('Microsoft MHei');
+      AddFont('Microsoft NeoGothic');
+      AddFont('Microsoft New Tai Lue');
+      AddFont('Microsoft PhagsPa');
+      AddFont('Microsoft Sans Serif');
+      AddFont('Microsoft Tai Le');
+      AddFont('Microsoft YaHei');
+      AddFont('Microsoft YaHei Light');
+      AddFont('Microsoft YaHei UI');
+      AddFont('Microsoft YaHei UI Light');
+      AddFont('Microsoft Yi Baiti');
+      AddFont('MingLiU-ExtB');
+      AddFont('MingLiU_HKSCS-ExtB');
+      AddFont('Mistral');
+      AddFont('Modern No. 20');
+      AddFont('Mongolian Baiti');
+      AddFont('Monotype Corsiva');
+      AddFont('MS Gothic');
+      AddFont('MS Outlook');
+      AddFont('MS PGothic');
+      AddFont('MS Reference Sans Serif');
+      AddFont('MS Reference Specialty');
+      AddFont('MS UI Gothic');
+      AddFont('MT Extra');
+      AddFont('MV Boli');
+      AddFont('Myanmar Text');
+      AddFont('Niagara Engraved');
+      AddFont('Niagara Solid');
+      AddFont('Nirmala UI');
+      AddFont('Nirmala UI Semilight');
+      AddFont('NSimSun');
+      AddFont('OCR A Extended');
+      AddFont('Old English Text MT');
+      AddFont('Onyx');
+      AddFont('Palace Script MT');
+      AddFont('Palatino Linotype');
+      AddFont('Papyrus');
+      AddFont('Parchment');
+      AddFont('Perpetua');
+      AddFont('Perpetua Titling MT');
+      AddFont('Playbill');
+      AddFont('PMingLiU-ExtB');
+      AddFont('Poor Richard');
+      AddFont('Pristina');
+      AddFont('Rage Italic');
+      AddFont('Ravie');
+      AddFont('Rockwell');
+      AddFont('Rockwell Condensed');
+      AddFont('Rockwell Extra Bold');
+      AddFont('Script MT Bold');
+      AddFont('Segoe MDL2 Assets');
+      AddFont('Segoe Print');
+      AddFont('Segoe Script');
+      AddFont('Segoe UI');
+      AddFont('Segoe UI Black');
+      AddFont('Segoe UI Emoji');
+      AddFont('Segoe UI Historic');
+      AddFont('Segoe UI Light');
+      AddFont('Segoe UI Semibold');
+      AddFont('Segoe UI Semilight');
+      AddFont('Segoe UI Symbol');
+      AddFont('Segoe WP');
+      AddFont('Segoe WP Black');
+      AddFont('Segoe WP Light');
+      AddFont('Segoe WP Semibold');
+      AddFont('Segoe WP SemiLight');
+      AddFont('Showcard Gothic');
+      AddFont('SimSun');
+      AddFont('SimSun-ExtB');
+      AddFont('Sitka Banner');
+      AddFont('Sitka Display');
+      AddFont('Sitka Heading');
+      AddFont('Sitka Small');
+      AddFont('Sitka Subheading');
+      AddFont('Sitka Text');
+      AddFont('Snap ITC');
+      AddFont('Stencil');
+      AddFont('Sylfaen');
+      AddFont('Symbol');
+      AddFont('Tahoma');
+      AddFont('TeamViewer12');
+      AddFont('Tempus Sans ITC');
+      AddFont('Times New Roman');
+      AddFont('Trebuchet MS');
+      AddFont('Tw Cen MT');
+      AddFont('Tw Cen MT Condensed');
+      AddFont('Tw Cen MT Condensed Extra Bold');
+      AddFont('Verdana');
+      AddFont('Viner Hand ITC');
+      AddFont('Vivaldi');
+      AddFont('Vladimir Script');
+      AddFont('Webdings');
+      AddFont('Wide Latin');
+      AddFont('Wingdings');
+      AddFont('Wingdings 2');
+      AddFont('Wingdings 3');
+      AddFont('Yu Gothic');
+      AddFont('Yu Gothic Light');
+      AddFont('Yu Gothic Medium');
+      AddFont('Yu Gothic UI');
+      AddFont('Yu Gothic UI Light');
+      AddFont('Yu Gothic UI Semibold');
+      AddFont('Yu Gothic UI Semilight');
+    END;
+
+    LOCAL PROCEDURE AddFont@1117300000(Font_P@1117300000 : Text[100]);
+    VAR
+      Font_LT@1117300001 : Record 5053609;
+    BEGIN
+
+      Font_LT.INIT();
+      Font_LT.Code := Font_P;
+      Font_LT.INSERT();
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

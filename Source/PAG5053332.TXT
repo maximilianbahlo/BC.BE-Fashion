@@ -1,0 +1,87 @@
+﻿OBJECT Page 5053332 POS Ereceipt Transl. SubPage
+{
+  OBJECT-PROPERTIES
+  {
+    Date=02.08.17;
+    Time=12:00:00;
+    Version List=BE.POS 10.00 SIL;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=E-Receipt Übersetzungen;
+               ENU=E-Receipt Translations;
+               ESP=E-Tiquet traducir;
+               FRA=E-Réception traduire;
+               ITA=E-Ricevuta tradurre;
+               DES=E-Receipt Übersetzungen;
+               DEA=E-Receipt Übersetzungen];
+    SourceTable=Table5053332;
+    PageType=ListPart;
+    OnAfterGetRecord=BEGIN
+                       CLEAR(BodyText_G);
+                       BodyText_G := GetBody();
+                     END;
+
+    OnNewRecord=BEGIN
+                  CLEAR(BodyText_G);
+                END;
+
+    OnAfterGetCurrRecord=BEGIN
+                           Rec := Rec;
+                         END;
+
+  }
+  CONTROLS
+  {
+    { 1117300000;0;Container;
+                ContainerType=ContentArea }
+
+    { 1117300001;1;Group  ;
+                Name=Group;
+                GroupType=Repeater }
+
+    { 1117300002;2;Field  ;
+                SourceExpr="Language Code" }
+
+    { 1117300003;2;Field  ;
+                SourceExpr=Subject }
+
+    { 1117300004;2;Field  ;
+                CaptionML=[DEU=Nachricht;
+                           ENU=Message;
+                           ESP=mensaje;
+                           FRA=message;
+                           ITA=messaggio;
+                           DES=Nachricht;
+                           DEA=Nachricht];
+                SourceExpr=BodyText_G;
+                Editable=FALSE;
+                OnAssistEdit=VAR
+                               MessageDialog_L@1117300000 : Page 5053333;
+                             BEGIN
+                               IF "Language Code" <> '' THEN BEGIN
+                                 MessageDialog_L.SETRECORD(Rec);
+                                 MessageDialog_L.RUNMODAL();
+                                 SetBody(MessageDialog_L.GetMessage());
+                                 MODIFY(TRUE);
+                                 CurrPage.UPDATE(FALSE);
+                               END;
+                             END;
+                              }
+
+  }
+  CODE
+  {
+    VAR
+      BodyText_G@1117300000 : Text;
+
+    PROCEDURE GetCurrentRecord@1117300000(VAR EreceiptTranslation_PT@1117300000 : Record 5053332);
+    BEGIN
+      EreceiptTranslation_PT := Rec;
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

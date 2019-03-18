@@ -1,0 +1,107 @@
+﻿OBJECT Page 90008 Migration Import Files
+{
+  OBJECT-PROPERTIES
+  {
+    Date=30.04.15;
+    Time=12:00:00;
+    Version List=MIG-OA;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Migration Dateien Einlesen;
+               ENU=Migration Import Files];
+    PageType=List;
+    ActionList=ACTIONS
+    {
+      { 1900000004;0 ;ActionContainer;
+                      ActionContainerType=ActionItems }
+      { 1117300001;1 ;Action    ;
+                      CaptionML=DEU=&OK;
+                      Promoted=Yes;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 StarteEinlesung();
+                               END;
+                                }
+    }
+  }
+  CONTROLS
+  {
+    { 1900000001;0;Container;
+                ContainerType=ContentArea }
+
+    { 1117300000;1;Group   }
+
+    { 1117300003;2;Field  ;
+                CaptionClass=Text19038380;
+                Style=Strong;
+                StyleExpr=TRUE }
+
+  }
+  CODE
+  {
+    VAR
+      Text19038380@19037396 : TextConst 'DEU=Dateien Einlesen ?';
+
+    PROCEDURE StarteEinlesung@1117300001();
+    VAR
+      FashionSetup@1117300004 : Record 5079200;
+      Kasseneinlesung@1117300003 : Codeunit 90000;
+      FileTab@1117300002 : Record 2000000022;
+      ImportJrn@1117300005 : Record 90003;
+      LocationVar@1117300006 : Code[10];
+      lfd@1117300007 : Integer;
+      OldName@1117300008 : Text[250];
+      NewName@1117300009 : Text[250];
+    BEGIN
+      ERROR('TODO'); //TODO
+
+      FileTab.RESET;
+      FileTab.SETRANGE(Path,'z:\xyz\');
+      FileTab.SETRANGE(FileTab."Is a file",TRUE);
+      FileTab.SETRANGE(Name,'abc.def');
+      IF FileTab.FIND('-') THEN;
+
+      FashionSetup.GET;
+      //FashionSetup.TESTFIELD("Path for MDE-Import"); //TODO
+      //FashionSetup.TESTFIELD("Path for MDE-Import Archiv"); //TODO
+
+      FileTab.RESET;
+      //FileTab.SETRANGE(Path,FashionSetup."Path for MDE-Import"); //TODO
+      FileTab.SETRANGE(FileTab."Is a file",TRUE);
+      //MESSAGE('%1',FileTab.COUNT);
+      IF FileTab.FIND('-') THEN REPEAT
+        Kasseneinlesung.Pfadfestlegen(FileTab.Path + FileTab.Name);
+        Kasseneinlesung.LängeVorgangsart(250);
+        Kasseneinlesung.SetzeTrennzeichen(';');
+      //  LocationVar := Kasseneinlesung.Code(); //TODO
+        CLEAR(Kasseneinlesung);
+      //  ERASE(FileTab.Path + FileTab.Name);
+        OldName := FileTab.Path + FileTab.Name;
+        NewName := DELCHR(DELCHR(FORMAT(WORKDATE) + '-' + FORMAT(TIME) + '-','=','.'),'=',':');
+      //  NewName := FashionSetup."Path for MDE-Import Archiv" + NewName + FileTab.Name;  //TODO
+        RENAME(OldName,NewName);
+        ImportJrn.RESET;
+        IF ImportJrn.FIND('+') THEN
+          lfd := ImportJrn."Line No."
+        ELSE
+          lfd := 0;
+        ImportJrn.INIT;
+        lfd := lfd + 1;
+        ImportJrn."Line No." := lfd;
+        ImportJrn."File Name" := FileTab.Name;
+        ImportJrn."Location Code" := LocationVar;
+        ImportJrn.Date := WORKDATE;
+        ImportJrn.Time := TIME;
+        ImportJrn."User-ID" := USERID;
+        ImportJrn.INSERT;
+        COMMIT;
+      UNTIL FileTab.NEXT=0;
+      CurrPage.CLOSE;
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

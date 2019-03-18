@@ -1,0 +1,51 @@
+﻿OBJECT Page 5157914 Payment Messages Factbox
+{
+  OBJECT-PROPERTIES
+  {
+    Date=20.05.13;
+    Time=12:00:00;
+    Version List=OPP7.02;
+  }
+  PROPERTIES
+  {
+    Editable=No;
+    CaptionML=[DEU=Zahlungsnachrichten;
+               ENU=Payment Messages];
+    InsertAllowed=No;
+    DeleteAllowed=No;
+    ModifyAllowed=No;
+    SourceTable=Table5157898;
+    SourceTableView=SORTING(Journal Template Name,Journal Batch Name,Journal Line No.,Line No.);
+    PageType=ListPart;
+  }
+  CONTROLS
+  {
+    { 5157802; ;Container ;
+                ContainerType=ContentArea }
+
+    { 5157803;1;Group     ;
+                GroupType=Repeater }
+
+    { 5157804;2;Field     ;
+                SourceExpr="Error Description";
+                ShowCaption=No }
+
+  }
+  CODE
+  {
+
+    BEGIN
+    {
+      -----------------------------------------------------
+      (c) gbedv, OPplus, All rights reserved
+
+      No.  Date       changed
+      -----------------------------------------------------
+      PMT  01.11.08   OPplus Payment
+                      - Object created
+      -----------------------------------------------------
+    }
+    END.
+  }
+}
+

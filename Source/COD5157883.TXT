@@ -1,0 +1,483 @@
+﻿OBJECT Codeunit 5157883 Analysis Events
+{
+  OBJECT-PROPERTIES
+  {
+    Date=24.11.16;
+    Time=12:00:00;
+    Version List=OPP10.00;
+  }
+  PROPERTIES
+  {
+    OnRun=BEGIN
+          END;
+
+  }
+  CODE
+  {
+    VAR
+      TextInUse@5157802 : TextConst 'DEU=Sie haben das %1 bereits dem %2 %3 zugeordnet.;ENU=You already linked this %1 with %2 %3.';
+      OPPLicInfo@5157803 : Codeunit 5158000;
+      TextPostingAccounts@5157806 : TextConst 'DEU=Zusammenzählungsart muss Buchungskonten sein.;ENU=Totaling Type has to be Posting Accounts.';
+      TextTotalAccounts@5157805 : TextConst 'DEU=Zusammenzählungsart muss Summenkonten sein.;ENU=Totaling Type has to be Total Accounts.';
+      TextAccount@5157804 : TextConst 'DEU="Das Feld %1 kann nur gefüllt werden, wenn %2 = ""Konto"" ist.";ENU="The field %1 can only be filled if %2 = ""Posting""."';
+      AnalysisTools@5157807 : Codeunit 5157882;
+
+    [EventSubscriber(Table,15,OnAfterValidateEvent,"Acc. Schedule Name 1",Skip,Skip)]
+    LOCAL PROCEDURE OnValidateAccSchedName1@5157809(VAR Rec@5157802 : Record 15;VAR xRec@5157803 : Record 15;CurrFieldNo@5157804 : Integer);
+    VAR
+      AccSchedName@5157805 : Record 84;
+    BEGIN
+      IF NOT OPPLicInfo.IsAnalysis THEN
+        EXIT;
+      Rec.VALIDATE("Acc. Schedule Line 1",0);
+      IF Rec."Acc. Schedule Name 1" = '' THEN
+        EXIT;
+      IF Rec."Acc. Schedule Name 1" IN [Rec."Acc. Schedule Name 2",Rec."Acc. Schedule Name 3"] THEN
+        ERROR(TextInUse,Rec.TABLECAPTION,AccSchedName.TABLECAPTION,Rec."Acc. Schedule Name 1");
+    END;
+
+    [EventSubscriber(Table,15,OnAfterValidateEvent,"Acc. Schedule Name 2",Skip,Skip)]
+    LOCAL PROCEDURE OnValidateAccSchedName2@5157804(VAR Rec@5157802 : Record 15;VAR xRec@5157803 : Record 15;CurrFieldNo@5157804 : Integer);
+    VAR
+      AccSchedName@5157805 : Record 84;
+    BEGIN
+      IF NOT OPPLicInfo.IsAnalysis THEN
+        EXIT;
+      Rec.VALIDATE("Acc. Schedule Line 2",0);
+      IF Rec."Acc. Schedule Name 2" = '' THEN
+        EXIT;
+      IF Rec."Acc. Schedule Name 2" IN [Rec."Acc. Schedule Name 1",Rec."Acc. Schedule Name 3"] THEN
+        ERROR(TextInUse,Rec.TABLECAPTION,AccSchedName.TABLECAPTION,Rec."Acc. Schedule Name 2");
+    END;
+
+    [EventSubscriber(Table,15,OnAfterValidateEvent,"Acc. Schedule Name 3",Skip,Skip)]
+    LOCAL PROCEDURE OnValidateAccSchedName3@5157805(VAR Rec@5157802 : Record 15;VAR xRec@5157803 : Record 15;CurrFieldNo@5157804 : Integer);
+    VAR
+      AccSchedName@5157805 : Record 84;
+    BEGIN
+      IF NOT OPPLicInfo.IsAnalysis THEN
+        EXIT;
+      Rec.VALIDATE("Acc. Schedule Line 3",0);
+      IF Rec."Acc. Schedule Name 3" = '' THEN
+        EXIT;
+      IF Rec."Acc. Schedule Name 3" IN [Rec."Acc. Schedule Name 1",Rec."Acc. Schedule Name 2"] THEN
+        ERROR(TextInUse,Rec.TABLECAPTION,AccSchedName.TABLECAPTION,Rec."Acc. Schedule Name 3");
+    END;
+
+    [EventSubscriber(Table,15,OnAfterValidateEvent,"Acc. Schedule Line 1",Skip,Skip)]
+    LOCAL PROCEDURE OnValidateAccSchedLine1@5157802(VAR Rec@5157802 : Record 15;VAR xRec@5157803 : Record 15;CurrFieldNo@5157804 : Integer);
+    VAR
+      AccSchedLine@5157806 : Record 85;
+    BEGIN
+      IF NOT OPPLicInfo.IsAnalysis THEN
+        EXIT;
+      WITH Rec DO BEGIN
+        IF ("Account Type" = "Account Type"::Posting) OR ("Account Type" = "Account Type"::Heading) OR
+           ("Account Type" = "Account Type"::"Begin-Total") THEN BEGIN
+           IF AccSchedLine.GET("Acc. Schedule Name 1","Acc. Schedule Line 1") THEN BEGIN
+             IF AccSchedLine."Totaling Type" <> AccSchedLine."Totaling Type"::"Posting Accounts" THEN
+               ERROR(TextPostingAccounts);
+           END;
+        END;
+        IF ("Account Type" = "Account Type"::"End-Total") OR ("Account Type" = "Account Type"::Total) THEN BEGIN
+           IF AccSchedLine.GET("Acc. Schedule Name 1","Acc. Schedule Line 1") THEN BEGIN
+             IF AccSchedLine."Totaling Type" <> AccSchedLine."Totaling Type"::"Total Accounts" THEN
+               ERROR(TextTotalAccounts);
+           END;
+        END;
+        CALCFIELDS("Acc. Sched. Line Description 1");
+      END;
+    END;
+
+    [EventSubscriber(Table,15,OnAfterValidateEvent,"Acc. Schedule Line 2",Skip,Skip)]
+    LOCAL PROCEDURE OnValidateAccSchedLine2@5157812(VAR Rec@5157802 : Record 15;VAR xRec@5157803 : Record 15;CurrFieldNo@5157804 : Integer);
+    VAR
+      AccSchedLine@5157806 : Record 85;
+    BEGIN
+      IF NOT OPPLicInfo.IsAnalysis THEN
+        EXIT;
+      WITH Rec DO BEGIN
+        IF ("Account Type" = "Account Type"::Posting) OR ("Account Type" = "Account Type"::Heading) OR
+           ("Account Type" = "Account Type"::"Begin-Total") THEN BEGIN
+           IF AccSchedLine.GET("Acc. Schedule Name 2","Acc. Schedule Line 2") THEN BEGIN
+             IF AccSchedLine."Totaling Type" <> AccSchedLine."Totaling Type"::"Posting Accounts" THEN
+               ERROR(TextPostingAccounts);
+           END;
+        END;
+        IF ("Account Type" = "Account Type"::"End-Total") OR ("Account Type" = "Account Type"::Total) THEN BEGIN
+           IF AccSchedLine.GET("Acc. Schedule Name 2","Acc. Schedule Line 2") THEN BEGIN
+             IF AccSchedLine."Totaling Type" <> AccSchedLine."Totaling Type"::"Total Accounts" THEN
+               ERROR(TextTotalAccounts);
+           END;
+        END;
+        CALCFIELDS("Acc. Sched. Line Description 2");
+      END;
+    END;
+
+    [EventSubscriber(Table,15,OnAfterValidateEvent,"Acc. Schedule Line 3",Skip,Skip)]
+    LOCAL PROCEDURE OnValidateAccSchedLine3@5157813(VAR Rec@5157802 : Record 15;VAR xRec@5157803 : Record 15;CurrFieldNo@5157804 : Integer);
+    VAR
+      AccSchedLine@5157806 : Record 85;
+    BEGIN
+      IF NOT OPPLicInfo.IsAnalysis THEN
+        EXIT;
+      WITH Rec DO BEGIN
+        IF ("Account Type" = "Account Type"::Posting) OR ("Account Type" = "Account Type"::Heading) OR
+           ("Account Type" = "Account Type"::"Begin-Total") THEN BEGIN
+           IF AccSchedLine.GET("Acc. Schedule Name 3","Acc. Schedule Line 3") THEN BEGIN
+             IF AccSchedLine."Totaling Type" <> AccSchedLine."Totaling Type"::"Posting Accounts" THEN
+               ERROR(TextPostingAccounts);
+           END;
+        END;
+        IF ("Account Type" = "Account Type"::"End-Total") OR ("Account Type" = "Account Type"::Total) THEN BEGIN
+           IF AccSchedLine.GET("Acc. Schedule Name 3","Acc. Schedule Line 3") THEN BEGIN
+             IF AccSchedLine."Totaling Type" <> AccSchedLine."Totaling Type"::"Total Accounts" THEN
+               ERROR(TextTotalAccounts);
+           END;
+        END;
+        CALCFIELDS("Acc. Sched. Line Description 3");
+      END;
+    END;
+
+    [EventSubscriber(Table,15,OnAfterValidateEvent,"Account Group 1",Skip,Skip)]
+    LOCAL PROCEDURE OnValidateAccGroup1@5157806(VAR Rec@5157802 : Record 15;VAR xRec@5157803 : Record 15;CurrFieldNo@5157804 : Integer);
+    VAR
+      AccSchedLine@5157806 : Record 85;
+    BEGIN
+      IF NOT OPPLicInfo.IsAnalysis THEN
+        EXIT;
+      WITH Rec DO BEGIN
+        IF "Account Type" <> "Account Type"::Posting THEN
+          ERROR(STRSUBSTNO(TextAccount,FIELDCAPTION("Account Group 1"),FIELDCAPTION("Account Type")));
+      END;
+    END;
+
+    [EventSubscriber(Table,15,OnAfterValidateEvent,"Account Group 2",Skip,Skip)]
+    LOCAL PROCEDURE OnValidateAccGroup2@5157810(VAR Rec@5157802 : Record 15;VAR xRec@5157803 : Record 15;CurrFieldNo@5157804 : Integer);
+    VAR
+      AccSchedLine@5157806 : Record 85;
+    BEGIN
+      IF NOT OPPLicInfo.IsAnalysis THEN
+        EXIT;
+      WITH Rec DO BEGIN
+        IF "Account Type" <> "Account Type"::Posting THEN
+          ERROR(STRSUBSTNO(TextAccount,FIELDCAPTION("Account Group 2"),FIELDCAPTION("Account Type")));
+      END;
+    END;
+
+    [EventSubscriber(Table,15,OnAfterValidateEvent,"Account Group 3",Skip,Skip)]
+    LOCAL PROCEDURE OnValidateAccGroup3@5157811(VAR Rec@5157802 : Record 15;VAR xRec@5157803 : Record 15;CurrFieldNo@5157804 : Integer);
+    VAR
+      AccSchedLine@5157806 : Record 85;
+    BEGIN
+      IF NOT OPPLicInfo.IsAnalysis THEN
+        EXIT;
+      WITH Rec DO BEGIN
+        IF "Account Type" <> "Account Type"::Posting THEN
+          ERROR(STRSUBSTNO(TextAccount,FIELDCAPTION("Account Group 3"),FIELDCAPTION("Account Type")));
+      END;
+    END;
+
+    [EventSubscriber(Table,15,OnAfterValidateEvent,"Account Group 4",Skip,Skip)]
+    LOCAL PROCEDURE OnValidateAccGroup4@5157814(VAR Rec@5157802 : Record 15;VAR xRec@5157803 : Record 15;CurrFieldNo@5157804 : Integer);
+    VAR
+      AccSchedLine@5157806 : Record 85;
+    BEGIN
+      IF NOT OPPLicInfo.IsAnalysis THEN
+        EXIT;
+      WITH Rec DO BEGIN
+        IF "Account Type" <> "Account Type"::Posting THEN
+          ERROR(STRSUBSTNO(TextAccount,FIELDCAPTION("Account Group 4"),FIELDCAPTION("Account Type")));
+      END;
+    END;
+
+    [EventSubscriber(Table,84,OnAfterValidateEvent,"Assets/Liab. Calc. Type",Skip,Skip)]
+    LOCAL PROCEDURE OnValidateAssetsLiabType@5157803(VAR Rec@5157802 : Record 84;VAR xRec@5157803 : Record 84;CurrFieldNo@5157804 : Integer);
+    VAR
+      OPplusAnalysisSetup@5157805 : Record 5157882;
+      TextStartSetup@5157806 : TextConst 'DEU=Bitte starten Sie zunächst die %1 Einrichtung.;ENU=Please start the %1 Setup first.';
+    BEGIN
+      IF NOT OPPLicInfo.IsAnalysis THEN
+        EXIT;
+      IF NOT OPplusAnalysisSetup.GET THEN
+        ERROR(TextStartSetup,OPplusAnalysisSetup.TABLECAPTION);
+    END;
+
+    [EventSubscriber(Table,85,OnAfterValidateEvent,Totaling,Skip,Skip)]
+    LOCAL PROCEDURE OnValidateAccSchedLineTotaling@5157826(VAR Rec@5157802 : Record 85;VAR xRec@5157803 : Record 85;CurrFieldNo@5157804 : Integer);
+    VAR
+      OPplusAnalysisSetup@5157805 : Record 5157882;
+      TextStartSetup@5157806 : TextConst 'DEU=Bitte starten Sie zunächst die %1 Einrichtung.;ENU=Please start the %1 Setup first.';
+    BEGIN
+      IF NOT OPPLicInfo.IsAnalysis THEN
+        EXIT;
+      IF Rec.Totaling <> '' THEN BEGIN
+        Rec.TESTFIELD("Ext. Totaling Type",0);
+        Rec.TESTFIELD("Ext. Totaling",'');
+      END;
+    END;
+
+    [EventSubscriber(Table,85,OnAfterValidateEvent,"Totaling Type",Skip,Skip)]
+    LOCAL PROCEDURE OnValidateAccSchedLineTotalingType@5157825(VAR Rec@5157802 : Record 85;VAR xRec@5157803 : Record 85;CurrFieldNo@5157804 : Integer);
+    VAR
+      OPplusAnalysisSetup@5157805 : Record 5157882;
+      TextStartSetup@5157806 : TextConst 'DEU=Bitte starten Sie zunächst die %1 Einrichtung.;ENU=Please start the %1 Setup first.';
+    BEGIN
+      IF NOT OPPLicInfo.IsAnalysis THEN
+        EXIT;
+      IF Rec."Totaling Type" = Rec."Totaling Type"::Formula THEN
+        Rec.TESTFIELD("Separate Recv. and Pay.",FALSE);
+      IF Rec."Totaling Type" > 0 THEN BEGIN
+        Rec.TESTFIELD("Ext. Totaling Type",0);
+        Rec.TESTFIELD("Ext. Totaling",'');
+      END;
+    END;
+
+    [EventSubscriber(Table,85,OnAfterValidateEvent,"Balance Position",Skip,Skip)]
+    LOCAL PROCEDURE OnValidateAccSchedLineBalPos@5157808(VAR Rec@5157802 : Record 85;VAR xRec@5157803 : Record 85;CurrFieldNo@5157804 : Integer);
+    VAR
+      OPplusAnalysisSetup@5157805 : Record 5157882;
+      TextStartSetup@5157806 : TextConst 'DEU=Bitte starten Sie zunächst die %1 Einrichtung.;ENU=Please start the %1 Setup first.';
+    BEGIN
+      IF NOT OPPLicInfo.IsAnalysis THEN
+        EXIT;
+      IF NOT OPplusAnalysisSetup.GET THEN
+        ERROR(TextStartSetup,OPplusAnalysisSetup.TABLECAPTION);
+      IF Rec."Balance Position" = Rec."Balance Position"::" " THEN
+        Rec."Separate Recv. and Pay." := FALSE;
+    END;
+
+    [EventSubscriber(Table,85,OnAfterValidateEvent,"Separate Recv. and Pay.",Skip,Skip)]
+    LOCAL PROCEDURE OnValidateAccSchedLineSepRP@5157807(VAR Rec@5157802 : Record 85;VAR xRec@5157803 : Record 85;CurrFieldNo@5157804 : Integer);
+    VAR
+      OPplusAnalysisSetup@5157805 : Record 5157882;
+      TextStartSetup@5157806 : TextConst 'DEU=Bitte starten Sie zunächst die %1 Einrichtung.;ENU=Please start the %1 Setup first.';
+    BEGIN
+      IF NOT OPPLicInfo.IsAnalysis THEN
+        EXIT;
+      IF NOT OPplusAnalysisSetup.GET THEN
+        ERROR(TextStartSetup,OPplusAnalysisSetup.TABLECAPTION);
+      WITH Rec DO BEGIN
+        IF "Separate Recv. and Pay." AND ("Totaling Type" = "Totaling Type"::Formula) THEN
+          FIELDERROR("Totaling Type");
+        IF "Separate Recv. and Pay." AND ("Balance Position" = "Balance Position"::" ") THEN
+          FIELDERROR("Balance Position");
+      END;
+    END;
+
+    [EventSubscriber(Table,85,OnAfterValidateEvent,"Ext. Totaling",Skip,Skip)]
+    LOCAL PROCEDURE OnValidateAccSchedLineExtTotaling@5157833(VAR Rec@5157802 : Record 85;VAR xRec@5157803 : Record 85;CurrFieldNo@5157804 : Integer);
+    VAR
+      OPplusAnalysisSetup@5157805 : Record 5157882;
+      TextStartSetup@5157806 : TextConst 'DEU=Bitte starten Sie zunächst die %1 Einrichtung.;ENU=Please start the %1 Setup first.';
+    BEGIN
+      IF NOT OPPLicInfo.IsAnalysis THEN
+        EXIT;
+      IF Rec."Ext. Totaling" <> '' THEN BEGIN
+        Rec.TESTFIELD("Totaling Type",0);
+        Rec.TESTFIELD(Totaling,'');
+      END;
+    END;
+
+    [EventSubscriber(Table,85,OnAfterValidateEvent,"Ext. Totaling Type",Skip,Skip)]
+    LOCAL PROCEDURE OnValidateAccSchedLineExtTotalingType@5157832(VAR Rec@5157802 : Record 85;VAR xRec@5157803 : Record 85;CurrFieldNo@5157804 : Integer);
+    VAR
+      OPplusAnalysisSetup@5157805 : Record 5157882;
+      TextStartSetup@5157806 : TextConst 'DEU=Bitte starten Sie zunächst die %1 Einrichtung.;ENU=Please start the %1 Setup first.';
+    BEGIN
+      IF NOT OPPLicInfo.IsAnalysis THEN
+        EXIT;
+      IF Rec."Ext. Totaling Type" > 0 THEN BEGIN
+        Rec.TESTFIELD("Totaling Type",0);
+        Rec.TESTFIELD(Totaling,'');
+      END;
+    END;
+
+    [EventSubscriber(Table,257,OnAfterValidateEvent,Affiliation,Skip,Skip)]
+    LOCAL PROCEDURE OnValidateVatStmtNameAff@5157815(VAR Rec@5157802 : Record 257;VAR xRec@5157803 : Record 257;CurrFieldNo@5157804 : Integer);
+    VAR
+      AnalysisTools@5157805 : Codeunit 5157882;
+    BEGIN
+      IF NOT OPPLicInfo.IsAnalysis THEN
+        EXIT;
+      AnalysisTools.CheckAffiliation(Rec);
+    END;
+
+    [EventSubscriber(Table,221,OnAfterInsertEvent,"",Skip,Skip)]
+    LOCAL PROCEDURE OnInsertGenJnlAllocation@5157817(VAR Rec@5157802 : Record 221;RunTrigger@5157804 : Boolean);
+    VAR
+      GenJnlLine@5157803 : Record 81;
+    BEGIN
+      IF NOT RunTrigger THEN
+        EXIT;
+      IF NOT OPPLicInfo.IsAnalysis THEN
+        EXIT;
+      IF Rec.ISTEMPORARY THEN
+        EXIT;
+      WITH Rec DO BEGIN
+        GenJnlLine.GET("Journal Template Name","Journal Batch Name","Journal Line No.");
+        "Invoice Entrance Date" := GenJnlLine."Invoice Entrance Date";
+      END;
+    END;
+
+    [EventSubscriber(Table,221,OnAfterModifyEvent,"",Skip,Skip)]
+    LOCAL PROCEDURE OnModifyGenJnlAllocation@5157816(VAR Rec@5157802 : Record 221;RunTrigger@5157804 : Boolean);
+    VAR
+      GenJnlLine@5157803 : Record 81;
+    BEGIN
+      IF NOT RunTrigger THEN
+        EXIT;
+      IF NOT OPPLicInfo.IsAnalysis THEN
+        EXIT;
+      IF Rec.ISTEMPORARY THEN
+        EXIT;
+      WITH Rec DO BEGIN
+        LOCKTABLE;
+        GenJnlLine.GET("Journal Template Name","Journal Batch Name","Journal Line No.");
+        "Invoice Entrance Date" := GenJnlLine."Invoice Entrance Date";
+        MODIFY;
+      END;
+    END;
+
+    [EventSubscriber(Table,81,OnAfterValidateEvent,"Account Type",Skip,Skip)]
+    LOCAL PROCEDURE OnValidateGenJnlLineAccountType@5157820(VAR Rec@5157802 : Record 81;VAR xRec@5157804 : Record 81;CurrFieldNo@5157805 : Integer);
+    VAR
+      GenJnlTemplate@5157803 : Record 80;
+      GenJnlAlloc2@5157806 : Record 221;
+    BEGIN
+      IF NOT OPPLicInfo.IsAnalysis THEN
+        EXIT;
+      IF NOT OPPLicInfo.GetVATCorrectionEnabled THEN
+        EXIT;
+      WITH Rec DO BEGIN
+        IF ("Source Type" = "Source Type"::Vendor) AND ("Document Type" IN ["Document Type"::"Credit Memo","Document Type"::Invoice]) AND
+           ("Invoice Entrance Date" = 0D)
+        THEN
+          VALIDATE("Invoice Entrance Date","Posting Date");
+      END;
+    END;
+
+    [EventSubscriber(Table,81,OnAfterValidateEvent,"Bal. Account Type",Skip,Skip)]
+    LOCAL PROCEDURE OnValidateGenJnlLineBalAccountType@5157822(VAR Rec@5157802 : Record 81;VAR xRec@5157804 : Record 81;CurrFieldNo@5157805 : Integer);
+    VAR
+      GenJnlTemplate@5157803 : Record 80;
+      GenJnlAlloc2@5157806 : Record 221;
+    BEGIN
+      IF NOT OPPLicInfo.IsAnalysis THEN
+        EXIT;
+      IF NOT OPPLicInfo.GetVATCorrectionEnabled THEN
+        EXIT;
+      WITH Rec DO BEGIN
+        IF ("Source Type" = "Source Type"::Vendor) AND ("Document Type" IN ["Document Type"::"Credit Memo","Document Type"::Invoice]) AND
+           ("Invoice Entrance Date" = 0D)
+        THEN
+          VALIDATE("Invoice Entrance Date","Posting Date");
+      END;
+    END;
+
+    [EventSubscriber(Table,81,OnAfterValidateEvent,"Posting Date",Skip,Skip)]
+    LOCAL PROCEDURE OnValidateGenJnlLinePostingDate@5157819(VAR Rec@5157802 : Record 81;VAR xRec@5157804 : Record 81;CurrFieldNo@5157805 : Integer);
+    VAR
+      GenJnlTemplate@5157803 : Record 80;
+      GenJnlAlloc2@5157806 : Record 221;
+    BEGIN
+      IF NOT OPPLicInfo.IsAnalysis THEN
+        EXIT;
+      IF NOT OPPLicInfo.GetVATCorrectionEnabled THEN
+        EXIT;
+      WITH Rec DO BEGIN
+        IF ("Source Type" = "Source Type"::Vendor) AND ("Document Type" IN ["Document Type"::"Credit Memo","Document Type"::Invoice]) AND
+           ("Invoice Entrance Date" = 0D)
+        THEN
+          VALIDATE("Invoice Entrance Date","Posting Date");
+      END;
+    END;
+
+    [EventSubscriber(Table,81,OnAfterValidateEvent,"Document Type",Skip,Skip)]
+    LOCAL PROCEDURE OnValidateGenJnlLineDocumentType@5157821(VAR Rec@5157802 : Record 81;VAR xRec@5157804 : Record 81;CurrFieldNo@5157805 : Integer);
+    VAR
+      GenJnlTemplate@5157803 : Record 80;
+      GenJnlAlloc2@5157806 : Record 221;
+    BEGIN
+      IF NOT OPPLicInfo.IsAnalysis THEN
+        EXIT;
+      IF NOT OPPLicInfo.GetVATCorrectionEnabled THEN
+        EXIT;
+      WITH Rec DO BEGIN
+        IF ("Source Type" = "Source Type"::Vendor) AND ("Document Type" IN ["Document Type"::"Credit Memo","Document Type"::Invoice]) AND
+           ("Invoice Entrance Date" = 0D)
+        THEN
+          VALIDATE("Invoice Entrance Date","Posting Date");
+      END;
+    END;
+
+    [EventSubscriber(Table,81,OnAfterValidateEvent,"Invoice Entrance Date",Skip,Skip)]
+    LOCAL PROCEDURE OnValidateGenJnlLineInvEntDate@5157818(VAR Rec@5157802 : Record 81;VAR xRec@5157804 : Record 81;CurrFieldNo@5157805 : Integer);
+    VAR
+      GenJnlTemplate@5157803 : Record 80;
+      GenJnlAlloc2@5157806 : Record 221;
+    BEGIN
+      IF NOT OPPLicInfo.IsAnalysis THEN
+        EXIT;
+      IF NOT OPPLicInfo.GetVATCorrectionEnabled THEN
+        EXIT;
+
+      WITH Rec DO BEGIN
+        IF GenJnlTemplate.GET("Journal Template Name") THEN BEGIN
+          IF GenJnlTemplate.Recurring THEN BEGIN
+            GenJnlAlloc2.SETRANGE("Journal Template Name","Journal Template Name");
+            GenJnlAlloc2.SETRANGE("Journal Batch Name","Journal Batch Name");
+            GenJnlAlloc2.SETRANGE("Journal Line No.","Line No.");
+            IF GenJnlAlloc2.FINDSET THEN
+              GenJnlAlloc2.MODIFYALL("Invoice Entrance Date","Invoice Entrance Date");
+          END;
+        END;
+      END;
+    END;
+
+    [EventSubscriber(Codeunit,11,OnAfterCheckGenJnlLine,"",Skip,Skip)]
+    LOCAL PROCEDURE OnAfterCheckGenJnlLine@5157823(VAR GenJournalLine@5157802 : Record 81);
+    VAR
+      InvoiceEntranceDateErr@5157803 : TextConst 'DEU=liegt nicht innerhalb des zugelassenen Belegzeitraums;ENU=is not within your range of allowed document dates';
+    BEGIN
+      IF NOT OPPLicInfo.GetVATCorrectionEnabled THEN
+        EXIT;
+
+      WITH GenJournalLine DO BEGIN
+        IF (("Gen. Posting Type" = "Gen. Posting Type"::Purchase) OR
+            ("Bal. Gen. Posting Type" = "Bal. Gen. Posting Type"::Purchase)) AND
+           ("Document Type" IN ["Document Type"::Invoice,"Document Type"::"Credit Memo"])
+        THEN BEGIN
+          TESTFIELD("Invoice Entrance Date");
+          IF NOT AnalysisTools.CheckInvoiceEntranceDate("Invoice Entrance Date") THEN
+            FIELDERROR("Invoice Entrance Date",InvoiceEntranceDateErr);
+        END;
+      END;
+    END;
+
+    [EventSubscriber(Page,103,OnAfterActionEvent,EditExtAccountSchedule,Skip,Skip)]
+    LOCAL PROCEDURE OnAfterActionAccSchedNames@5157824(VAR Rec@5157802 : Record 84);
+    VAR
+      ExtAccSchedule@5157803 : Page 5157884;
+    BEGIN
+      IF NOT OPPLicInfo.IsAnalysis THEN
+        EXIT;
+      ExtAccSchedule.SetAccSchedName(Rec.Name);
+      ExtAccSchedule.RUN;
+    END;
+
+    BEGIN
+    {
+      -----------------------------------------------------
+      (c) gbedv, OPplus, All rights reserved
+
+      No.  Date       changed
+      -----------------------------------------------------
+      TAX  01.07.16   Balance and Taxes
+                      - Object created
+      -----------------------------------------------------
+    }
+    END.
+  }
+}
+

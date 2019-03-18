@@ -1,0 +1,142 @@
+﻿OBJECT Table 5079467 OUT INVRPT Header
+{
+  OBJECT-PROPERTIES
+  {
+    Date=01.05.16;
+    Time=12:00:00;
+    Version List=FN9.02,EDI;
+  }
+  PROPERTIES
+  {
+    OnInsert=VAR
+               EDISetup_LT@1117300000 : Record 5079440;
+               NoSeriesMgt_LC@1117300001 : Codeunit 396;
+             BEGIN
+               IF "No." = '' THEN BEGIN
+                 EDISetup_LT.GET;
+                 EDISetup_LT.TESTFIELD("OUT INVRPT-Nos.");
+                 NoSeriesMgt_LC.InitSeries(EDISetup_LT."OUT INVRPT-Nos.",xRec."No. Series",WORKDATE,"No.","No. Series");
+               END;
+             END;
+
+    OnDelete=VAR
+               OUTINVRPTLine_LT@1117300000 : Record 5079468;
+             BEGIN
+               OUTINVRPTLine_LT.RESET;
+               OUTINVRPTLine_LT.SETRANGE("Document No.","No.");
+               OUTINVRPTLine_LT.DELETEALL;
+             END;
+
+    CaptionML=[DEU=OUT INVRPT Kopf;
+               ENU=OUT INVRPT Header];
+    LookupPageID=Page5079477;
+    DrillDownPageID=Page5079477;
+  }
+  FIELDS
+  {
+    { 1   ;   ;No.                 ;Code20        ;CaptionML=[DEU=Nr.;
+                                                              ENU=No.];
+                                                   Editable=No }
+    { 2   ;   ;Description         ;Text50        ;CaptionML=[DEU=Beschreibung;
+                                                              ENU=Description] }
+    { 3   ;   ;No. Series          ;Code10        ;TableRelation="No. Series";
+                                                   CaptionML=[DEU=Nummernserie;
+                                                              ENU=No. Series];
+                                                   Editable=No }
+    { 4   ;   ;Has Error           ;Boolean       ;CaptionML=[DEU=Fehler;
+                                                              ENU=Has Error] }
+    { 5   ;   ;Error Text          ;Text80        ;CaptionML=[DEU=Fehlertext;
+                                                              ENU=Error Text] }
+    { 10  ;   ;Creation Date       ;Date          ;CaptionML=[DEU=Erstellungsdatum;
+                                                              ENU=Creation Date] }
+    { 11  ;   ;File created        ;Boolean       ;CaptionML=[DEU=Datei erstellt;
+                                                              ENU=File created] }
+    { 12  ;   ;File Creation Date  ;Date          ;CaptionML=[DEU=Datei Erstellungdatum;
+                                                              ENU=File Creation Date] }
+    { 13  ;   ;File Name           ;Text250       ;CaptionML=[DEU=Datei Name;
+                                                              ENU=File Name] }
+    { 14  ;   ;Creation Time       ;Time          ;CaptionML=[DEU=Erstellungszeit;
+                                                              ENU=Creation Time] }
+    { 15  ;   ;File Creation Time  ;Time          ;CaptionML=[DEU=Datei Erstellungszeit;
+                                                              ENU=File Creation Time] }
+    { 16  ;   ;Event No.           ;Code20        ;TableRelation="EDI Event Journal"."Event No.";
+                                                   CaptionML=[DEU=Vorgangsnr.;
+                                                              ENU=Event No.] }
+    { 100 ;   ;Source Subtype      ;Integer       ;CaptionML=[DEU=Herkunftsunterart;
+                                                              ENU=Source Subtype] }
+    { 101 ;   ;Source Type         ;Integer       ;CaptionML=[DEU=Herkunftsart;
+                                                              ENU=Source Type] }
+    { 102 ;   ;EDI Partner Code    ;Code10        ;TableRelation="EDI Partner";
+                                                   CaptionML=[DEU=EDI Partner Code;
+                                                              ENU=EDI Partner Code] }
+    { 103 ;   ;Export Entry No.    ;Integer       ;CaptionML=[DEU=Export Lfd. Nr.;
+                                                              ENU=Export Entry No.] }
+    { 104 ;   ;Source No.          ;Code20         }
+    { 1001;   ;Record Key          ;Text6         ;CaptionML=[DEU=Satzschlüssel;
+                                                              ENU=Record Key];
+                                                   Description=#Infozeile }
+    { 1002;   ;Message Name        ;Text6         ;CaptionML=[DEU=Nachrichtenname;
+                                                              ENU=Message Name] }
+    { 1003;   ;Message Version     ;Text3         ;CaptionML=[DEU=Nachrichtenversion;
+                                                              ENU=Message Version] }
+    { 1004;   ;Message Release     ;Text3         ;CaptionML=[DEU=Nachrichtenrelease;
+                                                              ENU=Message Release] }
+    { 1005;   ;ID Receiver         ;Text35        ;CaptionML=[DEU=Empfänger ID;
+                                                              ENU=ID Receiver] }
+    { 1006;   ;ID Sender           ;Text35        ;CaptionML=[DEU=Absender ID;
+                                                              ENU=ID Sender] }
+    { 2001;   ;Record Key 2        ;Text6         ;CaptionML=[DEU=Satzschlüssel 2;
+                                                              ENU=Record Key 2];
+                                                   Description=#KOPINR }
+    { 2002;   ;Inventory Report No.;Text35        ;CaptionML=[DEU=Nummer des Lagerbestandsberichts;
+                                                              ENU=Inventory Report No.] }
+    { 2003;   ;Document Date       ;Text8         ;CaptionML=[DEU=Dokumentendatum;
+                                                              ENU=Document Date] }
+    { 2004;   ;Inventory Report Date;Text8        ;CaptionML=[DEU=Datum des Bestandsberichts;
+                                                              ENU=Inventory Report Date] }
+    { 2005;   ;Start Date          ;Text8         ;CaptionML=[DEU=Anfangsdatum;
+                                                              ENU=Start Date] }
+    { 2006;   ;End Date            ;Text8         ;CaptionML=[DEU=Endedatum;
+                                                              ENU=End Date] }
+    { 2007;   ;GLN Seller          ;Text13        ;CaptionML=[DEU=GLN Verkäufer;
+                                                              ENU=GLN Seller] }
+    { 2008;   ;GLN Supplier        ;Text13        ;CaptionML=[DEU=GLN Kreditor;
+                                                              ENU=GLN Supplier] }
+    { 2009;   ;GLN Reporter        ;Text13        ;CaptionML=[DEU=GLN Berichterstatter;
+                                                              ENU=GLN Reporter] }
+    { 2010;   ;Purchasing Department;Text17       ;CaptionML=[DEU=Einkaufsabteilung;
+                                                              ENU=Purchasing Department] }
+    { 2011;   ;GLN Location        ;Text13        ;CaptionML=[DEU=GLN Lagernummer/Filiale;
+                                                              ENU=GLN Location] }
+    { 2012;   ;Report Document Type;Text3         ;CaptionML=[DEU=Dokumentenart;
+                                                              ENU=Report Document Type] }
+    { 2013;   ;GLN Sender Location ;Text13        ;CaptionML=[DEU=GLN Versender Filiale (bei Umlagerung);
+                                                              ENU=GLN Sender Location] }
+    { 2014;   ;GLN Receiver Location;Text13       ;CaptionML=[DEU=GLN Empfänger Filiale (bei Umlagerung);
+                                                              ENU=GLN Receiver Location] }
+    { 2015;   ;Transfer Date       ;Text8         ;CaptionML=[DEU=Umlagerdatum;
+                                                              ENU=Transfer Date] }
+    { 2016;   ;Department of Branch Inv. Rep.;Text35;
+                                                   CaptionML=[DEU=Abteilung bestandsmeldende Filiale;
+                                                              ENU=Department of Branch Inv. Rep.] }
+    { 2017;   ;Department of Receiving Branch;Text35;
+                                                   CaptionML=[DEU=Abteilung empfangende Filiale;
+                                                              ENU=Department of Receiving Branch] }
+  }
+  KEYS
+  {
+    {    ;No.                                     ;Clustered=Yes }
+    {    ;ID Receiver                              }
+    {    ;File created                             }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+}
+

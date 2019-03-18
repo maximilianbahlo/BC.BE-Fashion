@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=24.11.16;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW110.00,OPP10.00;
   }
   PROPERTIES
   {
@@ -159,6 +159,10 @@
                                                    CaptionML=[DEU=Dimensionssatz-ID;
                                                               ENU=Dimension Set ID];
                                                    Editable=No }
+    { 5157802;;Pmt. Import Entry No.;Integer      ;CaptionML=[DEU=Imp. Zahlungsbeleg;
+                                                              ENU=Pmt. Import Entry No.];
+                                                   Description=EA;
+                                                   Editable=No }
   }
   KEYS
   {
@@ -262,6 +266,16 @@
     END;
 
     BEGIN
+    {
+      -----------------------------------------------------
+      (c) gbedv, OPplus, All rights reserved
+
+      No.  Date       changed
+      -----------------------------------------------------
+      EA   01.11.08   Extended Application
+                      - New Field added
+      -----------------------------------------------------
+    }
     END.
   }
 }

@@ -1,0 +1,3346 @@
+﻿OBJECT Table 99702 Object Data
+{
+  OBJECT-PROPERTIES
+  {
+    Date=07.11.16;
+    Time=13:59:40;
+    Version List=BEDAV bsf 021;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Objekt Daten;
+               ENU=Object Data];
+  }
+  FIELDS
+  {
+    { 10  ;   ;Object Type         ;Option        ;CaptionML=[DEU=Objektart;
+                                                              ENU=Object Type];
+                                                   OptionCaptionML=[DEU=Tabellendaten,Tabelle,,Bericht,,Codeunit,XMLport,MenuSuite,Seite,Abfrage,System;
+                                                                    ENU=Table Data,Table,,Report,,Codeunit,XMLport,MenuSuite,Page,Query,System];
+                                                   OptionString=Table Data,Table,,Report,,Codeunit,XMLport,MenuSuite,Page,Query,System }
+    { 20  ;   ;Object ID           ;Integer       ;TableRelation=IF (Object Type=CONST(Table Data)) AllObj."Object ID" WHERE (Object Type=CONST(Table))
+                                                                 ELSE IF (Object Type=CONST(Table)) AllObj."Object ID" WHERE (Object Type=CONST(Table))
+                                                                 ELSE IF (Object Type=CONST(Report)) AllObj."Object ID" WHERE (Object Type=CONST(Report))
+                                                                 ELSE IF (Object Type=CONST(Codeunit)) AllObj."Object ID" WHERE (Object Type=CONST(Codeunit))
+                                                                 ELSE IF (Object Type=CONST(XMLport)) AllObj."Object ID" WHERE (Object Type=CONST(XMLport))
+                                                                 ELSE IF (Object Type=CONST(MenuSuite)) AllObj."Object ID" WHERE (Object Type=CONST(MenuSuite))
+                                                                 ELSE IF (Object Type=CONST(Page)) AllObj."Object ID" WHERE (Object Type=CONST(Page))
+                                                                 ELSE IF (Object Type=CONST(Query)) AllObj."Object ID" WHERE (Object Type=CONST(Query))
+                                                                 ELSE IF (Object Type=CONST(System)) AllObj."Object ID" WHERE (Object Type=CONST(System));
+                                                   CaptionML=[DEU=Objekt-ID;
+                                                              ENU=Object ID] }
+    { 30  ;   ;Type                ;Option        ;CaptionML=[DEU=Typ;
+                                                              ENU=Type];
+                                                   OptionCaptionML=[DEU=Trigger,Code,Feld,Befehl,Eigenschaft,Variable,Parameter,Funktion;
+                                                                    ENU=Trigger,Code,Field,Command,Property,Variable,Parameter,Function];
+                                                   OptionString=Trigger,Code,Field,Command,Property,Variable,Parameter,Function }
+    { 40  ;   ;ID                  ;Integer       ;CaptionML=[DEU=ID;
+                                                              ENU=ID] }
+    { 50  ;   ;Name                ;Text250       ;CaptionML=[DEU=Name;
+                                                              ENU=Name] }
+    { 60  ;   ;Area                ;Text250       ;CaptionML=[DEU=Bereich;
+                                                              ENU=Area] }
+    { 61  ;   ;Area Name           ;Text250       ;CaptionML=[DEU=Bereich Name;
+                                                              ENU=Area Name] }
+    { 70  ;   ;Scope               ;Text100       ;CaptionML=[DEU=Bezug;
+                                                              ENU=Scope] }
+    { 71  ;   ;Scope Type          ;Option        ;CaptionML=[DEU=Bezug Typ;
+                                                              ENU=Scope Type];
+                                                   OptionString=[ ,Local,Global,Parameter,DataItem] }
+    { 72  ;   ;Scope Object Type   ;Option        ;CaptionML=[DEU=Scope Objektart;
+                                                              ENU=Scope Object Type];
+                                                   OptionCaptionML=[DEU=" ,Tabelle,,Bericht,,Codeunit,XMLport,MenuSuite,Seite,Abfrage,System";
+                                                                    ENU=" ,Table,,Report,,Codeunit,XMLport,MenuSuite,Page,Query,System"];
+                                                   OptionString=[ ,Table,,Report,,Codeunit,XMLport,MenuSuite,Page,Query,System] }
+    { 73  ;   ;Scope Object ID     ;Integer       ;CaptionML=[DEU=Bezug Objekt ID;
+                                                              ENU=Scope Object ID];
+                                                   BlankZero=Yes }
+    { 74  ;   ;Scope Name          ;Text250       ;CaptionML=[DEU=Bezug Name;
+                                                              ENU=Scope Name] }
+    { 1000;   ;Object Name         ;Text249       ;FieldClass=FlowField;
+                                                   CalcFormula=Lookup(AllObjWithCaption."Object Caption" WHERE (Object Type=FIELD(Object Type),
+                                                                                                                Object ID=FIELD(Object ID)));
+                                                   CaptionML=[DEU=Objektname;
+                                                              ENU=Object Name] }
+    { 1010;   ;LineStyle           ;Text30        ;CaptionML=[DEU=Zeilenart;
+                                                              ENU=LineStyle] }
+  }
+  KEYS
+  {
+    {    ;Object Type,Object ID,Type,ID           ;Clustered=Yes }
+    {    ;Object Type,Object ID,ID                 }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+    VAR
+      Text001@72301 : TextConst 'DEU=Wo benutzt?\#1####################;ENU=Where used?\#1####################';
+      Text002@72300 : TextConst 'DEU=Unbekannter Datentyp %1!';
+      Text003@72303 : TextConst 'DEU=Suche nach Text %1 ...;ENU=Search for Text %1 ...';
+      Text004@72302 : TextConst 'DEU=\#1####################;ENU=\#1####################';
+
+    PROCEDURE WhereUsed@1117300002(SearchObjectData_PTT@72300 : TEMPORARY Record 99702;VAR ObjectData_PTT@1117300010 : TEMPORARY Record 99702;VAR FilteredObjects_PT@72301 : Record 2000000001) : Boolean;
+    VAR
+      ObjectMetadata_LT@1117300011 : Record 2000000071;
+      Searchtext_L@1117300009 : ARRAY [4] OF Text;
+      InStream_L@1117300008 : InStream;
+      SearchStream_L@1117300007 : InStream;
+      ThisArea_L@1117300006 : Text;
+      SearchID_L@1117300005 : Text;
+      Input_L@1117300004 : Text;
+      PartInput_L@63000 : Text;
+      Input2_L@1117300003 : Text;
+      Part_L@71500 : Text;
+      WithClause_L@1117300012 : Text;
+      Dia@1117300002 : Dialog;
+      i_L@1117300001 : Integer;
+      WithCount_L@1117300014 : Integer;
+      S_L@1117300015 : Integer;
+      RecID_L@1117300016 : Integer;
+      Found_L@1117300013 : Boolean;
+      CountWith_L@1117300000 : Boolean;
+      CollectLineBreaks_L@63001 : Boolean;
+      StreamRead@62301 : DotNet "'mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.IO.StreamReader";
+      Enc@62300 : DotNet "'mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Text.Encoding";
+      StreamRead2@62302 : DotNet "'mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.IO.StreamReader";
+      LastUpdate_L@71501 : DateTime;
+    BEGIN
+      WITH SearchObjectData_PTT DO BEGIN
+        CLEAR(Searchtext_L);
+        CASE Type OF
+         Type::Trigger,Type::"Function" :
+           BEGIN
+             Searchtext_L[1] := COPYSTR(Name,1,STRPOS(Name,'(')-1);
+             Searchtext_L[1] := CheckSearchText(Searchtext_L[1],'OnValidate','VALIDATE(');
+             Searchtext_L[1] := CheckSearchText(Searchtext_L[1],'OnInsert'  ,'INSERT'   );
+             Searchtext_L[1] := CheckSearchText(Searchtext_L[1],'OnModify'  ,'MODIFY'   );
+             Searchtext_L[1] := CheckSearchText(Searchtext_L[1],'OnRename'  ,'RENAME'   );
+             Searchtext_L[1] := CheckSearchText(Searchtext_L[1],'OnDelete'  ,'DELETE'   );
+             Searchtext_L[1] := CheckSearchText(Searchtext_L[1],'OnRun'     ,'RUN'      );
+           END;
+         Type::Command :
+           BEGIN
+             Searchtext_L[1] := COPYSTR(Name,1,STRPOS(Name,'(')-1);
+             Searchtext_L[1] := CheckSearchText(Searchtext_L[1],'GET('   ,'GET'   );
+             Searchtext_L[1] := CheckSearchText(Searchtext_L[1],'INSERT(','INSERT');
+             Searchtext_L[1] := CheckSearchText(Searchtext_L[1],'MODIFY(','MODIFY');
+             Searchtext_L[1] := CheckSearchText(Searchtext_L[1],'RENAME(','RENAME');
+             Searchtext_L[1] := CheckSearchText(Searchtext_L[1],'DELETE(','DELETE');
+             Searchtext_L[1] := CheckSearchText(Searchtext_L[1],'FIND('  ,'FIND'  );
+             Searchtext_L[1] := CheckSearchText(Searchtext_L[1],'TRANSFERFIELDS(','TRANSFERFIELDS');
+             Searchtext_L[1] := CheckSearchText(Searchtext_L[1],'RUN('       ,'RUN');
+             Searchtext_L[1] := CheckSearchText(Searchtext_L[1],'RUNMODAL('  ,'RUNMODAL');
+             Searchtext_L[1] := CheckSearchText(Searchtext_L[1],'GETRECORD(' ,'GETRECORD');
+             Searchtext_L[1] := CheckSearchText(Searchtext_L[1],'SETRECORD(' ,'SETRECORD');
+             Searchtext_L[1] := CheckSearchText(Searchtext_L[1],'ACTIVATE('  ,'ACTIVATE');
+             Searchtext_L[1] := CheckSearchText(Searchtext_L[1],'OPENNEW('   ,'OPENNEW');
+             Searchtext_L[1] := CheckSearchText(Searchtext_L[1],'OPENVIEW('  ,'OPENVIEW');
+             Searchtext_L[1] := CheckSearchText(Searchtext_L[1],'CALCFIELDS(','CALCFIELDS');
+             Searchtext_L[1] := CheckSearchText(Searchtext_L[1],'CALCSUMS('  ,'CALCSUMS');
+             Searchtext_L[1] := CheckSearchText(Searchtext_L[1],'LOCKTABLE(' ,'LOCKTABLE');
+           END;
+         Type::Field : Searchtext_L[1] := Name;
+        ELSE
+          EXIT(FALSE);
+        END;
+
+        CASE Searchtext_L[1] OF
+          'MODIFY' : Searchtext_L[2] := 'MODIFYALL';
+          'DELETE' : Searchtext_L[2] := 'DELETEALL';
+          'FIND' :
+            BEGIN
+              Searchtext_L[2] := 'FINDSET';
+              Searchtext_L[3] := 'FINDFIRST';
+              Searchtext_L[4] := 'FINDLAST';
+            END;
+        END;
+
+        LastUpdate_L := CURRENTDATETIME;
+        Dia.OPEN(Text001);
+        FilteredObjects_PT.SETRANGE(Compiled,TRUE);
+        FilteredObjects_PT.FINDSET;
+        REPEAT
+          ObjectMetadata_LT.GET(FilteredObjects_PT.Type,FilteredObjects_PT.ID);
+          IF (CURRENTDATETIME - LastUpdate_L) > 200 THEN BEGIN
+            Dia.UPDATE(1,FORMAT(ObjectMetadata_LT."Object Type")+' '+FORMAT(ObjectMetadata_LT."Object ID"));
+            LastUpdate_L := CURRENTDATETIME;
+          END;
+          ObjectMetadata_LT.CALCFIELDS("User AL Code");
+          IF ObjectMetadata_LT."User AL Code".HASVALUE THEN BEGIN
+            CLEAR(InStream_L);
+            ObjectMetadata_LT."User AL Code".CREATEINSTREAM(InStream_L);
+
+            StreamRead := StreamRead.StreamReader(InStream_L,Enc.UTF8);
+            WHILE NOT StreamRead.EndOfStream DO BEGIN
+              Input_L := StreamRead.ReadLine();
+              IF STRLEN(Input_L) > 0 THEN BEGIN
+                IF FORMAT(Input_L[STRLEN(Input_L)]) = '''' THEN BEGIN
+                  CollectLineBreaks_L := TRUE;
+                  IF PartInput_L <> '' THEN
+                    PartInput_L := PartInput_L + Input_L
+                  ELSE
+                    PartInput_L := Input_L;
+                END ELSE BEGIN
+                  CollectLineBreaks_L := FALSE;
+                  IF PartInput_L <> '' THEN BEGIN
+                    Input_L := PartInput_L + Input_L;
+                    PartInput_L := '';
+                  END;
+                END;
+              END ELSE BEGIN
+                IF CollectLineBreaks_L THEN BEGIN
+                  Input_L := PartInput_L;
+                  CollectLineBreaks_L := FALSE;
+                END;
+                PartInput_L := '';
+              END;
+              IF NOT CollectLineBreaks_L THEN BEGIN
+                IF (STRLEN(Input_L) > 0) AND (Input_L[1] <> ' ') THEN BEGIN
+                  ThisArea_L := COPYSTR(Input_L,1,250);
+                  WithClause_L := '';
+                  CountWith_L  := FALSE;
+                  WithCount_L  := 0;
+                END;
+                IF (STRPOS(Input_L,'WITH ') > 0) AND (STRPOS(Input_L,' DO') > 0) THEN BEGIN
+                  WithClause_L := COPYSTR(Input_L,STRPOS(Input_L,'WITH ')+5);
+                  WithClause_L := COPYSTR(WithClause_L,1,STRPOS(WithClause_L,' DO')-1);
+                  CountWith_L  := STRPOS(Input_L,' DO BEGIN') > 0;
+                  WithCount_L  += 1;
+                END ELSE IF CountWith_L THEN BEGIN
+                  IF (STRPOS(Input_L,'BEGIN') > 0) OR (STRPOS(Input_L,'REPEAT') > 0) THEN
+                    WithCount_L  += 1;
+                  IF (STRPOS(Input_L,'CASE ') > 0) AND (STRPOS(Input_L,' OF') > 0) THEN
+                    WithCount_L  += 1;
+                  IF (STRPOS(Input_L,'END') > 0) OR (STRPOS(Input_L,'UNTIL') > 0) THEN
+                    WithCount_L  -= 1;
+                  IF WithCount_L = 0 THEN BEGIN
+                    WithClause_L := '';
+                    CountWith_L  := FALSE;
+                    WithCount_L  := 0;
+                  END;
+                END;
+                IF  STRPOS(Input_L,'public Codeunit'+FORMAT(ObjectMetadata_LT."Object ID")+'(ITreeObject parent) : base(parent, +FORMAT(ObjectMetadata_LT."Object ID")+, ') > 0 THEN BEGIN
+                  SearchID_L := COPYSTR(Input_L,STRPOS(Input_L,'public Codeunit'+FORMAT(ObjectMetadata_LT."Object ID")+'(ITreeObject parent) : base(parent, +FORMAT(ObjectMetadata_LT."Object ID")+, ')+
+                                                STRLEN('public Codeunit'+FORMAT(ObjectMetadata_LT."Object ID")+'(ITreeObject parent) : base(parent, +FORMAT(ObjectMetadata_LT."Object ID")+, ')+1);
+                  SearchID_L := COPYSTR(SearchID_L,1,STRPOS(SearchID_L,')')-1);
+                  EVALUATE(RecID_L,SearchID_L);
+                END;
+                FOR S_L:=1 TO ARRAYLEN(Searchtext_L) DO BEGIN
+                  IF Searchtext_L[S_L] <> '' THEN BEGIN
+
+                    Part_L := Input_L;
+
+                    // Loop inerhalb Zeile für mehrfaches Vorkommen des Suchtextes in dieser Zeile
+                    WHILE (STRPOS(Part_L,Searchtext_L[S_L]) > 0) AND (Name <> Input_L) DO BEGIN
+                    //IF (STRPOS(Input_L,Searchtext_L[S_L]) > 0) AND (Name <> Input_L) THEN BEGIN
+                      IF CheckWholeWord(Part_L,Searchtext_L[S_L]) THEN BEGIN
+                        i_L += 1;
+                        ObjectData_PTT.INIT;
+                        ObjectData_PTT."Object Type" := ObjectMetadata_LT."Object Type";
+                        ObjectData_PTT."Object ID"   := ObjectMetadata_LT."Object ID";
+                        ObjectData_PTT.Type          := ObjectData_PTT.Type::Code;
+                        ObjectData_PTT.ID            := i_L;
+                        ObjectData_PTT.Name          := COPYSTR(Input_L,1,250);
+                        ObjectData_PTT.Area          := ThisArea_L;
+                        IF STRPOS(ThisArea_L,'> - OnAction()') > 0 THEN BEGIN
+                          SearchID_L := COPYSTR(ThisArea_L,1,STRPOS(ThisArea_L,'> - OnAction()')-1);
+                          SearchID_L := COPYSTR(SearchID_L,8);
+                          ObjectMetadata_LT.CALCFIELDS(Metadata);
+                          IF ObjectMetadata_LT.Metadata.HASVALUE THEN BEGIN
+                            Found_L := FALSE;
+                            CLEAR(SearchStream_L);
+                            ObjectMetadata_LT.Metadata.CREATEINSTREAM(SearchStream_L);
+
+                            StreamRead2 := StreamRead2.StreamReader(SearchStream_L,Enc.UTF8);
+                            WHILE NOT StreamRead2.EndOfStream AND (Found_L = FALSE) DO BEGIN
+                              Input2_L := StreamRead2.ReadLine();
+                              IF (STRPOS(Input2_L,SearchID_L) > 0) AND (STRPOS(Input2_L,'CaptionML=') > 0) THEN BEGIN
+                                SearchID_L := COPYSTR(Input2_L,STRPOS(Input2_L,'CaptionML=')+11);
+                                ObjectData_PTT."Area Name" :=
+                                  COPYSTR(StrReplace(COPYSTR(SearchID_L,1,STRPOS(SearchID_L,'"')-1),'&amp;',''),1,MAXSTRLEN(ObjectData_PTT."Area Name"));
+                                Found_L := FALSE;
+                              END;
+                            END;
+                          END;
+                        END;
+                        IF STRPOS(Part_L,Searchtext_L[S_L]) = 1 THEN BEGIN
+                          ObjectData_PTT.Scope := '<Rec>';
+                        END ELSE BEGIN
+                          IF Type = Type::Field THEN BEGIN
+                            CheckScopeByFunction(ObjectData_PTT,Part_L,Searchtext_L[S_L],'VALIDATE(');
+                            CheckScopeByFunction(ObjectData_PTT,Part_L,Searchtext_L[S_L],'TESTFIELD(');
+                            CheckScopeByFunction(ObjectData_PTT,Part_L,Searchtext_L[S_L],'FIELDERROR(');
+                            CheckScopeByFunction(ObjectData_PTT,Part_L,Searchtext_L[S_L],'FIELDNAME(');
+                            CheckScopeByFunction(ObjectData_PTT,Part_L,Searchtext_L[S_L],'FIELDCAPTION(');
+                            CheckScopeByFunction(ObjectData_PTT,Part_L,Searchtext_L[S_L],'FIELDACTIVE(');
+                            CheckScopeByFunction(ObjectData_PTT,Part_L,Searchtext_L[S_L],'FIELDNO(');
+                            CheckScopeByFunction(ObjectData_PTT,Part_L,Searchtext_L[S_L],'RELATION(');
+                            CheckScopeByFunction(ObjectData_PTT,Part_L,Searchtext_L[S_L],'SETRANGE(');
+                            CheckScopeByFunction(ObjectData_PTT,Part_L,Searchtext_L[S_L],'SETFILTER(');
+                            CheckScopeByFunction(ObjectData_PTT,Part_L,Searchtext_L[S_L],'GETFILTER(');
+                            CheckScopeByFunction(ObjectData_PTT,Part_L,Searchtext_L[S_L],'GETRANGEMIN(');
+                            CheckScopeByFunction(ObjectData_PTT,Part_L,Searchtext_L[S_L],'GETRANGEMAX(');
+                            CheckScopeByFunction(ObjectData_PTT,Part_L,Searchtext_L[S_L],'COPYFILTER(');
+                            CheckScopeByFunction(ObjectData_PTT,Part_L,Searchtext_L[S_L],'SETCURRENTKEY(');
+                            CheckScopeByFunction(ObjectData_PTT,Part_L,Searchtext_L[S_L],'CALCFIELDS(');
+                            CheckScopeByFunction(ObjectData_PTT,Part_L,Searchtext_L[S_L],'CALCSUMS(');
+                            CheckScopeByFunction(ObjectData_PTT,Part_L,Searchtext_L[S_L],'SETAUTOCALCFIELDS(');
+                            CheckScopeByFunction(ObjectData_PTT,Part_L,Searchtext_L[S_L],'MODIFYALL(');
+                          END;
+                          IF ObjectData_PTT.Scope = '' THEN BEGIN
+                            IF Part_L[STRPOS(Part_L,Searchtext_L[S_L])-1] = '.' THEN
+                              ObjectData_PTT.Scope := StrCut(StrTruncLeft(COPYSTR(Part_L,1,STRPOS(Part_L,Searchtext_L[S_L])-2)));
+                            IF STRPOS(Part_L,Searchtext_L[S_L]) > 2 THEN
+                              IF (Part_L[STRPOS(Part_L,Searchtext_L[S_L])-1] = '"') AND (Part_L[STRPOS(Part_L,Searchtext_L[S_L])-2] = '.') THEN
+                                ObjectData_PTT.Scope := StrCut(StrTruncLeft(COPYSTR(Part_L,1,STRPOS(Part_L,Searchtext_L[S_L])-3)));
+                          END;
+                          IF ObjectData_PTT.Scope = '' THEN
+                            ObjectData_PTT.Scope := '<Rec>';
+                        END;
+                        IF (ObjectData_PTT.Scope = '<Rec>') AND (WithClause_L <> '') THEN
+                          ObjectData_PTT.Scope := WithClause_L;
+                        IF (ObjectData_PTT.Scope = '<Rec>') AND (Part_L[1] <> ' ') THEN
+                          ObjectData_PTT.INIT; // CLEAR(ObjectData_PTT);  // ????????????????????
+                        IF (ObjectData_PTT.Scope = '<Rec>') THEN BEGIN
+                          CASE ObjectData_PTT."Object Type" OF
+                            "Object Type"::Page :
+                              BEGIN
+                                IF RecID_L = 0 THEN
+                                  RecID_L := GetPageRecID(ObjectMetadata_LT);
+                                ObjectData_PTT."Scope Object Type" := ObjectData_PTT."Scope Object Type"::Table;
+                                ObjectData_PTT."Scope Object ID"   := RecID_L;
+                                ObjectData_PTT."Scope Name"        := GetObjectName(ObjectData_PTT."Scope Object Type",ObjectData_PTT."Scope Object ID");
+                              END;
+                            "Object Type"::Codeunit :
+                              BEGIN
+                                ObjectData_PTT."Scope Object Type" := ObjectData_PTT."Scope Object Type"::Table;
+                                ObjectData_PTT."Scope Object ID"   := RecID_L;
+                                ObjectData_PTT."Scope Name"        := GetObjectName(ObjectData_PTT."Scope Object Type",ObjectData_PTT."Scope Object ID");
+                              END;
+                            "Object Type"::Report :
+                              CASE TRUE OF
+                                STRPOS(ObjectData_PTT.Area,' - OnPreDataItem()') > 0 :
+                                  BEGIN
+                                    ObjectData_PTT.Scope := COPYSTR(ObjectData_PTT.Area,1,STRPOS(ObjectData_PTT.Area,' - OnPreDataItem()')-1);
+                                    ObjectData_PTT."Scope Object Type" := ObjectData_PTT."Scope Object Type"::Table;
+                                    ObjectData_PTT."Scope Object ID"   := GetDataItemRecID(ObjectMetadata_LT,ObjectData_PTT.Scope);
+                                    ObjectData_PTT."Scope Name"        := GetObjectName(ObjectData_PTT."Scope Object Type",ObjectData_PTT."Scope Object ID");
+                                  END;
+                                STRPOS(ObjectData_PTT.Area,' - OnAfterGetRecord()') > 0 :
+                                  BEGIN
+                                    ObjectData_PTT.Scope := COPYSTR(ObjectData_PTT.Area,1,STRPOS(ObjectData_PTT.Area,' - OnAfterGetRecord()')-1);
+                                    ObjectData_PTT."Scope Object Type" := ObjectData_PTT."Scope Object Type"::Table;
+                                    ObjectData_PTT."Scope Object ID"   := GetDataItemRecID(ObjectMetadata_LT,ObjectData_PTT.Scope);
+                                    ObjectData_PTT."Scope Name"        := GetObjectName(ObjectData_PTT."Scope Object Type",ObjectData_PTT."Scope Object ID");
+                                  END;
+                                STRPOS(ObjectData_PTT.Area,' - OnPostDataItem()') > 0 :
+                                  BEGIN
+                                    ObjectData_PTT.Scope := COPYSTR(ObjectData_PTT.Area,1,STRPOS(ObjectData_PTT.Area,' - OnPostDataItem()')-1);
+                                    ObjectData_PTT."Scope Object Type" := ObjectData_PTT."Scope Object Type"::Table;
+                                    ObjectData_PTT."Scope Object ID"   := GetDataItemRecID(ObjectMetadata_LT,ObjectData_PTT.Scope);
+                                    ObjectData_PTT."Scope Name"        := GetObjectName(ObjectData_PTT."Scope Object Type",ObjectData_PTT."Scope Object ID");
+                                  END;
+                                ObjectData_PTT.Area IN ['OnOpenPage()','OnClosePage()','OnFindRecord()','OnNextRecord()','OnAfterGetRecord()','OnNewRecord()',
+                                                        'OnInsertRecord()','OnModifyRecord()','OnDeleteRecord()','OnQueryClosePage()','OnAfterGetCurrRecord()'] :
+                                  BEGIN
+                                    IF RecID_L = 0 THEN
+                                      RecID_L := GetRequestPageRecID(ObjectMetadata_LT);
+                                    ObjectData_PTT."Scope Object Type" := ObjectData_PTT."Scope Object Type"::Table;
+                                    ObjectData_PTT."Scope Object ID"   := RecID_L;
+                                    ObjectData_PTT."Scope Name"        := GetObjectName(ObjectData_PTT."Scope Object Type",ObjectData_PTT."Scope Object ID");
+                                  END;
+                              END;
+                            "Object Type"::Table :
+                              BEGIN
+                                ObjectData_PTT."Scope Type"        := "Scope Type"::Global;
+                                ObjectData_PTT."Scope Object Type" := ObjectData_PTT."Scope Object Type"::Table;
+                                ObjectData_PTT."Scope Object ID"   := ObjectMetadata_LT."Object ID";
+                                ObjectData_PTT."Scope Name"        := GetObjectName(ObjectData_PTT."Scope Object Type",ObjectData_PTT."Scope Object ID");
+                              END;
+                          END;
+                        END;
+
+                        ObjectData_PTT.Scope := StrReplace(ObjectData_PTT.Scope,'íì',Searchtext_L[S_L]);
+
+                        IF (ObjectData_PTT.Scope <> '<Rec>') AND (ObjectData_PTT.Scope <> '') THEN
+                          GetScope(ObjectData_PTT);
+                        IF NOT ((ObjectData_PTT.Scope = '<Rec>') AND
+                                (ObjectData_PTT."Object Type" = "Object Type"::Table) AND
+                                ("Object Type" = "Object Type"::Table) AND
+                                (ObjectData_PTT."Object ID" <> "Object ID")) THEN BEGIN
+                          IF ((ObjectData_PTT."Scope Object Type" = "Object Type") AND (ObjectData_PTT."Scope Object ID" = "Object ID")) OR
+                             ((ObjectData_PTT."Scope Object Type" = 0) AND (ObjectData_PTT."Scope Object ID" = 0)) THEN
+                            IF ObjectData_PTT.Scope <> '' THEN
+                              ObjectData_PTT.INSERT;
+                        END;
+                      END;
+
+                      //Part_L := COPYSTR(Part_L,STRPOS(Part_L,Searchtext_L[S_L]) + STRLEN(Searchtext_L[S_L]));
+                      Part_L := StrReplaceFirst(Part_L,Searchtext_L[S_L],'íì'); // weil der Suchtext auch im Scope selbst vorkommen kann
+
+                    END;
+                  END;
+                END;
+                IF (CountWith_L = FALSE) AND (WithClause_L <> '') AND
+                   (NOT ((STRPOS(Input_L,'WITH ') > 0) AND (STRPOS(Input_L,' DO') > 0))) THEN BEGIN
+                  IF ((STRPOS(Input_L,'IF ') > 0) AND (STRPOS(Input_L,' THEN') > 0)) OR
+                     (STRPOS(Input_L,'REPEAT') > 0) THEN BEGIN
+                    CountWith_L := (STRPOS(Input_L,' THEN BEGIN') > 0) OR (STRPOS(Input_L,'REPEAT') > 0);
+                    WithCount_L := 1;
+                  END ELSE
+                    WithClause_L := '';
+                END;
+              END;
+            END;
+          END;
+          RecID_L := 0;
+        UNTIL FilteredObjects_PT.NEXT=0;
+        Dia.CLOSE;
+        EXIT(TRUE);
+      END;
+    END;
+
+    PROCEDURE WhereUsedGlobal@62301(ObjectMetadata_PT@63005 : Record 2000000071;VAR FilteredObjects_PT@72301 : Record 2000000001);
+    VAR
+      ObjectMetadata_LT@62307 : Record 2000000071;
+      ObjectData_LTT@62306 : TEMPORARY Record 99702;
+      Object_LT@62305 : Record 2000000001;
+      SearchObject_LT@72300 : Record 2000000001;
+      Searchtext_L@62304 : ARRAY [4] OF Text;
+      InStream_L@62303 : InStream;
+      Input_L@62302 : Text[1024];
+      Dia@62301 : Dialog;
+      i@62300 : Integer;
+      LineNo_L@62308 : Integer;
+      ActualFunction_L@63000 : Text;
+      ActFctLocal_L@63001 : Boolean;
+      ActFctGlobal_L@63002 : Boolean;
+      LastUpdate_L@63003 : DateTime;
+      FoundVariable_L@63006 : Boolean;
+      VarName_L@63007 : Text;
+      IntBuffer_L@63004 : Integer;
+      TextBuffer_L@63008 : Text;
+    BEGIN
+      CASE ObjectMetadata_PT."Object Type" OF
+        ObjectMetadata_PT."Object Type"::Table,ObjectMetadata_PT."Object Type"::TableData :
+          BEGIN
+            Searchtext_L[1] := 'NavRecordHandle(this, ' + FORMAT(ObjectMetadata_PT."Object ID") + ',';
+            Searchtext_L[2] := 'public void SetSelection([NavByReferenceAttribute][NavObjectId(ObjectId = ' + FORMAT(ObjectMetadata_PT."Object ID") + ')';
+            Searchtext_L[3] := 'approvalEntries.Target.Invoke(1, new Object[]{' + FORMAT(ObjectMetadata_PT."Object ID") + ',';
+          END;
+        ObjectMetadata_PT."Object Type"::Page :
+          BEGIN
+            Searchtext_L[1] := 'NavFormHandle(this, '     + FORMAT(ObjectMetadata_PT."Object ID") + ')';
+            Searchtext_L[2] := 'NavTestPageHandle(this, ' + FORMAT(ObjectMetadata_PT."Object ID") + ')';
+          END;
+        ObjectMetadata_PT."Object Type"::Report   : Searchtext_L[1] := 'NavReportHandle(this, ' + FORMAT(ObjectMetadata_PT."Object ID") + ')';
+        ObjectMetadata_PT."Object Type"::Codeunit :
+          BEGIN
+            Searchtext_L[1] := 'NavCodeunitHandle(this, ' + FORMAT(ObjectMetadata_PT."Object ID") + ')';
+          END;
+        ObjectMetadata_PT."Object Type"::Query    : Searchtext_L[1] := 'NavQueryHandle(this, '   + FORMAT(ObjectMetadata_PT."Object ID") + ',';
+        ObjectMetadata_PT."Object Type"::XMLport  : Searchtext_L[1] := 'NavXmlPortHandle(this, ' + FORMAT(ObjectMetadata_PT."Object ID") + ')';
+      ELSE
+        EXIT;
+      END;
+
+      SearchObject_LT.GET(ObjectMetadata_PT."Object Type",'',ObjectMetadata_PT."Object ID");
+
+      LastUpdate_L := CURRENTDATETIME;
+      Dia.OPEN(Text001);
+
+      FilteredObjects_PT.SETRANGE(Compiled,TRUE);
+      FilteredObjects_PT.FINDSET;
+      REPEAT
+        ObjectMetadata_LT.GET(FilteredObjects_PT.Type,FilteredObjects_PT.ID);
+        IF (CURRENTDATETIME - LastUpdate_L) > 200 THEN BEGIN
+          Dia.UPDATE(1,FORMAT(ObjectMetadata_LT."Object Type")+' '+FORMAT(ObjectMetadata_LT."Object ID"));
+          LastUpdate_L := CURRENTDATETIME;
+        END;
+
+        IF ObjectMetadata_LT."Object Type" = ObjectMetadata_LT."Object Type"::Table THEN BEGIN
+          CASE ObjectMetadata_PT."Object Type" OF
+            ObjectMetadata_PT."Object Type"::Table,ObjectMetadata_PT."Object Type"::TableData :
+              BEGIN
+                LineNo_L := 0;
+                GetTableRelation(ObjectMetadata_LT,ObjectMetadata_PT."Object ID",ObjectData_LTT,LineNo_L);
+                GetCalcFormula(ObjectMetadata_LT,ObjectMetadata_PT."Object ID",ObjectData_LTT,LineNo_L);
+              END;
+            ObjectMetadata_PT."Object Type"::Page :
+              BEGIN
+                LineNo_L := 0;
+                GetLookupFormID(ObjectMetadata_LT,ObjectMetadata_PT."Object ID",ObjectData_LTT,LineNo_L,SearchObject_LT.Name);
+                GetDrillDownFormID(ObjectMetadata_LT,ObjectMetadata_PT."Object ID",ObjectData_LTT,LineNo_L,SearchObject_LT.Name);
+              END;
+          END;
+        END;
+
+        IF ObjectMetadata_LT."Object Type" = ObjectMetadata_LT."Object Type"::Report THEN BEGIN
+          CASE ObjectMetadata_PT."Object Type" OF
+            ObjectMetadata_PT."Object Type"::Table,ObjectMetadata_PT."Object Type"::TableData :
+              BEGIN
+                LineNo_L := 0;
+                GetDataItemTable(ObjectMetadata_LT,ObjectMetadata_PT."Object ID",ObjectData_LTT,LineNo_L,SearchObject_LT.Name);
+              END;
+          END;
+        END;
+
+        IF ObjectMetadata_LT."Object Type" = ObjectMetadata_LT."Object Type"::Page THEN BEGIN
+          CASE ObjectMetadata_PT."Object Type" OF
+            ObjectMetadata_PT."Object Type"::Table,ObjectMetadata_PT."Object Type"::TableData :
+              BEGIN
+                IF GetPageRecID(ObjectMetadata_LT) = ObjectMetadata_PT."Object ID" THEN BEGIN
+                  Object_LT.GET(ObjectMetadata_LT."Object Type",'',ObjectMetadata_LT."Object ID");
+                  ObjectData_LTT.INIT;
+                  ObjectData_LTT."Object Type" := ObjectMetadata_LT."Object Type";
+                  ObjectData_LTT."Object ID"   := ObjectMetadata_LT."Object ID";
+                  ObjectData_LTT.Type          := ObjectData_LTT.Type::Property;
+                  ObjectData_LTT.Name          := 'SourceTable';
+                  ObjectData_LTT.INSERT;
+                END;
+              END;
+            ObjectMetadata_PT."Object Type"::Page :
+              BEGIN
+                LineNo_L := 0;
+                GetPushActionTargetID(ObjectMetadata_LT,ObjectMetadata_PT."Object ID",ObjectData_LTT,LineNo_L);
+                GetPagePartID(ObjectMetadata_LT,ObjectMetadata_PT."Object ID",ObjectData_LTT,LineNo_L,SearchObject_LT.Name);
+                GetControlLookupFormID(ObjectMetadata_LT,ObjectMetadata_PT."Object ID",ObjectData_LTT,LineNo_L,SearchObject_LT.Name);
+                GetPushActionTargetID(ObjectMetadata_LT,ObjectMetadata_PT."Object ID",ObjectData_LTT,LineNo_L);
+                GetCardFormID(ObjectMetadata_LT,ObjectMetadata_PT."Object ID",ObjectData_LTT,LineNo_L,SearchObject_LT.Name);
+              END;
+          END;
+        END;
+
+        IF ObjectMetadata_LT."Object Type" = ObjectMetadata_LT."Object Type"::XMLport THEN BEGIN
+          CASE ObjectMetadata_PT."Object Type" OF
+            ObjectMetadata_PT."Object Type"::Table,ObjectMetadata_PT."Object Type"::TableData :
+              BEGIN
+                LineNo_L := 0;
+                GetNodeSourceTable(ObjectMetadata_LT,ObjectMetadata_PT."Object ID",ObjectData_LTT,LineNo_L,SearchObject_LT.Name);
+              END;
+          END;
+        END;
+
+        IF ObjectMetadata_LT."Object Type" = ObjectMetadata_LT."Object Type"::Query THEN BEGIN
+          CASE ObjectMetadata_PT."Object Type" OF
+            ObjectMetadata_PT."Object Type"::Table,ObjectMetadata_PT."Object Type"::TableData :
+              BEGIN
+                LineNo_L := 0;
+                GetQueryDataItemTable(ObjectMetadata_LT,ObjectMetadata_PT."Object ID",ObjectData_LTT,LineNo_L,SearchObject_LT.Name);
+              END;
+          END;
+        END;
+
+        IF ObjectMetadata_LT."Object Type" = ObjectMetadata_LT."Object Type"::MenuSuite THEN BEGIN
+          LineNo_L := 0;
+          CASE ObjectMetadata_PT."Object Type" OF
+            ObjectMetadata_PT."Object Type"::Page     : GetMenuSuiteTarget_Page(ObjectMetadata_LT,ObjectMetadata_PT."Object ID",ObjectData_LTT,LineNo_L,SearchObject_LT.Name);
+            ObjectMetadata_PT."Object Type"::Report   : GetMenuSuiteTarget_Report(ObjectMetadata_LT,ObjectMetadata_PT."Object ID",ObjectData_LTT,LineNo_L,SearchObject_LT.Name);
+            ObjectMetadata_PT."Object Type"::Codeunit : GetMenuSuiteTarget_Codeunit(ObjectMetadata_LT,ObjectMetadata_PT."Object ID",ObjectData_LTT,LineNo_L,SearchObject_LT.Name);
+            ObjectMetadata_PT."Object Type"::XMLport  : GetMenuSuiteTarget_XmlPort(ObjectMetadata_LT,ObjectMetadata_PT."Object ID",ObjectData_LTT,LineNo_L,SearchObject_LT.Name);
+          END;
+        END;
+
+        ObjectMetadata_LT.CALCFIELDS("User Code");
+        IF ObjectMetadata_LT."User Code".HASVALUE THEN BEGIN
+          ActualFunction_L := '';
+          ActFctLocal_L    := FALSE;
+          ActFctGlobal_L   := FALSE;
+          CLEAR(InStream_L);
+          ObjectMetadata_LT."User Code".CREATEINSTREAM(InStream_L);
+          LineNo_L := 0;
+          WHILE NOT InStream_L.EOS DO BEGIN
+            InStream_L.READTEXT(Input_L);
+
+            IF (STRPOS(Input_L,'private class ') > 0) AND (STRPOS(Input_L,'_Scope : ') > 1) THEN BEGIN
+              ActualFunction_L := COPYSTR(Input_L,1,STRPOS(Input_L,'_Scope : ') - 1);
+              ActualFunction_L := COPYSTR(ActualFunction_L,STRPOS(Input_L,'private class ') + STRLEN('private class '));
+              ActualFunction_L := DecodeText(ActualFunction_L);
+              ActFctLocal_L    := TRUE;
+              ActFctGlobal_L   := FALSE;
+            END;
+
+            IF STRPOS(Input_L,'public sealed class ') > 0 THEN BEGIN
+              ActualFunction_L := 'Global';
+              ActFctLocal_L    := FALSE;
+              ActFctGlobal_L   := TRUE;
+            END;
+
+            FOR i:=1 TO ARRAYLEN(Searchtext_L) DO BEGIN
+              FoundVariable_L := FALSE;
+              IF (i = 4) AND
+                (ObjectMetadata_PT."Object Type" = ObjectMetadata_PT."Object Type"::Table) AND
+                (ObjectMetadata_LT."Object Type" = ObjectMetadata_LT."Object Type"::Codeunit) THEN BEGIN
+                Searchtext_L[4] := 'public Codeunit' + FORMAT(ObjectMetadata_LT."Object ID") + '(ITreeObject parent) : base(parent, ' + FORMAT(ObjectMetadata_LT."Object ID") + ', ';
+                IF STRPOS(Input_L,Searchtext_L[i]) > 0 THEN BEGIN
+                  ObjectData_LTT.Name := COPYSTR(Input_L,STRPOS(Input_L,Searchtext_L[i]) + STRLEN(Searchtext_L[i]));
+                  ObjectData_LTT.Name := DELCHR(ObjectData_LTT.Name,'=',' )');
+                  IF ObjectData_LTT.Name <> '' THEN BEGIN
+                    EVALUATE(IntBuffer_L,ObjectData_LTT.Name);
+                    FoundVariable_L := IntBuffer_L = ObjectMetadata_PT."Object ID";
+                  END;
+                END;
+              END ELSE
+                FoundVariable_L := STRPOS(Input_L,Searchtext_L[i]) > 0;
+              IF FoundVariable_L THEN BEGIN
+                ObjectData_LTT.INIT;
+                ObjectData_LTT."Object Type" := ObjectMetadata_LT."Object Type";
+                ObjectData_LTT."Object ID"   := ObjectMetadata_LT."Object ID";
+                ObjectData_LTT.Type          := ObjectData_LTT.Type::Variable;
+                CASE ObjectMetadata_PT."Object Type" OF
+                  ObjectMetadata_PT."Object Type"::Table,ObjectMetadata_PT."Object Type"::TableData :
+                    BEGIN
+                      CASE i OF
+                        1 : ObjectData_LTT.Name := StrTruncLeft(COPYSTR(Input_L,1,STRPOS(Input_L,' =')-1));
+                        2 : ;
+                        3 : ObjectData_LTT.Name := 'Rec';
+                        4 : ObjectData_LTT.Name := 'Rec';
+                      END;
+                    END;
+                  ObjectMetadata_PT."Object Type"::Page :
+                    BEGIN
+                      CASE i OF
+                        1 : ObjectData_LTT.Name := StrTruncLeft(COPYSTR(Input_L,1,STRPOS(Input_L,' =')-1));
+                        2 : ObjectData_LTT.Name := StrTruncLeft(COPYSTR(Input_L,1,STRPOS(Input_L,' =')-1));
+                        3 : ;
+                      END;
+                    END;
+                ELSE
+                  CASE i OF
+                    1 : ObjectData_LTT.Name := StrTruncLeft(COPYSTR(Input_L,1,STRPOS(Input_L,' =')-1));
+                    2 : ;
+                    3 : ;
+                  END;
+                END;
+                LineNo_L += 1;
+                ObjectData_LTT.ID := LineNo_L;
+                IF ActualFunction_L <> '' THEN BEGIN
+                  IF ActFctLocal_L THEN BEGIN
+                    ObjectData_LTT.Area := 'Function';
+                    ObjectData_LTT."Area Name"  := ActualFunction_L;
+                    ObjectData_LTT."Scope Type" := ObjectData_LTT."Scope Type"::"Local";
+                  END;
+                  IF ActFctGlobal_L THEN BEGIN
+                    IF i = 4 THEN BEGIN
+                      ObjectData_LTT.Area         := 'Trigger';
+                      ObjectData_LTT."Area Name"  := 'OnRun';
+                      ObjectData_LTT.Scope        := 'Table No.';
+                      ObjectData_LTT."Scope Type" := ObjectData_LTT."Scope Type"::Parameter;
+                    END ELSE BEGIN
+                      ObjectData_LTT.Area := ActualFunction_L;
+                      ObjectData_LTT."Area Name" := '';
+                      ObjectData_LTT."Scope Type" := ObjectData_LTT."Scope Type"::Global;
+                    END;
+                  END;
+                END;
+                ObjectData_LTT.Name := DecodeText(ObjectData_LTT.Name);
+                ObjectData_LTT."Scope Object Type" := ObjectMetadata_PT."Object Type";
+                ObjectData_LTT."Scope Object ID"   := ObjectMetadata_PT."Object ID";
+                ObjectData_LTT."Scope Name"        := Name;
+                ObjectData_LTT.INSERT;
+                i := ARRAYLEN(Searchtext_L);
+              END;
+            END;
+          END;
+        END;
+
+        IF ObjectMetadata_PT."Object Type" = ObjectMetadata_PT."Object Type"::Table THEN BEGIN
+          ObjectMetadata_LT.CALCFIELDS("User AL Code");
+          IF ObjectMetadata_LT."User AL Code".HASVALUE THEN BEGIN
+            Object_LT.GET(ObjectMetadata_PT."Object Type",'',ObjectMetadata_PT."Object ID");
+            CLEAR(InStream_L);
+            ObjectMetadata_LT."User AL Code".CREATEINSTREAM(InStream_L);
+            LineNo_L := 0;
+            WHILE NOT InStream_L.EOS DO BEGIN
+              InStream_L.READTEXT(Input_L);
+              FoundVariable_L := FALSE;
+
+              IF STRLEN(Input_L) > 0 THEN
+                IF FORMAT(Input_L[1]) <> ' ' THEN
+                  ActualFunction_L := Input_L;
+
+              IF STRPOS(Input_L,' : Record "' + Object_LT.Name + '"') > 0 THEN BEGIN
+                TextBuffer_L := COPYSTR(Input_L,1,STRPOS(Input_L,' : Record "' + Object_LT.Name + '"') - 1);
+                FoundVariable_L := TRUE;
+              END ELSE IF STRPOS(Input_L,' : Record ' + Object_LT.Name) > 0 THEN BEGIN
+                TextBuffer_L := COPYSTR(Input_L,1,STRPOS(Input_L,' : Record ' + Object_LT.Name) - 1);
+                FoundVariable_L := TRUE;
+              END;
+              IF FoundVariable_L THEN BEGIN
+                IF COPYSTR(TextBuffer_L,1,STRPOS(Input_L,'(') - 1) <> 'OnRun' THEN BEGIN
+                  IF STRPOS(TextBuffer_L,';') > 0 THEN
+                    VarName_L := COPYSTR(TextBuffer_L,StrRscan(Input_L,';') + 1)
+                  ELSE
+                    VarName_L := COPYSTR(TextBuffer_L,StrRscan(Input_L,'(') + 1);
+
+                  LineNo_L += 1;
+                  ObjectData_LTT.INIT;
+                  ObjectData_LTT."Object Type" := ObjectMetadata_LT."Object Type";
+                  ObjectData_LTT."Object ID"   := ObjectMetadata_LT."Object ID";
+                  ObjectData_LTT.Type          := ObjectData_LTT.Type::Parameter;
+                  ObjectData_LTT.ID            := LineNo_L;
+                  ObjectData_LTT.Name          := VarName_L;
+                  ObjectData_LTT.Area          := 'Function';
+                  ObjectData_LTT."Area Name"   := COPYSTR(ActualFunction_L,1,MAXSTRLEN(ObjectData_LTT."Area Name"));
+                  ObjectData_LTT.Scope               := '';
+                  ObjectData_LTT."Scope Type"        := ObjectData_LTT."Scope Type"::"Local";
+                  ObjectData_LTT."Scope Object Type" := ObjectData_LTT."Scope Object Type"::Table;
+                  ObjectData_LTT."Scope Object ID"   := ObjectMetadata_PT."Object ID";
+                  ObjectData_LTT."Scope Name"        := Object_LT.Name;
+                  ObjectData_LTT.INSERT;
+                END;
+              END;
+
+              IF (STRPOS(Input_L,'DATABASE::' + FORMAT(Object_LT.ID)) > 0) OR
+                 (STRPOS(Input_L,'DATABASE::' + Object_LT.Name) > 0) OR
+                 (STRPOS(Input_L,'DATABASE::"' + Object_LT.Name + '"') > 0) THEN BEGIN
+                LineNo_L += 1;
+                ObjectData_LTT.INIT;
+                ObjectData_LTT."Object Type" := ObjectMetadata_LT."Object Type";
+                ObjectData_LTT."Object ID"   := ObjectMetadata_LT."Object ID";
+                ObjectData_LTT.Type          := ObjectData_LTT.Type::Code;
+                ObjectData_LTT.ID            := LineNo_L;
+                ObjectData_LTT.Name          := Input_L;
+                ObjectData_LTT.Area          := COPYSTR(ActualFunction_L,1,MAXSTRLEN(ObjectData_LTT.Area));
+                ObjectData_LTT.INSERT;
+              END;
+
+            END;
+          END;
+        END;
+
+        IF ObjectMetadata_PT."Object Type" = ObjectMetadata_PT."Object Type"::Page THEN BEGIN
+          ObjectMetadata_LT.CALCFIELDS("User AL Code");
+          IF ObjectMetadata_LT."User AL Code".HASVALUE THEN BEGIN
+            Object_LT.GET(ObjectMetadata_PT."Object Type",'',ObjectMetadata_PT."Object ID");
+            CLEAR(InStream_L);
+            ObjectMetadata_LT."User AL Code".CREATEINSTREAM(InStream_L);
+            LineNo_L := 0;
+            ActualFunction_L := '';
+            WHILE NOT InStream_L.EOS DO BEGIN
+              InStream_L.READTEXT(Input_L);
+
+              IF STRLEN(Input_L) > 0 THEN
+                IF FORMAT(Input_L[1]) <> ' ' THEN
+                  ActualFunction_L := Input_L;
+
+              IF (STRPOS(Input_L,'PAGE.RUN(' + FORMAT(Object_LT.ID)) > 0) OR
+                 (STRPOS(Input_L,'PAGE.RUNMODAL(' + FORMAT(Object_LT.ID)) > 0) OR
+                 (STRPOS(Input_L,'PAGE.RUN(PAGE::' + Object_LT.Name) > 0) OR
+                 (STRPOS(Input_L,'PAGE.RUNMODAL(PAGE::' + Object_LT.Name) > 0) OR
+                 (STRPOS(Input_L,'PAGE.RUN(PAGE::"' + Object_LT.Name + '"') > 0) OR
+                 (STRPOS(Input_L,'PAGE.RUNMODAL(PAGE::"' + Object_LT.Name + '"') > 0)  THEN BEGIN
+                LineNo_L += 1;
+                ObjectData_LTT.INIT;
+                ObjectData_LTT."Object Type" := ObjectMetadata_LT."Object Type";
+                ObjectData_LTT."Object ID"   := ObjectMetadata_LT."Object ID";
+                ObjectData_LTT.Type          := ObjectData_LTT.Type::Code;
+                ObjectData_LTT.ID            := LineNo_L;
+                ObjectData_LTT.Name          := Input_L;
+                ObjectData_LTT.Area          := COPYSTR(ActualFunction_L,1,MAXSTRLEN(ObjectData_LTT.Area));
+                ObjectData_LTT.INSERT;
+              END;
+            END;
+          END;
+        END;
+
+        IF ObjectMetadata_PT."Object Type" = ObjectMetadata_PT."Object Type"::Report THEN BEGIN
+          ObjectMetadata_LT.CALCFIELDS("User AL Code");
+          IF ObjectMetadata_LT."User AL Code".HASVALUE THEN BEGIN
+            Object_LT.GET(ObjectMetadata_PT."Object Type",'',ObjectMetadata_PT."Object ID");
+            CLEAR(InStream_L);
+            ObjectMetadata_LT."User AL Code".CREATEINSTREAM(InStream_L);
+            LineNo_L := 0;
+            ActualFunction_L := '';
+            WHILE NOT InStream_L.EOS DO BEGIN
+              InStream_L.READTEXT(Input_L);
+
+              IF STRLEN(Input_L) > 0 THEN
+                IF FORMAT(Input_L[1]) <> ' ' THEN
+                  ActualFunction_L := Input_L;
+
+              IF (STRPOS(Input_L,'REPORT.RUN(' + FORMAT(Object_LT.ID)) > 0) OR
+                 (STRPOS(Input_L,'REPORT.RUN(REPORT::' + Object_LT.Name) > 0) OR
+                 (STRPOS(Input_L,'REPORT.RUN(REPORT::"' + Object_LT.Name + '"') > 0) OR
+                 (STRPOS(Input_L,'REPORT.RUNMODAL(' + FORMAT(Object_LT.ID)) > 0) OR
+                 (STRPOS(Input_L,'REPORT.RUNMODAL(REPORT::' + Object_LT.Name) > 0) OR
+                 (STRPOS(Input_L,'REPORT.RUNMODAL(REPORT::"' + Object_LT.Name + '"') > 0) OR
+                 (STRPOS(Input_L,'REPORT.SAVEASHTML(' + FORMAT(Object_LT.ID)) > 0) OR
+                 (STRPOS(Input_L,'REPORT.SAVEASHTML(REPORT::' + Object_LT.Name) > 0) OR
+                 (STRPOS(Input_L,'REPORT.SAVEASHTML(REPORT::"' + Object_LT.Name + '"') > 0) OR
+                 (STRPOS(Input_L,'REPORT.SAVEASXML(' + FORMAT(Object_LT.ID)) > 0) OR
+                 (STRPOS(Input_L,'REPORT.SAVEASXML(REPORT::' + Object_LT.Name) > 0) OR
+                 (STRPOS(Input_L,'REPORT.SAVEASXML(REPORT::"' + Object_LT.Name + '"') > 0) OR
+                 (STRPOS(Input_L,'REPORT.SAVEASPDF(' + FORMAT(Object_LT.ID)) > 0) OR
+                 (STRPOS(Input_L,'REPORT.SAVEASPDF(REPORT::' + Object_LT.Name) > 0) OR
+                 (STRPOS(Input_L,'REPORT.SAVEASPDF(REPORT::"' + Object_LT.Name + '"') > 0) OR
+                 (STRPOS(Input_L,'REPORT.SAVEASEXCEL(' + FORMAT(Object_LT.ID)) > 0) OR
+                 (STRPOS(Input_L,'REPORT.SAVEASEXCEL(REPORT::' + Object_LT.Name) > 0) OR
+                 (STRPOS(Input_L,'REPORT.SAVEASEXCEL(REPORT::"' + Object_LT.Name + '"') > 0) OR
+                 (STRPOS(Input_L,'REPORT.SAVEASWORD(' + FORMAT(Object_LT.ID)) > 0) OR
+                 (STRPOS(Input_L,'REPORT.SAVEASWORD(REPORT::' + Object_LT.Name) > 0) OR
+                 (STRPOS(Input_L,'REPORT.SAVEASWORD(REPORT::"' + Object_LT.Name + '"') > 0) OR
+                 (STRPOS(Input_L,'REPORT.WORDXMLPART(' + FORMAT(Object_LT.ID)) > 0) OR
+                 (STRPOS(Input_L,'REPORT.WORDXMLPART(REPORT::' + Object_LT.Name) > 0) OR
+                 (STRPOS(Input_L,'REPORT.WORDXMLPART(REPORT::"' + Object_LT.Name + '"') > 0) OR
+                 (STRPOS(Input_L,'REPORT.WORDLAYOUT(' + FORMAT(Object_LT.ID)) > 0) OR
+                 (STRPOS(Input_L,'REPORT.WORDLAYOUT(REPORT::' + Object_LT.Name) > 0) OR
+                 (STRPOS(Input_L,'REPORT.WORDLAYOUT(REPORT::"' + Object_LT.Name + '"') > 0) OR
+                 (STRPOS(Input_L,'REPORT.RDLCLAYOUT(' + FORMAT(Object_LT.ID)) > 0) OR
+                 (STRPOS(Input_L,'REPORT.RDLCLAYOUT(REPORT::' + Object_LT.Name) > 0) OR
+                 (STRPOS(Input_L,'REPORT.RDLCLAYOUT(REPORT::"' + Object_LT.Name + '"') > 0) OR
+                 (STRPOS(Input_L,'REPORT.DEFAULTLAYOUT(' + FORMAT(Object_LT.ID)) > 0) OR
+                 (STRPOS(Input_L,'REPORT.DEFAULTLAYOUT(REPORT::' + Object_LT.Name) > 0) OR
+                 (STRPOS(Input_L,'REPORT.DEFAULTLAYOUT(REPORT::"' + Object_LT.Name + '"') > 0) OR
+                 (STRPOS(Input_L,'REPORT.RUNREQUESTPAGE(' + FORMAT(Object_LT.ID)) > 0) OR
+                 (STRPOS(Input_L,'REPORT.RUNREQUESTPAGE(REPORT::' + Object_LT.Name) > 0) OR
+                 (STRPOS(Input_L,'REPORT.RUNREQUESTPAGE(REPORT::"' + Object_LT.Name + '"') > 0) OR
+                 (STRPOS(Input_L,'REPORT.EXECUTE(' + FORMAT(Object_LT.ID)) > 0) OR
+                 (STRPOS(Input_L,'REPORT.EXECUTE(REPORT::' + Object_LT.Name) > 0) OR
+                 (STRPOS(Input_L,'REPORT.EXECUTE(REPORT::"' + Object_LT.Name + '"') > 0) OR
+                 (STRPOS(Input_L,'REPORT.PRINT(' + FORMAT(Object_LT.ID)) > 0) OR
+                 (STRPOS(Input_L,'REPORT.PRINT(REPORT::' + Object_LT.Name) > 0) OR
+                 (STRPOS(Input_L,'REPORT.PRINT(REPORT::"' + Object_LT.Name + '"') > 0) OR
+                 (STRPOS(Input_L,'REPORT.SAVEAS(' + FORMAT(Object_LT.ID)) > 0) OR
+                 (STRPOS(Input_L,'REPORT.SAVEAS(REPORT::' + Object_LT.Name) > 0) OR
+                 (STRPOS(Input_L,'REPORT.SAVEAS(REPORT::"' + Object_LT.Name + '"') > 0) THEN BEGIN
+                LineNo_L += 1;
+                ObjectData_LTT.INIT;
+                ObjectData_LTT."Object Type" := ObjectMetadata_LT."Object Type";
+                ObjectData_LTT."Object ID"   := ObjectMetadata_LT."Object ID";
+                ObjectData_LTT.Type          := ObjectData_LTT.Type::Code;
+                ObjectData_LTT.ID            := LineNo_L;
+                ObjectData_LTT.Name          := Input_L;
+                ObjectData_LTT.Area          := COPYSTR(ActualFunction_L,1,MAXSTRLEN(ObjectData_LTT.Area));
+                ObjectData_LTT.INSERT;
+              END;
+            END;
+          END;
+        END;
+
+        IF ObjectMetadata_PT."Object Type" = ObjectMetadata_PT."Object Type"::Codeunit THEN BEGIN
+          ObjectMetadata_LT.CALCFIELDS("User AL Code");
+          IF ObjectMetadata_LT."User AL Code".HASVALUE THEN BEGIN
+            Object_LT.GET(ObjectMetadata_PT."Object Type",'',ObjectMetadata_PT."Object ID");
+            CLEAR(InStream_L);
+            ObjectMetadata_LT."User AL Code".CREATEINSTREAM(InStream_L);
+            LineNo_L := 0;
+            ActualFunction_L := '';
+            WHILE NOT InStream_L.EOS DO BEGIN
+              InStream_L.READTEXT(Input_L);
+
+              IF STRLEN(Input_L) > 0 THEN
+                IF FORMAT(Input_L[1]) <> ' ' THEN
+                  ActualFunction_L := Input_L;
+
+              IF (STRPOS(Input_L,'CODEUNIT.RUN(' + FORMAT(Object_LT.ID)) > 0) OR
+                 (STRPOS(Input_L,'CODEUNIT.RUN(CODEUNIT::' + Object_LT.Name) > 0) OR
+                 (STRPOS(Input_L,'CODEUNIT.RUN(CODEUNIT::"' + Object_LT.Name + '"') > 0) THEN BEGIN
+                LineNo_L += 1;
+                ObjectData_LTT.INIT;
+                ObjectData_LTT."Object Type" := ObjectMetadata_LT."Object Type";
+                ObjectData_LTT."Object ID"   := ObjectMetadata_LT."Object ID";
+                ObjectData_LTT.Type          := ObjectData_LTT.Type::Code;
+                ObjectData_LTT.ID            := LineNo_L;
+                ObjectData_LTT.Name          := Input_L;
+                ObjectData_LTT.Area          := COPYSTR(ActualFunction_L,1,MAXSTRLEN(ObjectData_LTT.Area));
+                ObjectData_LTT.INSERT;
+              END;
+            END;
+          END;
+        END;
+
+        IF ObjectMetadata_PT."Object Type" = ObjectMetadata_PT."Object Type"::Query THEN BEGIN
+          ObjectMetadata_LT.CALCFIELDS("User AL Code");
+          IF ObjectMetadata_LT."User AL Code".HASVALUE THEN BEGIN
+            Object_LT.GET(ObjectMetadata_PT."Object Type",'',ObjectMetadata_PT."Object ID");
+            CLEAR(InStream_L);
+            ObjectMetadata_LT."User AL Code".CREATEINSTREAM(InStream_L);
+            LineNo_L := 0;
+            ActualFunction_L := '';
+            WHILE NOT InStream_L.EOS DO BEGIN
+              InStream_L.READTEXT(Input_L);
+
+              IF STRLEN(Input_L) > 0 THEN
+                IF FORMAT(Input_L[1]) <> ' ' THEN
+                  ActualFunction_L := Input_L;
+
+              IF (STRPOS(Input_L,'QUERY.SAVEASCSV(' + FORMAT(Object_LT.ID)) > 0) OR
+                 (STRPOS(Input_L,'QUERY.SAVEASCSV(QUERY::' + Object_LT.Name) > 0) OR
+                 (STRPOS(Input_L,'QUERY.SAVEASCSV(QUERY::"' + Object_LT.Name + '"') > 0) OR
+                 (STRPOS(Input_L,'QUERY.SAVEASXML(' + FORMAT(Object_LT.ID)) > 0) OR
+                 (STRPOS(Input_L,'QUERY.SAVEASXML(QUERY::' + Object_LT.Name) > 0) OR
+                 (STRPOS(Input_L,'QUERY.SAVEASXML(QUERY::"' + Object_LT.Name + '"') > 0) THEN BEGIN
+                LineNo_L += 1;
+                ObjectData_LTT.INIT;
+                ObjectData_LTT."Object Type" := ObjectMetadata_LT."Object Type";
+                ObjectData_LTT."Object ID"   := ObjectMetadata_LT."Object ID";
+                ObjectData_LTT.Type          := ObjectData_LTT.Type::Code;
+                ObjectData_LTT.ID            := LineNo_L;
+                ObjectData_LTT.Name          := Input_L;
+                ObjectData_LTT.Area          := COPYSTR(ActualFunction_L,1,MAXSTRLEN(ObjectData_LTT.Area));
+                ObjectData_LTT.INSERT;
+              END;
+            END;
+          END;
+        END;
+
+        IF ObjectMetadata_PT."Object Type" = ObjectMetadata_PT."Object Type"::XMLport THEN BEGIN
+          ObjectMetadata_LT.CALCFIELDS("User AL Code");
+          IF ObjectMetadata_LT."User AL Code".HASVALUE THEN BEGIN
+            Object_LT.GET(ObjectMetadata_PT."Object Type",'',ObjectMetadata_PT."Object ID");
+            CLEAR(InStream_L);
+            ObjectMetadata_LT."User AL Code".CREATEINSTREAM(InStream_L);
+            LineNo_L := 0;
+            ActualFunction_L := '';
+            WHILE NOT InStream_L.EOS DO BEGIN
+              InStream_L.READTEXT(Input_L);
+
+              IF STRLEN(Input_L) > 0 THEN
+                IF FORMAT(Input_L[1]) <> ' ' THEN
+                  ActualFunction_L := Input_L;
+
+              IF (STRPOS(Input_L,'XMLPORT.RUN(' + FORMAT(Object_LT.ID)) > 0) OR
+                 (STRPOS(Input_L,'XMLPORT.RUN(XMLPORT::' + Object_LT.Name) > 0) OR
+                 (STRPOS(Input_L,'XMLPORT.RUN(XMLPORT::"' + Object_LT.Name + '"') > 0) OR
+                 (STRPOS(Input_L,'XMLPORT.IMPORT(' + FORMAT(Object_LT.ID)) > 0) OR
+                 (STRPOS(Input_L,'XMLPORT.IMPORT(XMLPORT::' + Object_LT.Name) > 0) OR
+                 (STRPOS(Input_L,'XMLPORT.IMPORT(XMLPORT::"' + Object_LT.Name + '"') > 0) OR
+                 (STRPOS(Input_L,'XMLPORT.EXPORT(' + FORMAT(Object_LT.ID)) > 0) OR
+                 (STRPOS(Input_L,'XMLPORT.EXPORT(XMLPORT::' + Object_LT.Name) > 0) OR
+                 (STRPOS(Input_L,'XMLPORT.EXPORT(XMLPORT::"' + Object_LT.Name + '"') > 0) THEN BEGIN
+                LineNo_L += 1;
+                ObjectData_LTT.INIT;
+                ObjectData_LTT."Object Type" := ObjectMetadata_LT."Object Type";
+                ObjectData_LTT."Object ID"   := ObjectMetadata_LT."Object ID";
+                ObjectData_LTT.Type          := ObjectData_LTT.Type::Code;
+                ObjectData_LTT.ID            := LineNo_L;
+                ObjectData_LTT.Name          := Input_L;
+                ObjectData_LTT.Area          := COPYSTR(ActualFunction_L,1,MAXSTRLEN(ObjectData_LTT.Area));
+                ObjectData_LTT.INSERT;
+              END;
+            END;
+          END;
+        END;
+
+      UNTIL FilteredObjects_PT.NEXT=0;
+      Dia.CLOSE;
+      PAGE.RUN(99707,ObjectData_LTT);
+    END;
+
+    PROCEDURE WhereUsedText@72310(SearchText_P@1117300017 : Text;VAR ObjectData_PTT@1117300010 : TEMPORARY Record 99702;ObjectMetadata_PT@63000 : Record 2000000071;VAR FilteredObjects_PT@72300 : Record 2000000001);
+    VAR
+      ObjectMetadata_LT@1117300011 : Record 2000000071;
+      Searchtext_L@1117300009 : ARRAY [4] OF Text;
+      InStream_L@1117300008 : InStream;
+      SearchStream_L@1117300007 : InStream;
+      ThisArea_L@1117300006 : Text;
+      SearchID_L@1117300005 : Text;
+      Input_L@1117300004 : Text;
+      Input2_L@1117300003 : Text;
+      WithClause_L@1117300012 : Text;
+      Dia@1117300002 : Dialog;
+      LineNo_L@1117300001 : Integer;
+      WithCount_L@1117300014 : Integer;
+      S_L@1117300015 : Integer;
+      RecID_L@1117300016 : Integer;
+      Found_L@1117300013 : Boolean;
+      CountWith_L@1117300000 : Boolean;
+      StreamRead@62301 : DotNet "'mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.IO.StreamReader";
+      Enc@62300 : DotNet "'mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Text.Encoding";
+      StreamRead2@62303 : DotNet "'mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.IO.StreamReader";
+      LastUpdate_L@63002 : DateTime;
+      XML_L@63007 : DotNet "'System.Xml, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Xml.XmlDocument";
+      Node_L@63006 : DotNet "'System.Xml, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Xml.XmlNode";
+      NodeList_L@63004 : DotNet "'System.Xml, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Xml.XmlNodeList";
+      XMLNameTable@63003 : DotNet "'System.Xml, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Xml.XmlNameTable";
+      Loop_L@63008 : Integer;
+      ValueBuffer_L@63009 : Text;
+      ValueBuffer2_L@63005 : Text;
+    BEGIN
+      IF SearchText_P = '' THEN
+        EXIT;
+      CLEAR(Searchtext_L);
+      Searchtext_L[1] := SearchText_P;
+      Searchtext_L[1] := CheckSearchText(Searchtext_L[1],'OnValidate','VALIDATE(');
+      Searchtext_L[1] := CheckSearchText(Searchtext_L[1],'OnInsert'  ,'INSERT('  );
+      Searchtext_L[1] := CheckSearchText(Searchtext_L[1],'OnModify'  ,'MODIFY('  );
+      Searchtext_L[1] := CheckSearchText(Searchtext_L[1],'OnDelete'  ,'DELETE('  );
+      Searchtext_L[1] := CheckSearchText(Searchtext_L[1],'OnRename'  ,'RENAME('  );
+      Searchtext_L[1] := CheckSearchText(Searchtext_L[1],'GET'       ,'GET('   );
+      Searchtext_L[1] := CheckSearchText(Searchtext_L[1],'INSERT'    ,'INSERT(');
+      Searchtext_L[1] := CheckSearchText(Searchtext_L[1],'MODIFY'    ,'MODIFY(');
+      Searchtext_L[1] := CheckSearchText(Searchtext_L[1],'RENAME'    ,'RENAME(');
+      Searchtext_L[1] := CheckSearchText(Searchtext_L[1],'DELETE'    ,'DELETE(');
+      Searchtext_L[1] := CheckSearchText(Searchtext_L[1],'LOCKTABLE' ,'LOCKTABLE(');
+
+      CASE Searchtext_L[1] OF
+        'GET('    : Searchtext_L[2] := 'GET;';
+        'INSERT(' : Searchtext_L[2] := 'INSERT;';
+        'MODIFY(' :
+          BEGIN
+            Searchtext_L[2] := 'MODIFY;';
+            Searchtext_L[3] := 'MODIFYALL;';
+            Searchtext_L[4] := 'MODIFYALL(';
+          END;
+        'DELETE(' :
+          BEGIN
+            Searchtext_L[2] := 'DELETE;';
+            Searchtext_L[3] := 'DELETEALL;';
+            Searchtext_L[4] := 'DELETEALL(';
+          END;
+        'LOCKTABLE(' : Searchtext_L[2] := 'LOCKTABLE;';
+      END;
+
+      LastUpdate_L := CURRENTDATETIME;
+      Dia.OPEN(STRSUBSTNO(Text003,SearchText_P)+Text004);
+      FilteredObjects_PT.SETRANGE(Compiled,TRUE);
+      FilteredObjects_PT.FINDSET;
+      REPEAT
+        IF FilteredObjects_PT.Type <> FilteredObjects_PT.Type::TableData THEN BEGIN
+          ObjectMetadata_LT.GET(FilteredObjects_PT.Type,FilteredObjects_PT.ID);
+          IF (CURRENTDATETIME - LastUpdate_L) > 200 THEN BEGIN
+            Dia.UPDATE(1,FORMAT(ObjectMetadata_LT."Object Type")+' '+FORMAT(ObjectMetadata_LT."Object ID"));
+            LastUpdate_L := CURRENTDATETIME;
+          END;
+
+          ObjectMetadata_LT.CALCFIELDS(Metadata);
+          IF ObjectMetadata_LT.Metadata.HASVALUE THEN BEGIN
+            CLEAR(InStream_L);
+            ObjectMetadata_LT.Metadata.CREATEINSTREAM(InStream_L);
+            XML_L := XML_L.XmlDocument;
+            XML_L.Load(InStream_L);
+            XMLNameTable := XML_L.NameTable;
+
+            FOR S_L:=1 TO ARRAYLEN(Searchtext_L) DO BEGIN
+              IF Searchtext_L[S_L] <> '' THEN BEGIN
+
+                CLEAR(NodeList_L);
+                // es kann momentan nicht nach ' gesucht werden
+                FindNodeListNs(XML_L,'//*[attribute::*[contains(.,''' + DELCHR(Searchtext_L[S_L],'=','''') + ''')]]',NodeList_L,XMLNameTable,TRUE);
+                //FindNodeListNs(XML_L,'//*[attribute::*[contains(.,"' + Searchtext_L[S_L] + '")]]',NodeList_L,XMLNameTable,TRUE);
+
+                IF NOT ISNULL(NodeList_L) THEN BEGIN
+                  FOR Loop_L := 1 TO NodeList_L.Count DO BEGIN
+                    Node_L := NodeList_L.Item(Loop_L - 1);
+                    LineNo_L += 1;
+                    ObjectData_PTT.INIT;
+                    ObjectData_PTT."Object Type" := ObjectMetadata_LT."Object Type";
+                    ObjectData_PTT."Object ID"   := ObjectMetadata_LT."Object ID";
+                    ObjectData_PTT.Type          := ObjectData_PTT.Type::Property;
+                    ObjectData_PTT.ID            := LineNo_L;
+                    FindAttributeByValue(Node_L,DELCHR(Searchtext_L[S_L],'=',''''),ValueBuffer_L,ValueBuffer2_L);
+                    ObjectData_PTT.Name          := COPYSTR(ValueBuffer_L + ' = ' + ValueBuffer2_L,1,MAXSTRLEN(ObjectData_PTT.Name));
+                    ObjectData_PTT.Area          := Node_L.Name;
+                    IF GetAttribute(Node_L,'ID',ValueBuffer_L) THEN
+                      ObjectData_PTT.Area        := ObjectData_PTT.Area + ' (' + ValueBuffer_L + ')';
+                    IF GetAttribute(Node_L,'CaptionML',ValueBuffer_L) THEN
+                      ObjectData_PTT."Area Name" := COPYSTR(ParseCaptionML(ValueBuffer_L,'DEU'),1,MAXSTRLEN(ObjectData_PTT."Area Name"));
+                    ObjectData_PTT.Scope         := COPYSTR('Contains Subtext  *' +Searchtext_L[S_L] + '*',1,MAXSTRLEN(ObjectData_PTT.Scope));
+                    ObjectData_PTT.INSERT;
+                  END;
+                END;
+              END;
+            END;
+          END;
+
+          ObjectMetadata_LT.CALCFIELDS("User AL Code");
+          IF ObjectMetadata_LT."User AL Code".HASVALUE THEN BEGIN
+            CLEAR(InStream_L);
+            ObjectMetadata_LT."User AL Code".CREATEINSTREAM(InStream_L);
+
+            StreamRead := StreamRead.StreamReader(InStream_L,Enc.UTF8);
+            WHILE NOT StreamRead.EndOfStream DO BEGIN
+              Input_L := StreamRead.ReadLine();
+            //WHILE NOT InStream_L.EOS DO BEGIN      <- führt ab R2 zu Fehlern
+            //  InStream_L.READTEXT(Input_L);
+
+              IF (STRLEN(Input_L) > 0) AND (Input_L[1] <> ' ') THEN BEGIN
+                ThisArea_L   := COPYSTR(Input_L,1,250);
+                WithClause_L := '';
+                CountWith_L  := FALSE;
+                WithCount_L  := 0;
+              END;
+              IF (STRPOS(Input_L,'WITH ') > 0) AND (STRPOS(Input_L,' DO') > 0) THEN BEGIN
+                WithClause_L := COPYSTR(Input_L,STRPOS(Input_L,'WITH ')+5);
+                WithClause_L := COPYSTR(WithClause_L,1,STRPOS(WithClause_L,' DO')-1);
+                CountWith_L  := STRPOS(Input_L,' DO BEGIN') > 0;
+                WithCount_L  += 1;
+              END ELSE IF CountWith_L THEN BEGIN
+                IF (STRPOS(Input_L,'BEGIN') > 0) OR (STRPOS(Input_L,'REPEAT') > 0) THEN
+                  WithCount_L  += 1;
+                IF (STRPOS(Input_L,'CASE ') > 0) AND (STRPOS(Input_L,' OF') > 0) THEN
+                  WithCount_L  += 1;
+                IF (STRPOS(Input_L,'END') > 0) OR (STRPOS(Input_L,'UNTIL') > 0) THEN
+                  WithCount_L  -= 1;
+                IF WithCount_L = 0 THEN BEGIN
+                  WithClause_L := '';
+                  CountWith_L  := FALSE;
+                  WithCount_L  := 0;
+                END;
+              END;
+              IF  STRPOS(Input_L,'public Codeunit'+FORMAT(ObjectMetadata_LT."Object ID")+'(ITreeObject parent) : base(parent, +FORMAT(ObjectMetadata_LT."Object ID")+, ') > 0 THEN BEGIN
+                SearchID_L := COPYSTR(Input_L,STRPOS(Input_L,'public Codeunit'+FORMAT(ObjectMetadata_LT."Object ID")+'(ITreeObject parent) : base(parent, +FORMAT(ObjectMetadata_LT."Object ID")+, ')+
+                                              STRLEN('public Codeunit'+FORMAT(ObjectMetadata_LT."Object ID")+'(ITreeObject parent) : base(parent, +FORMAT(ObjectMetadata_LT."Object ID")+, ')+1);
+                SearchID_L := COPYSTR(SearchID_L,1,STRPOS(SearchID_L,')')-1);
+                EVALUATE(RecID_L,SearchID_L);
+              END;
+              FOR S_L:=1 TO ARRAYLEN(Searchtext_L) DO BEGIN
+                IF Searchtext_L[S_L] <> '' THEN BEGIN
+                  IF STRPOS(Input_L,Searchtext_L[S_L]) > 0 THEN BEGIN
+                    IF CheckWholeWord(Input_L,Searchtext_L[S_L]) THEN BEGIN
+                      LineNo_L += 1;
+                      ObjectData_PTT.INIT;
+                      ObjectData_PTT."Object Type" := ObjectMetadata_LT."Object Type";
+                      ObjectData_PTT."Object ID"   := ObjectMetadata_LT."Object ID";
+                      ObjectData_PTT.Type          := ObjectData_PTT.Type::Code;
+                      ObjectData_PTT.ID            := LineNo_L;
+                      ObjectData_PTT.Name          := COPYSTR(Input_L,1,250);
+                      ObjectData_PTT.Area          := ThisArea_L;
+                      IF STRPOS(ThisArea_L,'> - OnAction()') > 0 THEN BEGIN
+                        SearchID_L := COPYSTR(ThisArea_L,1,STRPOS(ThisArea_L,'> - OnAction()')-1);
+                        SearchID_L := COPYSTR(SearchID_L,8);
+                        ObjectMetadata_LT.CALCFIELDS(Metadata);
+                        IF ObjectMetadata_LT.Metadata.HASVALUE THEN BEGIN
+                          Found_L := FALSE;
+                          CLEAR(SearchStream_L);
+                          ObjectMetadata_LT.Metadata.CREATEINSTREAM(SearchStream_L);
+
+                          StreamRead2 := StreamRead2.StreamReader(SearchStream_L,Enc.UTF8);
+                          WHILE NOT StreamRead2.EndOfStream AND (Found_L = FALSE)  DO BEGIN
+                            Input2_L := StreamRead2.ReadLine();
+                          //WHILE NOT SearchStream_L.EOS AND (Found_L = FALSE) DO BEGIN         <- führt ab R2 zu Fehlern
+                          //  SearchStream_L.READTEXT(Input2_L);
+
+                            IF (STRPOS(Input2_L,SearchID_L) > 0) AND (STRPOS(Input2_L,'CaptionML=') > 0) THEN BEGIN
+                              SearchID_L := COPYSTR(Input2_L,STRPOS(Input2_L,'CaptionML=')+11);
+                              ObjectData_PTT."Area Name" :=
+                                COPYSTR(StrReplace(COPYSTR(SearchID_L,1,STRPOS(SearchID_L,'"')-1),'&amp;',''),1,MAXSTRLEN(ObjectData_PTT."Area Name"));
+                              Found_L := FALSE;
+                            END;
+                          END;
+                        END;
+                      END;
+                      IF STRPOS(Input_L,Searchtext_L[S_L]) = 1 THEN BEGIN
+                        ObjectData_PTT.Scope := '<Rec>';
+                      END ELSE BEGIN
+                        //IF Type = Type::Field THEN BEGIN
+                          CheckScopeByFunction(ObjectData_PTT,Input_L,Searchtext_L[S_L],'VALIDATE(');
+                          CheckScopeByFunction(ObjectData_PTT,Input_L,Searchtext_L[S_L],'TESTFIELD(');
+                          CheckScopeByFunction(ObjectData_PTT,Input_L,Searchtext_L[S_L],'FIELDERROR(');
+                          CheckScopeByFunction(ObjectData_PTT,Input_L,Searchtext_L[S_L],'FIELDNAME(');
+                          CheckScopeByFunction(ObjectData_PTT,Input_L,Searchtext_L[S_L],'FIELDCAPTION(');
+                          CheckScopeByFunction(ObjectData_PTT,Input_L,Searchtext_L[S_L],'FIELDACTIVE(');
+                          CheckScopeByFunction(ObjectData_PTT,Input_L,Searchtext_L[S_L],'FIELDNO(');
+                          CheckScopeByFunction(ObjectData_PTT,Input_L,Searchtext_L[S_L],'RELATION(');
+                          CheckScopeByFunction(ObjectData_PTT,Input_L,Searchtext_L[S_L],'SETRANGE(');
+                          CheckScopeByFunction(ObjectData_PTT,Input_L,Searchtext_L[S_L],'SETFILTER(');
+                          CheckScopeByFunction(ObjectData_PTT,Input_L,Searchtext_L[S_L],'GETFILTER(');
+                          CheckScopeByFunction(ObjectData_PTT,Input_L,Searchtext_L[S_L],'GETRANGEMIN(');
+                          CheckScopeByFunction(ObjectData_PTT,Input_L,Searchtext_L[S_L],'GETRANGEMAX(');
+                          CheckScopeByFunction(ObjectData_PTT,Input_L,Searchtext_L[S_L],'COPYFILTER(');
+                          CheckScopeByFunction(ObjectData_PTT,Input_L,Searchtext_L[S_L],'SETCURRENTKEY(');
+                          CheckScopeByFunction(ObjectData_PTT,Input_L,Searchtext_L[S_L],'CALCFIELDS(');
+                          CheckScopeByFunction(ObjectData_PTT,Input_L,Searchtext_L[S_L],'CALCSUMS(');
+                          CheckScopeByFunction(ObjectData_PTT,Input_L,Searchtext_L[S_L],'SETAUTOCALCFIELDS(');
+                          CheckScopeByFunction(ObjectData_PTT,Input_L,Searchtext_L[S_L],'MODIFYALL(');
+                        //END;
+                        IF ObjectData_PTT.Scope = '' THEN BEGIN
+                          IF Input_L[STRPOS(Input_L,Searchtext_L[S_L])-1] = '.' THEN
+                            ObjectData_PTT.Scope := COPYSTR(StrCut(StrTruncLeft(COPYSTR(Input_L,1,STRPOS(Input_L,Searchtext_L[S_L])-2))),1,MAXSTRLEN(ObjectData_PTT.Scope));
+                          IF (Input_L[STRPOS(Input_L,Searchtext_L[S_L])-1] = '"') AND (Input_L[STRPOS(Input_L,Searchtext_L[S_L])-2] = '.') THEN
+                            ObjectData_PTT.Scope := COPYSTR(StrCut(StrTruncLeft(COPYSTR(Input_L,1,STRPOS(Input_L,Searchtext_L[S_L])-3))),1,MAXSTRLEN(ObjectData_PTT.Scope));
+                        END;
+                        IF ObjectData_PTT.Scope = '' THEN
+                          ObjectData_PTT.Scope := '<Rec>';
+                      END;
+                      IF (ObjectData_PTT.Scope = '<Rec>') AND (WithClause_L <> '') THEN
+                        ObjectData_PTT.Scope := WithClause_L;
+                      { testweise raus - da sonst die Objektdaten verloren gehen und es beim Insert zum Fehler kommt
+                      IF (ObjectData_PTT.Scope = '<Rec>') AND (Input_L[1] <> ' ') THEN
+                        CLEAR(ObjectData_PTT);
+                      }
+                      IF (ObjectData_PTT.Scope = '<Rec>') THEN BEGIN
+                        CASE ObjectData_PTT."Object Type" OF
+                          ObjectMetadata_PT."Object Type"::Page :
+                            BEGIN
+                              IF RecID_L = 0 THEN
+                                RecID_L := GetPageRecID(ObjectMetadata_LT);
+                              ObjectData_PTT."Scope Object Type" := ObjectData_PTT."Scope Object Type"::Table;
+                              ObjectData_PTT."Scope Object ID"   := RecID_L;
+                              ObjectData_PTT."Scope Name"        := GetObjectName(ObjectData_PTT."Scope Object Type",ObjectData_PTT."Scope Object ID");
+                            END;
+                          ObjectMetadata_PT."Object Type"::Codeunit :
+                            BEGIN
+                              ObjectData_PTT."Scope Object Type" := ObjectData_PTT."Scope Object Type"::Table;
+                              ObjectData_PTT."Scope Object ID"   := RecID_L;
+                              ObjectData_PTT."Scope Name"        := GetObjectName(ObjectData_PTT."Scope Object Type",ObjectData_PTT."Scope Object ID");
+                            END;
+                          ObjectMetadata_PT."Object Type"::Report :
+                            CASE TRUE OF
+                              STRPOS(ObjectData_PTT.Area,' - OnPreDataItem()') > 0 :
+                                BEGIN
+                                  ObjectData_PTT.Scope := COPYSTR(COPYSTR(ObjectData_PTT.Area,1,STRPOS(ObjectData_PTT.Area,' - OnPreDataItem()')-1),1,MAXSTRLEN(ObjectData_PTT.Scope));
+                                  ObjectData_PTT."Scope Object Type" := ObjectData_PTT."Scope Object Type"::Table;
+                                  ObjectData_PTT."Scope Object ID"   := GetDataItemRecID(ObjectMetadata_LT,ObjectData_PTT.Scope);
+                                  ObjectData_PTT."Scope Name"        := GetObjectName(ObjectData_PTT."Scope Object Type",ObjectData_PTT."Scope Object ID");
+                                END;
+                              STRPOS(ObjectData_PTT.Area,' - OnAfterGetRecord()') > 0 :
+                                BEGIN
+                                  ObjectData_PTT.Scope := COPYSTR(COPYSTR(ObjectData_PTT.Area,1,STRPOS(ObjectData_PTT.Area,' - OnAfterGetRecord()')-1),1,MAXSTRLEN(ObjectData_PTT.Scope));
+                                  ObjectData_PTT."Scope Object Type" := ObjectData_PTT."Scope Object Type"::Table;
+                                  ObjectData_PTT."Scope Object ID"   := GetDataItemRecID(ObjectMetadata_LT,ObjectData_PTT.Scope);
+                                  ObjectData_PTT."Scope Name"        := GetObjectName(ObjectData_PTT."Scope Object Type",ObjectData_PTT."Scope Object ID");
+                                END;
+                              STRPOS(ObjectData_PTT.Area,' - OnPostDataItem()') > 0 :
+                                BEGIN
+                                  ObjectData_PTT.Scope := COPYSTR(COPYSTR(ObjectData_PTT.Area,1,STRPOS(ObjectData_PTT.Area,' - OnPostDataItem()')-1),1,MAXSTRLEN(ObjectData_PTT.Scope));
+                                  ObjectData_PTT."Scope Object Type" := ObjectData_PTT."Scope Object Type"::Table;
+                                  ObjectData_PTT."Scope Object ID"   := GetDataItemRecID(ObjectMetadata_LT,ObjectData_PTT.Scope);
+                                  ObjectData_PTT."Scope Name"        := GetObjectName(ObjectData_PTT."Scope Object Type",ObjectData_PTT."Scope Object ID");
+                                END;
+                              ObjectData_PTT.Area IN ['OnOpenPage()','OnClosePage()','OnFindRecord()','OnNextRecord()','OnAfterGetRecord()','OnNewRecord()',
+                                                      'OnInsertRecord()','OnModifyRecord()','OnDeleteRecord()','OnQueryClosePage()','OnAfterGetCurrRecord()'] :
+                                BEGIN
+                                  IF RecID_L = 0 THEN
+                                    RecID_L := GetRequestPageRecID(ObjectMetadata_LT);
+                                  ObjectData_PTT."Scope Object Type" := ObjectData_PTT."Scope Object Type"::Table;
+                                  ObjectData_PTT."Scope Object ID"   := RecID_L;
+                                  ObjectData_PTT."Scope Name"        := GetObjectName(ObjectData_PTT."Scope Object Type",ObjectData_PTT."Scope Object ID");
+                                END;
+                            END;
+                          ObjectMetadata_PT."Object Type"::Table :
+                            BEGIN
+                              ObjectData_PTT."Scope Type"        := ObjectData_PTT."Scope Type"::Global;
+                              ObjectData_PTT."Scope Object Type" := ObjectData_PTT."Scope Object Type"::Table;
+                              ObjectData_PTT."Scope Object ID"   := ObjectMetadata_LT."Object ID";
+                              ObjectData_PTT."Scope Name"        := GetObjectName(ObjectData_PTT."Scope Object Type",ObjectData_PTT."Scope Object ID");
+                            END;
+                        END;
+                      END;
+                      IF (ObjectData_PTT.Scope <> '<Rec>') AND (ObjectData_PTT.Scope <> '') THEN
+                        GetScope(ObjectData_PTT);
+                      ObjectData_PTT.INSERT;
+                    END;
+                  END;
+                END;
+              END;
+              IF (CountWith_L = FALSE) AND (WithClause_L <> '') AND
+                 (NOT ((STRPOS(Input_L,'WITH ') > 0) AND (STRPOS(Input_L,' DO') > 0))) THEN BEGIN
+                IF ((STRPOS(Input_L,'IF ') > 0) AND (STRPOS(Input_L,' THEN') > 0)) OR
+                   (STRPOS(Input_L,'REPEAT') > 0) THEN BEGIN
+                  CountWith_L := (STRPOS(Input_L,' THEN BEGIN') > 0) OR (STRPOS(Input_L,'REPEAT') > 0);
+                  WithCount_L := 1;
+                END ELSE
+                  WithClause_L := '';
+              END;
+            END;
+          END;
+          RecID_L := 0;
+        END;
+      UNTIL FilteredObjects_PT.NEXT=0;
+      Dia.CLOSE;
+    END;
+
+    PROCEDURE CheckSearchText@1117300000(ThisSearchText_P@1117300000 : Text;CheckText_P@1117300001 : Text;ReplaceText_P@1117300002 : Text) : Text;
+    BEGIN
+      IF STRPOS(ThisSearchText_P,CheckText_P) > 0 THEN BEGIN
+        ThisSearchText_P := COPYSTR(ThisSearchText_P,1,STRPOS(ThisSearchText_P,CheckText_P)-1);
+        IF STRPOS(ThisSearchText_P,' ') > 0 THEN
+          ThisSearchText_P := '"' + ThisSearchText_P + '"';
+        ThisSearchText_P := ReplaceText_P + ThisSearchText_P;
+      END;
+      EXIT(ThisSearchText_P);
+    END;
+
+    PROCEDURE GetScope@1117300007(VAR ObjectData_PTT@1117300000 : TEMPORARY Record 99702);
+    VAR
+      ObjectMetadata_LT@1117300002 : Record 2000000071;
+      Object_LT@1117300007 : Record 2000000001;
+      DataItem_LTT@72303 : TEMPORARY Record 99702;
+      Stream_L@1117300003 : InStream;
+      SearchPhrase_L@1117300001 : Text;
+      DataItem_L@1117300010 : Text;
+      Input_L@1117300004 : Text;
+      ID_L@1117300006 : Text;
+      IdDataItem_L@1117300011 : Text;
+      ArrayScope_L@1117300009 : Text;
+      FunctionName_L@1117300012 : Text;
+      CheckScope_L@1117300013 : Text;
+      ScopeType_L@72300 : Text;
+      ScopeName_L@72301 : Text;
+      ParamScope_L@72302 : Text;
+      NavNameDataItem_L@72306 : Text;
+      NameDataItem_L@72308 : Text;
+      DataItemCount_L@72304 : Integer;
+      FoundLocal_L@1117300005 : Boolean;
+      FoundGlobal_L@1117300008 : Boolean;
+      LookForDataItems_L@72305 : Boolean;
+      SaveDataItemNavName_L@72307 : Boolean;
+      StreamRead@62301 : DotNet "'mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.IO.StreamReader";
+      Enc@62300 : DotNet "'mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Text.Encoding";
+    BEGIN
+      IF (ObjectData_PTT.Type = ObjectData_PTT.Type::Code) AND
+         (ObjectData_PTT.Area <> '') AND
+         (ObjectData_PTT.Scope <> '') AND
+         (ObjectData_PTT."Scope Type" = ObjectData_PTT."Scope Type"::" ") THEN BEGIN
+        ParamScope_L := '(' + ObjectData_PTT.Scope + ' : ';
+        IF STRPOS(ObjectData_PTT.Area,ParamScope_L) = 0 THEN
+          ParamScope_L := '(VAR ' + ObjectData_PTT.Scope + ' : ';
+          IF STRPOS(ObjectData_PTT.Area,ParamScope_L) = 0 THEN
+            ParamScope_L := ';' + ObjectData_PTT.Scope + ' : ';
+            IF STRPOS(ObjectData_PTT.Area,ParamScope_L) = 0 THEN
+              ParamScope_L := ';VAR ' + ObjectData_PTT.Scope + ' : ';
+              IF STRPOS(ObjectData_PTT.Area,ParamScope_L) = 0 THEN
+                ParamScope_L := '';
+
+        IF ParamScope_L <> '' THEN BEGIN
+          ScopeType_L := COPYSTR(ObjectData_PTT.Area,STRPOS(ObjectData_PTT.Area,ParamScope_L) + STRLEN(ParamScope_L));
+          IF STRPOS(ScopeType_L,' ') > 1 THEN
+            ScopeType_L := COPYSTR(ScopeType_L,1,STRPOS(ScopeType_L,' ') - 1);
+          CASE UPPERCASE(ScopeType_L) OF
+            'RECORD'    : ObjectData_PTT."Scope Object Type" := ObjectData_PTT."Scope Object Type"::Table;
+            'REPORT'    : ObjectData_PTT."Scope Object Type" := ObjectData_PTT."Scope Object Type"::Report;
+            'CODEUNIT'  : ObjectData_PTT."Scope Object Type" := ObjectData_PTT."Scope Object Type"::Codeunit;
+            'XMLPORT'   : ObjectData_PTT."Scope Object Type" := ObjectData_PTT."Scope Object Type"::XMLport;
+            'MENUSUITE' : ObjectData_PTT."Scope Object Type" := ObjectData_PTT."Scope Object Type"::MenuSuite;
+            'PAGE'      : ObjectData_PTT."Scope Object Type" := ObjectData_PTT."Scope Object Type"::Page;
+            'QUERY'     : ObjectData_PTT."Scope Object Type" := ObjectData_PTT."Scope Object Type"::Query;
+            'SYSTEM'    : ObjectData_PTT."Scope Object Type" := ObjectData_PTT."Scope Object Type"::System;
+          ELSE
+            ObjectData_PTT."Scope Object Type" := ObjectData_PTT."Scope Object Type"::" ";
+          END;
+          ObjectData_PTT."Scope Type" := ObjectData_PTT."Scope Type"::Parameter;
+          IF ObjectData_PTT."Scope Object Type" <> ObjectData_PTT."Scope Object Type"::" " THEN BEGIN
+            ScopeName_L := ParamScope_L + ScopeType_L + ' "';
+            IF STRPOS(ObjectData_PTT.Area,ScopeName_L) = 0 THEN BEGIN
+              ScopeName_L := ParamScope_L + ScopeType_L + ' ';
+              ObjectData_PTT."Scope Name" := COPYSTR(ObjectData_PTT.Area,STRPOS(ObjectData_PTT.Area,ScopeName_L) + STRLEN(ScopeName_L));
+            END ELSE
+              ObjectData_PTT."Scope Name" := COPYSTR(ObjectData_PTT.Area,STRPOS(ObjectData_PTT.Area,ScopeName_L) + STRLEN(ScopeName_L));
+            IF STRPOS(ObjectData_PTT."Scope Name",'"') > 1 THEN
+              ObjectData_PTT."Scope Name" := COPYSTR(ObjectData_PTT."Scope Name",1,STRPOS(ObjectData_PTT."Scope Name",'"') - 1);
+            IF STRPOS(ObjectData_PTT."Scope Name",';') > 1 THEN
+              ObjectData_PTT."Scope Name" := COPYSTR(ObjectData_PTT."Scope Name",1,STRPOS(ObjectData_PTT."Scope Name",';') - 1);
+            IF STRPOS(ObjectData_PTT."Scope Name",')') > 1 THEN
+              ObjectData_PTT."Scope Name" := COPYSTR(ObjectData_PTT."Scope Name",1,STRPOS(ObjectData_PTT."Scope Name",')') - 1);
+            CASE ObjectData_PTT."Scope Object Type" OF
+              ObjectData_PTT."Scope Object Type"::Table     : ObjectData_PTT."Scope Object ID" := GetObjectID("Object Type"::Table    ,ObjectData_PTT."Scope Name");
+              ObjectData_PTT."Scope Object Type"::Report    : ObjectData_PTT."Scope Object ID" := GetObjectID("Object Type"::Report   ,ObjectData_PTT."Scope Name");
+              ObjectData_PTT."Scope Object Type"::Codeunit  : ObjectData_PTT."Scope Object ID" := GetObjectID("Object Type"::Codeunit ,ObjectData_PTT."Scope Name");
+              ObjectData_PTT."Scope Object Type"::XMLport   : ObjectData_PTT."Scope Object ID" := GetObjectID("Object Type"::XMLport  ,ObjectData_PTT."Scope Name");
+              ObjectData_PTT."Scope Object Type"::MenuSuite : ObjectData_PTT."Scope Object ID" := GetObjectID("Object Type"::MenuSuite,ObjectData_PTT."Scope Name");
+              ObjectData_PTT."Scope Object Type"::Page      : ObjectData_PTT."Scope Object ID" := GetObjectID("Object Type"::Page     ,ObjectData_PTT."Scope Name");
+              ObjectData_PTT."Scope Object Type"::Query     : ObjectData_PTT."Scope Object ID" := GetObjectID("Object Type"::Query    ,ObjectData_PTT."Scope Name");
+            END;
+            IF ObjectData_PTT."Scope Object ID" = 0 THEN BEGIN
+              ObjectData_PTT."Scope Object Type" := ObjectData_PTT."Scope Object Type"::" ";
+              ObjectData_PTT."Scope Name"        := '';
+              ObjectData_PTT."Scope Type"        := ObjectData_PTT."Scope Type"::" ";
+            END;
+          END;
+        END;
+      END;
+
+      IF ObjectData_PTT."Scope Name" = '' THEN BEGIN
+        IF STRPOS(ObjectData_PTT.Area,' : Record ') > 0 THEN
+          SearchPhrase_L := COPYSTR(ObjectData_PTT.Area,1,STRPOS(ObjectData_PTT.Area,' : Record ')-1)
+        ELSE
+          SearchPhrase_L := ObjectData_PTT.Area;
+        SearchPhrase_L := 'private class ' + BuildSearchPhrase(COPYSTR(SearchPhrase_L,1,StrRscan(SearchPhrase_L,'(') - 1)) + '_Scope';
+        IF ObjectData_PTT."Object Type" IN [ObjectData_PTT."Object Type"::Report,ObjectData_PTT."Object Type"::XMLport] THEN
+          DataItem_L := UPPERCASE(BuildSearchPhrase(DELCHR(' ' + ObjectData_PTT.Scope,'=','"')) + ' = new NavRecordHandle(this, ');
+        LookForDataItems_L := TRUE;
+        ObjectMetadata_LT.GET(ObjectData_PTT."Object Type",ObjectData_PTT."Object ID");
+        ObjectMetadata_LT.CALCFIELDS("User Code");
+        IF ObjectMetadata_LT."User Code".HASVALUE THEN BEGIN
+          CLEAR(Stream_L);
+          ObjectMetadata_LT."User Code".CREATEINSTREAM(Stream_L);
+
+          StreamRead := StreamRead.StreamReader(Stream_L,Enc.UTF8);
+          WHILE NOT StreamRead.EndOfStream DO BEGIN
+            Input_L := StreamRead.ReadLine();
+          //WHILE NOT Stream_L.EOS DO BEGIN
+          //  Stream_L.READTEXT(Input_L);
+
+            IF ObjectData_PTT."Object Type" IN [ObjectData_PTT."Object Type"::Report,ObjectData_PTT."Object Type"::XMLport] THEN BEGIN
+              IF LookForDataItems_L THEN BEGIN
+                IF SaveDataItemNavName_L THEN BEGIN
+                  IF STRPOS(Input_L,' private NavRecordHandle ') > 0 THEN BEGIN
+                    DataItemCount_L += 1;
+                    DataItem_LTT.INIT;
+                    DataItem_LTT."Object Type" := DataItem_LTT."Object Type"::Report;
+                    DataItem_LTT.Type          := DataItem_LTT.Type::Variable;
+                    DataItem_LTT.ID            := DataItemCount_L;
+                    DataItem_LTT.Name          := NavNameDataItem_L;
+                    DataItem_LTT.Area          := COPYSTR(Input_L,STRPOS(Input_L,' private NavRecordHandle ') + STRLEN(' private NavRecordHandle '));
+                    DataItem_LTT.Area          := COPYSTR(DataItem_LTT.Area,1,STRPOS(DataItem_LTT.Area,';') - 1);
+                    DataItem_LTT.INSERT;
+                  END;
+                  SaveDataItemNavName_L := FALSE;
+                  NavNameDataItem_L := '';
+                END;
+                IF STRPOS(Input_L,' [NavName(@"') > 0 THEN BEGIN
+                  NavNameDataItem_L := COPYSTR(Input_L,STRPOS(Input_L,' [NavName(@"') + STRLEN(' [NavName(@"') - 1);
+                  NavNameDataItem_L := COPYSTR(NavNameDataItem_L,1,STRPOS(NavNameDataItem_L,')') - 1);
+                  SaveDataItemNavName_L := TRUE;
+                END;
+                IF STRPOS(Input_L,' DataItem ') > 0 THEN BEGIN
+                  NameDataItem_L := COPYSTR(Input_L,STRPOS(Input_L,' DataItem ') + STRLEN(' DataItem '));
+                  NameDataItem_L := COPYSTR(NameDataItem_L,1,STRPOS(NameDataItem_L,';') - 1);
+                  DataItem_LTT.RESET;
+                  DataItem_LTT.SETRANGE(Area,NameDataItem_L);
+                  IF DataItem_LTT.ISEMPTY THEN BEGIN
+                    DataItemCount_L += 1;
+                    DataItem_LTT.INIT;
+                    DataItem_LTT."Object Type" := DataItem_LTT."Object Type"::Report;
+                    DataItem_LTT.Type          := DataItem_LTT.Type::Variable;
+                    DataItem_LTT.ID            := DataItemCount_L;
+                    DataItem_LTT.Name          := NameDataItem_L;
+                    DataItem_LTT.Area          := NameDataItem_L;
+                    DataItem_LTT.INSERT;
+                  END;
+                END;
+                DataItem_LTT.RESET;
+                IF DataItem_LTT.FINDSET THEN REPEAT
+                  IF STRPOS(Input_L,' ' + DataItem_LTT.Area + ' = new NavRecordHandle(this, ') > 0 THEN BEGIN
+                    ID_L := ' ' + DataItem_LTT.Area + ' = new NavRecordHandle(this, ';
+                    ID_L := COPYSTR(Input_L,STRPOS(Input_L,ID_L) + STRLEN(ID_L));
+                    ID_L := COPYSTR(ID_L,1,STRPOS(ID_L,',') - 1);
+                    DataItem_LTT."Scope Object Type" := DataItem_LTT."Scope Object Type"::Table;
+                    EVALUATE(DataItem_LTT."Scope Object ID",ID_L);
+                    DataItem_LTT.MODIFY;
+                  END;
+                UNTIL DataItem_LTT.NEXT=0;
+              END;
+              IF STRPOS(Input_L,' #endregion Non-user code (Declarations') = 0 THEN
+                IF STRPOS(Input_L,'  #endregion Non-user code') > 0 THEN
+                  LookForDataItems_L := FALSE;
+            END;
+
+            IF (STRPOS(Input_L,'protected override void InitializeGlobalVariables()') > 0) OR
+               (STRPOS(Input_L,'private void InitializeComponent()') > 0) OR
+               (STRPOS(Input_L,'public sealed class ') > 0) THEN
+              FoundGlobal_L := TRUE
+            ELSE IF STRPOS(Input_L,'private class ') > 0 THEN
+              FoundGlobal_L := FALSE;
+            IF STRPOS(Input_L,SearchPhrase_L) > 0 THEN
+              FoundLocal_L  := TRUE
+            ELSE IF STRPOS(Input_L,'private class ') > 0 THEN
+              FoundLocal_L := FALSE;
+            IF (ObjectData_PTT."Object Type" IN [ObjectData_PTT."Object Type"::Report,ObjectData_PTT."Object Type"::XMLport]) AND
+               (STRPOS(UPPERCASE(Input_L),DataItem_L) > 0) THEN BEGIN
+              IdDataItem_L := COPYSTR(Input_L,STRPOS(UPPERCASE(Input_L),DataItem_L)+STRLEN(DataItem_L));
+              IdDataItem_L := COPYSTR(IdDataItem_L,1,STRPOS(IdDataItem_L,',')-1);
+            END;
+            IF STRPOS(ObjectData_PTT.Area,' : Record ') > 0 THEN
+              FunctionName_L := COPYSTR(ObjectData_PTT.Area,1,STRPOS(ObjectData_PTT.Area,' : Record ')-1)
+            ELSE
+              FunctionName_L := ObjectData_PTT.Area;
+            FunctionName_L := BuildSearchPhrase(COPYSTR(FunctionName_L,1,STRPOS(FunctionName_L,'(')-1));
+            IF (((STRPOS(Input_L,'public ') > 0) OR (STRPOS(Input_L,'private ') > 0)) AND
+                 (STRPOS(Input_L,' '+FunctionName_L+'(') > 0)) OR
+               (STRPOS(Input_L,'internal '+FunctionName_L+'_Scope(') > 0) THEN BEGIN
+              ID_L := COPYSTR(Input_L,STRPOS(Input_L,'(')+1);
+              IF STRPOS(ObjectData_PTT.Scope,'[') > 0 THEN
+                CheckScope_L := UPPERCASE(COPYSTR(ObjectData_PTT.Scope,1,STRPOS(ObjectData_PTT.Scope,'[')-1))
+              ELSE
+                CheckScope_L := UPPERCASE(ObjectData_PTT.Scope);
+              IF (STRPOS(UPPERCASE(ID_L),' '+CheckScope_L+',') > 0) OR
+                 (STRPOS(UPPERCASE(ID_L),' '+CheckScope_L+')') > 0) THEN BEGIN
+                ObjectData_PTT."Scope Type" := ObjectData_PTT."Scope Type"::Parameter;
+                IF STRPOS(UPPERCASE(ID_L),' '+CheckScope_L+',') > 0 THEN
+                  ID_L := COPYSTR(ID_L,1,STRPOS(UPPERCASE(ID_L),' '+CheckScope_L+',')-1)
+                ELSE
+                  ID_L := COPYSTR(ID_L,1,STRPOS(UPPERCASE(ID_L),' '+CheckScope_L+')')-1);
+                IF STRPOS(ID_L,',') > 0 THEN
+                  ID_L := COPYSTR(ID_L,StrRscan(ID_L,',')+1);
+                IF STRPOS(ID_L,'<') > 0 THEN
+                  ID_L := COPYSTR(ID_L,StrRscan(ID_L,'<')+1);
+                IF STRPOS(ID_L,']') > 0 THEN
+                  ID_L := COPYSTR(ID_L,StrRscan(ID_L,']')+1);
+                IF STRPOS(ID_L,'>') > 0 THEN
+                  ID_L := COPYSTR(ID_L,1,StrRscan(ID_L,'>')-1);
+                CASE ID_L OF
+                  'INavRecordHandle' : ObjectData_PTT."Scope Object Type" := ObjectData_PTT."Scope Object Type"::Table;
+                  'NavRecordHandle'  : ObjectData_PTT."Scope Object Type" := ObjectData_PTT."Scope Object Type"::Table;
+                  'NavFormHandle'    : ObjectData_PTT."Scope Object Type" := ObjectData_PTT."Scope Object Type"::Page;
+                  'NavTestPageHandle': ObjectData_PTT."Scope Object Type" := ObjectData_PTT."Scope Object Type"::Page;
+                  'NavCodeunitHandle': ObjectData_PTT."Scope Object Type" := ObjectData_PTT."Scope Object Type"::Codeunit;
+                  'Int32'            : ObjectData_PTT."Scope Name" := 'Integer';
+                  'Decimal18'        : ObjectData_PTT."Scope Name" := 'Decimal';
+                  'NavText'          : ObjectData_PTT."Scope Name" := 'Text';
+                  'NavCode'          : ObjectData_PTT."Scope Name" := 'Code';
+                  'Boolean'          : ObjectData_PTT."Scope Name" := 'Boolean';
+                  'NavDateFormula'   : ObjectData_PTT."Scope Name" := 'DateFormula';
+                  'NavRecordRef'     : ObjectData_PTT."Scope Name" := 'RecordRef';
+                  'NavDotNet'        : ObjectData_PTT."Scope Name" := 'DotNet';
+                ELSE
+                  ERROR(Text002,ID_L);
+                END;
+                IF ObjectData_PTT."Scope Name" = 'RecordRef' THEN
+                  ObjectData_PTT."Scope Object Type" := ObjectData_PTT."Scope Object Type"::Table;
+                IF ObjectData_PTT."Scope Name" = '' THEN BEGIN
+                  ID_L := COPYSTR(Input_L,STRPOS(Input_L,'(')+1);
+                  IF STRPOS(UPPERCASE(ID_L),' '+CheckScope_L+',') > 0 THEN
+                    ID_L := COPYSTR(ID_L,1,STRPOS(UPPERCASE(ID_L),' '+CheckScope_L+',')-1)
+                  ELSE
+                    ID_L := COPYSTR(ID_L,1,STRPOS(UPPERCASE(ID_L),' '+CheckScope_L+')')-1);
+                  IF STRPOS(ID_L,')') > 0 THEN
+                    ID_L := COPYSTR(ID_L,1,StrRscan(ID_L,')')-1);
+                  IF STRPOS(ID_L,'=') > 0 THEN
+                    ID_L := COPYSTR(ID_L,StrRscan(ID_L,'=')+2);
+                  EVALUATE(ObjectData_PTT."Scope Object ID",ID_L);
+                  ObjectData_PTT."Scope Name" := GetObjectName(ObjectData_PTT."Scope Object Type",ObjectData_PTT."Scope Object ID");
+                END;
+                CASE TRUE OF
+                  FoundLocal_L  : ObjectData_PTT."Scope Type" := ObjectData_PTT."Scope Type"::"Local";
+                  FoundGlobal_L : ObjectData_PTT."Scope Type" := ObjectData_PTT."Scope Type"::Global;
+                END;
+                EXIT;
+              END;
+            END;
+            IF FoundLocal_L OR FoundGlobal_L THEN BEGIN
+              IF NOT (UPPERCASE(ObjectData_PTT.Scope) IN ['OBJECT','INTERFACE']) THEN BEGIN // geschützte Begriffe
+                CheckScope_L := ObjectData_PTT.Scope;
+                IF CheckScope_L[1] = '"' THEN
+                  CheckScope_L := COPYSTR(CheckScope_L,2);
+                IF CheckScope_L[STRLEN(CheckScope_L)] = '"' THEN
+                  CheckScope_L := COPYSTR(CheckScope_L,1,STRLEN(CheckScope_L) - 1);
+                CheckScope_L := BuildSearchPhrase(CheckScope_L);
+              END ELSE
+                CheckScope_L := '@'+ObjectData_PTT.Scope;
+              IF STRPOS(UPPERCASE(Input_L),UPPERCASE(' '+CheckScope_L+' = new NavTestPageHandle(this, ')) > 0 THEN BEGIN
+                ID_L := COPYSTR(Input_L,STRPOS(UPPERCASE(Input_L),UPPERCASE(' '+CheckScope_L+' = new NavTestPageHandle(this, '))+32+STRLEN(CheckScope_L));
+                ID_L := COPYSTR(ID_L,1,STRPOS(ID_L,')')-1);
+                CASE TRUE OF
+                  FoundLocal_L  : ObjectData_PTT."Scope Type" := ObjectData_PTT."Scope Type"::"Local";
+                  FoundGlobal_L : ObjectData_PTT."Scope Type" := ObjectData_PTT."Scope Type"::Global;
+                END;
+                ObjectData_PTT."Scope Object Type" := ObjectData_PTT."Scope Object Type"::Page;
+                ObjectData_PTT."Scope Object ID"   := GetInt(ID_L);
+                IF Object_LT.GET(Object_LT.Type::Page,'',ObjectData_PTT."Scope Object ID") THEN
+                  ObjectData_PTT."Scope Name" := Object_LT.Name;
+                IF FoundLocal_L THEN
+                  EXIT;
+              END;
+              IF STRPOS(UPPERCASE(Input_L),UPPERCASE(' '+CheckScope_L+' = new NavCodeunitHandle(this, ')) > 0 THEN BEGIN
+                ID_L := COPYSTR(Input_L,STRPOS(UPPERCASE(Input_L),UPPERCASE(' '+CheckScope_L+' = new NavCodeunitHandle(this, '))+32+STRLEN(CheckScope_L));
+                ID_L := COPYSTR(ID_L,1,STRPOS(ID_L,')')-1);
+                CASE TRUE OF
+                  FoundLocal_L  : ObjectData_PTT."Scope Type" := ObjectData_PTT."Scope Type"::"Local";
+                  FoundGlobal_L : ObjectData_PTT."Scope Type" := ObjectData_PTT."Scope Type"::Global;
+                END;
+                ObjectData_PTT."Scope Object Type" := ObjectData_PTT."Scope Object Type"::Codeunit;
+                ObjectData_PTT."Scope Object ID"   := GetInt(ID_L);
+                IF Object_LT.GET(Object_LT.Type::Codeunit,'',ObjectData_PTT."Scope Object ID") THEN
+                  ObjectData_PTT."Scope Name" := Object_LT.Name;
+                IF FoundLocal_L THEN
+                  EXIT;
+              END;
+              IF STRPOS(UPPERCASE(Input_L),UPPERCASE(' '+CheckScope_L+' = new NavRecordHandle(this, ')) > 0 THEN BEGIN
+                ID_L := COPYSTR(Input_L,STRPOS(UPPERCASE(Input_L),UPPERCASE(' '+CheckScope_L+' = new NavRecordHandle(this, '))+30+STRLEN(CheckScope_L));
+                ID_L := COPYSTR(ID_L,1,STRPOS(ID_L,',')-1);
+                CASE TRUE OF
+                  FoundLocal_L  : ObjectData_PTT."Scope Type" := ObjectData_PTT."Scope Type"::"Local";
+                  FoundGlobal_L : ObjectData_PTT."Scope Type" := ObjectData_PTT."Scope Type"::Global;
+                END;
+                ObjectData_PTT."Scope Object Type" := ObjectData_PTT."Scope Object Type"::Table;
+                ObjectData_PTT."Scope Object ID"   := GetInt(ID_L);
+                IF NOT Object_LT.GET(Object_LT.Type::Table,'',ObjectData_PTT."Scope Object ID") THEN BEGIN
+                  GetSystemTableName(ObjectData_PTT,ObjectData_PTT."Scope Object ID");
+                END ELSE
+                  ObjectData_PTT."Scope Name" := Object_LT.Name;
+                IF FoundLocal_L THEN
+                  EXIT;
+              END;
+              IF STRPOS(ObjectData_PTT.Scope,'[') > 0 THEN BEGIN
+                ArrayScope_L := COPYSTR(ObjectData_PTT.Scope,1,STRPOS(ObjectData_PTT.Scope,'[')-1);
+                IF STRPOS(UPPERCASE(Input_L),UPPERCASE(' '+ArrayScope_L+' = new NavArray<NavRecordHandle>(new NavRecordHandle.Factory(this, ')) > 0 THEN BEGIN
+                  ID_L := COPYSTR(Input_L,STRPOS(UPPERCASE(Input_L),UPPERCASE(' '+ArrayScope_L+' = new NavArray<NavRecordHandle>(new NavRecordHandle.Factory(this, '))+69+STRLEN(ArrayScope_L));
+                  ID_L := COPYSTR(ID_L,1,STRPOS(ID_L,',')-1);
+                  CASE TRUE OF
+                    FoundLocal_L  : ObjectData_PTT."Scope Type" := ObjectData_PTT."Scope Type"::"Local";
+                    FoundGlobal_L : ObjectData_PTT."Scope Type" := ObjectData_PTT."Scope Type"::Global;
+                  END;
+                  ObjectData_PTT."Scope Object Type" := ObjectData_PTT."Scope Object Type"::Table;
+                  ObjectData_PTT."Scope Object ID"   := GetInt(ID_L);
+                  IF NOT Object_LT.GET(Object_LT.Type::Table,'',ObjectData_PTT."Scope Object ID") THEN BEGIN
+                    GetSystemTableName(ObjectData_PTT,ObjectData_PTT."Scope Object ID");
+                  END ELSE
+                    ObjectData_PTT."Scope Name" := Object_LT.Name;
+                  IF FoundLocal_L THEN
+                    EXIT;
+                END;
+              END;
+              IF (ObjectData_PTT."Scope Name" = '') AND
+                 ((STRPOS(Input_L,'public ' ) > 0) OR (STRPOS(Input_L,'private ') > 0)) AND
+                 ((STRPOS(UPPERCASE(Input_L),' '+UPPERCASE(ObjectData_PTT.Scope+';'))        > 0)  OR
+                  (STRPOS(UPPERCASE(Input_L),' '+UPPERCASE(ObjectData_PTT.Scope+' = null;')) > 0)  OR
+                  (STRPOS(UPPERCASE(Input_L),' '+UPPERCASE(ObjectData_PTT.Scope+' = 0;'))    > 0)) THEN BEGIN
+                ID_L := COPYSTR(Input_L,1,STRPOS(UPPERCASE(Input_L),' '+UPPERCASE(ObjectData_PTT.Scope))-1);
+                ID_L := COPYSTR(ID_L,StrRscan(ID_L,' ')+1);
+                CASE ID_L OF
+                  'Int32'            : ObjectData_PTT."Scope Name" := 'Integer';
+                  'Decimal18'        : ObjectData_PTT."Scope Name" := 'Decimal';
+                  'NavText'          : ObjectData_PTT."Scope Name" := 'Text';
+                  'NavCode'          : ObjectData_PTT."Scope Name" := 'Code';
+                  'Boolean'          : ObjectData_PTT."Scope Name" := 'Boolean';
+                  'NavDateFormula'   : ObjectData_PTT."Scope Name" := 'DateFormula';
+                  'NavRecordRef'     : ObjectData_PTT."Scope Name" := 'RecordRef';
+                  'NavDotNet'        : ObjectData_PTT."Scope Name" := 'DotNet';
+                END;
+                IF ObjectData_PTT."Scope Name" <> '' THEN BEGIN
+                  CASE TRUE OF
+                    FoundLocal_L  : ObjectData_PTT."Scope Type" := ObjectData_PTT."Scope Type"::"Local";
+                    FoundGlobal_L : ObjectData_PTT."Scope Type" := ObjectData_PTT."Scope Type"::Global;
+                  END;
+                  IF ObjectData_PTT."Scope Name" = 'RecordRef' THEN
+                    ObjectData_PTT."Scope Object Type" := ObjectData_PTT."Scope Object Type"::Table;
+                END;
+                IF FoundLocal_L AND (ObjectData_PTT."Scope Name" <> '') THEN
+                  EXIT;
+              END;
+              IF IdDataItem_L <> '' THEN BEGIN
+                ObjectData_PTT."Scope Object Type" := ObjectData_PTT."Scope Object Type"::Table;
+                EVALUATE(ObjectData_PTT."Scope Object ID",IdDataItem_L);
+                ObjectData_PTT."Scope Name" := GetObjectName(ObjectData_PTT."Scope Object Type",ObjectData_PTT."Scope Object ID");
+                CASE TRUE OF
+                  FoundLocal_L  : ObjectData_PTT."Scope Type" := ObjectData_PTT."Scope Type"::"Local";
+                  FoundGlobal_L : ObjectData_PTT."Scope Type" := ObjectData_PTT."Scope Type"::Global;
+                END;
+                EXIT;
+              END;
+            END;
+          END;
+          IF (ObjectData_PTT.Scope IN ['xRec','Rec']) AND (ObjectData_PTT."Scope Name" = '') THEN BEGIN
+            CASE ObjectData_PTT."Object Type" OF
+              ObjectData_PTT."Object Type"::Table :
+                BEGIN
+                  ObjectData_PTT."Scope Type"        := ObjectData_PTT."Scope Type"::Global;
+                  ObjectData_PTT."Scope Object Type" := ObjectData_PTT."Scope Object Type"::Table;
+                  ObjectData_PTT."Scope Object ID"   := ObjectData_PTT."Object ID";
+                  ObjectData_PTT."Scope Name"        := GetObjectName(ObjectData_PTT."Scope Object Type",ObjectData_PTT."Scope Object ID");
+                END;
+              ObjectData_PTT."Object Type"::Page :
+                BEGIN
+                  ObjectData_PTT."Scope Type"        := ObjectData_PTT."Scope Type"::Global;
+                  ObjectData_PTT."Scope Object Type" := ObjectData_PTT."Scope Object Type"::Table;
+                  ObjectData_PTT."Scope Object ID"   := GetPageRecID(ObjectMetadata_LT);
+                  ObjectData_PTT."Scope Name"        := GetObjectName(ObjectData_PTT."Scope Object Type",ObjectData_PTT."Scope Object ID");
+                END;
+            END;
+          END;
+        END;
+      END;
+
+      IF (ObjectData_PTT.Scope = 'PAGE') AND (ObjectData_PTT."Scope Type" = ObjectData_PTT."Scope Type"::" ") THEN BEGIN
+        IF STRPOS(ObjectData_PTT.Name,'PAGE.RUN(PAGE::"') > 0 THEN
+          ObjectData_PTT."Scope Name" := COPYSTR(ObjectData_PTT.Name,STRPOS(ObjectData_PTT.Name,'PAGE.RUN(PAGE::"') + STRLEN('PAGE.RUN(PAGE::"'))
+        ELSE IF STRPOS(ObjectData_PTT.Name,'PAGE.RUN(PAGE::') > 0 THEN
+          ObjectData_PTT."Scope Name" := COPYSTR(ObjectData_PTT.Name,STRPOS(ObjectData_PTT.Name,'PAGE.RUN(PAGE::') + STRLEN('PAGE.RUN(PAGE::'));
+        IF STRPOS(ObjectData_PTT.Name,'PAGE.RUNMODAL(PAGE::"') > 0 THEN
+          ObjectData_PTT."Scope Name" := COPYSTR(ObjectData_PTT.Name,STRPOS(ObjectData_PTT.Name,'PAGE.RUNMODAL(PAGE::"') + STRLEN('PAGE.RUNMODAL(PAGE::"'))
+        ELSE IF STRPOS(ObjectData_PTT.Name,'PAGE.RUNMODAL(PAGE::') > 0 THEN
+          ObjectData_PTT."Scope Name" := COPYSTR(ObjectData_PTT.Name,STRPOS(ObjectData_PTT.Name,'PAGE.RUNMODAL(PAGE::') + STRLEN('PAGE.RUNMODAL(PAGE::'));
+        IF ObjectData_PTT."Scope Name" = '' THEN BEGIN
+          ID_L := '';
+          IF STRPOS(ObjectData_PTT.Name,'PAGE.RUN(') > 0 THEN
+            ID_L := COPYSTR(ObjectData_PTT.Name,STRPOS(ObjectData_PTT.Name,'PAGE.RUN(') + STRLEN('PAGE.RUN('));
+          IF STRPOS(ObjectData_PTT.Name,'PAGE.RUNMODAL(') > 0 THEN
+            ID_L := COPYSTR(ObjectData_PTT.Name,STRPOS(ObjectData_PTT.Name,'PAGE.RUNMODAL(') + STRLEN('PAGE.RUNMODAL('));
+          IF STRPOS(ID_L,',') > 1 THEN
+            ID_L := COPYSTR(ID_L,1,STRPOS(ID_L,',') - 1);
+          IF STRPOS(ID_L,')') > 1 THEN
+            ID_L := COPYSTR(ID_L,1,STRPOS(ID_L,')') - 1);
+          IF EVALUATE(ObjectData_PTT."Scope Object ID",ID_L) THEN BEGIN
+            IF Object_LT.GET(Object_LT.Type::Page,'',ObjectData_PTT."Scope Object ID") THEN BEGIN
+              ObjectData_PTT."Scope Type"        := ObjectData_PTT."Scope Type"::Global;
+              ObjectData_PTT."Scope Object Type" := ObjectData_PTT."Scope Object Type"::Page;
+              ObjectData_PTT."Scope Name"        := Object_LT.Name;
+            END ELSE
+              ObjectData_PTT."Scope Object ID" := 0;
+          END ELSE
+            ObjectData_PTT."Scope Object ID" := 0;
+        END ELSE BEGIN
+          IF STRPOS(ObjectData_PTT."Scope Name",'"') > 1 THEN
+            ObjectData_PTT."Scope Name" := COPYSTR(ObjectData_PTT."Scope Name",1,STRPOS(ObjectData_PTT."Scope Name",'"') - 1);
+          IF STRPOS(ObjectData_PTT."Scope Name",',') > 1 THEN
+            ObjectData_PTT."Scope Name" := COPYSTR(ObjectData_PTT."Scope Name",1,STRPOS(ObjectData_PTT."Scope Name",',') - 1);
+          ObjectData_PTT."Scope Object ID"   := GetObjectID("Object Type"::Page,ObjectData_PTT."Scope Name");
+          ObjectData_PTT."Scope Type"        := ObjectData_PTT."Scope Type"::Global;
+          ObjectData_PTT."Scope Object Type" := ObjectData_PTT."Scope Object Type"::Page;
+        END;
+      END;
+      IF (ObjectData_PTT.Scope = 'CODEUNIT') AND (ObjectData_PTT."Scope Type" = ObjectData_PTT."Scope Type"::" ") THEN BEGIN
+        IF STRPOS(ObjectData_PTT.Name,'CODEUNIT.RUN(CODEUNIT::"') > 0 THEN
+          ObjectData_PTT."Scope Name" := COPYSTR(ObjectData_PTT.Name,STRPOS(ObjectData_PTT.Name,'CODEUNIT.RUN(CODEUNIT::"') + STRLEN('CODEUNIT.RUN(CODEUNIT::"'))
+        ELSE IF STRPOS(ObjectData_PTT.Name,'CODEUNIT.RUN(CODEUNIT::') > 0 THEN
+          ObjectData_PTT."Scope Name" := COPYSTR(ObjectData_PTT.Name,STRPOS(ObjectData_PTT.Name,'CODEUNIT.RUN(CODEUNIT::') + STRLEN('CODEUNIT.RUN(CODEUNIT::'));
+        IF ObjectData_PTT."Scope Name" = '' THEN BEGIN
+          ID_L := '';
+          IF STRPOS(ObjectData_PTT.Name,'CODEUNIT.RUN(') > 0 THEN
+            ID_L := COPYSTR(ObjectData_PTT.Name,STRPOS(ObjectData_PTT.Name,'CODEUNIT.RUN(') + STRLEN('CODEUNIT.RUN('));
+          IF STRPOS(ID_L,',') > 1 THEN
+            ID_L := COPYSTR(ID_L,1,STRPOS(ID_L,',') - 1);
+          IF STRPOS(ID_L,')') > 1 THEN
+            ID_L := COPYSTR(ID_L,1,STRPOS(ID_L,')') - 1);
+          IF EVALUATE(ObjectData_PTT."Scope Object ID",ID_L) THEN BEGIN
+            IF Object_LT.GET(Object_LT.Type::Codeunit,'',ObjectData_PTT."Scope Object ID") THEN BEGIN
+              ObjectData_PTT."Scope Type"        := ObjectData_PTT."Scope Type"::Global;
+              ObjectData_PTT."Scope Object Type" := ObjectData_PTT."Scope Object Type"::Codeunit;
+              ObjectData_PTT."Scope Name"        := Object_LT.Name;
+            END ELSE
+              ObjectData_PTT."Scope Object ID" := 0;
+          END ELSE
+            ObjectData_PTT."Scope Object ID" := 0;
+        END ELSE BEGIN
+          IF STRPOS(ObjectData_PTT."Scope Name",'"') > 1 THEN
+            ObjectData_PTT."Scope Name" := COPYSTR(ObjectData_PTT."Scope Name",1,STRPOS(ObjectData_PTT."Scope Name",'"') - 1);
+          IF STRPOS(ObjectData_PTT."Scope Name",',') > 1 THEN
+            ObjectData_PTT."Scope Name" := COPYSTR(ObjectData_PTT."Scope Name",1,STRPOS(ObjectData_PTT."Scope Name",',') - 1);
+          ObjectData_PTT."Scope Object ID"   := GetObjectID("Object Type"::Codeunit,ObjectData_PTT."Scope Name");
+          ObjectData_PTT."Scope Type"        := ObjectData_PTT."Scope Type"::Global;
+          ObjectData_PTT."Scope Object Type" := ObjectData_PTT."Scope Object Type"::Codeunit;
+        END;
+      END;
+      IF (ObjectData_PTT.Scope = 'REPORT') AND (ObjectData_PTT."Scope Type" = ObjectData_PTT."Scope Type"::" ") THEN BEGIN
+        IF STRPOS(ObjectData_PTT.Name,'REPORT.RUN(REPORT::"') > 0 THEN
+          ObjectData_PTT."Scope Name" := COPYSTR(ObjectData_PTT.Name,STRPOS(ObjectData_PTT.Name,'REPORT.RUN(REPORT::"') + STRLEN('REPORT.RUN(REPORT::"'))
+        ELSE IF STRPOS(ObjectData_PTT.Name,'REPORT.RUN(REPORT::') > 0 THEN
+          ObjectData_PTT."Scope Name" := COPYSTR(ObjectData_PTT.Name,STRPOS(ObjectData_PTT.Name,'REPORT.RUN(REPORT::') + STRLEN('REPORT.RUN(REPORT::'));
+        IF STRPOS(ObjectData_PTT.Name,'REPORT.RUNMODAL(REPORT::"') > 0 THEN
+          ObjectData_PTT."Scope Name" := COPYSTR(ObjectData_PTT.Name,STRPOS(ObjectData_PTT.Name,'REPORT.RUNMODAL(REPORT::"') + STRLEN('REPORT.RUNMODAL(REPORT::"'))
+        ELSE IF STRPOS(ObjectData_PTT.Name,'REPORT.RUNMODAL(REPORT::') > 0 THEN
+          ObjectData_PTT."Scope Name" := COPYSTR(ObjectData_PTT.Name,STRPOS(ObjectData_PTT.Name,'REPORT.RUNMODAL(REPORT::') + STRLEN('REPORT.RUNMODAL(REPORT::'));
+        IF ObjectData_PTT."Scope Name" = '' THEN BEGIN
+          ID_L := '';
+          IF STRPOS(ObjectData_PTT.Name,'REPORT.RUN(') > 0 THEN
+            ID_L := COPYSTR(ObjectData_PTT.Name,STRPOS(ObjectData_PTT.Name,'REPORT.RUN(') + STRLEN('REPORT.RUN('));
+          IF STRPOS(ObjectData_PTT.Name,'REPORT.RUNMODAL(') > 0 THEN
+            ID_L := COPYSTR(ObjectData_PTT.Name,STRPOS(ObjectData_PTT.Name,'REPORT.RUNMODAL(') + STRLEN('REPORT.RUNMODAL('));
+          IF STRPOS(ID_L,',') > 1 THEN
+            ID_L := COPYSTR(ID_L,1,STRPOS(ID_L,',') - 1);
+          IF STRPOS(ID_L,')') > 1 THEN
+            ID_L := COPYSTR(ID_L,1,STRPOS(ID_L,')') - 1);
+          IF EVALUATE(ObjectData_PTT."Scope Object ID",ID_L) THEN BEGIN
+            IF Object_LT.GET(Object_LT.Type::Report,'',ObjectData_PTT."Scope Object ID") THEN BEGIN
+              ObjectData_PTT."Scope Type"        := ObjectData_PTT."Scope Type"::Global;
+              ObjectData_PTT."Scope Object Type" := ObjectData_PTT."Scope Object Type"::Report;
+              ObjectData_PTT."Scope Name"        := Object_LT.Name;
+            END ELSE
+              ObjectData_PTT."Scope Object ID" := 0;
+          END ELSE
+            ObjectData_PTT."Scope Object ID" := 0;
+        END ELSE BEGIN
+          IF STRPOS(ObjectData_PTT."Scope Name",'"') > 1 THEN
+            ObjectData_PTT."Scope Name" := COPYSTR(ObjectData_PTT."Scope Name",1,STRPOS(ObjectData_PTT."Scope Name",'"') - 1);
+          IF STRPOS(ObjectData_PTT."Scope Name",',') > 1 THEN
+            ObjectData_PTT."Scope Name" := COPYSTR(ObjectData_PTT."Scope Name",1,STRPOS(ObjectData_PTT."Scope Name",',') - 1);
+          ObjectData_PTT."Scope Object ID"   := GetObjectID("Object Type"::Report,ObjectData_PTT."Scope Name");
+          ObjectData_PTT."Scope Type"        := ObjectData_PTT."Scope Type"::Global;
+          ObjectData_PTT."Scope Object Type" := ObjectData_PTT."Scope Object Type"::Report;
+        END;
+      END;
+
+      IF (ObjectData_PTT."Scope Name" = '') AND
+         (ObjectData_PTT.Scope <> '') AND
+         (ObjectData_PTT."Object Type" = ObjectData_PTT."Object Type"::Report) THEN BEGIN
+        DataItem_LTT.RESET;
+        DataItem_LTT.SETRANGE(Name,ObjectData_PTT.Scope);
+        IF DataItem_LTT.FINDFIRST THEN BEGIN
+          ObjectData_PTT."Scope Type"        := ObjectData_PTT."Scope Type"::DataItem;
+          ObjectData_PTT."Scope Object Type" := ObjectData_PTT."Scope Object Type"::Table;
+          ObjectData_PTT."Scope Object ID"   := DataItem_LTT."Scope Object ID";
+          ObjectData_PTT."Scope Name"        := GetObjectName(ObjectData_PTT."Scope Object Type",ObjectData_PTT."Scope Object ID");
+        END;
+      END;
+
+      IF (ObjectData_PTT."Scope Name" = '') AND
+         (ObjectData_PTT.Scope <> '') AND
+         (ObjectData_PTT."Object Type" = ObjectData_PTT."Object Type"::XMLport) THEN BEGIN
+        DataItem_LTT.RESET;
+        DataItem_LTT.SETRANGE(Name,ObjectData_PTT.Scope);
+        IF DataItem_LTT.FINDFIRST THEN BEGIN
+          ObjectData_PTT."Scope Type"        := ObjectData_PTT."Scope Type"::DataItem;
+          ObjectData_PTT."Scope Object Type" := ObjectData_PTT."Scope Object Type"::XMLport;
+          ObjectData_PTT."Scope Object ID"   := DataItem_LTT."Scope Object ID";
+          ObjectData_PTT."Scope Name"        := GetObjectName(ObjectData_PTT."Scope Object Type",ObjectData_PTT."Scope Object ID");
+        END;
+      END;
+    END;
+
+    PROCEDURE GetObjectID@72304(ThisObjectType@1117300000 : Integer;ThisObjectName@1117300001 : Text) : Integer;
+    VAR
+      Object_LT@1117300002 : Record 2000000001;
+    BEGIN
+      CASE UPPERCASE(ThisObjectName) OF
+        'OBJECT'              : EXIT(2000000001);
+        'DATE'                : EXIT(2000000007);
+        'SESSION'             : EXIT(2000000009);
+        'DRIVE'               : EXIT(2000000020);
+        'FILE'                : EXIT(2000000022);
+        'MONITOR'             : EXIT(2000000024);
+        'INTEGER'             : EXIT(2000000026);
+        'TABLE INFORMATION'   : EXIT(2000000028);
+        'SYSTEM OBJECT'       : EXIT(2000000029);
+        'ALLOBJ'              : EXIT(2000000038);
+        'PRINTER'             : EXIT(2000000039);
+        'LICENSE INFORMATION' : EXIT(2000000040);
+        'FIELD'               : EXIT(2000000041);
+        'OLE CONTROL'         : EXIT(2000000042);
+        'LICENSE PERMISSION'  : EXIT(2000000043);
+        'PERMISSION RANGE'    : EXIT(2000000044);
+        'WINDOWS LANGUAGE'    : EXIT(2000000045);
+        'AUTOMATION SERVER'   : EXIT(2000000046);
+        'SERVER'              : EXIT(2000000047);
+        'DATABASE'            : EXIT(2000000048);
+        'CODE COVERAGE'       : EXIT(2000000049);
+        'SID - ACCOUNT ID'    : EXIT(2000000055);
+        'ALLOBJWITHCAPTION'   : EXIT(2000000058);
+        'KEY'                 : EXIT(2000000063);
+        'ERROR LIST'          : EXIT(2000000070);
+      END;
+
+      Object_LT.SETRANGE(Type          ,ThisObjectType);
+      Object_LT.SETRANGE("Company Name",'');
+      Object_LT.SETRANGE(Name          ,ThisObjectName);
+      IF NOT Object_LT.FINDFIRST THEN
+        CLEAR(Object_LT);
+      EXIT(Object_LT.ID);
+    END;
+
+    PROCEDURE GetObjectName@1117300009(ThisObjectType@1117300000 : Integer;ThisObjectID@1117300001 : Integer) : Text;
+    VAR
+      Object_LT@1117300002 : Record 2000000001;
+    BEGIN
+      IF NOT Object_LT.GET(ThisObjectType,'',ThisObjectID) THEN
+        CLEAR(Object_LT);
+      EXIT(Object_LT.Name);
+    END;
+
+    PROCEDURE BuildSearchPhrase@1117300010(Input_P@1117300000 : Text) Result : Text;
+    VAR
+      Loop_L@72300 : Integer;
+      TempText_L@72301 : Text;
+      RemText_L@72302 : Text;
+    BEGIN
+      Result := StrReplace(Input_P,' ','_');
+      Result := StrReplace(Result ,'"','_');
+
+      IF Result <> '' THEN BEGIN
+        IF (STRPOS(Result,'0') > 0) OR
+           (STRPOS(Result,'1') > 0) OR
+           (STRPOS(Result,'2') > 0) OR
+           (STRPOS(Result,'3') > 0) OR
+           (STRPOS(Result,'4') > 0) OR
+           (STRPOS(Result,'5') > 0) OR
+           (STRPOS(Result,'6') > 0) OR
+           (STRPOS(Result,'7') > 0) OR
+           (STRPOS(Result,'8') > 0) OR
+           (STRPOS(Result,'9') > 0) THEN BEGIN
+          IF FORMAT(Result[1]) IN ['0','1','2','3','4','5','6','7','8','9'] THEN BEGIN
+            RemText_L := Result;
+            FOR Loop_L := 1 TO STRLEN(Result) DO BEGIN
+              CASE FORMAT(Result[Loop_L]) OF
+                '0' : TempText_L := TempText_L + 'a48';
+                '1' : TempText_L := TempText_L + 'a49';
+                '2' : TempText_L := TempText_L + 'a50';
+                '3' : TempText_L := TempText_L + 'a51';
+                '4' : TempText_L := TempText_L + 'a52';
+                '5' : TempText_L := TempText_L + 'a53';
+                '6' : TempText_L := TempText_L + 'a54';
+                '7' : TempText_L := TempText_L + 'a55';
+                '8' : TempText_L := TempText_L + 'a56';
+                '9' : TempText_L := TempText_L + 'a57';
+              ELSE
+                TempText_L := TempText_L + FORMAT(Result[Loop_L]);
+              END;
+              RemText_L := COPYSTR(RemText_L,2);
+              IF Loop_L < STRLEN(Result) THEN
+                IF NOT (FORMAT(Result[Loop_L + 1]) IN ['0','1','2','3','4','5','6','7','8','9']) THEN
+                  Loop_L := STRLEN(Result) + 1;
+            END;
+            Result := TempText_L + RemText_L;
+          END;
+        END;
+      END;
+
+      Result := StrReplace(Result,'!','a33');
+      Result := StrReplace(Result,'#','a35');
+      Result := StrReplace(Result,'$','a36');
+      Result := StrReplace(Result,'%','a37');
+      Result := StrReplace(Result,'&','a38');
+      Result := StrReplace(Result,'''','a39');
+      Result := StrReplace(Result,'(','a40');
+      Result := StrReplace(Result,')','a41');
+      Result := StrReplace(Result,'*','a42');
+      Result := StrReplace(Result,'+','a43');
+      Result := StrReplace(Result,',','a44');
+      Result := StrReplace(Result,'-','a45');
+      Result := StrReplace(Result,'.','a46');
+      Result := StrReplace(Result,'/','a47');
+      Result := StrReplace(Result,':','a58');
+      Result := StrReplace(Result,';','a59');
+      Result := StrReplace(Result,'<','a60');
+      Result := StrReplace(Result,'=','a61');
+      Result := StrReplace(Result,'>','a62');
+      Result := StrReplace(Result,'?','a63');
+      Result := StrReplace(Result,'@','a64');
+      Result := StrReplace(Result,'[','a91');
+      Result := StrReplace(Result,']','a93');
+      Result := StrReplace(Result,'^','a94');
+      Result := StrReplace(Result,'{','a123');
+      Result := StrReplace(Result,'|','a124');
+      Result := StrReplace(Result,'}','a125');
+      Result := StrReplace(Result,'~','a126');
+      Result := StrReplace(Result,'ü','a129');
+      Result := StrReplace(Result,'ä','a132');
+      Result := StrReplace(Result,'Ä','a142');
+      Result := StrReplace(Result,'ö','a148');
+      Result := StrReplace(Result,'Ö','a153');
+      Result := StrReplace(Result,'Ü','a154');
+      Result := StrReplace(Result,'░','a176');  // Euro
+      Result := StrReplace(Result,'ß','a225');
+      Result := StrReplace(Result,'∩','a239');
+      Result := StrReplace(Result,'⌡','a245');
+      Result := StrReplace(Result,'ⁿ','a252');
+      Result := StrReplace(Result,'²','a253');
+
+      // hier weitere einfügen
+    END;
+
+    PROCEDURE StrRscan@1117300004(Input_P@1117300000 : Text;What_P@1117300001 : Text) Return : Integer;
+    BEGIN
+      IF STRPOS(Input_P,What_P) = 0 THEN
+        EXIT(0);
+      FOR Return:=STRLEN(Input_P) DOWNTO 1 DO
+        IF FORMAT(Input_P[Return])=What_P THEN
+          EXIT(Return);
+    END;
+
+    PROCEDURE StrReplace@1117300005(Text_P@1117300000 : Text;Replace_P@1117300002 : Text;With_P@1117300001 : Text) : Text;
+    VAR
+      Loop_L@72300 : Integer;
+      TempText_L@72301 : Text;
+    BEGIN
+      IF STRPOS(Text_P,Replace_P) = 0 THEN
+        EXIT(Text_P);
+
+      IF Replace_P = With_P THEN
+        EXIT(Text_P);
+
+      IF STRPOS(With_P,Replace_P) = 0 THEN BEGIN
+        WHILE STRPOS(Text_P,Replace_P) > 0 DO
+          Text_P := COPYSTR(Text_P,1,STRPOS(Text_P,Replace_P)-1) + With_P +
+                    COPYSTR(Text_P,STRPOS(Text_P,Replace_P) + STRLEN(Replace_P));
+      END ELSE BEGIN      // verhindern von Endlosschleifen wenn Suchtext auch im Ersetzungstext vorkommt
+        IF STRLEN(Replace_P) > 1 THEN
+          EXIT(Text_P);   // wir können erst mal nur einzelne Zeichen ersetzen die im neuen Text auch vorkommen
+
+        FOR Loop_L := 1 TO STRLEN(Text_P) DO BEGIN
+          IF FORMAT(Text_P[Loop_L]) = Replace_P THEN
+            TempText_L := TempText_L + With_P
+          ELSE
+            TempText_L := TempText_L + FORMAT(Text_P[Loop_L]);
+        END;
+
+      END;
+
+      EXIT(Text_P);
+    END;
+
+    LOCAL PROCEDURE StrReplaceFirst@72302(Text_P@72302 : Text;Replace_P@72301 : Text;With_P@72300 : Text) : Text;
+    BEGIN
+      EXIT(COPYSTR(Text_P,1,STRPOS(Text_P,Replace_P)-1) + With_P +
+           COPYSTR(Text_P,STRPOS(Text_P,Replace_P) + STRLEN(Replace_P)));
+    END;
+
+    PROCEDURE GetInt@1117300018(Input@1117300000 : Text[12]) : Decimal;
+    VAR
+      TestInteger@1117300003 : Integer;
+      TestDecimals@1117300004 : Integer;
+    BEGIN
+      Input := CONVERTSTR(Input,'+','0');
+      Input := DELCHR(Input,'=',' ');
+      IF Input = '' THEN
+        EXIT(0);
+      IF STRPOS(Input,',') > 0 THEN
+        Input := COPYSTR(Input,1,STRPOS(Input,',')-1);
+      EVALUATE(TestInteger,Input);
+      EXIT(TestInteger);
+    END;
+
+    LOCAL PROCEDURE GetSystemTableName@72300(VAR ObjectData_PTT@72300 : TEMPORARY Record 99702;SearchId_P@72301 : Integer);
+    BEGIN
+      CASE ObjectData_PTT."Scope Object ID" OF
+        2000000001 : ObjectData_PTT."Scope Name" := 'Object';
+        2000000007 : ObjectData_PTT."Scope Name" := 'DATE';
+        2000000009 : ObjectData_PTT."Scope Name" := 'SESSION';
+        2000000020 : ObjectData_PTT."Scope Name" := 'DRIVE';
+        2000000022 : ObjectData_PTT."Scope Name" := 'FILE';
+        2000000024 : ObjectData_PTT."Scope Name" := 'MONITOR';
+        2000000026 : ObjectData_PTT."Scope Name" := 'Integer';
+        2000000028 : ObjectData_PTT."Scope Name" := 'TABLE INFORMATION';
+        2000000029 : ObjectData_PTT."Scope Name" := 'SYSTEM OBJECT';
+        2000000038 : ObjectData_PTT."Scope Name" := 'ALLOBJ';
+        2000000039 : ObjectData_PTT."Scope Name" := 'PRINTER';
+        2000000040 : ObjectData_PTT."Scope Name" := 'LICENSE INFORMATION';
+        2000000041 : ObjectData_PTT."Scope Name" := 'FIELD';
+        2000000042 : ObjectData_PTT."Scope Name" := 'OLE CONTROL';
+        2000000043 : ObjectData_PTT."Scope Name" := 'LICENSE PERMISSION';
+        2000000044 : ObjectData_PTT."Scope Name" := 'PERMISSION RANGE';
+        2000000045 : ObjectData_PTT."Scope Name" := 'WINDOWS LANGUAGE';
+        2000000046 : ObjectData_PTT."Scope Name" := 'AUTOMATION SERVER';
+        2000000047 : ObjectData_PTT."Scope Name" := 'SERVER';
+        2000000048 : ObjectData_PTT."Scope Name" := 'DATABASE';
+        2000000049 : ObjectData_PTT."Scope Name" := 'CODE COVERAGE';
+        2000000055 : ObjectData_PTT."Scope Name" := 'SID - ACCOUNT ID';
+        2000000058 : ObjectData_PTT."Scope Name" := 'ALLOBJWITHCAPTION';
+        2000000063 : ObjectData_PTT."Scope Name" := 'KEY';
+        2000000070 : ObjectData_PTT."Scope Name" := 'ERROR LIST';
+        // hier weitere Systemtabellen einfügen
+      END;
+    END;
+
+    PROCEDURE GetPageRecID@1117300012(ObjectMetadata_PT@1117300000 : Record 2000000071) Return : Integer;
+    VAR
+      XML_L@1117300001 : DotNet "'System.Xml, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Xml.XmlDocument";
+      Node_L@1117300004 : DotNet "'System.Xml, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Xml.XmlNode";
+      Stream_L@1117300003 : InStream;
+      XMLDOMMgt_LC@1117300002 : Codeunit 6224;
+      ID_L@1117300005 : Text;
+      XMLNameTable@62301 : DotNet "'System.Xml, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Xml.XmlNameTable";
+    BEGIN
+      CLEAR(Stream_L);
+      CLEAR(XML_L);
+      ObjectMetadata_PT.CALCFIELDS(Metadata);
+      ObjectMetadata_PT.Metadata.CREATEINSTREAM(Stream_L);
+
+      XML_L := XML_L.XmlDocument;
+      XML_L.Load(Stream_L);
+      XMLNameTable := XML_L.NameTable;
+
+      IF FindNodeNs(XML_L,'/a:PageDefinition/a:Properties/a:SourceObject',Node_L,XMLNameTable) THEN BEGIN
+        GetAttribute(Node_L,'SourceTable',ID_L);
+        IF ID_L <> '' THEN
+          EVALUATE(Return,ID_L);
+      END;
+    END;
+
+    PROCEDURE FindNodeNs@3(XMLRootNode@1000 : DotNet "'System.Xml, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Xml.XmlNode";NodePath@1001 : Text[250];VAR FoundXMLNode@1002 : DotNet "'System.Xml, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Xml.XmlNode";VAR XMLNameTable@62301 : DotNet "'System.Xml, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Xml.XmlNameTable") : Boolean;
+    VAR
+      XMLNaMgr@62300 : DotNet "'System.Xml, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Xml.XmlNamespaceManager";
+    BEGIN
+      IF ISNULL(XMLRootNode) THEN
+        EXIT(FALSE);
+
+      XMLNaMgr := XMLNaMgr.XmlNamespaceManager(XMLNameTable);
+      XMLNaMgr.AddNamespace('a','urn:schemas-microsoft-com:dynamics:NAV:MetaObjects');
+      XMLNaMgr.AddNamespace('xsi','http://www.w3.org/2001/XMLSchema-instance');
+      XMLNaMgr.AddNamespace('xsd','http://www.w3.org/2001/XMLSchema');
+
+      FoundXMLNode := XMLRootNode.SelectSingleNode(NodePath,XMLNaMgr);
+
+      IF ISNULL(FoundXMLNode) THEN
+        EXIT(FALSE);
+
+      EXIT(TRUE);
+    END;
+
+    PROCEDURE GetAttribute@1117300020(VAR Node_L@1117300000 : DotNet "'System.Xml, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Xml.XmlNode";AttName_P@1117300001 : Text;VAR AttValue_P@1117300002 : Text) : Boolean;
+    VAR
+      Att_L@1117300003 : DotNet "'System.Xml, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Xml.XmlAttribute";
+    BEGIN
+      AttValue_P := '';
+      Att_L := Node_L.SelectSingleNode(STRSUBSTNO('@%1',AttName_P));
+      IF ISNULL(Att_L) THEN
+        EXIT(FALSE);
+      AttValue_P := Att_L.Value;
+      EXIT(TRUE);
+    END;
+
+    PROCEDURE CheckScopeByFunction@1117300017(VAR ObjectData_PTT@1117300000 : TEMPORARY Record 99702;Input_P@1117300001 : Text;Searchtext_P@1117300003 : Text;CheckFunktion_P@1117300002 : Text);
+    BEGIN
+      IF ObjectData_PTT.Scope <> '' THEN
+        EXIT;
+      IF Searchtext_P = CheckFunktion_P THEN
+        EXIT;
+      IF STRPOS(Input_P,Searchtext_P)-STRLEN(CheckFunktion_P) <= 0 THEN
+        EXIT;
+      IF STRPOS(Input_P,CheckFunktion_P) > 0 THEN BEGIN
+        IF COPYSTR(Input_P,STRPOS(Input_P,Searchtext_P)-STRLEN(CheckFunktion_P),STRLEN(CheckFunktion_P)) = CheckFunktion_P THEN BEGIN
+          IF Input_P[STRPOS(Input_P,Searchtext_P)-STRLEN(CheckFunktion_P)-1] = '.' THEN
+            ObjectData_PTT.Scope := StrCut(StrTruncLeft(COPYSTR(Input_P,1,STRPOS(Input_P,Searchtext_P)-STRLEN(CheckFunktion_P)-2)));
+          IF ((STRPOS(Input_P,Searchtext_P)-1) > 0) AND ((STRPOS(Input_P,Searchtext_P)-STRLEN(CheckFunktion_P)-2) > 0) THEN
+            IF (Input_P[STRPOS(Input_P,Searchtext_P)-1] = '"') AND (Input_P[STRPOS(Input_P,Searchtext_P)-STRLEN(CheckFunktion_P)-2] = '.') THEN
+              ObjectData_PTT.Scope := StrCut(StrTruncLeft(COPYSTR(Input_P,1,STRPOS(Input_P,Searchtext_P)-STRLEN(CheckFunktion_P)-3)));
+          IF ObjectData_PTT.Scope = '' THEN
+            ObjectData_PTT.Scope := '<Rec>';
+        END ELSE BEGIN
+          Searchtext_P := '"' + Searchtext_P + '"';
+          IF Searchtext_P = CheckFunktion_P THEN
+            EXIT;
+          IF STRPOS(Input_P,Searchtext_P)-STRLEN(CheckFunktion_P) <= 0 THEN
+            EXIT;
+          IF COPYSTR(Input_P,STRPOS(Input_P,Searchtext_P)-STRLEN(CheckFunktion_P),STRLEN(CheckFunktion_P)) = CheckFunktion_P THEN BEGIN
+            IF Input_P[STRPOS(Input_P,Searchtext_P)-STRLEN(CheckFunktion_P)-1] = '.' THEN
+              ObjectData_PTT.Scope := StrCut(StrTruncLeft(COPYSTR(Input_P,1,STRPOS(Input_P,Searchtext_P)-STRLEN(CheckFunktion_P)-2)));
+            IF ((STRPOS(Input_P,Searchtext_P)-1) > 0) AND ((STRPOS(Input_P,Searchtext_P)-STRLEN(CheckFunktion_P)-2) > 0) THEN
+              IF (Input_P[STRPOS(Input_P,Searchtext_P)-1] = '"') AND (Input_P[STRPOS(Input_P,Searchtext_P)-STRLEN(CheckFunktion_P)-2] = '.') THEN
+                ObjectData_PTT.Scope := StrCut(StrTruncLeft(COPYSTR(Input_P,1,STRPOS(Input_P,Searchtext_P)-STRLEN(CheckFunktion_P)-3)));
+            IF ObjectData_PTT.Scope = '' THEN
+              ObjectData_PTT.Scope := '<Rec>';
+          END;
+        END;
+      END;
+    END;
+
+    PROCEDURE StrCut@1117300003(Input_P@1117300000 : Text) : Text;
+    BEGIN
+      IF Input_P = '' THEN
+        EXIT('');
+      IF Input_P[STRLEN(Input_P)] = '"' THEN BEGIN
+        IF Input_P = '"' THEN
+          EXIT('');
+        Input_P := COPYSTR(Input_P,StrRscan(COPYSTR(Input_P,1,STRLEN(Input_P)-1),'"'))
+      END ELSE
+        Input_P := COPYSTR(Input_P,StrRscan(Input_P,' ')+1);
+      IF COPYSTR(Input_P,1,2) = '//' THEN
+        Input_P := COPYSTR(Input_P,3);
+      IF StrRscan(Input_P,',') > 0 THEN
+        Input_P := COPYSTR(Input_P,StrRscan(Input_P,',')+1);
+      IF StrRscan(Input_P,'(') > 0 THEN
+        Input_P := COPYSTR(Input_P,StrRscan(Input_P,'(')+1);
+      IF StrRscan(Input_P,'=') > 0 THEN
+        Input_P := COPYSTR(Input_P,StrRscan(Input_P,'=')+1);
+      IF StrRscan(Input_P,'[') > 0 THEN BEGIN
+        IF StrRscan(Input_P,']') > 0 THEN BEGIN
+          IF StrRscan(Input_P,'[') > StrRscan(Input_P,']') THEN
+            Input_P := COPYSTR(Input_P,StrRscan(Input_P,'[')+1);
+        END ELSE
+          Input_P := COPYSTR(Input_P,StrRscan(Input_P,'[')+1);
+      END;
+      IF COPYSTR(Input_P,1,1) = '-' THEN
+        Input_P := COPYSTR(Input_P,2);
+      EXIT(Input_P);
+    END;
+
+    PROCEDURE StrTruncLeft@1117300001(Input_P@1117300000 : Text) : Text;
+    BEGIN
+      IF Input_P = '' THEN
+        EXIT('');
+      WHILE Input_P[1] = ' ' DO BEGIN
+        Input_P := COPYSTR(Input_P,2);
+        IF Input_P IN ['',' '] THEN
+          EXIT('');
+      END;
+      EXIT(Input_P);
+    END;
+
+    PROCEDURE StrCharCount@1117300011(Input_P@1117300000 : Text;What_P@1117300001 : Text) Return : Integer;
+    VAR
+      I_L@1117300002 : Integer;
+    BEGIN
+      IF STRPOS(Input_P,What_P) = 0 THEN
+        EXIT(0);
+      FOR I_L:=1 TO STRLEN(Input_P) DO
+        IF FORMAT(Input_P[I_L])=What_P THEN
+          Return += 1;
+    END;
+
+    PROCEDURE CheckWholeWord@1117300008(Input_P@1117300000 : Text;SearchText_P@1117300001 : Text) : Boolean;
+    VAR
+      Test_L@1117300002 : Text;
+    BEGIN
+      IF (Input_P = '') OR (SearchText_P = '') THEN
+        EXIT(FALSE);
+
+      IF STRPOS(Input_P,SearchText_P) > 2 THEN
+        IF (Input_P[STRPOS(Input_P,SearchText_P)-1] = ':') AND (Input_P[STRPOS(Input_P,SearchText_P)-2] = ':') THEN
+          EXIT(FALSE);
+
+      IF STRPOS(Input_P,SearchText_P) > 1 THEN BEGIN
+        IF NOT (Input_P[STRPOS(Input_P,SearchText_P)-1] IN [' ',',','"','(','-','=',':',';','[','.','/','*','+','>','<']) THEN
+          EXIT(FALSE);
+        IF Input_P[STRPOS(Input_P,SearchText_P)-1] = '"' THEN BEGIN
+          Test_L := COPYSTR(Input_P,STRPOS(Input_P,SearchText_P));
+          IF STRPOS(Test_L,'"') > 0 THEN BEGIN
+            Test_L := COPYSTR(Test_L,1,STRPOS(Test_L,'"')-1);
+            IF Test_L <> SearchText_P THEN
+              EXIT(FALSE);
+          END;
+        END;
+      END;
+
+      IF STRLEN(Input_P) > (STRPOS(Input_P,SearchText_P) + STRLEN(SearchText_P)) THEN BEGIN
+        IF NOT (Input_P[STRPOS(Input_P,SearchText_P)+STRLEN(SearchText_P)] IN [' ',',','"',')','(','-','=',':',';',']','.','/','*','+','>','<']) THEN
+          EXIT(FALSE);
+        IF Input_P[STRPOS(Input_P,SearchText_P)+STRLEN(SearchText_P)] = '"' THEN BEGIN
+          Test_L := COPYSTR(Input_P,1,STRPOS(Input_P,SearchText_P)+STRLEN(SearchText_P)-1);
+          IF STRPOS(Test_L,'"') > 0 THEN BEGIN
+            Test_L := COPYSTR(Test_L,StrRscan(COPYSTR(Test_L,1,STRLEN(Test_L)-STRLEN(SearchText_P)),'"')+1);
+            IF Test_L <> SearchText_P THEN
+              EXIT(FALSE);
+          END;
+        END;
+      END;
+
+      IF STRPOS(Input_P,'"') > 0 THEN BEGIN
+        IF (NOT IsEven(StrCharCount(COPYSTR(Input_P,1,STRPOS(Input_P,SearchText_P)-1),'"'))) AND
+           (NOT IsEven(StrCharCount(COPYSTR(Input_P,STRPOS(Input_P,SearchText_P) + STRLEN(SearchText_P)),'"'))) THEN BEGIN
+          Test_L := COPYSTR(Input_P,StrRscan(COPYSTR(Input_P,1,STRPOS(Input_P,SearchText_P)-1),'"')+1);
+          Test_L := COPYSTR(Test_L,1,STRPOS(Test_L,'"')-1);
+          IF Test_L <> SearchText_P THEN
+            EXIT(FALSE);
+        END;
+      END;
+
+      EXIT(TRUE);
+    END;
+
+    PROCEDURE IsEven@1117300015(Input_P@1117300000 : Integer) : Boolean;
+    BEGIN
+      EXIT((Input_P MOD 2) = 0);
+    END;
+
+    PROCEDURE GetDataItemRecID@1117300016(ObjectMetadata_PT@1117300000 : Record 2000000071;DataItemName_P@1117300006 : Text) Return : Integer;
+    VAR
+      XML_L@1117300001 : DotNet "'System.Xml, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Xml.XmlDocument";
+      NodeList_L@1117300007 : DotNet "'System.Xml, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Xml.XmlNodeList";
+      Node_L@1117300004 : DotNet "'System.Xml, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Xml.XmlNode";
+      Stream_L@1117300003 : InStream;
+      XMLDOMMgt_LC@1117300002 : Codeunit 6224;
+      ID_L@1117300005 : Text;
+      I_L@1117300008 : Integer;
+    BEGIN
+      CLEAR(Stream_L);
+      CLEAR(XML_L);
+      ObjectMetadata_PT.CALCFIELDS(Metadata);
+      ObjectMetadata_PT.Metadata.CREATEINSTREAM(Stream_L);
+      XML_L := XML_L.XmlDocument;
+      XML_L.Load(Stream_L);
+      IF XMLDOMMgt_LC.FindNodes(XML_L,'/Report/DataItem[@DataItemVarName=''' + DataItemName_P + ''']',NodeList_L) THEN
+        FOR I_L := 1 TO NodeList_L.Count DO BEGIN
+          Node_L := NodeList_L.Item(I_L-1);
+          IF GetAttribute(Node_L,'DataItemTable',ID_L) THEN BEGIN
+            EVALUATE(Return,ID_L);
+            EXIT;
+          END;
+        END;
+    END;
+
+    PROCEDURE GetRequestPageRecID@1117300014(ObjectMetadata_PT@1117300000 : Record 2000000071) Return : Integer;
+    VAR
+      XML_L@1117300001 : DotNet "'System.Xml, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Xml.XmlDocument";
+      Node_L@1117300004 : DotNet "'System.Xml, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Xml.XmlNode";
+      Stream_L@1117300003 : InStream;
+      XMLDOMMgt_LC@1117300002 : Codeunit 6224;
+      ID_L@1117300005 : Text;
+    BEGIN
+      CLEAR(Stream_L);
+      CLEAR(XML_L);
+      ObjectMetadata_PT.CALCFIELDS(Metadata);
+      ObjectMetadata_PT.Metadata.CREATEINSTREAM(Stream_L);
+      XML_L := XML_L.XmlDocument;
+      XML_L.Load(Stream_L);
+      IF XMLDOMMgt_LC.FindNode(XML_L,'/Report/RequestPage/PageDefinition/Properties/SourceObject',Node_L) THEN BEGIN
+        GetAttribute(Node_L,'SourceTable',ID_L);
+        EVALUATE(Return,ID_L);
+      END;
+    END;
+
+    PROCEDURE ShowCode@1117300006();
+    VAR
+      ObjectMetadata_LT@1117300005 : Record 2000000071;
+      ObjectData_LTT@1117300004 : TEMPORARY Record 99702;
+      InStream_L@62302 : InStream;
+      Input_L@1117300002 : Text;
+      i_L@1117300001 : Integer;
+      On_L@1117300000 : Boolean;
+      StreamRead@62300 : DotNet "'mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.IO.StreamReader";
+      Enc@62301 : DotNet "'mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Text.Encoding";
+    BEGIN
+      IF NOT (Type IN [Type::Trigger,Type::Code,Type::Parameter,Type::Variable,Type::"Function"]) THEN
+        EXIT;
+
+      ObjectMetadata_LT.GET("Object Type","Object ID");
+      ObjectMetadata_LT.CALCFIELDS("User AL Code");
+      IF ObjectMetadata_LT."User AL Code".HASVALUE THEN BEGIN
+        On_L := FALSE;
+        CLEAR(InStream_L);
+        ObjectMetadata_LT."User AL Code".CREATEINSTREAM(InStream_L);
+
+        StreamRead := StreamRead.StreamReader(InStream_L,Enc.UTF8);
+        WHILE NOT StreamRead.EndOfStream DO BEGIN
+          Input_L := StreamRead.ReadLine();
+          IF (STRLEN(Input_L) > 0) AND (Input_L[1] <> ' ') THEN BEGIN
+            CASE Type OF
+              Type::Trigger    : On_L := Input_L = Name;
+              Type::"Function" : On_L := Input_L = Name;
+              Type::Code       : On_L := Input_L = Area;
+              Type::Parameter  : On_L := Input_L = "Area Name";
+              Type::Variable   : On_L := STRPOS(Input_L,"Area Name" + '(') = 1;
+            ELSE
+              On_L := FALSE;
+            END;
+          END;
+          IF On_L THEN BEGIN
+            i_L += 1;
+            ObjectData_LTT.INIT;
+            ObjectData_LTT."Object Type" := "Object Type";
+            ObjectData_LTT."Object ID"   := "Object ID";
+            ObjectData_LTT.Type          := ObjectData_LTT.Type::Code;
+            ObjectData_LTT.ID            := i_L;
+            ObjectData_LTT.Name          := COPYSTR(Input_L,1,250);
+            CASE Type OF
+              Type::Trigger    : ObjectData_LTT.Area := COPYSTR(Name,1,STRPOS(Name,'(')-1);
+              Type::"Function" : ObjectData_LTT.Area := COPYSTR(Name,1,STRPOS(Name,'(')-1);
+              Type::Code       : ObjectData_LTT.Area := Area;
+              Type::Variable   : ObjectData_LTT.Area := "Area Name";
+            END;
+            IF ObjectData_LTT.Name IN [Name,"Area Name"] THEN
+              ObjectData_LTT.LineStyle := 'Strong';
+            IF ObjectData_LTT.Area = ObjectData_LTT.Name THEN
+              ObjectData_LTT.LineStyle := 'Strong';
+            IF Type = Type::Variable THEN
+              IF STRPOS(ObjectData_LTT.Name,"Area Name" + '(') = 1 THEN
+                ObjectData_LTT.LineStyle := 'Strong';
+            ObjectData_LTT.INSERT;
+          END;
+        END;
+      END;
+      IF ObjectData_LTT.FINDFIRST THEN;
+      PAGE.RUN(99707,ObjectData_LTT);
+    END;
+
+    PROCEDURE GetPushActionTargetID@63018(ObjectMetadata_PT@1117300000 : Record 2000000071;SearchId_P@63001 : Integer;VAR ObjectData_PTT@63002 : TEMPORARY Record 99702;VAR ParameterId_P@63006 : Integer);
+    VAR
+      XML_L@1117300001 : DotNet "'System.Xml, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Xml.XmlDocument";
+      Node_L@1117300004 : DotNet "'System.Xml, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Xml.XmlNode";
+      NodeList_L@63004 : DotNet "'System.Xml, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Xml.XmlNodeList";
+      Stream_L@1117300003 : InStream;
+      XMLDOMMgt_LC@1117300002 : Codeunit 6224;
+      ID_L@1117300005 : Text;
+      XMLNameTable@62301 : DotNet "'System.Xml, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Xml.XmlNameTable";
+      i_L@63005 : Integer;
+    BEGIN
+      CLEAR(Stream_L);
+      CLEAR(XML_L);
+      ObjectMetadata_PT.CALCFIELDS(Metadata);
+      ObjectMetadata_PT.Metadata.CREATEINSTREAM(Stream_L);
+
+      XML_L := XML_L.XmlDocument;
+      XML_L.Load(Stream_L);
+      XMLNameTable := XML_L.NameTable;
+
+      IF FindNodeListNs(XML_L,
+                        '/a:PageDefinition/a:ActionContainers/a:Actions[@PushAction=''RunObject''][@RunObjectType=''Page''][@TargetID='''+FORMAT(SearchId_P)+''']',
+                        NodeList_L,XMLNameTable,TRUE) THEN BEGIN
+        FOR i_L := 1 TO NodeList_L.Count DO BEGIN
+          Node_L := NodeList_L.Item(i_L - 1);
+          ParameterId_P += 1;
+          GetAttribute(Node_L,'CaptionML',ID_L);
+          ObjectData_PTT.INIT;
+          ObjectData_PTT."Object Type" := ObjectMetadata_PT."Object Type";
+          ObjectData_PTT."Object ID"   := ObjectMetadata_PT."Object ID";
+          ObjectData_PTT.Type          := ObjectData_PTT.Type::Property;
+          ObjectData_PTT.ID            := ParameterId_P;
+          ObjectData_PTT.Name          := 'TargetID';
+          ObjectData_PTT.Area          := 'PushAction';
+          ObjectData_PTT."Area Name"   := ID_L;
+          ObjectData_PTT.INSERT;
+        END;
+      END;
+    END;
+
+    PROCEDURE GetCardFormID@63044(ObjectMetadata_PT@1117300000 : Record 2000000071;SearchId_P@63001 : Integer;VAR ObjectData_PTT@63002 : TEMPORARY Record 99702;VAR ParameterId_P@63006 : Integer;SearchObjectName_P@72300 : Text);
+    VAR
+      XML_L@1117300001 : DotNet "'System.Xml, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Xml.XmlDocument";
+      Node_L@1117300004 : DotNet "'System.Xml, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Xml.XmlNode";
+      Stream_L@1117300003 : InStream;
+      XMLDOMMgt_LC@1117300002 : Codeunit 6224;
+      ID_L@1117300005 : Text;
+      XMLNameTable@62301 : DotNet "'System.Xml, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Xml.XmlNameTable";
+    BEGIN
+      CLEAR(Stream_L);
+      CLEAR(XML_L);
+      ObjectMetadata_PT.CALCFIELDS(Metadata);
+      ObjectMetadata_PT.Metadata.CREATEINSTREAM(Stream_L);
+
+      XML_L := XML_L.XmlDocument;
+      XML_L.Load(Stream_L);
+      XMLNameTable := XML_L.NameTable;
+
+      IF FindNodeNs(XML_L,'/a:PageDefinition/a:Properties[@CardFormID='''+FORMAT(SearchId_P)+''']',Node_L,XMLNameTable) THEN BEGIN
+        ParameterId_P += 1;
+        ObjectData_PTT.INIT;
+        ObjectData_PTT."Object Type" := ObjectMetadata_PT."Object Type";
+        ObjectData_PTT."Object ID"   := ObjectMetadata_PT."Object ID";
+        ObjectData_PTT.Type          := ObjectData_PTT.Type::Property;
+        ObjectData_PTT.ID            := ParameterId_P;
+        ObjectData_PTT.Name          := 'CardFormID';
+        ObjectData_PTT.Area          := '';
+        ObjectData_PTT."Area Name"   := '';
+        ObjectData_PTT.Scope               := 'Card Form ID';
+        ObjectData_PTT."Scope Type"        := ObjectData_PTT."Scope Type"::Global;
+        ObjectData_PTT."Scope Object Type" := ObjectData_PTT."Scope Object Type"::Page;
+        ObjectData_PTT."Scope Object ID"   := SearchId_P;
+        ObjectData_PTT."Scope Name"        := SearchObjectName_P;
+        ObjectData_PTT.INSERT;
+      END;
+    END;
+
+    PROCEDURE GetPagePartID@63035(ObjectMetadata_PT@1117300000 : Record 2000000071;SearchId_P@63001 : Integer;VAR ObjectData_PTT@63002 : TEMPORARY Record 99702;VAR ParameterId_P@63006 : Integer;SearchObjectName_P@72300 : Text);
+    VAR
+      XML_L@1117300001 : DotNet "'System.Xml, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Xml.XmlDocument";
+      Node_L@1117300004 : DotNet "'System.Xml, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Xml.XmlNode";
+      NodeList_L@63004 : DotNet "'System.Xml, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Xml.XmlNodeList";
+      Stream_L@1117300003 : InStream;
+      XMLDOMMgt_LC@1117300002 : Codeunit 6224;
+      ID_L@1117300005 : Text;
+      XMLNameTable@62301 : DotNet "'System.Xml, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Xml.XmlNameTable";
+      i_L@63005 : Integer;
+    BEGIN
+      CLEAR(Stream_L);
+      CLEAR(XML_L);
+      ObjectMetadata_PT.CALCFIELDS(Metadata);
+      ObjectMetadata_PT.Metadata.CREATEINSTREAM(Stream_L);
+
+      XML_L := XML_L.XmlDocument;
+      XML_L.Load(Stream_L);
+      XMLNameTable := XML_L.NameTable;
+
+      IF FindNodeListNs(XML_L,'//a:Controls[@LookupFormID=''' + FORMAT(SearchId_P) + ''']',NodeList_L,XMLNameTable,TRUE) THEN BEGIN
+        FOR i_L := 1 TO NodeList_L.Count DO BEGIN
+          Node_L := NodeList_L.Item(i_L - 1);
+          GetAttribute(Node_L,'ID',ID_L);
+          ParameterId_P += 1;
+          ObjectData_PTT.INIT;
+          ObjectData_PTT."Object Type" := ObjectMetadata_PT."Object Type";
+          ObjectData_PTT."Object ID"   := ObjectMetadata_PT."Object ID";
+          ObjectData_PTT.Type          := ObjectData_PTT.Type::Property;
+          ObjectData_PTT.ID            := ParameterId_P;
+          ObjectData_PTT.Name          := 'LookupFormID';
+          ObjectData_PTT.Area          := 'Control ' + ID_L;
+          GetAttribute(Node_L,'DataColumnName',ID_L);
+          ObjectData_PTT."Area Name"   := COPYSTR('Field ' + ID_L,1,MAXSTRLEN(ObjectData_PTT."Area Name"));
+          ObjectData_PTT.Scope               := 'Lookup Form ID';
+          ObjectData_PTT."Scope Type"        := ObjectData_PTT."Scope Type"::Global;
+          ObjectData_PTT."Scope Object Type" := ObjectData_PTT."Scope Object Type"::Page;
+          ObjectData_PTT."Scope Object ID"   := SearchId_P;
+          ObjectData_PTT."Scope Name"        := SearchObjectName_P;
+          ObjectData_PTT.INSERT;
+        END;
+      END;
+    END;
+
+    PROCEDURE GetControlLookupFormID@63008(ObjectMetadata_PT@1117300000 : Record 2000000071;SearchId_P@63001 : Integer;VAR ObjectData_PTT@63002 : TEMPORARY Record 99702;VAR ParameterId_P@63006 : Integer;SearchObjectName_P@72300 : Text);
+    VAR
+      XML_L@1117300001 : DotNet "'System.Xml, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Xml.XmlDocument";
+      Node_L@1117300004 : DotNet "'System.Xml, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Xml.XmlNode";
+      NodeList_L@63004 : DotNet "'System.Xml, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Xml.XmlNodeList";
+      Stream_L@1117300003 : InStream;
+      XMLDOMMgt_LC@1117300002 : Codeunit 6224;
+      ID_L@1117300005 : Text;
+      XMLNameTable@62301 : DotNet "'System.Xml, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Xml.XmlNameTable";
+      i_L@63005 : Integer;
+    BEGIN
+      CLEAR(Stream_L);
+      CLEAR(XML_L);
+      ObjectMetadata_PT.CALCFIELDS(Metadata);
+      ObjectMetadata_PT.Metadata.CREATEINSTREAM(Stream_L);
+
+      XML_L := XML_L.XmlDocument;
+      XML_L.Load(Stream_L);
+      XMLNameTable := XML_L.NameTable;
+
+      IF FindNodeListNs(XML_L,'//a:Controls[@PagePartID=''' + FORMAT(SearchId_P) + ''']',NodeList_L,XMLNameTable,TRUE) THEN BEGIN
+        FOR i_L := 1 TO NodeList_L.Count DO BEGIN
+          Node_L := NodeList_L.Item(i_L - 1);
+          GetAttribute(Node_L,'ID',ID_L);
+          ParameterId_P += 1;
+          ObjectData_PTT.INIT;
+          ObjectData_PTT."Object Type" := ObjectMetadata_PT."Object Type";
+          ObjectData_PTT."Object ID"   := ObjectMetadata_PT."Object ID";
+          ObjectData_PTT.Type          := ObjectData_PTT.Type::Property;
+          ObjectData_PTT.ID            := ParameterId_P;
+          ObjectData_PTT.Name          := 'PagePartID';
+          ObjectData_PTT.Area          := 'Control ' + ID_L;
+          GetAttribute(Node_L,'Name',ID_L);
+          ObjectData_PTT."Area Name"   := COPYSTR(ID_L,1,MAXSTRLEN(ObjectData_PTT."Area Name"));
+          ObjectData_PTT.Scope               := 'Page Part ID';
+          ObjectData_PTT."Scope Type"        := ObjectData_PTT."Scope Type"::Global;
+          ObjectData_PTT."Scope Object Type" := ObjectData_PTT."Scope Object Type"::Page;
+          ObjectData_PTT."Scope Object ID"   := SearchId_P;
+          ObjectData_PTT."Scope Name"        := SearchObjectName_P;
+          ObjectData_PTT.INSERT;
+        END;
+      END;
+    END;
+
+    PROCEDURE GetTableRelation@63000(ObjectMetadata_PT@1117300000 : Record 2000000071;SearchId_P@63001 : Integer;VAR ObjectData_PTT@63002 : TEMPORARY Record 99702;VAR ParameterId_P@63006 : Integer);
+    VAR
+      XML_L@1117300001 : DotNet "'System.Xml, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Xml.XmlDocument";
+      Node_L@1117300004 : DotNet "'System.Xml, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Xml.XmlNode";
+      ParentNode_L@63000 : DotNet "'System.Xml, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Xml.XmlNode";
+      NodeList_L@63004 : DotNet "'System.Xml, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Xml.XmlNodeList";
+      Stream_L@1117300003 : InStream;
+      XMLDOMMgt_LC@1117300002 : Codeunit 6224;
+      ID_L@1117300005 : Text;
+      XMLNameTable@62301 : DotNet "'System.Xml, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Xml.XmlNameTable";
+      i_L@63005 : Integer;
+      RecCount_L@63003 : Integer;
+    BEGIN
+      CLEAR(Stream_L);
+      CLEAR(XML_L);
+      ObjectMetadata_PT.CALCFIELDS(Metadata);
+      ObjectMetadata_PT.Metadata.CREATEINSTREAM(Stream_L);
+
+      XML_L := XML_L.XmlDocument;
+      XML_L.Load(Stream_L);
+      XMLNameTable := XML_L.NameTable;
+
+      IF FindNodeListNs(XML_L,'/a:MetaTable/a:Fields/a:Field/a:TableRelations[@TableID=''' + FORMAT(SearchId_P) + ''']',NodeList_L,XMLNameTable,TRUE) THEN BEGIN
+        FOR i_L := 1 TO NodeList_L.Count DO BEGIN
+          Node_L := NodeList_L.Item(i_L - 1);
+          ParentNode_L := Node_L.ParentNode;
+          ParameterId_P += 1;
+          ObjectData_PTT.INIT;
+          ObjectData_PTT."Object Type" := ObjectMetadata_PT."Object Type";
+          ObjectData_PTT."Object ID"   := ObjectMetadata_PT."Object ID";
+          ObjectData_PTT.Type          := ObjectData_PTT.Type::Property;
+          ObjectData_PTT.ID            := ParameterId_P;
+          ObjectData_PTT.Name          := 'TableRelation';
+          GetAttribute(ParentNode_L,'ID',ID_L);
+          ObjectData_PTT.Area          := 'Field ' + ID_L;
+          GetAttribute(ParentNode_L,'Datatype',ID_L);
+          ObjectData_PTT.Area          := ObjectData_PTT.Area + ' (' + ID_L;
+          IF GetAttribute(ParentNode_L,'DataLength',ID_L) THEN
+            ObjectData_PTT.Area        := ObjectData_PTT.Area + ID_L + ')'
+          ELSE
+            ObjectData_PTT.Area        := ObjectData_PTT.Area + ')';
+          GetAttribute(ParentNode_L,'CaptionML',ID_L);
+          ObjectData_PTT."Area Name"   := COPYSTR(ID_L,1,MAXSTRLEN(ObjectData_PTT."Area Name"));
+          GetAttribute(Node_L,'TableName',ID_L);
+          ObjectData_PTT.Scope         := COPYSTR('Table ' + FORMAT(SearchId_P) + ' ' + ID_L,1,MAXSTRLEN(ObjectData_PTT.Scope));
+          GetAttribute(Node_L,'FieldID',ID_L);
+          ObjectData_PTT.Scope         :=  COPYSTR(ObjectData_PTT.Scope + ', Field ' + ID_L,1,MAXSTRLEN(ObjectData_PTT.Scope));
+          ObjectData_PTT.INSERT;
+        END;
+      END;
+    END;
+
+    PROCEDURE GetLookupFormID@63017(ObjectMetadata_PT@1117300000 : Record 2000000071;SearchId_P@63001 : Integer;VAR ObjectData_PTT@63002 : TEMPORARY Record 99702;VAR ParameterId_P@63006 : Integer;SearchObjectName_P@72300 : Text);
+    VAR
+      XML_L@1117300001 : DotNet "'System.Xml, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Xml.XmlDocument";
+      Node_L@1117300004 : DotNet "'System.Xml, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Xml.XmlNode";
+      Stream_L@1117300003 : InStream;
+      XMLDOMMgt_LC@1117300002 : Codeunit 6224;
+      ID_L@1117300005 : Text;
+      XMLNameTable@62301 : DotNet "'System.Xml, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Xml.XmlNameTable";
+      i_L@63005 : Integer;
+      RecCount_L@63003 : Integer;
+    BEGIN
+      CLEAR(Stream_L);
+      CLEAR(XML_L);
+      ObjectMetadata_PT.CALCFIELDS(Metadata);
+      ObjectMetadata_PT.Metadata.CREATEINSTREAM(Stream_L);
+
+      XML_L := XML_L.XmlDocument;
+      XML_L.Load(Stream_L);
+      XMLNameTable := XML_L.NameTable;
+
+      IF FindNodeNs(XML_L,'/a:MetaTable[@LookupFormID=''' + FORMAT(SearchId_P) + ''']',Node_L,XMLNameTable) THEN BEGIN
+        ParameterId_P += 1;
+        ObjectData_PTT.INIT;
+        ObjectData_PTT."Object Type" := ObjectMetadata_PT."Object Type";
+        ObjectData_PTT."Object ID"   := ObjectMetadata_PT."Object ID";
+        ObjectData_PTT.Type          := ObjectData_PTT.Type::Property;
+        ObjectData_PTT.ID            := ParameterId_P;
+        ObjectData_PTT.Name          := 'LookupFormID';
+        ObjectData_PTT.Area          := '';
+        ObjectData_PTT."Area Name"   := '';
+        ObjectData_PTT.Scope               := 'Lookup Form ID';
+        ObjectData_PTT."Scope Type"        := ObjectData_PTT."Scope Type"::Global;
+        ObjectData_PTT."Scope Object Type" := ObjectData_PTT."Scope Object Type"::Page;
+        ObjectData_PTT."Scope Object ID"   := SearchId_P;
+        ObjectData_PTT."Scope Name"        := SearchObjectName_P;
+        ObjectData_PTT.INSERT;
+      END;
+    END;
+
+    PROCEDURE GetDrillDownFormID@63028(ObjectMetadata_PT@1117300000 : Record 2000000071;SearchId_P@63001 : Integer;VAR ObjectData_PTT@63002 : TEMPORARY Record 99702;VAR ParameterId_P@63006 : Integer;SearchObjectName_P@72300 : Text);
+    VAR
+      XML_L@1117300001 : DotNet "'System.Xml, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Xml.XmlDocument";
+      Node_L@1117300004 : DotNet "'System.Xml, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Xml.XmlNode";
+      Stream_L@1117300003 : InStream;
+      XMLDOMMgt_LC@1117300002 : Codeunit 6224;
+      ID_L@1117300005 : Text;
+      XMLNameTable@62301 : DotNet "'System.Xml, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Xml.XmlNameTable";
+      i_L@63005 : Integer;
+      RecCount_L@63003 : Integer;
+    BEGIN
+      CLEAR(Stream_L);
+      CLEAR(XML_L);
+      ObjectMetadata_PT.CALCFIELDS(Metadata);
+      ObjectMetadata_PT.Metadata.CREATEINSTREAM(Stream_L);
+
+      XML_L := XML_L.XmlDocument;
+      XML_L.Load(Stream_L);
+      XMLNameTable := XML_L.NameTable;
+
+      IF FindNodeNs(XML_L,'/a:MetaTable[@DrillDownFormID=''' + FORMAT(SearchId_P) + ''']',Node_L,XMLNameTable) THEN BEGIN
+        ParameterId_P += 1;
+        ObjectData_PTT.INIT;
+        ObjectData_PTT."Object Type" := ObjectMetadata_PT."Object Type";
+        ObjectData_PTT."Object ID"   := ObjectMetadata_PT."Object ID";
+        ObjectData_PTT.Type          := ObjectData_PTT.Type::Property;
+        ObjectData_PTT.ID            := ParameterId_P;
+        ObjectData_PTT.Name          := 'DrillDownFormID';
+        ObjectData_PTT.Area          := '';
+        ObjectData_PTT."Area Name"   := '';
+        ObjectData_PTT.Scope               := 'Drill Down Form ID';
+        ObjectData_PTT."Scope Type"        := ObjectData_PTT."Scope Type"::Global;
+        ObjectData_PTT."Scope Object Type" := ObjectData_PTT."Scope Object Type"::Page;
+        ObjectData_PTT."Scope Object ID"   := SearchId_P;
+        ObjectData_PTT."Scope Name"        := SearchObjectName_P;
+        ObjectData_PTT.INSERT;
+      END;
+    END;
+
+    PROCEDURE GetCalcFormula@63009(ObjectMetadata_PT@1117300000 : Record 2000000071;SearchId_P@63001 : Integer;VAR ObjectData_PTT@63002 : TEMPORARY Record 99702;VAR ParameterId_P@63006 : Integer);
+    VAR
+      XML_L@1117300001 : DotNet "'System.Xml, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Xml.XmlDocument";
+      Node_L@1117300004 : DotNet "'System.Xml, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Xml.XmlNode";
+      ParentNode_L@63000 : DotNet "'System.Xml, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Xml.XmlNode";
+      NodeList_L@63004 : DotNet "'System.Xml, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Xml.XmlNodeList";
+      Stream_L@1117300003 : InStream;
+      XMLDOMMgt_LC@1117300002 : Codeunit 6224;
+      ID_L@1117300005 : Text;
+      XMLNameTable@62301 : DotNet "'System.Xml, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Xml.XmlNameTable";
+      i_L@63005 : Integer;
+    BEGIN
+      CLEAR(Stream_L);
+      CLEAR(XML_L);
+      ObjectMetadata_PT.CALCFIELDS(Metadata);
+      ObjectMetadata_PT.Metadata.CREATEINSTREAM(Stream_L);
+
+      XML_L := XML_L.XmlDocument;
+      XML_L.Load(Stream_L);
+      XMLNameTable := XML_L.NameTable;
+
+      IF FindNodeListNs(XML_L,'/a:MetaTable/a:Fields/a:Field/a:CalculationFormula[@Table=''' + FORMAT(SearchId_P) + ''']',NodeList_L,XMLNameTable,TRUE) THEN BEGIN
+        FOR i_L := 1 TO NodeList_L.Count DO BEGIN
+          Node_L := NodeList_L.Item(i_L - 1);
+          ParentNode_L := Node_L.ParentNode;
+          ParameterId_P += 1;
+          ObjectData_PTT.INIT;
+          ObjectData_PTT."Object Type" := ObjectMetadata_PT."Object Type";
+          ObjectData_PTT."Object ID"   := ObjectMetadata_PT."Object ID";
+          ObjectData_PTT.Type          := ObjectData_PTT.Type::Property;
+          ObjectData_PTT.ID            := ParameterId_P;
+          ObjectData_PTT.Name          := 'CalcFormula';
+          GetAttribute(ParentNode_L,'ID',ID_L);
+          ObjectData_PTT.Area          := 'Field ' + ID_L;
+          GetAttribute(ParentNode_L,'Datatype',ID_L);
+          ObjectData_PTT.Area          := ObjectData_PTT.Area + ' (' + ID_L;
+          IF GetAttribute(ParentNode_L,'DataLength',ID_L) THEN
+            ObjectData_PTT.Area      := ObjectData_PTT.Area + ID_L + ')'
+          ELSE
+            ObjectData_PTT.Area        := ObjectData_PTT.Area + ')';
+          GetAttribute(ParentNode_L,'CaptionML',ID_L);
+          ObjectData_PTT."Area Name"   := COPYSTR(ID_L,1,MAXSTRLEN(ObjectData_PTT."Area Name"));
+          GetAttribute(Node_L,'FlowType',ID_L);
+          ObjectData_PTT.Scope         := ID_L;
+          GetAttribute(Node_L,'Field',ID_L);
+          ObjectData_PTT.Scope         := COPYSTR(ObjectData_PTT.Scope + ' Table ' + FORMAT(SearchId_P) + ', Field ' + ID_L,1,MAXSTRLEN(ObjectData_PTT.Scope));
+          ObjectData_PTT.INSERT;
+        END;
+      END;
+    END;
+
+    PROCEDURE GetDataItemTable@63021(ObjectMetadata_PT@1117300000 : Record 2000000071;SearchId_P@63001 : Integer;VAR ObjectData_PTT@63002 : TEMPORARY Record 99702;VAR ParameterId_P@63006 : Integer;SearchObjectName_P@72300 : Text);
+    VAR
+      XML_L@1117300001 : DotNet "'System.Xml, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Xml.XmlDocument";
+      ChildNode_L@63007 : DotNet "'System.Xml, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Xml.XmlNode";
+      Node_L@1117300004 : DotNet "'System.Xml, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Xml.XmlNode";
+      NodeList_L@63004 : DotNet "'System.Xml, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Xml.XmlNodeList";
+      Stream_L@1117300003 : InStream;
+      XMLDOMMgt_LC@1117300002 : Codeunit 6224;
+      XMLNameTable@62301 : DotNet "'System.Xml, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Xml.XmlNameTable";
+      i_L@63005 : Integer;
+    BEGIN
+      CLEAR(Stream_L);
+      CLEAR(XML_L);
+      ObjectMetadata_PT.CALCFIELDS(Metadata);
+      ObjectMetadata_PT.Metadata.CREATEINSTREAM(Stream_L);
+
+      XML_L := XML_L.XmlDocument;
+      XML_L.Load(Stream_L);
+      XMLNameTable := XML_L.NameTable;
+
+      IF FindNodeListNs(XML_L,'/Report/DataItem',NodeList_L,XMLNameTable,FALSE) THEN BEGIN
+        FOR i_L := 1 TO NodeList_L.Count DO BEGIN
+          Node_L := NodeList_L.Item(i_L - 1);
+          ChildNode_L := Node_L.SelectSingleNode('DataItemTable');
+          IF NOT ISNULL(ChildNode_L) THEN BEGIN
+            IF ChildNode_L.InnerText = FORMAT(SearchId_P) THEN BEGIN
+              ParameterId_P += 1;
+              ObjectData_PTT.INIT;
+              ObjectData_PTT."Object Type" := ObjectMetadata_PT."Object Type";
+              ObjectData_PTT."Object ID"   := ObjectMetadata_PT."Object ID";
+              ObjectData_PTT.Type          := ObjectData_PTT.Type::Property;
+              ObjectData_PTT.ID            := ParameterId_P;
+              ObjectData_PTT.Name          := 'DataItemTable';
+              ChildNode_L := Node_L.SelectSingleNode('ID');
+              IF NOT ISNULL(ChildNode_L) THEN
+                ObjectData_PTT.Area        := 'DataItemID ' + ChildNode_L.InnerText;
+              ChildNode_L := Node_L.SelectSingleNode('DataItemVarName');
+              IF NOT ISNULL(ChildNode_L) THEN
+                ObjectData_PTT."Area Name" := COPYSTR(ChildNode_L.InnerText,1,MAXSTRLEN(ObjectData_PTT."Area Name"));
+              ObjectData_PTT.Scope               := 'Report Data Item';
+              ObjectData_PTT."Scope Type"        := ObjectData_PTT."Scope Type"::Global;
+              ObjectData_PTT."Scope Object Type" := ObjectData_PTT."Scope Object Type"::Table;
+              ObjectData_PTT."Scope Object ID"   := SearchId_P;
+              ObjectData_PTT."Scope Name"        := SearchObjectName_P;
+              ObjectData_PTT.INSERT;
+            END;
+          END;
+        END;
+      END;
+    END;
+
+    PROCEDURE GetNodeSourceTable@63007(ObjectMetadata_PT@1117300000 : Record 2000000071;SearchId_P@63001 : Integer;VAR ObjectData_PTT@63002 : TEMPORARY Record 99702;VAR ParameterId_P@63006 : Integer;SearchObjectName_P@72300 : Text);
+    VAR
+      XML_L@1117300001 : DotNet "'System.Xml, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Xml.XmlDocument";
+      ChildNode_L@63007 : DotNet "'System.Xml, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Xml.XmlNode";
+      Node_L@1117300004 : DotNet "'System.Xml, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Xml.XmlNode";
+      NodeList_L@63004 : DotNet "'System.Xml, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Xml.XmlNodeList";
+      Stream_L@1117300003 : InStream;
+      XMLDOMMgt_LC@1117300002 : Codeunit 6224;
+      XMLNameTable@62301 : DotNet "'System.Xml, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Xml.XmlNameTable";
+      i_L@63005 : Integer;
+    BEGIN
+      CLEAR(Stream_L);
+      CLEAR(XML_L);
+      ObjectMetadata_PT.CALCFIELDS(Metadata);
+      ObjectMetadata_PT.Metadata.CREATEINSTREAM(Stream_L);
+
+      XML_L := XML_L.XmlDocument;
+      XML_L.Load(Stream_L);
+      XMLNameTable := XML_L.NameTable;
+
+      IF FindNodeListNs(XML_L,'/XmlPort/Node',NodeList_L,XMLNameTable,FALSE) THEN BEGIN
+        FOR i_L := 1 TO NodeList_L.Count DO BEGIN
+          Node_L := NodeList_L.Item(i_L - 1);
+          ChildNode_L := Node_L.SelectSingleNode('SourceTable');
+          IF NOT ISNULL(ChildNode_L) THEN BEGIN
+            IF ChildNode_L.InnerText = FORMAT(SearchId_P) THEN BEGIN
+              ParameterId_P += 1;
+              ObjectData_PTT.INIT;
+              ObjectData_PTT."Object Type" := ObjectMetadata_PT."Object Type";
+              ObjectData_PTT."Object ID"   := ObjectMetadata_PT."Object ID";
+              ObjectData_PTT.Type          := ObjectData_PTT.Type::Property;
+              ObjectData_PTT.ID            := ParameterId_P;
+              ObjectData_PTT.Name          := 'NodeSourceTable';
+              ChildNode_L := Node_L.SelectSingleNode('NodeType');
+              IF NOT ISNULL(ChildNode_L) THEN
+                ObjectData_PTT.Area        := 'Node (' + ChildNode_L.InnerText + ')';
+              ChildNode_L := Node_L.SelectSingleNode('NodeName');
+              IF NOT ISNULL(ChildNode_L) THEN
+                ObjectData_PTT."Area Name" := COPYSTR(ChildNode_L.InnerText,1,MAXSTRLEN(ObjectData_PTT."Area Name"));
+              ObjectData_PTT.Scope               := 'Node Source Table';
+              ObjectData_PTT."Scope Type"        := ObjectData_PTT."Scope Type"::Global;
+              ObjectData_PTT."Scope Object Type" := ObjectData_PTT."Scope Object Type"::Table;
+              ObjectData_PTT."Scope Object ID"   := SearchId_P;
+              ObjectData_PTT."Scope Name"        := SearchObjectName_P;
+              ObjectData_PTT.INSERT;
+            END;
+          END;
+        END;
+      END;
+    END;
+
+    PROCEDURE GetQueryDataItemTable@63013(ObjectMetadata_PT@1117300000 : Record 2000000071;SearchId_P@63001 : Integer;VAR ObjectData_PTT@63002 : TEMPORARY Record 99702;VAR ParameterId_P@63006 : Integer;SearchObjectName_P@72300 : Text);
+    VAR
+      XML_L@1117300001 : DotNet "'System.Xml, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Xml.XmlDocument";
+      ChildNode_L@63007 : DotNet "'System.Xml, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Xml.XmlNode";
+      Node_L@1117300004 : DotNet "'System.Xml, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Xml.XmlNode";
+      NodeList_L@63004 : DotNet "'System.Xml, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Xml.XmlNodeList";
+      Stream_L@1117300003 : InStream;
+      XMLDOMMgt_LC@1117300002 : Codeunit 6224;
+      XMLNameTable@62301 : DotNet "'System.Xml, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Xml.XmlNameTable";
+      i_L@63005 : Integer;
+    BEGIN
+      CLEAR(Stream_L);
+      CLEAR(XML_L);
+      ObjectMetadata_PT.CALCFIELDS(Metadata);
+      ObjectMetadata_PT.Metadata.CREATEINSTREAM(Stream_L);
+
+      XML_L := XML_L.XmlDocument;
+      XML_L.Load(Stream_L);
+      XMLNameTable := XML_L.NameTable;
+
+      IF FindNodeListNs(XML_L,'/Query/DataItem',NodeList_L,XMLNameTable,FALSE) THEN BEGIN
+        FOR i_L := 1 TO NodeList_L.Count DO BEGIN
+          Node_L := NodeList_L.Item(i_L - 1);
+          ChildNode_L := Node_L.SelectSingleNode('DataItemTable');
+          IF NOT ISNULL(ChildNode_L) THEN BEGIN
+            IF ChildNode_L.InnerText = FORMAT(SearchId_P) THEN BEGIN
+              ParameterId_P += 1;
+              ObjectData_PTT.INIT;
+              ObjectData_PTT."Object Type" := ObjectMetadata_PT."Object Type";
+              ObjectData_PTT."Object ID"   := ObjectMetadata_PT."Object ID";
+              ObjectData_PTT.Type          := ObjectData_PTT.Type::Property;
+              ObjectData_PTT.ID            := ParameterId_P;
+              ObjectData_PTT.Name          := 'DataItemTable';
+              ChildNode_L := Node_L.SelectSingleNode('ID');
+              IF NOT ISNULL(ChildNode_L) THEN
+                ObjectData_PTT.Area        := 'DataItem ' + ChildNode_L.InnerText;
+              ChildNode_L := Node_L.SelectSingleNode('DataItemLinkType');
+              IF NOT ISNULL(ChildNode_L) THEN
+                ObjectData_PTT.Area        := ObjectData_PTT.Area + ' (' + ChildNode_L.InnerText + ')';
+              ChildNode_L := Node_L.SelectSingleNode('Name');
+              IF NOT ISNULL(ChildNode_L) THEN
+                ObjectData_PTT."Area Name" := COPYSTR(ChildNode_L.InnerText,1,MAXSTRLEN(ObjectData_PTT."Area Name"));
+              ObjectData_PTT.Scope               := 'Data Item Table';
+              ObjectData_PTT."Scope Type"        := ObjectData_PTT."Scope Type"::Global;
+              ObjectData_PTT."Scope Object Type" := ObjectData_PTT."Scope Object Type"::Table;
+              ObjectData_PTT."Scope Object ID"   := SearchId_P;
+              ObjectData_PTT."Scope Name"        := SearchObjectName_P;
+              ObjectData_PTT.INSERT;
+            END;
+          END;
+        END;
+      END;
+    END;
+
+    PROCEDURE GetMenuSuiteTarget_Page@63024(ObjectMetadata_PT@1117300000 : Record 2000000071;SearchId_P@63001 : Integer;VAR ObjectData_PTT@63002 : TEMPORARY Record 99702;VAR ParameterId_P@63006 : Integer;SearchObjectName_P@72300 : Text);
+    VAR
+      XML_L@1117300001 : DotNet "'System.Xml, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Xml.XmlDocument";
+      Node_L@1117300004 : DotNet "'System.Xml, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Xml.XmlNode";
+      ParentNode_L@63004 : DotNet "'System.Xml, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Xml.XmlNode";
+      NodeList_L@63000 : DotNet "'System.Xml, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Xml.XmlNodeList";
+      Stream_L@1117300003 : InStream;
+      XMLDOMMgt_LC@1117300002 : Codeunit 6224;
+      ID_L@1117300005 : Text;
+      XMLNameTable@62301 : DotNet "'System.Xml, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Xml.XmlNameTable";
+      i_L@63005 : Integer;
+      RecCount_L@63003 : Integer;
+    BEGIN
+      CLEAR(Stream_L);
+      CLEAR(XML_L);
+      ObjectMetadata_PT.CALCFIELDS(Metadata);
+      ObjectMetadata_PT.Metadata.CREATEINSTREAM(Stream_L);
+
+      XML_L := XML_L.XmlDocument;
+      XML_L.Load(Stream_L);
+      XMLNameTable := XML_L.NameTable;
+
+      IF FindNodeListNs(XML_L,'//a:Actions[@RunObjectType=''Page''][@TargetID='''+FORMAT(SearchId_P)+''']',NodeList_L,XMLNameTable,TRUE) THEN BEGIN
+        FOR i_L := 1 TO NodeList_L.Count DO BEGIN
+          Node_L := NodeList_L.Item(i_L - 1);
+          ParameterId_P += 1;
+          ObjectData_PTT.INIT;
+          ObjectData_PTT."Object Type" := ObjectMetadata_PT."Object Type";
+          ObjectData_PTT."Object ID"   := ObjectMetadata_PT."Object ID";
+          ObjectData_PTT.Type          := ObjectData_PTT.Type::Property;
+          ObjectData_PTT.ID            := ParameterId_P;
+          ObjectData_PTT.Name          := 'TargetID';
+          GetAttribute(Node_L,'PushAction',ID_L);
+          ObjectData_PTT.Area          := 'Action ' + ID_L;
+          GetAttribute(Node_L,'CaptionML',ID_L);
+          ObjectData_PTT."Area Name"   := COPYSTR(ParseCaptionML(ID_L,'DEU'),1,MAXSTRLEN(ObjectData_PTT."Area Name"));
+          ParentNode_L := Node_L.ParentNode;
+          WHILE NOT ISNULL(ParentNode_L) DO BEGIN
+            IF GetAttribute(ParentNode_L,'CaptionML',ID_L) THEN BEGIN
+              ObjectData_PTT."Area Name" :=
+                COPYSTR(ObjectData_PTT."Area Name" + ' <- ' + ParseCaptionML(ID_L,'DEU'),1,MAXSTRLEN(ObjectData_PTT."Area Name"));
+              ParentNode_L := ParentNode_L.ParentNode;
+            END ELSE BEGIN
+              IF GetAttribute(ParentNode_L,'ActionContainerType',ID_L) THEN
+                ObjectData_PTT."Area Name" := COPYSTR(ObjectData_PTT."Area Name" + ' <- ' + ID_L,1,MAXSTRLEN(ObjectData_PTT."Area Name"));
+              CLEAR(ParentNode_L);
+            END;
+          END;
+          ObjectData_PTT.Scope               := 'Target ID';
+          ObjectData_PTT."Scope Type"        := ObjectData_PTT."Scope Type"::Global;
+          ObjectData_PTT."Scope Object Type" := ObjectData_PTT."Scope Object Type"::Page;
+          ObjectData_PTT."Scope Object ID"   := SearchId_P;
+          ObjectData_PTT."Scope Name"        := SearchObjectName_P;
+          ObjectData_PTT.INSERT;
+        END;
+      END;
+    END;
+
+    PROCEDURE GetMenuSuiteTarget_Report@63050(ObjectMetadata_PT@1117300000 : Record 2000000071;SearchId_P@63001 : Integer;VAR ObjectData_PTT@63002 : TEMPORARY Record 99702;VAR ParameterId_P@63006 : Integer;SearchObjectName_P@72300 : Text);
+    VAR
+      XML_L@1117300001 : DotNet "'System.Xml, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Xml.XmlDocument";
+      Node_L@1117300004 : DotNet "'System.Xml, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Xml.XmlNode";
+      ParentNode_L@63004 : DotNet "'System.Xml, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Xml.XmlNode";
+      NodeList_L@63000 : DotNet "'System.Xml, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Xml.XmlNodeList";
+      Stream_L@1117300003 : InStream;
+      XMLDOMMgt_LC@1117300002 : Codeunit 6224;
+      ID_L@1117300005 : Text;
+      XMLNameTable@62301 : DotNet "'System.Xml, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Xml.XmlNameTable";
+      i_L@63005 : Integer;
+      RecCount_L@63003 : Integer;
+    BEGIN
+      CLEAR(Stream_L);
+      CLEAR(XML_L);
+      ObjectMetadata_PT.CALCFIELDS(Metadata);
+      ObjectMetadata_PT.Metadata.CREATEINSTREAM(Stream_L);
+
+      XML_L := XML_L.XmlDocument;
+      XML_L.Load(Stream_L);
+      XMLNameTable := XML_L.NameTable;
+
+      IF FindNodeListNs(XML_L,'//a:Actions[@RunObjectType=''Report''][@TargetID='''+FORMAT(SearchId_P)+''']',NodeList_L,XMLNameTable,TRUE) THEN BEGIN
+        FOR i_L := 1 TO NodeList_L.Count DO BEGIN
+          Node_L := NodeList_L.Item(i_L - 1);
+          ParameterId_P += 1;
+          ObjectData_PTT.INIT;
+          ObjectData_PTT."Object Type" := ObjectMetadata_PT."Object Type";
+          ObjectData_PTT."Object ID"   := ObjectMetadata_PT."Object ID";
+          ObjectData_PTT.Type          := ObjectData_PTT.Type::Property;
+          ObjectData_PTT.ID            := ParameterId_P;
+          ObjectData_PTT.Name          := 'TargetID';
+          GetAttribute(Node_L,'PushAction',ID_L);
+          ObjectData_PTT.Area          := 'Action ' + ID_L;
+          GetAttribute(Node_L,'CaptionML',ID_L);
+          ObjectData_PTT."Area Name"   := COPYSTR(ParseCaptionML(ID_L,'DEU'),1,MAXSTRLEN(ObjectData_PTT."Area Name"));
+          ParentNode_L := Node_L.ParentNode;
+          WHILE NOT ISNULL(ParentNode_L) DO BEGIN
+            IF GetAttribute(ParentNode_L,'CaptionML',ID_L) THEN BEGIN
+              ObjectData_PTT."Area Name" :=
+                COPYSTR(ObjectData_PTT."Area Name" + ' <- ' + ParseCaptionML(ID_L,'DEU'),1,MAXSTRLEN(ObjectData_PTT."Area Name"));
+              ParentNode_L := ParentNode_L.ParentNode;
+            END ELSE BEGIN
+              IF GetAttribute(ParentNode_L,'ActionContainerType',ID_L) THEN
+                ObjectData_PTT."Area Name" := COPYSTR(ObjectData_PTT."Area Name" + ' <- ' + ID_L,1,MAXSTRLEN(ObjectData_PTT."Area Name"));
+              CLEAR(ParentNode_L);
+            END;
+          END;
+          ObjectData_PTT.Scope               := 'Target ID';
+          ObjectData_PTT."Scope Type"        := ObjectData_PTT."Scope Type"::Global;
+          ObjectData_PTT."Scope Object Type" := ObjectData_PTT."Scope Object Type"::Report;
+          ObjectData_PTT."Scope Object ID"   := SearchId_P;
+          ObjectData_PTT."Scope Name"        := SearchObjectName_P;
+          ObjectData_PTT.INSERT;
+        END;
+      END;
+    END;
+
+    PROCEDURE GetMenuSuiteTarget_Codeunit@63053(ObjectMetadata_PT@1117300000 : Record 2000000071;SearchId_P@63001 : Integer;VAR ObjectData_PTT@63002 : TEMPORARY Record 99702;VAR ParameterId_P@63006 : Integer;SearchObjectName_P@72300 : Text);
+    VAR
+      XML_L@1117300001 : DotNet "'System.Xml, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Xml.XmlDocument";
+      Node_L@1117300004 : DotNet "'System.Xml, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Xml.XmlNode";
+      ParentNode_L@63004 : DotNet "'System.Xml, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Xml.XmlNode";
+      NodeList_L@63000 : DotNet "'System.Xml, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Xml.XmlNodeList";
+      Stream_L@1117300003 : InStream;
+      XMLDOMMgt_LC@1117300002 : Codeunit 6224;
+      ID_L@1117300005 : Text;
+      XMLNameTable@62301 : DotNet "'System.Xml, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Xml.XmlNameTable";
+      i_L@63005 : Integer;
+      RecCount_L@63003 : Integer;
+    BEGIN
+      CLEAR(Stream_L);
+      CLEAR(XML_L);
+      ObjectMetadata_PT.CALCFIELDS(Metadata);
+      ObjectMetadata_PT.Metadata.CREATEINSTREAM(Stream_L);
+
+      XML_L := XML_L.XmlDocument;
+      XML_L.Load(Stream_L);
+      XMLNameTable := XML_L.NameTable;
+
+      IF FindNodeListNs(XML_L,'//a:Actions[@RunObjectType=''Codeunit''][@TargetID='''+FORMAT(SearchId_P)+''']',NodeList_L,XMLNameTable,TRUE) THEN BEGIN
+        FOR i_L := 1 TO NodeList_L.Count DO BEGIN
+          Node_L := NodeList_L.Item(i_L - 1);
+          ParameterId_P += 1;
+          ObjectData_PTT.INIT;
+          ObjectData_PTT."Object Type" := ObjectMetadata_PT."Object Type";
+          ObjectData_PTT."Object ID"   := ObjectMetadata_PT."Object ID";
+          ObjectData_PTT.Type          := ObjectData_PTT.Type::Property;
+          ObjectData_PTT.ID            := ParameterId_P;
+          ObjectData_PTT.Name          := 'TargetID';
+          GetAttribute(Node_L,'PushAction',ID_L);
+          ObjectData_PTT.Area          := 'Action ' + ID_L;
+          GetAttribute(Node_L,'CaptionML',ID_L);
+          ObjectData_PTT."Area Name"   := COPYSTR(ParseCaptionML(ID_L,'DEU'),1,MAXSTRLEN(ObjectData_PTT."Area Name"));
+          ParentNode_L := Node_L.ParentNode;
+          WHILE NOT ISNULL(ParentNode_L) DO BEGIN
+            IF GetAttribute(ParentNode_L,'CaptionML',ID_L) THEN BEGIN
+              ObjectData_PTT."Area Name" :=
+                COPYSTR(ObjectData_PTT."Area Name" + ' <- ' + ParseCaptionML(ID_L,'DEU'),1,MAXSTRLEN(ObjectData_PTT."Area Name"));
+              ParentNode_L := ParentNode_L.ParentNode;
+            END ELSE BEGIN
+              IF GetAttribute(ParentNode_L,'ActionContainerType',ID_L) THEN
+                ObjectData_PTT."Area Name" := COPYSTR(ObjectData_PTT."Area Name" + ' <- ' + ID_L,1,MAXSTRLEN(ObjectData_PTT."Area Name"));
+              CLEAR(ParentNode_L);
+            END;
+          END;
+          ObjectData_PTT.Scope               := 'Target ID';
+          ObjectData_PTT."Scope Type"        := ObjectData_PTT."Scope Type"::Global;
+          ObjectData_PTT."Scope Object Type" := ObjectData_PTT."Scope Object Type"::Codeunit;
+          ObjectData_PTT."Scope Object ID"   := SearchId_P;
+          ObjectData_PTT."Scope Name"        := SearchObjectName_P;
+          ObjectData_PTT.INSERT;
+        END;
+      END;
+    END;
+
+    PROCEDURE GetMenuSuiteTarget_XmlPort@63055(ObjectMetadata_PT@1117300000 : Record 2000000071;SearchId_P@63001 : Integer;VAR ObjectData_PTT@63002 : TEMPORARY Record 99702;VAR ParameterId_P@63006 : Integer;SearchObjectName_P@72300 : Text);
+    VAR
+      XML_L@1117300001 : DotNet "'System.Xml, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Xml.XmlDocument";
+      Node_L@1117300004 : DotNet "'System.Xml, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Xml.XmlNode";
+      ParentNode_L@63004 : DotNet "'System.Xml, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Xml.XmlNode";
+      NodeList_L@63000 : DotNet "'System.Xml, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Xml.XmlNodeList";
+      Stream_L@1117300003 : InStream;
+      XMLDOMMgt_LC@1117300002 : Codeunit 6224;
+      ID_L@1117300005 : Text;
+      XMLNameTable@62301 : DotNet "'System.Xml, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Xml.XmlNameTable";
+      i_L@63005 : Integer;
+      RecCount_L@63003 : Integer;
+    BEGIN
+      CLEAR(Stream_L);
+      CLEAR(XML_L);
+      ObjectMetadata_PT.CALCFIELDS(Metadata);
+      ObjectMetadata_PT.Metadata.CREATEINSTREAM(Stream_L);
+
+      XML_L := XML_L.XmlDocument;
+      XML_L.Load(Stream_L);
+      XMLNameTable := XML_L.NameTable;
+
+      IF FindNodeListNs(XML_L,'//a:Actions[@RunObjectType=''XMLport''][@TargetID='''+FORMAT(SearchId_P)+''']',NodeList_L,XMLNameTable,TRUE) THEN BEGIN
+        FOR i_L := 1 TO NodeList_L.Count DO BEGIN
+          Node_L := NodeList_L.Item(i_L - 1);
+          ParameterId_P += 1;
+          ObjectData_PTT.INIT;
+          ObjectData_PTT."Object Type" := ObjectMetadata_PT."Object Type";
+          ObjectData_PTT."Object ID"   := ObjectMetadata_PT."Object ID";
+          ObjectData_PTT.Type          := ObjectData_PTT.Type::Property;
+          ObjectData_PTT.ID            := ParameterId_P;
+          ObjectData_PTT.Name          := 'TargetID';
+          GetAttribute(Node_L,'PushAction',ID_L);
+          ObjectData_PTT.Area          := 'Action ' + ID_L;
+          GetAttribute(Node_L,'CaptionML',ID_L);
+          ObjectData_PTT."Area Name"   := COPYSTR(ParseCaptionML(ID_L,'DEU'),1,MAXSTRLEN(ObjectData_PTT."Area Name"));
+          ParentNode_L := Node_L.ParentNode;
+          WHILE NOT ISNULL(ParentNode_L) DO BEGIN
+            IF GetAttribute(ParentNode_L,'CaptionML',ID_L) THEN BEGIN
+              ObjectData_PTT."Area Name" :=
+                COPYSTR(ObjectData_PTT."Area Name" + ' <- ' + ParseCaptionML(ID_L,'DEU'),1,MAXSTRLEN(ObjectData_PTT."Area Name"));
+              ParentNode_L := ParentNode_L.ParentNode;
+            END ELSE BEGIN
+              IF GetAttribute(ParentNode_L,'ActionContainerType',ID_L) THEN
+                ObjectData_PTT."Area Name" := COPYSTR(ObjectData_PTT."Area Name" + ' <- ' + ID_L,1,MAXSTRLEN(ObjectData_PTT."Area Name"));
+              CLEAR(ParentNode_L);
+            END;
+          END;
+          ObjectData_PTT.Scope               := 'Target ID';
+          ObjectData_PTT."Scope Type"        := ObjectData_PTT."Scope Type"::Global;
+          ObjectData_PTT."Scope Object Type" := ObjectData_PTT."Scope Object Type"::XMLport;
+          ObjectData_PTT."Scope Object ID"   := SearchId_P;
+          ObjectData_PTT."Scope Name"        := SearchObjectName_P;
+          ObjectData_PTT.INSERT;
+        END;
+      END;
+    END;
+
+    PROCEDURE FindAttributeByValue@63043(VAR Node_L@1117300000 : DotNet "'System.Xml, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Xml.XmlNode";SearchValue_P@1117300001 : Text;VAR AttributeName_P@1117300002 : Text;VAR AttributeValue_P@63000 : Text) : Boolean;
+    VAR
+      Att_L@1117300003 : DotNet "'System.Xml, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Xml.XmlAttribute";
+    BEGIN
+      AttributeName_P  := '';
+      AttributeValue_P := '';
+      Att_L := Node_L.SelectSingleNode('@*[contains(.,''' + SearchValue_P + ''')]');
+
+      IF ISNULL(Att_L) THEN
+        EXIT(FALSE);
+      AttributeName_P  := Att_L.Name;
+      AttributeValue_P := Att_L.Value;
+      EXIT(TRUE);
+    END;
+
+    PROCEDURE DecodeText@63003(Input_P@1117300000 : Text) Result : Text;
+    BEGIN
+      Result := StrReplace(Input_P,'_'  ,' ');
+
+      Result := StrReplace(Result ,'a33','!');
+      Result := StrReplace(Result ,'a35','#');
+      Result := StrReplace(Result ,'a36','$');
+      Result := StrReplace(Result ,'a37','%');
+      Result := StrReplace(Result ,'a38','&');
+      Result := StrReplace(Result ,'a39','''');
+      Result := StrReplace(Result ,'a40','(');
+      Result := StrReplace(Result ,'a41',')');
+      Result := StrReplace(Result ,'a42','*');
+      Result := StrReplace(Result ,'a43','+');
+      Result := StrReplace(Result ,'a44',',');
+      Result := StrReplace(Result ,'a45','-');
+      Result := StrReplace(Result ,'a46','.');
+      Result := StrReplace(Result ,'a47','/');
+      Result := StrReplace(Result ,'a48','0');
+      Result := StrReplace(Result ,'a49','1');
+      Result := StrReplace(Result ,'a50','2');
+      Result := StrReplace(Result ,'a51','3');
+      Result := StrReplace(Result ,'a52','4');
+      Result := StrReplace(Result ,'a53','5');
+      Result := StrReplace(Result ,'a54','6');
+      Result := StrReplace(Result ,'a55','7');
+      Result := StrReplace(Result ,'a56','8');
+      Result := StrReplace(Result ,'a57','9');
+      Result := StrReplace(Result ,'a58',':');
+      Result := StrReplace(Result ,'a59',';');
+      Result := StrReplace(Result ,'a60','<');
+      Result := StrReplace(Result ,'a61','=');
+      Result := StrReplace(Result ,'a62','>');
+      Result := StrReplace(Result ,'a63','?');
+      Result := StrReplace(Result ,'a64','@');
+      Result := StrReplace(Result ,'a91','[');
+      Result := StrReplace(Result ,'a93',']');
+      Result := StrReplace(Result ,'a94','^');
+      Result := StrReplace(Result ,'a123','{');
+      Result := StrReplace(Result ,'a124','|');
+      Result := StrReplace(Result ,'a125','}');
+      Result := StrReplace(Result ,'a126','~');
+      Result := StrReplace(Result ,'a129','ü');
+      Result := StrReplace(Result ,'a132','ä');
+      Result := StrReplace(Result ,'a142','Ä');
+      Result := StrReplace(Result ,'a148','ö');
+      Result := StrReplace(Result ,'a153','Ö');
+      Result := StrReplace(Result ,'a154','Ü');
+      Result := StrReplace(Result ,'a176','░');  // Euro
+      Result := StrReplace(Result ,'a225','ß');
+      Result := StrReplace(Result ,'a239','∩');
+      Result := StrReplace(Result ,'a245','⌡');
+      Result := StrReplace(Result ,'a252','ⁿ');
+      Result := StrReplace(Result ,'a253','²');
+      // hier weitere einfügen
+    END;
+
+    PROCEDURE FindNodeListNs@63022(XMLRootNode@1000 : DotNet "'System.Xml, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Xml.XmlNode";NodePath@1001 : Text[250];VAR NodeList_P@63000 : DotNet "'System.Xml, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Xml.XmlNodeList";VAR XMLNameTable@62301 : DotNet "'System.Xml, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Xml.XmlNameTable";InitDefaultNs_P@63001 : Boolean) : Boolean;
+    VAR
+      XMLNaMgr@62300 : DotNet "'System.Xml, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Xml.XmlNamespaceManager";
+    BEGIN
+      IF ISNULL(XMLRootNode) THEN
+        EXIT(FALSE);
+
+      XMLNaMgr := XMLNaMgr.XmlNamespaceManager(XMLNameTable);
+      IF InitDefaultNs_P THEN
+        XMLNaMgr.AddNamespace('a','urn:schemas-microsoft-com:dynamics:NAV:MetaObjects');
+      XMLNaMgr.AddNamespace('xsi','http://www.w3.org/2001/XMLSchema-instance');
+      XMLNaMgr.AddNamespace('xsd','http://www.w3.org/2001/XMLSchema');
+
+      NodeList_P := XMLRootNode.SelectNodes(NodePath,XMLNaMgr);
+
+      IF ISNULL(NodeList_P) THEN
+        EXIT(FALSE);
+
+      EXIT(TRUE);
+    END;
+
+    PROCEDURE ShowTrigger@63005(ObjectMetadata_PT@63008 : Record 2000000071;VAR FilteredObjects_PT@72300 : Record 2000000001);
+    VAR
+      ObjectData_LTT@63007 : TEMPORARY Record 99702;
+      InStream_L@63006 : InStream;
+      SearchStream_L@63005 : InStream;
+      Input_L@63004 : Text;
+      Input2_L@63003 : Text;
+      SearchID_L@63002 : Text;
+      i_L@63001 : Integer;
+      Found_L@63000 : Boolean;
+      ObjectData_LP@72301 : Page 99707;
+    BEGIN
+      IF ObjectMetadata_PT."Object Type" = ObjectMetadata_PT."Object Type"::Table THEN BEGIN
+        InsertTemData(ObjectMetadata_PT,ObjectData_LTT,i_L,ObjectData_LTT.Type::Command,'GET()');
+        InsertTemData(ObjectMetadata_PT,ObjectData_LTT,i_L,ObjectData_LTT.Type::Command,'INSERT()');
+        InsertTemData(ObjectMetadata_PT,ObjectData_LTT,i_L,ObjectData_LTT.Type::Command,'MODIFY()');
+        InsertTemData(ObjectMetadata_PT,ObjectData_LTT,i_L,ObjectData_LTT.Type::Command,'RENAME()');
+        InsertTemData(ObjectMetadata_PT,ObjectData_LTT,i_L,ObjectData_LTT.Type::Command,'DELETE()');
+        InsertTemData(ObjectMetadata_PT,ObjectData_LTT,i_L,ObjectData_LTT.Type::Command,'FIND()');
+        InsertTemData(ObjectMetadata_PT,ObjectData_LTT,i_L,ObjectData_LTT.Type::Command,'TRANSFERFIELDS()');
+        InsertTemData(ObjectMetadata_PT,ObjectData_LTT,i_L,ObjectData_LTT.Type::Command,'CALCFIELDS()');
+        InsertTemData(ObjectMetadata_PT,ObjectData_LTT,i_L,ObjectData_LTT.Type::Command,'CALCSUMS()');
+        InsertTemData(ObjectMetadata_PT,ObjectData_LTT,i_L,ObjectData_LTT.Type::Command,'LOCKTABLE()');
+      END;
+
+      IF ObjectMetadata_PT."Object Type" = ObjectMetadata_PT."Object Type"::Page THEN BEGIN
+        InsertTemData(ObjectMetadata_PT,ObjectData_LTT,i_L,ObjectData_LTT.Type::Command,'RUN()');
+        InsertTemData(ObjectMetadata_PT,ObjectData_LTT,i_L,ObjectData_LTT.Type::Command,'RUNMODAL()');
+        InsertTemData(ObjectMetadata_PT,ObjectData_LTT,i_L,ObjectData_LTT.Type::Command,'GETRECORD()');
+        InsertTemData(ObjectMetadata_PT,ObjectData_LTT,i_L,ObjectData_LTT.Type::Command,'SETRECORD()');
+        InsertTemData(ObjectMetadata_PT,ObjectData_LTT,i_L,ObjectData_LTT.Type::Command,'ACTIVATE()');
+        InsertTemData(ObjectMetadata_PT,ObjectData_LTT,i_L,ObjectData_LTT.Type::Command,'OPENNEW()');
+        InsertTemData(ObjectMetadata_PT,ObjectData_LTT,i_L,ObjectData_LTT.Type::Command,'OPENVIEW()');
+      END;
+
+      ObjectMetadata_PT.CALCFIELDS("User AL Code");
+      IF ObjectMetadata_PT."User AL Code".HASVALUE THEN BEGIN
+        CLEAR(InStream_L);
+        ObjectMetadata_PT."User AL Code".CREATEINSTREAM(InStream_L);
+        WHILE NOT InStream_L.EOS DO BEGIN
+          InStream_L.READTEXT(Input_L);
+          IF (STRLEN(Input_L) > 0) AND (Input_L[1] <> ' ') THEN BEGIN
+            IF IsTrigger(COPYSTR(Input_L,1,250)) THEN
+              InsertTemData(ObjectMetadata_PT,ObjectData_LTT,i_L,ObjectData_LTT.Type::Trigger,COPYSTR(Input_L,1,250))
+            ELSE
+              InsertTemData(ObjectMetadata_PT,ObjectData_LTT,i_L,ObjectData_LTT.Type::"Function",COPYSTR(Input_L,1,250));
+            IF STRPOS(COPYSTR(Input_L,1,250),'> - OnAction()') > 0 THEN BEGIN
+              SearchID_L := COPYSTR(COPYSTR(Input_L,1,250),1,STRPOS(COPYSTR(Input_L,1,250),'> - OnAction()')-1);
+              SearchID_L := COPYSTR(SearchID_L,8);
+              ObjectMetadata_PT.CALCFIELDS(Metadata);
+              IF ObjectMetadata_PT.Metadata.HASVALUE THEN BEGIN
+                Found_L := FALSE;
+                CLEAR(SearchStream_L);
+                ObjectMetadata_PT.Metadata.CREATEINSTREAM(SearchStream_L);
+                WHILE NOT SearchStream_L.EOS AND (Found_L = FALSE) DO BEGIN
+                  SearchStream_L.READTEXT(Input2_L);
+                  IF (STRPOS(Input2_L,SearchID_L) > 0) AND (STRPOS(Input2_L,'CaptionML=') > 0) THEN BEGIN
+                    SearchID_L := COPYSTR(Input2_L,STRPOS(Input2_L,'CaptionML=')+11);
+                    ObjectData_LTT."Area Name" :=
+                      COPYSTR(StrReplace(COPYSTR(SearchID_L,1,STRPOS(SearchID_L,'"')-1),'&amp;',''),1,MAXSTRLEN(ObjectData_LTT."Area Name"));
+                    ObjectData_LTT.MODIFY;
+                    Found_L := FALSE;
+                  END;
+                END;
+              END;
+            END;
+          END;
+        END;
+      END;
+      IF ObjectData_LTT.FINDFIRST THEN;
+
+      ObjectData_LP.SetSearchFilter(FilteredObjects_PT);
+      ObjectData_LP.SetTempRec(ObjectData_LTT);
+      ObjectData_LP.RUN;
+    END;
+
+    LOCAL PROCEDURE IsTrigger@63001(Input_P@63000 : Text[250]) : Boolean;
+    BEGIN
+      IF STRPOS(COPYSTR(Input_P,1,250),'OnInsert()') > 0 THEN
+        EXIT(TRUE);
+      IF STRPOS(COPYSTR(Input_P,1,250),'OnRename()') > 0 THEN
+        EXIT(TRUE);
+      IF STRPOS(COPYSTR(Input_P,1,250),'OnModify()') > 0 THEN
+        EXIT(TRUE);
+      IF STRPOS(COPYSTR(Input_P,1,250),'OnDelete()') > 0 THEN
+        EXIT(TRUE);
+      IF STRPOS(COPYSTR(Input_P,1,250),'OnRun()') > 0 THEN
+        EXIT(TRUE);
+      IF STRPOS(COPYSTR(Input_P,1,250),'OnInitReport()') > 0 THEN
+        EXIT(TRUE);
+      IF STRPOS(COPYSTR(Input_P,1,250),'OnPreReport()') > 0 THEN
+        EXIT(TRUE);
+      IF STRPOS(COPYSTR(Input_P,1,250),'OnPostReport()') > 0 THEN
+        EXIT(TRUE);
+      IF STRPOS(COPYSTR(Input_P,1,250),' - OnPreDataItem()') > 0 THEN
+        EXIT(TRUE);
+      IF STRPOS(COPYSTR(Input_P,1,250),' - OnAfterGetRecord()') > 0 THEN
+        EXIT(TRUE);
+      IF STRPOS(COPYSTR(Input_P,1,250),' - OnPreDataItem()') > 0 THEN
+        EXIT(TRUE);
+      IF STRPOS(COPYSTR(Input_P,1,250),'OnInit()') > 0 THEN
+        EXIT(TRUE);
+      IF STRPOS(COPYSTR(Input_P,1,250),'OnOpenPage()') > 0 THEN
+        EXIT(TRUE);
+      IF STRPOS(COPYSTR(Input_P,1,250),'OnClosePage()') > 0 THEN
+        EXIT(TRUE);
+      IF STRPOS(COPYSTR(Input_P,1,250),'OnFindRecord(Which : Text) : Boolean') > 0 THEN
+        EXIT(TRUE);
+      IF STRPOS(COPYSTR(Input_P,1,250),'OnNextRecord(Steps : Integer) : Integer') > 0 THEN
+        EXIT(TRUE);
+      IF STRPOS(COPYSTR(Input_P,1,250),'OnAfterGetRecord()') > 0 THEN
+        EXIT(TRUE);
+      IF STRPOS(COPYSTR(Input_P,1,250),'OnNewRecord(BelowxRec : Boolean)') > 0 THEN
+        EXIT(TRUE);
+      IF STRPOS(COPYSTR(Input_P,1,250),'OnInsertRecord(BelowxRec : Boolean) : Boolean') > 0 THEN
+        EXIT(TRUE);
+      IF STRPOS(COPYSTR(Input_P,1,250),'OnModifyRecord() : Boolean') > 0 THEN
+        EXIT(TRUE);
+      IF STRPOS(COPYSTR(Input_P,1,250),'OnDeleteRecord() : Boolean') > 0 THEN
+        EXIT(TRUE);
+      IF STRPOS(COPYSTR(Input_P,1,250),'OnQueryClosePage(CloseAction : Action None) : Boolean') > 0 THEN
+        EXIT(TRUE);
+      IF STRPOS(COPYSTR(Input_P,1,250),'OnAfterGetCurrRecord()') > 0 THEN
+        EXIT(TRUE);
+      IF STRPOS(COPYSTR(Input_P,1,250),'OnBeforeOpen()') > 0 THEN
+        EXIT(TRUE);
+      IF STRPOS(COPYSTR(Input_P,1,250),'OnInitXMLport()') > 0 THEN
+        EXIT(TRUE);
+      IF STRPOS(COPYSTR(Input_P,1,250),'OnPreXMLport()') > 0 THEN
+        EXIT(TRUE);
+      IF STRPOS(COPYSTR(Input_P,1,250),'OnPostXMLport()') > 0 THEN
+        EXIT(TRUE);
+      IF STRPOS(COPYSTR(Input_P,1,250),' - Export::OnBeforePassVariable()') > 0 THEN
+        EXIT(TRUE);
+      IF STRPOS(COPYSTR(Input_P,1,250),' - Import::OnAfterAssignVariable()') > 0 THEN
+        EXIT(TRUE);
+      IF STRPOS(COPYSTR(Input_P,1,250),'> - OnAction()') > 0 THEN
+        EXIT(TRUE);
+
+      EXIT(FALSE);
+    END;
+
+    PROCEDURE ShowFields@63006(ObjectMetadata_PT@63002 : Record 2000000071;VAR FilteredObjects_PT@72300 : Record 2000000001);
+    VAR
+      Field_LT@63001 : Record 2000000041;
+      ObjectData_LTT@63000 : TEMPORARY Record 99702;
+      ObjectData_LP@72301 : Page 99707;
+    BEGIN
+      IF NOT (ObjectMetadata_PT."Object Type" IN [ObjectMetadata_PT."Object Type"::Table,ObjectMetadata_PT."Object Type"::TableData]) THEN
+        EXIT;
+      Field_LT.SETRANGE(TableNo,ObjectMetadata_PT."Object ID");
+      IF Field_LT.FINDSET THEN REPEAT
+        ObjectData_LTT.INIT;
+        ObjectData_LTT."Object Type" := ObjectMetadata_PT."Object Type"::Table;
+        ObjectData_LTT."Object ID"   := ObjectMetadata_PT."Object ID";
+        ObjectData_LTT.Type          := ObjectData_LTT.Type::Field;
+        ObjectData_LTT.ID            := Field_LT."No.";
+        ObjectData_LTT.Name          := Field_LT.FieldName;
+        ObjectData_LTT.Area          := FORMAT(Field_LT.Type)+FORMAT(Field_LT.Len);
+        ObjectData_LTT.INSERT;
+      UNTIL Field_LT.NEXT=0;
+      IF ObjectData_LTT.FINDFIRST THEN;
+
+      ObjectData_LP.SetSearchFilter(FilteredObjects_PT);
+      ObjectData_LP.SetTempRec(ObjectData_LTT);
+      ObjectData_LP.RUN;
+    END;
+
+    LOCAL PROCEDURE ParseCaptionML@63029(CaptionML_P@63000 : Text;Language_P@63001 : Code[10]) return : Text;
+    BEGIN
+      IF CaptionML_P = '' THEN
+        EXIT;
+      IF  Language_P = '' THEN
+        Language_P := 'ENU';
+      IF (STRPOS(CaptionML_P,Language_P + '=') = 0) AND (Language_P <> 'ENU') THEN BEGIN
+        Language_P := 'ENU';
+        IF STRPOS(CaptionML_P,Language_P + '=') = 0 THEN
+          EXIT;
+      END;
+      return := COPYSTR(CaptionML_P,STRPOS(CaptionML_P,Language_P + '=') + 4);
+      IF STRPOS(return,';') > 0 THEN
+        return := COPYSTR(return,1,STRPOS(return,';') - 1);
+    END;
+
+    PROCEDURE InsertTemData@72301(ObjectMetadata_PT@72300 : Record 2000000071;VAR ObjectData_PTT@1117300000 : TEMPORARY Record 99702;VAR ID_P@1117300001 : Integer;Type_P@1117300003 : Integer;Name_P@1117300002 : Text[250]);
+    BEGIN
+      ID_P += 1;
+      ObjectData_PTT.INIT;
+      ObjectData_PTT."Object Type" := ObjectMetadata_PT."Object Type";
+      ObjectData_PTT."Object ID"   := ObjectMetadata_PT."Object ID";
+      ObjectData_PTT.Type          := Type_P;
+      ObjectData_PTT.ID            := ID_P;
+      ObjectData_PTT.Name          := Name_P;
+      ObjectData_PTT.INSERT;
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

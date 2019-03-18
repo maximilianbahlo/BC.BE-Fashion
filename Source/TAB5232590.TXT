@@ -1,0 +1,457 @@
+﻿OBJECT Table 5232590 User Defined Shortcut
+{
+  OBJECT-PROPERTIES
+  {
+    Date=21.08.16;
+    Time=12:00:00;
+    Version List=FN9.03;
+  }
+  PROPERTIES
+  {
+    DataPerCompany=No;
+    Permissions=TableData 2000000001=r;
+    OnInsert=BEGIN
+               "User ID" := USERID;
+
+               IF Sorting = 0 THEN
+                 Sorting := "Entry No.";
+             END;
+
+    CaptionML=[DEU=Benutzerdefinierte Verknüpfung;
+               ENU=User Defined Shortcut];
+    LookupPageID=Page5232590;
+    DrillDownPageID=Page5232590;
+  }
+  FIELDS
+  {
+    { 1   ;   ;User ID             ;Code50        ;TableRelation=User."User Name";
+                                                   OnLookup=VAR
+                                                              UserMgt@1000 : Codeunit 418;
+                                                            BEGIN
+                                                              UserMgt.LookupUserID("User ID");
+                                                            END;
+
+                                                   TestTableRelation=No;
+                                                   CaptionML=[DEU=Benutzer-ID;
+                                                              ENU=User ID];
+                                                   Editable=No }
+    { 2   ;   ;Entry No.           ;Integer       ;CaptionML=[DEU=Lfd. Nr.;
+                                                              ENU=Entry No.] }
+    { 3   ;   ;Type                ;Option        ;OnValidate=BEGIN
+                                                                IF Type <> xRec.Type THEN BEGIN
+                                                                  IF NOT UrlIsEmpty OR ("Object ID" <> 0) THEN
+                                                                    IF CurrFieldNo <> 0 THEN
+                                                                      IF NOT CONFIRM(Text002,FALSE) THEN
+                                                                        EXIT;
+                                                                  ClearRec(FALSE);
+                                                                  SetDefaultIcon;
+                                                                  IF "Entry No." <> 0 THEN
+                                                                    MODIFY;
+                                                                END;
+                                                              END;
+
+                                                   CaptionML=[DEU=Art;
+                                                              ENU=Type];
+                                                   OptionCaptionML=[DEU=Extern,Page,Report,XMLPort,Codeunit,,,,,Gruppe;
+                                                                    ENU=External,Page,Report,XMLPort,Codeunit,,,,,Group];
+                                                   OptionString=External,Page,Report,XMLPort,Codeunit,,,,,Group }
+    { 4   ;   ;URL BigText         ;BLOB          ;CaptionML=[DEU=URL;
+                                                              ENU=URL] }
+    { 5   ;   ;Group Name          ;Text50        ;CaptionML=[DEU=Gruppenname;
+                                                              ENU=Group Name] }
+    { 6   ;   ;Description         ;Text50        ;CaptionML=[DEU=Beschreibung;
+                                                              ENU=Description] }
+    { 7   ;   ;Level               ;Integer       ;CaptionML=[DEU=Ebene;
+                                                              ENU=Level] }
+    { 8   ;   ;Object ID           ;Integer       ;TableRelation=IF (Type=CONST(Page)) Object.ID WHERE (Type=CONST(Page))
+                                                                 ELSE IF (Type=CONST(Report)) Object.ID WHERE (Type=CONST(Report))
+                                                                 ELSE IF (Type=CONST(XMLPort)) Object.ID WHERE (Type=CONST(XMLport))
+                                                                 ELSE IF (Type=CONST(Codeunit)) Object.ID WHERE (Type=CONST(Codeunit));
+                                                   OnValidate=BEGIN
+                                                                IF "Object ID" <> 0 THEN
+                                                                  CASE Type OF
+                                                                    Type::External, Type::Group :
+                                                                      "Object ID" := 0;
+                                                                    ELSE
+                                                                      CLEAR("URL BigText");
+                                                                  END;
+                                                              END;
+
+                                                   CaptionML=[DEU=Objekt-ID;
+                                                              ENU=Object ID] }
+    { 9   ;   ;Company             ;Text30        ;TableRelation=Company;
+                                                   CaptionML=[DEU=Mandant;
+                                                              ENU=Company] }
+    { 10  ;   ;Short URL           ;Text250       ;CaptionML=[DEU=URL (kurz);
+                                                              ENU=Short URL] }
+    { 11  ;   ;Icon                ;BLOB          ;CaptionML=[DEU=Symbol;
+                                                              ENU=Icon];
+                                                   SubType=Bitmap }
+    { 12  ;   ;Imported URL        ;Boolean       ;CaptionML=[DEU=Importierte URL;
+                                                              ENU=Imported URL] }
+    { 13  ;   ;Sorting             ;Integer        }
+  }
+  KEYS
+  {
+    {    ;User ID,Entry No.                       ;Clustered=Yes }
+    {    ;Type,Imported URL                        }
+    {    ;Company                                  }
+    {    ;Sorting                                  }
+  }
+  FIELDGROUPS
+  {
+    { 1   ;DropDown            ;Entry No.,Group Name                     }
+  }
+  CODE
+  {
+    VAR
+      DotNetFunctions@1117300000 : Codeunit 5232533;
+      Text001@1117300002 : TextConst 'DEU=Wollen Sie wirklich Codeunit %1 ausführen?;ENU=Do You really want to execute Codeunit %1?';
+      Text002@1117300003 : TextConst 'DEU=Bestehende Daten löschen?;ENU=Erase existing data?';
+      ReportIsBatch@1117300004 : Boolean;
+      Text003@1117300001 : TextConst 'DEU=Warte auf Classic Client.;ENU=Waiting for classic client to finish operation.';
+      Text004@1117300005 : TextConst 'DEU=Classic Client nicht gefunden.;ENU=No classic client found.';
+
+    PROCEDURE ClearRec@1117300006(ResetPrimaryKeyFields@1117300000 : Boolean);
+    BEGIN
+      IF ResetPrimaryKeyFields THEN BEGIN
+        "User ID" := USERID;
+        "Entry No." := 0;
+      //  Type := Type::External;
+        INIT;
+      END;
+      "Group Name" := '';
+      Description := '';
+      Level := 0;
+      "Object ID" := 0;
+      Company := '';
+      "Short URL" := '';
+      CLEAR("URL BigText");
+      CLEAR(Icon);
+    END;
+
+    PROCEDURE SetBigText@1117300001(Text@1117300000 : Text[1024]);
+    VAR
+      OutStream@1117300001 : OutStream;
+    BEGIN
+      IF Type = Type::Group THEN
+        EXIT;
+
+      IF Text = '' THEN
+        EXIT;
+      CLEAR("URL BigText");
+      "URL BigText".CREATEOUTSTREAM(OutStream);
+      OutStream.WRITE(Text);
+      IF STRLEN(Text) <= MAXSTRLEN("Short URL") THEN
+        "Short URL" := Text;
+    END;
+
+    PROCEDURE GetBigText@1117300000() Text : Text[1024];
+    VAR
+      InStream@1117300000 : InStream;
+    BEGIN
+      IF Type = Type::Group THEN
+        EXIT;
+
+      CALCFIELDS("URL BigText");
+      IF "URL BigText".HASVALUE THEN BEGIN
+        "URL BigText".CREATEINSTREAM(InStream);
+        InStream.READTEXT(Text);
+      END;
+      IF (Text = '') AND ("Short URL" <> '') THEN BEGIN
+        Text := "Short URL";
+        SetBigText(Text);
+      END;
+    END;
+
+    PROCEDURE NameOnValidate@1117300003(VAR URL@1117300000 : Text[1024]);
+    VAR
+      OutStream@1117300003 : OutStream;
+    BEGIN
+      IF NOT ISSERVICETIER THEN
+        EXIT;
+
+      CASE Type OF
+        Type::Group :
+          "Group Name" := URL;
+        Type::XMLPort, Type::Codeunit :
+          CLEAR("URL BigText");
+        ELSE
+          IF URL <> '' THEN BEGIN
+            IF URL <> GetBigText THEN
+              SetBigText(URL);
+            CASE TRUE OF
+              DotNetFunctions.FileExistsClient(URL), DotNetFunctions.DirectoryExistsClient(URL) :
+                BEGIN
+                  Type := Type::External;
+                  CLEAR(Icon);
+                  Icon.CREATEOUTSTREAM(OutStream);
+                  DotNetFunctions.ExtractAssociatedIconClient(URL,OutStream);
+                  IF Description = '' THEN
+                    IF DotNetFunctions.FileExistsClient(URL) THEN
+                      Description := COPYSTR(DotNetFunctions.GetFilenameFromName(URL),1,MAXSTRLEN(Description))
+                    ELSE
+                      Description := COPYSTR(DotNetFunctions.GetBaseNameFromName(URL),1,MAXSTRLEN(Description));
+                END;
+              STRPOS(UPPERCASE(URL),UPPERCASE('RunPage?Page=')) > 0 :
+                BEGIN
+                  Type := Type::Page;
+                  SetDefaultIcon;
+                END;
+              STRPOS(UPPERCASE(URL),UPPERCASE('RunReport?Report=')) > 0 :
+                BEGIN
+                  Type := Type::Report;
+                  SetDefaultIcon;
+                END;
+              (STRPOS(URL,COMPANYNAME+'/') = 1) OR
+              (STRPOS(UPPERCASE(URL),UPPERCASE('Navigate?Node=')) > 0) :
+                BEGIN
+                  IF STRPOS(URL,COMPANYNAME+'/') = 1 THEN BEGIN
+                    URL := 'DynamicsNAV://///navigate?node='+COPYSTR(URL,STRLEN(COMPANYNAME)+2);
+                    SetBigText(URL);
+                  END;
+                  Type := Type::Page;
+                  CLEAR(Icon);
+                  Icon.CREATEOUTSTREAM(OutStream);
+                  DotNetFunctions.ExtractAssociatedIconClient(DotNetFunctions.ExecutablePathClient,OutStream);
+                  IF Description = '' THEN
+                    Description := COPYSTR(DotNetFunctions.GetBaseNameFromName(URL),1,MAXSTRLEN(Description));
+                END;
+              UrlIsWebUrl(URL) :
+                BEGIN
+                  Type := Type::External;
+                  SetDefaultIcon;
+                  IF Description = '' THEN
+                    Description := COPYSTR(DotNetFunctions.GetFilenameFromName(URL),1,MAXSTRLEN(Description));
+                END;
+            END;
+          END;
+      END;
+    END;
+
+    PROCEDURE GetName@1117300005() Name : Text[1024];
+    VAR
+      Object@1117300000 : Record 2000000001;
+    BEGIN
+      IF Type = Type::Group THEN
+        EXIT("Group Name");
+
+      IF NOT UrlIsEmpty THEN
+        EXIT(GetBigText);
+
+      CLEAR(Object);
+      CASE Type OF
+        Type::Page :
+          IF Object.GET(Object.Type::Page,'',"Object ID") THEN;
+        Type::Report :
+          IF Object.GET(Object.Type::Report,'',"Object ID") THEN;
+        Type::XMLPort :
+          IF Object.GET(Object.Type::XMLport,'',"Object ID") THEN;
+        Type::Codeunit :
+          IF Object.GET(Object.Type::Codeunit,'',"Object ID") THEN;
+      END;
+      IF Object.ID = 0 THEN
+        EXIT;
+
+      Object.CALCFIELDS(Caption);
+      Name := Object.Caption;
+      IF Name = '' THEN
+        Name := Object.Name;
+    END;
+
+    PROCEDURE UrlIsEmpty@1117300002() : Boolean;
+    VAR
+      InStream@1117300000 : InStream;
+      Text@1117300001 : Text[1024];
+    BEGIN
+      IF Type = Type::Group THEN
+        EXIT(TRUE);
+
+      CALCFIELDS("URL BigText");
+      IF "URL BigText".HASVALUE THEN BEGIN
+        "URL BigText".CREATEINSTREAM(InStream);
+        InStream.READTEXT(Text);
+      END;
+      IF "URL BigText".HASVALUE AND (Text <> '') THEN
+        EXIT(FALSE)
+      ELSE
+        EXIT(TRUE);
+    END;
+
+    PROCEDURE UrlIsWebUrl@1117300011(URL@1117300001 : Text[1024]) : Boolean;
+    VAR
+      DefaultNavIcon@1117300003 : Record 51001;
+      Pos@1117300002 : Integer;
+      TmpURL@1117300000 : Text[1024];
+    BEGIN
+      IF URL = '' THEN
+        EXIT;
+
+      IF (STRPOS(UPPERCASE(URL),UPPERCASE('http://')) > 0) OR
+        (STRPOS(UPPERCASE(URL),UPPERCASE('https://')) > 0)
+      THEN
+        EXIT(TRUE);
+
+      TmpURL := URL;
+      Pos := STRPOS(TmpURL,'/');
+      IF Pos = 0 THEN
+        Pos := STRLEN(URL);
+      IF Pos > 5 THEN BEGIN
+        TmpURL := COPYSTR(TmpURL,1,Pos-1);
+        IF STRLEN(DELCHR(TmpURL,'=','.')) <= (STRLEN(TmpURL) - 2) THEN
+          EXIT(TRUE);
+      END;
+    END;
+
+    PROCEDURE RunLink@1117300004();
+    VAR
+      URL@1117300000 : Text[1024];
+    BEGIN
+      IF NOT CanBeRun THEN
+        EXIT;
+      CASE Type OF
+        Type::External :
+          BEGIN
+            URL := GetBigText;
+            IF URL <> '' THEN
+              DotNetFunctions.RunClient(URL,'','',TRUE,FALSE);
+          END;
+        ELSE
+          BEGIN
+            IF NOT UrlIsEmpty THEN BEGIN
+              URL := GetBigText;
+              HYPERLINK(URL);
+            END ELSE
+              IF "Object ID" <> 0 THEN
+                CASE Type OF
+                  Type::Page :
+                    PAGE.RUN("Object ID");
+                  Type::Report :
+                    REPORT.RUN("Object ID");
+                  Type::XMLPort :
+                    IF ISSERVICETIER THEN
+                      XMLPORT.RUN("Object ID");
+                  Type::Codeunit :
+                    IF CONFIRM(Text001,FALSE,"Object ID") THEN
+                      CODEUNIT.RUN("Object ID");
+                END;
+          END;
+      END;
+    END;
+
+    PROCEDURE SetDefaultIcon@1117300007();
+    VAR
+      DefaultNavIcon@1117300000 : Record 51001;
+      Object@1117300002 : Record 2000000001;
+      URL@1117300003 : Text[1024];
+    BEGIN
+      ReportIsBatch := FALSE;
+      CALCFIELDS(Icon);
+      IF Icon.HASVALUE THEN
+        EXIT;
+
+      CASE Type OF
+        Type::External :
+          BEGIN
+            URL := GetBigText;
+            IF UrlIsWebUrl(URL) THEN BEGIN
+              IF DefaultNavIcon.GET(DefaultNavIcon.Area::"External Icons",DefaultNavIcon.Type::Url) THEN BEGIN
+                DefaultNavIcon.CALCFIELDS(Icon);
+                IF DefaultNavIcon.Icon.HASVALUE THEN
+                  Icon := DefaultNavIcon.Icon;
+              END;
+            END ELSE
+              IF DefaultNavIcon.GET(DefaultNavIcon.Area::"External Icons",DefaultNavIcon.Type::File) THEN BEGIN
+                DefaultNavIcon.CALCFIELDS(Icon);
+                IF DefaultNavIcon.Icon.HASVALUE THEN
+                  Icon := DefaultNavIcon.Icon;
+              END;
+          END;
+        Type::Page :
+          IF DefaultNavIcon.GET(DefaultNavIcon.Area::"Nav Default Icons",DefaultNavIcon.Type::Form) THEN BEGIN
+            DefaultNavIcon.CALCFIELDS(Icon);
+            IF DefaultNavIcon.Icon.HASVALUE THEN
+              Icon := DefaultNavIcon.Icon;
+          END;
+        Type::Report :
+          IF ("Object ID" <> 0) AND Object.GET(Object.Type::Report,'',"Object ID") AND
+            DotNetFunctions.ReportIsBatchJob("Object ID") AND
+            DefaultNavIcon.GET(DefaultNavIcon.Area::"Nav Default Icons",DefaultNavIcon.Type::Batch)
+          THEN BEGIN
+            ReportIsBatch := TRUE;
+            DefaultNavIcon.CALCFIELDS(Icon);
+            IF DefaultNavIcon.Icon.HASVALUE THEN
+              Icon := DefaultNavIcon.Icon;
+          END ELSE
+            IF DefaultNavIcon.GET(DefaultNavIcon.Area::"Nav Default Icons",DefaultNavIcon.Type::Report) THEN BEGIN
+              DefaultNavIcon.CALCFIELDS(Icon);
+              IF DefaultNavIcon.Icon.HASVALUE THEN
+                Icon := DefaultNavIcon.Icon;
+            END;
+        Type::XMLPort :
+          IF DefaultNavIcon.GET(DefaultNavIcon.Area::"Nav Default Icons",DefaultNavIcon.Type::Dataport) THEN BEGIN
+            DefaultNavIcon.CALCFIELDS(Icon);
+            IF DefaultNavIcon.Icon.HASVALUE THEN
+              Icon := DefaultNavIcon.Icon;
+          END;
+        Type::Codeunit :
+          IF DefaultNavIcon.GET(DefaultNavIcon.Area::"Nav Default Icons",DefaultNavIcon.Type::Codeunit) THEN BEGIN
+            DefaultNavIcon.CALCFIELDS(Icon);
+            IF DefaultNavIcon.Icon.HASVALUE THEN
+              Icon := DefaultNavIcon.Icon;
+          END;
+      END;
+    END;
+
+    PROCEDURE CanBeRun@1117300008() : Boolean;
+    VAR
+      Object@1117300001 : Record 2000000001;
+      URL@1117300000 : Text[1024];
+    BEGIN
+      CASE Type OF
+        Type::Group :
+          EXIT;
+        Type::External :
+          BEGIN
+            URL := GetBigText;
+            IF UrlIsWebUrl(URL) THEN
+              EXIT(TRUE);
+            IF STRPOS(URL,'navision://') > 0 THEN
+              EXIT(TRUE);
+            IF DotNetFunctions.FileExistsClient(URL) OR DotNetFunctions.DirectoryExistsClient(URL) THEN
+              EXIT(TRUE);
+          END;
+        Type::Page :
+          BEGIN
+            URL := GetBigText;
+            IF (STRPOS(UPPERCASE(URL),UPPERCASE('Navigate?Node=')) > 0) OR
+               (STRPOS(UPPERCASE(URL),UPPERCASE('RunPage?Page=')) > 0) OR
+               (STRPOS(UPPERCASE(URL),UPPERCASE('DynamicsNAV://')) > 0) OR
+              Object.GET(Object.Type::Page,'',"Object ID")
+            THEN
+              EXIT(TRUE);
+          END;
+        Type::Report :
+          IF (STRPOS(UPPERCASE(GetBigText),UPPERCASE('RunReport?Report=')) > 0) OR
+            Object.GET(Object.Type::Report,'',"Object ID")
+          THEN
+            EXIT(TRUE);
+        Type::XMLPort :
+          IF Object.GET(Object.Type::XMLport,'',"Object ID") THEN
+            EXIT(TRUE);
+        Type::Codeunit :
+          IF Object.GET(Object.Type::Codeunit,'',"Object ID") THEN
+            EXIT(TRUE);
+      END;
+    END;
+
+    PROCEDURE IsBatch@1117300009() : Boolean;
+    BEGIN
+      EXIT(ReportIsBatch);
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

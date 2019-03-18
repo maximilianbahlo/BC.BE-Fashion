@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=30.10.16;
     Time=12:00:00;
-    Version List=NAVDACH10.00;
+    Version List=NAVDACH10.00,FN7.05;
   }
   PROPERTIES
   {
@@ -421,7 +421,7 @@
       PrintJnlLines@1140008 : Boolean;
       Heading@1140009 : Boolean;
       HeaderText@1140010 : Text[30];
-      OldTariffNo@1140011 : Code[10];
+      OldTariffNo@1140011 : Code[20];
       VATIDNo@1140012 : Code[11];
       SumTotalWeight@1140013 : Decimal;
       Number@1140015 : Integer;
@@ -445,6 +445,9 @@
       NoOfRecords_Control1140075CaptionLbl@1147523 : TextConst 'DEU=Anzahl Posten;ENU=No. of Entries';
 
     BEGIN
+    {
+      Fashion OldTariffNo von 10 auf 20 Feldlänge geändert
+    }
     END.
   }
   RDLDATA

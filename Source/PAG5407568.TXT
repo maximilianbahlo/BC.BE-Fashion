@@ -1,0 +1,107 @@
+﻿OBJECT Page 5407568 Webshop Event Journal
+{
+  OBJECT-PROPERTIES
+  {
+    Date=01.05.16;
+    Time=12:00:00;
+    Version List=FN9.02,BC;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Webshop Vorgangsjournal;
+               ENU=Webshop Event Journal];
+    SourceTable=Table5407551;
+    PageType=List;
+    ActionList=ACTIONS
+    {
+      { 5079218 ;    ;ActionContainer;
+                      ActionContainerType=ActionItems }
+      { 5079217 ;1   ;Action    ;
+                      CaptionML=[DEU=Markierte Datensätze als geprüft setzen;
+                                 ENU=Marked Record set as Checked];
+                      Promoted=Yes;
+                      Image=Check;
+                      PromotedCategory=Process;
+                      OnAction=VAR
+                                 WebshopEventJournal_LT@63001 : Record 5407551;
+                                 WebshopMgt_LC@63000 : Codeunit 5407541;
+                               BEGIN
+                                 CLEAR(WebshopMgt_LC);
+                                 CurrPage.SETSELECTIONFILTER(WebshopEventJournal_LT);
+                                 WebshopMgt_LC.SetErrorCheckedOnWebshopJournal(WebshopEventJournal_LT,TRUE);
+                               END;
+                                }
+    }
+  }
+  CONTROLS
+  {
+    { 5079214;0;Container ;
+                ContainerType=ContentArea }
+
+    { 5079215;1;Group     ;
+                Name=Group;
+                GroupType=Repeater }
+
+    { 5079212;2;Field     ;
+                SourceExpr="Event No." }
+
+    { 5079213;2;Field     ;
+                SourceExpr="Event Date" }
+
+    { 5079210;2;Field     ;
+                SourceExpr="Event Time" }
+
+    { 5079211;2;Field     ;
+                SourceExpr="Webshop Channel Code" }
+
+    { 5079208;2;Field     ;
+                SourceExpr="Event Type" }
+
+    { 5079209;2;Field     ;
+                SourceExpr="Has Error" }
+
+    { 5079206;2;Field     ;
+                SourceExpr="Error Text" }
+
+    { 5079207;2;Field     ;
+                SourceExpr="Source Type" }
+
+    { 5079204;2;Field     ;
+                SourceExpr="Source No." }
+
+    { 5079205;2;Field     ;
+                SourceExpr=Description }
+
+    { 5079202;2;Field     ;
+                SourceExpr=Filter }
+
+    { 5079216;2;Field     ;
+                SourceExpr="Error Checked";
+                Editable=false }
+
+    { 5079203;0;Container ;
+                ContainerType=FactBoxArea }
+
+    { 5079200;1;Part      ;
+                Visible=FALSE;
+                PartType=System;
+                SystemPartID=RecordLinks }
+
+    { 5079201;1;Part      ;
+                Visible=TRUE;
+                PartType=System;
+                SystemPartID=Notes }
+
+  }
+  CODE
+  {
+
+    BEGIN
+    {
+      BE.Commerce
+      BEDAV SF 16.02.16 markierte DS als geprüft setzen
+    }
+    END.
+  }
+}
+

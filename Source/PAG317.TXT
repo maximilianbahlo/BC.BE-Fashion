@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=24.11.16;
     Time=12:00:00;
-    Version List=NAVW110.00,NAVDACH10.00;
+    Version List=NAVW110.00,NAVDACH10.00,OPP10.00;
   }
   PROPERTIES
   {
@@ -18,6 +18,9 @@
     OnOpenPage=VAR
                  StmtSelected@1000 : Boolean;
                BEGIN
+                 // gbedv OPP ------------------------------------------------- BEGIN
+                 SetupOPplus;
+                 // gbedv OPP ------------------------------------------------- END
                  OpenedFromBatch := ("Statement Name" <> '') AND ("Statement Template Name" = '');
                  IF OpenedFromBatch THEN BEGIN
                    CurrentStmtName := "Statement Name";
@@ -62,6 +65,15 @@
                       Image=Report;
                       PromotedCategory=Report;
                       OnAction=BEGIN
+                                 // gbedv AFF -------------------------------------------------- BEGIN
+                                 VATStmtName.GET("Statement Template Name","Statement Name");
+                                 IF VATStmtName.Affiliation THEN BEGIN
+                                   VATStmtName.SETRECFILTER;
+                                   VATStmtName.SETRANGE(Affiliation,TRUE);
+                                   REPORT.RUNMODAL(REPORT::"Sales VAT Advance Notif. Aff.",TRUE,FALSE,VATStmtName);
+                                   VATStmtName.RESET;
+                                 END ELSE
+                                 // gbedv AFF -------------------------------------------------- END
                                  ReportPrint.PrintVATStmtLine(Rec);
                                END;
                                 }
@@ -84,6 +96,14 @@
                       PromotedCategory=Process;
                       OnAction=BEGIN
                                  VATStmtName.GET("Statement Template Name","Statement Name");
+                                 // gbedv AFF -------------------------------------------------- BEGIN
+                                 IF VATStmtName.Affiliation THEN BEGIN
+                                   VATStmtName.SETRECFILTER;
+                                   VATStmtName.SETRANGE(Affiliation,TRUE);
+                                   REPORT.RUNMODAL(REPORT::"Sales VAT Advance Notif. Aff.",TRUE,FALSE,VATStmtName);
+                                   VATStmtName.RESET;
+                                 END ELSE
+                                 // gbedv AFF -------------------------------------------------- END
                                  ReportPrint.PrintVATStmtName(VATStmtName);
                                END;
                                 }
@@ -222,6 +242,11 @@
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr="Row Totaling" }
 
+    { 5157802;2;Field     ;
+                SourceExpr="From Company";
+                Visible=OPplusTaxEnabled;
+                Enabled=OPplusTaxEnabled }
+
     { 20  ;2   ;Field     ;
                 ToolTipML=[DEU=Legt fest, ob das Vorzeichen der MwSt.-Posten beim Durchführen der Berechnungen umgekehrt werden soll.;
                            ENU=Specifies whether to reverse the sign of VAT entries when it performs calculations.];
@@ -269,6 +294,8 @@
       DocPrint@1140001 : Codeunit 229;
       CurrentStmtName@1002 : Code[10];
       OpenedFromBatch@1003 : Boolean;
+      "+++OPplus+++"@5157802 : Integer;
+      OPplusTAXEnabled@5157803 : Boolean INDATASET;
 
     LOCAL PROCEDURE CurrentStmtNameOnAfterValidate@19076269();
     BEGIN
@@ -277,7 +304,30 @@
       CurrPage.UPDATE(FALSE);
     END;
 
+    PROCEDURE "++++OPplus++++"@5157802();
     BEGIN
+    END;
+
+    PROCEDURE SetupOPplus@5157803();
+    VAR
+      OPPLicenseInfo@5157803 : Codeunit 5158000;
+    BEGIN
+      // gbedv TAX ------------------------------------------------- BEGIN
+      OPplusTAXEnabled := OPPLicenseInfo.IsAnalysis;
+      // gbedv TAX ------------------------------------------------- END
+    END;
+
+    BEGIN
+    {
+      -----------------------------------------------------
+      (c) gbedv, OPplus, All rights reserved
+
+      No.  Date       changed
+      -----------------------------------------------------
+      AFF  01.11.08   Affiliation VAT Statement
+                      - New Field added
+      -----------------------------------------------------
+    }
     END.
   }
 }

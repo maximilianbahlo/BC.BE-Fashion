@@ -1,0 +1,54 @@
+﻿OBJECT Page 5053600 POS Layout Template List
+{
+  OBJECT-PROPERTIES
+  {
+    Date=29.02.16;
+    Time=12:00:00;
+    Version List=BE.POS 9.00 GAZ;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=POS Layout Vorlage;
+               ENU=POS Layout Template;
+               ESP=Plantilla distribución TPV;
+               FRA=Modèle mise en page caisse;
+               ITA=Modello layout POS;
+               DES=POS Layout Vorlage;
+               DEA=POS Layout Vorlage];
+    InsertAllowed=No;
+    DeleteAllowed=No;
+    ModifyAllowed=No;
+    SourceTable=Table5053600;
+    PageType=List;
+    OnOpenPage=BEGIN
+                 SELECTLATESTVERSION();
+               END;
+
+  }
+  CONTROLS
+  {
+    { 1117300000;0;Container;
+                ContainerType=ContentArea }
+
+    { 1117300001;1;Group  ;
+                Name=Group;
+                GroupType=Repeater }
+
+    { 1117300002;2;Field  ;
+                SourceExpr=Code }
+
+    { 1117300003;2;Field  ;
+                SourceExpr=Description }
+
+    { 1117300004;2;Field  ;
+                SourceExpr="Default Template" }
+
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+}
+

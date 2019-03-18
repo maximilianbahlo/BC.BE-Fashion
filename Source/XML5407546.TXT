@@ -1,0 +1,138 @@
+﻿OBJECT XMLport 5407546 Free Text Attribute Export
+{
+  OBJECT-PROPERTIES
+  {
+    Date=12.04.15;
+    Time=12:00:00;
+    Version List=FN7.05,BC;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Freitext Attribute Export;
+               ENU=Free Text Attribute Export];
+    Direction=Export;
+    Encoding=UTF-8;
+    Format/Evaluate=XML Format/Evaluate;
+    UseDefaultNamespace=Yes;
+    OnPreXMLport=BEGIN
+                   IF WebshopChannel_G = '' THEN
+                     ERROR(Text001_G);
+                   CLEAR(WebshopEventJournal_GT);
+                   WebshopMgt_GC.CreateWebshopEventJournalEntry(WebshopEventJournal_GT,FALSE,6,XMLPORT::"Free Text Attribute Export",WebshopChannel_G);
+                 END;
+
+    OnPostXMLport=BEGIN
+                    WebshopMgt_GC.FinishWebshopEventJournalEntry(WebshopEventJournal_GT,FALSE,'');
+                    DialogMgt_GC.CloseDialog;
+                  END;
+
+  }
+  ELEMENTS
+  {
+    { [{159C54D1-13A4-4D1A-8D8D-4F437D4E8068}];  ;freeTextAttributes  ;Element ;Text    ;
+                                                  MaxOccurs=Once }
+
+    { [{4B26AF90-B042-464C-8CD7-349C8B4E08EC}];1 ;FreeTextAttribute   ;Element ;Table   ;
+                                                  ReqFilterFields=Field1;
+                                                  SourceTable=Table5407552;
+                                                  SourceTableView=SORTING(Field1);
+                                                  MinOccurs=Zero;
+                                                  Export::OnPreXMLItem=VAR
+                                                                         Text01_L@1117300000 : TextConst 'DEU=Exportiere Bestände;ENU=Export Inventories';
+                                                                       BEGIN
+                                                                         WebshopEventJournal_GT.Filter := "Free Text Attribute".GETFILTERS;
+                                                                         DialogMgt_GC.OpenDialog("Free Text Attribute".COUNT,Text01_L);
+                                                                       END;
+
+                                                  Export::OnAfterGetRecord=VAR
+                                                                             ColoursAssigned_LT@1140000 : Record 5079216;
+                                                                             ItemVariant_LT@5079200 : Record 5401;
+                                                                           BEGIN
+                                                                             DialogMgt_GC.UpdateDialog(0);
+                                                                           END;
+                                                                            }
+
+    { [{ED069451-30EA-4945-954F-B7E78542E77F}];2 ;code                ;Attribute;Field  ;
+                                                  DataType=Code;
+                                                  SourceField=Free Text Attribute::Code }
+
+    { [{92FC3E7F-3C79-49E2-8566-B99BE6DB32C9}];2 ;attributeDescriptions;Element;Text    ;
+                                                  MaxOccurs=Once }
+
+    { [{34C18386-7929-4E29-A145-450727C50678}];3 ;attributeDescription;Element ;Table   ;
+                                                  VariableName=LanguageAttribute;
+                                                  SourceTable=Table5407557;
+                                                  SourceTableView=SORTING(Field1,Field2,Field3,Field4,Field5,Field6,Field7,Field8);
+                                                  Export::OnPreXMLItem=BEGIN
+                                                                         LanguageAttribute.SETRANGE("Source Type",DATABASE::"Webshop Channel");
+                                                                         LanguageAttribute.SETRANGE("Source Code 1",WebshopChannel_G);
+                                                                         LanguageAttribute.SETRANGE("Destination Type",DATABASE::Language);
+                                                                         LanguageAttribute.SETFILTER("Destination Code 1",'<>%1','');
+                                                                       END;
+
+                                                  Export::OnAfterGetRecord=VAR
+                                                                             WebshopTextMgt_LC@50000 : Codeunit 5407544;
+                                                                           BEGIN
+                                                                             CLEAR(DescriptionFreeTextAtt_G);
+                                                                             DescriptionFreeTextAtt_G := WebshopTextMgt_LC.GetWebshopDescription(DATABASE::"Free Text Attribute",
+                                                                                                                                                 "Free Text Attribute".Code,
+                                                                                                                                                 '',
+                                                                                                                                                '',
+                                                                                                                                                 LanguageAttribute."Destination Code 1",
+                                                                                                                                                 "Free Text Attribute".FIELDNO(Description));
+                                                                           END;
+                                                                            }
+
+    { [{989E7F31-5D61-4EBF-B79D-6E80735CBCE0}];4 ;language            ;Attribute;Field  ;
+                                                  DataType=Code;
+                                                  SourceField=LanguageAttribute::Destination Code 1 }
+
+    { [{03C3161E-E0AC-4F24-B359-B01EBE73DB90}];4 ;text                ;Element ;Text    ;
+                                                  VariableName=DescriptionFreeTextAtt_G;
+                                                  DataType=Text }
+
+  }
+  EVENTS
+  {
+  }
+  REQUESTPAGE
+  {
+    PROPERTIES
+    {
+    }
+    CONTROLS
+    {
+      { 50000;   ;Container ;
+                  Name=;
+                  ContainerType=ContentArea }
+
+      { 50001;1  ;Field     ;
+                  CaptionML=[DEU=Vertriebskanal;
+                             ENU=Weshop Channel];
+                  SourceExpr=WebshopChannel_G;
+                  TableRelation="Webshop Channel".Code }
+
+    }
+  }
+  CODE
+  {
+    VAR
+      WebshopEventJournal_GT@5079203 : Record 5407551;
+      DialogMgt_GC@5079202 : Codeunit 5232540;
+      WebshopMgt_GC@5079201 : Codeunit 5407541;
+      WebshopChannel_G@5079200 : Code[10];
+      Text001_G@5079204 : TextConst 'DEU=Vertriebskanal muss angegeben werden.;ENU=Webshop Channel is necessary.';
+
+    PROCEDURE SetWebshopChannel@5079200(WebshopChannel_P@5079200 : Code[10]);
+    BEGIN
+      WebshopChannel_G := WebshopChannel_P;
+    END;
+
+    BEGIN
+    {
+      Fashion BE.Commerce
+    }
+    END.
+  }
+}
+

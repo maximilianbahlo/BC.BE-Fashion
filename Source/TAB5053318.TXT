@@ -1,0 +1,163 @@
+﻿OBJECT Table 5053318 Demoscopic Results
+{
+  OBJECT-PROPERTIES
+  {
+    Date=02.08.17;
+    Time=12:00:00;
+    Version List=BE.POS 10.00 SIL;
+  }
+  PROPERTIES
+  {
+    OnInsert=BEGIN
+
+               DemoscopicTransfer(Rec);
+             END;
+
+    OnModify=BEGIN
+
+               DemoscopicTransfer(Rec);
+             END;
+
+    OnDelete=VAR
+               DemoscopicResultsTrans_LT@1117300000 : Record 5053379;
+             BEGIN
+               DemoscopicResultsTrans_LT.RESET();
+               DemoscopicResultsTrans_LT.SETRANGE(Location,Location);
+               DemoscopicResultsTrans_LT.SETRANGE(POS,POS);
+               DemoscopicResultsTrans_LT.SETRANGE("POS Process","POS Process");
+               DemoscopicResultsTrans_LT.SETRANGE("Receipt No.","Receipt No.");
+               DemoscopicResultsTrans_LT.DELETEALL();
+             END;
+
+  }
+  FIELDS
+  {
+    { 1   ;   ;Location            ;Code10        ;TableRelation=Location.Code;
+                                                   CaptionML=[DEU=Lagerort;
+                                                              ENU=Location;
+                                                              ESP=Ubicación;
+                                                              FRA=Site;
+                                                              ITA=Ubicazione;
+                                                              DES=Lagerort;
+                                                              DEA=Lagerort];
+                                                   NotBlank=Yes;
+                                                   Editable=No }
+    { 2   ;   ;POS                 ;Code10        ;TableRelation="Cash Register Setup".POS WHERE (Location=FIELD(Location));
+                                                   CaptionML=[DEU=Kasse;
+                                                              ENU=POS;
+                                                              ESP=TPV;
+                                                              FRA=Caisse;
+                                                              ITA=POS;
+                                                              DES=Kasse;
+                                                              DEA=Kasse];
+                                                   NotBlank=Yes;
+                                                   Editable=No }
+    { 3   ;   ;POS Process         ;Integer       ;TableRelation="POS Process"."POS Process No." WHERE (Location=FIELD(Location),
+                                                                                                        POS=FIELD(POS),
+                                                                                                        POS Process No.=FIELD(POS Process));
+                                                   CaptionML=[DEU=Kassenvorgang;
+                                                              ENU=POS Process No.;
+                                                              ESP=Proceso TPV;
+                                                              FRA=Processus caisse;
+                                                              ITA=Processo POS;
+                                                              DES=Kassenvorgang;
+                                                              DEA=Kassenvorgang];
+                                                   NotBlank=Yes;
+                                                   Editable=No }
+    { 4   ;   ;Receipt No.         ;Integer       ;TableRelation="POS Receipt"."Receipt No." WHERE (Location=FIELD(Location),
+                                                                                                    POS=FIELD(POS),
+                                                                                                    POS Process No.=FIELD(POS Process));
+                                                   CaptionML=[DEU=Bonnummer;
+                                                              ENU=Receipt Number;
+                                                              ESP=Nº recibo;
+                                                              FRA=Nº bon;
+                                                              ITA=Num. scontrino;
+                                                              DES=Bonnummer;
+                                                              DEA=Bonnummer];
+                                                   NotBlank=Yes;
+                                                   Editable=No }
+    { 5   ;   ;Question Code       ;Code10        ;TableRelation="Demoscopic Answers"."Question Code";
+                                                   CaptionML=[DEU=Frage-Code;
+                                                              ENU=Question Code;
+                                                              ESP=Código pregunta;
+                                                              FRA=Code question;
+                                                              ITA=Codice domanda;
+                                                              DES=Frage-Code;
+                                                              DEA=Frage-Code];
+                                                   NotBlank=Yes;
+                                                   Editable=No }
+    { 6   ;   ;Result              ;Text50        ;CaptionML=[DEU=Ergebnis;
+                                                              ENU=Result;
+                                                              ESP=Resultado;
+                                                              FRA=Résultat;
+                                                              ITA=Risultato;
+                                                              DES=Ergebnis;
+                                                              DEA=Ergebnis];
+                                                   Editable=No }
+    { 7   ;   ;Date                ;Text30        ;CaptionML=[DEU=Datum;
+                                                              ENU=Date;
+                                                              ESP=Fecha recibo;
+                                                              FRA=Date bon;
+                                                              ITA=Data scontrino;
+                                                              DES=Datum;
+                                                              DEA=Datum] }
+    { 8   ;   ;Time                ;Text30        ;CaptionML=[DEU=Uhrzeit;
+                                                              ENU=Time;
+                                                              ESP=Hora reloj;
+                                                              FRA=Heure;
+                                                              ITA=Orario;
+                                                              DES=Uhrzeit;
+                                                              DEA=Uhrzeit] }
+    { 5053398;;ExportToSQL         ;Boolean       ;CaptionML=[DEU=ZuExportierenSQL;
+                                                              ENU=ExportToSQL;
+                                                              ESP=ExportarASQL;
+                                                              FRA=ExportationVersSQL;
+                                                              ITA=Esportare a SQL;
+                                                              DES=ZuExportierenSQL;
+                                                              DEA=ZuExportierenSQL] }
+    { 5053399;;Exported            ;Boolean       ;CaptionML=[DEU=Exportiert;
+                                                              ENU=Exported;
+                                                              ESP=Exportado;
+                                                              FRA=Exporté;
+                                                              ITA=Esportato;
+                                                              DES=Exportiert;
+                                                              DEA=Exportiert] }
+    { 5053400;;SQLarchived         ;Boolean       ;CaptionML=[DEU=SQL archiviert;
+                                                              ENU=SQL archived;
+                                                              ESP=Archivado en SQL;
+                                                              FRA=SQL archivé;
+                                                              ITA=Archiviato SQL;
+                                                              DES=SQL archiviert;
+                                                              DEA=SQL archiviert] }
+  }
+  KEYS
+  {
+    {    ;Location,POS,POS Process,Receipt No.,Question Code;
+                                                   Clustered=Yes }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+
+    PROCEDURE DemoscopicTransfer@1117300000(Consulting_LT@1117300002 : Record 5053318);
+    VAR
+      ConsultingTrans_LT@1117300001 : Record 5053379;
+    BEGIN
+
+      Consulting_LT.RESET();
+      IF ConsultingTrans_LT.GET(Consulting_LT.Location,Consulting_LT.POS, Consulting_LT."POS Process", Consulting_LT."Receipt No.",
+                                Consulting_LT."Question Code") THEN
+        ConsultingTrans_LT.DELETE();
+
+      ConsultingTrans_LT.INIT();
+      ConsultingTrans_LT.TRANSFERFIELDS(Consulting_LT);
+      ConsultingTrans_LT.INSERT();
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

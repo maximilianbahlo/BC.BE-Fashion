@@ -1,0 +1,394 @@
+﻿OBJECT Table 5079411 Sales Order Statistic
+{
+  OBJECT-PROPERTIES
+  {
+    Date=08.11.15;
+    Time=12:00:00;
+    Version List=FN8.02;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Verkaufsauftragsstatistik;
+               ENU=Sales Order Statistic];
+  }
+  FIELDS
+  {
+    { 1   ;   ;Entry No.           ;Integer       ;AutoIncrement=Yes;
+                                                   CaptionML=[DEU=Lfd. Nr.;
+                                                              ENU=Entry No.] }
+    { 10  ;   ;Document Type       ;Option        ;CaptionML=[DEU=Belegart;
+                                                              ENU=Document Type];
+                                                   OptionCaptionML=[DEU=Angebot,Auftrag,Rechnung,Gutschrift,Rahmenauftrag,Reklamation;
+                                                                    ENU=Quote,Order,Invoice,Credit Memo,Blanket Order,Return Order];
+                                                   OptionString=Quote,Order,Invoice,Credit Memo,Blanket Order,Return Order }
+    { 11  ;   ;Document No.        ;Code20        ;TableRelation="Sales Header".No. WHERE (Document Type=FIELD(Document Type));
+                                                   CaptionML=[DEU=Belegnr.;
+                                                              ENU=Document No.] }
+    { 12  ;   ;No.                 ;Code20        ;TableRelation=Item;
+                                                   CaptionML=[DEU=Nr.;
+                                                              ENU=No.] }
+    { 13  ;   ;Colour              ;Code35        ;TableRelation="Colours Assigned"."Colour Code" WHERE (Item No.=FIELD(No.));
+                                                   CaptionML=[DEU=Farbcode;
+                                                              ENU=Colour];
+                                                   Description=BEDAV USC 21.10.15 Code10 => Code35 }
+    { 14  ;   ;Size Run            ;Code10        ;TableRelation="Size Runs Assigned"."Size Run" WHERE (Item No.=FIELD(No.));
+                                                   CaptionML=[DEU=Größengang;
+                                                              ENU=Size Run] }
+    { 15  ;   ;Shipment Date       ;Date          ;CaptionML=[DEU=Warenausg.-Datum;
+                                                              ENU=Shipment Date] }
+    { 16  ;   ;Latest Shipment Date;Date          ;CaptionML=[DEU=Spätestes Warenausg.-Datum;
+                                                              ENU=Latest Shipment Date] }
+    { 17  ;   ;Cancel Reason Code  ;Code10        ;TableRelation="Reason Code";
+                                                   CaptionML=[DEU=Stornogrundcode;
+                                                              ENU=Cancel Reason Code] }
+    { 50  ;   ;Sell-to Customer No.;Code20        ;TableRelation=Customer;
+                                                   CaptionML=[DEU=Verk. an Deb.-Nr.;
+                                                              ENU=Sell-to Customer No.];
+                                                   Editable=No }
+    { 51  ;   ;Sell-to Customer Name;Text50       ;CaptionML=[DEU=Verk. an Deb.-Name;
+                                                              ENU=Sell-to Customer Name] }
+    { 52  ;   ;Location Code       ;Code10        ;TableRelation=Location WHERE (Use As In-Transit=CONST(No));
+                                                   CaptionML=[DEU=Lagerortcode;
+                                                              ENU=Location Code] }
+    { 53  ;   ;Brand               ;Code10        ;TableRelation=Brand;
+                                                   CaptionML=[DEU=Marke;
+                                                              ENU=Code];
+                                                   Description=USC 30.11.11 Text => Code }
+    { 55  ;   ;Item Description    ;Text50        ;CaptionML=[DEU=Artikel Beschreibung;
+                                                              ENU=Item Description] }
+    { 56  ;   ;Colour Description  ;Text50        ;CaptionML=[DEU=Farbbeschreibung;
+                                                              ENU=Colour Description];
+                                                   Description=BEDAV USC 21.10.15 Text30 => Text50 }
+    { 57  ;   ;No. 2               ;Code20        ;CaptionML=[DEU=Nr. 2;
+                                                              ENU=No. 2] }
+    { 58  ;   ;Order Type (variable);Code10       ;TableRelation="Order Type".Code WHERE (Type=CONST(Sale));
+                                                   CaptionML=[DEU=Auftragsart (variabel);
+                                                              ENU=Order Type (Variable)] }
+    { 59  ;   ;Order Type Description;Text30      ;CaptionML=[DEU=Auftragsart Beschreibung;
+                                                              ENU=Order Type Description] }
+    { 60  ;   ;Agent No.           ;Code20        ;TableRelation=Agent;
+                                                   CaptionML=[DEU=Vertreternr.;
+                                                              ENU=Agent No.] }
+    { 61  ;   ;Item Category Code  ;Code10        ;TableRelation="Item Category";
+                                                   CaptionML=[DEU=Artikelkategoriencode;
+                                                              ENU=Item Category Code] }
+    { 62  ;   ;Status              ;Option        ;CaptionML=[DEU=Status;
+                                                              ENU=Status];
+                                                   OptionCaptionML=[DEU=Offen,Freigegeben,Genehmigung ausstehend,Vorauszahlung ausstehend;
+                                                                    ENU=Open,Released,Pending Approval,Pending Prepayment];
+                                                   OptionString=Open,Released,Pending Approval,Pending Prepayment;
+                                                   Editable=No }
+    { 65  ;   ;Order Season        ;Code10        ;TableRelation=Season;
+                                                   CaptionML=[DEU=Auftragssaison;
+                                                              ENU=Order Season] }
+    { 66  ;   ;Ship-to Country/Region Code;Code10 ;TableRelation=Country/Region;
+                                                   CaptionML=[DEU=Lief. an Länder-/Regionscode;
+                                                              ENU=Ship-to Country/Region Code] }
+    { 68  ;   ;Ship-to Code        ;Code10        ;TableRelation="Ship-to Address".Code WHERE (Customer No.=FIELD(Sell-to Customer No.));
+                                                   CaptionML=[DEU=Lief. an Code;
+                                                              ENU=Ship-to Code] }
+    { 69  ;   ;Main Waregroup      ;Code10        ;TableRelation="Main Waregroup";
+                                                   CaptionML=[DEU=Hauptwarengruppe;
+                                                              ENU=Main Waregroup] }
+    { 70  ;   ;Division            ;Code10        ;TableRelation=Division;
+                                                   CaptionML=[DEU=Abteilung;
+                                                              ENU=Division] }
+    { 72  ;   ;Bill-to Customer No.;Code20        ;TableRelation=Customer;
+                                                   CaptionML=[DEU=Rech. an Deb.-Nr.;
+                                                              ENU=Bill-to Customer No.];
+                                                   Editable=No }
+    { 73  ;   ;Shipping Agent Code ;Code10        ;TableRelation="Shipping Agent";
+                                                   CaptionML=[DEU=Zustellercode;
+                                                              ENU=Shipping Agent Code] }
+    { 74  ;   ;Shipping Agent Service Code;Code10 ;TableRelation="Shipping Agent Services".Code WHERE (Shipping Agent Code=FIELD(Shipping Agent Code));
+                                                   CaptionML=[DEU=Zustellertransportartencode;
+                                                              ENU=Shipping Agent Service Code] }
+    { 75  ;   ;Order Date          ;Date          ;CaptionML=[DEU=Auftragsdatum;
+                                                              ENU=Order Date] }
+    { 100 ;   ;Quantity            ;Decimal       ;CaptionML=[DEU=Menge;
+                                                              ENU=Quantity] }
+    { 101 ;   ;Quantity Canceled   ;Decimal       ;CaptionML=[DEU=Menge storniert;
+                                                              ENU=Quantity Canceled] }
+    { 102 ;   ;Quantity Shipped    ;Decimal       ;CaptionML=[DEU=Menge geliefert;
+                                                              ENU=Quantity Shipped] }
+    { 103 ;   ;Quantity Invoiced   ;Decimal       ;CaptionML=[DEU=Menge fakturiert;
+                                                              ENU=Quantity Invoiced] }
+    { 104 ;   ;Quantity in Whs. Shipment;Decimal  ;CaptionML=[DEU=Menge in Warenausgang;
+                                                              ENU=Quantity in Whs. Shipment] }
+    { 105 ;   ;Quantity Outst. Order;Decimal      ;CaptionML=[DEU=Restmenge Auftrag;
+                                                              ENU=Quantity Outst. Order] }
+    { 120 ;   ;Amount (LCY)        ;Decimal       ;CaptionML=[DEU=Betrag (MW);
+                                                              ENU=Amount (LCY)] }
+    { 121 ;   ;Amount (LCY) Canceled;Decimal      ;CaptionML=[DEU=Betrag (MW) storniert;
+                                                              ENU=Amount (LCY) Canceled] }
+    { 122 ;   ;Amount (LCY) Shipped;Decimal       ;CaptionML=[DEU=Betrag (MW) geliefert;
+                                                              ENU=Quantity Shipped Amount (LCY)] }
+    { 123 ;   ;Amount (LCY) Invoiced;Decimal      ;CaptionML=[DEU=Betrag (MW) fakturiert;
+                                                              ENU=Amount (LCY) Invoiced] }
+    { 124 ;   ;Amount (LCY)  in Whs. Shipm.;Decimal;
+                                                   CaptionML=[DEU=Betrag (MW) in Warenausgang;
+                                                              ENU=Amount (LCY)  in Whs. Shipm.] }
+    { 125 ;   ;Amount (LCY) Outst. Order;Decimal  ;CaptionML=[DEU=Betrag (MW) Rest Auftrag;
+                                                              ENU=Amount (LCY) Outst. Order] }
+    { 1000;   ;Sell-to Customer No. Filter;Code50 ;FieldClass=FlowFilter;
+                                                   CaptionML=[DEU=Verk. an Deb.-Nr. Filter;
+                                                              ENU=Sell-to Customer No. Filter];
+                                                   Description=FlowFilter }
+    { 1001;   ;Location Code Filter;Code50        ;FieldClass=FlowFilter;
+                                                   CaptionML=[DEU=Lagerort Filter;
+                                                              ENU=Location Code Filter];
+                                                   Description=FlowFilter }
+    { 1002;   ;Order Type (var.) Filter;Code50    ;FieldClass=FlowFilter;
+                                                   CaptionML=[DEU=Auftragsart (variabel) Filter;
+                                                              ENU=Order Type (variable) Filter];
+                                                   Description=FlowFilter }
+    { 1003;   ;Whs. Shipment Date Filter;Date     ;FieldClass=FlowFilter;
+                                                   CaptionML=[DEU=Warenausgangsdatum Filter;
+                                                              ENU=Whs. Shipment Date Filter];
+                                                   Description=FlowFilter }
+    { 1004;   ;Agent Filter        ;Code50        ;FieldClass=FlowFilter;
+                                                   CaptionML=[DEU=Vertreter Filter;
+                                                              ENU=Agent Filter];
+                                                   Description=FlowFilter }
+    { 1005;   ;Order Season Filter ;Code10        ;FieldClass=FlowFilter;
+                                                   CaptionML=[DEU=Auftragssaison Filter;
+                                                              ENU=Order Season Filter];
+                                                   Description=FlowFilter }
+    { 1006;   ;Document No. Filter ;Code100       ;FieldClass=FlowFilter;
+                                                   CaptionML=[DEU=Belegnr. Filter;
+                                                              ENU=Document No. Filter];
+                                                   Description=FlowFilter }
+    { 1009;   ;Item No. Filter     ;Code50        ;FieldClass=FlowFilter;
+                                                   CaptionML=[DEU=Artikel Filter;
+                                                              ENU=Item No. Filter];
+                                                   Description=FlowFilter }
+    { 1010;   ;Brand Filter        ;Code50        ;FieldClass=FlowFilter;
+                                                   CaptionML=[DEU=Marke Filter;
+                                                              ENU=Brand Filter];
+                                                   Description=FlowFilter }
+    { 1011;   ;LatestWhs. Shipment DateFilter;Date;FieldClass=FlowFilter;
+                                                   CaptionML=[DEU=Spätestes Warenausgangsdatum Filter;
+                                                              ENU=LatestWhs. Shipment DateFilter];
+                                                   Description=FlowFilter }
+    { 1012;   ;Cancel Reason Filter;Code20        ;FieldClass=FlowFilter;
+                                                   CaptionML=[DEU=Stornogrund Filter;
+                                                              ENU=Cancel Reason Filter];
+                                                   Description=FlowFilter }
+    { 1014;   ;Status Filter       ;Option        ;FieldClass=FlowFilter;
+                                                   CaptionML=[DEU=Status Filter;
+                                                              ENU=Status Filter];
+                                                   OptionCaptionML=[DEU=" ,Offen,Freigegeben";
+                                                                    ENU=" ,Open,Released"];
+                                                   OptionString=[ ,Open,Released];
+                                                   Description=FlowFilter }
+    { 1015;   ;Colour Filter       ;Code35        ;FieldClass=FlowFilter;
+                                                   TableRelation="Colours Assigned"."Colour Code" WHERE (Item No.=FIELD(Item No. Filter));
+                                                   CaptionML=[DEU=Farbfilter;
+                                                              ENU=Colour Filter];
+                                                   Description=FlowFilter, BEDAV USC 21.10.15 Code10 => Code35 }
+    { 1016;   ;Size Run Filter     ;Code10        ;FieldClass=FlowFilter;
+                                                   TableRelation="Size Runs Assigned"."Size Run" WHERE (Item No.=FIELD(Item No. Filter));
+                                                   CaptionML=[DEU=Größengangfilter;
+                                                              ENU=Size Run Filter];
+                                                   Description=FlowFilter }
+    { 1017;   ;Item No. 2 Filter   ;Code50        ;FieldClass=FlowFilter;
+                                                   CaptionML=[DEU=Artikel Nr. 2  Filter;
+                                                              ENU=Item No. 2 Filter];
+                                                   Description=FlowFilter }
+  }
+  KEYS
+  {
+    {    ;Entry No.                               ;SumIndexFields=Quantity,Quantity Canceled,Quantity Shipped,Quantity Invoiced,Quantity in Whs. Shipment,Quantity Outst. Order,Amount (LCY),Amount (LCY) Canceled,Amount (LCY) Shipped,Amount (LCY) Invoiced,Amount (LCY)  in Whs. Shipm.,Amount (LCY) Outst. Order;
+                                                   MaintainSIFTIndex=No;
+                                                   Clustered=Yes }
+    {    ;Document No.,Sell-to Customer No.        }
+    {    ;Sell-to Customer No.                     }
+    {    ;Brand                                    }
+    {    ;No.,Colour,Size Run                      }
+    {    ;Order Season                             }
+    {    ;Sell-to Customer No.,Order Season,Shipment Date }
+    {    ;Shipment Date,Order Type (variable)      }
+    {    ;Agent No.,Brand,Order Season,Sell-to Customer No.,Order Type (variable);
+                                                   SumIndexFields=Amount (LCY) Outst. Order;
+                                                   SIFTLevelsToMaintain= }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+
+    PROCEDURE OpenFilterPageAsRunModal@5079203(CustomerNoAsFilter_P@5079200 : Code[20]);
+    VAR
+      SalesOrderStatistic_LT@5079202 : Record 5079411;
+      SalesOrderStatisticFilter_LP@5079201 : Page 5232540;
+    BEGIN
+      // Fkt. um in der Page die nachfolgende Statistikpage über OK und nicht über den obigen Button zu starten!!!
+      IF NOT SalesOrderStatistic_LT.FINDFIRST THEN BEGIN
+        SalesOrderStatistic_LT.RESET;
+        SalesOrderStatistic_LT.INIT;
+        SalesOrderStatistic_LT.INSERT;
+        COMMIT;
+      END;
+
+      CLEAR(SalesOrderStatisticFilter_LP);
+      SalesOrderStatisticFilter_LP.EDITABLE(TRUE);
+      SalesOrderStatisticFilter_LP.LOOKUPMODE(TRUE);
+      SalesOrderStatisticFilter_LP.SETRECORD(SalesOrderStatistic_LT);
+      SalesOrderStatisticFilter_LP.RUNMODAL;
+    END;
+
+    PROCEDURE OpenSalesOrderStatistik@5079202(DocumentNoFilter_P@5079214 : Text;SelltoCustomerNoFilter_P@5079213 : Text;LocationCodeFilter_P@5079212 : Text;OrderTypeFilter_P@5079211 : Text;StatusFilter_P@5079210 : Text;OrderSeasonFilter_P@5079209 : Text;ShipmentDateFilter_P@5079208 : Text;ItemNoFilter_P@5079207 : Text;ItemNo2Filter_P@5079206 : Text;BrandFilter_P@5079205 : Text;ColourFilter_P@5079204 : Text;SizeRunFilter_P@5079203 : Text;AgentFilter_P@5079202 : Text;LatestWhsShipmentDateFilter_P@5079201 : Text;CancelReasonFilter_P@5079200 : Text);
+    VAR
+      SalesOrderStatistic_LT@5079217 : Record 5079411;
+      SalesOrderStatistic_LTT@5079216 : TEMPORARY Record 5079411;
+      SalesOrderStatistic_LP@5079215 : Page 5232541;
+    BEGIN
+      SalesOrderStatistic_LT.RESET;
+      SalesOrderStatistic_LT.SETFILTER("Document No. Filter",DocumentNoFilter_P);
+      SalesOrderStatistic_LT.SETFILTER("Sell-to Customer No. Filter",SelltoCustomerNoFilter_P);
+      SalesOrderStatistic_LT.SETFILTER("Location Code Filter",LocationCodeFilter_P);
+      SalesOrderStatistic_LT.SETFILTER("Order Type (var.) Filter",OrderTypeFilter_P);
+      SalesOrderStatistic_LT.SETFILTER("Status Filter",StatusFilter_P);
+      SalesOrderStatistic_LT.SETFILTER("Order Season Filter",OrderSeasonFilter_P);
+      SalesOrderStatistic_LT.SETFILTER("Whs. Shipment Date Filter",ShipmentDateFilter_P);
+      SalesOrderStatistic_LT.SETFILTER("Item No. Filter",ItemNoFilter_P);
+      SalesOrderStatistic_LT.SETFILTER("Item No. 2 Filter",ItemNo2Filter_P);
+      SalesOrderStatistic_LT.SETFILTER("Brand Filter",BrandFilter_P);
+      SalesOrderStatistic_LT.SETFILTER("Colour Filter",ColourFilter_P);
+      SalesOrderStatistic_LT.SETFILTER("Size Run Filter",SizeRunFilter_P);
+      SalesOrderStatistic_LT.SETFILTER("Agent Filter",AgentFilter_P);
+      SalesOrderStatistic_LT.SETFILTER("LatestWhs. Shipment DateFilter",LatestWhsShipmentDateFilter_P);
+      SalesOrderStatistic_LT.SETFILTER("Cancel Reason Filter",CancelReasonFilter_P);
+
+      // Temp. Rec erzeugen....
+      SalesOrderStatistic_LTT.DELETEALL;
+      SalesOrderStatistic_LTT.CreateLinesWithQuery(SalesOrderStatistic_LT,SalesOrderStatistic_LTT);
+
+      // Temp. Rec anzeigen....
+      CLEAR(SalesOrderStatistic_LP);
+      SalesOrderStatistic_LP.CopyTempRec(SalesOrderStatistic_LTT);
+      SalesOrderStatistic_LP.RUNMODAL;
+    END;
+
+    PROCEDURE CreateLinesWithQuery@5079201(VAR SalesOrderStatisticFilter_PT@5079201 : Record 5079411;VAR SalesOrderStatisticTemp_PT@5079200 : Record 5079411);
+    VAR
+      SalesHeader_LT@5079204 : Record 36;
+      SalesOrderStatistic_LQ@5079205 : Query 5407542;
+      Nextcounter_L@5079203 : Integer;
+      DecimalBuffer_L@5079202 : Decimal;
+      Text001_L@5079206 : TextConst 'DEU=Berechne Bestellstatistik @1@@@@@@@@@@@@@@@@@@@@@@@@@@@@;ENU=Calculating Order statistic @1@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@';
+    BEGIN
+      Nextcounter_L  := 10;
+      SalesOrderStatisticTemp_PT.DELETEALL;
+      SalesHeader_LT.SETRANGE("Document Type",SalesHeader_LT."Document Type"::Order);
+
+      CLEAR(SalesOrderStatistic_LQ);
+      SalesOrderStatistic_LQ.SETFILTER(Document_Type_Filter,SalesHeader_LT.GETFILTER("Document Type"));
+      SalesOrderStatistic_LQ.SETFILTER(No_Filter,SalesOrderStatisticFilter_PT.GETFILTER("Document No. Filter"));
+      SalesOrderStatistic_LQ.SETFILTER(Sell_to_Customer_No_Filter,SalesOrderStatisticFilter_PT.GETFILTER("Sell-to Customer No. Filter"));
+      SalesOrderStatistic_LQ.SETFILTER(Order_Type_variable_Filter,SalesOrderStatisticFilter_PT.GETFILTER("Order Type (var.) Filter"));
+      SalesOrderStatistic_LQ.SETFILTER(Order_Season_Filter,SalesOrderStatisticFilter_PT.GETFILTER("Order Season Filter"));
+      SalesOrderStatistic_LQ.SETFILTER(Status_Filter,SalesOrderStatisticFilter_PT.GETFILTER("Status Filter"));
+      SalesOrderStatistic_LQ.SETFILTER(ItemNo_Filter,SalesOrderStatisticFilter_PT.GETFILTER("Item No. Filter"));
+      SalesOrderStatistic_LQ.SETFILTER(ItemNo_2_Filter,SalesOrderStatisticFilter_PT.GETFILTER("Item No. 2 Filter"));
+      SalesOrderStatistic_LQ.SETFILTER(Colour_Filter,SalesOrderStatisticFilter_PT.GETFILTER("Colour Filter"));
+      SalesOrderStatistic_LQ.SETFILTER(Size_Run_Filter,SalesOrderStatisticFilter_PT.GETFILTER("Size Run Filter"));
+      //!!SalesOrderStatisticFilter_PT.setfilter(Season_Filter,
+      SalesOrderStatistic_LQ.SETFILTER(Brand_Filter,SalesOrderStatisticFilter_PT.GETFILTER("Brand Filter"));
+      SalesOrderStatistic_LQ.SETFILTER(Shipment_Date_Filter,SalesOrderStatisticFilter_PT.GETFILTER("Whs. Shipment Date Filter"));
+      SalesOrderStatistic_LQ.SETFILTER(Location_Code_Filter,SalesOrderStatisticFilter_PT.GETFILTER("Location Code Filter"));
+      SalesOrderStatistic_LQ.SETFILTER(Agent_No_Filter,SalesOrderStatisticFilter_PT.GETFILTER("Agent Filter"));
+      SalesOrderStatistic_LQ.SETFILTER(Latest_Shipment_Date_Filter,SalesOrderStatisticFilter_PT.GETFILTER("LatestWhs. Shipment DateFilter"));
+      SalesOrderStatistic_LQ.SETFILTER(Cancel_Reason_Code_Filter,SalesOrderStatisticFilter_PT.GETFILTER("Cancel Reason Filter"));
+      SalesOrderStatistic_LQ.OPEN;
+      WHILE SalesOrderStatistic_LQ.READ DO BEGIN
+
+        SalesOrderStatisticTemp_PT.INIT;
+        SalesOrderStatisticTemp_PT."Entry No." := Nextcounter_L;
+        Nextcounter_L  += 10;
+
+        SalesOrderStatisticTemp_PT."Document Type" := SalesOrderStatistic_LQ.Document_Type;
+        SalesOrderStatisticTemp_PT."Document No." := SalesOrderStatistic_LQ.No;
+        SalesOrderStatisticTemp_PT."Sell-to Customer No." := SalesOrderStatistic_LQ.Sell_to_Customer_No;
+        SalesOrderStatisticTemp_PT."Sell-to Customer Name" := SalesOrderStatistic_LQ.Sell_to_Customer_Name;
+        SalesOrderStatisticTemp_PT."Shipping Agent Code" := SalesOrderStatistic_LQ.Shipping_Agent_Code;
+        SalesOrderStatisticTemp_PT."Shipping Agent Service Code" := SalesOrderStatistic_LQ.Shipping_Agent_Service_Code;
+        SalesOrderStatisticTemp_PT."Order Season" := SalesOrderStatistic_LQ.Order_Season;
+        //!! := SalesOrderStatistic_LQ.Order_Type_variable;
+        SalesOrderStatisticTemp_PT."Order Date" := SalesOrderStatistic_LQ.Order_Date;
+        SalesOrderStatisticTemp_PT.Status := SalesOrderStatistic_LQ.Status;
+
+        SalesOrderStatisticTemp_PT."No." := SalesOrderStatistic_LQ.ItemNo;
+        SalesOrderStatisticTemp_PT."No. 2" := SalesOrderStatistic_LQ.ItemNo_2;
+        SalesOrderStatisticTemp_PT."Item Description" := SalesOrderStatistic_LQ.Description;
+        //!! := SalesOrderStatistic_LQ.Description_2;
+        SalesOrderStatisticTemp_PT."Size Run" := SalesOrderStatistic_LQ.Size_Run;
+        SalesOrderStatisticTemp_PT.Colour := SalesOrderStatistic_LQ.Colour;
+        SalesOrderStatisticTemp_PT."Colour Description" := SalesOrderStatistic_LQ.Colour_Description;
+        SalesOrderStatisticTemp_PT.Brand := SalesOrderStatistic_LQ.Brand;
+        SalesOrderStatisticTemp_PT."Order Date" := SalesOrderStatistic_LQ.Order_Date;
+        SalesOrderStatisticTemp_PT."Shipment Date" := SalesOrderStatistic_LQ.Shipment_Date;
+        SalesOrderStatisticTemp_PT."Location Code" := SalesOrderStatistic_LQ.Location_Code;
+        //!! := SalesOrderStatistic_LQ.Season;
+
+        // Werte berechnen...............................................................................................
+        DecimalBuffer_L := 0;
+        IF SalesOrderStatistic_LQ.Sum_Quantity <> 0 THEN
+          DecimalBuffer_L := ROUND(SalesOrderStatistic_LQ.Sum_Amount_LCY / SalesOrderStatistic_LQ.Sum_Quantity,0.01);
+
+        // Mengenwerte.....
+        SalesOrderStatisticTemp_PT.Quantity := SalesOrderStatistic_LQ.Sum_Quantity;
+        SalesOrderStatisticTemp_PT."Quantity Outst. Order" := SalesOrderStatistic_LQ.Sum_Outstanding_Quantity;
+        SalesOrderStatisticTemp_PT."Quantity Canceled" := SalesOrderStatistic_LQ.Sum_Canceled_Quantity;
+        SalesOrderStatisticTemp_PT."Quantity Shipped" := SalesOrderStatistic_LQ.Sum_Quantity_Shipped;
+        SalesOrderStatisticTemp_PT."Quantity Invoiced" := SalesOrderStatistic_LQ.Sum_Quantity_Invoiced;
+        SalesOrderStatisticTemp_PT."Quantity in Whs. Shipment" := CalcQtyInWhseShipment(DATABASE::"Sales Line",
+                                                                                        SalesOrderStatisticTemp_PT."Document Type",
+                                                                                        SalesOrderStatisticTemp_PT."Document No.",
+                                                                                        SalesOrderStatisticTemp_PT."No.",
+                                                                                        SalesOrderStatisticTemp_PT.Colour,
+                                                                                        SalesOrderStatisticTemp_PT."Size Run",
+                                                                                        SalesOrderStatisticTemp_PT."Location Code");
+
+        // Betragswerte.....
+        SalesOrderStatisticTemp_PT."Amount (LCY)" := SalesOrderStatistic_LQ.Sum_Amount_LCY;
+        SalesOrderStatisticTemp_PT."Amount (LCY) Outst. Order" := SalesOrderStatistic_LQ.Sum_Outstanding_Quantity * DecimalBuffer_L;
+
+        SalesOrderStatisticTemp_PT."Amount (LCY) Canceled" := SalesOrderStatistic_LQ.Sum_Canceled_Quantity * DecimalBuffer_L;
+        SalesOrderStatisticTemp_PT."Amount (LCY) Shipped" := SalesOrderStatistic_LQ.Sum_Quantity_Shipped * DecimalBuffer_L;
+        SalesOrderStatisticTemp_PT."Amount (LCY) Invoiced" := SalesOrderStatistic_LQ.Sum_Quantity_Invoiced * DecimalBuffer_L;
+
+        SalesOrderStatisticTemp_PT.INSERT;
+      END;
+    END;
+
+    PROCEDURE CalcQtyInWhseShipment@5079200(SourceType_P@5079206 : Integer;SourceSubtype_P@5079205 : Integer;SourceNo_P@5079204 : Code[20];ItemNo_P@5079203 : Code[20];Colour_P@5079202 : Code[35];SizeRun_P@5079201 : Code[10];LocationCode_P@5079200 : Code[10]) : Decimal;
+    VAR
+      WarehouseShipmentLine_LT@5079207 : Record 7321;
+    BEGIN
+      // BEDAV USC 29.10.15 Colour_P Code 10=>Code35
+      WarehouseShipmentLine_LT.RESET;
+      WarehouseShipmentLine_LT.SETCURRENTKEY("Source No.","Item No.",Colour,"Size Run","Location Code","Source Type","Source Subtype");
+      WarehouseShipmentLine_LT.SETRANGE("Source Type",SourceType_P);
+      WarehouseShipmentLine_LT.SETRANGE("Source Subtype",SourceSubtype_P);
+      WarehouseShipmentLine_LT.SETRANGE("Source No.",SourceNo_P);
+      WarehouseShipmentLine_LT.SETRANGE("Item No.",ItemNo_P);
+      WarehouseShipmentLine_LT.SETRANGE(Colour,Colour_P);
+      WarehouseShipmentLine_LT.SETRANGE("Size Run",SizeRun_P);
+      WarehouseShipmentLine_LT.SETRANGE("Location Code",LocationCode_P);
+      WarehouseShipmentLine_LT.CALCSUMS(Quantity);
+      //!!WarehouseShipmentLine_LT.calcsums("Qty. Outstanding");
+      EXIT(WarehouseShipmentLine_LT.Quantity);
+    END;
+
+    BEGIN
+    {
+      BEDAV USC 13.05.14 Colour Text => Colour Description
+      BEDAV SF 10.12.14 Query von OL
+      BEDAV USC 21.10.15 + 29.10.15 Anpassungen an neues Farbdatenmodell
+    }
+    END.
+  }
+}
+

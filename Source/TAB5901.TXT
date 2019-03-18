@@ -4,7 +4,7 @@
   {
     Date=24.08.17;
     Time=12:00:00;
-    Version List=NAVW110.00.00.18197;
+    Version List=NAVW110.00.00.18197,FN6.02;
   }
   PROPERTIES
   {
@@ -986,8 +986,13 @@
     { 29  ;   ;Vendor No.          ;Code20        ;TableRelation=Vendor;
                                                    CaptionML=[DEU=Kreditorennr.;
                                                               ENU=Vendor No.] }
-    { 30  ;   ;Vendor Item No.     ;Text20        ;CaptionML=[DEU=Kred.-Artikelnr.;
-                                                              ENU=Vendor Item No.] }
+    { 30  ;   ;Vendor Item No.     ;Text35        ;OnValidate=BEGIN
+                                                                "Vendor Item No." := UPPERCASE("Vendor Item No.");   // Fashion
+                                                              END;
+
+                                                   CaptionML=[DEU=Kred.-Artikelnr.;
+                                                              ENU=Vendor Item No.];
+                                                   Description=FN Text20 -> Text35 }
     { 31  ;   ;Fault Reason Code   ;Code10        ;TableRelation="Fault Reason Code";
                                                    OnValidate=VAR
                                                                 FaultReasonCode@1000 : Record 5917;

@@ -1,0 +1,1428 @@
+﻿OBJECT Codeunit 5158000 OPplus License Information
+{
+  OBJECT-PROPERTIES
+  {
+    Date=23.02.17;
+    Time=12:00:00;
+    Version List=OPP10.00.02,INS,FA,MP;
+  }
+  PROPERTIES
+  {
+    Permissions=TableData 5158000=rimd;
+    SingleInstance=Yes;
+    OnRun=BEGIN
+          END;
+
+  }
+  CODE
+  {
+    VAR
+      LicPermission@5157815 : Record 2000000043;
+      OPplusSetup@5157802 : Record 5157802;
+      OPplusAnalysisSetup@5157846 : Record 5157882;
+      GLOESetup@5157847 : Record 5157853;
+      OPplusPmtSetup@5157850 : Record 5157892;
+      FASetup@5483220 : Record 5483220;
+      LicenseRead@5157816 : Boolean;
+      G5157810Licensed@5157803 : Boolean;
+      G5157820Licensed@5157804 : Boolean;
+      G5157830Licensed@5157805 : Boolean;
+      G5157840Licensed@5157806 : Boolean;
+      G5157850Licensed@5157807 : Boolean;
+      G5157860Licensed@5157808 : Boolean;
+      G5157870Licensed@5157814 : Boolean;
+      G5157880Licensed@5157813 : Boolean;
+      G5157890Licensed@5157812 : Boolean;
+      G5157900Licensed@5157811 : Boolean;
+      G5157910Licensed@5157810 : Boolean;
+      G5157920Licensed@5157809 : Boolean;
+      G5157930Licensed@5157820 : Boolean;
+      G5157940Licensed@5157819 : Boolean;
+      G5157950Licensed@5157818 : Boolean;
+      G5157980Licensed@5157851 : Boolean;
+      Text1001@5157822 : TextConst 'DEU=OPP-ALL;ENU=OPP-ALL';
+      Text1002@5157821 : TextConst 'DEU=OPplus Alle;ENU=OPplus all';
+      G5157970Licensed@5157817 : Boolean;
+      G5483220Licensed@5483221 : Boolean;
+      G5157810Active@5157838 : Boolean;
+      G5157820Active@5157837 : Boolean;
+      G5157830Active@5157836 : Boolean;
+      G5157840Active@5157835 : Boolean;
+      G5157850Active@5157834 : Boolean;
+      G5157860Active@5157833 : Boolean;
+      G5157870Active@5157832 : Boolean;
+      G5157880Active@5157831 : Boolean;
+      G5157890Active@5157830 : Boolean;
+      G5157900Active@5157829 : Boolean;
+      G5157910Active@5157828 : Boolean;
+      G5157920Active@5157827 : Boolean;
+      G5157930Active@5157826 : Boolean;
+      G5157940Active@5157825 : Boolean;
+      G5157950Active@5157824 : Boolean;
+      G5157980Active@5157852 : Boolean;
+      G5157970Active@5157823 : Boolean;
+      G5483220Active@5483222 : Boolean;
+      PostAtOnce@5157843 : Boolean;
+      xCurrentDateTime@5157848 : DateTime;
+      SkipDimCheck@5157849 : Boolean;
+
+    PROCEDURE GetVersion@5157802();
+    VAR
+      Text001@5157802 : TextConst 'DEU=Version: %1.;ENU=Release:  %1.';
+    BEGIN
+      MESSAGE(Text001,'OPP 10.00, 1022, 2016-11-23');
+    END;
+
+    PROCEDURE GetVersion2@5157859() : Text[30];
+    BEGIN
+      EXIT('OPP 10.00');
+    END;
+
+    PROCEDURE SetLicenseRead@5157808();
+    BEGIN
+      LicenseRead := FALSE;
+      CLEARALL();
+    END;
+
+    PROCEDURE GetLicenseInfo@5157803();
+    VAR
+      VALSetup@5157810 : Record 5157863;
+      MPSetup@5157802 : Record 5483212;
+    BEGIN
+      IF LicenseRead THEN
+        EXIT;
+      // gbedv EA -------------------------------------------------- BEGIN
+      G5157810Licensed := FALSE;
+      IF LicPermission.GET(LicPermission."Object Type"::Table,DATABASE::"OPplus Setup") THEN
+        IF (LicPermission."Execute Permission" = LicPermission."Execute Permission"::Yes) THEN BEGIN
+          G5157810Licensed := TRUE;
+          IF OPplusSetup.GET THEN
+            IF OPplusSetup."Update Version" <> '' THEN
+              G5157810Active := TRUE;
+        END;
+      // gbedv EA -------------------------------------------------- END
+      // gbedv EXT ------------------------------------------------- BEGIN
+      G5157820Licensed := FALSE;
+      IF LicPermission.GET(LicPermission."Object Type"::Table,DATABASE::Association) THEN
+        IF (LicPermission."Execute Permission" = LicPermission."Execute Permission"::Yes) THEN BEGIN
+          G5157820Licensed := TRUE;
+          G5157820Active := TRUE;
+        END;
+      // gbedv EXT ------------------------------------------------- END
+      // gbedv GLOE ------------------------------------------------ BEGIN
+      G5157830Licensed := FALSE;
+      IF LicPermission.GET(LicPermission."Object Type"::Table,DATABASE::"G/L Open Entries Setup") THEN
+        IF (LicPermission."Execute Permission" = LicPermission."Execute Permission"::Yes) THEN BEGIN
+          G5157830Licensed := TRUE;
+          IF GLOESetup.GET THEN
+            G5157830Active := TRUE;
+        END;
+      // gbedv GLOE ------------------------------------------------ END
+      // gbedv VAL ------------------------------------------------- BEGIN
+      G5157840Licensed := FALSE;
+      IF LicPermission.GET(LicPermission."Object Type"::Table,DATABASE::"Views and Lists Setup") THEN
+        IF (LicPermission."Execute Permission" = LicPermission."Execute Permission"::Yes) THEN BEGIN
+          G5157840Licensed := TRUE;
+          IF VALSetup.GET THEN
+            G5157840Active := TRUE;
+        END;
+      // gbedv VAL ------------------------------------------------- END
+      // gbedv TAX ------------------------------------------------- BEGIN
+      G5157850Licensed := FALSE;
+      IF LicPermission.GET(LicPermission."Object Type"::Table,DATABASE::"OPplus Analysis Setup") THEN
+        IF (LicPermission."Execute Permission" = LicPermission."Execute Permission"::Yes) THEN BEGIN
+          G5157850Licensed := TRUE;
+          IF OPplusAnalysisSetup.GET THEN
+            G5157850Active := TRUE;
+        END;
+      // gbedv TAX ------------------------------------------------- END
+      // gbedv PMT ------------------------------------------------- BEGIN
+      G5157860Licensed := FALSE;
+      IF LicPermission.GET(LicPermission."Object Type"::Table,DATABASE::"OPplus Payment Setup") THEN
+        IF (LicPermission."Execute Permission" = LicPermission."Execute Permission"::Yes) THEN BEGIN
+          G5157860Licensed := TRUE;
+          IF OPplusPmtSetup.GET THEN
+            IF OPplusPmtSetup."Update Version" <> '' THEN
+              G5157860Active := TRUE;
+        END;
+      // gbedv PMT ------------------------------------------------- END
+
+      // gbedv SBE ------------------------------------------------- BEGIN
+      G5157930Licensed := FALSE;
+      IF LicPermission.GET(LicPermission."Object Type"::Codeunit,CODEUNIT::"OPplus Small Business") THEN
+        IF (LicPermission."Execute Permission" = LicPermission."Execute Permission"::Yes) THEN BEGIN
+          G5157930Licensed := TRUE;
+          G5157930Active := TRUE;
+        END;
+      // gbedv SBE ------------------------------------------------- END
+      // gbedv STD ------------------------------------------------- BEGIN
+      G5157940Licensed := FALSE;
+      IF LicPermission.GET(LicPermission."Object Type"::Codeunit,CODEUNIT::"OPplus Standard") THEN
+        IF (LicPermission."Execute Permission" = LicPermission."Execute Permission"::Yes) THEN BEGIN
+          G5157940Licensed := TRUE;
+          G5157940Active := TRUE;
+        END;
+      // gbedv STD ------------------------------------------------- END
+      // gbedv ENT ------------------------------------------------- BEGIN
+      G5157950Licensed := FALSE;
+      IF LicPermission.GET(LicPermission."Object Type"::Codeunit,CODEUNIT::"OPplus Enterprise") THEN
+        IF (LicPermission."Execute Permission" = LicPermission."Execute Permission"::Yes) THEN BEGIN
+          G5157950Licensed := TRUE;
+          G5157950Active := TRUE;
+        END;
+      // gbedv ENT ------------------------------------------------- END
+      // gbedv DTAZV ----------------------------------------------- BEGIN
+      // 5157906 DATABASE::"OPplus AZV Pmt. Setup"
+      GetFurtherLicenseInfo(5157906,G5157870Licensed,G5157870Active);
+      // gbedv DTAZV ----------------------------------------------- END
+      // gbedv FA ------------------------------------------------ BEGIN
+      GetFurtherLicenseInfo(5483220,G5483220Licensed,G5483220Active);
+      IF G5483220Licensed THEN
+        IF FASetup.GET THEN;
+      // gbedv FA ------------------------------------------------ END
+      // gbedv AT -------------------------------------------------- BEGIN
+      // 5157960 DATABASE::"AT Payment Setup"
+      GetFurtherLicenseInfo(5157960,G5157910Licensed,G5157910Active);
+      // gbedv AT -------------------------------------------------- END
+      // gbedv MP -------------------------------------------------- BEGIN
+      // 5483212 DATABASE::"Multiple Pmt. Discount Setup"
+      G5157970Licensed := FALSE;
+      IF LicPermission.GET(LicPermission."Object Type"::Table,DATABASE::"Multiple Pmt. Discount Setup") THEN
+        IF (LicPermission."Execute Permission" = LicPermission."Execute Permission"::Yes) THEN BEGIN
+          G5157970Licensed := TRUE;
+          IF MPSetup.GET THEN
+            G5157970Active := MPSetup."Enable Multiple Pmt. Discount";
+        END;
+      // gbedv MP -------------------------------------------------- END
+      // gbedv INS ------------------------------------------------- BEGIN
+      // 5157831 DATABASE::"Installment Setup"
+      GetFurtherLicenseInfo(5483207,G5157980Licensed,G5157980Active);
+      // gbedv INS ------------------------------------------------- END
+      LicenseRead := TRUE;
+    END;
+
+    LOCAL PROCEDURE GetFurtherLicenseInfo@5157830(TableID@5157802 : Integer;VAR IsLicensed@5157804 : Boolean;VAR IsActive@5157805 : Boolean);
+    VAR
+      RecRef@5157803 : RecordRef;
+    BEGIN
+      IsLicensed := FALSE;
+      IsActive := FALSE;
+      IF LicPermission.GET(LicPermission."Object Type"::Table,TableID) THEN
+        IF (LicPermission."Execute Permission" = LicPermission."Execute Permission"::Yes) THEN BEGIN
+          IsLicensed := TRUE;
+          RecRef.OPEN(TableID);
+          IF RecRef.FINDFIRST THEN
+            IsActive := TRUE;
+          RecRef.CLOSE;
+        END;
+    END;
+
+    PROCEDURE IsBasics@5157807() : Boolean;
+    BEGIN
+      // gbedv EA -------------------------------------------------- BEGIN
+      IF NOT LicenseRead THEN
+        GetLicenseInfo;
+      EXIT(G5157810Active);
+      // gbedv EA -------------------------------------------------- END
+    END;
+
+    PROCEDURE IsExtended@5157813() : Boolean;
+    BEGIN
+      // gbedv EXT ------------------------------------------------- BEGIN
+      IF NOT LicenseRead THEN
+        GetLicenseInfo;
+      EXIT(G5157820Active);
+      // gbedv EXT ------------------------------------------------- END
+    END;
+
+    PROCEDURE IsGLOE@5157814() : Boolean;
+    BEGIN
+      // gbedv GLOE ------------------------------------------------ BEGIN
+      IF NOT LicenseRead THEN
+        GetLicenseInfo;
+      EXIT(G5157830Active);
+      // gbedv GLOE ------------------------------------------------ END
+    END;
+
+    PROCEDURE IsVaL@5157815() : Boolean;
+    BEGIN
+      // gbedv VAL ------------------------------------------------- BEGIN
+      IF NOT LicenseRead THEN
+        GetLicenseInfo;
+      EXIT(G5157840Active);
+      // gbedv VAL ------------------------------------------------- END
+    END;
+
+    PROCEDURE IsAnalysis@5157819() : Boolean;
+    BEGIN
+      // gbedv TAX ------------------------------------------------- BEGIN
+      IF NOT LicenseRead THEN
+        GetLicenseInfo;
+      EXIT(G5157850Active);
+      // gbedv TAX ------------------------------------------------- END
+    END;
+
+    PROCEDURE IsPmt@5157820() : Boolean;
+    BEGIN
+      // gbedv PMT ------------------------------------------------- BEGIN
+      IF NOT LicenseRead THEN
+        GetLicenseInfo;
+      EXIT(G5157860Active);
+      // gbedv PMT ------------------------------------------------- END
+    END;
+
+    PROCEDURE IsDTAZV@5157821() : Boolean;
+    BEGIN
+      // gbedv DTAZV ----------------------------------------------- BEGIN
+      IF NOT LicenseRead THEN
+        GetLicenseInfo;
+      EXIT(G5157870Active);
+      // gbedv DTAZV ----------------------------------------------- END
+    END;
+
+    PROCEDURE IsPmtUK@5157822() : Boolean;
+    BEGIN
+      // gbedv UK -------------------------------------------------- BEGIN
+      IF NOT LicenseRead THEN
+        GetLicenseInfo;
+      EXIT(G5157880Active);
+      // gbedv UK -------------------------------------------------- END
+    END;
+
+    PROCEDURE IsPmtCH@5157823() : Boolean;
+    BEGIN
+      // gbedv CH -------------------------------------------------- BEGIN
+      IF NOT LicenseRead THEN
+        GetLicenseInfo;
+      EXIT(G5157890Active);
+      // gbedv CH -------------------------------------------------- END
+    END;
+
+    PROCEDURE IsPmtNL@5157806() : Boolean;
+    BEGIN
+      // gbedv NL -------------------------------------------------- BEGIN
+      IF NOT LicenseRead THEN
+        GetLicenseInfo;
+      EXIT(G5157900Active);
+      // gbedv NL -------------------------------------------------- END
+    END;
+
+    PROCEDURE IsPmtAT@5157805() : Boolean;
+    BEGIN
+      // gbedv AT -------------------------------------------------- BEGIN
+      IF NOT LicenseRead THEN
+        GetLicenseInfo;
+      EXIT(G5157910Active);
+      // gbedv AT -------------------------------------------------- END
+    END;
+
+    PROCEDURE IsPmtFR@5157804() : Boolean;
+    BEGIN
+      // gbedv FR -------------------------------------------------- BEGIN
+      IF NOT LicenseRead THEN
+        GetLicenseInfo;
+      EXIT(G5157920Active);
+      // gbedv FR -------------------------------------------------- END
+    END;
+
+    PROCEDURE IsMP@5157827() : Boolean;
+    BEGIN
+      // gbedv MP -------------------------------------------------- BEGIN
+      IF NOT LicenseRead THEN
+        GetLicenseInfo;
+      EXIT(G5157970Active);
+      // gbedv MP -------------------------------------------------- END
+    END;
+
+    PROCEDURE IsINS@5157875() : Boolean;
+    BEGIN
+      // gbedv INS ------------------------------------------------- BEGIN
+      IF NOT LicenseRead THEN
+        GetLicenseInfo;
+      EXIT(G5157980Active);
+      // gbedv INS ------------------------------------------------- END
+    END;
+
+    PROCEDURE IsBasicsLicensed@5157842() : Boolean;
+    BEGIN
+      // gbedv EA -------------------------------------------------- BEGIN
+      IF NOT LicenseRead THEN
+        GetLicenseInfo;
+      EXIT(G5157810Licensed);
+      // gbedv EA -------------------------------------------------- END
+    END;
+
+    PROCEDURE IsExtendedLicensed@5157841() : Boolean;
+    BEGIN
+      // gbedv EXT ------------------------------------------------- BEGIN
+      IF NOT LicenseRead THEN
+        GetLicenseInfo;
+      EXIT(G5157820Licensed);
+      // gbedv EXT ------------------------------------------------- END
+    END;
+
+    PROCEDURE IsGLOELicensed@5157840() : Boolean;
+    BEGIN
+      // gbedv GLOE ------------------------------------------------ BEGIN
+      IF NOT LicenseRead THEN
+        GetLicenseInfo;
+      EXIT(G5157830Licensed);
+      // gbedv GLOE ------------------------------------------------ END
+    END;
+
+    PROCEDURE IsVaLLicensed@5157839() : Boolean;
+    BEGIN
+      // gbedv VAL ------------------------------------------------- BEGIN
+      IF NOT LicenseRead THEN
+        GetLicenseInfo;
+      EXIT(G5157840Licensed);
+      // gbedv VAL ------------------------------------------------- END
+    END;
+
+    PROCEDURE IsAnalysisLicensed@5157838() : Boolean;
+    BEGIN
+      // gbedv TAX ------------------------------------------------- BEGIN
+      IF NOT LicenseRead THEN
+        GetLicenseInfo;
+      EXIT(G5157850Licensed);
+      // gbedv TAX ------------------------------------------------- END
+    END;
+
+    PROCEDURE IsPmtLicensed@5157837() : Boolean;
+    BEGIN
+      // gbedv PMT ------------------------------------------------- BEGIN
+      IF NOT LicenseRead THEN
+        GetLicenseInfo;
+      EXIT(G5157860Licensed);
+      // gbedv PMT ------------------------------------------------- END
+    END;
+
+    PROCEDURE IsDTAZVLicensed@5157836() : Boolean;
+    BEGIN
+      // gbedv DTAZV ----------------------------------------------- BEGIN
+      IF NOT LicenseRead THEN
+        GetLicenseInfo;
+      EXIT(G5157870Licensed);
+      // gbedv DTAZV ----------------------------------------------- END
+    END;
+
+    PROCEDURE IsPmtUKLicensed@5157835() : Boolean;
+    BEGIN
+      // gbedv UK -------------------------------------------------- BEGIN
+      IF NOT LicenseRead THEN
+        GetLicenseInfo;
+      EXIT(G5157880Licensed);
+      // gbedv UK -------------------------------------------------- END
+    END;
+
+    PROCEDURE IsPmtCHLicensed@5157834() : Boolean;
+    BEGIN
+      // gbedv CH -------------------------------------------------- BEGIN
+      IF NOT LicenseRead THEN
+        GetLicenseInfo;
+      EXIT(G5157890Licensed);
+      // gbedv CH -------------------------------------------------- END
+    END;
+
+    PROCEDURE IsPmtNLLicensed@5157833() : Boolean;
+    BEGIN
+      // gbedv NL -------------------------------------------------- BEGIN
+      IF NOT LicenseRead THEN
+        GetLicenseInfo;
+      EXIT(G5157900Licensed);
+      // gbedv NL -------------------------------------------------- END
+    END;
+
+    PROCEDURE IsPmtATLicensed@5157832() : Boolean;
+    BEGIN
+      // gbedv AT -------------------------------------------------- BEGIN
+      IF NOT LicenseRead THEN
+        GetLicenseInfo;
+      EXIT(G5157910Licensed);
+      // gbedv AT -------------------------------------------------- END
+    END;
+
+    PROCEDURE IsPmtFRLicensed@5157831() : Boolean;
+    BEGIN
+      // gbedv FR -------------------------------------------------- BEGIN
+      IF NOT LicenseRead THEN
+        GetLicenseInfo;
+      EXIT(G5157920Licensed);
+      // gbedv FR -------------------------------------------------- END
+    END;
+
+    PROCEDURE IsMPLicensed@515826() : Boolean;
+    BEGIN
+      // gbedv MP -------------------------------------------------- BEGIN
+      IF NOT LicenseRead THEN
+        GetLicenseInfo;
+      EXIT(G5157970Licensed);
+      // gbedv MP -------------------------------------------------- END
+    END;
+
+    PROCEDURE IsINSLicensed@5157876() : Boolean;
+    BEGIN
+      // gbedv INS ------------------------------------------------- BEGIN
+      IF NOT LicenseRead THEN
+        GetLicenseInfo;
+      EXIT(G5157980Licensed);
+      // gbedv INS ------------------------------------------------- END
+    END;
+
+    PROCEDURE IsSBE@1000000001() : Boolean;
+    BEGIN
+      // gbedv SBE ------------------------------------------------- BEGIN
+      IF NOT LicenseRead THEN
+        GetLicenseInfo;
+      EXIT(G5157930Active);
+      // gbedv SBE ------------------------------------------------- END
+    END;
+
+    PROCEDURE IsBasicsOrPmt@5157856() BasicsOrPmt : Boolean;
+    BEGIN
+      // gbedv EA -------------------------------------------------- BEGIN
+      IF IsBasics THEN
+        BasicsOrPmt := TRUE
+      // gbedv EA -------------------------------------------------- END
+      // gbedv PMT ------------------------------------------------- BEGIN
+      ELSE
+        IF IsPmt THEN
+          BasicsOrPmt := TRUE;
+      // gbedv PMT ------------------------------------------------- END
+      EXIT(BasicsOrPmt);
+    END;
+
+    PROCEDURE IsStandard@1000000002() : Boolean;
+    BEGIN
+      // gbedv STD ------------------------------------------------- BEGIN
+      IF NOT LicenseRead THEN
+        GetLicenseInfo;
+      EXIT(G5157940Active);
+      // gbedv STD ------------------------------------------------- END
+    END;
+
+    PROCEDURE IsEnterprise@1000000003() : Boolean;
+    BEGIN
+      // gbedv ENT ------------------------------------------------- BEGIN
+      IF NOT LicenseRead THEN
+        GetLicenseInfo;
+      EXIT(G5157950Active);
+      // gbedv ENT ------------------------------------------------- END
+    END;
+
+    PROCEDURE IsSBELicensed@5157845() : Boolean;
+    BEGIN
+      // gbedv SBE ------------------------------------------------- BEGIN
+      IF NOT LicenseRead THEN
+        GetLicenseInfo;
+      EXIT(G5157930Licensed);
+      // gbedv SBE ------------------------------------------------- END
+    END;
+
+    PROCEDURE IsStandardLicensed@5157844() : Boolean;
+    BEGIN
+      // gbedv STD ------------------------------------------------- BEGIN
+      IF NOT LicenseRead THEN
+        GetLicenseInfo;
+      EXIT(G5157940Licensed);
+      // gbedv STD ------------------------------------------------- END
+    END;
+
+    PROCEDURE IsEnterpriseLicensed@5157843() : Boolean;
+    BEGIN
+      // gbedv ENT ------------------------------------------------- BEGIN
+      IF NOT LicenseRead THEN
+        GetLicenseInfo;
+      EXIT(G5157950Licensed);
+      // gbedv ENT ------------------------------------------------- END
+    END;
+
+    PROCEDURE IsFA@5483220() : Boolean;
+    BEGIN
+      // gbedv FA -------------------------------------------------- BEGIN
+      IF NOT LicenseRead THEN
+        GetLicenseInfo;
+      EXIT(G5483220Active);
+      // gbedv FA -------------------------------------------------- END
+    END;
+
+    PROCEDURE IsFALicensed@5483221() : Boolean;
+    BEGIN
+      // gbedv FA -------------------------------------------------- BEGIN
+      IF NOT LicenseRead THEN
+        GetLicenseInfo;
+      EXIT(G5483220Licensed);
+      // gbedv FA -------------------------------------------------- END
+    END;
+
+    PROCEDURE CreateRoles@5157810();
+    VAR
+      Text001@5157804 : TextConst 'DEU=Die Benutzerrollen wurden erstellt.;ENU=The Userroles have been created.';
+      UserRole@5157802 : Record 2000000004;
+    BEGIN
+      // gbedv EA -------------------------------------------------- BEGIN
+      IF LicPermission.GET(LicPermission."Object Type"::Table,DATABASE::"OPplus Setup") THEN
+        IF (LicPermission."Execute Permission" = LicPermission."Execute Permission"::Yes) THEN
+          CreateRoleBasis;
+      // gbedv EA -------------------------------------------------- END
+      // gbedv EXT ------------------------------------------------- BEGIN
+      IF LicPermission.GET(LicPermission."Object Type"::Table,DATABASE::Association) THEN
+        IF (LicPermission."Execute Permission" = LicPermission."Execute Permission"::Yes) THEN
+          CreateRoleExtended;
+      // gbedv EXT ------------------------------------------------- END
+      // gbedv GLOE ------------------------------------------------ BEGIN
+      IF LicPermission.GET(LicPermission."Object Type"::Table,DATABASE::"G/L Open Entries Setup") THEN
+        IF (LicPermission."Execute Permission" = LicPermission."Execute Permission"::Yes) THEN
+          CreateRoleGLOE;
+      // gbedv GLOE ------------------------------------------------ END
+      // gbedv VAL ------------------------------------------------- BEGIN
+      IF LicPermission.GET(LicPermission."Object Type"::Table,DATABASE::"Views and Lists Setup") THEN
+        IF (LicPermission."Execute Permission" = LicPermission."Execute Permission"::Yes) THEN
+          CreateRoleViews_and_Lists;
+      // gbedv VAL ------------------------------------------------- END
+      // gbedv TAX ------------------------------------------------- BEGIN
+      IF LicPermission.GET(LicPermission."Object Type"::Table,DATABASE::"OPplus Analysis Setup") THEN
+        IF (LicPermission."Execute Permission" = LicPermission."Execute Permission"::Yes) THEN
+          CreateRoleAnalysis;
+      // gbedv TAX ------------------------------------------------- END
+      // gbedv PMT ------------------------------------------------- BEGIN
+      IF LicPermission.GET(LicPermission."Object Type"::Table,DATABASE::"OPplus Payment Setup") THEN
+        IF (LicPermission."Execute Permission" = LicPermission."Execute Permission"::Yes) THEN
+          CreateRolePayment;
+      // gbedv PMT ------------------------------------------------- END
+      // gbedv ALL ------------------------------------------------- BEGIN
+      UserRole."Role ID" := Text1001;
+      UserRole.Name := Text1002;
+      IF UserRole.INSERT THEN;
+      CreatePermission(Text1001,5,5158000,5158001,1,1,1,1);
+      CreatePermission(Text1001,8,5158000,5158000,1,1,1,1);
+      CreatePermission(Text1001,9,5157892,5157901,1,1,1,1);
+      // gbedv ALL ------------------------------------------------- END
+
+      // create remaining roles per event subscriber
+      OnAfterCreateRoles;
+
+      MESSAGE(Text001);
+    END;
+
+    PROCEDURE CreatePermission@5157811(Role@5157809 : Code[20];Type@5157803 : Integer;FromID@5157804 : Integer;ToID@5157810 : Integer;Read@5157805 : Integer;InsertPermission@5157806 : Integer;ModifyPermission@5157807 : Integer;DeletePermission@5157808 : Integer);
+    VAR
+      Object@5157812 : Record 2000000001;
+      Permission@5157802 : Record 2000000005;
+      i@5157811 : Integer;
+    BEGIN
+      FOR i := FromID TO ToID DO BEGIN
+        Permission.INIT;
+        Permission."Role ID" := Role;
+        Permission."Object Type" := Type;
+        Permission."Object ID" := i;
+        Permission."Read Permission" := Read;
+        Permission."Insert Permission" := InsertPermission;
+        Permission."Modify Permission" := ModifyPermission;
+        Permission."Delete Permission" := DeletePermission;
+        IF Type = 0 THEN BEGIN
+          IF Object.GET(1,'',i) THEN
+            IF Permission.INSERT THEN;
+        END ELSE BEGIN
+          IF Object.GET(Type,'',i) THEN
+            IF Permission.INSERT THEN;
+        END;
+      END;
+    END;
+
+    PROCEDURE CreateRoleBasis@5157812();
+    VAR
+      Text001@5157802 : TextConst 'DEU=OPP-BASIS;ENU=OPP-BASE';
+      Text002@5157803 : TextConst 'DEU=OPP-BASIS, SETUP;ENU=OPP-BASE, SETUP';
+      Text003@5157804 : TextConst 'DEU=OPP-BASIS, BEARB;ENU=OPP-BASE, USE';
+      Text004@5157807 : TextConst 'DEU=OPplus Basis lesen;ENU=OPplus base read';
+      Text005@5157806 : TextConst 'DEU=OPplus Basis einrichten;ENU=OPplus base setup';
+      Text006@5157805 : TextConst 'DEU=OPplus Basis bearbeiten;ENU=OPplus base use';
+      UserRole@5157808 : Record 2000000004;
+    BEGIN
+      UserRole."Role ID" := Text001;
+      UserRole.Name := Text004;
+      IF UserRole.INSERT THEN;
+      CreatePermission(Text001,0,5157802,5157813,1,0,0,0);
+      CreatePermission(Text001,0,5157818,5157829,1,0,0,0);
+      CreatePermission(Text001,0,5158000,5158000,1,0,0,0);
+      CreatePermission(Text001,5,5157802,5157805,1,1,1,1);
+      CreatePermission(Text001,2,5157802,5157841,1,1,1,1);
+      CreatePermission(Text001,2,5157990,5157999,1,1,1,1);
+      CreatePermission(Text001,3,5157802,5157820,1,1,1,1);
+      CreatePermission(Text001,3,5157830,5157839,1,1,1,1);
+      CreatePermission(Text001,4,5157802,5157802,1,1,1,1);
+      CreatePermission(Text001,5,5157802,5157805,1,1,1,1);
+      CreatePermission(Text001,5,5157807,5157813,1,1,1,1);
+      CreatePermission(Text001,8,5157802,5157841,1,1,1,1);
+      CreatePermission(Text001,8,5157990,5157999,1,1,1,1);
+
+      UserRole."Role ID" := Text002;
+      UserRole.Name := Text005;
+      IF UserRole.INSERT THEN;
+      CreatePermission(Text002,0,5157802,5157802,1,1,1,1);
+
+      UserRole."Role ID" := Text003;
+      UserRole.Name := Text006;
+      IF UserRole.INSERT THEN;
+      CreatePermission(Text003,0,5157802,5157802,1,0,0,0);
+      CreatePermission(Text003,0,5157803,5157813,1,1,1,1);
+      CreatePermission(Text003,0,5157818,5157825,1,1,1,1);
+      CreatePermission(Text003,0,5158000,5158000,1,1,1,1);
+
+      UserRole."Role ID" := Text1001;
+      UserRole.Name := Text1002;
+      IF UserRole.INSERT THEN;
+      CreatePermission(Text1001,0,5157802,5157802,1,0,0,0);
+      CreatePermission(Text1001,0,5158001,5158001,1,0,0,0);
+      CreatePermission(Text1001,8,5158001,5158001,1,1,1,1);
+      CreatePermission(Text1001,0,17,17,2,0,2,0);
+    END;
+
+    PROCEDURE CreateRoleExtended@5157816();
+    VAR
+      Text001@5157802 : TextConst 'DEU=OPP-ERW;ENU=OPP-EXT';
+      Text002@5157803 : TextConst 'DEU=OPP-ERW, SETUP;ENU=OPP-EXT, SETUP';
+      Text003@5157804 : TextConst 'DEU=OPP-ERW, BEARB;ENU=OPP-EXT, USE';
+      Text004@5157807 : TextConst 'DEU=OPplus Verbände lesen;ENU=OPplus Association read';
+      Text005@5157806 : TextConst 'DEU=OPplus Verbände einrichten;ENU=OPplus Association setup';
+      Text006@5157805 : TextConst 'DEU=OPplus Verbände bearbeiten;ENU=OPplus Association use';
+      UserRole@5157808 : Record 2000000004;
+    BEGIN
+      UserRole."Role ID" := Text001;
+      UserRole.Name := Text004;
+      IF UserRole.INSERT THEN;
+      CreatePermission(Text001,0,5157814,5157815,1,0,0,0);
+      CreatePermission(Text001,2,5157842,5157851,1,1,1,1);
+      CreatePermission(Text001,3,5157821,5157824,1,1,1,1);
+      CreatePermission(Text001,5,5157806,5157806,1,1,1,1);
+      CreatePermission(Text001,8,5157842,5157851,1,1,1,1);
+
+      UserRole."Role ID" := Text002;
+      UserRole.Name := Text005;
+      IF UserRole.INSERT THEN;
+      CreatePermission(Text002,0,5157814,5157815,1,1,1,1);
+
+      UserRole."Role ID" := Text003;
+      UserRole.Name := Text006;
+      IF UserRole.INSERT THEN;
+      CreatePermission(Text003,0,5157814,5157815,1,0,1,0);
+    END;
+
+    PROCEDURE CreateRoleGLOE@5157817();
+    VAR
+      Text001@5157802 : TextConst 'DEU=OPP-SACH;ENU=OPP-G/L OE';
+      Text002@5157803 : TextConst 'DEU=OPP-SACH, SETUP;ENU=OPP-G/L OE, SETUP';
+      Text003@5157804 : TextConst 'DEU=OPP-SACH, BEARB;ENU=OPP-G/L OE, USE';
+      Text004@5157807 : TextConst 'DEU=OPplus Offene Sachposten lesen;ENU=OPplus G/L open entries read';
+      Text005@5157806 : TextConst 'DEU=OPplus Offene Sachposten einr.;ENU=OPplus G/L open entries setup';
+      Text006@5157805 : TextConst 'DEU=OPplus Offene Sachp. bearb.;ENU=OPplus G/L open entries use';
+      UserRole@5157808 : Record 2000000004;
+    BEGIN
+      UserRole."Role ID" := Text001;
+      UserRole.Name := Text004;
+      IF UserRole.INSERT THEN;
+      CreatePermission(Text001,0,5157852,5157853,1,0,0,0);
+      CreatePermission(Text001,2,5157852,5157861,1,1,1,1);
+      CreatePermission(Text001,3,5157852,5157853,1,1,1,1);
+      CreatePermission(Text001,5,5157852,5157852,1,1,1,1);
+      CreatePermission(Text001,8,5157852,5157861,1,1,1,1);
+
+      UserRole."Role ID" := Text002;
+      UserRole.Name := Text005;
+      IF UserRole.INSERT THEN;
+      CreatePermission(Text002,0,5157852,5157852,1,0,0,0);
+      CreatePermission(Text002,0,5157853,5157853,1,1,1,1);
+
+      UserRole."Role ID" := Text003;
+      UserRole.Name := Text006;
+      IF UserRole.INSERT THEN;
+      CreatePermission(Text003,0,5157852,5157852,1,1,1,1);
+      CreatePermission(Text003,0,5157853,5157853,1,0,0,0);
+
+      UserRole."Role ID" := Text1001;
+      UserRole.Name := Text1002;
+      IF UserRole.INSERT THEN;
+      CreatePermission(Text1001,0,5157853,5157853,1,0,0,0);
+    END;
+
+    PROCEDURE CreateRoleViews_and_Lists@5157818();
+    VAR
+      Text001@5157802 : TextConst 'DEU=OPP-ANZEIGE;ENU=OPP-VIEWS';
+      Text002@5157803 : TextConst 'DEU=OPP-ANZEIGE, SETUP;ENU=OPP-VIEWS, SETUP';
+      Text003@5157804 : TextConst 'DEU=OPP-ANZEIGE, BEARB;ENU=OPP-VIEWS, USE';
+      Text004@5157807 : TextConst 'DEU=OPplus Anzeige lesen;ENU=OPplus Views read';
+      Text005@5157806 : TextConst 'DEU=OPplus Anzeige einrichten;ENU=OPplus Views setup';
+      Text006@5157805 : TextConst 'DEU=OPplus Anzeige bearbeiten;ENU=OPplus Views use';
+      UserRole@5157808 : Record 2000000004;
+    BEGIN
+      UserRole."Role ID" := Text001;
+      UserRole.Name := Text004;
+      IF UserRole.INSERT THEN;
+      CreatePermission(Text001,0,5157862,5157863,1,0,0,0);
+      CreatePermission(Text001,2,5157862,5157881,1,1,1,1);
+      CreatePermission(Text001,2,5157985,5157989,1,1,1,1);
+      CreatePermission(Text001,3,5157862,5157873,1,1,1,1);
+      CreatePermission(Text001,5,5157862,5157862,1,1,1,1);
+      CreatePermission(Text001,8,5157862,5157881,1,1,1,1);
+      CreatePermission(Text001,8,5157985,5157989,1,1,1,1);
+
+      UserRole."Role ID" := Text002;
+      UserRole.Name := Text005;
+      IF UserRole.INSERT THEN;
+      CreatePermission(Text002,0,5157863,5157863,1,1,1,1);
+
+      UserRole."Role ID" := Text003;
+      UserRole.Name := Text006;
+      IF UserRole.INSERT THEN;
+      CreatePermission(Text003,0,5157862,5157862,1,1,1,1);
+      CreatePermission(Text003,0,5157863,5157863,1,0,0,0);
+
+      UserRole."Role ID" := Text1001;
+      UserRole.Name := Text1002;
+      IF UserRole.INSERT THEN;
+      CreatePermission(Text1001,0,5157863,5157863,1,0,0,0);
+      CreatePermission(Text1001,0,18,18,1,0,2,0);
+      CreatePermission(Text1001,0,23,23,1,0,2,0);
+    END;
+
+    PROCEDURE CreateRoleAnalysis@5157824();
+    VAR
+      Text001@5157802 : TextConst 'DEU=OPP-ANALYSE;ENU=OPP-ANALYZE';
+      Text002@5157803 : TextConst 'DEU=OPP-ANALYSE, SETUP;ENU=OPP-ANALYZE, SETUP';
+      Text003@5157804 : TextConst 'DEU=OPP-ANALYSE, BEARB;ENU=OPP-ANALYZE, USE';
+      Text004@5157807 : TextConst 'DEU=OPplus Analyse lesen;ENU=OPplus Analyze read';
+      Text005@5157806 : TextConst 'DEU=OPplus Analyse einrichten;ENU=OPplus Analyze setup';
+      Text006@5157805 : TextConst 'DEU=OPplus Analyse bearbeiten;ENU=OPplus Analyze use';
+      UserRole@5157808 : Record 2000000004;
+      Text007@5157809 : TextConst 'DEU=VST FM;ENU=PTAX NM';
+      SourceCode@5157810 : Record 230;
+      Text008@5157811 : TextConst 'DEU=Vorsteuer Folgemonat;ENU=Purchase Tax Next Month';
+    BEGIN
+      UserRole."Role ID" := Text001;
+      UserRole.Name := Text004;
+      IF UserRole.INSERT THEN;
+      CreatePermission(Text001,0,5157882,5157886,1,0,0,0);
+      CreatePermission(Text001,2,5157882,5157891,1,1,1,1);
+      CreatePermission(Text001,3,5157879,5157891,1,1,1,1);
+      CreatePermission(Text001,5,5157882,5157883,1,1,1,1);
+      CreatePermission(Text001,8,5157882,5157891,1,1,1,1);
+
+      UserRole."Role ID" := Text002;
+      UserRole.Name := Text005;
+      IF UserRole.INSERT THEN;
+      CreatePermission(Text002,0,5157882,5157882,1,1,1,1);
+
+      UserRole."Role ID" := Text003;
+      UserRole.Name := Text006;
+      IF UserRole.INSERT THEN;
+      CreatePermission(Text003,0,5157882,5157882,1,0,0,0);
+      CreatePermission(Text003,0,5157883,5157886,1,1,1,1);
+
+      UserRole."Role ID" := Text1001;
+      UserRole.Name := Text1002;
+      IF UserRole.INSERT THEN;
+      CreatePermission(Text1001,0,5157882,5157882,1,0,0,0);
+
+      SourceCode.INIT;
+      SourceCode.Code := Text007;
+      SourceCode.Description := Text008;
+      IF SourceCode.INSERT THEN;
+    END;
+
+    PROCEDURE CreateRolePayment@5157825();
+    VAR
+      Text001@5157802 : TextConst 'DEU=OPP-ZV;ENU=OPP-PMT';
+      Text002@5157803 : TextConst 'DEU=OPP-ZV, SETUP;ENU=OPP-PMT, SETUP';
+      Text003@5157804 : TextConst 'DEU=OPP-ZV, BEARB;ENU=OPP-PMT, USE';
+      Text004@5157807 : TextConst 'DEU=OPplus Zahlungsv. lesen;ENU=OPplus payment read';
+      Text005@5157806 : TextConst 'DEU=OPplus Zahlungsv. einrichten;ENU=OPplus payment setup';
+      Text006@5157805 : TextConst 'DEU=OPplus Zahlungsv. bearbeiten;ENU=OPplus payment use';
+      UserRole@5157808 : Record 2000000004;
+    BEGIN
+      UserRole."Role ID" := Text001;
+      UserRole.Name := Text004;
+      IF UserRole.INSERT THEN;
+      CreatePermission(Text001,0,5157892,5157901,1,0,0,0);
+      CreatePermission(Text001,0,5157909,5157919,1,0,0,0);
+      CreatePermission(Text001,0,5157921,5157924,1,0,0,0);
+      CreatePermission(Text001,2,5157892,5157914,1,1,1,1);
+      CreatePermission(Text001,2,5157980,5157984,1,1,1,1);
+      CreatePermission(Text001,2,5157932,5157939,1,1,1,1);
+      CreatePermission(Text001,3,5157892,5157899,1,1,1,1);
+      CreatePermission(Text001,3,5157903,5157914,1,1,1,1);
+      CreatePermission(Text001,4,5157892,5157892,1,1,1,1);
+      CreatePermission(Text001,5,5157892,5157893,1,1,1,1);
+      CreatePermission(Text001,5,5157895,5157907,1,1,1,1);
+      CreatePermission(Text001,6,5157892,5157892,1,1,1,1);
+      CreatePermission(Text001,8,5157892,5157914,1,1,1,1);
+      CreatePermission(Text001,8,5157980,5157984,1,1,1,1);
+      CreatePermission(Text001,8,5157932,5157939,1,1,1,1);
+      // BLZ CH und AT
+      CreatePermission(Text001,3,5157941,5157941,1,1,1,1);
+      CreatePermission(Text001,3,5157960,5157960,1,1,1,1);
+      // BLZ AWV
+      CreatePermission(Text001,0,5157902,5157905,1,0,0,0);
+      CreatePermission(Text001,0,5157912,5157917,1,0,0,0);
+      CreatePermission(Text001,2,5157915,5157916,1,1,1,1);
+      CreatePermission(Text001,2,5157918,5157923,1,1,1,1);
+      CreatePermission(Text001,3,5157901,5157902,1,1,1,1);
+      CreatePermission(Text001,8,5157915,5157916,1,1,1,1);
+      CreatePermission(Text001,8,5157918,5157923,1,1,1,1);
+
+      UserRole."Role ID" := Text002;
+      UserRole.Name := Text005;
+      IF UserRole.INSERT THEN;
+      CreatePermission(Text002,0,5157892,5157892,1,1,1,1);
+      // CHG_001460 -
+      CreatePermission(Text002,0,5157902,5157905,1,1,1,1);
+      // CHG_001460 +
+
+      UserRole."Role ID" := Text003;
+      UserRole.Name := Text006;
+      IF UserRole.INSERT THEN;
+      CreatePermission(Text003,0,5157892,5157892,1,0,0,0);
+      CreatePermission(Text003,0,5157893,5157901,1,1,1,1);
+      CreatePermission(Text003,0,5157912,5157917,1,1,1,1);
+      // CHG_001460 -
+      CreatePermission(Text003,0,5157902,5157905,1,1,1,1);
+      CreatePermission(Text003,0,5157921,5157924,1,1,1,1);
+      // CHG_001460 +
+
+      UserRole."Role ID" := Text1001;
+      UserRole.Name := Text1002;
+      IF UserRole.INSERT THEN;
+      CreatePermission(Text1001,0,5157892,5157892,1,0,0,0);
+      CreatePermission(Text1001,0,5157900,5157900,2,2,2,2);
+    END;
+
+    PROCEDURE CreateRoleINS@5157881();
+    VAR
+      Text001@5157802 : TextConst 'DEU=OPP-INS;ENU=OPP-INS';
+      Text002@5157803 : TextConst 'DEU=OPP-INS, SETUP;ENU=OPP-INS, SETUP';
+      Text003@5157804 : TextConst 'DEU=OPP-INS, USE;ENU=OPP-INS, USE';
+      Text004@5157807 : TextConst 'DEU=OPplus INS lesen;ENU=OPplus INS read';
+      Text005@5157806 : TextConst 'DEU=OPplus INS einrichten;ENU=OPplus INS setup';
+      Text006@5157805 : TextConst 'DEU=OPplus INS bearbeiten;ENU=OPplus INS use';
+      UserRole@5157808 : Record 2000000004;
+    BEGIN
+      // gbedv INS ------------------------------------------------- BEGIN
+      UserRole."Role ID" := Text001;
+      UserRole.Name := Text004;
+      IF UserRole.INSERT THEN;
+      CreatePermission(Text001,0,5483207,5483211,1,0,0,0);
+      CreatePermission(Text001,2,5483207,5483216,1,1,1,1);
+      CreatePermission(Text001,3,5483207,5483208,1,1,1,1);
+      CreatePermission(Text001,5,5483207,5483208,1,1,1,1);
+      CreatePermission(Text001,8,5483207,5483216,1,1,1,1);
+
+      UserRole."Role ID" := Text002;
+      UserRole.Name := Text005;
+      IF UserRole.INSERT THEN;
+      CreatePermission(Text002,0,5483207,5483207,1,1,1,1);
+
+      UserRole."Role ID" := Text003;
+      UserRole.Name := Text006;
+      IF UserRole.INSERT THEN;
+      CreatePermission(Text003,0,5483207,5483211,1,0,0,0);
+
+      UserRole."Role ID" := Text1001;
+      UserRole.Name := Text1002;
+      IF UserRole.INSERT THEN;
+      CreatePermission(Text1001,0,5483207,5483207,1,0,0,0);
+
+      // gbedv INS ------------------------------------------------- END
+    END;
+
+    PROCEDURE IsOptionRateLCYFCY@5157849() : Integer;
+    BEGIN
+      IF NOT LicenseRead THEN
+        GetLicenseInfo;
+      IF NOT G5157810Licensed THEN
+        EXIT(0);
+      EXIT(OPplusSetup."Exch. Rate LCY applies FCY");
+    END;
+
+    PROCEDURE IsOptionRateFCYFCY@5157848() : Integer;
+    BEGIN
+      IF NOT LicenseRead THEN
+        GetLicenseInfo;
+      IF NOT G5157810Licensed THEN
+        EXIT(0);
+      EXIT(OPplusSetup."Exch. Rate FCY applies FCY");
+    END;
+
+    PROCEDURE IsOptionTransitGainLoss@5157847() : Integer;
+    BEGIN
+      IF NOT LicenseRead THEN
+        GetLicenseInfo;
+      IF NOT G5157810Licensed THEN
+        EXIT(0);
+      EXIT(OPplusSetup."Calc Gain/Loss on G/L Account");
+    END;
+
+    PROCEDURE GetPostAtOnce@5157857() : Boolean;
+    BEGIN
+      // gbedv EA -------------------------------------------------- BEGIN
+      IF NOT IsBasics THEN
+        EXIT(FALSE)
+      ELSE
+      EXIT(PostAtOnce);
+      // gbedv EA -------------------------------------------------- END
+    END;
+
+    PROCEDURE SetPostAtOnce@5157858(SetPostatOnce@5157802 : Boolean);
+    BEGIN
+      // gbedv EA -------------------------------------------------- BEGIN
+      PostAtOnce := SetPostatOnce;
+      // gbedv EA -------------------------------------------------- END
+    END;
+
+    PROCEDURE CountSubString@5157868(InString@5157802 : Text[1024];SubString@5157803 : Text[30]) Counter : Integer;
+    VAR
+      i@5157804 : Integer;
+      SearchString@5157806 : Text[1024];
+    BEGIN
+      IF STRPOS(InString,SubString) = 0 THEN
+        EXIT(0);
+
+      SearchString := InString;
+      WHILE STRPOS(SearchString,SubString) > 0 DO BEGIN
+        Counter := Counter + 1;
+        i := STRPOS(SearchString,SubString);
+        SearchString := COPYSTR(SearchString,i + STRLEN(SubString) + 1);
+      END;
+      EXIT(Counter);
+    END;
+
+    PROCEDURE Demand4Update@5157863(Option@5157803 : ',Basis,Payment,Analysis');
+    VAR
+      Text01@5157804 : TextConst 'DEU=Bitte führen Sie zunächst die Funktion <OPplus Einrichtung - Einrichtungsdaten erstellen> aus..;ENU=Please run function <OPplus Setup - Create Setup Data> first.';
+      Text02@5157802 : TextConst 'DEU=Bitte führen Sie zunächst die Funktion <Zahlungsverkehr  - Einrichtungsdaten erstellen> aus..;ENU=Please run function <Payment Setup - Create Setup Data> first.';
+      Text03@5157805 : TextConst 'DEU=Bitte führen Sie zunächst die Funktion <Erw. Analyse  - Einrichtungsdaten erstellen> aus..;ENU=Please run function <Analysis Setup - Create Setup Data> first.';
+    BEGIN
+      IF Option = Option::Basis THEN
+        ERROR(Text01)
+      ELSE IF Option = Option::Payment THEN
+        ERROR(Text02)
+      ELSE IF Option = Option::Analysis THEN
+        ERROR(Text03);
+    END;
+
+    PROCEDURE CallBatch@5157861(BatchName@5157802 : Text[250]) : Text[30];
+    VAR
+      WSHShell@5157803 : Automation "{F935DC20-1CF0-11D0-ADB9-00C04FD58A0B} 1.0:{72C24DD5-D70A-438B-8A42-98424B88AFB8}:'Windows Script Host Object Model'.WshShell";
+      VarBool@5157804 : Variant;
+      VarInt@5157805 : Variant;
+    BEGIN
+      IF BatchName = '' THEN
+        EXIT;
+      VarBool := FORMAT(1);
+      SLEEP(100);
+      IF ISCLEAR(WSHShell) THEN
+        CREATE(WSHShell,FALSE,TRUE);
+      VarInt := WSHShell.Run(BatchName,VarBool,VarBool);
+      SLEEP(100);
+      EXIT(FORMAT(VarInt));
+    END;
+
+    PROCEDURE ExtractFilename@5157860(Filename@5157802 : Text[1024]) : Text[254];
+    VAR
+      i@5157803 : Integer;
+    BEGIN
+      Filename := CONVERTSTR(Filename,'/','\'); // UNC safe
+      i := STRPOS(Filename,'\');
+      WHILE i > 0 DO BEGIN
+        Filename := COPYSTR(Filename,i + 1);
+        i := STRPOS(Filename,'\');
+      END;
+      EXIT(Filename);
+    END;
+
+    PROCEDURE IsExtendedApplication@5157871(ExtendedApplication@5157802 : Boolean;AppliesToID@5157803 : Code[50]) : Boolean;
+    BEGIN
+      IF IsBasics THEN
+        IF ExtendedApplication THEN
+          EXIT(TRUE)
+        ELSE IF COPYSTR(AppliesToID,1,STRLEN(OPplusSetup.GetExtendedText)) = OPplusSetup.GetExtendedText THEN
+          EXIT(TRUE);
+
+      EXIT(FALSE);
+    END;
+
+    PROCEDURE GetDocLineSettingSales@5157874() : Boolean;
+    BEGIN
+      // gbedv EA -------------------------------------------------- BEGIN
+      IF NOT IsBasics THEN
+        EXIT(FALSE)
+      ELSE
+        EXIT(OPplusSetup."Use Acc.-Texts for Entries Sa.");
+      // gbedv EA -------------------------------------------------- END
+    END;
+
+    PROCEDURE GetDocLineSettingPurch@5157867() : Boolean;
+    BEGIN
+      // gbedv EA -------------------------------------------------- BEGIN
+      IF NOT IsBasics THEN
+        EXIT(FALSE)
+      ELSE
+        EXIT(OPplusSetup."Use Account-Texts for Entries");
+      // gbedv EA -------------------------------------------------- END
+    END;
+
+    PROCEDURE Convert_UTF8_Sign@5157877(Instr@5157804 : Text[250]) : Text;
+    VAR
+      a@5157802 : Integer;
+    BEGIN
+      // ß
+      WHILE STRPOS(Instr,'├ƒ') <> 0 DO BEGIN
+        a := STRPOS(Instr,'├ƒ');
+        IF a <> 0 THEN BEGIN
+          Instr := INSSTR(Instr,'ß',a);
+          Instr := DELSTR(Instr,a + 1,2);
+        END;
+      END;
+
+      // Ä
+
+      WHILE STRPOS(Instr,'├ä') <> 0 DO BEGIN
+        a := STRPOS(Instr,'├ä');
+        IF a <> 0 THEN BEGIN
+          Instr := INSSTR(Instr,'Ä',a);
+          Instr := DELSTR(Instr,a + 1,2);
+        END;
+      END;
+
+      // ä
+      WHILE STRPOS(Instr,'├ñ') <> 0 DO BEGIN
+        a := STRPOS(Instr,'├ñ');
+        IF a <> 0 THEN BEGIN
+          Instr := INSSTR(Instr,'ä',a);
+          Instr := DELSTR(Instr,a + 1,2);
+        END;
+      END;
+
+      // Ö
+      WHILE STRPOS(Instr,'├û') <> 0 DO BEGIN
+        a := STRPOS(Instr,'├û');
+        IF a <> 0 THEN BEGIN
+          Instr := INSSTR(Instr,'Ö',a);
+          Instr := DELSTR(Instr,a + 1,2);
+        END;
+      END;
+
+      // ö
+      WHILE STRPOS(Instr,'├╢') <> 0 DO BEGIN
+        a := STRPOS(Instr,'├╢');
+        IF a <> 0 THEN BEGIN
+          Instr := INSSTR(Instr,'ö',a);
+          Instr := DELSTR(Instr,a + 1,2);
+        END;
+      END;
+      // Ü
+      WHILE STRPOS(Instr,'├£') <> 0 DO BEGIN
+        a := STRPOS(Instr,'├£');
+        IF a <> 0 THEN BEGIN
+          Instr := INSSTR(Instr,'Ü',a);
+          Instr := DELSTR(Instr,a + 1,2);
+        END;
+      END;
+
+      // ü
+      WHILE STRPOS(Instr,'├╝') <> 0 DO BEGIN
+        a := STRPOS(Instr,'├╝');
+        IF a <> 0 THEN BEGIN
+          Instr := INSSTR(Instr,'ü',a);
+          Instr := DELSTR(Instr,a + 1,2);
+        END;
+      END;
+
+      // >
+      WHILE STRPOS(Instr,'-&gt;') <> 0 DO BEGIN
+        a := STRPOS(Instr,'-&gt;');
+        IF a <> 0 THEN BEGIN
+          Instr := INSSTR(Instr,'>',a);
+          Instr := DELSTR(Instr,a + 1,5);
+        END;
+      END;
+      EXIT(Instr);
+    END;
+
+    PROCEDURE ConvertReservedXMLchars@5157866(Instr@5157804 : Text[250]) : Text;
+    VAR
+      a@5157802 : Integer;
+    BEGIN
+      //"   &quot;
+      //'   &apos;
+      //<   &lt;
+      //>   &gt;
+      //&   &amp;
+
+      // >
+      WHILE STRPOS(Instr,'-&gt;') <> 0 DO BEGIN
+        a := STRPOS(Instr,'-&gt;');
+        IF a <> 0 THEN BEGIN
+          Instr := INSSTR(Instr,'>',a);
+          Instr := DELSTR(Instr,a + 1,5);
+        END;
+      END;
+      // CHG_001448 -
+      WHILE STRPOS(Instr,'&gt;') <> 0 DO BEGIN
+        a := STRPOS(Instr,'&gt;');
+        IF a <> 0 THEN BEGIN
+          Instr := INSSTR(Instr,'>',a);
+          Instr := DELSTR(Instr,a + 1,4);
+        END;
+      END;
+      // CHG_001448 +
+      // <
+      WHILE STRPOS(Instr,'-&lt;') <> 0 DO BEGIN
+        a := STRPOS(Instr,'-&lt;');
+        IF a <> 0 THEN BEGIN
+          Instr := INSSTR(Instr,'<',a);
+          Instr := DELSTR(Instr,a + 1,5);
+        END;
+      END;
+      // CHG_001448 -
+      WHILE STRPOS(Instr,'&lt;') <> 0 DO BEGIN
+        a := STRPOS(Instr,'&lt;');
+        IF a <> 0 THEN BEGIN
+          Instr := INSSTR(Instr,'<',a);
+          Instr := DELSTR(Instr,a + 1,4);
+        END;
+      END;
+      // CHG_001448 +
+      // '
+      WHILE STRPOS(Instr,'-&apos;') <> 0 DO BEGIN
+        a := STRPOS(Instr,'-&apos;');
+        IF a <> 0 THEN BEGIN
+          Instr := INSSTR(Instr,' ',a);
+          Instr := DELSTR(Instr,a + 1,7);
+        END;
+      END;
+      // CHG_001448 -
+      WHILE STRPOS(Instr,'&apos;') <> 0 DO BEGIN
+        a := STRPOS(Instr,'&apos;');
+        IF a <> 0 THEN BEGIN
+          Instr := INSSTR(Instr,' ',a);
+          Instr := DELSTR(Instr,a + 1,6);
+        END;
+      END;
+      // CHG_001448 +
+      // "
+      WHILE STRPOS(Instr,'-&quot;') <> 0 DO BEGIN
+        a := STRPOS(Instr,'-&quot;');
+        IF a <> 0 THEN BEGIN
+          Instr := INSSTR(Instr,'"',a);
+          Instr := DELSTR(Instr,a + 1,7);
+        END;
+      END;
+      // CHG_001448 -
+      WHILE STRPOS(Instr,'&quot;') <> 0 DO BEGIN
+        a := STRPOS(Instr,'&quot;');
+        IF a <> 0 THEN BEGIN
+          Instr := INSSTR(Instr,'"',a);
+          Instr := DELSTR(Instr,a + 1,6);
+        END;
+      END;
+      // CHG_001448 +
+      // &
+      WHILE STRPOS(Instr,'-&amp;') <> 0 DO BEGIN
+        a := STRPOS(Instr,'-&amp;');
+        IF a <> 0 THEN BEGIN
+          Instr := INSSTR(Instr,'&',a);
+          Instr := DELSTR(Instr,a + 1,6);
+        END;
+      END;
+      // CHG_001448 -
+      WHILE STRPOS(Instr,'&amp;') <> 0 DO BEGIN
+        a := STRPOS(Instr,'&amp;');
+        IF a <> 0 THEN BEGIN
+          Instr := INSSTR(Instr,'&',a);
+          Instr := DELSTR(Instr,a + 1,5);
+        END;
+      END;
+      // CHG_001448 +
+
+      EXIT(Instr);
+    END;
+
+    PROCEDURE GetVATCorrectionEnabled@5157809() : Boolean;
+    BEGIN
+      // gbedv TAX ------------------------------------------------- BEGIN
+      IF NOT IsAnalysis THEN
+        EXIT(FALSE)
+      ELSE
+        EXIT(OPplusAnalysisSetup."Enable VAT Correction");
+      // gbedv TAX ------------------------------------------------- END
+    END;
+
+    PROCEDURE GetOPvsOPSetting@5157850() : Boolean;
+    BEGIN
+      // gbedv GLOE ------------------------------------------------ BEGIN
+      IF NOT IsGLOE THEN
+        EXIT(FALSE)
+      ELSE
+        EXIT(GLOESetup."OP-Acc vs. OP-Acc. not allowed");
+      // gbedv GLOE ------------------------------------------------ END
+    END;
+
+    PROCEDURE DoDlgUpdate@5157851() : Boolean;
+    VAR
+      Duration@5157802 : Integer;
+    BEGIN
+      IF xCurrentDateTime = 0DT THEN
+        xCurrentDateTime := CURRENTDATETIME;
+      Duration := CURRENTDATETIME - xCurrentDateTime;
+      IF Duration >= 500 THEN BEGIN
+        xCurrentDateTime := CURRENTDATETIME;
+        EXIT(TRUE);
+      END ELSE
+        EXIT(FALSE);
+    END;
+
+    PROCEDURE IsSkipDimCheck@5157852() : Boolean;
+    BEGIN
+      // gbedv EA -------------------------------------------------- BEGIN
+      IF NOT IsBasics THEN
+        EXIT(FALSE)
+      ELSE
+        EXIT(SkipDimCheck);
+      // gbedv EA -------------------------------------------------- END
+    END;
+
+    PROCEDURE SetSkipDimCheck@5157853(_SkipDimCheck@5157802 : Boolean);
+    BEGIN
+      // gbedv EA -------------------------------------------------- BEGIN
+      SkipDimCheck := _SkipDimCheck;
+      // gbedv EA -------------------------------------------------- END
+    END;
+
+    PROCEDURE IsExtPostingMethod@1000000007() : Boolean;
+    BEGIN
+      // gbedv EA -------------------------------------------------- BEGIN
+      IF NOT IsBasics THEN
+        EXIT(FALSE);
+      EXIT(OPplusSetup."Posting Method in Ext. App." = OPplusSetup."Posting Method in Ext. App."::ApplicationLineSplitting);
+      // gbedv EA -------------------------------------------------- END
+    END;
+
+    PROCEDURE IsStandardExitAction@5157854() : Boolean;
+    BEGIN
+      // gbedv EA -------------------------------------------------- BEGIN
+      IF NOT IsBasics THEN
+        EXIT(FALSE);
+      EXIT(OPplusSetup."Action if Balance in Appl." = OPplusSetup."Action if Balance in Appl."::NewLine);
+      // gbedv EA -------------------------------------------------- END
+    END;
+
+    PROCEDURE IsSaveIbanInBlocks@5157855() : Boolean;
+    BEGIN
+      // gbedv PMT -------------------------------------------------- BEGIN
+      IF NOT IsPmt THEN
+        EXIT(FALSE);
+      EXIT(OPplusPmtSetup."Save IBAN in blocks of 4");
+      // gbedv PMT -------------------------------------------------- END
+    END;
+
+    PROCEDURE GetOnHoldPayback@5157862() : Code[3];
+    BEGIN
+      // gbedv EA -------------------------------------------------- BEGIN
+      IF NOT IsBasics THEN
+        EXIT('');
+      EXIT(OPplusSetup."On Hold Returned Direct Debit");
+      // gbedv EA -------------------------------------------------- END
+    END;
+
+    PROCEDURE GetExtendedText@5157864() : Text;
+    BEGIN
+      IF NOT IsBasics THEN
+        EXIT('');
+      EXIT(OPplusSetup.GetExtendedText);
+    END;
+
+    PROCEDURE GetPmtMethodCodeReturnedDD@5157865() : Text[10];
+    BEGIN
+      // gbedv EA -------------------------------------------------- BEGIN
+      IF NOT IsBasics THEN
+        EXIT('');
+      EXIT(OPplusSetup."Pmt. Method Code Returned DD");
+      // gbedv EA -------------------------------------------------- END
+    END;
+
+    PROCEDURE CheckDemand4UpdateBasics@5157873();
+    BEGIN
+      // gbedv EA -------------------------------------------------- BEGIN
+      IF NOT IsBasics THEN
+        EXIT;
+      IF OPplusSetup."Update Version" <> '10.00' THEN
+        Demand4Update(1);
+      // gbedv EA -------------------------------------------------- END
+    END;
+
+    PROCEDURE CheckDemand4UpdatePayment@5157878();
+    BEGIN
+      // gbedv PMT ------------------------------------------------- BEGIN
+      IF NOT IsPmt THEN
+        EXIT;
+      IF OPplusPmtSetup."Update Version" <> '10.00' THEN
+        Demand4Update(2);
+      // gbedv PMT ------------------------------------------------- END
+    END;
+
+    PROCEDURE CheckDemand4UpdateAnalysis@5157826();
+    BEGIN
+      // gbedv TAX ------------------------------------------------- BEGIN
+      IF NOT IsAnalysisLicensed THEN
+        EXIT;
+      OPplusAnalysisSetup.GET;
+      IF OPplusAnalysisSetup."Update Version" <> '10.00' THEN
+        Demand4Update(3);
+      // gbedv TAX ------------------------------------------------- END
+    END;
+
+    PROCEDURE CheckAppliestoID@5157879(AppliesToID@5157802 : Code[50]) : Boolean;
+    BEGIN
+      IF NOT IsBasics THEN
+        EXIT(FALSE);
+      IF (AppliesToID <> '') AND (AppliesToID = OPplusSetup.GetExtendedText) THEN
+        EXIT(TRUE);
+      EXIT(FALSE);
+    END;
+
+    LOCAL PROCEDURE "++++PUBLISHER++++"@5157828();
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterCreateRoles@5157846();
+    BEGIN
+    END;
+
+    PROCEDURE IsPmtDiscOnAcquisitionCost@5483222() : Boolean;
+    BEGIN
+      // gbedv FA ------------------------------------------------- BEGIN
+      IF NOT IsFA THEN
+        EXIT(FALSE);
+      EXIT(FASetup."Pmt. Disc. Acquisition Cost")
+      // gbedv FA ------------------------------------------------- BEGIN
+    END;
+
+    BEGIN
+    {
+      -----------------------------------------------------
+      (c) gbedv, OPplus, All rights reserved
+
+      No.  Date       changed
+      -----------------------------------------------------
+      ALL  01.05.12   OPplus Foundation
+                      - Object created
+      MP   01.12.06   Multiple Payment Discount
+      INS  24.11.16       OPplus Installments
+      FA   01.01.17   Fixed Asset
+      -----------------------------------------------------
+    }
+    END.
+  }
+}
+

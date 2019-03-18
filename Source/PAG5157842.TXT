@@ -1,0 +1,167 @@
+﻿OBJECT Page 5157842 Association List
+{
+  OBJECT-PROPERTIES
+  {
+    Date=24.11.16;
+    Time=12:00:00;
+    Version List=OPP10.00;
+  }
+  PROPERTIES
+  {
+    Editable=No;
+    CaptionML=[DEU=Verbandsübersicht;
+               ENU=Association List];
+    SourceTable=Table5157814;
+    PageType=List;
+    CardPageID=Association Card;
+    ActionList=ACTIONS
+    {
+      { 1900000003;0 ;ActionContainer;
+                      ActionContainerType=RelatedInformation }
+      { 5157802 ;1   ;ActionGroup;
+                      CaptionML=[DEU=Ver&band;
+                                 ENU=Asso&ciation] }
+      { 5157804 ;2   ;Action    ;
+                      CaptionML=[DEU=Kontenübersicht;
+                                 ENU=Account List];
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=CustomerList;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 IF Type = Type::Customer THEN BEGIN
+                                   Customer.SETCURRENTKEY("Association No.");
+                                   Customer.SETRANGE("Association No.","No.");
+                                   PAGE.RUNMODAL(0,Customer);
+                                 END ELSE IF Type = Type::Vendor THEN BEGIN
+                                   Vendor.SETCURRENTKEY("Association No.");
+                                   Vendor.SETRANGE("Association No.","No.");
+                                   PAGE.RUNMODAL(0,Vendor);
+                                 END;
+                               END;
+                                }
+      { 5157810 ;1   ;ActionGroup;
+                      CaptionML=[DEU=Historie;
+                                 ENU=History];
+                      Image=History }
+      { 5157809 ;2   ;Action    ;
+                      ShortCutKey=F7;
+                      CaptionML=[DEU=Statistik;
+                                 ENU=Statistics];
+                      RunObject=Page 5157848;
+                      RunPageLink=Type=FIELD(Type),
+                                  No.=FIELD(No.);
+                      Promoted=Yes;
+                      Image=Statistics;
+                      PromotedCategory=Process }
+    }
+  }
+  CONTROLS
+  {
+    { 1900000001;0;Container;
+                ContainerType=ContentArea }
+
+    { 1140000;1;Group     ;
+                GroupType=Repeater }
+
+    { 1140001;2;Field     ;
+                SourceExpr=Type }
+
+    { 1140003;2;Field     ;
+                SourceExpr="No." }
+
+    { 5157805;2;Field     ;
+                SourceExpr="Leading Account No." }
+
+    { 1140005;2;Field     ;
+                SourceExpr=Name }
+
+    { 1140007;2;Field     ;
+                SourceExpr="Search Name" }
+
+    { 1140009;2;Field     ;
+                SourceExpr="Name 2" }
+
+    { 1140011;2;Field     ;
+                SourceExpr=Address }
+
+    { 1140013;2;Field     ;
+                SourceExpr="Address 2" }
+
+    { 1140015;2;Field     ;
+                SourceExpr=City }
+
+    { 1140017;2;Field     ;
+                SourceExpr="Phone No." }
+
+    { 1140019;2;Field     ;
+                SourceExpr="Telex No." }
+
+    { 1140021;2;Field     ;
+                SourceExpr="Date Filter" }
+
+    { 1140023;2;Field     ;
+                SourceExpr="Global Dimension 1 Filter" }
+
+    { 1140025;2;Field     ;
+                SourceExpr="Global Dimension 2 Filter" }
+
+    { 1140027;2;Field     ;
+                SourceExpr="Currency Filter" }
+
+    { 1140031;2;Field     ;
+                SourceExpr="Fax No." }
+
+    { 1140033;2;Field     ;
+                SourceExpr="Post Code" }
+
+    { 1140035;2;Field     ;
+                SourceExpr=County }
+
+    { 1140037;2;Field     ;
+                SourceExpr="E-Mail" }
+
+    { 1140039;2;Field     ;
+                SourceExpr="Home Page" }
+
+    { 1140041;2;Field     ;
+                SourceExpr="No. Series" }
+
+    { 5157803;2;Field     ;
+                SourceExpr="Keep old Entries" }
+
+    { 5157808;0;Container ;
+                ContainerType=FactBoxArea }
+
+    { 5157807;1;Part      ;
+                Visible=FALSE;
+                PartType=System;
+                SystemPartID=RecordLinks }
+
+    { 5157806;1;Part      ;
+                Visible=FALSE;
+                PartType=System;
+                SystemPartID=Notes }
+
+  }
+  CODE
+  {
+    VAR
+      Customer@5157802 : Record 18;
+      Vendor@5157803 : Record 23;
+
+    BEGIN
+    {
+      -----------------------------------------------------
+      (c) gbedv, OPplus, All rights reserved
+
+      No.  Date       changed
+      -----------------------------------------------------
+      EXT  01.11.08   Extended Application (Extension)
+                      - Object created
+      -----------------------------------------------------
+    }
+    END.
+  }
+}
+

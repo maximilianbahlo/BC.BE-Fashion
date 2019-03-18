@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=15.09.15;
+    Date=24.11.16;
     Time=12:00:00;
-    Version List=NAVW19.00;
+    Version List=NAVW19.00,OPP10.00,INS;
   }
   PROPERTIES
   {
@@ -73,6 +73,10 @@
                                                    TableRelation="G/L Account";
                                                    CaptionML=[DEU=Zahlungstoleranz Habenkonto;
                                                               ENU=Payment Tolerance Credit Acc.] }
+    { 5483207;;Installment Account ;Code20        ;TableRelation="G/L Account";
+                                                   CaptionML=[DEU=Ratenzahlungskonto;
+                                                              ENU=Installment Account];
+                                                   Description=INS }
   }
   KEYS
   {
@@ -146,6 +150,15 @@
     END;
 
     BEGIN
+    {
+      -----------------------------------------------------
+      (c) gbedv, OPplus, All rights reserved
+      No.  Date       changed
+      -----------------------------------------------------
+      INS  01.11.08   Installment
+                      - Object created
+      -----------------------------------------------------
+    }
     END.
   }
 }

@@ -1,0 +1,502 @@
+﻿OBJECT Table 5407634 Master Data Visibility Setup
+{
+  OBJECT-PROPERTIES
+  {
+    Date=27.01.16;
+    Time=12:00:00;
+    Version List=FN,MDM4.0.6;
+  }
+  PROPERTIES
+  {
+    OnInsert=BEGIN
+               MasterDataToolkit_GC.TestCompany();
+
+               "Created from" := USERID;
+               "Created at (Date)" := TODAY;
+               "Created at (Time)" := TIME;
+
+               "Modified from" := USERID;
+               "Modified at (Date)" := TODAY;
+               "Modified at (Time)" := TIME;
+             END;
+
+    OnModify=BEGIN
+               MasterDataToolkit_GC.TestCompany();
+
+               "Modified from" := USERID;
+               "Modified at (Date)" := TODAY;
+               "Modified at (Time)" := TIME;
+             END;
+
+    OnDelete=VAR
+               Text001_L@5407620 : TextConst 'DEU=Für diese Tabelle werden alle Daten in allen Mandanten sichtbar. Möchten sie fortfahren?;ENU=All data in all companies will be visible for this table. Do you want to proceed?';
+             BEGIN
+               MasterDataToolkit_GC.TestCompany();
+               IF NOT CONFIRM(Text001_L,TRUE) THEN  // RK 01.10.2013
+                 ERROR('');
+             END;
+
+    OnRename=VAR
+               Text001_L@5407620 : TextConst 'DEU=Umbenennen ist nicht erlaubt.;ENU=Renaming is not allowed.';
+             BEGIN
+               ERROR(Text001_L);  // BEDAV RK 28.12.2012
+             END;
+
+    CaptionML=[DEU=Stammdatensichtbarkeitseinrichtung;
+               ENU=Master Data Visibility Setup];
+    LookupPageID=Page5407620;
+    DrillDownPageID=Page5407620;
+  }
+  FIELDS
+  {
+    { 1   ;   ;Table No.           ;Integer       ;TableRelation=Object.ID WHERE (Type=CONST(Table),
+                                                                                  Company Name=CONST());
+                                                   OnValidate=VAR
+                                                                Object_LT@5407620 : Record 2000000001;
+                                                                Field_LT@5407621 : Record 2000000041;
+                                                                PKField_LTT@5407622 : TEMPORARY Record 2000000041;
+                                                                Text001_L@5407623 : TextConst 'DEU=Es dürfen nur Tabellen mit ein bis zwei primaren Schlüsseln verwendet werden.;ENU=Only tables with one or two primary keys allowed.';
+                                                                Text002_L@5407624 : TextConst 'DEU=Die Quelltabelle besitzt kein "MDM Show"-Feld.;ENU=Sourcetable has no "MDM Show" field.';
+                                                              BEGIN
+                                                                // Get TableName
+                                                                IF Object_LT.GET(Object_LT.Type::Table,'',"Table No.") THEN BEGIN
+                                                                  // BEDAV RK 28.12.2012...
+                                                                  MasterDataToolkit_GC.GetPrimaryKeyFields(PKField_LTT,"Table No.");
+                                                                  IF PKField_LTT.ISEMPTY OR (PKField_LTT.COUNT > 2) THEN
+                                                                    ERROR(Text001_L);
+
+                                                                  PKField_LTT.FINDSET(FALSE,FALSE);
+                                                                  "PK Field No. 1" := PKField_LTT."No.";
+                                                                  "PK Field Name 1" := PKField_LTT.FieldName;
+
+                                                                  IF PKField_LTT.NEXT <> 0 THEN BEGIN
+                                                                    "PK Field No. 2" := PKField_LTT."No.";
+                                                                    "PK Field Name 2" := PKField_LTT.FieldName;
+                                                                  END;
+
+                                                                  Field_LT.SETRANGE(TableNo,"Table No.");
+                                                                  Field_LT.SETRANGE(FieldName,'MDM Show');
+                                                                  IF Field_LT.ISEMPTY THEN
+                                                                    ERROR(Text002_L);
+                                                                  Field_LT.RESET;
+                                                                  // ...BEDAV RK 28.12.2012
+                                                                  "Table Name" := Object_LT.Name;
+                                                                END;
+                                                              END;
+
+                                                   OnLookup=VAR
+                                                              Object_LT@5407620 : Record 2000000001;
+                                                            BEGIN
+                                                              MasterDataToolkit_GC.GetRelationTables(Object_LT);
+
+                                                              //BEDAV-GH 12.08.2015..
+                                                              //IF PAGE.RUNMODAL(70801,Object_LT) = ACTION::LookupOK THEN
+                                                              Object_LT.Type := Object_LT.Type::Table;
+                                                              Object_LT.ID := "Table No.";
+                                                              IF PAGE.RUNMODAL(PAGE::"Extended Table List",Object_LT) = ACTION::LookupOK THEN
+                                                              //..BEDAV-GH 12.08.2015
+                                                                VALIDATE("Table No.",Object_LT.ID);
+                                                            END;
+
+                                                   ValidateTableRelation=Yes;
+                                                   TestTableRelation=Yes;
+                                                   CaptionML=[DEU=Tabellennr.;
+                                                              ENU=Table No.];
+                                                   MinValue=1;
+                                                   NotBlank=Yes;
+                                                   BlankZero=Yes;
+                                                   Description=PK }
+    { 2   ;   ;Table Name          ;Text50        ;CaptionML=[DEU=Tabellenname;
+                                                              ENU=Table Name];
+                                                   Editable=No }
+    { 10  ;Yes;PK Field No. 1      ;Integer       ;TableRelation=Field.No. WHERE (TableNo=FIELD(Table No.),
+                                                                                  Enabled=CONST(Yes),
+                                                                                  Class=CONST(Normal));
+                                                   CaptionML=[DEU=PK-Feldnr. 1;
+                                                              ENU=PK Field No. 1] }
+    { 11  ;   ;PK Field No. 2      ;Integer       ;TableRelation=Field.No. WHERE (TableNo=FIELD(Table No.),
+                                                                                  Enabled=CONST(Yes),
+                                                                                  Class=CONST(Normal));
+                                                   CaptionML=[DEU=PK-Feldnr. 2;
+                                                              ENU=PK Field No. 2] }
+    { 12  ;   ;Description Field No. 1;Integer    ;TableRelation=Field.No. WHERE (TableNo=FIELD(Table No.),
+                                                                                  Enabled=CONST(Yes),
+                                                                                  Class=CONST(Normal));
+                                                   OnValidate=VAR
+                                                                Field_LT@5407620 : Record 2000000041;
+                                                              BEGIN
+                                                                "Description Field Name 1" := '';
+
+                                                                IF Field_LT.GET("Table No.","Description Field No. 1") THEN BEGIN
+                                                                  "Description Field Name 1" := Field_LT.FieldName;
+                                                                //BEDAV-GH 12.08.2015..
+                                                                //END;
+                                                                  Field_LT.TESTFIELD(Enabled);
+                                                                  Field_LT.TESTFIELD(Class,Field_LT.Class::Normal);
+                                                                  IF Field_LT.Type = Field_LT.Type::BLOB THEN
+                                                                    Field_LT.FIELDERROR(Type);
+                                                                END ELSE
+                                                                  "Description Field No. 1" := 0;
+                                                                //..BEDAV-GH 12.08.2015
+                                                              END;
+
+                                                   OnLookup=BEGIN
+                                                              //BEDAV-GH 12.08.2015..
+                                                              Field_GT.RESET;
+                                                              Field_GT.FILTERGROUP(9);
+                                                              //..BEDAV-GH 12.08.2015
+                                                              Field_GT.SETRANGE(Class,Field_GT.Class::Normal);
+                                                              Field_GT.SETRANGE(TableNo,"Table No.");
+                                                              //BEDAV-GH 12.08.2015..
+                                                              Field_GT.SETFILTER(Type,'%1|%2',Field_GT.Type::Code,Field_GT.Type::Text);
+                                                              Field_GT.SETRANGE(Enabled,TRUE);
+                                                              Field_GT.FILTERGROUP(0);
+                                                              Field_GT.TableNo := "Table No.";
+                                                              Field_GT."No." := "Description Field No. 1";
+
+                                                              //IF PAGE.RUNMODAL(70802,Field_GT) = ACTION::LookupOK THEN
+                                                              IF PAGE.RUNMODAL(PAGE::"Extended Field List",Field_GT) = ACTION::LookupOK THEN
+                                                              //..BEDAV-GH 12.08.2015
+                                                                VALIDATE("Description Field No. 1",Field_GT."No.");
+                                                            END;
+
+                                                   CaptionML=[DEU=Beschreibung-Feldnr. 1;
+                                                              ENU=Description Field No. 1] }
+    { 13  ;   ;Description Field No. 2;Integer    ;TableRelation=Field.No. WHERE (TableNo=FIELD(Table No.),
+                                                                                  Enabled=CONST(Yes),
+                                                                                  Class=CONST(Normal));
+                                                   OnValidate=VAR
+                                                                Field_LT@5407620 : Record 2000000041;
+                                                              BEGIN
+                                                                "Description Field Name 2" := '';
+
+                                                                IF Field_LT.GET("Table No.","Description Field No. 2") THEN BEGIN
+                                                                  "Description Field Name 2" := Field_LT.FieldName;
+                                                                //BEDAV-GH 12.08.2015..
+                                                                //END;
+                                                                  Field_LT.TESTFIELD(Enabled);
+                                                                  Field_LT.TESTFIELD(Class,Field_LT.Class::Normal);
+                                                                  IF Field_LT.Type = Field_LT.Type::BLOB THEN
+                                                                    Field_LT.FIELDERROR(Type);
+                                                                END ELSE
+                                                                  "Description Field No. 2" := 0;
+                                                                //..BEDAV-GH 12.08.2015
+                                                              END;
+
+                                                   OnLookup=BEGIN
+                                                              //BEDAV-GH 12.08.2015..
+                                                              Field_GT.RESET;
+                                                              Field_GT.FILTERGROUP(9);
+                                                              //..BEDAV-GH 12.08.2015
+                                                              Field_GT.SETRANGE(Class,Field_GT.Class::Normal);
+                                                              Field_GT.SETRANGE(TableNo,"Table No.");
+                                                              //BEDAV-GH 12.08.2015..
+                                                              Field_GT.SETFILTER(Type,'%1|%2',Field_GT.Type::Code,Field_GT.Type::Text);
+                                                              Field_GT.SETRANGE(Enabled,TRUE);
+                                                              Field_GT.FILTERGROUP(0);
+                                                              Field_GT.TableNo := "Table No.";
+                                                              Field_GT."No." := "Description Field No. 2";
+
+                                                              //IF PAGE.RUNMODAL(70802,Field_GT) = ACTION::LookupOK THEN
+                                                              IF PAGE.RUNMODAL(PAGE::"Extended Field List",Field_GT) = ACTION::LookupOK THEN
+                                                              //..BEDAV-GH 12.08.2015
+                                                                VALIDATE("Description Field No. 2",Field_GT."No.");
+                                                            END;
+
+                                                   CaptionML=[DEU=Beschreibung-Feldnr. 2;
+                                                              ENU=Description Field No. 2] }
+    { 14  ;   ;Description Field No. 3;Integer    ;TableRelation=Field.No. WHERE (TableNo=FIELD(Table No.),
+                                                                                  Enabled=CONST(Yes),
+                                                                                  Class=CONST(Normal));
+                                                   OnValidate=VAR
+                                                                Field_LT@5407620 : Record 2000000041;
+                                                              BEGIN
+                                                                "Description Field Name 3" := '';
+
+                                                                IF Field_LT.GET("Table No.","Description Field No. 3") THEN BEGIN
+                                                                  "Description Field Name 3" := Field_LT.FieldName;
+                                                                //BEDAV-GH 12.08.2015..
+                                                                //END;
+                                                                  Field_LT.TESTFIELD(Enabled);
+                                                                  Field_LT.TESTFIELD(Class,Field_LT.Class::Normal);
+                                                                  IF Field_LT.Type = Field_LT.Type::BLOB THEN
+                                                                    Field_LT.FIELDERROR(Type);
+                                                                END ELSE
+                                                                  "Description Field No. 3" := 0;
+                                                                //..BEDAV-GH 12.08.2015
+                                                              END;
+
+                                                   OnLookup=BEGIN
+                                                              //BEDAV-GH 12.08.2015..
+                                                              Field_GT.RESET;
+                                                              Field_GT.FILTERGROUP(9);
+                                                              //..BEDAV-GH 12.08.2015
+                                                              Field_GT.SETRANGE(Class,Field_GT.Class::Normal);
+                                                              Field_GT.SETRANGE(TableNo,"Table No.");
+                                                              //BEDAV-GH 12.08.2015..
+                                                              Field_GT.SETFILTER(Type,'%1|%2',Field_GT.Type::Code,Field_GT.Type::Text);
+                                                              Field_GT.SETRANGE(Enabled,TRUE);
+                                                              Field_GT.FILTERGROUP(0);
+                                                              Field_GT.TableNo := "Table No.";
+                                                              Field_GT."No." := "Description Field No. 3";
+
+                                                              //IF PAGE.RUNMODAL(70802,Field_GT) = ACTION::LookupOK THEN
+                                                              IF PAGE.RUNMODAL(PAGE::"Extended Field List",Field_GT) = ACTION::LookupOK THEN
+                                                              //..BEDAV-GH 12.08.2015
+                                                                VALIDATE("Description Field No. 3",Field_GT."No.");
+                                                            END;
+
+                                                   CaptionML=[DEU=Beschreibung-Feldnr. 3;
+                                                              ENU=Description Field No. 3] }
+    { 15  ;   ;Filter Field No. 1  ;Integer       ;TableRelation=Field.No. WHERE (TableNo=FIELD(Table No.),
+                                                                                  Enabled=CONST(Yes),
+                                                                                  Class=CONST(Normal));
+                                                   OnValidate=VAR
+                                                                Field_LT@5407620 : Record 2000000041;
+                                                              BEGIN
+                                                                 "Filter Field Name 1" := '';
+
+                                                                IF Field_LT.GET("Table No.","Filter Field No. 1") THEN BEGIN
+                                                                  "Filter Field Name 1" := Field_LT.FieldName;
+                                                                //BEDAV-GH 12.08.2015..
+                                                                //END;
+                                                                  Field_LT.TESTFIELD(Enabled);
+                                                                  Field_LT.TESTFIELD(Class,Field_LT.Class::Normal);
+                                                                  IF Field_LT.Type = Field_LT.Type::BLOB THEN
+                                                                    Field_LT.FIELDERROR(Type);
+                                                                END ELSE
+                                                                  "Filter Field No. 1" := 0;
+                                                                //..BEDAV-GH 12.08.2015
+                                                              END;
+
+                                                   OnLookup=BEGIN
+                                                              //BEDAV-GH 12.08.2015..
+                                                              Field_GT.RESET;
+                                                              Field_GT.FILTERGROUP(9);
+                                                              //..BEDAV-GH 12.08.2015
+                                                              Field_GT.SETRANGE(Class,Field_GT.Class::Normal);
+                                                              Field_GT.SETRANGE(TableNo,"Table No.");
+                                                              //BEDAV-GH 12.08.2015..
+                                                              Field_GT.SETFILTER(Type,'<>%1',Field_GT.Type::BLOB);
+                                                              Field_GT.SETRANGE(Enabled,TRUE);
+                                                              Field_GT.FILTERGROUP(0);
+                                                              Field_GT.TableNo := "Table No.";
+                                                              Field_GT."No." := "Filter Field No. 1";
+
+                                                              //IF PAGE.RUNMODAL(70802,Field_GT) = ACTION::LookupOK THEN
+                                                              IF PAGE.RUNMODAL(PAGE::"Extended Field List",Field_GT) = ACTION::LookupOK THEN
+                                                              //..BEDAV-GH 12.08.2015
+                                                                VALIDATE("Filter Field No. 1",Field_GT."No.");
+                                                            END;
+
+                                                   CaptionML=[DEU=Filter-Feldnr. 1;
+                                                              ENU=Filter Field No. 1] }
+    { 16  ;   ;Filter Field No. 2  ;Integer       ;TableRelation=Field.No. WHERE (TableNo=FIELD(Table No.),
+                                                                                  Enabled=CONST(Yes),
+                                                                                  Class=CONST(Normal));
+                                                   OnValidate=VAR
+                                                                Field_LT@5407620 : Record 2000000041;
+                                                              BEGIN
+                                                                "Filter Field Name 2" := '';
+
+                                                                IF Field_LT.GET("Table No.","Filter Field No. 2") THEN BEGIN
+                                                                  "Filter Field Name 2" := Field_LT.FieldName;
+                                                                //BEDAV-GH 12.08.2015..
+                                                                //END;
+                                                                  Field_LT.TESTFIELD(Enabled);
+                                                                  Field_LT.TESTFIELD(Class,Field_LT.Class::Normal);
+                                                                  IF Field_LT.Type = Field_LT.Type::BLOB THEN
+                                                                    Field_LT.FIELDERROR(Type);
+                                                                END ELSE
+                                                                  "Filter Field No. 2" := 0;
+                                                                //..BEDAV-GH 12.08.2015
+                                                              END;
+
+                                                   OnLookup=BEGIN
+                                                              //BEDAV-GH 12.08.2015..
+                                                              Field_GT.RESET;
+                                                              Field_GT.FILTERGROUP(9);
+                                                              //..BEDAV-GH 12.08.2015
+                                                              Field_GT.SETRANGE(Class,Field_GT.Class::Normal);
+                                                              Field_GT.SETRANGE(TableNo,"Table No.");
+                                                              //BEDAV-GH 12.08.2015..
+                                                              Field_GT.SETFILTER(Type,'<>%1',Field_GT.Type::BLOB);
+                                                              Field_GT.SETRANGE(Enabled,TRUE);
+                                                              Field_GT.FILTERGROUP(0);
+                                                              Field_GT.TableNo := "Table No.";
+                                                              Field_GT."No." := "Filter Field No. 2";
+
+                                                              //IF PAGE.RUNMODAL(70802,Field_GT) = ACTION::LookupOK THEN
+                                                              IF PAGE.RUNMODAL(PAGE::"Extended Field List",Field_GT) = ACTION::LookupOK THEN
+                                                              //..BEDAV-GH 12.08.2015
+                                                                VALIDATE("Filter Field No. 2",Field_GT."No.");
+                                                            END;
+
+                                                   CaptionML=[DEU=Filter-Feldnr. 2;
+                                                              ENU=Filter Field No. 2] }
+    { 17  ;   ;Filter Field No. 3  ;Integer       ;TableRelation=Field.No. WHERE (TableNo=FIELD(Table No.),
+                                                                                  Enabled=CONST(Yes),
+                                                                                  Class=CONST(Normal));
+                                                   OnValidate=VAR
+                                                                Field_LT@5407620 : Record 2000000041;
+                                                              BEGIN
+                                                                "Filter Field Name 3" := '';
+
+                                                                IF Field_LT.GET("Table No.","Filter Field No. 3") THEN BEGIN
+                                                                  "Filter Field Name 3" := Field_LT.FieldName;
+                                                                //BEDAV-GH 12.08.2015..
+                                                                //END;
+                                                                  Field_LT.TESTFIELD(Enabled);
+                                                                  Field_LT.TESTFIELD(Class,Field_LT.Class::Normal);
+                                                                  IF Field_LT.Type = Field_LT.Type::BLOB THEN
+                                                                    Field_LT.FIELDERROR(Type);
+                                                                END ELSE
+                                                                  "Filter Field No. 3" := 0;
+                                                                //..BEDAV-GH 12.08.2015
+                                                              END;
+
+                                                   OnLookup=BEGIN
+                                                              //BEDAV-GH 12.08.2015..
+                                                              Field_GT.RESET;
+                                                              Field_GT.FILTERGROUP(9);
+                                                              //..BEDAV-GH 12.08.2015
+                                                              Field_GT.SETRANGE(Class,Field_GT.Class::Normal);
+                                                              Field_GT.SETRANGE(TableNo,"Table No.");
+                                                              //BEDAV-GH 12.08.2015..
+                                                              Field_GT.SETFILTER(Type,'<>%1',Field_GT.Type::BLOB);
+                                                              Field_GT.SETRANGE(Enabled,TRUE);
+                                                              Field_GT.FILTERGROUP(0);
+                                                              Field_GT.TableNo := "Table No.";
+                                                              Field_GT."No." := "Filter Field No. 3";
+
+                                                              //IF PAGE.RUNMODAL(70802,Field_GT) = ACTION::LookupOK THEN
+                                                              IF PAGE.RUNMODAL(PAGE::"Extended Field List",Field_GT) = ACTION::LookupOK THEN
+                                                              //..BEDAV-GH 12.08.2015
+                                                                VALIDATE("Filter Field No. 3",Field_GT."No.");
+                                                            END;
+
+                                                   CaptionML=[DEU=Filter-Feldnr. 3;
+                                                              ENU=Filter Field No. 3] }
+    { 20  ;   ;PK Field Name 1     ;Text30        ;CaptionML=[DEU=PK-Feldname 1;
+                                                              ENU=PK Field Name 1];
+                                                   Editable=No }
+    { 21  ;   ;PK Field Name 2     ;Text30        ;CaptionML=[DEU=PK-Feldname 2;
+                                                              ENU=PK Field Name 2];
+                                                   Editable=No }
+    { 22  ;   ;Description Field Name 1;Text30    ;CaptionML=[DEU=Beschreibung-Feldname 1;
+                                                              ENU=Description Field Name 1];
+                                                   Editable=No }
+    { 23  ;   ;Description Field Name 2;Text30    ;CaptionML=[DEU=Beschreibung-Feldname 2;
+                                                              ENU=Description Field Name 2];
+                                                   Editable=No }
+    { 24  ;   ;Description Field Name 3;Text30    ;CaptionML=[DEU=Beschreibung-Feldname 3;
+                                                              ENU=Description Field Name 3];
+                                                   Editable=No }
+    { 25  ;   ;Filter Field Name 1 ;Text30        ;CaptionML=[DEU=Filter-Feldname 1;
+                                                              ENU=Filter Field Name 1];
+                                                   Editable=No }
+    { 26  ;   ;Filter Field Name 2 ;Text30        ;CaptionML=[DEU=Filter-Feldname 2;
+                                                              ENU=Filter Field Name 2];
+                                                   Editable=No }
+    { 27  ;   ;Filter Field Name 3 ;Text30        ;CaptionML=[DEU=Filter-Feldname 3;
+                                                              ENU=Filter Field Name 3];
+                                                   Editable=No }
+    { 28  ;   ;PK Field Caption 1  ;Text30        ;FieldClass=FlowField;
+                                                   CalcFormula=Lookup(Field."Field Caption" WHERE (TableNo=FIELD(Table No.),
+                                                                                                   No.=FIELD(PK Field No. 1)));
+                                                   CaptionML=[DEU=PK-Feldbezeichnung 1;
+                                                              ENU=PK Field Caption 1];
+                                                   Editable=No }
+    { 29  ;   ;PK Field Caption 2  ;Text30        ;FieldClass=FlowField;
+                                                   CalcFormula=Lookup(Field."Field Caption" WHERE (TableNo=FIELD(Table No.),
+                                                                                                   No.=FIELD(PK Field No. 2)));
+                                                   CaptionML=[DEU=PK-Feldbezeichnung 2;
+                                                              ENU=PK Field Caption 2];
+                                                   Editable=No }
+    { 30  ;   ;Description Field Caption 1;Text30 ;FieldClass=FlowField;
+                                                   CalcFormula=Lookup(Field."Field Caption" WHERE (TableNo=FIELD(Table No.),
+                                                                                                   No.=FIELD(Description Field No. 1)));
+                                                   CaptionML=[DEU=Beschreibung-Feldbezeichnung 1;
+                                                              ENU=Description Field Caption 1];
+                                                   Editable=No }
+    { 31  ;   ;Description Field Caption 2;Text30 ;FieldClass=FlowField;
+                                                   CalcFormula=Lookup(Field."Field Caption" WHERE (TableNo=FIELD(Table No.),
+                                                                                                   No.=FIELD(Description Field No. 2)));
+                                                   CaptionML=[DEU=Beschreibung-Feldbezeichnung 2;
+                                                              ENU=Description Field Caption 2];
+                                                   Editable=No }
+    { 32  ;   ;Description Field Caption 3;Text30 ;FieldClass=FlowField;
+                                                   CalcFormula=Lookup(Field."Field Caption" WHERE (TableNo=FIELD(Table No.),
+                                                                                                   No.=FIELD(Description Field No. 3)));
+                                                   CaptionML=[DEU=Beschreibung-Feldbezeichnung 3;
+                                                              ENU=Description Field Caption 3];
+                                                   Editable=No }
+    { 33  ;   ;Filter Field Caption 1;Text30      ;FieldClass=FlowField;
+                                                   CalcFormula=Lookup(Field."Field Caption" WHERE (TableNo=FIELD(Table No.),
+                                                                                                   No.=FIELD(Filter Field No. 1)));
+                                                   CaptionML=[DEU=Filter-Feldbezeichnung 1;
+                                                              ENU=Filter Field Caption 1];
+                                                   Editable=No }
+    { 34  ;   ;Filter Field Caption 2;Text30      ;FieldClass=FlowField;
+                                                   CalcFormula=Lookup(Field."Field Caption" WHERE (TableNo=FIELD(Table No.),
+                                                                                                   No.=FIELD(Filter Field No. 2)));
+                                                   CaptionML=[DEU=Filter-Feldbezeichnung 2;
+                                                              ENU=Filter Field Caption 2];
+                                                   Editable=No }
+    { 35  ;   ;Filter Field Caption 3;Text30      ;FieldClass=FlowField;
+                                                   CalcFormula=Lookup(Field."Field Caption" WHERE (TableNo=FIELD(Table No.),
+                                                                                                   No.=FIELD(Filter Field No. 3)));
+                                                   CaptionML=[DEU=Filter-Feldbezeichnung 3;
+                                                              ENU=Filter Field Caption 3];
+                                                   Editable=No }
+    { 40  ;   ;Created from        ;Code50        ;TableRelation=User;
+                                                   CaptionML=[DEU=Angelegt von;
+                                                              ENU=Applied from];
+                                                   Editable=No }
+    { 41  ;   ;Created at (Date)   ;Date          ;CaptionML=[DEU=Angelegt am;
+                                                              ENU=Applied at (Date)];
+                                                   Editable=No }
+    { 42  ;   ;Created at (Time)   ;Time          ;CaptionML=[DEU=Angelegt um;
+                                                              ENU=Applied at (Time)];
+                                                   Editable=No }
+    { 43  ;   ;Modified from       ;Code50        ;TableRelation=User;
+                                                   CaptionML=[DEU=Geändert von;
+                                                              ENU=Modified from];
+                                                   Editable=No }
+    { 44  ;   ;Modified at (Date)  ;Date          ;CaptionML=[DEU=Geändert am;
+                                                              ENU=Modified at (Date)];
+                                                   Editable=No }
+    { 45  ;   ;Modified at (Time)  ;Time          ;CaptionML=[DEU=Geändert um;
+                                                              ENU=Modified at (Time)];
+                                                   Editable=No }
+    { 50  ;   ;Relation Exists     ;Boolean       ;FieldClass=FlowField;
+                                                   CalcFormula=Exist("Master Data Relation" WHERE (Table No.=FIELD(Table No.)));
+                                                   CaptionML=[DEU=Relation exist.;
+                                                              ENU=Relation Exists];
+                                                   Description=FF;
+                                                   Editable=No }
+  }
+  KEYS
+  {
+    {    ;Table No.                               ;Clustered=Yes }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+    VAR
+      MasterDataToolkit_GC@5407620 : Codeunit 5407620;
+      Field_GT@5407621 : Record 2000000041;
+
+    BEGIN
+    {
+      BEDAV RK 25.09.2012 : Codestyleverbessung
+      BEDAV RK 28.12.2012 : PK-Ermittlung nun in NAV,Renameverbot
+      BEDAV RK 01.10.2013 : OnDelete Warnung
+      BEDAV-GH 06-08.2015 : FlowField "Relation Exists"
+    }
+    END.
+  }
+}
+

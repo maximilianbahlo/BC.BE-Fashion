@@ -1,0 +1,254 @@
+﻿OBJECT Page 5138686 Model Procedure Line
+{
+  OBJECT-PROPERTIES
+  {
+    Date=22.06.13;
+    Time=12:00:00;
+    Version List=FN7.01;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Modellvorgangszeile;
+               ENU=Model Procedure Line];
+    InsertAllowed=No;
+    SourceTable=Table5138678;
+    DataCaptionFields=Item No.;
+    PageType=List;
+    AutoSplitKey=Yes;
+    OnAfterGetRecord=BEGIN
+                       TaskCodeOnFormat;
+                       DescriptionOnFormat;
+                       StartDateOnFormat;
+                       DueDateOnFormat;
+                     END;
+
+    ActionList=ACTIONS
+    {
+      { 1900000003;0 ;ActionContainer;
+                      ActionContainerType=RelatedInformation }
+      { 1000000004;1 ;ActionGroup;
+                      CaptionML=[DEU=&Vorgang;
+                                 ENU=&Task];
+                      Visible=TRUE }
+      { 1140006 ;2   ;Action    ;
+                      CaptionML=[DEU=Mitarbeiterkarte;
+                                 ENU=Employee Card];
+                      RunObject=Page 5116;
+                      RunPageLink=Code=FIELD(Responsibility);
+                      Image=Employee }
+      { 1900000004;0 ;ActionContainer;
+                      ActionContainerType=ActionItems }
+      { 1119402000;1 ;ActionGroup;
+                      CaptionML=[DEU=F&unktion;
+                                 ENU=F&unctions;
+                                 ROM=F&uncεii] }
+      { 1119402014;2 ;Action    ;
+                      CaptionML=[DEU=Vorlage übernehmen;
+                                 ENU=Use Template];
+                      Image=ApplyTemplate;
+                      OnAction=VAR
+                                 ModProcTempl_LT@1119402000 : Record 5138675;
+                                 Text001_l@1119402002 : TextConst 'DEU=Wollen Sie die Vorlage %1 für Artikel %2 übernehmen (bestehende Zeilen werden gelöscht)?;ENU=Get Template %1 for Item %2 (Existing lines will be deleted)?';
+                               BEGIN
+                                 ModProcTempl_LT.RESET;
+                                 IF PAGE.RUNMODAL(PAGE::"Model Procedure Template",ModProcTempl_LT) = ACTION::LookupOK THEN BEGIN
+                                   IF NOT CONFIRM(Text001_l,FALSE,ModProcTempl_LT.Code,GETFILTER("Item No.")) THEN
+                                     EXIT;
+                                   GetTemplate(ModProcTempl_LT,GETFILTER("Item No."));
+                                 END;
+                               END;
+                                }
+      { 1119402007;2 ;ActionGroup;
+                      CaptionML=[DEU=Datumsberechnung;
+                                 ENU=&Date calculation];
+                      Image=CalculateCalendar }
+      { 1119402008;3 ;Action    ;
+                      CaptionML=[DEU=Startdatum und Fälligkeitdatum löschen;
+                                 ENU=&Delete Startdate and Due Date];
+                      Image=Delete;
+                      OnAction=BEGIN
+                                 CLearDates(Rec);
+                               END;
+                                }
+      { 1119402010;3 ;Action    ;
+                      CaptionML=[DEU=Vom Startdatum vorwärts rechnen;
+                                 ENU=Calc &forward from Start Date];
+                      Image=CalculateCalendar;
+                      OnAction=VAR
+                                 Text001_L@1117300001 : TextConst 'DEU=Vom ersten Startdatum vorwärts rechnen (die Reihenfolge bestimmt die "Vorhergehende Aufgabe")?;ENU=Calc forward from Start Date ("previous task" controls sequence)';
+                               BEGIN
+                                 IF CONFIRM(Text001_L) THEN
+                                   CalcDueDate(Rec,0);
+                               END;
+                                }
+      { 1119402011;3 ;Action    ;
+                      CaptionML=[DEU=Vom Fälligkeitsdatum rückwärts rechnen;
+                                 ENU=Calc backward from Due Date];
+                      Image=CalculateCalendar;
+                      OnAction=VAR
+                                 Text002_L@1117300001 : TextConst 'DEU=Vom letzten Fälligkeitsdatum rückwärts rechnen (die Reihenfolge bestimmt die "Vorhergehende Aufgabe")?;ENU=Calc backward from Due Date ("previous task" controls sequence)';
+                               BEGIN
+                                 IF CONFIRM(Text002_L) THEN
+                                   CalcDueDate(Rec,1);
+                               END;
+                                }
+      { 1119402013;2 ;Action    ;
+                      CaptionML=[DEU=Bestellung/Lieferung erstellen;
+                                 ENU=Create &Order];
+                      RunObject=Page 5138687;
+                      RunPageView=SORTING(Item No.,Line No.);
+                      RunPageLink=Item No.=FIELD(Item No.),
+                                  Line No.=FIELD(Line No.);
+                      Image=CreateDocument }
+    }
+  }
+  CONTROLS
+  {
+    { 1900000001;0;Container;
+                ContainerType=ContentArea }
+
+    { 1   ;1   ;Group     ;
+                GroupType=Repeater }
+
+    { 1117300027;2;Field  ;
+                SourceExpr="Task Code";
+                Style=Strong;
+                StyleExpr="Task CodeEmphasize" }
+
+    { 1117300029;2;Field  ;
+                SourceExpr=Description;
+                Style=Strong;
+                StyleExpr=DescriptionEmphasize }
+
+    { 1119402005;2;Field  ;
+                SourceExpr="Description 2";
+                Visible=FALSE }
+
+    { 1119402003;2;Field  ;
+                SourceExpr=Dependency }
+
+    { 1117300010;2;Field  ;
+                SourceExpr="Start Date";
+                Style=Strong;
+                StyleExpr="Start DateEmphasize" }
+
+    { 1119402001;2;Field  ;
+                SourceExpr=Duration }
+
+    { 1117300012;2;Field  ;
+                SourceExpr="Due Date";
+                Style=Strong;
+                StyleExpr="Due DateEmphasize" }
+
+    { 1117300023;2;Field  ;
+                SourceExpr=Responsibility }
+
+    { 1117300037;2;Field  ;
+                SourceExpr=Status }
+
+    { 1117300049;2;Field  ;
+                SourceExpr="Sample Type" }
+
+    { 1117300043;2;Field  ;
+                SourceExpr="Document Type";
+                Visible=FALSE }
+
+    { 1117300045;2;Field  ;
+                SourceExpr="Document No.";
+                Visible=FALSE;
+                OnAssistEdit=BEGIN
+                               IF "Document No." <> '' THEN
+                                 OpenDocument(Rec);
+                             END;
+                              }
+
+    { 1117300051;2;Field  ;
+                SourceExpr="Kind of receiver" }
+
+    { 1117300053;2;Field  ;
+                SourceExpr=Receiver }
+
+    { 1117300055;2;Field  ;
+                SourceExpr="Receiver Name" }
+
+    { 1900000007;0;Container;
+                ContainerType=FactBoxArea }
+
+    { 1900383207;1;Part   ;
+                Visible=FALSE;
+                PartType=System;
+                SystemPartID=RecordLinks }
+
+    { 1905767507;1;Part   ;
+                Visible=TRUE;
+                PartType=System;
+                SystemPartID=Notes }
+
+  }
+  CODE
+  {
+    VAR
+      "Task CodeAttention"@19020004 : Boolean INDATASET;
+      "Task CodeEmphasize"@19061989 : Boolean INDATASET;
+      DescriptionAttention@19020349 : Boolean INDATASET;
+      DescriptionEmphasize@19010547 : Boolean INDATASET;
+      "Start DateAttention"@19039390 : Boolean INDATASET;
+      "Start DateEmphasize"@19011032 : Boolean INDATASET;
+      "Due DateAttention"@19042655 : Boolean INDATASET;
+      "Due DateEmphasize"@19053557 : Boolean INDATASET;
+
+    LOCAL PROCEDURE TaskCodeOnFormat@19052054();
+    BEGIN
+      IF "Manual Start Date" OR  "Manual Due Date" THEN
+        "Task CodeEmphasize" := TRUE
+      ELSE
+        "Task CodeEmphasize" := FALSE;
+
+      IF SuccessorExists(Rec) THEN
+        "Task CodeAttention" := FALSE
+      ELSE;
+    END;
+
+    LOCAL PROCEDURE DescriptionOnFormat@19023855();
+    BEGIN
+      IF "Manual Start Date" OR  "Manual Due Date" THEN
+        DescriptionEmphasize := TRUE
+      ELSE
+        DescriptionEmphasize := FALSE;
+
+      IF SuccessorExists(Rec) THEN
+        DescriptionAttention := FALSE
+      ELSE;
+    END;
+
+    LOCAL PROCEDURE StartDateOnFormat@19064250();
+    BEGIN
+      IF ("Start Date" < WORKDATE) AND (Status = Status::Open) THEN
+        "Start DateAttention" := TRUE
+      ELSE
+        "Start DateAttention" := FALSE;
+
+      IF "Manual Start Date" THEN
+        "Start DateEmphasize" := TRUE
+      ELSE
+        "Start DateEmphasize" := FALSE;
+    END;
+
+    LOCAL PROCEDURE DueDateOnFormat@19009120();
+    BEGIN
+      IF ("Due Date" < WORKDATE) AND (Status = Status::Open) THEN
+        "Due DateAttention" := TRUE
+      ELSE
+        "Due DateAttention" := FALSE;
+
+      IF  "Manual Due Date" THEN
+        "Due DateEmphasize" := TRUE
+      ELSE
+        "Due DateEmphasize" := FALSE;
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

@@ -1,0 +1,207 @@
+﻿OBJECT Codeunit 90205 SQL Mig. Create Dimensionset
+{
+  OBJECT-PROPERTIES
+  {
+    Date=24.04.17;
+    Time=10:45:57;
+    Version List=SQL Mig;
+  }
+  PROPERTIES
+  {
+    OnRun=BEGIN
+            CreateDimSets(GUIALLOWED,FALSE);
+          END;
+
+  }
+  CODE
+  {
+
+    PROCEDURE CreateDimSets@5079200(ShowDialog_P@5079201 : Boolean;AskUser_P@5079204 : Boolean);
+    VAR
+      SQLMigCompanyMapping_LT@5079200 : Record 90218;
+      Text001_L@5079202 : TextConst 'DEU=Dimensionssets errichten...                        .\#1#######################;ENU=Create Dimension Sets...                        .\#1#######################';
+      SQLMigrationSetup_LT@5079207 : Record 90203;
+      Dia_L@5079203 : Dialog;
+      Text002_L@5079205 : TextConst 'DEU=Wollen Sie die Dimensionssets errichten?;ENU=Do you want to create Dimension Sets?';
+      ToChar_L@5079206 : Text;
+      SqlSourceCompany_L@5079208 : Text;
+      SqlTargetCompany_L@5079209 : Text;
+    BEGIN
+      IF AskUser_P THEN
+        IF NOT CONFIRM(Text002_L,TRUE) THEN
+          EXIT;
+      IF ShowDialog_P THEN
+        Dia_L.OPEN(Text001_L);
+
+      SQLMigrationSetup_LT.GET;
+      IF SQLMigrationSetup_LT."Source invalid Identifier Chr." <> '' THEN
+        ToChar_L := PADSTR('',STRLEN(SQLMigrationSetup_LT."Source invalid Identifier Chr."),'_');
+
+      SQLMigCompanyMapping_LT.SETRANGE("Build Dimension Sets",TRUE);
+      IF SQLMigCompanyMapping_LT.FINDSET THEN REPEAT
+        IF ShowDialog_P THEN
+          Dia_L.UPDATE(1,SQLMigCompanyMapping_LT."Source Company");
+        SQLMigCompanyMapping_LT.TESTFIELD("Target Company");
+
+        SqlSourceCompany_L := SQLMigCompanyMapping_LT."Source Company";
+        SqlTargetCompany_L := SQLMigCompanyMapping_LT."Target Company";
+        IF ToChar_L <> '' THEN BEGIN
+          SqlSourceCompany_L :=
+            CONVERTSTR(SqlSourceCompany_L,SQLMigrationSetup_LT."Source invalid Identifier Chr.",ToChar_L);
+          SqlTargetCompany_L :=
+            CONVERTSTR(SqlTargetCompany_L,SQLMigrationSetup_LT."Source invalid Identifier Chr.",ToChar_L);
+        END;
+
+        CreateDimSetsPerCompany(
+          SQLMigCompanyMapping_LT,
+          SQLMigrationSetup_LT."SQL Source Server",
+          SQLMigrationSetup_LT."SQL Source DB",
+          SqlSourceCompany_L,
+          SqlTargetCompany_L);
+      UNTIL SQLMigCompanyMapping_LT.NEXT = 0;
+      IF ShowDialog_P THEN
+        Dia_L.CLOSE;
+    END;
+
+    PROCEDURE CreateDimSetsPerCompany@70217(SQLMigCompanyMapping_PT@5079202 : Record 90218;SQLSourceServer_P@5079203 : Text;SQLSourceDB_P@5079206 : Text;SqlSourceCompany_P@5079204 : Text;SqlTargetCompany_P@5079207 : Text);
+    VAR
+      SQLMigrationMgt_LC@5079200 : Codeunit 90201;
+      SQLMigDimensionset_LT@5079201 : Record 90217;
+      DimensionSetEntry_LTT@70202 : TEMPORARY Record 480;
+      DimensionValue_LT@5079208 : Record 349;
+    BEGIN
+      // Fülle Dimensionswerte
+      SQLMigrationMgt_LC.UpdateDimensionValues_SQL(
+        SQLSourceServer_P,
+        SQLSourceDB_P,
+        SqlSourceCompany_P,
+        SqlTargetCompany_P);
+      COMMIT;
+
+      // Fülle Dimensionskombinationen
+      SQLMigrationMgt_LC.UpdateDimensionCombinations_SQL(
+        SQLSourceServer_P,
+        SQLSourceDB_P,
+        SqlSourceCompany_P,
+        SQLMigCompanyMapping_PT."Target Company");
+      COMMIT;
+
+      // Suche fehlende Dimensionswerte - im Posten verwendet aber trotzdem in "Dimension Value" gelöscht
+      IF SQLMigCompanyMapping_PT."Global Dimension 1 Code" <> '' THEN
+        SQLMigrationMgt_LC.RestoreDeletedDimensionValues_SQL(
+          SqlTargetCompany_P,SQLMigCompanyMapping_PT."Global Dimension 1 Code",1,SQLMigCompanyMapping_PT."Target Company");
+      IF SQLMigCompanyMapping_PT."Global Dimension 2 Code" <> '' THEN
+        SQLMigrationMgt_LC.RestoreDeletedDimensionValues_SQL(
+          SqlTargetCompany_P,SQLMigCompanyMapping_PT."Global Dimension 2 Code",2,SQLMigCompanyMapping_PT."Target Company");
+      COMMIT;
+
+      // Erstelle Dimensionsset-ID
+      SQLMigDimensionset_LT.RESET;
+      SQLMigDimensionset_LT.SETRANGE("Target Company",SQLMigCompanyMapping_PT."Target Company");
+      IF SQLMigDimensionset_LT.FINDSET(TRUE) THEN REPEAT
+        DimensionSetEntry_LTT.CHANGECOMPANY(SQLMigCompanyMapping_PT."Target Company");
+        DimensionSetEntry_LTT.RESET;
+        DimensionSetEntry_LTT.DELETEALL;
+
+        IF SQLMigDimensionset_LT."Dimension 1" <> '' THEN BEGIN
+          DimensionSetEntry_LTT."Dimension Code" := SQLMigCompanyMapping_PT."Global Dimension 1 Code";
+          DimensionSetEntry_LTT."Dimension Value Code" := SQLMigDimensionset_LT."Dimension 1";
+          IF DimensionSetEntry_LTT."Dimension Value Code" <> '' THEN BEGIN
+            DimensionValue_LT.CHANGECOMPANY(SQLMigCompanyMapping_PT."Target Company");
+            DimensionValue_LT.GET(DimensionSetEntry_LTT."Dimension Code",DimensionSetEntry_LTT."Dimension Value Code");
+            DimensionSetEntry_LTT."Dimension Value ID" := DimensionValue_LT."Dimension Value ID";
+            DimensionSetEntry_LTT.INSERT;
+          END;
+        END;
+
+        IF SQLMigDimensionset_LT."Dimension 2" <> '' THEN BEGIN
+          DimensionSetEntry_LTT."Dimension Code" := SQLMigCompanyMapping_PT."Global Dimension 2 Code";
+          DimensionSetEntry_LTT."Dimension Value Code" := SQLMigDimensionset_LT."Dimension 2";
+          IF DimensionSetEntry_LTT."Dimension Value Code" <> '' THEN BEGIN
+            DimensionValue_LT.CHANGECOMPANY(SQLMigCompanyMapping_PT."Target Company");
+            DimensionValue_LT.GET(DimensionSetEntry_LTT."Dimension Code",DimensionSetEntry_LTT."Dimension Value Code");
+            DimensionSetEntry_LTT."Dimension Value ID" := DimensionValue_LT."Dimension Value ID";
+            DimensionSetEntry_LTT.INSERT;
+          END;
+        END;
+
+        DimensionSetEntry_LTT.RESET;
+        IF DimensionSetEntry_LTT.FINDFIRST THEN BEGIN
+          SQLMigDimensionset_LT."Dimension Set ID" := GetDimensionSetID(DimensionSetEntry_LTT,SQLMigCompanyMapping_PT."Target Company");
+          SQLMigDimensionset_LT.MODIFY;
+        END;
+
+      UNTIL SQLMigDimensionset_LT.NEXT = 0;
+    END;
+
+    LOCAL PROCEDURE GetDimensionSetID@3(VAR DimSetEntry@1000 : Record 480;TargetCompany_P@5079200 : Text) : Integer;
+    VAR
+      DimSetEntry2@1001 : Record 480;
+      DimSetTreeNode@1002 : Record 481;
+      Found@1003 : Boolean;
+    BEGIN
+      DimSetEntry2.CHANGECOMPANY(TargetCompany_P);
+      DimSetEntry2.COPY(DimSetEntry);
+      IF DimSetEntry."Dimension Set ID" > 0 THEN
+        DimSetEntry.SETRANGE("Dimension Set ID",DimSetEntry."Dimension Set ID");
+
+      DimSetEntry.SETCURRENTKEY("Dimension Value ID");
+      DimSetEntry.SETFILTER("Dimension Code",'<>%1','');
+      DimSetEntry.SETFILTER("Dimension Value Code",'<>%1','');
+
+      IF NOT DimSetEntry.FINDSET THEN
+        EXIT(0);
+
+      Found := TRUE;
+      DimSetTreeNode.CHANGECOMPANY(TargetCompany_P);
+      DimSetTreeNode."Dimension Set ID" := 0;
+      REPEAT
+        DimSetEntry.TESTFIELD("Dimension Value ID");
+        IF Found THEN
+          IF NOT DimSetTreeNode.GET(DimSetTreeNode."Dimension Set ID",DimSetEntry."Dimension Value ID") THEN BEGIN
+            Found := FALSE;
+            DimSetTreeNode.LOCKTABLE;
+          END;
+        IF NOT Found THEN BEGIN
+          DimSetTreeNode."Parent Dimension Set ID" := DimSetTreeNode."Dimension Set ID";
+          DimSetTreeNode."Dimension Value ID" := DimSetEntry."Dimension Value ID";
+          DimSetTreeNode."Dimension Set ID" := 0;
+          DimSetTreeNode."In Use" := FALSE;
+          IF NOT DimSetTreeNode.INSERT(TRUE) THEN
+            DimSetTreeNode.GET(DimSetTreeNode."Parent Dimension Set ID",DimSetTreeNode."Dimension Value ID");
+        END;
+      UNTIL DimSetEntry.NEXT = 0;
+      IF NOT DimSetTreeNode."In Use" THEN BEGIN
+        IF Found THEN BEGIN
+          DimSetTreeNode.LOCKTABLE;
+          DimSetTreeNode.GET(DimSetTreeNode."Parent Dimension Set ID",DimSetTreeNode."Dimension Value ID");
+        END;
+        DimSetTreeNode."In Use" := TRUE;
+        DimSetTreeNode.MODIFY;
+        InsertDimSetEntries(DimSetEntry,DimSetTreeNode."Dimension Set ID",TargetCompany_P);
+      END;
+
+      DimSetEntry.COPY(DimSetEntry2);
+
+      EXIT(DimSetTreeNode."Dimension Set ID");
+    END;
+
+    LOCAL PROCEDURE InsertDimSetEntries@13(VAR DimSetEntry@1000 : Record 480;NewID@1001 : Integer;TargetCompany_P@5079200 : Text);
+    VAR
+      DimSetEntry2@1002 : Record 480;
+    BEGIN
+      DimSetEntry2.CHANGECOMPANY(TargetCompany_P);
+      DimSetEntry2.LOCKTABLE;
+      IF DimSetEntry.FINDSET THEN
+        REPEAT
+          DimSetEntry2 := DimSetEntry;
+          DimSetEntry2."Dimension Set ID" := NewID;
+          DimSetEntry2.INSERT;
+        UNTIL DimSetEntry.NEXT = 0;
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

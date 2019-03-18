@@ -1,0 +1,327 @@
+﻿OBJECT Page 5407550 IT Role Center
+{
+  OBJECT-PROPERTIES
+  {
+    Date=28.05.17;
+    Time=12:00:00;
+    Version List=FN10.04,IT;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=IT Rollencenter;
+               ENU=IT Role Center];
+    PageType=RoleCenter;
+    ActionList=ACTIONS
+    {
+      { 5079274 ;    ;ActionContainer;
+                      ActionContainerType=ActionItems }
+      { 5079273 ;1   ;ActionGroup;
+                      CaptionML=[DEU=Neu;
+                                 ENU=New] }
+      { 5079272 ;1   ;ActionGroup;
+                      CaptionML=[DEU=Verwaltung;
+                                 ENU=Administration] }
+      { 5079271 ;2   ;Action    ;
+                      CaptionML=[DEU=Fashion Einrichtung;
+                                 ENU=Fashion Setup];
+                      RunObject=Page 5079200;
+                      Image=Setup }
+      { 5079270 ;2   ;Action    ;
+                      CaptionML=[DEU=PDM Einrichtung;
+                                 ENU=PDM Setup];
+                      RunObject=Page 5138670;
+                      Image=Setup }
+      { 5079269 ;2   ;Action    ;
+                      CaptionML=[DEU=Produktion Einrichtung;
+                                 ENU=Manufacturing Setup];
+                      RunObject=Page 99000768;
+                      Image=Setup }
+      { 5079268 ;2   ;Action    ;
+                      CaptionML=[DEU=Benachrichtigung Verwendung Einrichtung;
+                                 ENU=Notification Use Setup View];
+                      RunObject=Page 5407547;
+                      Image=Setup }
+      { 5079267 ;2   ;Action    ;
+                      CaptionML=[DEU=SMTP Mail Einrichtung;
+                                 ENU=SMTP Mail Setup];
+                      RunObject=Page 409;
+                      Promoted=Yes }
+      { 5079201 ;2   ;Action    ;
+                      CaptionML=[DEU=Report PDF Pfade;
+                                 ENU=Report PDF Path Storages];
+                      RunObject=Page 5232565 }
+      { 5079237 ;2   ;Action    ;
+                      CaptionML=[DEU=Kontrollzeilen Mandanteneinrichtung;
+                                 ENU=Controll Line Company Setup];
+                      RunObject=Page 5232704;
+                      Image=SetupList }
+      { 5079266 ;1   ;ActionGroup;
+                      CaptionML=[DEU=Historie;
+                                 ENU=History] }
+      { 5079265 ;2   ;Action    ;
+                      CaptionML=[DEU=Navigate;
+                                 ENU=Navigate];
+                      RunObject=Page 344;
+                      Image=Navigate }
+      { 5079264 ;2   ;Action    ;
+                      CaptionML=[DEU=Aufgabenwarteschl. Statistik;
+                                 ENU=Job Queue Statistic];
+                      RunObject=Page 5407553;
+                      Image=Statistics }
+      { 5079255 ;1   ;ActionGroup;
+                      CaptionML=[DEU=Funktion;
+                                 ENU=Function] }
+      { 5079254 ;0   ;ActionContainer;
+                      ActionContainerType=Reports }
+      { 5079253 ;0   ;ActionContainer;
+                      ActionContainerType=HomeItems }
+      { 5079250 ;0   ;ActionContainer;
+                      ActionContainerType=ActivityButtons }
+      { 5079249 ;1   ;ActionGroup;
+                      CaptionML=[DEU=NAS / Aufgabenwarteschlangen;
+                                 ENU=NAS Job Queues] }
+      { 5079210 ;2   ;Action    ;
+                      CaptionML=[DEU=Kontrollzeilen NAS;
+                                 ENU=Control Lines NAS];
+                      RunObject=Page 5232705 }
+      { 5079247 ;2   ;Action    ;
+                      CaptionML=[DEU=Kategorien für Aufgabenwarteschlangen;
+                                 ENU=Job Queue Categories];
+                      RunObject=Page 671 }
+      { 5079246 ;2   ;Action    ;
+                      CaptionML=[DEU=Aufgabenwarteschlangenposten;
+                                 ENU=Job Queue Entries];
+                      RunObject=Page 672 }
+      { 5079245 ;2   ;Action    ;
+                      CaptionML=[DEU=Aufgabenwarteschl. Statistik;
+                                 ENU=Job Queue Statistic];
+                      RunObject=Page 5407553;
+                      Image=Statistics }
+      { 5079244 ;1   ;ActionGroup;
+                      CaptionML=[DEU=Benutzer;
+                                 ENU=User] }
+      { 5079243 ;2   ;Action    ;
+                      CaptionML=[DEU=Benutzer;
+                                 ENU=User];
+                      RunObject=Page 9800 }
+      { 5079242 ;2   ;Action    ;
+                      CaptionML=[DEU=Benutzer Einrichtung;
+                                 ENU=User Setup];
+                      RunObject=Page 119 }
+      { 5079240 ;2   ;Action    ;
+                      CaptionML=[DEU=Benutzeranpassung;
+                                 ENU=User Personalization];
+                      RunObject=Page 9173 }
+      { 5079231 ;2   ;Action    ;
+                      CaptionML=[DEU=Lagermitarbeiter;
+                                 ENU=Warehouse Employee];
+                      RunObject=Page 7328 }
+      { 5079230 ;2   ;Action    ;
+                      CaptionML=[DEU=Verkäufer/Einkäufer;
+                                 ENU=Salespersons / Purchasers];
+                      RunObject=Page 14 }
+      { 5079229 ;2   ;Action    ;
+                      CaptionML=[DEU=Mitarbeiter;
+                                 ENU=Employee];
+                      RunObject=Page 5201 }
+      { 5079241 ;2   ;Action    ;
+                      CaptionML=[DEU=Profile;
+                                 ENU=Profiles];
+                      RunObject=Page 9171 }
+      { 5079239 ;2   ;Action    ;
+                      CaptionML=[DEU=Zugriffsrechtsätze;
+                                 ENU=ermission Sets];
+                      RunObject=Page 9802 }
+      { 5079233 ;2   ;Action    ;
+                      CaptionML=[DEU=Aktive Sessions;
+                                 ENU=Active Sessions];
+                      RunObject=Page 5407613 }
+      { 5079235 ;1   ;ActionGroup;
+                      CaptionML=[DEU=Druckerauswahl;
+                                 ENU=Printer Selection] }
+      { 5079234 ;2   ;Action    ;
+                      CaptionML=[DEU=Druckerauswahl;
+                                 ENU=Printer Selection];
+                      RunObject=Page 64 }
+      { 5079232 ;2   ;Action    ;
+                      CaptionML=[DEU=Etikettentypen;
+                                 ENU=Label Types];
+                      RunObject=Page 5079245 }
+      { 5079228 ;1   ;ActionGroup;
+                      CaptionML=[DEU=Intercompany;
+                                 ENU=Intercompany];
+                      Visible=FALSE }
+      { 5079203 ;2   ;Action    ;
+                      CaptionML=[DEU=Kontrollzeilen IC;
+                                 ENU=Control Lines IC];
+                      RunObject=Page 5232709 }
+      { 5079226 ;2   ;Action    ;
+                      CaptionML=[DEU=IC-Partner;
+                                 ENU=IC Partner];
+                      RunObject=Page 608 }
+      { 5079225 ;2   ;Action    ;
+                      CaptionML=[DEU=IC-Kontenplan;
+                                 ENU=IC Chart of Accounts];
+                      RunObject=Page 605 }
+      { 5079224 ;2   ;Action    ;
+                      CaptionML=[DEU=IC-Dimensionen;
+                                 ENU=IC Dimensions];
+                      RunObject=Page 600 }
+      { 5079223 ;2   ;Action    ;
+                      CaptionML=[DEU=IC-Fibu Buch.-Blätter;
+                                 ENU=IC General Journals];
+                      RunObject=Page 251;
+                      RunPageView=WHERE(Template Type=CONST(Intercompany),
+                                        Recurring=CONST(No)) }
+      { 5079222 ;2   ;Action    ;
+                      CaptionML=[DEU=Kreditoren;
+                                 ENU=Vendors];
+                      RunObject=Page 27 }
+      { 5079221 ;2   ;Action    ;
+                      CaptionML=[DEU=Einkaufsrechnungen;
+                                 ENU=Purchase Invoice List];
+                      RunObject=Page 9308 }
+      { 5079220 ;2   ;Action    ;
+                      CaptionML=[DEU=Einkaufsreklamationen;
+                                 ENU=Purchase Return Order List];
+                      RunObject=Page 6643 }
+      { 5079219 ;2   ;Action    ;
+                      CaptionML=[DEU=Debitoren;
+                                 ENU=Customers];
+                      RunObject=Page 22 }
+      { 5079218 ;2   ;Action    ;
+                      CaptionML=[DEU=Verkaufsrechnungen;
+                                 ENU=Sales Invoice List];
+                      RunObject=Page 9301 }
+      { 5079217 ;2   ;Action    ;
+                      CaptionML=[DEU=Verkaufsreklamationen;
+                                 ENU=Sales Return Order List];
+                      RunObject=Page 6633 }
+      { 5079216 ;2   ;Action    ;
+                      CaptionML=[DEU=Bearbeitete IC-Eingangstrans.;
+                                 ENU=Handled IC Inbox Transactions];
+                      RunObject=Page 617 }
+      { 5079215 ;2   ;Action    ;
+                      CaptionML=[DEU=Bearbeitete IC-Ausgangstrans.;
+                                 ENU=Handled IC Outbox Transactions];
+                      RunObject=Page 613 }
+      { 5079280 ;1   ;ActionGroup;
+                      CaptionML=[DEU=Benutzerverwaltung;
+                                 ENU=User Management];
+                      Image=Setup }
+      { 5079279 ;2   ;Action    ;
+                      Name=Users;
+                      CaptionML=DEU=Benutzer;
+                      RunObject=Page 5079303 }
+      { 5079278 ;2   ;Action    ;
+                      Name=Active Directory Users;
+                      CaptionML=[DEU=Active Directory Benutzergruppen;
+                                 ENU=Active Directory Users];
+                      RunObject=Page 5079300 }
+      { 5079277 ;2   ;Action    ;
+                      CaptionML=[DEU=Benutzer Einrichtung;
+                                 ENU=User Setup];
+                      RunObject=Page 119 }
+      { 5079276 ;2   ;Action    ;
+                      CaptionML=[DEU=Benutzeranpassung;
+                                 ENU=User Personalization];
+                      RunObject=Page 9173 }
+      { 5079275 ;2   ;Action    ;
+                      CaptionML=[DEU=Profile;
+                                 ENU=Profiles];
+                      RunObject=Page 9171 }
+      { 5079211 ;1   ;ActionGroup;
+                      Name=Control Lines;
+                      CaptionML=[DEU=Kontrollzeilen;
+                                 ENU=Control Lines] }
+      { 5079236 ;2   ;Action    ;
+                      CaptionML=[DEU=Kontrollzeilen WWS;
+                                 ENU=Control Lines WWS];
+                      RunObject=Page 5232706 }
+      { 5079214 ;2   ;Action    ;
+                      CaptionML=[DEU=Kontrollzeilen EDI;
+                                 ENU=Control Lines EDI];
+                      RunObject=Page 5232707 }
+      { 5079227 ;2   ;Action    ;
+                      CaptionML=[DEU=Kontrollzeilen POS;
+                                 ENU=Control Lines POS];
+                      RunObject=Page 5232708 }
+      { 5079212 ;2   ;Action    ;
+                      CaptionML=[DEU=Kontrollzeilen IC;
+                                 ENU=Control Lines IC];
+                      RunObject=Page 5232709 }
+      { 5079213 ;2   ;Action    ;
+                      CaptionML=[DEU=Kontrollzeilen NAS;
+                                 ENU=Control Lines NAS];
+                      RunObject=Page 5232705 }
+      { 5079248 ;2   ;Action    ;
+                      CaptionML=[DEU=Kontrollzeilen FICO;
+                                 ENU=Control Lines FICO];
+                      RunObject=Page 5079437 }
+      { 5079238 ;2   ;Action    ;
+                      Name=<Page Control Line Company Setup>;
+                      CaptionML=[DEU=Kontrollzeilen Mandanteneinrichtung;
+                                 ENU=Controll Line Company Setup];
+                      RunObject=Page 5232704;
+                      Image=SetupList }
+    }
+  }
+  CONTROLS
+  {
+    { 5079209;0;Container ;
+                ContainerType=RoleCenterArea }
+
+    { 5079208;1;Group     ;
+                GroupType=Group }
+
+    { 5079207;2;Part      ;
+                PagePartID=Page5407551;
+                PartType=Page }
+
+    { 5079200;2;Part      ;
+                PagePartID=Page5407641;
+                PartType=Page }
+
+    { 5079206;2;Part      ;
+                PartType=System;
+                SystemPartID=MyNotes }
+
+    { 5079205;2;Part      ;
+                Visible=FALSE;
+                Enabled=FALSE;
+                PartType=System;
+                SystemPartID=Outlook }
+
+    { 5079204;1;Group     ;
+                GroupType=Group }
+
+    { 5079202;2;Part      ;
+                CaptionML=DEU=Aufgabewarteschlangenposten;
+                PagePartID=Page675;
+                PartType=Page }
+
+  }
+  CODE
+  {
+
+    BEGIN
+    {
+      BEDAV OL BSF 28.07.2014 - aus EB übernommen, MDM+Intercompany hinzugefügt
+      BEDAV LT 26.03.15 Benutzer: Lagermitarbeiter, Verkäufer/Einkäufer, Mitarbeiter; Druckauswahl komplett
+
+      BEDAV HW 08.09.16 Aktion entfernt, direkt über Aktion Kategorien für Aufgabenwarteschlangen in Gruppe NAS
+                        ExpandedType  SubTypeName      CaptionML
+                        0        Action      <Page 670>DEU=Aufgabenwarteschlangen;ENU=Job Queues
+
+                        Partpage entfernt, da Page 5407554 nicht mehr existiert
+                        ExpandedTypeSubTypeSourceExprNameCaption
+                        0PartPage<Page5407554><Page5407554>
+
+      #347 BEDAV FL 01.12.16 - Kontrollzeilen + Setup
+
+      BEDAV YB 22.02.2017 Ticket  874 - eigene Menügruppe "Kontrollzeilen" erweitern um "Kontrollzeilen Mandanteneinrichtung"
+    }
+    END.
+  }
+}
+

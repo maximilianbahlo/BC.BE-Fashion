@@ -1,0 +1,199 @@
+﻿OBJECT Table 5079419 Posted Advice Header
+{
+  OBJECT-PROPERTIES
+  {
+    Date=01.05.16;
+    Time=12:00:00;
+    Version List=FN9.02;
+  }
+  PROPERTIES
+  {
+    OnDelete=VAR
+               PostedAdviceLine_LT@1140000 : Record 5079420;
+             BEGIN
+               PostedAdviceLine_LT.RESET;
+               PostedAdviceLine_LT.SETRANGE("Document No.","No.");
+               PostedAdviceLine_LT.DELETEALL;
+             END;
+
+    CaptionML=[DEU=Gebuchter Aviskopf;
+               ENU=Posted Advice Header];
+    LookupPageID=Page5232562;
+    DrillDownPageID=Page5232562;
+  }
+  FIELDS
+  {
+    { 1   ;   ;No.                 ;Code20        ;CaptionML=[DEU=Nr.;
+                                                              ENU=No.];
+                                                   Editable=No }
+    { 2   ;   ;No. Series          ;Code10        ;TableRelation="No. Series";
+                                                   CaptionML=[DEU=Nummernserie;
+                                                              ENU=No. Series];
+                                                   Editable=No }
+    { 3   ;   ;Creation Date       ;Date          ;CaptionML=[DEU=Errichtungsdatum;
+                                                              ENU=Creation Date];
+                                                   Editable=No }
+    { 4   ;   ;Created by User     ;Code50        ;CaptionML=[DEU=Errichtet von Benutzer;
+                                                              ENU=Created by User];
+                                                   Editable=No }
+    { 5   ;   ;Location Code       ;Code10        ;TableRelation=Location WHERE (Use As In-Transit=CONST(No));
+                                                   CaptionML=[DEU=Lagerortcode;
+                                                              ENU=Location Code] }
+    { 6   ;   ;Vendor Shipment No. ;Code35        ;CaptionML=[DEU=Kred.-Lieferungsnr.;
+                                                              ENU=Vendor Shipment No.] }
+    { 9   ;   ;Posting Date        ;Date          ;CaptionML=[DEU=Buchungsdatum;
+                                                              ENU=Posting Date] }
+    { 10  ;   ;Expected Receipt Date;Date         ;CaptionML=[DEU=Erwartetes Wareneingangsdatum;
+                                                              ENU=Expected Receipt Date] }
+    { 11  ;   ;Buy-from Vendor No. ;Code20        ;TableRelation=Vendor;
+                                                   CaptionML=[DEU=Eink. von Kred.-Nr.;
+                                                              ENU=Buy-from Vendor No.] }
+    { 12  ;   ;Buy-from Vendor Name;Text50        ;CaptionML=[DEU=Eink. von Name;
+                                                              ENU=Buy-from Vendor Name] }
+    { 13  ;   ;Status              ;Option        ;CaptionML=[DEU=Status;
+                                                              ENU=Status];
+                                                   OptionCaptionML=[DEU=Errichtet,Geliefert;
+                                                                    ENU=Created,Received];
+                                                   OptionString=Created,Received }
+    { 14  ;   ;Target Location Code;Code10        ;TableRelation=Location WHERE (Use As In-Transit=CONST(No));
+                                                   CaptionML=[DEU=Ziel Lagerortcode;
+                                                              ENU=Receiving Location Code] }
+    { 15  ;   ;Automatically created;Boolean      ;CaptionML=[DEU=Automatisch erstellt;
+                                                              ENU=Automatically created] }
+    { 16  ;   ;Purchaser Code      ;Code10        ;TableRelation=Salesperson/Purchaser;
+                                                   OnValidate=VAR
+                                                                ApprovalEntry@1001 : Record 454;
+                                                              BEGIN
+                                                              END;
+
+                                                   CaptionML=[DEU=Einkäufercode;
+                                                              ENU=Purchaser Code] }
+    { 17  ;   ;Purchaser Name      ;Text100       ;FieldClass=FlowField;
+                                                   CalcFormula=Lookup(Salesperson/Purchaser.Name WHERE (Code=FIELD(Purchaser Code)));
+                                                   CaptionML=[DEU=Einkäufer Name;
+                                                              ENU=Purchaser Name];
+                                                   Editable=No }
+    { 24  ;   ;Transf. posted to targ. loc.;Boolean;
+                                                   CaptionML=[DEU=Umlagerung an Ziellagerrort gebucht;
+                                                              ENU=Transf. posted to targ. loc.] }
+    { 26  ;   ;Vendor Invoice No.  ;Code20        ;CaptionML=[DEU=Kred.-Rechnungsnr.;
+                                                              ENU=Vendor Invoice No.] }
+    { 35  ;   ;Currency Code       ;Code10        ;TableRelation=Currency;
+                                                   CaptionML=[DEU=Währungscode;
+                                                              ENU=Currency Code] }
+    { 49  ;   ;First Order No.     ;Code20        ;TableRelation="Purchase Header".No. WHERE (Document Type=CONST(Order));
+                                                   CaptionML=[DEU=Erste Bestellnr.;
+                                                              ENU=First Order No.] }
+    { 51  ;   ;Order Type (variable);Code80       ;TableRelation="Order Type".Code WHERE (Type=CONST(Purchase));
+                                                   ValidateTableRelation=No;
+                                                   TestTableRelation=No;
+                                                   CaptionML=[DEU=Auftragsart (variabel);
+                                                              ENU=Order Type (variable)] }
+    { 52  ;   ;Transport Reference ;Text30        ;CaptionML=[DEU=Transportreferen;
+                                                              ENU=Transport Reference] }
+    { 53  ;   ;Est. Time of Departure ETD;Date    ;CaptionML=[DEU=voraussichtliche Abfahrtsdatum (ETD);
+                                                              ENU=Est. Time of Departure ETD] }
+    { 54  ;   ;Port of Departure   ;Code10        ;TableRelation="Entry/Exit Point";
+                                                   CaptionML=[DEU=Ladehafen;
+                                                              ENU=Port of Departure] }
+    { 55  ;   ;Port of Arrival     ;Code10        ;TableRelation="Entry/Exit Point";
+                                                   CaptionML=[DEU=Löschhafen;
+                                                              ENU=Port of Arrival] }
+    { 56  ;   ;Estimated Time of Arrival ETA;Date ;CaptionML=[DEU=voraussichtliche Ankunftsdatum (ETA);
+                                                              ENU=Estimated Time of Arrival ETA] }
+    { 57  ;   ;Bill of Lading No.  ;Code20        ;CaptionML=[DEU=Frachtbriefnr.;
+                                                              ENU=Bill of Lading No.] }
+    { 58  ;   ;Container No.       ;Code20        ;CaptionML=[DEU=Containernr.;
+                                                              ENU=Information Container No.] }
+    { 59  ;   ;No. of Boxes        ;Decimal       ;CaptionML=[DEU=Kartonanzahl;
+                                                              ENU=No. of Boxes];
+                                                   DecimalPlaces=0:2;
+                                                   BlankZero=Yes }
+    { 60  ;   ;Type of shipment    ;Option        ;CaptionML=[DEU=Art der Sendung;
+                                                              ENU=Type of shipment];
+                                                   OptionCaptionML=[DEU=" ,Paket,Palette";
+                                                                    ENU=" ,Package,Palette"];
+                                                   OptionString=[ ,Package,Palette] }
+    { 61  ;   ;Unit Volume         ;Decimal       ;CaptionML=[DEU=Volumen (mⁿ);
+                                                              ENU=Unit Volume (mⁿ)];
+                                                   DecimalPlaces=0:5;
+                                                   MinValue=0 }
+    { 62  ;   ;Weight              ;Decimal       ;CaptionML=[DEU=Gewicht (kg);
+                                                              ENU=Weight (kg)];
+                                                   DecimalPlaces=0:5;
+                                                   MinValue=0 }
+    { 63  ;   ;Customs Registration No.;Text30    ;CaptionML=[DEU=Zollregistrierungsnummer;
+                                                              ENU=Customs Registration No.] }
+    { 64  ;   ;Whse. Receipt No.   ;Code20        ;CaptionML=[DEU=Wareneingangsbelegnr.;
+                                                              ENU=Whse. Receipt No.];
+                                                   Editable=No }
+    { 65  ;   ;Posted Whs. Receipt No.;Code20     ;TableRelation="Posted Whse. Receipt Header";
+                                                   CaptionML=[DEU=Geb. Wareneingangsbelegnr.;
+                                                              ENU=Posted Whs. Receipt No.] }
+    { 66  ;   ;Canceled            ;Boolean       ;CaptionML=DEU=Storniert }
+    { 67  ;   ;Cancel Date         ;Date          ;CaptionML=DEU=Stornodatum }
+    { 68  ;   ;Canceled by         ;Code50        ;CaptionML=DEU=Storniert von }
+    { 69  ;   ;Shipping No.        ;Code20        ;CaptionML=[DEU=Lieferungsnr.;
+                                                              ENU=Shipping No.] }
+    { 70  ;   ;Finished            ;Boolean       ;CaptionML=[DEU=Abgeschlossen;
+                                                              ENU=Finished] }
+    { 71  ;   ;Shipping No. Series ;Code10        ;TableRelation="No. Series";
+                                                   CaptionML=[DEU=Lieferungsnr.-Serie;
+                                                              ENU=Shipping No. Series] }
+    { 72  ;   ;Quantity Received   ;Decimal       ;FieldClass=FlowField;
+                                                   CalcFormula=Sum("Posted Advice Line"."Quantity Received" WHERE (Document No.=FIELD(No.)));
+                                                   CaptionML=[DEU=Menge geliefert;
+                                                              ENU=Quantity Received];
+                                                   DecimalPlaces=0:2;
+                                                   BlankZero=Yes;
+                                                   Editable=No }
+    { 73  ;   ;Container Type      ;Option        ;CaptionML=[DEU=Containertyp;
+                                                              ENU=Container Type];
+                                                   OptionCaptionML=[DEU=" ,20ft Container,40ft Container,40ft High Cube,LCL";
+                                                                    ENU=" ,20ft Container,40ft Container,40ft High Cube,LCL"];
+                                                   OptionString=[ ,20ft Container,40ft Container,40ft High Cube,LCL] }
+    { 74  ;   ;Transport Method    ;Code10        ;TableRelation="Transport Method";
+                                                   CaptionML=[DEU=Transportart;
+                                                              ENU=Transport Method] }
+    { 75  ;   ;Transport Method Desc.;Text50      ;FieldClass=FlowField;
+                                                   CalcFormula=Lookup("Transport Method".Description WHERE (Code=FIELD(Transport Method)));
+                                                   CaptionML=[DEU=Transportart Beschreibung;
+                                                              ENU=Transport Method Description];
+                                                   Editable=No }
+    { 200 ;   ;Finished from User  ;Code50        ;CaptionML=[DEU=Abgeschlossen von Benutzer;
+                                                              ENU=Finished from User] }
+    { 201 ;   ;Finished at Date    ;Date          ;CaptionML=[DEU=Abgeschlossen Datum;
+                                                              ENU=Finished at Date] }
+    { 202 ;   ;Finished at Time    ;Time          ;CaptionML=[DEU=Abgeschlossen Zeit;
+                                                              ENU=Finished at Time] }
+    { 204 ;   ;Source Advice No.   ;Code20        ;CaptionML=[DEU=Herkunftsavisnr.;
+                                                              ENU=Source Advice No.] }
+    { 205 ;   ;Missing Qty. in Adv.Finished;Decimal;
+                                                   FieldClass=FlowField;
+                                                   CalcFormula=Sum("Posted Advice Line"."Missing Qty. in Adv.Finished" WHERE (Document No.=FIELD(No.)));
+                                                   CaptionML=[DEU=Fehlmengen bei Avisabschluss;
+                                                              ENU=Missing Qty. in Advice Finished];
+                                                   DecimalPlaces=0:2;
+                                                   BlankZero=Yes;
+                                                   Editable=No }
+  }
+  KEYS
+  {
+    {    ;No.                                     ;Clustered=Yes }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+
+    BEGIN
+    {
+      BEDAV LT 14.08.15 Field 48 u. 61710
+      BEDAV FD 15.03.16 Ergänzung Importdaten um Containertyp, Transportart und Transportreferenz (Schiffsname, Flugnummer, etc.)
+      BEDAV DP 17.03.16 - Captions angepasst
+    }
+    END.
+  }
+}
+

@@ -1,0 +1,29 @@
+﻿OBJECT Codeunit 5053291 POS Import
+{
+  OBJECT-PROPERTIES
+  {
+    Date=02.08.17;
+    Time=12:00:00;
+    Version List=BE.POS 10.00 SIL;
+  }
+  PROPERTIES
+  {
+    OnRun=BEGIN
+          END;
+
+  }
+  CODE
+  {
+
+    PROCEDURE SalesImport@1117300000();
+    VAR
+      POSTransferMgmt_LC@1117300000 : Codeunit 5053263;
+    BEGIN
+      POSTransferMgmt_LC.ImportSalesReport();
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

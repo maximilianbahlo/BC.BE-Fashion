@@ -1,0 +1,43 @@
+﻿OBJECT Table 5138686 Property Template
+{
+  OBJECT-PROPERTIES
+  {
+    Date=22.06.13;
+    Time=12:00:00;
+    Version List=FN6.02;
+  }
+  PROPERTIES
+  {
+    OnRename=BEGIN
+               ERROR(Text001);
+             END;
+
+    CaptionML=[DEU=Eigenschaftsvorlage;
+               ENU=Property Template];
+    LookupPageID=Page5138709;
+    DrillDownPageID=Page5138709;
+  }
+  FIELDS
+  {
+    { 1   ;   ;Code                ;Code10        ;CaptionML=[DEU=Code;
+                                                              ENU=Code] }
+    { 2   ;   ;Description         ;Text30        ;CaptionML=[DEU=Bezeichnung;
+                                                              ENU=Description] }
+  }
+  KEYS
+  {
+    {    ;Code                                    ;Clustered=Yes }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+    VAR
+      Text001@1119402000 : TextConst 'DEU=Umbenennen ist nicht erlaubt.;ENU=Rename not allowed.';
+
+    BEGIN
+    END.
+  }
+}
+

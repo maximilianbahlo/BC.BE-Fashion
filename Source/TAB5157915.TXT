@@ -1,0 +1,111 @@
+﻿OBJECT Table 5157915 Bank Account Mandate History
+{
+  OBJECT-PROPERTIES
+  {
+    Date=23.10.15;
+    Time=12:00:00;
+    Version List=OPP9.00;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Bankkonto Mandat Historie;
+               ENU=Bank Account Mandate History];
+  }
+  FIELDS
+  {
+    { 1   ;   ;Mandate ID          ;Code35        ;CaptionML=[DEU=Mandatsreferenz;
+                                                              ENU=Mandate Id] }
+    { 2   ;   ;Version No.         ;Integer       ;CaptionML=[DEU=Version;
+                                                              ENU=Version No.] }
+    { 3   ;   ;Account Type        ;Option        ;CaptionML=[DEU=Kontoart;
+                                                              ENU=Account Type];
+                                                   OptionCaptionML=[DEU=Debitor,Kreditor;
+                                                                    ENU=Customer,Vendor];
+                                                   OptionString=Customer,Vendor;
+                                                   NotBlank=Yes }
+    { 4   ;   ;Account No.         ;Code20        ;TableRelation=IF (Account Type=CONST(Customer)) Customer
+                                                                 ELSE IF (Account Type=CONST(Vendor)) Vendor;
+                                                   CaptionML=[DEU=Kontonr.;
+                                                              ENU=Account No.];
+                                                   NotBlank=Yes }
+    { 6   ;   ;IBAN                ;Code50        ;CaptionML=[DEU=IBAN;
+                                                              ENU=IBAN];
+                                                   Editable=No }
+    { 7   ;   ;SWIFT Code          ;Code20        ;CaptionML=[DEU=SWIFT-Code;
+                                                              ENU=SWIFT Code];
+                                                   Editable=No }
+    { 10  ;   ;Mandate Date        ;Date          ;CaptionML=[DEU=Mandatsdatum;
+                                                              ENU=Mandate Date] }
+    { 11  ;   ;Mandate Type        ;Option        ;CaptionML=[DEU=SEPA-Verfahren;
+                                                              ENU=SEPA Type];
+                                                   OptionCaptionML=[DEU=CORE,B2B;
+                                                                    ENU=CORE,B2B];
+                                                   OptionString=CORE,B2B;
+                                                   Description= }
+    { 12  ;   ;Mandate Frequency   ;Option        ;CaptionML=[DEU=Mandatsart;
+                                                              ENU=Type of Mandate];
+                                                   OptionCaptionML=[DEU=Einmalig,Wiederkehrend;
+                                                                    ENU=One-off Payment,Recurrent Payment];
+                                                   OptionString=One-off Payment,Recurrent Payment }
+    { 14  ;   ;Mandate On Behalf of Owner;Boolean ;CaptionML=[DEU=Im Namen des abw. Kontoinhabers;
+                                                              ENU=On Behalf of Owner] }
+    { 15  ;   ;Mandate Is Electronic;Boolean      ;CaptionML=[DEU=Elektronisches Mandat;
+                                                              ENU=e-Mandate] }
+    { 16  ;   ;Mandate Last Used   ;Date          ;CaptionML=[DEU=Zuletzt benutzt;
+                                                              ENU=Last Used] }
+    { 17  ;   ;Mandate Status      ;Option        ;CaptionML=[DEU=Mandatsstatus;
+                                                              ENU=Status of Mandate];
+                                                   OptionCaptionML=[DEU=" ,Erstmalig,Wiederkehrend,Letztmalig";
+                                                                    ENU=" ,First,Recurring,Final"];
+                                                   OptionString=[ ,FRST,RCUR,FNAL];
+                                                   BlankZero=Yes }
+    { 20  ;   ;Maximum Amount      ;Decimal       ;CaptionML=[DEU=Höchstbetrag;
+                                                              ENU=Maximum Amount] }
+    { 21  ;   ;Maximum Usage       ;Integer       ;CaptionML=[DEU=Max. Anzahl Nutzung;
+                                                              ENU=Maximum Usage] }
+    { 22  ;   ;Valid from Date     ;Date          ;CaptionML=[DEU=Gültig von Datum;
+                                                              ENU=Valid from Date] }
+    { 23  ;   ;Valid to Date       ;Date          ;CaptionML=[DEU=Gültig bis Datum;
+                                                              ENU=Valid to Date] }
+    { 24  ;   ;Name                ;Text50        ;CaptionML=[DEU=Name;
+                                                              ENU=Name] }
+    { 25  ;   ;Identifier          ;Text50        ;CaptionML=[DEU=Identifier;
+                                                              ENU=Identifier] }
+    { 26  ;   ;Sender              ;Text100       ;CaptionML=[DEU=Sender;
+                                                              ENU=Sender] }
+    { 27  ;   ;Orderer             ;Text100       ;CaptionML=[DEU=Orderer;
+                                                              ENU=Orderer] }
+    { 28  ;   ;Owner               ;Text50        ;CaptionML=[DEU=Owner;
+                                                              ENU=Owner] }
+    { 29  ;   ;Usage               ;Integer       ;CaptionML=[DEU=Nutzungszahl;
+                                                              ENU=Usage] }
+    { 30  ;   ;Payment Proposal Name;Code10       ;TableRelation="Payment Proposal"."Journal Batch Name";
+                                                   CaptionML=[DEU=Zahlungsvorschlag;
+                                                              ENU=Payment Proposal Name] }
+    { 31  ;   ;Payment Proposal Date;Date         ;CaptionML=[DEU=Zahlungsvorschlag Datum;
+                                                              ENU=Payment Proposal Date] }
+  }
+  KEYS
+  {
+    {    ;Mandate ID,Version No.                  ;Clustered=Yes }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+
+    BEGIN
+    {
+      -----------------------------------------------------
+      (c) gbedv, OPplus, All rights reserved
+
+      No.  Date       changed
+      -----------------------------------------------------
+      PMT  01.11.08   OPplus Payment
+      -----------------------------------------------------
+    }
+    END.
+  }
+}
+

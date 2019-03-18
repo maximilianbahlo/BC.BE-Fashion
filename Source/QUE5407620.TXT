@@ -1,0 +1,48 @@
+﻿OBJECT Query 5407620 Grouped Visibility Matrix
+{
+  OBJECT-PROPERTIES
+  {
+    Date=27.01.16;
+    Time=12:00:00;
+    Version List=FN,MDM4.0.6;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Sichtbarkeitsmatrix gruppiert;
+               ENU=Grouped Visibility Matrix];
+    OrderBy=Linked_Server=Ascending,
+            Database=Ascending,
+            Table_No=Ascending;
+  }
+  ELEMENTS
+  {
+    { 1117300003;0;DataItem;                 ;
+               DataItemTable=Table5407629 }
+
+    { 1117300009;1;Column;                   ;
+               DataSource=Linked Server }
+
+    { 1117300010;1;Column;                   ;
+               DataSource=Database }
+
+    { 1117300011;1;Column;                   ;
+               DataSource=Table No. }
+
+    { 1117300012;1;Column;                   ;
+               DataSource=Table Name }
+
+    { 1117300000;1;Column;Count_             ;
+               CaptionML=[DEU=Anzahl;
+                          ENU=Count];
+               MethodType=Totals;
+               Method=Count }
+
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+}
+

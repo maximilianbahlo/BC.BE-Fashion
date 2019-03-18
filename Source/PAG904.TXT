@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=30.10.16;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW110.00,FN7.05;
   }
   PROPERTIES
   {
@@ -110,6 +110,9 @@
                            ENU=Specifies the number of the item that is being assembled with the assembly order.];
                 SourceExpr="Item No." }
 
+    { 5079206;2;Field     ;
+                SourceExpr="Item No. 2" }
+
     { 8   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt an, wie viele Einheiten des Montageartikels voraussichtlich mit dem Montageauftrag montiert werden.;
                            ENU=Specifies how many units of the assembly item that you expect to assemble with the assembly order.];
@@ -124,6 +127,21 @@
                 ToolTipML=[DEU=Gibt den Lagerort an, auf den die Ausgabe des Montageartikels gebucht werden soll.;
                            ENU=Specifies the location to which you want to post output of the assembly item.];
                 SourceExpr="Location Code" }
+
+    { 5079200;2;Field     ;
+                SourceExpr=Colour }
+
+    { 5079201;2;Field     ;
+                SourceExpr="Colour Description" }
+
+    { 5079202;2;Field     ;
+                SourceExpr="Size Run" }
+
+    { 5079203;2;Field     ;
+                SourceExpr=Size }
+
+    { 5079204;2;Field     ;
+                SourceExpr="EAN-Code" }
 
     { 18  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Code der Artikelvariante des Artikels an, der montiert wird.;

@@ -4,7 +4,7 @@
   {
     Date=30.06.17;
     Time=12:00:00;
-    Version List=NAVW110.00.00.17501;
+    Version List=NAVW110.00.00.17501,FN7.03,WHS;
   }
   PROPERTIES
   {
@@ -202,11 +202,23 @@
                            END;
                             }
 
+    { 5232650;2;Field     ;
+                SourceExpr="Item No. 2" }
+
     { 63  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Code der Artikelvariante an.;
                            ENU=Specifies the code of the item variant.];
                 SourceExpr="Variant Code";
                 Visible=FALSE }
+
+    { 5232651;2;Field     ;
+                SourceExpr=Colour }
+
+    { 5232652;2;Field     ;
+                SourceExpr="Size Run" }
+
+    { 5232653;2;Field     ;
+                SourceExpr=Size }
 
     { 10  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Beschreibung des Artikels an.;
@@ -285,6 +297,9 @@
     END;
 
     BEGIN
+    {
+      Fashion WHS - Felder eingeblendet
+    }
     END.
   }
 }

@@ -1,0 +1,57 @@
+﻿OBJECT Table 5079307 Availability Date Buffer
+{
+  OBJECT-PROPERTIES
+  {
+    Date=22.06.13;
+    Time=12:00:00;
+    Version List=FN6.02;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Datumspuffer;
+               ENU=Date Buffer];
+  }
+  FIELDS
+  {
+    { 1   ;   ;Date                ;Date          ;CaptionML=[DEU=Datum;
+                                                              ENU=Date] }
+    { 2   ;   ;First of week       ;Date          ;CaptionML=[DEU=Wochenerster;
+                                                              ENU=First of week] }
+    { 3   ;   ;Last of week        ;Date          ;CaptionML=[DEU=Wochenletzter;
+                                                              ENU=Last of week] }
+    { 4   ;   ;Calendar Week       ;Integer       ;CaptionML=[DEU=Kalenderwoche;
+                                                              ENU=Calendar Week] }
+    { 5   ;   ;Monday              ;Date          ;CaptionML=[DEU=Montag;
+                                                              ENU=Monday] }
+    { 6   ;   ;Tuesday             ;Date          ;CaptionML=[DEU=Dienstag;
+                                                              ENU=Tuesday] }
+    { 7   ;   ;Wednesday           ;Date          ;CaptionML=[DEU=Mittwoch;
+                                                              ENU=Wednesday] }
+    { 8   ;   ;Thursday            ;Date          ;CaptionML=[DEU=Donnerstag;
+                                                              ENU=Thursday] }
+    { 9   ;   ;Friday              ;Date          ;CaptionML=[DEU=Freitag;
+                                                              ENU=Friday] }
+    { 10  ;   ;Saturday            ;Date          ;CaptionML=[DEU=Samstag;
+                                                              ENU=Saturday] }
+    { 11  ;   ;Sunday              ;Date          ;CaptionML=[DEU=Sonntag;
+                                                              ENU=Sunday] }
+    { 20  ;   ;Description         ;Text30        ;CaptionML=[DEU=Beschreibung;
+                                                              ENU=Description] }
+    { 21  ;   ;Plan                ;Boolean       ;CaptionML=[DEU=Plan;
+                                                              ENU=Plan] }
+  }
+  KEYS
+  {
+    {    ;Date                                    ;Clustered=Yes }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+}
+

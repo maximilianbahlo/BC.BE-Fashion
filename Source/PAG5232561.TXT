@@ -1,0 +1,119 @@
+﻿OBJECT Page 5232561 Posted Advice Lines Subform
+{
+  OBJECT-PROPERTIES
+  {
+    Date=01.05.16;
+    Time=12:00:00;
+    Version List=FN9.02;
+  }
+  PROPERTIES
+  {
+    Editable=No;
+    CaptionML=[DEU=Zeilen;
+               ENU=Lines];
+    InsertAllowed=No;
+    DeleteAllowed=No;
+    SourceTable=Table5079420;
+    PageType=ListPart;
+  }
+  CONTROLS
+  {
+    { 1900000001;0;Container;
+                ContainerType=ContentArea }
+
+    { 1140000;1;Group     ;
+                Editable=false;
+                GroupType=Repeater }
+
+    { 1140021;2;Field     ;
+                SourceExpr="Posted Whse. Receipt No.";
+                Editable=FALSE }
+
+    { 1140023;2;Field     ;
+                SourceExpr="Posted Whse. Receipt Line No.";
+                Editable=FALSE }
+
+    { 1140025;2;Field     ;
+                SourceExpr="Source No.";
+                Editable=FALSE }
+
+    { 1140027;2;Field     ;
+                SourceExpr="Source Line No.";
+                Editable=FALSE }
+
+    { 1119402008;2;Field  ;
+                SourceExpr="Order Type (variable)" }
+
+    { 1140029;2;Field     ;
+                SourceExpr="EAN-Code";
+                Editable=FALSE }
+
+    { 1140001;2;Field     ;
+                SourceExpr="Item No.";
+                Editable=FALSE }
+
+    { 1119402000;2;Field  ;
+                SourceExpr="Item No. 2" }
+
+    { 1140003;2;Field     ;
+                SourceExpr=Description;
+                Editable=FALSE }
+
+    { 1140005;2;Field     ;
+                SourceExpr=Colour;
+                Editable=FALSE }
+
+    { 1119402002;2;Field  ;
+                SourceExpr="Colour Description" }
+
+    { 1140007;2;Field     ;
+                SourceExpr="Size Run";
+                Editable=FALSE }
+
+    { 1140009;2;Field     ;
+                SourceExpr=Size;
+                Editable=FALSE }
+
+    { 1140011;2;Field     ;
+                SourceExpr="Location Code";
+                Editable=FALSE }
+
+    { 1140017;2;Field     ;
+                SourceExpr="Quantity Received";
+                Editable=FALSE }
+
+    { 1119402006;2;Field  ;
+                SourceExpr="Qty. Received Part QM" }
+
+    { 5079204;2;Field     ;
+                SourceExpr="Missing Qty. in Adv.Finished" }
+
+    { 1140031;2;Field     ;
+                SourceExpr="Not orderd";
+                Editable=FALSE }
+
+    { 5079201;2;Field     ;
+                SourceExpr=Canceled;
+                Editable=false }
+
+    { 5079200;2;Field     ;
+                SourceExpr="Canceled Qty.";
+                Editable=false }
+
+    { 5079203;2;Field     ;
+                SourceExpr="Gen. Bus. Posting Group";
+                Editable=false }
+
+    { 5079202;2;Field     ;
+                SourceExpr="Reason Code";
+                Editable=false }
+
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+}
+

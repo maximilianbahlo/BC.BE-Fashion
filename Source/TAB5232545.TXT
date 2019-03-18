@@ -1,0 +1,98 @@
+﻿OBJECT Table 5232545 Purchase Header Extended
+{
+  OBJECT-PROPERTIES
+  {
+    Date=28.05.17;
+    Time=12:00:00;
+    Version List=FN10.04;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Erweiteter Einkaufskopf;
+               ENU=Purchase Header Extended];
+  }
+  FIELDS
+  {
+    { 1   ;   ;Document Type       ;Option        ;CaptionML=[DEU=Belegart;
+                                                              ENU=Document Type];
+                                                   OptionCaptionML=[DEU=Anfrage,Bestellung,Rechnung,Gutschrift,Rahmenbestellung,Reklamation;
+                                                                    ENU=Quote,Order,Invoice,Credit Memo,Blanket Order,Return Order];
+                                                   OptionString=Quote,Order,Invoice,Credit Memo,Blanket Order,Return Order;
+                                                   Editable=No }
+    { 3   ;   ;No.                 ;Code20        ;CaptionML=[DEU=Nr.;
+                                                              ENU=No.];
+                                                   Editable=No }
+    { 5407711;;Agency Name         ;Text50        ;CaptionML=[DEU=Agenturname;
+                                                              ENU=Agency Name];
+                                                   Description=FN beterna FD 23.05.17 }
+    { 5407712;;Agency Name 2       ;Text50        ;CaptionML=[DEU=Agenturname 2;
+                                                              ENU=Agency Name 2];
+                                                   Description=FN beterna FD 23.05.17 }
+    { 5407713;;Agency Address      ;Text50        ;CaptionML=[DEU=Agenturadresse;
+                                                              ENU=Agency Address];
+                                                   Description=FN beterna FD 23.05.17 }
+    { 5407714;;Agency Address 2    ;Text50        ;CaptionML=[DEU=Agenturadresse 2;
+                                                              ENU=Agency Address 2];
+                                                   Description=FN beterna FD 23.05.17 }
+    { 5407715;;Agency City         ;Text30        ;TableRelation=IF (Agency Country/Region Code=CONST()) "Post Code".City
+                                                                 ELSE IF (Agency Country/Region Code=FILTER(<>'')) "Post Code".City WHERE (Country/Region Code=FIELD(Agency Country/Region Code));
+                                                   ValidateTableRelation=No;
+                                                   TestTableRelation=No;
+                                                   CaptionML=[DEU=Agenturort;
+                                                              ENU=Agency City];
+                                                   Description=FN beterna FD 23.05.17 }
+    { 5407716;;Agency Post Code    ;Code20        ;TableRelation=IF (Agency Country/Region Code=CONST()) "Post Code"
+                                                                 ELSE IF (Agency Country/Region Code=FILTER(<>'')) "Post Code" WHERE (Country/Region Code=FIELD(Agency Country/Region Code));
+                                                   ValidateTableRelation=No;
+                                                   TestTableRelation=No;
+                                                   CaptionML=[DEU=Agentur PLZ-Code;
+                                                              ENU=Agency Post Code];
+                                                   Description=FN beterna FD 23.05.17 }
+    { 5407717;;Agency County       ;Text30        ;CaptionML=[DEU=Agentur Bundesregion;
+                                                              ENU=Agency County];
+                                                   Description=FN beterna FD 23.05.17 }
+    { 5407718;;Agency Country/Region Code;Code10  ;CaptionML=DEU=Agentur Länder-/Regionscode;
+                                                   Description=FN beterna FD 23.05.17 }
+    { 5407720;;Factory Name        ;Text50        ;CaptionML=[DEU=Werkname;
+                                                              ENU=Factory Name];
+                                                   Description=FN beterna FD 23.05.17 }
+  }
+  KEYS
+  {
+    {    ;Document Type,No.                       ;Clustered=Yes }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+
+    PROCEDURE InsertPurchHeaderExtFromPurchHeader@5079200(PurchaseHeader_PT@5079200 : Record 38);
+    VAR
+      PurchaseHeaderExtended_LT@5079201 : Record 5232545;
+    BEGIN
+      // beterna USC 28.04.2017 (#901)
+      PurchaseHeaderExtended_LT.INIT;
+      PurchaseHeaderExtended_LT."Document Type" := PurchaseHeader_PT."Document Type";
+      PurchaseHeaderExtended_LT."No." := PurchaseHeader_PT."No.";
+      PurchaseHeaderExtended_LT.INSERT;
+    END;
+
+    PROCEDURE DeletePurchHeaderExtFromPurchHeader@5079201(PurchaseHeader_PT@5079201 : Record 38);
+    VAR
+      PurchaseHeaderExtended_LT@5079200 : Record 5232545;
+    BEGIN
+      // beterna USC 28.04.2017 (#901)
+      IF PurchaseHeaderExtended_LT.GET(PurchaseHeader_PT."Document Type",PurchaseHeader_PT."No.") THEN
+        PurchaseHeaderExtended_LT.DELETE;
+    END;
+
+    BEGIN
+    {
+      beterna USC 28.04.2017 Objekt angelegt (#901)
+      beterna FD 23.05.17  - Felder aus T38 ausgelagert
+    }
+    END.
+  }
+}
+

@@ -1,0 +1,228 @@
+﻿OBJECT Codeunit 5407654 Post Logistic Correction
+{
+  OBJECT-PROPERTIES
+  {
+    Date=01.05.16;
+    Time=12:00:00;
+    Version List=FN9.02,LKB;
+  }
+  PROPERTIES
+  {
+    OnRun=BEGIN
+          END;
+
+  }
+  CODE
+  {
+
+    PROCEDURE PostCorrectionDoc@1117300002(VAR LogisticCorrectionHeader_PT@1117300000 : Record 5407653);
+    VAR
+      LogisticCorrectionLine_LT@1117300001 : Record 5407654;
+      ItemJournalLine_LT@1117300002 : Record 83;
+      PostedLogCorrectionHeader_LT@63002 : Record 5407655;
+      UserSetup_LT@63003 : Record 91;
+      DialogMgt_LC@1117300009 : Codeunit 5232540;
+      ItemJnlPostLine_LC@1117300007 : Codeunit 22;
+      Text001_L@1117300010 : TextConst 'DEU=Buche:;ENU=Post:';
+      Text002_L@63000 : TextConst 'DEU=Es gibt nichts zu buchen.;ENU=There are nothing to post.';
+      Text005_L@63005 : TextConst 'DEU=Abbruch durch Benutzer.;ENU=Canceled by User.';
+      Text006_L@63004 : TextConst 'DEU=ACHTUNG: Buchungsdatum %1 weicht vom Arbeitsdatum %2 ab.\Fortfahren?;ENU=Attention: Posting Date %1 is different to Workdate %2.\Continue?';
+      Text007_L@63006 : TextConst 'DEU=Wollen Sie die Lagekorrekturbeleg %1 buchen?;ENU=Would you like to post the inventory correction document %1?';
+      PostingNo_L@71800 : Code[20];
+      PostingNoSeries_L@71801 : Code[10];
+    BEGIN
+      IF NOT CONFIRM(STRSUBSTNO(Text007_L, LogisticCorrectionHeader_PT."No.")) THEN
+        ERROR(Text005_L);
+
+      CLEAR(DialogMgt_LC);
+      CallAdjustment(LogisticCorrectionHeader_PT);
+
+      UserSetup_LT.GET(USERID);
+      UserSetup_LT.TESTFIELD("Allow Post Log. Correction", TRUE);
+
+      LogisticCorrectionHeader_PT.TESTFIELD("Posting Date");
+      IF LogisticCorrectionHeader_PT."Posting Date" <> WORKDATE THEN BEGIN
+        IF NOT CONFIRM(Text006_L, FALSE, LogisticCorrectionHeader_PT."Posting Date",WORKDATE)THEN
+          ERROR(Text005_L);
+      END;
+
+      LogisticCorrectionLine_LT.RESET;
+      LogisticCorrectionLine_LT.SETRANGE("Document No.", LogisticCorrectionHeader_PT."No.");
+
+      LogisticCorrectionLine_LT.SETRANGE("Variant Code",'');
+      IF LogisticCorrectionLine_LT.FINDFIRST THEN
+        LogisticCorrectionLine_LT.TESTFIELD("Variant Code");
+
+      LogisticCorrectionLine_LT.SETRANGE("Variant Code");
+
+      LogisticCorrectionLine_LT.SETFILTER(Quantity,'>%1',0);
+      IF LogisticCorrectionLine_LT.ISEMPTY THEN
+        ERROR(Text002_L);
+
+      DialogMgt_LC.OpenDialog(LogisticCorrectionLine_LT.COUNT,Text001_L);
+
+      IF LogisticCorrectionLine_LT.FINDSET(TRUE,FALSE) THEN BEGIN
+        GetPostingNo(LogisticCorrectionHeader_PT,PostingNo_L,PostingNoSeries_L);
+        CreatePostedDocument(LogisticCorrectionHeader_PT, PostedLogCorrectionHeader_LT,PostingNo_L,PostingNoSeries_L); //Geb. Beleg
+        REPEAT
+          CASE LogisticCorrectionLine_LT."Entry Type" OF
+            LogisticCorrectionLine_LT."Entry Type"::"Positive Adjmt.",
+            LogisticCorrectionLine_LT."Entry Type"::"Negative Adjmt." :
+              BEGIN
+                LogisticCorrectionLine_LT.TESTFIELD("Reason Code");
+                CreateItemJnlLine(LogisticCorrectionHeader_PT,
+                                   LogisticCorrectionLine_LT,
+                                   ItemJournalLine_LT,
+                                   LogisticCorrectionHeader_PT.Description,
+                                   PostingNo_L,
+                                   PostingNoSeries_L);
+              END;
+            ELSE
+              LogisticCorrectionHeader_PT.FIELDERROR("Entry Type");
+          END;
+          CLEAR(ItemJnlPostLine_LC);
+          ItemJnlPostLine_LC.RUN(ItemJournalLine_LT);
+          CreatePostedLines(PostedLogCorrectionHeader_LT, LogisticCorrectionLine_LT); //Geb. Zeilen
+          DialogMgt_LC.UpdateDialog(0);
+        UNTIL LogisticCorrectionLine_LT.NEXT = 0;
+        DeleteUnpostedDocument(LogisticCorrectionHeader_PT);
+        DialogMgt_LC.CloseDialog;
+      END;
+    END;
+
+    LOCAL PROCEDURE GetPostingNo@71800(LogisticCorrectionHeader_PT@71800 : Record 5407653;VAR PostingNo_P@71804 : Code[20];VAR PostingNoSeries_P@71803 : Code[10]);
+    VAR
+      FashionSetup_LT@71802 : Record 5079200;
+      NoSeriesManagement_LC@71801 : Codeunit 396;
+    BEGIN
+      CLEAR(PostingNo_P);
+      CLEAR(PostingNoSeries_P);
+
+      FashionSetup_LT.GET;
+      FashionSetup_LT.TESTFIELD("Posted Logistic Corr. Nos.");
+
+      IF FashionSetup_LT."Posted Logistic Corr. Nos." = LogisticCorrectionHeader_PT."No. Series" THEN BEGIN
+        PostingNoSeries_P := LogisticCorrectionHeader_PT."No. Series";
+        PostingNo_P := LogisticCorrectionHeader_PT."No.";
+      END ELSE BEGIN
+        PostingNoSeries_P := FashionSetup_LT."Posted Logistic Corr. Nos.";
+        PostingNo_P := NoSeriesManagement_LC.GetNextNo(PostingNoSeries_P,LogisticCorrectionHeader_PT."Posting Date",TRUE);
+      END;
+    END;
+
+    LOCAL PROCEDURE CreateItemJnlLine@1140011(LogisticCorrectionHeader_PT@71802 : Record 5407653;LogisticCorrectionLine_PT@1140001 : Record 5407654;VAR ItemJnlIne_PT@1140000 : Record 83;Description_P@63000 : Text[50];PostingNo_P@71801 : Code[20];PostingNoSeries_P@71800 : Code[10]);
+    VAR
+      CreateReservEntry_LC@71803 : Codeunit 99000830;
+    BEGIN
+      ItemJnlIne_PT.INIT;
+      CASE LogisticCorrectionLine_PT."Entry Type" OF
+        LogisticCorrectionLine_PT."Entry Type"::"Positive Adjmt." :
+          ItemJnlIne_PT.VALIDATE("Entry Type", ItemJnlIne_PT."Entry Type"::"Positive Adjmt.");
+        LogisticCorrectionLine_PT."Entry Type"::"Negative Adjmt." :
+          ItemJnlIne_PT.VALIDATE("Entry Type", ItemJnlIne_PT."Entry Type"::"Negative Adjmt.");
+        ELSE
+          LogisticCorrectionLine_PT.FIELDERROR("Entry Type");
+      END;
+      ItemJnlIne_PT.VALIDATE("Posting Date", LogisticCorrectionLine_PT."Posting Date");
+      ItemJnlIne_PT."Document Date" := LogisticCorrectionHeader_PT."Document Date";
+      ItemJnlIne_PT.VALIDATE("Document No.", PostingNo_P);
+      ItemJnlIne_PT."Posting No. Series" := PostingNoSeries_P;
+      ItemJnlIne_PT.VALIDATE("Item No.", LogisticCorrectionLine_PT."Item No.");
+      ItemJnlIne_PT.VALIDATE("Location Code", LogisticCorrectionLine_PT."Location Code");
+      ItemJnlIne_PT.VALIDATE("Variant Code", LogisticCorrectionLine_PT."Variant Code");
+      ItemJnlIne_PT.VALIDATE("Unit of Measure Code", LogisticCorrectionLine_PT."Unit of Measure Code");
+
+      ItemJnlIne_PT.VALIDATE(Quantity, LogisticCorrectionLine_PT.Quantity);
+      ItemJnlIne_PT."Gen. Bus. Posting Group" := LogisticCorrectionLine_PT."Gen. Bus. Posting Group";
+      ItemJnlIne_PT."Reason Code" := LogisticCorrectionLine_PT."Reason Code";
+      ItemJnlIne_PT."Document Line No." := LogisticCorrectionLine_PT."Line No.";
+      ItemJnlIne_PT.Description := Description_P;
+      IF LogisticCorrectionLine_PT."Unit Cost (LCY)" > 0 THEN
+        ItemJnlIne_PT.VALIDATE("Unit Cost", LogisticCorrectionLine_PT."Unit Cost (LCY)");
+
+      ItemJnlIne_PT."Shortcut Dimension 1 Code" := LogisticCorrectionLine_PT."Shortcut Dimension 1 Code";
+      ItemJnlIne_PT."Shortcut Dimension 2 Code" := LogisticCorrectionLine_PT."Shortcut Dimension 2 Code";
+      ItemJnlIne_PT."Dimension Set ID" := LogisticCorrectionLine_PT."Dimension Set ID";
+
+      ItemJnlIne_PT.TESTFIELD("Location Code");
+      ItemJnlIne_PT.TESTFIELD("Gen. Bus. Posting Group");
+      ItemJnlIne_PT.TESTFIELD("Reason Code");
+    END;
+
+    LOCAL PROCEDURE CallAdjustment@1117300003(LogisticCorrectionHeader_PT@1117300000 : Record 5407653);
+    VAR
+      LogisticCorrectionLine_LT@1117300001 : Record 5407654;
+      Item_LTT@1117300004 : TEMPORARY Record 27;
+      AdjustCostItemEntries_LR@63000 : Report 795;
+    BEGIN
+      LogisticCorrectionLine_LT.RESET;
+      LogisticCorrectionLine_LT.SETRANGE("Document No.", LogisticCorrectionHeader_PT."No.");
+      IF LogisticCorrectionLine_LT.FINDSET THEN BEGIN
+        REPEAT
+          IF NOT Item_LTT.GET(LogisticCorrectionLine_LT."Item No.") THEN BEGIN
+            Item_LTT.INIT;
+            Item_LTT."No." := LogisticCorrectionLine_LT."Item No.";
+            Item_LTT.INSERT;
+
+            CLEAR(AdjustCostItemEntries_LR);
+            AdjustCostItemEntries_LR.InitializeRequest(Item_LTT."No.",'');
+            AdjustCostItemEntries_LR.USEREQUESTPAGE(FALSE);
+            AdjustCostItemEntries_LR.RUNMODAL;
+
+          END;
+        UNTIL LogisticCorrectionLine_LT.NEXT = 0;
+
+      END;
+    END;
+
+    LOCAL PROCEDURE CreatePostedDocument@1117300011(LogisticCorrectionHeader_PT@5079201 : Record 5407653;VAR PostedLogCorrectionHeader_PT@5079200 : Record 5407655;PostingNo_P@71800 : Code[20];PostingNoSeries_P@71801 : Code[10]);
+    BEGIN
+      PostedLogCorrectionHeader_PT.LOCKTABLE;
+
+      PostedLogCorrectionHeader_PT.INIT;
+      PostedLogCorrectionHeader_PT.TRANSFERFIELDS(LogisticCorrectionHeader_PT);
+      PostedLogCorrectionHeader_PT."No." := PostingNo_P;
+      PostedLogCorrectionHeader_PT."No. Series" := PostingNoSeries_P;
+      PostedLogCorrectionHeader_PT."Source Document No." := LogisticCorrectionHeader_PT."No.";
+      PostedLogCorrectionHeader_PT."Source No. Series" := LogisticCorrectionHeader_PT."No. Series";
+      PostedLogCorrectionHeader_PT.INSERT(TRUE);
+    END;
+
+    LOCAL PROCEDURE CreatePostedLines@1117300004(PostedLogCorrectionHeader_PT@5079201 : Record 5407655;LogisticCorrectionLine_PT@5079200 : Record 5407654);
+    VAR
+      PostedLogCorrectionLine_LT@63000 : Record 5407656;
+    BEGIN
+      PostedLogCorrectionLine_LT.LOCKTABLE;
+
+      PostedLogCorrectionLine_LT.INIT;
+      PostedLogCorrectionLine_LT.TRANSFERFIELDS(LogisticCorrectionLine_PT);
+      PostedLogCorrectionLine_LT."Document No." := PostedLogCorrectionHeader_PT."No.";
+      PostedLogCorrectionLine_LT."Line No." := LogisticCorrectionLine_PT."Line No.";
+
+      PostedLogCorrectionLine_LT."Source Document No." := LogisticCorrectionLine_PT."Document No.";
+      PostedLogCorrectionLine_LT."Source Document Line No." := LogisticCorrectionLine_PT."Line No.";
+      PostedLogCorrectionLine_LT.INSERT;
+    END;
+
+    LOCAL PROCEDURE DeleteUnpostedDocument@5079201(LogisticCorrectionHeader_PT@5079200 : Record 5407653);
+    VAR
+      LogisticCorrectionHeader_LT@5079201 : Record 5407653;
+      LogisticCorrectionLine_LT@5079202 : Record 5407654;
+    BEGIN
+      LogisticCorrectionHeader_LT.RESET;
+      LogisticCorrectionHeader_LT.GET(LogisticCorrectionHeader_PT."No.");
+      IF LogisticCorrectionHeader_LT.HASLINKS THEN
+        LogisticCorrectionHeader_LT.DELETELINKS;
+      LogisticCorrectionHeader_LT.DELETE;
+
+      LogisticCorrectionLine_LT.RESET;
+      LogisticCorrectionLine_LT.SETRANGE("Document No.", LogisticCorrectionHeader_PT."No.");
+      IF NOT LogisticCorrectionLine_LT.ISEMPTY THEN
+        LogisticCorrectionLine_LT.DELETEALL;
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

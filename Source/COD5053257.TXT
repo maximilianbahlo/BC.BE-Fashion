@@ -1,0 +1,221 @@
+﻿OBJECT Codeunit 5053257 Receipt Slip Xml Management
+{
+  OBJECT-PROPERTIES
+  {
+    Date=02.08.17;
+    Time=12:00:00;
+    Version List=BE.POS 10.00 SIL;
+  }
+  PROPERTIES
+  {
+    OnRun=VAR
+            Xml_L@5079200 : Text;
+            Value_L@5079201 : Text;
+            Type_L@5079202 : Text;
+            Properties_L@5079203 : Text;
+          BEGIN
+          END;
+
+  }
+  CODE
+  {
+    VAR
+      XmlDocument_G@5079200 : Text;
+      Iterator_G@5079201 : Text;
+      Text001_G@5079202 : TextConst 'DEU=Slip;ENU=Slip;ESP=Slip;FRA=Slip;ITA=Slip;DES=Slip;DEA=Slip';
+      Text002_G@5079203 : TextConst 'DEU=Element;ENU=Element;ESP=Element;FRA=Element;ITA=Element;DES=Element;DEA=Element';
+      Text003_G@5079205 : TextConst 'DEU=Type;ENU=Type;ESP=Type;FRA=Type;ITA=Type;DES=Type;DEA=Type';
+      Text004_G@5079204 : TextConst 'DEU=Properties;ENU=Properties;ESP=Properties;FRA=Properties;ITA=Properties;DES=Properties;DEA=Properties';
+      Text005_G@5079206 : TextConst 'DEU=Value;ENU=Value;ESP=Value;FRA=Value;ITA=Value;DES=Value;DEA=Value';
+      Text006_G@5079207 : TextConst 'DEU=<![CDATA[;ENU=<![CDATA[;ESP=<![CDATA[;FRA=<![CDATA[;ITA=<![CDATA[;DES=<![CDATA[;DEA=<![CDATA[';
+      Text007_G@5079208 : TextConst 'DEU=]]>;ENU=]]>;ESP=]]>;FRA=]]>;ITA=]]>;DES=]]>;DEA=]]>';
+      Text008_G@5079218 : TextConst 'DEU=><;ENU=><;ESP=><;FRA=><;ITA=><;DES=><;DEA=><';
+      Text100_G@5079209 : TextConst 'DEU=Es wurde kein XML-Dokument geladen.;ENU=Xml-document was not loaded.;ESP=No era un documento XML cargado.;FRA=Ce ne fut pas un document XML chargé.;ITA=Non era un documento XML caricato.;DES=Es wurde kein XML-Dokument geladen.;DEA=Es wurde kein XML-Dokument geladen.';
+      Text101_G@5079217 : TextConst 'DEU="Ungültige XML-Struktur: ";ENU="Invalid xml-structure: ";ESP=estructura XML válido:;FRA=Structure XML non valide:;ITA=struttura XML non valido:;DES="Ungültige XML-Struktur: ";DEA="Ungültige XML-Struktur: "';
+      Text102_G@5079216 : TextConst 'DEU=Es wurde kein Wurzelknoten gefunden.;ENU=Could not find rootnode.;ESP=No se encuentra un nodo raíz.;FRA=Impossible de trouver un noud racine.;ITA=Impossibile trovare un nodo principale.;DES=Es wurde kein Wurzelknoten gefunden.;DEA=Es wurde kein Wurzelknoten gefunden.';
+      Text103_G@5079215 : TextConst 'DEU=Falsche Iterator-Position. Iterator muss auf %1-Tag zeigen.;ENU=Wrong iterator position. Expected iterator on %1-tag.;ESP=iterador de posición equivocada.;FRA=Mauvaise position iterator.;ITA=posizione dell''iteratore sbagliata.;DES=Falsche Iterator-Position. Iterator muss auf %1-Tag zeigen.;DEA=Falsche Iterator-Position. Iterator muss auf %1-Tag zeigen.';
+      Text104_G@5079214 : TextConst 'DEU=%1-Endtag nicht gefunden.;ENU=Could not find closing %1-tag.;ESP=% Etiqueta 1 de cierre no se encuentra.;FRA=%1 étiquette de fermeture non trouvé.;ITA=% Tag 1-chiusura non trovata.;DES=%1-Endtag nicht gefunden.;DEA=%1-Endtag nicht gefunden.';
+      Text105_G@5079213 : TextConst 'DEU=Ende für Daten-Iterator wurde nicht gefunden.;ENU=Could not find the end for the data-iterator.;ESP=No se ha encontrado por fin iterador de datos.;FRA=Fin de iterator de données n''a pas été trouvé.;ITA=Fine per iteratore di dati non è stata trovata.;DES=Ende für Daten-Iterator wurde nicht gefunden.;DEA=Ende für Daten-Iterator wurde nicht gefunden.';
+      Text106_G@5079212 : TextConst 'DEU=Ende des Datenwerts konnte nicht gefunden werden.;ENU=Could not find the end of the datavalue.;ESP=El final del valor de los datos no se pudo encontrar.;FRA=La fin de la valeur de données n''a pas pu être trouvé.;ITA=La fine del valore dei dati non è stata trovata.;DES=Ende des Datenwerts konnte nicht gefunden werden.;DEA=Ende des Datenwerts konnte nicht gefunden werden.';
+      Text107_G@5079211 : TextConst 'DEU=Start des Datenwerts konnte nicht gefunden werden.;ENU=Could not find the start of the datavalue.;ESP=Inicio del valor de los datos no se pudo encontrar.;FRA=Début de la valeur de données n''a pas pu être trouvé.;ITA=Inizio del valore dei dati non è stata trovata.;DES=Start des Datenwerts konnte nicht gefunden werden.;DEA=Start des Datenwerts konnte nicht gefunden werden.';
+      Text108_G@5079210 : TextConst 'DEU=Der Wert ''%1'' kann nicht in ''%2'' konvertiert werden.;ENU=Cannot convert ''%1'' to ''%2''.;ESP=El valor '' %1'' no se puede convertir a %2.;FRA=La valeur « %1 » ne peut pas être converti en %2.;ITA=Il valore '' %1'' non può essere convertita in %2.;DES=Der Wert ''%1'' kann nicht in ''%2'' konvertiert werden.;DEA=Der Wert ''%1'' kann nicht in ''%2'' konvertiert werden.';
+
+    PROCEDURE StartXmlDocument@5079201();
+    BEGIN
+      // @StartXmlDocument()
+      XmlDocument_G := STRSUBSTNO('<%1>',Text001_G);
+    END;
+
+    PROCEDURE AppendXmlElement@5079203(Value_P@5079200 : Text;Type_P@5079201 : Text;Properties_P@5079202 : Text);
+    VAR
+      PropertiesTag_L@5079203 : Text;
+    BEGIN
+      // @AppendXmlElement
+      // <Properties> ist optional, <Value> wird immer gesetzt
+      IF Properties_P <> '' THEN
+        PropertiesTag_L := STRSUBSTNO('<%1>%3%2%4</%1>',Text004_G,EncodeCDataInXmlValue(Properties_P),Text006_G,Text007_G);
+      XmlDocument_G += STRSUBSTNO('<%1 %2="%3">%4<%5>%7%6%8</%5></%1>',Text002_G,Text003_G,Type_P,PropertiesTag_L,Text005_G,EncodeCDataInXmlValue(Value_P),Text006_G,Text007_G);
+    END;
+
+    PROCEDURE CloseXmlDocument@5079202() : Text;
+    BEGIN
+      // @CloseXmlDocument()
+      EXIT(XmlDocument_G + STRSUBSTNO('</%1>',Text001_G));
+    END;
+
+    PROCEDURE CreateIterator@5079204(Xml_P@5079200 : Text);
+    VAR
+      RootTag_L@5079202 : Text;
+      Position_L@5079201 : Integer;
+    BEGIN
+      // @CreateIterator()
+
+      IF Xml_P = '' THEN BEGIN
+        Iterator_G := '';
+        EXIT;
+      END;
+
+      RootTag_L := STRSUBSTNO('<%1>',Text001_G);
+      Position_L := STRPOS(Xml_P,RootTag_L);
+      IF Position_L = 0 THEN
+        ERROR(Text101_G + Text102_G);
+      Iterator_G := COPYSTR(Xml_P,Position_L + STRLEN(RootTag_L));
+    END;
+
+    PROCEDURE MoveIterator@5079205(VAR Value_P@5079200 : Text;VAR Type_P@5079201 : Text;VAR Properties_P@5079202 : Text) : Boolean;
+    VAR
+      ChildXml_L@5079203 : Text;
+    BEGIN
+      // @MoveIterator()
+      IF MoveIteratorToNextElement(ChildXml_L,Type_P) THEN BEGIN
+        Properties_P := GetChildValue(ChildXml_L,Text004_G);
+        Value_P := GetChildValue(ChildXml_L,Text005_G);
+        EXIT(TRUE);
+      END;
+    END;
+
+    LOCAL PROCEDURE MoveIteratorToNextElement@5079224(VAR ChildXml_P@5079203 : Text;VAR Type_P@5079202 : Text) : Boolean;
+    VAR
+      DataTagPrefix_L@5079205 : Text;
+      ChildDataEnd_L@5079204 : Text;
+      Position_L@5079200 : Integer;
+      Position2_L@5079201 : Integer;
+      ChildDataStartPosition_L@5079206 : Integer;
+      ChildDataEndPosition_L@5079207 : Integer;
+    BEGIN
+      // @MoveIteratorToNextElement()
+      Position_L := STRPOS(Iterator_G,'<');
+      Position2_L := STRPOS(Iterator_G,'</');
+      IF (Position_L > 0) AND (Position2_L > Position_L) THEN BEGIN
+        Iterator_G := DELSTR(Iterator_G,1,Position_L);
+        Position_L := STRPOS(Iterator_G,Text002_G);
+        IF Position_L <> 1 THEN
+          ERROR(Text101_G + Text103_G,Text002_G);
+
+        IF NOT ReadNextAttributeValue(Iterator_G,Text003_G,Type_P) THEN
+          EXIT(FALSE);
+
+        Position_L := STRPOS(Iterator_G,Text008_G);
+        Position2_L := STRPOS(Iterator_G,STRSUBSTNO('</%1',Text002_G));
+
+        IF Position2_L = 0 THEN
+          ERROR(Text101_G + Text104_G,Text002_G);
+
+        IF Position_L < Position2_L THEN BEGIN
+          ChildDataEnd_L := STRSUBSTNO('%1</%2></%3',Text007_G,Text005_G,Text002_G);
+          Position2_L := STRPOS(Iterator_G,ChildDataEnd_L);
+          IF Position2_L = 0 THEN
+            ERROR(Text101_G + Text105_G);
+
+          ChildDataStartPosition_L := Position_L;
+          ChildDataEndPosition_L := Position2_L + STRLEN(ChildDataEnd_L);
+          ChildXml_P := COPYSTR(Iterator_G,ChildDataStartPosition_L,ChildDataEndPosition_L - ChildDataStartPosition_L);
+          IF ChildXml_P <> '' THEN BEGIN
+            Iterator_G := DELSTR(Iterator_G,1,ChildDataStartPosition_L + STRLEN(ChildXml_P));
+            EXIT(TRUE);
+          END;
+        END;
+      END;
+    END;
+
+    LOCAL PROCEDURE GetChildValue@5079239(ChildXml_P@5079200 : Text;ChildTag_P@5079201 : Text) : Text;
+    VAR
+      Utility_LC@5079206 : Codeunit 5053330;
+      ValueStartTag_L@5079205 : Text;
+      ChildValue_L@5079204 : Text;
+      TagStartPosition_L@5079203 : Integer;
+      TagEndPosition_L@5079202 : Integer;
+    BEGIN
+      // @GetChildValue()
+      ValueStartTag_L := STRSUBSTNO('<%1>%2',ChildTag_P,Text006_G);
+
+      TagStartPosition_L := STRPOS(ChildXml_P,ValueStartTag_L);
+      TagEndPosition_L := Utility_LC.StrLastPos(ChildXml_P,STRSUBSTNO('%1</%2>',Text007_G,ChildTag_P));
+
+      IF TagEndPosition_L > TagStartPosition_L THEN BEGIN
+        TagStartPosition_L += STRLEN(ValueStartTag_L);
+
+        ChildValue_L := COPYSTR(ChildXml_P,TagStartPosition_L,TagEndPosition_L - TagStartPosition_L);
+        EXIT(DecodeCDataInXmlValue(ChildValue_L));
+      END;
+
+      EXIT('');
+    END;
+
+    LOCAL PROCEDURE ReadNextAttributeValue@1117300127(XmlFragment_P@1117300004 : Text;AttributeName_P@1117300000 : Text;VAR AttributeValue_P@1117300001 : Text) : Boolean;
+    VAR
+      Position_L@1117300002 : Integer;
+      AttributeStart_L@1117300005 : Text;
+      Text_L@1117300006 : Text;
+    BEGIN
+      // @ReadNextAttributeValue()
+      AttributeStart_L := STRSUBSTNO('%1="',AttributeName_P);
+      Position_L := STRPOS(XmlFragment_P,AttributeStart_L);
+      IF Position_L = 0 THEN
+        EXIT(FALSE);
+
+      Text_L := DELSTR(XmlFragment_P,1,Position_L + STRLEN(AttributeStart_L) - 1);
+      Position_L := STRPOS(Text_L,'"');
+      IF Position_L = 0 THEN
+        EXIT(FALSE);
+
+      AttributeValue_P := COPYSTR(Text_L,1,Position_L - 1);
+      EXIT(TRUE);
+    END;
+
+    LOCAL PROCEDURE EncodeCDataInXmlValue@1117300022(XmlValue_P@1117300000 : Text) : Text;
+    VAR
+      Utility_LC@5079200 : Codeunit 5053330;
+      CurrentText_L@1117300005 : Text;
+      CDataEncodeString_L@1117300007 : Text;
+      CDataStartLength_L@1117300002 : Integer;
+      CDataEndLength_L@1117300003 : Integer;
+      Position_L@1117300001 : Integer;
+      LastPosition_L@1117300004 : Integer;
+    BEGIN
+      // @EncodeCDATAInXmlValue()
+      CDataEncodeString_L := INSSTR(Text007_G,Text007_G + Text006_G,STRLEN(Text007_G));
+      Utility_LC.StrReplaceAll(XmlValue_P,Text007_G,CDataEncodeString_L);
+      EXIT(XmlValue_P);
+    END;
+
+    LOCAL PROCEDURE DecodeCDataInXmlValue@1117300031(XmlValue_P@1117300000 : Text) : Text;
+    VAR
+      Utility_LC@5079200 : Codeunit 5053330;
+      CurrentText_L@1117300005 : Text;
+      CDataEncodeString_L@1117300001 : Text;
+      CDataEncodeStringLength_L@1117300003 : Integer;
+      Position_L@1117300002 : Integer;
+      LastPosition_L@1117300004 : Integer;
+    BEGIN
+      // @DecodeCDATAInXmlValue()
+      CDataEncodeString_L := Text007_G + Text006_G;
+      Utility_LC.StrRemoveAll(XmlValue_P,CDataEncodeString_L);
+      EXIT(XmlValue_P);
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

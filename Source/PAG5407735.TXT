@@ -1,0 +1,265 @@
+﻿OBJECT Page 5407735 Advice Imp.Informations Buffer
+{
+  OBJECT-PROPERTIES
+  {
+    Date=21.08.16;
+    Time=12:00:00;
+    Version List=FN9.03;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Erwartete Wareneingänge;
+               ENU=Advice Import Informations];
+    InsertAllowed=No;
+    DeleteAllowed=No;
+    ModifyAllowed=No;
+    SourceTable=Table5407681;
+    SourceTableView=SORTING(Expected Receipt Date);
+    PageType=Worksheet;
+    SourceTableTemporary=Yes;
+    OnAfterGetRecord=BEGIN
+                       IF "Expected Receipt Date" < CALCDATE(Text001_G,WORKDATE) THEN
+                         DateStyleExpr_G := 'Attention'
+                       ELSE
+                         DateStyleExpr_G := 'Favorable'
+                     END;
+
+    ActionList=ACTIONS
+    {
+      { 63018   ;0   ;ActionContainer;
+                      ActionContainerType=ActionItems }
+      { 63017   ;1   ;ActionGroup;
+                      CaptionML=[DEU=F&unktion;
+                                 ENU=F&unctions] }
+      { 63016   ;2   ;Action    ;
+                      CaptionML=[DEU=Wareneingang erstellen;
+                                 ENU=Create Whs. Receipt];
+                      Promoted=Yes;
+                      Image=CreateWhseLoc;
+                      PromotedCategory=Process;
+                      OnAction=VAR
+                                 PurchaseHeader_LT@63001 : Record 38;
+                                 AdviceHeader_LT@63002 : Record 5079418;
+                                 FNPurchaseMgt_LC@5079200 : Codeunit 5407684;
+                               BEGIN
+
+                                 CASE "Source Type" OF
+                                   DATABASE::"Purchase Header":
+                                     BEGIN
+                                       PurchaseHeader_LT.GET(PurchaseHeader_LT."Document Type" :: Order,"Source No.");
+                                       CLEAR(FNPurchaseMgt_LC);
+                                       FNPurchaseMgt_LC.CreateWhsReceiptFromPurchOrder(PurchaseHeader_LT,TRUE);
+
+                                     END;
+
+                                   DATABASE::"Advice Header":
+                                     BEGIN
+                                       AdviceHeader_LT.GET("Source No.");
+                                       CLEAR(FNPurchaseMgt_LC);
+                                       FNPurchaseMgt_LC.CreateWhsReceiptFromAdviceOrder(AdviceHeader_LT,TRUE);
+                                     END;
+
+                                 END;
+                               END;
+                                }
+      { 5079231 ;2   ;Action    ;
+                      Name=Physical Whse. Receipt;
+                      CaptionML=[DEU=Neu berechnen;
+                                 ENU=Physical Whse. Receipt];
+                      Image=Calculate;
+                      PromotedCategory=Process;
+                      OnAction=VAR
+                                 AdviceInformationBufferMDE_LTT@5079200 : TEMPORARY Record 5407681;
+                               BEGIN
+                                 CreateAndShowBufferForPurchaseOrdersAndAdvicesReturn(Rec,TRUE);
+                               END;
+                                }
+      { 66019   ;    ;ActionContainer;
+                      ActionContainerType=RelatedInformation }
+      { 66020   ;1   ;Action    ;
+                      CaptionML=[DEU=Beleg öffnen;
+                                 ENU=Open Document];
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=View;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 OpenDocument;
+                               END;
+                                }
+    }
+  }
+  CONTROLS
+  {
+    { 66000;0  ;Container ;
+                ContainerType=ContentArea }
+
+    { 66001;1  ;Group     ;
+                Name=Group;
+                Editable=false;
+                IndentationColumnName=Identation;
+                ShowAsTree=Yes;
+                GroupType=Repeater;
+                FreezeColumnID=Quantity }
+
+    { 5079220;2;Field     ;
+                SourceExpr=Identation;
+                Visible=false }
+
+    { 66016;2  ;Field     ;
+                SourceExpr="Source Type";
+                Visible=false;
+                Style=Strong;
+                StyleExpr=TRUE }
+
+    { 5079222;2;Field     ;
+                SourceExpr="Source Type Description Int.";
+                Visible=false;
+                Style=Strong;
+                StyleExpr=TRUE }
+
+    { 5079230;2;Field     ;
+                SourceExpr="Source Type Description";
+                Style=Strong;
+                StyleExpr=TRUE }
+
+    { 66017;2  ;Field     ;
+                SourceExpr="Source No.";
+                Style=Strong;
+                StyleExpr=TRUE }
+
+    { 63031;2  ;Field     ;
+                SourceExpr="Order No. (First)";
+                Style=Strong;
+                StyleExpr=TRUE }
+
+    { 5079221;2;Field     ;
+                SourceExpr="Buy-from Vendor No.";
+                Style=Strong;
+                StyleExpr=TRUE }
+
+    { 66002;2  ;Field     ;
+                SourceExpr="Buy-from Vendor Name" }
+
+    { 5079229;2;Field     ;
+                SourceExpr="Est. Time of Departure ETD";
+                StyleExpr=DateStyleExpr_G }
+
+    { 5079202;2;Field     ;
+                SourceExpr="Estimated Time of Arrival ETA";
+                StyleExpr=DateStyleExpr_G }
+
+    { 5079228;2;Field     ;
+                SourceExpr="Expected Receipt Date";
+                StyleExpr=DateStyleExpr_G }
+
+    { 5079223;2;Field     ;
+                SourceExpr=Quantity;
+                StyleExpr=DateStyleExpr_G }
+
+    { 5079227;2;Field     ;
+                SourceExpr="Location Code" }
+
+    { 5079226;2;Field     ;
+                SourceExpr="Location Name" }
+
+    { 5079225;2;Field     ;
+                SourceExpr="Target Location Code" }
+
+    { 5079224;2;Field     ;
+                SourceExpr="Target Location Name" }
+
+    { 5079215;2;Field     ;
+                SourceExpr="Item No." }
+
+    { 5079216;2;Field     ;
+                SourceExpr="Item No. 2" }
+
+    { 5079217;2;Field     ;
+                SourceExpr="Item Description" }
+
+    { 5079218;2;Field     ;
+                SourceExpr=Colour }
+
+    { 5079219;2;Field     ;
+                SourceExpr="Colour Description" }
+
+    { 63038;2  ;Field     ;
+                SourceExpr="Transport Method" }
+
+    { 5079205;2;Field     ;
+                SourceExpr="Transport Method Desc." }
+
+    { 63039;2  ;Field     ;
+                SourceExpr="Shipping Agent Code" }
+
+    { 5079214;2;Field     ;
+                SourceExpr="Shipping Agent Description" }
+
+    { 63025;2  ;Field     ;
+                SourceExpr="Buy-from Country/Region Code" }
+
+    { 63027;2  ;Field     ;
+                SourceExpr="Purchaser Code" }
+
+    { 63024;2  ;Field     ;
+                SourceExpr="Purchaser Name" }
+
+    { 5079200;2;Field     ;
+                SourceExpr="Order Type (variable)" }
+
+    { 5079201;2;Field     ;
+                SourceExpr="Transport Reference" }
+
+    { 5079203;2;Field     ;
+                SourceExpr="Port of Departure" }
+
+    { 5079204;2;Field     ;
+                SourceExpr="Port of Arrival" }
+
+    { 5079206;2;Field     ;
+                SourceExpr="Bill of Lading No." }
+
+    { 5079207;2;Field     ;
+                SourceExpr="Container No." }
+
+    { 5079208;2;Field     ;
+                SourceExpr="No. of Boxes" }
+
+    { 5079209;2;Field     ;
+                SourceExpr="Type of shipment" }
+
+    { 5079210;2;Field     ;
+                SourceExpr="Unit Volume" }
+
+    { 5079211;2;Field     ;
+                SourceExpr=Weight }
+
+    { 5079212;2;Field     ;
+                SourceExpr="Customs Registration No." }
+
+    { 5079213;2;Field     ;
+                SourceExpr="Container Type" }
+
+  }
+  CODE
+  {
+    VAR
+      DateStyleExpr_G@5079200 : Text;
+      Text001_G@5079201 : TextConst 'DEU=-5T;ENU=-5d';
+
+    PROCEDURE SetRecords@66000(VAR AdviceInformationBuffer_PTT@66000 : TEMPORARY Record 5407681);
+    BEGIN
+      IF AdviceInformationBuffer_PTT.FINDSET THEN BEGIN
+        REPEAT
+          Rec := AdviceInformationBuffer_PTT;
+          INSERT;
+        UNTIL AdviceInformationBuffer_PTT.NEXT = 0;
+      END;
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

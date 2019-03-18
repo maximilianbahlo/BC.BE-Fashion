@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=30.10.16;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW110.00,FN8.02,IC;
   }
   PROPERTIES
   {
@@ -39,7 +39,10 @@
     VAR
       SalesSetup@1001 : Record 311;
       SalesPostViaJobQueue@1000 : Codeunit 88;
+      ReleaseSalesDocument_LC@5079200 : Codeunit 414;
     BEGIN
+      ReleaseSalesDocument_LC.CheckICDoc_FN(SalesHeader);  // Fashion IC
+
       WITH SalesHeader DO BEGIN
         CASE "Document Type" OF
           "Document Type"::Order:
@@ -52,6 +55,8 @@
             END;
           "Document Type"::"Return Order":
             BEGIN
+              TESTFIELD("IC Source Company",'');  // Fashion IC
+
               Selection := STRMENU(Text002,3);
               IF Selection = 0 THEN
                 EXIT;
@@ -112,6 +117,8 @@
     VAR
       ReturnRcptHeader@1000 : Record 6660;
     BEGIN
+      COMMIT;  // Fashion BEDAV TK 16.10.2016 Ticket 559
+
       ReturnRcptHeader."No." := SalesHeader."Last Return Receipt No.";
       IF ReturnRcptHeader.FIND THEN;
       ReturnRcptHeader.SETRECFILTER;
@@ -126,6 +133,7 @@
     VAR
       SalesInvHeader@1003 : Record 112;
     BEGIN
+      COMMIT;  // Fashion BEDAV TK 16.10.2016 Ticket 559
       IF SalesHeader."Last Posting No." = '' THEN
         SalesInvHeader."No." := SalesHeader."No."
       ELSE
@@ -143,6 +151,7 @@
     VAR
       SalesShptHeader@1001 : Record 110;
     BEGIN
+      COMMIT;  // Fashion BEDAV TK 16.10.2016 Ticket 559
       SalesShptHeader."No." := SalesHeader."Last Shipping No.";
       IF SalesShptHeader.FIND THEN;
       SalesShptHeader.SETRECFILTER;
@@ -157,6 +166,7 @@
     VAR
       SalesCrMemoHeader@1003 : Record 114;
     BEGIN
+      COMMIT;  // Fashion BEDAV TK 16.10.2016 Ticket 559
       IF SalesHeader."Last Posting No." = '' THEN
         SalesCrMemoHeader."No." := SalesHeader."No."
       ELSE
@@ -171,6 +181,10 @@
     END;
 
     BEGIN
+    {
+      Fashion IC
+      BEDAV TK 16.10.2016 Ticket 559
+    }
     END.
   }
 }

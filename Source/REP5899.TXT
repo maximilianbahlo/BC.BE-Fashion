@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=28.05.17;
+    Date=31.05.17;
     Time=12:00:00;
-    Version List=NAVW110.00.00.16996;
+    Version List=NAVW110.00.00.16996,FN7.04;
   }
   PROPERTIES
   {
@@ -512,7 +512,10 @@
         VALIDATE("Document No.",NextDocNo);
         VALIDATE("Item No.",ItemNo2);
         "Reason Code" := ItemJnlBatch."Reason Code";
-        "Variant Code" := VariantCode2;
+        // FN BSF 27.01.2015 ...
+        // statt: "Variant Code" := VariantCode2;
+        VALIDATE("Variant Code",VariantCode2);
+        // ... FN BSF 27.01.2015
         "Location Code" := LocationCode2;
         "Source Code" := SourceCodeSetup."Revaluation Journal";
         VALIDATE("Unit Amount",0);

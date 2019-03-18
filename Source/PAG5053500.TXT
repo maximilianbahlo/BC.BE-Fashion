@@ -1,0 +1,60 @@
+﻿OBJECT Page 5053500 About Information
+{
+  OBJECT-PROPERTIES
+  {
+    Date=02.08.17;
+    Time=12:00:00;
+    Version List=BE.POS 10.00 SIL;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Versionsinformation;
+               ENU=About Information;
+               ESP=información de la versión;
+               FRA=informations sur la version;
+               ITA=informazioni sulla versione;
+               DES=Versionsinformation;
+               DEA=Versionsinformation];
+    PageType=Document;
+  }
+  CONTROLS
+  {
+    { 1117300000;;Container;
+                ContainerType=ContentArea }
+
+    { 1117300001;1;Field  ;
+                CaptionML=[DEU=BEDAV Point of Sale 7.00;
+                           ENU=BEDAV Point of Sale 7.00;
+                           ESP=BEDAV Point of Sale 7.00;
+                           FRA=BEDAV Point of Sale 7.00;
+                           ITA=BEDAV Point of Sale 7.00;
+                           DES=BEDAV Point of Sale 7.00;
+                           DEA=BEDAV Point of Sale 7.00] }
+
+    { 1117300002;1;Field  ;
+                CaptionML=[DEU=für;
+                           ENU=for;
+                           ESP=para;
+                           FRA=pour;
+                           ITA=per;
+                           DES=für;
+                           DEA=für] }
+
+    { 1117300003;1;Field  ;
+                CaptionML=[DEU=Microsoft Dynamics NAV 2013;
+                           ENU=Microsoft Dynamics NAV 2013;
+                           ESP=Microsoft Dynamics NAV 2013;
+                           FRA=Microsoft Dynamics NAV 2013;
+                           ITA=Microsoft Dynamics NAV 2013;
+                           DES=Microsoft Dynamics NAV 2013;
+                           DEA=Microsoft Dynamics NAV 2013] }
+
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+}
+

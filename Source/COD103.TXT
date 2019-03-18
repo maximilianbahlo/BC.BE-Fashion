@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=09.09.14;
+    Date=24.11.16;
     Time=12:00:00;
-    Version List=NAVW18.00;
+    Version List=NAVW18.00,OPP10.00,INS;
   }
   PROPERTIES
   {
@@ -16,8 +16,29 @@
             CustLedgEntry.LOCKTABLE;
             CustLedgEntry.FIND;
             CustLedgEntry."On Hold" := "On Hold";
+            // gbedv EA -------------------------------------------------- BEGIN
+            CustLedgEntry."Reopen-to ID" := "Reopen-to ID";
+            // gbedv EA -------------------------------------------------- END
+            // gbedv VAL ------------------------------------------------- BEGIN
+            CustLedgEntry.Description := Description;
+            // gbedv VAL ------------------------------------------------- END
+            // gbedv INS ------------------------------------------------- BEGIN
+            CustLedgEntry."Installment Show Control" := "Installment Show Control";
+            // gbedv INS ------------------------------------------------- END
             IF CustLedgEntry.Open THEN BEGIN
               CustLedgEntry."Due Date" := "Due Date";
+              // gbedv VAL ------------------------------------------------- BEGIN
+              IF OPPLicenseInfo.IsVaL THEN BEGIN
+                VALSetup.GET;
+                IF VALSetup."Cust. Ext. Doc. No. Changeable" THEN
+                  CustLedgEntry."External Document No." := "External Document No.";
+              END;
+              // gbedv VAL ------------------------------------------------- END
+              // gbedv PMT ------------------------------------------------- BEGIN
+              CustLedgEntry."Payment Method Code" := "Payment Method Code";
+              CustLedgEntry."Recipient Bank Account" := "Recipient Bank Account";
+              CustLedgEntry."Mandate ID" := "Mandate ID";
+              // gbedv PMT ------------------------------------------------- END
               DtldCustLedgEntry.SETCURRENTKEY("Cust. Ledger Entry No.");
               DtldCustLedgEntry.SETRANGE("Cust. Ledger Entry No.",CustLedgEntry."Entry No.");
               DtldCustLedgEntry.MODIFYALL("Initial Entry Due Date","Due Date");
@@ -46,8 +67,23 @@
     VAR
       CustLedgEntry@1000 : Record 21;
       DtldCustLedgEntry@1001 : Record 379;
+      "+++OPplus+++"@5157803 : Integer;
+      VALSetup@5157802 : Record 5157863;
+      OPPLicenseInfo@5157804 : Codeunit 5158000;
 
     BEGIN
+    {
+      -----------------------------------------------------
+      (c) gbedv, OPplus, All rights reserved
+
+      No.  Date       changed
+      -----------------------------------------------------
+      VAL  01.11.08   Views and Lists
+      PMT  01.11.08   OPplus Payment
+      EA   29.04.10   Extended Application
+      INS  24.11.16   OPplus Installments
+      -----------------------------------------------------
+    }
     END.
   }
 }

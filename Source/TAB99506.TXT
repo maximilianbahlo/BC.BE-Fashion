@@ -1,0 +1,51 @@
+﻿OBJECT Table 99506 User Profile Line
+{
+  OBJECT-PROPERTIES
+  {
+    Date=06.01.12;
+    Time=15:34:03;
+    Version List=BenchMark1.00;
+  }
+  PROPERTIES
+  {
+    LookupPageID=Page99516;
+    DrillDownPageID=Page99516;
+  }
+  FIELDS
+  {
+    { 1   ;   ;User Profile No.    ;Code20        ;TableRelation="User Profile";
+                                                   CaptionML=ENU=User Profile No.;
+                                                   NotBlank=Yes }
+    { 2   ;   ;Priority            ;Integer       ;CaptionML=ENU=Priority;
+                                                   NotBlank=Yes }
+    { 3   ;   ;Job Profile No.     ;Integer       ;TableRelation="Job Profile" WHERE (Show Profile=CONST(Yes));
+                                                   OnValidate=BEGIN
+                                                                CALCFIELDS(Description);
+                                                              END;
+
+                                                   CaptionML=ENU=Job Profile No. }
+    { 4   ;   ;Description         ;Text50        ;FieldClass=FlowField;
+                                                   CalcFormula=Lookup("Job Profile".Description WHERE (No.=FIELD(Job Profile No.)));
+                                                   CaptionML=ENU=Description;
+                                                   Editable=No }
+    { 10  ;   ;Number of Repetitions;Integer      ;InitValue=1;
+                                                   CaptionML=ENU=Number of Repetitions;
+                                                   MinValue=1 }
+    { 11  ;   ;Entry Delay (msec)  ;Integer       ;CaptionML=ENU=Entry Delay (msec) }
+    { 12  ;   ;Next Activity Delay (msec);Integer ;CaptionML=ENU=Next Activity Delay (msec) }
+  }
+  KEYS
+  {
+    {    ;User Profile No.,Priority               ;Clustered=Yes }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+}
+

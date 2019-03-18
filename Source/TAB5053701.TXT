@@ -1,0 +1,378 @@
+﻿OBJECT Table 5053701 POS Web Style
+{
+  OBJECT-PROPERTIES
+  {
+    Date=17.08.17;
+    Time=09:37:30;
+    Version List=BE.POS 10.00 SIL,WC;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Web Style;
+               ENU=Web Style;
+               ESP=Web Style;
+               FRA=Web Style;
+               ITA=Web Style;
+               DES=Web Style;
+               DEA=Web Style];
+    LookupPageID=Page5053611;
+    DrillDownPageID=Page5053611;
+  }
+  FIELDS
+  {
+    { 1   ;   ;Template            ;Code20        ;CaptionML=[DEU=Vorlage;
+                                                              ENU=Template;
+                                                              ESP=sumisión;
+                                                              FRA=soumission;
+                                                              ITA=presentazione;
+                                                              DES=Vorlage;
+                                                              DEA=Vorlage] }
+    { 10  ;   ;Background Color    ;Text50        ;TableRelation="POS Color".Code;
+                                                   ValidateTableRelation=No;
+                                                   TestTableRelation=No;
+                                                   CaptionML=[DEU=Hintergrundfarbe;
+                                                              ENU=Background color;
+                                                              ESP=color de fondo;
+                                                              FRA=Couleur de fond;
+                                                              ITA=colore di sfondo;
+                                                              DES=Hintergrundfarbe;
+                                                              DEA=Hintergrundfarbe] }
+    { 11  ;   ;Background Image    ;BLOB          ;CaptionML=[DEU=Hintergrundbild;
+                                                              ENU=Background color;
+                                                              ESP=imagen de fondo;
+                                                              FRA=Image de fond;
+                                                              ITA=immagine di sfondo;
+                                                              DES=Hintergrundbild;
+                                                              DEA=Hintergrundbild] }
+    { 20  ;   ;Receipt Frame Font  ;Code50        ;InitValue=SEGOE UI;
+                                                   TableRelation="POS Font".Code;
+                                                   ValidateTableRelation=No;
+                                                   TestTableRelation=No;
+                                                   CaptionML=[DEU=Bonrolle Schriftart;
+                                                              ENU=Receipt roll font;
+                                                              ESP=fuente Bonrolle;
+                                                              FRA=police Bonrolle;
+                                                              ITA=carattere Bonrolle;
+                                                              DES=Bonrolle Schriftart;
+                                                              DEA=Bonrolle Schriftart] }
+    { 21  ;   ;Receipt Frame Font Color;Text50    ;InitValue=Black;
+                                                   TableRelation="POS Color".Code;
+                                                   ValidateTableRelation=No;
+                                                   TestTableRelation=No;
+                                                   CaptionML=[DEU=Bonrolle Schriftfarbe;
+                                                              ENU=Receipt frame font color;
+                                                              ESP=Bonrolle color de fuente;
+                                                              FRA=couleur de police Bonrolle;
+                                                              ITA=Bonrolle colore del carattere;
+                                                              DES=Bonrolle Schriftfarbe;
+                                                              DEA=Bonrolle Schriftfarbe] }
+    { 22  ;   ;Receipt Frame Back Color;Text50    ;InitValue=Transparent;
+                                                   TableRelation="POS Color".Code;
+                                                   ValidateTableRelation=No;
+                                                   TestTableRelation=No;
+                                                   CaptionML=[DEU=Bonrolle Hintergrundfarbe;
+                                                              ENU=Receipt frame back color;
+                                                              ESP=Bonrolle color de fondo;
+                                                              FRA=couleur de fond Bonrolle;
+                                                              ITA=colore di sfondo Bonrolle;
+                                                              DES=Bonrolle Hintergrundfarbe;
+                                                              DEA=Bonrolle Hintergrundfarbe] }
+    { 23  ;   ;Receipt Frame Font Size;Option     ;InitValue=3;
+                                                   CaptionML=[DEU=Bonrolle Schriftgröße;
+                                                              ENU=Receipt frame font size;
+                                                              ESP=Bonrolle tamaño de la fuente;
+                                                              FRA=taille de la police Bonrolle;
+                                                              ITA=Bonrolle dimensione del carattere;
+                                                              DES=Bonrolle Schriftgröße;
+                                                              DEA=Bonrolle Schriftgröße];
+                                                   OptionCaptionML=[DEU=50%,75%,100%,125%,150%,175%,200%,225%,250%,275%,300%;
+                                                                    ENU=50%,75%,100%,125%,150%,175%,200%,225%,250%,275%,300%;
+                                                                    ESP=50%,75%,100%,125%,150%,175%,200%,225%,250%,275%,300%;
+                                                                    FRA=50%,75%,100%,125%,150%,175%,200%,225%,250%,275%,300%;
+                                                                    ITA=50%,75%,100%,125%,150%,175%,200%,225%,250%,275%,300%;
+                                                                    DES=50%,75%,100%,125%,150%,175%,200%,225%,250%,275%,300%;
+                                                                    DEA=50%,75%,100%,125%,150%,175%,200%,225%,250%,275%,300%];
+                                                   OptionString=1,2,3,4,5,6,7,8,9,10,11 }
+    { 30  ;   ;Function Frame Font ;Code50        ;InitValue=SEGOE UI;
+                                                   TableRelation="POS Font".Code;
+                                                   ValidateTableRelation=No;
+                                                   TestTableRelation=No;
+                                                   CaptionML=[DEU=Funktionstasten Schriftart;
+                                                              ENU=Function frame font;
+                                                              ESP=Teclas de función de la fuente;
+                                                              FRA=Fonction police Touches;
+                                                              ITA=carattere Tasti funzione;
+                                                              DES=Funktionstasten Schriftart;
+                                                              DEA=Funktionstasten Schriftart] }
+    { 31  ;   ;Function Frame Font Color;Text50   ;InitValue=Black;
+                                                   TableRelation="POS Color".Code;
+                                                   ValidateTableRelation=No;
+                                                   TestTableRelation=No;
+                                                   CaptionML=[DEU=Funktionstasten Schriftfarbe;
+                                                              ENU=Function frame font color;
+                                                              ESP=Las teclas de función del color de la fuente;
+                                                              FRA=Touches de fonction de couleur police;
+                                                              ITA=Tasti funzione font color;
+                                                              DES=Funktionstasten Schriftfarbe;
+                                                              DEA=Funktionstasten Schriftfarbe] }
+    { 32  ;   ;Function Frame Back Color;Text50   ;InitValue=Transparent;
+                                                   TableRelation="POS Color".Code;
+                                                   ValidateTableRelation=No;
+                                                   TestTableRelation=No;
+                                                   CaptionML=[DEU=Funktionstasten Hintergrundfarbe;
+                                                              ENU=Function frame back color;
+                                                              ESP=Las teclas de función del color de fondo;
+                                                              FRA=Touches de fonction de couleur d'arrière-plan;
+                                                              ITA=Tasti funzione colore di sfondo;
+                                                              DES=Funktionstasten Hintergrundfarbe;
+                                                              DEA=Funktionstasten Hintergrundfarbe] }
+    { 33  ;   ;Function Frame Font Size;Option    ;InitValue=3;
+                                                   CaptionML=[DEU=Funktionstasten Schriftgröße;
+                                                              ENU=Function frame font size;
+                                                              ESP=Las teclas de función del tamaño de la fuente;
+                                                              FRA=Touches de fonction font size;
+                                                              ITA=Tasti funzione dimensione del carattere;
+                                                              DES=Funktionstasten Schriftgröße;
+                                                              DEA=Funktionstasten Schriftgröße];
+                                                   OptionCaptionML=[DEU=50%,75%,100%,125%,150%,175%,200%,225%,250%,275%,300%;
+                                                                    ENU=50%,75%,100%,125%,150%,175%,200%,225%,250%,275%,300%;
+                                                                    ESP=50%,75%,100%,125%,150%,175%,200%,225%,250%,275%,300%;
+                                                                    FRA=50%,75%,100%,125%,150%,175%,200%,225%,250%,275%,300%;
+                                                                    ITA=50%,75%,100%,125%,150%,175%,200%,225%,250%,275%,300%;
+                                                                    DES=50%,75%,100%,125%,150%,175%,200%,225%,250%,275%,300%;
+                                                                    DEA=50%,75%,100%,125%,150%,175%,200%,225%,250%,275%,300%];
+                                                   OptionString=1,2,3,4,5,6,7,8,9,10,11 }
+    { 40  ;   ;Input Frame Font    ;Code50        ;InitValue=SEGOE UI;
+                                                   TableRelation="POS Font".Code;
+                                                   ValidateTableRelation=No;
+                                                   TestTableRelation=No;
+                                                   CaptionML=[DEU=Eingabebereich Schriftart;
+                                                              ENU=Input Frame Font Color;
+                                                              ESP=Panel de entrada de fuente;
+                                                              FRA=Panneau de saisie de la police;
+                                                              ITA=Pannello Font Input;
+                                                              DES=Eingabebereich Schriftart;
+                                                              DEA=Eingabebereich Schriftart] }
+    { 41  ;   ;Input Frame Font Color;Text50      ;InitValue=Black;
+                                                   TableRelation="POS Color".Code;
+                                                   ValidateTableRelation=No;
+                                                   TestTableRelation=No;
+                                                   CaptionML=[DEU=Eingabebereich Schriftfarbe;
+                                                              ENU=Input frame font color;
+                                                              ESP=De entrada de la fuente de color del panel;
+                                                              FRA=couleur d'entrée de police du panneau;
+                                                              ITA=Input Panel colore del carattere;
+                                                              DES=Eingabebereich Schriftfarbe;
+                                                              DEA=Eingabebereich Schriftfarbe];
+                                                   Description=TC100035 }
+    { 42  ;   ;Input Frame Back Color;Text50      ;InitValue=Transparent;
+                                                   TableRelation="POS Color".Code;
+                                                   ValidateTableRelation=No;
+                                                   TestTableRelation=No;
+                                                   CaptionML=[DEU=Eingabebereich Hintergrundfarbe;
+                                                              ENU=Input frame back color;
+                                                              ESP=Entrada de color de fondo del panel;
+                                                              FRA=Panneau de saisie couleur de fond;
+                                                              ITA=colore di sfondo del pannello di immissione;
+                                                              DES=Eingabebereich Hintergrundfarbe;
+                                                              DEA=Eingabebereich Hintergrundfarbe];
+                                                   Description=TC100035 }
+    { 43  ;   ;Input Frame Font Size;Option       ;InitValue=11;
+                                                   CaptionML=[DEU=Eingabebereich Schriftgröße;
+                                                              ENU=Input frame font size;
+                                                              ESP=Tamaño de la fuente de entrada de gama;
+                                                              FRA=Plage d'entrée taille de la police;
+                                                              ITA=Ingresso dimensione del carattere gamma;
+                                                              DES=Eingabebereich Schriftgröße;
+                                                              DEA=Eingabebereich Schriftgröße];
+                                                   OptionCaptionML=[DEU=50%,75%,100%,125%,150%,175%,200%,225%,250%,275%,300%;
+                                                                    ENU=50%,75%,100%,125%,150%,175%,200%,225%,250%,275%,300%;
+                                                                    ESP=50%,75%,100%,125%,150%,175%,200%,225%,250%,275%,300%;
+                                                                    FRA=50%,75%,100%,125%,150%,175%,200%,225%,250%,275%,300%;
+                                                                    ITA=50%,75%,100%,125%,150%,175%,200%,225%,250%,275%,300%;
+                                                                    DES=50%,75%,100%,125%,150%,175%,200%,225%,250%,275%,300%;
+                                                                    DEA=50%,75%,100%,125%,150%,175%,200%,225%,250%,275%,300%];
+                                                   OptionString=1,2,3,4,5,6,7,8,9,10,11 }
+    { 50  ;   ;Info Frame Font     ;Code50        ;InitValue=SEGOE UI;
+                                                   TableRelation="POS Font".Code;
+                                                   ValidateTableRelation=No;
+                                                   TestTableRelation=No;
+                                                   CaptionML=[DEU=Infobereich Schriftart;
+                                                              ENU=Info frame font;
+                                                              ESP=Fuente área de notificación;
+                                                              FRA=Zone de notification de la police;
+                                                              ITA=Font Area di notifica;
+                                                              DES=Infobereich Schriftart;
+                                                              DEA=Infobereich Schriftart] }
+    { 51  ;   ;Info Frame Font Color;Text50       ;InitValue=Black;
+                                                   TableRelation="POS Color".Code;
+                                                   ValidateTableRelation=No;
+                                                   TestTableRelation=No;
+                                                   CaptionML=[DEU=Infobereich Schriftfarbe;
+                                                              ENU=Info frame font color;
+                                                              ESP=área de notificación color de fuente;
+                                                              FRA=Zone de notification couleur de la police;
+                                                              ITA=Area di notifica colore del carattere;
+                                                              DES=Infobereich Schriftfarbe;
+                                                              DEA=Infobereich Schriftfarbe];
+                                                   Description=TC100035 }
+    { 52  ;   ;Info Frame Font Size;Option        ;InitValue=3;
+                                                   CaptionML=[DEU=Infobereich Schriftgröße;
+                                                              ENU=Info frame font size;
+                                                              ESP=tamaño de la fuente ╡rea de notificación;
+                                                              FRA=Zone de notification taille de la police;
+                                                              ITA=Area di notifica dimensione del carattere;
+                                                              DES=Infobereich Schriftgröße;
+                                                              DEA=Infobereich Schriftgröße];
+                                                   OptionCaptionML=[DEU=50%,75%,100%,125%,150%,175%,200%,225%,250%,275%,300%;
+                                                                    ENU=50%,75%,100%,125%,150%,175%,200%,225%,250%,275%,300%;
+                                                                    ESP=50%,75%,100%,125%,150%,175%,200%,225%,250%,275%,300%;
+                                                                    FRA=50%,75%,100%,125%,150%,175%,200%,225%,250%,275%,300%;
+                                                                    ITA=50%,75%,100%,125%,150%,175%,200%,225%,250%,275%,300%;
+                                                                    DES=50%,75%,100%,125%,150%,175%,200%,225%,250%,275%,300%;
+                                                                    DEA=50%,75%,100%,125%,150%,175%,200%,225%,250%,275%,300%];
+                                                   OptionString=1,2,3,4,5,6,7,8,9,10,11 }
+    { 60  ;   ;Digit Frame Font    ;Code50        ;InitValue=SEGOE UI;
+                                                   TableRelation="POS Font".Code;
+                                                   ValidateTableRelation=No;
+                                                   TestTableRelation=No;
+                                                   CaptionML=[DEU=Ziffernblock Schriftart;
+                                                              ENU=Digit frame font;
+                                                              ESP=Fuente teclado numérico;
+                                                              FRA=Pavé numérique de la police;
+                                                              ITA=Font tastierino numerico;
+                                                              DES=Ziffernblock Schriftart;
+                                                              DEA=Ziffernblock Schriftart] }
+    { 61  ;   ;Digit Frame Font Color;Text50      ;InitValue=Black;
+                                                   TableRelation="POS Color".Code;
+                                                   ValidateTableRelation=No;
+                                                   TestTableRelation=No;
+                                                   CaptionML=[DEU=Ziffernblock Schriftfarbe;
+                                                              ENU=Digit frame font color;
+                                                              ESP=Teclado numérico Color de fuente;
+                                                              FRA=Pavé numérique Couleur de police;
+                                                              ITA=tastierino numerico Colore carattere;
+                                                              DES=Ziffernblock Schriftfarbe;
+                                                              DEA=Ziffernblock Schriftfarbe] }
+    { 62  ;   ;Digit Frame Back Color;Text50      ;InitValue=Transparent;
+                                                   TableRelation="POS Color".Code;
+                                                   ValidateTableRelation=No;
+                                                   TestTableRelation=No;
+                                                   CaptionML=[DEU=Ziffernblock Hintergrundfarbe;
+                                                              ENU=Digit frame back color;
+                                                              ESP=color de fondo teclado;
+                                                              FRA=couleur de fond du clavier;
+                                                              ITA=colore di sfondo della tastiera;
+                                                              DES=Ziffernblock Hintergrundfarbe;
+                                                              DEA=Ziffernblock Hintergrundfarbe] }
+    { 63  ;   ;Digit Frame Font Size;Option       ;InitValue=7;
+                                                   CaptionML=[DEU=Ziffernblock Schriftgröße;
+                                                              ENU=Digit frame font size;
+                                                              ESP=tamaño de la fuente teclado numérico;
+                                                              FRA=Taille de la police du clavier numérique;
+                                                              ITA=tastierino numerico dimensione del carattere;
+                                                              DES=Ziffernblock Schriftgröße;
+                                                              DEA=Ziffernblock Schriftgröße];
+                                                   OptionCaptionML=[DEU=50%,75%,100%,125%,150%,175%,200%,225%,250%,275%,300%;
+                                                                    ENU=50%,75%,100%,125%,150%,175%,200%,225%,250%,275%,300%;
+                                                                    ESP=50%,75%,100%,125%,150%,175%,200%,225%,250%,275%,300%;
+                                                                    FRA=50%,75%,100%,125%,150%,175%,200%,225%,250%,275%,300%;
+                                                                    ITA=50%,75%,100%,125%,150%,175%,200%,225%,250%,275%,300%;
+                                                                    DES=50%,75%,100%,125%,150%,175%,200%,225%,250%,275%,300%;
+                                                                    DEA=50%,75%,100%,125%,150%,175%,200%,225%,250%,275%,300%];
+                                                   OptionString=1,2,3,4,5,6,7,8,9,10,11 }
+    { 70  ;   ;Status Frame Font   ;Code50        ;InitValue=SEGOE UI;
+                                                   TableRelation="POS Font".Code;
+                                                   ValidateTableRelation=No;
+                                                   TestTableRelation=No;
+                                                   CaptionML=[DEU=Statusleiste Schriftart;
+                                                              ENU=Status frame font;
+                                                              ESP=El estado de la fuente de barras;
+                                                              FRA=Statut la police de la barre;
+                                                              ITA=Stato carattere barra;
+                                                              DES=Statusleiste Schriftart;
+                                                              DEA=Statusleiste Schriftart];
+                                                   Description=TC100035 }
+    { 71  ;   ;Status Frame Font Color;Text50     ;InitValue=White;
+                                                   TableRelation="POS Color".Code;
+                                                   ValidateTableRelation=No;
+                                                   TestTableRelation=No;
+                                                   CaptionML=[DEU=Statusleiste Schriftfarbe;
+                                                              ENU=Status frame font color;
+                                                              ESP=El estado de la fuente de barras de color;
+                                                              FRA=Statut couleur de la police de la barre;
+                                                              ITA=Stato colore del carattere barra;
+                                                              DES=Statusleiste Schriftfarbe;
+                                                              DEA=Statusleiste Schriftfarbe] }
+    { 72  ;   ;Status Frame Back Color;Text50     ;InitValue=#2a5a97;
+                                                   TableRelation="POS Color".Code;
+                                                   ValidateTableRelation=No;
+                                                   TestTableRelation=No;
+                                                   CaptionML=[DEU=Statusleiste Hintergrundfarbe;
+                                                              ENU=Status frame back color;
+                                                              ESP=Estado del color de la barra de fondo;
+                                                              FRA=Barre d'état couleur de fond;
+                                                              ITA=colore della barra di stato di sfondo;
+                                                              DES=Statusleiste Hintergrundfarbe;
+                                                              DEA=Statusleiste Hintergrundfarbe] }
+    { 73  ;   ;Status Frame Font Size;Option      ;InitValue=3;
+                                                   CaptionML=[DEU=Statusleiste Schriftgröße;
+                                                              ENU=Status frame font size;
+                                                              ESP=Estado del tamaño de la fuente de barras;
+                                                              FRA=Barre d'état taille de la police;
+                                                              ITA=Stato font size bar;
+                                                              DES=Statusleiste Schriftgröße;
+                                                              DEA=Statusleiste Schriftgröße];
+                                                   OptionCaptionML=[DEU=50%,75%,100%,125%,150%,175%,200%,225%,250%,275%,300%;
+                                                                    ENU=50%,75%,100%,125%,150%,175%,200%,225%,250%,275%,300%;
+                                                                    ESP=50%,75%,100%,125%,150%,175%,200%,225%,250%,275%,300%;
+                                                                    FRA=50%,75%,100%,125%,150%,175%,200%,225%,250%,275%,300%;
+                                                                    ITA=50%,75%,100%,125%,150%,175%,200%,225%,250%,275%,300%;
+                                                                    DES=50%,75%,100%,125%,150%,175%,200%,225%,250%,275%,300%;
+                                                                    DEA=50%,75%,100%,125%,150%,175%,200%,225%,250%,275%,300%];
+                                                   OptionString=1,2,3,4,5,6,7,8,9,10,11 }
+  }
+  KEYS
+  {
+    {    ;Template                                ;Clustered=Yes }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+
+    PROCEDURE UploadImage@5079205();
+    VAR
+      File_L@1117300001 : Text;
+      OutStream_L@5079208 : OutStream;
+      InStream_L@1117300000 : InStream;
+    BEGIN
+
+      CALCFIELDS("Background Image");
+      "Background Image".CREATEOUTSTREAM(OutStream_L);
+      IF UPLOADINTOSTREAM('', '', '', File_L, InStream_L) THEN BEGIN
+        COPYSTREAM(OutStream_L, InStream_L);
+      END;
+    END;
+
+    PROCEDURE DeleteImage@1117300000();
+    BEGIN
+
+      CALCFIELDS("Background Image");
+      IF "Background Image".HASVALUE THEN BEGIN
+        CLEAR("Background Image");
+        MODIFY;
+      END;
+    END;
+
+    BEGIN
+    {
+
+      TC100001
+      TC100035
+    }
+    END.
+  }
+}
+

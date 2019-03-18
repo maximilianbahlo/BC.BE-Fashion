@@ -1,0 +1,416 @@
+﻿OBJECT Page 5079281 Warehouse Receipt Matrix Subf.
+{
+  OBJECT-PROPERTIES
+  {
+    Date=22.06.13;
+    Time=12:00:00;
+    Version List=FN7.01;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Matrix;
+               ENU=Matrix];
+    InsertAllowed=No;
+    DeleteAllowed=No;
+    SourceTable=Table5079280;
+    SourceTableView=SORTING(Warehouse Receipt No.,Skip Line)
+                    WHERE(Skip Line=CONST(No));
+    PageType=List;
+    AutoSplitKey=Yes;
+    OnClosePage=BEGIN
+                  //Fashion BEDAV FLB 12.01.06...
+                  CheckInsertedLinesForDelete;
+                  ReleaseOpenedPurchDocs;
+                  //...Fashion BEDAV FLB 12.01.06
+                END;
+
+    OnAfterGetRecord=BEGIN
+                       CALCFIELDS("Location Name");
+                       SizeFieldsStyle_G := SetStyle(Rec);
+                     END;
+
+    OnAfterGetCurrRecord=BEGIN
+                           WarehouseReceiptLineMatrix_GT.RESET;
+                           WarehouseReceiptLineMatrix_GT.SETRANGE("Warehouse Receipt No.","Warehouse Receipt No.");
+                           WarehouseReceiptLineMatrix_GT.SETRANGE("Item No.","Item No.");
+                           WarehouseReceiptLineMatrix_GT.SETRANGE("Size Run","Size Run");
+                           WarehouseReceiptLineMatrix_GT.SETRANGE("Line Type","Line Type"::Size);
+                           IF WarehouseReceiptLineMatrix_GT.FIND('-') THEN
+                             ShowSize(WarehouseReceiptLineMatrix_GT);
+
+                           SetFieldsEditable;
+                           SizeFieldsStyle_G := SetStyle(Rec);
+                         END;
+
+  }
+  CONTROLS
+  {
+    { 1900000001;0;Container;
+                ContainerType=ContentArea }
+
+    { 1000000000;1;Group  ;
+                GroupType=Repeater;
+                FreezeColumnID=Total Quantity }
+
+    { 1117300004;2;Field  ;
+                SourceExpr="Document No.";
+                Visible=False;
+                Editable=FALSE }
+
+    { 1117300006;2;Field  ;
+                CaptionML=[DEU=Lagerort;
+                           ENU=Location];
+                SourceExpr="Location Code" + ' ' + "Location Name";
+                Editable=FALSE }
+
+    { 1000000001;2;Field  ;
+                SourceExpr="Item No.";
+                Visible=FALSE;
+                Editable=false }
+
+    { 1000000003;2;Field  ;
+                SourceExpr="Size Run";
+                Visible=FALSE }
+
+    { 1000000005;2;Field  ;
+                SourceExpr=Colour;
+                Visible=FALSE }
+
+    { 1000000007;2;Field  ;
+                SourceExpr="Line Type";
+                Visible=FALSE;
+                Editable=false }
+
+    { 1000000009;2;Field  ;
+                SourceExpr=Date;
+                Editable=FALSE }
+
+    { 1117300002;2;Field  ;
+                Name=<Line Type_>;
+                SourceExpr="Line Type";
+                Editable=FALSE }
+
+    { 1117300000;2;Field  ;
+                SourceExpr="Line No.";
+                Visible=FALSE;
+                Editable=false }
+
+    { 1000000011;2;Field  ;
+                BlankZero=Yes;
+                SourceExpr="Total Quantity";
+                Editable=FALSE;
+                Style=Strong;
+                StyleExpr=TRUE }
+
+    { 1000000013;2;Field  ;
+                SourceExpr="Field 1";
+                CaptionClass=GetCaptionClassValue(1);
+                Editable=Editable_G;
+                StyleExpr=SizeFieldsStyle_G;
+                OnValidate=BEGIN
+                             FieldOnAfterValidate;
+                           END;
+                            }
+
+    { 1000000015;2;Field  ;
+                SourceExpr="Field 2";
+                CaptionClass=GetCaptionClassValue(2);
+                Editable=Editable_G;
+                StyleExpr=SizeFieldsStyle_G;
+                OnValidate=BEGIN
+                             FieldOnAfterValidate;
+                           END;
+                            }
+
+    { 1000000017;2;Field  ;
+                SourceExpr="Field 3";
+                CaptionClass=GetCaptionClassValue(3);
+                Editable=Editable_G;
+                StyleExpr=SizeFieldsStyle_G;
+                OnValidate=BEGIN
+                             FieldOnAfterValidate;
+                           END;
+                            }
+
+    { 1000000019;2;Field  ;
+                SourceExpr="Field 4";
+                CaptionClass=GetCaptionClassValue(4);
+                Editable=Editable_G;
+                StyleExpr=SizeFieldsStyle_G;
+                OnValidate=BEGIN
+                             FieldOnAfterValidate;
+                           END;
+                            }
+
+    { 1000000021;2;Field  ;
+                SourceExpr="Field 5";
+                CaptionClass=GetCaptionClassValue(5);
+                Editable=Editable_G;
+                StyleExpr=SizeFieldsStyle_G;
+                OnValidate=BEGIN
+                             FieldOnAfterValidate;
+                           END;
+                            }
+
+    { 1000000023;2;Field  ;
+                SourceExpr="Field 6";
+                CaptionClass=GetCaptionClassValue(6);
+                Editable=Editable_G;
+                StyleExpr=SizeFieldsStyle_G;
+                OnValidate=BEGIN
+                             FieldOnAfterValidate;
+                           END;
+                            }
+
+    { 1000000025;2;Field  ;
+                SourceExpr="Field 7";
+                CaptionClass=GetCaptionClassValue(7);
+                Editable=Editable_G;
+                StyleExpr=SizeFieldsStyle_G;
+                OnValidate=BEGIN
+                             FieldOnAfterValidate;
+                           END;
+                            }
+
+    { 1000000027;2;Field  ;
+                SourceExpr="Field 8";
+                CaptionClass=GetCaptionClassValue(8);
+                Editable=Editable_G;
+                StyleExpr=SizeFieldsStyle_G;
+                OnValidate=BEGIN
+                             FieldOnAfterValidate;
+                           END;
+                            }
+
+    { 1000000029;2;Field  ;
+                SourceExpr="Field 9";
+                CaptionClass=GetCaptionClassValue(9);
+                Editable=Editable_G;
+                StyleExpr=SizeFieldsStyle_G;
+                OnValidate=BEGIN
+                             FieldOnAfterValidate;
+                           END;
+                            }
+
+    { 1000000031;2;Field  ;
+                SourceExpr="Field 10";
+                CaptionClass=GetCaptionClassValue(10);
+                Editable=Editable_G;
+                StyleExpr=SizeFieldsStyle_G;
+                OnValidate=BEGIN
+                             FieldOnAfterValidate;
+                           END;
+                            }
+
+    { 1000000033;2;Field  ;
+                SourceExpr="Field 11";
+                CaptionClass=GetCaptionClassValue(11);
+                Editable=Editable_G;
+                StyleExpr=SizeFieldsStyle_G;
+                OnValidate=BEGIN
+                             FieldOnAfterValidate;
+                           END;
+                            }
+
+    { 1000000035;2;Field  ;
+                SourceExpr="Field 12";
+                CaptionClass=GetCaptionClassValue(12);
+                Editable=Editable_G;
+                StyleExpr=SizeFieldsStyle_G;
+                OnValidate=BEGIN
+                             FieldOnAfterValidate;
+                           END;
+                            }
+
+    { 1000000037;2;Field  ;
+                SourceExpr="Field 13";
+                CaptionClass=GetCaptionClassValue(13);
+                Editable=Editable_G;
+                StyleExpr=SizeFieldsStyle_G;
+                OnValidate=BEGIN
+                             FieldOnAfterValidate;
+                           END;
+                            }
+
+    { 1000000039;2;Field  ;
+                SourceExpr="Field 14";
+                CaptionClass=GetCaptionClassValue(14);
+                Editable=Editable_G;
+                StyleExpr=SizeFieldsStyle_G;
+                OnValidate=BEGIN
+                             FieldOnAfterValidate;
+                           END;
+                            }
+
+    { 1000000041;2;Field  ;
+                SourceExpr="Field 15";
+                CaptionClass=GetCaptionClassValue(15);
+                Editable=Editable_G;
+                StyleExpr=SizeFieldsStyle_G;
+                OnValidate=BEGIN
+                             FieldOnAfterValidate;
+                           END;
+                            }
+
+    { 1000000043;2;Field  ;
+                SourceExpr="Field 16";
+                CaptionClass=GetCaptionClassValue(16);
+                Editable=Editable_G;
+                StyleExpr=SizeFieldsStyle_G;
+                OnValidate=BEGIN
+                             FieldOnAfterValidate;
+                           END;
+                            }
+
+    { 1000000045;2;Field  ;
+                SourceExpr="Field 17";
+                CaptionClass=GetCaptionClassValue(17);
+                Editable=Editable_G;
+                StyleExpr=SizeFieldsStyle_G;
+                OnValidate=BEGIN
+                             FieldOnAfterValidate;
+                           END;
+                            }
+
+    { 1000000047;2;Field  ;
+                SourceExpr="Field 18";
+                CaptionClass=GetCaptionClassValue(18);
+                Editable=Editable_G;
+                StyleExpr=SizeFieldsStyle_G;
+                OnValidate=BEGIN
+                             FieldOnAfterValidate;
+                           END;
+                            }
+
+    { 1000000049;2;Field  ;
+                SourceExpr="Field 19";
+                CaptionClass=GetCaptionClassValue(19);
+                Editable=Editable_G;
+                StyleExpr=SizeFieldsStyle_G;
+                OnValidate=BEGIN
+                             FieldOnAfterValidate;
+                           END;
+                            }
+
+    { 1000000051;2;Field  ;
+                SourceExpr="Field 20";
+                CaptionClass=GetCaptionClassValue(20);
+                Editable=Editable_G;
+                StyleExpr=SizeFieldsStyle_G;
+                OnValidate=BEGIN
+                             FieldOnAfterValidate;
+                           END;
+                            }
+
+  }
+  CODE
+  {
+    VAR
+      WhseReceiptLineMatrixMgmt_GC@1117300002 : Codeunit 5079205;
+      WarehouseReceiptLineMatrix_GT@1117300001 : Record 5079280;
+      SizeCaption@1117300000 : ARRAY [30] OF Text[30];
+      LocationFilter_G@1000000002 : Text[1024];
+      DocumentNoFilter_G@1000000001 : Text[1024];
+      DateFilter_G@1000000000 : Text[1024];
+      SizeFieldsStyle_G@50000 : Text;
+      Editable_G@50001 : Boolean INDATASET;
+
+    PROCEDURE ShowSize@1117300000(WarehouseReceiptLineMatrix_PT@1117300003 : Record 5079280);
+    VAR
+      FieldTab_L@1117300007 : Record 2000000041;
+      RR_L@1117300006 : RecordRef;
+      FR_L@1117300005 : FieldRef;
+      Counter_L@1117300000 : Integer;
+    BEGIN
+      CLEAR(SizeCaption);
+      CLEAR(Counter_L);
+      RR_L.GETTABLE(WarehouseReceiptLineMatrix_PT);
+      FieldTab_L.RESET;
+      FieldTab_L.SETRANGE(TableNo,DATABASE::"Warehouse Receipt Line Matrix");
+      FieldTab_L.SETFILTER(FieldName,'Field*');
+      IF FieldTab_L.FIND('-') THEN REPEAT
+        Counter_L := Counter_L + 1;
+        FR_L := RR_L.FIELD(FieldTab_L."No.");
+        SizeCaption[Counter_L] := '11,' + WarehouseReceiptLineMatrix_PT."Size Run" + ',' + FORMAT(Counter_L) + ',' + FORMAT(FR_L.VALUE);
+      UNTIL FieldTab_L.NEXT = 0;
+    END;
+
+    PROCEDURE SetShipZero@1117300001();
+    BEGIN
+      WhseReceiptLineMatrixMgmt_GC.SetShipToZero(Rec);
+    END;
+
+    PROCEDURE SetFirstComplete@1117300002();
+    BEGIN
+      WhseReceiptLineMatrixMgmt_GC.SetShipToFirstDate(Rec);
+    END;
+
+    PROCEDURE SetAllQuantities@1000000000();
+    BEGIN
+      WhseReceiptLineMatrixMgmt_GC.SetShipToAllQuantities(Rec,LocationFilter_G,DocumentNoFilter_G,DateFilter_G);
+    END;
+
+    PROCEDURE SetOrderQuantities@1117300005();
+    BEGIN
+      WhseReceiptLineMatrixMgmt_GC.SetShipToOrderQuantities(Rec,LocationFilter_G,DocumentNoFilter_G,DateFilter_G);
+    END;
+
+    PROCEDURE LineDisband@1117300003(WHRL_R_L@1117300000 : Record 7317);
+    BEGIN
+      WhseReceiptLineMatrixMgmt_GC.DisbandReceiptLineMatrix(Rec,WHRL_R_L);
+    END;
+
+    PROCEDURE SetFilters@1117300004(WHRL_LT@1117300004 : Record 7317;LocationFilter_L@1117300000 : Text[1024];DocumentNoFilter_L@1117300001 : Text[1024];DateFilter_L@1117300002 : Text[1024]) : Boolean;
+    VAR
+      WarehouseReceiptLineMatrix_LT@1117300003 : Record 5079280;
+    BEGIN
+      LocationFilter_G := LocationFilter_L;
+      DocumentNoFilter_G := DocumentNoFilter_L;
+      DateFilter_G := DateFilter_L;
+
+      WarehouseReceiptLineMatrix_LT.RESET;
+      WarehouseReceiptLineMatrix_LT.SETRANGE("Warehouse Receipt No.",WHRL_LT."No.");
+      IF NOT WarehouseReceiptLineMatrix_LT.FIND('-') THEN
+        EXIT;
+      WarehouseReceiptLineMatrix_LT.MODIFYALL("Skip Line",TRUE);
+
+      WarehouseReceiptLineMatrix_LT.SETFILTER("Location Code",LocationFilter_L);
+      WarehouseReceiptLineMatrix_LT.SETFILTER(Date,DateFilter_L);
+      WarehouseReceiptLineMatrix_LT.SETFILTER("Document No.",DocumentNoFilter_L);
+      WarehouseReceiptLineMatrix_LT.MODIFYALL("Skip Line",FALSE);
+
+      WarehouseReceiptLineMatrix_LT.SETRANGE("Location Code");
+      WarehouseReceiptLineMatrix_LT.SETRANGE(Date);
+      WarehouseReceiptLineMatrix_LT.SETRANGE("Document No.");
+      WarehouseReceiptLineMatrix_LT.SETFILTER("Line Type",'%1|%2',WarehouseReceiptLineMatrix_LT."Line Type"::Receipt,
+                                               WarehouseReceiptLineMatrix_LT."Line Type"::Outstanding);
+      WarehouseReceiptLineMatrix_LT.MODIFYALL("Skip Line",FALSE);
+    END;
+
+    LOCAL PROCEDURE FieldOnAfterValidate@19054129();
+    BEGIN
+      CurrPage.UPDATE(TRUE); //BEDAV FD 16.09.09 TRUE
+    END;
+
+    LOCAL PROCEDURE SetFieldsEditable@19077479();
+    BEGIN
+      IF "Line Type" IN ["Line Type"::Receipt,"Line Type"::"To Receive"] THEN
+        Editable_G := TRUE
+      ELSE
+        Editable_G := FALSE;
+    END;
+
+    LOCAL PROCEDURE GetCaptionClassValue@19066725(FieldNo_P@50000 : Integer) : Text;
+    BEGIN
+      // LW 07.02.2013
+      IF SizeCaption[FieldNo_P] = '' THEN
+        EXIT(' ')
+      ELSE
+        EXIT(SizeCaption[FieldNo_P]);
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

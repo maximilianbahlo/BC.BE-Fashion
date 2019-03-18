@@ -1,0 +1,574 @@
+﻿OBJECT Table 5157920 FR Payment Setup
+{
+  OBJECT-PROPERTIES
+  {
+    Date=24.11.16;
+    Time=12:00:00;
+    Version List=OPP10.00,FR;
+  }
+  PROPERTIES
+  {
+    OnInsert=BEGIN
+               OPPLicInfo.SetLicenseRead;
+             END;
+
+    OnModify=BEGIN
+               OPPLicInfo.SetLicenseRead;
+             END;
+
+    OnDelete=BEGIN
+               OPPLicInfo.SetLicenseRead;
+             END;
+
+    CaptionML=[DEU=Einrichtung Zahlungsverkehr FR;
+               ENU=FR Payment Setup];
+  }
+  FIELDS
+  {
+    { 1   ;   ;Primary Key         ;Code10        ;CaptionML=[DEU=Primärkey;
+                                                              ENU=Primary Key] }
+    { 2   ;   ;Country Code FR     ;Code3         ;CaptionML=[DEU=Ländercode Frankreich;
+                                                              ENU=Country Code France] }
+    { 3   ;   ;Currency Code Euro  ;Code3         ;CaptionML=[DEU=Währungscode Euro;
+                                                              ENU=Currency Code Euro] }
+    { 4   ;   ;Update Version      ;Code10        ;CaptionML=[DEU=Update Version;
+                                                              ENU=Update Version];
+                                                   Editable=No }
+    { 5   ;   ;No. Series File No. ;Code10        ;TableRelation="No. Series";
+                                                   CaptionML=[DEU=Nr. Serie Dateinr.;
+                                                              ENU=No. Series File No.];
+                                                   Editable=No }
+    { 6   ;   ;No. Series Message ID;Code10       ;TableRelation="No. Series";
+                                                   CaptionML=[DEU=Nr. Serie Nachrichten ID;
+                                                              ENU=No. Series Message ID];
+                                                   Editable=No }
+    { 7   ;   ;SIREN               ;Code9         ;CaptionML=[DEU=SIREN;
+                                                              ENU=SIREN;
+                                                              FRA=SIREN];
+                                                   Numeric=Yes }
+    { 8   ;   ;URL National Bank   ;Text250       ;CaptionML=[DEU=Homepage Nationalbank;
+                                                              ENU=Homepage National Bank] }
+    { 20  ;   ;OrdererCheckSteps   ;Integer       ;CaptionML=[DEU=OrdererCheckSteps;
+                                                              ENU=OrdererCheckSteps];
+                                                   Description=dev only }
+    { 21  ;   ;CustVendCheckSteps  ;Integer       ;CaptionML=[DEU=CustVendCheckSteps;
+                                                              ENU=CustVendCheckSteps];
+                                                   Description=dev only }
+    { 101 ;   ;Etebac Directory    ;Text120       ;CaptionML=[DEU=Etebac-Verzeichnis;
+                                                              ENU=Etebac Directory] }
+    { 102 ;   ;Etebac Filename     ;Text30        ;CaptionML=[DEU=Etebac-Dateiname;
+                                                              ENU=Etebac Filename] }
+    { 103 ;   ;Etebac Extension    ;Text3         ;CaptionML=[DEU=Etebac-Dateierweiterung;
+                                                              ENU=Etebac File Extension] }
+    { 104 ;   ;Etebac Limit        ;Decimal       ;CaptionML=[DEU=Etebac-Limit;
+                                                              ENU=Etebac Limit] }
+    { 105 ;   ;Etebac Linefeed     ;Boolean       ;CaptionML=[DEU=Etebac Zeilenschaltung;
+                                                              ENU=Etebac Line feed;
+                                                              FRA=Etebac Linefeed] }
+  }
+  KEYS
+  {
+    {    ;Primary Key                             ;Clustered=Yes }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+    VAR
+      Text0001@5157810 : TextConst 'DEU=OPP_ET_MSG;ENU=OPP_ET_MSG;FRA=OPP_ET_MSG';
+      Text0002@5157811 : TextConst 'DEU=Etebac Message Id;ENU=Etebac Message ID;FRA=Etebac Message Id';
+      Text0003@5157812 : TextConst 'DEU=OPP_ET_FIL;ENU=OPP_ET_FIL;FRA=OPP_ET_FIL';
+      Text0004@5157802 : TextConst 'DEU=Etebac File No.;ENU=Etebac File No.';
+      Text1000@5157804 : TextConst 'DEU=ETEBAC_PRE;ENU=ETEBAC_PRE';
+      Text1001@5157805 : TextConst 'DEU=Prélèvement (LS);ENU=Prélèvement (DirDeb);FRA=Prélèvement';
+      Text1002@5157806 : TextConst 'DEU=ETEBAC_VIR;ENU=ETEBAC_VIR;FRA=ETEBAC_VIR';
+      Text1003@5157803 : TextConst 'DEU=Virement;ENU=Virement;FRA=Virement';
+      Text1004@5157816 : TextConst 'DEU=LCR;ENU=LCR';
+      Text1005@5157817 : TextConst 'DEU=Traite;ENU=Traite';
+      Text1006@5157826 : TextConst 'DEU=ACCE;ENU=ACCE';
+      Text1007@5157825 : TextConst 'DEU=Traite à l''acceptation;ENU=Traite à l''acceptation';
+      Text1008@5157824 : TextConst 'DEU=BOR;ENU=BOR';
+      Text1009@5157823 : TextConst 'DEU=Traite Emise par vos soins;ENU=Traite Emise par vos soins';
+      Text8001@5157808 : TextConst 'DEU=%1 darf nicht leer sein.;ENU=%1 may not be empty.';
+      Text8002@5157807 : TextConst 'DEU=%1 muss %2 Stellen haben.;ENU="Length of %1 should be %2. "';
+      Text8003@5157809 : TextConst 'DEU=%1: Clé RIB ist ungültig.;ENU=%1: Invalid RIB Key.';
+      Text8004@5157813 : TextConst 'DEU=%1 muss %2 sein.;ENU=%1 has to be %2.';
+      Text8005@5157814 : TextConst 'DEU=Auftraggeberbank;ENU=Orderer Bank';
+      Text8006@5157815 : TextConst 'DEU=Bank;ENU=Bank';
+      Text10000@5157818 : TextConst 'DEU=Die Einrichtungsdaten wurden erstellt.;ENU=The setup data has been created.';
+      OPPLicInfo@5157819 : Codeunit 5158000;
+      Silent@5157820 : Boolean;
+
+    PROCEDURE GetVersion@5157803();
+    VAR
+      Text001@5157802 : TextConst 'DEU=Version: %1.;ENU=Release:  %1.';
+    BEGIN
+      MESSAGE(Text001,'1016, 2013-05-20');
+    END;
+
+    PROCEDURE SetupFR@5157802();
+    VAR
+      PmtType@5157802 : Record 5157893;
+      NoSeries@5157804 : Record 308;
+      NoSeriesLine@5157805 : Record 309;
+    BEGIN
+      RESET;
+      IF NOT GET THEN BEGIN
+        INIT;
+        "Update Version" := '5.07';
+        INSERT(TRUE);
+      END;
+
+      OrdererCheckSteps := 6;
+      CustVendCheckSteps := 6;
+
+      IF "Country Code FR" = '' THEN
+        "Country Code FR" := 'FR';
+      IF "Currency Code Euro" = '' THEN
+        "Currency Code Euro" := 'EUR';
+      IF "Etebac Limit" = 0 THEN
+        VALIDATE("Etebac Limit",99999.999);
+      IF "URL National Bank" = '' THEN
+        "URL National Bank" := COPYSTR('http://www.fbf.fr/Web/Internet2010/Content_EN.nsf?OpenDatabase&Language=EN',
+          1, MAXSTRLEN("URL National Bank"));
+
+      "No. Series Message ID" := Text0001;
+      "No. Series File No." := Text0003;
+
+      IF "Update Version" = '' THEN BEGIN
+        "Update Version" := '5.07';
+        IF PmtType.GET(Text1000) THEN BEGIN
+          PmtType."Pmt. File Path" := "Etebac Directory";
+          PmtType.MODIFY;
+        END;
+        "Etebac Directory" := '';
+        "Etebac Extension" := '';
+      END;
+
+      MODIFY;
+
+      NoSeries.Code := Text0001;
+      IF NoSeries.INSERT THEN BEGIN
+        NoSeriesLine."Series Code" := Text0001;
+        NoSeries.Description := Text0002;
+        NoSeries."Default Nos." := TRUE;
+        NoSeriesLine."Line No." := 10000;
+        NoSeriesLine."Starting No." := '1';
+        NoSeriesLine."Ending No." := '999999';
+        NoSeriesLine."Warning No." := '999950';
+        NoSeriesLine.Open := TRUE;
+        NoSeriesLine."Increment-by No." := 1;
+        IF NoSeriesLine.INSERT THEN;
+      END;
+
+      NoSeries.Code := Text0003;
+      IF NoSeries.INSERT THEN BEGIN
+        NoSeriesLine."Series Code" := Text0003;
+        NoSeries.Description := Text0004;
+        NoSeries."Default Nos." := TRUE;
+        NoSeriesLine."Line No." := 10000;
+        NoSeriesLine."Starting No." := '1';
+        NoSeriesLine."Ending No." := '999999';
+        NoSeriesLine."Warning No." := '999950';
+        NoSeriesLine.Open := TRUE;
+        NoSeriesLine."Increment-by No." := 1;
+        IF NoSeriesLine.INSERT THEN;
+      END;
+
+      // Prélèvement (Lastschrift Format ETEBAC)
+      IF NOT PmtType.GET(Text1000) THEN
+        PmtType.INIT;
+      PmtType.Code := Text1000;
+      PmtType.Description := Text1001;
+      PmtType."Bank Branch Code required" := TRUE;
+      PmtType."Bank Account No. required" := TRUE;
+      PmtType."Bank Branch Code Min. Length" := 5;
+      PmtType."Bank Branch Code Max. Length" := 5;
+      // actually 11 alphanumeric, but default check would remove A..Z chars
+      PmtType."Bank Account No. Min. Length" := 0;
+      PmtType."Bank Account No. Max. Length" := 0;
+      PmtType."BIC Code required" := FALSE;
+      PmtType."IBAN required" := FALSE;
+      PmtType."Country/Region Code required" := TRUE;
+      PmtType."Payment Direction" := PmtType."Payment Direction"::Incoming;
+      PmtType."Separate Currency" := FALSE;
+      PmtType."Fees allowed" := FALSE;
+      PmtType."EUR Payment" := TRUE;
+      PmtType."Application only" := FALSE;
+      PmtType."Fixed Currency Code" := 'EUR';
+      PmtType."Country/Region Code" := 'FR';
+      PmtType."No Settling" := FALSE;
+      PmtType."Create File" := TRUE;
+      PmtType."Four Purposes" := FALSE;
+      PmtType."SWIFT Code required" := FALSE;
+      PmtType."Limit Lines per Head" := 0;
+      PmtType."Purposes Lines" := 1;
+      PmtType."Purposes Width" := 31;
+      IF PmtType."File Supplement" = '' THEN
+        PmtType."File Supplement" := '.TXT';
+      IF PmtType."File Prefix" = '' THEN
+        PmtType."File Prefix" := COPYSTR(PmtType.Code + '_',1,MAXSTRLEN(PmtType.Code));
+      IF NOT PmtType.INSERT THEN
+        PmtType.MODIFY;
+
+      // Virement (Überweisungt Format ETEBAC)
+      IF NOT PmtType.GET(Text1002) THEN
+        PmtType.INIT;
+      PmtType.Code := Text1002;
+      PmtType.Description := Text1003;
+      PmtType."Bank Branch Code required" := TRUE;
+      PmtType."Bank Account No. required" := TRUE;
+      PmtType."Bank Branch Code Min. Length" := 5;
+      PmtType."Bank Branch Code Max. Length" := 5;
+      // actually 11 alphanumeric, but default check would remove A..Z chars
+      PmtType."Bank Account No. Min. Length" := 0;
+      PmtType."Bank Account No. Max. Length" := 0;
+      PmtType."BIC Code required" := FALSE;
+      PmtType."IBAN required" := FALSE;
+      PmtType."Country/Region Code required" := TRUE;
+      PmtType."Payment Direction" := PmtType."Payment Direction"::Outgoing;
+      PmtType."Separate Currency" := FALSE;
+      PmtType."Fees allowed" := FALSE;
+      PmtType."EUR Payment" := TRUE;
+      PmtType."Application only" := FALSE;
+      PmtType."Fixed Currency Code" := 'EUR';
+      PmtType."Country/Region Code" := 'FR';
+      PmtType."No Settling" := FALSE;
+      PmtType."Create File" := TRUE;
+      PmtType."Four Purposes" := FALSE;
+      PmtType."SWIFT Code required" := FALSE;
+      PmtType."Limit Lines per Head" := 0;
+      PmtType."Purposes Lines" := 1;
+      PmtType."Purposes Width" := 31;
+      IF PmtType."File Supplement" = '' THEN
+        PmtType."File Supplement" := '.TXT';
+      IF PmtType."File Prefix" = '' THEN
+        PmtType."File Prefix" := COPYSTR(PmtType.Code + '_',1,MAXSTRLEN(PmtType.Code));
+      IF NOT PmtType.INSERT THEN
+        PmtType.MODIFY;
+
+      // LCR/BOR (Remittance of Bills)
+      IF NOT PmtType.GET(Text1004) THEN
+        PmtType.INIT;
+      PmtType.Code := Text1004;
+      PmtType.Description := Text1005;
+      PmtType."Bank Branch Code required" := TRUE;
+      PmtType."Bank Account No. required" := TRUE;
+      PmtType."Bank Branch Code Min. Length" := 5;
+      PmtType."Bank Branch Code Max. Length" := 5;
+      // actually 11 alphanumeric, but default check would remove A..Z chars
+      PmtType."Bank Account No. Min. Length" := 0;
+      PmtType."Bank Account No. Max. Length" := 0;
+      PmtType."BIC Code required" := FALSE;
+      PmtType."IBAN required" := FALSE;
+      PmtType."Country/Region Code required" := TRUE;
+      PmtType."Payment Direction" := PmtType."Payment Direction"::Incoming;
+      PmtType."Separate Currency" := FALSE;
+      PmtType."Fees allowed" := FALSE;
+      PmtType."EUR Payment" := TRUE;
+      PmtType."Application only" := FALSE;
+      PmtType."Fixed Currency Code" := 'EUR';
+      PmtType."Country/Region Code" := 'FR';
+      PmtType."No Settling" := TRUE;
+      PmtType."Create File" := TRUE;
+      PmtType."Four Purposes" := FALSE;
+      PmtType."SWIFT Code required" := FALSE;
+      PmtType."Limit Lines per Head" := 0;
+      PmtType."Purposes Lines" := 1;
+      PmtType."Purposes Width" := 10;
+      IF PmtType."File Supplement" = '' THEN
+        PmtType."File Supplement" := '.TXT';
+      IF PmtType."File Prefix" = '' THEN
+        PmtType."File Prefix" := COPYSTR(PmtType.Code + '_',1,MAXSTRLEN(PmtType.Code));
+      IF NOT PmtType.INSERT THEN
+        PmtType.MODIFY;
+
+      // LCR/ACCE (Remittance of Bills)
+      IF NOT PmtType.GET(Text1006) THEN
+        PmtType.INIT;
+      PmtType.Code := Text1006;
+      PmtType.Description := Text1007;
+      PmtType."Bank Branch Code required" := TRUE;
+      PmtType."Bank Account No. required" := TRUE;
+      PmtType."Bank Branch Code Min. Length" := 5;
+      PmtType."Bank Branch Code Max. Length" := 5;
+      // actually 11 alphanumeric, but default check would remove A..Z chars
+      PmtType."Bank Account No. Min. Length" := 0;
+      PmtType."Bank Account No. Max. Length" := 0;
+      PmtType."BIC Code required" := FALSE;
+      PmtType."IBAN required" := FALSE;
+      PmtType."Country/Region Code required" := TRUE;
+      PmtType."Payment Direction" := PmtType."Payment Direction"::Incoming;
+      PmtType."Separate Currency" := FALSE;
+      PmtType."Fees allowed" := FALSE;
+      PmtType."EUR Payment" := TRUE;
+      PmtType."Application only" := FALSE;
+      PmtType."Fixed Currency Code" := 'EUR';
+      PmtType."Country/Region Code" := 'FR';
+      PmtType."No Settling" := TRUE;
+      PmtType."Create File" := TRUE;
+      PmtType."Four Purposes" := FALSE;
+      PmtType."SWIFT Code required" := FALSE;
+      PmtType."Limit Lines per Head" := 0;
+      PmtType."Purposes Lines" := 1;
+      PmtType."Purposes Width" := 10;
+
+      IF PmtType."File Supplement" = '' THEN
+        PmtType."File Supplement" := '.TXT';
+      IF PmtType."File Prefix" = '' THEN
+        PmtType."File Prefix" := COPYSTR(PmtType.Code + '_',1,MAXSTRLEN(PmtType.Code));
+      IF NOT PmtType.INSERT THEN
+        PmtType.MODIFY;
+
+      // LCR/BOR (Remittance of Bills)
+      IF NOT PmtType.GET(Text1008) THEN
+        PmtType.INIT;
+      PmtType.Code := Text1008;
+      PmtType.Description := Text1009;
+      PmtType."Bank Branch Code required" := TRUE;
+      PmtType."Bank Account No. required" := TRUE;
+      PmtType."Bank Branch Code Min. Length" := 5;
+      PmtType."Bank Branch Code Max. Length" := 5;
+      // actually 11 alphanumeric, but default check would remove A..Z chars
+      PmtType."Bank Account No. Min. Length" := 0;
+      PmtType."Bank Account No. Max. Length" := 0;
+      PmtType."BIC Code required" := FALSE;
+      PmtType."IBAN required" := FALSE;
+      PmtType."Country/Region Code required" := TRUE;
+      PmtType."Payment Direction" := PmtType."Payment Direction"::Incoming;
+      PmtType."Separate Currency" := FALSE;
+      PmtType."Fees allowed" := FALSE;
+      PmtType."EUR Payment" := TRUE;
+      PmtType."Application only" := FALSE;
+      PmtType."Fixed Currency Code" := 'EUR';
+      PmtType."Country/Region Code" := 'FR';
+      PmtType."No Settling" := TRUE;
+      PmtType."Create File" := TRUE;
+      PmtType."Four Purposes" := FALSE;
+      PmtType."SWIFT Code required" := FALSE;
+      PmtType."Limit Lines per Head" := 0;
+      PmtType."Purposes Lines" := 1;
+      PmtType."Purposes Width" := 10;
+
+      IF PmtType."File Supplement" = '' THEN
+        PmtType."File Supplement" := '.TXT';
+      IF PmtType."File Prefix" = '' THEN
+        PmtType."File Prefix" := COPYSTR(PmtType.Code + '_',1,MAXSTRLEN(PmtType.Code));
+      IF NOT PmtType.INSERT THEN
+        PmtType.MODIFY;
+
+      MESSAGE(Text10000);
+    END;
+
+    PROCEDURE GetEtebacPre@5157804() : Code[10];
+    BEGIN
+      EXIT(Text1000);
+    END;
+
+    PROCEDURE GetEtebacVir@5157805() : Code[10];
+    BEGIN
+      EXIT(Text1002);
+    END;
+
+    PROCEDURE GetLCR@5157810() : Code[10];
+    BEGIN
+      EXIT(Text1004);
+    END;
+
+    PROCEDURE GetACCE@5157808() : Code[10];
+    BEGIN
+      EXIT(Text1006);
+    END;
+
+    PROCEDURE GetBOR@5157807() : Code[10];
+    BEGIN
+      EXIT(Text1008);
+    END;
+
+    PROCEDURE Demand4Update@5157809();
+    VAR
+      TextSetupFirst@5157802 : TextConst 'DEU=Bitte führen Sie zunächst die Funktion <Einrichtung ZV FR - Einrichtungsdaten erstellen> aus..;ENU=Please run function <FR Payment Setup - Create Setup Data> first.';
+    BEGIN
+      ERROR(TextSetupFirst);
+    END;
+
+    PROCEDURE CheckCVBank@5157829(PmtHeaderToCheck@5157802 : Record 5157896;Country@5157808 : Code[10];Pass@5157804 : Integer) OutStr : Text[255];
+    VAR
+      PmtError@5157806 : Record 5157898;
+      TestStr@5157803 : Text[30];
+    BEGIN
+      // Bank Branch No. will be checked by PaymentProposalHead∩s default behaviour
+      CLEAR(OutStr);
+
+      WITH PmtHeaderToCheck DO BEGIN
+
+        IF Pass = 1 THEN BEGIN
+          IF Name = '' THEN
+            OutStr := STRSUBSTNO(Text8001,FIELDCAPTION(Name));
+
+        END ELSE IF Pass = 2 THEN BEGIN
+          IF "Bank Name" = '' THEN
+            OutStr := STRSUBSTNO(Text8001,FIELDCAPTION("Bank Name"));
+
+        END ELSE IF Pass = 3 THEN BEGIN
+          IF "Bank Country/Region Code" <> Country THEN
+            OutStr += STRSUBSTNO(Text8004,FIELDCAPTION("Bank Country/Region Code"),Country);
+
+        END ELSE IF Pass = 4 THEN BEGIN
+          IF NOT CheckRIB("Bank Branch No.", "Bank Agency Code", "Bank Account No.", "Bank RIB Key") THEN
+            OutStr += STRSUBSTNO(Text8003,Text8006);
+
+        END ELSE IF Pass = 5 THEN BEGIN
+          TestStr := DELCHR("Bank Agency Code");
+          IF STRLEN(TestStr) <> 5 THEN
+            OutStr := STRSUBSTNO(Text8002,FIELDCAPTION("Bank Agency Code"),5);
+
+        END ELSE IF Pass = 6 THEN BEGIN
+          TestStr := DELCHR("Bank Account No.");
+          IF STRLEN(TestStr) <> 11 THEN
+            OutStr += STRSUBSTNO(Text8002,FIELDCAPTION("Bank Account No."),11);
+        END;
+
+      END;
+
+      IF OutStr <> '' THEN
+        OutStr := COPYSTR(OutStr,1,MAXSTRLEN(PmtError."Error Description"));
+    END;
+
+    PROCEDURE CheckOrdererBank@5157836(PmtHeaderToCheck@5157803 : Record 5157896;Country@5157809 : Code[10];Pass@5157802 : Integer) OutStr : Text[255];
+    VAR
+      PmtError@5157804 : Record 5157898;
+      TestStr@5157805 : Text[30];
+    BEGIN
+      // Bank Branch No. will be checked by PaymentProposalHead∩s default behaviour
+      CLEAR(OutStr);
+
+      WITH PmtHeaderToCheck DO BEGIN
+
+        IF Pass = 1 THEN BEGIN
+          TestStr := DELCHR("National Issuer No.");
+          IF STRLEN(TestStr) <> 6 THEN
+            OutStr := STRSUBSTNO(Text8002,FIELDCAPTION("National Issuer No."),6);
+
+        END ELSE IF Pass = 2 THEN BEGIN
+          IF "Orderer Bank Name" = '' THEN
+            OutStr := STRSUBSTNO(Text8001,FIELDCAPTION("Orderer Bank Name"));
+
+        END ELSE IF Pass = 3 THEN BEGIN
+          IF "Orderer Country/Region Code" <> Country THEN
+            OutStr := STRSUBSTNO(Text8004,FIELDCAPTION("Orderer Country/Region Code"),Country);
+
+        END ELSE IF Pass = 4 THEN BEGIN
+          IF NOT CheckRIB("Orderer Bank Branch No.", "Orderer Bank Agency Code", "Orderer Bank Account No.",
+             "Orderer Bank RIB Key")
+          THEN
+            OutStr += STRSUBSTNO(Text8003,Text8005);
+
+        END ELSE IF Pass = 5 THEN BEGIN
+          TestStr := DELCHR("Orderer Bank Agency Code");
+          IF STRLEN(TestStr) <> 5 THEN
+            OutStr += STRSUBSTNO(Text8002,FIELDCAPTION("Orderer Bank Agency Code"),5);
+
+        END ELSE IF Pass = 6 THEN BEGIN
+          TestStr := DELCHR("Orderer Bank Account No.");
+          IF STRLEN(TestStr) <> 11 THEN
+            OutStr += STRSUBSTNO(Text8002,FIELDCAPTION("Orderer Bank Account No."),11);
+        END;
+
+      END;
+
+      IF OutStr <> '' THEN
+        OutStr := COPYSTR(OutStr,1,MAXSTRLEN(PmtError."Error Description"));
+    END;
+
+    PROCEDURE CheckSIREN@5157899(SIREN@5157899 : Code[10];UserInterface@5157806 : Boolean) : Boolean;
+    VAR
+      PmtTools@5157807 : Codeunit 5157892;
+      i@5157801 : Integer;
+      k@5157802 : Integer;
+      a@5157803 : Integer;
+      b@5157804 : Integer;
+      mySum@5157805 : Integer;
+      TextInvalid@5157808 : TextConst 'DEU=SIREN ist falsch.;ENU=Invalid SIREN.';
+    BEGIN
+      // this is for future use and has never been tested
+      SIREN := PmtTools.Clean_Number(SIREN);
+      IF STRLEN(SIREN) <> 9 THEN
+        EXIT (FALSE);
+      mySum := 0;
+      FOR i := 1 TO 9 DO BEGIN
+        EVALUATE(k,COPYSTR(SIREN,i,1));
+        // Ziffern an geraden Stellen mal 2
+        IF i MOD 2 = 0 THEN BEGIN
+          k := k * 2;
+          a := k MOD 10;
+          b := k DIV 10;
+          mySum += a + b;
+        END ELSE
+          mySum += k;
+      END;
+
+      IF NOT Silent AND GUIALLOWED AND UserInterface THEN
+        MESSAGE(TextInvalid);
+      Silent := FALSE;
+
+      EXIT(mySum MOD 10 = 0);
+    END;
+
+    PROCEDURE CheckRIB@5157806(Bank@5157805 : Text[20];Agency@5157804 : Text[20];Account@5157803 : Text[30];RIBKey@5157802 : Integer) : Boolean;
+    VAR
+      FullAccountNo@5157808 : Code[30];
+      i@5157807 : Integer;
+      Test@5157806 : Integer;
+      TextABC@5157810 : TextConst 'DEU=ABCDEFGHIJKLMNOPQRSTUVWXYZ;ENU=ABCDEFGHIJKLMNOPQRSTUVWXYZ;FRA=ABCDEFGHIJKLMNOPQRSTUVWXYZ';
+      Text123@5157809 : TextConst 'DEU=12345678912345678923456789;ENU=12345678912345678923456789;FRA=12345678912345678923456789';
+    BEGIN
+      Bank := DELCHR(Bank);
+      IF STRLEN(Bank) <> 5 THEN
+        EXIT (FALSE);
+      Agency := DELCHR(Agency);
+      IF STRLEN(Agency) <> 5 THEN
+        EXIT (FALSE);
+      IF STRLEN(DELCHR(Bank + Agency,'=','0123456789')) <> 0 THEN
+        EXIT(FALSE);
+      Account := UPPERCASE(DELCHR(Account));
+      IF STRLEN(Account) <> 11 THEN
+        EXIT (FALSE);
+      IF RIBKey > 97 THEN
+        EXIT (FALSE);
+
+      FullAccountNo := Bank + Agency + Account + CONVERTSTR(FORMAT(RIBKey,2),' ','0');
+      FullAccountNo := CONVERTSTR(FullAccountNo,TextABC,Text123);
+
+      Test := 0;
+      FOR i := 1 TO 23 DO
+        Test := (Test * 10 + (FullAccountNo[i] - '0')) MOD 97;
+      EXIT(Test = 0);
+    END;
+
+    PROCEDURE SetSilent@5157889();
+    BEGIN
+      Silent := TRUE;
+    END;
+
+    PROCEDURE IsPmtFr@5157811(PmtCode@5157802 : Code[10]) : Boolean;
+    BEGIN
+      EXIT(PmtCode IN [Text1000,Text1002,Text1004,Text1006,Text1008]);
+    END;
+
+    BEGIN
+    {
+      -----------------------------------------------------
+      (c) gbedv, OPplus, All rights reserved
+
+      No.  Date       changed
+      -----------------------------------------------------
+      FR   11.05.11   OPplus Payment FR
+                      - Object Created
+      -----------------------------------------------------
+    }
+    END.
+  }
+}
+
