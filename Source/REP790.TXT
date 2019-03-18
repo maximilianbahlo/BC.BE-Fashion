@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.02.17;
+    Date=24.11.16;
     Time=12:00:00;
-    Version List=NAVW110.00.00.14199,NAVDACH10.00.00.14199,FN7.03,WHS;
+    Version List=NAVW110.00.00.14199,NAVDACH10.00.00.14199;
   }
   PROPERTIES
   {
@@ -29,13 +29,7 @@
                OnPreDataItem=VAR
                                ItemJnlTemplate@1000 : Record 82;
                                ItemJnlBatch@1001 : Record 233;
-                               ItemLedgerEntry_LT@5079200 : Record 32;
                              BEGIN
-                               // Fashion...
-                               // Lock Posting while Create Inventory
-                               ItemLedgerEntry_LT.LOCKTABLE;
-                               ItemLedgerEntry_LT.FIND('+');
-                               // ...Fashion
                                IF PostingDate = 0D THEN
                                  ERROR(Text000);
 
@@ -63,14 +57,6 @@
 
                                QuantityOnHandBuffer.RESET;
                                QuantityOnHandBuffer.DELETEALL;
-
-                               // Fashion...
-                               IF LocationFilter_G <> '' THEN BEGIN
-                                 SETRANGE("Location Filter",LocationFilter_G);
-                               END;
-                               IF CallFromININVRPT_G THEN
-                                 SETFILTER("Date Filter",'..%1',PostingDate);
-                               // ...Fashion
                              END;
 
                OnAfterGetRecord=BEGIN
@@ -98,11 +84,6 @@
                                  TempDimBufIn.SETRANGE("Table ID",DATABASE::"Item Ledger Entry");
                                TempDimBufIn.SETRANGE("Entry No.");
                                TempDimBufIn.DELETEALL;
-
-                               // Fashion...
-                               IF Item.GETFILTER("Date Filter") <> '' THEN
-                                 SETRANGE("Posting Date",0D,Item.GETRANGEMAX("Date Filter"));
-                               // ...Fashion
 
                                IF NOT "Item Ledger Entry".FIND('-') THEN BEGIN
                                  WhseEntry.SETRANGE("Item No.",Item."No.");
@@ -345,11 +326,6 @@
       NegQty@1032 : Decimal;
       Text004@1025 : TextConst 'DEU="Sie dürfen keinen Filter auf Dimensionen setzen, wenn Sie Lagerorte mit der Einstellung %1 = %2 berechnen.";ENU=You must not filter on dimensions if you calculate locations with %1 is %2.';
       ItemNotOnInventoryErr@1034 : TextConst 'DEU=Artikel nicht auf Lager.;ENU=Items Not on Inventory.';
-      LocationFilter_G@5079200 : Text[30];
-      CallFromININVRPT_G@5079201 : Boolean;
-      "---FN WHS---"@5232650 : Integer;
-      DontCreateLinesWithNoInv_G@5232652 : Boolean;
-      "---FN WHS----"@5232651 : Integer;
 
     PROCEDURE SetItemJnlLine@1(VAR NewItemJnlLine@1000 : Record 83);
     BEGIN
@@ -367,7 +343,7 @@
       END;
     END;
 
-    LOCAL PROCEDURE InsertItemJnlLine@6(ItemNo@1000 : Code[20];VariantCode2@1001 : Code[10];DimEntryNo2@1002 : Integer;BinCode2@1004 : Code[20];Quantity2@1005 : Decimal;PhysInvQuantity@1014 : Decimal;LotNo_P@1117300001 : Code[20];SerialNo_P@1117300000 : Code[20]);
+    LOCAL PROCEDURE InsertItemJnlLine@6(ItemNo@1000 : Code[20];VariantCode2@1001 : Code[10];DimEntryNo2@1002 : Integer;BinCode2@1004 : Code[20];Quantity2@1005 : Decimal;PhysInvQuantity@1014 : Decimal);
     VAR
       ItemLedgEntry@1007 : Record 32;
       ReservEntry@1012 : Record 337;
@@ -381,8 +357,6 @@
       NoBinExist@1011 : Boolean;
       OrderLineNo@1017 : Integer;
     BEGIN
-      // Fashion Parameter LotNo_P, SerialNo_P added
-
       WITH ItemJnlLine DO BEGIN
         IF NextLineNo = 0 THEN BEGIN
           LOCKTABLE;
@@ -395,14 +369,7 @@
         END;
         NextLineNo := NextLineNo + 10000;
 
-        IF ((Quantity2 <> 0) OR ZeroQty)
-          // Fashion WHS...
-          AND
-           ((NOT DontCreateLinesWithNoInv_G) OR
-            (DontCreateLinesWithNoInv_G AND (Quantity2 <> PhysInvQuantity))
-           )
-           // ...Fashion WHS
-        THEN BEGIN
+        IF (Quantity2 <> 0) OR ZeroQty THEN BEGIN
           IF (Quantity2 = 0) AND Location."Bin Mandatory" AND NOT Location."Directed Put-away and Pick"
           THEN
             IF NOT Bin.GET(Location.Code,BinCode2) THEN
@@ -438,35 +405,9 @@
           "Shortcut Dimension 1 Code" := '';
           "Shortcut Dimension 2 Code" := '';
 
-          // Fashion WHS...
-          IF NOT Location."Bin Mandatory" THEN
-          // ...Fashion WHS
-
-          // Fashion...
-          VALIDATE("Qty. (Phys. Inventory)",0);
-
-          IF SerialNo_P <> '' THEN
-            VALIDATE("Serial No.",SerialNo_P)
-          ELSE
-            IF LotNo_P <> '' THEN
-              VALIDATE("Lot No.",LotNo_P);
-
-          IF "Serial No." <> '' THEN BEGIN
-            ItemLedgEntry.RESET;
-            ItemLedgEntry.SETRANGE("Serial No.","Serial No.");
-          END ELSE BEGIN
-            IF "Lot No." <> '' THEN BEGIN
-              ItemLedgEntry.RESET;
-              ItemLedgEntry.SETRANGE("Lot No.","Lot No.");
-            END ELSE BEGIN
-              // ...Fashion
-              ItemLedgEntry.RESET;
-              ItemLedgEntry.SETCURRENTKEY("Item No.");
-              ItemLedgEntry.SETRANGE("Item No.",ItemNo);
-              // Fashion...
-            END;
-          END;
-          // ...Fashion
+          ItemLedgEntry.RESET;
+          ItemLedgEntry.SETCURRENTKEY("Item No.");
+          ItemLedgEntry.SETRANGE("Item No.",ItemNo);
           IF ItemLedgEntry.FINDLAST THEN
             "Last Item Ledger Entry No." := ItemLedgEntry."Entry No."
           ELSE
@@ -622,14 +563,6 @@
         WhseEntry.SETRANGE("Item No.","Item No.");
         WhseEntry.SETRANGE("Location Code","Location Code");
         WhseEntry.SETRANGE("Variant Code","Variant Code");
-
-        // Fashion...
-        IF "Lot No." <> '' THEN
-          WhseEntry.SETRANGE("Lot No.","Lot No.");
-        IF "Serial No." <> '' THEN
-          WhseEntry.SETRANGE("Serial No.","Serial No.");
-        // ...Fashion
-
         WhseEntry.CALCSUMS("Qty. (Base)");
         WhseQuantity := WhseEntry."Qty. (Base)";
         WhseEntry.SETRANGE("Bin Code",AdjmtBin);
@@ -771,8 +704,6 @@
     END;
 
     LOCAL PROCEDURE RetrieveBuffer@7(BinCode@1000 : Code[20];DimEntryNo@1001 : Integer) : Boolean;
-    VAR
-      Location_LT@5079200 : Record 14;
     BEGIN
       WITH QuantityOnHandBuffer DO BEGIN
         RESET;
@@ -781,18 +712,6 @@
         "Location Code" := "Item Ledger Entry"."Location Code";
         "Dimension Entry No." := DimEntryNo;
         "Bin Code" := BinCode;
-
-        // Fashion...
-        Location_LT.GET("Location Code");
-        IF Location_LT.Type = Location_LT.Type::Retail THEN BEGIN
-          "Lot No." := "Item Ledger Entry"."Lot No.";
-          "Serial No." := "Item Ledger Entry"."Serial No.";
-        END ELSE BEGIN
-          "Lot No." := '';
-          "Serial No." := '';
-        END;
-        // ...Fashion
-
         EXIT(FIND);
       END;
     END;
@@ -885,8 +804,7 @@
               IF (PosQty <> 0) OR AdjustPosQty THEN
                 InsertItemJnlLine(
                   "Item No.","Variant Code","Dimension Entry No.",
-                  "Bin Code",Quantity,PosQty,
-                  "Lot No.","Serial No.");  // Fashion
+                  "Bin Code",Quantity,PosQty);
 
               IF NegQty = Quantity THEN
                 NegQty := 0;
@@ -902,8 +820,7 @@
                 END;
                 InsertItemJnlLine(
                   "Item No.","Variant Code","Dimension Entry No.",
-                  "Bin Code",Quantity,NegQty,
-                  "Lot No.","Serial No.");  // Fashion
+                  "Bin Code",Quantity,NegQty);
 
                 ZeroQty := ZeroQtySave;
               END;
@@ -915,8 +832,7 @@
             IF (PosQty = 0) AND (NegQty = 0) AND NOT AdjustPosQty THEN
               InsertItemJnlLine(
                 "Item No.","Variant Code","Dimension Entry No.",
-                "Bin Code",Quantity,Quantity,
-                "Lot No.","Serial No.");  // Fashion
+                "Bin Code",Quantity,Quantity);
           UNTIL NEXT = 0;
           DELETEALL;
         END;
@@ -954,46 +870,7 @@
       END;
     END;
 
-    PROCEDURE "###Fashion###"@5079200();
     BEGIN
-    END;
-
-    PROCEDURE SetLocationFilter_FN@5079201(Location_P@5079200 : Code[10]);
-    BEGIN
-      LocationFilter_G := Location_P;  // Fashion
-    END;
-
-    PROCEDURE SetCallFromININVRPT_FN@5079202();
-    BEGIN
-      CallFromININVRPT_G := TRUE;  // Fashion
-    END;
-
-    PROCEDURE SetPostingDateDocumentNo_FN@5079205(PostingDate_P@5079201 : Date;DocumentNo_P@5079200 : Code[20]);
-    BEGIN
-      // Fashion WHS...
-      PostingDate := PostingDate_P;
-      NextDocNo := DocumentNo_P;
-      // ...Fashion WHS
-    END;
-
-    PROCEDURE SetZeroQty_FN@5079204(ZeroQty_P@5079200 : Boolean);
-    BEGIN
-      // Fashion WHS...
-      ZeroQty := ZeroQty_P;
-      // ...Fashion WHS
-    END;
-
-    PROCEDURE SetDontCreateLinesWithNoInv_FN@5079203(DontCreateLinesWithNoInv_P@5079200 : Boolean);
-    BEGIN
-      // Fashion WHS...
-      DontCreateLinesWithNoInv_G := DontCreateLinesWithNoInv_P;
-      // ...Fashion WHS
-    END;
-
-    BEGIN
-    {
-      Fashion WHS
-    }
     END.
   }
   RDLDATA

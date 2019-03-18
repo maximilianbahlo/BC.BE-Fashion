@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=30.03.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW110.00.00.16177;
   }
   PROPERTIES
   {
@@ -829,7 +829,7 @@
         EXIT;
 
       ObjectMetadata.CALCFIELDS(Metadata);
-      ObjectMetadata.Metadata.CREATEINSTREAM(inStream);
+      ObjectMetadata.Metadata.CREATEINSTREAM(inStream,TEXTENCODING::UTF8);
       InitColumnsForPage(inStream,ColumnDictionary,SourceTableText);
     END;
 
@@ -1025,7 +1025,21 @@
       Name := CONVERTSTR(Name,'-','_');
       Name := CONVERTSTR(Name,':','_');
 
+      Name := RemoveDoubleUnderscore(Name);
+
       EXIT(Name);
+    END;
+
+    LOCAL PROCEDURE RemoveDoubleUnderscore@33(Input@1000 : Text) : Text;
+    VAR
+      UnderscorePos@1001 : Integer;
+    BEGIN
+      WHILE STRPOS(Input,'__') <> 0 DO BEGIN
+        UnderscorePos := STRPOS(Input,'__');
+        Input := DELSTR(Input,UnderscorePos,2);
+        Input := INSSTR(Input,'_',UnderscorePos);
+      END;
+      EXIT(Input);
     END;
 
     BEGIN

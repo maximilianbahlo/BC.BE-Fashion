@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=24.08.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW110.00.00.18197;
   }
   PROPERTIES
   {
@@ -406,6 +406,10 @@
                                                    CaptionML=[DEU=Buchungsnr.-Serie;
                                                               ENU=Posting No. Series] }
     { 480 ;   ;Dimension Set ID    ;Integer       ;TableRelation="Dimension Set Entry";
+                                                   OnValidate=BEGIN
+                                                                DimMgt.UpdateGlobalDimFromDimSetID("Dimension Set ID","Shortcut Dimension 1 Code","Shortcut Dimension 2 Code");
+                                                              END;
+
                                                    OnLookup=BEGIN
                                                               ShowDimensions;
                                                             END;
@@ -516,6 +520,7 @@
                                                    CaptionML=[DEU=Einkaufscode;
                                                               ENU=Purchasing Code] }
     { 5707;   ;Product Group Code  ;Code10        ;TableRelation="Product Group".Code WHERE (Item Category Code=FIELD(Item Category Code));
+                                                   ValidateTableRelation=No;
                                                    CaptionML=[DEU=Produktgruppencode;
                                                               ENU=Product Group Code] }
     { 5800;   ;Value Entry Type    ;Option        ;CaptionML=[DEU=Wertpostenart;
@@ -690,12 +695,20 @@
     END;
 
     LOCAL PROCEDURE GetUnitAmount@6(CalledByFieldNo@1000 : Integer);
+    VAR
+      UnitCostValue@1001 : Decimal;
     BEGIN
       RetrieveCosts;
       IF ("Value Entry Type" <> "Value Entry Type"::"Direct Cost") OR
          ("Item Charge No." <> '')
       THEN
         EXIT;
+
+      UnitCostValue := UnitCost;
+      IF (CalledByFieldNo = FIELDNO(Quantity)) AND
+         (Item."No." <> '') AND (Item."Costing Method" <> Item."Costing Method"::Standard)
+      THEN
+        UnitCostValue := "Unit Cost" / UOMMgt.GetQtyPerUnitOfMeasure(Item,"Unit of Measure Code");
 
       CASE "Entry Type" OF
         "Entry Type"::Purchase:
@@ -704,11 +717,11 @@
           SalesPriceCalcMgt.FindStdItemJnlLinePrice(Rec,CalledByFieldNo);
         "Entry Type"::"Positive Adjmt.":
           "Unit Amount" := ROUND(
-              ((UnitCost - "Overhead Rate") * "Qty. per Unit of Measure") / (1 + "Indirect Cost %" / 100),
+              ((UnitCostValue - "Overhead Rate") * "Qty. per Unit of Measure") / (1 + "Indirect Cost %" / 100),
               GLSetup."Unit-Amount Rounding Precision");
         "Entry Type"::"Negative Adjmt.":
           IF NOT "Phys. Inventory" THEN
-            "Unit Amount" := UnitCost * "Qty. per Unit of Measure"
+            "Unit Amount" := UnitCostValue * "Qty. per Unit of Measure"
           ELSE
             UnitCost := "Unit Cost";
         "Entry Type"::Transfer:

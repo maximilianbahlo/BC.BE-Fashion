@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.02.17;
+    Date=30.06.17;
     Time=12:00:00;
-    Version List=NAVW110.00.00.14199,FN9.02,WHS;
+    Version List=NAVW110.00.00.17501;
   }
   PROPERTIES
   {
@@ -189,11 +189,7 @@
         END;
         IF NOT HideDialog THEN
           Window.CLOSE;
-
-        // Fashion WHS...
-        // COMMIT;
-        // ...Fashion WHS
-
+        COMMIT;
         CLEAR(WhseJnlRegisterLine);
       END;
     END;
@@ -202,9 +198,6 @@
     VAR
       WhseJnlLine@1001 : Record 7311;
       WMSMgt@1002 : Codeunit 7302;
-      "---FN WHS---"@5232650 : Integer;
-      Item_LT@5232651 : Record 27;
-      "-----FN WHS-----"@5232652 : Integer;
     BEGIN
       WITH WhseActivLine DO BEGIN
         WhseJnlLine.INIT;
@@ -287,19 +280,6 @@
         WhseJnlLine."Lot No." := "Lot No.";
         WhseJnlLine."Warranty Date" := "Warranty Date";
         WhseJnlLine."Expiration Date" := "Expiration Date";
-
-        // Fashion WHS...
-        Item_LT.GET(WhseJnlLine."Item No.");
-
-        WhseJnlLine."Item No. 2" := "Item No. 2";
-        WhseJnlLine.Description := Description;
-        WhseJnlLine."Vendor Item No." := Item_LT."Vendor Item No.";
-        WhseJnlLine."Size Run" := "Size Run";
-        WhseJnlLine.Size := Size;
-        WhseJnlLine.Colour := Colour;
-        WhseJnlLine."Item Category Code" := Item_LT."Item Category Code";
-        // ...Fashion WHS
-
         WhseJnlRegisterLine.RUN(WhseJnlLine);
       END;
     END;
@@ -312,9 +292,6 @@
       TableNameTo@1004 : Option;
       RegisteredType@1005 : Option;
       RegisteredNo@1006 : Code[20];
-      "----WHS----"@5079200 : Integer;
-      WarehouseActivityRequest_LT@5079201 : Record 5407674;
-      RegistWhseActivityRequest_LT@5079202 : Record 5407675;
     BEGIN
       TableNameFrom := WhseCommentLine."Table Name"::"Whse. Activity Header";
       IF WhseActivHeader.Type = WhseActivHeader.Type::"Invt. Movement" THEN BEGIN
@@ -334,12 +311,6 @@
         RegisteredWhseActivHeader."No." := WhseActivHeader."Registering No.";
         RegisteredWhseActivHeader."Whse. Activity No." := WhseActivHeader."No.";
         RegisteredWhseActivHeader."Registering Date" := WORKDATE;
-
-        // Fashion WHS...
-        RegisteredWhseActivHeader."Registering Time" := TIME;
-        RegisteredWhseActivHeader."Registering by User" := USERID;
-        // ...Fashion WHS
-
         RegisteredWhseActivHeader."No. Series" := WhseActivHeader."Registering No. Series";
         RegisteredWhseActivHeader.INSERT;
 
@@ -362,21 +333,6 @@
           WhseCommentLine2."No." := RegisteredNo;
           WhseCommentLine2.INSERT;
         UNTIL WhseCommentLine.NEXT = 0;
-
-      // Fashion BEDAV FL 14.04.16...
-      WarehouseActivityRequest_LT.RESET;
-      WarehouseActivityRequest_LT.SETRANGE("Activity Type",WhseActivHeader.Type);
-      WarehouseActivityRequest_LT.SETRANGE("No.",WhseActivHeader."No.");
-      IF WarehouseActivityRequest_LT.FINDSET(FALSE,FALSE) THEN
-        REPEAT
-          RegistWhseActivityRequest_LT.INIT;
-          RegistWhseActivityRequest_LT.TRANSFERFIELDS(WarehouseActivityRequest_LT);
-          RegistWhseActivityRequest_LT."Activity Type" := WhseActivHeader.Type;
-          RegistWhseActivityRequest_LT."No." := WhseActivHeader."Registering No.";
-          RegistWhseActivityRequest_LT."Whse. Activity No." := WhseActivHeader."No.";
-          RegistWhseActivityRequest_LT.INSERT;
-        UNTIL WarehouseActivityRequest_LT.NEXT = 0;
-      // ...Fashion BEDAV FL 14.04.16
     END;
 
     LOCAL PROCEDURE CreateRegActivLine@6(WhseActivLine@1000 : Record 5767);
@@ -1364,7 +1320,8 @@
     VAR
       WhseEntry@1006 : Record 7312;
       ItemLedgEntry@1012 : Record 32;
-      WhseActivLine2@1015 : Record 5767;
+      TempWhseActivLine2@1015 : TEMPORARY Record 5767;
+      WarehouseActivityLine@1017 : Record 5767;
       CreatePick@1025 : Codeunit 7312;
       WhseAvailMgt@1013 : Codeunit 7314;
       BinTypeFilter@1016 : Text;
@@ -1422,12 +1379,22 @@
             SubTotalBase -= ABS(Item."Reserved Qty. on Inventory");
 
           IF SubTotalBase < 0 THEN BEGIN
+            CreatePick.FilterWhsePickLinesWithUndefinedBin(
+              WarehouseActivityLine,"Item No.","Location Code","Variant Code",
+              LNRequired,"Lot No.",SNRequired,"Serial No.");
+            IF WarehouseActivityLine.FINDSET THEN
+              REPEAT
+                TempWhseActivLine2 := WarehouseActivityLine;
+                TempWhseActivLine2."Qty. Outstanding (Base)" *= -1;
+                TempWhseActivLine2.INSERT;
+              UNTIL WarehouseActivityLine.NEXT = 0;
+
             QtyReservedOnPickShipBase :=
-              WhseAvailMgt.CalcReservQtyOnPicksShips("Location Code","Item No.","Variant Code",WhseActivLine2);
+              WhseAvailMgt.CalcReservQtyOnPicksShips("Location Code","Item No.","Variant Code",TempWhseActivLine2);
 
             LineReservedQtyBase :=
               WhseAvailMgt.CalcLineReservedQtyOnInvt(
-                "Source Type","Source Subtype","Source No.","Source Line No.","Source Subline No.",TRUE,'','',WhseActivLine2);
+                "Source Type","Source Subtype","Source No.","Source Line No.","Source Subline No.",TRUE,'','',TempWhseActivLine2);
 
             IF ABS(SubTotalBase) < QtyReservedOnPickShipBase + LineReservedQtyBase THEN
               QtyReservedOnPickShipBase := ABS(SubTotalBase) - LineReservedQtyBase;
@@ -1466,7 +1433,7 @@
 
           LineReservedQtyBase :=
             WhseAvailMgt.CalcLineReservedQtyOnInvt(
-              "Source Type","Source Subtype","Source No.","Source Line No.","Source Subline No.",FALSE,'','',WhseActivLine2);
+              "Source Type","Source Subtype","Source No.","Source Line No.","Source Subline No.",FALSE,'','',TempWhseActivLine2);
 
           TotalAvailQtyBase :=
             QtyInWhseBase -
@@ -1725,11 +1692,16 @@
         REPEAT
           SalesLine.GET(
             SalesLine."Document Type"::Order,TempWhseActivLineToReserve."Source No.",TempWhseActivLineToReserve."Source Line No.");
-          ReservMgt.SetSalesLine(SalesLine);
-          ReservMgt.SetSerialLotNo(TempWhseActivLineToReserve."Serial No.",TempWhseActivLineToReserve."Lot No.");
-          ReservMgt.AutoReserve(
-            FullAutoReservation,'',SalesLine."Shipment Date",TempWhseActivLineToReserve."Qty. to Handle",
-            TempWhseActivLineToReserve."Qty. to Handle (Base)");
+
+          IF NOT IsSalesLineCompletelyReserved(
+               SalesLine,TempWhseActivLineToReserve."Serial No.",TempWhseActivLineToReserve."Lot No.")
+          THEN BEGIN
+            ReservMgt.SetSalesLine(SalesLine);
+            ReservMgt.SetSerialLotNo(TempWhseActivLineToReserve."Serial No.",TempWhseActivLineToReserve."Lot No.");
+            ReservMgt.AutoReserve(
+              FullAutoReservation,'',SalesLine."Shipment Date",TempWhseActivLineToReserve."Qty. to Handle",
+              TempWhseActivLineToReserve."Qty. to Handle (Base)");
+          END;
         UNTIL TempWhseActivLineToReserve.NEXT = 0;
     END;
 
@@ -1782,12 +1754,24 @@
         ((WhseActivityLine."Serial No." <> '') OR (WhseActivityLine."Lot No." <> '')));
     END;
 
+    LOCAL PROCEDURE IsSalesLineCompletelyReserved@41(SalesLine@1000 : Record 37;SerialNo@1001 : Code[20];LotNo@1002 : Code[20]) : Boolean;
+    VAR
+      ReservationEntry@1003 : Record 337;
     BEGIN
-    {
-      Fashion WHS
+      ReservationEntry.SETRANGE("Source Type",DATABASE::"Sales Line");
+      ReservationEntry.SETRANGE("Source Subtype",SalesLine."Document Type");
+      ReservationEntry.SETRANGE("Source ID",SalesLine."Document No.");
+      ReservationEntry.SETRANGE("Source Ref. No.",SalesLine."Line No.");
+      ReservationEntry.SETRANGE("Serial No.",SerialNo);
+      ReservationEntry.SETRANGE("Lot No.",LotNo);
+      IF ReservationEntry.ISEMPTY THEN
+        EXIT(FALSE);
 
-      BEDAV FL 14.04.16 Whse. Activity Reuests in reservierte Zeilen überführen
-    }
+      ReservationEntry.SETFILTER("Reservation Status",'<>%1',ReservationEntry."Reservation Status"::Reservation);
+      EXIT(ReservationEntry.ISEMPTY);
+    END;
+
+    BEGIN
     END.
   }
 }

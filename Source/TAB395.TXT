@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=23.09.13;
+    Date=04.08.17;
     Time=12:00:00;
-    Version List=NAVW17.10;
+    Version List=NAVW110.00.00.17972;
   }
   PROPERTIES
   {
@@ -101,7 +101,7 @@
                                                    CaptionML=[DEU=Notizen;
                                                               ENU=Notes];
                                                    Editable=No }
-    { 15  ;   ;Business Unit Filter;Code10        ;FieldClass=FlowFilter;
+    { 15  ;   ;Business Unit Filter;Code20        ;FieldClass=FlowFilter;
                                                    TableRelation="Business Unit";
                                                    CaptionML=[DEU=Konzernmandantenfilter;
                                                               ENU=Business Unit Filter] }

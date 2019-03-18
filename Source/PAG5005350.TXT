@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=30.10.16;
+    Date=25.10.16;
     Time=12:00:00;
-    Version List=NAVDACH10.00,FN8.02,INV;
+    Version List=NAVDACH10.00;
   }
   PROPERTIES
   {
@@ -12,18 +12,6 @@
                ENU=Phys. Inventory Order];
     SourceTable=Table5005350;
     PageType=Document;
-    OnOpenPage=BEGIN
-                 ErrorIfUserIsNotWhseEmployee_FN;  // Fashion
-               END;
-
-    OnFindRecord=BEGIN
-                   EXIT(FindFirstAllowedRec_FN(Which));  // Fashion
-                 END;
-
-    OnNextRecord=BEGIN
-                   EXIT(FindNextAllowedRec_FN(Steps));  // Fashion
-                 END;
-
     ActionList=ACTIONS
     {
       { 1900000003;0 ;ActionContainer;
@@ -55,10 +43,7 @@
                       RunObject=Page 5005355;
                       RunPageView=SORTING(Order No.,Recording No.);
                       RunPageLink=Order No.=FIELD(No.);
-                      Promoted=Yes;
-                      PromotedIsBig=Yes;
-                      Image=Document;
-                      PromotedCategory=Process }
+                      Image=Document }
       { 1140029 ;2   ;Action    ;
                       CaptionML=[DEU=Dimensionen;
                                  ENU=Dimensions];
@@ -99,7 +84,6 @@
                       Ellipsis=Yes;
                       CaptionML=[DEU=Inventur&häufigkeit berechnen;
                                  ENU=Calculate Counting &Period];
-                      Visible=False;
                       Image=CalculateCalendar;
                       OnAction=VAR
                                  PhysInvtCountMgt@1140000 : Codeunit 7380;
@@ -114,7 +98,6 @@
                       Ellipsis=Yes;
                       CaptionML=[DEU=Zeilen berechnen (Lager&platz);
                                  ENU=Calculate Lines (&Bins)];
-                      Visible=False;
                       Image=CalculateBinReplenishment;
                       OnAction=BEGIN
                                  CalcPhysInvtOrderLinesBins.SetPhysInvtOrderHeader(Rec);
@@ -127,67 +110,11 @@
                       Ellipsis=Yes;
                       CaptionML=[DEU=Beleg &kopieren;
                                  ENU=Copy &Document];
-                      Visible=False;
                       Image=CopyDocument;
                       OnAction=BEGIN
                                  CopyPhysInvtOrder.SetPhysInvtOrderHeader(Rec);
                                  CopyPhysInvtOrder.RUNMODAL;
                                  CLEAR(CopyPhysInvtOrder);
-                               END;
-                                }
-      { 5079204 ;2   ;Action    ;
-                      Name=CalcInventoryDeviances;
-                      CaptionML=[DEU=Berechne Inventurdifferenzen;
-                                 ENU=Calculate Inventory Deviances];
-                      Image=Calculate;
-                      OnAction=VAR
-                                 TempPhysInventoryDeviances_LP@5079200 : Page 5407534;
-                                 PostPhysInvtOrderHeader_LT@5079201 : Record 5005354;
-                                 StartTime_L@5079202 : DateTime;
-                               BEGIN
-                                 // Fashion...
-                                 // StartTime_L := CURRENTDATETIME;
-
-                                 CLEAR(TempPhysInventoryDeviances_LP);
-                                 TempPhysInventoryDeviances_LP.SetSourceTypeAndDocFast(Rec,PostPhysInvtOrderHeader_LT,1);
-                                 TempPhysInventoryDeviances_LP.RUN;
-
-                                 // MESSAGE('Benötigte Zeit: %1',CURRENTDATETIME - StartTime_L);
-                                 // ...Fashion
-                               END;
-                                }
-      { 5079201 ;2   ;Action    ;
-                      Name=Import Phys. Invt. File;
-                      CaptionML=[DEU=Inventurdatei einlesen;
-                                 ENU=Import Phys. Invt. File];
-                      PromotedIsBig=Yes;
-                      Image=Import;
-                      PromotedCategory=Process;
-                      OnAction=VAR
-                                 PhysInventoryMgt_LC@5079200 : Codeunit 5407530;
-                                 PhysInvtRecordingHeader_LT@5079201 : Record 5005352;
-                               BEGIN
-                                 // Fashion...
-                                 CLEAR(PhysInventoryMgt_LC);
-                                 PhysInventoryMgt_LC.StartImportFile(Rec);
-
-                                 PhysInvtRecordingHeader_LT.RESET;
-                                 PhysInvtRecordingHeader_LT.SETRANGE("Order No.","No.");
-                                 IF PhysInvtRecordingHeader_LT.FINDLAST THEN
-                                   PAGE.RUN(PAGE::"Phys. Inventory Recording",PhysInvtRecordingHeader_LT);
-                                 // ...Fashion
-                               END;
-                                }
-      { 5079203 ;2   ;Action    ;
-                      CaptionML=[DEU="""Brutto VK-Preis"" auf allen Zeilen aktualisieren";
-                                 ENU=Actualize Gross Sales Price in all Lines];
-                      Visible=false;
-                      Image=CalculateCost;
-                      PromotedCategory=Process;
-                      OnAction=BEGIN
-                                 // Fashion...
-                                 // LogisticMgtOL_LC.UpdateGrossSalesPriceInInventoryOrder(Rec,TRUE);
-                                 // ...Fashion
                                END;
                                 }
       { 1140037 ;2   ;ActionGroup;
@@ -209,26 +136,10 @@
                       Promoted=Yes;
                       Image=NewDocument;
                       PromotedCategory=Process;
-                      OnAction=VAR
-                                 PhysInvtRecordingHeader_LT@5079202 : Record 5005352;
-                                 PhysInventoryMgt_LC@5079200 : Codeunit 5407530;
-                                 RecordingNo_L@5079201 : Integer;
-                               BEGIN
+                      OnAction=BEGIN
                                  PhysInvtOrderHeader := Rec;
                                  PhysInvtOrderHeader.SETRECFILTER;
-
-                                 // Fashion...
-                                 CLEAR(PhysInventoryMgt_LC);
-                                 RecordingNo_L := PhysInventoryMgt_LC.CreateManualNewPhysInvRecording(Rec);
-
-                                 IF RecordingNo_L > 0 THEN BEGIN
-                                   IF PhysInvtRecordingHeader_LT.GET(PhysInvtOrderHeader."No.",RecordingNo_L) THEN BEGIN
-                                     PhysInvtRecordingHeader_LT.SETRECFILTER;
-                                     PAGE.RUN(PAGE::"Phys. Inventory Recording",PhysInvtRecordingHeader_LT);
-                                   END;
-                                 END;
-                                 // statt: REPORT.RUNMODAL(REPORT::"Make New Phys. Invt. Recording",TRUE,FALSE,PhysInvtOrderHeader);
-                                 // ...Fashion
+                                 REPORT.RUNMODAL(REPORT::"Make New Phys. Invt. Recording",TRUE,FALSE,PhysInvtOrderHeader);
                                END;
                                 }
       { 1140042 ;2   ;Separator  }
@@ -320,13 +231,6 @@
                       Promoted=No;
                       Image=Report;
                       PromotedCategory=Report }
-      { 5079202 ;1   ;Action    ;
-                      CaptionML=[DEU=Inventurauftragsdifferenz;
-                                 ENU=Phys. Inventory Order Diff.];
-                      RunObject=Report 5005350;
-                      Promoted=No;
-                      Image=PhysicalInventoryLedger;
-                      PromotedCategory=Report }
     }
   }
   CONTROLS
@@ -362,8 +266,7 @@
     { 1140006;2;Field     ;
                 ToolTipML=[DEU=Gibt den Code des Mitarbeiters an, der für die Durchführung des Inventurauftrags verantwortlich ist.;
                            ENU=Specifies the code of the person who is responsible for performing this physical inventory order.];
-                SourceExpr="Person Responsible";
-                Visible=False }
+                SourceExpr="Person Responsible" }
 
     { 1140008;2;Field     ;
                 ToolTipML=[DEU=Gibt die Anzahl der eingegebenen Inventurerfassungsbelege an, deren Status "Erledigt" lautet.;
@@ -389,14 +292,12 @@
     { 1140014;2;Field     ;
                 ToolTipML=[DEU=Gibt den Dimensionswertcode an, der mit dem Inventurauftrag verknüpft ist.;
                            ENU=Specifies the dimension value code associated with the physical inventory order.];
-                SourceExpr="Shortcut Dimension 1 Code";
-                Visible=False }
+                SourceExpr="Shortcut Dimension 1 Code" }
 
     { 1140016;2;Field     ;
                 ToolTipML=[DEU=Gibt den Dimensionswertcode an, der mit dem Inventurauftrag verknüpft ist.;
                            ENU=Specifies the dimension value code associated with the physical inventory order.];
-                SourceExpr="Shortcut Dimension 2 Code";
-                Visible=False }
+                SourceExpr="Shortcut Dimension 2 Code" }
 
     { 1140050;1;Part      ;
                 Name=OrderLines;
@@ -423,9 +324,6 @@
       PrintDocumentComfort@1140004 : Codeunit 5005396;
 
     BEGIN
-    {
-      Fashion INV
-    }
     END.
   }
 }

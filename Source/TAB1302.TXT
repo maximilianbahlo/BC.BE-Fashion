@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=04.08.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW110.00.00.17972;
   }
   PROPERTIES
   {
@@ -12,19 +12,17 @@
                "Master Record Template Code" := GetParentTemplateCode;
                VALIDATE(Description);
                VALIDATE("Table Id");
-               InsertConfigurationTemplateHeaderAndLines;
+               InsertConfigurationTemplateHeaderAndLines(Code,Description,Rec,GetParentTemplateCode);
              END;
 
     OnModify=VAR
-               FieldRefArray@1000 : ARRAY [3] OF FieldRef;
-               RecRef@1001 : RecordRef;
+               TempRecordBuffer@1002 : TEMPORARY Record 6529;
              BEGIN
                TESTFIELD(Code);
                VALIDATE("Table Id");
 
-               RecRef.GETTABLE(Rec);
-               CreateFieldRefArray(FieldRefArray,RecRef);
-               ConfigTemplateManagement.UpdateConfigTemplateAndLines(Code,Description,DATABASE::"Default Dimension",FieldRefArray);
+               CreateFieldNoList(TempRecordBuffer);
+               ConfigTemplateManagement.UpdateConfigTemplateAndLines(Code,Description,DATABASE::"Default Dimension",Rec,TempRecordBuffer);
              END;
 
     OnDelete=VAR
@@ -77,8 +75,10 @@
     { 51  ;   ;Table Id            ;Integer       ;OnValidate=VAR
                                                                 TableIdFilter@1000 : Text;
                                                               BEGIN
-                                                                TableIdFilter := GETFILTER("Table Id");
-                                                                EVALUATE("Table Id",TableIdFilter);
+                                                                IF "Table Id" = 0 THEN BEGIN
+                                                                  TableIdFilter := GETFILTER("Table Id");
+                                                                  EVALUATE("Table Id",TableIdFilter);
+                                                                END;
                                                               END;
 
                                                    CaptionML=[DEU=Tabellen-ID;
@@ -98,21 +98,18 @@
     VAR
       ConfigTemplateManagement@1000 : Codeunit 8612;
 
-    LOCAL PROCEDURE CreateFieldRefArray@12(VAR FieldRefArray@1000 : ARRAY [3] OF FieldRef;RecRef@1003 : RecordRef);
-    VAR
-      I@1002 : Integer;
+    LOCAL PROCEDURE CreateFieldNoList@31(VAR TempRecordBuffer@1000 : TEMPORARY Record 6529);
     BEGIN
-      I := 1;
-
-      AddToArray(FieldRefArray,I,RecRef.FIELD(FIELDNO("Dimension Code")));
-      AddToArray(FieldRefArray,I,RecRef.FIELD(FIELDNO("Dimension Value Code")));
-      AddToArray(FieldRefArray,I,RecRef.FIELD(FIELDNO("Value Posting")));
+      AddFieldNo(TempRecordBuffer,FIELDNO("Dimension Code"));
+      AddFieldNo(TempRecordBuffer,FIELDNO("Dimension Value Code"));
+      AddFieldNo(TempRecordBuffer,FIELDNO("Value Posting"));
     END;
 
-    LOCAL PROCEDURE AddToArray@4(VAR FieldRefArray@1000 : ARRAY [23] OF FieldRef;VAR I@1001 : Integer;CurrFieldRef@1002 : FieldRef);
+    LOCAL PROCEDURE AddFieldNo@32(VAR TempRecordBuffer@1000 : TEMPORARY Record 6529;FieldNo@1001 : Integer);
     BEGIN
-      FieldRefArray[I] := CurrFieldRef;
-      I += 1;
+      TempRecordBuffer."Entry No." += 1;
+      TempRecordBuffer."Primary Key Field 1 No." := FieldNo;
+      TempRecordBuffer.INSERT;
     END;
 
     PROCEDURE InitializeTemplatesFromMasterRecordTemplate@20(MasterRecordTemplateCode@1001 : Code[10];VAR TempDimensionsTemplate@1003 : TEMPORARY Record 1302;TableID@1004 : Integer);
@@ -149,15 +146,14 @@
       RecRef.SETTABLE(TempDimensionsTemplate);
     END;
 
-    LOCAL PROCEDURE InsertConfigurationTemplateHeaderAndLines@2();
+    LOCAL PROCEDURE InsertConfigurationTemplateHeaderAndLines@2(VAR TemplateCode@1003 : Code[10];TemplateDescription@1004 : Text[50];RecVar@1002 : Variant;ParentTemplateCode@1005 : Code[10]);
     VAR
-      FieldRefArray@1001 : ARRAY [3] OF FieldRef;
-      RecRef@1000 : RecordRef;
+      TempRecordBuffer@1001 : TEMPORARY Record 6529;
     BEGIN
-      RecRef.GETTABLE(Rec);
-      CreateFieldRefArray(FieldRefArray,RecRef);
-      ConfigTemplateManagement.CreateConfigTemplateAndLines(Code,Description,DATABASE::"Default Dimension",FieldRefArray);
-      ConfigTemplateManagement.AddRelatedTemplate(GetParentTemplateCode,Code);
+      CreateFieldNoList(TempRecordBuffer);
+      ConfigTemplateManagement.CreateConfigTemplateAndLines(
+        TemplateCode,TemplateDescription,DATABASE::"Default Dimension",RecVar,TempRecordBuffer);
+      ConfigTemplateManagement.AddRelatedTemplate(ParentTemplateCode,TemplateCode);
     END;
 
     PROCEDURE InsertDimensionsFromTemplates@17(ConfigTemplateHeader@1003 : Record 8618;MasterRecordNo@1005 : Code[20];TableID@1006 : Integer);
@@ -223,16 +219,9 @@
 
     LOCAL PROCEDURE CreateTemplateFromExistingDefaultDimension@10(DefaultDimension@1010 : Record 352;MasterRecordTemplateCode@1011 : Code[10]);
     VAR
-      RecRef@1005 : RecordRef;
-      FieldRefArray@1000 : ARRAY [3] OF FieldRef;
       NewTemplateCode@1009 : Code[10];
     BEGIN
-      RecRef.GETTABLE(DefaultDimension);
-      CreateFieldRefArray(FieldRefArray,RecRef);
-
-      ConfigTemplateManagement.CreateConfigTemplateAndLines(
-        NewTemplateCode,MasterRecordTemplateCode,DATABASE::"Default Dimension",FieldRefArray);
-      ConfigTemplateManagement.AddRelatedTemplate(MasterRecordTemplateCode,NewTemplateCode);
+      InsertConfigurationTemplateHeaderAndLines(NewTemplateCode,MasterRecordTemplateCode,DefaultDimension,MasterRecordTemplateCode);
     END;
 
     BEGIN

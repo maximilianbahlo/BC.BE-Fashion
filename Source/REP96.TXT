@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=04.08.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW110.00.00.17972;
   }
   PROPERTIES
   {
@@ -347,7 +347,7 @@
       FromClosingEntryFilter@1025 : 'Include,Exclude';
       ToGLBudgetName@1026 : Code[10];
       ToGLAccountNo@1027 : Code[20];
-      ToBUCode@1028 : Code[10];
+      ToBUCode@1028 : Code[20];
       ToDateCompression@1029 : 'None,Day,Week,Month,Quarter,Year,Period';
       ColumnDim@1030 : Text[250];
       AmountAdjustFactor@1031 : Decimal;
@@ -365,10 +365,10 @@
       OldGLAccountNo@1053 : Code[20];
       OldPostingDate@1052 : Date;
       OldPostingDescription@1011 : Text[50];
-      OldBUCode@1050 : Code[10];
+      OldBUCode@1050 : Code[20];
       WindowUpdateDateTime@1048 : DateTime;
 
-    LOCAL PROCEDURE ProcessRecord@3(GLAccNo@1000 : Code[20];BUCode@1001 : Code[10];PostingDate@1002 : Date;PostingDescription@1003 : Text[50];DimSetID@1004 : Integer;Amount@1007 : Decimal);
+    LOCAL PROCEDURE ProcessRecord@3(GLAccNo@1000 : Code[20];BUCode@1001 : Code[20];PostingDate@1002 : Date;PostingDescription@1003 : Text[50];DimSetID@1004 : Integer;Amount@1007 : Decimal);
     VAR
       NewDate@1008 : Date;
       NewDimSetID@1006 : Integer;
@@ -414,7 +414,7 @@
       UpdateTempGLBudgetEntry(GLAccNo,NewDate,Amount,PostingDescription,BUCode,NewDimSetID);
     END;
 
-    LOCAL PROCEDURE UpdateTempGLBudgetEntry@6(GLAccNo@1000 : Code[20];PostingDate@1001 : Date;Amount@1002 : Decimal;Description@1003 : Text[50];BUCode@1004 : Code[10];DimSetID@1007 : Integer);
+    LOCAL PROCEDURE UpdateTempGLBudgetEntry@6(GLAccNo@1000 : Code[20];PostingDate@1001 : Date;Amount@1002 : Decimal;Description@1003 : Text[50];BUCode@1004 : Code[20];DimSetID@1007 : Integer);
     BEGIN
       TempGLBudgetEntry.SETRANGE("G/L Account No.",GLAccNo);
       TempGLBudgetEntry.SETRANGE(Date,PostingDate);

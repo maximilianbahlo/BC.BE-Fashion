@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.11.16;
+    Date=30.06.17;
     Time=12:00:00;
-    Version List=NAVW110.00,OPP10.00;
+    Version List=NAVW110.00.00.17501;
   }
   PROPERTIES
   {
@@ -89,9 +89,6 @@
                                                    CaptionML=[DEU=Zuordnung vorhanden;
                                                               ENU=Mapping Exists];
                                                    Editable=No }
-    { 5157802;;OPP_Preview         ;Boolean       ;CaptionML=[DEU=OPP_Vorschau;
-                                                              ENU=OPP_Preview];
-                                                   Description=EA }
   }
   KEYS
   {
@@ -162,17 +159,20 @@
       ConfigFieldMapping.DELETEALL;
     END;
 
+    PROCEDURE GetRelationTablesID@2() Result : Text;
+    VAR
+      TableRelationsMetadata@1002 : Record 2000000141;
     BEGIN
-    {
-      -----------------------------------------------------
-      (c) gbedv, OPplus, All rights reserved
+      TableRelationsMetadata.SETRANGE("Table ID","Table ID");
+      TableRelationsMetadata.SETRANGE("Field No.","Field ID");
+      IF TableRelationsMetadata.FINDSET THEN
+        REPEAT
+          Result += FORMAT(TableRelationsMetadata."Related Table ID") + '|';
+        UNTIL TableRelationsMetadata.NEXT = 0;
+      EXIT(DELCHR(Result,'>','|'));
+    END;
 
-      No.  Date       changed
-      -----------------------------------------------------
-      EA   01.01.11   Extended Application
-                      - New Field
-      -----------------------------------------------------
-    }
+    BEGIN
     END.
   }
 }

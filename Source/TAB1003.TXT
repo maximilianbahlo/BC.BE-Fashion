@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=28.01.17;
+    Date=24.08.17;
     Time=12:00:00;
-    Version List=NAVW110.00.00.15140;
+    Version List=NAVW110.00.00.18197;
   }
   PROPERTIES
   {
@@ -828,19 +828,20 @@
                                                    OnValidate=BEGIN
                                                                 ValidateModification(xRec."Variant Code" <> "Variant Code");
 
-                                                                IF "Variant Code" = '' THEN
+                                                                IF "Variant Code" = '' THEN BEGIN
                                                                   IF Type = Type::Item THEN BEGIN
                                                                     Item.GET("No.");
                                                                     Description := Item.Description;
                                                                     "Description 2" := Item."Description 2";
                                                                     GetItemTranslation;
-                                                                  END ELSE BEGIN
-                                                                    TESTFIELD(Type,Type::Item);
+                                                                  END
+                                                                END ELSE BEGIN
+                                                                  TESTFIELD(Type,Type::Item);
 
-                                                                    ItemVariant.GET("No.","Variant Code");
-                                                                    Description := ItemVariant.Description;
-                                                                    "Description 2" := ItemVariant."Description 2";
-                                                                  END;
+                                                                  ItemVariant.GET("No.","Variant Code");
+                                                                  Description := ItemVariant.Description;
+                                                                  "Description 2" := ItemVariant."Description 2";
+                                                                END;
                                                                 VALIDATE(Quantity);
                                                                 CheckItemAvailable(FIELDNO("Variant Code"));
                                                                 UpdateReservation(FIELDNO("Variant Code"));
@@ -1720,6 +1721,7 @@
     VAR
       JobInvoices@1000 : Page 1029;
     BEGIN
+      JobInvoices.SetShowDetails(FALSE);
       JobInvoices.SetPrJobPlanningLine(Rec);
       JobInvoices.RUN;
     END;
@@ -1744,10 +1746,13 @@
           "Job No.",'',0,"Job Contract Entry No."));
     END;
 
-    PROCEDURE UpdatePlanned@37();
+    PROCEDURE UpdatePlanned@37() : Boolean;
     BEGIN
       CALCFIELDS("Reserved Quantity");
-      Planned := "Reserved Quantity" = "Remaining Qty.";
+      IF Planned = ("Reserved Quantity" = "Remaining Qty.") THEN
+        EXIT(FALSE);
+      Planned := NOT Planned;
+      EXIT(TRUE);
     END;
 
     LOCAL PROCEDURE ClearValues@46();

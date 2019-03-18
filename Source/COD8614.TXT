@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=23.01.17;
+    Date=30.06.17;
     Time=12:00:00;
-    Version List=NAVW110.00.00.15052;
+    Version List=NAVW110.00.00.17501;
   }
   PROPERTIES
   {
@@ -512,6 +512,7 @@
       RecRef@1004 : RecordRef;
       RecordNodes@1006 : DotNet "'System.Xml, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Xml.XmlNodeList";
       RecordNode@1005 : DotNet "'System.Xml, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Xml.XmlNode";
+      I@1003 : Integer;
     BEGIN
       IF NOT ConfigPackageTable.GET(PackageCode,TableID) THEN
         EXIT(FALSE);
@@ -522,17 +523,19 @@
       IF RecordNodes.Count = 0 THEN
         EXIT(FALSE);
 
-      RecordNode := RecordNodes.Item(0);
-      IF RecordNode.HasChildNodes THEN BEGIN
-        RecRef.OPEN(ConfigPackageTable."Table ID");
-        ConfigPackageField.SETRANGE("Package Code",ConfigPackageTable."Package Code");
-        ConfigPackageField.SETRANGE("Table ID",ConfigPackageTable."Table ID");
-        IF ConfigPackageField.FINDSET THEN BEGIN
-          REPEAT
-            IF ConfigPackageField."Include Field" AND FieldNodeExists(RecordNode,GetElementName(ConfigPackageField."Field Name")) THEN
-              IF GetNodeValue(RecordNode,GetElementName(ConfigPackageField."Field Name")) <> '' THEN
-                EXIT(TRUE);
-          UNTIL ConfigPackageField.NEXT = 0;
+      FOR I := 0 TO RecordNodes.Count - 1 DO BEGIN
+        RecordNode := RecordNodes.Item(I);
+        IF RecordNode.HasChildNodes THEN BEGIN
+          RecRef.OPEN(ConfigPackageTable."Table ID");
+          ConfigPackageField.SETRANGE("Package Code",ConfigPackageTable."Package Code");
+          ConfigPackageField.SETRANGE("Table ID",ConfigPackageTable."Table ID");
+          IF ConfigPackageField.FINDSET THEN
+            REPEAT
+              IF ConfigPackageField."Include Field" AND FieldNodeExists(RecordNode,GetElementName(ConfigPackageField."Field Name")) THEN
+                IF GetNodeValue(RecordNode,GetElementName(ConfigPackageField."Field Name")) <> '' THEN
+                  EXIT(TRUE);
+            UNTIL ConfigPackageField.NEXT = 0;
+          RecRef.CLOSE;
         END;
       END;
 
@@ -810,9 +813,10 @@
     END;
 
     PROCEDURE GetElementName@22(NameIn@1000 : Text[250]) : Text[250];
+    VAR
+      TextManagement@1001 : Codeunit 41;
     BEGIN
-      NameIn := DELCHR(NameIn,'=','?''`');
-      NameIn := DELCHR(CONVERTSTR(NameIn,'<>,./\+-&()%:','             '),'=',' ');
+      NameIn := COPYSTR(TextManagement.ReplaceInvalidCharacters(NameIn,' '),1,MAXSTRLEN(NameIn));
       NameIn := DELCHR(NameIn,'=',' ');
       IF NameIn[1] IN ['0','1','2','3','4','5','6','7','8','9'] THEN
         NameIn := '_' + NameIn;

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=23.01.17;
+    Date=28.05.17;
     Time=12:00:00;
-    Version List=NAVW110.00.00.15052;
+    Version List=NAVW110.00.00.16996;
   }
   PROPERTIES
   {
@@ -225,7 +225,10 @@
             THEN
               ReservEngineMgt.SplitTrackingConnection(FilterReservEntry,Date)
             ELSE
-              ReservEngineMgt.CloseReservEntry(FilterReservEntry,FALSE,FALSE)
+              IF SameProdOrderAutoReserve(FilterReservEntry) THEN
+                ReservEngineMgt.ModifyExpectedReceiptDate(FilterReservEntry,Date)
+              ELSE
+                ReservEngineMgt.CloseReservEntry(FilterReservEntry,FALSE,FALSE)
           ELSE
             ReservEngineMgt.ModifyShipmentDate(FilterReservEntry,Date)
         ELSE
@@ -255,7 +258,8 @@
       IF ReservEntry2."Quantity (Base)" < 0 THEN
         ReservEntry2.SETFILTER("Expected Receipt Date",'>%1',Date)
       ELSE
-        ReservEntry2.SETRANGE("Shipment Date",01010000D,Date - 1);
+        IF Date <> 0D THEN
+          ReservEntry2.SETRANGE("Shipment Date",01010000D,Date - 1);
 
       IF ReservEntry2.ISEMPTY THEN
         EXIT(FALSE);
@@ -321,6 +325,27 @@
       UNTIL ReservEntry2.NEXT = 0;
 
       EXIT(CreateReservEntry.SignFactor(ReservEntry2) * SumValue);
+    END;
+
+    LOCAL PROCEDURE SameProdOrderAutoReserve@16(FilterReservEntry@1000 : Record 337) : Boolean;
+    VAR
+      ProdOrderLineReservationEntry@1001 : Record 337;
+    BEGIN
+      IF FilterReservEntry."Source Type" = DATABASE::"Prod. Order Component" THEN
+        IF ProdOrderLineReservationEntry.GET(FilterReservEntry."Entry No.",NOT FilterReservEntry.Positive) THEN
+          IF ProdOrderLineReservationEntry."Source Type" = DATABASE::"Prod. Order Line" THEN
+            IF FilterReservEntry."Source ID" = ProdOrderLineReservationEntry."Source ID" THEN
+              EXIT(ProdOrderLineReservationEntry."Source Prod. Order Line" = GetSuppliedByLineNoByReservationEntry(FilterReservEntry));
+      EXIT(FALSE);
+    END;
+
+    LOCAL PROCEDURE GetSuppliedByLineNoByReservationEntry@18(ReservationEntry@1001 : Record 337) : Integer;
+    VAR
+      ProdOrderComponent@1000 : Record 5407;
+    BEGIN
+      WITH ReservationEntry DO
+        ProdOrderComponent.GET("Source Subtype","Source ID","Source Prod. Order Line","Source Ref. No.");
+      EXIT(ProdOrderComponent."Supplied-by Line No.");
     END;
 
     BEGIN

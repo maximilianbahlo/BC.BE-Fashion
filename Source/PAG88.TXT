@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.11.16;
+    Date=24.08.17;
     Time=12:00:00;
-    Version List=NAVW110.00.00.14199;
+    Version List=NAVW110.00.00.18197;
   }
   PROPERTIES
   {
@@ -16,14 +16,8 @@
     PromotedActionCategoriesML=[DEU=Neu,Verarbeiten,Bericht,Preise;
                                 ENU=New,Process,Report,Prices];
     OnInit=BEGIN
-             CurrencyCodeEditable := TRUE;
-             InvoiceCurrencyCodeEditable := TRUE;
              JobSimplificationAvailable := IsJobSimplificationAvailable;
            END;
-
-    OnAfterGetRecord=BEGIN
-                       CurrencyCheck;
-                     END;
 
     ActionList=ACTIONS
     {
@@ -205,7 +199,7 @@
       { 1900000004;0 ;ActionContainer;
                       ActionContainerType=ActionItems }
       { 33      ;1   ;ActionGroup;
-                      CaptionML=[DEU=&Kopie;
+                      CaptionML=[DEU=&Kopieren;
                                  ENU=&Copy];
                       ActionContainerType=NewDocumentItems;
                       Image=Copy }
@@ -508,7 +502,14 @@
                            ENU=Specifies a status for the current job. You can change the status for the job as it progresses. Final calculations can be made on completed jobs.];
                 ApplicationArea=#Jobs;
                 SourceExpr=Status;
-                Importance=Promoted }
+                Importance=Promoted;
+                OnValidate=BEGIN
+                             IF (Status = Status::Completed) AND Complete THEN BEGIN
+                               RecalculateJobWIP;
+                               CurrPage.UPDATE(FALSE);
+                             END;
+                           END;
+                            }
 
     { 38  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt einen Projektbuchungsgruppencode für ein Projekt an. Wählen Sie das Feld aus, um die verfügbaren Codes anzuzeigen.;
@@ -612,23 +613,13 @@
                            ENU=Specifies the currency code for a job. By default, the currency code is empty. If you enter a foreign currency code, it results in the job being planned and invoiced in that currency.];
                 ApplicationArea=#Suite;
                 SourceExpr="Currency Code";
-                Importance=Promoted;
-                Editable=CurrencyCodeEditable;
-                OnValidate=BEGIN
-                             CurrencyCheck;
-                           END;
-                            }
+                Importance=Promoted }
 
     { 100 ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Währungscode an, der beim Erstellen von Rechnungen für ein Projekt angewendet werden soll. Standardmäßig basiert der Währungscode der Rechnung für ein Projekt auf dem Währungscode, der auf der Debitorenkarte angegeben ist.;
                            ENU=Specifies the currency code you want to apply when creating invoices for a job. By default, the invoice currency code for a job is based on what currency code is defined on the customer card.];
                 ApplicationArea=#Suite;
-                SourceExpr="Invoice Currency Code";
-                Editable=InvoiceCurrencyCodeEditable;
-                OnValidate=BEGIN
-                             CurrencyCheck;
-                           END;
-                            }
+                SourceExpr="Invoice Currency Code" }
 
     { 102 ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt an, wie Projektkostenwerte berechnet werden sollen, wenn Sie das Feld "Währungsdatum" für eine Planungszeile manuell ändern, wenn Sie den Wechselkurs im Feld "Währungscode" einer Projektplanungszeile ändern oder wenn Sie die Stapelverarbeitung "Projekt-Planungszeilendaten ändern" ausführen, je nachdem, ob Sie ein Projekt durch Eingabe eines Codes im Feld "Währungscode" in einer Fremdwährung eingerichtet haben.;
@@ -869,22 +860,7 @@
   CODE
   {
     VAR
-      InvoiceCurrencyCodeEditable@19003397 : Boolean INDATASET;
-      CurrencyCodeEditable@19053147 : Boolean INDATASET;
       JobSimplificationAvailable@1000 : Boolean;
-
-    LOCAL PROCEDURE CurrencyCheck@3();
-    BEGIN
-      IF "Currency Code" <> ''THEN
-        InvoiceCurrencyCodeEditable := FALSE
-      ELSE
-        InvoiceCurrencyCodeEditable := TRUE;
-
-      IF "Invoice Currency Code" <> ''THEN
-        CurrencyCodeEditable := FALSE
-      ELSE
-        CurrencyCodeEditable := TRUE;
-    END;
 
     LOCAL PROCEDURE BilltoCustomerNoOnAfterValidat@19044114();
     BEGIN

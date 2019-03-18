@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=28.05.17;
     Time=12:00:00;
-    Version List=NAVW110.00,NAVDACH10.00;
+    Version List=NAVW110.00.00.16996,NAVDACH10.00.00.16996;
   }
   PROPERTIES
   {
@@ -267,7 +267,7 @@
         SegLine.Description := Description;
         SegLine.Subject := Subject;
         SegLine."Language Code" := "Interaction Language Code";
-        Attachment.ShowAttachment(SegLine,FORMAT("Entry No.") + ' ' + Description,FALSE);
+        Attachment.ShowAttachment(SegLine,FORMAT("Entry No.") + ' ' + Description,FALSE,FALSE);
       END ELSE BEGIN
         Attachment.CALCFIELDS("Email Message Url");
         IF Attachment."Email Message Url".HASVALUE THEN BEGIN

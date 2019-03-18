@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.11.16;
+    Date=24.08.17;
     Time=12:00:00;
-    Version List=NAVW110.00.00.14199;
+    Version List=NAVW110.00.00.18197;
   }
   PROPERTIES
   {
@@ -266,11 +266,14 @@
 
     LOCAL PROCEDURE PostPaymentApplications@21(BankAccReconLine@1001 : Record 274;VAR AppliedAmount@1000 : Decimal);
     VAR
+      CurrExchRate@1009 : Record 330;
       AppliedPmtEntry@1002 : Record 1294;
       BankAccountLedgerEntry@1005 : Record 271;
       GLSetup@1007 : Record 98;
+      DimensionManagement@1006 : Codeunit 408;
       PaymentLineAmount@1003 : Decimal;
       RemainingAmount@1004 : Decimal;
+      IsApplied@1008 : Boolean;
     BEGIN
       IF BankAccReconLine.IsTransactionPostedAndReconciled THEN
         ERROR(TransactionAlreadyReconciledErr,BankAccReconLine."Transaction Date",BankAccReconLine."Transaction Text");
@@ -285,11 +288,11 @@
         IF IsRefund(BankAccReconLine) THEN
           "Document Type" := "Document Type"::Refund;
 
-        "Shortcut Dimension 1 Code" := BankAccReconLine."Shortcut Dimension 1 Code";
-        "Shortcut Dimension 2 Code" := BankAccReconLine."Shortcut Dimension 2 Code";
         "Account Type" := BankAccReconLine.GetAppliedToAccountType;
         VALIDATE("Account No.",BankAccReconLine.GetAppliedToAccountNo);
         "Dimension Set ID" := BankAccReconLine."Dimension Set ID";
+        DimensionManagement.UpdateGlobalDimFromDimSetID(
+          BankAccReconLine."Dimension Set ID","Shortcut Dimension 1 Code","Shortcut Dimension 2 Code");
 
         "Posting Date" := BankAccReconLine."Transaction Date";
         Description := BankAccReconLine.Description;
@@ -301,9 +304,10 @@
         "Source Code" := SourceCode;
         "Allow Zero-Amount Posting" := TRUE;
 
-        "Applies-to ID" := BankAccReconLine."Statement No.";
+        "Applies-to ID" := BankAccReconLine.GetAppliesToID;
       END;
 
+      IsApplied := FALSE;
       WITH AppliedPmtEntry DO
         IF AppliedPmtEntryLinesExist(BankAccReconLine) THEN
           REPEAT
@@ -311,7 +315,7 @@
             PaymentLineAmount += "Applied Amount" - "Applied Pmt. Discount";
             TESTFIELD("Account Type",BankAccReconLine."Account Type");
             TESTFIELD("Account No.",BankAccReconLine."Account No.");
-            IF "Applies-to Entry No." <> 0 THEN
+            IF "Applies-to Entry No." <> 0 THEN BEGIN
               CASE "Account Type" OF
                 "Account Type"::Customer:
                   ApplyCustLedgEntry(
@@ -347,12 +351,23 @@
                     END;
                   END;
               END;
+              IsApplied := TRUE;
+            END;
           UNTIL NEXT = 0;
 
       IF PaymentLineAmount <> 0 THEN BEGIN
-        IF GenJnlLine."Account Type" <> GenJnlLine."Account Type"::"Bank Account" THEN BEGIN
+        IF NOT IsApplied THEN
+          GenJnlLine."Applies-to ID" := '';
+        IF (GenJnlLine."Account Type" <> GenJnlLine."Account Type"::"Bank Account") OR
+           (GenJnlLine."Currency Code" = BankAcc."Currency Code")
+        THEN BEGIN
           GenJnlLine.VALIDATE("Currency Code",BankAcc."Currency Code");
           GenJnlLine.Amount := -PaymentLineAmount;
+          IF GenJnlLine."Currency Code" <> '' THEN
+            GenJnlLine."Amount (LCY)" := ROUND(
+                CurrExchRate.ExchangeAmtFCYToLCY(
+                  GenJnlLine."Posting Date",GenJnlLine."Currency Code",
+                  GenJnlLine.Amount,GenJnlLine."Currency Factor"));
           GenJnlLine.VALIDATE("VAT %");
           GenJnlLine.VALIDATE("Bal. VAT %")
         END ELSE BEGIN

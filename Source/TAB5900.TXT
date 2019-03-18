@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.11.16;
+    Date=24.08.17;
     Time=12:00:00;
-    Version List=NAVW110.00,OPP10.00;
+    Version List=NAVW110.00.00.18197;
   }
   PROPERTIES
   {
@@ -727,7 +727,8 @@
 
                                                    CaptionML=[DEU=Lagerortcode;
                                                               ENU=Location Code] }
-    { 29  ;   ;Shortcut Dimension 1 Code;Code20   ;TableRelation="Dimension Value".Code WHERE (Global Dimension No.=CONST(1));
+    { 29  ;   ;Shortcut Dimension 1 Code;Code20   ;TableRelation="Dimension Value".Code WHERE (Global Dimension No.=CONST(1),
+                                                                                               Blocked=CONST(No));
                                                    OnValidate=BEGIN
                                                                 CheckHeaderDimension;
                                                                 ValidateShortcutDimCode(1,"Shortcut Dimension 1 Code");
@@ -736,7 +737,8 @@
                                                    CaptionML=[DEU=Shortcutdimensionscode 1;
                                                               ENU=Shortcut Dimension 1 Code];
                                                    CaptionClass='1,2,1' }
-    { 30  ;   ;Shortcut Dimension 2 Code;Code20   ;TableRelation="Dimension Value".Code WHERE (Global Dimension No.=CONST(2));
+    { 30  ;   ;Shortcut Dimension 2 Code;Code20   ;TableRelation="Dimension Value".Code WHERE (Global Dimension No.=CONST(2),
+                                                                                               Blocked=CONST(No));
                                                    OnValidate=BEGIN
                                                                 CheckHeaderDimension;
                                                                 ValidateShortcutDimCode(2,"Shortcut Dimension 2 Code");
@@ -1429,6 +1431,10 @@
                                                    OptionString=Open,Released to Ship;
                                                    Editable=No }
     { 480 ;   ;Dimension Set ID    ;Integer       ;TableRelation="Dimension Set Entry";
+                                                   OnValidate=BEGIN
+                                                                DimMgt.UpdateGlobalDimFromDimSetID("Dimension Set ID","Shortcut Dimension 1 Code","Shortcut Dimension 2 Code");
+                                                              END;
+
                                                    OnLookup=BEGIN
                                                               ShowDocDim;
                                                             END;
@@ -2157,30 +2163,6 @@
                                                               ENU=Assigned User ID] }
     { 9001;   ;Quote No.           ;Code20        ;CaptionML=[DEU=Angebotsnr.;
                                                               ENU=Quote No.] }
-    { 5157894;;Payment Bank Code   ;Code10        ;TableRelation="Customer Bank Account".Code WHERE (Customer No.=FIELD(Bill-to Customer No.),
-                                                                                                     Inserted by Bank Import=CONST(No));
-                                                   OnValidate=BEGIN
-                                                                // gbedv OPP -------------------------------------------------- BEGIN
-                                                                "Mandate ID" := '';
-                                                                // gbedv OPP -------------------------------------------------- END
-                                                              END;
-
-                                                   CaptionML=[DEU=Bankkonto Zahlung;
-                                                              ENU=Payment Bank Code];
-                                                   Description=PMT }
-    { 5157895;;Mandate ID          ;Code35        ;TableRelation="Bank Account Mandate"."Mandate ID" WHERE (Account Type=CONST(Customer),
-                                                                                                            Account No.=FIELD(Bill-to Customer No.));
-                                                   OnValidate=VAR
-                                                                PmtTools@5157802 : Codeunit 5157892;
-                                                              BEGIN
-                                                                // gbedv OPP -------------------------------------------------- BEGIN
-                                                                PmtTools.ValidateMandate("Mandate ID","Posting Date",0,"Payment Bank Code");
-                                                                // gbedv OPP -------------------------------------------------- END
-                                                              END;
-
-                                                   CaptionML=[DEU=Mandatsreferenz;
-                                                              ENU=Mandate ID];
-                                                   Description=PMT }
   }
   KEYS
   {
@@ -2508,8 +2490,9 @@
         Question := STRSUBSTNO(
             Text016,
             ChangedFieldName);
-        IF GUIALLOWED AND NOT DIALOG.CONFIRM(Question,TRUE) THEN
-          EXIT
+        IF GUIALLOWED THEN
+          IF NOT CONFIRM(Question,TRUE) THEN
+            EXIT
       END;
 
       IF ServLineExists THEN BEGIN
@@ -3081,7 +3064,10 @@
       Reserve := Reserve::Optional;
 
       IF Cust.GET("Customer No.") THEN
-        "Responsibility Center" := UserSetupMgt.GetRespCenter(2,Cust."Responsibility Center")
+        IF Cust."Responsibility Center" <> '' THEN
+          "Responsibility Center" := UserSetupMgt.GetRespCenter(2,Cust."Responsibility Center")
+        ELSE
+          "Responsibility Center" := UserSetupMgt.GetRespCenter(2,"Responsibility Center")
       ELSE
         "Responsibility Center" := UserSetupMgt.GetServiceFilter;
     END;
@@ -3570,16 +3556,6 @@
     END;
 
     BEGIN
-    {
-      -----------------------------------------------------
-      (c) gbedv, OPplus, All rights reserved
-
-      No.  Date       changed
-      -----------------------------------------------------
-      OPP  01.05.13   OPplus Modules
-                      - New Fields added
-      -----------------------------------------------------
-    }
     END.
   }
 }

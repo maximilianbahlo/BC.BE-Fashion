@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.11.16;
+    Date=04.08.17;
     Time=12:00:00;
-    Version List=NAVW110.00.00.14199;
+    Version List=NAVW110.00.00.17972;
   }
   PROPERTIES
   {
@@ -213,6 +213,10 @@
     { 70  ;   ;Transaction ID      ;Text50        ;CaptionML=[DEU=Transaktions-ID;
                                                               ENU=Transaction ID] }
     { 480 ;   ;Dimension Set ID    ;Integer       ;TableRelation="Dimension Set Entry";
+                                                   OnValidate=BEGIN
+                                                                DimMgt.UpdateGlobalDimFromDimSetID("Dimension Set ID","Shortcut Dimension 1 Code","Shortcut Dimension 2 Code");
+                                                              END;
+
                                                    OnLookup=BEGIN
                                                               ShowDimensions;
                                                             END;
@@ -1004,6 +1008,13 @@
           IF Vendor.GET("Account No.") THEN
             EXIT(Vendor."Purchaser Code");
       END;
+    END;
+
+    PROCEDURE GetAppliesToID@62() : Code[50];
+    VAR
+      CustLedgerEntry@1001 : Record 21;
+    BEGIN
+      EXIT(COPYSTR(FORMAT("Statement No.") + '-' + FORMAT("Statement Line No."),1,MAXSTRLEN(CustLedgerEntry."Applies-to ID")));
     END;
 
     BEGIN

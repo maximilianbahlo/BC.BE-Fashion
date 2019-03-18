@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=30.10.16;
+    Date=25.10.16;
     Time=12:00:00;
-    Version List=NAVW110.00,FN6.02;
+    Version List=NAVW110.00;
   }
   PROPERTIES
   {
@@ -18,7 +18,7 @@
       Text000@1000 : TextConst 'DEU=Fertigungsauftrag %2 mit dem Status %1 wurde erstellt.;ENU=%1 Prod. Order %2 has been created.';
       HideValidationDialog@1001 : Boolean;
 
-    PROCEDURE CreateProdOrder@1(SalesLine@1000 : Record 37;ProdOrderStatus@1001 : 'Simulated,Planned,Firm Planned,Released,Finished';OrderType@1002 : 'ItemOrder,ProjectOrder,ItemGroup');
+    PROCEDURE CreateProdOrder@1(SalesLine@1000 : Record 37;ProdOrderStatus@1001 : 'Simulated,Planned,Firm Planned,Released,Finished';OrderType@1002 : 'ItemOrder,ProjectOrder');
     VAR
       ProdOrder@1004 : Record 5405;
       ProdOrderLine@1005 : Record 5406;
@@ -31,67 +31,37 @@
       ReservQtyBase@1010 : Decimal;
       ProdOrderRowID@1006 : Text[250];
     BEGIN
-      // Fashion: additional Option for OrderType "ItemGroup"
-
       ProdOrder.INIT;
       ProdOrder.Status := ProdOrderStatus;
       ProdOrder."No." := '';
       ProdOrder.INSERT(TRUE);
-      // Fashion...
-      ProdOrder."Starting Time" := TIME;
-      ProdOrder."Ending Time" := TIME;
-      // ...Fashion
+
       ProdOrder."Starting Date" := WORKDATE;
       ProdOrder."Creation Date" := WORKDATE;
       ProdOrder."Low-Level Code" := 0;
       ProdOrder."Gen. Bus. Posting Group" := SalesLine."Gen. Bus. Posting Group";
-      // Fashion : IF OrderType = OrderType::ProjectOrder THEN BEGIN
-      // Fashion...
-      CASE OrderType OF
-        OrderType::ProjectOrder :
-          BEGIN
-          // ...Fashion
-          ProdOrder."Source Type" := ProdOrder."Source Type"::"Sales Header";
-          ProdOrder.VALIDATE("Source No.",SalesLine."Document No.");
-          ProdOrder."Due Date" := SalesLine."Shipment Date";
-          ProdOrder."Ending Date" :=
-            LeadTimeMgt.PlannedEndingDate(
-              SalesLine."No.",
-              SalesLine."Location Code",
-              '',
-              ProdOrder."Due Date",
-              '',
-              2);
-          // Fashion...
-          END;
-        OrderType::ItemGroup:
-          BEGIN
-            ProdOrder."Source Type" := ProdOrder."Source Type"::"Item Group";
-            ProdOrder.VALIDATE("Source No.",SalesLine."Document No.");
-            ProdOrder."Source No. Fashion" := SalesLine."No.";
-            ProdOrder."Due Date" := SalesLine."Shipment Date";
-            ProdOrder."Ending Date" :=
-              LeadTimeMgt.PlannedEndingDate(
-                SalesLine."No.",
-                SalesLine."Location Code",
-                '',
-                ProdOrder."Due Date",
-                '',
-                2);
-
-          END;
-        // ...Fashion
-        ELSE BEGIN
-          ProdOrder."Due Date" := SalesLine."Shipment Date";
-          ProdOrder."Source Type" := ProdOrder."Source Type"::Item;
-          ProdOrder."Location Code" := SalesLine."Location Code";
-          ProdOrder."Bin Code" := SalesLine."Bin Code";
-          ProdOrder.VALIDATE("Source No.",SalesLine."No.");
-          ProdOrder.VALIDATE(Description,SalesLine.Description);
-          SalesLine.CALCFIELDS("Reserved Qty. (Base)");
-          ProdOrder.Quantity :=  SalesLine."Outstanding Qty. (Base)" - SalesLine."Reserved Qty. (Base)";
-        END;
-      END;  // Fashion
+      IF OrderType = OrderType::ProjectOrder THEN BEGIN
+        ProdOrder."Source Type" := ProdOrder."Source Type"::"Sales Header";
+        ProdOrder.VALIDATE("Source No.",SalesLine."Document No.");
+        ProdOrder."Due Date" := SalesLine."Shipment Date";
+        ProdOrder."Ending Date" :=
+          LeadTimeMgt.PlannedEndingDate(
+            SalesLine."No.",
+            SalesLine."Location Code",
+            '',
+            ProdOrder."Due Date",
+            '',
+            2);
+      END ELSE BEGIN
+        ProdOrder."Due Date" := SalesLine."Shipment Date";
+        ProdOrder."Source Type" := ProdOrder."Source Type"::Item;
+        ProdOrder."Location Code" := SalesLine."Location Code";
+        ProdOrder."Bin Code" := SalesLine."Bin Code";
+        ProdOrder.VALIDATE("Source No.",SalesLine."No.");
+        ProdOrder.VALIDATE(Description,SalesLine.Description);
+        SalesLine.CALCFIELDS("Reserved Qty. (Base)");
+        ProdOrder.Quantity := SalesLine."Outstanding Qty. (Base)" - SalesLine."Reserved Qty. (Base)";
+      END;
       ProdOrder.MODIFY;
 
       ProdOrder.SETRANGE("No.",ProdOrder."No.");

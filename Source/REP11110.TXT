@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=23.02.17;
     Time=12:00:00;
-    Version List=NAVDACH10.00;
+    Version List=NAVDACH10.00.00.15601;
   }
   PROPERTIES
   {
@@ -114,7 +114,7 @@
                                   IF i IN [72,73,8,88] THEN
                                     IF Position[i] < 0 THEN BEGIN
                                       Position[70] := Position[70] - Position[i];
-                                      Position[1065] := Position[1065] - Position[i + 1000];
+                                      Position[1090] := Position[1090] + Position[i + 1000];
                                       Position[i] := 0;
                                       Position[i + 1000] := 0;
                                     END;

@@ -2,16 +2,20 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=23.02.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW110.00.00.15601;
   }
   PROPERTIES
   {
-    Permissions=TableData 121=rd,
-                TableData 123=d,
-                TableData 125=d,
-                TableData 6651=rd;
+    Permissions=TableData 120=i,
+                TableData 121=rid,
+                TableData 122=i,
+                TableData 123=rid,
+                TableData 124=i,
+                TableData 125=rid,
+                TableData 6650=i,
+                TableData 6651=rid;
     OnRun=BEGIN
           END;
 

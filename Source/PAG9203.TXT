@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=04.08.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW110.00.00.17972;
   }
   PROPERTIES
   {
@@ -804,6 +804,7 @@
     LOCAL PROCEDURE BudgetDrillDown@1172();
     VAR
       GLBudgetEntry@1173 : Record 96;
+      GLBudgetEntries@1000 : Page 120;
     BEGIN
       GLBudgetEntry.SETRANGE("Budget Name",GLBudgetName.Name);
       IF GLAccBudgetBuf.GETFILTER("G/L Account Filter") <> '' THEN
@@ -833,7 +834,9 @@
           SETCURRENTKEY("Budget Name","G/L Account No.","Business Unit Code","Global Dimension 1 Code")
         ELSE
           SETCURRENTKEY("Budget Name","G/L Account No.",Date);
-      PAGE.RUN(0,GLBudgetEntry);
+      GLBudgetEntries.SetEditable(TRUE);
+      GLBudgetEntries.SETTABLEVIEW(GLBudgetEntry);
+      GLBudgetEntries.RUN;
     END;
 
     LOCAL PROCEDURE CalcAmount@1184(SetColumnFilter@1000 : Boolean) : Decimal;

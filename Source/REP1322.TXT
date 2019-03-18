@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=30.03.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW110.00.00.16177,NAVDACH10.00.00.16177;
   }
   PROPERTIES
   {
@@ -42,11 +42,15 @@
                                   FormatAddressFields("Purchase Header");
                                   FormatDocumentFields("Purchase Header");
 
-                                  IF NOT CurrReport.PREVIEW THEN
+                                  IF NOT CurrReport.PREVIEW THEN BEGIN
+                                    IF ArchiveDocument THEN
+                                      ArchiveManagement.StorePurchDocument("Purchase Header",LogInteraction);
+
                                     IF LogInteraction THEN
                                       SegManagement.LogDocument(
                                         13,"No.",0,0,DATABASE::Vendor,"Buy-from Vendor No.",
                                         "Purchaser Code",'',"Posting Description",'');
+                                  END;
                                 END;
 
                ReqFilterFields=No.,Buy-from Vendor No.,No. Printed }
@@ -840,6 +844,7 @@
              END;
 
       OnOpenPage=BEGIN
+                   ArchiveDocument := PurchSetup."Arch. Orders and Ret. Orders";
                    LogInteractionEnable := LogInteraction;
                  END;
 
@@ -852,6 +857,15 @@
       { 5   ;1   ;Group     ;
                   CaptionML=[DEU=Optionen;
                              ENU=Options] }
+
+      { 2   ;2   ;Field     ;
+                  Name=ArchiveDocument;
+                  CaptionML=[DEU=Beleg archivieren;
+                             ENU=Archive Document];
+                  ToolTipML=[DEU=Gibt an, ob der Auftrag archiviert werden soll.;
+                             ENU=Specifies whether to archive the order.];
+                  ApplicationArea=#Suite;
+                  SourceExpr=ArchiveDocument }
 
       { 1   ;2   ;Field     ;
                   Name=LogInteraction;
@@ -930,6 +944,7 @@
       PurchPost@1085 : Codeunit 90;
       SegManagement@1083 : Codeunit 5051;
       PurchasePostPrepayments@1028 : Codeunit 444;
+      ArchiveManagement@1065 : Codeunit 5063;
       VendAddr@1081 : ARRAY [8] OF Text[50];
       ShipToAddr@1080 : ARRAY [8] OF Text[50];
       CompanyAddr@1079 : ARRAY [8] OF Text[50];
@@ -985,6 +1000,7 @@
       ClosingLbl@1046 : TextConst 'DEU=Mit freundlichen Grüßen;ENU=Sincerely';
       BodyLbl@1045 : TextConst 'DEU=Die Bestellung ist an diese Nachricht angehängt.;ENU=The purchase order is attached to this message.';
       OrderDateLbl@1041 : TextConst 'DEU=Bestelldatum;ENU=Order Date';
+      ArchiveDocument@1063 : Boolean;
 
     PROCEDURE InitializeRequest@4(LogInteractionParam@1003 : Boolean);
     BEGIN

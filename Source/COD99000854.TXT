@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=23.01.17;
+    Date=30.06.17;
     Time=12:00:00;
-    Version List=NAVW110.00.00.15052;
+    Version List=NAVW110.00.00.17501;
   }
   PROPERTIES
   {
@@ -28,6 +28,8 @@
       ActionMsgEntry@1011 : Record 99000849;
       TempPlanningCompList@1013 : TEMPORARY Record 99000829;
       DummyInventoryProfileTrackBuffer@1048 : Record 99000854;
+      CustomizedCalendarChange@1047 : Record 7602;
+      CalendarManagement@1012 : Codeunit 7600;
       LeadTimeMgt@1014 : Codeunit 5404;
       PlngLnMgt@1031 : Codeunit 99000809;
       Transparency@1034 : Codeunit 99000856;
@@ -72,7 +74,7 @@
       PlanToDate := ToDate;
       InitVariables(InventoryProfile[1],ManufacturingSetup2,Item,TemplateName,WorksheetName,MRPPlanning);
       DemandtoInvProfile(InventoryProfile[1],Item,ToDate);
-      ForecastConsumption(InventoryProfile[1],Item,OrderDate,ToDate);
+      OrderDate := ForecastConsumption(InventoryProfile[1],Item,OrderDate,ToDate);
       BlanketOrderConsump(InventoryProfile[1],Item,ToDate);
       SupplytoInvProfile(InventoryProfile[1],Item,ToDate);
       UnfoldItemTracking(InventoryProfile[1],InventoryProfile[2]);
@@ -566,25 +568,25 @@
       EXIT(TempTransLine.ISEMPTY);
     END;
 
-    LOCAL PROCEDURE ForecastConsumption@1(VAR Demand@1000 : Record 99000853;VAR Item@1001 : Record 27;OrderDate@1002 : Date;ToDate@1003 : Date);
+    LOCAL PROCEDURE ForecastConsumption@1(VAR Demand@1000 : Record 99000853;VAR Item@1001 : Record 27;OrderDate@1002 : Date;ToDate@1003 : Date) UpdatedOrderDate : Date;
     VAR
       ForecastEntry@1004 : Record 99000852;
       ForecastEntry2@1005 : Record 99000852;
       NextForecast@1006 : Record 99000852;
       TotalForecastQty@1009 : Decimal;
-      ModuleLoop@1012 : Integer;
       ReplenishmentLocation@1011 : Code[10];
       ForecastExist@1007 : Boolean;
-      Module@1008 : Boolean;
       NextForecastExist@1010 : Boolean;
+      ReplenishmentLocationFound@1014 : Boolean;
+      ComponentForecast@1016 : Boolean;
+      ComponentForecastFrom@1017 : Boolean;
     BEGIN
+      UpdatedOrderDate := OrderDate;
+      ComponentForecastFrom := FALSE;
       IF NOT ManufacturingSetup."Use Forecast on Locations" THEN BEGIN
-        IF NOT FindReplishmentLocation(ReplenishmentLocation,Item) THEN
-          ReplenishmentLocation := ManufacturingSetup."Components at Location";
-        IF InvtSetup."Location Mandatory" AND
-           (ReplenishmentLocation = '')
-        THEN
-          EXIT;
+        ReplenishmentLocationFound := FindReplishmentLocation(ReplenishmentLocation,Item);
+        IF InvtSetup."Location Mandatory" AND NOT ReplenishmentLocationFound THEN
+          ComponentForecastFrom := TRUE;
 
         ForecastEntry.SETCURRENTKEY(
           "Production Forecast Name","Item No.","Component Forecast","Forecast Date","Location Code");
@@ -609,10 +611,14 @@
       ForecastEntry2.COPY(ForecastEntry);
       Item.COPYFILTER("Location Filter",ForecastEntry2."Location Code");
 
-      FOR ModuleLoop := 1 TO 2 DO BEGIN
-        Module := ModuleLoop = 2;
-        ForecastEntry.SETRANGE("Component Forecast",Module);
-        ForecastEntry2.SETRANGE("Component Forecast",Module);
+      FOR ComponentForecast := ComponentForecastFrom TO TRUE DO BEGIN
+        IF ComponentForecast THEN BEGIN
+          ReplenishmentLocation := ManufacturingSetup."Components at Location";
+          IF InvtSetup."Location Mandatory" AND (ReplenishmentLocation = '') THEN
+            EXIT;
+        END;
+        ForecastEntry.SETRANGE("Component Forecast",ComponentForecast);
+        ForecastEntry2.SETRANGE("Component Forecast",ComponentForecast);
         IF ForecastEntry2.FIND('-') THEN
           REPEAT
             IF ManufacturingSetup."Use Forecast on Locations" THEN BEGIN
@@ -659,36 +665,28 @@
                 ItemLedgEntry.SETRANGE(
                   "Posting Date",ForecastEntry."Forecast Date",NextForecast."Forecast Date" - 1);
                 Item.COPYFILTER("Variant Filter",ItemLedgEntry."Variant Code");
-                IF Module THEN BEGIN
+                IF ComponentForecast THEN BEGIN
                   ItemLedgEntry.SETRANGE("Entry Type",ItemLedgEntry."Entry Type"::Consumption);
-                  IF ItemLedgEntry.FIND('-') THEN
-                    REPEAT
-                      TotalForecastQty := TotalForecastQty + ItemLedgEntry.Quantity;
-                    UNTIL ItemLedgEntry.NEXT = 0;
+                  ItemLedgEntry.CALCSUMS(Quantity);
+                  TotalForecastQty += ItemLedgEntry.Quantity;
                 END ELSE BEGIN
                   ItemLedgEntry.SETRANGE("Entry Type",ItemLedgEntry."Entry Type"::Sale);
-                  IF ItemLedgEntry.FIND('-') THEN BEGIN
-                    REPEAT
-                      IF NOT ItemLedgEntry."Derived from Blanket Order" THEN
-                        TotalForecastQty := TotalForecastQty + ItemLedgEntry.Quantity;
-                    UNTIL ItemLedgEntry.NEXT = 0;
-
-                    // Undo shipment shall neutralize consumption from sales
-                    ItemLedgEntry.SETRANGE(Positive,TRUE);
-                    ItemLedgEntry.SETRANGE(Correction,TRUE);
-                    IF ItemLedgEntry.FINDSET THEN
-                      REPEAT
-                        IF NOT ItemLedgEntry."Derived from Blanket Order" THEN
-                          TotalForecastQty := TotalForecastQty + ItemLedgEntry.Quantity;
-                      UNTIL ItemLedgEntry.NEXT = 0;
-                    ItemLedgEntry.SETRANGE(Correction);
-                  END;
+                  ItemLedgEntry.SETRANGE("Derived from Blanket Order",FALSE);
+                  ItemLedgEntry.CALCSUMS(Quantity);
+                  TotalForecastQty += ItemLedgEntry.Quantity;
+                  ItemLedgEntry.SETRANGE("Derived from Blanket Order");
+                  // Undo shipment shall neutralize consumption from sales
+                  ItemLedgEntry.SETRANGE(Positive,TRUE);
+                  ItemLedgEntry.SETRANGE(Correction,TRUE);
+                  ItemLedgEntry.CALCSUMS(Quantity);
+                  TotalForecastQty += ItemLedgEntry.Quantity;
+                  ItemLedgEntry.SETRANGE(Correction);
                 END;
 
                 Demand.SETRANGE("Item No.",ForecastEntry."Item No.");
                 Demand.SETRANGE(
                   "Due Date",ForecastEntry."Forecast Date",NextForecast."Forecast Date" - 1);
-                IF Module THEN
+                IF ComponentForecast THEN
                   Demand.SETFILTER(
                     "Source Type",
                     '%1|%2|%3',
@@ -708,21 +706,14 @@
                       TotalForecastQty := TotalForecastQty - Demand."Remaining Quantity (Base)";
                   UNTIL (Demand.NEXT = 0) OR (TotalForecastQty < 0);
                 IF TotalForecastQty > 0 THEN BEGIN
-                  Demand.INIT;
-                  Demand."Line No." := NextLineNo;
-                  Demand."Item No." := Item."No.";
-                  IF ManufacturingSetup."Use Forecast on Locations" THEN
-                    Demand."Location Code" := ForecastEntry."Location Code"
-                  ELSE
-                    Demand."Location Code" := ReplenishmentLocation;
-                  Demand."Remaining Quantity (Base)" := TotalForecastQty;
-                  Demand."Untracked Quantity" := TotalForecastQty;
-                  Demand."Source Type" := DATABASE::"Production Forecast Entry";
-                  Demand."Source ID" := ForecastEntry."Production Forecast Name";
-                  Demand."Due Date" := ForecastEntry."Forecast Date";
-                  Demand."Planning Flexibility" := Demand."Planning Flexibility"::None;
-                  Demand."Qty. per Unit of Measure" := 1;
-                  Demand."MPS Order" := TRUE;
+                  ForecastInitDemand(Demand,ForecastEntry,Item."No.",ReplenishmentLocation,TotalForecastQty);
+                  Demand."Due Date" :=
+                    CalendarManagement.CalcDateBOC2(
+                      '<0D>',ForecastEntry."Forecast Date",
+                      CustomizedCalendarChange."Source Type"::Location,Demand."Location Code",'',
+                      CustomizedCalendarChange."Source Type"::Location,Demand."Location Code",'',FALSE);
+                  IF Demand."Due Date" < UpdatedOrderDate THEN
+                    UpdatedOrderDate := Demand."Due Date";
                   Demand.INSERT;
                 END;
                 ForecastEntry.SETRANGE("Forecast Date",ExcludeForecastBefore,ToDate);
@@ -748,10 +739,24 @@
         SETFILTER("Shipment Date",'>%1&<=%2',0D,ToDate);
         IF FIND('-') THEN
           REPEAT
-            IF "Quantity (Base)" <> "Qty. to Asm. to Order (Base)" THEN BEGIN
-              QtyReleased += CalcInventoryProfileRemainingQty(InventoryProfile,"Document No.");
-              SETRANGE("Document No.","Document No.");
-              REPEAT
+            QtyReleased += CalcInventoryProfileRemainingQty(InventoryProfile,"Document No.");
+            SETRANGE("Document No.","Document No.");
+            BlanketSalesOrderLinesToProfile(InventoryProfile,BlanketSalesLine,QtyReleased);
+            SETRANGE("Document No.");
+          UNTIL NEXT = 0;
+      END;
+    END;
+
+    LOCAL PROCEDURE BlanketSalesOrderLinesToProfile@126(VAR InventoryProfile@1000 : Record 99000853;VAR BlanketSalesLine@1002 : Record 37;VAR QtyReleased@1001 : Decimal);
+    VAR
+      IsSalesOrderLineCreated@1003 : Boolean;
+    BEGIN
+      WITH BlanketSalesLine DO
+        FOR IsSalesOrderLineCreated := TRUE DOWNTO FALSE DO BEGIN
+          FIND('-');
+          REPEAT
+            IF "Quantity (Base)" <> "Qty. to Asm. to Order (Base)" THEN
+              IF DoProcessBlanketLine("Document No.","Line No.",IsSalesOrderLineCreated) THEN
                 IF "Outstanding Qty. (Base)" - "Qty. to Asm. to Order (Base)" > QtyReleased THEN BEGIN
                   InventoryProfile.INIT;
                   InventoryProfile."Line No." := NextLineNo;
@@ -762,11 +767,17 @@
                   InventoryProfile.INSERT;
                 END ELSE
                   QtyReleased -= "Outstanding Qty. (Base)";
-              UNTIL NEXT = 0;
-              SETRANGE("Document No.");
-            END;
           UNTIL NEXT = 0;
-      END;
+        END;
+    END;
+
+    LOCAL PROCEDURE DoProcessBlanketLine@127(BlanketOrderNo@1000 : Code[20];BlanketOrderLineNo@1001 : Integer;IsSalesOrderLineCreated@1002 : Boolean) : Boolean;
+    VAR
+      SalesLine@1003 : Record 37;
+    BEGIN
+      SalesLine.SETRANGE("Blanket Order No.",BlanketOrderNo);
+      SalesLine.SETRANGE("Blanket Order Line No.",BlanketOrderLineNo);
+      EXIT(NOT SalesLine.ISEMPTY = IsSalesOrderLineCreated)
     END;
 
     LOCAL PROCEDURE CheckForecastExist@36(VAR ForecastEntry@1000 : Record 99000852;OrderDate@1001 : Date;ToDate@1002 : Date) : Boolean;
@@ -1080,13 +1091,19 @@
       xSupply.COPYFILTERS(Supply);
       ItemInventoryExists := CheckItemInventoryExists(Supply);
       Demand.SETRANGE("Attribute Priority",1,7);
-
+      Demand.SETFILTER("Source Type",'<>%1',DATABASE::"Requisition Line");
       IF Demand.FINDSET(TRUE) THEN
         REPEAT
           Supply.SETRANGE(Binding,Demand.Binding);
           Supply.SETRANGE("Primary Order Status",Demand."Primary Order Status");
           Supply.SETRANGE("Primary Order No.",Demand."Primary Order No.");
           Supply.SETRANGE("Primary Order Line",Demand."Primary Order Line");
+          IF (Demand."Ref. Order Type" = Demand."Ref. Order Type"::Assembly) AND
+             (Demand.Binding = Demand.Binding::"Order-to-Order") AND
+             (Demand."Primary Order No." = '')
+          THEN
+            Supply.SETRANGE("Source Prod. Order Line",Demand."Source Prod. Order Line");
+
           IF Demand."Lot No." <> '' THEN
             Supply.SETRANGE("Lot No.",Demand."Lot No.")
           ELSE
@@ -1476,7 +1493,10 @@
                       IF ShallSupplyBeClosed(Supply,Demand."Due Date",IsReorderPointPlanning) THEN
                         NextState := NextState::CloseSupply
                       ELSE
-                        IF IncreaseQtyToMeetDemand(Supply,Demand,TRUE,RespectPlanningParm,TRUE) THEN BEGIN
+                        IF IncreaseQtyToMeetDemand(
+                             Supply,Demand,TRUE,RespectPlanningParm,
+                             NOT SKURequiresLotAccumulation(TempSKU))
+                        THEN BEGIN
                           NextState := NextState::CloseDemand;
                           // initial Safety Stock can be changed to normal, if we can increase qty for normal demand
                           IF (Supply."Order Relation" = Supply."Order Relation"::"Safety Stock") AND
@@ -1760,6 +1780,16 @@
       TempQty@1002 : Decimal;
       TrackedQty@1003 : Decimal;
     BEGIN
+      IF ReduceQty > Supply."Untracked Quantity" THEN
+        ReduceQty := Supply."Untracked Quantity";
+      IF Supply."Min. Quantity" > Supply."Remaining Quantity (Base)" - ReduceQty THEN
+        ReduceQty := Supply."Remaining Quantity (Base)" - Supply."Min. Quantity";
+
+      // Ensure leaving enough untracked qty. to cover the safety stock
+      TrackedQty := Supply."Remaining Quantity (Base)" - Supply."Untracked Quantity";
+      IF TrackedQty + Supply."Safety Stock Quantity" > Supply."Remaining Quantity (Base)" - ReduceQty THEN
+        ReduceQty := Supply."Remaining Quantity (Base)" - (TrackedQty + Supply."Safety Stock Quantity");
+
       // Planning Transparency
       IF (ReduceQty <= DampenerQty) AND (Supply."Planning Level Code" = 0) THEN BEGIN
         Transparency.LogSurplus(
@@ -1774,16 +1804,6 @@
           (Supply."Planning Level Code" = 0))
       THEN
         EXIT(FALSE);
-
-      IF ReduceQty > Supply."Untracked Quantity" THEN
-        ReduceQty := Supply."Untracked Quantity";
-      IF Supply."Min. Quantity" > Supply."Remaining Quantity (Base)" - ReduceQty THEN
-        ReduceQty := Supply."Remaining Quantity (Base)" - Supply."Min. Quantity";
-
-      // Ensure leaving enough untracked qty. to cover the safety stock
-      TrackedQty := Supply."Remaining Quantity (Base)" - Supply."Untracked Quantity";
-      IF TrackedQty + Supply."Safety Stock Quantity" > Supply."Remaining Quantity (Base)" - ReduceQty THEN
-        ReduceQty := Supply."Remaining Quantity (Base)" - (TrackedQty + Supply."Safety Stock Quantity");
 
       IF ReduceQty > 0 THEN BEGIN
         TempQty := Supply."Remaining Quantity (Base)";
@@ -4099,7 +4119,7 @@
     LOCAL PROCEDURE CheckPlanSKU@103(SKU@1003 : Record 5700;DemandExists@1000 : Boolean;SupplyExists@1001 : Boolean;IsReorderPointPlanning@1002 : Boolean) : Boolean;
     BEGIN
       IF (CurrWorksheetType = CurrWorksheetType::Requisition) AND
-         (SKU."Replenishment System" = SKU."Replenishment System"::"Prod. Order")
+         (SKU."Replenishment System" IN [SKU."Replenishment System"::"Prod. Order",SKU."Replenishment System"::Assembly])
       THEN
         EXIT(FALSE);
 
@@ -4260,6 +4280,26 @@
         CreateTempSKUForLocation(Item."No.",ManufacturingSetup."Components at Location");
     END;
 
+    LOCAL PROCEDURE ForecastInitDemand@125(VAR InventoryProfile@1000 : Record 99000853;ProductionForecastEntry@1003 : Record 99000852;ItemNo@1004 : Code[20];LocationCode@1001 : Code[10];TotalForecastQty@1002 : Decimal);
+    BEGIN
+      WITH InventoryProfile DO BEGIN
+        INIT;
+        "Line No." := NextLineNo;
+        "Source Type" := DATABASE::"Production Forecast Entry";
+        "Planning Flexibility" := "Planning Flexibility"::None;
+        "Qty. per Unit of Measure" := 1;
+        "MPS Order" := TRUE;
+        "Source ID" := ProductionForecastEntry."Production Forecast Name";
+        "Item No." := ItemNo;
+        IF ManufacturingSetup."Use Forecast on Locations" THEN
+          "Location Code" := ProductionForecastEntry."Location Code"
+        ELSE
+          "Location Code" := LocationCode;
+        "Remaining Quantity (Base)" := TotalForecastQty;
+        "Untracked Quantity" := TotalForecastQty;
+      END;
+    END;
+
     LOCAL PROCEDURE SetPurchase@118(VAR PurchaseLine@1003 : Record 39;VAR InventoryProfile@1000 : Record 99000853);
     BEGIN
       WITH ReqLine DO BEGIN
@@ -4304,6 +4344,18 @@
         TransLine.GET("Ref. Order No.","Ref. Line No.");
         TransferFromTransLine(TransLine);
       END;
+    END;
+
+    LOCAL PROCEDURE SKURequiresLotAccumulation@128(VAR StockkeepingUnit@1000 : Record 5700) : Boolean;
+    VAR
+      BlankPeriod@1001 : DateFormula;
+    BEGIN
+      WITH StockkeepingUnit DO
+        IF "Reordering Policy" = "Reordering Policy"::"Lot-for-Lot" THEN BEGIN
+          EVALUATE(BlankPeriod,'');
+          EXIT("Lot Accumulation Period" <> BlankPeriod);
+        END;
+      EXIT(FALSE);
     END;
 
     BEGIN

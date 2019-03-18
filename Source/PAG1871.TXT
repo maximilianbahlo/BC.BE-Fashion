@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=30.06.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW110.00.00.17501;
   }
   PROPERTIES
   {
@@ -53,6 +53,7 @@
                              }
 
     { 9   ;1   ;Field     ;
+                Name=OutstandingAmtLCY;
                 CaptionML=[DEU=Restauftragsbetrag (MW);
                            ENU=Outstanding Amt. (LCY)];
                 ToolTipML=[DEU=Gibt den Betrag der Verkäufe an den Debitor an, die noch ausgeliefert werden müssen. Der Betrag wird folgendermaßen berechnet: Betrag x ausstehende Menge/Menge.;
@@ -82,6 +83,7 @@
                 Editable=FALSE }
 
     { 6   ;1   ;Field     ;
+                Name=TotalAmountLCY;
                 CaptionML=[DEU=Gesamtbetrag (MW);
                            ENU=Total Amount (LCY)];
                 ToolTipML=[DEU=Gibt die Summe der Beträge aller vorheriger Felder des Fensters an.;

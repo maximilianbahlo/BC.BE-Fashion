@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=30.06.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW110.00.00.17501;
   }
   PROPERTIES
   {
@@ -119,21 +119,17 @@
     LOCAL PROCEDURE AddNote@6(VAR NotificationEntry@1008 : Record 1511;VAR Body@1002 : Text) : Boolean;
     VAR
       RecordLink@1001 : Record 2000000068;
-      DataTypeManagement@1006 : Codeunit 701;
       PageManagement@1005 : Codeunit 700;
       TypeHelper@1004 : Codeunit 10;
-      RecRef@1007 : RecordRef;
       RecRefLink@1003 : RecordRef;
       Link@1000 : Text;
     BEGIN
-      DataTypeManagement.GetRecordRef(NotificationEntry."Triggered By Record",RecRef);
-      IF NOT RecRef.HASFILTER THEN
-        RecRef.SETRECFILTER;
-
       WITH RecordLink DO BEGIN
         INIT;
         "Link ID" := 0;
         GetTargetRecRef(NotificationEntry,RecRefLink);
+        IF NOT RecRefLink.HASFILTER THEN
+          RecRefLink.SETRECFILTER;
         "Record ID" := RecRefLink.RECORDID;
         Link := GETURL(DEFAULTCLIENTTYPE,COMPANYNAME,OBJECTTYPE::Page,PageManagement.GetPageID(RecRefLink),RecRefLink,TRUE);
         URL1 := COPYSTR(Link,1,MAXSTRLEN(URL1));

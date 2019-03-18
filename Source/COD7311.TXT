@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=28.05.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW110.00.00.16996;
   }
   PROPERTIES
   {
@@ -22,6 +22,7 @@
       WhseWkshLine@1002 : Record 7326;
     BEGIN
       TransferFromWhseShptLine(WhseWkshLine,WhseWkshTemplateName,WhseWkshName,WhseShptLine);
+      AdjustQtyToHandle(WhseWkshLine);
       IF CreateWhseWkshLine(WhseWkshLine) THEN
         EXIT(TRUE);
     END;
@@ -386,6 +387,12 @@
       WhseWkshLine.SETRANGE("Location Code",LocationCode);
       WhseWkshLine.LOCKTABLE;
       IF WhseWkshLine.FINDLAST THEN;
+    END;
+
+    LOCAL PROCEDURE AdjustQtyToHandle@14(VAR WhseWkshLine@1000 : Record 7326);
+    BEGIN
+      WITH WhseWkshLine DO
+        CalcReservedNotFromILEQty(CalcAvailableQtyBase(TRUE),"Qty. to Handle","Qty. to Handle (Base)");
     END;
 
     BEGIN

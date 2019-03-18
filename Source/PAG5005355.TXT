@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=30.10.16;
+    Date=25.10.16;
     Time=12:00:00;
-    Version List=NAVDACH10.00,FN9.01,INV;
+    Version List=NAVDACH10.00;
   }
   PROPERTIES
   {
@@ -14,18 +14,6 @@
     SourceTable=Table5005352;
     PageType=List;
     CardPageID=Phys. Inventory Recording;
-    OnOpenPage=BEGIN
-                 ErrorIfUserIsNotWhseEmployee_FN;  // Fashion
-               END;
-
-    OnFindRecord=BEGIN
-                   EXIT(FindFirstAllowedRec_FN(Which));  // Fashion
-                 END;
-
-    OnNextRecord=BEGIN
-                   EXIT(FindNextAllowedRec_FN(Steps));  // Fashion
-                 END;
-
     ActionList=ACTIONS
     {
       { 1900000006;0 ;ActionContainer;
@@ -87,34 +75,11 @@
                            ENU=Specifies the User ID of the person who performed the physical inventory.];
                 SourceExpr="Person Recorded" }
 
-    { 5079205;2;Field     ;
-                SourceExpr="Inventory Zone" }
-
-    { 5079204;2;Field     ;
-                SourceExpr="MDE Recording Completed" }
-
-    { 5079203;2;Field     ;
-                SourceExpr="User Recorded";
-                Visible=false }
-
-    { 5079202;2;Field     ;
-                SourceExpr="Total Qty. MDE" }
-
-    { 5079201;2;Field     ;
-                SourceExpr=IsCancelRecording }
-
-    { 5079200;2;Field     ;
-                SourceExpr="Cancelled by Recording No." }
-
   }
   CODE
   {
 
     BEGIN
-    {
-      Fashion INV
-      BEDAV RB 28.01.2016 div. Felder hinzugefügt
-    }
     END.
   }
 }

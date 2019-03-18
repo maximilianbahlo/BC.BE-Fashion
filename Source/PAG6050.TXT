@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=30.03.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW110.00.00.16177;
   }
   PROPERTIES
   {
@@ -219,8 +219,8 @@
                       CaptionML=[DEU=Neue Belege;
                                  ENU=New Documents] }
       { 110     ;2   ;Action    ;
-                      CaptionML=[DEU=Verkaufsg&utschrift erstellen;
-                                 ENU=Create Credit &Memo];
+                      CaptionML=[DEU=Servicegutschrift &erstellen;
+                                 ENU=Create Service Credit &Memo];
                       Image=CreateCreditMemo;
                       OnAction=VAR
                                  W1@1000 : Dialog;

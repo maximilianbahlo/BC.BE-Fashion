@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=30.03.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW110.00.00.16177;
   }
   PROPERTIES
   {
@@ -68,8 +68,11 @@
 
     LOCAL PROCEDURE Code@2();
     VAR
+      ServLedgEntriesPost@1000 : Codeunit 5912;
       Window@1001 : Dialog;
       ItemShptEntryNo@1002 : Integer;
+      ServLedgEntryNo@1003 : Integer;
+      WarrantyLedgEntryNo@1004 : Integer;
     BEGIN
       WITH ServShptLine DO BEGIN
         CLEAR(ItemJnlPostLine);
@@ -81,6 +84,7 @@
           CheckServShptLine(ServShptLine);
         UNTIL NEXT = 0;
 
+        ServLedgEntriesPost.InitServiceRegister(ServLedgEntryNo,WarrantyLedgEntryNo);
         FIND('-');
         REPEAT
           IF Quantity <> "Qty. Shipped Not Invoiced" THEN BEGIN
@@ -103,16 +107,18 @@
             END;
             IF Type = Type::Resource THEN
               PostResourceJnlLine(ServShptLine);
-            IF Type IN [Type::Cost,Type::"G/L Account"] THEN
-              PostGenJnlLine(ServShptLine);
             InsertCorrectiveShipmentLine(ServShptLine,ItemShptEntryNo);
-            ReverseCnsmServLedgEntries(ServShptLine);
+
+            ServLedgEntriesPost.ReverseCnsmServLedgEntries(ServShptLine);
             IF Type IN [Type::Item,Type::Resource] THEN
-              InsertNewWarrantyEntry(ServShptLine);
+              ServLedgEntriesPost.ReverseWarrantyEntry(ServShptLine);
+
             UpdateOrderLine(ServShptLine);
             UpdateServShptLine(ServShptLine);
           END;
         UNTIL NEXT = 0;
+        ServLedgEntriesPost.FinishServiceRegister(ServLedgEntryNo,WarrantyLedgEntryNo);
+
         InvtSetup.GET;
         IF InvtSetup."Automatic Cost Adjustment" <>
            InvtSetup."Automatic Cost Adjustment"::Never
@@ -295,59 +301,6 @@
       END;
     END;
 
-    LOCAL PROCEDURE PostGenJnlLine@19(ServiceShptLine@1001 : Record 5991);
-    VAR
-      GenJnlLine@1000 : Record 81;
-      ServiceCost@1003 : Record 5905;
-      GeneralPostingSetup@1004 : Record 252;
-      ServiceLine@1005 : Record 5902;
-      CustomerPostingGroup@1006 : Record 92;
-      GenJnlPostLine@1002 : Codeunit 12;
-    BEGIN
-      SourceCodeSetup.GET;
-      WITH GenJnlLine DO BEGIN
-        ServShptHeader.GET(ServiceShptLine."Document No.");
-        ServiceLine.GET(ServiceLine."Document Type"::Order,ServiceShptLine."Order No.",ServiceShptLine."Order Line No.");
-        InitNewLine(
-          ServiceShptLine."Posting Date",ServShptHeader."Document Date",ServiceShptLine.Description,
-          ServiceShptLine."Shortcut Dimension 1 Code",ServiceShptLine."Shortcut Dimension 2 Code",
-          ServiceShptLine."Dimension Set ID",ServShptHeader."Reason Code");
-
-        CopyDocumentFields(0,ServiceShptLine."Document No.",'',ServShptHeader."Source Code",ServShptHeader."No. Series");
-
-        "Account Type" := "Account Type"::"G/L Account";
-        IF ServiceLine.Type = ServiceLine.Type::"G/L Account" THEN
-          "Account No." := ServiceLine."No."
-        ELSE BEGIN
-          ServiceCost.GET(ServiceLine."No.");
-          "Account No." := ServiceCost."Account No.";
-        END;
-        "Bal. Account Type" := "Bal. Account Type"::"G/L Account";
-        IF ServiceLine.Type IN [ServiceLine.Type::Cost,ServiceLine.Type::"G/L Account"] THEN BEGIN
-          GeneralPostingSetup.GET(ServiceLine."Gen. Bus. Posting Group",ServiceLine."Gen. Prod. Posting Group");
-          GeneralPostingSetup.TESTFIELD("Sales Line Disc. Account");
-          "Bal. Account No." := GeneralPostingSetup."Sales Line Disc. Account";
-        END ELSE BEGIN
-          CustomerPostingGroup.GET(ServShptHeader."Customer Posting Group");
-          "Bal. Account No." := CustomerPostingGroup."Receivables Account";
-        END;
-        "Currency Code" := ServiceShptLine."Currency Code";
-        Amount := ServiceShptLine."Quantity Consumed" * ServiceShptLine."Unit Price";
-        "Source Currency Code" := ServiceShptLine."Currency Code";
-        "Source Currency Amount" := Amount;
-        IF "Currency Code" = '' THEN
-          "Currency Factor" := 1
-        ELSE
-          VALIDATE("Currency Factor",ServShptHeader."Currency Factor");
-        "Job No." := ServiceLine."Job No.";
-        "Source Type" := "Source Type"::Customer;
-        "Source No." := ServiceShptLine."Bill-to Customer No.";
-        "System-Created Entry" := TRUE;
-
-        GenJnlPostLine.RunWithCheck(GenJnlLine);
-      END;
-    END;
-
     LOCAL PROCEDURE InsertNewReservationEntries@14(VAR ServShptLine@1002 : Record 5991;EntryType@1007 : Integer;SignFactor@1003 : Integer);
     VAR
       ReservEntry@1001 : Record 337;
@@ -457,35 +410,6 @@
       END;
     END;
 
-    LOCAL PROCEDURE InsertNewWarrantyEntry@6(VAR ServShptLine@1000 : Record 5991);
-    VAR
-      WarrantyLedgEntry@1007 : Record 5908;
-      NewWarrantyLedgEntry@1008 : Record 5908;
-      ServLedgEntriesPost@1002 : Codeunit 5912;
-      ServLedgEntryNo@1003 : Integer;
-      WarrantyLedgEntryNo@1004 : Integer;
-    BEGIN
-      WarrantyLedgEntry.LOCKTABLE;
-      IF WarrantyLedgEntry.GET(ServShptLine."Appl.-to Warranty Entry") THEN BEGIN
-        ServLedgEntriesPost.InitServiceRegister(ServLedgEntryNo,WarrantyLedgEntryNo);
-        WarrantyLedgEntry.Open := FALSE;
-        WarrantyLedgEntry.MODIFY;
-        NewWarrantyLedgEntry := WarrantyLedgEntry;
-        NewWarrantyLedgEntry."Entry No." := WarrantyLedgEntryNo;
-        InvertWarrantyLedgEntry(NewWarrantyLedgEntry);
-        NewWarrantyLedgEntry.INSERT;
-        ServLedgEntriesPost.FinishServiceRegister(ServLedgEntryNo,WarrantyLedgEntryNo);
-      END;
-    END;
-
-    LOCAL PROCEDURE InvertWarrantyLedgEntry@15(VAR WarrantyLedgEntry@1000 : Record 5908);
-    BEGIN
-      WITH WarrantyLedgEntry DO BEGIN
-        Amount := -Amount;
-        Quantity := -Quantity;
-      END;
-    END;
-
     LOCAL PROCEDURE GetCorrectiveShptLineNoStep@29(DocumentNo@1001 : Code[20];LineNo@1002 : Integer) LineSpacing : Integer;
     VAR
       TestServShptLine@1000 : Record 5991;
@@ -566,61 +490,6 @@
           ItemEntryRelation.INSERT;
         UNTIL TempItemEntryRelation.NEXT = 0;
       TempItemEntryRelation.DELETEALL;
-    END;
-
-    LOCAL PROCEDURE ReverseCnsmServLedgEntries@13(ServShptLine@1000 : Record 5991);
-    VAR
-      ServLine@1001 : Record 5902;
-      ServLedgEntry@1007 : Record 5907;
-      NewServLedgEntryTemp@1008 : TEMPORARY Record 5907;
-      ServLedgEntriesPost@1002 : Codeunit 5912;
-      ServLedgEntryNo@1003 : Integer;
-      WarrantyLedgEntryNo@1004 : Integer;
-    BEGIN
-      ServLedgEntry.LOCKTABLE;
-      ServLedgEntry.RESET;
-      ServLine.GET(ServLine."Document Type"::Order,ServShptLine."Order No.",ServShptLine."Order Line No.");
-      ServLedgEntry.SETCURRENTKEY("Entry Type","Document Type","Document No.","Document Line No.");
-      ServLedgEntry.SETFILTER("Entry Type",'%1|%2',ServLedgEntry."Entry Type"::Consume,ServLedgEntry."Entry Type"::Usage);
-      ServLedgEntry.SETRANGE("Document Type",ServLedgEntry."Document Type"::Shipment);
-      ServLedgEntry.SETRANGE("Document No.",ServShptLine."Document No.");
-      ServLedgEntry.SETRANGE("Document Line No.",ServShptLine."Line No.");
-      IF ServLedgEntry.FIND('-') THEN BEGIN
-        ServLedgEntriesPost.InitServiceRegister(ServLedgEntryNo,WarrantyLedgEntryNo);
-        REPEAT
-          NewServLedgEntryTemp.COPY(ServLedgEntry);
-          InvertServLedgEntry(NewServLedgEntryTemp);
-          NewServLedgEntryTemp."Entry No." := ServLedgEntryNo;
-          NewServLedgEntryTemp.INSERT;
-          ServLedgEntryNo += 1;
-        UNTIL ServLedgEntry.NEXT = 0;
-
-        WITH NewServLedgEntryTemp DO BEGIN
-          RESET;
-          IF FINDSET THEN
-            REPEAT
-              ServLedgEntry.INIT;
-              ServLedgEntry.COPY(NewServLedgEntryTemp);
-              ServLedgEntry.INSERT;
-            UNTIL NEXT = 0;
-          DELETEALL;
-        END;
-
-        ServLedgEntriesPost.FinishServiceRegister(ServLedgEntryNo,WarrantyLedgEntryNo);
-      END;
-    END;
-
-    LOCAL PROCEDURE InvertServLedgEntry@28(VAR ServLedgEntry@1000 : Record 5907);
-    BEGIN
-      WITH ServLedgEntry DO BEGIN
-        Amount := -Amount;
-        "Amount (LCY)" := -"Amount (LCY)";
-        "Cost Amount" := -"Cost Amount";
-        "Contract Disc. Amount" := -"Contract Disc. Amount";
-        "Discount Amount" := -"Discount Amount";
-        "Charged Qty." := -"Charged Qty.";
-        Quantity := -Quantity;
-      END;
     END;
 
     LOCAL PROCEDURE UpdateItemJnlLine@11(NewServShptLine@1001 : Record 5991;ItemShptEntryNo@1000 : Integer);

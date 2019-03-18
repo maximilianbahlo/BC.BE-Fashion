@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=30.06.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW110.00.00.17501;
   }
   PROPERTIES
   {
@@ -1637,12 +1637,15 @@
     LOCAL PROCEDURE UpdateServLinesOnPostOrder@26();
     VAR
       CalcInvDiscAmt@1000 : Boolean;
+      OldInvDiscountAmount@1001 : Decimal;
     BEGIN
       CalcInvDiscAmt := FALSE;
       WITH ServLine DO BEGIN
         IF FIND('-') THEN
           REPEAT
             IF Quantity <> 0 THEN BEGIN
+              OldInvDiscountAmount := "Inv. Discount Amount";
+
               IF Ship THEN BEGIN
                 "Quantity Shipped" := "Quantity Shipped" + "Qty. to Ship";
                 "Qty. Shipped (Base)" := "Qty. Shipped (Base)" + "Qty. to Ship (Base)";
@@ -1675,7 +1678,7 @@
               InitOutstanding;
               InitQtyToShip;
 
-              IF "Inv. Discount Amount" <> 0 THEN
+              IF "Inv. Discount Amount" <> OldInvDiscountAmount THEN
                 CalcInvDiscAmt := TRUE;
 
               MODIFY;

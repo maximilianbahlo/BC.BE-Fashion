@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=30.03.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW110.00.00.16177;
   }
   PROPERTIES
   {
@@ -325,7 +325,7 @@
 
       IF (NOT JobInvCurrency) AND (JobPlanningLine.Type <> JobPlanningLine.Type::Text) THEN BEGIN
         SalesHeader.TESTFIELD("Currency Code",JobPlanningLine."Currency Code");
-        IF Job."Currency Code" <> '' THEN BEGIN
+        IF (Job."Currency Code" <> '') AND (JobPlanningLine."Currency Factor" <> SalesHeader."Currency Factor") THEN BEGIN
           IF CONFIRM(Text011) THEN BEGIN
             JobPlanningLine.VALIDATE("Currency Factor",SalesHeader."Currency Factor");
             JobPlanningLine.MODIFY;

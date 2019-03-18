@@ -2,57 +2,20 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=30.10.16;
+    Date=25.10.16;
     Time=12:00:00;
-    Version List=NAVW110.00,FN7.04;
+    Version List=NAVW110.00;
   }
   PROPERTIES
   {
     CaptionML=[DEU=Neubewertung buchen - Test;
                ENU=Revaluation Posting - Test];
-    OnInitReport=BEGIN
-                   // Fashion ...
-                   InvtSetup.GET;
-                   ShowPrintCompanyLogo_G := NOT (InvtSetup."Logo Position on Documents" = InvtSetup."Logo Position on Documents"::"No Logo");
-                   IF NOT ShowPrintCompanyLogo_G THEN
-                     PrintCompanyLogo_G := FALSE;
-                   // ... Fashion
-                 END;
-
     OnPreReport=BEGIN
                   ItemJnlLineFilter := "Item Journal Line".GETFILTERS;
                   GLSetup.GET;
                   InvtSetup.GET;
-                  // Fashion ...
-                  ShowP1_G := FALSE;
-                  ShowP2_G := FALSE;
-                  ShowP3_G := FALSE;
-                  IF PrintCompanyLogo_G THEN BEGIN
-                    CASE InvtSetup."Logo Position on Documents" OF
-                      InvtSetup."Logo Position on Documents"::Center:
-                        BEGIN
-                          CompanyInfo1.GET;
-                          ShowP1_G := TRUE;
-                        END;
-                      InvtSetup."Logo Position on Documents"::Right:
-                        BEGIN
-                          CompanyInfo2.GET;
-                          ShowP2_G := TRUE;
-                        END;
-                      InvtSetup."Logo Position on Documents"::Left:
-                        BEGIN
-                          CompanyInfo3.GET;
-                          ShowP3_G := TRUE;
-                        END;
-                    END;
-                  END;
-                  CompanyInfo1.CALCFIELDS(Picture);
-                  CompanyInfo2.CALCFIELDS(Picture);
-                  CompanyInfo3.CALCFIELDS(Picture);
-                  // ... Fashion
                 END;
 
-    PreviewMode=PrintLayout;
   }
   DATASET
   {
@@ -74,32 +37,6 @@
 
     { 41  ;1   ;Column  ;Item_Journal_Batch_Name;
                SourceExpr=Name }
-
-    { 5079207;1;DataItem;SendHeaderFields    ;
-               DataItemTable=Table2000000026;
-               DataItemTableView=SORTING(Number)
-                                 WHERE(Number=CONST(1)) }
-
-    { 5079205;2;Column  ;IsHeaderInfo        ;
-               SourceExpr=TRUE }
-
-    { 5079206;2;Column  ;ShowP1              ;
-               SourceExpr=ShowP1_G }
-
-    { 5079204;2;Column  ;ShowP2              ;
-               SourceExpr=ShowP2_G }
-
-    { 5079202;2;Column  ;ShowP3              ;
-               SourceExpr=ShowP3_G }
-
-    { 5079203;2;Column  ;CompanyInfoPictureRight;
-               SourceExpr=CompanyInfo2.Picture }
-
-    { 5079200;2;Column  ;CompanyInfoPictureCenter;
-               SourceExpr=CompanyInfo1.Picture }
-
-    { 5079201;2;Column  ;CompanyInfoPictureLeft;
-               SourceExpr=CompanyInfo3.Picture }
 
     { 8280;1   ;DataItem;                    ;
                DataItemTable=Table83;
@@ -241,38 +178,14 @@
     { 25  ;2   ;Column  ;Item_Journal_Line__Item_No__;
                SourceExpr="Item No." }
 
-    { 5079224;2;Column  ;Item_Journal_Line__Item_No2;
-               IncludeCaption=Yes;
-               SourceExpr="Item No. 2" }
-
     { 26  ;2   ;Column  ;Item_Journal_Line_Description;
                SourceExpr=Description }
 
     { 27  ;2   ;Column  ;Item_Journal_Line_Quantity;
                SourceExpr=Quantity }
 
-    { 5079225;2;Column  ;SizeRun_ItemJournalLine;
-               SourceExpr="Size Run" }
-
-    { 5079226;2;Column  ;Size_ItemJournalLine;
-               IncludeCaption=Yes;
-               SourceExpr=Size }
-
-    { 5079227;2;Column  ;Colour_ItemJournalLine;
-               SourceExpr=Colour }
-
-    { 5079228;2;Column  ;ColourDescription_ItemJournalLine;
-               SourceExpr="Colour Description" }
-
-    { 5079229;2;Column  ;LocationCode_ItemJournalLine;
-               SourceExpr="Location Code" }
-
     { 30  ;2   ;Column  ;Item_Journal_Line_Amount;
                SourceExpr=Amount }
-
-    { 5079230;2;Column  ;GrossSalesPriceLCY_ItemJournalLine;
-               IncludeCaption=Yes;
-               SourceExpr="Gross Sales Price (LCY)" }
 
     { 12  ;2   ;Column  ;Item_Journal_Line__Unit_Cost__Calculated__;
                SourceExpr="Unit Cost (Calculated)" }
@@ -422,50 +335,10 @@
                   ApplicationArea=#Suite;
                   SourceExpr=ShowDim }
 
-      { 5079201;2;Field     ;
-                  Name=PrintCompanyLogo;
-                  CaptionML=[DEU=Drucke Firmenlogo;
-                             ENU=Print Company Logo];
-                  SourceExpr=PrintCompanyLogo_G;
-                  Visible=ShowPrintCompanyLogo_G }
-
     }
   }
   LABELS
   {
-    { 5079215;PurchaseAmount_lbl;
-                                CaptionML=[DEU=Einstands- betrag;
-                                           ENU=Purchase Amount] }
-    { 5079214;SalesAmount_lbl  ;CaptionML=[DEU=Verkaufs- betrag;
-                                           ENU=Sales Amount] }
-    { 5079213;PurchaseCost_lbl ;CaptionML=[DEU=Einstands- preis;
-                                           ENU=Purchase Cost] }
-    { 5079212;SalesPrice_lbl   ;CaptionML=[DEU=Verkaufs- preis;
-                                           ENU=Sales Price] }
-    { 5079211;SizeRun_lbl      ;CaptionML=[DEU=Größen- gang;
-                                           ENU=Size Run] }
-    { 5079210;Location_lbl     ;CaptionML=[DEU=Lager;
-                                           ENU=Location] }
-    { 5079209;PostDat_lbl      ;CaptionML=[DEU=Buchungs- datum;
-                                           ENU=Posting Date] }
-    { 5079216;Colour_lbl       ;CaptionML=[DEU=Farbe Code;
-                                           ENU=Colour Code] }
-    { 5079208;ColourDescr_lbl  ;CaptionML=[DEU=Farb- beschr.;
-                                           ENU=Colour Description] }
-    { 5079217;Total_lbl        ;CaptionML=[DEU=Summe;
-                                           ENU=Total] }
-    { 5079218;ItemNo2_lbl      ;CaptionML=[DEU=Artikelnr. 2;
-                                           ENU=Item No. 2] }
-    { 5079223;InvQty_lbl       ;CaptionML=[DEU=Fakt. Menge;
-                                           ENU=Invoiced Qty.] }
-    { 5079222;PurchAmtReal_lbl ;CaptionML=[DEU=Einst.- Betrag (tats.);
-                                           ENU=Purch. Amt. (real)] }
-    { 5079221;PurchAmtExp_lbl  ;CaptionML=[DEU=Einst.- Betrag (erw.);
-                                           ENU=Purch. Amt. (exp.)] }
-    { 5079220;ItemEntryType_lbl;CaptionML=[DEU=Art.- Postenart;
-                                           ENU=Item Entry Type] }
-    { 5079219;ItemEntryNo_lbl  ;CaptionML=[DEU=Art.- Postennr.;
-                                           ENU=Item Entry No.] }
   }
   CODE
   {
@@ -508,14 +381,6 @@
       Item_Journal_Line_Amount_Control43CaptionLbl@5555 : TextConst 'DEU=Gesamt;ENU=Total';
       DimensionsCaptionLbl@2995 : TextConst 'DEU=Dimensionen;ENU=Dimensions';
       ErrorText_Number_CaptionLbl@5070 : TextConst 'DEU=Warnung!;ENU=Warning!';
-      PrintCompanyLogo_G@5079200 : Boolean;
-      ShowPrintCompanyLogo_G@5079204 : Boolean INDATASET;
-      CompanyInfo1@5079203 : Record 79;
-      CompanyInfo2@5079202 : Record 79;
-      CompanyInfo3@5079201 : Record 79;
-      ShowP1_G@5079207 : Boolean;
-      ShowP2_G@5079206 : Boolean;
-      ShowP3_G@5079205 : Boolean;
 
     LOCAL PROCEDURE AddError@1(Text@1000 : Text[250]);
     BEGIN
@@ -534,7 +399,7 @@
   RDLDATA
   {
     <?xml version="1.0" encoding="utf-8"?>
-<Report xmlns:rd="http://schemas.microsoft.com/SQLServer/reporting/reportdesigner" xmlns:cl="http://schemas.microsoft.com/sqlserver/reporting/2010/01/componentdefinition" xmlns="http://schemas.microsoft.com/sqlserver/reporting/2010/01/reportdefinition">
+<Report xmlns:rd="http://schemas.microsoft.com/SQLServer/reporting/reportdesigner" xmlns="http://schemas.microsoft.com/sqlserver/reporting/2010/01/reportdefinition">
   <AutoRefresh>0</AutoRefresh>
   <DataSources>
     <DataSource Name="DataSource">
@@ -558,27 +423,6 @@
         </Field>
         <Field Name="Item_Journal_Batch_Name">
           <DataField>Item_Journal_Batch_Name</DataField>
-        </Field>
-        <Field Name="IsHeaderInfo">
-          <DataField>IsHeaderInfo</DataField>
-        </Field>
-        <Field Name="ShowP1">
-          <DataField>ShowP1</DataField>
-        </Field>
-        <Field Name="ShowP2">
-          <DataField>ShowP2</DataField>
-        </Field>
-        <Field Name="ShowP3">
-          <DataField>ShowP3</DataField>
-        </Field>
-        <Field Name="CompanyInfoPictureRight">
-          <DataField>CompanyInfoPictureRight</DataField>
-        </Field>
-        <Field Name="CompanyInfoPictureCenter">
-          <DataField>CompanyInfoPictureCenter</DataField>
-        </Field>
-        <Field Name="CompanyInfoPictureLeft">
-          <DataField>CompanyInfoPictureLeft</DataField>
         </Field>
         <Field Name="COMPANYNAME">
           <DataField>COMPANYNAME</DataField>
@@ -604,9 +448,6 @@
         <Field Name="Item_Journal_Line__Item_No__">
           <DataField>Item_Journal_Line__Item_No__</DataField>
         </Field>
-        <Field Name="Item_Journal_Line__Item_No2">
-          <DataField>Item_Journal_Line__Item_No2</DataField>
-        </Field>
         <Field Name="Item_Journal_Line_Description">
           <DataField>Item_Journal_Line_Description</DataField>
         </Field>
@@ -616,32 +457,11 @@
         <Field Name="Item_Journal_Line_QuantityFormat">
           <DataField>Item_Journal_Line_QuantityFormat</DataField>
         </Field>
-        <Field Name="SizeRun_ItemJournalLine">
-          <DataField>SizeRun_ItemJournalLine</DataField>
-        </Field>
-        <Field Name="Size_ItemJournalLine">
-          <DataField>Size_ItemJournalLine</DataField>
-        </Field>
-        <Field Name="Colour_ItemJournalLine">
-          <DataField>Colour_ItemJournalLine</DataField>
-        </Field>
-        <Field Name="ColourDescription_ItemJournalLine">
-          <DataField>ColourDescription_ItemJournalLine</DataField>
-        </Field>
-        <Field Name="LocationCode_ItemJournalLine">
-          <DataField>LocationCode_ItemJournalLine</DataField>
-        </Field>
         <Field Name="Item_Journal_Line_Amount">
           <DataField>Item_Journal_Line_Amount</DataField>
         </Field>
         <Field Name="Item_Journal_Line_AmountFormat">
           <DataField>Item_Journal_Line_AmountFormat</DataField>
-        </Field>
-        <Field Name="GrossSalesPriceLCY_ItemJournalLine">
-          <DataField>GrossSalesPriceLCY_ItemJournalLine</DataField>
-        </Field>
-        <Field Name="GrossSalesPriceLCY_ItemJournalLineFormat">
-          <DataField>GrossSalesPriceLCY_ItemJournalLineFormat</DataField>
         </Field>
         <Field Name="Item_Journal_Line__Unit_Cost__Calculated__">
           <DataField>Item_Journal_Line__Unit_Cost__Calculated__</DataField>
@@ -745,61 +565,111 @@
     <ReportSection>
       <Body>
         <ReportItems>
-          <Tablix Name="Table1">
+          <Tablix Name="table2">
             <TablixBody>
               <TablixColumns>
                 <TablixColumn>
-                  <Width>1.59863cm</Width>
-                </TablixColumn>
-                <TablixColumn>
-                  <Width>1.66133cm</Width>
-                </TablixColumn>
-                <TablixColumn>
-                  <Width>1.91716cm</Width>
-                </TablixColumn>
-                <TablixColumn>
-                  <Width>2.68341cm</Width>
-                </TablixColumn>
-                <TablixColumn>
-                  <Width>0.9881cm</Width>
-                </TablixColumn>
-                <TablixColumn>
-                  <Width>0.9503cm</Width>
-                </TablixColumn>
-                <TablixColumn>
-                  <Width>0.86274cm</Width>
-                </TablixColumn>
-                <TablixColumn>
-                  <Width>2.5cm</Width>
-                </TablixColumn>
-                <TablixColumn>
-                  <Width>1.81126cm</Width>
-                </TablixColumn>
-                <TablixColumn>
-                  <Width>1.81133cm</Width>
-                </TablixColumn>
-                <TablixColumn>
-                  <Width>1.7591cm</Width>
-                </TablixColumn>
-                <TablixColumn>
-                  <Width>1.81133cm</Width>
-                </TablixColumn>
-                <TablixColumn>
-                  <Width>1.81133cm</Width>
-                </TablixColumn>
-                <TablixColumn>
-                  <Width>1.81133cm</Width>
-                </TablixColumn>
-                <TablixColumn>
-                  <Width>1.81133cm</Width>
-                </TablixColumn>
-                <TablixColumn>
-                  <Width>1.81133cm</Width>
+                  <Width>17.46032cm</Width>
                 </TablixColumn>
               </TablixColumns>
               <TablixRows>
                 <TablixRow>
-                  <Height>0.62644cm</Height>
+                  <Height>0.423cm</Height>
+                  <TablixCells>
+                    <TablixCell>
+                      <CellContents>
+                        <Textbox Name="textbox17">
+                          <KeepTogether>true</KeepTogether>
+                          <Paragraphs>
+                            <Paragraph>
+                              <TextRuns>
+                                <TextRun>
+                                  <Value>=Fields!Item_Journal_Line__TABLECAPTION__________ItemJnlLineFilter.Value</Value>
+                                  <Style>
+                                    <FontSize>7pt</FontSize>
+                                  </Style>
+                                </TextRun>
+                              </TextRuns>
+                            </Paragraph>
+                          </Paragraphs>
+                          <rd:DefaultName>textbox17</rd:DefaultName>
+                          <Style>
+                            <PaddingLeft>2pt</PaddingLeft>
+                            <PaddingRight>2pt</PaddingRight>
+                            <PaddingTop>2pt</PaddingTop>
+                            <PaddingBottom>2pt</PaddingBottom>
+                          </Style>
+                        </Textbox>
+                      </CellContents>
+                    </TablixCell>
+                  </TablixCells>
+                </TablixRow>
+              </TablixRows>
+            </TablixBody>
+            <TablixColumnHierarchy>
+              <TablixMembers>
+                <TablixMember />
+              </TablixMembers>
+            </TablixColumnHierarchy>
+            <TablixRowHierarchy>
+              <TablixMembers>
+                <TablixMember>
+                  <KeepWithGroup>After</KeepWithGroup>
+                  <KeepTogether>true</KeepTogether>
+                </TablixMember>
+              </TablixMembers>
+            </TablixRowHierarchy>
+            <Filters>
+              <Filter>
+                <FilterExpression>=Fields!Item_Journal_Line_Line_No_.Value</FilterExpression>
+                <Operator>GreaterThan</Operator>
+                <FilterValues>
+                  <FilterValue>=0</FilterValue>
+                </FilterValues>
+              </Filter>
+            </Filters>
+            <Height>0.423cm</Height>
+            <Width>17.46032cm</Width>
+            <ZIndex>1</ZIndex>
+            <Visibility>
+              <Hidden>=IIF(Fields!ItemJnlLineFilter.Value="",TRUE,FALSE)</Hidden>
+            </Visibility>
+            <DataElementOutput>NoOutput</DataElementOutput>
+          </Tablix>
+          <Tablix Name="Table1">
+            <TablixBody>
+              <TablixColumns>
+                <TablixColumn>
+                  <Width>1.5873cm</Width>
+                </TablixColumn>
+                <TablixColumn>
+                  <Width>1.65cm</Width>
+                </TablixColumn>
+                <TablixColumn>
+                  <Width>3.9cm</Width>
+                </TablixColumn>
+                <TablixColumn>
+                  <Width>1.8cm</Width>
+                </TablixColumn>
+                <TablixColumn>
+                  <Width>1.8cm</Width>
+                </TablixColumn>
+                <TablixColumn>
+                  <Width>1.8cm</Width>
+                </TablixColumn>
+                <TablixColumn>
+                  <Width>1.8cm</Width>
+                </TablixColumn>
+                <TablixColumn>
+                  <Width>1.8cm</Width>
+                </TablixColumn>
+                <TablixColumn>
+                  <Width>1.8cm</Width>
+                </TablixColumn>
+              </TablixColumns>
+              <TablixRows>
+                <TablixRow>
+                  <Height>1.269cm</Height>
                   <TablixCells>
                     <TablixCell>
                       <CellContents>
@@ -810,14 +680,13 @@
                             <Paragraph>
                               <TextRuns>
                                 <TextRun>
-                                  <Value>=Parameters!PostDat_lbl.Value</Value>
+                                  <Value>=First(Fields!Item_Journal_Line__Posting_Date_Caption.Value)</Value>
                                   <Style>
-                                    <FontSize>6pt</FontSize>
+                                    <FontSize>7pt</FontSize>
                                     <FontWeight>Bold</FontWeight>
                                   </Style>
                                 </TextRun>
                               </TextRuns>
-                              <Style />
                             </Paragraph>
                           </Paragraphs>
                           <ZIndex>50</ZIndex>
@@ -842,45 +711,14 @@
                                 <TextRun>
                                   <Value>=First(Fields!Item_Journal_Line__Item_No__Caption.Value)</Value>
                                   <Style>
-                                    <FontSize>6pt</FontSize>
+                                    <FontSize>7pt</FontSize>
                                     <FontWeight>Bold</FontWeight>
                                   </Style>
                                 </TextRun>
                               </TextRuns>
-                              <Style />
                             </Paragraph>
                           </Paragraphs>
                           <ZIndex>49</ZIndex>
-                          <Style>
-                            <VerticalAlign>Bottom</VerticalAlign>
-                            <PaddingLeft>0.075cm</PaddingLeft>
-                            <PaddingRight>0.075cm</PaddingRight>
-                            <PaddingTop>2pt</PaddingTop>
-                            <PaddingBottom>2pt</PaddingBottom>
-                          </Style>
-                        </Textbox>
-                      </CellContents>
-                    </TablixCell>
-                    <TablixCell>
-                      <CellContents>
-                        <Textbox Name="Textbox50">
-                          <CanGrow>true</CanGrow>
-                          <KeepTogether>true</KeepTogether>
-                          <Paragraphs>
-                            <Paragraph>
-                              <TextRuns>
-                                <TextRun>
-                                  <Value>=Parameters!ItemNo2_lbl.Value</Value>
-                                  <Style>
-                                    <FontSize>6pt</FontSize>
-                                    <FontWeight>Bold</FontWeight>
-                                  </Style>
-                                </TextRun>
-                              </TextRuns>
-                              <Style />
-                            </Paragraph>
-                          </Paragraphs>
-                          <rd:DefaultName>Textbox50</rd:DefaultName>
                           <Style>
                             <VerticalAlign>Bottom</VerticalAlign>
                             <PaddingLeft>0.075cm</PaddingLeft>
@@ -902,175 +740,14 @@
                                 <TextRun>
                                   <Value>=First(Fields!Item_Journal_Line_DescriptionCaption.Value)</Value>
                                   <Style>
-                                    <FontSize>6pt</FontSize>
+                                    <FontSize>7pt</FontSize>
                                     <FontWeight>Bold</FontWeight>
                                   </Style>
                                 </TextRun>
                               </TextRuns>
-                              <Style />
                             </Paragraph>
                           </Paragraphs>
                           <ZIndex>48</ZIndex>
-                          <Style>
-                            <VerticalAlign>Bottom</VerticalAlign>
-                            <PaddingLeft>0.075cm</PaddingLeft>
-                            <PaddingRight>0.075cm</PaddingRight>
-                            <PaddingTop>2pt</PaddingTop>
-                            <PaddingBottom>2pt</PaddingBottom>
-                          </Style>
-                        </Textbox>
-                      </CellContents>
-                    </TablixCell>
-                    <TablixCell>
-                      <CellContents>
-                        <Textbox Name="Textbox37">
-                          <CanGrow>true</CanGrow>
-                          <KeepTogether>true</KeepTogether>
-                          <Paragraphs>
-                            <Paragraph>
-                              <TextRuns>
-                                <TextRun>
-                                  <Value>=Parameters!SizeRun_lbl.Value</Value>
-                                  <Style>
-                                    <FontSize>6pt</FontSize>
-                                    <FontWeight>Bold</FontWeight>
-                                  </Style>
-                                </TextRun>
-                              </TextRuns>
-                              <Style>
-                                <TextAlign>Left</TextAlign>
-                              </Style>
-                            </Paragraph>
-                          </Paragraphs>
-                          <rd:DefaultName>Textbox37</rd:DefaultName>
-                          <Style>
-                            <VerticalAlign>Bottom</VerticalAlign>
-                            <PaddingLeft>0.075cm</PaddingLeft>
-                            <PaddingRight>0.075cm</PaddingRight>
-                            <PaddingTop>2pt</PaddingTop>
-                            <PaddingBottom>2pt</PaddingBottom>
-                          </Style>
-                        </Textbox>
-                      </CellContents>
-                    </TablixCell>
-                    <TablixCell>
-                      <CellContents>
-                        <Textbox Name="Textbox25">
-                          <CanGrow>true</CanGrow>
-                          <KeepTogether>true</KeepTogether>
-                          <Paragraphs>
-                            <Paragraph>
-                              <TextRuns>
-                                <TextRun>
-                                  <Value>=Parameters!Size_ItemJournalLineCaption.Value</Value>
-                                  <Style>
-                                    <FontSize>6pt</FontSize>
-                                    <FontWeight>Bold</FontWeight>
-                                  </Style>
-                                </TextRun>
-                              </TextRuns>
-                              <Style>
-                                <TextAlign>Left</TextAlign>
-                              </Style>
-                            </Paragraph>
-                          </Paragraphs>
-                          <rd:DefaultName>Textbox25</rd:DefaultName>
-                          <Style>
-                            <VerticalAlign>Bottom</VerticalAlign>
-                            <PaddingLeft>0.075cm</PaddingLeft>
-                            <PaddingRight>0.075cm</PaddingRight>
-                            <PaddingTop>2pt</PaddingTop>
-                            <PaddingBottom>2pt</PaddingBottom>
-                          </Style>
-                        </Textbox>
-                      </CellContents>
-                    </TablixCell>
-                    <TablixCell>
-                      <CellContents>
-                        <Textbox Name="Textbox32">
-                          <CanGrow>true</CanGrow>
-                          <KeepTogether>true</KeepTogether>
-                          <Paragraphs>
-                            <Paragraph>
-                              <TextRuns>
-                                <TextRun>
-                                  <Value>=Parameters!Colour_lbl.Value</Value>
-                                  <Style>
-                                    <FontSize>6pt</FontSize>
-                                    <FontWeight>Bold</FontWeight>
-                                  </Style>
-                                </TextRun>
-                              </TextRuns>
-                              <Style>
-                                <TextAlign>Left</TextAlign>
-                              </Style>
-                            </Paragraph>
-                          </Paragraphs>
-                          <rd:DefaultName>Textbox32</rd:DefaultName>
-                          <Style>
-                            <VerticalAlign>Bottom</VerticalAlign>
-                            <PaddingLeft>0.075cm</PaddingLeft>
-                            <PaddingRight>0.075cm</PaddingRight>
-                            <PaddingTop>2pt</PaddingTop>
-                            <PaddingBottom>2pt</PaddingBottom>
-                          </Style>
-                        </Textbox>
-                      </CellContents>
-                    </TablixCell>
-                    <TablixCell>
-                      <CellContents>
-                        <Textbox Name="Textbox20">
-                          <CanGrow>true</CanGrow>
-                          <KeepTogether>true</KeepTogether>
-                          <Paragraphs>
-                            <Paragraph>
-                              <TextRuns>
-                                <TextRun>
-                                  <Value>=Parameters!ColourDescr_lbl.Value</Value>
-                                  <Style>
-                                    <FontSize>6pt</FontSize>
-                                    <FontWeight>Bold</FontWeight>
-                                  </Style>
-                                </TextRun>
-                              </TextRuns>
-                              <Style>
-                                <TextAlign>Left</TextAlign>
-                              </Style>
-                            </Paragraph>
-                          </Paragraphs>
-                          <rd:DefaultName>Textbox20</rd:DefaultName>
-                          <Style>
-                            <VerticalAlign>Bottom</VerticalAlign>
-                            <PaddingLeft>0.075cm</PaddingLeft>
-                            <PaddingRight>0.075cm</PaddingRight>
-                            <PaddingTop>2pt</PaddingTop>
-                            <PaddingBottom>2pt</PaddingBottom>
-                          </Style>
-                        </Textbox>
-                      </CellContents>
-                    </TablixCell>
-                    <TablixCell>
-                      <CellContents>
-                        <Textbox Name="Textbox13">
-                          <CanGrow>true</CanGrow>
-                          <KeepTogether>true</KeepTogether>
-                          <Paragraphs>
-                            <Paragraph>
-                              <TextRuns>
-                                <TextRun>
-                                  <Value>=Parameters!Location_lbl.Value</Value>
-                                  <Style>
-                                    <FontSize>6pt</FontSize>
-                                    <FontWeight>Bold</FontWeight>
-                                  </Style>
-                                </TextRun>
-                              </TextRuns>
-                              <Style>
-                                <TextAlign>Right</TextAlign>
-                              </Style>
-                            </Paragraph>
-                          </Paragraphs>
-                          <rd:DefaultName>Textbox13</rd:DefaultName>
                           <Style>
                             <VerticalAlign>Bottom</VerticalAlign>
                             <PaddingLeft>0.075cm</PaddingLeft>
@@ -1092,7 +769,7 @@
                                 <TextRun>
                                   <Value>=First(Fields!Item_Journal_Line_QuantityCaption.Value)</Value>
                                   <Style>
-                                    <FontSize>6pt</FontSize>
+                                    <FontSize>7pt</FontSize>
                                     <FontWeight>Bold</FontWeight>
                                   </Style>
                                 </TextRun>
@@ -1115,38 +792,6 @@
                     </TablixCell>
                     <TablixCell>
                       <CellContents>
-                        <Textbox Name="Textbox42">
-                          <CanGrow>true</CanGrow>
-                          <KeepTogether>true</KeepTogether>
-                          <Paragraphs>
-                            <Paragraph>
-                              <TextRuns>
-                                <TextRun>
-                                  <Value>=Parameters!GrossSalesPriceLCY_ItemJournalLineCaption.Value</Value>
-                                  <Style>
-                                    <FontSize>6pt</FontSize>
-                                    <FontWeight>Bold</FontWeight>
-                                  </Style>
-                                </TextRun>
-                              </TextRuns>
-                              <Style>
-                                <TextAlign>Right</TextAlign>
-                              </Style>
-                            </Paragraph>
-                          </Paragraphs>
-                          <rd:DefaultName>Textbox42</rd:DefaultName>
-                          <Style>
-                            <VerticalAlign>Bottom</VerticalAlign>
-                            <PaddingLeft>0.075cm</PaddingLeft>
-                            <PaddingRight>0.075cm</PaddingRight>
-                            <PaddingTop>2pt</PaddingTop>
-                            <PaddingBottom>2pt</PaddingBottom>
-                          </Style>
-                        </Textbox>
-                      </CellContents>
-                    </TablixCell>
-                    <TablixCell>
-                      <CellContents>
                         <Textbox Name="Item_Journal_Line__Unit_Cost__Calculated__Caption">
                           <CanGrow>true</CanGrow>
                           <KeepTogether>true</KeepTogether>
@@ -1156,7 +801,7 @@
                                 <TextRun>
                                   <Value>=First(Fields!Item_Journal_Line__Unit_Cost__Calculated__Caption.Value)</Value>
                                   <Style>
-                                    <FontSize>6pt</FontSize>
+                                    <FontSize>7pt</FontSize>
                                     <FontWeight>Bold</FontWeight>
                                   </Style>
                                 </TextRun>
@@ -1188,7 +833,7 @@
                                 <TextRun>
                                   <Value>=First(Fields!Item_Journal_Line__Unit_Cost__Revalued__Caption.Value)</Value>
                                   <Style>
-                                    <FontSize>6pt</FontSize>
+                                    <FontSize>7pt</FontSize>
                                     <FontWeight>Bold</FontWeight>
                                   </Style>
                                 </TextRun>
@@ -1220,7 +865,7 @@
                                 <TextRun>
                                   <Value>=First(Fields!Item_Journal_Line__Inventory_Value__Calculated__Caption.Value)</Value>
                                   <Style>
-                                    <FontSize>6pt</FontSize>
+                                    <FontSize>7pt</FontSize>
                                     <FontWeight>Bold</FontWeight>
                                   </Style>
                                 </TextRun>
@@ -1252,7 +897,7 @@
                                 <TextRun>
                                   <Value>=First(Fields!Item_Journal_Line__Inventory_Value__Revalued__Caption.Value)</Value>
                                   <Style>
-                                    <FontSize>6pt</FontSize>
+                                    <FontSize>7pt</FontSize>
                                     <FontWeight>Bold</FontWeight>
                                   </Style>
                                 </TextRun>
@@ -1284,7 +929,7 @@
                                 <TextRun>
                                   <Value>=Fields!Item_Journal_Line_AmountCaption.Value</Value>
                                   <Style>
-                                    <FontSize>6pt</FontSize>
+                                    <FontSize>7pt</FontSize>
                                     <FontWeight>Bold</FontWeight>
                                   </Style>
                                 </TextRun>
@@ -1320,12 +965,10 @@
                                 <TextRun>
                                   <Value>=Fields!COMPANYNAME.Value</Value>
                                   <Style>
-                                    <FontSize>6pt</FontSize>
                                     <Color>#ff0000</Color>
                                   </Style>
                                 </TextRun>
                               </TextRuns>
-                              <Style />
                             </Paragraph>
                           </Paragraphs>
                           <ZIndex>41</ZIndex>
@@ -1352,48 +995,16 @@
                                 <TextRun>
                                   <Value>=Fields!Item_Journal_Line__Journal_Template_Name_.Value</Value>
                                   <Style>
-                                    <FontSize>6pt</FontSize>
                                     <Color>#ff0000</Color>
                                   </Style>
                                 </TextRun>
                               </TextRuns>
-                              <Style />
                             </Paragraph>
                           </Paragraphs>
                           <ZIndex>40</ZIndex>
                           <Visibility>
                             <Hidden>true</Hidden>
                           </Visibility>
-                          <Style>
-                            <VerticalAlign>Middle</VerticalAlign>
-                            <PaddingLeft>2pt</PaddingLeft>
-                            <PaddingRight>2pt</PaddingRight>
-                            <PaddingTop>2pt</PaddingTop>
-                            <PaddingBottom>2pt</PaddingBottom>
-                          </Style>
-                        </Textbox>
-                      </CellContents>
-                    </TablixCell>
-                    <TablixCell>
-                      <CellContents>
-                        <Textbox Name="Textbox51">
-                          <CanGrow>true</CanGrow>
-                          <KeepTogether>true</KeepTogether>
-                          <Paragraphs>
-                            <Paragraph>
-                              <TextRuns>
-                                <TextRun>
-                                  <Value />
-                                  <Style>
-                                    <FontSize>6pt</FontSize>
-                                    <Color>#ff0000</Color>
-                                  </Style>
-                                </TextRun>
-                              </TextRuns>
-                              <Style />
-                            </Paragraph>
-                          </Paragraphs>
-                          <rd:DefaultName>Textbox51</rd:DefaultName>
                           <Style>
                             <VerticalAlign>Middle</VerticalAlign>
                             <PaddingLeft>2pt</PaddingLeft>
@@ -1414,176 +1025,16 @@
                                 <TextRun>
                                   <Value>=Fields!Item_Journal_Line__Journal_Batch_Name_.Value</Value>
                                   <Style>
-                                    <FontSize>6pt</FontSize>
                                     <Color>#ff0000</Color>
                                   </Style>
                                 </TextRun>
                               </TextRuns>
-                              <Style />
                             </Paragraph>
                           </Paragraphs>
                           <ZIndex>39</ZIndex>
                           <Visibility>
                             <Hidden>true</Hidden>
                           </Visibility>
-                          <Style>
-                            <VerticalAlign>Middle</VerticalAlign>
-                            <PaddingLeft>2pt</PaddingLeft>
-                            <PaddingRight>2pt</PaddingRight>
-                            <PaddingTop>2pt</PaddingTop>
-                            <PaddingBottom>2pt</PaddingBottom>
-                          </Style>
-                        </Textbox>
-                      </CellContents>
-                    </TablixCell>
-                    <TablixCell>
-                      <CellContents>
-                        <Textbox Name="Textbox38">
-                          <CanGrow>true</CanGrow>
-                          <KeepTogether>true</KeepTogether>
-                          <Paragraphs>
-                            <Paragraph>
-                              <TextRuns>
-                                <TextRun>
-                                  <Value />
-                                  <Style>
-                                    <FontSize>6pt</FontSize>
-                                    <Color>#ff0000</Color>
-                                  </Style>
-                                </TextRun>
-                              </TextRuns>
-                              <Style>
-                                <TextAlign>Left</TextAlign>
-                              </Style>
-                            </Paragraph>
-                          </Paragraphs>
-                          <rd:DefaultName>Textbox38</rd:DefaultName>
-                          <Style>
-                            <VerticalAlign>Middle</VerticalAlign>
-                            <PaddingLeft>2pt</PaddingLeft>
-                            <PaddingRight>2pt</PaddingRight>
-                            <PaddingTop>2pt</PaddingTop>
-                            <PaddingBottom>2pt</PaddingBottom>
-                          </Style>
-                        </Textbox>
-                      </CellContents>
-                    </TablixCell>
-                    <TablixCell>
-                      <CellContents>
-                        <Textbox Name="Textbox28">
-                          <CanGrow>true</CanGrow>
-                          <KeepTogether>true</KeepTogether>
-                          <Paragraphs>
-                            <Paragraph>
-                              <TextRuns>
-                                <TextRun>
-                                  <Value />
-                                  <Style>
-                                    <FontSize>6pt</FontSize>
-                                    <Color>#ff0000</Color>
-                                  </Style>
-                                </TextRun>
-                              </TextRuns>
-                              <Style>
-                                <TextAlign>Left</TextAlign>
-                              </Style>
-                            </Paragraph>
-                          </Paragraphs>
-                          <rd:DefaultName>Textbox28</rd:DefaultName>
-                          <Style>
-                            <VerticalAlign>Middle</VerticalAlign>
-                            <PaddingLeft>2pt</PaddingLeft>
-                            <PaddingRight>2pt</PaddingRight>
-                            <PaddingTop>2pt</PaddingTop>
-                            <PaddingBottom>2pt</PaddingBottom>
-                          </Style>
-                        </Textbox>
-                      </CellContents>
-                    </TablixCell>
-                    <TablixCell>
-                      <CellContents>
-                        <Textbox Name="Textbox33">
-                          <CanGrow>true</CanGrow>
-                          <KeepTogether>true</KeepTogether>
-                          <Paragraphs>
-                            <Paragraph>
-                              <TextRuns>
-                                <TextRun>
-                                  <Value />
-                                  <Style>
-                                    <FontSize>6pt</FontSize>
-                                    <Color>#ff0000</Color>
-                                  </Style>
-                                </TextRun>
-                              </TextRuns>
-                              <Style>
-                                <TextAlign>Left</TextAlign>
-                              </Style>
-                            </Paragraph>
-                          </Paragraphs>
-                          <rd:DefaultName>Textbox33</rd:DefaultName>
-                          <Style>
-                            <VerticalAlign>Middle</VerticalAlign>
-                            <PaddingLeft>2pt</PaddingLeft>
-                            <PaddingRight>2pt</PaddingRight>
-                            <PaddingTop>2pt</PaddingTop>
-                            <PaddingBottom>2pt</PaddingBottom>
-                          </Style>
-                        </Textbox>
-                      </CellContents>
-                    </TablixCell>
-                    <TablixCell>
-                      <CellContents>
-                        <Textbox Name="Textbox21">
-                          <CanGrow>true</CanGrow>
-                          <KeepTogether>true</KeepTogether>
-                          <Paragraphs>
-                            <Paragraph>
-                              <TextRuns>
-                                <TextRun>
-                                  <Value />
-                                  <Style>
-                                    <FontSize>6pt</FontSize>
-                                    <Color>#ff0000</Color>
-                                  </Style>
-                                </TextRun>
-                              </TextRuns>
-                              <Style>
-                                <TextAlign>Left</TextAlign>
-                              </Style>
-                            </Paragraph>
-                          </Paragraphs>
-                          <rd:DefaultName>Textbox21</rd:DefaultName>
-                          <Style>
-                            <VerticalAlign>Middle</VerticalAlign>
-                            <PaddingLeft>2pt</PaddingLeft>
-                            <PaddingRight>2pt</PaddingRight>
-                            <PaddingTop>2pt</PaddingTop>
-                            <PaddingBottom>2pt</PaddingBottom>
-                          </Style>
-                        </Textbox>
-                      </CellContents>
-                    </TablixCell>
-                    <TablixCell>
-                      <CellContents>
-                        <Textbox Name="Textbox14">
-                          <CanGrow>true</CanGrow>
-                          <KeepTogether>true</KeepTogether>
-                          <Paragraphs>
-                            <Paragraph>
-                              <TextRuns>
-                                <TextRun>
-                                  <Value />
-                                  <Style>
-                                    <FontSize>6pt</FontSize>
-                                    <Color>#ff0000</Color>
-                                  </Style>
-                                </TextRun>
-                              </TextRuns>
-                              <Style />
-                            </Paragraph>
-                          </Paragraphs>
-                          <rd:DefaultName>Textbox14</rd:DefaultName>
                           <Style>
                             <VerticalAlign>Middle</VerticalAlign>
                             <PaddingLeft>2pt</PaddingLeft>
@@ -1605,48 +1056,16 @@
                                 <TextRun>
                                   <Value>=Fields!Revaluation_Posting___TestCaption.Value</Value>
                                   <Style>
-                                    <FontSize>6pt</FontSize>
                                     <Color>#ff0000</Color>
                                   </Style>
                                 </TextRun>
                               </TextRuns>
-                              <Style />
                             </Paragraph>
                           </Paragraphs>
                           <ZIndex>38</ZIndex>
                           <Visibility>
                             <Hidden>true</Hidden>
                           </Visibility>
-                          <Style>
-                            <VerticalAlign>Middle</VerticalAlign>
-                            <PaddingLeft>2pt</PaddingLeft>
-                            <PaddingRight>2pt</PaddingRight>
-                            <PaddingTop>2pt</PaddingTop>
-                            <PaddingBottom>2pt</PaddingBottom>
-                          </Style>
-                        </Textbox>
-                      </CellContents>
-                    </TablixCell>
-                    <TablixCell>
-                      <CellContents>
-                        <Textbox Name="Textbox43">
-                          <CanGrow>true</CanGrow>
-                          <KeepTogether>true</KeepTogether>
-                          <Paragraphs>
-                            <Paragraph>
-                              <TextRuns>
-                                <TextRun>
-                                  <Value />
-                                  <Style>
-                                    <FontSize>6pt</FontSize>
-                                    <Color>#ff0000</Color>
-                                  </Style>
-                                </TextRun>
-                              </TextRuns>
-                              <Style />
-                            </Paragraph>
-                          </Paragraphs>
-                          <rd:DefaultName>Textbox43</rd:DefaultName>
                           <Style>
                             <VerticalAlign>Middle</VerticalAlign>
                             <PaddingLeft>2pt</PaddingLeft>
@@ -1668,12 +1087,10 @@
                                 <TextRun>
                                   <Value>=Fields!CurrReport_PAGENOCaption.Value</Value>
                                   <Style>
-                                    <FontSize>6pt</FontSize>
                                     <Color>#ff0000</Color>
                                   </Style>
                                 </TextRun>
                               </TextRuns>
-                              <Style />
                             </Paragraph>
                           </Paragraphs>
                           <ZIndex>37</ZIndex>
@@ -1701,12 +1118,10 @@
                                 <TextRun>
                                   <Value>=Fields!Item_Journal_Line__Journal_Template_Name_Caption.Value</Value>
                                   <Style>
-                                    <FontSize>6pt</FontSize>
                                     <Color>#ff0000</Color>
                                   </Style>
                                 </TextRun>
                               </TextRuns>
-                              <Style />
                             </Paragraph>
                           </Paragraphs>
                           <ZIndex>36</ZIndex>
@@ -1734,12 +1149,10 @@
                                 <TextRun>
                                   <Value>=Fields!Item_Journal_Line__Journal_Batch_Name_Caption.Value</Value>
                                   <Style>
-                                    <FontSize>6pt</FontSize>
                                     <Color>#ff0000</Color>
                                   </Style>
                                 </TextRun>
                               </TextRuns>
-                              <Style />
                             </Paragraph>
                           </Paragraphs>
                           <ZIndex>35</ZIndex>
@@ -1766,7 +1179,7 @@
                                 <TextRun>
                                   <Value />
                                   <Style>
-                                    <FontSize>6pt</FontSize>
+                                    <FontSize>7pt</FontSize>
                                     <FontWeight>Bold</FontWeight>
                                   </Style>
                                 </TextRun>
@@ -1798,7 +1211,7 @@
                                 <TextRun>
                                   <Value />
                                   <Style>
-                                    <FontSize>6pt</FontSize>
+                                    <FontSize>7pt</FontSize>
                                     <FontWeight>Bold</FontWeight>
                                   </Style>
                                 </TextRun>
@@ -1836,7 +1249,7 @@
                                 <TextRun>
                                   <Value>=Fields!Item_Journal_Line__Posting_Date_.Value</Value>
                                   <Style>
-                                    <FontSize>6pt</FontSize>
+                                    <FontSize>7pt</FontSize>
                                     <Format>d</Format>
                                   </Style>
                                 </TextRun>
@@ -1867,7 +1280,7 @@
                                 <TextRun>
                                   <Value>=Fields!Item_Journal_Line__Item_No__.Value</Value>
                                   <Style>
-                                    <FontSize>6pt</FontSize>
+                                    <FontSize>7pt</FontSize>
                                   </Style>
                                 </TextRun>
                               </TextRuns>
@@ -1889,40 +1302,6 @@
                     </TablixCell>
                     <TablixCell>
                       <CellContents>
-                        <Textbox Name="Textbox52">
-                          <CanGrow>true</CanGrow>
-                          <KeepTogether>true</KeepTogether>
-                          <Paragraphs>
-                            <Paragraph>
-                              <TextRuns>
-                                <TextRun>
-                                  <Value>=Fields!Item_Journal_Line__Item_No2.Value</Value>
-                                  <Style>
-                                    <FontSize>6pt</FontSize>
-                                  </Style>
-                                </TextRun>
-                              </TextRuns>
-                              <Style>
-                                <TextAlign>Left</TextAlign>
-                              </Style>
-                            </Paragraph>
-                          </Paragraphs>
-                          <rd:DefaultName>Textbox52</rd:DefaultName>
-                          <Style>
-                            <Border>
-                              <Style>None</Style>
-                            </Border>
-                            <VerticalAlign>Middle</VerticalAlign>
-                            <PaddingLeft>0.075cm</PaddingLeft>
-                            <PaddingRight>0.075cm</PaddingRight>
-                            <PaddingTop>2pt</PaddingTop>
-                            <PaddingBottom>2pt</PaddingBottom>
-                          </Style>
-                        </Textbox>
-                      </CellContents>
-                    </TablixCell>
-                    <TablixCell>
-                      <CellContents>
                         <Textbox Name="Item_Journal_Line_Description">
                           <KeepTogether>true</KeepTogether>
                           <Paragraphs>
@@ -1931,169 +1310,13 @@
                                 <TextRun>
                                   <Value>=Fields!Item_Journal_Line_Description.Value</Value>
                                   <Style>
-                                    <FontSize>6pt</FontSize>
+                                    <FontSize>7pt</FontSize>
                                   </Style>
                                 </TextRun>
                               </TextRuns>
-                              <Style />
                             </Paragraph>
                           </Paragraphs>
                           <ZIndex>30</ZIndex>
-                          <Style>
-                            <VerticalAlign>Middle</VerticalAlign>
-                            <PaddingLeft>0.075cm</PaddingLeft>
-                            <PaddingRight>0.075cm</PaddingRight>
-                            <PaddingTop>2pt</PaddingTop>
-                            <PaddingBottom>2pt</PaddingBottom>
-                          </Style>
-                        </Textbox>
-                      </CellContents>
-                    </TablixCell>
-                    <TablixCell>
-                      <CellContents>
-                        <Textbox Name="Textbox39">
-                          <CanGrow>true</CanGrow>
-                          <KeepTogether>true</KeepTogether>
-                          <Paragraphs>
-                            <Paragraph>
-                              <TextRuns>
-                                <TextRun>
-                                  <Value>=Fields!SizeRun_ItemJournalLine.Value</Value>
-                                  <Style>
-                                    <FontSize>6pt</FontSize>
-                                  </Style>
-                                </TextRun>
-                              </TextRuns>
-                              <Style>
-                                <TextAlign>Left</TextAlign>
-                              </Style>
-                            </Paragraph>
-                          </Paragraphs>
-                          <rd:DefaultName>Textbox39</rd:DefaultName>
-                          <Style>
-                            <VerticalAlign>Middle</VerticalAlign>
-                            <PaddingLeft>0.075cm</PaddingLeft>
-                            <PaddingRight>0.075cm</PaddingRight>
-                            <PaddingTop>2pt</PaddingTop>
-                            <PaddingBottom>2pt</PaddingBottom>
-                          </Style>
-                        </Textbox>
-                      </CellContents>
-                    </TablixCell>
-                    <TablixCell>
-                      <CellContents>
-                        <Textbox Name="Textbox29">
-                          <CanGrow>true</CanGrow>
-                          <KeepTogether>true</KeepTogether>
-                          <Paragraphs>
-                            <Paragraph>
-                              <TextRuns>
-                                <TextRun>
-                                  <Value>=Fields!Size_ItemJournalLine.Value</Value>
-                                  <Style>
-                                    <FontSize>6pt</FontSize>
-                                  </Style>
-                                </TextRun>
-                              </TextRuns>
-                              <Style>
-                                <TextAlign>Left</TextAlign>
-                              </Style>
-                            </Paragraph>
-                          </Paragraphs>
-                          <rd:DefaultName>Textbox29</rd:DefaultName>
-                          <Style>
-                            <VerticalAlign>Middle</VerticalAlign>
-                            <PaddingLeft>0.075cm</PaddingLeft>
-                            <PaddingRight>0.075cm</PaddingRight>
-                            <PaddingTop>2pt</PaddingTop>
-                            <PaddingBottom>2pt</PaddingBottom>
-                          </Style>
-                        </Textbox>
-                      </CellContents>
-                    </TablixCell>
-                    <TablixCell>
-                      <CellContents>
-                        <Textbox Name="Textbox34">
-                          <CanGrow>true</CanGrow>
-                          <KeepTogether>true</KeepTogether>
-                          <Paragraphs>
-                            <Paragraph>
-                              <TextRuns>
-                                <TextRun>
-                                  <Value>=Fields!Colour_ItemJournalLine.Value</Value>
-                                  <Style>
-                                    <FontSize>6pt</FontSize>
-                                  </Style>
-                                </TextRun>
-                              </TextRuns>
-                              <Style>
-                                <TextAlign>Left</TextAlign>
-                              </Style>
-                            </Paragraph>
-                          </Paragraphs>
-                          <rd:DefaultName>Textbox34</rd:DefaultName>
-                          <Style>
-                            <VerticalAlign>Middle</VerticalAlign>
-                            <PaddingLeft>0.075cm</PaddingLeft>
-                            <PaddingRight>0.075cm</PaddingRight>
-                            <PaddingTop>2pt</PaddingTop>
-                            <PaddingBottom>2pt</PaddingBottom>
-                          </Style>
-                        </Textbox>
-                      </CellContents>
-                    </TablixCell>
-                    <TablixCell>
-                      <CellContents>
-                        <Textbox Name="Textbox22">
-                          <CanGrow>true</CanGrow>
-                          <KeepTogether>true</KeepTogether>
-                          <Paragraphs>
-                            <Paragraph>
-                              <TextRuns>
-                                <TextRun>
-                                  <Value>=Fields!ColourDescription_ItemJournalLine.Value</Value>
-                                  <Style>
-                                    <FontSize>6pt</FontSize>
-                                  </Style>
-                                </TextRun>
-                              </TextRuns>
-                              <Style>
-                                <TextAlign>Left</TextAlign>
-                              </Style>
-                            </Paragraph>
-                          </Paragraphs>
-                          <rd:DefaultName>Textbox22</rd:DefaultName>
-                          <Style>
-                            <VerticalAlign>Middle</VerticalAlign>
-                            <PaddingLeft>0.075cm</PaddingLeft>
-                            <PaddingRight>0.075cm</PaddingRight>
-                            <PaddingTop>2pt</PaddingTop>
-                            <PaddingBottom>2pt</PaddingBottom>
-                          </Style>
-                        </Textbox>
-                      </CellContents>
-                    </TablixCell>
-                    <TablixCell>
-                      <CellContents>
-                        <Textbox Name="Textbox15">
-                          <CanGrow>true</CanGrow>
-                          <KeepTogether>true</KeepTogether>
-                          <Paragraphs>
-                            <Paragraph>
-                              <TextRuns>
-                                <TextRun>
-                                  <Value>=Fields!LocationCode_ItemJournalLine.Value</Value>
-                                  <Style>
-                                    <FontSize>6pt</FontSize>
-                                  </Style>
-                                </TextRun>
-                              </TextRuns>
-                              <Style>
-                                <TextAlign>Right</TextAlign>
-                              </Style>
-                            </Paragraph>
-                          </Paragraphs>
-                          <rd:DefaultName>Textbox15</rd:DefaultName>
                           <Style>
                             <VerticalAlign>Middle</VerticalAlign>
                             <PaddingLeft>0.075cm</PaddingLeft>
@@ -2115,7 +1338,7 @@
                                 <TextRun>
                                   <Value>=Fields!Item_Journal_Line_Quantity.Value</Value>
                                   <Style>
-                                    <FontSize>6pt</FontSize>
+                                    <FontSize>7pt</FontSize>
                                     <Format>=Fields!Item_Journal_Line_QuantityFormat.Value</Format>
                                   </Style>
                                 </TextRun>
@@ -2138,37 +1361,6 @@
                     </TablixCell>
                     <TablixCell>
                       <CellContents>
-                        <Textbox Name="Textbox44">
-                          <CanGrow>true</CanGrow>
-                          <KeepTogether>true</KeepTogether>
-                          <Paragraphs>
-                            <Paragraph>
-                              <TextRuns>
-                                <TextRun>
-                                  <Value>=Fields!GrossSalesPriceLCY_ItemJournalLine.Value</Value>
-                                  <Style>
-                                    <FontSize>6pt</FontSize>
-                                  </Style>
-                                </TextRun>
-                              </TextRuns>
-                              <Style>
-                                <TextAlign>Right</TextAlign>
-                              </Style>
-                            </Paragraph>
-                          </Paragraphs>
-                          <rd:DefaultName>Textbox44</rd:DefaultName>
-                          <Style>
-                            <VerticalAlign>Middle</VerticalAlign>
-                            <PaddingLeft>0.075cm</PaddingLeft>
-                            <PaddingRight>0.075cm</PaddingRight>
-                            <PaddingTop>2pt</PaddingTop>
-                            <PaddingBottom>2pt</PaddingBottom>
-                          </Style>
-                        </Textbox>
-                      </CellContents>
-                    </TablixCell>
-                    <TablixCell>
-                      <CellContents>
                         <Textbox Name="Item_Journal_Line__Unit_Cost__Calculated__">
                           <CanGrow>true</CanGrow>
                           <KeepTogether>true</KeepTogether>
@@ -2178,7 +1370,7 @@
                                 <TextRun>
                                   <Value>=Fields!Item_Journal_Line__Unit_Cost__Calculated__.Value</Value>
                                   <Style>
-                                    <FontSize>6pt</FontSize>
+                                    <FontSize>7pt</FontSize>
                                     <Format>=Fields!Item_Journal_Line__Unit_Cost__Calculated__Format.Value</Format>
                                   </Style>
                                 </TextRun>
@@ -2210,7 +1402,7 @@
                                 <TextRun>
                                   <Value>=Fields!Item_Journal_Line__Unit_Cost__Revalued__.Value</Value>
                                   <Style>
-                                    <FontSize>6pt</FontSize>
+                                    <FontSize>7pt</FontSize>
                                     <Format>=Fields!Item_Journal_Line__Unit_Cost__Revalued__Format.Value</Format>
                                   </Style>
                                 </TextRun>
@@ -2242,7 +1434,7 @@
                                 <TextRun>
                                   <Value>=Fields!Item_Journal_Line__Inventory_Value__Calculated__.Value</Value>
                                   <Style>
-                                    <FontSize>6pt</FontSize>
+                                    <FontSize>7pt</FontSize>
                                     <Format>=Fields!Item_Journal_Line__Inventory_Value__Calculated__Format.Value</Format>
                                   </Style>
                                 </TextRun>
@@ -2274,7 +1466,7 @@
                                 <TextRun>
                                   <Value>=Fields!Item_Journal_Line__Inventory_Value__Revalued__.Value</Value>
                                   <Style>
-                                    <FontSize>6pt</FontSize>
+                                    <FontSize>7pt</FontSize>
                                     <Format>=Fields!Item_Journal_Line__Inventory_Value__Revalued__Format.Value</Format>
                                   </Style>
                                 </TextRun>
@@ -2306,7 +1498,7 @@
                                 <TextRun>
                                   <Value>=Fields!Item_Journal_Line_Amount.Value</Value>
                                   <Style>
-                                    <FontSize>6pt</FontSize>
+                                    <FontSize>7pt</FontSize>
                                     <Format>=Fields!Item_Journal_Line_AmountFormat.Value</Format>
                                   </Style>
                                 </TextRun>
@@ -2343,7 +1535,7 @@
                                 <TextRun>
                                   <Value>=Fields!DimensionsCaption.Value</Value>
                                   <Style>
-                                    <FontSize>6pt</FontSize>
+                                    <FontSize>7pt</FontSize>
                                   </Style>
                                 </TextRun>
                               </TextRuns>
@@ -2372,37 +1564,6 @@
                     <TablixCell />
                     <TablixCell>
                       <CellContents>
-                        <Textbox Name="Textbox53">
-                          <CanGrow>true</CanGrow>
-                          <KeepTogether>true</KeepTogether>
-                          <Paragraphs>
-                            <Paragraph>
-                              <TextRuns>
-                                <TextRun>
-                                  <Value />
-                                  <Style>
-                                    <FontSize>6pt</FontSize>
-                                  </Style>
-                                </TextRun>
-                              </TextRuns>
-                              <Style>
-                                <TextAlign>Left</TextAlign>
-                              </Style>
-                            </Paragraph>
-                          </Paragraphs>
-                          <rd:DefaultName>Textbox53</rd:DefaultName>
-                          <Style>
-                            <VerticalAlign>Middle</VerticalAlign>
-                            <PaddingLeft>2pt</PaddingLeft>
-                            <PaddingRight>0.075cm</PaddingRight>
-                            <PaddingTop>2pt</PaddingTop>
-                            <PaddingBottom>2pt</PaddingBottom>
-                          </Style>
-                        </Textbox>
-                      </CellContents>
-                    </TablixCell>
-                    <TablixCell>
-                      <CellContents>
                         <Textbox Name="textbox49">
                           <KeepTogether>true</KeepTogether>
                           <Paragraphs>
@@ -2411,11 +1572,10 @@
                                 <TextRun>
                                   <Value>=Fields!DimText.Value</Value>
                                   <Style>
-                                    <FontSize>6pt</FontSize>
+                                    <FontSize>7pt</FontSize>
                                   </Style>
                                 </TextRun>
                               </TextRuns>
-                              <Style />
                             </Paragraph>
                           </Paragraphs>
                           <rd:DefaultName>textbox49</rd:DefaultName>
@@ -2428,15 +1588,9 @@
                             <PaddingBottom>2pt</PaddingBottom>
                           </Style>
                         </Textbox>
-                        <ColSpan>11</ColSpan>
+                        <ColSpan>5</ColSpan>
                       </CellContents>
                     </TablixCell>
-                    <TablixCell />
-                    <TablixCell />
-                    <TablixCell />
-                    <TablixCell />
-                    <TablixCell />
-                    <TablixCell />
                     <TablixCell />
                     <TablixCell />
                     <TablixCell />
@@ -2451,11 +1605,10 @@
                                 <TextRun>
                                   <Value />
                                   <Style>
-                                    <FontSize>6pt</FontSize>
+                                    <FontSize>7pt</FontSize>
                                   </Style>
                                 </TextRun>
                               </TextRuns>
-                              <Style />
                             </Paragraph>
                           </Paragraphs>
                           <rd:DefaultName>textbox54</rd:DefaultName>
@@ -2480,11 +1633,10 @@
                                 <TextRun>
                                   <Value />
                                   <Style>
-                                    <FontSize>6pt</FontSize>
+                                    <FontSize>7pt</FontSize>
                                   </Style>
                                 </TextRun>
                               </TextRuns>
-                              <Style />
                             </Paragraph>
                           </Paragraphs>
                           <rd:DefaultName>textbox55</rd:DefaultName>
@@ -2515,7 +1667,7 @@
                                 <TextRun>
                                   <Value>=Fields!ErrorText_Number_Caption.Value</Value>
                                   <Style>
-                                    <FontSize>6pt</FontSize>
+                                    <FontSize>7pt</FontSize>
                                     <FontWeight>Bold</FontWeight>
                                     <Format>d</Format>
                                   </Style>
@@ -2542,38 +1694,6 @@
                     <TablixCell />
                     <TablixCell>
                       <CellContents>
-                        <Textbox Name="Textbox56">
-                          <CanGrow>true</CanGrow>
-                          <KeepTogether>true</KeepTogether>
-                          <Paragraphs>
-                            <Paragraph>
-                              <TextRuns>
-                                <TextRun>
-                                  <Value />
-                                  <Style>
-                                    <FontSize>6pt</FontSize>
-                                    <FontWeight>Bold</FontWeight>
-                                  </Style>
-                                </TextRun>
-                              </TextRuns>
-                              <Style>
-                                <TextAlign>Left</TextAlign>
-                              </Style>
-                            </Paragraph>
-                          </Paragraphs>
-                          <rd:DefaultName>Textbox56</rd:DefaultName>
-                          <Style>
-                            <VerticalAlign>Middle</VerticalAlign>
-                            <PaddingLeft>2pt</PaddingLeft>
-                            <PaddingRight>0.075cm</PaddingRight>
-                            <PaddingTop>2pt</PaddingTop>
-                            <PaddingBottom>2pt</PaddingBottom>
-                          </Style>
-                        </Textbox>
-                      </CellContents>
-                    </TablixCell>
-                    <TablixCell>
-                      <CellContents>
                         <Textbox Name="textbox80">
                           <KeepTogether>true</KeepTogether>
                           <Paragraphs>
@@ -2582,11 +1702,10 @@
                                 <TextRun>
                                   <Value>=Fields!ErrorText_Number_.Value</Value>
                                   <Style>
-                                    <FontSize>6pt</FontSize>
+                                    <FontSize>7pt</FontSize>
                                   </Style>
                                 </TextRun>
                               </TextRuns>
-                              <Style />
                             </Paragraph>
                           </Paragraphs>
                           <rd:DefaultName>textbox80</rd:DefaultName>
@@ -2598,15 +1717,9 @@
                             <PaddingBottom>2pt</PaddingBottom>
                           </Style>
                         </Textbox>
-                        <ColSpan>13</ColSpan>
+                        <ColSpan>7</ColSpan>
                       </CellContents>
                     </TablixCell>
-                    <TablixCell />
-                    <TablixCell />
-                    <TablixCell />
-                    <TablixCell />
-                    <TablixCell />
-                    <TablixCell />
                     <TablixCell />
                     <TablixCell />
                     <TablixCell />
@@ -2627,12 +1740,9 @@
                               <TextRuns>
                                 <TextRun>
                                   <Value />
-                                  <Style>
-                                    <FontSize>6pt</FontSize>
-                                  </Style>
+                                  <Style />
                                 </TextRun>
                               </TextRuns>
-                              <Style />
                             </Paragraph>
                           </Paragraphs>
                           <rd:DefaultName>textbox1</rd:DefaultName>
@@ -2656,45 +1766,13 @@
                               <TextRuns>
                                 <TextRun>
                                   <Value />
-                                  <Style>
-                                    <FontSize>6pt</FontSize>
-                                  </Style>
+                                  <Style />
                                 </TextRun>
                               </TextRuns>
-                              <Style />
                             </Paragraph>
                           </Paragraphs>
                           <rd:DefaultName>textbox2</rd:DefaultName>
                           <ZIndex>9</ZIndex>
-                          <Style>
-                            <VerticalAlign>Middle</VerticalAlign>
-                            <PaddingLeft>2pt</PaddingLeft>
-                            <PaddingRight>2pt</PaddingRight>
-                            <PaddingTop>2pt</PaddingTop>
-                            <PaddingBottom>2pt</PaddingBottom>
-                          </Style>
-                        </Textbox>
-                      </CellContents>
-                    </TablixCell>
-                    <TablixCell>
-                      <CellContents>
-                        <Textbox Name="Textbox57">
-                          <CanGrow>true</CanGrow>
-                          <KeepTogether>true</KeepTogether>
-                          <Paragraphs>
-                            <Paragraph>
-                              <TextRuns>
-                                <TextRun>
-                                  <Value />
-                                  <Style>
-                                    <FontSize>6pt</FontSize>
-                                  </Style>
-                                </TextRun>
-                              </TextRuns>
-                              <Style />
-                            </Paragraph>
-                          </Paragraphs>
-                          <rd:DefaultName>Textbox57</rd:DefaultName>
                           <Style>
                             <VerticalAlign>Middle</VerticalAlign>
                             <PaddingLeft>2pt</PaddingLeft>
@@ -2714,161 +1792,13 @@
                               <TextRuns>
                                 <TextRun>
                                   <Value />
-                                  <Style>
-                                    <FontSize>6pt</FontSize>
-                                  </Style>
+                                  <Style />
                                 </TextRun>
                               </TextRuns>
-                              <Style />
                             </Paragraph>
                           </Paragraphs>
                           <rd:DefaultName>textbox3</rd:DefaultName>
                           <ZIndex>8</ZIndex>
-                          <Style>
-                            <VerticalAlign>Middle</VerticalAlign>
-                            <PaddingLeft>2pt</PaddingLeft>
-                            <PaddingRight>2pt</PaddingRight>
-                            <PaddingTop>2pt</PaddingTop>
-                            <PaddingBottom>2pt</PaddingBottom>
-                          </Style>
-                        </Textbox>
-                      </CellContents>
-                    </TablixCell>
-                    <TablixCell>
-                      <CellContents>
-                        <Textbox Name="Textbox40">
-                          <CanGrow>true</CanGrow>
-                          <KeepTogether>true</KeepTogether>
-                          <Paragraphs>
-                            <Paragraph>
-                              <TextRuns>
-                                <TextRun>
-                                  <Value />
-                                  <Style>
-                                    <FontSize>6pt</FontSize>
-                                  </Style>
-                                </TextRun>
-                              </TextRuns>
-                              <Style />
-                            </Paragraph>
-                          </Paragraphs>
-                          <rd:DefaultName>Textbox40</rd:DefaultName>
-                          <Style>
-                            <VerticalAlign>Middle</VerticalAlign>
-                            <PaddingLeft>2pt</PaddingLeft>
-                            <PaddingRight>2pt</PaddingRight>
-                            <PaddingTop>2pt</PaddingTop>
-                            <PaddingBottom>2pt</PaddingBottom>
-                          </Style>
-                        </Textbox>
-                      </CellContents>
-                    </TablixCell>
-                    <TablixCell>
-                      <CellContents>
-                        <Textbox Name="Textbox30">
-                          <CanGrow>true</CanGrow>
-                          <KeepTogether>true</KeepTogether>
-                          <Paragraphs>
-                            <Paragraph>
-                              <TextRuns>
-                                <TextRun>
-                                  <Value />
-                                  <Style>
-                                    <FontSize>6pt</FontSize>
-                                  </Style>
-                                </TextRun>
-                              </TextRuns>
-                              <Style />
-                            </Paragraph>
-                          </Paragraphs>
-                          <rd:DefaultName>Textbox30</rd:DefaultName>
-                          <Style>
-                            <VerticalAlign>Middle</VerticalAlign>
-                            <PaddingLeft>2pt</PaddingLeft>
-                            <PaddingRight>2pt</PaddingRight>
-                            <PaddingTop>2pt</PaddingTop>
-                            <PaddingBottom>2pt</PaddingBottom>
-                          </Style>
-                        </Textbox>
-                      </CellContents>
-                    </TablixCell>
-                    <TablixCell>
-                      <CellContents>
-                        <Textbox Name="Textbox35">
-                          <CanGrow>true</CanGrow>
-                          <KeepTogether>true</KeepTogether>
-                          <Paragraphs>
-                            <Paragraph>
-                              <TextRuns>
-                                <TextRun>
-                                  <Value />
-                                  <Style>
-                                    <FontSize>6pt</FontSize>
-                                  </Style>
-                                </TextRun>
-                              </TextRuns>
-                              <Style />
-                            </Paragraph>
-                          </Paragraphs>
-                          <rd:DefaultName>Textbox35</rd:DefaultName>
-                          <Style>
-                            <VerticalAlign>Middle</VerticalAlign>
-                            <PaddingLeft>2pt</PaddingLeft>
-                            <PaddingRight>2pt</PaddingRight>
-                            <PaddingTop>2pt</PaddingTop>
-                            <PaddingBottom>2pt</PaddingBottom>
-                          </Style>
-                        </Textbox>
-                      </CellContents>
-                    </TablixCell>
-                    <TablixCell>
-                      <CellContents>
-                        <Textbox Name="Textbox23">
-                          <CanGrow>true</CanGrow>
-                          <KeepTogether>true</KeepTogether>
-                          <Paragraphs>
-                            <Paragraph>
-                              <TextRuns>
-                                <TextRun>
-                                  <Value />
-                                  <Style>
-                                    <FontSize>6pt</FontSize>
-                                  </Style>
-                                </TextRun>
-                              </TextRuns>
-                              <Style />
-                            </Paragraph>
-                          </Paragraphs>
-                          <rd:DefaultName>Textbox23</rd:DefaultName>
-                          <Style>
-                            <VerticalAlign>Middle</VerticalAlign>
-                            <PaddingLeft>2pt</PaddingLeft>
-                            <PaddingRight>2pt</PaddingRight>
-                            <PaddingTop>2pt</PaddingTop>
-                            <PaddingBottom>2pt</PaddingBottom>
-                          </Style>
-                        </Textbox>
-                      </CellContents>
-                    </TablixCell>
-                    <TablixCell>
-                      <CellContents>
-                        <Textbox Name="Textbox16">
-                          <CanGrow>true</CanGrow>
-                          <KeepTogether>true</KeepTogether>
-                          <Paragraphs>
-                            <Paragraph>
-                              <TextRuns>
-                                <TextRun>
-                                  <Value />
-                                  <Style>
-                                    <FontSize>6pt</FontSize>
-                                  </Style>
-                                </TextRun>
-                              </TextRuns>
-                              <Style />
-                            </Paragraph>
-                          </Paragraphs>
-                          <rd:DefaultName>Textbox16</rd:DefaultName>
                           <Style>
                             <VerticalAlign>Middle</VerticalAlign>
                             <PaddingLeft>2pt</PaddingLeft>
@@ -2888,45 +1818,13 @@
                               <TextRuns>
                                 <TextRun>
                                   <Value />
-                                  <Style>
-                                    <FontSize>6pt</FontSize>
-                                  </Style>
+                                  <Style />
                                 </TextRun>
                               </TextRuns>
-                              <Style />
                             </Paragraph>
                           </Paragraphs>
                           <rd:DefaultName>textbox4</rd:DefaultName>
                           <ZIndex>7</ZIndex>
-                          <Style>
-                            <VerticalAlign>Middle</VerticalAlign>
-                            <PaddingLeft>2pt</PaddingLeft>
-                            <PaddingRight>2pt</PaddingRight>
-                            <PaddingTop>2pt</PaddingTop>
-                            <PaddingBottom>2pt</PaddingBottom>
-                          </Style>
-                        </Textbox>
-                      </CellContents>
-                    </TablixCell>
-                    <TablixCell>
-                      <CellContents>
-                        <Textbox Name="Textbox45">
-                          <CanGrow>true</CanGrow>
-                          <KeepTogether>true</KeepTogether>
-                          <Paragraphs>
-                            <Paragraph>
-                              <TextRuns>
-                                <TextRun>
-                                  <Value />
-                                  <Style>
-                                    <FontSize>6pt</FontSize>
-                                  </Style>
-                                </TextRun>
-                              </TextRuns>
-                              <Style />
-                            </Paragraph>
-                          </Paragraphs>
-                          <rd:DefaultName>Textbox45</rd:DefaultName>
                           <Style>
                             <VerticalAlign>Middle</VerticalAlign>
                             <PaddingLeft>2pt</PaddingLeft>
@@ -2946,12 +1844,9 @@
                               <TextRuns>
                                 <TextRun>
                                   <Value />
-                                  <Style>
-                                    <FontSize>6pt</FontSize>
-                                  </Style>
+                                  <Style />
                                 </TextRun>
                               </TextRuns>
-                              <Style />
                             </Paragraph>
                           </Paragraphs>
                           <rd:DefaultName>textbox5</rd:DefaultName>
@@ -2976,12 +1871,11 @@
                                 <TextRun>
                                   <Value />
                                   <Style>
-                                    <FontSize>6pt</FontSize>
+                                    <FontSize>7pt</FontSize>
                                     <FontWeight>Bold</FontWeight>
                                   </Style>
                                 </TextRun>
                               </TextRuns>
-                              <Style />
                             </Paragraph>
                           </Paragraphs>
                           <rd:DefaultName>textbox6</rd:DefaultName>
@@ -3007,13 +1901,12 @@
                                 <TextRun>
                                   <Value />
                                   <Style>
-                                    <FontSize>6pt</FontSize>
+                                    <FontSize>7pt</FontSize>
                                     <FontWeight>Bold</FontWeight>
                                     <Format>=First(Fields!Item_Journal_Line__Inventory_Value__Calculated__Format.Value)</Format>
                                   </Style>
                                 </TextRun>
                               </TextRuns>
-                              <Style />
                             </Paragraph>
                           </Paragraphs>
                           <rd:DefaultName>textbox7</rd:DefaultName>
@@ -3039,13 +1932,12 @@
                                 <TextRun>
                                   <Value />
                                   <Style>
-                                    <FontSize>6pt</FontSize>
+                                    <FontSize>7pt</FontSize>
                                     <FontWeight>Bold</FontWeight>
                                     <Format>=First(Fields!Item_Journal_Line__Inventory_Value__Revalued__Format.Value)</Format>
                                   </Style>
                                 </TextRun>
                               </TextRuns>
-                              <Style />
                             </Paragraph>
                           </Paragraphs>
                           <rd:DefaultName>textbox8</rd:DefaultName>
@@ -3071,13 +1963,12 @@
                                 <TextRun>
                                   <Value />
                                   <Style>
-                                    <FontSize>6pt</FontSize>
+                                    <FontSize>7pt</FontSize>
                                     <FontWeight>Bold</FontWeight>
                                     <Format>=First(Fields!Item_Journal_Line_AmountFormat.Value)</Format>
                                   </Style>
                                 </TextRun>
                               </TextRuns>
-                              <Style />
                             </Paragraph>
                           </Paragraphs>
                           <rd:DefaultName>textbox9</rd:DefaultName>
@@ -3106,12 +1997,9 @@
                               <TextRuns>
                                 <TextRun>
                                   <Value />
-                                  <Style>
-                                    <FontSize>6pt</FontSize>
-                                  </Style>
+                                  <Style />
                                 </TextRun>
                               </TextRuns>
-                              <Style />
                             </Paragraph>
                           </Paragraphs>
                           <ZIndex>19</ZIndex>
@@ -3134,44 +2022,12 @@
                               <TextRuns>
                                 <TextRun>
                                   <Value />
-                                  <Style>
-                                    <FontSize>6pt</FontSize>
-                                  </Style>
+                                  <Style />
                                 </TextRun>
                               </TextRuns>
-                              <Style />
                             </Paragraph>
                           </Paragraphs>
                           <ZIndex>18</ZIndex>
-                          <Style>
-                            <VerticalAlign>Middle</VerticalAlign>
-                            <PaddingLeft>2pt</PaddingLeft>
-                            <PaddingRight>2pt</PaddingRight>
-                            <PaddingTop>2pt</PaddingTop>
-                            <PaddingBottom>2pt</PaddingBottom>
-                          </Style>
-                        </Textbox>
-                      </CellContents>
-                    </TablixCell>
-                    <TablixCell>
-                      <CellContents>
-                        <Textbox Name="Textbox58">
-                          <CanGrow>true</CanGrow>
-                          <KeepTogether>true</KeepTogether>
-                          <Paragraphs>
-                            <Paragraph>
-                              <TextRuns>
-                                <TextRun>
-                                  <Value />
-                                  <Style>
-                                    <FontSize>6pt</FontSize>
-                                  </Style>
-                                </TextRun>
-                              </TextRuns>
-                              <Style />
-                            </Paragraph>
-                          </Paragraphs>
-                          <rd:DefaultName>Textbox58</rd:DefaultName>
                           <Style>
                             <VerticalAlign>Middle</VerticalAlign>
                             <PaddingLeft>2pt</PaddingLeft>
@@ -3191,12 +2047,9 @@
                               <TextRuns>
                                 <TextRun>
                                   <Value />
-                                  <Style>
-                                    <FontSize>6pt</FontSize>
-                                  </Style>
+                                  <Style />
                                 </TextRun>
                               </TextRuns>
-                              <Style />
                             </Paragraph>
                           </Paragraphs>
                           <ZIndex>17</ZIndex>
@@ -3212,23 +2065,19 @@
                     </TablixCell>
                     <TablixCell>
                       <CellContents>
-                        <Textbox Name="Textbox41">
-                          <CanGrow>true</CanGrow>
+                        <Textbox Name="TextBox112">
                           <KeepTogether>true</KeepTogether>
                           <Paragraphs>
                             <Paragraph>
                               <TextRuns>
                                 <TextRun>
                                   <Value />
-                                  <Style>
-                                    <FontSize>6pt</FontSize>
-                                  </Style>
+                                  <Style />
                                 </TextRun>
                               </TextRuns>
-                              <Style />
                             </Paragraph>
                           </Paragraphs>
-                          <rd:DefaultName>Textbox41</rd:DefaultName>
+                          <ZIndex>16</ZIndex>
                           <Style>
                             <VerticalAlign>Middle</VerticalAlign>
                             <PaddingLeft>2pt</PaddingLeft>
@@ -3241,81 +2090,19 @@
                     </TablixCell>
                     <TablixCell>
                       <CellContents>
-                        <Textbox Name="Textbox31">
-                          <CanGrow>true</CanGrow>
+                        <Textbox Name="TextBox113">
                           <KeepTogether>true</KeepTogether>
                           <Paragraphs>
                             <Paragraph>
                               <TextRuns>
                                 <TextRun>
                                   <Value />
-                                  <Style>
-                                    <FontSize>6pt</FontSize>
-                                  </Style>
+                                  <Style />
                                 </TextRun>
                               </TextRuns>
-                              <Style />
                             </Paragraph>
                           </Paragraphs>
-                          <rd:DefaultName>Textbox31</rd:DefaultName>
-                          <Style>
-                            <VerticalAlign>Middle</VerticalAlign>
-                            <PaddingLeft>2pt</PaddingLeft>
-                            <PaddingRight>2pt</PaddingRight>
-                            <PaddingTop>2pt</PaddingTop>
-                            <PaddingBottom>2pt</PaddingBottom>
-                          </Style>
-                        </Textbox>
-                      </CellContents>
-                    </TablixCell>
-                    <TablixCell>
-                      <CellContents>
-                        <Textbox Name="Textbox36">
-                          <CanGrow>true</CanGrow>
-                          <KeepTogether>true</KeepTogether>
-                          <Paragraphs>
-                            <Paragraph>
-                              <TextRuns>
-                                <TextRun>
-                                  <Value />
-                                  <Style>
-                                    <FontSize>6pt</FontSize>
-                                  </Style>
-                                </TextRun>
-                              </TextRuns>
-                              <Style />
-                            </Paragraph>
-                          </Paragraphs>
-                          <rd:DefaultName>Textbox36</rd:DefaultName>
-                          <Style>
-                            <VerticalAlign>Middle</VerticalAlign>
-                            <PaddingLeft>2pt</PaddingLeft>
-                            <PaddingRight>2pt</PaddingRight>
-                            <PaddingTop>2pt</PaddingTop>
-                            <PaddingBottom>2pt</PaddingBottom>
-                          </Style>
-                        </Textbox>
-                      </CellContents>
-                    </TablixCell>
-                    <TablixCell>
-                      <CellContents>
-                        <Textbox Name="Textbox24">
-                          <CanGrow>true</CanGrow>
-                          <KeepTogether>true</KeepTogether>
-                          <Paragraphs>
-                            <Paragraph>
-                              <TextRuns>
-                                <TextRun>
-                                  <Value />
-                                  <Style>
-                                    <FontSize>6pt</FontSize>
-                                  </Style>
-                                </TextRun>
-                              </TextRuns>
-                              <Style />
-                            </Paragraph>
-                          </Paragraphs>
-                          <rd:DefaultName>Textbox24</rd:DefaultName>
+                          <ZIndex>15</ZIndex>
                           <Style>
                             <VerticalAlign>Middle</VerticalAlign>
                             <PaddingLeft>2pt</PaddingLeft>
@@ -3337,12 +2124,11 @@
                                 <TextRun>
                                   <Value>=First(Fields!Item_Journal_Line_Amount_Control43Caption.Value)</Value>
                                   <Style>
-                                    <FontSize>6pt</FontSize>
+                                    <FontSize>7pt</FontSize>
                                     <FontWeight>Bold</FontWeight>
                                   </Style>
                                 </TextRun>
                               </TextRuns>
-                              <Style />
                             </Paragraph>
                           </Paragraphs>
                           <ZIndex>14</ZIndex>
@@ -3350,126 +2136,6 @@
                             <VerticalAlign>Middle</VerticalAlign>
                             <PaddingLeft>0.075cm</PaddingLeft>
                             <PaddingRight>0.075cm</PaddingRight>
-                            <PaddingTop>2pt</PaddingTop>
-                            <PaddingBottom>2pt</PaddingBottom>
-                          </Style>
-                        </Textbox>
-                      </CellContents>
-                    </TablixCell>
-                    <TablixCell>
-                      <CellContents>
-                        <Textbox Name="Item_Journal_Line_Quantity2">
-                          <CanGrow>true</CanGrow>
-                          <KeepTogether>true</KeepTogether>
-                          <Paragraphs>
-                            <Paragraph>
-                              <TextRuns>
-                                <TextRun>
-                                  <Value>=Sum(Fields!Item_Journal_Line_Quantity.Value)</Value>
-                                  <Style>
-                                    <FontSize>6pt</FontSize>
-                                    <FontWeight>Bold</FontWeight>
-                                    <Format>=Fields!Item_Journal_Line_QuantityFormat.Value</Format>
-                                  </Style>
-                                </TextRun>
-                              </TextRuns>
-                              <Style>
-                                <TextAlign>Right</TextAlign>
-                              </Style>
-                            </Paragraph>
-                          </Paragraphs>
-                          <ZIndex>29</ZIndex>
-                          <Style>
-                            <VerticalAlign>Middle</VerticalAlign>
-                            <PaddingLeft>0.075cm</PaddingLeft>
-                            <PaddingRight>0.075cm</PaddingRight>
-                            <PaddingTop>2pt</PaddingTop>
-                            <PaddingBottom>2pt</PaddingBottom>
-                          </Style>
-                        </Textbox>
-                        <rd:Selected>true</rd:Selected>
-                      </CellContents>
-                    </TablixCell>
-                    <TablixCell>
-                      <CellContents>
-                        <Textbox Name="Textbox46">
-                          <CanGrow>true</CanGrow>
-                          <KeepTogether>true</KeepTogether>
-                          <Paragraphs>
-                            <Paragraph>
-                              <TextRuns>
-                                <TextRun>
-                                  <Value />
-                                  <Style>
-                                    <FontSize>6pt</FontSize>
-                                  </Style>
-                                </TextRun>
-                              </TextRuns>
-                              <Style />
-                            </Paragraph>
-                          </Paragraphs>
-                          <rd:DefaultName>Textbox46</rd:DefaultName>
-                          <Style>
-                            <VerticalAlign>Middle</VerticalAlign>
-                            <PaddingLeft>2pt</PaddingLeft>
-                            <PaddingRight>2pt</PaddingRight>
-                            <PaddingTop>2pt</PaddingTop>
-                            <PaddingBottom>2pt</PaddingBottom>
-                          </Style>
-                        </Textbox>
-                      </CellContents>
-                    </TablixCell>
-                    <TablixCell>
-                      <CellContents>
-                        <Textbox Name="TextBox113">
-                          <KeepTogether>true</KeepTogether>
-                          <Paragraphs>
-                            <Paragraph>
-                              <TextRuns>
-                                <TextRun>
-                                  <Value />
-                                  <Style>
-                                    <FontSize>6pt</FontSize>
-                                  </Style>
-                                </TextRun>
-                              </TextRuns>
-                              <Style />
-                            </Paragraph>
-                          </Paragraphs>
-                          <ZIndex>15</ZIndex>
-                          <Style>
-                            <VerticalAlign>Middle</VerticalAlign>
-                            <PaddingLeft>2pt</PaddingLeft>
-                            <PaddingRight>2pt</PaddingRight>
-                            <PaddingTop>2pt</PaddingTop>
-                            <PaddingBottom>2pt</PaddingBottom>
-                          </Style>
-                        </Textbox>
-                      </CellContents>
-                    </TablixCell>
-                    <TablixCell>
-                      <CellContents>
-                        <Textbox Name="Textbox18">
-                          <CanGrow>true</CanGrow>
-                          <KeepTogether>true</KeepTogether>
-                          <Paragraphs>
-                            <Paragraph>
-                              <TextRuns>
-                                <TextRun>
-                                  <Value />
-                                  <Style>
-                                    <FontSize>6pt</FontSize>
-                                  </Style>
-                                </TextRun>
-                              </TextRuns>
-                              <Style />
-                            </Paragraph>
-                          </Paragraphs>
-                          <rd:DefaultName>Textbox18</rd:DefaultName>
-                          <Style>
-                            <VerticalAlign>Middle</VerticalAlign>
-                            <PaddingLeft>2pt</PaddingLeft>
-                            <PaddingRight>2pt</PaddingRight>
                             <PaddingTop>2pt</PaddingTop>
                             <PaddingBottom>2pt</PaddingBottom>
                           </Style>
@@ -3487,13 +2153,12 @@
                                 <TextRun>
                                   <Value>=Sum(Fields!Item_Journal_Line__Inventory_Value__Calculated__.Value)/2</Value>
                                   <Style>
-                                    <FontSize>6pt</FontSize>
+                                    <FontSize>7pt</FontSize>
                                     <FontWeight>Bold</FontWeight>
                                     <Format>=First(Fields!Item_Journal_Line__Inventory_Value__Calculated__Format.Value)</Format>
                                   </Style>
                                 </TextRun>
                               </TextRuns>
-                              <Style />
                             </Paragraph>
                           </Paragraphs>
                           <ZIndex>13</ZIndex>
@@ -3518,13 +2183,12 @@
                                 <TextRun>
                                   <Value>=Sum(Fields!Item_Journal_Line__Inventory_Value__Revalued__.Value)/2</Value>
                                   <Style>
-                                    <FontSize>6pt</FontSize>
+                                    <FontSize>7pt</FontSize>
                                     <FontWeight>Bold</FontWeight>
                                     <Format>=First(Fields!Item_Journal_Line__Inventory_Value__Revalued__Format.Value)</Format>
                                   </Style>
                                 </TextRun>
                               </TextRuns>
-                              <Style />
                             </Paragraph>
                           </Paragraphs>
                           <ZIndex>12</ZIndex>
@@ -3549,13 +2213,12 @@
                                 <TextRun>
                                   <Value>=Sum(Fields!Item_Journal_Line_Amount.Value)/2</Value>
                                   <Style>
-                                    <FontSize>6pt</FontSize>
+                                    <FontSize>7pt</FontSize>
                                     <FontWeight>Bold</FontWeight>
                                     <Format>=First(Fields!Item_Journal_Line_AmountFormat.Value)</Format>
                                   </Style>
                                 </TextRun>
                               </TextRuns>
-                              <Style />
                             </Paragraph>
                           </Paragraphs>
                           <ZIndex>11</ZIndex>
@@ -3584,26 +2247,18 @@
                 <TablixMember />
                 <TablixMember />
                 <TablixMember />
-                <TablixMember />
-                <TablixMember />
-                <TablixMember />
-                <TablixMember />
-                <TablixMember />
-                <TablixMember />
-                <TablixMember />
               </TablixMembers>
             </TablixColumnHierarchy>
             <TablixRowHierarchy>
               <TablixMembers>
                 <TablixMember>
-                  <Group Name="ItemJournalBatch">
+                  <Group Name="Table1_Group">
                     <GroupExpressions>
                       <GroupExpression>=Fields!Item_Journal_Batch_Journal_Template_Name.Value</GroupExpression>
                       <GroupExpression>=Fields!Item_Journal_Batch_Name.Value</GroupExpression>
                     </GroupExpressions>
                     <PageBreak>
                       <BreakLocation>End</BreakLocation>
-                      <ResetPageNumber>true</ResetPageNumber>
                     </PageBreak>
                     <Filters>
                       <Filter>
@@ -3664,237 +2319,26 @@
               </TablixMembers>
             </TablixRowHierarchy>
             <DataSetName>DataSet_Result</DataSetName>
-            <Filters>
-              <Filter>
-                <FilterExpression>=Fields!IsHeaderInfo.Value</FilterExpression>
-                <Operator>NotEqual</Operator>
-                <FilterValues>
-                  <FilterValue DataType="Boolean">true</FilterValue>
-                </FilterValues>
-              </Filter>
-            </Filters>
-            <Top>0.69838cm</Top>
-            <Height>3.17344cm</Height>
-            <Width>27.60001cm</Width>
-            <Style />
-          </Tablix>
-          <Tablix Name="table2">
-            <TablixBody>
-              <TablixColumns>
-                <TablixColumn>
-                  <Width>27.6cm</Width>
-                </TablixColumn>
-              </TablixColumns>
-              <TablixRows>
-                <TablixRow>
-                  <Height>0.423cm</Height>
-                  <TablixCells>
-                    <TablixCell>
-                      <CellContents>
-                        <Textbox Name="textbox17">
-                          <KeepTogether>true</KeepTogether>
-                          <Paragraphs>
-                            <Paragraph>
-                              <TextRuns>
-                                <TextRun>
-                                  <Value>=Fields!Item_Journal_Line__TABLECAPTION__________ItemJnlLineFilter.Value</Value>
-                                  <Style>
-                                    <FontSize>7pt</FontSize>
-                                  </Style>
-                                </TextRun>
-                              </TextRuns>
-                              <Style />
-                            </Paragraph>
-                          </Paragraphs>
-                          <rd:DefaultName>textbox17</rd:DefaultName>
-                          <Style>
-                            <PaddingLeft>2pt</PaddingLeft>
-                            <PaddingRight>2pt</PaddingRight>
-                            <PaddingTop>2pt</PaddingTop>
-                            <PaddingBottom>2pt</PaddingBottom>
-                          </Style>
-                        </Textbox>
-                      </CellContents>
-                    </TablixCell>
-                  </TablixCells>
-                </TablixRow>
-              </TablixRows>
-            </TablixBody>
-            <TablixColumnHierarchy>
-              <TablixMembers>
-                <TablixMember />
-              </TablixMembers>
-            </TablixColumnHierarchy>
-            <TablixRowHierarchy>
-              <TablixMembers>
-                <TablixMember>
-                  <KeepWithGroup>After</KeepWithGroup>
-                  <KeepTogether>true</KeepTogether>
-                </TablixMember>
-              </TablixMembers>
-            </TablixRowHierarchy>
-            <Filters>
-              <Filter>
-                <FilterExpression>=Fields!Item_Journal_Line_Line_No_.Value</FilterExpression>
-                <Operator>GreaterThan</Operator>
-                <FilterValues>
-                  <FilterValue>=0</FilterValue>
-                </FilterValues>
-              </Filter>
-            </Filters>
-            <Top>0.22225cm</Top>
-            <Height>0.423cm</Height>
-            <Width>27.6cm</Width>
-            <ZIndex>1</ZIndex>
-            <Visibility>
-              <Hidden>=IIF(Fields!ItemJnlLineFilter.Value="",TRUE,FALSE)</Hidden>
-            </Visibility>
-            <DataElementOutput>NoOutput</DataElementOutput>
-            <Style />
-          </Tablix>
-          <Tablix Name="Tablix1">
-            <TablixBody>
-              <TablixColumns>
-                <TablixColumn>
-                  <Width>1.5cm</Width>
-                </TablixColumn>
-              </TablixColumns>
-              <TablixRows>
-                <TablixRow>
-                  <Height>0.14237cm</Height>
-                  <TablixCells>
-                    <TablixCell>
-                      <CellContents>
-                        <Textbox Name="AllHiddenData">
-                          <KeepTogether>true</KeepTogether>
-                          <Paragraphs>
-                            <Paragraph>
-                              <TextRuns>
-                                <TextRun>
-                                  <Value />
-                                  <Style />
-                                </TextRun>
-                              </TextRuns>
-                              <Style />
-                            </Paragraph>
-                          </Paragraphs>
-                          <Visibility>
-                            <Hidden>=Code.SetData2(Cstr(Convert.ToBase64String(Fields!CompanyInfoPictureCenter.Value)) &amp; Chr(177) &amp; 
-Cstr(Convert.ToBase64String(Fields!CompanyInfoPictureLeft.Value)) &amp; Chr(177) &amp; 
-Cstr(Convert.ToBase64String(Fields!CompanyInfoPictureRight.Value)) &amp; Chr(177) &amp; 
-Cstr(Fields!ShowP1.Value) &amp; Chr(177) &amp; 
-Cstr(Fields!ShowP2.Value) &amp; Chr(177) &amp; 
-Cstr(Fields!ShowP3.Value))</Hidden>
-                          </Visibility>
-                          <Style>
-                            <Border>
-                              <Style>None</Style>
-                            </Border>
-                            <BackgroundColor>Red</BackgroundColor>
-                            <PaddingLeft>2pt</PaddingLeft>
-                            <PaddingRight>2pt</PaddingRight>
-                            <PaddingTop>2pt</PaddingTop>
-                            <PaddingBottom>2pt</PaddingBottom>
-                          </Style>
-                        </Textbox>
-                      </CellContents>
-                    </TablixCell>
-                  </TablixCells>
-                </TablixRow>
-              </TablixRows>
-            </TablixBody>
-            <TablixColumnHierarchy>
-              <TablixMembers>
-                <TablixMember />
-              </TablixMembers>
-            </TablixColumnHierarchy>
-            <TablixRowHierarchy>
-              <TablixMembers>
-                <TablixMember />
-              </TablixMembers>
-            </TablixRowHierarchy>
-            <DataSetName>DataSet_Result</DataSetName>
-            <Filters>
-              <Filter>
-                <FilterExpression>=Fields!IsHeaderInfo.Value</FilterExpression>
-                <Operator>Equal</Operator>
-                <FilterValues>
-                  <FilterValue DataType="Boolean">true</FilterValue>
-                </FilterValues>
-              </Filter>
-            </Filters>
-            <Height>0.14237cm</Height>
-            <Width>1.5cm</Width>
-            <ZIndex>2</ZIndex>
-            <Style>
-              <Border>
-                <Style>None</Style>
-              </Border>
-            </Style>
+            <Top>0.95238cm</Top>
+            <Width>17.9373cm</Width>
           </Tablix>
         </ReportItems>
-        <Height>3.87182cm</Height>
-        <Style />
+        <Height>4.76838cm</Height>
       </Body>
-      <Width>27.60001cm</Width>
+      <Width>18.15cm</Width>
       <Page>
         <PageHeader>
-          <Height>4.38206cm</Height>
+          <Height>2.53968cm</Height>
           <PrintOnFirstPage>true</PrintOnFirstPage>
           <PrintOnLastPage>true</PrintOnLastPage>
           <ReportItems>
-            <Textbox Name="Item_Journal_Line__Journal_Batch_Name_Caption1">
+            <Textbox Name="PageNumberTextBox">
               <KeepTogether>true</KeepTogether>
               <Paragraphs>
                 <Paragraph>
                   <TextRuns>
                     <TextRun>
-                      <Value>=ReportItems!Item_Journal_Line__Journal_Batch_Name_Caption.Value</Value>
-                      <Style>
-                        <FontSize>7pt</FontSize>
-                      </Style>
-                    </TextRun>
-                  </TextRuns>
-                  <Style />
-                </Paragraph>
-              </Paragraphs>
-              <Top>3.95822cm</Top>
-              <Height>0.423cm</Height>
-              <Width>3.1746cm</Width>
-              <Style>
-                <VerticalAlign>Middle</VerticalAlign>
-              </Style>
-            </Textbox>
-            <Textbox Name="Item_Journal_Line__Journal_Template_Name_Caption1">
-              <KeepTogether>true</KeepTogether>
-              <Paragraphs>
-                <Paragraph>
-                  <TextRuns>
-                    <TextRun>
-                      <Value>=ReportItems!Item_Journal_Line__Journal_Template_Name_Caption.Value</Value>
-                      <Style>
-                        <FontSize>7pt</FontSize>
-                      </Style>
-                    </TextRun>
-                  </TextRuns>
-                  <Style />
-                </Paragraph>
-              </Paragraphs>
-              <Top>3.53522cm</Top>
-              <Height>0.423cm</Height>
-              <Width>3.1746cm</Width>
-              <ZIndex>1</ZIndex>
-              <Style>
-                <VerticalAlign>Middle</VerticalAlign>
-              </Style>
-            </Textbox>
-            <Textbox Name="CurrReport_PAGENOCaption1">
-              <KeepTogether>true</KeepTogether>
-              <Paragraphs>
-                <Paragraph>
-                  <TextRuns>
-                    <TextRun>
-                      <Value>=ReportItems!CurrReport_PAGENOCaption.Value</Value>
+                      <Value>=Globals!PageNumber</Value>
                       <Style>
                         <FontSize>7pt</FontSize>
                       </Style>
@@ -3905,106 +2349,35 @@ Cstr(Fields!ShowP3.Value))</Hidden>
                   </Style>
                 </Paragraph>
               </Paragraphs>
-              <Top>3.00672cm</Top>
-              <Left>24.35cm</Left>
+              <Top>0.423cm</Top>
+              <Left>17.7cm</Left>
               <Height>0.423cm</Height>
-              <Width>1.86262cm</Width>
-              <ZIndex>2</ZIndex>
+              <ZIndex>9</ZIndex>
               <Style>
                 <VerticalAlign>Middle</VerticalAlign>
               </Style>
             </Textbox>
-            <Textbox Name="Revaluation_Posting___TestCaption1">
+            <Textbox Name="UserIdTextBox">
               <KeepTogether>true</KeepTogether>
               <Paragraphs>
                 <Paragraph>
                   <TextRuns>
                     <TextRun>
-                      <Value>=ReportItems!Revaluation_Posting___TestCaption.Value</Value>
-                      <Style>
-                        <FontSize>8pt</FontSize>
-                        <FontWeight>Bold</FontWeight>
-                      </Style>
-                    </TextRun>
-                  </TextRuns>
-                  <Style />
-                </Paragraph>
-              </Paragraphs>
-              <Top>2.58372cm</Top>
-              <Height>0.423cm</Height>
-              <Width>24.20889cm</Width>
-              <ZIndex>3</ZIndex>
-              <Style>
-                <VerticalAlign>Middle</VerticalAlign>
-              </Style>
-            </Textbox>
-            <Textbox Name="Item_Journal_Line__Journal_Batch_Name_1">
-              <KeepTogether>true</KeepTogether>
-              <Paragraphs>
-                <Paragraph>
-                  <TextRuns>
-                    <TextRun>
-                      <Value>=ReportItems!Item_Journal_Line__Journal_Batch_Name_.Value</Value>
+                      <Value>=User!UserID</Value>
                       <Style>
                         <FontSize>7pt</FontSize>
                       </Style>
                     </TextRun>
                   </TextRuns>
-                  <Style />
+                  <Style>
+                    <TextAlign>Right</TextAlign>
+                  </Style>
                 </Paragraph>
               </Paragraphs>
-              <Top>3.95906cm</Top>
-              <Left>3.28043cm</Left>
+              <Top>0.846cm</Top>
+              <Left>14.9cm</Left>
               <Height>0.423cm</Height>
-              <Width>3.07871cm</Width>
-              <ZIndex>4</ZIndex>
-              <Style>
-                <VerticalAlign>Middle</VerticalAlign>
-              </Style>
-            </Textbox>
-            <Textbox Name="Item_Journal_Line__Journal_Template_Name_1">
-              <KeepTogether>true</KeepTogether>
-              <Paragraphs>
-                <Paragraph>
-                  <TextRuns>
-                    <TextRun>
-                      <Value>=ReportItems!Item_Journal_Line__Journal_Template_Name_.Value</Value>
-                      <Style>
-                        <FontSize>7pt</FontSize>
-                      </Style>
-                    </TextRun>
-                  </TextRuns>
-                  <Style />
-                </Paragraph>
-              </Paragraphs>
-              <Top>3.53606cm</Top>
-              <Left>3.28928cm</Left>
-              <Height>0.423cm</Height>
-              <Width>3.06986cm</Width>
-              <ZIndex>5</ZIndex>
-              <Style>
-                <VerticalAlign>Middle</VerticalAlign>
-              </Style>
-            </Textbox>
-            <Textbox Name="COMPANYNAME1">
-              <KeepTogether>true</KeepTogether>
-              <Paragraphs>
-                <Paragraph>
-                  <TextRuns>
-                    <TextRun>
-                      <Value>=ReportItems!COMPANYNAME.Value</Value>
-                      <Style>
-                        <FontSize>7pt</FontSize>
-                      </Style>
-                    </TextRun>
-                  </TextRuns>
-                  <Style />
-                </Paragraph>
-              </Paragraphs>
-              <Top>3.00672cm</Top>
-              <Height>0.423cm</Height>
-              <Width>24.17361cm</Width>
-              <ZIndex>6</ZIndex>
+              <ZIndex>8</ZIndex>
               <Style>
                 <VerticalAlign>Middle</VerticalAlign>
               </Style>
@@ -4028,373 +2401,181 @@ Cstr(Fields!ShowP3.Value))</Hidden>
                   </Style>
                 </Paragraph>
               </Paragraphs>
-              <Top>2.57314cm</Top>
-              <Left>24.35cm</Left>
+              <Left>15cm</Left>
               <Height>0.423cm</Height>
-              <Width>3.25cm</Width>
               <ZIndex>7</ZIndex>
               <Style>
                 <VerticalAlign>Middle</VerticalAlign>
               </Style>
             </Textbox>
-            <Textbox Name="UserIdTextBox">
+            <Textbox Name="COMPANYNAME1">
               <KeepTogether>true</KeepTogether>
               <Paragraphs>
                 <Paragraph>
                   <TextRuns>
                     <TextRun>
-                      <Value>=User!UserID</Value>
+                      <Value>=ReportItems!COMPANYNAME.Value</Value>
                       <Style>
                         <FontSize>7pt</FontSize>
                       </Style>
                     </TextRun>
                   </TextRuns>
-                  <Style>
-                    <TextAlign>Right</TextAlign>
-                  </Style>
                 </Paragraph>
               </Paragraphs>
-              <Top>3.41914cm</Top>
-              <Left>24.35cm</Left>
+              <Top>0.423cm</Top>
               <Height>0.423cm</Height>
-              <Width>3.25cm</Width>
-              <ZIndex>8</ZIndex>
+              <Width>7.5cm</Width>
+              <ZIndex>6</ZIndex>
               <Style>
                 <VerticalAlign>Middle</VerticalAlign>
               </Style>
             </Textbox>
-            <Textbox Name="PageNumberTextBox">
+            <Textbox Name="Item_Journal_Line__Journal_Template_Name_1">
               <KeepTogether>true</KeepTogether>
               <Paragraphs>
                 <Paragraph>
                   <TextRuns>
                     <TextRun>
-                      <Value>=Cstr(Globals!PageNumber) + " - " + Cstr(Globals!TotalPages)</Value>
+                      <Value>=ReportItems!Item_Journal_Line__Journal_Template_Name_.Value</Value>
                       <Style>
                         <FontSize>7pt</FontSize>
                       </Style>
                     </TextRun>
                   </TextRuns>
-                  <Style>
-                    <TextAlign>Right</TextAlign>
-                  </Style>
                 </Paragraph>
               </Paragraphs>
-              <Top>2.99614cm</Top>
-              <Left>26.31845cm</Left>
+              <Top>1.26984cm</Top>
+              <Left>3.4cm</Left>
               <Height>0.423cm</Height>
-              <Width>1.28155cm</Width>
-              <ZIndex>9</ZIndex>
+              <Width>1.5cm</Width>
+              <ZIndex>5</ZIndex>
               <Style>
                 <VerticalAlign>Middle</VerticalAlign>
               </Style>
             </Textbox>
-            <Image Name="CompanyInfo2Picture1">
-              <Source>Database</Source>
-              <Value>=Code.GetData2(2)</Value>
-              <MIMEType>image/bmp</MIMEType>
-              <Sizing>FitProportional</Sizing>
-              <Top>0.01411cm</Top>
-              <Left>20.35468cm</Left>
-              <Height>2.48847cm</Height>
-              <Width>7.24532cm</Width>
-              <ZIndex>10</ZIndex>
-              <Visibility>
-                <Hidden>=iif(Code.GetData2(5),FALSE,TRUE)</Hidden>
-              </Visibility>
-              <DataElementOutput>NoOutput</DataElementOutput>
-              <Style>
-                <Border>
-                  <Style>None</Style>
-                </Border>
-              </Style>
-            </Image>
-            <Image Name="CompanyInfo1Picture1">
-              <Source>Database</Source>
-              <Value>=Code.GetData2(1)</Value>
-              <MIMEType>image/bmp</MIMEType>
-              <Sizing>FitProportional</Sizing>
-              <Left>9.2661cm</Left>
-              <Height>2.47789cm</Height>
-              <Width>7.48006cm</Width>
-              <ZIndex>11</ZIndex>
-              <Visibility>
-                <Hidden>=iif(Code.GetData2(4),FALSE,TRUE)</Hidden>
-              </Visibility>
-              <DataElementOutput>NoOutput</DataElementOutput>
-              <Style>
-                <Border>
-                  <Style>None</Style>
-                </Border>
-              </Style>
-            </Image>
-            <Image Name="CompanyInfoPicture1">
-              <Source>Database</Source>
-              <Value>=Code.GetData2(3)</Value>
-              <MIMEType>image/bmp</MIMEType>
-              <Sizing>FitProportional</Sizing>
-              <Top>0.01411cm</Top>
-              <Left>0.00422cm</Left>
-              <Height>2.48708cm</Height>
-              <Width>5.53786cm</Width>
-              <ZIndex>12</ZIndex>
-              <Visibility>
-                <Hidden>=iif(Code.GetData2(6),FALSE,TRUE)</Hidden>
-              </Visibility>
-              <DataElementOutput>NoOutput</DataElementOutput>
-              <Style>
-                <Border>
-                  <Style>None</Style>
-                </Border>
-              </Style>
-            </Image>
-            <Textbox Name="Textbox10">
-              <CanGrow>true</CanGrow>
+            <Textbox Name="Item_Journal_Line__Journal_Batch_Name_1">
               <KeepTogether>true</KeepTogether>
               <Paragraphs>
                 <Paragraph>
                   <TextRuns>
                     <TextRun>
-                      <Value />
-                      <Style />
+                      <Value>=ReportItems!Item_Journal_Line__Journal_Batch_Name_.Value</Value>
+                      <Style>
+                        <FontSize>7pt</FontSize>
+                      </Style>
                     </TextRun>
                   </TextRuns>
-                  <Style />
                 </Paragraph>
               </Paragraphs>
-              <rd:DefaultName>Textbox10</rd:DefaultName>
-              <Top>0.01411cm</Top>
-              <Height>0.6cm</Height>
-              <Width>20.24885cm</Width>
-              <ZIndex>13</ZIndex>
+              <Top>1.692cm</Top>
+              <Left>3.4cm</Left>
+              <Height>0.423cm</Height>
+              <Width>1.5cm</Width>
+              <ZIndex>4</ZIndex>
               <Style>
-                <Border>
-                  <Style>None</Style>
-                </Border>
-                <PaddingLeft>2pt</PaddingLeft>
-                <PaddingRight>2pt</PaddingRight>
-                <PaddingTop>2pt</PaddingTop>
-                <PaddingBottom>2pt</PaddingBottom>
+                <VerticalAlign>Middle</VerticalAlign>
               </Style>
             </Textbox>
-            <Textbox Name="Textbox12">
-              <CanGrow>true</CanGrow>
+            <Textbox Name="Revaluation_Posting___TestCaption1">
               <KeepTogether>true</KeepTogether>
               <Paragraphs>
                 <Paragraph>
                   <TextRuns>
                     <TextRun>
-                      <Value />
-                      <Style />
+                      <Value>=ReportItems!Revaluation_Posting___TestCaption.Value</Value>
+                      <Style>
+                        <FontSize>8pt</FontSize>
+                        <FontWeight>Bold</FontWeight>
+                      </Style>
                     </TextRun>
                   </TextRuns>
-                  <Style />
                 </Paragraph>
               </Paragraphs>
-              <rd:DefaultName>Textbox12</rd:DefaultName>
-              <Top>0.71995cm</Top>
-              <Left>0.00422cm</Left>
-              <Height>0.6cm</Height>
-              <Width>9.15605cm</Width>
-              <ZIndex>14</ZIndex>
+              <Height>0.423cm</Height>
+              <Width>7.5cm</Width>
+              <ZIndex>3</ZIndex>
               <Style>
-                <Border>
-                  <Style>None</Style>
-                </Border>
-                <PaddingLeft>2pt</PaddingLeft>
-                <PaddingRight>2pt</PaddingRight>
-                <PaddingTop>2pt</PaddingTop>
-                <PaddingBottom>2pt</PaddingBottom>
+                <VerticalAlign>Middle</VerticalAlign>
+              </Style>
+            </Textbox>
+            <Textbox Name="CurrReport_PAGENOCaption1">
+              <KeepTogether>true</KeepTogether>
+              <Paragraphs>
+                <Paragraph>
+                  <TextRuns>
+                    <TextRun>
+                      <Value>=ReportItems!CurrReport_PAGENOCaption.Value</Value>
+                      <Style>
+                        <FontSize>7pt</FontSize>
+                      </Style>
+                    </TextRun>
+                  </TextRuns>
+                </Paragraph>
+              </Paragraphs>
+              <Top>0.423cm</Top>
+              <Left>16.95cm</Left>
+              <Height>0.423cm</Height>
+              <Width>0.75cm</Width>
+              <ZIndex>2</ZIndex>
+              <Style>
+                <VerticalAlign>Middle</VerticalAlign>
+              </Style>
+            </Textbox>
+            <Textbox Name="Item_Journal_Line__Journal_Template_Name_Caption1">
+              <KeepTogether>true</KeepTogether>
+              <Paragraphs>
+                <Paragraph>
+                  <TextRuns>
+                    <TextRun>
+                      <Value>=ReportItems!Item_Journal_Line__Journal_Template_Name_Caption.Value</Value>
+                      <Style>
+                        <FontSize>7pt</FontSize>
+                      </Style>
+                    </TextRun>
+                  </TextRuns>
+                </Paragraph>
+              </Paragraphs>
+              <Top>1.269cm</Top>
+              <Height>0.423cm</Height>
+              <Width>3.1746cm</Width>
+              <ZIndex>1</ZIndex>
+              <Style>
+                <VerticalAlign>Middle</VerticalAlign>
+              </Style>
+            </Textbox>
+            <Textbox Name="Item_Journal_Line__Journal_Batch_Name_Caption1">
+              <KeepTogether>true</KeepTogether>
+              <Paragraphs>
+                <Paragraph>
+                  <TextRuns>
+                    <TextRun>
+                      <Value>=ReportItems!Item_Journal_Line__Journal_Batch_Name_Caption.Value</Value>
+                      <Style>
+                        <FontSize>7pt</FontSize>
+                      </Style>
+                    </TextRun>
+                  </TextRuns>
+                </Paragraph>
+              </Paragraphs>
+              <Top>1.692cm</Top>
+              <Height>0.423cm</Height>
+              <Width>3.1746cm</Width>
+              <Style>
+                <VerticalAlign>Middle</VerticalAlign>
               </Style>
             </Textbox>
           </ReportItems>
-          <Style />
         </PageHeader>
-        <PageHeight>21cm</PageHeight>
-        <PageWidth>29.7cm</PageWidth>
+        <PageHeight>29.7cm</PageHeight>
+        <PageWidth>21cm</PageWidth>
         <InteractiveHeight>11in</InteractiveHeight>
         <InteractiveWidth>8.5in</InteractiveWidth>
         <LeftMargin>1.5cm</LeftMargin>
-        <RightMargin>0.5cm</RightMargin>
-        <TopMargin>1.5cm</TopMargin>
-        <BottomMargin>0.5cm</BottomMargin>
-        <Style />
+        <TopMargin>2cm</TopMargin>
+        <BottomMargin>2cm</BottomMargin>
       </Page>
     </ReportSection>
   </ReportSections>
-  <ReportParameters>
-    <ReportParameter Name="Item_Journal_Line__Item_No2Caption">
-      <DataType>String</DataType>
-      <DefaultValue>
-        <Values>
-          <Value>Item_Journal_Line__Item_No2Caption</Value>
-        </Values>
-      </DefaultValue>
-      <Prompt>Item_Journal_Line__Item_No2Caption</Prompt>
-    </ReportParameter>
-    <ReportParameter Name="Size_ItemJournalLineCaption">
-      <DataType>String</DataType>
-      <DefaultValue>
-        <Values>
-          <Value>Size_ItemJournalLineCaption</Value>
-        </Values>
-      </DefaultValue>
-      <Prompt>Size_ItemJournalLineCaption</Prompt>
-    </ReportParameter>
-    <ReportParameter Name="GrossSalesPriceLCY_ItemJournalLineCaption">
-      <DataType>String</DataType>
-      <DefaultValue>
-        <Values>
-          <Value>GrossSalesPriceLCY_ItemJournalLineCaption</Value>
-        </Values>
-      </DefaultValue>
-      <Prompt>GrossSalesPriceLCY_ItemJournalLineCaption</Prompt>
-    </ReportParameter>
-    <ReportParameter Name="PurchaseAmount_lbl">
-      <DataType>String</DataType>
-      <DefaultValue>
-        <Values>
-          <Value>PurchaseAmount_lbl</Value>
-        </Values>
-      </DefaultValue>
-      <Prompt>PurchaseAmount_lbl</Prompt>
-    </ReportParameter>
-    <ReportParameter Name="SalesAmount_lbl">
-      <DataType>String</DataType>
-      <DefaultValue>
-        <Values>
-          <Value>SalesAmount_lbl</Value>
-        </Values>
-      </DefaultValue>
-      <Prompt>SalesAmount_lbl</Prompt>
-    </ReportParameter>
-    <ReportParameter Name="PurchaseCost_lbl">
-      <DataType>String</DataType>
-      <DefaultValue>
-        <Values>
-          <Value>PurchaseCost_lbl</Value>
-        </Values>
-      </DefaultValue>
-      <Prompt>PurchaseCost_lbl</Prompt>
-    </ReportParameter>
-    <ReportParameter Name="SalesPrice_lbl">
-      <DataType>String</DataType>
-      <DefaultValue>
-        <Values>
-          <Value>SalesPrice_lbl</Value>
-        </Values>
-      </DefaultValue>
-      <Prompt>SalesPrice_lbl</Prompt>
-    </ReportParameter>
-    <ReportParameter Name="SizeRun_lbl">
-      <DataType>String</DataType>
-      <DefaultValue>
-        <Values>
-          <Value>SizeRun_lbl</Value>
-        </Values>
-      </DefaultValue>
-      <Prompt>SizeRun_lbl</Prompt>
-    </ReportParameter>
-    <ReportParameter Name="Location_lbl">
-      <DataType>String</DataType>
-      <DefaultValue>
-        <Values>
-          <Value>Location_lbl</Value>
-        </Values>
-      </DefaultValue>
-      <Prompt>Location_lbl</Prompt>
-    </ReportParameter>
-    <ReportParameter Name="PostDat_lbl">
-      <DataType>String</DataType>
-      <DefaultValue>
-        <Values>
-          <Value>PostDat_lbl</Value>
-        </Values>
-      </DefaultValue>
-      <Prompt>PostDat_lbl</Prompt>
-    </ReportParameter>
-    <ReportParameter Name="Colour_lbl">
-      <DataType>String</DataType>
-      <DefaultValue>
-        <Values>
-          <Value>Colour_lbl</Value>
-        </Values>
-      </DefaultValue>
-      <Prompt>Colour_lbl</Prompt>
-    </ReportParameter>
-    <ReportParameter Name="ColourDescr_lbl">
-      <DataType>String</DataType>
-      <DefaultValue>
-        <Values>
-          <Value>ColourDescr_lbl</Value>
-        </Values>
-      </DefaultValue>
-      <Prompt>ColourDescr_lbl</Prompt>
-    </ReportParameter>
-    <ReportParameter Name="Total_lbl">
-      <DataType>String</DataType>
-      <DefaultValue>
-        <Values>
-          <Value>Total_lbl</Value>
-        </Values>
-      </DefaultValue>
-      <Prompt>Total_lbl</Prompt>
-    </ReportParameter>
-    <ReportParameter Name="ItemNo2_lbl">
-      <DataType>String</DataType>
-      <DefaultValue>
-        <Values>
-          <Value>ItemNo2_lbl</Value>
-        </Values>
-      </DefaultValue>
-      <Prompt>ItemNo2_lbl</Prompt>
-    </ReportParameter>
-    <ReportParameter Name="InvQty_lbl">
-      <DataType>String</DataType>
-      <DefaultValue>
-        <Values>
-          <Value>InvQty_lbl</Value>
-        </Values>
-      </DefaultValue>
-      <Prompt>InvQty_lbl</Prompt>
-    </ReportParameter>
-    <ReportParameter Name="PurchAmtReal_lbl">
-      <DataType>String</DataType>
-      <DefaultValue>
-        <Values>
-          <Value>PurchAmtReal_lbl</Value>
-        </Values>
-      </DefaultValue>
-      <Prompt>PurchAmtReal_lbl</Prompt>
-    </ReportParameter>
-    <ReportParameter Name="PurchAmtExp_lbl">
-      <DataType>String</DataType>
-      <DefaultValue>
-        <Values>
-          <Value>PurchAmtExp_lbl</Value>
-        </Values>
-      </DefaultValue>
-      <Prompt>PurchAmtExp_lbl</Prompt>
-    </ReportParameter>
-    <ReportParameter Name="ItemEntryType_lbl">
-      <DataType>String</DataType>
-      <DefaultValue>
-        <Values>
-          <Value>ItemEntryType_lbl</Value>
-        </Values>
-      </DefaultValue>
-      <Prompt>ItemEntryType_lbl</Prompt>
-    </ReportParameter>
-    <ReportParameter Name="ItemEntryNo_lbl">
-      <DataType>String</DataType>
-      <DefaultValue>
-        <Values>
-          <Value>ItemEntryNo_lbl</Value>
-        </Values>
-      </DefaultValue>
-      <Prompt>ItemEntryNo_lbl</Prompt>
-    </ReportParameter>
-  </ReportParameters>
   <Code>Public Function BlankZero(ByVal Value As Decimal)
     if Value = 0 then
         Return ""
@@ -4429,21 +2610,10 @@ Public Function BlankNegAndZero(ByVal Value As Decimal)
     end if
     Return Value
 End Function
-
-Shared HeaderData2 as Object 
-Public Function GetData2(FieldNum as Integer) as Object 
-Return Cstr(Choose(FieldNum, Split(Cstr(HeaderData2),Chr(177)))) 
-End Function 
-Public Function SetData2(NewData as Object) 
-If NewData &gt; "" Then 
-HeaderData2 = NewData 
-End If 
-Return True 
-End Function
 </Code>
   <Language>=User!Language</Language>
   <ConsumeContainerWhitespace>true</ConsumeContainerWhitespace>
-  <rd:ReportUnitType>Cm</rd:ReportUnitType>
+  <rd:ReportUnitType>Invalid</rd:ReportUnitType>
   <rd:ReportID>c3f39e18-fade-44bc-a43d-565cafebe85d</rd:ReportID>
 </Report>
     END_OF_RDLDATA

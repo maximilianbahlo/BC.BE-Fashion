@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=28.01.17;
+    Date=23.02.17;
     Time=12:00:00;
-    Version List=NAVW110.00.00.15140;
+    Version List=NAVW110.00.00.15601;
   }
   PROPERTIES
   {
@@ -27,7 +27,7 @@
       { 12      ;    ;ActionContainer;
                       ActionContainerType=ActionItems }
       { 13      ;1   ;Action    ;
-                      CaptionML=[DEU=Verify VAT Registration No.;
+                      CaptionML=[DEU=USt-IdNr. prüfen;
                                  ENU=Verify VAT Registration No.];
                       ToolTipML=[DEU=Überprüfen Sie eine Steuernummer. Falls die Nummer überprüft wurde, enthält das Statusfeld den Wert "Gültig".;
                                  ENU=Verify a Tax registration number. If the number is verified the status field contains the value Valid.];

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=30.03.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW110.00.00.16177;
   }
   PROPERTIES
   {
@@ -279,11 +279,13 @@
                    EndDateReq := 0D;
                    AccountingPeriod.SETRANGE("New Fiscal Year",TRUE);
                    AccountingPeriod.SETRANGE("Date Locked",TRUE);
-                   IF AccountingPeriod.FIND('+') THEN BEGIN
+                   IF AccountingPeriod.FINDLAST THEN BEGIN
                      EndDateReq := AccountingPeriod."Starting Date" - 1;
                      IF NOT ValidateEndDate(FALSE) THEN
                        EndDateReq := 0D;
-                   END;
+                   END ELSE
+                     IF EndDateReq = 0D THEN
+                       ERROR(NoFiscalYearsErr);
                    ValidateJnl;
                    ColumnDim := DimSelectionBuf.GetDimSelectionText(3,REPORT::"Close Income Statement",'');
                    IF RetainedEarningsGLAcc."No." = '' THEN BEGIN
@@ -437,6 +439,7 @@
                                 }
 
       { 15  ;2   ;Field     ;
+                  Name=InventoryPeriodClosed;
                   CaptionML=[DEU=Lagerbuchungsperiode geschlossen;
                              ENU=Inventory Period Closed];
                   ToolTipML=[DEU=Gibt an, dass die Lagerbuchungsperiode abgeschlossen wurde.;
@@ -505,6 +508,7 @@
       MaxEntry@1002 : Integer;
       EntryCount@1057 : Integer;
       LastWindowUpdate@1044 : Time;
+      NoFiscalYearsErr@1009 : TextConst 'DEU=Keine abgeschlossenen Geschäftsjahre vorhanden.;ENU=No closed fiscal year exists.';
 
     LOCAL PROCEDURE ValidateEndDate@1(RealMode@1000 : Boolean) : Boolean;
     VAR

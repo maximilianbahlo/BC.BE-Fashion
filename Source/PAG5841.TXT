@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=28.05.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW110.00.00.16996;
   }
   PROPERTIES
   {
@@ -16,18 +16,16 @@
     DataCaptionFields=Standard Cost Worksheet Name;
     PageType=Worksheet;
     OnOpenPage=BEGIN
-                 IF NOT StdCostWkshName.GET("Standard Cost Worksheet Name") THEN BEGIN
-                   IF StdCostWkshName.FINDFIRST THEN BEGIN
-                     IF CurrWkshName = '' THEN
-                       CurrWkshName := StdCostWkshName.Name
-                   END ELSE BEGIN
-                     StdCostWkshName.Name := Text001;
-                     StdCostWkshName.Description := Text001;
-                     StdCostWkshName.INSERT;
-                     CurrWkshName := StdCostWkshName.Name;
-                   END;
-                 END ELSE
+                 IF "Standard Cost Worksheet Name" <> '' THEN // called from batch
                    CurrWkshName := "Standard Cost Worksheet Name";
+
+                 IF NOT StdCostWkshName.GET(CurrWkshName) THEN
+                   IF NOT StdCostWkshName.FINDFIRST THEN BEGIN
+                     StdCostWkshName.Name := DefaultNameTxt;
+                     StdCostWkshName.Description := DefaultNameTxt;
+                     StdCostWkshName.INSERT;
+                   END;
+                 CurrWkshName := StdCostWkshName.Name;
 
                  FILTERGROUP := 2;
                  SETRANGE("Standard Cost Worksheet Name",CurrWkshName);
@@ -357,7 +355,7 @@
     VAR
       StdCostWkshName@1002 : Record 5840;
       CurrWkshName@1000 : Code[10];
-      Text001@1004 : TextConst 'DEU=Standard;ENU=Default';
+      DefaultNameTxt@1004 : TextConst 'DEU=Standard;ENU=Default';
 
     LOCAL PROCEDURE CurrWkshNameOnAfterValidate@19031315();
     BEGIN

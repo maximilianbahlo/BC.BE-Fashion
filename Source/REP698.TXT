@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=30.06.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW110.00.00.17501;
   }
   PROPERTIES
   {
@@ -161,8 +161,6 @@
         "Sales Order No." := SalesLine."Document No.";
         "Sales Order Line No." := SalesLine."Line No.";
         "Sell-to Customer No." := SalesLine."Sell-to Customer No.";
-        Description := SalesLine.Description;
-        "Description 2" := SalesLine."Description 2";
         SalesHeader.GET(1,SalesLine."Document No.");
         IF SpecOrder <> 1 THEN
           "Ship-to Code" := SalesHeader."Ship-to Code";
@@ -176,6 +174,7 @@
           LeadTimeMgt.PlannedEndingDate(
             "No.","Location Code","Variant Code","Due Date","Vendor No.","Ref. Order Type");
         CalcStartingDate('');
+        UpdateDescription;
         UpdateDatetime;
 
         INSERT;

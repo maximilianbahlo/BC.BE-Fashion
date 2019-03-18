@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=23.10.15;
+    Date=04.08.17;
     Time=12:00:00;
-    Version List=NAVW19.00,OPP9.00;
+    Version List=NAVW110.00.00.17972;
   }
   PROPERTIES
   {
@@ -34,9 +34,7 @@
     PROCEDURE Reverse@72(VAR ReversalEntry@1002 : Record 179;VAR ReversalEntry2@1000 : Record 179);
     VAR
       SourceCodeSetup@1016 : Record 242;
-      GLEntry@1018 : Record 17;
       GLEntry2@1003 : Record 17;
-      ReversedGLEntry@1001 : Record 17;
       GLReg@1019 : Record 45;
       GLReg2@1021 : Record 45;
       GenJnlLine@1017 : Record 81;
@@ -50,7 +48,6 @@
       FALedgEntry@1007 : Record 5601;
       MaintenanceLedgEntry@1011 : Record 5625;
       TempRevertTransactionNo@1024 : TEMPORARY Record 2000000026;
-      TempReversedGLEntry@1023 : TEMPORARY Record 17;
       FAInsertLedgEntry@1006 : Codeunit 5600;
       UpdateAnalysisView@1020 : Codeunit 410;
       NextDtldCustLedgEntryEntryNo@1014 : Integer;
@@ -89,83 +86,10 @@
       REPEAT
         IF ReversalEntry2."Reversal Type" = ReversalEntry2."Reversal Type"::Transaction THEN
           GLEntry2.SETRANGE("Transaction No.",TempRevertTransactionNo.Number);
-        WITH GLEntry2 DO
-          IF FIND('+') THEN
-            REPEAT
-              IF "Reversed by Entry No." <> 0 THEN
-                ERROR(CannotReverseErr);
-              CheckDimComb("Entry No.","Dimension Set ID",DATABASE::"G/L Account","G/L Account No.",0,'');
-              GLEntry := GLEntry2;
-              IF "FA Entry No." <> 0 THEN
-                FAInsertLedgEntry.InsertReverseEntry(
-                  GenJnlPostLine.GetNextEntryNo,"FA Entry Type","FA Entry No.",GLEntry."FA Entry No.",
-                  GenJnlPostLine.GetNextTransactionNo,ReversalEntry2);
-              GLEntry.Amount := -Amount;
-              GLEntry.Quantity := -Quantity;
-              GLEntry."VAT Amount" := -"VAT Amount";
-              GLEntry."Debit Amount" := -"Debit Amount";
-              GLEntry."Credit Amount" := -"Credit Amount";
-              GLEntry."Additional-Currency Amount" := -"Additional-Currency Amount";
-              GLEntry."Add.-Currency Debit Amount" := -"Add.-Currency Debit Amount";
-              GLEntry."Add.-Currency Credit Amount" := -"Add.-Currency Credit Amount";
-              GLEntry."Entry No." := GenJnlPostLine.GetNextEntryNo;
-              GLEntry."Transaction No." := GenJnlPostLine.GetNextTransactionNo;
-              GLEntry."User ID" := USERID;
-              GenJnlLine.Correction :=
-                (GLEntry."Debit Amount" < 0) OR (GLEntry."Credit Amount" < 0) OR
-                (GLEntry."Add.-Currency Debit Amount" < 0) OR (GLEntry."Add.-Currency Credit Amount" < 0);
-              GLEntry."Journal Batch Name" := '';
-              GLEntry."Source Code" := GenJnlLine."Source Code";
-              SetReversalDescription(
-                ReversalEntry."Entry Type"::"G/L Account","Entry No.",ReversalEntry2,GLEntry.Description);
-              GLEntry."Reversed Entry No." := "Entry No.";
-              GLEntry.Reversed := TRUE;
-              // Reversal of Reversal
-              IF "Reversed Entry No." <> 0 THEN BEGIN
-                ReversedGLEntry.GET("Reversed Entry No.");
-                ReversedGLEntry."Reversed by Entry No." := 0;
-                ReversedGLEntry.Reversed := FALSE;
-                ReversedGLEntry.MODIFY;
-                "Reversed Entry No." := GLEntry."Entry No.";
-                GLEntry."Reversed by Entry No." := "Entry No.";
-              END;
-              "Reversed by Entry No." := GLEntry."Entry No.";
-              Reversed := TRUE;
-              MODIFY;
-              GenJnlPostLine.InsertGLEntry(GenJnlLine,GLEntry,FALSE);
-              TempReversedGLEntry := GLEntry;
-              TempReversedGLEntry.INSERT;
-
-              CASE TRUE OF
-                TempCustLedgEntry.GET("Entry No."):
-                  BEGIN
-                    CheckDimComb("Entry No.","Dimension Set ID",
-                      DATABASE::Customer,TempCustLedgEntry."Customer No.",
-                      DATABASE::"Salesperson/Purchaser",TempCustLedgEntry."Salesperson Code");
-                    ReverseCustLedgEntry(
-                      TempCustLedgEntry,GLEntry."Entry No.",GenJnlLine.Correction,GenJnlLine."Source Code",
-                      NextDtldCustLedgEntryEntryNo,ReversalEntry2);
-                    TempCustLedgEntry.DELETE;
-                  END;
-                TempVendLedgEntry.GET("Entry No."):
-                  BEGIN
-                    CheckDimComb("Entry No.","Dimension Set ID",
-                      DATABASE::Vendor,TempVendLedgEntry."Vendor No.",
-                      DATABASE::"Salesperson/Purchaser",TempVendLedgEntry."Purchaser Code");
-                    ReverseVendLedgEntry(
-                      TempVendLedgEntry,GLEntry."Entry No.",GenJnlLine.Correction,GenJnlLine."Source Code",
-                      NextDtldVendLedgEntryEntryNo,ReversalEntry2);
-                    TempVendLedgEntry.DELETE;
-                  END;
-                TempBankAccLedgEntry.GET("Entry No."):
-                  BEGIN
-                    CheckDimComb("Entry No.","Dimension Set ID",
-                      DATABASE::"Bank Account",TempBankAccLedgEntry."Bank Account No.",0,'');
-                    ReverseBankAccLedgEntry(TempBankAccLedgEntry,GLEntry."Entry No.",GenJnlLine."Source Code",ReversalEntry2);
-                    TempBankAccLedgEntry.DELETE;
-                  END;
-              END;
-            UNTIL NEXT(-1) = 0;
+        ReverseGLEntry(
+          GLEntry2,GenJnlLine,TempCustLedgEntry,
+          TempVendLedgEntry,TempBankAccLedgEntry,NextDtldCustLedgEntryEntryNo,NextDtldVendLedgEntryEntryNo,
+          FAInsertLedgEntry);
       UNTIL TempRevertTransactionNo.NEXT = 0;
 
       IF FALedgEntry.FINDSET THEN
@@ -187,19 +111,10 @@
       IF NOT TempBankAccLedgEntry.ISEMPTY THEN
         ERROR(ReversalMismatchErr,BankAccLedgEntry.TABLECAPTION);
 
-      IF ReversalEntry2."Reversal Type" = ReversalEntry2."Reversal Type"::Transaction THEN BEGIN
-        TempRevertTransactionNo.FINDSET;
-        REPEAT
-          VATEntry.SETRANGE("Transaction No.",TempRevertTransactionNo.Number);
-          ReverseVAT(VATEntry,TempReversedGLEntry,GenJnlLine."Source Code");
-        UNTIL TempRevertTransactionNo.NEXT = 0;
-      END ELSE
-        ReverseVAT(VATEntry,TempReversedGLEntry,GenJnlLine."Source Code");
-
       GenJnlPostLine.FinishPosting;
 
       IF GLReg2."No." <> 0 THEN
-        IF GLReg2.GET(GLReg2."No.") THEN BEGIN
+        IF GLReg2.FIND THEN BEGIN
           GLReg2.Reversed := TRUE;
           GLReg2.MODIFY;
         END;
@@ -207,7 +122,90 @@
       UpdateAnalysisView.UpdateAll(0,TRUE);
     END;
 
-    LOCAL PROCEDURE ReverseCustLedgEntry@71(CustLedgEntry@1000 : Record 21;NewEntryNo@1001 : Integer;Correction@1006 : Boolean;SourceCode@1009 : Code[10];VAR NextDtldCustLedgEntryEntryNo@1003 : Integer;VAR ReversalEntry@1008 : Record 179);
+    LOCAL PROCEDURE ReverseGLEntry@6(VAR GLEntry2@1000 : Record 17;VAR GenJnlLine@1003 : Record 81;VAR TempCustLedgEntry@1006 : TEMPORARY Record 21;VAR TempVendLedgEntry@1007 : TEMPORARY Record 25;VAR TempBankAccLedgEntry@1008 : TEMPORARY Record 271;VAR NextDtldCustLedgEntryEntryNo@1009 : Integer;VAR NextDtldVendLedgEntryEntryNo@1010 : Integer;FAInsertLedgerEntry@1002 : Codeunit 5600);
+    VAR
+      GLEntry@1001 : Record 17;
+      ReversedGLEntry@1004 : Record 17;
+    BEGIN
+      WITH GLEntry2 DO
+        IF FIND('+') THEN
+          REPEAT
+            IF "Reversed by Entry No." <> 0 THEN
+              ERROR(CannotReverseErr);
+            CheckDimComb("Entry No.","Dimension Set ID",DATABASE::"G/L Account","G/L Account No.",0,'');
+            GLEntry := GLEntry2;
+            IF "FA Entry No." <> 0 THEN
+              FAInsertLedgerEntry.InsertReverseEntry(
+                GenJnlPostLine.GetNextEntryNo,"FA Entry Type","FA Entry No.",GLEntry."FA Entry No.",
+                GenJnlPostLine.GetNextTransactionNo);
+            GLEntry.Amount := -Amount;
+            GLEntry.Quantity := -Quantity;
+            GLEntry."VAT Amount" := -"VAT Amount";
+            GLEntry."Debit Amount" := -"Debit Amount";
+            GLEntry."Credit Amount" := -"Credit Amount";
+            GLEntry."Additional-Currency Amount" := -"Additional-Currency Amount";
+            GLEntry."Add.-Currency Debit Amount" := -"Add.-Currency Debit Amount";
+            GLEntry."Add.-Currency Credit Amount" := -"Add.-Currency Credit Amount";
+            GLEntry."Entry No." := GenJnlPostLine.GetNextEntryNo;
+            GLEntry."Transaction No." := GenJnlPostLine.GetNextTransactionNo;
+            GLEntry."User ID" := USERID;
+            GenJnlLine.Correction :=
+              (GLEntry."Debit Amount" < 0) OR (GLEntry."Credit Amount" < 0) OR
+              (GLEntry."Add.-Currency Debit Amount" < 0) OR (GLEntry."Add.-Currency Credit Amount" < 0);
+            GLEntry."Journal Batch Name" := '';
+            GLEntry."Source Code" := GenJnlLine."Source Code";
+            SetReversalDescription(GLEntry2,GLEntry.Description);
+            GLEntry."Reversed Entry No." := "Entry No.";
+            GLEntry.Reversed := TRUE;
+            // Reversal of Reversal
+            IF "Reversed Entry No." <> 0 THEN BEGIN
+              ReversedGLEntry.GET("Reversed Entry No.");
+              ReversedGLEntry."Reversed by Entry No." := 0;
+              ReversedGLEntry.Reversed := FALSE;
+              ReversedGLEntry.MODIFY;
+              "Reversed Entry No." := GLEntry."Entry No.";
+              GLEntry."Reversed by Entry No." := "Entry No.";
+            END;
+            "Reversed by Entry No." := GLEntry."Entry No.";
+            Reversed := TRUE;
+            MODIFY;
+            GenJnlPostLine.InsertGLEntry(GenJnlLine,GLEntry,FALSE);
+
+            CASE TRUE OF
+              TempCustLedgEntry.GET("Entry No."):
+                BEGIN
+                  CheckDimComb("Entry No.","Dimension Set ID",
+                    DATABASE::Customer,TempCustLedgEntry."Customer No.",
+                    DATABASE::"Salesperson/Purchaser",TempCustLedgEntry."Salesperson Code");
+                  ReverseCustLedgEntry(
+                    TempCustLedgEntry,GLEntry."Entry No.",GenJnlLine.Correction,GenJnlLine."Source Code",
+                    NextDtldCustLedgEntryEntryNo);
+                  TempCustLedgEntry.DELETE;
+                END;
+              TempVendLedgEntry.GET("Entry No."):
+                BEGIN
+                  CheckDimComb("Entry No.","Dimension Set ID",
+                    DATABASE::Vendor,TempVendLedgEntry."Vendor No.",
+                    DATABASE::"Salesperson/Purchaser",TempVendLedgEntry."Purchaser Code");
+                  ReverseVendLedgEntry(
+                    TempVendLedgEntry,GLEntry."Entry No.",GenJnlLine.Correction,GenJnlLine."Source Code",
+                    NextDtldVendLedgEntryEntryNo);
+                  TempVendLedgEntry.DELETE;
+                END;
+              TempBankAccLedgEntry.GET("Entry No."):
+                BEGIN
+                  CheckDimComb("Entry No.","Dimension Set ID",
+                    DATABASE::"Bank Account",TempBankAccLedgEntry."Bank Account No.",0,'');
+                  ReverseBankAccLedgEntry(TempBankAccLedgEntry,GLEntry."Entry No.",GenJnlLine."Source Code");
+                  TempBankAccLedgEntry.DELETE;
+                END;
+            END;
+
+            ReverseVAT(GLEntry,GenJnlLine."Source Code");
+          UNTIL NEXT(-1) = 0;
+    END;
+
+    LOCAL PROCEDURE ReverseCustLedgEntry@71(CustLedgEntry@1000 : Record 21;NewEntryNo@1001 : Integer;Correction@1006 : Boolean;SourceCode@1009 : Code[10];VAR NextDtldCustLedgEntryEntryNo@1003 : Integer);
     VAR
       NewCustLedgEntry@1002 : Record 21;
       ReversedCustLedgEntry@1007 : Record 21;
@@ -233,8 +231,7 @@
         "Transaction No." := GenJnlPostLine.GetNextTransactionNo;
         "Journal Batch Name" := '';
         "Source Code" := SourceCode;
-        SetReversalDescription(
-          ReversalEntry."Entry Type"::Customer,CustLedgEntry."Entry No.",ReversalEntry,Description);
+        SetReversalDescription(CustLedgEntry,Description);
         "Reversed Entry No." := CustLedgEntry."Entry No.";
         Reversed := TRUE;
         "Applies-to ID" := '';
@@ -282,7 +279,7 @@
       END;
     END;
 
-    LOCAL PROCEDURE ReverseVendLedgEntry@70(VendLedgEntry@1000 : Record 25;NewEntryNo@1001 : Integer;Correction@1006 : Boolean;SourceCode@1009 : Code[10];VAR NextDtldVendLedgEntryEntryNo@1003 : Integer;VAR ReversalEntry@1007 : Record 179);
+    LOCAL PROCEDURE ReverseVendLedgEntry@70(VendLedgEntry@1000 : Record 25;NewEntryNo@1001 : Integer;Correction@1006 : Boolean;SourceCode@1009 : Code[10];VAR NextDtldVendLedgEntryEntryNo@1003 : Integer);
     VAR
       NewVendLedgEntry@1002 : Record 25;
       ReversedVendLedgEntry@1008 : Record 25;
@@ -307,8 +304,7 @@
         "Transaction No." := GenJnlPostLine.GetNextTransactionNo;
         "Journal Batch Name" := '';
         "Source Code" := SourceCode;
-        SetReversalDescription(
-          ReversalEntry."Entry Type"::Vendor,VendLedgEntry."Entry No.",ReversalEntry,Description);
+        SetReversalDescription(VendLedgEntry,Description);
         "Reversed Entry No." := VendLedgEntry."Entry No.";
         Reversed := TRUE;
         "Applies-to ID" := '';
@@ -356,7 +352,7 @@
       END;
     END;
 
-    LOCAL PROCEDURE ReverseBankAccLedgEntry@68(BankAccLedgEntry@1000 : Record 271;NewEntryNo@1001 : Integer;SourceCode@1005 : Code[10];VAR ReversalEntry@1003 : Record 179);
+    LOCAL PROCEDURE ReverseBankAccLedgEntry@68(BankAccLedgEntry@1000 : Record 271;NewEntryNo@1001 : Integer;SourceCode@1005 : Code[10]);
     VAR
       NewBankAccLedgEntry@1002 : Record 271;
       ReversedBankAccLedgEntry@1004 : Record 271;
@@ -376,8 +372,7 @@
         "Transaction No." := GenJnlPostLine.GetNextTransactionNo;
         "Journal Batch Name" := '';
         "Source Code" := SourceCode;
-        SetReversalDescription(
-          ReversalEntry."Entry Type"::"Bank Account",BankAccLedgEntry."Entry No.",ReversalEntry,Description);
+        SetReversalDescription(BankAccLedgEntry,Description);
         "Reversed Entry No." := BankAccLedgEntry."Entry No.";
         Reversed := TRUE;
         // Reversal of Reversal
@@ -396,14 +391,17 @@
       END;
     END;
 
-    LOCAL PROCEDURE ReverseVAT@67(VAR VATEntry@1000 : Record 254;VAR TempReversedGLEntry@1005 : TEMPORARY Record 17;SourceCode@1003 : Code[10]);
+    LOCAL PROCEDURE ReverseVAT@67(GLEntry@1005 : Record 17;SourceCode@1003 : Code[10]);
     VAR
+      VATEntry@1000 : Record 254;
       NewVATEntry@1001 : Record 254;
       ReversedVATEntry@1002 : Record 254;
       GLEntryVATEntryLink@1004 : Record 253;
     BEGIN
-      IF VATEntry.FINDSET THEN
+      GLEntryVATEntryLink.SETRANGE("G/L Entry No.",GLEntry."Reversed Entry No.");
+      IF GLEntryVATEntryLink.FINDSET THEN
         REPEAT
+          VATEntry.GET(GLEntryVATEntryLink."VAT Entry No.");
           IF VATEntry."Reversed by Entry No." <> 0 THEN
             ERROR(CannotReverseErr);
           WITH NewVATEntry DO BEGIN
@@ -440,25 +438,10 @@
             VATEntry.Reversed := TRUE;
             VATEntry.MODIFY;
             INSERT;
-            GLEntryVATEntryLink.SETRANGE("VAT Entry No.",VATEntry."Entry No.");
-            IF GLEntryVATEntryLink.FINDSET THEN
-              REPEAT
-                TempReversedGLEntry.SETRANGE("Reversed Entry No.",GLEntryVATEntryLink."G/L Entry No.");
-                IF TempReversedGLEntry.FINDFIRST THEN
-                  GLEntryVATEntryLink.InsertLink(TempReversedGLEntry."Entry No.","Entry No.");
-              UNTIL GLEntryVATEntryLink.NEXT = 0;
+            GLEntryVATEntryLink.InsertLink(GLEntry."Entry No.","Entry No.");
             GenJnlPostLine.IncrNextVATEntryNo;
           END;
-        UNTIL VATEntry.NEXT = 0;
-    END;
-
-    LOCAL PROCEDURE SetReversalDescription@74(EntryType@1000 : ' ,G/L Account,Customer,Vendor,Bank Account,Fixed Asset,Maintenance,VAT';EntryNo@1001 : Integer;VAR ReversalEntry@1002 : Record 179;VAR Description@1003 : Text[50]);
-    BEGIN
-      ReversalEntry.RESET;
-      ReversalEntry.SETRANGE("Entry Type",EntryType);
-      ReversalEntry.SETRANGE("Entry No.",EntryNo);
-      IF ReversalEntry.FINDFIRST THEN
-        Description := ReversalEntry.Description;
+        UNTIL GLEntryVATEntryLink.NEXT = 0;
     END;
 
     LOCAL PROCEDURE ApplyCustLedgEntryByReversal@75(CustLedgEntry@1000 : Record 21;CustLedgEntry2@1001 : Record 21;DtldCustLedgEntry2@1002 : Record 379;AppliedEntryNo@1005 : Integer;VAR NextDtldCustLedgEntryEntryNo@1004 : Integer);
@@ -562,16 +545,43 @@
         UNTIL BankAccLedgEntry.NEXT = 0;
     END;
 
+    LOCAL PROCEDURE SetReversalDescription@2(RecVar@1000 : Variant;VAR Description@1002 : Text[50]);
+    VAR
+      RecRef@1001 : RecordRef;
+      FieldRef@1004 : FieldRef;
+      DescriptionFieldNo@1003 : Integer;
     BEGIN
-    {
-      -----------------------------------------------------
-      (c) gbedv, OPplus, All rights reserved
+      RecRef.GETTABLE(RecVar);
+      DescriptionFieldNo := GetDescriptionFieldNo(RecRef);
+      IF DescriptionFieldNo = 0 THEN
+        EXIT;
 
-      No.  Date       changed
-      -----------------------------------------------------
-      EA   01.11.08   Function Extended Application
-      -----------------------------------------------------
-    }
+      FieldRef := RecRef.FIELD(DescriptionFieldNo);
+      Description := COPYSTR(FORMAT(FieldRef.VALUE),1,MAXSTRLEN(Description));
+    END;
+
+    LOCAL PROCEDURE GetDescriptionFieldNo@5(RecRef@1001 : RecordRef) : Integer;
+    VAR
+      GLEntry@1002 : Record 17;
+      CustLedgerEntry@1003 : Record 21;
+      VendorLedgerEntry@1004 : Record 25;
+      BankAccountLedgerEntry@1005 : Record 271;
+    BEGIN
+      CASE RecRef.NUMBER OF
+        DATABASE::"G/L Entry":
+          EXIT(GLEntry.FIELDNO(Description));
+        DATABASE::"Cust. Ledger Entry":
+          EXIT(CustLedgerEntry.FIELDNO(Description));
+        DATABASE::"Vendor Ledger Entry":
+          EXIT(VendorLedgerEntry.FIELDNO(Description));
+        DATABASE::"Bank Account Ledger Entry":
+          EXIT(BankAccountLedgerEntry.FIELDNO(Description));
+      END;
+
+      EXIT(0);
+    END;
+
+    BEGIN
     END.
   }
 }

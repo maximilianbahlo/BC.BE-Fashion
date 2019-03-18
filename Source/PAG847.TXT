@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=24.08.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW110.00.00.18197;
   }
   PROPERTIES
   {
@@ -228,6 +228,12 @@
                            ENU=Specifies if you want to change overdue dates to the current work date for the cash flow forecast. Choose the field if this forecast is shown in the forecast chart.];
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr="Overdue CF Dates to Work Date" }
+
+    { 4   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt das Sachkonto-Budget zum Berechnen der Cashflow-Planung an.;
+                           ENU=Specifies the general ledger budget to be used when recalculating the cash flow forecast.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Default G/L Budget Name" }
 
     { 1900000007;0;Container;
                 ContainerType=FactBoxArea }

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=24.08.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW110.00.00.18197;
   }
   PROPERTIES
   {
@@ -939,7 +939,10 @@
                         DateTimeRecRef.CLOSE;
                       UNTIL OSynchField1.NEXT = 0;
 
-                    TempDateTime := OSynchTypeConversion.LocalDT2UTC(CREATEDATETIME(TempDate,TempTime));
+                    IF OSynchTypeConversion.RunningUTC THEN
+                      TempDateTime := OSynchTypeConversion.LocalDT2UTC(CREATEDATETIME(TempDate,TempTime))
+                    ELSE
+                      TempDateTime := CREATEDATETIME(TempDate,TempTime);
                     IF TempDate = 01014501D THEN
                       TempDateTime := CREATEDATETIME(TempDate,DT2TIME(TempDateTime));
                     XMLWriter.WriteElementTextContent(OSynchTypeConversion.SetDateTimeFormat(TempDateTime));
@@ -963,7 +966,10 @@
                         DateTimeRecRef.CLOSE;
                       UNTIL OSynchField1.NEXT = 0;
 
-                    TempDateTime := OSynchTypeConversion.LocalDT2UTC(CREATEDATETIME(TempDate,TempTime));
+                    IF OSynchTypeConversion.RunningUTC THEN
+                      TempDateTime := OSynchTypeConversion.LocalDT2UTC(CREATEDATETIME(TempDate,TempTime))
+                    ELSE
+                      TempDateTime := CREATEDATETIME(TempDate,TempTime);
                     IF TempDate = 01014501D THEN
                       TempDateTime := CREATEDATETIME(TempDate,DT2TIME(TempDateTime));
                     XMLWriter.WriteElementTextContent(OSynchTypeConversion.SetDateTimeFormat(TempDateTime));

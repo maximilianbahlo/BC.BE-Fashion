@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=28.04.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW110.00.00.16585;
   }
   PROPERTIES
   {
@@ -244,8 +244,6 @@
                              ForecastName2@1001 : Code[10];
                            BEGIN
                              ForecastName2 := ForecastName;
-                             IF ForecastName <> '' THEN
-                               IncludeBlanketOrders := TRUE;
                              InitAndCreateTimelineEvents;
                              ForecastName := ForecastName2;
                            END;

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=30.10.16;
+    Date=28.04.17;
     Time=12:00:00;
-    Version List=NAVW110.00,NAVDACH10.00,FN7.04;
+    Version List=NAVW110.00.00.16585,NAVDACH10.00.00.16585;
   }
   PROPERTIES
   {
@@ -52,12 +52,9 @@
       InvtPeriod@1004 : Record 5814;
       WorkCenter@1005 : Record 99000754;
       Item@1001 : Record 27;
+      GenJnlPostPreview@1102 : Codeunit 19;
       TableID@1003 : ARRAY [10] OF Integer;
       No@1002 : ARRAY [10] OF Code[20];
-      ResMgt@1150003 : Codeunit 99000831;
-      ItemJnlReserve@1150002 : Codeunit 99000835;
-      ResEntry@1150001 : Record 337;
-      QtyAvailable@1150000 : Decimal;
     BEGIN
       WITH ItemJnlLine DO BEGIN
         IF EmptyLine THEN BEGIN
@@ -66,10 +63,6 @@
         END ELSE
           IF NOT OnlyStopTime THEN
             TESTFIELD("Item No.");
-        // Fashion...
-        IF ("Value Entry Type" <> "Value Entry Type"::Revaluation) THEN  // Revaluation = Neubewertung (des EK)
-          CODEUNIT.RUN(CODEUNIT::"Fashion Check Mgt.",ItemJnlLine);
-        // ...Fashion
 
         IF Item.GET("Item No.") THEN
           Item.TESTFIELD("Base Unit of Measure");
@@ -138,15 +131,8 @@
             IF ("Quantity (Base)" = 0) AND ("Invoiced Qty. (Base)" = 0) THEN
               ERROR(Text007);
           END;
-
-          // Fashion BEDAV CZ 27.04.16 Kein Testfield, wenn EK-Lieferung für geb. Inventurauftrag bei Konsignationsware gebucht werden soll  ...
-          // statt: TESTFIELD("Qty. (Calculated)",0);
-          // statt: TESTFIELD("Qty. (Phys. Inventory)",0);
-          IF NOT "Cr. Phys. Invt. for Con. Item" THEN BEGIN
-            TESTFIELD("Qty. (Calculated)",0);
-            TESTFIELD("Qty. (Phys. Inventory)",0);
-          END;
-          // ... Fashion BEDAV CZ 27.04.16
+          TESTFIELD("Qty. (Calculated)",0);
+          TESTFIELD("Qty. (Phys. Inventory)",0);
         END ELSE
           CheckPhysInventory(ItemJnlLine);
 
@@ -197,33 +183,13 @@
 
         CheckDimensions(ItemJnlLine);
 
-        IF "Item Charge No." = '' THEN BEGIN
-          SalesSetup.GET;
-          IF SalesSetup."Block ship. when neg. invent." THEN BEGIN
-            IF ("Entry Type" = "Entry Type"::Sale) AND (Quantity > 0) AND (Correction <> TRUE) AND
-              ("Value Entry Type" <> "Value Entry Type"::Revaluation) AND (NOT "Drop Shipment") THEN BEGIN
-              Item.GET("Item No.");
-              Item.SETRANGE("Variant Filter","Variant Code");
-              Item.SETRANGE("Location Filter","Location Code");
-              Item.SETRANGE("Bin Filter","Bin Code");
-              Item.CALCFIELDS(Inventory,"Reserved Qty. on Inventory");
-              QtyAvailable := Item.Inventory - Item."Reserved Qty. on Inventory";
+        CheckBlockShipmentWhenNegativeInventory(ItemJnlLine);
 
-              // exclude reserved qty of current line
-              ResMgt.InitFilterAndSortingFor(ResEntry,TRUE);
-              ItemJnlReserve.FilterReservFor(ResEntry,ItemJnlLine);
-              IF ResEntry.FIND('-') THEN REPEAT
-                QtyAvailable := QtyAvailable - ResEntry."Quantity (Base)";
-              UNTIL ResEntry.NEXT = 0;
-
-              // Block only if stock item
-              IF (QtyAvailable < "Quantity (Base)") THEN
-                ERROR(Text11500,  // cannot be shipped because of inventory
-                  "Item No.","Location Code","Bin Code","Variant Code",QtyAvailable);
-            END;
-          END;
-        END;
-
+        IF ("Entry Type" IN
+            ["Entry Type"::Purchase,"Entry Type"::Sale,"Entry Type"::"Positive Adjmt.","Entry Type"::"Negative Adjmt."]) AND
+           (NOT GenJnlPostPreview.IsActive)
+        THEN
+          CheckItemJournalLineRestriction;
       END;
 
       OnAfterCheckItemJnlLine(ItemJnlLine);
@@ -396,13 +362,13 @@
           GetLocation("New Location Code");
           IF Location."Bin Mandatory" AND NOT Location."Directed Put-away and Pick" THEN
             TESTFIELD("New Bin Code");
+        END ELSE BEGIN
+          GetLocation("Location Code");
+          IF NOT Location."Bin Mandatory" OR Location."Directed Put-away and Pick" THEN
+            EXIT;
         END;
 
         IF "Drop Shipment" OR OnlyStopTime OR ("Quantity (Base)" = 0) OR Adjustment OR CalledFromAdjustment THEN
-          EXIT;
-
-        GetLocation("Location Code");
-        IF NOT Location."Bin Mandatory" OR Location."Directed Put-away and Pick" THEN
           EXIT;
 
         IF ("Entry Type" = "Entry Type"::Output) AND NOT LastOutputOperation(ItemJnlLine) THEN
@@ -422,7 +388,9 @@
               WMSManagement.CheckInbOutbBin("Location Code","Bin Code",Quantity < 0);
             "Entry Type"::Transfer:
               BEGIN
-                WMSManagement.CheckInbOutbBin("Location Code","Bin Code",Quantity < 0);
+                GetLocation("Location Code");
+                IF Location."Bin Mandatory" AND NOT Location."Directed Put-away and Pick" THEN
+                  WMSManagement.CheckInbOutbBin("Location Code","Bin Code",Quantity < 0);
                 IF ("New Location Code" <> '') AND ("New Bin Code" <> '') THEN
                   WMSManagement.CheckInbOutbBin("New Location Code","New Bin Code",Quantity > 0);
               END;
@@ -446,16 +414,6 @@
           No[2] := "Salespers./Purch. Code";
           TableID[3] := DATABASE::"Work Center";
           No[3] := "Work Center No.";
-          // Fashion...
-          // DIM vom Lagerort
-          TableID[4] := DATABASE::Location;
-          No[4] := "Location Code";
-
-          IF "Entry Type" = "Entry Type"::Transfer THEN BEGIN
-            TableID[5] := DATABASE::Location;
-            No[5] := "New Location Code";
-          END;
-          // ...Fashion
           IF NOT DimMgt.CheckDimValuePosting(TableID,No,"Dimension Set ID") THEN BEGIN
             IF "Line No." <> 0 THEN
               ERROR(DimCausedErr,"Journal Template Name","Journal Batch Name","Line No.",DimMgt.GetDimValuePostingErr);
@@ -516,11 +474,46 @@
         ERROR(UseInTransitLocationErr,LocationCode)
     END;
 
+    LOCAL PROCEDURE CheckBlockShipmentWhenNegativeInventory@1140000(ItemJournalLine@1140000 : Record 83);
+    VAR
+      Item@1140005 : Record 27;
+      ReservEntry@1140002 : Record 337;
+      ItemJnlLineReserve@1140003 : Codeunit 99000835;
+      ReservEngineMgt@1140004 : Codeunit 99000831;
+      QtyAvailable@1140001 : Decimal;
     BEGIN
-    {
-      Fashion
-      BEDAV CZ 27.04.16 Kein Testfield, wenn EK-Lieferung für geb. Inventurauftrag bei Konsignationsware gebucht werden soll
-    }
+      WITH ItemJournalLine DO BEGIN
+        IF ("Entry Type" <> "Entry Type"::Sale) OR ("Value Entry Type" = "Value Entry Type"::Revaluation) OR
+           ("Item Charge No." <> '') OR (Quantity <= 0) OR "Drop Shipment" OR Correction
+        THEN
+          EXIT;
+
+        SalesSetup.GET;
+        IF NOT SalesSetup."Block ship. when neg. invent." THEN
+          EXIT;
+
+        Item.GET("Item No.");
+        IF Item.Type = Item.Type::Service THEN
+          EXIT;
+
+        Item.SETRANGE("Variant Filter","Variant Code");
+        Item.SETRANGE("Location Filter","Location Code");
+        Item.SETRANGE("Bin Filter","Bin Code");
+        Item.CALCFIELDS(Inventory,"Reserved Qty. on Inventory");
+        QtyAvailable := Item.Inventory - Item."Reserved Qty. on Inventory";
+
+        // exclude reserved qty of current line
+        ReservEngineMgt.InitFilterAndSortingFor(ReservEntry,TRUE);
+        ItemJnlLineReserve.FilterReservFor(ReservEntry,ItemJournalLine);
+        ReservEntry.CALCSUMS("Quantity (Base)");
+        QtyAvailable -= ReservEntry."Quantity (Base)";
+
+        IF QtyAvailable < "Quantity (Base)" THEN
+          ERROR(Text11500,"Item No.","Location Code","Bin Code","Variant Code",QtyAvailable);
+      END;
+    END;
+
+    BEGIN
     END.
   }
 }

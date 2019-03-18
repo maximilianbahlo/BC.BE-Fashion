@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=28.04.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW110.00.00.16585;
   }
   PROPERTIES
   {
@@ -46,16 +46,29 @@
       CRMIdAlreadyMappedErr@1003 : TextConst '@@@=%1 ID of the record, %2 ID of the already mapped record;DEU=Kopplung von %1 mit diesem Dynamics CRM-Datensatz nicht möglich, da der Dynamics CRM-Datensatz bereits mit %2 gekoppelt ist.;ENU=Cannot couple %1 to this Dynamics CRM record, because the Dynamics CRM record is already coupled to %2.';
       RecordIdAlreadyMappedErr@1004 : TextConst '@@@=%1 ID from the record, %2 ID of the already mapped record;DEU=Kopplung von %1 mit diesem Dynamics CRM-Datensatz nicht möglich, da %1 bereits mit einem anderen Dynamics CRM-Datensatz gekoppelt ist.;ENU=Cannot couple the Dynamics CRM record to %1, because %1 is already coupled to another Dynamics CRM record.';
 
-    PROCEDURE IsCRMRecordRefCoupled@16(CRMRecordRef@1000 : RecordRef) : Boolean;
+    LOCAL PROCEDURE GetCRMIdFromRecRef@24(CRMRecordRef@1000 : RecordRef) : GUID;
     VAR
-      CRMIdFieldRef@1002 : FieldRef;
-      PrimaryKeyRef@1001 : KeyRef;
-      CRMId@1003 : GUID;
+      CRMIdFieldRef@1003 : FieldRef;
+      PrimaryKeyRef@1002 : KeyRef;
     BEGIN
       PrimaryKeyRef := CRMRecordRef.KEYINDEX(1);
       CRMIdFieldRef := PrimaryKeyRef.FIELDINDEX(1);
-      CRMId := CRMIdFieldRef.VALUE;
-      EXIT(FindByCRMID(CRMId));
+      EXIT(CRMIdFieldRef.VALUE);
+    END;
+
+    PROCEDURE InsertRecord@25(CRMID@1000 : GUID;IntegrationRecord@1001 : Record 5151);
+    BEGIN
+      RESET;
+      INIT;
+      "CRM ID" := CRMID;
+      "Integration ID" := IntegrationRecord."Integration ID";
+      "Table ID" := IntegrationRecord."Table ID";
+      INSERT(TRUE);
+    END;
+
+    PROCEDURE IsCRMRecordRefCoupled@16(CRMRecordRef@1000 : RecordRef) : Boolean;
+    BEGIN
+      EXIT(FindByCRMID(GetCRMIdFromRecRef(CRMRecordRef)));
     END;
 
     PROCEDURE IsIntegrationIdCoupled@18(IntegrationID@1000 : GUID) : Boolean;
@@ -79,6 +92,16 @@
       EXIT(FINDFIRST);
     END;
 
+    PROCEDURE FindByRecordID@21(RecID@1000 : RecordID) : Boolean;
+    VAR
+      CRMIntegrationRecord@1001 : Record 5331;
+    BEGIN
+      IF FindRowFromRecordID(RecID,CRMIntegrationRecord) THEN BEGIN
+        COPY(CRMIntegrationRecord);
+        EXIT(TRUE);
+      END;
+    END;
+
     PROCEDURE FindRecordIDFromID@3(SourceCRMID@1001 : GUID;DestinationTableID@1004 : Integer;VAR DestinationRecordId@1002 : RecordID) : Boolean;
     VAR
       CRMIntegrationRecord@1003 : Record 5331;
@@ -89,19 +112,16 @@
           DestinationRecordId := IntegrationRecord."Record ID";
           EXIT(TRUE);
         END;
-
-      EXIT(FALSE);
     END;
 
     PROCEDURE FindIDFromRecordID@2(SourceRecordID@1001 : RecordID;VAR DestinationCRMID@1002 : GUID) : Boolean;
     VAR
       CRMIntegrationRecord@1004 : Record 5331;
     BEGIN
-      IF NOT FindRowFromRecordID(SourceRecordID,CRMIntegrationRecord) THEN
-        EXIT(FALSE);
-
-      DestinationCRMID := CRMIntegrationRecord."CRM ID";
-      EXIT(TRUE);
+      IF FindRowFromRecordID(SourceRecordID,CRMIntegrationRecord) THEN BEGIN
+        DestinationCRMID := CRMIntegrationRecord."CRM ID";
+        EXIT(TRUE);
+      END;
     END;
 
     LOCAL PROCEDURE FindIntegrationIDFromCRMID@20(SourceCRMID@1002 : GUID;DestinationTableID@1004 : Integer;VAR DestinationIntegrationID@1001 : GUID) : Boolean;
@@ -112,8 +132,6 @@
         DestinationIntegrationID := CRMIntegrationRecord."Integration ID";
         EXIT(TRUE);
       END;
-
-      EXIT(FALSE);
     END;
 
     PROCEDURE CoupleCRMIDToRecordID@1(CRMID@1000 : GUID;RecordID@1001 : RecordID);
@@ -134,13 +152,7 @@
           IF CRMIntegrationRecord2.FindIDFromRecordID(RecordID,ErrCRMID) THEN
             ERROR(RecordIdAlreadyMappedErr,FORMAT(RecordID,0,1));
 
-          WITH CRMIntegrationRecord DO BEGIN
-            RESET;
-            INIT;
-            "CRM ID" := CRMID;
-            "Integration ID" := IntegrationRecord."Integration ID";
-            INSERT(TRUE);
-          END;
+          CRMIntegrationRecord.InsertRecord(CRMID,IntegrationRecord);
           EXIT;
         END;
 
@@ -162,13 +174,7 @@
 
       IF NOT FindRowFromIntegrationID(IntegrationRecord."Integration ID",CRMIntegrationRecord) THEN BEGIN
         AssertRecordIDCanBeCoupled(RecordID,CRMID);
-        WITH CRMIntegrationRecord DO BEGIN
-          RESET;
-          INIT;
-          "CRM ID" := CRMID;
-          "Integration ID" := IntegrationRecord."Integration ID";
-          INSERT(TRUE);
-        END;
+        CRMIntegrationRecord.InsertRecord(CRMID,IntegrationRecord);
       END ELSE
         IF CRMIntegrationRecord."CRM ID" <> CRMID THEN BEGIN
           AssertRecordIDCanBeCoupled(RecordID,CRMID);
@@ -217,45 +223,38 @@
     VAR
       CRMIntegrationRecord@1004 : Record 5331;
     BEGIN
-      IF NOT FindRowFromCRMID(SourceCRMID,DestinationTableID,CRMIntegrationRecord) THEN
-        EXIT;
-
-      WITH CRMIntegrationRecord DO BEGIN
-        "Last Synch. CRM Modified On" := CRMLastModifiedOn;
-        "Last Synch. Modified On" := LastModifiedOn;
-        MODIFY(TRUE);
-      END;
+      IF FindRowFromCRMID(SourceCRMID,DestinationTableID,CRMIntegrationRecord) THEN
+        WITH CRMIntegrationRecord DO BEGIN
+          "Last Synch. Modified On" := LastModifiedOn;
+          "Last Synch. CRM Modified On" := CRMLastModifiedOn;
+          MODIFY(TRUE);
+        END;
     END;
 
     PROCEDURE SetLastSynchCRMModifiedOn@12(CRMID@1001 : GUID;DestinationTableID@1003 : Integer;CRMLastModifiedOn@1000 : DateTime);
     VAR
       CRMIntegrationRecord@1004 : Record 5331;
     BEGIN
-      IF NOT FindRowFromCRMID(CRMID,DestinationTableID,CRMIntegrationRecord) THEN
-        EXIT;
-
-      CRMIntegrationRecord."Last Synch. CRM Modified On" := CRMLastModifiedOn;
-      CRMIntegrationRecord.MODIFY(TRUE);
+      IF FindRowFromCRMID(CRMID,DestinationTableID,CRMIntegrationRecord) THEN BEGIN
+        CRMIntegrationRecord."Last Synch. CRM Modified On" := CRMLastModifiedOn;
+        CRMIntegrationRecord.MODIFY(TRUE);
+      END;
     END;
 
     PROCEDURE IsModifiedAfterLastSynchonizedCRMRecord@6(CRMID@1000 : GUID;DestinationTableID@1004 : Integer;CurrentModifiedOn@1002 : DateTime) : Boolean;
     VAR
       CRMIntegrationRecord@1003 : Record 5331;
     BEGIN
-      IF NOT FindRowFromCRMID(CRMID,DestinationTableID,CRMIntegrationRecord) THEN
-        EXIT(FALSE);
-
-      EXIT(ROUNDDATETIME(CurrentModifiedOn) > ROUNDDATETIME(CRMIntegrationRecord."Last Synch. CRM Modified On"));
+      IF FindRowFromCRMID(CRMID,DestinationTableID,CRMIntegrationRecord) THEN
+        EXIT(ROUNDDATETIME(CurrentModifiedOn) > ROUNDDATETIME(CRMIntegrationRecord."Last Synch. CRM Modified On"));
     END;
 
     PROCEDURE IsModifiedAfterLastSynchronizedRecord@7(RecordID@1001 : RecordID;CurrentModifiedOn@1000 : DateTime) : Boolean;
     VAR
       CRMIntegrationRecord@1003 : Record 5331;
     BEGIN
-      IF NOT FindRowFromRecordID(RecordID,CRMIntegrationRecord) THEN
-        EXIT(FALSE);
-
-      EXIT(ROUNDDATETIME(CurrentModifiedOn) > ROUNDDATETIME(CRMIntegrationRecord."Last Synch. Modified On"));
+      IF FindRowFromRecordID(RecordID,CRMIntegrationRecord) THEN
+        EXIT(ROUNDDATETIME(CurrentModifiedOn) > ROUNDDATETIME(CRMIntegrationRecord."Last Synch. Modified On"));
     END;
 
     LOCAL PROCEDURE UncoupleCRMIDIfRecordDeleted@9(IntegrationID@1001 : GUID) : Boolean;
@@ -269,27 +268,22 @@
           CRMIntegrationRecord.DELETE;
         EXIT(TRUE);
       END;
-
-      EXIT(FALSE);
     END;
 
     PROCEDURE DeleteIfRecordDeleted@17(CRMID@1001 : GUID;DestinationTableID@1002 : Integer) : Boolean;
     VAR
       IntegrationID@1004 : GUID;
     BEGIN
-      IF NOT FindIntegrationIDFromCRMID(CRMID,DestinationTableID,IntegrationID) THEN
-        EXIT(FALSE);
-
-      EXIT(UncoupleCRMIDIfRecordDeleted(IntegrationID));
+      IF FindIntegrationIDFromCRMID(CRMID,DestinationTableID,IntegrationID) THEN
+        EXIT(UncoupleCRMIDIfRecordDeleted(IntegrationID));
     END;
 
     LOCAL PROCEDURE FindRowFromRecordID@10(SourceRecordID@1000 : RecordID;VAR CRMIntegrationRecord@1001 : Record 5331) : Boolean;
     VAR
       IntegrationRecord@1002 : Record 5151;
     BEGIN
-      IF NOT IntegrationRecord.FindByRecordId(SourceRecordID) THEN
-        EXIT(FALSE);
-      EXIT(FindRowFromIntegrationID(IntegrationRecord."Integration ID",CRMIntegrationRecord));
+      IF IntegrationRecord.FindByRecordId(SourceRecordID) THEN
+        EXIT(FindRowFromIntegrationID(IntegrationRecord."Integration ID",CRMIntegrationRecord));
     END;
 
     LOCAL PROCEDURE FindRowFromCRMID@11(CRMID@1001 : GUID;DestinationTableID@1003 : Integer;VAR CRMIntegrationRecord@1000 : Record 5331) : Boolean;

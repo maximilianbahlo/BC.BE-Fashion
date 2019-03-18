@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=24.08.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW110.00.00.18197;
   }
   PROPERTIES
   {
@@ -54,7 +54,8 @@
 
                                                                 ItemAttribute.GET("Attribute ID");
                                                                 IF IsNumeric(ItemAttribute) THEN
-                                                                  EVALUATE("Numeric Value",Value,9);
+                                                                  IF NOT EVALUATE("Numeric Value",Value,9) THEN
+                                                                    EVALUATE("Numeric Value",Value);
                                                               END;
 
                                                    CaptionML=[DEU=Wert;
@@ -140,11 +141,12 @@
               EXIT(AppendUnitOfMeasure(FORMAT(Value),ItemAttribute));
           ItemAttribute.Type::Decimal:
             IF Value <> '' THEN BEGIN
-              EVALUATE(ValueDecimal,Value,9);
+              IF NOT EVALUATE(ValueDecimal,Value,9) THEN
+                EVALUATE(ValueDecimal,Value);
               EXIT(AppendUnitOfMeasure(FORMAT(ValueDecimal),ItemAttribute));
             END;
         END;
-      EXIT('')
+      EXIT('');
     END;
 
     PROCEDURE GetTranslatedName@3(LanguageID@1000 : Integer) : Text[250];
@@ -154,7 +156,7 @@
       Language.SETRANGE("Windows Language ID",LanguageID);
       IF Language.FINDFIRST THEN
         EXIT(GetAttributeValueTranslation(Language.Code));
-      EXIT('');
+      EXIT(Value);
     END;
 
     LOCAL PROCEDURE GetAttributeValueTranslation@19(LanguageCode@1000 : Code[10]) : Text[250];

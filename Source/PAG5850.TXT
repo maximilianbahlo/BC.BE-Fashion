@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=30.06.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW110.00.00.17501;
   }
   PROPERTIES
   {
@@ -205,6 +205,7 @@
       FromSalesInvLine@1002 : Record 113;
       FromSalesCrMemoLine@1003 : Record 115;
       FromReturnRcptLine@1004 : Record 6661;
+      SalesDocType@1000 : 'Quote,Blanket Order,Order,Invoice,Return Order,Credit Memo,Posted Shipment,Posted Invoice,Posted Return Receipt,Posted Credit Memo';
     BEGIN
       ToSalesHeader.TESTFIELD(Status,ToSalesHeader.Status::Open);
       LinesNotCopied := 0;
@@ -213,29 +214,33 @@
           BEGIN
             CurrPage.PostedShpts.PAGE.GetSelectedLine(FromSalesShptLine);
             CopyDocMgt.SetProperties(FALSE,FALSE,FALSE,FALSE,TRUE,TRUE,OriginalQuantity);
-            CopyDocMgt.CopySalesShptLinesToDoc(
-              ToSalesHeader,FromSalesShptLine,LinesNotCopied,MissingExCostRevLink);
+            CopyDocMgt.CopySalesLinesToDoc(
+              SalesDocType::"Posted Shipment",ToSalesHeader,
+              FromSalesShptLine,FromSalesInvLine,FromReturnRcptLine,FromSalesCrMemoLine,LinesNotCopied,MissingExCostRevLink);
           END;
         1:
           BEGIN
             CurrPage.PostedInvoices.PAGE.GetSelectedLine(FromSalesInvLine);
             CopyDocMgt.SetProperties(FALSE,FALSE,FALSE,FALSE,TRUE,TRUE,OriginalQuantity);
-            CopyDocMgt.CopySalesInvLinesToDoc(
-              ToSalesHeader,FromSalesInvLine,LinesNotCopied,MissingExCostRevLink);
+            CopyDocMgt.CopySalesLinesToDoc(
+              SalesDocType::"Posted Invoice",ToSalesHeader,
+              FromSalesShptLine,FromSalesInvLine,FromReturnRcptLine,FromSalesCrMemoLine,LinesNotCopied,MissingExCostRevLink);
           END;
         2:
           BEGIN
             CurrPage.PostedReturnRcpts.PAGE.GetSelectedLine(FromReturnRcptLine);
             CopyDocMgt.SetProperties(FALSE,TRUE,FALSE,FALSE,TRUE,TRUE,OriginalQuantity);
-            CopyDocMgt.CopySalesReturnRcptLinesToDoc(
-              ToSalesHeader,FromReturnRcptLine,LinesNotCopied,MissingExCostRevLink);
+            CopyDocMgt.CopySalesLinesToDoc(
+              SalesDocType::"Posted Return Receipt",ToSalesHeader,
+              FromSalesShptLine,FromSalesInvLine,FromReturnRcptLine,FromSalesCrMemoLine,LinesNotCopied,MissingExCostRevLink);
           END;
         3:
           BEGIN
             CurrPage.PostedCrMemos.PAGE.GetSelectedLine(FromSalesCrMemoLine);
             CopyDocMgt.SetProperties(FALSE,FALSE,FALSE,FALSE,TRUE,TRUE,OriginalQuantity);
-            CopyDocMgt.CopySalesCrMemoLinesToDoc(
-              ToSalesHeader,FromSalesCrMemoLine,LinesNotCopied,MissingExCostRevLink);
+            CopyDocMgt.CopySalesLinesToDoc(
+              SalesDocType::"Posted Credit Memo",ToSalesHeader,
+              FromSalesShptLine,FromSalesInvLine,FromReturnRcptLine,FromSalesCrMemoLine,LinesNotCopied,MissingExCostRevLink);
           END;
       END;
       CLEAR(CopyDocMgt);

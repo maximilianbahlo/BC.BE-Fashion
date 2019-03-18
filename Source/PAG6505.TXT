@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.11.16;
+    Date=30.06.17;
     Time=12:00:00;
-    Version List=NAVW110.00.00.14199;
+    Version List=NAVW110.00.00.17501;
   }
   PROPERTIES
   {
@@ -14,7 +14,7 @@
     PopulateAllFields=Yes;
     PageType=Card;
     OnOpenPage=BEGIN
-                 SETRANGE("Date Filter",01010000D,WORKDATE);
+                 SETRANGE("Date Filter",DMY2DATE(1,1,0),WORKDATE);
                  IF ShowButtonFunctions THEN
                    ButtonFunctionsVisible := TRUE;
                END;

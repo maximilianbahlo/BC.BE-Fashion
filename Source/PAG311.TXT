@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=28.04.17;
     Time=12:00:00;
-    Version List=NAVW110.00,NAVDACH10.00;
+    Version List=NAVW110.00.00.16585,NAVDACH10.00.00.16585;
   }
   PROPERTIES
   {
@@ -85,10 +85,10 @@
                                END;
                                 }
       { 52      ;2   ;Action    ;
-                      Name=MakeDiskette;
+                      Name=CreateFile;
                       Ellipsis=Yes;
-                      CaptionML=[DEU=Diskette erstellen;
-                                 ENU=Make Diskette];
+                      CaptionML=[DEU=Datei erstellen;
+                                 ENU=Create File];
                       Promoted=Yes;
                       PromotedIsBig=Yes;
                       Image=MakeDiskette;

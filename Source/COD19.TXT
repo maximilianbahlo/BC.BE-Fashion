@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=04.08.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW110.00.00.17972;
   }
   PROPERTIES
   {
@@ -39,9 +39,13 @@
 
       // The OnRunPreview event expects subscriber following template: Result := <Codeunit>.RUN
       // So we assume RunPreview returns FALSE with the error.
-      // To prevent return FALSE without thrown error we check error call stack.
-      IF RunResult OR (GETLASTERRORCALLSTACK = '') THEN
+      // To prevent return FALSE without thrown error we check the error with call stack.
+      IF RunResult THEN
         ERROR(PreviewExitStateErr);
+
+      IF GETLASTERRORTEXT = '' THEN
+        IF GETLASTERRORCALLSTACK = '' THEN
+          ERROR(PreviewExitStateErr);
 
       IF GETLASTERRORTEXT <> PreviewModeErr THEN
         ERROR(GETLASTERRORTEXT);

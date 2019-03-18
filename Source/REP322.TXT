@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=23.02.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW110.00.00.15601;
   }
   PROPERTIES
   {
@@ -654,7 +654,7 @@
       Text009@1031 : TextConst 'DEU=Fälligkeitsdatum,Buchungsdatum,Belegdatum;ENU=Due Date,Posting Date,Document Date';
       Text010@1032 : TextConst 'DEU=Die Datumsformel %1 kann nicht verwendet werden. Bitte korrigieren Sie Ihre Angabe, z. B. durch 1M+LM anstatt LM+1M.;ENU=The Date Formula %1 cannot be used. Try to restate it, for example, by using 1M+CM instead of CM+1M.';
       PageGroupNo@1033 : Integer;
-      Text011@1026 : TextConst 'DEU=Geben Sie im Feld ''Periodenlänge'' eine Datumsformel ein.;ENU=Enter a date formula in the Period Length field.';
+      EnterDateFormulaErr@1026 : TextConst 'DEU=Geben Sie im Feld ''Periodenlänge'' eine Datumsformel ein.;ENU=Enter a date formula in the Period Length field.';
       Text027@1049 : TextConst '@@@=Negating the period length: %1 is the period length;DEU=-%1;ENU=-%1';
       AgedAcctPayableCaptionLbl@4917 : TextConst 'DEU=Kreditor - Saldenrückblick;ENU=Aged Accounts Payable';
       CurrReportPageNoCaptionLbl@2595 : TextConst 'DEU=Seite;ENU=Page';
@@ -676,7 +676,7 @@
       PeriodLength2@1001 : DateFormula;
     BEGIN
       IF NOT EVALUATE(PeriodLength2,STRSUBSTNO(Text027,PeriodLength)) THEN
-        ERROR(Text011);
+        ERROR(EnterDateFormulaErr);
       IF AgingBy = AgingBy::"Due Date" THEN BEGIN
         PeriodEndDate[1] := DMY2DATE(31,12,9999);
         PeriodStartDate[1] := EndingDate + 1;

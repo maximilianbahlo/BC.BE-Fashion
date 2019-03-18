@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=23.01.17;
+    Date=28.04.17;
     Time=12:00:00;
-    Version List=NAVW110.00.00.15052,OPP10.00.02;
+    Version List=NAVW110.00.00.16585;
   }
   PROPERTIES
   {
@@ -45,13 +45,6 @@
       SalesDocAlreadyExistsErr@1026 : TextConst '@@@="%1 = Document Type; %2 = Document No.";DEU=Verkauf %1 %2 existiert bereits.;ENU=Sales %1 %2 already exists.';
       PurchDocAlreadyExistsErr@1025 : TextConst '@@@="%1 = Document Type; %2 = Document No.";DEU=Einkauf %1 %2 ist schon vorhanden.;ENU=Purchase %1 %2 already exists.';
       IsBatchMode@1016 : Boolean;
-      "+++OPplus+++"@5157802 : Integer;
-      OPPLicenseInfo@5157807 : Codeunit 5158000;
-      OPPTriggerMgt@5157812 : Codeunit 5158001;
-      AmountsMustBeEqual@5157803 : TextConst 'DEU=%1 bei %2 %3 in %4 %5 muss mit %6 identisch sein.;ENU=%1 in %2 %3 in %4 %5 must be identical with %6.';
-      InvoiceEntranceDateErr@5157810 : TextConst 'DEU=liegt nicht innerhalb des zugelassenen Belegzeitraums;ENU=is not within your range of allowed document dates';
-      FinanceTools@5157804 : Codeunit 5157802;
-      OPPDimTools@5157805 : Codeunit 5157812;
 
     PROCEDURE RunCheck@4(VAR GenJnlLine@1000 : Record 81);
     VAR
@@ -89,15 +82,6 @@
           TESTFIELD("Account No.");
 
         IF NeedCheckZeroAmount AND NOT (IsRecurring AND IsBatchMode) THEN
-        // gbedv EA -------------------------------------------------- BEGIN
-        // Wenn es sich nicht um einen Op-Ausgleich mit Skontoausbuchung handelt, muß ein Betrag erfaßt sein!
-        IF OPPLicenseInfo.IsBasics THEN BEGIN
-          IF NOT ((("ID Applied-Entry" > 0) AND ("Posting Payment Discount Amt." <> 0)) OR
-                  ("Applies-to ID" = OPPLicenseInfo.GetExtendedText))
-          THEN
-            TESTFIELD(Amount);
-        END ELSE
-        // gbedv EA -------------------------------------------------- END
           TESTFIELD(Amount);
 
         IF ((Amount < 0) XOR ("Amount (LCY)" < 0)) AND (Amount <> 0) AND ("Amount (LCY)" <> 0) THEN
@@ -106,9 +90,6 @@
         IF ("Account Type" = "Account Type"::"G/L Account") AND
            ("Bal. Account Type" = "Bal. Account Type"::"G/L Account")
         THEN
-          // gbedv GLOE -------------------------------------------------- BEGIN
-          IF "Applied Account No." = '' THEN
-          // gbedv GLOE -------------------------------------------------- END
           TESTFIELD("Applies-to Doc. No.",'');
 
         IF ("Recurring Method" IN
@@ -144,9 +125,6 @@
             ("Bal. Account Type" = "Bal. Account Type"::"G/L Account")) OR
            ("Applies-to Doc. No." <> '')
         THEN
-          // gbedv GLOE -------------------------------------------------- BEGIN
-          IF "Applied Account No." = '' THEN
-          // gbedv GLOE -------------------------------------------------- END
           TESTFIELD("Applies-to ID",'');
 
         IF ("Account Type" <> "Account Type"::"Bank Account") AND
@@ -166,10 +144,8 @@
           TESTFIELD("FA Posting Type",0);
         END;
 
-        IF OverrideDimErr THEN
-          EXIT;
-
-        CheckDimensions(GenJnlLine);
+        IF NOT OverrideDimErr THEN
+          CheckDimensions(GenJnlLine);
       END;
 
       IF CostAccSetup.GET THEN
@@ -209,26 +185,12 @@
 
     LOCAL PROCEDURE ErrorIfPositiveAmt@2(GenJnlLine@1000 : Record 81);
     BEGIN
-      // gbedv EA -------------------------------------------------- BEGIN
-      IF (GenJnlTemplate."Application Method" = GenJnlTemplate."Application Method"::Extended) OR
-         (GenJnlLine."ID Applied-Entry" <> 0)
-      THEN
-        IF (GenJnlLine."Document Type" = GenJnlLine."Document Type"::Payment) THEN
-          EXIT;
-      // gbedv EA -------------------------------------------------- END
       IF GenJnlLine.Amount > 0 THEN
         GenJnlLine.FIELDERROR(Amount,Text008);
     END;
 
     LOCAL PROCEDURE ErrorIfNegativeAmt@3(GenJnlLine@1000 : Record 81);
     BEGIN
-      // gbedv EA -------------------------------------------------- BEGIN
-      IF (GenJnlTemplate."Application Method" = GenJnlTemplate."Application Method"::Extended) OR
-         (GenJnlLine."ID Applied-Entry" <> 0)
-      THEN
-        IF (GenJnlLine."Document Type" = GenJnlLine."Document Type"::Payment) THEN
-          EXIT;
-      // gbedv EA -------------------------------------------------- END
       IF GenJnlLine.Amount < 0 THEN
         GenJnlLine.FIELDERROR(Amount,Text007);
     END;
@@ -291,10 +253,6 @@
                       Text005,FIELDCAPTION("VAT Amount (LCY)"),
                       FIELDCAPTION("VAT Base Amount (LCY)"),FIELDCAPTION("Amount (LCY)"));
               END;
-              // gbedv EA -------------------------------------------------- BEGIN
-              IF OPPLicenseInfo.IsBasics THEN
-                FinanceTools.CheckGLAccountTaxKey(GenJnlLine,TRUE);
-              // gbedv EA -------------------------------------------------- END
             END;
           "Account Type"::Customer,"Account Type"::Vendor:
             BEGIN
@@ -372,10 +330,6 @@
                       Text006,FIELDCAPTION("Bal. VAT Amount (LCY)"),
                       FIELDCAPTION("Bal. VAT Base Amount (LCY)"),FIELDCAPTION("Amount (LCY)"));
               END;
-              // gbedv EA -------------------------------------------------- BEGIN
-              IF OPPLicenseInfo.IsBasics THEN
-                FinanceTools.CheckGLAccountTaxKey(GenJnlLine,FALSE);
-              // gbedv EA -------------------------------------------------- END
             END;
           "Bal. Account Type"::Customer,"Bal. Account Type"::Vendor:
             BEGIN
@@ -506,14 +460,6 @@
       WITH GenJnlLine DO BEGIN
         IF NOT DimMgt.CheckDimIDComb("Dimension Set ID") THEN
           ThrowGenJnlLineError(GenJnlLine,Text011,DimMgt.GetDimCombErr);
-        // gbedv EA -------------------------------------------------- BEGIN
-        // CHG_001472 -
-        IF OPPLicenseInfo.IsBasics THEN
-        // CHG_001472 +
-          OPPDimTools.ExtApplyCheckDimValuePosting(GenJnlLine);
-        IF OPPLicenseInfo.IsSkipDimCheck THEN
-          EXIT;
-        // gbedv EA -------------------------------------------------- END
 
         TableID[1] := DimMgt.TypeToTableID1("Account Type");
         No[1] := "Account No.";
@@ -569,20 +515,6 @@
     END;
 
     BEGIN
-    {
-      -----------------------------------------------------
-      (c) gbedv, OPplus, All rights reserved
-
-      No.  Date       changed
-      -----------------------------------------------------
-      EA   01.11.08   Extended Application
-      GLOE 01.11.08   Gen. Ledger Open Entries
-      -----------------------------------------------------
-
-      Change-ID   Date        Developer   Description
-      ==============================================================================================================================
-      CHG_001472  03.02.2017  gbedv.hs    missing Lic-Check
-    }
     END.
   }
 }

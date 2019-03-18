@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.11.16;
+    Date=30.06.17;
     Time=12:00:00;
-    Version List=NAVW110.00.00.14199;
+    Version List=NAVW110.00.00.17501;
   }
   PROPERTIES
   {
@@ -17,6 +17,10 @@
     OnInit=BEGIN
              CurrPage.LOOKUPMODE := TRUE;
            END;
+
+    OnOpenPage=BEGIN
+                 SETRANGE("Date Filter",DMY2DATE(1,1,0),WORKDATE);
+               END;
 
     ActionList=ACTIONS
     {

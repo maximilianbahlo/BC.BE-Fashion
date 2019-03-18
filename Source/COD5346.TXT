@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=04.08.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW110.00.00.17972;
   }
   PROPERTIES
   {
@@ -102,6 +102,38 @@
       CRMSalesorder.MODIFY;
 
       CLEAR(CRMSalesOrderId);
+    END;
+
+    PROCEDURE CheckShippedOrders@14(VAR SalesHeaderOrder@1000 : Record 36);
+    VAR
+      CRMIntegrationRecord@1001 : Record 5331;
+    BEGIN
+      IF SalesHeaderOrder.FINDSET THEN
+        REPEAT
+          IF IsSalesOrderFullyInvoiced(SalesHeaderOrder) THEN
+            IF CRMIntegrationRecord.FindIDFromRecordID(SalesHeaderOrder.RECORDID,CRMSalesOrderId) THEN
+              SetCRMSalesOrderStateAsInvoiced;
+        UNTIL SalesHeaderOrder.NEXT = 0;
+    END;
+
+    LOCAL PROCEDURE IsSalesOrderFullyInvoiced@7(SalesHeader@1000 : Record 36) : Boolean;
+    VAR
+      SalesLine@1001 : Record 37;
+    BEGIN
+      SalesLine.SETRANGE("Document Type",SalesHeader."Document Type");
+      SalesLine.SETRANGE("Document No.",SalesHeader."No.");
+      SalesLine.SETFILTER("Quantity Invoiced",'<>0');
+      IF SalesLine.FINDFIRST THEN BEGIN
+        SalesLine.SETRANGE("Quantity Invoiced");
+        SalesLine.SETFILTER("Outstanding Quantity",'<>0');
+        IF SalesLine.ISEMPTY THEN BEGIN
+          SalesLine.SETRANGE("Outstanding Quantity");
+          SalesLine.SETFILTER("Qty. Shipped Not Invoiced",'<>0');
+          EXIT(SalesLine.ISEMPTY);
+        END;
+      END;
+
+      EXIT(FALSE);
     END;
 
     BEGIN

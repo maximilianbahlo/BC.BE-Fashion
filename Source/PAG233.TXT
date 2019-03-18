@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=23.01.17;
+    Date=28.05.17;
     Time=12:00:00;
-    Version List=NAVW110.00.00.15052;
+    Version List=NAVW110.00.00.16996;
   }
   PROPERTIES
   {
@@ -399,7 +399,7 @@
                              CODEUNIT.RUN(CODEUNIT::"Vend. Entry-Edit",Rec);
 
                              IF (xRec."Amount to Apply" = 0) OR ("Amount to Apply" = 0) AND
-                                (ApplnType = ApplnType::"Applies-to ID")
+                                ((ApplnType = ApplnType::"Applies-to ID") OR (CalcType = CalcType::Direct))
                              THEN
                                SetVendApplId;
                              GET("Entry No.");
@@ -1062,8 +1062,6 @@
       RemainingAmountExclDiscounts@1012 : Decimal;
       CanUseDisc@1005 : Boolean;
       FromZeroGenJnl@1010 : Boolean;
-      HasOppositeEntries@1011 : Boolean;
-      CurrPosFilter@1006 : Text;
     BEGIN
       IF AppliedVendLedgEntry.FINDSET(FALSE,FALSE) THEN BEGIN
         REPEAT
@@ -1115,17 +1113,9 @@
                     AppliedVendLedgEntryTemp."Remaining Amount" - AppliedVendLedgEntryTemp."Remaining Pmt. Disc. Possible";
                 END ELSE BEGIN
                   PossiblePmtdisc := AppliedVendLedgEntryTemp."Remaining Pmt. Disc. Possible";
-                  CurrPosFilter := AppliedVendLedgEntryTemp.GETFILTER(Positive);
-                  IF CurrPosFilter = '' THEN
-                    HasOppositeEntries := FALSE
-                  ELSE BEGIN
-                    AppliedVendLedgEntryTemp.SETRANGE(Positive,NOT AppliedVendLedgEntryTemp.Positive);
-                    HasOppositeEntries := NOT AppliedVendLedgEntryTemp.ISEMPTY;
-                    AppliedVendLedgEntryTemp.SETFILTER(Positive,CurrPosFilter);
-                  END;
                   RemainingAmountExclDiscounts := AppliedVendLedgEntryTemp."Remaining Amount" - PossiblePmtdisc -
                     AppliedVendLedgEntryTemp."Max. Payment Tolerance";
-                  IF (ABS(CurrentAmount) > ABS(RemainingAmountExclDiscounts)) OR HasOppositeEntries
+                  IF ABS(CurrentAmount) + ABS(CalcOppositeEntriesAmount(AppliedVendLedgEntryTemp)) >= ABS(RemainingAmountExclDiscounts)
                   THEN BEGIN
                     PmtDiscAmount := PmtDiscAmount + PossiblePmtdisc;
                     AppliedAmount := AppliedAmount + CorrectionAmount;
@@ -1264,6 +1254,27 @@
             CalcVendLedgEntry."Amount to Apply",
             CalcVendLedgEntry."Currency Code",
             CurrencyCode,PostingDate);
+      END;
+    END;
+
+    LOCAL PROCEDURE CalcOppositeEntriesAmount@17(VAR TempAppliedVendorLedgerEntry@1000 : TEMPORARY Record 25) Result : Decimal;
+    VAR
+      SavedAppliedVendorLedgerEntry@1002 : Record 25;
+      CurrPosFilter@1001 : Text;
+    BEGIN
+      WITH TempAppliedVendorLedgerEntry DO BEGIN
+        CurrPosFilter := GETFILTER(Positive);
+        IF CurrPosFilter <> '' THEN BEGIN
+          SavedAppliedVendorLedgerEntry := TempAppliedVendorLedgerEntry;
+          SETRANGE(Positive,NOT Positive);
+          IF FINDSET THEN
+            REPEAT
+              CALCFIELDS("Remaining Amount");
+              Result += "Remaining Amount";
+            UNTIL NEXT = 0;
+          SETFILTER(Positive,CurrPosFilter);
+          TempAppliedVendorLedgerEntry := SavedAppliedVendorLedgerEntry;
+        END;
       END;
     END;
 

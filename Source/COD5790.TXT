@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=30.03.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW110.00.00.16177;
   }
   PROPERTIES
   {
@@ -15,6 +15,7 @@
   CODE
   {
     VAR
+      ChangedSalesLine@1001 : Record 37;
       OldRecordExists@1000 : Boolean;
       ReqShipDate@1006 : Date;
 
@@ -382,6 +383,11 @@
       ReqShipDate := OrderPromisingLine."Requested Shipment Date";
     END;
 
+    PROCEDURE SetChangedSalesLine@27(SalesLine@1000 : Record 37);
+    BEGIN
+      ChangedSalesLine := SalesLine;
+    END;
+
     LOCAL PROCEDURE CalcReqShipDate@10(SalesLine@1000 : Record 37) : Date;
     BEGIN
       IF SalesLine."Requested Delivery Date" = 0D THEN
@@ -483,7 +489,9 @@
       WITH SalesLine DO BEGIN
         IF FindLinesWithItemToPlan(Item,"Document Type"::Order) THEN
           REPEAT
-            IF (ReqShipDate = 0D) OR (CalcReqShipDate(SalesLine) <= ReqShipDate) THEN BEGIN
+            IF NOT IsSalesLineChanged(SalesLine) AND
+               ((ReqShipDate = 0D) OR (CalcReqShipDate(SalesLine) <= ReqShipDate))
+            THEN BEGIN
               CALCFIELDS("Reserved Qty. (Base)");
               UpdateGrossRequirement(AvailabilityAtDate,"Shipment Date","Outstanding Qty. (Base)" - "Reserved Qty. (Base)")
             END
@@ -555,6 +563,13 @@
             CALCFIELDS("Reserved Qty. (Base)");
             UpdateGrossRequirement(AvailabilityAtDate,"Due Date","Remaining Quantity (Base)" - "Reserved Qty. (Base)");
           UNTIL NEXT = 0;
+    END;
+
+    LOCAL PROCEDURE IsSalesLineChanged@39(SalesLine@1000 : Record 37) : Boolean;
+    BEGIN
+      EXIT((ChangedSalesLine."Document Type" = SalesLine."Document Type") AND
+        (ChangedSalesLine."Document No." = SalesLine."Document No.") AND
+        (ChangedSalesLine."Line No." = SalesLine."Line No."));
     END;
 
     BEGIN

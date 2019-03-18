@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=04.08.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW110.00.00.17972;
   }
   PROPERTIES
   {
@@ -330,32 +330,44 @@
     BEGIN
       CASE Recurrence OF
         Recurrence::Daily:
-          RecurringFrequency := '1D';
+          RecurringFrequency := '<1D>';
         Recurrence::Weekly:
-          RecurringFrequency := '1W';
+          RecurringFrequency := '<1W>';
         Recurrence::Monthly:
-          RecurringFrequency := '1M';
+          RecurringFrequency := '<1M>';
         Recurrence::Quarterly:
-          RecurringFrequency := '1Q';
+          RecurringFrequency := '<1Q>';
         Recurrence::Yearly:
-          RecurringFrequency := '1Y';
+          RecurringFrequency := '<1Y>';
         ELSE
           RecurringFrequency := '';
       END;
     END;
 
     PROCEDURE RecurringFrequencyToRecurrence@23(RecurringFrequency@1000 : DateFormula;VAR RecurrenceOut@1001 : ' ,Daily,Weekly,Monthly,Quarterly,Yearly');
+    VAR
+      Daily@1002 : DateFormula;
+      Weekly@1003 : DateFormula;
+      Monthly@1004 : DateFormula;
+      Quarterly@1006 : DateFormula;
+      Yearly@1005 : DateFormula;
     BEGIN
-      CASE FORMAT(RecurringFrequency) OF
-        '1D':
+      EVALUATE(Daily,'<1D>');
+      EVALUATE(Weekly,'<1W>');
+      EVALUATE(Monthly,'<1M>');
+      EVALUATE(Quarterly,'<1Q>');
+      EVALUATE(Yearly,'<1Y>');
+
+      CASE RecurringFrequency OF
+        Daily:
           RecurrenceOut := RecurrenceOut::Daily;
-        '1W':
+        Weekly:
           RecurrenceOut := RecurrenceOut::Weekly;
-        '1M':
+        Monthly:
           RecurrenceOut := RecurrenceOut::Monthly;
-        '1Q':
+        Quarterly:
           RecurrenceOut := RecurrenceOut::Quarterly;
-        '1Y':
+        Yearly:
           RecurrenceOut := RecurrenceOut::Yearly;
         ELSE
           RecurrenceOut := RecurrenceOut::" ";
@@ -621,7 +633,8 @@
         Sources[Index] := TRUE;
 
       Sources[SourceType::"Cortana Intelligence"] := CortanaIntelligenceEnabled;
-      SuggestWorksheetLines.InitializeRequest(Sources,CashFlowSetup."CF No. on Chart in Role Center",'',TRUE);
+      SuggestWorksheetLines.InitializeRequest(
+        Sources,CashFlowSetup."CF No. on Chart in Role Center",CashFlowForecast."Default G/L Budget Name",TRUE);
       SuggestWorksheetLines.USEREQUESTPAGE := FALSE;
       SuggestWorksheetLines.RUN;
       CODEUNIT.RUN(CODEUNIT::"Cash Flow Wksh.-Register Batch");

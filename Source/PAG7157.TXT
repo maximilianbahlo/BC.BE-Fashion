@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=04.08.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW110.00.00.17972;
   }
   PROPERTIES
   {
@@ -348,6 +348,7 @@
                 CaptionClass=ItemAnalysisMgt.GetCaptionClass(1,ItemAnalysisView);
                 Enabled=Dim1FilterEnable;
                 OnValidate=BEGIN
+                             ItemStatisticsBuffer.SETFILTER("Dimension 1 Filter",Dim1Filter);
                              SetPoints(MATRIX_SetWanted::Initial);
                              Dim1FilterOnAfterValidate;
                            END;
@@ -367,6 +368,7 @@
                 CaptionClass=ItemAnalysisMgt.GetCaptionClass(2,ItemAnalysisView);
                 Enabled=Dim2FilterEnable;
                 OnValidate=BEGIN
+                             ItemStatisticsBuffer.SETFILTER("Dimension 2 Filter",Dim2Filter);
                              SetPoints(MATRIX_SetWanted::Initial);
                              Dim2FilterOnAfterValidate;
                            END;
@@ -386,6 +388,7 @@
                 CaptionClass=ItemAnalysisMgt.GetCaptionClass(3,ItemAnalysisView);
                 Enabled=Dim3FilterEnable;
                 OnValidate=BEGIN
+                             ItemStatisticsBuffer.SETFILTER("Dimension 3 Filter",Dim3Filter);
                              SetPoints(MATRIX_SetWanted::Initial);
                              Dim3FilterOnAfterValidate;
                            END;

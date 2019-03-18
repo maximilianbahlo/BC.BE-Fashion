@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=23.01.17;
+    Date=28.04.17;
     Time=12:00:00;
-    Version List=NAVW110.00.00.15052,NAVDACH10.00.00.15052;
+    Version List=NAVW110.00.00.16585,NAVDACH10.00.00.16585;
   }
   PROPERTIES
   {
@@ -26,11 +26,8 @@
             Cust.CheckBlockedCustOnDocs(Cust,"Document Type"::Order,TRUE,FALSE);
             CALCFIELDS("Amount Including VAT","Work Description");
             SalesOrderHeader := Rec;
-            IF GUIALLOWED AND NOT HideValidationDialog THEN
-              CustCheckCreditLimit.SalesHeaderCheck(SalesOrderHeader);
             SalesOrderHeader."Document Type" := SalesOrderHeader."Document Type"::Order;
 
-            CheckAvailability(Rec);
             CheckInProgressOpportunities(Rec);
 
             SalesOrderHeader."No. Printed" := 0;
@@ -114,8 +111,6 @@
             IF NOT ShouldRedistributeInvoiceAmount THEN
               SalesCalcDiscountByType.ResetRecalculateInvoiceDisc(SalesOrderHeader);
             COMMIT;
-            CLEAR(CustCheckCreditLimit);
-            CLEAR(ItemCheckAvail);
           END;
 
   }
@@ -125,18 +120,14 @@
       Text000@1000 : TextConst '@@@=An open Opportunity is linked to this Quote. The Opportunity has to be closed before the Quote can be converted to an Order. Do you want to close the Opportunity now and continue the conversion?;DEU=Mit diesem Element vom Typ ''%2'' ist ein offenes Element vom Typ ''%1'' verknüpft. ''%1'' muss geschlossen werden, damit ''%2'' in ''%3'' konvertiert werden kann. Möchten Sie ''%1'' jetzt schließen und mit der Konvertierung fortfahren?;ENU=An open %1 is linked to this %2. The %1 has to be closed before the %2 can be converted to an %3. Do you want to close the %1 now and continue the conversion?';
       Text001@1001 : TextConst '@@@=An open Opportunity is still linked to this Quote. The conversion to an Order was aborted.;DEU=Mit diesem Element vom Typ ''%2'' ist immer noch ein offenes Element vom Typ ''%1'' verknüpft. Die Konvertierung in ''%3'' wurde abgebrochen.;ENU=An open %1 is still linked to this %2. The conversion to an %3 was aborted.';
       SalesQuoteLine@1004 : Record 37;
-      SalesLine@1005 : Record 37;
       SalesOrderHeader@1006 : Record 36;
       SalesOrderLine@1007 : Record 37;
       SalesCommentLine@1008 : Record 44;
       SalesSetup@1002 : Record 311;
       ItemChargeAssgntSales@1009 : Record 5809;
-      CustCheckCreditLimit@1011 : Codeunit 312;
-      ItemCheckAvail@1012 : Codeunit 311;
       ReserveSalesLine@1013 : Codeunit 99000832;
       PrepmtMgt@1016 : Codeunit 441;
       ArchiveManagement@1019 : Codeunit 5063;
-      HideValidationDialog@1003 : Boolean;
 
     PROCEDURE GetSalesOrderHeader@1(VAR SalesHeader2@1000 : Record 36);
     BEGIN
@@ -145,7 +136,8 @@
 
     PROCEDURE SetHideValidationDialog@14(NewHideValidationDialog@1000 : Boolean);
     BEGIN
-      HideValidationDialog := NewHideValidationDialog;
+      IF NewHideValidationDialog THEN
+        EXIT;
     END;
 
     LOCAL PROCEDURE CheckInProgressOpportunities@2(VAR SalesHeader@1000 : Record 36);
@@ -170,6 +162,8 @@
         TempOpportunityEntry."Salesperson Code" := Opp."Salesperson Code";
         TempOpportunityEntry."Campaign No." := Opp."Campaign No.";
         TempOpportunityEntry."Action Taken" := TempOpportunityEntry."Action Taken"::Won;
+        TempOpportunityEntry."Calcd. Current Value (LCY)" := TempOpportunityEntry.GetSalesDocValue(SalesHeader);
+        TempOpportunityEntry."Cancel Old To Do" := TRUE;
         TempOpportunityEntry."Wizard Step" := 1;
         TempOpportunityEntry.INSERT;
         TempOpportunityEntry.SETRANGE("Action Taken",TempOpportunityEntry."Action Taken"::Won);
@@ -214,26 +208,6 @@
             Opp."Sales Document No." := '';
             Opp.MODIFY;
           END;
-    END;
-
-    LOCAL PROCEDURE CheckAvailability@4(SalesQuoteHeader@1000 : Record 36);
-    BEGIN
-      SalesQuoteLine.SETRANGE("Document Type",SalesQuoteHeader."Document Type");
-      SalesQuoteLine.SETRANGE("Document No.",SalesQuoteHeader."No.");
-      SalesQuoteLine.SETRANGE(Type,SalesQuoteLine.Type::Item);
-      SalesQuoteLine.SETFILTER("No.",'<>%1','');
-      IF SalesQuoteLine.FINDSET THEN
-        REPEAT
-          IF SalesQuoteLine."Outstanding Quantity" > 0 THEN BEGIN
-            SalesLine := SalesQuoteLine;
-            SalesLine.VALIDATE("Reserved Qty. (Base)",0);
-            SalesLine."Outstanding Quantity" -= SalesLine."Qty. to Assemble to Order";
-            SalesLine."Outstanding Qty. (Base)" -= SalesLine."Qty. to Asm. to Order (Base)";
-            IF GUIALLOWED AND NOT HideValidationDialog THEN
-              IF ItemCheckAvail.SalesLineCheck(SalesLine) THEN
-                ItemCheckAvail.RaiseUpdateInterruptedError;
-          END;
-        UNTIL SalesQuoteLine.NEXT = 0;
     END;
 
     LOCAL PROCEDURE TransferQuoteToSalesOrderLines@5(VAR QuoteSalesLine@1000 : Record 37;VAR QuoteSalesHeader@1001 : Record 36;VAR OrderSalesLine@1004 : Record 37;VAR OrderSalesHeader@1005 : Record 36;Customer@1002 : Record 18);

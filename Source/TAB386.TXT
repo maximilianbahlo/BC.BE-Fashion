@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=23.09.13;
+    Date=04.08.17;
     Time=12:00:00;
-    Version List=NAVW17.10;
+    Version List=NAVW110.00.00.17972;
   }
   PROPERTIES
   {
@@ -21,7 +21,7 @@
     { 3   ;   ;Amount2             ;Decimal       ;CaptionML=[DEU=Betrag2;
                                                               ENU=Amount2];
                                                    AutoFormatType=1 }
-    { 4   ;   ;Business Unit Code  ;Code10        ;CaptionML=[DEU=Konzernmandantencode;
+    { 4   ;   ;Business Unit Code  ;Code20        ;CaptionML=[DEU=Konzernmandantencode;
                                                               ENU=Business Unit Code] }
     { 5   ;   ;Start Date          ;Date          ;CaptionML=[DEU=Startdatum;
                                                               ENU=Start Date] }

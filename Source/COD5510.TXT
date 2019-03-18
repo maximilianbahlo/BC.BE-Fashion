@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=30.10.16;
+    Date=24.08.17;
     Time=12:00:00;
-    Version List=NAVW110.00,FN6.02;
+    Version List=NAVW110.00.00.18197;
   }
   PROPERTIES
   {
@@ -206,8 +206,7 @@
         IF "Bin Code" <> '' THEN
           ItemJnlLine."Bin Code" := "Bin Code";
 
-        // ItemJnlLine."Variant Code" := "Variant Code";        Fashion PDM
-        ItemJnlLine.VALIDATE("Variant Code","Variant Code");  // Fashion PDM
+        ItemJnlLine."Variant Code" := "Variant Code";
         ItemJnlLine.VALIDATE("Order Line No.","Prod. Order Line No.");
         ItemJnlLine.VALIDATE("Prod. Order Comp. Line No.","Line No.");
 
@@ -266,7 +265,8 @@
            ((PresetOutputQuantity = PresetOutputQuantity::"Zero on Last Operation") AND
             (ProdOrderRtngLine."Next Operation No." = '')) OR
            ((ProdOrderRtngLine."Prod. Order No." = '') AND
-            (PresetOutputQuantity <> PresetOutputQuantity::"Expected Quantity"))
+            (PresetOutputQuantity <> PresetOutputQuantity::"Expected Quantity")) OR
+           (ProdOrderRtngLine."Routing Status" = ProdOrderRtngLine."Routing Status"::Finished)
         THEN
           QtyToPost := 0
         ELSE
@@ -445,9 +445,6 @@
     END;
 
     BEGIN
-    {
-      Fashion
-    }
     END.
   }
 }

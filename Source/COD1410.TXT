@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=23.02.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW110.00.00.15601;
   }
   PROPERTIES
   {
@@ -443,11 +443,9 @@
     VAR
       DocExchServiceSetup@1000 : Record 1275;
     BEGIN
-      WITH DocExchServiceSetup DO BEGIN
-        GET;
-        IF NOT Enabled THEN
-          ERROR(NotEnabledErr);
-      END;
+      DocExchServiceSetup.GET;
+      IF NOT DocExchServiceSetup.Enabled THEN
+        ERROR(NotEnabledErr);
     END;
 
     LOCAL PROCEDURE CheckDocumentStatus@28(DocRecRef@1000 : RecordRef);

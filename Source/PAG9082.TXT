@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=30.03.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW110.00.00.16177;
   }
   PROPERTIES
   {
@@ -15,6 +15,11 @@
     OnInit=BEGIN
              ShowCustomerNo := TRUE;
            END;
+
+    OnAfterGetRecord=BEGIN
+                       FILTERGROUP(4);
+                       DateFilterSet := GETFILTER("Date Filter") <> '';
+                     END;
 
   }
   CONTROLS
@@ -62,7 +67,8 @@
                 ToolTipML=[DEU=Gibt Ihren erwarteten Verkaufserlös vom Debitor in Mandantenwährung auf Grundlage laufender Verkaufsaufträge an.;
                            ENU=Specifies your expected sales income from the customer in LCY based on ongoing sales orders.];
                 ApplicationArea=#Basic,#Suite;
-                SourceExpr="Outstanding Orders (LCY)" }
+                SourceExpr="Outstanding Orders (LCY)";
+                HideValue=DateFilterSet }
 
     { 15  ;2   ;Field     ;
                 CaptionML=[DEU=Nicht fakt. Lieferungen (MW);
@@ -70,13 +76,15 @@
                 ToolTipML=[DEU=Gibt Ihren erwarteten Verkaufserlös vom Debitor in Mandantenwährung auf Grundlage laufender Verkaufsaufträge an, bei denen die Artikel ausgeliefert wurden.;
                            ENU=Specifies your expected sales income from the customer in LCY based on ongoing sales orders where items have been shipped.];
                 ApplicationArea=#Basic,#Suite;
-                SourceExpr="Shipped Not Invoiced (LCY)" }
+                SourceExpr="Shipped Not Invoiced (LCY)";
+                HideValue=DateFilterSet }
 
     { 2   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt Ihren erwarteten Verkaufserlös vom Debitor in Mandantenwährung auf Grundlage nicht bezahlter Verkaufsrechnungen an.;
                            ENU=Specifies your expected sales income from the customer in LCY based on unpaid sales invoices.];
                 ApplicationArea=#Basic,#Suite;
-                SourceExpr="Outstanding Invoices (LCY)" }
+                SourceExpr="Outstanding Invoices (LCY)";
+                HideValue=DateFilterSet }
 
     { 1   ;1   ;Group     ;
                 Name=Service;
@@ -87,17 +95,23 @@
     { 7   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt Ihren erwarteten Serviceerlös vom Debitor in Mandantenwährung auf Grundlage laufender Serviceaufträge an.;
                            ENU=Specifies your expected service income from the customer in LCY based on ongoing service orders.];
-                SourceExpr="Outstanding Serv. Orders (LCY)" }
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Outstanding Serv. Orders (LCY)";
+                HideValue=DateFilterSet }
 
     { 6   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt Ihren erwarteten Serviceerlös für den Debitor in dessen Währung an, basierend auf Serviceaufträgen, die geliefert, jedoch nicht fakturiert wurden.;
                            ENU=Specifies your expected service income from the customer in LCY based on service orders that are shipped but not invoiced.];
-                SourceExpr="Serv Shipped Not Invoiced(LCY)" }
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Serv Shipped Not Invoiced(LCY)";
+                HideValue=DateFilterSet }
 
     { 3   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt Ihren erwarteten Serviceerlös vom Debitor in Mandantenwährung auf Grundlage nicht bezahlter Servicerechnungen an.;
                            ENU=Specifies your expected service income from the customer in LCY based on unpaid service invoices.];
-                SourceExpr="Outstanding Serv.Invoices(LCY)" }
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Outstanding Serv.Invoices(LCY)";
+                HideValue=DateFilterSet }
 
     { 10  ;1   ;Field     ;
                 Name=Total (LCY);
@@ -110,6 +124,7 @@
                 SourceExpr=GetTotalAmountLCY;
                 AutoFormatType=1;
                 Importance=Promoted;
+                HideValue=DateFilterSet;
                 Style=Strong;
                 StyleExpr=TRUE }
 
@@ -160,7 +175,9 @@
                 AccessByPermission=TableData 37=R;
                 CaptionML=[DEU=Fakturierter Vorauszahlungsbetrag (MW);
                            ENU=Invoiced Prepayment Amount (LCY)];
-                SourceExpr=GetInvoicedPrepmtAmountLCY }
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr=GetInvoicedPrepmtAmountLCY;
+                HideValue=DateFilterSet }
 
   }
   CODE
@@ -168,6 +185,7 @@
     VAR
       Text000@1024 : TextConst 'DEU=Fällige Beträge (MW) per %1;ENU=Overdue Amounts (LCY) as of %1';
       ShowCustomerNo@1000 : Boolean;
+      DateFilterSet@1001 : Boolean;
 
     LOCAL PROCEDURE ShowDetails@1102601000();
     BEGIN

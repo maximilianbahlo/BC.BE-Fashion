@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=24.08.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW110.00.00.18197;
   }
   PROPERTIES
   {
@@ -34,18 +34,12 @@
                        END;
                    END;
 
-                   OutputGenerated := FALSE;
                    LogInteractionEnable := TRUE;
                  END;
 
     OnPreReport=BEGIN
                   InitRequestPageDataInternal;
                 END;
-
-    OnPostReport=BEGIN
-                   IF NOT OutputGenerated THEN
-                     ERROR(NoOutputErr);
-                 END;
 
   }
   DATASET
@@ -75,13 +69,6 @@
                OnAfterGetRecord=VAR
                                   CustLedgerEntry@1000 : Record 21;
                                 BEGIN
-                                  IF FirstCustomerPrinted THEN BEGIN
-                                    CLEAR(CompanyInfo.Picture);
-                                    CLEAR(CompanyInfo1.Picture);
-                                    CLEAR(CompanyInfo2.Picture);
-                                    CLEAR(CompanyInfo3.Picture);
-                                  END;
-                                  FirstCustomerPrinted := TRUE;
                                   AgingBandBuf.DELETEALL;
                                   CurrReport.LANGUAGE := Language.GetLanguageID("Language Code");
                                   PrintLine := FALSE;
@@ -104,9 +91,6 @@
                                   END;
                                   IF NOT PrintLine THEN
                                     CurrReport.SKIP;
-
-                                  // If we have any line that's flagged for printing, set output flag
-                                  OutputGenerated := TRUE;
 
                                   FormatAddr.Customer(CustAddr,Customer);
                                   CurrReport.PAGENO := 1;
@@ -436,6 +420,7 @@
                                     CustBalance := CustBalance + Amount;
                                     IsNewCustCurrencyGroup := IsFirstPrintLine;
                                     IsFirstPrintLine := FALSE;
+                                    ClearCompanyPicture;
                                   END;
                                 END;
                                  }
@@ -476,7 +461,11 @@
     { 7720;3   ;DataItem;CustLedgEntryFooter ;
                DataItemTable=Table2000000026;
                DataItemTableView=SORTING(Number)
-                                 WHERE(Number=CONST(1)) }
+                                 WHERE(Number=CONST(1));
+               OnAfterGetRecord=BEGIN
+                                  ClearCompanyPicture;
+                                END;
+                                 }
 
     { 51  ;4   ;Column  ;CurrencyCode3_CustLedgEntryFooter;
                SourceExpr=CurrencyCode3 }
@@ -507,9 +496,13 @@
                OnAfterGetRecord=VAR
                                   CustLedgEntry@1000 : Record 21;
                                 BEGIN
-                                  IF IncludeAgingBand THEN
+                                  IF IncludeAgingBand THEN BEGIN
                                     IF ("Posting Date" > EndDate) AND ("Due Date" >= EndDate) THEN
                                       CurrReport.SKIP;
+                                    IF DateChoice = DateChoice::"Due Date" THEN
+                                      IF "Due Date" >= EndDate THEN
+                                        CurrReport.SKIP;
+                                  END;
                                   CustLedgEntry := CustLedgEntry2;
                                   CustLedgEntry.SETRANGE("Date Filter",0D,EndDate);
                                   CustLedgEntry.CALCFIELDS("Remaining Amount");
@@ -521,6 +514,8 @@
                                     UpdateBuffer(Currency2.Code,GetDate("Posting Date","Due Date"),"Remaining Amount");
                                   IF "Due Date" >= EndDate THEN
                                     CurrReport.SKIP;
+
+                                  ClearCompanyPicture;
                                 END;
 
                DataItemLinkReference=Customer;
@@ -576,6 +571,7 @@
 
                OnAfterGetRecord=BEGIN
                                   IF Number = 1 THEN BEGIN
+                                    ClearCompanyPicture;
                                     IF NOT AgingBandBuf.FIND('-') THEN
                                       CurrReport.BREAK;
                                   END ELSE
@@ -940,8 +936,6 @@
       PrintRemaining@1062 : Boolean;
       ShowPrintRemaining@1061 : Boolean INDATASET;
       FirstCustomerPrinted@1033 : Boolean;
-      OutputGenerated@1063 : Boolean;
-      NoOutputErr@1065 : TextConst 'DEU=Für den Bericht wurden mit den ausgewählten Datenfiltern keine Daten zurückgegeben.;ENU=No data was returned for the report using the selected data filters.';
 
     LOCAL PROCEDURE GetDate@3(PostingDate@1000 : Date;DueDate@1001 : Date) : Date;
     BEGIN
@@ -1072,6 +1066,17 @@
         ERROR(BlankEndDateErr);
       IF StartDate > EndDate THEN
         ERROR(StartDateLaterTheEndDateErr);
+    END;
+
+    LOCAL PROCEDURE ClearCompanyPicture@15();
+    BEGIN
+      IF FirstCustomerPrinted THEN BEGIN
+        CLEAR(CompanyInfo.Picture);
+        CLEAR(CompanyInfo1.Picture);
+        CLEAR(CompanyInfo2.Picture);
+        CLEAR(CompanyInfo3.Picture);
+      END;
+      FirstCustomerPrinted := TRUE;
     END;
 
     BEGIN
@@ -5288,7 +5293,7 @@ Cstr(Fields!CustBalanceCaption.Value)
         <Height>2.30732in</Height>
         <Style />
       </Body>
-      <Width>7.06245in</Width>
+      <Width>18cm</Width>
       <Page>
         <PageHeader>
           <Height>4.18764in</Height>
@@ -6357,10 +6362,9 @@ Cstr(Fields!CustBalanceCaption.Value)
               <Source>Database</Source>
               <Value>=Convert.ToBase64String(Fields!CompanyInfo1Picture.Value)</Value>
               <MIMEType>image/bmp</MIMEType>
-              <Sizing>Fit</Sizing>
-              <Left>0.00281in</Left>
-              <Height>40pt</Height>
-              <Width>5.72209cm</Width>
+              <Sizing>FitProportional</Sizing>
+              <Height>14mm</Height>
+              <Width>60mm</Width>
               <ZIndex>40</ZIndex>
               <Visibility>
                 <Hidden>=IIF(IsNothing(Fields!CompanyInfo1Picture.Value)=TRUE,TRUE,FALSE)</Hidden>
@@ -6375,10 +6379,10 @@ Cstr(Fields!CustBalanceCaption.Value)
               <Source>Database</Source>
               <Value>=Convert.ToBase64String(Fields!CompanyInfo2Picture.Value)</Value>
               <MIMEType>image/bmp</MIMEType>
-              <Sizing>Fit</Sizing>
-              <Left>2.29727in</Left>
-              <Height>40pt</Height>
-              <Width>5.73466cm</Width>
+              <Sizing>FitProportional</Sizing>
+              <Left>6cm</Left>
+              <Height>14mm</Height>
+              <Width>60mm</Width>
               <ZIndex>41</ZIndex>
               <Visibility>
                 <Hidden>=IIF(ISNOTHING(Fields!CompanyInfo2Picture.Value) =  TRUE, TRUE, FALSE)</Hidden>
@@ -6393,10 +6397,10 @@ Cstr(Fields!CustBalanceCaption.Value)
               <Source>Database</Source>
               <Value>=Convert.ToBase64String(Fields!CompanyInfo3Picture.Value)</Value>
               <MIMEType>image/bmp</MIMEType>
-              <Sizing>Fit</Sizing>
-              <Left>4.62445in</Left>
-              <Height>40pt</Height>
-              <Width>6.18537cm</Width>
+              <Sizing>FitProportional</Sizing>
+              <Left>12cm</Left>
+              <Height>14mm</Height>
+              <Width>60mm</Width>
               <ZIndex>42</ZIndex>
               <Visibility>
                 <Hidden>=IIF(ISNOTHING(Fields!CompanyInfo3Picture.Value) =  TRUE, TRUE, FALSE)</Hidden>

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=23.01.17;
+    Date=24.08.17;
     Time=12:00:00;
-    Version List=NAVW110.00.00.15052;
+    Version List=NAVW110.00.00.18197;
   }
   PROPERTIES
   {
@@ -267,9 +267,10 @@
       IF ApprovalEntry."Approver ID" <> USERID THEN
         CheckUserAsApprovalAdministrator;
 
+      OnRejectApprovalRequest(ApprovalEntry);
+      ApprovalEntry.GET(ApprovalEntry."Entry No.");
       ApprovalEntry.VALIDATE(Status,ApprovalEntry.Status::Rejected);
       ApprovalEntry.MODIFY(TRUE);
-      OnRejectApprovalRequest(ApprovalEntry);
     END;
 
     PROCEDURE DelegateSelectedApprovalRequest@1(VAR ApprovalEntry@1000 : Record 454;CheckCurrentUser@1001 : Boolean);
@@ -413,7 +414,7 @@
       ApprovalEntry.SETRANGE("Record ID to Approve",RecRef.RECORDID);
       ApprovalEntry.SETFILTER(Status,'<>%1&<>%2',ApprovalEntry.Status::Rejected,ApprovalEntry.Status::Canceled);
       ApprovalEntry.SETRANGE("Workflow Step Instance ID",WorkflowStepInstance.ID);
-      IF ApprovalEntry.FINDSET(TRUE) THEN
+      IF ApprovalEntry.FINDSET(TRUE) THEN BEGIN
         REPEAT
           OldStatus := ApprovalEntry.Status;
           ApprovalEntry.VALIDATE(Status,ApprovalEntry.Status::Rejected);
@@ -421,6 +422,11 @@
           IF OldStatus IN [ApprovalEntry.Status::Open,ApprovalEntry.Status::Approved] THEN
             CreateApprovalEntryNotification(ApprovalEntry,WorkflowStepInstance);
         UNTIL ApprovalEntry.NEXT = 0;
+        IF ApprovalEntry."Approver ID" <> ApprovalEntry."Sender ID" THEN BEGIN
+          ApprovalEntry."Approver ID" := ApprovalEntry."Sender ID";
+          CreateApprovalEntryNotification(ApprovalEntry,WorkflowStepInstance);
+        END;
+      END;
     END;
 
     PROCEDURE SendApprovalRequestFromRecord@33(RecRef@1004 : RecordRef;WorkflowStepInstance@1002 : Record 1504);
@@ -1109,14 +1115,14 @@
     [EventSubscriber(Table,81,OnMoveGenJournalLine)]
     PROCEDURE PostApprovalEntriesMoveGenJournalLine@91(VAR Sender@1000 : Record 81;ToRecordID@1002 : RecordID);
     BEGIN
-      IF PostApprovalEntries(Sender.RECORDID,ToRecordID,Sender."Document No.") THEN
-        PostApprovalCommentLines(Sender.RECORDID,ToRecordID,Sender."Document No.");
+      PostApprovalEntries(Sender.RECORDID,ToRecordID,Sender."Document No.");
     END;
 
     [EventSubscriber(Table,81,OnAfterDeleteEvent)]
     PROCEDURE DeleteApprovalEntriesAfterDeleteGenJournalLine@94(VAR Rec@1000 : Record 81;RunTrigger@1001 : Boolean);
     BEGIN
-      DeleteApprovalEntries(Rec.RECORDID);
+      IF NOT Rec.ISTEMPORARY THEN
+        DeleteApprovalEntries(Rec.RECORDID);
     END;
 
     [EventSubscriber(Table,232,OnMoveGenJournalBatch)]
@@ -1125,8 +1131,7 @@
       RecordRestrictionMgt@1002 : Codeunit 1550;
     BEGIN
       IF PostApprovalEntries(Sender.RECORDID,ToRecordID,'') THEN BEGIN
-        PostApprovalCommentLines(Sender.RECORDID,ToRecordID,'');
-        RecordRestrictionMgt.AllowRecordUsage(Sender.RECORDID);
+        RecordRestrictionMgt.AllowRecordUsage(Sender);
         DeleteApprovalEntries(Sender.RECORDID);
       END;
     END;
@@ -1134,28 +1139,32 @@
     [EventSubscriber(Table,232,OnAfterDeleteEvent)]
     PROCEDURE DeleteApprovalEntriesAfterDeleteGenJournalBatch@98(VAR Rec@1000 : Record 232;RunTrigger@1001 : Boolean);
     BEGIN
-      DeleteApprovalEntries(Rec.RECORDID);
+      IF NOT Rec.ISTEMPORARY THEN
+        DeleteApprovalEntries(Rec.RECORDID);
     END;
 
     [EventSubscriber(Table,18,OnAfterDeleteEvent)]
     PROCEDURE DeleteApprovalEntriesAfterDeleteCustomer@99(VAR Rec@1000 : Record 18;RunTrigger@1001 : Boolean);
     BEGIN
-      DeleteApprovalEntries(Rec.RECORDID);
+      IF NOT Rec.ISTEMPORARY THEN
+        DeleteApprovalEntries(Rec.RECORDID);
     END;
 
     [EventSubscriber(Table,23,OnAfterDeleteEvent)]
     PROCEDURE DeleteApprovalEntriesAfterDeleteVendor@112(VAR Rec@1000 : Record 23;RunTrigger@1001 : Boolean);
     BEGIN
-      DeleteApprovalEntries(Rec.RECORDID);
+      IF NOT Rec.ISTEMPORARY THEN
+        DeleteApprovalEntries(Rec.RECORDID);
     END;
 
     [EventSubscriber(Table,27,OnAfterDeleteEvent)]
     PROCEDURE DeleteApprovalEntriesAfterDeleteItem@109(VAR Rec@1000 : Record 27;RunTrigger@1001 : Boolean);
     BEGIN
-      DeleteApprovalEntries(Rec.RECORDID);
+      IF NOT Rec.ISTEMPORARY THEN
+        DeleteApprovalEntries(Rec.RECORDID);
     END;
 
-    PROCEDURE PostApprovalEntries@105(ApprovedRecordID@1003 : RecordID;PostedRecordID@1001 : RecordID;PostedDocNo@1002 : Code[20]) FoundApprovalEntry : Boolean;
+    PROCEDURE PostApprovalEntries@105(ApprovedRecordID@1003 : RecordID;PostedRecordID@1001 : RecordID;PostedDocNo@1002 : Code[20]) : Boolean;
     VAR
       ApprovalEntry@1000 : Record 454;
       PostedApprovalEntry@1004 : Record 456;
@@ -1163,19 +1172,23 @@
       ApprovalEntry.SETAUTOCALCFIELDS("Pending Approvals","Number of Approved Requests","Number of Rejected Requests");
       ApprovalEntry.SETRANGE("Table ID",ApprovedRecordID.TABLENO);
       ApprovalEntry.SETRANGE("Record ID to Approve",ApprovedRecordID);
-      IF ApprovalEntry.FINDSET THEN
-        REPEAT
-          PostedApprovalEntry.INIT;
-          PostedApprovalEntry.TRANSFERFIELDS(ApprovalEntry);
-          PostedApprovalEntry."Number of Approved Requests" := ApprovalEntry."Number of Approved Requests";
-          PostedApprovalEntry."Number of Rejected Requests" := ApprovalEntry."Number of Rejected Requests";
-          PostedApprovalEntry."Table ID" := PostedRecordID.TABLENO;
-          PostedApprovalEntry."Document No." := PostedDocNo;
-          PostedApprovalEntry."Posted Record ID" := PostedRecordID;
-          PostedApprovalEntry."Entry No." := 0;
-          PostedApprovalEntry.INSERT(TRUE);
-          FoundApprovalEntry := TRUE;
-        UNTIL ApprovalEntry.NEXT = 0;
+      IF NOT ApprovalEntry.FINDSET THEN
+        EXIT(FALSE);
+
+      REPEAT
+        PostedApprovalEntry.INIT;
+        PostedApprovalEntry.TRANSFERFIELDS(ApprovalEntry);
+        PostedApprovalEntry."Number of Approved Requests" := ApprovalEntry."Number of Approved Requests";
+        PostedApprovalEntry."Number of Rejected Requests" := ApprovalEntry."Number of Rejected Requests";
+        PostedApprovalEntry."Table ID" := PostedRecordID.TABLENO;
+        PostedApprovalEntry."Document No." := PostedDocNo;
+        PostedApprovalEntry."Posted Record ID" := PostedRecordID;
+        PostedApprovalEntry."Entry No." := 0;
+        PostedApprovalEntry.INSERT(TRUE);
+      UNTIL ApprovalEntry.NEXT = 0;
+
+      PostApprovalCommentLines(ApprovedRecordID,PostedRecordID,PostedDocNo);
+      EXIT(TRUE);
     END;
 
     LOCAL PROCEDURE PostApprovalCommentLines@90(ApprovedRecordID@1000 : RecordID;PostedRecordID@1003 : RecordID;PostedDocNo@1004 : Code[20]);
@@ -1280,8 +1293,21 @@
 
     PROCEDURE GetApprovalComment@53(Variant@1000 : Variant);
     VAR
+      BlankGUID@1001 : GUID;
+    BEGIN
+      ShowApprovalComments(Variant,BlankGUID);
+    END;
+
+    PROCEDURE GetApprovalCommentForWorkflowStepInstanceID@30(Variant@1000 : Variant;WorkflowStepInstanceID@1001 : GUID);
+    BEGIN
+      ShowApprovalComments(Variant,WorkflowStepInstanceID);
+    END;
+
+    LOCAL PROCEDURE ShowApprovalComments@95(Variant@1002 : Variant;WorkflowStepInstanceID@1000 : GUID);
+    VAR
       ApprovalCommentLine@1001 : Record 455;
       ApprovalEntry@1004 : Record 454;
+      ApprovalComments@1003 : Page 660;
       RecRef@1005 : RecordRef;
     BEGIN
       RecRef.GETTABLE(Variant);
@@ -1298,24 +1324,27 @@
           BEGIN
             ApprovalCommentLine.SETRANGE("Table ID",RecRef.NUMBER);
             ApprovalCommentLine.SETRANGE("Record ID to Approve",RecRef.RECORDID);
-            FindApprovalEntryForCurrUser(ApprovalEntry,RecRef.RECORDID);
+            FindOpenApprovalEntryForCurrUser(ApprovalEntry,RecRef.RECORDID);
           END;
         DATABASE::"Sales Header":
           BEGIN
             ApprovalCommentLine.SETRANGE("Table ID",RecRef.NUMBER);
             ApprovalCommentLine.SETRANGE("Record ID to Approve",RecRef.RECORDID);
-            FindApprovalEntryForCurrUser(ApprovalEntry,RecRef.RECORDID);
+            FindOpenApprovalEntryForCurrUser(ApprovalEntry,RecRef.RECORDID);
           END;
         ELSE BEGIN
           ApprovalCommentLine.SETRANGE("Table ID",RecRef.NUMBER);
           ApprovalCommentLine.SETRANGE("Record ID to Approve",RecRef.RECORDID);
-          FindApprovalEntryForCurrUser(ApprovalEntry,RecRef.RECORDID);
+          FindOpenApprovalEntryForCurrUser(ApprovalEntry,RecRef.RECORDID);
         END;
       END;
 
-      ApprovalCommentLine.SETRANGE("Workflow Step Instance ID",ApprovalEntry."Workflow Step Instance ID");
+      IF ISNULLGUID(WorkflowStepInstanceID) AND (NOT ISNULLGUID(ApprovalEntry."Workflow Step Instance ID")) THEN
+        WorkflowStepInstanceID := ApprovalEntry."Workflow Step Instance ID";
 
-      PAGE.RUN(PAGE::"Approval Comments",ApprovalCommentLine);
+      ApprovalComments.SETTABLEVIEW(ApprovalCommentLine);
+      ApprovalComments.SetWorkflowStepInstanceID(WorkflowStepInstanceID);
+      ApprovalComments.RUN;
     END;
 
     PROCEDURE HasOpenApprovalEntriesForCurrentUser@14(RecordID@1000 : RecordID) : Boolean;

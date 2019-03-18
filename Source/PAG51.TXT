@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=28.01.17;
+    Date=24.08.17;
     Time=12:00:00;
-    Version List=NAVW110.00.00.15140,OPP10.00;
+    Version List=NAVW110.00.00.18197;
   }
   PROPERTIES
   {
@@ -19,8 +19,8 @@
     OnInit=VAR
              PurchasesPayablesSetup@1001 : Record 312;
            BEGIN
+             JobQueuesUsed := PurchasesPayablesSetup.JobQueueActive;
              SetExtDocNoMandatoryCondition;
-             JobQueuesUsed := PurchasesPayablesSetup."Post & Print with Job Queue";
            END;
 
     OnOpenPage=VAR
@@ -72,30 +72,13 @@
                       CaptionML=[DEU=R&echnung;
                                  ENU=&Invoice];
                       Image=Invoice }
-      { 5157803 ;2   ;Action    ;
-                      Name=OPplus;
-                      ShortCutKey=Ctrl+S;
-                      CaptionML=[DEU=OPplu&s;
-                                 ENU=OPplu&s];
-                      Promoted=Yes;
-                      PromotedIsBig=Yes;
-                      Image=ExtendedDataEntry;
-                      PromotedCategory=Process;
-                      OnAction=VAR
-                                 OPPTriggerMgt@5157804 : Codeunit 5158001;
-                                 RecRef@5157805 : RecordRef;
-                               BEGIN
-                                 // gbedv OPP ------------------------------------------------- BEGIN
-                                 RecRef.GETTABLE(Rec);
-                                 OPPTriggerMgt.OnOpenOPplusPage(RecRef);
-                                 // gbedv OPP ------------------------------------------------- END
-                               END;
-                                }
       { 57      ;2   ;Action    ;
                       Name=Statistics;
                       ShortCutKey=F7;
                       CaptionML=[DEU=Statistik;
                                  ENU=Statistics];
+                      ToolTipML=[DEU=Zeigt statistische Informationen für den Datensatz an, wie etwa den Wert der gebuchten Posten.;
+                                 ENU=View statistical information, such as the value of posted entries, for the record.];
                       Promoted=Yes;
                       Image=Statistics;
                       PromotedCategory=Process;
@@ -400,6 +383,7 @@
                                  CopyPurchDoc.SetPurchHeader(Rec);
                                  CopyPurchDoc.RUNMODAL;
                                  CLEAR(CopyPurchDoc);
+                                 IF GET("Document Type","No.") THEN;
                                END;
                                 }
       { 61      ;2   ;Action    ;
@@ -417,18 +401,6 @@
                                END;
                                 }
       { 136     ;2   ;Separator  }
-      { 62      ;2   ;Action    ;
-                      Ellipsis=Yes;
-                      CaptionML=[DEU=Beleg kopieren;
-                                 ENU=Copy Document];
-                      Image=CopyDocument;
-                      OnAction=BEGIN
-                                 CopyPurchDoc.SetPurchHeader(Rec);
-                                 CopyPurchDoc.RUNMODAL;
-                                 CLEAR(CopyPurchDoc);
-                                 IF GET("Document Type","No.") THEN;
-                               END;
-                                }
       { 137     ;2   ;Separator  }
       { 112     ;2   ;Action    ;
                       Name=MoveNegativeLines;
@@ -1320,16 +1292,6 @@
     END;
 
     BEGIN
-    {
-      -----------------------------------------------------
-      (c) gbedv, OPplus, All rights reserved
-
-      No.  Date       changed
-      -----------------------------------------------------
-      OPP  01.11.16   OPplus Modules
-                      - New Action added
-      -----------------------------------------------------
-    }
     END.
   }
 }

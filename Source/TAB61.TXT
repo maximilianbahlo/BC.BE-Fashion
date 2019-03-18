@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=30.03.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW110.00.00.16177;
   }
   PROPERTIES
   {
@@ -43,6 +43,16 @@
                                                    CaptionML=[DEU=Codeunit-Beschriftung;
                                                               ENU=Codeunit Caption];
                                                    Editable=No }
+    { 7   ;   ;Delivery Codeunit ID;Integer       ;TableRelation=AllObjWithCaption."Object ID" WHERE (Object Type=CONST(Codeunit));
+                                                   CaptionML=[DEU=Versand-Codeunit-ID;
+                                                              ENU=Delivery Codeunit ID];
+                                                   BlankZero=Yes }
+    { 8   ;   ;Delivery Codeunit Caption;Text250  ;FieldClass=FlowField;
+                                                   CalcFormula=Lookup(AllObjWithCaption."Object Caption" WHERE (Object Type=CONST(Codeunit),
+                                                                                                                Object ID=FIELD(Codeunit ID)));
+                                                   CaptionML=[DEU=Versand-Codeunit-Beschriftung;
+                                                              ENU=Delivery Codeunit Caption];
+                                                   Editable=No }
   }
   KEYS
   {
@@ -63,7 +73,6 @@
 
     PROCEDURE SendElectronically@1(VAR ServerFilePath@1008 : Text[250];VAR ClientFileName@1009 : Text[250];DocumentVariant@1000 : Variant;ElectronicFormat@1003 : Code[20]);
     VAR
-      ElectronicDocumentFormat@1001 : Record 61;
       RecordExportBuffer@1002 : Record 62;
       TempErrorMessage@1011 : TEMPORARY Record 700;
       ErrorMessage@1012 : Record 700;
@@ -75,7 +84,7 @@
     BEGIN
       GetDocumentUsage(DocumentUsage,DocumentVariant);
 
-      IF NOT ElectronicDocumentFormat.GET(ElectronicFormat,DocumentUsage) THEN
+      IF NOT GET(ElectronicFormat,DocumentUsage) THEN
         ERROR(STRSUBSTNO(NonExistingDocumentFormatErr,ElectronicFormat,FORMAT(DocumentUsage)));
 
       RecRef.GETTABLE(DocumentVariant);
@@ -86,9 +95,9 @@
           CLEAR(RecordExportBuffer);
           RecordExportBuffer.RecordID := RecRef.RECORDID;
           RecordExportBuffer.ClientFileName :=
-            GetAttachmentFileName(ElectronicDocumentFormat.GetDocumentNo(RecRef),GetDocumentType(RecRef),'xml');
+            GetAttachmentFileName(GetDocumentNo(RecRef),GetDocumentType(RecRef),'xml');
           RecordExportBuffer.ZipFileName :=
-            GetAttachmentFileName(ElectronicDocumentFormat.GetDocumentNo(RecRef),GetDocumentType(RecRef),'zip');
+            GetAttachmentFileName(GetDocumentNo(RecRef),GetDocumentType(RecRef),'zip');
           RecordExportBuffer.INSERT(TRUE);
           IF StartID = 0 THEN
             StartID := RecordExportBuffer.ID;
@@ -101,7 +110,7 @@
           ErrorMessage.SetContext(RecordExportBuffer);
           ErrorMessage.ClearLog;
 
-          CODEUNIT.RUN(ElectronicDocumentFormat."Codeunit ID",RecordExportBuffer);
+          CODEUNIT.RUN("Codeunit ID",RecordExportBuffer);
 
           TempErrorMessage.CopyFromContext(RecordExportBuffer);
           ErrorMessage.ClearLog; // Clean up
@@ -136,7 +145,7 @@
     VAR
       ElectronicDocumentFormat@1002 : Record 61;
     BEGIN
-      IF NOT ElectronicDocumentFormat.GET(ElectronicFormat,ElectronicDocumentFormat.Usage::"Service Validation") THEN
+      IF NOT ElectronicDocumentFormat.GET(ElectronicFormat,Usage::"Service Validation") THEN
         EXIT; // no validation required
 
       CODEUNIT.RUN(ElectronicDocumentFormat."Codeunit ID",ServiceHeader);
@@ -146,7 +155,7 @@
     VAR
       ElectronicDocumentFormat@1002 : Record 61;
     BEGIN
-      IF NOT ElectronicDocumentFormat.GET(ElectronicFormat,ElectronicDocumentFormat.Usage::"Sales Validation") THEN
+      IF NOT ElectronicDocumentFormat.GET(ElectronicFormat,Usage::"Sales Validation") THEN
         EXIT; // no validation required
 
       CODEUNIT.RUN(ElectronicDocumentFormat."Codeunit ID",SalesHeader);
@@ -156,7 +165,7 @@
     VAR
       ElectronicDocumentFormat@1002 : Record 61;
     BEGIN
-      IF NOT ElectronicDocumentFormat.GET(ElectronicFormat,ElectronicDocumentFormat.Usage::"Job Quote") THEN
+      IF NOT ElectronicDocumentFormat.GET(ElectronicFormat,Usage::"Job Quote") THEN
         EXIT; // no validation required
 
       CODEUNIT.RUN(ElectronicDocumentFormat."Codeunit ID",Job);
@@ -173,25 +182,24 @@
 
     PROCEDURE GetDocumentUsage@4(VAR DocumentUsage@1000 : Option;DocumentVariant@1001 : Variant);
     VAR
-      ElectronicDocumentFormat@1006 : Record 61;
       DocumentRecordRef@1003 : RecordRef;
     BEGIN
       DocumentRecordRef.GETTABLE(DocumentVariant);
       CASE DocumentRecordRef.NUMBER OF
         DATABASE::"Sales Invoice Header":
-          DocumentUsage := ElectronicDocumentFormat.Usage::"Sales Invoice";
+          DocumentUsage := Usage::"Sales Invoice";
         DATABASE::"Sales Cr.Memo Header":
-          DocumentUsage := ElectronicDocumentFormat.Usage::"Sales Credit Memo";
+          DocumentUsage := Usage::"Sales Credit Memo";
         DATABASE::"Service Invoice Header":
-          DocumentUsage := ElectronicDocumentFormat.Usage::"Service Invoice";
+          DocumentUsage := Usage::"Service Invoice";
         DATABASE::"Service Cr.Memo Header":
-          DocumentUsage := ElectronicDocumentFormat.Usage::"Service Credit Memo";
+          DocumentUsage := Usage::"Service Credit Memo";
         DATABASE::"Sales Header":
           GetDocumentUsageForSalesHeader(DocumentUsage,DocumentVariant);
         DATABASE::"Service Header":
           GetDocumentUsageForServiceHeader(DocumentUsage,DocumentVariant);
         DATABASE::Job:
-          DocumentUsage := ElectronicDocumentFormat.Usage::"Job Quote";
+          DocumentUsage := Usage::"Job Quote";
         ELSE
           ERROR(STRSUBSTNO(UnSupportedTableTypeErr,DocumentRecordRef.CAPTION));
       END;
@@ -256,30 +264,26 @@
     END;
 
     LOCAL PROCEDURE GetDocumentUsageForSalesHeader@2(VAR DocumentUsage@1001 : Option;SalesHeader@1000 : Record 36);
-    VAR
-      ElectronicDocumentFormat@1002 : Record 61;
     BEGIN
       CASE SalesHeader."Document Type" OF
         SalesHeader."Document Type"::Order:
           EXIT;
         SalesHeader."Document Type"::Invoice:
-          DocumentUsage := ElectronicDocumentFormat.Usage::"Sales Invoice";
+          DocumentUsage := Usage::"Sales Invoice";
         SalesHeader."Document Type"::"Credit Memo":
-          DocumentUsage := ElectronicDocumentFormat.Usage::"Sales Credit Memo";
+          DocumentUsage := Usage::"Sales Credit Memo";
         ELSE
           ERROR(STRSUBSTNO(UnSupportedDocumentTypeErr,FORMAT(SalesHeader."Document Type")));
       END;
     END;
 
     LOCAL PROCEDURE GetDocumentUsageForServiceHeader@9(VAR DocumentUsage@1001 : Option;ServiceHeader@1000 : Record 5900);
-    VAR
-      ElectronicDocumentFormat@1002 : Record 61;
     BEGIN
       CASE ServiceHeader."Document Type" OF
         ServiceHeader."Document Type"::Invoice:
-          DocumentUsage := ElectronicDocumentFormat.Usage::"Service Invoice";
+          DocumentUsage := Usage::"Service Invoice";
         ServiceHeader."Document Type"::"Credit Memo":
-          DocumentUsage := ElectronicDocumentFormat.Usage::"Service Credit Memo";
+          DocumentUsage := Usage::"Service Credit Memo";
         ELSE
           ERROR(STRSUBSTNO(UnSupportedDocumentTypeErr,FORMAT(ServiceHeader."Document Type")));
       END;

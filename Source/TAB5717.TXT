@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=30.10.16;
+    Date=30.03.17;
     Time=12:00:00;
-    Version List=NAVW110.00,FN8.02;
+    Version List=NAVW110.00.00.16177;
   }
   PROPERTIES
   {
@@ -87,15 +87,6 @@
 
                                                    CaptionML=[DEU=Barcode ungültig;
                                                               ENU=Discontinue Bar Code] }
-    { 5079200;;Size Run tmp.       ;Code10        ;CaptionML=[DEU=Größengangcode tmp.;
-                                                              ENU=Size Run tmp.];
-                                                   Description=FN }
-    { 5079201;;Size tmp.           ;Code10        ;CaptionML=[DEU=Größe tmp.;
-                                                              ENU=Size tmp.];
-                                                   Description=FN }
-    { 5079202;;Colour tmp.         ;Code35        ;CaptionML=[DEU=Farbcode tmp.;
-                                                              ENU=Colour tmp.];
-                                                   Description=FN BEDAV USC 15.10.15 Code10 => Code35 }
   }
   KEYS
   {
@@ -178,6 +169,23 @@
       EXIT(NOT ItemCrossReference2.ISEMPTY);
     END;
 
+    PROCEDURE GetItemDescription@4(VAR ItemDescription@1006 : Text;ItemNo@1000 : Code[20];VariantCode@1001 : Code[10];UnitOfMeasureCode@1002 : Code[10];CrossRefType@1003 : Option;CrossRefTypeNo@1004 : Code[20]) : Boolean;
+    VAR
+      ItemCrossReference@1005 : Record 5717;
+    BEGIN
+      ItemCrossReference.SETRANGE("Item No.",ItemNo);
+      ItemCrossReference.SETRANGE("Variant Code",VariantCode);
+      ItemCrossReference.SETRANGE("Unit of Measure",UnitOfMeasureCode);
+      ItemCrossReference.SETRANGE("Cross-Reference Type",CrossRefType);
+      ItemCrossReference.SETRANGE("Cross-Reference Type No.",CrossRefTypeNo);
+      IF ItemCrossReference.FINDFIRST THEN BEGIN
+        ItemDescription := ItemCrossReference.Description;
+        EXIT(TRUE);
+      END;
+
+      EXIT(FALSE);
+    END;
+
     PROCEDURE HasValidUnitOfMeasure@38() : Boolean;
     VAR
       ItemUnitOfMeasure@1000 : Record 5404;
@@ -190,11 +198,6 @@
     END;
 
     BEGIN
-    {
-      Fashion
-
-      BEDAV USC 15.10.15 Anpassungen an neues Farbdatenmodell
-    }
     END.
   }
 }

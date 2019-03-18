@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.02.17;
+    Date=24.08.17;
     Time=12:00:00;
-    Version List=NAVW110.00.00.15052,FN10.00;
+    Version List=NAVW110.00.00.18197;
   }
   PROPERTIES
   {
@@ -46,6 +46,8 @@
                       ShortCutKey=F7;
                       CaptionML=[DEU=Statistik;
                                  ENU=Statistics];
+                      ToolTipML=[DEU=Zeigt statistische Informationen für den Datensatz an, wie etwa den Wert der gebuchten Posten.;
+                                 ENU=View statistical information, such as the value of posted entries, for the record.];
                       Promoted=Yes;
                       Image=Statistics;
                       PromotedCategory=Category6;
@@ -58,6 +60,8 @@
       { 1102601023;2 ;Action    ;
                       CaptionML=[DEU=Be&merkungen;
                                  ENU=Co&mments];
+                      ToolTipML=[DEU=Dient zum Anzeigen oder Hinzufügen von Notizen zur Verkaufsrechnung.;
+                                 ENU=View or add notes about the sales invoice.];
                       RunObject=Page 67;
                       RunPageLink=Document Type=FIELD(Document Type),
                                   No.=FIELD(No.),
@@ -141,6 +145,8 @@
       { 1102601018;2 ;Action    ;
                       CaptionML=[DEU=Stat&us zurücksetzen;
                                  ENU=Re&open];
+                      ToolTipML=[DEU=Öffnet den Beleg erneut, um ihn nach der Genehmigung zu ändern. Genehmigte Belege haben den Status "Freigegeben" und müssen geöffnet werden, bevor sie geändert werden können.;
+                                 ENU=Reopen the document to change it after it has been approved. Approved documents have the Released status and must be opened before they can be changed.];
                       Promoted=Yes;
                       Image=ReOpen;
                       PromotedCategory=Category4;
@@ -264,42 +270,6 @@
                       PromotedCategory=Category5;
                       OnAction=BEGIN
                                  CancelBackgroundPosting;
-                               END;
-                                }
-      { 5079201 ;2   ;Action    ;
-                      CaptionML=[DEU=Markierte Rechnungen buchen;
-                                 ENU=Post and print marked Invoices];
-                      Promoted=Yes;
-                      PromotedIsBig=Yes;
-                      Image=PostOrder;
-                      PromotedCategory=Process;
-                      OnAction=VAR
-                                 SalesHeader_LT@62301 : Record 36;
-                               BEGIN
-                                 //BEDAV SF 17.04.15...
-                                 CLEAR(SalesHeader_LT);
-                                 CurrPage.SETSELECTIONFILTER(SalesHeader_LT);
-
-                                 PostMarkedDocuments_FN(SalesHeader_LT,FALSE,TRUE);
-                                 //...BEDAV SF 17.04.15
-                               END;
-                                }
-      { 5079200 ;2   ;Action    ;
-                      CaptionML=[DEU=Markierte Rechnungen buchen und drucken;
-                                 ENU=Post and print marked Invoices];
-                      Promoted=Yes;
-                      PromotedIsBig=Yes;
-                      Image=PostPrint;
-                      PromotedCategory=Process;
-                      OnAction=VAR
-                                 SalesHeader_LT@62301 : Record 36;
-                               BEGIN
-                                 //BEDAV SF 17.04.15...
-                                 CLEAR(SalesHeader_LT);
-                                 CurrPage.SETSELECTIONFILTER(SalesHeader_LT);
-
-                                 PostMarkedDocuments_FN(SalesHeader_LT,TRUE,TRUE);
-                                 //...BEDAV SF 17.04.15
                                END;
                                 }
       { 10      ;2   ;Action    ;
@@ -590,6 +560,12 @@
                 SourceExpr=Status;
                 Visible=FALSE }
 
+    { 1102601007;2;Field  ;
+                ToolTipML=[DEU=Gibt eine Formel an, die das Fälligkeitsdatum, das Skontodatum und den Skontobetrag auf dem Einkaufsbeleg berechnet.;
+                           ENU=Specifies a formula that calculates the payment due date, payment discount date, and payment discount amount on the purchase document.];
+                SourceExpr="Payment Terms Code";
+                Visible=FALSE }
+
     { 1102601009;2;Field  ;
                 ToolTipML=[DEU=Gibt an, wann die Verkaufsrechnung bezahlt werden muss.;
                            ENU=Specifies when the sales invoice must be paid.];
@@ -600,6 +576,26 @@
                 ToolTipML=[DEU=Gibt den Skontosatz an, der gewährt wird, wenn der Debitor am oder bis zum im Feld "Skontodatum" eingegebenen Datum bezahlt.;
                            ENU=Specifies the payment discount percentage granted if the customer pays on or before the date entered in the Pmt. Discount Date field.];
                 SourceExpr="Payment Discount %";
+                Visible=FALSE }
+
+    { 1102601022;2;Field  ;
+                ToolTipML=[DEU=Gibt an, wie Artikel im Verkaufsbeleg an den Debitor ausgeliefert werden.;
+                           ENU=Specifies how items on the sales document are shipped to the customer.];
+                SourceExpr="Shipment Method Code";
+                Visible=FALSE }
+
+    { 16  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt an, welcher Zusteller verwendet wird, um die Artikel im Verkaufsbeleg zum Debitor zu transportieren.;
+                           ENU=Specifies which shipping agent is used to transport the items on the sales document to the customer.];
+                ApplicationArea=#Suite;
+                SourceExpr="Shipping Agent Code";
+                Visible=FALSE }
+
+    { 18  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt an, welche Zustellertransportart verwendet wird, um die Artikel im Verkaufsbeleg zum Debitor zu transportieren.;
+                           ENU=Specifies which shipping agent service is used to transport the items on the sales document to the customer.];
+                ApplicationArea=#Suite;
+                SourceExpr="Shipping Agent Service Code";
                 Visible=FALSE }
 
     { 40  ;2   ;Field     ;
@@ -622,64 +618,11 @@
                 SourceExpr="Job Queue Status";
                 Visible=JobQueueActive }
 
-    { 5079213;2;Field     ;
-                SourceExpr="Prices Including VAT" }
-
-    { 5079211;2;Field     ;
-                SourceExpr="Order Quantity" }
-
     { 12  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Summe der Beträge im Feld "Zeilenbetrag" in den Auftragszeilen an. Diese wird zum Berechnen des Rechnungsrabatts für den Auftrag verwendet.;
                            ENU=Specifies the sum of amounts in the Line Amount field on the sales order lines. It is used to calculate the invoice discount of the sales order.];
                 ApplicationArea=#Basic,#Suite;
-                BlankZero=Yes;
                 SourceExpr=Amount }
-
-    { 5079209;2;Field     ;
-                BlankZero=Yes;
-                SourceExpr="Amount Including VAT" }
-
-    { 5079208;2;Field     ;
-                SourceExpr="Outstanding Order Quantity" }
-
-    { 5079207;2;Field     ;
-                BlankZero=Yes;
-                SourceExpr="Net Outstanding Order Amount" }
-
-    { 16  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt an, welcher Zusteller verwendet wird, um die Artikel im Verkaufsbeleg zum Debitor zu transportieren.;
-                           ENU=Specifies which shipping agent is used to transport the items on the sales document to the customer.];
-                ApplicationArea=#Suite;
-                SourceExpr="Shipping Agent Code" }
-
-    { 1102601022;2;Field  ;
-                ToolTipML=[DEU=Gibt an, wie Artikel im Verkaufsbeleg an den Debitor ausgeliefert werden.;
-                           ENU=Specifies how items on the sales document are shipped to the customer.];
-                SourceExpr="Shipment Method Code" }
-
-    { 5079214;2;Field     ;
-                SourceExpr="Shipment Method Description" }
-
-    { 18  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt an, welche Zustellertransportart verwendet wird, um die Artikel im Verkaufsbeleg zum Debitor zu transportieren.;
-                           ENU=Specifies which shipping agent service is used to transport the items on the sales document to the customer.];
-                ApplicationArea=#Suite;
-                SourceExpr="Shipping Agent Service Code";
-                Visible=FALSE }
-
-    { 5079212;2;Field     ;
-                SourceExpr="Payment Method Code" }
-
-    { 5079206;2;Field     ;
-                SourceExpr="Payment Method Description" }
-
-    { 1102601007;2;Field  ;
-                ToolTipML=[DEU=Gibt eine Formel an, die das Fälligkeitsdatum, das Skontodatum und den Skontobetrag auf dem Einkaufsbeleg berechnet.;
-                           ENU=Specifies a formula that calculates the payment due date, payment discount date, and payment discount amount on the purchase document.];
-                SourceExpr="Payment Terms Code" }
-
-    { 5079203;2;Field     ;
-                SourceExpr="Payment Terms Description" }
 
     { 1900000007;0;Container;
                 ContainerType=FactBoxArea }
@@ -766,10 +709,6 @@
     END;
 
     BEGIN
-    {
-      BEDAV SF 17.04.15 im Stapel buchen / oder buchen und drucken
-      BEDAV SF 20.04.15 Felder ein/ausgeblendet
-    }
     END.
   }
 }

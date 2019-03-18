@@ -2,7 +2,7 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=30.01.17;
+    Date=25.08.17;
     Time=12:00:00;
     Version List=;
   }
@@ -21,10 +21,14 @@
     { 3   ;   ;Company Name        ;Text30        ;TableRelation=Company.Name;
                                                    CaptionML=[DEU=Mandantenname;
                                                               ENU=Company Name] }
+    { 4   ;   ;Media Index         ;BigInteger    ;CaptionML=[DEU=Medienindex;
+                                                              ENU=Media Index] }
   }
   KEYS
   {
     {    ;ID,Media ID                             ;Clustered=Yes }
+    {    ;Media Index                              }
+    {    ;Company Name                             }
   }
   FIELDGROUPS
   {

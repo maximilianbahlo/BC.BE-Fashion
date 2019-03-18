@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=30.06.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW110.00.00.17501;
   }
   PROPERTIES
   {
@@ -16,10 +16,8 @@
     OnAfterGetCurrRecord=VAR
                            DataExchDef@1000 : Record 1222;
                          BEGIN
-                           IF "Data Exch. Def Code" <> '' THEN BEGIN
-                             DataExchDef.GET("Data Exch. Def Code");
-                             IsXMLFileType := NOT DataExchDef.CheckEnableDisableIsNonXMLFileType;
-                           END;
+                           DataExchDef.GET("Data Exch. Def Code");
+                           IsXMLFileType := NOT DataExchDef.CheckEnableDisableIsNonXMLFileType;
                          END;
 
     ActionList=ACTIONS

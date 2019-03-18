@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=23.01.17;
+    Date=30.03.17;
     Time=12:00:00;
-    Version List=NAVW110.00.00.15052,FN7.02;
+    Version List=NAVW110.00.00.16177;
   }
   PROPERTIES
   {
@@ -82,14 +82,7 @@
     PROCEDURE UpdateAll@15(Which@1000 : 'Ledger Entries,Budget Entries,Both';DirectlyFromPosting@1001 : Boolean);
     VAR
       ItemAnalysisView2@1002 : Record 7152;
-      FashionSetup_LT@5079200 : Record 5079200;
     BEGIN
-      // Fashion..
-      FashionSetup_LT.GET;
-      IF FashionSetup_LT."Disable Item Analysis View" THEN
-        EXIT;
-      // .. Fashion
-
       ItemAnalysisView2.SETRANGE(Blocked,FALSE);
       IF DirectlyFromPosting THEN
         ItemAnalysisView2.SETRANGE("Update on Posting",TRUE);
@@ -143,6 +136,7 @@
           IF ShowProgressWindow THEN
             UpdateWindowHeader(DATABASE::"Item Analysis View Budg. Entry",ItemBudgetEntry."Entry No.");
           ItemBudgetEntry.RESET;
+          ItemBudgetEntry.SETRANGE("Analysis Area",ItemAnalysisView."Analysis Area");
           ItemBudgetEntry.SETRANGE("Entry No.",ItemAnalysisView."Last Budget Entry No." + 1,LastItemBudgetEntryNo);
           UpdateBudgetEntries(ItemAnalysisView."Last Budget Entry No." + 1);
           ItemAnalysisView."Last Budget Entry No." := LastItemBudgetEntryNo;

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=30.10.16;
+    Date=28.05.17;
     Time=12:00:00;
-    Version List=NAVW110.00,FN7.04;
+    Version List=NAVW110.00.00.16996;
   }
   PROPERTIES
   {
@@ -414,17 +414,16 @@
         "Item No." := Item."No.";
         "Valuation Date" := PostingDate;
         IF ValJnlBuffer.GETFILTER("Location Code") <> '' THEN
-          "Location Code" := ValJnlBuffer.GETFILTER("Location Code");
+          "Location Code" := ValJnlBuffer.GETRANGEMIN("Location Code");
         IF ValJnlBuffer.GETFILTER("Variant Code") <> '' THEN
-          "Variant Code" := ValJnlBuffer.GETFILTER("Variant Code");
+          "Variant Code" := ValJnlBuffer.GETRANGEMIN("Variant Code");
         SumCostsTillValuationDate(ValueEntry);
-        AverageQty := "Item Ledger Entry Quantity";
-        AverageCost := "Cost Amount (Actual)" + "Cost Amount (Expected)";
+        AverageQty := "Invoiced Quantity";
+        AverageCost := "Cost Amount (Actual)";
 
         CalcNotComplInvcdTransfer(NotComplInvQty,NotComplInvValue);
-        AverageQty := AverageQty - NotComplInvQty;
-        IF (AverageQty > 0) AND (NotComplInvValue < 0) THEN
-          AverageCost := AverageCost + (InvtValueCalc / BufferQty * AverageQty + NotComplInvValue);
+        AverageQty -= NotComplInvQty;
+        AverageCost -= NotComplInvValue;
 
         RESET;
         SETRANGE("Item No.",Item."No.");
@@ -435,11 +434,9 @@
         SETRANGE("Item Charge No.",'');
         SETFILTER("Posting Date",'>%1',PostingDate);
         SETFILTER("Entry Type",'<>%1',"Entry Type"::Revaluation);
-        IF FINDSET THEN
-          REPEAT
-            AverageQty := AverageQty - "Item Ledger Entry Quantity";
-            AverageCost := AverageCost - "Cost Amount (Actual)" - "Cost Amount (Expected)";
-          UNTIL NEXT = 0;
+        CALCSUMS("Invoiced Quantity","Cost Amount (Actual)");
+        AverageQty -= "Invoiced Quantity";
+        AverageCost -= "Cost Amount (Actual)";
       END;
 
       IF AverageQty <> 0 THEN BEGIN
@@ -465,8 +462,8 @@
           SETCURRENTKEY("Item No.",Positive,"Location Code","Variant Code");
           SETRANGE("Item No.",Item."No.");
           SETRANGE(Positive,i = 1);
-          Item.COPYFILTER("Location Filter","Location Code");
-          Item.COPYFILTER("Variant Filter","Variant Code");
+          SETFILTER("Location Code",ValJnlBuffer.GETFILTER("Location Code"));
+          SETFILTER("Variant Code",ValJnlBuffer.GETFILTER("Variant Code"));
           IF FIND('-') THEN
             REPEAT
               IF (Quantity = "Invoiced Quantity") AND
@@ -475,7 +472,7 @@
                  ("Invoiced Quantity" <> 0)
               THEN BEGIN
                 RemQty := Quantity;
-                RemInvValue := CalculateRemInventoryValue("Entry No.",Quantity,RemQty,FALSE,PostingDate);
+                RemInvValue := CalcItemLedgEntryActualCostTillPostingDate("Entry No.",PostingDate);
                 NotComplInvQty := NotComplInvQty + RemQty;
                 NotComplInvValue := NotComplInvValue + RemInvValue;
               END;
@@ -515,10 +512,7 @@
         VALIDATE("Document No.",NextDocNo);
         VALIDATE("Item No.",ItemNo2);
         "Reason Code" := ItemJnlBatch."Reason Code";
-        // FN BSF 27.01.2015 ...
-        // statt: "Variant Code" := VariantCode2;
-        VALIDATE("Variant Code",VariantCode2);
-        // ... FN BSF 27.01.2015
+        "Variant Code" := VariantCode2;
         "Location Code" := LocationCode2;
         "Source Code" := SourceCodeSetup."Revaluation Journal";
         VALIDATE("Unit Amount",0);
@@ -624,6 +618,21 @@
         SETRANGE("Location Code",LocationCode);
         SETRANGE("Applies-to Entry",ApplyToEntry);
         EXIT(NOT ISEMPTY);
+      END;
+    END;
+
+    LOCAL PROCEDURE CalcItemLedgEntryActualCostTillPostingDate@98(ItemLedgEntryNo@1001 : Integer;PostingDate@1002 : Date) : Decimal;
+    VAR
+      ValueEntry@1000 : Record 5802;
+    BEGIN
+      WITH ValueEntry DO BEGIN
+        SETCURRENTKEY("Item Ledger Entry No.");
+        SETRANGE("Item Ledger Entry No.",ItemLedgEntryNo);
+        SETFILTER("Posting Date",'<=%1',PostingDate);
+        SETFILTER("Entry Type",'<>%1',"Entry Type"::Rounding);
+        SETRANGE("Expected Cost",FALSE);
+        CALCSUMS("Cost Amount (Actual)");
+        EXIT("Cost Amount (Actual)");
       END;
     END;
 

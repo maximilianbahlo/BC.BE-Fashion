@@ -2,21 +2,18 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.02.17;
+    Date=24.08.17;
     Time=12:00:00;
-    Version List=NAVW110.00.00.15052,FN10.00,EDI;
+    Version List=NAVW110.00.00.18197;
   }
   PROPERTIES
   {
     CaptionML=[DEU=Geb. Verkaufslieferung;
                ENU=Posted Sales Shipment];
     InsertAllowed=No;
-    DeleteAllowed=No;
     ModifyAllowed=No;
     SourceTable=Table110;
     PageType=Document;
-    PromotedActionCategoriesML=[DEU=Neu,Vorgang,Bericht,EDI;
-                                ENU=New,Process,Report,EDI];
     OnOpenPage=BEGIN
                  SetSecurityFilterOnRespCenter;
                END;
@@ -38,6 +35,8 @@
                       ShortCutKey=F7;
                       CaptionML=[DEU=Statistik;
                                  ENU=Statistics];
+                      ToolTipML=[DEU=Zeigt statistische Informationen für den Datensatz an, wie etwa den Wert der gebuchten Posten.;
+                                 ENU=View statistical information, such as the value of posted entries, for the record.];
                       RunObject=Page 396;
                       RunPageLink=No.=FIELD(No.);
                       Promoted=Yes;
@@ -46,6 +45,8 @@
       { 78      ;2   ;Action    ;
                       CaptionML=[DEU=Be&merkungen;
                                  ENU=Co&mments];
+                      ToolTipML=[DEU=Dient zum Anzeigen oder Hinzufügen von Notizen über die gebuchte Verkaufslieferung.;
+                                 ENU=View or add notes about the posted sales shipment.];
                       RunObject=Page 67;
                       RunPageLink=Document Type=CONST(Shipment),
                                   No.=FIELD(No.),
@@ -100,21 +101,6 @@
                                  CertificateOfSupply.Print;
                                END;
                                 }
-      { 5079200 ;1   ;ActionGroup;
-                      CaptionML=[DEU=EDI;
-                                 ENU=EDI];
-                      Description=FN EDI }
-      { 5079207 ;2   ;Action    ;
-                      CaptionML=[DEU=OUT DESADV;
-                                 ENU=OUT DESADV];
-                      Description=FN;
-                      RunObject=Page 5407768;
-                      RunPageLink=Source Type=CONST(110),
-                                  Source No.=FIELD(No.),
-                                  EDI Document Type=CONST(OUT DESADV);
-                      Promoted=Yes;
-                      Image=View;
-                      PromotedCategory=Process }
       { 1900000004;0 ;ActionContainer;
                       ActionContainerType=ActionItems }
       { 74      ;1   ;ActionGroup;
@@ -129,32 +115,11 @@
                                  StartTrackingSite;
                                END;
                                 }
-      { 5079201 ;1   ;ActionGroup;
-                      CaptionML=[DEU=EDI;
-                                 ENU=EDI];
-                      Description=FN EDI }
-      { 5079202 ;2   ;Action    ;
-                      CaptionML=[DEU=Errichte OUT DESADV;
-                                 ENU=Create OUT DESADV];
-                      Description=FN;
-                      Promoted=Yes;
-                      PromotedIsBig=Yes;
-                      Image=CreateDocument;
-                      PromotedCategory=Process;
-                      OnAction=VAR
-                                 EDIExportHandler_LT@5079203 : Record 5407710;
-                                 EDIExportMgt_LC@5079200 : Codeunit 5407707;
-                                 Text001_L@5079202 : TextConst 'DEU=Soll %1 %2 sofort als Datei exportiert werden?;ENU=Should %1 %2 be exported to file immediately?';
-                                 Text002_L@5079201 : TextConst 'DEU=Soll %1 %2 als %3 errichtet werden?;ENU=Should %1 %2 be created as %3?';
-                               BEGIN
-                                 // BEDAV CZ 18.04.16
-                                 EDIExportMgt_LC.CreateEdiExportHandlerEntry(DATABASE::"Sales Shipment Header",0,"No.",EDIExportHandler_LT."EDI Document Type"::"OUT DESADV",EDIExportHandler_LT,EDIExportHandler_LT.Status::Create,TRUE,0);
-                               END;
-                                }
       { 49      ;1   ;Action    ;
                       Ellipsis=Yes;
                       CaptionML=[DEU=D&rucken;
                                  ENU=&Print];
+                      ApplicationArea=#Basic,#Suite;
                       Promoted=Yes;
                       Image=Print;
                       PromotedCategory=Process;
@@ -266,6 +231,8 @@
                 Editable=FALSE }
 
     { 16  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt an, wie häufig die Lieferung gedruckt wurde.;
+                           ENU=Specifies how many times the shipment has been printed.];
                 SourceExpr="No. Printed";
                 Importance=Additional;
                 Editable=FALSE }
@@ -294,6 +261,8 @@
                 Editable=FALSE }
 
     { 87  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt das Datum an, an dem Sie die Lieferung der Bestellung aufgrund des Ergebnisses der Funktion "Lieferterminzusagen" zugesagt haben.;
+                           ENU=Specifies the date that you have promised to deliver the order, as a result of the Order Promising function.];
                 SourceExpr="Promised Delivery Date";
                 Editable=FALSE }
 
@@ -329,6 +298,8 @@
                 Editable=FALSE }
 
     { 82  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Code für die Zuständigkeitseinheit an, die für den Debitor auf diesem Verkaufsbeleg verantwortlich ist.;
+                           ENU=Specifies the code for the responsibility center that serves the customer on this sales document.];
                 SourceExpr="Responsibility Center";
                 Importance=Additional;
                 Editable=FALSE }
@@ -410,15 +381,21 @@
                 Editable=FALSE }
 
     { 65  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Code des Lagerorts an, von dem aus die Artikel geliefert wurden.;
+                           ENU=Specifies the code for the location from which the items were shipped.];
                 SourceExpr="Location Code";
                 Importance=Promoted;
                 Editable=FALSE }
 
     { 91  ;2   ;Field     ;
+                ToolTipML=[DEU=Zeigt die ausgehende Lagerdurchlaufzeit an.;
+                           ENU=Specifies the outbound warehouse handling time.];
                 SourceExpr="Outbound Whse. Handling Time";
                 Editable=FALSE }
 
     { 95  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Transportzeit des Auftrags an.;
+                           ENU=Specifies the shipping time of the order.];
                 SourceExpr="Shipping Time";
                 Editable=FALSE }
 
@@ -435,9 +412,6 @@
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr="Shipment Method Code";
                 Editable=FALSE }
-
-    { 5079203;3;Field     ;
-                SourceExpr="Shipment Method Description" }
 
     { 62  ;3   ;Field     ;
                 CaptionML=[DEU=Zusteller;
@@ -569,12 +543,6 @@
                 SourceExpr="Shortcut Dimension 2 Code";
                 Editable=FALSE }
 
-    { 5079206;2;Field     ;
-                SourceExpr="Amount (LCY)" }
-
-    { 5079204;2;Field     ;
-                SourceExpr=Amount }
-
     { 1900000007;0;Container;
                 ContainerType=FactBoxArea }
 
@@ -594,11 +562,6 @@
       SalesShptHeader@1000 : Record 110;
 
     BEGIN
-    {
-      Fashion
-
-      BEDAV SF 22.02.16 Felder einblenden
-    }
     END.
   }
 }

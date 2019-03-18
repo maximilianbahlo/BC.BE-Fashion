@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=30.03.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW110.00.00.16177;
   }
   PROPERTIES
   {
@@ -325,6 +325,41 @@
         EXIT(ReqLine."Order Promising Line No." + 1);
 
       EXIT(1);
+    END;
+
+    PROCEDURE ReassignRefOrderNos@7(OrderPromisingID@1002 : Code[20]);
+    VAR
+      MfgSetup@1005 : Record 99000765;
+      RequisitionLine@1004 : Record 246;
+      NoSeriesMgt@1007 : Codeunit 396;
+      NewRefOrderNo@1006 : Code[20];
+      LastRefOrderNo@1000 : Code[20];
+    BEGIN
+      WITH RequisitionLine DO BEGIN
+        SETCURRENTKEY("Ref. Order Type","Ref. Order Status","Ref. Order No.","Ref. Line No.");
+        SETRANGE("Order Promising ID",OrderPromisingID);
+        SETRANGE("Ref. Order Type","Ref. Order Type"::"Prod. Order");
+        SETRANGE("Ref. Order Status","Ref. Order Status"::Planned);
+        SETFILTER("Ref. Order No.",'<>%1','');
+        IF NOT FINDLAST THEN
+          EXIT;
+        LastRefOrderNo := "Ref. Order No.";
+
+        MfgSetup.GET;
+        MfgSetup.TESTFIELD("Planned Order Nos.");
+
+        SETFILTER("Ref. Order No.",'<>%1&<=%2','',LastRefOrderNo);
+        FIND('-');
+        REPEAT
+          SETRANGE("Ref. Order No.","Ref. Order No.");
+          FINDLAST;
+          NewRefOrderNo := '';
+          NoSeriesMgt.InitSeries(
+            MfgSetup."Planned Order Nos.","No. Series","Due Date",NewRefOrderNo,"No. Series");
+          MODIFYALL("Ref. Order No.",NewRefOrderNo);
+          SETFILTER("Ref. Order No.",'<>%1&<=%2','',LastRefOrderNo);
+        UNTIL NEXT = 0;
+      END;
     END;
 
     BEGIN

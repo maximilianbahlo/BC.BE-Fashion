@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=24.08.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW110.00.00.18197;
   }
   PROPERTIES
   {
@@ -144,6 +144,7 @@
                 OnValidate=VAR
                              Company@1000 : Record 2000000006;
                            BEGIN
+                             NewCompanyName := DELCHR(NewCompanyName,'<>');
                              IF Company.GET(NewCompanyName) THEN
                                ERROR(CompanyAlreadyExistsErr);
                            END;

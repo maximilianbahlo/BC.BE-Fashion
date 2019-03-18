@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=30.03.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW110.00.00.16177;
   }
   PROPERTIES
   {
@@ -240,11 +240,8 @@
             FirstInBatch := FALSE;
             FirstEntry := FALSE;
           END;
-          IF UpdateDates AND (CalendarEntry."Capacity (Effective)" <> 0) THEN BEGIN
-            PlanningRoutingLine."Ending Time" := CalendarEntry."Ending Time";
-            PlanningRoutingLine."Ending Date" := CalendarEntry.Date;
-            UpdateDates := FALSE;
-          END;
+          IF CalendarEntry."Capacity (Effective)" <> 0 THEN
+            UpdateEndingDateAndTime(CalendarEntry.Date,CalendarEntry."Ending Time");
           ProdEndingTime := StartingTime;
           ProdEndingDate := CalendarEntry.Date;
           PlanningRoutingLine."Starting Time" := StartingTime;
@@ -262,6 +259,7 @@
             END;
         UNTIL StopLoop;
         RemainNeedQty := ROUND(RemainNeedQtyBase / CurrentTimeFactor,CurrentRounding);
+        UpdateEndingDateAndTime(ProdEndingDate,ProdEndingTime);
       END;
     END;
 
@@ -317,11 +315,8 @@
             FirstInBatch := FALSE;
             FirstEntry := FALSE;
           END;
-          IF UpdateDates AND (CalendarEntry."Capacity (Effective)" <> 0) THEN BEGIN
-            PlanningRoutingLine."Starting Time" := CalendarEntry."Starting Time";
-            PlanningRoutingLine."Starting Date" := CalendarEntry.Date;
-            UpdateDates := FALSE;
-          END;
+          IF CalendarEntry."Capacity (Effective)" <> 0 THEN
+            UpdateStartingDateAndTime(CalendarEntry.Date,CalendarEntry."Starting Time");
           IF (EndingTime = 000000T) AND (AvQtyBase <> 0) THEN
             // Ending Time reached 24:00:00 so we need to move date as well
             CalendarEntry.Date := CalendarEntry.Date + 1;
@@ -441,6 +436,9 @@
             CalendarMgt.TimeFactor(WorkCenter2."Unit of Measure Code"),
             WorkCenter2."Calendar Rounding Precision");
         IF FirstLine THEN BEGIN
+          ProdOrderCapNeed2.RESET;
+          ProdOrderCapNeed2.SETCURRENTKEY(
+            "Worksheet Template Name","Worksheet Batch Name","Worksheet Line No.","Operation No.",Date,"Starting Time");
           ProdOrderCapNeed2.SETRANGE("Worksheet Template Name","Worksheet Template Name");
           ProdOrderCapNeed2.SETRANGE("Worksheet Batch Name","Worksheet Batch Name");
           ProdOrderCapNeed2.SETRANGE("Worksheet Line No.","Worksheet Line No.");
@@ -466,6 +464,8 @@
             ProdStartingTime := ProdOrderCapNeed2."Ending Time";
             ProdStartingDate := ProdOrderCapNeed2.Date;
             IF MaxLotSize = TotalLotSize THEN BEGIN
+              ProdOrderCapNeed3.SETCURRENTKEY(
+                "Worksheet Template Name","Worksheet Batch Name","Worksheet Line No.","Operation No.",Date,"Starting Time");
               ProdOrderCapNeed3.COPYFILTERS(ProdOrderCapNeed2);
               ProdOrderCapNeed3.SETRANGE("Time Type",ProdOrderCapNeed3."Time Type"::Setup);
               IF ProdOrderCapNeed3.FINDFIRST THEN BEGIN
@@ -611,12 +611,7 @@
 
       ProdEndingDate := PlanningRoutingLine."Starting Date";
       ProdEndingTime := PlanningRoutingLine."Starting Time";
-      RemainNeedQty :=
-        ROUND(
-          PlanningRoutingLine."Setup Time" *
-          CalendarMgt.TimeFactor(PlanningRoutingLine."Setup Time Unit of Meas. Code") /
-          CalendarMgt.TimeFactor(WorkCenter."Unit of Measure Code"),
-          WorkCenter."Calendar Rounding Precision");
+      RemainNeedQty := GetSetupTimeBaseUOM;
 
       WITH PlanningRoutingLine DO BEGIN
         ResourceIsConstrained := ConstrainedCapacity.GET(Type,"No.");
@@ -821,12 +816,7 @@
           WorkCenter."Calendar Rounding Precision");
       RemainNeedQty += InputQtyDiffTime;
       LoadCapForward(PlanningRoutingLine.Type,PlanningRoutingLine."No.",4,FALSE);
-      RemainNeedQty :=
-        ROUND(
-          PlanningRoutingLine."Setup Time" *
-          CalendarMgt.TimeFactor(PlanningRoutingLine."Setup Time Unit of Meas. Code") /
-          CalendarMgt.TimeFactor(WorkCenter."Unit of Measure Code"),
-          WorkCenter."Calendar Rounding Precision");
+      RemainNeedQty := GetSetupTimeBaseUOM;
       UpdateDates := TRUE;
 
       WITH PlanningRoutingLine DO BEGIN
@@ -976,10 +966,8 @@
       AvailTime@1006 : Decimal;
       ProdEndingDateTime@1007 : DateTime;
       ProdEndingDateTimeAddOneDay@1008 : DateTime;
-      SetupTime@1009 : Decimal;
       TimetoProgram@1010 : Decimal;
       AvailCap@1011 : Decimal;
-      DampTime@1012 : Decimal;
       xConCurrCap@1013 : Decimal;
       EndTime@1014 : Time;
       StartTime@1015 : Time;
@@ -1009,23 +997,8 @@
             RemainNeedQty := RemainNeedQty * ConCurrCap / xConCurrCap;
           xConCurrCap := ConCurrCap;
 
-          CalculateDailyLoad(AvailCap,DampTime,ConstrainedCapacity,ResourceIsConstrained,ParentWorkCenter,ParentIsConstrained);
-          SetupTime := 0;
-          IF TimeType = TimeType::"Run Time" THEN BEGIN
-            SetupTime :=
-              ROUND(
-                PlanningRoutingLine."Setup Time" *
-                CalendarMgt.TimeFactor(PlanningRoutingLine."Setup Time Unit of Meas. Code") /
-                CalendarMgt.TimeFactor(WorkCenter."Unit of Measure Code"),
-                WorkCenter."Calendar Rounding Precision");
-            SetupTime := SetupTime * ConCurrCap;
-          END;
-          IF RemainNeedQty + SetupTime <= AvailCap + DampTime THEN
-            AvailCap := AvailCap + DampTime;
-          AvailCap :=
-            ROUND(AvailCap *
-              CalendarMgt.TimeFactor(WorkCenter."Unit of Measure Code") *
-              100 / CalendarEntry.Efficiency / ConCurrCap,1,'>');
+          AvailCap := GetConstrainedAvailCapBaseUOM(
+              TimeType,ConstrainedCapacity,ResourceIsConstrained,ParentWorkCenter,ParentIsConstrained,FALSE);
 
           IF AvailCap > 0 THEN BEGIN
             ProdEndingDateTime := CREATEDATETIME(CalendarEntry.Date,EndTime);
@@ -1045,11 +1018,7 @@
                       FirstInBatch := FALSE;
                       FirstEntry := FALSE
                     END;
-                    IF UpdateDates THEN BEGIN
-                      PlanningRoutingLine."Ending Time" := EndTime;
-                      PlanningRoutingLine."Ending Date" := CalendarEntry.Date;
-                      UpdateDates := FALSE
-                    END;
+                    UpdateEndingDateAndTime(CalendarEntry.Date,EndTime);
                     EndTime := StartTime;
                   END;
                 END;
@@ -1069,11 +1038,7 @@
                   FirstInBatch := FALSE;
                   FirstEntry := FALSE
                 END;
-                IF UpdateDates THEN BEGIN
-                  PlanningRoutingLine."Ending Time" := EndTime;
-                  PlanningRoutingLine."Ending Date" := CalendarEntry.Date;
-                  UpdateDates := FALSE
-                END;
+                UpdateEndingDateAndTime(CalendarEntry.Date,EndTime);
                 EndTime := StartTime;
               END;
             END;
@@ -1085,6 +1050,7 @@
             END;
             EndTime := CalendarEntry."Ending Time";
           END ELSE BEGIN
+            UpdateEndingDateAndTime(CalendarEntry.Date,CalendarEntry."Ending Time");
             ProdEndingTime := StartTime;
             ProdEndingDate := CalendarEntry.Date;
             PlanningRoutingLine."Starting Time" := StartTime;
@@ -1094,16 +1060,57 @@
         UNTIL FALSE;
     END;
 
+    LOCAL PROCEDURE UpdateEndingDateAndTime@51(NewDate@1000 : Date;NewTime@1001 : Time);
+    BEGIN
+      IF UpdateDates THEN BEGIN
+        PlanningRoutingLine."Ending Date" := NewDate;
+        PlanningRoutingLine."Ending Time" := NewTime;
+        UpdateDates := FALSE;
+      END;
+    END;
+
+    LOCAL PROCEDURE GetSetupTimeBaseUOM@64() : Decimal;
+    BEGIN
+      EXIT(ROUND(PlanningRoutingLine."Setup Time" *
+          CalendarMgt.TimeFactor(PlanningRoutingLine."Setup Time Unit of Meas. Code") /
+          CalendarMgt.TimeFactor(WorkCenter."Unit of Measure Code"),
+          WorkCenter."Calendar Rounding Precision"));
+    END;
+
+    LOCAL PROCEDURE GetConstrainedAvailCapBaseUOM@69(TimeType@1007 : 'Setup Time,Run Time';CapacityConstrainedResource@1005 : Record 99000866;ResourceIsConstrained@1004 : Boolean;ParentCapacityConstrainedResource@1003 : Record 99000866;ParentIsConstrained@1002 : Boolean;IsForward@1009 : Boolean) AvailCap : Decimal;
+    VAR
+      AbscenseAvailCap@1001 : Decimal;
+      SetupTime@1006 : Decimal;
+      DampTime@1000 : Decimal;
+      TimeTypeInt@1008 : Integer;
+    BEGIN
+      CalculateDailyLoad(
+        AvailCap,DampTime,CapacityConstrainedResource,ResourceIsConstrained,ParentCapacityConstrainedResource,ParentIsConstrained);
+      SetupTime := 0;
+      IF TimeType = TimeType::"Run Time" THEN
+        SetupTime := GetSetupTimeBaseUOM * ConCurrCap;
+      IF RemainNeedQty + SetupTime <= AvailCap + DampTime THEN
+        AvailCap := AvailCap + DampTime;
+      AvailCap :=
+        ROUND(AvailCap *
+          CalendarMgt.TimeFactor(WorkCenter."Unit of Measure Code") *
+          100 / CalendarEntry.Efficiency / ConCurrCap,1,'>');
+      TimeTypeInt := TimeType;
+      AbscenseAvailCap :=
+        CalculateRoutingLine.CalcAvailQtyBase(
+          CalendarEntry,ProdEndingDate,ProdEndingTime,TimeTypeInt,ConCurrCap,IsForward,
+          CurrentTimeFactor,CurrentRounding);
+      AvailCap := Min(AbscenseAvailCap,AvailCap);
+    END;
+
     LOCAL PROCEDURE FinitelyLoadCapForward@20(TimeType@1000 : 'Setup Time,Run Time';ConstrainedCapacity@1001 : Record 99000866;ResourceIsConstrained@1002 : Boolean;ParentWorkCenter@1003 : Record 99000866;ParentIsConstrained@1004 : Boolean);
     VAR
       NextProdOrderCapNeed@1005 : Record 5410;
       AvailTime@1006 : Decimal;
       ProdStartingDateTime@1007 : DateTime;
       ProdStartingDateTimeSubOneDay@1008 : DateTime;
-      RunTime@1009 : Decimal;
       TimetoProgram@1010 : Decimal;
       AvailCap@1011 : Decimal;
-      DampTime@1012 : Decimal;
       xConCurrCap@1013 : Decimal;
       EndTime@1014 : Time;
       StartTime@1015 : Time;
@@ -1133,23 +1140,8 @@
             RemainNeedQty := RemainNeedQty * ConCurrCap / xConCurrCap;
           xConCurrCap := ConCurrCap;
 
-          CalculateDailyLoad(AvailCap,DampTime,ConstrainedCapacity,ResourceIsConstrained,ParentWorkCenter,ParentIsConstrained);
-          RunTime := 0;
-          IF TimeType = TimeType::"Setup Time" THEN BEGIN
-            RunTime := LotSize * PlanningRoutingLine.RunTimePer;
-            RunTime :=
-              ROUND(RunTime *
-                CalendarMgt.TimeFactor(PlanningRoutingLine."Run Time Unit of Meas. Code") /
-                CalendarMgt.TimeFactor(WorkCenter."Unit of Measure Code"),
-                WorkCenter."Calendar Rounding Precision");
-          END;
-          IF RemainNeedQty + RunTime <= AvailCap + DampTime THEN
-            AvailCap := AvailCap + DampTime;
-          AvailCap :=
-            ROUND(AvailCap *
-              CalendarMgt.TimeFactor(WorkCenter."Unit of Measure Code") *
-              100 / CalendarEntry.Efficiency / ConCurrCap,1,'>');
-
+          AvailCap := GetConstrainedAvailCapBaseUOM(
+              TimeType,ConstrainedCapacity,ResourceIsConstrained,ParentWorkCenter,ParentIsConstrained,TRUE);
           IF AvailCap > 0 THEN BEGIN
             ProdStartingDateTime := CREATEDATETIME(CalendarEntry.Date,StartTime);
             NextProdOrderCapNeed.SETFILTER(
@@ -1168,11 +1160,7 @@
                       FirstInBatch := FALSE;
                       FirstEntry := FALSE
                     END;
-                    IF UpdateDates THEN BEGIN
-                      PlanningRoutingLine."Starting Time" := StartTime;
-                      PlanningRoutingLine."Starting Date" := CalendarEntry.Date;
-                      UpdateDates := FALSE
-                    END;
+                    UpdateStartingDateAndTime(CalendarEntry.Date,StartTime);
                     StartTime := EndTime;
                   END;
                 END;
@@ -1192,11 +1180,7 @@
                   FirstInBatch := FALSE;
                   FirstEntry := FALSE
                 END;
-                IF UpdateDates THEN BEGIN
-                  PlanningRoutingLine."Starting Time" := StartTime;
-                  PlanningRoutingLine."Starting Date" := CalendarEntry.Date;
-                  UpdateDates := FALSE
-                END;
+                UpdateStartingDateAndTime(CalendarEntry.Date,StartTime);
                 StartTime := EndTime;
               END;
             END;
@@ -1215,6 +1199,15 @@
             EXIT;
           END;
         UNTIL FALSE;
+    END;
+
+    LOCAL PROCEDURE UpdateStartingDateAndTime@27(NewDate@1000 : Date;NewTime@1001 : Time);
+    BEGIN
+      IF UpdateDates THEN BEGIN
+        PlanningRoutingLine."Starting Date" := NewDate;
+        PlanningRoutingLine."Starting Time" := NewTime;
+        UpdateDates := FALSE;
+      END;
     END;
 
     LOCAL PROCEDURE CalculateDailyLoad@19(VAR AvailCap@1000 : Decimal;VAR DampTime@1001 : Decimal;ConstrainedCapacity@1002 : Record 99000866;IsResourceConstrained@1003 : Boolean;ParentWorkCenter@1004 : Record 99000866;IsParentConstrained@1005 : Boolean);
@@ -1378,6 +1371,8 @@
           TotalLotSize := xTotalLotSize;
           SendAheadLotSize := xSendAheadLotSize;
           TmpProdOrderCapNeed.RESET;
+          TmpProdOrderCapNeed.SETCURRENTKEY(
+            "Worksheet Template Name","Worksheet Batch Name","Worksheet Line No.","Operation No.",Date,"Starting Time");
           TmpProdOrderCapNeed.SETRANGE("Worksheet Template Name",TmpPlanRtngLine."Worksheet Template Name");
           TmpProdOrderCapNeed.SETRANGE("Worksheet Batch Name",TmpPlanRtngLine."Worksheet Batch Name");
           TmpProdOrderCapNeed.SETRANGE("Worksheet Line No.",TmpPlanRtngLine."Worksheet Line No.");

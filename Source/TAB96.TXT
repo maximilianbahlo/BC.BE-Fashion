@@ -2,12 +2,13 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=04.08.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW110.00.00.17972;
   }
   PROPERTIES
   {
+    Permissions=TableData 366=rd;
     OnInsert=VAR
                TempDimSetEntry@1000 : TEMPORARY Record 480;
              BEGIN
@@ -40,6 +41,7 @@
 
     OnDelete=BEGIN
                CheckIfBlocked;
+               DeleteAnalysisViewBudgetEntries;
              END;
 
     CaptionML=[DEU=Finanzbudgetposten;
@@ -89,7 +91,7 @@
                                                    AutoFormatType=1 }
     { 9   ;   ;Description         ;Text50        ;CaptionML=[DEU=Beschreibung;
                                                               ENU=Description] }
-    { 10  ;   ;Business Unit Code  ;Code10        ;TableRelation="Business Unit";
+    { 10  ;   ;Business Unit Code  ;Code20        ;TableRelation="Business Unit";
                                                    CaptionML=[DEU=Konzernmandantencode;
                                                               ENU=Business Unit Code] }
     { 11  ;   ;User ID             ;Code50        ;TableRelation=User."User Name";
@@ -395,6 +397,15 @@
       DimMgt.GetDimensionSet(TempDimSetEntry,"Dimension Set ID");
       UpdateDimSet(TempDimSetEntry,DimCode,DimValueCode);
       "Dimension Set ID" := DimMgt.GetDimensionSetID(TempDimSetEntry);
+    END;
+
+    LOCAL PROCEDURE DeleteAnalysisViewBudgetEntries@10();
+    VAR
+      AnalysisViewBudgetEntry@1000 : Record 366;
+    BEGIN
+      AnalysisViewBudgetEntry.SETRANGE("Budget Name","Budget Name");
+      AnalysisViewBudgetEntry.SETRANGE("Entry No.","Entry No.");
+      AnalysisViewBudgetEntry.DELETEALL;
     END;
 
     BEGIN

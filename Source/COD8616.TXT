@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=04.08.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW110.00.00.17972;
   }
   PROPERTIES
   {
@@ -716,6 +716,11 @@
         UNTIL Field.NEXT = 0;
     END;
 
+    LOCAL PROCEDURE CheckTable@22(TableID@1000 : Integer) : Boolean;
+    BEGIN
+      EXIT(IsNormalTable(TableID) AND TableIsInAllowedRange(TableID) AND NOT TableIsExtension(TableID));
+    END;
+
     LOCAL PROCEDURE InsertDimTables@12(VAR TempInt@1000 : Record 2000000026;IncludeLicensedTablesOnly@1001 : Boolean);
     BEGIN
       InsertTempInt(TempInt,DATABASE::Dimension,IncludeLicensedTablesOnly);
@@ -772,6 +777,37 @@
         (ConfigValidateMgt.GetRelationTableID(TableID,FieldID) = DATABASE::"Dimension Value"));
     END;
 
+    LOCAL PROCEDURE TableIsInAllowedRange@7(TableID@1000 : Integer) : Boolean;
+    BEGIN
+      IF (TableID <= 99000999) OR (TableID IN [2000000004,2000000005]) THEN // This condition duplicates table relation of ConfigLine."Table ID" field to prevent runtime errors
+        EXIT(TRUE);
+      EXIT(FALSE);
+    END;
+
+    LOCAL PROCEDURE IsNormalTable@1(TableID@1000 : Integer) : Boolean;
+    VAR
+      TableMetadata@1001 : Record 2000000136;
+    BEGIN
+      IF TableMetadata.GET(TableID) THEN
+        EXIT(TableMetadata.TableType = TableMetadata.TableType::Normal);
+    END;
+
+    LOCAL PROCEDURE TableIsExtension@19(TableID@1000 : Integer) : Boolean;
+    VAR
+      NAVAppObjectMetadata@1001 : Record 2000000150;
+      Object@1002 : Record 2000000001;
+    BEGIN
+      NAVAppObjectMetadata.SETRANGE("Object Type",NAVAppObjectMetadata."Object Type"::Table);
+      NAVAppObjectMetadata.SETRANGE("Object ID",TableID);
+
+      IF NAVAppObjectMetadata.ISEMPTY THEN
+        EXIT(FALSE);
+
+      Object.SETRANGE(Type,Object.Type::Table);
+      Object.SETRANGE(ID,TableID);
+      EXIT(Object.ISEMPTY);
+    END;
+
     PROCEDURE IsSystemTable@15(TableID@1000 : Integer) : Boolean;
     BEGIN
       IF (TableID > 2000000000) AND NOT (TableID IN [DATABASE::"Permission Set",DATABASE::Permission]) THEN
@@ -824,7 +860,7 @@
       IF ConfigLine.FINDSET THEN
         REPEAT
           ConfigLine.CheckBlocked;
-          IF (ConfigLine."Table ID" > 0) AND (ConfigLine.Status <= ConfigLine.Status::"In Progress") THEN
+          IF (ConfigLine."Table ID" > 0) AND (ConfigLine.Status <= ConfigLine.Status::Completed) THEN
             Filter += FORMAT(ConfigLine."Table ID") + '|';
           AddDimTables := AddDimTables OR ConfigLine."Dimensions as Columns";
         UNTIL ConfigLine.NEXT = 0;
@@ -845,17 +881,19 @@
     VAR
       ConfigLine@1003 : Record 8622;
     BEGIN
-      TempInt.Number := TableId;
+      IF CheckTable(TableId) THEN BEGIN
+        TempInt.Number := TableId;
 
-      ConfigLine.INIT;
-      ConfigLine."Line Type" := ConfigLine."Line Type"::Table;
-      ConfigLine."Table ID" := TableId;
-      IF IncludeLicensedTablesOnly THEN BEGIN
-        ConfigLine.CALCFIELDS("Licensed Table");
-        IF ConfigLine."Licensed Table" THEN
+        ConfigLine.INIT;
+        ConfigLine."Line Type" := ConfigLine."Line Type"::Table;
+        ConfigLine."Table ID" := TableId;
+        IF IncludeLicensedTablesOnly THEN BEGIN
+          ConfigLine.CALCFIELDS("Licensed Table");
+          IF ConfigLine."Licensed Table" THEN
+            IF TempInt.INSERT THEN;
+        END ELSE
           IF TempInt.INSERT THEN;
-      END ELSE
-        IF TempInt.INSERT THEN;
+      END;
     END;
 
     PROCEDURE DimensionFieldID@20() : Integer;

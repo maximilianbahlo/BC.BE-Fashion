@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=30.06.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW110.00.00.17501;
   }
   PROPERTIES
   {
@@ -58,8 +58,8 @@
                 Editable=FALSE }
 
     { 19  ;2   ;Field     ;
-                CaptionML=[DEU=Nein;
-                           ENU=No];
+                CaptionML=[DEU=Nr.;
+                           ENU=No.];
                 ToolTipML=[DEU=Legt die Nummer des Datensatzes fest, auf die sich die Zahlungstoleranzwarnung bezieht.;
                            ENU=Specifies the number of the record that the payment tolerance warning refers to.];
                 ApplicationArea=#Basic,#Suite;

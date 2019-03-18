@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=30.06.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW110.00.00.17501;
   }
   PROPERTIES
   {
@@ -770,7 +770,7 @@
       END;
     END;
 
-    PROCEDURE AddComment@3(VAR FieldRef@1006 : FieldRef) RowComment : Text[1024];
+    PROCEDURE AddComment@3(VAR FieldRef@1006 : FieldRef) RowComment : Text;
     VAR
       FieldBuffer@1000 : ARRAY [250] OF Text[250];
       Text10@1004 : Text[1];
@@ -839,10 +839,11 @@
       LookupObject(Object.Type::Page,ObjectID);
     END;
 
-    PROCEDURE TransferRecordDefaultValues@101(DataTemplateCode@1001 : Code[10];VAR RecRef@1004 : RecordRef);
+    PROCEDURE TransferRecordDefaultValues@101(DataTemplateCode@1001 : Code[10];VAR RecRef@1004 : RecordRef;CurFieldNo@1007 : Integer;CurDefaultValue@1002 : Text);
     VAR
       ConfigTemplateLine@1005 : Record 8619;
       FieldRef@1003 : FieldRef;
+      DefaultValue@1006 : Text;
     BEGIN
       WITH ConfigTemplateLine DO BEGIN
         SETRANGE("Data Template Code",DataTemplateCode);
@@ -851,7 +852,11 @@
         IF FINDSET THEN
           REPEAT
             FieldRef := RecRef.FIELD("Field ID");
-            ValidateFieldValue(RecRef,FieldRef,"Default Value",TRUE,"Language ID");
+            IF "Field ID" = CurFieldNo THEN
+              DefaultValue := CurDefaultValue
+            ELSE
+              DefaultValue := "Default Value";
+            ValidateFieldValue(RecRef,FieldRef,DefaultValue,TRUE,"Language ID");
           UNTIL NEXT = 0;
       END;
     END;

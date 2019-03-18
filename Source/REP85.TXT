@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=15.09.15;
+    Date=24.08.17;
     Time=12:00:00;
-    Version List=NAVW19.00;
+    Version List=NAVW110.00.00.18197;
   }
   PROPERTIES
   {
@@ -89,7 +89,7 @@
 
       { 7   ;2   ;Field     ;
                   Name=Copy;
-                  CaptionML=[DEU=Kopie;
+                  CaptionML=[DEU=Kopieren;
                              ENU=Copy];
                   OptionCaptionML=[DEU=Alle Felder,Ausgewählte Felder;
                                    ENU=All fields,Selected fields];

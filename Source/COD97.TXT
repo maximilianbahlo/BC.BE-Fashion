@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=23.01.17;
+    Date=24.08.17;
     Time=12:00:00;
-    Version List=NAVW110.00.00.15052;
+    Version List=NAVW110.00.00.18197;
   }
   PROPERTIES
   {
@@ -25,48 +25,11 @@
 
             PurchSetup.GET;
 
-            PurchOrderHeader := Rec;
-            PurchOrderHeader."Document Type" := PurchOrderHeader."Document Type"::Order;
-            PurchOrderHeader."No. Printed" := 0;
-            PurchOrderHeader.Status := PurchOrderHeader.Status::Open;
-            PurchOrderHeader."No." := '';
-
-            PurchOrderLine.LOCKTABLE;
-            PurchOrderHeader.INSERT(TRUE);
-
-            IF "Order Date" = 0D THEN
-              PurchOrderHeader."Order Date" := WORKDATE
-            ELSE
-              PurchOrderHeader."Order Date" := "Order Date";
-            IF "Posting Date" <> 0D THEN
-              PurchOrderHeader."Posting Date" := "Posting Date";
-            PurchOrderHeader."Document Date" := "Document Date";
-            PurchOrderHeader."Expected Receipt Date" := "Expected Receipt Date";
-            PurchOrderHeader."Shortcut Dimension 1 Code" := "Shortcut Dimension 1 Code";
-            PurchOrderHeader."Shortcut Dimension 2 Code" := "Shortcut Dimension 2 Code";
-            PurchOrderHeader."Dimension Set ID" := "Dimension Set ID";
-            PurchOrderHeader."Inbound Whse. Handling Time" := "Inbound Whse. Handling Time";
-            PurchOrderHeader."Location Code" := "Location Code";
-            PurchOrderHeader."Ship-to Name" := "Ship-to Name";
-            PurchOrderHeader."Ship-to Name 2" := "Ship-to Name 2";
-            PurchOrderHeader."Ship-to Address" := "Ship-to Address";
-            PurchOrderHeader."Ship-to Address 2" := "Ship-to Address 2";
-            PurchOrderHeader."Ship-to City" := "Ship-to City";
-            PurchOrderHeader."Ship-to Post Code" := "Ship-to Post Code";
-            PurchOrderHeader."Ship-to County" := "Ship-to County";
-            PurchOrderHeader."Ship-to Country/Region Code" := "Ship-to Country/Region Code";
-            PurchOrderHeader."Ship-to Contact" := "Ship-to Contact";
-
-            PurchOrderHeader."Prepayment %" := Vend."Prepayment %";
-            IF PurchOrderHeader."Posting Date" = 0D THEN
-              PurchOrderHeader."Posting Date" := WORKDATE;
-
-            PurchOrderHeader.MODIFY;
+            CreatePurchHeader(Rec,Vend."Prepayment %");
 
             PurchBlanketOrderLine.RESET;
             PurchBlanketOrderLine.SETRANGE("Document Type","Document Type");
             PurchBlanketOrderLine.SETRANGE("Document No.","No.");
-
             IF PurchBlanketOrderLine.FINDSET THEN
               REPEAT
                 IF (PurchBlanketOrderLine.Type = PurchBlanketOrderLine.Type::" ") OR
@@ -180,6 +143,35 @@
       PurchCalcDiscByType@1011 : Codeunit 66;
       QuantityOnOrders@1012 : Decimal;
       Text002@1002 : TextConst 'DEU=Es gibt nichts zu erstellen.;ENU=There is nothing to create.';
+
+    LOCAL PROCEDURE CreatePurchHeader@5(PurchHeader@1000 : Record 38;PrepmtPercent@1001 : Decimal);
+    BEGIN
+      WITH PurchHeader DO BEGIN
+        PurchOrderHeader := PurchHeader;
+        PurchOrderHeader."Document Type" := PurchOrderHeader."Document Type"::Order;
+        PurchOrderHeader."No. Printed" := 0;
+        PurchOrderHeader.Status := PurchOrderHeader.Status::Open;
+        PurchOrderHeader."No." := '';
+
+        PurchOrderLine.LOCKTABLE;
+        PurchOrderHeader.INSERT(TRUE);
+
+        IF "Order Date" = 0D THEN
+          PurchOrderHeader."Order Date" := WORKDATE
+        ELSE
+          PurchOrderHeader."Order Date" := "Order Date";
+        IF "Posting Date" <> 0D THEN
+          PurchOrderHeader."Posting Date" := "Posting Date";
+        IF PurchOrderHeader."Posting Date" = 0D THEN
+          PurchOrderHeader."Posting Date" := WORKDATE;
+
+        PurchOrderHeader.InitFromPurchHeader(PurchHeader);
+        PurchOrderHeader.VALIDATE("Posting Date");
+
+        PurchOrderHeader."Prepayment %" := PrepmtPercent;
+        PurchOrderHeader.MODIFY;
+      END;
+    END;
 
     LOCAL PROCEDURE ResetQuantityFields@1(VAR TempPurchLine@1000 : Record 39);
     BEGIN

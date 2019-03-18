@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=30.03.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW110.00.00.16177;
   }
   PROPERTIES
   {
@@ -654,6 +654,95 @@
           EXIT("Entry No." + 1);
 
         EXIT(1);
+      END;
+    END;
+
+    PROCEDURE ReverseCnsmServLedgEntries@13(ServShptLine@1000 : Record 5991);
+    VAR
+      ServLine@1001 : Record 5902;
+      ServLedgEntry@1007 : Record 5907;
+      TempNewServLedgEntry@1008 : TEMPORARY Record 5907;
+    BEGIN
+      ServLedgEntry.LOCKTABLE;
+      ServLedgEntry.RESET;
+      ServLine.GET(ServLine."Document Type"::Order,ServShptLine."Order No.",ServShptLine."Order Line No.");
+      ServLedgEntry.SETCURRENTKEY("Entry Type","Document Type","Document No.","Document Line No.");
+      ServLedgEntry.SETFILTER("Entry Type",'%1|%2',ServLedgEntry."Entry Type"::Consume,ServLedgEntry."Entry Type"::Usage);
+      ServLedgEntry.SETRANGE("Document Type",ServLedgEntry."Document Type"::Shipment);
+      ServLedgEntry.SETRANGE("Document No.",ServShptLine."Document No.");
+      ServLedgEntry.SETRANGE("Document Line No.",ServShptLine."Line No.");
+      IF ServLedgEntry.FIND('-') THEN BEGIN
+        REPEAT
+          TempNewServLedgEntry.COPY(ServLedgEntry);
+          InvertServLedgEntry(TempNewServLedgEntry);
+          TempNewServLedgEntry."Entry No." := NextServLedgerEntryNo;
+          TempNewServLedgEntry.INSERT;
+          NextServLedgerEntryNo += 1;
+        UNTIL ServLedgEntry.NEXT = 0;
+
+        WITH TempNewServLedgEntry DO BEGIN
+          RESET;
+          IF FINDSET THEN
+            REPEAT
+              ServLedgEntry.INIT;
+              ServLedgEntry.COPY(TempNewServLedgEntry);
+              ServLedgEntry.INSERT;
+            UNTIL NEXT = 0;
+          DELETEALL;
+        END;
+      END;
+    END;
+
+    PROCEDURE ReverseServLedgEntry@20(VAR ServShptLine@1000 : Record 5991);
+    VAR
+      ServLedgEntry@1007 : Record 5907;
+      NewServLedgEntry@1008 : Record 5907;
+    BEGIN
+      ServLedgEntry.LOCKTABLE;
+      IF ServLedgEntry.GET(ServShptLine."Appl.-to Service Entry") THEN BEGIN
+        NewServLedgEntry := ServLedgEntry;
+        NewServLedgEntry."Entry No." := NextServLedgerEntryNo;
+        InvertServLedgEntry(NewServLedgEntry);
+        NewServLedgEntry.INSERT;
+        NextServLedgerEntryNo += 1;
+      END;
+    END;
+
+    LOCAL PROCEDURE InvertServLedgEntry@28(VAR ServLedgEntry@1000 : Record 5907);
+    BEGIN
+      WITH ServLedgEntry DO BEGIN
+        Amount := -Amount;
+        "Amount (LCY)" := -"Amount (LCY)";
+        "Cost Amount" := -"Cost Amount";
+        "Contract Disc. Amount" := -"Contract Disc. Amount";
+        "Discount Amount" := -"Discount Amount";
+        "Charged Qty." := -"Charged Qty.";
+        Quantity := -Quantity;
+      END;
+    END;
+
+    PROCEDURE ReverseWarrantyEntry@27(VAR ServShptLine@1000 : Record 5991);
+    VAR
+      WarrantyLedgEntry@1007 : Record 5908;
+      NewWarrantyLedgEntry@1008 : Record 5908;
+    BEGIN
+      WarrantyLedgEntry.LOCKTABLE;
+      IF WarrantyLedgEntry.GET(ServShptLine."Appl.-to Warranty Entry") THEN BEGIN
+        WarrantyLedgEntry.Open := FALSE;
+        WarrantyLedgEntry.MODIFY;
+        NewWarrantyLedgEntry := WarrantyLedgEntry;
+        NewWarrantyLedgEntry."Entry No." := NextWarrantyLedgerEntryNo;
+        InvertWarrantyLedgEntry(NewWarrantyLedgEntry);
+        NewWarrantyLedgEntry.INSERT;
+        NextWarrantyLedgerEntryNo += 1;
+      END;
+    END;
+
+    LOCAL PROCEDURE InvertWarrantyLedgEntry@26(VAR WarrantyLedgEntry@1000 : Record 5908);
+    BEGIN
+      WITH WarrantyLedgEntry DO BEGIN
+        Amount := -Amount;
+        Quantity := -Quantity;
       END;
     END;
 

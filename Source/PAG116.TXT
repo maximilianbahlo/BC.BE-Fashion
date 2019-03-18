@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=23.02.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW110.00.00.15601;
   }
   PROPERTIES
   {
@@ -28,7 +28,7 @@
                                  ENU=&Register];
                       Image=Register }
       { 11      ;2   ;Action    ;
-                      CaptionML=[DEU=Finanzbuchhaltung;
+                      CaptionML=[DEU=Sachposten;
                                  ENU=General Ledger];
                       ToolTipML=[DEU=Zeigen Sie die Sachposten an, die zum aktuellen Journalposten geführt haben.;
                                  ENU=View the general ledger entries that resulted in the current register entry.];

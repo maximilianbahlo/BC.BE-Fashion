@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=04.08.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW110.00.00.17972;
   }
   PROPERTIES
   {
@@ -123,6 +123,9 @@
     { 22  ;   ;Overdue CF Dates to Work Date;Boolean;
                                                    CaptionML=[DEU=Überfällige CF-Daten am Arbeitsdatum;
                                                               ENU=Overdue CF Dates to Work Date] }
+    { 23  ;   ;Default G/L Budget Name;Code10     ;TableRelation="G/L Budget Name";
+                                                   CaptionML=[DEU=Standard-Finanzbudgetname;
+                                                              ENU=Default G/L Budget Name] }
   }
   KEYS
   {

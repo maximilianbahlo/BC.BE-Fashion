@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=30.10.16;
+    Date=30.06.17;
     Time=12:00:00;
-    Version List=NAVW110.00,NAVDACH10.00,FN7.00;
+    Version List=NAVW110.00.00.17501,NAVDACH10.00.00.17501;
   }
   PROPERTIES
   {
@@ -261,16 +261,6 @@
                       Image=Text;
                       OnAction=BEGIN
                                  InsertExtendedText(TRUE);
-                               END;
-                                }
-      { 5079201 ;2   ;Action    ;
-                      ShortCutKey=Alt+F7;
-                      CaptionML=[DEU=Matri&xerfassung;
-                                 ENU=Matri&x Input];
-                      Description=FN;
-                      Image=CalculateLines;
-                      OnAction=BEGIN
-                                 MatrixOpenPrefacing_FN(Rec);  // Fashion
                                END;
                                 }
     }
@@ -543,6 +533,7 @@
                 SourceExpr=TotalSalesLine."Inv. Discount Amount";
                 AutoFormatType=1;
                 AutoFormatExpr=TotalSalesHeader."Currency Code";
+                CaptionClass=DocumentTotals.GetInvoiceDiscAmountWithVATAndCurrencyCaption(FIELDCAPTION("Inv. Discount Amount"),TotalSalesHeader."Currency Code");
                 Editable=InvDiscAmountEditable;
                 Style=Subordinate;
                 StyleExpr=RefreshMessageEnabled;
@@ -848,9 +839,6 @@
     END;
 
     BEGIN
-    {
-      Fashion
-    }
     END.
   }
 }

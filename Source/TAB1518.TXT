@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=04.08.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW110.00.00.17972;
   }
   PROPERTIES
   {
@@ -198,11 +198,7 @@
     VAR
       RecordRef@1007 : RecordRef;
       RecordRefPassed@1006 : RecordRef;
-      PrimaryKeyRef@1005 : KeyRef;
-      FieldRef@1002 : FieldRef;
-      FieldRefPassed@1001 : FieldRef;
-      FieldIndex@1004 : Integer;
-      MatchFound@1003 : Boolean;
+      Filters@1001 : Text;
     BEGIN
       IF NOT IsEnabled(NotificationId) THEN
         EXIT(FALSE);
@@ -211,26 +207,17 @@
         EXIT(TRUE);
 
       RecordRefPassed.GETTABLE(Record);
+      RecordRefPassed.FILTERGROUP(2);
+      RecordRefPassed.SETRECFILTER;
+      RecordRefPassed.FILTERGROUP(0);
 
-      GetFilteredRecord(RecordRef,GetFiltersAsText);
-
-      IF RecordRef.NUMBER <> RecordRefPassed.NUMBER THEN
+      Filters := GetFiltersAsText;
+      IF Filters = '' THEN
         EXIT(TRUE);
 
-      PrimaryKeyRef := RecordRef.KEYINDEX(1);
-      IF RecordRef.FINDSET(FALSE,FALSE) THEN
-        REPEAT
-          MatchFound := TRUE;
-          FieldIndex := 1;
-          WHILE MatchFound AND (FieldIndex <= PrimaryKeyRef.FIELDCOUNT) DO BEGIN
-            FieldRef := RecordRef.FIELDINDEX(FieldIndex);
-            FieldRefPassed := RecordRefPassed.FIELDINDEX(FieldIndex);
-            MatchFound := MatchFound AND (FieldRef.VALUE = FieldRefPassed.VALUE);
-            FieldIndex += 1;
-          END;
-        UNTIL MatchFound OR (RecordRef.NEXT = 0);
-
-      EXIT(MatchFound);
+      GetFilteredRecord(RecordRef,Filters);
+      RecordRefPassed.SETVIEW(RecordRef.GETVIEW);
+      EXIT(NOT RecordRefPassed.ISEMPTY);
     END;
 
     PROCEDURE IsEnabled@14(NotificationId@1000 : GUID) : Boolean;

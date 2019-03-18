@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=28.04.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW110.00.00.16585;
   }
   PROPERTIES
   {
@@ -386,21 +386,32 @@
     BEGIN
       CustLedgerEntry.SETRANGE("Document No.",SalesInvoiceHeader."No.");
       CustLedgerEntry.SETRANGE("Document Type",CustLedgerEntry."Document Type"::Invoice);
-      IF NOT CustLedgerEntry.FINDFIRST THEN
-        EXIT;
-      CustLedgerEntry.CALCFIELDS("Remaining Amount",Amount);
-      IF CustLedgerEntry."Remaining Amount" = 0 THEN BEGIN
-        CRMInvoice.StateCode := CRMInvoice.StateCode::Paid;
-        CRMInvoice.StatusCode := CRMInvoice.StatusCode::Complete;
-      END ELSE
-        IF CustLedgerEntry."Remaining Amount" <> CustLedgerEntry.Amount THEN BEGIN
-          CRMInvoice.StateCode := CRMInvoice.StateCode::Active;
-          CRMInvoice.StatusCode := CRMInvoice.StatusCode::Partial;
-        END ELSE BEGIN
-          CRMInvoice.StateCode := CRMInvoice.StateCode::Active;
-          CRMInvoice.StatusCode := CRMInvoice.StatusCode::Billed;
+      IF CustLedgerEntry.FINDFIRST THEN
+        UpdateCRMInvoiceStatusFromEntry(CRMInvoice,CustLedgerEntry);
+    END;
+
+    PROCEDURE UpdateCRMInvoiceStatusFromEntry@52(VAR CRMInvoice@1001 : Record 5355;CustLedgerEntry@1000 : Record 21);
+    BEGIN
+      WITH CRMInvoice DO BEGIN
+        IF StateCode <> StateCode::Active THEN BEGIN
+          StateCode := StateCode::Active;
+          StatusCode := StatusCode::Billed;
+          MODIFY; // Invoice should be Active to be updated
         END;
-      CRMInvoice.MODIFY;
+        CustLedgerEntry.CALCFIELDS("Remaining Amount",Amount);
+        IF CustLedgerEntry."Remaining Amount" = 0 THEN BEGIN
+          StateCode := StateCode::Paid;
+          StatusCode := StatusCode::Complete;
+        END ELSE
+          IF CustLedgerEntry."Remaining Amount" <> CustLedgerEntry.Amount THEN BEGIN
+            StateCode := StateCode::Paid;
+            StatusCode := StatusCode::Partial;
+          END ELSE BEGIN
+            StateCode := StateCode::Active;
+            StatusCode := StatusCode::Billed;
+          END;
+        MODIFY;
+      END;
     END;
 
     PROCEDURE UpdateCRMProductPriceIfNegative@6(VAR CRMProduct@1001 : Record 5348) : Boolean;

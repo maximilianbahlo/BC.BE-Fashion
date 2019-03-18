@@ -2,23 +2,36 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=24.08.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW110.00.00.18197;
   }
   PROPERTIES
   {
     OnInsert=BEGIN
                IF "Resource No." <> '' THEN BEGIN
                  Resource.GET("Resource No.");
+                 Resource.TESTFIELD(Blocked,FALSE);
                  IF Resource."Time Sheet Owner User ID" <> '' THEN
                    AddToMyTimeSheets(Resource."Time Sheet Owner User ID");
+               END;
+             END;
+
+    OnModify=BEGIN
+               IF "Resource No." <> '' THEN BEGIN
+                 Resource.GET("Resource No.");
+                 Resource.TESTFIELD(Blocked,FALSE);
                END;
              END;
 
     OnDelete=VAR
                TimeSheetCommentLine@1000 : Record 953;
              BEGIN
+               IF "Resource No." <> '' THEN BEGIN
+                 Resource.GET("Resource No.");
+                 Resource.TESTFIELD(Blocked,FALSE);
+               END;
+
                TimeSheetLine.SETRANGE("Time Sheet No.","No.");
                TimeSheetLine.DELETEALL(TRUE);
 
@@ -27,6 +40,13 @@
                TimeSheetCommentLine.DELETEALL;
 
                RemoveFromMyTimeSheets;
+             END;
+
+    OnRename=BEGIN
+               IF "Resource No." <> '' THEN BEGIN
+                 Resource.GET("Resource No.");
+                 Resource.TESTFIELD(Blocked,FALSE);
+               END;
              END;
 
     CaptionML=[DEU=Arbeitszeittabellenkopf;
@@ -45,6 +65,7 @@
                                                                 ResourcesSetup.GET;
                                                                 IF "Resource No." <> '' THEN BEGIN
                                                                   Resource.GET("Resource No.");
+                                                                  Resource.TESTFIELD(Blocked,FALSE);
                                                                   Resource.TESTFIELD("Time Sheet Owner User ID");
                                                                   Resource.TESTFIELD("Time Sheet Approver User ID");
                                                                   "Owner User ID" := Resource."Time Sheet Owner User ID";

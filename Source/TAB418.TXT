@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=30.10.16;
+    Date=25.10.16;
     Time=12:00:00;
-    Version List=NAVW110.00,FN8.02,IC;
+    Version List=NAVW110.00;
   }
   PROPERTIES
   {
@@ -61,9 +61,9 @@
                                                    Editable=No }
     { 5   ;   ;Document Type       ;Option        ;CaptionML=[DEU=Belegart;
                                                               ENU=Document Type];
-                                                   OptionCaptionML=[DEU=" ,Zahlung,Rechnung,Gutschrift,Erstattung,Auftrag,Reklamation,Geb. Lieferung,Geb. Rücklieferung";
-                                                                    ENU=" ,Payment,Invoice,Credit Memo,Refund,Order,Return Order,Posted Shipment/Receipt,Posted Return Shipment/Receipt"];
-                                                   OptionString=[ ,Payment,Invoice,Credit Memo,Refund,Order,Return Order,Posted Shipment/Receipt,Posted Return Shipment/Receipt];
+                                                   OptionCaptionML=[DEU=" ,Zahlung,Rechnung,Gutschrift,Erstattung,Auftrag,Reklamation";
+                                                                    ENU=" ,Payment,Invoice,Credit Memo,Refund,Order,Return Order"];
+                                                   OptionString=[ ,Payment,Invoice,Credit Memo,Refund,Order,Return Order];
                                                    Editable=No }
     { 6   ;   ;Document No.        ;Code20        ;CaptionML=[DEU=Belegnr.;
                                                               ENU=Document No.];
@@ -101,44 +101,12 @@
                                                               ENU=IC Partner G/L Acc. No.] }
     { 13  ;   ;Source Line No.     ;Integer       ;CaptionML=[DEU=Herkunftszeilennr.;
                                                               ENU=Source Line No.] }
-    { 5232600;;Has Error           ;Boolean       ;CaptionML=[DEU=Fehler;
-                                                              ENU=Error];
-                                                   Description=FN IC;
-                                                   Editable=No }
-    { 5232601;;Error Date          ;Date          ;CaptionML=[DEU=Fehlerdatum;
-                                                              ENU=Error Date];
-                                                   Description=FN IC;
-                                                   Editable=No }
-    { 5232602;;Error Time          ;Time          ;CaptionML=[DEU=Fehlerzeit;
-                                                              ENU=Error Time];
-                                                   Description=FN IC;
-                                                   Editable=No }
-    { 5232603;;Whse. Receipt No.   ;Code20        ;TableRelation="Warehouse Receipt Header";
-                                                   CaptionML=[DEU=Wareneingangsbelegnr.;
-                                                              ENU=Whse. Receipt No.];
-                                                   Description=FN IC }
-    { 5232604;;Delete Sales Order No.;Code20      ;CaptionML=[DEU=Lösche Verkaufsauftragsnr.;
-                                                              ENU=Delete Sales Order No.];
-                                                   Description=FN IC }
-    { 5232605;;Undo Return Shipment No.;Code20    ;CaptionML=[DEU=Storniere Rücklieferungsnr.;
-                                                              ENU=Undo Return Shipment No.];
-                                                   Description=FN IC }
-    { 5232606;;Park                ;Boolean       ;CaptionML=[DEU=Parken;
-                                                              ENU=Park];
-                                                   Description=FN IC;
-                                                   Editable=No }
-    { 5232607;;Delete Purch. Order No.;Code20     ;CaptionML=[DEU=Lösche Einkaufsbestellungsnr.;
-                                                              ENU=Delete Purch. Order No.];
-                                                   Description=FN IC }
   }
   KEYS
   {
     {    ;Transaction No.,IC Partner Code,Transaction Source,Document Type;
                                                    Clustered=Yes }
     {    ;IC Partner Code                          }
-    {    ;Document No.,Document Type,IC Partner Code;
-                                                   KeyGroups=IC }
-    {    ;Whse. Receipt No.                       ;KeyGroups=IC }
   }
   FIELDGROUPS
   {
@@ -235,13 +203,6 @@
     END;
 
     BEGIN
-    {
-      Fashion Keys:  Document No.,Document Type,IC Partner Code  => IC
-                     Whse. Receipt No.  => IC
-      Fashion IC
-
-      BEDAV HW 27.10.15 ID(343) Anp. FN Felder Editable = No 5232600..5232602, 5232606
-    }
     END.
   }
 }

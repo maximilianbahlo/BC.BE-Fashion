@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=30.03.17;
     Time=12:00:00;
-    Version List=NAVW110.00,NAVDACH10.00;
+    Version List=NAVW110.00.00.16177,NAVDACH10.00.00.16177;
   }
   PROPERTIES
   {
@@ -40,7 +40,6 @@
                        StyleTxt := GetOverdueDateInteractions(OverdueWarningText);
                        ShowShortcutDimCode(ShortcutDimCode);
                        HasPmtFileErr := HasPaymentFileErrors;
-                       SetControlAppearance;
                      END;
 
     OnNewRecord=BEGIN
@@ -64,6 +63,7 @@
                            WorkflowEventHandling@1001 : Codeunit 1520;
                            WorkflowManagement@1002 : Codeunit 1501;
                          BEGIN
+                           SetControlAppearance;
                            StyleTxt := GetOverdueDateInteractions(OverdueWarningText);
                            GenJnlManagement.GetAccounts(Rec,AccName,BalAccName);
                            UpdateBalance;

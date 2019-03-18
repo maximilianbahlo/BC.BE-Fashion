@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=30.10.16;
+    Date=25.10.16;
     Time=12:00:00;
-    Version List=NAVW110.00,FN7.02;
+    Version List=NAVW110.00;
   }
   PROPERTIES
   {
@@ -240,15 +240,9 @@
           IF Selection = 1 THEN BEGIN
             REPEAT
               IF NOT ItemChargeAssgntPurch2.PurchLineInvoiced THEN BEGIN
-                // Fashion...
-                ItemChargeAssgntPurch2.VALIDATE("Qty. to Assign",0);
-                ItemChargeAssgntPurch2.MODIFY;
-                IF CheckAssignQty(ItemChargeAssgntPurch2) <> 0 THEN BEGIN
-                // ...Fashion
-                  TempItemChargeAssgntPurch.INIT;
-                  TempItemChargeAssgntPurch := ItemChargeAssgntPurch2;
-                  TempItemChargeAssgntPurch.INSERT;
-                END;  // Fashion
+                TempItemChargeAssgntPurch.INIT;
+                TempItemChargeAssgntPurch := ItemChargeAssgntPurch2;
+                TempItemChargeAssgntPurch.INSERT;
               END;
             UNTIL ItemChargeAssgntPurch2.NEXT = 0;
 
@@ -276,86 +270,81 @@
               IF NOT ItemChargeAssgntPurch2.PurchLineInvoiced THEN BEGIN
                 TempItemChargeAssgntPurch.INIT;
                 TempItemChargeAssgntPurch := ItemChargeAssgntPurch2;
-                // Fashion...
-                TempItemChargeAssgntPurch."Applies-to Doc. Line Amount" := 0;
-                IF CheckAssignQty(ItemChargeAssgntPurch2) <> 0 THEN BEGIN
-                // ...Fashion
-                  CASE ItemChargeAssgntPurch2."Applies-to Doc. Type" OF
-                    ItemChargeAssgntPurch2."Applies-to Doc. Type"::Quote,
-                    ItemChargeAssgntPurch2."Applies-to Doc. Type"::Order,
-                    ItemChargeAssgntPurch2."Applies-to Doc. Type"::Invoice,
-                    ItemChargeAssgntPurch2."Applies-to Doc. Type"::"Return Order",
-                    ItemChargeAssgntPurch2."Applies-to Doc. Type"::"Credit Memo":
-                      BEGIN
-                        PurchLine.GET(
-                          ItemChargeAssgntPurch2."Applies-to Doc. Type",
-                          ItemChargeAssgntPurch2."Applies-to Doc. No.",
-                          ItemChargeAssgntPurch2."Applies-to Doc. Line No.");
+                CASE ItemChargeAssgntPurch2."Applies-to Doc. Type" OF
+                  ItemChargeAssgntPurch2."Applies-to Doc. Type"::Quote,
+                  ItemChargeAssgntPurch2."Applies-to Doc. Type"::Order,
+                  ItemChargeAssgntPurch2."Applies-to Doc. Type"::Invoice,
+                  ItemChargeAssgntPurch2."Applies-to Doc. Type"::"Return Order",
+                  ItemChargeAssgntPurch2."Applies-to Doc. Type"::"Credit Memo":
+                    BEGIN
+                      PurchLine.GET(
+                        ItemChargeAssgntPurch2."Applies-to Doc. Type",
+                        ItemChargeAssgntPurch2."Applies-to Doc. No.",
+                        ItemChargeAssgntPurch2."Applies-to Doc. Line No.");
+                      TempItemChargeAssgntPurch."Applies-to Doc. Line Amount" :=
+                        ABS(PurchLine."Line Amount");
+                    END;
+                  ItemChargeAssgntPurch2."Applies-to Doc. Type"::Receipt:
+                    BEGIN
+                      PurchRcptLine.GET(
+                        ItemChargeAssgntPurch2."Applies-to Doc. No.",
+                        ItemChargeAssgntPurch2."Applies-to Doc. Line No.");
+                      CurrencyCode := PurchRcptLine.GetCurrencyCodeFromHeader;
+                      IF CurrencyCode = PurchHeader."Currency Code" THEN
                         TempItemChargeAssgntPurch."Applies-to Doc. Line Amount" :=
-                          ABS(PurchLine."Line Amount");
-                      END;
-                    ItemChargeAssgntPurch2."Applies-to Doc. Type"::Receipt:
-                      BEGIN
-                        PurchRcptLine.GET(
-                          ItemChargeAssgntPurch2."Applies-to Doc. No.",
-                          ItemChargeAssgntPurch2."Applies-to Doc. Line No.");
-                        CurrencyCode := PurchRcptLine.GetCurrencyCodeFromHeader;
-                        IF CurrencyCode = PurchHeader."Currency Code" THEN
-                          TempItemChargeAssgntPurch."Applies-to Doc. Line Amount" :=
-                            ABS(PurchRcptLine."Item Charge Base Amount")
-                        ELSE
-                          TempItemChargeAssgntPurch."Applies-to Doc. Line Amount" :=
-                            CurrExchRate.ExchangeAmtFCYToFCY(
-                              PurchHeader."Posting Date",CurrencyCode,PurchHeader."Currency Code",
-                              ABS(PurchRcptLine."Item Charge Base Amount"));
-                      END;
-                    ItemChargeAssgntPurch2."Applies-to Doc. Type"::"Return Shipment":
-                      BEGIN
-                        ReturnShptLine.GET(
-                          ItemChargeAssgntPurch2."Applies-to Doc. No.",
-                          ItemChargeAssgntPurch2."Applies-to Doc. Line No.");
-                        CurrencyCode := ReturnShptLine.GetCurrencyCode;
-                        IF CurrencyCode = PurchHeader."Currency Code" THEN
-                          TempItemChargeAssgntPurch."Applies-to Doc. Line Amount" :=
-                            ABS(ReturnShptLine."Item Charge Base Amount")
-                        ELSE
-                          TempItemChargeAssgntPurch."Applies-to Doc. Line Amount" :=
-                            CurrExchRate.ExchangeAmtFCYToFCY(
-                              PurchHeader."Posting Date",CurrencyCode,PurchHeader."Currency Code",
-                              ABS(ReturnShptLine."Item Charge Base Amount"));
-                      END;
-                    ItemChargeAssgntPurch2."Applies-to Doc. Type"::"Sales Shipment":
-                      BEGIN
-                        SalesShptLine.GET(
-                          ItemChargeAssgntPurch2."Applies-to Doc. No.",
-                          ItemChargeAssgntPurch2."Applies-to Doc. Line No.");
-                        CurrencyCode := SalesShptLine.GetCurrencyCode;
-                        IF CurrencyCode = PurchHeader."Currency Code" THEN
-                          TempItemChargeAssgntPurch."Applies-to Doc. Line Amount" :=
-                            ABS(SalesShptLine."Item Charge Base Amount")
-                        ELSE
-                          TempItemChargeAssgntPurch."Applies-to Doc. Line Amount" :=
-                            CurrExchRate.ExchangeAmtFCYToFCY(
-                              PurchHeader."Posting Date",CurrencyCode,PurchHeader."Currency Code",
-                              ABS(SalesShptLine."Item Charge Base Amount"));
-                      END;
-                    ItemChargeAssgntPurch2."Applies-to Doc. Type"::"Return Receipt":
-                      BEGIN
-                        ReturnRcptLine.GET(
-                          ItemChargeAssgntPurch2."Applies-to Doc. No.",
-                          ItemChargeAssgntPurch2."Applies-to Doc. Line No.");
-                        CurrencyCode := ReturnRcptLine.GetCurrencyCode;
-                        IF CurrencyCode = PurchHeader."Currency Code" THEN
-                          TempItemChargeAssgntPurch."Applies-to Doc. Line Amount" :=
-                            ABS(ReturnRcptLine."Item Charge Base Amount")
-                        ELSE
-                          TempItemChargeAssgntPurch."Applies-to Doc. Line Amount" :=
-                            CurrExchRate.ExchangeAmtFCYToFCY(
-                              PurchHeader."Posting Date",CurrencyCode,PurchHeader."Currency Code",
-                              ABS(ReturnRcptLine."Item Charge Base Amount"));
-                      END;
-                  END;
-                END;      // BEDAV MTH 24.04.13
+                          ABS(PurchRcptLine."Item Charge Base Amount")
+                      ELSE
+                        TempItemChargeAssgntPurch."Applies-to Doc. Line Amount" :=
+                          CurrExchRate.ExchangeAmtFCYToFCY(
+                            PurchHeader."Posting Date",CurrencyCode,PurchHeader."Currency Code",
+                            ABS(PurchRcptLine."Item Charge Base Amount"));
+                    END;
+                  ItemChargeAssgntPurch2."Applies-to Doc. Type"::"Return Shipment":
+                    BEGIN
+                      ReturnShptLine.GET(
+                        ItemChargeAssgntPurch2."Applies-to Doc. No.",
+                        ItemChargeAssgntPurch2."Applies-to Doc. Line No.");
+                      CurrencyCode := ReturnShptLine.GetCurrencyCode;
+                      IF CurrencyCode = PurchHeader."Currency Code" THEN
+                        TempItemChargeAssgntPurch."Applies-to Doc. Line Amount" :=
+                          ABS(ReturnShptLine."Item Charge Base Amount")
+                      ELSE
+                        TempItemChargeAssgntPurch."Applies-to Doc. Line Amount" :=
+                          CurrExchRate.ExchangeAmtFCYToFCY(
+                            PurchHeader."Posting Date",CurrencyCode,PurchHeader."Currency Code",
+                            ABS(ReturnShptLine."Item Charge Base Amount"));
+                    END;
+                  ItemChargeAssgntPurch2."Applies-to Doc. Type"::"Sales Shipment":
+                    BEGIN
+                      SalesShptLine.GET(
+                        ItemChargeAssgntPurch2."Applies-to Doc. No.",
+                        ItemChargeAssgntPurch2."Applies-to Doc. Line No.");
+                      CurrencyCode := SalesShptLine.GetCurrencyCode;
+                      IF CurrencyCode = PurchHeader."Currency Code" THEN
+                        TempItemChargeAssgntPurch."Applies-to Doc. Line Amount" :=
+                          ABS(SalesShptLine."Item Charge Base Amount")
+                      ELSE
+                        TempItemChargeAssgntPurch."Applies-to Doc. Line Amount" :=
+                          CurrExchRate.ExchangeAmtFCYToFCY(
+                            PurchHeader."Posting Date",CurrencyCode,PurchHeader."Currency Code",
+                            ABS(SalesShptLine."Item Charge Base Amount"));
+                    END;
+                  ItemChargeAssgntPurch2."Applies-to Doc. Type"::"Return Receipt":
+                    BEGIN
+                      ReturnRcptLine.GET(
+                        ItemChargeAssgntPurch2."Applies-to Doc. No.",
+                        ItemChargeAssgntPurch2."Applies-to Doc. Line No.");
+                      CurrencyCode := ReturnRcptLine.GetCurrencyCode;
+                      IF CurrencyCode = PurchHeader."Currency Code" THEN
+                        TempItemChargeAssgntPurch."Applies-to Doc. Line Amount" :=
+                          ABS(ReturnRcptLine."Item Charge Base Amount")
+                      ELSE
+                        TempItemChargeAssgntPurch."Applies-to Doc. Line Amount" :=
+                          CurrExchRate.ExchangeAmtFCYToFCY(
+                            PurchHeader."Posting Date",CurrencyCode,PurchHeader."Currency Code",
+                            ABS(ReturnRcptLine."Item Charge Base Amount"));
+                    END;
+                END;
                 IF TempItemChargeAssgntPurch."Applies-to Doc. Line Amount" <> 0 THEN
                   TempItemChargeAssgntPurch.INSERT
                 ELSE BEGIN
@@ -390,63 +379,6 @@
               UNTIL TempItemChargeAssgntPurch.NEXT = 0;
           END;
           TempItemChargeAssgntPurch.DELETEALL;
-        END;
-      END;
-    END;
-
-    PROCEDURE "###Fashion#####"@5079202();
-    BEGIN
-    END;
-
-    PROCEDURE CheckAssignQty@5079200(ItemChargeAssignPurch_PT@5079200 : Record 5805) : Decimal;
-    VAR
-      PurchLine@5079209 : Record 39;
-      PurchRcptLine@5079207 : Record 121;
-      ReturnShptLine@5079206 : Record 6651;
-      TransferRcptLine@5079205 : Record 5747;
-      SalesShptLine@5079204 : Record 111;
-      ReturnRcptLine@5079203 : Record 6661;
-    BEGIN
-      // Fashion
-      WITH ItemChargeAssignPurch_PT DO BEGIN
-        CASE "Applies-to Doc. Type" OF
-          "Applies-to Doc. Type"::Order,"Applies-to Doc. Type"::Invoice:
-            BEGIN
-              PurchLine.GET("Applies-to Doc. Type","Applies-to Doc. No.","Applies-to Doc. Line No.");
-              EXIT(PurchLine."Qty. to Receive (Base)");
-            END;
-          "Applies-to Doc. Type"::"Return Order","Applies-to Doc. Type"::"Credit Memo":
-            BEGIN
-              PurchLine.GET("Applies-to Doc. Type","Applies-to Doc. No.","Applies-to Doc. Line No.");
-              EXIT(PurchLine."Return Qty. to Ship (Base)");
-            END;
-          "Applies-to Doc. Type"::Receipt:
-            BEGIN
-              PurchRcptLine.GET("Applies-to Doc. No.","Applies-to Doc. Line No.");
-              EXIT(PurchRcptLine."Quantity (Base)");
-            END;
-          "Applies-to Doc. Type"::"Return Shipment":
-            BEGIN
-              ReturnShptLine.GET("Applies-to Doc. No.","Applies-to Doc. Line No.");
-              EXIT(ReturnShptLine."Quantity (Base)");
-            END;
-          "Applies-to Doc. Type"::"Transfer Receipt":
-            BEGIN
-              TransferRcptLine.GET("Applies-to Doc. No.","Applies-to Doc. Line No.");
-              EXIT(TransferRcptLine.Quantity);
-            END;
-          "Applies-to Doc. Type"::"Sales Shipment":
-            BEGIN
-              SalesShptLine.GET("Applies-to Doc. No.","Applies-to Doc. Line No.");
-              EXIT(SalesShptLine."Quantity (Base)");
-            END;
-          "Applies-to Doc. Type"::"Return Receipt":
-            BEGIN
-              ReturnRcptLine.GET("Applies-to Doc. No.","Applies-to Doc. Line No.");
-              EXIT(ReturnRcptLine."Quantity (Base)");
-            END;
-          ELSE
-            EXIT(0);
         END;
       END;
     END;
@@ -562,9 +494,6 @@
     END;
 
     BEGIN
-    {
-      Fashion: Verteilung nur auf Zeilen mit Liefermenge
-    }
     END.
   }
 }

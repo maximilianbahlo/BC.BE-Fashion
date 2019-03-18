@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=24.08.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW110.00.00.18197;
   }
   PROPERTIES
   {
@@ -97,92 +97,128 @@
         UNTIL RtngLine.NEXT = 0;
     END;
 
-    LOCAL PROCEDURE SetRtngLineSequenceBack@6(RoutingType@1000 : 'Serial,Parallel';VAR RtngLine@1001 : Record 99000764;Maxsequences@1002 : Integer;Actsequences@1003 : Integer);
-    VAR
-      RtngLine2@1004 : Record 99000764;
-      SequenceNo@1005 : Integer;
+    LOCAL PROCEDURE CheckCircularReference@12(ActSequences@1000 : Integer;MaxSequences@1001 : Integer;RoutingNo@1002 : Code[20]);
     BEGIN
+      IF ActSequences > MaxSequences THEN
+        ErrorInRouting(
+          RoutingNo,
+          Text001,
+          ActSequences,
+          MaxSequences);
+    END;
+
+    LOCAL PROCEDURE SetRtngLineSequenceBack@6(RoutingType@1000 : 'Serial,Parallel';RoutingNo@1001 : Code[20];VersionCode@1003 : Code[20];Maxsequences@1002 : Integer);
+    VAR
+      RoutingLine@1004 : Record 99000764;
+      SequenceNo@1005 : Integer;
+      LinesFound@1006 : Boolean;
+    BEGIN
+      SequenceNo := 1;
       IF RoutingType = RoutingType::Parallel THEN BEGIN
-        IF (Actsequences - 1) > Maxsequences THEN
-          ErrorInRouting(
-            RtngLine."Routing No.",
-            Text001,
-            Actsequences,
-            Maxsequences);
-
-        IF RtngLine."Sequence No. (Backward)" < Actsequences THEN BEGIN
-          RtngLine."Sequence No. (Backward)" := Actsequences;
-          RtngLine.MODIFY;
-        END;
-
-        RtngLine2.SETRANGE("Routing No.",RtngLine."Routing No.");
-        RtngLine2.SETRANGE("Version Code",RtngLine."Version Code");
-        IF RtngLine."Previous Operation No." <> '' THEN BEGIN
-          RtngLine2.SETFILTER("Operation No.",RtngLine."Previous Operation No.");
-          IF RtngLine2.FIND('-') THEN
+        SetTerminalOperationSequenceNo(RoutingNo,VersionCode);
+        RoutingLine.SETRANGE("Routing No.",RoutingNo);
+        RoutingLine.SETRANGE("Version Code",VersionCode);
+        REPEAT
+          RoutingLine.SETRANGE("Sequence No. (Backward)",SequenceNo);
+          LinesFound := RoutingLine.FINDSET;
+          IF LinesFound THEN BEGIN
+            CheckCircularReference(SequenceNo,Maxsequences,RoutingNo);
+            SequenceNo += 1;
             REPEAT
-              SetRtngLineSequenceBack(
-                RoutingType,
-                RtngLine2,
-                Maxsequences,
-                Actsequences + 1);
-            UNTIL RtngLine2.NEXT = 0;
-        END;
+              IF RoutingLine."Previous Operation No." <> '' THEN
+                SetSequenceNoOnPreviousOperations(RoutingNo,VersionCode,RoutingLine."Previous Operation No.",SequenceNo);
+            UNTIL (RoutingLine.NEXT = 0) OR (RoutingLine."Previous Operation No." = '');
+          END;
+        UNTIL NOT LinesFound OR (RoutingLine."Previous Operation No." = '');
       END ELSE BEGIN
-        SequenceNo := 1;
-        RtngLine2.SETRANGE("Routing No.",RtngLine."Routing No.");
-        RtngLine2.SETRANGE("Version Code",RtngLine."Version Code");
-        IF RtngLine2.FIND('+') THEN
+        RoutingLine.SETRANGE("Routing No.",RoutingNo);
+        RoutingLine.SETRANGE("Version Code",VersionCode);
+        IF RoutingLine.FIND('+') THEN
           REPEAT
-            RtngLine2."Sequence No. (Backward)" := SequenceNo;
-            RtngLine2.MODIFY;
-            SequenceNo := SequenceNo + 1;
-          UNTIL RtngLine2.NEXT(-1) = 0;
+            RoutingLine."Sequence No. (Backward)" := SequenceNo;
+            RoutingLine.MODIFY;
+            SequenceNo += 1;
+          UNTIL RoutingLine.NEXT(-1) = 0;
       END;
     END;
 
-    PROCEDURE SetRtngLineSequenceForward@7(RoutingType@1000 : 'Serial,Parallel';RtngLine@1001 : Record 99000764;MaxSequences@1002 : Integer;ActSequences@1003 : Integer);
+    PROCEDURE SetRtngLineSequenceForward@7(RoutingType@1000 : 'Serial,Parallel';RoutingNo@1001 : Code[20];VersionCode@1003 : Code[20];MaxSequences@1002 : Integer);
     VAR
-      RtngLine2@1004 : Record 99000764;
+      RoutingLine@1004 : Record 99000764;
       SequenceNo@1005 : Integer;
+      LinesFound@1006 : Boolean;
     BEGIN
+      SequenceNo := 1;
       IF RoutingType = RoutingType::Parallel THEN BEGIN
-        IF ActSequences > MaxSequences THEN
-          ErrorInRouting(
-            RtngLine."Routing No.",
-            Text001,
-            ActSequences,
-            MaxSequences);
-
-        IF RtngLine."Sequence No. (Forward)" < ActSequences THEN BEGIN
-          RtngLine."Sequence No. (Forward)" := ActSequences;
-          RtngLine.MODIFY;
-        END;
-
-        RtngLine2.SETRANGE("Routing No.",RtngLine."Routing No.");
-        RtngLine2.SETRANGE("Version Code",RtngLine."Version Code");
-        IF RtngLine."Next Operation No." <> '' THEN BEGIN
-          RtngLine2.SETFILTER("Operation No.",RtngLine."Next Operation No.");
-          IF RtngLine2.FIND('-') THEN
+        SetStartingOperationSequenceNo(RoutingNo,VersionCode);
+        RoutingLine.SETRANGE("Routing No.",RoutingNo);
+        RoutingLine.SETRANGE("Version Code",VersionCode);
+        REPEAT
+          RoutingLine.SETRANGE("Sequence No. (Forward)",SequenceNo);
+          LinesFound := RoutingLine.FINDSET;
+          IF LinesFound THEN BEGIN
+            CheckCircularReference(SequenceNo,MaxSequences,RoutingNo);
+            SequenceNo += 1;
             REPEAT
-              SetRtngLineSequenceForward(
-                RoutingType,
-                RtngLine2,
-                MaxSequences,
-                ActSequences + 1);
-            UNTIL RtngLine2.NEXT = 0;
-        END;
+              IF RoutingLine."Next Operation No." <> '' THEN
+                SetSequenceNoOnNextOperations(RoutingNo,VersionCode,RoutingLine."Next Operation No.",SequenceNo);
+            UNTIL (RoutingLine.NEXT = 0) OR (RoutingLine."Next Operation No." = '');
+          END;
+        UNTIL NOT LinesFound OR (RoutingLine."Next Operation No." = '');
       END ELSE BEGIN
-        SequenceNo := 1;
-        RtngLine2.SETRANGE("Routing No.",RtngLine."Routing No.");
-        RtngLine2.SETRANGE("Version Code",RtngLine."Version Code");
-        IF RtngLine2.FIND('-') THEN
+        RoutingLine.SETRANGE("Routing No.",RoutingNo);
+        RoutingLine.SETRANGE("Version Code",VersionCode);
+        IF RoutingLine.FIND('-') THEN
           REPEAT
-            RtngLine2."Sequence No. (Forward)" := SequenceNo;
-            RtngLine2.MODIFY;
-            SequenceNo := SequenceNo + 1;
-          UNTIL RtngLine2.NEXT = 0;
+            RoutingLine."Sequence No. (Forward)" := SequenceNo;
+            RoutingLine.MODIFY;
+            SequenceNo += 1;
+          UNTIL RoutingLine.NEXT = 0;
       END;
+    END;
+
+    LOCAL PROCEDURE SetStartingOperationSequenceNo@25(RoutingNo@1000 : Code[20];VersionCode@1001 : Code[20]);
+    VAR
+      RoutingLine@1002 : Record 99000764;
+    BEGIN
+      RoutingLine.SETRANGE("Routing No.",RoutingNo);
+      RoutingLine.SETRANGE("Version Code",VersionCode);
+      RoutingLine.SETFILTER("Previous Operation No.",'%1','');
+      RoutingLine.FINDFIRST;
+      RoutingLine."Sequence No. (Forward)" := 1;
+      RoutingLine.MODIFY;
+    END;
+
+    LOCAL PROCEDURE SetTerminalOperationSequenceNo@26(RoutingNo@1002 : Code[20];VersionCode@1001 : Code[20]);
+    VAR
+      RoutingLine@1000 : Record 99000764;
+    BEGIN
+      RoutingLine.SETRANGE("Routing No.",RoutingNo);
+      RoutingLine.SETRANGE("Version Code",VersionCode);
+      RoutingLine.SETFILTER("Next Operation No.",'%1','');
+      RoutingLine.FINDFIRST;
+      RoutingLine."Sequence No. (Backward)" := 1;
+      RoutingLine.MODIFY;
+    END;
+
+    LOCAL PROCEDURE SetSequenceNoOnNextOperations@27(RoutingNo@1001 : Code[20];VersionCode@1002 : Code[20];NextOperationFilter@1003 : Text;SequenceNo@1004 : Integer);
+    VAR
+      RoutingLine@1000 : Record 99000764;
+    BEGIN
+      RoutingLine.SETRANGE("Routing No.",RoutingNo);
+      RoutingLine.SETRANGE("Version Code",VersionCode);
+      RoutingLine.SETFILTER("Operation No.",NextOperationFilter);
+      RoutingLine.MODIFYALL("Sequence No. (Forward)",SequenceNo);
+    END;
+
+    LOCAL PROCEDURE SetSequenceNoOnPreviousOperations@28(RoutingNo@1003 : Code[20];VersionCode@1002 : Code[20];PreviousOperationFilter@1001 : Text;SequenceNo@1000 : Integer);
+    VAR
+      RoutingLine@1004 : Record 99000764;
+    BEGIN
+      RoutingLine.SETRANGE("Routing No.",RoutingNo);
+      RoutingLine.SETRANGE("Version Code",VersionCode);
+      RoutingLine.SETFILTER("Operation No.",PreviousOperationFilter);
+      RoutingLine.MODIFYALL("Sequence No. (Backward)",SequenceNo);
     END;
 
     LOCAL PROCEDURE CalcSequenceBack@2(RtngHeader@1000 : Record 99000763;VersionCode@1001 : Code[20]);
@@ -202,9 +238,7 @@
 
       MaxSeq := RtngLine.COUNT;
 
-      RtngLine.SETFILTER("Next Operation No.",'%1','');
-      RtngLine.FIND('-');
-      SetRtngLineSequenceBack(RtngHeader.Type,RtngLine,MaxSeq,1);
+      SetRtngLineSequenceBack(RtngHeader.Type,RtngHeader."No.",VersionCode,MaxSeq);
     END;
 
     LOCAL PROCEDURE CalcSequenceForward@3(RtngHeader@1000 : Record 99000763;VersionCode@1001 : Code[20]);
@@ -218,9 +252,7 @@
 
       MaxSeq := RtngLine.COUNT;
 
-      RtngLine.SETFILTER("Previous Operation No.",'%1','');
-      RtngLine.FINDFIRST;
-      SetRtngLineSequenceForward(RtngHeader.Type,RtngLine,MaxSeq,1);
+      SetRtngLineSequenceForward(RtngHeader.Type,RtngHeader."No.",VersionCode,MaxSeq);
     END;
 
     PROCEDURE NeedsCalculation@11(RtngHeader@1000 : Record 99000763;VersionCode@1001 : Code[20]) : Boolean;

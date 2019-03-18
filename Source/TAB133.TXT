@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=28.05.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW110.00.00.16996;
   }
   PROPERTIES
   {
@@ -353,6 +353,7 @@
 
     PROCEDURE ExtractHeaderFields@5(VAR XMLRootNode@1008 : DotNet "'System.Xml, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Xml.XmlNode";VAR IncomingDocument@1003 : Record 130);
     BEGIN
+      ExtractHeaderField(XMLRootNode,IncomingDocument,IncomingDocument.FIELDNO("Vendor Id"));
       ExtractHeaderField(XMLRootNode,IncomingDocument,IncomingDocument.FIELDNO("Vendor Name"));
       ExtractHeaderField(XMLRootNode,IncomingDocument,IncomingDocument.FIELDNO("Vendor Invoice No."));
       ExtractHeaderField(XMLRootNode,IncomingDocument,IncomingDocument.FIELDNO("Order No."));
@@ -381,6 +382,7 @@
       DateVar@1011 : Date;
       DecimalVar@1012 : Decimal;
       IntegerVar@1013 : Integer;
+      GuidVar@1015 : GUID;
       XmlValue@1014 : Text;
       XPath@1008 : Text;
     BEGIN
@@ -410,6 +412,9 @@
         FORMAT(Field.Type::Decimal):
           IF EVALUATE(DecimalVar,XmlValue,9) THEN
             FieldRef.VALUE := DecimalVar;
+        FORMAT(Field.Type::GUID):
+          IF EVALUATE(GuidVar,XmlValue,9) THEN
+            FieldRef.VALUE := GuidVar;
       END;
       RecRef.SETTABLE(IncomingDocument);
       IncomingDocument.MODIFY;

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=24.08.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW110.00.00.18197;
   }
   PROPERTIES
   {
@@ -20,21 +20,22 @@
       RestrictLineUsageDetailsTxt@1001 : TextConst 'DEU=Die Einschränkung wurde auferlegt, weil die Zeile eine Genehmigung erfordert.;ENU=The restriction was imposed because the line requires approval.';
       RestrictBatchUsageDetailsTxt@1002 : TextConst 'DEU=Die Einschränkung wurde auferlegt, weil der Buch.-Blattname eine Genehmigung erfordert.;ENU=The restriction was imposed because the journal batch requires approval.';
 
-    PROCEDURE RestrictRecordUsage@2(RecID@1000 : RecordID;RestrictionDetails@1002 : Text);
+    PROCEDURE RestrictRecordUsage@2(RecVar@1005 : Variant;RestrictionDetails@1002 : Text);
     VAR
       RestrictedRecord@1001 : Record 1550;
       RecRef@1003 : RecordRef;
     BEGIN
-      IF NOT RecRef.GET(RecID) THEN
+      RecRef.GETTABLE(RecVar);
+      IF RecRef.ISTEMPORARY THEN
         EXIT;
 
-      RestrictedRecord.SETRANGE("Record ID",RecID);
+      RestrictedRecord.SETRANGE("Record ID",RecRef.RECORDID);
       IF RestrictedRecord.FINDFIRST THEN BEGIN
         RestrictedRecord.Details := COPYSTR(RestrictionDetails,1,MAXSTRLEN(RestrictedRecord.Details));
         RestrictedRecord.MODIFY(TRUE);
       END ELSE BEGIN
         RestrictedRecord.INIT;
-        RestrictedRecord."Record ID" := RecID;
+        RestrictedRecord."Record ID" := RecRef.RECORDID;
         RestrictedRecord.Details := COPYSTR(RestrictionDetails,1,MAXSTRLEN(RestrictedRecord.Details));
         RestrictedRecord.INSERT(TRUE);
       END;
@@ -44,30 +45,43 @@
     VAR
       GenJournalLine@1001 : Record 81;
     BEGIN
-      AllowRecordUsage(GenJournalBatch.RECORDID);
+      AllowRecordUsage(GenJournalBatch);
 
       GenJournalLine.SETRANGE("Journal Template Name",GenJournalBatch."Journal Template Name");
       GenJournalLine.SETRANGE("Journal Batch Name",GenJournalBatch.Name);
       IF GenJournalLine.FINDSET THEN
         REPEAT
-          AllowRecordUsage(GenJournalLine.RECORDID);
+          AllowRecordUsage(GenJournalLine);
         UNTIL GenJournalLine.NEXT = 0;
     END;
 
-    PROCEDURE AllowRecordUsage@1(RecID@1000 : RecordID);
+    PROCEDURE AllowRecordUsage@1(RecVar@1003 : Variant);
     VAR
       RestrictedRecord@1001 : Record 1550;
+      RecRef@1000 : RecordRef;
     BEGIN
-      RestrictedRecord.SETRANGE("Record ID",RecID);
+      RecRef.GETTABLE(RecVar);
+      IF RecRef.ISTEMPORARY THEN
+        EXIT;
+
+      RestrictedRecord.SETRANGE("Record ID",RecRef.RECORDID);
       RestrictedRecord.DELETEALL(TRUE);
     END;
 
-    LOCAL PROCEDURE UpdateRestriction@23(RecID@1000 : RecordID;xRecID@1001 : RecordID);
+    LOCAL PROCEDURE UpdateRestriction@23(RecVar@1004 : Variant;xRecVar@1005 : Variant);
     VAR
       RestrictedRecord@1002 : Record 1550;
+      RecRef@1000 : RecordRef;
+      xRecRef@1001 : RecordRef;
     BEGIN
-      RestrictedRecord.SETRANGE("Record ID",xRecID);
-      RestrictedRecord.MODIFYALL("Record ID",RecID);
+      RecRef.GETTABLE(RecVar);
+
+      IF RecRef.ISTEMPORARY THEN
+        EXIT;
+
+      xRecRef.GETTABLE(xRecVar);
+      RestrictedRecord.SETRANGE("Record ID",xRecRef.RECORDID);
+      RestrictedRecord.MODIFYALL("Record ID",RecRef.RECORDID);
     END;
 
     [EventSubscriber(Table,81,OnAfterInsertEvent)]
@@ -93,39 +107,47 @@
         EXIT;
 
       IF ApprovalsMgmt.IsGeneralJournalLineApprovalsWorkflowEnabled(GenJournalLine) THEN
-        RestrictRecordUsage(GenJournalLine.RECORDID,RestrictLineUsageDetailsTxt);
+        RestrictRecordUsage(GenJournalLine,RestrictLineUsageDetailsTxt);
 
       IF GenJournalBatch.GET(GenJournalLine."Journal Template Name",GenJournalLine."Journal Batch Name") THEN
         IF ApprovalsMgmt.IsGeneralJournalBatchApprovalsWorkflowEnabled(GenJournalBatch) THEN
-          RestrictRecordUsage(GenJournalLine.RECORDID,RestrictBatchUsageDetailsTxt);
+          RestrictRecordUsage(GenJournalLine,RestrictBatchUsageDetailsTxt);
     END;
 
     LOCAL PROCEDURE CheckGenJournalBatchHasUsageRestrictions@19(GenJournalBatch@1000 : Record 232);
     VAR
       GenJournalLine@1001 : Record 81;
     BEGIN
-      CheckRecordHasUsageRestrictions(GenJournalBatch.RECORDID);
+      CheckRecordHasUsageRestrictions(GenJournalBatch);
 
       GenJournalLine.SETRANGE("Journal Template Name",GenJournalBatch."Journal Template Name");
       GenJournalLine.SETRANGE("Journal Batch Name",GenJournalBatch.Name);
       IF GenJournalLine.FINDSET THEN
         REPEAT
-          CheckRecordHasUsageRestrictions(GenJournalLine.RECORDID);
+          CheckRecordHasUsageRestrictions(GenJournalLine);
         UNTIL GenJournalLine.NEXT = 0;
     END;
 
     [TryFunction]
-    PROCEDURE CheckRecordHasUsageRestrictions@4(RecID@1000 : RecordID);
+    PROCEDURE CheckRecordHasUsageRestrictions@4(RecVar@1004 : Variant);
     VAR
       RestrictedRecord@1001 : Record 1550;
+      RecRef@1000 : RecordRef;
       ErrorMessage@1002 : Text;
     BEGIN
-      RestrictedRecord.SETRANGE("Record ID",RecID);
+      RecRef.GETTABLE(RecVar);
+      IF RecRef.ISTEMPORARY THEN
+        EXIT;
+
+      RestrictedRecord.SETRANGE("Record ID",RecRef.RECORDID);
       IF NOT RestrictedRecord.FINDFIRST THEN
         EXIT;
 
-      ErrorMessage := STRSUBSTNO(RecordRestrictedTxt,
+      ErrorMessage :=
+        STRSUBSTNO(
+          RecordRestrictedTxt,
           FORMAT(FORMAT(RestrictedRecord."Record ID",0,1))) + '\\' + RestrictedRecord.Details;
+
       ERROR(ErrorMessage);
     END;
 
@@ -135,11 +157,11 @@
       Customer@1001 : Record 18;
     BEGIN
       Customer.GET(Sender."Sell-to Customer No.");
-      CheckRecordHasUsageRestrictions(Customer.RECORDID);
+      CheckRecordHasUsageRestrictions(Customer);
       IF Sender."Sell-to Customer No." = Sender."Bill-to Customer No." THEN
         EXIT;
       Customer.GET(Sender."Bill-to Customer No.");
-      CheckRecordHasUsageRestrictions(Customer.RECORDID);
+      CheckRecordHasUsageRestrictions(Customer);
     END;
 
     [EventSubscriber(Table,38,OnCheckPurchasePostRestrictions)]
@@ -148,11 +170,11 @@
       Vendor@1001 : Record 23;
     BEGIN
       Vendor.GET(Sender."Buy-from Vendor No.");
-      CheckRecordHasUsageRestrictions(Vendor.RECORDID);
+      CheckRecordHasUsageRestrictions(Vendor);
       IF Sender."Buy-from Vendor No." = Sender."Pay-to Vendor No." THEN
         EXIT;
       Vendor.GET(Sender."Pay-to Vendor No.");
-      CheckRecordHasUsageRestrictions(Vendor.RECORDID);
+      CheckRecordHasUsageRestrictions(Vendor);
     END;
 
     [EventSubscriber(Table,81,OnCheckGenJournalLinePostRestrictions)]
@@ -162,12 +184,12 @@
     BEGIN
       IF (Sender."Account Type" = Sender."Account Type"::Customer) AND (Sender."Account No." <> '') THEN BEGIN
         Customer.GET(Sender."Account No.");
-        CheckRecordHasUsageRestrictions(Customer.RECORDID);
+        CheckRecordHasUsageRestrictions(Customer);
       END;
 
       IF (Sender."Bal. Account Type" = Sender."Bal. Account Type"::Customer) AND (Sender."Bal. Account No." <> '') THEN BEGIN
         Customer.GET(Sender."Bal. Account No.");
-        CheckRecordHasUsageRestrictions(Customer.RECORDID);
+        CheckRecordHasUsageRestrictions(Customer);
       END;
     END;
 
@@ -178,44 +200,58 @@
     BEGIN
       IF (Sender."Account Type" = Sender."Account Type"::Vendor) AND (Sender."Account No." <> '') THEN BEGIN
         Vendor.GET(Sender."Account No.");
-        CheckRecordHasUsageRestrictions(Vendor.RECORDID);
+        CheckRecordHasUsageRestrictions(Vendor);
       END;
 
       IF (Sender."Bal. Account Type" = Sender."Bal. Account Type"::Vendor) AND (Sender."Bal. Account No." <> '') THEN BEGIN
         Vendor.GET(Sender."Bal. Account No.");
-        CheckRecordHasUsageRestrictions(Vendor.RECORDID);
+        CheckRecordHasUsageRestrictions(Vendor);
       END;
     END;
 
     [EventSubscriber(Table,81,OnCheckGenJournalLinePostRestrictions)]
     PROCEDURE GenJournalLineCheckGenJournalLinePostRestrictions@10(VAR Sender@1000 : Record 81);
     BEGIN
-      CheckRecordHasUsageRestrictions(Sender.RECORDID);
+      CheckRecordHasUsageRestrictions(Sender);
     END;
 
     [EventSubscriber(Table,81,OnCheckGenJournalLinePrintCheckRestrictions)]
     PROCEDURE GenJournalLineCheckGenJournalLinePrintCheckRestrictions@21(VAR Sender@1000 : Record 81);
     BEGIN
       IF Sender."Bank Payment Type" = Sender."Bank Payment Type"::"Computer Check" THEN
-        CheckRecordHasUsageRestrictions(Sender.RECORDID);
+        CheckRecordHasUsageRestrictions(Sender);
+    END;
+
+    [EventSubscriber(Table,83,OnCheckItemJournalLinePostRestrictions)]
+    LOCAL PROCEDURE ItemJournalLineCheckItemPostRestrictions@34(VAR Sender@1000 : Record 83);
+    VAR
+      Item@1001 : Record 27;
+    BEGIN
+      CheckRecordHasUsageRestrictions(Sender);
+      Item.GET(Sender."Item No.");
+      CheckRecordHasUsageRestrictions(Item);
     END;
 
     [EventSubscriber(Table,272,OnBeforeInsertEvent)]
     PROCEDURE CheckPrintRestrictionsBeforeInsertCheckLedgerEntry@22(VAR Rec@1000 : Record 272;RunTrigger@1001 : Boolean);
     VAR
-      RecordIdToPrint@1002 : RecordID;
+      RecRef@1003 : RecordRef;
     BEGIN
-      RecordIdToPrint := Rec."Record ID to Print";
-      CheckRecordHasUsageRestrictions(RecordIdToPrint);
+      IF NOT RecRef.GET(Rec."Record ID to Print") THEN
+        EXIT;
+
+      CheckRecordHasUsageRestrictions(RecRef);
     END;
 
     [EventSubscriber(Table,272,OnBeforeModifyEvent)]
     PROCEDURE CheckPrintRestrictionsBeforeModifyCheckLedgerEntry@27(VAR Rec@1000 : Record 272;VAR xRec@1001 : Record 272;RunTrigger@1002 : Boolean);
     VAR
-      RecordIdToPrint@1003 : RecordID;
+      RecRef@1004 : RecordRef;
     BEGIN
-      RecordIdToPrint := Rec."Record ID to Print";
-      CheckRecordHasUsageRestrictions(RecordIdToPrint);
+      IF NOT RecRef.GET(Rec."Record ID to Print") THEN
+        EXIT;
+
+      CheckRecordHasUsageRestrictions(RecRef);
     END;
 
     [EventSubscriber(Table,81,OnCheckGenJournalLinePostRestrictions)]
@@ -223,8 +259,10 @@
     VAR
       GenJournalBatch@1001 : Record 232;
     BEGIN
-      IF GenJournalBatch.GET(Sender."Journal Template Name",Sender."Journal Batch Name") THEN
-        CheckRecordHasUsageRestrictions(GenJournalBatch.RECORDID);
+      IF NOT GenJournalBatch.GET(Sender."Journal Template Name",Sender."Journal Batch Name") THEN
+        EXIT;
+
+      CheckRecordHasUsageRestrictions(GenJournalBatch);
     END;
 
     [EventSubscriber(Table,232,OnCheckGenJournalLineExportRestrictions)]
@@ -239,109 +277,109 @@
     [EventSubscriber(Table,36,OnCheckSalesPostRestrictions)]
     PROCEDURE SalesHeaderCheckSalesPostRestrictions@9(VAR Sender@1000 : Record 36);
     BEGIN
-      CheckRecordHasUsageRestrictions(Sender.RECORDID);
+      CheckRecordHasUsageRestrictions(Sender);
     END;
 
     [EventSubscriber(Table,36,OnCheckSalesReleaseRestrictions)]
     PROCEDURE SalesHeaderCheckSalesReleaseRestrictions@31(VAR Sender@1000 : Record 36);
     BEGIN
-      CheckRecordHasUsageRestrictions(Sender.RECORDID);
+      CheckRecordHasUsageRestrictions(Sender);
     END;
 
     [EventSubscriber(Table,38,OnCheckPurchasePostRestrictions)]
     PROCEDURE PurchaseHeaderCheckPurchasePostRestrictions@12(VAR Sender@1000 : Record 38);
     BEGIN
-      CheckRecordHasUsageRestrictions(Sender.RECORDID);
+      CheckRecordHasUsageRestrictions(Sender);
     END;
 
     [EventSubscriber(Table,38,OnCheckPurchaseReleaseRestrictions)]
     PROCEDURE PurchaseHeaderCheckPurchaseReleaseRestrictions@30(VAR Sender@1000 : Record 38);
     BEGIN
-      CheckRecordHasUsageRestrictions(Sender.RECORDID);
+      CheckRecordHasUsageRestrictions(Sender);
     END;
 
     [EventSubscriber(Table,18,OnBeforeDeleteEvent)]
     PROCEDURE RemoveCustomerRestrictionsBeforeDelete@13(VAR Rec@1000 : Record 18;RunTrigger@1001 : Boolean);
     BEGIN
-      AllowRecordUsage(Rec.RECORDID);
+      AllowRecordUsage(Rec);
     END;
 
     [EventSubscriber(Table,23,OnBeforeDeleteEvent)]
     PROCEDURE RemoveVendorRestrictionsBeforeDelete@32(VAR Rec@1000 : Record 23;RunTrigger@1001 : Boolean);
     BEGIN
-      AllowRecordUsage(Rec.RECORDID);
+      AllowRecordUsage(Rec);
     END;
 
     [EventSubscriber(Table,27,OnBeforeDeleteEvent)]
     PROCEDURE RemoveItemRestrictionsBeforeDelete@33(VAR Rec@1000 : Record 27;RunTrigger@1001 : Boolean);
     BEGIN
-      AllowRecordUsage(Rec.RECORDID);
+      AllowRecordUsage(Rec);
     END;
 
     [EventSubscriber(Table,81,OnBeforeDeleteEvent)]
     PROCEDURE RemoveGenJournalLineRestrictionsBeforeDelete@6(VAR Rec@1000 : Record 81;RunTrigger@1001 : Boolean);
     BEGIN
-      AllowRecordUsage(Rec.RECORDID);
+      AllowRecordUsage(Rec);
     END;
 
     [EventSubscriber(Table,232,OnBeforeDeleteEvent)]
     PROCEDURE RemoveGenJournalBatchRestrictionsBeforeDelete@8(VAR Rec@1000 : Record 232;RunTrigger@1001 : Boolean);
     BEGIN
-      AllowRecordUsage(Rec.RECORDID);
+      AllowRecordUsage(Rec);
     END;
 
     [EventSubscriber(Table,36,OnBeforeDeleteEvent)]
     PROCEDURE RemoveSalesHeaderRestrictionsBeforeDelete@14(VAR Rec@1000 : Record 36;RunTrigger@1001 : Boolean);
     BEGIN
-      AllowRecordUsage(Rec.RECORDID);
+      AllowRecordUsage(Rec);
     END;
 
     [EventSubscriber(Table,38,OnBeforeDeleteEvent)]
     PROCEDURE RemovePurchaseHeaderRestrictionsBeforeDelete@15(VAR Rec@1000 : Record 38;RunTrigger@1001 : Boolean);
     BEGIN
-      AllowRecordUsage(Rec.RECORDID);
+      AllowRecordUsage(Rec);
     END;
 
     [EventSubscriber(Table,81,OnAfterRenameEvent)]
     PROCEDURE UpdateGenJournalLineRestrictionsAfterRename@20(VAR Rec@1000 : Record 81;VAR xRec@1001 : Record 81;RunTrigger@1002 : Boolean);
     BEGIN
-      UpdateRestriction(Rec.RECORDID,xRec.RECORDID);
+      UpdateRestriction(Rec,xRec);
     END;
 
     [EventSubscriber(Table,130,OnCheckIncomingDocSetForOCRRestrictions)]
     PROCEDURE IncomingDocCheckSetForOCRRestrictions@7(VAR Sender@1000 : Record 130);
     BEGIN
-      CheckRecordHasUsageRestrictions(Sender.RECORDID);
+      CheckRecordHasUsageRestrictions(Sender);
     END;
 
     [EventSubscriber(Table,130,OnCheckIncomingDocReleaseRestrictions)]
     PROCEDURE IncomingDocCheckReleaseRestrictions@25(VAR Sender@1000 : Record 130);
     BEGIN
-      CheckRecordHasUsageRestrictions(Sender.RECORDID);
+      CheckRecordHasUsageRestrictions(Sender);
     END;
 
     [EventSubscriber(Table,232,OnAfterRenameEvent)]
     PROCEDURE UpdateGenJournalBatchRestrictionsAfterRename@18(VAR Rec@1000 : Record 232;VAR xRec@1001 : Record 232;RunTrigger@1002 : Boolean);
     BEGIN
-      UpdateRestriction(Rec.RECORDID,xRec.RECORDID);
+      UpdateRestriction(Rec,xRec);
     END;
 
     [EventSubscriber(Table,36,OnAfterRenameEvent)]
     PROCEDURE UpdateSalesHeaderRestrictionsAfterRename@16(VAR Rec@1000 : Record 36;VAR xRec@1001 : Record 36;RunTrigger@1002 : Boolean);
     BEGIN
-      UpdateRestriction(Rec.RECORDID,xRec.RECORDID);
+      UpdateRestriction(Rec,xRec);
     END;
 
     [EventSubscriber(Table,38,OnAfterRenameEvent)]
     PROCEDURE UpdatePurchaseHeaderRestrictionsAfterRename@37(VAR Rec@1000 : Record 38;VAR xRec@1001 : Record 38;RunTrigger@1002 : Boolean);
     BEGIN
-      UpdateRestriction(Rec.RECORDID,xRec.RECORDID);
+      UpdateRestriction(Rec,xRec);
     END;
 
     [EventSubscriber(Table,130,OnCheckIncomingDocCreateDocRestrictions)]
     PROCEDURE IncomingDocCheckCreateDocRestrictions@76(VAR Sender@1000 : Record 130);
     BEGIN
-      CheckRecordHasUsageRestrictions(Sender.RECORDID);
+      CheckRecordHasUsageRestrictions(Sender);
     END;
 
     BEGIN

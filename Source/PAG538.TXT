@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=28.05.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW110.00.00.16996;
   }
   PROPERTIES
   {
@@ -147,6 +147,7 @@
       PrimaryKeyFirstCaptionInCurrSe@1007 : Text[1024];
       MATRIX_CurrSetLength@1010 : Integer;
       MATRIX_SetWanted@1011 : 'Initial,Previous,Same,Next,PreviousColumn,NextColumn';
+      NoDimensionsErr@1001 : TextConst 'DEU=Es sind keine Dimensionen in der Datenbank verfügbar.;ENU=No Dimensions are available in the database.';
 
     LOCAL PROCEDURE MATRIX_GenerateColumnCaptions@1106(SetWanted@1001 : 'Initial,Previous,Same,Next,PreviousColumn,NextColumn');
     VAR
@@ -154,6 +155,9 @@
       CurrentMatrixRecordOrdinal@1002 : Integer;
     BEGIN
       RecRef.GETTABLE(MatrixRecord);
+
+      IF RecRef.ISEMPTY THEN
+        ERROR(NoDimensionsErr);
 
       IF ShowColumnName THEN
         MATRIX_CaptionFieldNo := 2

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=30.10.16;
+    Date=28.04.17;
     Time=12:00:00;
-    Version List=NAVW110.00,FN7.05;
+    Version List=NAVW110.00.00.16585;
   }
   PROPERTIES
   {
@@ -73,6 +73,7 @@
     VAR
       GenJnlCheckLine@1002 : Codeunit 11;
       NoSeriesMgt@1001 : Codeunit 396;
+      GenJnlPostPreview@1003 : Codeunit 19;
     BEGIN
       WITH AssemblyHeader DO BEGIN
         TESTFIELD("Document Type");
@@ -89,16 +90,20 @@
           IF "Document Type" = "Document Type"::Order THEN BEGIN
             TESTFIELD("Posting No. Series");
             "Posting No." := NoSeriesMgt.GetNextNo("Posting No. Series","Posting Date",TRUE);
-            MODIFY;
-            // Fashion COMMIT;
+            IF NOT GenJnlPostPreview.IsActive THEN BEGIN
+              MODIFY;
+              COMMIT;
+            END;
           END;
 
         IF Status = Status::Open THEN BEGIN
           CODEUNIT.RUN(CODEUNIT::"Release Assembly Document",AssemblyHeader);
           TESTFIELD(Status,Status::Released);
           Status := Status::Open;
-          MODIFY;
-          // Fashion COMMIT;
+          IF NOT GenJnlPostPreview.IsActive THEN BEGIN
+            MODIFY;
+            COMMIT;
+          END;
           Status := Status::Released;
         END;
 
@@ -163,6 +168,7 @@
           IF HASLINKS THEN
             DELETELINKS;
           DeleteWhseRequest(AssemblyHeader);
+          DeleteWhsePickRequest(AssemblyHeader);
           DELETE;
           IF AssemblyLine.FIND('-') THEN
             REPEAT
@@ -485,10 +491,7 @@
         ItemJnlLine."Posting Date" := PostingDate;
         ItemJnlLine."Posting No. Series" := PostingNoSeries;
         ItemJnlLine.Type := ItemJnlLine.Type::" ";
-        // Fashion...
-        ItemJnlLine.VALIDATE("Item No.","No.");
-        //STATT:ItemJnlLine."Item No." := "No.";
-        // ...Fashion
+        ItemJnlLine."Item No." := "No.";
         ItemJnlLine."Gen. Prod. Posting Group" := "Gen. Prod. Posting Group";
         ItemJnlLine."Inventory Posting Group" := "Inventory Posting Group";
 
@@ -496,10 +499,7 @@
         ItemJnlLine."Qty. per Unit of Measure" := "Qty. per Unit of Measure";
         ItemJnlLine.Quantity := QtyToConsume;
         ItemJnlLine."Quantity (Base)" := QtyToConsumeBase;
-        // Fashion...
-        ItemJnlLine.VALIDATE("Variant Code" ,"Variant Code");
-        //STATT: ItemJnlLine."Variant Code" := "Variant Code";
-        // ...Fashion
+        ItemJnlLine."Variant Code" := "Variant Code";
         ItemJnlLine.Description := Description;
         ItemJnlLine.VALIDATE("Location Code","Location Code");
         ItemJnlLine."Bin Code" := "Bin Code";
@@ -545,10 +545,7 @@
         ItemJnlLine."Posting Date" := PostingDate;
         ItemJnlLine."Posting No. Series" := PostingNoSeries;
         ItemJnlLine.Type := ItemJnlLine.Type::" ";
-        // Fashion...
-        ItemJnlLine.VALIDATE("Item No.","Item No.");
-        //STATT: ItemJnlLine."Item No." := "Item No.";
-        // ...Fashion
+        ItemJnlLine."Item No." := "Item No.";
         ItemJnlLine."Gen. Prod. Posting Group" := "Gen. Prod. Posting Group";
         ItemJnlLine."Inventory Posting Group" := "Inventory Posting Group";
 
@@ -558,10 +555,7 @@
         ItemJnlLine."Invoiced Quantity" := QtyToOutput;
         ItemJnlLine."Quantity (Base)" := QtyToOutputBase;
         ItemJnlLine."Invoiced Qty. (Base)" := QtyToOutputBase;
-        // Fashion...
-        ItemJnlLine.VALIDATE("Variant Code" ,"Variant Code");
-        //STATT:ItemJnlLine."Variant Code" := "Variant Code";
-        // ...Fashion
+        ItemJnlLine."Variant Code" := "Variant Code";
         ItemJnlLine.Description := Description;
         ItemJnlLine.VALIDATE("Location Code","Location Code");
         ItemJnlLine."Bin Code" := "Bin Code";
@@ -1324,6 +1318,19 @@
       END;
     END;
 
+    LOCAL PROCEDURE DeleteWhsePickRequest@49(AssemblyHeader@1000 : Record 900);
+    VAR
+      WhsePickRequest@1001 : Record 7325;
+    BEGIN
+      WITH WhsePickRequest DO BEGIN
+        SETRANGE("Document Type","Document Type"::Assembly);
+        SETRANGE("Document Subtype",AssemblyHeader."Document Type");
+        SETRANGE("Document No.",AssemblyHeader."No.");
+        IF NOT ISEMPTY THEN
+          DELETEALL(TRUE);
+      END;
+    END;
+
     PROCEDURE UpdateBlanketATO@101(xBlanketOrderSalesLine@1001 : Record 37;BlanketOrderSalesLine@1002 : Record 37);
     VAR
       AsmHeader@1003 : Record 900;
@@ -1374,11 +1381,6 @@
     END;
 
     BEGIN
-    {
-      Fashion
-      BEDAV SF 20.03.15 Validate ItemNo, VariantCode
-      BEDAV SF 26.03.15 Commit raus , Rollback!
-    }
     END.
   }
 }

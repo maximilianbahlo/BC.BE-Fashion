@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=28.01.17;
+    Date=23.02.17;
     Time=12:00:00;
-    Version List=NAVW110.00.00.15140;
+    Version List=NAVW110.00.00.15601;
   }
   PROPERTIES
   {
@@ -83,7 +83,7 @@
   {
     VAR
       DimMgt@1002 : Codeunit 408;
-      RevTxt@1000 : TextConst '@@@=Abbreviation of Revenue, used as prefix for code (e.g. REV000001);DEU=REV;ENU=REV';
+      RevTxt@1000 : TextConst '@@@=Abbreviation of Revenue, used as prefix for code (e.g. REV000001);DEU=Umsatz;ENU=REV';
 
     LOCAL PROCEDURE ValidateShortcutDimCode@1000(FieldNo@1000 : Integer;VAR ShortcutDimCode@1001 : Code[20]);
     BEGIN

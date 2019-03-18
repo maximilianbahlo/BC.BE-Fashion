@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=28.05.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW110.00.00.16996;
   }
   PROPERTIES
   {
@@ -215,6 +215,7 @@
                                                                              }
 
     { [{2D31B849-094E-49CE-990C-33425F777DB8}];4 ;EventConditions     ;Attribute;Text   ;
+                                                  TextType=BigText;
                                                   DataType=BLOB;
                                                   Occurrence=Optional;
                                                   Import::OnAfterAssignVariable=VAR
@@ -222,7 +223,7 @@
                                                                                   Convert@1001 : DotNet "'mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Convert";
                                                                                   Encoding@1000 : DotNet "'mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Text.Encoding";
                                                                                 BEGIN
-                                                                                  IF EventConditions = '' THEN
+                                                                                  IF EventConditions.LENGTH = 0 THEN
                                                                                     currXMLport.SKIP;
 
                                                                                   "Workflow Step Argument"."Event Conditions".CREATEOUTSTREAM(OutStream);
@@ -241,7 +242,8 @@
                                                                                  "Workflow Step Argument".CALCFIELDS("Event Conditions");
                                                                                  "Workflow Step Argument"."Event Conditions".CREATEINSTREAM(InStream);
                                                                                  InStream.READTEXT(Conditions);
-                                                                                 EventConditions := Convert.ToBase64String(Encoding.Unicode.GetBytes(Conditions));
+                                                                                 CLEAR(EventConditions);
+                                                                                 EventConditions.ADDTEXT(Convert.ToBase64String(Encoding.Unicode.GetBytes(Conditions)));
                                                                                END;
                                                                                 }
 

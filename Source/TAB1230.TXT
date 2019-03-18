@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=09.09.14;
+    Date=30.06.17;
     Time=12:00:00;
-    Version List=NAVW18.00;
+    Version List=NAVW110.00.00.17501;
   }
   PROPERTIES
   {
@@ -153,15 +153,20 @@
     PROCEDURE GetDefaultMandate@58(CustomerNo@1001 : Code[20];DueDate@1002 : Date) : Code[35];
     VAR
       SEPADirectDebitMandate@1000 : Record 1230;
+      Customer@1004 : Record 18;
     BEGIN
-      SEPADirectDebitMandate.SETRANGE("Customer No.",CustomerNo);
-      SEPADirectDebitMandate.SETFILTER("Valid From",'%1|<=%2',0D,DueDate);
-      SEPADirectDebitMandate.SETFILTER("Valid To",'%1|>=%2',0D,DueDate);
-      SEPADirectDebitMandate.SETRANGE(Blocked,FALSE);
-      SEPADirectDebitMandate.SETRANGE(Closed,FALSE);
-      IF SEPADirectDebitMandate.FINDFIRST THEN
-        EXIT(SEPADirectDebitMandate.ID);
-      EXIT('');
+      WITH SEPADirectDebitMandate DO BEGIN
+        SETRANGE("Customer No.",CustomerNo);
+        SETFILTER("Valid From",'%1|<=%2',0D,DueDate);
+        SETFILTER("Valid To",'%1|>=%2',0D,DueDate);
+        SETRANGE(Blocked,FALSE);
+        SETRANGE(Closed,FALSE);
+        IF FINDFIRST THEN;
+        IF Customer.GET(CustomerNo) AND (Customer."Preferred Bank Account Code" <> '') THEN
+          SETRANGE("Customer Bank Account Code",Customer."Preferred Bank Account Code");
+        IF FINDFIRST THEN;
+        EXIT(ID);
+      END;
     END;
 
     PROCEDURE UpdateCounter@5();

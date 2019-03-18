@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=28.04.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW110.00.00.16585;
   }
   PROPERTIES
   {
@@ -116,6 +116,25 @@
         City := PostCodeRec.City;
         CountryCode := PostCodeRec."Country/Region Code";
         County := PostCodeRec.County;
+      END;
+    END;
+
+    PROCEDURE ValidateCountryCode@1(VAR CityTxt@1004 : Text[30];VAR PostCode@1003 : Code[20];VAR CountyTxt@1002 : Text[30];VAR CountryCode@1001 : Code[10]);
+    VAR
+      PostCodeRec@1005 : Record 225;
+    BEGIN
+      IF xRec."Country/Region Code" = CountryCode THEN
+        EXIT;
+      IF (CountryCode = '') OR (PostCode = '') THEN
+        EXIT;
+
+      PostCodeRec.SETRANGE("Country/Region Code",CountryCode);
+      PostCodeRec.SETRANGE(Code,PostCode);
+      IF PostCodeRec.FINDFIRST THEN BEGIN
+        PostCode := PostCodeRec.Code;
+        CityTxt := PostCodeRec.City;
+        CountryCode := PostCodeRec."Country/Region Code";
+        CountyTxt := PostCodeRec.County;
       END;
     END;
 

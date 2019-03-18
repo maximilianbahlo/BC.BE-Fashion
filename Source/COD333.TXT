@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.02.17;
+    Date=28.05.17;
     Time=12:00:00;
-    Version List=NAVW110.00.00.14199,FN6.02;
+    Version List=NAVW110.00.00.16996;
   }
   PROPERTIES
   {
@@ -13,6 +13,7 @@
     OnRun=BEGIN
             IF PlanningResiliency THEN
               LOCKTABLE;
+
             CarryOutReqLineAction(Rec);
           END;
 
@@ -69,6 +70,7 @@
       Text010@1049 : TextConst 'DEU=muss mit dem %1 aus Zeile %3 des Verkaufsauftrags %2 übereinstimmen;ENU=must match %1 on Sales Order %2, Line %3';
       PrevChangedDocOrderType@1013 : Option;
       PrevChangedDocOrderNo@1014 : Code[20];
+      NameAddressDetails@1024 : Text;
 
     PROCEDURE CarryOutBatchAction@18(VAR ReqLine2@1000 : Record 246);
     VAR
@@ -96,6 +98,7 @@
       ReqLine2@1002 : Record 246;
       ReqLine3@1003 : Record 246;
     BEGIN
+      InitShipReceiveDetails;
       WITH ReqLine DO BEGIN
         CLEAR(PurchOrderHeader);
 
@@ -340,14 +343,8 @@
                 END;
               "Action Message"::New,"Action Message"::" ":
                 BEGIN
-                  IF ((PurchOrderHeader."Buy-from Vendor No." <> '') AND
-                      ((PurchOrderHeader."Buy-from Vendor No." <> "Vendor No.") OR
-                       (PurchOrderHeader."Currency Code" <> "Currency Code"))) OR
-                     (PurchOrderHeader."Sell-to Customer No." <> "Sell-to Customer No.") OR
-                     (PurchOrderHeader."Ship-to Code" <> "Ship-to Code") OR
-                     (PurchOrderHeader."Order Address Code" <> "Order Address Code") OR
-                     (PurchOrderHeader."Location Code" <> "Location Code") OR
-                     (PrevPurchCode <> "Purchasing Code")
+                  IF (PurchOrderHeader."Buy-from Vendor No." <> '') AND
+                     CheckInsertFinalizePurchaseOrderHeader(ReqLine,PurchOrderHeader)
                   THEN BEGIN
                     FinalizeOrderHeader(PurchOrderHeader,ReqLine);
                     PurchOrderLine.RESET;
@@ -404,20 +401,12 @@
       PurchOrderLine2@1003 : Record 39;
       AddOnIntegrMgt@1002 : Codeunit 5403;
       DimensionSetIDArr@1004 : ARRAY [10] OF Integer;
-      DropShptSplOrderDiffAddress@1006 : Boolean;
     BEGIN
       WITH ReqLine2 DO BEGIN
         IF ("No." = '') OR ("Vendor No." = '') OR (Quantity = 0) THEN
           EXIT;
-        DropShptSplOrderDiffAddress := CheckAddressDetails(PurchOrderHeader,"Sales Order No.");
-        IF (PurchOrderHeader."Buy-from Vendor No." <> "Vendor No.") OR
-           (PurchOrderHeader."Sell-to Customer No." <> "Sell-to Customer No.") OR
-           (PrevShipToCode <> "Ship-to Code") OR
-           (PurchOrderHeader."Order Address Code" <> "Order Address Code") OR
-           (PurchOrderHeader."Currency Code" <> "Currency Code") OR
-           (PrevPurchCode <> "Purchasing Code") OR
-           DropShptSplOrderDiffAddress
-        THEN BEGIN
+
+        IF CheckInsertFinalizePurchaseOrderHeader(ReqLine2,PurchOrderHeader) THEN BEGIN
           InsertHeader(ReqLine2);
           LineCount := 0;
           NextLineNo := 0;
@@ -440,12 +429,7 @@
         PurchOrderLine."Line No." := NextLineNo;
         PurchOrderLine.VALIDATE(Type,Type);
         PurchOrderLine.VALIDATE("No.","No.");
-
-        // Fashion...
-        // statt: PurchOrderLine."Variant Code" := "Variant Code";
-        PurchOrderLine.VALIDATE("Variant Code","Variant Code");
-        // ...Fashion
-
+        PurchOrderLine."Variant Code" := "Variant Code";
         PurchOrderLine.VALIDATE("Location Code","Location Code");
         PurchOrderLine.VALIDATE("Unit of Measure Code","Unit of Measure Code");
         PurchOrderLine."Qty. per Unit of Measure" := "Qty. per Unit of Measure";
@@ -475,8 +459,6 @@
           PurchOrderLine.VALIDATE("Expected Receipt Date","Due Date");
           PurchOrderLine."Requested Receipt Date" := PurchOrderLine."Planned Receipt Date";
         END;
-
-        MODIFY;
 
         AddOnIntegrMgt.TransferFromReqLineToPurchLine(PurchOrderLine,ReqLine2);
 
@@ -574,7 +556,6 @@
         PurchOrderHeader."No." := '';
         PurchOrderHeader."Posting Date" := PostingDateReq;
         PurchOrderHeader.INSERT(TRUE);
-        CheckAddressDetails(PurchOrderHeader,"Sales Order No.");
         PurchOrderHeader."Your Reference" := ReferenceReq;
         PurchOrderHeader."Order Date" := OrderDateReq;
         PurchOrderHeader."Expected Receipt Date" := ReceiveDateReq;
@@ -616,8 +597,6 @@
           IF Vendor.GET(PurchOrderHeader."Buy-from Vendor No.") THEN
             PurchOrderHeader."Shipment Method Code" := Vendor."Shipment Method Code";
         PurchOrderHeader.MODIFY;
-        COMMIT;
-        LOCKTABLE;
         PurchOrderHeader.MARK(TRUE);
       END;
     END;
@@ -723,6 +702,7 @@
                 STRSUBSTNO(Description,Day,Week,Month,MonthText,AccountingPeriod.Name),
                 MAXSTRLEN(Description)),
               '>');
+          MODIFY;
         END;
       END;
     END;
@@ -894,18 +874,21 @@
       PurchOrderHeader."Your Reference" := ReferenceReq;
     END;
 
-    LOCAL PROCEDURE CheckAddressDetails@100(VAR PurchaseHeader@1001 : Record 38;SalesOrderNo@1002 : Code[20]) Result : Boolean;
+    LOCAL PROCEDURE CheckAddressDetails@100(SalesOrderNo@1002 : Code[20];SalesLineNo@1003 : Integer) Result : Boolean;
     VAR
-      SalesHeader@1000 : Record 36;
+      SalesLine@1000 : Record 37;
+      Purchasing@1004 : Record 5721;
     BEGIN
-      IF SalesHeader.GET(SalesHeader."Document Type"::Order,SalesOrderNo) THEN BEGIN
-        IF PurchaseHeader.DropShptOrderExists(SalesHeader) THEN
-          Result :=
-            NOT PurchaseHeader.CheckDropShptAddressDetails(SalesHeader);
-        IF PurchaseHeader.SpecialOrderExists(SalesHeader) THEN
-          Result :=
-            NOT PurchaseHeader.CheckSpecOrderAddressDetails(SalesHeader);
-      END;
+      IF SalesLine.GET(SalesLine."Document Type"::Order,SalesOrderNo,SalesLineNo) THEN
+        IF Purchasing.GET(SalesLine."Purchasing Code") THEN
+          CASE TRUE OF
+            Purchasing."Drop Shipment":
+              Result :=
+                NOT CheckDropShptAddressDetails(SalesOrderNo);
+            Purchasing."Special Order":
+              Result :=
+                NOT CheckSpecOrderAddressDetails(SalesLine."Location Code");
+          END;
     END;
 
     LOCAL PROCEDURE CheckLocation@20(RequisitionLine@1000 : Record 246);
@@ -915,6 +898,68 @@
       InventorySetup.GET;
       IF InventorySetup."Location Mandatory" THEN
         RequisitionLine.TESTFIELD("Location Code");
+    END;
+
+    LOCAL PROCEDURE CheckInsertFinalizePurchaseOrderHeader@21(RequisitionLine@1000 : Record 246;VAR PurchOrderHeader@1002 : Record 38) Result : Boolean;
+    BEGIN
+      WITH RequisitionLine DO
+        Result :=
+          (PurchOrderHeader."Buy-from Vendor No." <> "Vendor No.") OR
+          (PurchOrderHeader."Sell-to Customer No." <> "Sell-to Customer No.") OR
+          (PrevShipToCode <> "Ship-to Code") OR
+          (PurchOrderHeader."Order Address Code" <> "Order Address Code") OR
+          (PurchOrderHeader."Currency Code" <> "Currency Code") OR
+          (PrevPurchCode <> "Purchasing Code") OR
+          (PurchOrderHeader."Location Code" <> "Location Code") OR
+          CheckAddressDetails("Sales Order No.","Sales Order Line No.");
+    END;
+
+    LOCAL PROCEDURE CheckDropShptAddressDetails@79(SalesNo@1002 : Code[20]) : Boolean;
+    VAR
+      SalesHeader@1000 : Record 36;
+      DropShptNameAddressDetails@1001 : Text;
+    BEGIN
+      SalesHeader.GET(SalesHeader."Document Type"::Order,SalesNo);
+      DropShptNameAddressDetails :=
+        SalesHeader."Ship-to Name" + SalesHeader."Ship-to Name 2" +
+        SalesHeader."Ship-to Address" + SalesHeader."Ship-to Address 2" +
+        SalesHeader."Ship-to Post Code" + SalesHeader."Ship-to City" +
+        SalesHeader."Ship-to Contact";
+      IF NameAddressDetails = '' THEN
+        NameAddressDetails := DropShptNameAddressDetails;
+      EXIT(NameAddressDetails = DropShptNameAddressDetails);
+    END;
+
+    LOCAL PROCEDURE CheckSpecOrderAddressDetails@82(LocationCode@1000 : Code[10]) : Boolean;
+    VAR
+      Location@1001 : Record 14;
+      CompanyInfo@1002 : Record 79;
+      SpecOrderNameAddressDetails@1003 : Text;
+    BEGIN
+      IF Location.GET(LocationCode) THEN
+        SpecOrderNameAddressDetails :=
+          Location.Name + Location."Name 2" +
+          Location.Address + Location."Address 2" +
+          Location."Post Code" + Location.City +
+          Location.Contact
+      ELSE BEGIN
+        CompanyInfo.GET;
+        SpecOrderNameAddressDetails :=
+          CompanyInfo."Ship-to Name" + CompanyInfo."Ship-to Name 2" +
+          CompanyInfo."Ship-to Address" + CompanyInfo."Ship-to Address 2" +
+          CompanyInfo."Ship-to Post Code" + CompanyInfo."Ship-to City" +
+          CompanyInfo."Ship-to Contact";
+      END;
+      IF NameAddressDetails = '' THEN
+        NameAddressDetails := SpecOrderNameAddressDetails;
+      EXIT(NameAddressDetails = SpecOrderNameAddressDetails);
+    END;
+
+    LOCAL PROCEDURE InitShipReceiveDetails@23();
+    BEGIN
+      PrevShipToCode := '';
+      PrevPurchCode := '';
+      NameAddressDetails := '';
     END;
 
     BEGIN

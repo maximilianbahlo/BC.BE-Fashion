@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=28.04.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW110.00.00.16585;
   }
   PROPERTIES
   {
@@ -60,7 +60,7 @@
                                                               UserMgt.LookupUserID("Last Modified by User");
                                                             END;
 
-                                                   TestTableRelation=No;
+                                                   ValidateTableRelation=No;
                                                    CaptionML=[DEU=Zuletzt geändert von Benutzer;
                                                               ENU=Last Modified by User];
                                                    Editable=No }
@@ -104,6 +104,7 @@
       AbortWithValidationErr@1009 : TextConst 'DEU=Die RDLC-Layoutaktion wurde aufgrund von Überprüfungsfehlern abgebrochen.;ENU=The RDLC layout action has been canceled because of validation errors.';
       ModifyBuiltInLayoutQst@1012 : TextConst 'DEU=Dies ist ein integriertes benutzerdefiniertes Berichtslayout und kann nicht geändert werden.\\Möchten Sie stattdessen eine Kopie des benutzerdefinierten Berichtslayouts ändern?;ENU=This is a built-in custom report layout, and it cannot be modified.\\Do you want to modify a copy of the custom report layout instead?';
       NoLayoutSelectedMsg@1013 : TextConst 'DEU=Sie müssen angeben, wenn Sie ein Word-Layout oder ein RDLC-Layout für den Bericht einfügen möchten.;ENU=You must specify if you want to insert a Word layout or an RDLC layout for the report.';
+      SkipModifyRec@1014 : Boolean;
 
     LOCAL PROCEDURE SetUpdated@2();
     BEGIN
@@ -190,8 +191,10 @@
 
       IF (CustomLayoutCode <> '') AND GET(CustomLayoutCode) THEN BEGIN
         TESTFIELD(Type,Type::RDLC);
+        SkipModifyRec := TRUE;
         IF UpdateLayout(TRUE,FALSE) THEN
           COMMIT; // Save the updated layout
+        SkipModifyRec := FALSE;
         CALCFIELDS(Layout);
         Layout.CREATEINSTREAM(InStream,TEXTENCODING::UTF8);
       END ELSE
@@ -409,7 +412,8 @@
         CLEAR(Layout);
         Layout := TempBlob.Blob;
       END;
-      MODIFY;
+      IF NOT SkipModifyRec THEN
+        MODIFY;
 
       EXIT(ErrorMessage);
     END;

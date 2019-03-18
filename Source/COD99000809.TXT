@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=30.03.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW110.00.00.16177;
   }
   PROPERTIES
   {
@@ -728,7 +728,7 @@
           ReqLine3."Location Code" := PlanningComp."Location Code";
           ReqLine3."Bin Code" := PlanningComp."Bin Code";
           ReqLine3."Ending Date" := PlanningComp."Due Date";
-          ReqLine3."Ending Time" := PlanningComp."Due Time";
+          ReqLine3.VALIDATE("Ending Time",PlanningComp."Due Time");
           ReqLine3."Due Date" := PlanningComp."Due Date";
           ReqLine3."Demand Date" := PlanningComp."Due Date";
           ReqLine3.VALIDATE(Quantity,PlanningComp."Expected Quantity");

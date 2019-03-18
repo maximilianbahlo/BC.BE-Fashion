@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=30.03.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW110.00.00.16177;
   }
   PROPERTIES
   {
@@ -271,13 +271,16 @@
                       CaptionML=[DEU="";
                                  ENU=""] }
       { 17      ;2   ;Action    ;
+                      Name=SelectItemSubstitution;
                       AccessByPermission=TableData 5715=R;
                       CaptionML=[DEU=Ersatzartikel auswählen;
                                  ENU=Select Item Substitution];
                       Image=SelectItemSubstitution;
                       OnAction=BEGIN
+                                 CurrPage.SAVERECORD;
                                  ShowItemSub;
                                  CurrPage.UPDATE(TRUE);
+                                 AutoReserve;
                                END;
                                 }
       { 133     ;2   ;Action    ;

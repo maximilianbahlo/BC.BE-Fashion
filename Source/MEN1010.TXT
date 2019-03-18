@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=24.08.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW110.00.00.18197;
   }
   PROPERTIES
   {
@@ -3053,7 +3053,7 @@
                                                                 RunObjectID=5099;
                                                                 ParentNodeID=[{8FBB580B-396E-494B-B2DD-64E670D89538}];
                                                                 Visible=Yes;
-                                                                NextNodeID=[{62DF8103-DFC3-41D2-829A-11F97AE135A1}];
+                                                                NextNodeID=[{5C9DB608-77AA-4FD1-842B-1F9115369CA2}];
                                                                 DepartmentCategory=Tasks }
     { MenuItem       ;[{80C348D2-A03C-43F4-8F7F-5DA8E457C0D8}] ;Name=Web Sources;
                                                                 CaptionML=[DEU=Internetfavoriten;
@@ -8281,8 +8281,8 @@
                                                                 NextNodeID=[{6CAC498F-1DCD-4611-8E76-603DEBEBE2CC}];
                                                                 DepartmentCategory=Administration }
     { MenuItem       ;[{DCAAF831-FDB6-4CE6-A65D-58FBA1063614}] ;Name=Analysis View Card;
-                                                                CaptionML=[DEU=Analyseansichtskarte - Inventar;
-                                                                           ENU=Analysis View Card Inventory];
+                                                                CaptionML=[DEU=Lageranalyseansichten;
+                                                                           ENU=Inventory Analysis Views];
                                                                 MemberOfMenu=[{F8D2429D-034B-4C58-9B5E-81BE962DB1BC}];
                                                                 RunObjectType=Page;
                                                                 RunObjectID=9372;
@@ -9078,7 +9078,7 @@
                                                                 NextNodeID=[{E22EE535-AB97-444F-B411-23F7347D50C0}];
                                                                 DepartmentCategory=Lists }
     { MenuItem       ;[{581FDA66-C4FB-4B3E-8820-F648736D6EE7}] ;Name=Report Selection Service;
-                                                                CaptionML=[DEU=Berichtsauswahl - Dienst;
+                                                                CaptionML=[DEU=Berichtsauswahl Service;
                                                                            ENU=Report Selections Service];
                                                                 MemberOfMenu=[{19A352FE-D90D-424E-B85F-CF3B8E98CF0E}];
                                                                 RunObjectType=Page;
@@ -9923,7 +9923,7 @@
                                                                 NextNodeID=[{40E6AF61-1578-416D-B05B-C1589342CC62}];
                                                                 DepartmentCategory=Lists }
     { MenuItem       ;[{40E6AF61-1578-416D-B05B-C1589342CC62}] ;Name=Report Selection Sales;
-                                                                CaptionML=[DEU=Berichtsauswahl - Vertrieb;
+                                                                CaptionML=[DEU=Berichtsauswahl Verkauf;
                                                                            ENU=Report Selections Sales];
                                                                 ApplicationArea=#Basic,#Suite;
                                                                 MemberOfMenu=[{19A352FE-D90D-424E-B85F-CF3B8E98CF0E}];
@@ -10632,7 +10632,7 @@
                                                                 NextNodeID=[{D5F466CD-C450-416B-88D4-999D6CCB72D7}];
                                                                 DepartmentCategory=Lists }
     { MenuItem       ;[{D5F466CD-C450-416B-88D4-999D6CCB72D7}] ;Name=Report Selections;
-                                                                CaptionML=[DEU=Berichtsauswahl - Dienst;
+                                                                CaptionML=[DEU=Berichtsauswahl Service;
                                                                            ENU=Report Selections Service];
                                                                 MemberOfMenu=[{19A352FE-D90D-424E-B85F-CF3B8E98CF0E}];
                                                                 RunObjectType=Page;
@@ -11178,8 +11178,8 @@
                                                                 NextNodeID=[{EB57F663-9272-4D36-BA3E-4853FBF05477}];
                                                                 DepartmentCategory=Administration }
     { MenuItem       ;[{B4260252-2CB5-4374-8607-6CCC691FE57D}] ;Name=Analysis View Card;
-                                                                CaptionML=[DEU=Analyseansichtskarte;
-                                                                           ENU=Purchase Analysis View Card];
+                                                                CaptionML=[DEU=Einkaufsanalyseansichten;
+                                                                           ENU=Purchase Analysis Views];
                                                                 MemberOfMenu=[{03134937-C76A-4D80-A8B2-FF6458E180EB}];
                                                                 RunObjectType=Page;
                                                                 RunObjectID=9370;
@@ -11386,7 +11386,7 @@
                                                                 NextNodeID=[{C525AD17-39C3-4840-9CC5-D173676BAFFF}];
                                                                 DepartmentCategory=Administration }
     { MenuItem       ;[{C525AD17-39C3-4840-9CC5-D173676BAFFF}] ;Name=Report Selection - Sales;
-                                                                CaptionML=[DEU=Berichtsauswahl - Vertrieb;
+                                                                CaptionML=[DEU=Berichtsauswahl Verkauf;
                                                                            ENU=Report Selections Sales];
                                                                 ApplicationArea=#Basic,#Suite;
                                                                 MemberOfMenu=[{2DC8C4FE-7346-4124-8C20-383346384C03}];
@@ -12072,7 +12072,7 @@
                                                                 NextNodeID=[{8B53F309-FB1D-47BA-A2FE-1460E0D5ECDB}];
                                                                 DepartmentCategory=Tasks }
     { MenuItem       ;[{426E7737-6278-486B-8340-F1A63272A734}] ;Name=Report Selection Sales;
-                                                                CaptionML=[DEU=Berichtsauswahl - Vertrieb;
+                                                                CaptionML=[DEU=Berichtsauswahl Verkauf;
                                                                            ENU=Report Selections Sales];
                                                                 ApplicationArea=#Basic,#Suite;
                                                                 MemberOfMenu=[{19A352FE-D90D-424E-B85F-CF3B8E98CF0E}];
@@ -12166,8 +12166,8 @@
                                                                 NextNodeID=[{D8C2081C-F128-41EC-B433-9EB719B63C82}];
                                                                 DepartmentCategory=Administration }
     { MenuItem       ;[{B3E7876D-F013-4937-B887-4B4437B7B57C}] ;Name=Analysis View Card;
-                                                                CaptionML=[DEU=Verkaufsanalyseansichtskarte;
-                                                                           ENU=Sales Analysis View Card];
+                                                                CaptionML=[DEU=Verkaufsanalyseansichten;
+                                                                           ENU=Sales Analysis Views];
                                                                 MemberOfMenu=[{2DC8C4FE-7346-4124-8C20-383346384C03}];
                                                                 RunObjectType=Page;
                                                                 RunObjectID=9371;
@@ -16326,17 +16326,6 @@
                                                                 Visible=Yes;
                                                                 NextNodeID=[{73B2D99A-5578-4170-83F5-FB7FD1ED4402}];
                                                                 DepartmentCategory=History }
-    { MenuItem       ;[{62DF8103-DFC3-41D2-829A-11F97AE135A1}] ;Name=Opportunity List;
-                                                                CaptionML=[DEU=Verkaufschancenübersicht;
-                                                                           ENU=Opportunity List];
-                                                                ApplicationArea=#RelationshipMgmt;
-                                                                MemberOfMenu=[{2DC8C4FE-7346-4124-8C20-383346384C03}];
-                                                                RunObjectType=Page;
-                                                                RunObjectID=5123;
-                                                                ParentNodeID=[{8FBB580B-396E-494B-B2DD-64E670D89538}];
-                                                                Visible=Yes;
-                                                                NextNodeID=[{5C9DB608-77AA-4FD1-842B-1F9115369CA2}];
-                                                                DepartmentCategory=Lists }
     { MenuItem       ;[{A7E21714-F4CA-48AE-A68B-1D3C7E0D8659}] ;Name=FA Ledger Entries;
                                                                 CaptionML=[DEU=Anlagenposten;
                                                                            ENU=FA Ledger Entries];

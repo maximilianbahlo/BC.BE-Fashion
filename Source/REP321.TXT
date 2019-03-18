@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=30.06.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW110.00.00.17501;
   }
   PROPERTIES
   {
@@ -86,29 +86,29 @@
     { 6920;1   ;DataItem;VendLedgEntry3      ;
                DataItemTable=Table25;
                DataItemTableView=SORTING(Entry No.);
-               OnPreDataItem=BEGIN
+               OnPreDataItem=VAR
+                               TempVendorLedgerEntry@1000 : TEMPORARY Record 25;
+                               ClosedEntryIncluded@1001 : Boolean;
+                             BEGIN
                                RESET;
-                               FilterDetailedVendLedgerEntry(DtldVendLedgEntry,STRSUBSTNO('%1..%2',MaxDate,31129999D));
-                               IF DtldVendLedgEntry.FIND('-') THEN
-                                 REPEAT
-                                   "Entry No." := DtldVendLedgEntry."Vendor Ledger Entry No.";
-                                   MARK(TRUE);
-                                 UNTIL DtldVendLedgEntry.NEXT = 0;
-
                                FilterVendorLedgerEntry(VendLedgEntry3);
-                               IF FIND('-') THEN
+                               IF FINDSET THEN
                                  REPEAT
-                                   MARK(TRUE);
+                                   IF NOT Open THEN
+                                     ClosedEntryIncluded := CheckVendEntryIncluded("Entry No.");
+                                   IF Open OR ClosedEntryIncluded THEN BEGIN
+                                     MARK(TRUE);
+                                     TempVendorLedgerEntry := VendLedgEntry3;
+                                     TempVendorLedgerEntry.INSERT;
+                                   END;
                                  UNTIL NEXT = 0;
 
                                SETCURRENTKEY("Entry No.");
-                               SETRANGE(Open);
                                MARKEDONLY(TRUE);
-                               SETRANGE("Date Filter",0D,MaxDate);
 
                                AddVendorDimensionFilter(VendLedgEntry3);
 
-                               CalcTotalVendorAmount;
+                               CalcTotalVendorAmount(TempVendorLedgerEntry);
                              END;
 
                OnAfterGetRecord=BEGIN
@@ -322,7 +322,6 @@
   {
     VAR
       Text000@1000 : TextConst 'DEU=Saldo am %1;ENU=Balance on %1';
-      DtldVendLedgEntry@1003 : Record 380;
       CurrencyTotalBuffer@1001 : TEMPORARY Record 332;
       CurrencyTotalBuffer2@1002 : TEMPORARY Record 332;
       PrintAmountInLCY@1005 : Boolean;
@@ -351,24 +350,11 @@
       PrintUnappliedEntries := NewPrintUnappliedEntries;
     END;
 
-    LOCAL PROCEDURE FilterDetailedVendLedgerEntry@2(VAR DetailedVendorLedgEntry@1000 : Record 380;DateFilter@1001 : Text);
-    BEGIN
-      WITH DetailedVendorLedgEntry DO BEGIN
-        SETCURRENTKEY("Vendor No.","Posting Date","Entry Type");
-        SETRANGE("Vendor No.",Vendor."No.");
-        SETFILTER("Posting Date",DateFilter);
-        SETRANGE("Entry Type",DtldVendLedgEntry."Entry Type"::Application);
-        IF NOT PrintUnappliedEntries THEN
-          SETRANGE(Unapplied,FALSE);
-      END;
-    END;
-
-    LOCAL PROCEDURE FilterVendorLedgerEntry@6(VAR VendorLedgerEntry@1000 : Record 25);
+    LOCAL PROCEDURE FilterVendorLedgerEntry@5(VAR VendorLedgerEntry@1000 : Record 25);
     BEGIN
       WITH VendorLedgerEntry DO BEGIN
-        SETCURRENTKEY("Vendor No.",Open);
+        SETCURRENTKEY("Vendor No.","Posting Date");
         SETRANGE("Vendor No.",Vendor."No.");
-        SETRANGE(Open,TRUE);
         SETRANGE("Posting Date",0D,MaxDate);
       END;
     END;
@@ -385,32 +371,9 @@
       END;
     END;
 
-    LOCAL PROCEDURE CalcTotalVendorAmount@10();
-    VAR
-      VendorLedgerEntry@1000 : Record 25;
-      TempVendorLedgerEntry@1001 : TEMPORARY Record 25;
-      DetailedVendorLedgEntry@1002 : Record 380;
+    LOCAL PROCEDURE CalcTotalVendorAmount@10(VAR TempVendorLedgerEntry@1001 : TEMPORARY Record 25);
     BEGIN
       WITH TempVendorLedgerEntry DO BEGIN
-        FilterDetailedVendLedgerEntry(DetailedVendorLedgEntry,'');
-        IF DetailedVendorLedgEntry.FINDSET THEN
-          REPEAT
-            VendorLedgerEntry.GET(DetailedVendorLedgEntry."Vendor Ledger Entry No.");
-            IF NOT GET(VendorLedgerEntry."Entry No.") THEN BEGIN
-              TempVendorLedgerEntry := VendorLedgerEntry;
-              INSERT;
-            END;
-          UNTIL DetailedVendorLedgEntry.NEXT = 0;
-
-        FilterVendorLedgerEntry(VendorLedgerEntry);
-        IF VendorLedgerEntry.FINDSET THEN
-          REPEAT
-            IF NOT GET(VendorLedgerEntry."Entry No.") THEN BEGIN
-              TempVendorLedgerEntry := VendorLedgerEntry;
-              INSERT;
-            END;
-          UNTIL VendorLedgerEntry.NEXT = 0;
-
         SETCURRENTKEY("Entry No.");
         SETRANGE("Date Filter",0D,MaxDate);
         AddVendorDimensionFilter(TempVendorLedgerEntry);
@@ -425,7 +388,6 @@
               RemainingAmt := "Remaining Amount";
               CurrencyCode := "Currency Code";
             END;
-
             IF RemainingAmt <> 0 THEN
               CurrencyTotalBuffer.UpdateTotal(
                 CurrencyCode,
@@ -433,6 +395,35 @@
                 0,
                 Counter1);
           UNTIL NEXT = 0;
+      END;
+    END;
+
+    LOCAL PROCEDURE CheckVendEntryIncluded@8(EntryNo@1000 : Integer) : Boolean;
+    VAR
+      VendorLedgerEntry@1001 : Record 25;
+    BEGIN
+      IF VendorLedgerEntry.GET(EntryNo) AND (VendorLedgerEntry."Posting Date" <= MaxDate) THEN BEGIN
+        VendorLedgerEntry.SETRANGE("Date Filter",0D,MaxDate);
+        VendorLedgerEntry.CALCFIELDS("Remaining Amount");
+        IF VendorLedgerEntry."Remaining Amount" <> 0 THEN
+          EXIT(TRUE);
+        IF PrintUnappliedEntries THEN
+          EXIT(CheckUnappliedEntryExists(EntryNo));
+      END;
+      EXIT(FALSE);
+    END;
+
+    LOCAL PROCEDURE CheckUnappliedEntryExists@7(EntryNo@1001 : Integer) : Boolean;
+    VAR
+      DetailedVendorLedgEntry@1000 : Record 380;
+    BEGIN
+      WITH DetailedVendorLedgEntry DO BEGIN
+        SETCURRENTKEY("Vendor Ledger Entry No.","Entry Type","Posting Date");
+        SETRANGE("Vendor Ledger Entry No.",EntryNo);
+        SETRANGE("Entry Type","Entry Type"::Application);
+        SETFILTER("Posting Date",'>%1',MaxDate);
+        SETRANGE(Unapplied,TRUE);
+        EXIT(NOT ISEMPTY);
       END;
     END;
 

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.11.16;
+    Date=24.08.17;
     Time=12:00:00;
-    Version List=NAVW110.00.00.14199;
+    Version List=NAVW110.00.00.18197;
   }
   PROPERTIES
   {
@@ -272,7 +272,7 @@
                       RunObject=Codeunit 1003;
                       Image=Indent }
       { 23      ;2   ;ActionGroup;
-                      CaptionML=[DEU=&Kopie;
+                      CaptionML=[DEU=&Kopieren;
                                  ENU=&Copy];
                       ActionContainerType=NewDocumentItems;
                       Image=Copy }

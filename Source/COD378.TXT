@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=23.02.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW110.00.00.15601;
   }
   PROPERTIES
   {
@@ -437,7 +437,7 @@
       EXIT(MakeUpdateRequired);
     END;
 
-    LOCAL PROCEDURE ReadLines@10(VAR ExtTextHeader@1000 : Record 279;DocDate@1001 : Date;LanguageCode@1002 : Code[10]) : Boolean;
+    LOCAL PROCEDURE ReadLines@10(VAR ExtTextHeader@1000 : Record 279;DocDate@1001 : Date;LanguageCode@1002 : Code[10]) Result : Boolean;
     VAR
       ExtTextLine@1003 : Record 280;
     BEGIN
@@ -447,30 +447,31 @@
       ExtTextHeader.SETFILTER("Ending Date",'%1..|%2',DocDate,0D);
       IF LanguageCode = '' THEN BEGIN
         ExtTextHeader.SETRANGE("Language Code",'');
-        IF NOT ExtTextHeader.FIND('+') THEN
+        IF NOT ExtTextHeader.FINDSET THEN
           EXIT;
       END ELSE BEGIN
         ExtTextHeader.SETRANGE("Language Code",LanguageCode);
-        IF NOT ExtTextHeader.FIND('+') THEN BEGIN
+        IF NOT ExtTextHeader.FINDSET THEN BEGIN
           ExtTextHeader.SETRANGE("All Language Codes",TRUE);
           ExtTextHeader.SETRANGE("Language Code",'');
-          IF NOT ExtTextHeader.FIND('+') THEN
+          IF NOT ExtTextHeader.FINDSET THEN
             EXIT;
         END;
       END;
-
-      ExtTextLine.SETRANGE("Table Name",ExtTextHeader."Table Name");
-      ExtTextLine.SETRANGE("No.",ExtTextHeader."No.");
-      ExtTextLine.SETRANGE("Language Code",ExtTextHeader."Language Code");
-      ExtTextLine.SETRANGE("Text No.",ExtTextHeader."Text No.");
-      IF ExtTextLine.FIND('-') THEN BEGIN
-        TmpExtTextLine.DELETEALL;
-        REPEAT
-          TmpExtTextLine := ExtTextLine;
-          TmpExtTextLine.INSERT;
-        UNTIL ExtTextLine.NEXT = 0;
-        EXIT(TRUE);
-      END;
+      TmpExtTextLine.DELETEALL;
+      REPEAT
+        ExtTextLine.SETRANGE("Table Name",ExtTextHeader."Table Name");
+        ExtTextLine.SETRANGE("No.",ExtTextHeader."No.");
+        ExtTextLine.SETRANGE("Language Code",ExtTextHeader."Language Code");
+        ExtTextLine.SETRANGE("Text No.",ExtTextHeader."Text No.");
+        IF ExtTextLine.FINDSET THEN BEGIN
+          REPEAT
+            TmpExtTextLine := ExtTextLine;
+            TmpExtTextLine.INSERT;
+          UNTIL ExtTextLine.NEXT = 0;
+          Result := TRUE;
+        END;
+      UNTIL ExtTextHeader.NEXT = 0;
     END;
 
     PROCEDURE ServCheckIfAnyExtText@9(VAR ServiceLine@1000 : Record 5902;Unconditionally@1001 : Boolean) : Boolean;

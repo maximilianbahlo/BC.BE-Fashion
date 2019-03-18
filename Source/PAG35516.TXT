@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=23.01.17;
+    Date=28.05.17;
     Time=12:00:00;
-    Version List=NAVDACH10.00.00.15052;
+    Version List=NAVDACH10.00.00.16996;
   }
   PROPERTIES
   {
@@ -288,6 +288,12 @@
     VAR
       ExchRate@1150000 : Record 330;
       Currency@1150001 : Record 4;
+      IsAppliedToOneEntry@1140005 : Boolean;
+      CurrOeRemainAmountFC@1140003 : Decimal;
+      CurrPMTDiscount@1140004 : Decimal;
+      CurrPaymDiscDeductAmount@1140000 : Decimal;
+      CurrAcceptedPaymentTol@1140001 : Decimal;
+      CurrRemainAfterPayment@1140002 : Decimal;
     BEGIN
       AgeDays := 0;
       PaymDiscDays := 0;
@@ -304,15 +310,23 @@
       PmtDiscDate := 0D;
       CustPaymtTerm := '';
 
-      CustLedgEntry.INIT;
+      CustLedgEntry.RESET;
+      CustLedgEntry.SETCURRENTKEY("Document No.");
       Cust.INIT;
 
-      IF "Applies-to Doc. No." = '' THEN
-        EXIT;
-      CustLedgEntry.SETCURRENTKEY("Document No.");
-      CustLedgEntry.SETRANGE("Document Type","Applies-to Doc. Type");
-      CustLedgEntry.SETRANGE("Document No.","Applies-to Doc. No.");
-      IF NOT CustLedgEntry.FINDFIRST THEN
+      CASE TRUE OF
+        "Applies-to ID" <> '':
+          CustLedgEntry.SETRANGE("Applies-to ID","Applies-to ID");
+        "Applies-to Doc. No." <> '':
+          BEGIN
+            CustLedgEntry.SETRANGE("Document Type","Applies-to Doc. Type");
+            CustLedgEntry.SETRANGE("Document No.","Applies-to Doc. No.");
+          END;
+        ELSE
+          EXIT;
+      END;
+
+      IF NOT CustLedgEntry.FINDSET THEN
         EXIT;
 
       IF Currency.READPERMISSION THEN
@@ -320,73 +334,80 @@
           Currency.InitRoundingPrecision;
 
       IF NOT Cust.GET(CustLedgEntry."Customer No.") THEN;
+      IsAppliedToOneEntry := CustLedgEntry.COUNT = 1;
       CustPaymtTerm := Cust."Payment Terms Code";
+      REPEAT
+        // Calculate Days for Age, Payment Discount
+        IF ("Posting Date" > 0D) AND IsAppliedToOneEntry THEN BEGIN
+          PostingDate := CustLedgEntry."Posting Date";
+          DueDate := CustLedgEntry."Due Date";
+          PmtDiscDate := CustLedgEntry."Pmt. Discount Date";
+          IF CustLedgEntry."Posting Date" > 0D THEN
+            AgeDays := "Posting Date" - CustLedgEntry."Posting Date";
+          IF CustLedgEntry."Pmt. Discount Date" > 0D THEN
+            PaymDiscDays := CustLedgEntry."Pmt. Discount Date" - "Posting Date";
+          IF CustLedgEntry."Due Date" > 0D THEN
+            DueDays := CustLedgEntry."Due Date" - "Posting Date";
+        END;
 
-      // Calculate Days for Age, Payment Discount
-      IF "Posting Date" > 0D THEN BEGIN
-        PostingDate := CustLedgEntry."Posting Date";
-        DueDate := CustLedgEntry."Due Date";
-        PmtDiscDate := CustLedgEntry."Pmt. Discount Date";
-        IF CustLedgEntry."Posting Date" > 0D THEN
-          AgeDays := "Posting Date" - CustLedgEntry."Posting Date";
-        IF CustLedgEntry."Pmt. Discount Date" > 0D THEN
-          PaymDiscDays := CustLedgEntry."Pmt. Discount Date" - "Posting Date";
-        IF CustLedgEntry."Due Date" > 0D THEN
-          DueDays := CustLedgEntry."Due Date" - "Posting Date";
-      END;
+        CustLedgEntry.CALCFIELDS("Remaining Amount","Remaining Amt. (LCY)");
+        CurrOeRemainAmountFC := CustLedgEntry."Remaining Amount";
+        CurrPMTDiscount :=
+          ExchRate.ExchangeAmtFCYToFCY("Posting Date",CustLedgEntry."Currency Code",
+            "Currency Code",CustLedgEntry."Remaining Pmt. Disc. Possible");
+        CurrPMTDiscount := ROUND(CurrPMTDiscount,Currency."Amount Rounding Precision");
 
-      CustLedgEntry.CALCFIELDS("Remaining Amount","Remaining Amt. (LCY)");
-      OeRemainAmountFC := CustLedgEntry."Remaining Amount";
-      PMTDiscount :=
-        ExchRate.ExchangeAmtFCYToFCY("Posting Date",CustLedgEntry."Currency Code",
-          "Currency Code",CustLedgEntry."Remaining Pmt. Disc. Possible");
-      PMTDiscount := ROUND(PMTDiscount,Currency."Amount Rounding Precision");
+        // calculate FC-amount of open entries and remaining amount
+        IF CustLedgEntry."Currency Code" <> "Currency Code" THEN BEGIN
+          CurrOeRemainAmountFC :=
+            ExchRate.ExchangeAmtLCYToFCY("Posting Date","Currency Code",CustLedgEntry."Remaining Amt. (LCY)","Currency Factor");
+          CurrOeRemainAmountFC := ROUND(CurrOeRemainAmountFC,Currency."Amount Rounding Precision");
+        END;
 
-      // calculate FC-amount of open entries and remaining amount
-      IF CustLedgEntry."Currency Code" <> "Currency Code" THEN BEGIN
-        OeRemainAmountFC :=
-          ExchRate.ExchangeAmtLCYToFCY("Posting Date","Currency Code",CustLedgEntry."Remaining Amt. (LCY)","Currency Factor");
-        OeRemainAmountFC := ROUND(OeRemainAmountFC,Currency."Amount Rounding Precision");
-      END;
+        IF (CustLedgEntry."Pmt. Discount Date" >= "Posting Date") OR
+           ((CustLedgEntry."Pmt. Disc. Tolerance Date" >= "Posting Date") AND
+            CustLedgEntry."Accepted Pmt. Disc. Tolerance")
+        THEN BEGIN
+          CurrPaymDiscDeductAmount := CustLedgEntry."Remaining Pmt. Disc. Possible";
+          IF CustLedgEntry."Currency Code" <> "Currency Code" THEN
+            CurrPaymDiscDeductAmount :=
+              ExchRate.ExchangeAmtFCYToFCY(
+                "Posting Date",CustLedgEntry."Currency Code","Currency Code",CurrPaymDiscDeductAmount);
+        END;
+        CurrPaymDiscDeductAmount := ROUND(CurrPaymDiscDeductAmount,Currency."Amount Rounding Precision");
 
-      IF (CustLedgEntry."Pmt. Discount Date" >= "Posting Date") OR
-         ((CustLedgEntry."Pmt. Disc. Tolerance Date" >= "Posting Date") AND
-          CustLedgEntry."Accepted Pmt. Disc. Tolerance")
-      THEN BEGIN
-        PaymDiscDeductAmount := CustLedgEntry."Remaining Pmt. Disc. Possible";
+        // Accepted Payment Tolerance
+        CurrAcceptedPaymentTol := CustLedgEntry."Accepted Payment Tolerance";
         IF CustLedgEntry."Currency Code" <> "Currency Code" THEN
-          PaymDiscDeductAmount :=
+          CurrAcceptedPaymentTol :=
             ExchRate.ExchangeAmtFCYToFCY(
-              "Posting Date",CustLedgEntry."Currency Code","Currency Code",PaymDiscDeductAmount);
-      END;
-      PaymDiscDeductAmount := ROUND(PaymDiscDeductAmount,Currency."Amount Rounding Precision");
+              "Posting Date",CustLedgEntry."Currency Code","Currency Code",CurrAcceptedPaymentTol);
+        CurrAcceptedPaymentTol := ROUND(CurrAcceptedPaymentTol,Currency."Amount Rounding Precision");
 
-      // Accepted Payment Tolerance
-      AcceptedPaymentTol := CustLedgEntry."Accepted Payment Tolerance";
-      IF CustLedgEntry."Currency Code" <> "Currency Code" THEN
-        AcceptedPaymentTol :=
-          ExchRate.ExchangeAmtFCYToFCY(
-            "Posting Date",CustLedgEntry."Currency Code","Currency Code",AcceptedPaymentTol);
-      AcceptedPaymentTol := ROUND(AcceptedPaymentTol,Currency."Amount Rounding Precision");
+        CurrRemainAfterPayment +=
+          CurrOeRemainAmountFC - (-Amount * Factor) - CurrPaymDiscDeductAmount - CurrAcceptedPaymentTol;
 
-      RemainAfterPayment :=
-        OeRemainAmountFC - (-Amount * Factor) - PaymDiscDeductAmount - AcceptedPaymentTol;
-      RemainAfterPaymentText := FORMAT(RemainAfterPayment,0,Text002);
+        IF ("Currency Code" <> CustLedgEntry."Currency Code") AND
+           (("Currency Code" <> '') AND (CustLedgEntry."Currency Code" <> ''))
+        THEN BEGIN
+          RemainAfterPaymentCaption := '';
+          RemainAfterPaymentText := '';
+          EXIT;
+        END;
 
-      IF ("Currency Code" <> CustLedgEntry."Currency Code") AND
-         (("Currency Code" <> '') AND (CustLedgEntry."Currency Code" <> ''))
-      THEN BEGIN
-        RemainAfterPaymentCaption := '';
-        RemainAfterPaymentText := '';
-        EXIT;
-      END;
-
-      // Pmt. Disc is not applied if entry is not closed
-      IF RemainAfterPayment > 0 THEN BEGIN
-        RemainAfterPayment := RemainAfterPayment + PaymDiscDeductAmount;
+        // Pmt. Disc is not applied if entry is not closed
+        IF CurrRemainAfterPayment > 0 THEN BEGIN
+          CurrRemainAfterPayment := CurrRemainAfterPayment + CurrPaymDiscDeductAmount;
+          RemainAfterPaymentText := FORMAT(CurrRemainAfterPayment,0,Text002);
+          CurrPaymDiscDeductAmount := 0;
+        END;
+        OeRemainAmountFC += CurrOeRemainAmountFC;
+        PMTDiscount += CurrPMTDiscount;
+        PaymDiscDeductAmount += CurrPaymDiscDeductAmount;
+        AcceptedPaymentTol += CurrAcceptedPaymentTol;
+        RemainAfterPayment += CurrRemainAfterPayment;
         RemainAfterPaymentText := FORMAT(RemainAfterPayment,0,Text002);
-        PaymDiscDeductAmount := 0;
-      END;
+      UNTIL CustLedgEntry.NEXT = 0;
     END;
 
     BEGIN

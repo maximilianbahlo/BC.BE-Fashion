@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.02.17;
+    Date=28.05.17;
     Time=12:00:00;
-    Version List=NAVW110.00,FN10.03,BC;
+    Version List=NAVW110.00.00.16996;
   }
   PROPERTIES
   {
@@ -19,6 +19,7 @@
     OnInit=BEGIN
              SalesCodeFilterCtrlEnable := TRUE;
              SalesCodeControlEditable := TRUE;
+             IsLookupMode := CurrPage.LOOKUPMODE;
            END;
 
     OnOpenPage=BEGIN
@@ -27,17 +28,6 @@
                  SetRecFilters;
                  SetEditableFields;
                END;
-
-    OnClosePage=VAR
-                  Item_LT@5079201 : Record 27;
-                  WebshopDailySalesPriceMgt_LC@5079200 : Codeunit 5407548;
-                BEGIN
-                  // Fashion BE.Commerce...
-                  CLEAR(WebshopDailySalesPriceMgt_LC);
-                  IF Item_LT.GET("Item No.") THEN
-                    WebshopDailySalesPriceMgt_LC.CalculateSingleItem(Item_LT);
-                  // ...Fashion BE.Commerce
-                END;
 
     OnAfterGetCurrRecord=BEGIN
                            SalesCodeControlEditable := SetSalesCodeEditable("Sales Type");
@@ -79,6 +69,20 @@
                                  UpdateBasicRecFilters;
                                  EVALUATE(StartingDateFilter,GETFILTER("Starting Date"));
                                  SetEditableFields;
+                               END;
+                                }
+      { 48      ;1   ;Action    ;
+                      Name=CopyPrices;
+                      CaptionML=[DEU=Preise kopieren;
+                                 ENU=Copy Prices];
+                      ToolTipML=[DEU=Preise auswählen und auf "OK" klicken, um diese zur Debitorennr. zu kopieren;
+                                 ENU=Select prices and press OK to copy them to Customer No.];
+                      ApplicationArea=#Basic,#Suite;
+                      Visible=NOT IsLookupMode;
+                      Image=Copy;
+                      OnAction=BEGIN
+                                 CopyPrices;
+                                 CurrPage.UPDATE;
                                END;
                                 }
     }
@@ -273,48 +277,33 @@
     { 30  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Variantencode für den Artikel an.;
                            ENU=Specifies the variant code for the item.];
-                SourceExpr="Variant Code" }
-
-    { 5079200;2;Field     ;
-                SourceExpr="Colour Code" }
-
-    { 5079202;2;Field     ;
-                SourceExpr="Colour Desription" }
-
-    { 5079204;2;Field     ;
-                SourceExpr="Size Run" }
-
-    { 5079205;2;Field     ;
-                SourceExpr=Size }
+                SourceExpr="Variant Code";
+                Visible=FALSE }
 
     { 14  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Code für die Währung des Verkaufspreises an.;
                            ENU=Specifies the code for the currency of the sales price.];
                 SourceExpr="Currency Code";
+                Visible=FALSE;
                 Editable=CurrencyCodeControlEditable }
 
     { 8   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Einheitencode für den Verkaufspreis an, wenn Sie denselben Code auf der Artikelkarte angegeben haben.;
                            ENU=Specifies the unit of measure code for the sales price, if you have specified the same code on the item card.];
                 ApplicationArea=#Basic,#Suite;
-                SourceExpr="Unit of Measure Code";
-                Visible=FALSE }
+                SourceExpr="Unit of Measure Code" }
 
     { 12  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die erforderliche Mindestverkaufsmenge an, um den Verkaufspreis zu garantieren.;
                            ENU=Specifies the minimum sales quantity required to warrant the sales price.];
                 ApplicationArea=#Basic,#Suite;
-                SourceExpr="Minimum Quantity";
-                Visible=FALSE }
+                SourceExpr="Minimum Quantity" }
 
     { 6   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Verkaufspreis pro Einheit an.;
                            ENU=Specifies the sales price per unit.];
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr="Unit Price" }
-
-    { 5079201;2;Field     ;
-                SourceExpr="Suggested Retail Price" }
 
     { 36  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt das Datum an, ab dem der Verkaufspreis gilt.;
@@ -328,10 +317,6 @@
                            ENU=Specifies the calendar date when the sales price agreement ends.];
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr="Ending Date" }
-
-    { 5079203;2;Field     ;
-                SourceExpr="Price List Code";
-                Editable=FALSE }
 
     { 16  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt an, ob der Verkaufspreis MwSt. enthält.;
@@ -354,7 +339,8 @@
     { 46  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die MwSt.-Geschäftsbuchungsgruppe für Debitoren an, für die der Verkaufspreis (der MwSt. enthält) gelten soll.;
                            ENU=Specifies the VAT business posting group for customers for whom you want the sales price (which includes VAT) to apply.];
-                SourceExpr="VAT Bus. Posting Gr. (Price)" }
+                SourceExpr="VAT Bus. Posting Gr. (Price)";
+                Visible=FALSE }
 
     { 1900000007;0;Container;
                 ContainerType=FactBoxArea }
@@ -385,11 +371,14 @@
       Text001@1009 : TextConst 'DEU=Kein Element vom Typ ''%1'' innerhalb des Filters ''%2''.;ENU=No %1 within the filter %2.';
       SalesCodeFilterCtrlEnable@19013164 : Boolean INDATASET;
       IsOnMobile@1004 : Boolean;
+      IsLookupMode@1017 : Boolean;
       SalesTypeControlEditable@1012 : Boolean;
       SalesCodeControlEditable@1013 : Boolean;
       ItemNoControlEditable@1014 : Boolean;
       StartingDateControlEditable@1015 : Boolean;
       CurrencyCodeControlEditable@1016 : Boolean;
+      MultipleCustomersSelectedErr@1018 : TextConst 'DEU=Diese Verkaufspreise werden von mehreren Debitoren verwendet. Um die Preise kopieren zu können, darf das Feld "Verkaufscodefilter" nur einen Debitor enthalten.;ENU=More than one customer uses these sales prices. To copy prices, the Sales Code Filter field must contain one customer only.';
+      IncorrectSalesTypeToCopyPricesErr@1010 : TextConst 'DEU=Um Verkaufspreise kopieren zu können, muss das Feld "Verkaufscodefilter" einen Debitor enthalten.;ENU=To copy sales prices, The Sales Type Filter field must contain Customer.';
 
     LOCAL PROCEDURE GetRecFilters@2();
     BEGIN
@@ -617,13 +606,36 @@
       SetEditableFields;
     END;
 
+    LOCAL PROCEDURE CopyPrices@8();
+    VAR
+      Customer@1001 : Record 18;
+      SalesPrice@1004 : Record 7002;
+      SelectedSalesPrice@1005 : Record 7002;
+      SalesPrices@1002 : Page 7002;
+      CopyToCustomerNo@1003 : Code[20];
     BEGIN
-    {
-      Fashion BE.Commerce (BC)
+      IF SalesTypeFilter <> SalesTypeFilter::Customer THEN
+        ERROR(IncorrectSalesTypeToCopyPricesErr);
+      Customer.SETFILTER("No.",SalesCodeFilter);
+      IF Customer.COUNT <> 1 THEN
+        ERROR(MultipleCustomersSelectedErr);
+      CopyToCustomerNo := COPYSTR(SalesCodeFilter,1,MAXSTRLEN(CopyToCustomerNo));
+      SalesPrice.SETRANGE("Sales Type",SalesPrice."Sales Type"::Customer);
+      SalesPrice.SETFILTER("Sales Code",'<>%1',SalesCodeFilter);
+      SalesPrices.LOOKUPMODE(TRUE);
+      SalesPrices.SETTABLEVIEW(SalesPrice);
+      IF SalesPrices.RUNMODAL = ACTION::LookupOK THEN BEGIN
+        SalesPrices.GetSelectionFilter(SelectedSalesPrice);
+        CopySalesPriceToCustomersSalesPrice(SelectedSalesPrice,CopyToCustomerNo);
+      END;
+    END;
 
-      BEDAV USC 01.06.16 - ItemVariant_GT ausgebaut, Farb-, Größen- etc. -anzeige auf Tabellenfelder umgestellt
-      BEDAV USC 28.12.16 - "Currency Code" Visibile auf <TRUE> geändert
-    }
+    PROCEDURE GetSelectionFilter@9(VAR SalesPrice@1000 : Record 7002);
+    BEGIN
+      CurrPage.SETSELECTIONFILTER(SalesPrice);
+    END;
+
+    BEGIN
     END.
   }
 }

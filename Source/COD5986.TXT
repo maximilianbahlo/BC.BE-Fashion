@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=30.03.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW110.00.00.16177;
   }
   PROPERTIES
   {
@@ -434,6 +434,7 @@
     PROCEDURE InvoiceRounding@12(VAR ServiceHeader@1005 : Record 5900;VAR ServiceLine@1007 : Record 5902;VAR TotalServiceLine@1004 : Record 5902;VAR LastLineRetrieved@1008 : Boolean;UseTempData@1000 : Boolean;BiggestLineNo@1002 : Integer);
     VAR
       TempServiceLineForCalc@1003 : TEMPORARY Record 5902;
+      RoundingServiceLine@1009 : Record 5902;
       CustPostingGr@1006 : Record 92;
       InvoiceRoundingAmount@1001 : Decimal;
     BEGIN
@@ -461,8 +462,10 @@
             ServiceLine := TempServiceLineForCalc;
           END ELSE BEGIN
             "Line No." := BiggestLineNo;
-            VALIDATE(Type,Type::"G/L Account");
-            VALIDATE("No.",CustPostingGr."Invoice Rounding Account");
+            RoundingServiceLine := ServiceLine;
+            RoundingServiceLine.VALIDATE(Type,Type::"G/L Account");
+            RoundingServiceLine.VALIDATE("No.",CustPostingGr."Invoice Rounding Account");
+            ServiceLine := RoundingServiceLine;
           END;
           VALIDATE(Quantity,1);
           IF ServiceHeader."Prices Including VAT" THEN

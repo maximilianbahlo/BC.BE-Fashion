@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=30.10.16;
+    Date=30.06.17;
     Time=12:00:00;
-    Version List=NAVW110.00,FN9.02;
+    Version List=NAVW110.00.00.17501;
   }
   PROPERTIES
   {
@@ -519,19 +519,8 @@
     END;
 
     LOCAL PROCEDURE CheckAvailableQtyBase@2() AvailableQtyToPickBase : Decimal;
-    VAR
-      WhseActivLine@1002 : Record 5767;
-      AvailableQtyBase@1000 : Decimal;
-      LineReservedQtyBase@1001 : Decimal;
     BEGIN
-      LineReservedQtyBase :=
-        WhseAvailMgt.CalcLineReservedQtyOnInvt(
-          "Source Type","Source Subtype","Source No.",
-          "Source Line No.","Source Subline No.",
-          TRUE,'','',WhseActivLine);
-
-      AvailableQtyBase := CalcAvailableQtyBase(FALSE);
-      AvailableQtyToPickBase := AvailableQtyBase + LineReservedQtyBase;
+      AvailableQtyToPickBase := CalcAvailableQtyBase(FALSE);
       IF FIELDNO("Qty. to Handle") IN [CurrFieldNo,CurrentFieldNo] THEN
         AvailableQtyToPickBase += xRec."Qty. to Handle (Base)";
     END;
@@ -539,7 +528,7 @@
     LOCAL PROCEDURE AssignedQtyOnReservedLines@29() : Decimal;
     VAR
       WhseWkshLine@1000 : Record 7326;
-      WhseActivLine@1002 : Record 5767;
+      TempWhseActivLine@1002 : TEMPORARY Record 5767;
       LineReservedQtyBase@1001 : Decimal;
       TotalReservedAndAssignedBase@1003 : Decimal;
       ReservedAndAssignedBase@1004 : Decimal;
@@ -558,7 +547,7 @@
                 WhseWkshLine."Source Type",WhseWkshLine."Source Subtype",
                 WhseWkshLine."Source No.",WhseWkshLine."Source Line No.",
                 WhseWkshLine."Source Subline No.",
-                TRUE,'','',WhseActivLine));
+                TRUE,'','',TempWhseActivLine));
           IF LineReservedQtyBase > 0 THEN BEGIN
             IF LineReservedQtyBase <= WhseWkshLine."Qty. to Handle (Base)" THEN
               ReservedAndAssignedBase := LineReservedQtyBase
@@ -573,7 +562,7 @@
     PROCEDURE CalcAvailableQtyBase@1(ExcludeLine@1102601000 : Boolean) AvailableQty@1000 : Decimal;
     VAR
       Item2@1002 : Record 27;
-      WhseActivLine@1001 : Record 5767;
+      TempWhseActivLine@1001 : TEMPORARY Record 5767;
       AvailQtyBase@1003 : Decimal;
       QtyAssgndOnWkshBase@1006 : Decimal;
       QtyReservedOnPickShip@1007 : Decimal;
@@ -587,21 +576,30 @@
         Item2.SETRANGE("Variant Filter","Variant Code");
         Item2.CALCFIELDS("Reserved Qty. on Inventory");
         QtyReservedOnPickShip :=
-          WhseAvailMgt.CalcReservQtyOnPicksShips("Location Code","Item No.","Variant Code",WhseActivLine);
+          WhseAvailMgt.CalcReservQtyOnPicksShips("Location Code","Item No.","Variant Code",TempWhseActivLine);
         QtyAssgndOnWkshBase := WhseAvailMgt.CalcQtyAssgndOnWksh(Rec,NOT Location."Allow Breakbulk",ExcludeLine);
         AvailQtyBase :=
-          CalcAvailWhseQtyBase("Location Code","Item No.","Variant Code","Unit of Measure Code") -
-          ABS(Item2."Reserved Qty. on Inventory") + QtyReservedOnPickShip;
+          CreatePick.CalcTotalAvailQtyToPick(
+            "Location Code","Item No.","Variant Code",'','',"Source Type","Source Subtype","Source No.","Source Line No.",
+            "Source Subline No.","Qty. to Handle (Base)",FALSE);
       END ELSE BEGIN
         IF Location."Require Pick" THEN
           QtyReservedOnPickShip :=
-            WhseAvailMgt.CalcReservQtyOnPicksShips("Location Code","Item No.","Variant Code",WhseActivLine) + QtyReservedOnPickShip;
+            WhseAvailMgt.CalcReservQtyOnPicksShips("Location Code","Item No.","Variant Code",TempWhseActivLine) +
+            QtyReservedOnPickShip;
 
         QtyAssgndOnWkshBase := WhseAvailMgt.CalcQtyAssgndOnWksh(Rec,TRUE,FALSE);
-        AvailQtyBase := WhseAvailMgt.CalcInvtAvailQty(Item2,Location,"Variant Code",WhseActivLine) + QtyReservedOnPickShip;
+        AvailQtyBase := WhseAvailMgt.CalcInvtAvailQty(Item2,Location,"Variant Code",TempWhseActivLine) + QtyReservedOnPickShip;
       END;
 
       AvailableQty := AvailQtyBase - QtyAssgndOnWkshBase + AssignedQtyOnReservedLines;
+    END;
+
+    PROCEDURE CalcReservedNotFromILEQty@41(QtyBaseAvailToPick@1002 : Decimal;VAR QtyToPick@1001 : Decimal;VAR QtyToPickBase@1000 : Decimal);
+    BEGIN
+      CreatePick.CheckReservation(
+        QtyBaseAvailToPick,"Location Code","Source Type","Source Subtype","Source No.","Source Line No.","Source Subline No.",
+        "Qty. per Unit of Measure",QtyToPick,QtyToPickBase);
     END;
 
     LOCAL PROCEDURE CalcAvailWhseQtyBase@6(LocationCode@1000 : Code[10];ItemNo@1001 : Code[20];VariantCode@1002 : Code[10];UOMCode@1003 : Code[10]) : Decimal;
@@ -984,10 +982,8 @@
          ((USERID <> '') AND NOT WhseEmployee.GET(USERID,CurrentLocationCode))
       THEN BEGIN
         IF USERID <> '' THEN BEGIN
-          IF WmsMgt.CheckWhseEmployee_FN THEN BEGIN  // Fashion BEDAV CLI 07.04.16
-            CurrentLocationCode := WmsMgt.GetDefaultLocation;
-            WhseWkshName.SETRANGE("Location Code",CurrentLocationCode);
-          END;  // Fashion  BEDAV CLI 07.04.16
+          CurrentLocationCode := WmsMgt.GetDefaultLocation;
+          WhseWkshName.SETRANGE("Location Code",CurrentLocationCode);
         END;
         IF NOT WhseWkshName.FINDFIRST THEN BEGIN
           IF USERID <> '' THEN BEGIN
@@ -1021,29 +1017,22 @@
     VAR
       WhseWkshName@1002 : Record 7327;
       WhseEmployee@1004 : Record 7301;
-      WMSManagement_LC@5079200 : Codeunit 7302;
     BEGIN
       WhseWkshName.GET(
         WhseWkshLine.GETRANGEMAX("Worksheet Template Name"),CurrentWkshName,CurrentLocationCode);
-
-      IF WMSManagement_LC.CheckWhseEmployee_FN THEN BEGIN  // Fashion BEDAV CLI 07.04.16
-        IF (USERID <> '') AND NOT WhseEmployee.GET(USERID,CurrentLocationCode) THEN
-          ERROR(Text009,CurrentLocationCode,WhseWkshName.TABLECAPTION,CurrentWkshName,USERID);
-      END;  // Fashion BEDAV CLI 07.04.16
+      IF (USERID <> '') AND NOT WhseEmployee.GET(USERID,CurrentLocationCode) THEN
+        ERROR(Text009,CurrentLocationCode,WhseWkshName.TABLECAPTION,CurrentWkshName,USERID);
     END;
 
     LOCAL PROCEDURE CheckWhseEmployee@15();
     VAR
       WhseEmployee@1000 : Record 7301;
-      WMSManagement_LC@5079200 : Codeunit 7302;
     BEGIN
-      IF WMSManagement_LC.CheckWhseEmployee_FN THEN BEGIN  // Fashion BEDAV CLI 07.04.16
-        IF USERID <> '' THEN BEGIN
-          WhseEmployee.SETRANGE("User ID",USERID);
-          IF WhseEmployee.ISEMPTY THEN
-            ERROR(Text007,USERID);
-        END;
-      END;  // Fashion BEDAV CLI 07.04.16
+      IF USERID <> '' THEN BEGIN
+        WhseEmployee.SETRANGE("User ID",USERID);
+        IF WhseEmployee.ISEMPTY THEN
+          ERROR(Text007,USERID);
+      END;
     END;
 
     PROCEDURE SetWhseWkshName@7(CurrentWkshName@1000 : Code[10];CurrentLocationCode@1002 : Code[10];VAR WhseWkshLine@1001 : Record 7326);
@@ -1129,7 +1118,7 @@
 
     LOCAL PROCEDURE AvailableQtyToPickBase@27() : Decimal;
     VAR
-      WhseActivLine@1006 : Record 5767;
+      TempWhseActivLine@1006 : TEMPORARY Record 5767;
       LineReservedQtyBase@1001 : Decimal;
       TotalAvailQtyToPickBase@1000 : Decimal;
       QtyAssgndOnWkshBase@1004 : Decimal;
@@ -1142,7 +1131,7 @@
         WhseAvailMgt.CalcLineReservedQtyOnInvt(
           "Source Type","Source Subtype","Source No.",
           "Source Line No.","Source Subline No.",
-          TRUE,'','',WhseActivLine);
+          TRUE,'','',TempWhseActivLine);
       IF NOT Location."Directed Put-away and Pick" THEN BEGIN
         GetItem("Item No.",ItemDescription);
         Item.CALCFIELDS("Reserved Qty. on Inventory");
@@ -1359,10 +1348,6 @@
     END;
 
     BEGIN
-    {
-      Fashion
-      BEDAV CLI 07.04.16 Prüfung Lagermitarbeiter
-    }
     END.
   }
 }

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.11.16;
+    Date=04.08.17;
     Time=12:00:00;
-    Version List=NAVW110.00,NAVDACH10.00,OPP10.00;
+    Version List=NAVW110.00.00.17972,NAVDACH10.00.00.17972;
   }
   PROPERTIES
   {
@@ -229,7 +229,7 @@
                                     GenJnlLine."Document No." := PostingDocNo;
                                     GenJnlLine."Account Type" := GenJnlLine."Account Type"::"Bank Account";
                                     GenJnlLine.VALIDATE("Account No.","No.");
-                                    GenJnlLine.Description := PADSTR(STRSUBSTNO(PostingDescription,Currency.Code,AdjBase),STRLEN(PostingDescription));
+                                    GenJnlLine.Description := PADSTR(STRSUBSTNO(PostingDescription,Currency.Code,AdjBase),MAXSTRLEN(GenJnlLine.Description));
                                     GenJnlLine.VALIDATE(Amount,0);
                                     GenJnlLine."Amount (LCY)" := AdjAmount;
                                     GenJnlLine."Source Currency Code" := Currency.Code;
@@ -280,16 +280,6 @@
                                           "Currency Code",TempDimSetEntry,PostingDate,'');
                                       END;
                                     END;
-                                  END ELSE
-                                    CurrReport.SKIP;
-
-                                  IF AdjAmount <> 0 THEN BEGIN
-                                    AdjExchRateBufferUpdate(
-                                      "Currency Code","Bank Account"."Bank Acc. Posting Group",
-                                      AdjBase,AdjBaseLCY,AdjAmount,0,0,0,PostingDate,'');
-                                    InsertExchRateAdjmtReg(3,"Bank Account"."Bank Acc. Posting Group","Currency Code");
-                                    AdjExchRateBuffer.RESET;
-                                    AdjExchRateBuffer.DELETEALL;
                                   END;
                                   TempDimBuf2.DELETEALL;
                                 END;
@@ -1246,9 +1236,6 @@
       VendorLedgerEntriesCaptionLbl@1140502 : TextConst 'DEU=Kreditorenposten;ENU=Vendor Ledger Entries';
       VendorNoCaptionLbl@1148090 : TextConst 'DEU=Kreditorennr.;ENU=Vendor No.';
       AdjAmount2@1140025 : Decimal;
-      "+++OPplus+++"@5157801 : Integer;
-      OPPLicenseInfo@5157802 : Codeunit 5158000;
-      OPPTriggerMgt@5157803 : Codeunit 5158001;
 
     LOCAL PROCEDURE PostAdjmt@1(VAR GLAccNo@1000 : Code[20];PostingAmount@1001 : Decimal;AdjBase2@1002 : Decimal;CurrencyCode2@1003 : Code[10];VAR DimSetEntry@1004 : Record 480;PostingDate2@1005 : Date;ICCode@1006 : Code[20]) TransactionNo : Integer;
     BEGIN
@@ -1259,7 +1246,7 @@
           "Document No." := PostingDocNo;
           "Account Type" := "Account Type"::"G/L Account";
           VALIDATE("Account No.",GLAccNo);
-          Description := PADSTR(STRSUBSTNO(PostingDescription,CurrencyCode2,AdjBase2),STRLEN(PostingDescription));
+          Description := PADSTR(STRSUBSTNO(PostingDescription,CurrencyCode2,AdjBase2),MAXSTRLEN(Description));
           VALIDATE(Amount,PostingAmount);
           "Source Currency Code" := CurrencyCode2;
           GenJnlLine."IC Partner Code" := ICCode;
@@ -1777,13 +1764,7 @@
       GenJnlLine."Shortcut Dimension 1 Code" := GetGlobalDimVal(GLSetup."Global Dimension 1 Code",DimSetEntry);
       GenJnlLine."Shortcut Dimension 2 Code" := GetGlobalDimVal(GLSetup."Global Dimension 2 Code",DimSetEntry);
       GenJnlLine."Dimension Set ID" := DimMgt.GetDimensionSetID(TempDimSetEntry);
-      // gbedv EA -------------------------------------------------- BEGIN
-      OPPLicenseInfo.SetSkipDimCheck(OPPTriggerMgt.CheckIfDimFromAccount(GenJnlLine));
-      // gbedv EA -------------------------------------------------- END
       GenJnlPostLine.RUN(GenJnlLine);
-      // gbedv EA -------------------------------------------------- BEGIN
-      OPPLicenseInfo.SetSkipDimCheck(FALSE);
-      // gbedv EA -------------------------------------------------- END
       EXIT(GenJnlPostLine.GetNextTransactionNo);
     END;
 
@@ -2352,15 +2333,6 @@
     END;
 
     BEGIN
-    {
-      -----------------------------------------------------
-      (c) gbedv, OPplus, All rights reserved
-
-      No.  Date       changed
-      -----------------------------------------------------
-      EA   12.03.15   Extended Application
-      -----------------------------------------------------
-    }
     END.
   }
   RDLDATA

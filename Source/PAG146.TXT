@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=30.10.16;
+    Date=25.10.16;
     Time=12:00:00;
-    Version List=NAVW110.00,FN8.02;
+    Version List=NAVW110.00;
   }
   PROPERTIES
   {
@@ -393,9 +393,6 @@
                 SourceExpr="Payment Terms Code";
                 Visible=FALSE }
 
-    { 5079202;2;Field     ;
-                SourceExpr="Payment Terms Description" }
-
     { 1102601005;2;Field  ;
                 ToolTipML=[DEU=Gibt das Fälligkeitsdatum der Rechnung an. Die Anwendung berechnet das Datum unter Verwendung der Felder "Zlg.-Bedingungscode" und "Belegdatum".;
                            ENU=Specifies when the invoice is due. The program calculates the date using the Payment Terms Code and Document Date fields on the purchase header.];
@@ -413,9 +410,6 @@
                            ENU=Specifies the method of payment for payments to vendors.];
                 SourceExpr="Payment Method Code";
                 Visible=FALSE }
-
-    { 5079200;2;Field     ;
-                SourceExpr="Payment Method Description" }
 
     { 1102601011;2;Field  ;
                 ToolTipML=[DEU=Gibt den Code zum Auffinden der Lieferbedingungen für diese Rechnung an.;
@@ -490,10 +484,6 @@
       IsOfficeAddin@1000 : Boolean;
 
     BEGIN
-    {
-      Fashion
-      BEDAV SF 20.04.15 Felder ein/ausgeblendet
-    }
     END.
   }
 }

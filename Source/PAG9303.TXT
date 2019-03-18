@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=23.01.17;
+    Date=24.08.17;
     Time=12:00:00;
-    Version List=NAVW110.00.00.15052;
+    Version List=NAVW110.00.00.18197;
   }
   PROPERTIES
   {
@@ -42,6 +42,8 @@
                       ShortCutKey=F7;
                       CaptionML=[DEU=Statistik;
                                  ENU=Statistics];
+                      ToolTipML=[DEU=Zeigt statistische Informationen für den Datensatz an, wie etwa den Wert der gebuchten Posten.;
+                                 ENU=View statistical information, such as the value of posted entries, for the record.];
                       Promoted=Yes;
                       Image=Statistics;
                       PromotedCategory=Process;
@@ -52,6 +54,8 @@
       { 1102601019;2 ;Action    ;
                       CaptionML=[DEU=Be&merkungen;
                                  ENU=Co&mments];
+                      ToolTipML=[DEU=Dient zum Anzeigen oder Hinzufügen von Notizen zum Rahmenverkaufsauftrag.;
+                                 ENU=View or add notes about the blanked sales order.];
                       RunObject=Page 67;
                       RunPageLink=Document Type=CONST(Blanket Order),
                                   No.=FIELD(No.),
@@ -105,6 +109,8 @@
       { 1102601014;2 ;Action    ;
                       CaptionML=[DEU=Stat&us zurücksetzen;
                                  ENU=Re&open];
+                      ToolTipML=[DEU=Öffnen Sie den Beleg erneut, um ihn nach der Genehmigung zu ändern. Genehmigte Belege haben den Status "Freigegeben" und müssen geöffnet werden, bevor sie geändert werden können.;
+                                 ENU=Reopen the document to change it after it has been approved. Approved documents have the Released status and must be opened before they can be changed];
                       Image=ReOpen;
                       OnAction=VAR
                                  ReleaseSalesDoc@1001 : Codeunit 414;
@@ -115,6 +121,8 @@
       { 73      ;1   ;Action    ;
                       CaptionML=[DEU=Auftrag &erst.;
                                  ENU=Make &Order];
+                      ToolTipML=[DEU=Wandeln Sie das Rahmenverkaufsauftrag in einen Verkaufsauftrag um.;
+                                 ENU=Convert the blanked sales order to a sales order.];
                       Promoted=Yes;
                       Image=MakeOrder;
                       PromotedCategory=Process;
@@ -163,6 +171,8 @@
                       Name=CancelApprovalRequest;
                       CaptionML=[DEU=&Genehmigungsanforderung stornieren;
                                  ENU=Cancel Approval Re&quest];
+                      ToolTipML=[DEU=Storniert die Genehmigungsanforderung.;
+                                 ENU=Cancel the approval request.];
                       Promoted=Yes;
                       Enabled=CanCancelApprovalForRecord;
                       PromotedIsBig=Yes;

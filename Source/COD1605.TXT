@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=15.09.15;
+    Date=28.04.17;
     Time=12:00:00;
-    Version List=NAVW19.00;
+    Version List=NAVW110.00.00.16585;
   }
   PROPERTIES
   {
@@ -127,7 +127,7 @@
     BEGIN
       CompanyInfo.GET;
       IF CompanyInfo."VAT Registration No." <> '' THEN BEGIN
-        CompanyID := CompanyInfo."VAT Registration No.";
+        CompanyID := GetCompanyID(CompanyInfo."VAT Registration No.");
         CompanyIDSchemeID := GetVATScheme(CompanyInfo."Country/Region Code");
         TaxSchemeID := VATTxt;
       END;
@@ -248,7 +248,7 @@
       PayeePartyIDSchemeID := GLNTxt;
       PayeePartyNameName := CompanyInfo.Name;
       PayeePartyLegalEntityCompanyID := CompanyInfo."VAT Registration No.";
-      PayeePartyLegalCompIDSchemeID := VATTxt;
+      PayeePartyLegalCompIDSchemeID := GetVATScheme(CompanyInfo."Country/Region Code");
     END;
 
     PROCEDURE GetTaxRepresentativePartyInfo@19(VAR TaxRepPartyNameName@1000 : Text;VAR PayeePartyTaxSchemeCompanyID@1001 : Text;VAR PayeePartyTaxSchCompIDSchemeID@1002 : Text;VAR PayeePartyTaxSchemeTaxSchemeID@1003 : Text);
@@ -708,6 +708,15 @@
       END ELSE
         CountryRegion.GET(CountryRegionCode);
       EXIT(CountryRegion."VAT Scheme");
+    END;
+
+    LOCAL PROCEDURE GetCompanyID@1021(CompanyNo@1000 : Text) : Text;
+    VAR
+      CompanyInformation@1001 : Record 79;
+    BEGIN
+      CompanyInformation.GET;
+      CompanyInformation.TESTFIELD("Country/Region Code");
+      EXIT(CompanyInformation."Country/Region Code" + ' ' + CompanyNo);
     END;
 
     PROCEDURE MapServiceLineTypeToSalesLineType@9(ServiceLineType@1000 : Option) : Integer;

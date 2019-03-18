@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=24.08.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW110.00.00.18197;
   }
   PROPERTIES
   {
@@ -181,8 +181,10 @@
              END;
 
       OnOpenPage=BEGIN
-                   LastDueDateToPayReq := WORKDATE;
-                   PostingDate := WORKDATE;
+                   IF LastDueDateToPayReq = 0D THEN
+                     LastDueDateToPayReq := WORKDATE;
+                   IF PostingDate = 0D THEN
+                     PostingDate := WORKDATE;
                    ValidatePostingDate;
                    SetDefaults;
                  END;
@@ -1105,8 +1107,10 @@
     LOCAL PROCEDURE SetDefaults@14();
     BEGIN
       GenJnlBatch.GET(GenJnlLine."Journal Template Name",GenJnlLine."Journal Batch Name");
-      GenJnlLine2."Bal. Account Type" := GenJnlBatch."Bal. Account Type";
-      GenJnlLine2."Bal. Account No." := GenJnlBatch."Bal. Account No.";
+      IF GenJnlBatch."Bal. Account No." <> '' THEN BEGIN
+        GenJnlLine2."Bal. Account Type" := GenJnlBatch."Bal. Account Type";
+        GenJnlLine2."Bal. Account No." := GenJnlBatch."Bal. Account No.";
+      END;
     END;
 
     BEGIN

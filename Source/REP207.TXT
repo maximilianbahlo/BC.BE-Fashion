@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=24.08.17;
     Time=12:00:00;
-    Version List=NAVW110.00,NAVDACH10.00,NAVDE10.00;
+    Version List=NAVW110.00.00.18197,NAVDACH10.00.00.18197,NAVDE10.00.00.18197;
   }
   PROPERTIES
   {
@@ -8618,9 +8618,8 @@ Cstr(Fields!DocumentDateCaption.Value)
                 </Image>
               </ReportItems>
               <KeepTogether>true</KeepTogether>
-              <Top>0.04639cm</Top>
-              <Height>1.42121cm</Height>
-              <Width>6cm</Width>
+              <Height>14mm</Height>
+              <Width>60mm</Width>
             </Rectangle>
             <Rectangle Name="Rectangle2">
               <ReportItems>
@@ -8629,9 +8628,8 @@ Cstr(Fields!DocumentDateCaption.Value)
                   <Value>=Convert.ToBase64String(First(Fields!CompanyInfo1Picture.Value, "DataSet_Result"))</Value>
                   <MIMEType>image/bmp</MIMEType>
                   <Sizing>FitProportional</Sizing>
-                  <Left>0.03528cm</Left>
-                  <Height>40pt</Height>
-                  <Width>6cm</Width>
+                  <Height>14mm</Height>
+                  <Width>60mm</Width>
                   <Visibility>
                     <Hidden>=iif(ISNOTHING(First(Fields!CompanyInfo1Picture.Value, "DataSet_Result")) = TRUE,true,false)</Hidden>
                   </Visibility>
@@ -8640,8 +8638,8 @@ Cstr(Fields!DocumentDateCaption.Value)
               </ReportItems>
               <KeepTogether>true</KeepTogether>
               <Left>6cm</Left>
-              <Height>1.51694cm</Height>
-              <Width>6.07056cm</Width>
+              <Height>14mm</Height>
+              <Width>60mm</Width>
             </Rectangle>
             <Rectangle Name="Rectangle3">
               <ReportItems>
@@ -8650,10 +8648,8 @@ Cstr(Fields!DocumentDateCaption.Value)
                   <Value>=Convert.ToBase64String(First(Fields!CompanyInfo2Picture.Value, "DataSet_Result"))</Value>
                   <MIMEType>image/bmp</MIMEType>
                   <Sizing>FitProportional</Sizing>
-                  <Top>0.03528cm</Top>
-                  <Left>0.07056cm</Left>
-                  <Height>40pt</Height>
-                  <Width>6cm</Width>
+                  <Height>14mm</Height>
+                  <Width>60mm</Width>
                   <Visibility>
                     <Hidden>=iif(ISNOTHING(First(Fields!CompanyInfo2Picture.Value, "DataSet_Result"))= TRUE,true,false)</Hidden>
                   </Visibility>
@@ -8662,8 +8658,8 @@ Cstr(Fields!DocumentDateCaption.Value)
               </ReportItems>
               <KeepTogether>true</KeepTogether>
               <Left>12cm</Left>
-              <Height>1.4676cm</Height>
-              <Width>6.07175cm</Width>
+              <Height>14mm</Height>
+              <Width>60mm</Width>
             </Rectangle>
             <Textbox Name="PageCaption1">
               <KeepTogether>true</KeepTogether>

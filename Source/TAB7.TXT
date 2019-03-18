@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=07.09.12;
+    Date=23.02.17;
     Time=12:00:00;
-    Version List=NAVW17.00;
+    Version List=NAVW110.00.00.15601;
   }
   PROPERTIES
   {
@@ -12,6 +12,14 @@
                ExtTextHeader.SETRANGE("Table Name",ExtTextHeader."Table Name"::"Standard Text");
                ExtTextHeader.SETRANGE("No.",Code);
                ExtTextHeader.DELETEALL(TRUE);
+             END;
+
+    OnRename=VAR
+               SalesLine@1000 : Record 37;
+               PurchaseLine@1001 : Record 39;
+             BEGIN
+               SalesLine.RenameNo(SalesLine.Type::" ",xRec.Code,Code);
+               PurchaseLine.RenameNo(PurchaseLine.Type::" ",xRec.Code,Code);
              END;
 
     CaptionML=[DEU=Standardtext;

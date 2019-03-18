@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=23.01.17;
+    Date=04.08.17;
     Time=12:00:00;
-    Version List=NAVW110.00.00.15052;
+    Version List=NAVW110.00.00.17972;
   }
   PROPERTIES
   {
@@ -524,7 +524,7 @@
       Attachment.GET("Attachment No.");
       Attachment2 := Attachment;
 
-      Attachment2.ShowAttachment(Rec,"Segment No." + ' ' + Description,FALSE);
+      Attachment2.ShowAttachment(Rec,"Segment No." + ' ' + Description,FALSE,TRUE);
 
       IF AttachmentInherited THEN BEGIN
         NewAttachmentNo := Attachment2."No.";
@@ -962,7 +962,7 @@
         IF send AND (InteractionLogEntry."Delivery Status" = InteractionLogEntry."Delivery Status"::Error) THEN BEGIN
           IF HTMLAttachment THEN BEGIN
             CLEAR(TempAttachment);
-            LoadTempAttachment;
+            LoadTempAttachment(FALSE);
             TempAttachment.WriteHTMLCustomLayoutAttachment(HTMLContentBodyText,CustomLayoutCode);
             COMMIT;
           END;
@@ -1003,16 +1003,16 @@
       CASE InteractTmpl."Wizard Action" OF
         InteractTmpl."Wizard Action"::" ":
           IF "Attachment No." <> 0 THEN BEGIN
-            LoadTempAttachment;
+            LoadTempAttachment(FALSE);
             Subject := Description;
-            TempAttachment.RunAttachment(Rec,Description,TRUE,FALSE);
+            TempAttachment.RunAttachment(Rec,Description,TRUE,FALSE,FALSE);
           END;
         InteractTmpl."Wizard Action"::Open:
           BEGIN
             TESTFIELD("Attachment No.");
-            LoadTempAttachment;
+            LoadTempAttachment(FALSE);
             Subject := Description;
-            TempAttachment.ShowAttachment(Rec,Description,TRUE);
+            TempAttachment.ShowAttachment(Rec,Description,TRUE,FALSE);
           END;
         InteractTmpl."Wizard Action"::Import:
           BEGIN
@@ -1029,9 +1029,9 @@
       END;
     END;
 
-    LOCAL PROCEDURE LoadTempAttachment@22();
+    LOCAL PROCEDURE LoadTempAttachment@22(ForceReload@1000 : Boolean);
     BEGIN
-      IF TempAttachment."Attachment File".HASVALUE THEN
+      IF NOT ForceReload AND TempAttachment."Attachment File".HASVALUE THEN
         EXIT;
       Attachment.GET("Attachment No.");
       Attachment.CALCFIELDS("Attachment File");
@@ -1066,7 +1066,7 @@
     LOCAL PROCEDURE ProcessPostponedAttachment@19();
     BEGIN
       IF "Attachment No." <> 0 THEN BEGIN
-        LoadTempAttachment;
+        LoadTempAttachment(FALSE);
         IF "Line No." <> 0 THEN
           "Attachment No." := ResumedAttachmentNo;
       END ELSE
@@ -1074,7 +1074,7 @@
           Attachment.RemoveAttachment(FALSE);
     END;
 
-    PROCEDURE LoadAttachment@24();
+    PROCEDURE LoadAttachment@24(ForceReload@1000 : Boolean);
     BEGIN
       IF "Line No." <> 0 THEN BEGIN
         InterLogEntryCommentLine.SETRANGE("Entry No.","Line No.");
@@ -1088,7 +1088,7 @@
         ResumedAttachmentNo := "Attachment No.";
       END;
       IF "Attachment No." <> 0 THEN
-        LoadTempAttachment
+        LoadTempAttachment(ForceReload)
       ELSE BEGIN
         TempAttachment.DELETEALL;
         CLEAR(TempAttachment);
@@ -1198,7 +1198,7 @@
     PROCEDURE PreviewHTMLContent@30();
     BEGIN
       TempAttachment.FIND;
-      TempAttachment.ShowAttachment(Rec,'',TRUE);
+      TempAttachment.ShowAttachment(Rec,'',TRUE,FALSE);
     END;
 
     PROCEDURE LanguageCodeOnLookup@31();

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=23.01.17;
+    Date=24.08.17;
     Time=12:00:00;
-    Version List=NAVW110.00.00.15052;
+    Version List=NAVW110.00.00.18197;
   }
   PROPERTIES
   {
@@ -370,10 +370,14 @@
       StringReader@1001 : DotNet "'mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.IO.StringReader";
       XmlTextReader@1000 : DotNet "'System.Xml, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Xml.XmlTextReader";
     BEGIN
+      XmlDocument := XmlDocument.XmlDocument;
+
+      IF XmlText = '' THEN
+        EXIT;
+
       ClearUTF8BOMSymbols(XmlText);
       StringReader := StringReader.StringReader(XmlText);
       XmlTextReader := XmlTextReader.Create(StringReader,XmlReaderSettings);
-      XmlDocument := XmlDocument.XmlDocument;
       XmlDocument.Load(XmlTextReader);
       XmlTextReader.Close;
       StringReader.Close;

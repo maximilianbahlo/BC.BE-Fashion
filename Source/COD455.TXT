@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=24.08.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW110.00.00.18197;
   }
   PROPERTIES
   {
@@ -19,52 +19,25 @@
     LOCAL PROCEDURE RescheduleJobQueueEntries@5();
     VAR
       JobQueueEntry@1001 : Record 472;
-      TempJobQueueEntry@1000 : TEMPORARY Record 472;
-      User@1002 : Record 2000000120;
     BEGIN
       JobQueueEntry.SETFILTER(Status,'<>%1&<>%2',JobQueueEntry.Status::"On Hold",JobQueueEntry.Status::Finished);
-      IF NOT JobQueueEntry.FINDSET THEN
-        EXIT;
-      REPEAT
-        IF JobQueueEntry."User ID" = USERID THEN BEGIN
-          JobQueueEntry.CALCFIELDS(Scheduled);
-          IF NOT JobQueueEntry.Scheduled THEN BEGIN
-            TempJobQueueEntry := JobQueueEntry;
-            TempJobQueueEntry.INSERT;
-          END
-        END ELSE BEGIN
-          User.SETRANGE("User Name",JobQueueEntry."User ID");
-          IF User.ISEMPTY THEN BEGIN
-            TempJobQueueEntry := JobQueueEntry;
-            TempJobQueueEntry.INSERT;
-          END;
-        END;
-      UNTIL JobQueueEntry.NEXT = 0;
+      IF JobQueueEntry.FINDSET(TRUE) THEN
+        REPEAT
+          IF JobShouldBeRescheduled(JobQueueEntry) THEN
+            JobQueueEntry.Restart;
+        UNTIL JobQueueEntry.NEXT = 0;
+    END;
 
-      IF NOT TempJobQueueEntry.FINDSET THEN
-        EXIT;
-      JobQueueEntry.LOCKTABLE;
-      REPEAT
-        IF JobQueueEntry.GET(TempJobQueueEntry.ID) THEN
-          IF JobQueueEntry.Status IN [JobQueueEntry.Status::"On Hold",JobQueueEntry.Status::Finished] THEN
-            TempJobQueueEntry.DELETE
-          ELSE
-            JobQueueEntry.Cancel;
-      UNTIL TempJobQueueEntry.NEXT = 0;
-
-      IF NOT TempJobQueueEntry.FINDSET THEN
-        EXIT;
-
-      // Platform work-around because first "Schedule Task" gets userid = nullguid
-      JobQueueEntry."Earliest Start Date/Time" := CREATEDATETIME(01019999D,0T);
-      CODEUNIT.RUN(CODEUNIT::"Job Queue - Enqueue",JobQueueEntry);
-      JobQueueEntry.Cancel;
-
-      REPEAT
-        JobQueueEntry := TempJobQueueEntry;
-        JobQueueEntry.ID := CREATEGUID;
-        CODEUNIT.RUN(CODEUNIT::"Job Queue - Enqueue",JobQueueEntry);
-      UNTIL TempJobQueueEntry.NEXT = 0;
+    LOCAL PROCEDURE JobShouldBeRescheduled@3(JobQueueEntry@1000 : Record 472) : Boolean;
+    VAR
+      User@1001 : Record 2000000120;
+    BEGIN
+      IF JobQueueEntry."User ID" = USERID THEN BEGIN
+        JobQueueEntry.CALCFIELDS(Scheduled);
+        EXIT(NOT JobQueueEntry.Scheduled);
+      END;
+      User.SETRANGE("User Name",JobQueueEntry."User ID");
+      EXIT(User.ISEMPTY);
     END;
 
     [EventSubscriber(Codeunit,1,OnAfterCompanyOpen,"",Skip,Skip)]
@@ -76,9 +49,11 @@
     BEGIN
       IF NOT GUIALLOWED THEN
         EXIT;
-      IF NOT (JobQueueEntry.WRITEPERMISSION AND JobQueueEntry.READPERMISSION) THEN
-        EXIT;
       IF NOT User.GET(USERSECURITYID) THEN
+        EXIT;
+      IF User."License Type" = User."License Type"::"Limited User" THEN
+        EXIT;
+      IF NOT (JobQueueEntry.WRITEPERMISSION AND JobQueueEntry.READPERMISSION) THEN
         EXIT;
 
       s := 0;

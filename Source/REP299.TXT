@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=23.01.17;
+    Date=30.03.17;
     Time=12:00:00;
-    Version List=NAVW110.00.00.15052,NAVDACH10.00.00.15052;
+    Version List=NAVW110.00.00.16177,NAVDACH10.00.00.16177;
   }
   PROPERTIES
   {
@@ -58,8 +58,7 @@
                                           IF SalesOrderLine.FIND('-') THEN
                                             REPEAT
                                               SalesOrderLine.CALCFIELDS("Qty. Assigned");
-                                              IF ((SalesOrderLine."Qty. Assigned" = SalesOrderLine."Quantity Invoiced") AND
-                                                  (SalesOrderLine."Qty. Assigned" <> 0)) OR
+                                              IF (SalesOrderLine."Qty. Assigned" = SalesOrderLine."Quantity Invoiced") OR
                                                  (SalesOrderLine.Type <> SalesOrderLine.Type::"Charge (Item)")
                                               THEN BEGIN
                                                 IF SalesOrderLine.Type = SalesOrderLine.Type::"Charge (Item)" THEN BEGIN

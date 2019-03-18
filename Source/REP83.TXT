@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=23.02.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW110.00.00.15601;
   }
   PROPERTIES
   {
@@ -431,6 +431,7 @@
 
     PROCEDURE InitializeRequest@3(NewGlobalDim1CodeFrom@1000 : Code[20];NewGlobalDim2CodeFrom@1001 : Code[20]);
     BEGIN
+      GLSetup.GET;
       NewGlobalDim1Code := NewGlobalDim1CodeFrom;
       NewGlobalDim2Code := NewGlobalDim2CodeFrom;
     END;
@@ -608,7 +609,6 @@
       END;
 
       UpdateGeneralInfo(COMPANYNAME,CustLedgEntry.TABLECAPTION,CustLedgEntry.COUNT);
-      DtldCustLedgEntry.SETCURRENTKEY("Cust. Ledger Entry No.");
       WITH CustLedgEntry DO
         IF FIND('-') THEN BEGIN
           REPEAT
@@ -618,19 +618,14 @@
               TempRecRef.FIELD(FIELDNO("Global Dimension 1 Code")),TempRecRef.FIELD(FIELDNO("Global Dimension 2 Code")));
             MODIFY;
             DtldCustLedgEntry.SETRANGE("Cust. Ledger Entry No.","Entry No.");
-            IF DtldCustLedgEntry.FIND('-') THEN
-              REPEAT
-                DtldCustLedgEntry."Initial Entry Global Dim. 1" := "Global Dimension 1 Code";
-                DtldCustLedgEntry."Initial Entry Global Dim. 2" := "Global Dimension 2 Code";
-                DtldCustLedgEntry.MODIFY;
-              UNTIL DtldCustLedgEntry.NEXT = 0;
+            DtldCustLedgEntry.MODIFYALL("Initial Entry Global Dim. 1","Global Dimension 1 Code");
+            DtldCustLedgEntry.MODIFYALL("Initial Entry Global Dim. 2","Global Dimension 2 Code");
             CheckedTableRecords := CheckedTableRecords + 1;
             UpdateProgressInfo;
           UNTIL NEXT = 0;
         END;
 
       UpdateGeneralInfo(COMPANYNAME,VendorLedgEntry.TABLECAPTION,VendorLedgEntry.COUNT);
-      DtldVendLedgEntry.SETCURRENTKEY("Vendor Ledger Entry No.");
       WITH VendorLedgEntry DO
         IF FIND('-') THEN BEGIN
           REPEAT
@@ -640,12 +635,8 @@
               TempRecRef.FIELD(FIELDNO("Global Dimension 1 Code")),TempRecRef.FIELD(FIELDNO("Global Dimension 2 Code")));
             MODIFY;
             DtldVendLedgEntry.SETRANGE("Vendor Ledger Entry No.","Entry No.");
-            IF DtldVendLedgEntry.FIND('-') THEN
-              REPEAT
-                DtldVendLedgEntry."Initial Entry Global Dim. 1" := "Global Dimension 1 Code";
-                DtldVendLedgEntry."Initial Entry Global Dim. 2" := "Global Dimension 2 Code";
-                DtldVendLedgEntry.MODIFY;
-              UNTIL DtldVendLedgEntry.NEXT = 0;
+            DtldVendLedgEntry.MODIFYALL("Initial Entry Global Dim. 1","Global Dimension 1 Code");
+            DtldVendLedgEntry.MODIFYALL("Initial Entry Global Dim. 2","Global Dimension 2 Code");
             CheckedTableRecords := CheckedTableRecords + 1;
             UpdateProgressInfo;
           UNTIL NEXT = 0;

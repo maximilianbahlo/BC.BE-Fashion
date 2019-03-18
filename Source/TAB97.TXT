@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=01.05.16;
+    Date=07.09.12;
     Time=12:00:00;
-    Version List=NAVW17.00,FN9.02,NOT,WHS;
+    Version List=NAVW17.00;
   }
   PROPERTIES
   {
@@ -17,10 +17,9 @@
   {
     { 1   ;   ;Table Name          ;Option        ;CaptionML=[DEU=Tabellenname;
                                                               ENU=Table Name];
-                                                   OptionCaptionML=[DEU=Sachkonto,Debitor,Kreditor,Artikel,Ressource,Projekt,,Ressourcengruppe,Bankkonto,Kampagne,Anlage,Versicherung,Katalogartikel,IC-Partner,Fashion Einrichtung,Kollektion,,Benachrichtigung;
-                                                                    ENU=G/L Account,Customer,Vendor,Item,Resource,Job,,Resource Group,Bank Account,Campaign,Fixed Asset,Insurance,Nonstock Item,IC Partner,Fashion Setup,Collection,Notification];
-                                                   OptionString=G/L Account,Customer,Vendor,Item,Resource,Job,,Resource Group,Bank Account,Campaign,Fixed Asset,Insurance,Nonstock Item,IC Partner,Fashion Setup,Collection,Notification;
-                                                   Description=FN: Fashion Setup, Collection added to Option String }
+                                                   OptionCaptionML=[DEU=Sachkonto,Debitor,Kreditor,Artikel,Ressource,Projekt,,Ressourcengruppe,Bankkonto,Kampagne,Anlage,Versicherung,Katalogartikel,IC-Partner;
+                                                                    ENU=G/L Account,Customer,Vendor,Item,Resource,Job,,Resource Group,Bank Account,Campaign,Fixed Asset,Insurance,Nonstock Item,IC Partner];
+                                                   OptionString=G/L Account,Customer,Vendor,Item,Resource,Job,,Resource Group,Bank Account,Campaign,Fixed Asset,Insurance,Nonstock Item,IC Partner }
     { 2   ;   ;No.                 ;Code20        ;TableRelation=IF (Table Name=CONST(G/L Account)) "G/L Account"
                                                                  ELSE IF (Table Name=CONST(Customer)) Customer
                                                                  ELSE IF (Table Name=CONST(Vendor)) Vendor
@@ -32,8 +31,7 @@
                                                                  ELSE IF (Table Name=CONST(Campaign)) Campaign
                                                                  ELSE IF (Table Name=CONST(Fixed Asset)) "Fixed Asset"
                                                                  ELSE IF (Table Name=CONST(Insurance)) Insurance
-                                                                 ELSE IF (Table Name=CONST(IC Partner)) "IC Partner"
-                                                                 ELSE IF (Table Name=CONST(Notification)) "Notification Template Header";
+                                                                 ELSE IF (Table Name=CONST(IC Partner)) "IC Partner";
                                                    CaptionML=[DEU=Nr.;
                                                               ENU=No.] }
     { 3   ;   ;Line No.            ;Integer       ;CaptionML=[DEU=Zeilennr.;
@@ -44,9 +42,6 @@
                                                               ENU=Code] }
     { 6   ;   ;Comment             ;Text80        ;CaptionML=[DEU=Bemerkung;
                                                               ENU=Comment] }
-    { 5079200;;Picking Document    ;Boolean       ;CaptionML=[DEU=Kommissionierschein / Versand;
-                                                              ENU=Picking Document];
-                                                   Description=FN WHS }
   }
   KEYS
   {
@@ -70,12 +65,6 @@
     END;
 
     BEGIN
-    {
-      Fashion NOT,WHS
-
-      FN NOT Fkt. MultilineTextDialog
-      FN WHS Feld 5079200
-    }
     END.
   }
 }

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=23.01.17;
+    Date=28.04.17;
     Time=12:00:00;
-    Version List=NAVW110.00.00.15052;
+    Version List=NAVW110.00.00.16585;
   }
   PROPERTIES
   {
@@ -25,7 +25,6 @@
       TempChangeLogSetupTable@1002 : TEMPORARY Record 403;
       ChangeLogSetupField@1004 : Record 404;
       TempChangeLogSetupField@1005 : TEMPORARY Record 404;
-      TempField@1006 : TEMPORARY Record 2000000041;
       ChangeLogSetupRead@1001 : Boolean;
 
     PROCEDURE GetDatabaseTableTriggerSetup@11(TableID@1004 : Integer;VAR LogInsert@1003 : Boolean;VAR LogModify@1002 : Boolean;VAR LogDelete@1001 : Boolean;VAR LogRename@1000 : Boolean);
@@ -224,7 +223,7 @@
       FOR i := 1 TO RecRef.FIELDCOUNT DO BEGIN
         FldRef := RecRef.FIELDINDEX(i);
         IF HasValue(FldRef) THEN
-          IF IsNormalField(RecRef.NUMBER,FldRef.NUMBER) THEN
+          IF IsNormalField(FldRef) THEN
             IF IsLogActive(RecRef.NUMBER,FldRef.NUMBER,0) THEN
               InsertLogEntry(FldRef,FldRef,RecRef,0,TRUE);
       END;
@@ -254,7 +253,7 @@
       FOR i := 1 TO RecRef.FIELDCOUNT DO BEGIN
         FldRef := RecRef.FIELDINDEX(i);
         xFldRef := xRecRef.FIELDINDEX(i);
-        IF IsNormalField(RecRef.NUMBER,FldRef.NUMBER) THEN
+        IF IsNormalField(FldRef) THEN
           IF FORMAT(FldRef.VALUE) <> FORMAT(xFldRef.VALUE) THEN
             IF IsLogActive(RecRef.NUMBER,FldRef.NUMBER,1) THEN
               InsertLogEntry(FldRef,xFldRef,RecRef,1,IsReadable);
@@ -279,7 +278,7 @@
       FOR i := 1 TO RecRef.FIELDCOUNT DO BEGIN
         FldRef := RecRef.FIELDINDEX(i);
         xFldRef := xRecRef.FIELDINDEX(i);
-        IF IsNormalField(RecRef.NUMBER,FldRef.NUMBER) THEN
+        IF IsNormalField(FldRef) THEN
           IF FORMAT(FldRef.VALUE) <> FORMAT(xFldRef.VALUE) THEN
             IF IsLogActive(RecRef.NUMBER,FldRef.NUMBER,1) THEN
               InsertLogEntry(FldRef,xFldRef,RecRef,1,TRUE);
@@ -299,30 +298,15 @@
       FOR i := 1 TO RecRef.FIELDCOUNT DO BEGIN
         FldRef := RecRef.FIELDINDEX(i);
         IF HasValue(FldRef) THEN
-          IF IsNormalField(RecRef.NUMBER,FldRef.NUMBER) THEN
+          IF IsNormalField(FldRef) THEN
             IF IsLogActive(RecRef.NUMBER,FldRef.NUMBER,2) THEN
               InsertLogEntry(FldRef,FldRef,RecRef,2,TRUE);
       END;
     END;
 
-    LOCAL PROCEDURE IsNormalField@12(TableNumber@1001 : Integer;FieldNumber@1002 : Integer) : Boolean;
-    VAR
-      Field@1000 : Record 2000000041;
+    LOCAL PROCEDURE IsNormalField@12(FieldRef@1001 : FieldRef) : Boolean;
     BEGIN
-      GetField(TableNumber,FieldNumber,Field);
-      EXIT(Field.Class = TempField.Class::Normal);
-    END;
-
-    LOCAL PROCEDURE GetField@7(TableNumber@1001 : Integer;FieldNumber@1002 : Integer;VAR Field2@1003 : Record 2000000041);
-    VAR
-      Field@1000 : Record 2000000041;
-    BEGIN
-      IF NOT TempField.GET(TableNumber,FieldNumber) THEN BEGIN
-        Field.GET(TableNumber,FieldNumber);
-        TempField := Field;
-        TempField.INSERT;
-      END;
-      Field2 := TempField;
+      EXIT(FORMAT(FieldRef.CLASS) = 'Normal')
     END;
 
     LOCAL PROCEDURE HasValue@10(FldRef@1000 : FieldRef) : Boolean;

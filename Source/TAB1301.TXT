@@ -2,32 +2,25 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=23.01.17;
+    Date=04.08.17;
     Time=12:00:00;
-    Version List=NAVW110.00.00.15052;
+    Version List=NAVW110.00.00.17972;
   }
   PROPERTIES
   {
-    OnInsert=VAR
-               FieldRefArray@1001 : ARRAY [17] OF FieldRef;
-               RecRef@1000 : RecordRef;
-             BEGIN
+    OnInsert=BEGIN
                TESTFIELD("Template Name");
-               RecRef.GETTABLE(Rec);
-               CreateFieldRefArray(FieldRefArray,RecRef);
 
-               InsertConfigurationTemplateHeaderAndLines;
+               InsertConfigurationTemplateHeaderAndLines(Code,"Template Name",Rec);
              END;
 
     OnModify=VAR
-               FieldRefArray@1000 : ARRAY [17] OF FieldRef;
-               RecRef@1001 : RecordRef;
+               TempRecordBuffer@1000 : TEMPORARY Record 6529;
              BEGIN
                TESTFIELD(Code);
                TESTFIELD("Template Name");
-               RecRef.GETTABLE(Rec);
-               CreateFieldRefArray(FieldRefArray,RecRef);
-               ConfigTemplateManagement.UpdateConfigTemplateAndLines(Code,"Template Name",DATABASE::Item,FieldRefArray);
+               CreateFieldNoList(TempRecordBuffer);
+               ConfigTemplateManagement.UpdateConfigTemplateAndLines(Code,"Template Name",DATABASE::Item,Rec,TempRecordBuffer);
              END;
 
     OnDelete=VAR
@@ -129,35 +122,32 @@
     VAR
       ConfigTemplateManagement@1000 : Codeunit 8612;
 
-    PROCEDURE CreateFieldRefArray@12(VAR FieldRefArray@1000 : ARRAY [17] OF FieldRef;RecRef@1003 : RecordRef);
-    VAR
-      I@1002 : Integer;
+    LOCAL PROCEDURE CreateFieldNoList@31(VAR TempRecordBuffer@1000 : TEMPORARY Record 6529);
     BEGIN
-      I := 1;
-
-      AddToArray(FieldRefArray,I,RecRef.FIELD(FIELDNO(Type)));
-      AddToArray(FieldRefArray,I,RecRef.FIELD(FIELDNO("Base Unit of Measure")));
-      AddToArray(FieldRefArray,I,RecRef.FIELD(FIELDNO("Automatic Ext. Texts")));
-      AddToArray(FieldRefArray,I,RecRef.FIELD(FIELDNO("Gen. Prod. Posting Group")));
-      AddToArray(FieldRefArray,I,RecRef.FIELD(FIELDNO("VAT Prod. Posting Group")));
-      AddToArray(FieldRefArray,I,RecRef.FIELD(FIELDNO("Inventory Posting Group")));
-      AddToArray(FieldRefArray,I,RecRef.FIELD(FIELDNO("Costing Method")));
-      AddToArray(FieldRefArray,I,RecRef.FIELD(FIELDNO("Indirect Cost %")));
-      AddToArray(FieldRefArray,I,RecRef.FIELD(FIELDNO("Price Includes VAT")));
-      AddToArray(FieldRefArray,I,RecRef.FIELD(FIELDNO("Profit %")));
-      AddToArray(FieldRefArray,I,RecRef.FIELD(FIELDNO("Price/Profit Calculation")));
-      AddToArray(FieldRefArray,I,RecRef.FIELD(FIELDNO("Allow Invoice Disc.")));
-      AddToArray(FieldRefArray,I,RecRef.FIELD(FIELDNO("Item Disc. Group")));
-      AddToArray(FieldRefArray,I,RecRef.FIELD(FIELDNO("Tax Group Code")));
-      AddToArray(FieldRefArray,I,RecRef.FIELD(FIELDNO("Warehouse Class Code")));
-      AddToArray(FieldRefArray,I,RecRef.FIELD(FIELDNO("Item Category Code")));
-      AddToArray(FieldRefArray,I,RecRef.FIELD(FIELDNO("Service Item Group")));
+      AddFieldNo(TempRecordBuffer,FIELDNO(Type));
+      AddFieldNo(TempRecordBuffer,FIELDNO("Base Unit of Measure"));
+      AddFieldNo(TempRecordBuffer,FIELDNO("Automatic Ext. Texts"));
+      AddFieldNo(TempRecordBuffer,FIELDNO("Gen. Prod. Posting Group"));
+      AddFieldNo(TempRecordBuffer,FIELDNO("VAT Prod. Posting Group"));
+      AddFieldNo(TempRecordBuffer,FIELDNO("Inventory Posting Group"));
+      AddFieldNo(TempRecordBuffer,FIELDNO("Costing Method"));
+      AddFieldNo(TempRecordBuffer,FIELDNO("Indirect Cost %"));
+      AddFieldNo(TempRecordBuffer,FIELDNO("Price Includes VAT"));
+      AddFieldNo(TempRecordBuffer,FIELDNO("Profit %"));
+      AddFieldNo(TempRecordBuffer,FIELDNO("Price/Profit Calculation"));
+      AddFieldNo(TempRecordBuffer,FIELDNO("Allow Invoice Disc."));
+      AddFieldNo(TempRecordBuffer,FIELDNO("Item Disc. Group"));
+      AddFieldNo(TempRecordBuffer,FIELDNO("Tax Group Code"));
+      AddFieldNo(TempRecordBuffer,FIELDNO("Warehouse Class Code"));
+      AddFieldNo(TempRecordBuffer,FIELDNO("Item Category Code"));
+      AddFieldNo(TempRecordBuffer,FIELDNO("Service Item Group"));
     END;
 
-    LOCAL PROCEDURE AddToArray@4(VAR FieldRefArray@1000 : ARRAY [17] OF FieldRef;VAR I@1001 : Integer;CurrFieldRef@1002 : FieldRef);
+    LOCAL PROCEDURE AddFieldNo@32(VAR TempRecordBuffer@1000 : TEMPORARY Record 6529;FieldNo@1001 : Integer);
     BEGIN
-      FieldRefArray[I] := CurrFieldRef;
-      I += 1;
+      TempRecordBuffer."Entry No." += 1;
+      TempRecordBuffer."Primary Key Field 1 No." := FieldNo;
+      TempRecordBuffer.INSERT;
     END;
 
     PROCEDURE InitializeTempRecordFromConfigTemplate@1(VAR TempItemTemplate@1000 : TEMPORARY Record 1301;ConfigTemplateHeader@1001 : Record 8618);
@@ -184,14 +174,10 @@
     VAR
       DimensionsTemplate@1002 : Record 1302;
       ConfigTemplateHeader@1010 : Record 8618;
-      RecRef@1008 : RecordRef;
-      FieldRefArray@1004 : ARRAY [17] OF FieldRef;
       NewTemplateCode@1011 : Code[10];
     BEGIN
-      RecRef.GETTABLE(Item);
-      CreateFieldRefArray(FieldRefArray,RecRef);
+      InsertConfigurationTemplateHeaderAndLines(NewTemplateCode,'',Item);
 
-      ConfigTemplateManagement.CreateConfigTemplateAndLines(NewTemplateCode,'',DATABASE::Item,FieldRefArray);
       DimensionsTemplate.CreateTemplatesFromExistingMasterRecord(Item."No.",NewTemplateCode,DATABASE::Item);
       ConfigTemplateHeader.GET(NewTemplateCode);
       InitializeTempRecordFromConfigTemplate(TempItemTemplate,ConfigTemplateHeader);
@@ -208,14 +194,12 @@
       IF ItemTemplateCard.RUNMODAL = ACTION::LookupOK THEN;
     END;
 
-    LOCAL PROCEDURE InsertConfigurationTemplateHeaderAndLines@2();
+    LOCAL PROCEDURE InsertConfigurationTemplateHeaderAndLines@2(VAR TemplateCode@1005 : Code[10];TemplateDescription@1004 : Text[50];RecVar@1002 : Variant);
     VAR
-      FieldRefArray@1001 : ARRAY [17] OF FieldRef;
-      RecRef@1000 : RecordRef;
+      TempRecordBuffer@1001 : TEMPORARY Record 6529;
     BEGIN
-      RecRef.GETTABLE(Rec);
-      CreateFieldRefArray(FieldRefArray,RecRef);
-      ConfigTemplateManagement.CreateConfigTemplateAndLines(Code,"Template Name",DATABASE::Item,FieldRefArray);
+      CreateFieldNoList(TempRecordBuffer);
+      ConfigTemplateManagement.CreateConfigTemplateAndLines(TemplateCode,TemplateDescription,DATABASE::Item,RecVar,TempRecordBuffer);
     END;
 
     PROCEDURE NewItemFromTemplate@3(VAR Item@1002 : Record 27) : Boolean;
@@ -249,6 +233,7 @@
     PROCEDURE UpdateItemFromTemplate@8(VAR Item@1000 : Record 27);
     VAR
       ConfigTemplateHeader@1001 : Record 8618;
+      DimensionsTemplate@1004 : Record 1302;
       ConfigTemplates@1003 : Page 1340;
       ItemRecRef@1002 : RecordRef;
     BEGIN
@@ -261,6 +246,7 @@
           ConfigTemplates.GETRECORD(ConfigTemplateHeader);
           ItemRecRef.GETTABLE(Item);
           ConfigTemplateManagement.UpdateRecord(ConfigTemplateHeader,ItemRecRef);
+          DimensionsTemplate.InsertDimensionsFromTemplates(ConfigTemplateHeader,Item."No.",DATABASE::Item);
           ItemRecRef.SETTABLE(Item);
         END;
       END;
@@ -283,7 +269,7 @@
           UnitOfMeasure.SETRANGE("International Standard Code");
           IF UnitOfMeasure.FINDFIRST THEN;
         END;
-        Item."Base Unit of Measure" := UnitOfMeasure.Code;
+        Item.VALIDATE("Base Unit of Measure",UnitOfMeasure.Code);
       END;
       DimensionsTemplate.InsertDimensionsFromTemplates(ConfigTemplateHeader,Item."No.",DATABASE::Item);
     END;

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=30.06.17;
     Time=12:00:00;
-    Version List=NAVDACH10.00;
+    Version List=NAVDACH10.00.00.17501;
   }
   PROPERTIES
   {
@@ -113,8 +113,8 @@
       ImportFileTxt@1140003 : TextConst 'DEU=Wählen Sie eine zu importierende Datei aus.;ENU=Select a file to import.';
       PfxFileFilterExtensionTxt@1140001 : TextConst 'DEU=PFX-Dateien (*.pfx)|*.pfx;ENU=PFX Files (*.pfx)|*.pfx';
       PfxFileFilterTxt@1140002 : TextConst '@@@={Locked};DEU=.pfx;ENU=.pfx';
-      CerFileFilterExtensionTxt@1140004 : TextConst 'DEU=CER-Dateien (*.cer)|*.cer;ENU=CER Files (*.cer)|*.cer';
-      CerFileFilterTxt@1140005 : TextConst '@@@={Locked};DEU=.cer;ENU=.cer';
+      CerFileFilterExtensionTxt@1140004 : TextConst 'DEU=CER-Dateien (*.cer)|*.cer|CRT-Dateien (*.crt)|*.crt;ENU=CER Files (*.cer)|*.cer|CRT Files (*.crt)|*.crt';
+      CerFileFilterTxt@1140005 : TextConst '@@@={Locked};DEU=.cer,.crt;ENU=.cer,.crt';
       IsPFXUploaded@1140006 : Boolean;
       IsElsterCertUploaded@1140007 : Boolean;
       ElsterCertUploadedMsg@1140008 : TextConst 'DEU=Das Elster-Zertifikat wurde hochgeladen.;ENU=The Elster Certificate was successfully uploaded.';

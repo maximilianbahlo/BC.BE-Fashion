@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.11.16;
+    Date=28.04.17;
     Time=12:00:00;
-    Version List=NAVW110.00.00.14199;
+    Version List=NAVW110.00.00.16585;
   }
   PROPERTIES
   {
@@ -457,6 +457,7 @@
 
       CRMAccount.GET(CRMID);
       CRMStatisticsJob.CreateOrUpdateCRMAccountStatistics(Customer,CRMAccount);
+      CRMStatisticsJob.UpdateStatusOfPaidInvoices(Customer."No.");
       MESSAGE(AccountStatisticsUpdatedMsg);
     END;
 
@@ -1122,10 +1123,39 @@
 
       ProposedUri := UriHelper2.GetLeftPart(UriPartialHelper.Authority);
 
-      IF LOWERCASE(ServerAddress) <> LOWERCASE(ProposedUri) THEN BEGIN
+      // Test that a specific port number is given
+      IF ((UriHelper2.Port = 443) OR (UriHelper2.Port = 80)) AND (LOWERCASE(ServerAddress) <> LOWERCASE(ProposedUri)) THEN BEGIN
         IF CONFIRM(STRSUBSTNO(ReplaceServerAddressQst,ServerAddress,ProposedUri)) THEN
           ServerAddress := ProposedUri;
       END;
+    END;
+
+    PROCEDURE GetOrganizationFromUrl@76(ServerAddress@1006 : Text[250]) orgName : Text;
+    VAR
+      UriHelper@1004 : DotNet "'System, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Uri";
+      UriHelper2@1003 : DotNet "'System, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Uri";
+      UriKindHelper@1002 : DotNet "'System, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.UriKind";
+    BEGIN
+      // Return the organization name from an OnPremise URL which is in the form
+      // http://crm-server:port/organization-name
+      // Notice that TryCreate will fail if the port is not a number
+
+      IF (ServerAddress = '') OR (ServerAddress = '@@test@@') THEN
+        EXIT('');
+
+      ServerAddress := DELCHR(ServerAddress,'<>');
+
+      IF NOT UriHelper.TryCreate(ServerAddress,UriKindHelper.Absolute,UriHelper2) THEN
+        IF NOT UriHelper.TryCreate('https://' + ServerAddress,UriKindHelper.Absolute,UriHelper2) THEN
+          ERROR(InvalidUriErr);
+
+      orgName := UriHelper2.AbsolutePath;
+      IF orgName = '/' THEN
+        EXIT('');
+
+      IF (orgName <> '') AND (STRLEN(orgName) > 1) THEN
+        orgName := COPYSTR(orgName,2);
+      EXIT(orgName);
     END;
 
     PROCEDURE CreateQueryExpression@49(EntityName@1000 : Text;Column@1001 : Text;ConditionField@1006 : Text;ConditionFieldValue@1007 : Text;LinkEntity@1003 : DotNet "'Microsoft.Xrm.Sdk, Version=8.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Xrm.Sdk.Query.LinkEntity";VAR QueryExpression@1002 : DotNet "'Microsoft.Xrm.Sdk, Version=8.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Xrm.Sdk.Query.QueryExpression");
@@ -1195,6 +1225,7 @@
       DotNetExceptionHandler@1000 : Codeunit 1291;
       FaultException@1001 : DotNet "'System.ServiceModel, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.ServiceModel.FaultException";
       FileNotFoundException@1002 : DotNet "'mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.IO.FileNotFoundException";
+      ArgumentNullException@1003 : DotNet "'mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.ArgumentNullException";
       CRMHelper@1005 : DotNet "'Microsoft.Dynamics.Nav.CrmCustomizationHelper, Version=10.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.CrmCustomizationHelper.CrmHelper";
     BEGIN
       DotNetExceptionHandler.Collect;
@@ -1207,6 +1238,10 @@
         ERROR(AdminUserDoesNotHavePriviligesErr);
       IF DotNetExceptionHandler.TryCastToType(CRMHelper.SystemNetWebException) THEN
         ERROR(CRMConnectionURLWrongErr);
+      IF DotNetExceptionHandler.TryCastToType(GETDOTNETTYPE(ArgumentNullException)) AND
+         (DotNetExceptionHandler.GetArgumentNullExceptionParamName = 'identityProvider')
+      THEN
+        ERROR(AdminEmailPasswordWrongErr);
       DotNetExceptionHandler.Rethrow;
     END;
 

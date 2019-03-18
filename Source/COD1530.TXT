@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=23.01.17;
+    Date=24.08.17;
     Time=12:00:00;
-    Version List=NAVW110.00.00.15052;
+    Version List=NAVW110.00.00.18197;
   }
   PROPERTIES
   {
@@ -52,6 +52,9 @@
       IF NOT XMLDOMMgt.LoadXMLDocumentFromText(Parameters,ParametersXmlDoc) THEN
         EXIT(FALSE);
 
+      IF ISNULL(ParametersXmlDoc.DocumentElement) THEN
+        EXIT(FALSE);
+
       IF NOT XMLDOMMgt.FindNodes(ParametersXmlDoc.DocumentElement,NodePath,FoundXmlNodeList) THEN
         ERROR(XmlNodesNotFoundErr,NodePath,ParametersXmlDoc.DocumentElement.InnerXml);
 
@@ -63,12 +66,23 @@
       FoundXmlNode@1001 : DotNet "'System.Xml, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Xml.XmlNode";
     BEGIN
       FOREACH FoundXmlNode IN FoundXmlNodeList DO
-        IF FoundXmlNode.Attributes.ItemOf('name').Value = GetTableName(RecRef.NUMBER) THEN BEGIN
+        IF (FoundXmlNode.Attributes.ItemOf('name').Value = GetTableCaption(RecRef.NUMBER)) OR
+           (FoundXmlNode.Attributes.ItemOf('name').Value = GetTableName(RecRef.NUMBER)) OR
+           (FoundXmlNode.Attributes.ItemOf('name').Value = STRSUBSTNO('Table%1',RecRef.NUMBER))
+        THEN BEGIN
           RecRef.SETVIEW(FoundXmlNode.InnerText);
           EXIT(TRUE);
         END;
 
       EXIT(FALSE);
+    END;
+
+    LOCAL PROCEDURE GetTableCaption@11(TableID@1000 : Integer) : Text;
+    VAR
+      TableMetadata@1001 : Record 2000000136;
+    BEGIN
+      TableMetadata.GET(TableID);
+      EXIT(TableMetadata.Caption);
     END;
 
     LOCAL PROCEDURE GetTableName@8(TableID@1000 : Integer) : Text;
@@ -89,7 +103,7 @@
         EXIT(FALSE);
 
       FOREACH Table IN TableList DO BEGIN
-        Name := FilterPageBuilder.ADDTABLE(GetTableName(Table),Table);
+        Name := FilterPageBuilder.ADDTABLE(GetTableCaption(Table),Table);
         AddFields(FilterPageBuilder,Name,Table);
       END;
 
@@ -145,7 +159,7 @@
       FOREACH Table IN TableList DO BEGIN
         RecRef.OPEN(Table);
         GetFiltersForTable(RecRef,FoundXmlNodeList);
-        FilterPageBuilder.SETVIEW(GetTableName(Table),RecRef.GETVIEW(FALSE));
+        FilterPageBuilder.SETVIEW(GetTableCaption(Table),RecRef.GETVIEW(FALSE));
         RecRef.CLOSE;
         CLEAR(RecRef);
       END;
@@ -166,7 +180,7 @@
 
       FOREACH Table IN TableList DO BEGIN
         IF NOT TableFilterDictionary.ContainsKey(Table) THEN
-          TableFilterDictionary.Add(Table,FilterPageBuilder.GETVIEW(GetTableName(Table),FALSE));
+          TableFilterDictionary.Add(Table,FilterPageBuilder.GETVIEW(GetTableCaption(Table),FALSE));
       END;
 
       EXIT(ConvertFiltersToParameters(TableFilterDictionary));
@@ -189,7 +203,7 @@
       XMLDOMMgt.AddElement(ReportParametersXmlNode,'DataItems','','',DataItemsXmlNode);
       FOREACH TableFilter IN TableFilterDictionary DO BEGIN
         XMLDOMMgt.AddElement(DataItemsXmlNode,'DataItem',TableFilter.Value,'',DataItemXmlNode);
-        XMLDOMMgt.AddAttribute(DataItemXmlNode,'name',GetTableName(TableFilter.Key));
+        XMLDOMMgt.AddAttribute(DataItemXmlNode,'name',STRSUBSTNO('Table%1',TableFilter.Key));
       END;
 
       EXIT(XmlDoc.InnerXml);

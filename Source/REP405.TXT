@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=30.10.16;
+    Date=24.08.17;
     Time=12:00:00;
-    Version List=NAVW110.00,NAVDACH10.00,FN7.01;
+    Version List=NAVW110.00.00.18197,NAVDACH10.00.00.18197;
   }
   PROPERTIES
   {
@@ -37,9 +37,7 @@
 
                                   IF NOT CurrReport.PREVIEW THEN BEGIN
                                     IF ArchiveDocument THEN
-                                      ArchiveManagement.StorePurchDocument("Purchase Header",LogInteraction
-                                       ,FALSE  // Fashion
-                                       );
+                                      ArchiveManagement.StorePurchDocument("Purchase Header",LogInteraction);
 
                                     IF LogInteraction THEN BEGIN
                                       CALCFIELDS("No. of Archived Versions");
@@ -228,6 +226,9 @@
     { 228 ;3   ;Column  ;ShowInternalInfo    ;
                SourceExpr=ShowInternalInfo }
 
+    { 56  ;3   ;Column  ;DimText             ;
+               SourceExpr=DimText }
+
     { 247 ;3   ;Column  ;PageLoop_Number     ;
                SourceExpr=Number }
 
@@ -298,12 +299,6 @@
                                 END;
 
                DataItemLinkReference=Purchase Header }
-
-    { 70  ;4   ;Column  ;DimText             ;
-               SourceExpr=DimText }
-
-    { 72  ;4   ;Column  ;DimText_Control72   ;
-               SourceExpr=DimText }
 
     { 248 ;4   ;Column  ;DimensionLoop1_Number;
                SourceExpr=Number }
@@ -587,9 +582,6 @@
                                 END;
                                  }
 
-    { 74  ;5   ;Column  ;DimText_Control74   ;
-               SourceExpr=DimText }
-
     { 250 ;5   ;Column  ;DimensionLoop2_Number;
                SourceExpr=Number }
 
@@ -680,7 +672,7 @@
                AutoFormatType=1;
                AutoFormatExpr="Purchase Header"."Currency Code" }
 
-    { 56  ;4   ;Column  ;VATAmountLine__Line_Amount__Control56;
+    { 1140004;4;Column  ;VATAmountLine__Line_Amount__Control56;
                SourceExpr=VATAmountLine."Line Amount";
                AutoFormatType=1;
                AutoFormatExpr="Purchase Header"."Currency Code" }
@@ -726,7 +718,7 @@
     { 86  ;4   ;Column  ;VATAmountLine__VAT___Caption;
                SourceExpr=VATAmountLine__VAT___CaptionLbl }
 
-    { 87  ;4   ;Column  ;VATAmountLine__VAT_Base__Control99Caption;
+    { 1140002;4;Column  ;VATAmountLine__VAT_Base__Control99Caption;
                SourceExpr=VATAmountLine__VAT_Base__Control99CaptionLbl }
 
     { 88  ;4   ;Column  ;VATAmountLine__VAT_Amount__Control100Caption;
@@ -747,7 +739,7 @@
     { 136 ;4   ;Column  ;VATAmountLine__Invoice_Discount_Amount__Control133Caption;
                SourceExpr=VATAmountLine__Invoice_Discount_Amount__Control133CaptionLbl }
 
-    { 94  ;4   ;Column  ;VATAmountLine__VAT_Base_Caption;
+    { 1140003;4;Column  ;VATAmountLine__VAT_Base_Caption;
                SourceExpr=VATAmountLine__VAT_Base_CaptionLbl }
 
     { 102 ;4   ;Column  ;VATAmountLine__VAT_Base__Control103Caption;
@@ -980,6 +972,7 @@
                                  PrepmtVATAmountLine."Line Amount",PrepmtVATAmountLine."VAT Base",
                                  PrepmtVATAmountLine."VAT Amount",
                                  PrepmtLineAmount);
+                               PrepmtLoopLineNo := 0;
                              END;
 
                OnAfterGetRecord=BEGIN
@@ -990,13 +983,12 @@
                                     IF PrepmtInvBuf.NEXT = 0 THEN
                                       CurrReport.BREAK;
 
-                                  IF ShowInternalInfo THEN
-                                    PrepmtDimSetEntry.SETRANGE("Dimension Set ID",PrepmtInvBuf."Dimension Set ID");
-
                                   IF "Purchase Header"."Prices Including VAT" THEN
                                     PrepmtLineAmount := PrepmtInvBuf."Amount Incl. VAT"
                                   ELSE
                                     PrepmtLineAmount := PrepmtInvBuf.Amount;
+
+                                  PrepmtLoopLineNo += 1;
                                 END;
                                  }
 
@@ -1077,6 +1069,9 @@
     { 169 ;4   ;Column  ;PrepmtInvBuf_DescriptionCaption;
                SourceExpr=PrepmtInvBuf_DescriptionCaptionLbl }
 
+    { 87  ;4   ;Column  ;PrepmtLoopLineNo    ;
+               SourceExpr=PrepmtLoopLineNo }
+
     { 170 ;4   ;Column  ;PrepmtInvBuf__G_L_Account_No__Caption;
                SourceExpr=PrepmtInvBuf__G_L_Account_No__CaptionLbl }
 
@@ -1089,9 +1084,6 @@
     { 178 ;4   ;Column  ;ContinuedCaption_Control178;
                SourceExpr=ContinuedCaption_Control178Lbl }
 
-    { 1140001;4;Column  ;DimText_Control179  ;
-               SourceExpr=DimText }
-
     { 1140000;4;Column  ;Line_DimensionsCaption_Control180;
                SourceExpr=Line_DimensionsCaption_Control180Lbl }
 
@@ -1099,6 +1091,13 @@
                DataItemTable=Table2000000026;
                DataItemTableView=SORTING(Number)
                                  WHERE(Number=FILTER(1..));
+               OnPreDataItem=BEGIN
+                               IF NOT ShowInternalInfo THEN
+                                 CurrReport.BREAK;
+
+                               PrepmtDimSetEntry.SETRANGE("Dimension Set ID",PrepmtInvBuf."Dimension Set ID");
+                             END;
+
                OnAfterGetRecord=BEGIN
                                   IF Number = 1 THEN BEGIN
                                     IF NOT PrepmtDimSetEntry.FINDSET THEN
@@ -1124,8 +1123,14 @@
                                       EXIT;
                                     END;
                                   UNTIL PrepmtDimSetEntry.NEXT = 0;
+
+                                  IF Number > 1 THEN
+                                    PrepmtLineAmount := 0;
                                 END;
                                  }
+
+    { 94  ;5   ;Column  ;DummyColumn         ;
+               SourceExpr=0 }
 
     { 3388;3   ;DataItem;PrepmtVATCounter    ;
                DataItemTable=Table2000000026;
@@ -1460,6 +1465,7 @@
       ContinuedCaption_Control214Lbl@3441 : TextConst 'DEU=Fortsetzung;ENU=Continued';
       PrepmtVATAmountLine__VAT_Base__Control216CaptionLbl@3189 : TextConst 'DEU=Gesamt;ENU=Total';
       PrepmtPaymentTerms_DescriptionCaptionLbl@8942 : TextConst 'DEU=Vorausz. - Zahlungsbedingungen;ENU=Prepmt. Payment Terms';
+      PrepmtLoopLineNo@1075 : Integer;
 
     PROCEDURE InitializeRequest@4(NewNoOfCopies@1002 : Integer;NewShowInternalInfo@1000 : Boolean;NewArchiveDocument@1001 : Boolean;NewLogInteraction@1003 : Boolean);
     BEGIN
@@ -1634,6 +1640,9 @@
         <Field Name="ShowInternalInfo">
           <DataField>ShowInternalInfo</DataField>
         </Field>
+        <Field Name="DimText">
+          <DataField>DimText</DataField>
+        </Field>
         <Field Name="PageLoop_Number">
           <DataField>PageLoop_Number</DataField>
         </Field>
@@ -1666,12 +1675,6 @@
         </Field>
         <Field Name="PageCaption">
           <DataField>PageCaption</DataField>
-        </Field>
-        <Field Name="DimText">
-          <DataField>DimText</DataField>
-        </Field>
-        <Field Name="DimText_Control72">
-          <DataField>DimText_Control72</DataField>
         </Field>
         <Field Name="DimensionLoop1_Number">
           <DataField>DimensionLoop1_Number</DataField>
@@ -1885,9 +1888,6 @@
         </Field>
         <Field Name="VATDiscountAmountCaption">
           <DataField>VATDiscountAmountCaption</DataField>
-        </Field>
-        <Field Name="DimText_Control74">
-          <DataField>DimText_Control74</DataField>
         </Field>
         <Field Name="DimensionLoop2_Number">
           <DataField>DimensionLoop2_Number</DataField>
@@ -2321,6 +2321,9 @@
         <Field Name="PrepmtInvBuf_DescriptionCaption">
           <DataField>PrepmtInvBuf_DescriptionCaption</DataField>
         </Field>
+        <Field Name="PrepmtLoopLineNo">
+          <DataField>PrepmtLoopLineNo</DataField>
+        </Field>
         <Field Name="PrepmtInvBuf__G_L_Account_No__Caption">
           <DataField>PrepmtInvBuf__G_L_Account_No__Caption</DataField>
         </Field>
@@ -2333,17 +2336,11 @@
         <Field Name="ContinuedCaption_Control178">
           <DataField>ContinuedCaption_Control178</DataField>
         </Field>
-        <Field Name="DimText_Control179">
-          <DataField>DimText_Control179</DataField>
-        </Field>
-        <Field Name="DimText_Control181">
-          <DataField>DimText_Control181</DataField>
-        </Field>
-        <Field Name="PrepmtDimLoop_Number">
-          <DataField>PrepmtDimLoop_Number</DataField>
-        </Field>
         <Field Name="Line_DimensionsCaption_Control180">
           <DataField>Line_DimensionsCaption_Control180</DataField>
+        </Field>
+        <Field Name="DummyColumn">
+          <DataField>DummyColumn</DataField>
         </Field>
         <Field Name="PrepmtVATAmountLine__VAT_Amount_">
           <DataField>PrepmtVATAmountLine__VAT_Amount_</DataField>
@@ -3023,7 +3020,6 @@ Fields!Purchase_Header___Your_Reference_.Value, 3)</Hidden>
                                               <PaddingRight>2pt</PaddingRight>
                                             </Style>
                                           </Textbox>
-                                          <rd:Selected>true</rd:Selected>
                                         </CellContents>
                                       </TablixCell>
                                       <TablixCell>
@@ -4339,7 +4335,7 @@ Fields!Purchase_Header___Your_Reference_.Value, 3)</Hidden>
                                               <Paragraph>
                                                 <TextRuns>
                                                   <TextRun>
-                                                    <Value>=Fields!DimText_Control74.Value</Value>
+                                                    <Value>=Fields!DimText.Value</Value>
                                                     <Style />
                                                   </TextRun>
                                                 </TextRuns>
@@ -7394,7 +7390,7 @@ Fields!Purchase_Header___Your_Reference_.Value, 3)</Hidden>
                                         <TablixMembers>
                                           <TablixMember>
                                             <Visibility>
-                                              <Hidden>=IIF(Fields!ShowInternalInfo.Value=TRUE AND Fields!DimText_Control74.Value&lt;&gt;"",FALSE,TRUE)</Hidden>
+                                              <Hidden>=IIF(Fields!ShowInternalInfo.Value=TRUE AND Fields!DimText.Value&lt;&gt;"",FALSE,TRUE)</Hidden>
                                             </Visibility>
                                           </TablixMember>
                                         </TablixMembers>
@@ -7494,8 +7490,8 @@ Fields!Purchase_Header___Your_Reference_.Value, 3)</Hidden>
                               </SortExpressions>
                               <Top>0.5cm</Top>
                               <Left>0.00053cm</Left>
-                              <Height>7.09517cm</Height>
-                              <Width>17.69476cm</Width>
+                              <Height>7.09515cm</Height>
+                              <Width>17.69478cm</Width>
                               <ZIndex>1</ZIndex>
                               <Style />
                             </Tablix>
@@ -8886,7 +8882,7 @@ Fields!Purchase_Header___Your_Reference_.Value, 3)</Hidden>
                               </Filters>
                               <Top>20.84323cm</Top>
                               <Left>0.00053cm</Left>
-                              <Height>5.13222cm</Height>
+                              <Height>5.13228cm</Height>
                               <Width>6.98414cm</Width>
                               <ZIndex>3</ZIndex>
                               <Style />
@@ -9646,7 +9642,7 @@ Fields!Purchase_Header___Your_Reference_.Value, 3)</Hidden>
                               <Top>11.21685cm</Top>
                               <Left>0.00053cm</Left>
                               <Height>3.19136cm</Height>
-                              <Width>9.19998cm</Width>
+                              <Width>9.19999cm</Width>
                               <ZIndex>5</ZIndex>
                               <Visibility>
                                 <Hidden>=IIF(Fields!VATAmountLine__VAT_Identifier__Control161.Value="",TRUE,FALSE)</Hidden>
@@ -10394,7 +10390,7 @@ Fields!Purchase_Header___Your_Reference_.Value, 3)</Hidden>
                               </Filters>
                               <Top>15.71252cm</Top>
                               <Left>0.00053cm</Left>
-                              <Height>5.1307cm</Height>
+                              <Height>5.13072cm</Height>
                               <Width>6.98414cm</Width>
                               <ZIndex>7</ZIndex>
                               <Visibility>
@@ -10410,16 +10406,16 @@ Fields!Purchase_Header___Your_Reference_.Value, 3)</Hidden>
                                     <Width>2.1cm</Width>
                                   </TablixColumn>
                                   <TablixColumn>
-                                    <Width>1cm</Width>
+                                    <Width>2.31283cm</Width>
                                   </TablixColumn>
                                   <TablixColumn>
-                                    <Width>5.29999cm</Width>
+                                    <Width>8.08714cm</Width>
                                   </TablixColumn>
                                   <TablixColumn>
                                     <Width>2.49999cm</Width>
                                   </TablixColumn>
                                   <TablixColumn>
-                                    <Width>6.34921cm</Width>
+                                    <Width>1.08666cm</Width>
                                   </TablixColumn>
                                 </TablixColumns>
                                 <TablixRows>
@@ -10655,7 +10651,7 @@ Fields!Purchase_Header___Your_Reference_.Value, 3)</Hidden>
                                     </TablixCells>
                                   </TablixRow>
                                   <TablixRow>
-                                    <Height>0.42461cm</Height>
+                                    <Height>0.16002cm</Height>
                                     <TablixCells>
                                       <TablixCell>
                                         <CellContents>
@@ -10805,7 +10801,7 @@ Fields!Purchase_Header___Your_Reference_.Value, 3)</Hidden>
                                     </TablixCells>
                                   </TablixRow>
                                   <TablixRow>
-                                    <Height>0.95397cm</Height>
+                                    <Height>0.87042cm</Height>
                                     <TablixCells>
                                       <TablixCell>
                                         <CellContents>
@@ -10836,8 +10832,10 @@ Fields!Purchase_Header___Your_Reference_.Value, 3)</Hidden>
                                               <PaddingBottom>8pt</PaddingBottom>
                                             </Style>
                                           </Textbox>
+                                          <ColSpan>2</ColSpan>
                                         </CellContents>
                                       </TablixCell>
+                                      <TablixCell />
                                       <TablixCell>
                                         <CellContents>
                                           <Textbox Name="PrepmtInvBuf_DescriptionCaption">
@@ -10867,10 +10865,8 @@ Fields!Purchase_Header___Your_Reference_.Value, 3)</Hidden>
                                               <PaddingBottom>8pt</PaddingBottom>
                                             </Style>
                                           </Textbox>
-                                          <ColSpan>2</ColSpan>
                                         </CellContents>
                                       </TablixCell>
-                                      <TablixCell />
                                       <TablixCell>
                                         <CellContents>
                                           <Textbox Name="PrepmtLineAmount_Control173Caption">
@@ -10939,6 +10935,165 @@ Fields!Purchase_Header___Your_Reference_.Value, 3)</Hidden>
                                     </TablixCells>
                                   </TablixRow>
                                   <TablixRow>
+                                    <Height>0.19616cm</Height>
+                                    <TablixCells>
+                                      <TablixCell>
+                                        <CellContents>
+                                          <Textbox Name="Textbox6">
+                                            <CanGrow>true</CanGrow>
+                                            <KeepTogether>true</KeepTogether>
+                                            <Paragraphs>
+                                              <Paragraph>
+                                                <TextRuns>
+                                                  <TextRun>
+                                                    <Value />
+                                                    <Style>
+                                                      <FontSize>9pt</FontSize>
+                                                      <FontWeight>Bold</FontWeight>
+                                                    </Style>
+                                                  </TextRun>
+                                                </TextRuns>
+                                                <Style />
+                                              </Paragraph>
+                                            </Paragraphs>
+                                            <rd:DefaultName>Textbox6</rd:DefaultName>
+                                            <Style>
+                                              <VerticalAlign>Bottom</VerticalAlign>
+                                              <PaddingLeft>2pt</PaddingLeft>
+                                              <PaddingRight>2pt</PaddingRight>
+                                              <PaddingTop>2pt</PaddingTop>
+                                              <PaddingBottom>8pt</PaddingBottom>
+                                            </Style>
+                                          </Textbox>
+                                        </CellContents>
+                                      </TablixCell>
+                                      <TablixCell>
+                                        <CellContents>
+                                          <Textbox Name="Textbox7">
+                                            <CanGrow>true</CanGrow>
+                                            <KeepTogether>true</KeepTogether>
+                                            <Paragraphs>
+                                              <Paragraph>
+                                                <TextRuns>
+                                                  <TextRun>
+                                                    <Value />
+                                                    <Style>
+                                                      <FontSize>9pt</FontSize>
+                                                      <FontWeight>Bold</FontWeight>
+                                                    </Style>
+                                                  </TextRun>
+                                                </TextRuns>
+                                                <Style />
+                                              </Paragraph>
+                                            </Paragraphs>
+                                            <rd:DefaultName>Textbox7</rd:DefaultName>
+                                            <Style>
+                                              <VerticalAlign>Bottom</VerticalAlign>
+                                              <PaddingLeft>2pt</PaddingLeft>
+                                              <PaddingRight>2pt</PaddingRight>
+                                              <PaddingTop>2pt</PaddingTop>
+                                              <PaddingBottom>8pt</PaddingBottom>
+                                            </Style>
+                                          </Textbox>
+                                        </CellContents>
+                                      </TablixCell>
+                                      <TablixCell>
+                                        <CellContents>
+                                          <Textbox Name="Textbox29">
+                                            <CanGrow>true</CanGrow>
+                                            <KeepTogether>true</KeepTogether>
+                                            <Paragraphs>
+                                              <Paragraph>
+                                                <TextRuns>
+                                                  <TextRun>
+                                                    <Value />
+                                                    <Style>
+                                                      <FontSize>9pt</FontSize>
+                                                      <FontWeight>Bold</FontWeight>
+                                                    </Style>
+                                                  </TextRun>
+                                                </TextRuns>
+                                                <Style />
+                                              </Paragraph>
+                                            </Paragraphs>
+                                            <rd:DefaultName>Textbox29</rd:DefaultName>
+                                            <Style>
+                                              <VerticalAlign>Bottom</VerticalAlign>
+                                              <PaddingLeft>2pt</PaddingLeft>
+                                              <PaddingRight>2pt</PaddingRight>
+                                              <PaddingTop>2pt</PaddingTop>
+                                              <PaddingBottom>8pt</PaddingBottom>
+                                            </Style>
+                                          </Textbox>
+                                        </CellContents>
+                                      </TablixCell>
+                                      <TablixCell>
+                                        <CellContents>
+                                          <Textbox Name="Textbox32">
+                                            <CanGrow>true</CanGrow>
+                                            <KeepTogether>true</KeepTogether>
+                                            <Paragraphs>
+                                              <Paragraph>
+                                                <TextRuns>
+                                                  <TextRun>
+                                                    <Value />
+                                                    <Style>
+                                                      <FontSize>9pt</FontSize>
+                                                      <FontWeight>Bold</FontWeight>
+                                                    </Style>
+                                                  </TextRun>
+                                                </TextRuns>
+                                                <Style>
+                                                  <TextAlign>Right</TextAlign>
+                                                </Style>
+                                              </Paragraph>
+                                            </Paragraphs>
+                                            <rd:DefaultName>Textbox32</rd:DefaultName>
+                                            <Style>
+                                              <VerticalAlign>Bottom</VerticalAlign>
+                                              <PaddingLeft>2pt</PaddingLeft>
+                                              <PaddingRight>2pt</PaddingRight>
+                                              <PaddingTop>2pt</PaddingTop>
+                                              <PaddingBottom>8pt</PaddingBottom>
+                                            </Style>
+                                          </Textbox>
+                                        </CellContents>
+                                      </TablixCell>
+                                      <TablixCell>
+                                        <CellContents>
+                                          <Textbox Name="Textbox33">
+                                            <CanGrow>true</CanGrow>
+                                            <KeepTogether>true</KeepTogether>
+                                            <Paragraphs>
+                                              <Paragraph>
+                                                <TextRuns>
+                                                  <TextRun>
+                                                    <Value />
+                                                    <Style>
+                                                      <FontSize>9pt</FontSize>
+                                                      <FontWeight>Bold</FontWeight>
+                                                    </Style>
+                                                  </TextRun>
+                                                </TextRuns>
+                                                <Style>
+                                                  <TextAlign>Right</TextAlign>
+                                                </Style>
+                                              </Paragraph>
+                                            </Paragraphs>
+                                            <rd:DefaultName>Textbox33</rd:DefaultName>
+                                            <Style>
+                                              <VerticalAlign>Bottom</VerticalAlign>
+                                              <PaddingLeft>2pt</PaddingLeft>
+                                              <PaddingRight>2pt</PaddingRight>
+                                              <PaddingTop>2pt</PaddingTop>
+                                              <PaddingBottom>8pt</PaddingBottom>
+                                            </Style>
+                                          </Textbox>
+                                        </CellContents>
+                                      </TablixCell>
+                                    </TablixCells>
+                                  </TablixRow>
+                                  <TablixRow>
                                     <Height>0.42461cm</Height>
                                     <TablixCells>
                                       <TablixCell>
@@ -10967,8 +11122,10 @@ Fields!Purchase_Header___Your_Reference_.Value, 3)</Hidden>
                                               <PaddingBottom>2pt</PaddingBottom>
                                             </Style>
                                           </Textbox>
+                                          <ColSpan>2</ColSpan>
                                         </CellContents>
                                       </TablixCell>
+                                      <TablixCell />
                                       <TablixCell>
                                         <CellContents>
                                           <Textbox Name="PrepmtInvBuf_Description">
@@ -10995,10 +11152,8 @@ Fields!Purchase_Header___Your_Reference_.Value, 3)</Hidden>
                                               <PaddingBottom>2pt</PaddingBottom>
                                             </Style>
                                           </Textbox>
-                                          <ColSpan>2</ColSpan>
                                         </CellContents>
                                       </TablixCell>
-                                      <TablixCell />
                                       <TablixCell>
                                         <CellContents>
                                           <Textbox Name="PrepmtLineAmount">
@@ -11107,7 +11262,7 @@ Fields!Purchase_Header___Your_Reference_.Value, 3)</Hidden>
                                               <Paragraph>
                                                 <TextRuns>
                                                   <TextRun>
-                                                    <Value>=Fields!DimText_Control179.Value</Value>
+                                                    <Value>=Fields!DimText.Value</Value>
                                                     <Style>
                                                       <FontSize>9pt</FontSize>
                                                     </Style>
@@ -12220,14 +12375,25 @@ Fields!Purchase_Header___Your_Reference_.Value, 3)</Hidden>
                                     <KeepTogether>true</KeepTogether>
                                   </TablixMember>
                                   <TablixMember>
-                                    <Group Name="table7_Details_Group">
+                                    <KeepWithGroup>After</KeepWithGroup>
+                                  </TablixMember>
+                                  <TablixMember>
+                                    <Group Name="PrepmtInvLineGroup">
+                                      <GroupExpressions>
+                                        <GroupExpression>=Fields!PrepmtLoopLineNo.Value</GroupExpression>
+                                      </GroupExpressions>
                                       <DataElementName>Detail</DataElementName>
                                     </Group>
                                     <TablixMembers>
                                       <TablixMember />
                                       <TablixMember>
+                                        <TablixMembers>
+                                          <TablixMember>
+                                            <Group Name="PrepmtInvLineDimDetailGroup" />
+                                          </TablixMember>
+                                        </TablixMembers>
                                         <Visibility>
-                                          <Hidden>=IIF(Fields!ShowInternalInfo.Value=TRUE AND Fields!DimText_Control179.Value&lt;&gt;"",FALSE,TRUE)</Hidden>
+                                          <Hidden>=Fields!DimText.Value = ""</Hidden>
                                         </Visibility>
                                       </TablixMember>
                                     </TablixMembers>
@@ -12294,8 +12460,8 @@ Fields!Purchase_Header___Your_Reference_.Value, 3)</Hidden>
                               </Filters>
                               <Top>26.01079cm</Top>
                               <Left>0.00053cm</Left>
-                              <Height>6.04931cm</Height>
-                              <Width>17.24919cm</Width>
+                              <Height>5.89731cm</Height>
+                              <Width>16.08662cm</Width>
                               <ZIndex>8</ZIndex>
                               <Visibility>
                                 <Hidden>=IIF(Fields!PrepmtInvBuf__G_L_Account_No__.Value="",TRUE,FALSE)</Hidden>
@@ -13247,8 +13413,8 @@ Fields!Purchase_Header___Your_Reference_.Value, 3)</Hidden>
                               </Filters>
                               <Top>32.06333cm</Top>
                               <Left>0.00053cm</Left>
-                              <Height>3.27934cm</Height>
-                              <Width>12.49998cm</Width>
+                              <Height>3.27933cm</Height>
+                              <Width>12.49997cm</Width>
                               <ZIndex>9</ZIndex>
                               <Visibility>
                                 <Hidden>=IIF(Fields!PrepmtVATAmountLine__VAT_Identifier_Caption.Value="",TRUE,FALSE)</Hidden>
@@ -13423,7 +13589,7 @@ Fields!Purchase_Header___Your_Reference_.Value, 3)</Hidden>
                               </Filters>
                               <Top>35.34268cm</Top>
                               <Height>0.91658cm</Height>
-                              <Width>14.7cm</Width>
+                              <Width>14.69999cm</Width>
                               <ZIndex>10</ZIndex>
                               <Visibility>
                                 <Hidden>=IIF(Fields!PrepmtPaymentTerms_Description.Value="",TRUE,FALSE)</Hidden>

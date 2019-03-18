@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=30.10.16;
+    Date=04.08.17;
     Time=12:00:00;
-    Version List=NAVW110.00,FN7.04;
+    Version List=NAVW110.00.00.17972;
   }
   PROPERTIES
   {
@@ -58,10 +58,8 @@
             "Cross-Reference Type No." := '';
             IF "Variant Code" <> '' THEN BEGIN
               ItemVariant.GET("No.","Variant Code");
-              IF ItemVariant.Description <> '' THEN        // Fashion
-                Description := ItemVariant.Description;
-              IF ItemVariant."Description 2" <> '' THEN    // Fashion
-                "Description 2" := ItemVariant."Description 2";
+              Description := ItemVariant.Description;
+              "Description 2" := ItemVariant."Description 2";
             END ELSE BEGIN
               Item.GET("No.");
               Description := Item.Description;
@@ -140,10 +138,8 @@
             "Cross-Reference Type No." := '';
             IF "Variant Code" <> '' THEN BEGIN
               ItemVariant.GET("No.","Variant Code");
-              IF ItemVariant.Description <> '' THEN  // Fashion
-                Description := ItemVariant.Description;
-              IF ItemVariant."Description 2" <> '' THEN  // Fashion
-                "Description 2" := ItemVariant."Description 2";
+              Description := ItemVariant.Description;
+              "Description 2" := ItemVariant."Description 2";
             END ELSE BEGIN
               Item.GET("No.");
               Description := Item.Description;
@@ -280,8 +276,10 @@
         TESTFIELD("Sell-to Customer No.",SalesHeader."Sell-to Customer No.");
         IF "Ship-to Code" <> '' THEN
           TESTFIELD("Ship-to Code",SalesHeader."Ship-to Code");
-        IF SpecialOrderExists(SalesHeader) THEN
+        IF SpecialOrderExists(SalesHeader) THEN BEGIN
+          VALIDATE("Location Code",SalesHeader."Location Code");
           AddSpecialOrderToAddress(SalesHeader,TRUE);
+        END;
 
         IF Vendor.GET("Buy-from Vendor No.") THEN
           VALIDATE("Shipment Method Code",Vendor."Shipment Method Code");
@@ -318,6 +316,7 @@
             PurchLine."Document No." := "No.";
             PurchLine."Line No." := NextLineNo;
             CopyDocMgt.TransfldsFromSalesToPurchLine(SalesLine,PurchLine);
+            PurchLine.GetItemTranslation;
             PurchLine."Special Order" := TRUE;
             PurchLine."Purchasing Code" := SalesLine."Purchasing Code";
             PurchLine."Special Order Sales No." := SalesLine."Document No.";

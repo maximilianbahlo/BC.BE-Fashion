@@ -2,14 +2,15 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=23.01.17;
+    Date=04.08.17;
     Time=12:00:00;
-    Version List=NAVW110.00.00.15052;
+    Version List=NAVW110.00.00.17972;
   }
   PROPERTIES
   {
     TableNo=472;
-    Permissions=TableData 472=rimd;
+    Permissions=TableData 472=rimd,
+                TableData 474=i;
     OnRun=BEGIN
             IF NOT (Status IN [Status::Ready,Status::"In Process"]) THEN
               EXIT; // user changed status since it was scheduled.
@@ -32,12 +33,6 @@
               Reschedule(Rec);
               EXIT;
             END;
-
-            IF "Recurring Job" THEN BEGIN
-              "Earliest Start Date/Time" := CalcNextRunTimeForRecurringJob(Rec,CURRENTDATETIME);
-              MODIFY;
-            END;
-            COMMIT;
 
             HandleRequest(Rec);
           END;

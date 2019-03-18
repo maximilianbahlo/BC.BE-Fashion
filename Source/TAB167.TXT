@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.11.16;
+    Date=24.08.17;
     Time=12:00:00;
-    Version List=NAVW110.00.00.14199;
+    Version List=NAVW110.00.00.18197;
   }
   PROPERTIES
   {
@@ -46,7 +46,7 @@
     OnModify=BEGIN
                "Last Date Modified" := TODAY;
 
-               IF (("Project Manager" = '') AND (xRec."Project Manager" <> '')) OR (Status <> Status::Open) THEN
+               IF (("Project Manager" <> xRec."Project Manager") AND (xRec."Project Manager" <> '')) OR (Status <> Status::Open) THEN
                  RemoveFromMyJobs;
 
                IF ("Project Manager" <> '') AND (xRec."Project Manager" <> "Project Manager") THEN
@@ -150,24 +150,17 @@
                                                                 JobPlanningLine@1000 : Record 1003;
                                                               BEGIN
                                                                 IF xRec.Status <> Status THEN BEGIN
-                                                                  IF Status = Status::Completed THEN BEGIN
+                                                                  IF Status = Status::Completed THEN
                                                                     VALIDATE(Complete,TRUE);
-                                                                    GET("No.");
-                                                                    Status := Status::Completed;
-                                                                    Complete := TRUE;
-                                                                    MODIFY;
-                                                                  END;
-                                                                  IF xRec.Status = xRec.Status::Completed THEN BEGIN
+                                                                  IF xRec.Status = xRec.Status::Completed THEN
                                                                     IF DIALOG.CONFIRM(StatusChangeQst) THEN
                                                                       VALIDATE(Complete,FALSE)
                                                                     ELSE
                                                                       Status := xRec.Status;
-                                                                  END;
+                                                                  MODIFY;
                                                                   JobPlanningLine.SETCURRENTKEY("Job No.");
                                                                   JobPlanningLine.SETRANGE("Job No.","No.");
                                                                   JobPlanningLine.MODIFYALL(Status,Status);
-
-                                                                  MODIFY;
                                                                 END;
                                                               END;
 
@@ -333,6 +326,7 @@
                                                                     CurrencyUpdatePurchLines;
                                                                   END ELSE
                                                                     ERROR(AssociatedEntriesExistErr,FIELDCAPTION("Currency Code"),TABLECAPTION);
+                                                                CurrencyCheck;
                                                               END;
 
                                                    CaptionML=[DEU=Währungscode;
@@ -421,6 +415,10 @@
                                                               ENU=WIP G/L Posting Date];
                                                    Editable=No }
     { 1011;   ;Invoice Currency Code;Code10       ;TableRelation=Currency;
+                                                   OnValidate=BEGIN
+                                                                CurrencyCheck;
+                                                              END;
+
                                                    CaptionML=[DEU=Währungscode Rechnung;
                                                               ENU=Invoice Currency Code] }
     { 1012;   ;Exch. Calculation (Cost);Option    ;CaptionML=[DEU=Wechselkursberechnung (Einstandspreis);
@@ -665,7 +663,7 @@
       UpdateJobTaskDimQst@1026 : TextConst 'DEU=Sie haben eine Dimension geändert.\\Möchten Sie die Zeilen aktualisieren?;ENU=You have changed a dimension.\\Do you want to update the lines?';
       DocTxt@1027 : TextConst 'DEU=Projektangebot;ENU=Job Quote';
       RunWIPFunctionsQst@1028 : TextConst '@@@="%1 = The name of the Job Calculate WIP report";DEU=Führen Sie die Funktion %1 aus, um Abschlussposten für dieses Projekt zu erstellen. \Möchten Sie diese Funktion jetzt ausführen?;ENU=You must run the %1 function to create completion entries for this job. \Do you want to run this function now?';
-      WIPQst@1029 : Text;
+      DifferentCurrenciesErr@1022 : TextConst 'DEU=Sie können ein Projekt nicht in verschiedenen Währungen planen und fakturieren.;ENU=You cannot plan and invoice a job in different currencies.';
 
     PROCEDURE AssistEdit@2(OldJob@1000 : Record 167) : Boolean;
     BEGIN
@@ -785,7 +783,8 @@
         "Bill-to Country/Region Code" := Cust."Country/Region Code";
         "Invoice Currency Code" := Cust."Currency Code";
         IF "Invoice Currency Code" <> '' THEN
-          "Currency Code" := '';
+          IF "Currency Code" <> "Invoice Currency Code" THEN
+            "Currency Code" := '';
         "Customer Disc. Group" := Cust."Customer Disc. Group";
         "Customer Price Group" := Cust."Customer Price Group";
         "Language Code" := Cust."Language Code";
@@ -854,46 +853,15 @@
 
     LOCAL PROCEDURE ChangeJobCompletionStatus@7();
     VAR
-      AllObjwithCaption@1003 : Record 2000000058;
-      JobLedgerEntry@1000 : Record 169;
       JobCalcWIP@1001 : Codeunit 1000;
-      ReportCaption1@1002 : Text[250];
-      ReportCaption2@1004 : Text[250];
-      EndingDate@1005 : Date;
     BEGIN
-      AllObjwithCaption.GET(AllObjwithCaption."Object Type"::Report,REPORT::"Job Calculate WIP");
-      ReportCaption1 := AllObjwithCaption."Object Caption";
-      AllObjwithCaption.GET(AllObjwithCaption."Object Type"::Report,REPORT::"Job Post WIP to G/L");
-      ReportCaption2 := AllObjwithCaption."Object Caption";
-
       IF Complete THEN BEGIN
-        IF "Ending Date" = 0D THEN
-          EndingDate := WORKDATE
-        ELSE
-          EndingDate := "Ending Date";
-
-        JobLedgerEntry.SETRANGE("Job No.","No.");
-        REPEAT
-          IF JobLedgerEntry."Posting Date" > EndingDate THEN
-            EndingDate := JobLedgerEntry."Posting Date";
-        UNTIL JobLedgerEntry.NEXT = 0;
-
-        IF "Ending Date" < EndingDate THEN
-          VALIDATE("Ending Date",EndingDate);
+        VALIDATE("Ending Date",CalcEndingDate);
         MESSAGE(EndingDateChangedMsg,FIELDCAPTION("Ending Date"),"Ending Date");
-
-        WIPQst := STRSUBSTNO(RunWIPFunctionsQst,ReportCaption1);
-        Job.SETRANGE("No.","No.");
-        IF DIALOG.CONFIRM(WIPQst) THEN
-          REPORT.RUN(REPORT::"Job Calculate WIP",FALSE,FALSE,Job)
-        ELSE
-          REPORT.RUNMODAL(REPORT::"Job Calculate WIP",TRUE,FALSE,Job);
-
-        // MESSAGE(RunOtherJobFunctionsMsg,ReportCaption1,ReportCaption2);
       END ELSE BEGIN
         JobCalcWIP.ReOpenJob("No.");
         "WIP Posting Date" := 0D;
-        MESSAGE(ReverseCompletionEntriesMsg,ReportCaption2);
+        MESSAGE(ReverseCompletionEntriesMsg,GetReportCaption(REPORT::"Job Post WIP to G/L"));
       END;
     END;
 
@@ -970,6 +938,12 @@
       IF "Calc. Recog. Sales G/L Amount" <> 0 THEN
         EXIT((CalcRecognizedProfitGLAmount / "Calc. Recog. Sales G/L Amount") * 100);
       EXIT(0);
+    END;
+
+    PROCEDURE CurrencyCheck@36();
+    BEGIN
+      IF ("Invoice Currency Code" <> "Currency Code") AND ("Invoice Currency Code" <> '') AND ("Currency Code" <> '') THEN
+        ERROR(DifferentCurrenciesErr);
     END;
 
     PROCEDURE PercentCompleted@19() : Decimal;
@@ -1051,41 +1025,33 @@
 
     PROCEDURE UpdateOverBudgetValue@23(JobNo@1002 : Code[20];Usage@1001 : Boolean;Cost@1007 : Decimal);
     VAR
-      JobTask@1000 : Record 1001;
       JobLedgerEntry@1003 : Record 169;
       JobPlanningLine@1004 : Record 1003;
       UsageCost@1005 : Decimal;
       ScheduleCost@1006 : Decimal;
     BEGIN
-      UsageCost := 0;
-      ScheduleCost := 0;
-      JobTask.SETRANGE("Job No.",JobNo);
-      IF JobTask.FINDFIRST THEN BEGIN
-        JobLedgerEntry.SETFILTER("Job No.",'%1',JobNo);
-        IF JobLedgerEntry.FINDSET THEN BEGIN
-          REPEAT
-            UsageCost := UsageCost + JobLedgerEntry."Total Cost (LCY)";
-          UNTIL JobLedgerEntry.NEXT = 0;
-        END;
+      IF "No." <> JobNo THEN
+        IF NOT GET(JobNo) THEN
+          EXIT;
 
-        JobPlanningLine.SETFILTER("Job No.",'%1',JobNo);
-        JobPlanningLine.SETFILTER("Schedule Line",'=1');
-        IF JobPlanningLine.FINDSET THEN BEGIN
-          REPEAT
-            ScheduleCost := ScheduleCost + JobPlanningLine."Total Cost (LCY)";
-          UNTIL JobPlanningLine.NEXT = 0;
-        END;
+      JobLedgerEntry.SETRANGE("Job No.",JobNo);
+      JobLedgerEntry.CALCSUMS("Total Cost (LCY)");
+      IF JobLedgerEntry."Total Cost (LCY)" = 0 THEN
+        EXIT;
 
-        IF Usage THEN
-          UsageCost := UsageCost + Cost
-        ELSE
-          ScheduleCost := ScheduleCost + Cost;
+      UsageCost := JobLedgerEntry."Total Cost (LCY)";
 
-        IF Job.GET(JobNo) THEN BEGIN
-          Job."Over Budget" := UsageCost > ScheduleCost;
-          Job.MODIFY;
-        END;
-      END;
+      JobPlanningLine.SETRANGE("Job No.",JobNo);
+      JobPlanningLine.SETRANGE("Schedule Line",TRUE);
+      JobPlanningLine.CALCSUMS("Total Cost (LCY)");
+      ScheduleCost := JobPlanningLine."Total Cost (LCY)";
+
+      IF Usage THEN
+        UsageCost += Cost
+      ELSE
+        ScheduleCost += Cost;
+      "Over Budget" := UsageCost > ScheduleCost;
+      MODIFY;
     END;
 
     PROCEDURE IsJobSimplificationAvailable@24() : Boolean;
@@ -1125,9 +1091,11 @@
     PROCEDURE SendRecords@34();
     VAR
       DocumentSendingProfile@1001 : Record 60;
+      DummyReportSelections@1000 : Record 77;
     BEGIN
-      IF DocumentSendingProfile.LookupProfile("Bill-to Customer No.",IsSingleCustomerSelected) THEN
-        SendProfile(DocumentSendingProfile);
+      DocumentSendingProfile.SendCustomerRecords(
+        DummyReportSelections.Usage::JQ,Rec,DocTxt,"Bill-to Customer No.","No.",
+        FIELDNO("Bill-to Customer No."),FIELDNO("No."));
     END;
 
     PROCEDURE SendProfile@33(VAR DocumentSendingProfile@1000 : Record 60);
@@ -1157,26 +1125,48 @@
         ReportSelections.Usage::JQ,Rec,FIELDNO("No."),DocTxt,FIELDNO("Bill-to Customer No."),ShowDialog);
     END;
 
-    LOCAL PROCEDURE IsSingleCustomerSelected@35() : Boolean;
+    PROCEDURE RecalculateJobWIP@48();
     VAR
-      SelectedCount@1001 : Integer;
-      CustomerCount@1000 : Integer;
-      BillToCustomerNoFilter@1002 : Text;
+      Job@1000 : Record 167;
+      Confirmed@1001 : Boolean;
+      WIPQst@1002 : Text;
     BEGIN
-      SelectedCount := COUNT;
+      Job.GET("No.");
+      IF Job."WIP Method" = '' THEN
+        EXIT;
 
-      IF SelectedCount < 1 THEN
-        EXIT(FALSE);
+      Job.SETRECFILTER;
+      WIPQst := STRSUBSTNO(RunWIPFunctionsQst,GetReportCaption(REPORT::"Job Calculate WIP"));
+      Confirmed := CONFIRM(WIPQst);
+      COMMIT;
+      REPORT.RUNMODAL(REPORT::"Job Calculate WIP",NOT Confirmed,FALSE,Job);
+    END;
 
-      IF SelectedCount = 1 THEN
-        EXIT(TRUE);
+    LOCAL PROCEDURE GetReportCaption@41(ReportID@1000 : Integer) : Text;
+    VAR
+      AllObjWithCaption@1001 : Record 2000000058;
+    BEGIN
+      AllObjWithCaption.GET(AllObjWithCaption."Object Type"::Report,ReportID);
+      EXIT(AllObjWithCaption."Object Caption");
+    END;
 
-      BillToCustomerNoFilter := GETFILTER("Bill-to Customer No.");
-      SETRANGE("Bill-to Customer No.","Bill-to Customer No.");
-      CustomerCount := COUNT;
-      SETFILTER("Bill-to Customer No.",BillToCustomerNoFilter);
+    LOCAL PROCEDURE CalcEndingDate@35() EndingDate : Date;
+    VAR
+      JobLedgerEntry@1001 : Record 169;
+    BEGIN
+      IF "Ending Date" = 0D THEN
+        EndingDate := WORKDATE
+      ELSE
+        EndingDate := "Ending Date";
 
-      EXIT(SelectedCount = CustomerCount);
+      JobLedgerEntry.SETRANGE("Job No.","No.");
+      REPEAT
+        IF JobLedgerEntry."Posting Date" > EndingDate THEN
+          EndingDate := JobLedgerEntry."Posting Date";
+      UNTIL JobLedgerEntry.NEXT = 0;
+
+      IF "Ending Date" >= EndingDate THEN
+        EndingDate := "Ending Date";
     END;
 
     BEGIN

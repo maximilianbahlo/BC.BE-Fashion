@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=30.03.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW110.00.00.16177;
   }
   PROPERTIES
   {
@@ -187,6 +187,11 @@
 
     PROCEDURE UpdateBook@5(FileName@1000 : Text;SheetName@1001 : Text[250]);
     BEGIN
+      UpdateBookExcel(FileName,SheetName,TRUE);
+    END;
+
+    PROCEDURE UpdateBookExcel@48(FileName@1001 : Text;SheetName@1000 : Text[250];PreserveDataOnUpdate@1002 : Boolean);
+    BEGIN
       IF FileName = '' THEN
         ERROR(Text001);
 
@@ -200,7 +205,7 @@
         // Set PreserverDataOnUpdate to false if the sheet writer should clear all empty cells
         // in which NAV does not have new data. Notice that the sheet writer will only clear Excel
         // cells that are addressed by the writer. All other cells will be left unmodified.
-        XlWrkShtWriter.PreserveDataOnUpdate := TRUE;
+        XlWrkShtWriter.PreserveDataOnUpdate := PreserveDataOnUpdate;
         ActiveSheetName := SheetName;
       END ELSE BEGIN
         QuitExcel;
@@ -242,7 +247,7 @@
       TotalRecNo := COUNT + TempInfoExcelBuf.COUNT;
       RecNo := 0;
 
-      XlWrkShtWriter.AddPageSetup(OrientationValues.Landscape);
+      XlWrkShtWriter.AddPageSetup(OrientationValues.Landscape,9); // 9 - default value for Paper Size - A4
 
       IF FINDSET THEN
         REPEAT

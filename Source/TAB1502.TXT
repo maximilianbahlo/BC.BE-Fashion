@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=23.02.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW110.00.00.15601;
   }
   PROPERTIES
   {
@@ -25,6 +25,7 @@
                ChildWorkflowStep@1000 : Record 1502;
              BEGIN
                CheckEditingIsAllowed;
+               UpdateReferredNextStepsInstances;
 
                IF WorkflowStepArgument.GET(Argument) THEN
                  WorkflowStepArgument.DELETE;
@@ -178,6 +179,8 @@
       CannotReferToCurrentWorkflowErr@1000 : TextConst 'DEU=Verweis auf aktuellen Workflow nicht möglich;ENU=cannot refer to the current workflow';
       StepIdsCannotBeTheSameErr@1002 : TextConst '@@@=Example: Previous Workflow Step ID cannot be the same as ID.;DEU=kann ID nicht entsprechen;ENU=cannot be the same as ID';
       ViewFilterDetailsTxt@1001 : TextConst 'DEU=(Filterdetails anzeigen);ENU=(View filter details)';
+      CancelledErr@1004 : TextConst 'DEU=Storniert.;ENU=Cancelled.';
+      ConfirmDeleteLinksQst@1003 : TextConst 'DEU=Falls Sie diese Workflowreaktion löschen, hört mindestens eine weitere verknüpfte Workflowreaktion auf zu funktionieren.\\Möchten Sie fortfahren?;ENU=If you delete this workflow response, one or more other, linked workflow responses may stop working.\\Do you want to continue?';
 
     PROCEDURE CreateInstance@27(WorkflowInstanceID@1002 : GUID;WorkflowCode@1004 : Code[20];PreviousWorkflowStepID@1006 : Integer;SubWorkflowStep@1005 : Record 1502);
     VAR
@@ -566,6 +569,23 @@
         UNTIL WorkflowStep.NEXT = 0;
 
       EXIT(FALSE);
+    END;
+
+    LOCAL PROCEDURE UpdateReferredNextStepsInstances@37();
+    VAR
+      ReferredWorkflowStep@1000 : Record 1502;
+    BEGIN
+      IF Type <> Type::Response THEN
+        EXIT;
+
+      ReferredWorkflowStep.SETRANGE("Workflow Code","Workflow Code");
+      ReferredWorkflowStep.SETRANGE("Next Workflow Step ID",ID);
+      ReferredWorkflowStep.SETRANGE(Type,ReferredWorkflowStep.Type::Response);
+      IF NOT ReferredWorkflowStep.ISEMPTY THEN BEGIN
+        IF NOT CONFIRM(ConfirmDeleteLinksQst,FALSE) THEN
+          ERROR(CancelledErr);
+        ReferredWorkflowStep.MODIFYALL("Next Workflow Step ID",0);
+      END;
     END;
 
     BEGIN

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=23.01.17;
+    Date=04.08.17;
     Time=12:00:00;
-    Version List=NAVDACH10.00.00.15052;
+    Version List=NAVDACH10.00.00.17972;
   }
   PROPERTIES
   {
@@ -340,7 +340,7 @@
       XMLNodeCurr := XMLNewNode;
       IF XMLDOMMgt.AddElement(XMLNodeCurr,'ProduktName','Microsoft Business Solutions-Navision',xmlNameSpace,XMLNewNode) > 0 THEN
         EXIT;
-      IF XMLDOMMgt.AddElement(XMLNodeCurr,'ProduktVersion',ApplicationMgt.ApplicationVersion,xmlNameSpace,XMLNewNode) > 0 THEN
+      IF XMLDOMMgt.AddElement(XMLNodeCurr,'ProduktVersion',GetProductVersion,xmlNameSpace,XMLNewNode) > 0 THEN
         EXIT;
       XMLNodeCurr := XMLNodeCurr.ParentNode;
       IF XMLDOMMgt.AddElement(XMLNodeCurr,'DatenLieferant',DatenLieferantNutzdatenHeader,xmlNameSpace,XMLNewNode) > 0 THEN
@@ -603,6 +603,24 @@
         END;
 
       EXIT(Text);
+    END;
+
+    LOCAL PROCEDURE GetProductVersion@1140010() : Text[50];
+    VAR
+      ApplicationManagement@1140001 : Codeunit 1;
+      ProductVersion@1140000 : Text;
+      Result@1140002 : Text[50];
+    BEGIN
+      ProductVersion := ApplicationManagement.ApplicationVersion;
+      OnGetProductVersion(ProductVersion);
+      Result := COPYSTR(ProductVersion,1,MAXSTRLEN(Result));
+
+      EXIT(Result);
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnGetProductVersion@1140011(VAR ProductVersion@1140000 : Text);
+    BEGIN
     END;
 
     BEGIN

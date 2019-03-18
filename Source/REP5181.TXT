@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=24.08.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW110.00.00.18197;
   }
   PROPERTIES
   {
@@ -75,7 +75,7 @@
                                      (RMSetup."Attachment Storage Type" = RMSetup."Attachment Storage Type"::Embedded)
                                   THEN BEGIN
                                     FromDiskFileName := ConstDiskFileName;
-                                    ImportAttachmentFromServerFile(ConstDiskFileName,FALSE,TRUE); // Import file from UNC location
+                                    ImportAttachmentFromServerFile(GetServerFileName(ConstDiskFileName),FALSE,TRUE); // Import file from UNC location
                                     COMMIT;
                                     FileManagement.DeleteServerFile(FromDiskFileName);
                                     CurrReport.SKIP;

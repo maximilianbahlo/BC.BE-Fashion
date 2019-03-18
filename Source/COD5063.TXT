@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.02.17;
+    Date=30.03.17;
     Time=12:00:00;
-    Version List=NAVW110.00.00.14199,FN7.04,PROV;
+    Version List=NAVW110.00.00.16177,NAVDACH10.00.00.16177;
   }
   PROPERTIES
   {
@@ -27,13 +27,61 @@
       Text009@1009 : TextConst 'DEU=%1 %2 (nicht gebucht) ist nicht mehr vorhanden.\%1 kann nicht wiederhergestellt werden.;ENU=Unposted %1 %2 does not exist anymore.\It is not possible to restore the %1.';
       DeferralUtilities@1010 : Codeunit 1720;
 
+    PROCEDURE AutoArchiveSalesDocument@18(VAR SalesHeader@1004 : Record 36);
+    VAR
+      SalesReceivablesSetup@1000 : Record 311;
+    BEGIN
+      SalesReceivablesSetup.GET;
+
+      WITH SalesHeader DO
+        CASE "Document Type" OF
+          "Document Type"::Quote:
+            CASE SalesReceivablesSetup."Archiving Sales Quote" OF
+              SalesReceivablesSetup."Archiving Sales Quote"::Always:
+                ArchSalesDocumentNoConfirm(SalesHeader);
+              SalesReceivablesSetup."Archiving Sales Quote"::Question:
+                ArchiveSalesDocument(SalesHeader);
+            END;
+          "Document Type"::Order,"Document Type"::"Blanket Order","Document Type"::"Return Order":
+            BEGIN
+              PrepareDeferralsForSalesOrder(SalesHeader);
+              IF SalesReceivablesSetup."Arch. Orders and Ret. Orders" OR SalesReceivablesSetup."Archiving Blanket Sales Order" THEN
+                ArchSalesDocumentNoConfirm(SalesHeader);
+            END;
+        END;
+    END;
+
+    PROCEDURE AutoArchivePurchDocument@17(VAR PurchaseHeader@1000 : Record 38);
+    VAR
+      PurchasesPayablesSetup@1001 : Record 312;
+    BEGIN
+      PurchasesPayablesSetup.GET;
+
+      WITH PurchaseHeader DO
+        CASE "Document Type" OF
+          "Document Type"::Quote:
+            CASE PurchasesPayablesSetup."Archiving Purchase Quote" OF
+              PurchasesPayablesSetup."Archiving Purchase Quote"::Always:
+                ArchPurchDocumentNoConfirm(PurchaseHeader);
+              PurchasesPayablesSetup."Archiving Purchase Quote"::Question:
+                ArchivePurchDocument(PurchaseHeader);
+            END;
+          "Document Type"::Order,"Document Type"::"Blanket Order","Document Type"::"Return Order":
+            BEGIN
+              PrepareDeferralsPurchaseOrder(PurchaseHeader);
+              IF PurchasesPayablesSetup."Arch. Orders and Ret. Orders" OR PurchasesPayablesSetup."Archiving Blanket Purch. Order" THEN
+                ArchPurchDocumentNoConfirm(PurchaseHeader);
+            END;
+        END;
+    END;
+
     PROCEDURE ArchiveSalesDocument@2(VAR SalesHeader@1004 : Record 36);
     BEGIN
       IF CONFIRM(
            Text007,TRUE,SalesHeader."Document Type",
            SalesHeader."No.")
       THEN BEGIN
-        StoreSalesDocument(SalesHeader,FALSE,FALSE);  // Fashion : third Parameter added
+        StoreSalesDocument(SalesHeader,FALSE);
         MESSAGE(Text001,SalesHeader."No.");
       END;
     END;
@@ -44,20 +92,18 @@
            Text007,TRUE,PurchHeader."Document Type",
            PurchHeader."No.")
       THEN BEGIN
-        StorePurchDocument(PurchHeader,FALSE,FALSE);  // Fashion: third Parameter added
+        StorePurchDocument(PurchHeader,FALSE);
         MESSAGE(Text001,PurchHeader."No.");
       END;
     END;
 
-    PROCEDURE StoreSalesDocument@4(VAR SalesHeader@1000 : Record 36;InteractionExist@1005 : Boolean;CorrOutstandingQty_P@1117300000 : Boolean);
+    PROCEDURE StoreSalesDocument@4(VAR SalesHeader@1000 : Record 36;InteractionExist@1005 : Boolean);
     VAR
       SalesLine@1002 : Record 37;
       SalesHeaderArchive@1004 : Record 5107;
       SalesLineArchive@1001 : Record 5108;
       RecordLinkManagement@1003 : Codeunit 447;
-      CommissionMgt_LC@5079202 : Codeunit 5079326;
     BEGIN
-      // Fashion: Parameter CorrOutstandingQty_P
       SalesHeaderArchive.INIT;
       SalesHeaderArchive.TRANSFERFIELDS(SalesHeader);
       SalesHeaderArchive."Archived By" := USERID;
@@ -77,18 +123,6 @@
       SalesLine.SETRANGE("Document No.",SalesHeader."No.");
       IF SalesLine.FINDSET THEN
         REPEAT
-          // Fashion..
-          // Benutzt bei automatischer Archivierung nach Buchung
-          IF CorrOutstandingQty_P AND (SalesLine.Quantity <> 0) THEN BEGIN
-            SalesLine."Quantity Shipped" := SalesLine."Quantity Shipped" + SalesLine."Qty. to Ship";
-            SalesLine."Qty. Shipped (Base)" := SalesLine."Qty. Shipped (Base)" + SalesLine."Qty. to Ship (Base)";
-            SalesLine."Quantity Invoiced" := SalesLine."Quantity Shipped";
-            SalesLine."Qty. Invoiced (Base)" := SalesLine."Qty. Shipped (Base)";
-            SalesLine.InitOutstanding;
-            SalesLine.InitQtyToShip;
-            SalesLine.InitQtyToInvoice;
-          END;
-          // ...Fashion
           WITH SalesLineArchive DO BEGIN
             INIT;
             TRANSFERFIELDS(SalesLine);
@@ -100,22 +134,17 @@
           IF SalesLine."Deferral Code" <> '' THEN
             StoreDeferrals(DeferralUtilities.GetSalesDeferralDocType,SalesLine."Document Type",
               SalesLine."Document No.",SalesLine."Line No.",SalesHeader."Doc. No. Occurrence",SalesHeaderArchive."Version No.");
-          // Fashion PROV ...Archiviere Provision
-          CLEAR(CommissionMgt_LC);
-          CommissionMgt_LC.ArchiveSalesCommissionLines(SalesHeader,SalesLine,SalesHeaderArchive);
-          // ... Fashion PROV
+
         UNTIL SalesLine.NEXT = 0;
     END;
 
-    PROCEDURE StorePurchDocument@12(VAR PurchHeader@1001 : Record 38;InteractionExist@1000 : Boolean;CorrOutstandingQty_P@1117300000 : Boolean);
+    PROCEDURE StorePurchDocument@12(VAR PurchHeader@1001 : Record 38;InteractionExist@1000 : Boolean);
     VAR
       PurchLine@1005 : Record 39;
       PurchHeaderArchive@1004 : Record 5109;
       PurchLineArchive@1003 : Record 5110;
       RecordLinkManagement@1002 : Codeunit 447;
-      CommissionMgt_LC@5079200 : Codeunit 5079326;
     BEGIN
-      // Fashion: Parameter CorrOutstandingQty_P
       PurchHeaderArchive.INIT;
       PurchHeaderArchive.TRANSFERFIELDS(PurchHeader);
       PurchHeaderArchive."Archived By" := USERID;
@@ -135,18 +164,6 @@
       PurchLine.SETRANGE("Document No.",PurchHeader."No.");
       IF PurchLine.FINDSET THEN
         REPEAT
-          // Fashion..
-          // Benutzt bei automatischer Archivierung nach Buchung
-          IF CorrOutstandingQty_P AND (PurchLine.Quantity <> 0) THEN BEGIN
-            PurchLine."Quantity Received" := PurchLine."Quantity Received" + PurchLine."Qty. to Receive";
-            PurchLine."Qty. Received (Base)" := PurchLine."Qty. Received (Base)" + PurchLine."Qty. to Receive (Base)";
-            PurchLine."Quantity Invoiced" := PurchLine."Quantity Received";
-            PurchLine."Qty. Invoiced (Base)" := PurchLine."Qty. Received (Base)";
-            PurchLine.InitOutstanding;
-            PurchLine.InitQtyToShip;
-            PurchLine.InitQtyToInvoice;
-          END;
-          // ...Fashion
           WITH PurchLineArchive DO BEGIN
             INIT;
             TRANSFERFIELDS(PurchLine);
@@ -158,10 +175,6 @@
           IF PurchLine."Deferral Code" <> '' THEN
             StoreDeferrals(DeferralUtilities.GetPurchDeferralDocType,PurchLine."Document Type",
               PurchLine."Document No.",PurchLine."Line No.",PurchHeader."Doc. No. Occurrence",PurchHeaderArchive."Version No.");
-          // Fashion PROV ...     Archiviere Provision
-          CLEAR(CommissionMgt_LC);
-          CommissionMgt_LC.ArchivePurchCommissionLines(PurchHeader,PurchLine,PurchHeaderArchive);
-          // ... Fashion PROV
         UNTIL PurchLine.NEXT = 0;
     END;
 
@@ -357,10 +370,7 @@
             SalesHeaderArchive.SETRANGE("No.",DocNo);
             SalesHeaderArchive.SETRANGE("Doc. No. Occurrence",DocNoOccurrence);
             IF SalesHeaderArchive.FINDLAST THEN
-            BEGIN  // Fashion
-              ResetLastSalesArchiv_FN(SalesHeaderArchive);  // Fashion
               EXIT(SalesHeaderArchive."Version No." + 1);
-            END;  // Fashion
 
             EXIT(1);
           END;
@@ -371,10 +381,8 @@
             PurchHeaderArchive.SETRANGE("No.",DocNo);
             PurchHeaderArchive.SETRANGE("Doc. No. Occurrence",DocNoOccurrence);
             IF PurchHeaderArchive.FINDLAST THEN
-            BEGIN  // Fashion
-              ResetLastPurchArchiv_FN(PurchHeaderArchive);  // Fashion
               EXIT(PurchHeaderArchive."Version No." + 1);
-            END;  // Fashion
+
             EXIT(1);
           END;
       END;
@@ -430,16 +438,12 @@
 
     PROCEDURE ArchSalesDocumentNoConfirm@13(VAR SalesHeader@1004 : Record 36);
     BEGIN
-      StoreSalesDocument(SalesHeader,FALSE
-      ,FALSE   // Fashion Restmenge korrigieren
-      );
+      StoreSalesDocument(SalesHeader,FALSE);
     END;
 
     PROCEDURE ArchPurchDocumentNoConfirm@9(VAR PurchHeader@1000 : Record 38);
     BEGIN
-      StorePurchDocument(PurchHeader,FALSE
-      ,FALSE   // Fashion Restmenge korrigieren
-      );
+      StorePurchDocument(PurchHeader,FALSE);
     END;
 
     LOCAL PROCEDURE StoreDeferrals@11(DeferralDocType@1004 : Integer;DocType@1003 : Integer;DocNo@1002 : Code[20];LineNo@1009 : Integer;DocNoOccurrence@1001 : Integer;VersionNo@1000 : Integer);
@@ -546,46 +550,76 @@
       SalesCommentLine.INSERT;
     END;
 
-    PROCEDURE "###Fashion###"@5079200();
-    BEGIN
-    END;
-
-    PROCEDURE ResetLastPurchArchiv_FN@5079202(VAR PurchHeaderArchive_PT@5079200 : Record 5109);
+    PROCEDURE RoundSalesDeferralsForArchive@25(SalesHeader@1001 : Record 36;VAR SalesLine@1000 : Record 37);
     VAR
-      PurchLineArchive_LT@5079201 : Record 5110;
+      DeferralHeader@1002 : Record 1701;
+      AmtToDefer@1004 : Decimal;
+      AmtToDeferACY@1003 : Decimal;
     BEGIN
-      // Fashion...
-      PurchHeaderArchive_PT."Last archieved version" := FALSE;
-      PurchHeaderArchive_PT.MODIFY;
-      PurchLineArchive_LT.SETRANGE("Document Type",PurchHeaderArchive_PT."Document Type");
-      PurchLineArchive_LT.SETRANGE("Document No.",PurchHeaderArchive_PT."No.");
-      PurchLineArchive_LT.SETRANGE("Doc. No. Occurrence",PurchHeaderArchive_PT."Doc. No. Occurrence");
-      PurchLineArchive_LT.SETRANGE("Version No.",PurchHeaderArchive_PT."Version No.");
-      IF PurchLineArchive_LT.FIND('-') THEN
-        PurchLineArchive_LT.MODIFYALL("Last archieved version",FALSE);
-      // ...Fashion
+      SalesLine.SETFILTER("Deferral Code",'<>%1','');
+      IF SalesLine.FINDSET THEN
+        REPEAT
+          IF DeferralHeader.GET(DeferralUtilities.GetSalesDeferralDocType,'','',
+               SalesLine."Document Type",SalesLine."Document No.",SalesLine."Line No.")
+          THEN
+            DeferralUtilities.RoundDeferralAmount(
+              DeferralHeader,SalesHeader."Currency Code",
+              SalesHeader."Currency Factor",SalesHeader."Posting Date",
+              AmtToDeferACY,AmtToDefer);
+
+        UNTIL SalesLine.NEXT = 0;
     END;
 
-    PROCEDURE ResetLastSalesArchiv_FN@5079201(VAR SalesHeaderArchive_PT@5079200 : Record 5107);
+    PROCEDURE RoundPurchaseDeferralsForArchive@26(PurchaseHeader@1000 : Record 38;VAR PurchaseLine@1001 : Record 39);
     VAR
-      SalesLineArchive_LT@5079201 : Record 5108;
+      DeferralHeader@1004 : Record 1701;
+      AmtToDefer@1003 : Decimal;
+      AmtToDeferACY@1002 : Decimal;
     BEGIN
-      // Fashion...
-      SalesHeaderArchive_PT."Last archieved version" := FALSE;
-      SalesHeaderArchive_PT.MODIFY;
-      SalesLineArchive_LT.SETRANGE("Document Type",SalesHeaderArchive_PT."Document Type");
-      SalesLineArchive_LT.SETRANGE("Document No.",SalesHeaderArchive_PT."No.");
-      SalesLineArchive_LT.SETRANGE("Doc. No. Occurrence",SalesHeaderArchive_PT."Doc. No. Occurrence");
-      SalesLineArchive_LT.SETRANGE("Version No.",SalesHeaderArchive_PT."Version No.");
-      IF SalesLineArchive_LT.FIND('-') THEN
-        SalesLineArchive_LT.MODIFYALL("Last archieved version",FALSE);
-      // ...Fashion
+      PurchaseLine.SETFILTER("Deferral Code",'<>%1','');
+      IF PurchaseLine.FINDSET THEN
+        REPEAT
+          IF DeferralHeader.GET(DeferralUtilities.GetPurchDeferralDocType,'','',
+               PurchaseLine."Document Type",PurchaseLine."Document No.",PurchaseLine."Line No.")
+          THEN
+            DeferralUtilities.RoundDeferralAmount(
+              DeferralHeader,PurchaseHeader."Currency Code",
+              PurchaseHeader."Currency Factor",PurchaseHeader."Posting Date",
+              AmtToDeferACY,AmtToDefer);
+        UNTIL PurchaseLine.NEXT = 0;
+    END;
+
+    LOCAL PROCEDURE PrepareDeferralsForSalesOrder@19(SalesHeader@1000 : Record 36);
+    VAR
+      SalesLine@1001 : Record 37;
+    BEGIN
+      IF SalesHeader."Document Type" = SalesHeader."Document Type"::Order THEN BEGIN
+        SalesLine.RESET;
+        SalesLine.SETRANGE("Document Type",SalesHeader."Document Type");
+        SalesLine.SETRANGE("Document No.",SalesHeader."No.");
+        SalesLine.SETFILTER("Qty. Invoiced (Base)",'<>%1',0);
+        IF SalesLine.ISEMPTY THEN
+          EXIT;
+        RoundSalesDeferralsForArchive(SalesHeader,SalesLine);
+      END;
+    END;
+
+    LOCAL PROCEDURE PrepareDeferralsPurchaseOrder@20(PurchaseHeader@1000 : Record 38);
+    VAR
+      PurchaseLine@1001 : Record 39;
+    BEGIN
+      IF PurchaseHeader."Document Type" = PurchaseHeader."Document Type"::Order THEN BEGIN
+        PurchaseLine.RESET;
+        PurchaseLine.SETRANGE("Document Type",PurchaseHeader."Document Type");
+        PurchaseLine.SETRANGE("Document No.",PurchaseHeader."No.");
+        PurchaseLine.SETFILTER("Qty. Invoiced (Base)",'<>%1',0);
+        IF PurchaseLine.ISEMPTY THEN
+          EXIT;
+        RoundPurchaseDeferralsForArchive(PurchaseHeader,PurchaseLine);
+      END;
     END;
 
     BEGIN
-    {
-      Fashion PROV
-    }
     END.
   }
 }

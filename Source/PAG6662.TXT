@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=30.10.16;
+    Date=25.10.16;
     Time=12:00:00;
-    Version List=NAVW110.00,FN8.02;
+    Version List=NAVW110.00;
   }
   PROPERTIES
   {
@@ -101,10 +101,12 @@
                 SourceExpr="Sell-to Customer Name" }
 
     { 23  ;2   ;Field     ;
-                SourceExpr="Sell-to Post Code" }
+                SourceExpr="Sell-to Post Code";
+                Visible=FALSE }
 
     { 19  ;2   ;Field     ;
-                SourceExpr="Sell-to Country/Region Code" }
+                SourceExpr="Sell-to Country/Region Code";
+                Visible=FALSE }
 
     { 31  ;2   ;Field     ;
                 SourceExpr="Sell-to Contact";
@@ -181,6 +183,10 @@
                 SourceExpr="Document Date";
                 Visible=FALSE }
 
+    { 1102601003;2;Field  ;
+                SourceExpr="Shipment Method Code";
+                Visible=FALSE }
+
     { 3   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt an, welcher Zusteller verwendet wird, um die Artikel im Verkaufsbeleg zum Debitor zu transportieren.;
                            ENU=Specifies which shipping agent is used to transport the items on the sales document to the customer.];
@@ -196,18 +202,6 @@
     { 1102601005;2;Field  ;
                 SourceExpr="Shipment Date";
                 Visible=FALSE }
-
-    { 5079201;2;Field     ;
-                SourceExpr="External Document No." }
-
-    { 5079207;2;Field     ;
-                SourceExpr="Shipment Method Code" }
-
-    { 5079205;2;Field     ;
-                SourceExpr="Payment Method Code" }
-
-    { 5079203;2;Field     ;
-                SourceExpr="Payment Terms Code" }
 
     { 1900000007;0;Container;
                 ContainerType=FactBoxArea }
@@ -228,9 +222,6 @@
       ReturnRcptHeader@1000 : Record 6660;
 
     BEGIN
-    {
-      BEDAV SF 20.04.15 Felder ein/ausgeblendet
-    }
     END.
   }
 }

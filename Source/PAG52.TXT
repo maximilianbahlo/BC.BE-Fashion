@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.02.17;
+    Date=24.08.17;
     Time=12:00:00;
-    Version List=NAVW110.00.00.15140,OPP10.00,FN7.05,EDI;
+    Version List=NAVW110.00.00.18197;
   }
   PROPERTIES
   {
@@ -16,7 +16,10 @@
     RefreshOnActivate=Yes;
     PromotedActionCategoriesML=[DEU=Neu,Verarbeiten,Melden,Genehmigen,Genehmigung anfordern;
                                 ENU=New,Process,Report,Approve,Request Approval];
-    OnInit=BEGIN
+    OnInit=VAR
+             PurchasesPayablesSetup@1000 : Record 312;
+           BEGIN
+             JobQueueUsed := PurchasesPayablesSetup.JobQueueActive;
              SetExtDocNoMandatoryCondition;
            END;
 
@@ -32,13 +35,6 @@
                    FILTERGROUP(0);
                  END;
                END;
-
-    OnAfterGetRecord=BEGIN
-                       // Fashion...
-                       IF "No." <> xRec."No." THEN
-                         Cancel_G := FALSE;
-                       // ...Fashion
-                     END;
 
     OnNewRecord=BEGIN
                   "Responsibility Center" := UserMgt.GetPurchasesFilter;
@@ -72,30 +68,13 @@
                       CaptionML=[DEU=&Gutschrift;
                                  ENU=&Credit Memo];
                       Image=CreditMemo }
-      { 5157803 ;2   ;Action    ;
-                      Name=OPplus;
-                      ShortCutKey=Ctrl+S;
-                      CaptionML=[DEU=OPplu&s;
-                                 ENU=OPplu&s];
-                      Promoted=Yes;
-                      PromotedIsBig=Yes;
-                      Image=ExtendedDataEntry;
-                      PromotedCategory=Process;
-                      OnAction=VAR
-                                 OPPTriggerMgt@5157804 : Codeunit 5158001;
-                                 RecRef@5157805 : RecordRef;
-                               BEGIN
-                                 // gbedv OPP ------------------------------------------------- BEGIN
-                                 RecRef.GETTABLE(Rec);
-                                 OPPTriggerMgt.OnOpenOPplusPage(RecRef);
-                                 // gbedv OPP ------------------------------------------------- END
-                               END;
-                                }
       { 49      ;2   ;Action    ;
                       Name=Statistics;
                       ShortCutKey=F7;
                       CaptionML=[DEU=Statistik;
                                  ENU=Statistics];
+                      ToolTipML=[DEU=Zeigt statistische Informationen für den Datensatz an, wie etwa den Wert der gebuchten Posten.;
+                                 ENU=View statistical information, such as the value of posted entries, for the record.];
                       Promoted=Yes;
                       Image=Statistics;
                       PromotedCategory=Process;
@@ -309,34 +288,6 @@
                       PromotedCategory=Process;
                       OnAction=BEGIN
                                  CODEUNIT.RUN(CODEUNIT::"Purchase Header Apply",Rec);
-                               END;
-                                }
-      { 5079208 ;2   ;Action    ;
-                      CaptionML=[DEU=Rücklieferscheine holen;
-                                 ENU=Get Return Shipments];
-                      Promoted=Yes;
-                      Image=GetOrder;
-                      PromotedCategory=Process;
-                      OnAction=BEGIN
-                                 // Fashion BEDAV USC 28.01.15...
-                                 CurrPage.PurchLines.PAGE.GetReturnShipmentHeaders(Rec);
-                                 CurrPage.UPDATE(FALSE);
-                                 // ...Fashion BEDAV USC 28.01.15
-                               END;
-                                }
-      { 5079206 ;2   ;Action    ;
-                      CaptionML=[DEU=OUT SLSRPT Posten holen;
-                                 ENU=Get OUT SLSRPT Entries];
-                      Promoted=Yes;
-                      Image=GetEntries;
-                      PromotedCategory=Process;
-                      OnAction=VAR
-                                 ConsignmentMgt_LC@5079200 : Codeunit 5407705;
-                               BEGIN
-                                 // Fashion BEDAV CZ 26.04.16...
-                                 CLEAR(ConsignmentMgt_LC);
-                                 ConsignmentMgt_LC.StartCalcSlsrptEntries(Rec);
-                                 // ...Fashion
                                END;
                                 }
       { 129     ;2   ;Separator  }
@@ -767,9 +718,10 @@
     { 7   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Status von Aufgabenwarteschlangenposten an, die die Buchung von Bestellungen verarbeiten.;
                            ENU=Specifies the status of a job queue entry that handles the posting of purchase orders.];
-                ApplicationArea=#Basic,#Suite;
+                ApplicationArea=#All;
                 SourceExpr="Job Queue Status";
-                Importance=Additional }
+                Importance=Additional;
+                Visible=JobQueueUsed }
 
     { 101 ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt an, ob der Datensatz geöffnet ist, noch genehmigt werden muss, für die Vorauszahlung fakturiert oder zur Weiterbearbeitung freigegeben wurde.;
@@ -847,9 +799,6 @@
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr="Payment Terms Code";
                 Importance=Promoted }
-
-    { 5079204;2;Field     ;
-                SourceExpr="Payment Terms Description" }
 
     { 42  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Nummer für den Transaktionstyp für Intrastat-Berichte an.;
@@ -1080,59 +1029,8 @@
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr="Applies-to ID" }
 
-    { 5079202;1;Group     ;
-                CaptionML=[DEU=Artikel;
-                           ENU=Item] }
-
-    { 5079203;2;Field     ;
-                Name=ScanField;
-                CaptionML=[DEU=Scannen;
-                           ENU=Scan];
-                SourceExpr=Barcode_G;
-                OnValidate=VAR
-                             PurchLine_LT@5079201 : Record 39;
-                             BarcodeScanMgt_LC@5079202 : Codeunit 5079472;
-                           BEGIN
-                             // Fashion...
-                             CLEAR(PurchLine_LT);
-                             MODIFY(TRUE);
-                             BarcodeScanMgt_LC.InsertPurchLineFromScanfield(Barcode_G,Rec,Cancel_G,'');
-
-                             CLEAR(Barcode_G);
-                             Cancel_G := FALSE;
-                             BarcodeGOnAfterValidate;
-                             CurrPage.PingPong.Ping(0);
-                             // ...Fashion
-                           END;
-                            }
-
-    { 5079201;2;Field     ;
-                CaptionML=[DEU=Storno;
-                           ENU=Cancel];
-                SourceExpr=Cancel_G }
-
-    { 5079313;2;Field     ;
-                Name=FocusHandler;
-                ControlAddIn=[BEDAV.BeConstruction.NavAddins.FocusHandler;PublicKeyToken=f0efb8837083a750] }
-
-    { 5079312;2;Field     ;
-                Name=PingPong;
-                ControlAddIn=[Microsoft.Dynamics.Nav.Client.PingPong;PublicKeyToken=31bf3856ad364e35] }
-
     { 1900000007;0;Container;
                 ContainerType=FactBoxArea }
-
-    { 5079200;1;Part      ;
-                SubPageLink=No.=FIELD(No.);
-                PagePartID=Page5232583;
-                ProviderID=46;
-                PartType=Page }
-
-    { 5079205;1;Part      ;
-                SubPageLink=No.=FIELD(No.);
-                PagePartID=Page9090;
-                ProviderID=46;
-                PartType=Page }
 
     { 15  ;1   ;Part      ;
                 ApplicationArea=#All;
@@ -1216,10 +1114,9 @@
       UserMgt@1004 : Codeunit 5700;
       PurchCalcDiscByType@1007 : Codeunit 66;
       LinesInstructionMgt@1017 : Codeunit 1320;
-      Barcode_G@5079200 : Code[20];
-      Cancel_G@5079201 : Boolean;
       ChangeExchangeRate@1001 : Page 511;
       JobQueueVisible@1000 : Boolean INDATASET;
+      JobQueueUsed@1019 : Boolean INDATASET;
       HasIncomingDocument@1010 : Boolean;
       DocNoVisible@1006 : Boolean;
       VendorCreditMemoNoMandatory@1008 : Boolean;
@@ -1303,14 +1200,6 @@
       VendorCreditMemoNoMandatory := PurchasesPayablesSetup."Ext. Doc. No. Mandatory"
     END;
 
-    LOCAL PROCEDURE BarcodeGOnAfterValidate@5079200();
-    BEGIN
-      // Fashion...
-      CurrPage.UPDATE(FALSE);
-      CurrPage.PurchLines.PAGE.FindLastRecord_FN;
-      // ...Fashion
-    END;
-
     LOCAL PROCEDURE SetControlAppearance@5();
     VAR
       ApprovalsMgmt@1002 : Codeunit 1535;
@@ -1337,33 +1226,7 @@
           PAGE.RUN(PAGE::"Posted Purchase Credit Memo",PurchCrMemoHdr);
     END;
 
-    EVENT FocusHandler@-5079200::AddinReady@2();
     BEGIN
-    END;
-
-    EVENT PingPong@-5079201::AddInReady@2();
-    BEGIN
-    END;
-
-    EVENT PingPong@-5079202::Pong@3();
-    BEGIN
-    END;
-
-    BEGIN
-    {
-      -----------------------------------------------------
-      (c) gbedv, OPplus, All rights reserved
-
-      No.  Date       changed
-      -----------------------------------------------------
-      OPP  01.11.16   OPplus Modules
-                      - New Action added
-      -----------------------------------------------------
-      Fashion
-      BEDAV USC 28.01.15 Rücklieferbelege holen anstatt Rücklieferzeilen holen --> Kennzeichen "vollständig fakturiert" als Filterbare Spalte analog Lieferzeilen holen --> analog auf der EK-Lieferzeile in der EK-REchnung --> Lieferzeilen holen
-      BEDAV SF 20.03.15 Scannfeld
-      BEDAV CZ 26.04.16 Action "OUT SLSRPT Posten holen"
-    }
     END.
   }
 }

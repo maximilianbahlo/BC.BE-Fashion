@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=30.06.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW110.00.00.17501;
   }
   PROPERTIES
   {
@@ -513,7 +513,7 @@
       Text007@1034 : TextConst 'DEU=Fakturierter Vorauszahlungsbetrag;ENU=Prepmt. Amt. Invoiced';
       Text008@1035 : TextConst 'DEU=Abgezogener Vorauszahlungsbetrag;ENU=Prepmt. Amt. Deducted';
       Text009@1036 : TextConst 'DEU=Abzuziehender Vorauszahlungsbetrag;ENU=Prepmt. Amt. to Deduct';
-      UpdateInvDiscountQst@1022 : TextConst 'DEU=Mindestens eine fakturierte Zeile vorhanden.\Möchten Sie den Rechnungsrabatt aktualisieren?;ENU=There are one or more invoiced lines.\Do you want to update the invoice discount?';
+      UpdateInvDiscountQst@1022 : TextConst 'DEU=Mindestens eine Zeile wurde fakturiert. Der auf fakturierte Zeilen verteilte Rabatt wird nicht berücksichtigt.\\Möchten Sie den Rechnungsrabatt aktualisieren?;ENU=One or more lines have been invoiced. The discount distributed to invoiced lines will not be taken into account.\\Do you want to update the invoice discount?';
 
     LOCAL PROCEDURE RefreshOnAfterGetRecord@11();
     VAR

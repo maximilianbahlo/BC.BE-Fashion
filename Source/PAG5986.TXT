@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=04.08.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW110.00.00.17972;
   }
   PROPERTIES
   {
@@ -14,7 +14,10 @@
     DelayedInsert=Yes;
     DataCaptionFields=Parent Service Item No.,Line No.;
     PageType=List;
-    AutoSplitKey=Yes;
+    OnInsertRecord=BEGIN
+                     "Line No." := SplitLineNo(xRec,BelowxRec);
+                   END;
+
     ActionList=ACTIONS
     {
       { 1900000003;0 ;ActionContainer;

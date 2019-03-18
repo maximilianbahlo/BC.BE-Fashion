@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=28.01.17;
+    Date=24.08.17;
     Time=12:00:00;
-    Version List=NAVW110.00.00.15140,OPP10.00;
+    Version List=NAVW110.00.00.18197;
   }
   PROPERTIES
   {
@@ -19,9 +19,8 @@
     OnInit=VAR
              SalesReceivablesSetup@1000 : Record 311;
            BEGIN
+             JobQueuesUsed := SalesReceivablesSetup.JobQueueActive;
              SetExtDocNoMandatoryCondition;
-
-             JobQueuesUsed := SalesReceivablesSetup."Post & Print with Job Queue" OR SalesReceivablesSetup."Post with Job Queue";
            END;
 
     OnOpenPage=VAR
@@ -48,14 +47,17 @@
     OnAfterGetRecord=BEGIN
                        SetControlVisibility;
                        UpdateShipToBillToGroupVisibility;
+                       WorkDescription := GetWorkDescription;
                      END;
 
     OnNewRecord=BEGIN
+                  xRec.INIT;
                   "Responsibility Center" := UserMgt.GetSalesFilter;
                   IF (NOT DocNoVisible) AND ("No." = '') THEN
                     SetSellToCustomerFromFilter;
 
                   SetDefaultPaymentServices;
+                  UpdateShipToBillToGroupVisibility;
                 END;
 
     OnInsertRecord=BEGIN
@@ -77,7 +79,9 @@
                      END;
 
     OnAfterGetCurrRecord=VAR
+                           SalesHeader@1001 : Record 36;
                            CRMCouplingManagement@1000 : Codeunit 5331;
+                           CustCheckCrLimit@1002 : Codeunit 312;
                          BEGIN
                            DynamicEditable := CurrPage.EDITABLE;
                            CurrPage.IncomingDocAttachFactBox.PAGE.LoadDataFromRecord(Rec);
@@ -86,6 +90,13 @@
                            ShowWorkflowStatus := CurrPage.WorkflowStatus.PAGE.SetFilterOnWorkflowRecord(RECORDID);
 
                            UpdatePaymentService;
+                           IF CallNotificationCheck THEN BEGIN
+                             SalesHeader := Rec;
+                             SalesHeader.CALCFIELDS("Amount Including VAT");
+                             CustCheckCrLimit.SalesHeaderCheck(SalesHeader);
+                             CheckItemAvailabilityInLines;
+                             CallNotificationCheck := FALSE;
+                           END;
                          END;
 
     ActionList=ACTIONS
@@ -96,25 +107,6 @@
                       CaptionML=[DEU=Auf&trag;
                                  ENU=O&rder];
                       Image=Order }
-      { 5157803 ;2   ;Action    ;
-                      Name=OPplus;
-                      ShortCutKey=Ctrl+S;
-                      CaptionML=[DEU=OPplu&s;
-                                 ENU=OPplu&s];
-                      Promoted=Yes;
-                      PromotedIsBig=Yes;
-                      Image=ExtendedDataEntry;
-                      PromotedCategory=Process;
-                      OnAction=VAR
-                                 OPPTriggerMgt@5157804 : Codeunit 5158001;
-                                 RecRef@5157805 : RecordRef;
-                               BEGIN
-                                 // gbedv OPP ------------------------------------------------- BEGIN
-                                 RecRef.GETTABLE(Rec);
-                                 OPPTriggerMgt.OnOpenOPplusPage(RecRef);
-                                 // gbedv OPP ------------------------------------------------- END
-                               END;
-                                }
       { 61      ;2   ;Action    ;
                       Name=Statistics;
                       ShortCutKey=F7;
@@ -185,12 +177,15 @@
       { 63      ;2   ;Action    ;
                       CaptionML=[DEU=Be&merkungen;
                                  ENU=Co&mments];
+                      ToolTipML=[DEU=Dient zum Anzeigen oder Hinzufügen von Notizen zum Verkaufsauftrag.;
+                                 ENU=View or add notes about the sales order.];
                       RunObject=Page 67;
                       RunPageLink=Document Type=FIELD(Document Type),
                                   No.=FIELD(No.),
                                   Document Line No.=CONST(0);
                       Image=ViewComments }
       { 11      ;2   ;Action    ;
+                      Name=AssemblyOrders;
                       AccessByPermission=TableData 90=R;
                       CaptionML=[DEU=Montageaufträge;
                                  ENU=Assembly Orders];
@@ -935,6 +930,13 @@
 
                 ShowMandatory=TRUE }
 
+    { 243 ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Nummer des Verkaufsangebots an, aus dem der Verkaufsauftrag erstellt wurde. Sie können die Nummer zu Verkaufsangebotsbelegen nachverfolgen, die Sie ausgedruckt, gespeichert oder per E-Mail gesendet haben.;
+                           ENU=Specifies the number of the sales quote that the sales order was created from. You can track the number to sales quote documents that you have printed, saved, or emailed.];
+                ApplicationArea=#All;
+                SourceExpr="Quote No.";
+                Visible=ShowQuoteNo }
+
     { 190 ;2   ;Group     ;
                 CaptionML=[DEU=Verkauf an;
                            ENU=Sell-to];
@@ -1106,6 +1108,24 @@
                 Importance=Promoted;
                 QuickEntry=FALSE }
 
+    { 98  ;2   ;Group     ;
+                CaptionML=[DEU=Arbeitsbeschreibung;
+                           ENU=Work Description];
+                GroupType=Group }
+
+    { 100 ;3   ;Field     ;
+                ToolTipML=[DEU=Legt die angebotenen Produkte oder den Dienst fest.;
+                           ENU=Specifies the products or service being offered];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr=WorkDescription;
+                Importance=Additional;
+                MultiLine=Yes;
+                OnValidate=BEGIN
+                             SetWorkDescription(WorkDescription);
+                           END;
+
+                ShowCaption=No }
+
     { 58  ;1   ;Part      ;
                 Name=SalesLines;
                 ApplicationArea=#Basic,#Suite;
@@ -1144,20 +1164,6 @@
                                CLEAR(ChangeExchangeRate);
                              END;
                               }
-
-    { 50  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt das Datum an, an dem Artikel auf dem Verkaufsbeleg voraussichtlich geliefert werden.;
-                           ENU=Specifies the date you expect to ship items on the sales document.];
-                ApplicationArea=#Basic,#Suite;
-                SourceExpr="Shipment Date";
-                Importance=Promoted }
-
-    { 243 ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt die Nummer des Verkaufsangebots an, aus dem der Verkaufsauftrag erstellt wurde. Sie können die Nummer zu Verkaufsangebotsbelegen nachverfolgen, die Sie ausgedruckt, gespeichert oder per E-Mail gesendet haben.;
-                           ENU=Specifies the number of the sales quote that the sales order was created from. You can track the number to sales quote documents that you have printed, saved, or emailed.];
-                ApplicationArea=#All;
-                SourceExpr="Quote No.";
-                Visible=ShowQuoteNo }
 
     { 131 ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt an, ob der VK-Preis in der Zeile mit oder ohne MwSt. angezeigt werden soll.;
@@ -1259,41 +1265,6 @@
                 ToolTipML=[DEU=Gibt das Lastschrift-Mandat an, das der Debitor unterschrieben hat, um Lastschriften von Zahlungen zu ermöglichen.;
                            ENU=Specifies the direct-debit mandate that the customer has signed to allow direct debit collection of payments.];
                 SourceExpr="Direct Debit Mandate ID" }
-
-    { 94  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt den Lagerort an, von dem Lagerartikel an den Debitor im Verkaufsbeleg standardmäßig geliefert werden sollen.;
-                           ENU=Specifies the location from where inventory items to the customer on the sales document are to be shipped by default.];
-                SourceExpr="Location Code" }
-
-    { 143 ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt die Zeit zwischen dem Warenausgang aus dem Lager bis zum Wareneingang an.;
-                           ENU=Specifies how long it takes from when the sales order is shipped from the warehouse to when the order is delivered.];
-                SourceExpr="Shipping Time";
-                Importance=Additional }
-
-    { 145 ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt an, dass die Lieferung einer oder mehrerer Zeilen verzögert ist oder dass das Warenausgangsdatum vor dem Arbeitsdatum liegt.;
-                           ENU=Specifies that the shipment of one or more lines has been delayed, or that the shipment date is before the work date.];
-                SourceExpr="Late Order Shipping";
-                Importance=Additional }
-
-    { 119 ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt an, ob der Debitor Teillieferungen von Aufträgen akzeptiert.;
-                           ENU=Specifies if the customer accepts partial shipment of orders.];
-                SourceExpr="Shipping Advice";
-                Importance=Additional;
-                OnValidate=BEGIN
-                             IF "Shipping Advice" <> xRec."Shipping Advice" THEN
-                               IF NOT CONFIRM(Text001,FALSE,FIELDCAPTION("Shipping Advice")) THEN
-                                 ERROR(Text002);
-                           END;
-                            }
-
-    { 141 ;2   ;Field     ;
-                ToolTipML=[DEU=Zeigt die ausgehende Lagerdurchlaufzeit an.;
-                           ENU=Specifies the outbound warehouse handling time.];
-                SourceExpr="Outbound Whse. Handling Time";
-                Importance=Additional }
 
     { 1906801201;1;Group  ;
                 CaptionML=[DEU=Lieferung und Abrechnung;
@@ -1411,19 +1382,20 @@
     { 95  ;5   ;Field     ;
                 CaptionML=[DEU=Land/Region;
                            ENU=Country/Region];
+                ToolTipML=[DEU=Gibt den Länder-/Regionscode der Adresse an.;
+                           ENU=Specifies the country/region code of the address.];
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr="Ship-to Country/Region Code";
                 Importance=Additional;
                 Editable=ShipToOptions = ShipToOptions::"Custom Address" }
 
-    { 46  ;5   ;Field     ;
+    { 46  ;4   ;Field     ;
                 CaptionML=[DEU=Kontakt;
                            ENU=Contact];
                 ToolTipML=[DEU=Gibt den Namen der Kontaktperson für die Adresse an, an die die Produkte im Verkaufsbeleg geliefert werden.;
                            ENU=Specifies the name of the contact person at the address that products on the sales document will be shipped to.];
                 ApplicationArea=#Basic,#Suite;
-                SourceExpr="Ship-to Contact";
-                Editable=ShipToOptions = ShipToOptions::"Custom Address" }
+                SourceExpr="Ship-to Contact" }
 
     { 77  ;3   ;Group     ;
                 CaptionML=[DEU=Lieferbedingung;
@@ -1557,6 +1529,48 @@
                            ENU=Specifies the name of the person you should contact at the customer who you are sending the invoice to.];
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr="Bill-to Contact" }
+
+    { 94  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Lagerort an, von dem Lagerartikel an den Debitor im Verkaufsbeleg standardmäßig geliefert werden sollen.;
+                           ENU=Specifies the location from where inventory items to the customer on the sales document are to be shipped by default.];
+                SourceExpr="Location Code" }
+
+    { 50  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt das Datum an, an dem Artikel auf dem Verkaufsbeleg voraussichtlich geliefert werden.;
+                           ENU=Specifies the date you expect to ship items on the sales document.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Shipment Date";
+                Importance=Promoted }
+
+    { 119 ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt an, ob der Debitor Teillieferungen von Aufträgen akzeptiert.;
+                           ENU=Specifies if the customer accepts partial shipment of orders.];
+                SourceExpr="Shipping Advice";
+                Importance=Additional;
+                OnValidate=BEGIN
+                             IF "Shipping Advice" <> xRec."Shipping Advice" THEN
+                               IF NOT CONFIRM(Text001,FALSE,FIELDCAPTION("Shipping Advice")) THEN
+                                 ERROR(Text002);
+                           END;
+                            }
+
+    { 141 ;2   ;Field     ;
+                ToolTipML=[DEU=Zeigt die ausgehende Lagerdurchlaufzeit an.;
+                           ENU=Specifies the outbound warehouse handling time.];
+                SourceExpr="Outbound Whse. Handling Time";
+                Importance=Additional }
+
+    { 143 ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Zeit zwischen dem Warenausgang aus dem Lager bis zum Wareneingang an.;
+                           ENU=Specifies how long it takes from when the sales order is shipped from the warehouse to when the order is delivered.];
+                SourceExpr="Shipping Time";
+                Importance=Additional }
+
+    { 145 ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt an, dass die Lieferung einer oder mehrerer Zeilen verzögert ist oder dass das Warenausgangsdatum vor dem Arbeitsdatum liegt.;
+                           ENU=Specifies that the shipment of one or more lines has been delayed, or that the shipment date is before the work date.];
+                SourceExpr="Late Order Shipping";
+                Importance=Additional }
 
     { 1907468901;1;Group  ;
                 CaptionML=[DEU=Außenhandel;
@@ -1735,6 +1749,7 @@
       ArchiveManagement@1008 : Codeunit 5063;
       SalesCalcDiscountByType@1014 : Codeunit 56;
       UserMgt@1006 : Codeunit 5700;
+      CustomerMgt@1037 : Codeunit 1302;
       ChangeExchangeRate@1005 : Page 511;
       Usage@1010 : 'Order Confirmation,Work Order,Pick Instruction';
       NavigateAfterPost@1029 : 'Posted Document,New Document,Nowhere';
@@ -1758,9 +1773,11 @@
       OpenPostedSalesOrderQst@1028 : TextConst 'DEU=Der Auftrag wurde gebucht und in das Fenster "Gebuchte Verkaufsrechnungen" verschoben.\\Möchten Sie die gebuchte Rechnung öffnen?;ENU=The order has been posted and moved to the Posted Sales Invoices window.\\Do you want to open the posted invoice?';
       PaymentServiceVisible@1030 : Boolean;
       PaymentServiceEnabled@1031 : Boolean;
+      CallNotificationCheck@1035 : Boolean;
       ShipToOptions@1033 : 'Default (Sell-to Address),Alternate Shipping Address,Custom Address';
       BillToOptions@1032 : 'Default (Customer),Another Customer';
       EmptyShipToCodeErr@1034 : TextConst 'DEU=Das Feld "Code" darf nur leer sein, wenn Sie im Feld "Lief. an" die Option "Benutzerdefinierte Adresse" auswählen.;ENU=The Code field can only be empty if you select Custom Address in the Ship-to field.';
+      WorkDescription@1036 : Text;
 
     LOCAL PROCEDURE Post@4(PostingCodeunitID@1000 : Integer;Navigate@1004 : Option);
     VAR
@@ -1885,19 +1902,7 @@
 
     LOCAL PROCEDURE UpdateShipToBillToGroupVisibility@9();
     BEGIN
-      CASE TRUE OF
-        ("Ship-to Code" = '') AND ShipToAddressEqualsSellToAddress:
-          ShipToOptions := ShipToOptions::"Default (Sell-to Address)";
-        ("Ship-to Code" = '') AND (NOT ShipToAddressEqualsSellToAddress):
-          ShipToOptions := ShipToOptions::"Custom Address";
-        "Ship-to Code" <> '':
-          ShipToOptions := ShipToOptions::"Alternate Shipping Address";
-      END;
-
-      IF "Bill-to Customer No." = "Sell-to Customer No." THEN
-        BillToOptions := BillToOptions::"Default (Customer)"
-      ELSE
-        BillToOptions := BillToOptions::"Another Customer";
+      CustomerMgt.CalculateShipToBillToOptions(ShipToOptions,BillToOptions,Rec);
     END;
 
     [Integration]
@@ -1905,17 +1910,12 @@
     BEGIN
     END;
 
+    PROCEDURE CheckNotificationsOnce@10();
     BEGIN
-    {
-      -----------------------------------------------------
-      (c) gbedv, OPplus, All rights reserved
+      CallNotificationCheck := TRUE;
+    END;
 
-      No.  Date       changed
-      -----------------------------------------------------
-      OPP  01.11.16   OPplus Modules
-                      - New Action added
-      -----------------------------------------------------
-    }
+    BEGIN
     END.
   }
 }

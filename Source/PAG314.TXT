@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=24.08.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW110.00.00.18197;
   }
   PROPERTIES
   {
@@ -21,7 +21,7 @@
                       ActionContainerType=ActionItems }
       { 39      ;1   ;Action    ;
                       Ellipsis=Yes;
-                      CaptionML=[DEU=&Kopie;
+                      CaptionML=[DEU=&Kopieren;
                                  ENU=&Copy];
                       ToolTipML=[DEU=Kopieren Sie einen Datensatz mit ausgewählten oder allen Feldern aus der "Buchungsmatrix Einrichtung" in einen neuen Datensatz. Zuvor müssen Sie jedoch den neuen Datensatz erstellen.;
                                  ENU=Copy a record with selected fields or all fields from the general posting setup to a new record. Before you start to copy you have to create the new record.];

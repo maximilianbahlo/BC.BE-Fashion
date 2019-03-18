@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=28.01.17;
+    Date=30.06.17;
     Time=12:00:00;
-    Version List=NAVW110.00.00.15140;
+    Version List=NAVW110.00.00.17501;
   }
   PROPERTIES
   {
@@ -790,7 +790,7 @@
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr=InvoiceDiscountAmount;
                 AutoFormatType=1;
-                AutoFormatExpr=TotalPurchaseHeader."Currency Code";
+                AutoFormatExpr=Currency.Code;
                 CaptionClass=DocumentTotals.GetInvoiceDiscAmountWithVATAndCurrencyCaption(FIELDCAPTION("Inv. Discount Amount"),Currency.Code);
                 Editable=InvDiscAmountEditable;
                 OnValidate=BEGIN
@@ -976,8 +976,10 @@
       IF NOT TotalPurchaseHeader.GET("Document Type","Document No.") THEN
         CLEAR(TotalPurchaseHeader);
       IF Currency.Code <> TotalPurchaseHeader."Currency Code" THEN
-        IF NOT Currency.GET(TotalPurchaseHeader."Currency Code") THEN
+        IF NOT Currency.GET(TotalPurchaseHeader."Currency Code") THEN BEGIN
+          CLEAR(Currency);
           Currency.InitRoundingPrecision;
+        END;
     END;
 
     LOCAL PROCEDURE CalculateTotals@25();

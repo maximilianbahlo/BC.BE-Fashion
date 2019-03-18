@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=30.03.17;
     Time=12:00:00;
-    Version List=NAVW110.00,NAVDACH10.00;
+    Version List=NAVW110.00.00.16177,NAVDACH10.00.00.16177,NAVDE10.00.00.16177;
   }
   PROPERTIES
   {
@@ -608,6 +608,11 @@
           InsertDACHRepSelection(Usage::"Issued Delivery Reminder",'1',REPORT::"Issued Delivery Reminder");
           InsertDACHRepSelection(Usage::"S.Arch. Blanket Order",'1',REPORT::"Archived Blanket Sales Order");
           InsertDACHRepSelection(Usage::"P.Arch. Blanket Order",'1',REPORT::"Archived Blanket Purch. Order");
+
+          InsertDACHRepSelection(Usage::"Intrastat Form",'1',REPORT::"Intrastat - Form DE");
+          InsertDACHRepSelection(Usage::"Intrastat Disk",'1',REPORT::"Intrastat - Disk Tax Auth DE");
+          InsertDACHRepSelection(Usage::"Intrastat Checklist",'1',REPORT::"Intrastat - Checklist DE");
+          InsertDACHRepSelection(Usage::"Intrastat Disklabel",'1',REPORT::"Intrastat  Disk (Labels)");
         END;
     END;
 

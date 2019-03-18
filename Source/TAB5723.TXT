@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=28.04.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW110.00.00.16585;
   }
   PROPERTIES
   {
@@ -16,9 +16,11 @@
   {
     { 1   ;   ;Item Category Code  ;Code20        ;TableRelation="Item Category".Code;
                                                    CaptionML=[DEU=Artikelkategoriencode;
-                                                              ENU=Item Category Code] }
+                                                              ENU=Item Category Code];
+                                                   NotBlank=Yes }
     { 2   ;   ;Code                ;Code10        ;CaptionML=[DEU=Code;
-                                                              ENU=Code] }
+                                                              ENU=Code];
+                                                   NotBlank=Yes }
     { 3   ;   ;Description         ;Text50        ;CaptionML=[DEU=Beschreibung;
                                                               ENU=Description] }
     { 7300;   ;Warehouse Class Code;Code10        ;TableRelation="Warehouse Class";

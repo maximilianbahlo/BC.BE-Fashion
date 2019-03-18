@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=04.08.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW110.00.00.17972;
   }
   PROPERTIES
   {
@@ -77,7 +77,8 @@
                                  RecRef@1000 : RecordRef;
                                BEGIN
                                  RecRef.GET("Record ID to Approve");
-                                 ApprovalsMgmt.GetApprovalComment(RecRef);
+                                 CLEAR(ApprovalsMgmt);
+                                 ApprovalsMgmt.GetApprovalCommentForWorkflowStepInstanceID(RecRef,"Workflow Step Instance ID");
                                END;
                                 }
       { 49      ;2   ;Action    ;

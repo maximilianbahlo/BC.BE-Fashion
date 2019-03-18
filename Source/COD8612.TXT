@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=04.08.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW110.00.00.17972;
   }
   PROPERTIES
   {
@@ -182,57 +182,61 @@
       UpdatingRelatedTable := NewUpdatingRelatedTable;
     END;
 
-    PROCEDURE CreateConfigTemplateAndLines@10(VAR Code@1006 : Code[10];Description@1007 : Text[50];TableID@1008 : Integer;DefaultValuesFieldRefArray@1009 : ARRAY [100] OF FieldRef);
+    PROCEDURE CreateConfigTemplateAndLines@10(VAR Code@1006 : Code[10];Description@1007 : Text[50];TableId@1005 : Integer;RecVar@1008 : Variant;VAR TempRecordBuffer@1000 : TEMPORARY Record 6529);
     VAR
       ConfigTemplateHeader@1001 : Record 8618;
+      RecRef@1003 : RecordRef;
       FieldRef@1004 : FieldRef;
-      I@1002 : Integer;
     BEGIN
+      RecRef.GETTABLE(RecVar);
       ConfigTemplateHeader.INIT;
 
       IF Code = '' THEN
-        Code := GetNextAvailableCode(TableID);
+        Code := GetNextAvailableCode(TableId);
 
       ConfigTemplateHeader.Code := Code;
       ConfigTemplateHeader.Description := Description;
-      ConfigTemplateHeader."Table ID" := TableID;
+      ConfigTemplateHeader."Table ID" := TableId;
       ConfigTemplateHeader.INSERT(TRUE);
 
-      FOR I := 1 TO ARRAYLEN(DefaultValuesFieldRefArray) DO BEGIN
-        FieldRef := DefaultValuesFieldRefArray[I];
-        InsertConfigTemplateLineFromField(Code,FieldRef,TableID);
-      END;
+      IF TempRecordBuffer.FINDSET THEN
+        REPEAT
+          FieldRef := RecRef.FIELD(TempRecordBuffer."Primary Key Field 1 No.");
+          InsertConfigTemplateLineFromField(Code,FieldRef,TableId);
+        UNTIL TempRecordBuffer.NEXT = 0;
     END;
 
-    PROCEDURE UpdateConfigTemplateAndLines@9(Code@1008 : Code[10];Description@1007 : Text[50];TableID@1006 : Integer;DefaultValuesFieldRefArray@1005 : ARRAY [100] OF FieldRef);
+    PROCEDURE UpdateConfigTemplateAndLines@9(Code@1008 : Code[10];Description@1007 : Text[50];TableId@1009 : Integer;RecVar@1010 : Variant;VAR TempRecordBuffer@1006 : TEMPORARY Record 6529);
     VAR
       ConfigTemplateHeader@1001 : Record 8618;
       ConfigTemplateLine@1003 : Record 8619;
+      RecRef@1005 : RecordRef;
       FieldRef@1004 : FieldRef;
-      I@1002 : Integer;
       Value@1000 : Text[250];
     BEGIN
+      RecRef.GETTABLE(RecVar);
       ConfigTemplateHeader.GET(Code);
       ConfigTemplateHeader.Description := Description;
       ConfigTemplateHeader.MODIFY;
 
-      FOR I := 1 TO ARRAYLEN(DefaultValuesFieldRefArray) DO BEGIN
-        FieldRef := DefaultValuesFieldRefArray[I];
-        ConfigTemplateLine.SETFILTER("Data Template Code",Code);
-        ConfigTemplateLine.SETFILTER(Type,'=%1',ConfigTemplateLine.Type::Field);
-        ConfigTemplateLine.SETFILTER("Field ID",'=%1',FieldRef.NUMBER);
-        ConfigTemplateLine.SETFILTER("Table ID",'=%1',TableID);
+      IF TempRecordBuffer.FINDSET THEN
+        REPEAT
+          FieldRef := RecRef.FIELD(TempRecordBuffer."Primary Key Field 1 No.");
+          ConfigTemplateLine.SETFILTER("Data Template Code",Code);
+          ConfigTemplateLine.SETRANGE(Type,ConfigTemplateLine.Type::Field);
+          ConfigTemplateLine.SETRANGE("Field ID",FieldRef.NUMBER);
+          ConfigTemplateLine.SETRANGE("Table ID",TableId);
 
-        IF ConfigTemplateLine.FINDLAST THEN BEGIN
-          Value := FORMAT(FieldRef.VALUE);
-          IF Value <> ConfigTemplateLine."Default Value" THEN BEGIN
-            ConfigTemplateLine."Default Value" := Value;
-            ConfigTemplateLine."Language ID" := GLOBALLANGUAGE;
-            ConfigTemplateLine.MODIFY(TRUE);
-          END;
-        END ELSE
-          InsertConfigTemplateLineFromField(Code,FieldRef,TableID);
-      END;
+          IF ConfigTemplateLine.FINDLAST THEN BEGIN
+            Value := FORMAT(FieldRef.VALUE);
+            IF Value <> ConfigTemplateLine."Default Value" THEN BEGIN
+              ConfigTemplateLine."Default Value" := Value;
+              ConfigTemplateLine."Language ID" := GLOBALLANGUAGE;
+              ConfigTemplateLine.MODIFY(TRUE);
+            END;
+          END ELSE
+            InsertConfigTemplateLineFromField(Code,FieldRef,TableId);
+        UNTIL TempRecordBuffer.NEXT = 0;
     END;
 
     PROCEDURE ApplyTemplateLinesWithoutValidation@8(ConfigTemplateHeader@1000 : Record 8618;VAR RecordRef@1002 : RecordRef);

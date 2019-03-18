@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=14.05.14;
+    Date=07.09.12;
     Time=12:00:00;
-    Version List=NAVW17.00,FN7.03,WHS;
+    Version List=NAVW17.00;
   }
   PROPERTIES
   {
@@ -94,49 +94,6 @@
                                                    CaptionML=[DEU=Wiederkehrend;
                                                               ENU=Recurring];
                                                    Editable=No }
-    { 5079200;;Stockout Warning    ;Boolean       ;InitValue=Yes;
-                                                   CaptionML=[DEU=Bestandswarnung;
-                                                              ENU=Stockout Warning];
-                                                   Description=FN }
-    { 5232650;;Location Code       ;Code20        ;TableRelation=Location.Code WHERE (Use As In-Transit=CONST(No));
-                                                   OnValidate=VAR
-                                                                ItemJournalTemplate_LT@1117300001 : Record 82;
-                                                                ItemJournalBatch_LT@1117300002 : Record 233;
-                                                                Text001_L@1117300000 : TextConst 'DEU=Es existiert bereits %1 %2 für %3 %4.;ENU=%1 %2 for %3 %4 is already existing.;ROM=%1 %2 for %3 %4 is already existing.';
-                                                              BEGIN
-                                                                // Fashion WHS...
-                                                                IF "Location Code" <> '' THEN BEGIN
-                                                                  ItemJournalTemplate_LT.RESET;
-                                                                  ItemJournalTemplate_LT.SETRANGE(Type,ItemJournalTemplate_LT.Type::"Phys. Inventory");
-                                                                  IF ItemJournalTemplate_LT.FIND('-') THEN BEGIN
-                                                                    REPEAT
-                                                                      ItemJournalBatch_LT.RESET;
-                                                                      ItemJournalBatch_LT.SETRANGE("Journal Template Name",ItemJournalTemplate_LT.Name);
-                                                                      ItemJournalBatch_LT.SETRANGE("Location Code","Location Code");
-                                                                      ItemJournalBatch_LT.SETFILTER(Name,'<>%1',Name);
-                                                                      IF ItemJournalBatch_LT.FINDFIRST THEN
-                                                                        ERROR(Text001_L,ItemJournalBatch_LT.TABLECAPTION,ItemJournalBatch_LT.Name,FIELDCAPTION("Location Code"),"Location Code");
-                                                                    UNTIL ItemJournalTemplate_LT.NEXT = 0;
-                                                                  END;
-                                                                END;
-                                                                // ...Fashion WHS
-                                                              END;
-
-                                                   CaptionML=[DEU=Lagerortcode;
-                                                              ENU=Location Code;
-                                                              ROM=Cod locaεie];
-                                                   Description=FN WHS }
-    { 5232651;;Posting Date        ;Date          ;CaptionML=[DEU=Buchungsdatum;
-                                                              ENU=Posting Date;
-                                                              ROM=Data înreg.];
-                                                   Description=FN WHS }
-    { 5232652;;Inventory To Date   ;Date          ;CaptionML=[DEU=Inventur Erstellung bis Datum;
-                                                              ENU=Inventory To Date];
-                                                   Description=FN WHS }
-    { 5232653;;Document No.        ;Code20        ;CaptionML=[DEU=Belegnr.;
-                                                              ENU=Document No.;
-                                                              ROM=Nr. doc.];
-                                                   Description=FN WHS }
   }
   KEYS
   {
@@ -162,9 +119,6 @@
     END;
 
     BEGIN
-    {
-      Fashion WHS
-    }
     END.
   }
 }

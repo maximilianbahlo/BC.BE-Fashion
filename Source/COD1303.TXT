@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=28.04.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW110.00.00.16585;
   }
   PROPERTIES
   {
@@ -66,6 +66,7 @@
       ExternalDocCancelErr@1040 : TextConst 'DEU=Sie können diese gebuchte Verkaufsrechnung nicht stornieren, da die externe Belegnummer auf der Rechnung angegeben werden muss.;ENU=You cannot cancel this posted sales invoice because the external document number is required on the invoice.';
       InventoryPostClosedCorrectErr@1041 : TextConst 'DEU=Sie können diese gebuchte Verkaufsrechnung nicht korrigieren, da die Buchung der Lagerbuchungsperiode bereits geschlossen ist.;ENU=You cannot correct this posted sales invoice because the posting inventory period is already closed.';
       InventoryPostClosedCancelErr@1042 : TextConst 'DEU=Sie können diese gebuchte Verkaufsrechnung nicht stornieren, da die Buchung der Lagerbuchungsperiode bereits geschlossen ist.;ENU=You cannot cancel this posted sales invoice because the posting inventory period is already closed.';
+      FixedAssetNotPossibleToCreateCreditMemoErr@1044 : TextConst 'DEU=Sie können diese gebuchte Verkaufsrechnung nicht stornieren, weil sie Zeilen vom Typ "Anlage" enthält.\\Verwenden Sie stattdessen die Funktion "Posten stornieren" im Fenster "Anlagenposten".;ENU=You cannot cancel this posted sales invoice because it contains lines of type Fixed Asset.\\Use the Cancel Entries function in the FA Ledger Entries window instead.';
       PostingCreditMemoFailedOpenPostedCMQst@1020 : TextConst 'DEU=Das Stornieren der Rechnung schlug aufgrund des folgenden Fehlers fehl: \\%1\\Eine Gutschrift wurde gebucht. Möchten Sie die gebuchte Gutschrift öffnen?;ENU=Canceling the invoice failed because of the following error: \\%1\\A credit memo is posted. Do you want to open the posted credit memo?';
       PostingCreditMemoFailedOpenCMQst@1021 : TextConst 'DEU=Das Stornieren der Rechnung schlug aufgrund des folgenden Fehlers fehl: \\%1\\Eine Gutschrift wurde erstellt, aber nicht gebucht. Möchten Sie die Gutschrift öffnen?;ENU=Canceling the invoice failed because of the following error: \\%1\\A credit memo is created but not posted. Do you want to open the credit memo?';
       CreatingCreditMemoFailedNothingCreatedErr@1022 : TextConst 'DEU=Das Stornieren der Rechnung schlug aufgrund des folgenden Fehlers fehl: \\%1;ENU=Canceling the invoice failed because of the following error: \\%1.';
@@ -109,6 +110,7 @@
       CLEAR(SalesHeader);
       SalesHeader."No." := '';
       SalesHeader."Document Type" := DocumentType;
+      SalesHeader.SetAllowSelectNoSeries;
       SalesHeader.INSERT(TRUE);
 
       CASE DocumentType OF
@@ -125,6 +127,7 @@
 
     PROCEDURE CreateCreditMemoCopyDocument@16(VAR SalesInvoiceHeader@1000 : Record 112;VAR SalesHeader@1001 : Record 36);
     BEGIN
+      TestNoFixedAssetInSalesInvoice(SalesInvoiceHeader);
       CreateCopyDocument(SalesInvoiceHeader,SalesHeader,SalesHeader."Document Type"::"Credit Memo",FALSE);
     END;
 
@@ -211,6 +214,7 @@
       No@1014 : ARRAY [10] OF Code[20];
     BEGIN
       SalesInvoiceLine.SETRANGE("Document No.",SalesInvoiceHeader."No.");
+      TestNoFixedAssetInSalesLines(SalesInvoiceLine);
       IF SalesInvoiceLine.FIND('-') THEN
         REPEAT
           IF NOT IsCommentLine(SalesInvoiceLine) THEN BEGIN
@@ -416,6 +420,24 @@
         TESTFIELD("Inventory Account");
         TestGLAccount("Inventory Account",SalesInvoiceLine);
       END;
+    END;
+
+    LOCAL PROCEDURE TestNoFixedAssetInSalesInvoice@34(SalesInvoiceHeader@1001 : Record 112);
+    VAR
+      SalesInvoiceLine@1000 : Record 113;
+    BEGIN
+      SalesInvoiceLine.SETRANGE("Document No.",SalesInvoiceHeader."No.");
+      TestNoFixedAssetInSalesLines(SalesInvoiceLine);
+    END;
+
+    LOCAL PROCEDURE TestNoFixedAssetInSalesLines@33(VAR SalesInvoiceLine@1000 : Record 113);
+    VAR
+      SalesInvLine@1001 : Record 113;
+    BEGIN
+      SalesInvLine.COPY(SalesInvoiceLine);
+      SalesInvLine.SETRANGE(Type,SalesInvLine.Type::"Fixed Asset");
+      IF NOT SalesInvLine.ISEMPTY THEN
+        ERROR(FixedAssetNotPossibleToCreateCreditMemoErr);
     END;
 
     LOCAL PROCEDURE IsCommentLine@18(SalesInvoiceLine@1000 : Record 113) : Boolean;

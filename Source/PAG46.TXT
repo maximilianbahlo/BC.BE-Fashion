@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=28.01.17;
+    Date=30.06.17;
     Time=12:00:00;
-    Version List=NAVW110.00.00.15140,NAVDACH10.00.00.15140;
+    Version List=NAVW110.00.00.17501,NAVDACH10.00.00.17501;
   }
   PROPERTIES
   {
@@ -218,6 +218,7 @@
                                END;
                                 }
       { 1901633104;3 ;Action    ;
+                      Name=SelectItemSubstitution;
                       AccessByPermission=TableData 5715=R;
                       CaptionML=[DEU=Ersatzartikel auswählen;
                                  ENU=Select Item Substitution];
@@ -226,7 +227,10 @@
                       ApplicationArea=#Suite;
                       Image=SelectItemSubstitution;
                       OnAction=BEGIN
+                                 CurrPage.SAVERECORD;
                                  ShowItemSub;
+                                 CurrPage.UPDATE(TRUE);
+                                 AutoReserve;
                                END;
                                 }
       { 1902085804;3 ;Action    ;
@@ -1207,6 +1211,7 @@
       LocationCodeVisible@1020 : Boolean;
       InvoiceDiscountAmount@1022 : Decimal;
       InvoiceDiscountPct@1023 : Decimal;
+      UpdateInvDiscountQst@1024 : TextConst 'DEU=Mindestens eine Zeile wurde fakturiert. Der auf fakturierte Zeilen verteilte Rabatt wird nicht berücksichtigt.\\Möchten Sie den Rechnungsrabatt aktualisieren?;ENU=One or more lines have been invoiced. The discount distributed to invoiced lines will not be taken into account.\\Do you want to update the invoice discount?';
 
     PROCEDURE ApproveCalcInvDisc@1();
     BEGIN
@@ -1218,6 +1223,10 @@
       SalesHeader@1000 : Record 36;
     BEGIN
       SalesHeader.GET("Document Type","Document No.");
+      IF SalesHeader.InvoicedLineExists THEN
+        IF NOT CONFIRM(UpdateInvDiscountQst,FALSE) THEN
+          EXIT;
+
       SalesCalcDiscountByType.ApplyInvDiscBasedOnAmt(InvoiceDiscountAmount,SalesHeader);
       CurrPage.UPDATE(FALSE);
     END;
@@ -1466,8 +1475,10 @@
       IF NOT TotalSalesHeader.GET("Document Type","Document No.") THEN
         CLEAR(TotalSalesHeader);
       IF Currency.Code <> TotalSalesHeader."Currency Code" THEN
-        IF NOT Currency.GET(TotalSalesHeader."Currency Code") THEN
+        IF NOT Currency.GET(TotalSalesHeader."Currency Code") THEN BEGIN
+          CLEAR(Currency);
           Currency.InitRoundingPrecision;
+        END
     END;
 
     LOCAL PROCEDURE CalculateTotals@8();

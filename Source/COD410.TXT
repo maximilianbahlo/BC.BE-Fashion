@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.02.17;
+    Date=04.08.17;
     Time=12:00:00;
-    Version List=NAVW110.00.00.15052,FN10.03;
+    Version List=NAVW110.00.00.17972;
   }
   PROPERTIES
   {
@@ -84,14 +84,7 @@
     PROCEDURE UpdateAll@15(Which@1000 : 'Ledger Entries,Budget Entries,Both';DirectlyFromPosting@1001 : Boolean);
     VAR
       AnalysisView2@1002 : Record 363;
-      FashionSetup_LT@5079200 : Record 5079200;
     BEGIN
-      // Fashion...
-      FashionSetup_LT.GET;
-      IF FashionSetup_LT."Disable G/L Analysis View" THEN
-        EXIT;
-      // ..Fashion
-
       AnalysisView2.SETRANGE(Blocked,FALSE);
       IF DirectlyFromPosting THEN
         AnalysisView2.SETRANGE("Update on Posting",TRUE);
@@ -331,7 +324,7 @@
       FlushAnalysisViewBudgetEntry;
     END;
 
-    LOCAL PROCEDURE UpdateAnalysisViewEntry@3(AccNo@1013 : Code[20];BusUnitCode@1014 : Code[10];CashFlowForecastNo@1015 : Code[20];DimValue1@1000 : Code[20];DimValue2@1001 : Code[20];DimValue3@1002 : Code[20];DimValue4@1003 : Code[20];PostingDate@1007 : Date;Amount@1004 : Decimal;DebitAmount@1008 : Decimal;CreditAmount@1009 : Decimal;AmountACY@1010 : Decimal;DebitAmountACY@1012 : Decimal;CreditAmountACY@1011 : Decimal;EntryNo@1016 : Integer);
+    LOCAL PROCEDURE UpdateAnalysisViewEntry@3(AccNo@1013 : Code[20];BusUnitCode@1014 : Code[20];CashFlowForecastNo@1015 : Code[20];DimValue1@1000 : Code[20];DimValue2@1001 : Code[20];DimValue3@1002 : Code[20];DimValue4@1003 : Code[20];PostingDate@1007 : Date;Amount@1004 : Decimal;DebitAmount@1008 : Decimal;CreditAmount@1009 : Decimal;AmountACY@1010 : Decimal;DebitAmountACY@1012 : Decimal;CreditAmountACY@1011 : Decimal;EntryNo@1016 : Integer);
     BEGIN
       IF PostingDate < AnalysisView."Starting Date" THEN BEGIN
         PostingDate := AnalysisView."Starting Date" - 1;

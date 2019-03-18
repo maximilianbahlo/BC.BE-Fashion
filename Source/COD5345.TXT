@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=28.04.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW110.00.00.16585;
   }
   PROPERTIES
   {
@@ -75,7 +75,9 @@
             TABLECONNECTIONTYPE::CRM,RecordRef.FIELD(IntegrationTableMapping."Integration Table UID Fld. No.").VALUE,
             IntegrationTableMapping."Table ID",LastModifiedOn));
 
-      EXIT(IntegrationRecordManagement.IsModifiedAfterRecordLastSynch(TABLECONNECTIONTYPE::CRM,RecordRef.RECORDID,LastModifiedOn));
+      EXIT(
+        IntegrationRecordManagement.IsModifiedAfterRecordLastSynch(
+          TABLECONNECTIONTYPE::CRM,RecordRef.RECORDID,LastModifiedOn));
     END;
 
     PROCEDURE GetRowLastModifiedOn@2(IntegrationTableMapping@1000 : Record 5335;FromRecordRef@1001 : RecordRef) : DateTime;
@@ -105,11 +107,13 @@
       SourceWasChanged@1001 : Boolean;
       WasModified@1011 : Boolean;
       ConflictText@1002 : Text;
+      RecordState@1012 : 'NotFound,Coupled,Decoupled';
     BEGIN
       // Find the coupled record or prepare a new one
-      IF NOT GetCoupledRecord(
-           IntegrationTableMapping,SourceRecordRef,DestinationRecordRef,SynchAction,JobId,IntegrationTableConnectionType)
-      THEN BEGIN
+      RecordState :=
+        GetCoupledRecord(
+          IntegrationTableMapping,SourceRecordRef,DestinationRecordRef,SynchAction,JobId,IntegrationTableConnectionType);
+      IF RecordState = RecordState::NotFound THEN BEGIN
         IF SynchAction = SynchActionType::Fail THEN
           EXIT;
         IF IntegrationTableMapping."Synch. Only Coupled Records" AND NOT IgnoreSynchOnlyCoupledRecords THEN BEGIN
@@ -157,7 +161,11 @@
           ModifyRecord(
             IntegrationTableMapping,SourceRecordRef,DestinationRecordRef,SynchAction,JobId,IntegrationTableConnectionType);
         SynchActionType::IgnoreUnchanged:
-          UpdateIntegrationRecordCoupling(IntegrationTableMapping,SourceRecordRef,DestinationRecordRef,IntegrationTableConnectionType);
+          BEGIN
+            UpdateIntegrationRecordCoupling(
+              IntegrationTableMapping,SourceRecordRef,DestinationRecordRef,IntegrationTableConnectionType);
+            OnAfterUnchangedRecordHandled(IntegrationTableMapping,SourceRecordRef,DestinationRecordRef);
+          END;
       END;
     END;
 
@@ -169,7 +177,8 @@
       IF DestinationRecordRef.INSERT(TRUE) THEN BEGIN
         ApplyConfigTemplate(IntegrationTableMapping,SourceRecordRef,DestinationRecordRef,JobId,SynchAction);
         IF SynchAction <> SynchActionType::Fail THEN BEGIN
-          UpdateIntegrationRecordCoupling(IntegrationTableMapping,SourceRecordRef,DestinationRecordRef,IntegrationTableConnectionType);
+          UpdateIntegrationRecordCoupling(
+            IntegrationTableMapping,SourceRecordRef,DestinationRecordRef,IntegrationTableConnectionType);
           OnAfterInsertRecord(IntegrationTableMapping,SourceRecordRef,DestinationRecordRef);
         END;
       END ELSE BEGIN
@@ -188,7 +197,8 @@
       OnBeforeModifyRecord(IntegrationTableMapping,SourceRecordRef,DestinationRecordRef);
 
       IF DestinationRecordRef.MODIFY(TRUE) THEN BEGIN
-        UpdateIntegrationRecordCoupling(IntegrationTableMapping,SourceRecordRef,DestinationRecordRef,IntegrationTableConnectionType);
+        UpdateIntegrationRecordCoupling(
+          IntegrationTableMapping,SourceRecordRef,DestinationRecordRef,IntegrationTableConnectionType);
         OnAfterModifyRecord(IntegrationTableMapping,SourceRecordRef,DestinationRecordRef);
       END ELSE BEGIN
         SynchAction := SynchActionType::Fail;
@@ -239,31 +249,37 @@
       END;
     END;
 
-    LOCAL PROCEDURE GetCoupledRecord@17(VAR IntegrationTableMapping@1002 : Record 5335;VAR RecordRef@1001 : RecordRef;VAR CoupledRecordRef@1000 : RecordRef;VAR SynchAction@1003 : Option;JobId@1005 : GUID;IntegrationTableConnectionType@1006 : TableConnectionType) RecordFound : Boolean;
+    LOCAL PROCEDURE GetCoupledRecord@17(VAR IntegrationTableMapping@1002 : Record 5335;VAR RecordRef@1001 : RecordRef;VAR CoupledRecordRef@1000 : RecordRef;VAR SynchAction@1003 : Option;JobId@1005 : GUID;IntegrationTableConnectionType@1006 : TableConnectionType) : Integer;
     VAR
       IsDestinationMarkedAsDeleted@1004 : Boolean;
+      RecordState@1007 : 'NotFound,Coupled,Decoupled';
     BEGIN
       IsDestinationMarkedAsDeleted := FALSE;
-      RecordFound :=
+      RecordState :=
         FindRecord(
           IntegrationTableMapping,RecordRef,CoupledRecordRef,IsDestinationMarkedAsDeleted,IntegrationTableConnectionType);
 
-      IF RecordFound THEN BEGIN
-        IF SynchAction <> SynchActionType::ForceModify THEN
-          SynchAction := SynchActionType::Modify;
+      IF RecordState <> RecordState::NotFound THEN
         IF IsDestinationMarkedAsDeleted THEN BEGIN
-          RecordFound := FALSE;
+          RecordState := RecordState::NotFound;
           SynchAction := SynchActionType::Fail;
           LogSynchError(RecordRef,CoupledRecordRef,STRSUBSTNO(CoupledRecordIsDeletedErr,RecordRef.CAPTION),JobId);
+        END ELSE BEGIN
+          IF RecordState = RecordState::Decoupled THEN
+            SynchAction := SynchActionType::ForceModify;
+          IF SynchAction <> SynchActionType::ForceModify THEN
+            SynchAction := SynchActionType::Modify;
         END;
-      END;
+      EXIT(RecordState);
     END;
 
-    LOCAL PROCEDURE FindRecord@26(VAR IntegrationTableMapping@1003 : Record 5335;VAR SourceRecordRef@1002 : RecordRef;VAR DestinationRecordRef@1001 : RecordRef;VAR IsDestinationDeleted@1000 : Boolean;IntegrationTableConnectionType@1007 : TableConnectionType) RecordFound : Boolean;
+    LOCAL PROCEDURE FindRecord@26(VAR IntegrationTableMapping@1003 : Record 5335;VAR SourceRecordRef@1002 : RecordRef;VAR DestinationRecordRef@1001 : RecordRef;VAR IsDestinationDeleted@1000 : Boolean;IntegrationTableConnectionType@1007 : TableConnectionType) : Integer;
     VAR
       IntegrationRecordManagement@1004 : Codeunit 5338;
       IDFieldRef@1006 : FieldRef;
       RecordIDValue@1005 : RecordID;
+      RecordState@1008 : 'NotFound,Coupled,Decoupled';
+      RecordFound@1009 : Boolean;
     BEGIN
       IF SourceRecordRef.NUMBER = IntegrationTableMapping."Table ID" THEN // NAV -> Integration Table synch
         RecordFound :=
@@ -277,11 +293,15 @@
         IF RecordFound THEN
           IsDestinationDeleted := NOT DestinationRecordRef.GET(RecordIDValue);
       END;
+      IF RecordFound THEN
+        EXIT(RecordState::Coupled);
+
       // If no explicit coupling is found, attempt to find a match based on user data
-      IF NOT RecordFound THEN
-        RecordFound :=
-          FindAndCoupleDestinationRecord(
-            IntegrationTableMapping,SourceRecordRef,DestinationRecordRef,IsDestinationDeleted,IntegrationTableConnectionType);
+      IF FindAndCoupleDestinationRecord(
+           IntegrationTableMapping,SourceRecordRef,DestinationRecordRef,IsDestinationDeleted,IntegrationTableConnectionType)
+      THEN
+        EXIT(RecordState::Decoupled);
+      EXIT(RecordState::NotFound);
     END;
 
     LOCAL PROCEDURE FindAndCoupleDestinationRecord@43(IntegrationTableMapping@1004 : Record 5335;SourceRecordRef@1003 : RecordRef;VAR DestinationRecordRef@1002 : RecordRef;VAR DestinationIsDeleted@1001 : Boolean;IntegrationTableConnectionType@1005 : TableConnectionType) DestinationFound : Boolean;
@@ -289,7 +309,8 @@
       OnFindUncoupledDestinationRecord(
         IntegrationTableMapping,SourceRecordRef,DestinationRecordRef,DestinationIsDeleted,DestinationFound);
       IF DestinationFound THEN
-        UpdateIntegrationRecordCoupling(IntegrationTableMapping,SourceRecordRef,DestinationRecordRef,IntegrationTableConnectionType);
+        UpdateIntegrationRecordCoupling(
+          IntegrationTableMapping,SourceRecordRef,DestinationRecordRef,IntegrationTableConnectionType);
     END;
 
     LOCAL PROCEDURE FindIntegrationTableRecord@25(IntegrationTableMapping@1003 : Record 5335;VAR SourceRecordRef@1002 : RecordRef;VAR DestinationRecordRef@1001 : RecordRef;VAR IsDestinationDeleted@1000 : Boolean;IntegrationTableConnectionType@1005 : TableConnectionType) FoundDestination : Boolean;
@@ -382,11 +403,8 @@
       END;
 
       IntegrationRecordManagement.UpdateIntegrationTableCoupling(
-        IntegrationTableConnectionType,
-        IntegrationTableUid,
-        IntegrationTableModifiedOn,
-        RecordId,
-        ModifiedOn);
+        IntegrationTableConnectionType,IntegrationTableUid,IntegrationTableModifiedOn,
+        RecordId,ModifiedOn);
       COMMIT;
     END;
 
@@ -417,6 +435,11 @@
 
     [Integration]
     LOCAL PROCEDURE OnAfterInsertRecord@31(IntegrationTableMapping@1003 : Record 5335;SourceRecordRef@1002 : RecordRef;VAR DestinationRecordRef@1001 : RecordRef);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterUnchangedRecordHandled@7(IntegrationTableMapping@1002 : Record 5335;SourceRecordRef@1001 : RecordRef;DestinationRecordRef@1000 : RecordRef);
     BEGIN
     END;
 

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.11.16;
+    Date=23.02.17;
     Time=12:00:00;
-    Version List=NAVW110.00,OPP10.00;
+    Version List=NAVW110.00.00.15601;
   }
   PROPERTIES
   {
@@ -167,9 +167,6 @@
       HideDialog@1030 : Boolean;
       UnrealizedVATReverseErr@1027 : TextConst 'DEU=Sie können %1 Nr. %2 nicht stornieren, da dem Posten ein Posten für unreal. MwSt.-Posten zugeordnet ist.;ENU=You cannot reverse %1 No. %2 because the entry has an associated Unrealized VAT Entry.';
       HideWarningDialogs@1029 : Boolean;
-      "+++OPplus+++"@5157803 : Integer;
-      OPPLicenseInfo@5157804 : Codeunit 5158000;
-      OPPGlTools@5157802 : Codeunit 5157852;
 
     PROCEDURE ReverseTransaction@8(TransactionNo@1000 : Integer);
     BEGIN
@@ -306,10 +303,6 @@
       BalanceCheckAmount := BalanceCheckAmount + GLEntry.Amount;
       IF GLSetup."Additional Reporting Currency" <> '' THEN
         BalanceCheckAddCurrAmount := BalanceCheckAddCurrAmount + GLEntry."Additional-Currency Amount";
-      // gbedv GLOE -------------------------------------------------- BEGIN
-      IF OPPLicenseInfo.IsGLOE THEN
-        OPPGlTools.CheckDtldGLEntry(GLEntry);
-      // gbedv GLOE -------------------------------------------------- END
     END;
 
     LOCAL PROCEDURE CheckCust@16(CustLedgEntry@1001 : Record 21);
@@ -425,7 +418,10 @@
       IF NOT DtldCustLedgEntry.ISEMPTY THEN
         ERROR(ReversalErrorForChangedEntry(CustLedgEntry.TABLECAPTION,CustLedgEntry."Entry No."));
 
-      DtldCustLedgEntry.SETRANGE(Unapplied);
+      DtldCustLedgEntry.RESET;
+      DtldCustLedgEntry.SETCURRENTKEY("Transaction No.","Customer No.","Entry Type");
+      DtldCustLedgEntry.SETRANGE("Transaction No.",CustLedgEntry."Transaction No.");
+      DtldCustLedgEntry.SETRANGE("Customer No.",CustLedgEntry."Customer No.");
       DtldCustLedgEntry.SETFILTER("Entry Type",'%1|%2',
         DtldCustLedgEntry."Entry Type"::"Realized Gain",DtldCustLedgEntry."Entry Type"::"Realized Loss");
       IF NOT DtldCustLedgEntry.ISEMPTY THEN
@@ -443,7 +439,10 @@
       IF NOT DtldVendLedgEntry.ISEMPTY THEN
         ERROR(ReversalErrorForChangedEntry(VendLedgEntry.TABLECAPTION,VendLedgEntry."Entry No."));
 
-      DtldVendLedgEntry.SETRANGE(Unapplied);
+      DtldVendLedgEntry.RESET;
+      DtldVendLedgEntry.SETCURRENTKEY("Transaction No.","Vendor No.","Entry Type");
+      DtldVendLedgEntry.SETRANGE("Transaction No.",VendLedgEntry."Transaction No.");
+      DtldVendLedgEntry.SETRANGE("Vendor No.",VendLedgEntry."Vendor No.");
       DtldVendLedgEntry.SETFILTER("Entry Type",'%1|%2',
         DtldVendLedgEntry."Entry Type"::"Realized Gain",DtldVendLedgEntry."Entry Type"::"Realized Loss");
       IF NOT DtldVendLedgEntry.ISEMPTY THEN
@@ -672,6 +671,11 @@
         "Entry Type",'<>%1',DtldCustLedgEntry."Entry Type"::"Initial Entry");
       IF CustLedgEntry.FINDSET THEN
         REPEAT
+          DtldCustLedgEntry.SETRANGE("Transaction No.",CustLedgEntry."Transaction No.");
+          DtldCustLedgEntry.SETRANGE("Customer No.",CustLedgEntry."Customer No.");
+          IF (NOT DtldCustLedgEntry.ISEMPTY) AND (RevType = RevType::Register) THEN
+            ERROR(Text012,Number);
+
           CLEAR(TempReversalEntry);
           IF RevType = RevType::Register THEN
             TempReversalEntry."G/L Register No." := Number;
@@ -703,14 +707,12 @@
           NextLineNo := NextLineNo + 1;
           TempReversalEntry.INSERT;
 
-          DtldCustLedgEntry.SETRANGE("Transaction No.",CustLedgEntry."Transaction No.");
-          DtldCustLedgEntry.SETRANGE("Customer No.",CustLedgEntry."Customer No.");
-          DtldCustLedgEntry.SETRANGE(Unapplied,FALSE);
-          IF NOT DtldCustLedgEntry.ISEMPTY THEN BEGIN
-            IF RevType = RevType::Register THEN
-              ERROR(Text012,Number);
-            InsertCustTempRevertTransNo(TempRevertTransactionNo,CustLedgEntry."Entry No.");
-          END;
+          DtldCustLedgEntry.SETRANGE(Unapplied,TRUE);
+          IF DtldCustLedgEntry.FINDSET THEN
+            REPEAT
+              InsertCustTempRevertTransNo(TempRevertTransactionNo,DtldCustLedgEntry."Unapplied by Entry No.");
+            UNTIL DtldCustLedgEntry.NEXT = 0;
+          DtldCustLedgEntry.SETRANGE(Unapplied);
         UNTIL CustLedgEntry.NEXT = 0;
     END;
 
@@ -724,6 +726,11 @@
         "Entry Type",'<>%1',DtldVendLedgEntry."Entry Type"::"Initial Entry");
       IF VendLedgEntry.FINDSET THEN
         REPEAT
+          DtldVendLedgEntry.SETRANGE("Transaction No.",VendLedgEntry."Transaction No.");
+          DtldVendLedgEntry.SETRANGE("Vendor No.",VendLedgEntry."Vendor No.");
+          IF (NOT DtldVendLedgEntry.ISEMPTY) AND (RevType = RevType::Register) THEN
+            ERROR(Text012,Number);
+
           CLEAR(TempReversalEntry);
           IF RevType = RevType::Register THEN
             TempReversalEntry."G/L Register No." := Number;
@@ -755,14 +762,12 @@
           NextLineNo := NextLineNo + 1;
           TempReversalEntry.INSERT;
 
-          DtldVendLedgEntry.SETRANGE("Transaction No.",VendLedgEntry."Transaction No.");
-          DtldVendLedgEntry.SETRANGE("Vendor No.",VendLedgEntry."Vendor No.");
-          DtldVendLedgEntry.SETRANGE(Unapplied,FALSE);
-          IF NOT DtldVendLedgEntry.ISEMPTY THEN BEGIN
-            IF RevType = RevType::Register THEN
-              ERROR(Text012,Number);
-            InsertVendTempRevertTransNo(TempRevertTransactionNo,VendLedgEntry."Entry No.");
-          END;
+          DtldVendLedgEntry.SETRANGE(Unapplied,TRUE);
+          IF DtldVendLedgEntry.FINDSET THEN
+            REPEAT
+              InsertVendTempRevertTransNo(TempRevertTransactionNo,DtldVendLedgEntry."Unapplied by Entry No.");
+            UNTIL DtldVendLedgEntry.NEXT = 0;
+          DtldVendLedgEntry.SETRANGE(Unapplied);
         UNTIL VendLedgEntry.NEXT = 0;
     END;
 
@@ -949,14 +954,10 @@
     VAR
       DtldCustLedgEntry@1002 : Record 379;
     BEGIN
-      DtldCustLedgEntry.SETCURRENTKEY("Cust. Ledger Entry No.");
-      DtldCustLedgEntry.SETRANGE("Cust. Ledger Entry No.",CustLedgEntryNo);
-      DtldCustLedgEntry.SETRANGE(Unapplied,TRUE);
-      IF DtldCustLedgEntry.FINDSET THEN BEGIN
-        REPEAT
-          TempRevertTransactionNo.Number := DtldCustLedgEntry."Transaction No.";
-          IF TempRevertTransactionNo.INSERT THEN;
-        UNTIL DtldCustLedgEntry.NEXT = 0;
+      DtldCustLedgEntry.GET(CustLedgEntryNo);
+      IF DtldCustLedgEntry."Transaction No." <> 0 THEN BEGIN
+        TempRevertTransactionNo.Number := DtldCustLedgEntry."Transaction No.";
+        IF TempRevertTransactionNo.INSERT THEN;
       END;
     END;
 
@@ -964,28 +965,14 @@
     VAR
       DtldVendLedgEntry@1002 : Record 380;
     BEGIN
-      DtldVendLedgEntry.SETCURRENTKEY("Vendor Ledger Entry No.");
-      DtldVendLedgEntry.SETRANGE("Vendor Ledger Entry No.",VendLedgEntryNo);
-      DtldVendLedgEntry.SETRANGE(Unapplied,TRUE);
-      IF DtldVendLedgEntry.FINDSET THEN BEGIN
-        REPEAT
-          TempRevertTransactionNo.Number := DtldVendLedgEntry."Transaction No.";
-          IF TempRevertTransactionNo.INSERT THEN;
-        UNTIL DtldVendLedgEntry.NEXT = 0;
+      DtldVendLedgEntry.GET(VendLedgEntryNo);
+      IF DtldVendLedgEntry."Transaction No." <> 0 THEN BEGIN
+        TempRevertTransactionNo.Number := DtldVendLedgEntry."Transaction No.";
+        IF TempRevertTransactionNo.INSERT THEN;
       END;
     END;
 
     BEGIN
-    {
-      -----------------------------------------------------
-      (c) gbedv, OPplus, All rights reserved
-
-      No.  Date       changed
-      -----------------------------------------------------
-      GLOE 01.11.08   Gen. Ledger Open Entries
-                      - New Function added
-      -----------------------------------------------------
-    }
     END.
   }
 }

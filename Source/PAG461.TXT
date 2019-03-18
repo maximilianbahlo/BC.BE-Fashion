@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=30.10.16;
+    Date=25.10.16;
     Time=12:00:00;
-    Version List=NAVW110.00,NAVDACH10.00,FN7.05;
+    Version List=NAVW110.00,NAVDACH10.00;
   }
   PROPERTIES
   {
@@ -171,9 +171,6 @@
                            ENU=Specifies if you can post transactions that will bring inventory levels below zero.];
                 SourceExpr="Prevent Negative Inventory" }
 
-    { 5079200;2;Field     ;
-                SourceExpr="Logo Position on Documents" }
-
     { 1904339001;1;Group  ;
                 CaptionML=[DEU=Lagerort;
                            ENU=Location] }
@@ -302,10 +299,6 @@
   {
 
     BEGIN
-    {
-      Fashion
-      BSF 26.01.2015 - neues Feld "Logo Position on Documents"
-    }
     END.
   }
 }

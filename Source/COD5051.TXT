@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.11.16;
+    Date=28.05.17;
     Time=12:00:00;
-    Version List=NAVW110.00.00.14199;
+    Version List=NAVW110.00.00.16996;
   }
   PROPERTIES
   {
@@ -21,6 +21,7 @@
       InteractionTmplSetup@1003 : Record 5122;
       Text003@1004 : TextConst 'DEU=Der Aktivitätenvorlage %1 ist die Aktivitätenvorlagensprache %2 zugeordnet.\Es ist nicht erlaubt, Sprachen für Vorlagen zuzuordnen, die für die Protokollierung der Systembelege verwendet werden.;ENU=Interaction Template %1 has assigned Interaction Template Language %2.\It is not allowed to have languages assigned to templates used for system document logging.';
       Text004@1006 : TextConst 'DEU=Aktivitäten;ENU=Interactions';
+      InterTemplateSalesInvoicesNotSpecifiedErr@1005 : TextConst 'DEU=Im Fenster ''Aktivitätenvorlage Einrichtung'' muss im Inforegister ''Verkauf'' das Feld ''Rechnungen'' ausgefüllt werden.;ENU=The Invoices field on the Sales FastTab in the Interaction Template Setup window must be filled in.';
 
     PROCEDURE LogSegment@3(SegHeader@1000 : Record 5076;Deliver@1001 : Boolean;Followup@1002 : Boolean);
     VAR
@@ -154,6 +155,7 @@
       DeliverySorterTemp@1006 : TEMPORARY Record 5074;
       InterLogEntryCommentLine@1011 : Record 5123;
       AttachmentManagement@1007 : Codeunit 5052;
+      FileMgt@1009 : Codeunit 419;
       NextCampaignEntryNo@1008 : Integer;
       FileName@1015 : Text;
     BEGIN
@@ -199,8 +201,10 @@
         IF MarketingSetup."Attachment Storage Type" = MarketingSetup."Attachment Storage Type"::"Disk File" THEN
           IF Attachment."No." <> 0 THEN BEGIN
             FileName := Attachment.ConstDiskFileName;
-            IF FileName <> '' THEN
+            IF FileName <> '' THEN BEGIN
+              FileMgt.DeleteServerFile(FileName);
               AttachmentTemp.ExportAttachmentToServerFile(FileName);
+            END;
           END;
         SegLine."Attachment No." := Attachment."No.";
       END;
@@ -580,10 +584,12 @@
 
     PROCEDURE CreateCampaignEntryOnSalesInvoicePosting@9(SalesInvHeader@1000 : Record 112);
     VAR
+      Campaign@1004 : Record 5071;
       CampaignTargetGr@1001 : Record 7030;
       ContBusRel@1006 : Record 5054;
       InteractionLogEntry@1008 : Record 5065;
       InteractTemplate@1010 : Record 5064;
+      InteractionTemplateCode@1002 : Code[10];
       ContNo@1003 : Code[20];
     BEGIN
       WITH SalesInvHeader DO BEGIN
@@ -592,12 +598,19 @@
         IF NOT CampaignTargetGr.FINDFIRST THEN
           EXIT;
 
+        Campaign.GET(CampaignTargetGr."Campaign No.");
+        IF ("Posting Date" < Campaign."Starting Date") OR ("Posting Date" > Campaign."Ending Date") THEN
+          EXIT;
+
         ContNo := FindContactFromContBusRelation(ContBusRel."Link to Table"::Customer,"Bill-to Customer No.");
 
         // Check if Interaction Log Entry already exist for initial Sales Order
-        InteractTemplate.GET(FindInteractTmplCode(SalesInvoiceInterDocType));
+        InteractionTemplateCode := FindInteractTmplCode(SalesInvoiceInterDocType);
+        IF InteractionTemplateCode = '' THEN
+          ERROR(InterTemplateSalesInvoicesNotSpecifiedErr);
+        InteractTemplate.GET(InteractionTemplateCode);
         InteractionLogEntry.SETRANGE("Contact No.",ContNo);
-        InteractionLogEntry.SETRANGE("Document Type",SalesOrderConfirmInterDocType);
+        InteractionLogEntry.SETRANGE("Document Type",SalesInvoiceInterDocType);
         InteractionLogEntry.SETRANGE("Document No.","Order No.");
         InteractionLogEntry.SETRANGE("Interaction Group Code",InteractTemplate."Interaction Group Code");
         IF NOT InteractionLogEntry.ISEMPTY THEN

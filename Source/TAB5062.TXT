@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=24.08.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW110.00.00.18197;
   }
   PROPERTIES
   {
@@ -148,12 +148,12 @@
       END;
     END;
 
-    PROCEDURE ShowAttachment@6(VAR SegLine@1000 : Record 5077;WordCaption@1001 : Text[260];IsTemporary@1002 : Boolean);
+    PROCEDURE ShowAttachment@6(VAR SegLine@1000 : Record 5077;WordCaption@1001 : Text[260];IsTemporary@1002 : Boolean;Handler@1003 : Boolean);
     BEGIN
-      RunAttachment(SegLine,WordCaption,IsTemporary,TRUE);
+      RunAttachment(SegLine,WordCaption,IsTemporary,TRUE,Handler);
     END;
 
-    PROCEDURE RunAttachment@26(VAR SegLine@1000 : Record 5077;WordCaption@1001 : Text[260];IsTemporary@1002 : Boolean;IsVisible@1004 : Boolean);
+    PROCEDURE RunAttachment@26(VAR SegLine@1000 : Record 5077;WordCaption@1001 : Text[260];IsTemporary@1002 : Boolean;IsVisible@1004 : Boolean;Handler@1006 : Boolean);
     VAR
       WordManagement@1003 : Codeunit 5054;
       FileName@1005 : Text;
@@ -170,7 +170,7 @@
         ProcessWebAttachment(WordCaption + '.' + "File Extension")
       ELSE
         IF WordManagement.IsWordDocumentExtension("File Extension") THEN
-          WordManagement.RunMergedDocument(SegLine,Rec,WordCaption,IsTemporary,IsVisible,FALSE)
+          WordManagement.RunMergedDocument(SegLine,Rec,WordCaption,IsTemporary,IsVisible,Handler)
         ELSE BEGIN
           FileName := ConstFilename;
           ExportAttachmentToClientFile(FileName);
@@ -297,7 +297,7 @@
           BEGIN
             IF ExportToFile = '' THEN
               ExportToFile := TEMPORARYPATH + FileMgt.GetFileName(ConstDiskFileName);
-            FileMgt.CopyServerFile(ConstDiskFileName,ExportToFile,FALSE); // Copy from server location to another location (UNC location also)
+            FileMgt.CopyServerFile(GetServerFileName(ConstDiskFileName),ExportToFile,FALSE); // Copy from server location to another location (UNC location also)
             EXIT(TRUE);
           END;
       END;
@@ -306,6 +306,8 @@
     END;
 
     PROCEDURE ImportAttachmentFromServerFile@19(ImportFromFile@1000 : Text;IsTemporary@1002 : Boolean;Overwrite@1001 : Boolean) : Boolean;
+    VAR
+      FileExt@1003 : Text[250];
     BEGIN
       IF IsTemporary THEN BEGIN
         ImportTemporaryAttachmentFromServerFile(ImportFromFile);
@@ -328,7 +330,9 @@
             "Attachment File" := TempBlob.Blob;
             "Storage Type" := "Storage Type"::Embedded;
             "Storage Pointer" := '';
-            "File Extension" := COPYSTR(FileMgt.GetExtension(ImportFromFile),1,250);
+            FileExt := COPYSTR(FileMgt.GetExtension(ImportFromFile),1,250);
+            IF FileExt <> '' THEN
+              "File Extension" := FileExt;
             MODIFY(TRUE);
             EXIT(TRUE);
           END;
@@ -336,7 +340,9 @@
           BEGIN
             "Storage Type" := "Storage Type"::"Disk File";
             "Storage Pointer" := RMSetup."Attachment Storage Location";
-            "File Extension" := COPYSTR(FileMgt.GetExtension(ImportFromFile),1,250);
+            FileExt := COPYSTR(FileMgt.GetExtension(ImportFromFile),1,250);
+            IF FileExt <> '' THEN
+              "File Extension" := FileExt;
             FileMgt.CopyServerFile(ImportFromFile,ConstDiskFileName,Overwrite); // Copy from UNC location to another UNC location
             MODIFY(TRUE);
             EXIT(TRUE);
@@ -673,6 +679,13 @@
           IF CONFIRM(AttachmentImportQst,TRUE) THEN
             ImportAttachmentFromClientFile('',ISTEMPORARY,FALSE);
       END
+    END;
+
+    PROCEDURE GetServerFileName@33(DiskFileName@1000 : Text) : Text;
+    BEGIN
+      IF NOT EXISTS(DiskFileName) THEN
+        DiskFileName := DELCHR(DiskFileName,'>','.' + "File Extension");
+      EXIT(DiskFileName);
     END;
 
     BEGIN

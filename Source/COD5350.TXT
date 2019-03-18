@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=28.04.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW110.00.00.16585;
   }
   PROPERTIES
   {
@@ -45,6 +45,9 @@
             Errors += '\' + Error;
         END;
       UNTIL IntegrationRecord.NEXT = 0;
+
+      UpdateStatusOfPaidInvoices('');
+
       EXIT(Errors);
     END;
 
@@ -129,6 +132,48 @@
         TransactionCurrencyId := LcyCRMTransactioncurrency.TransactionCurrencyId;
         MODIFY;
       END;
+    END;
+
+    PROCEDURE UpdateStatusOfPaidInvoices@4(CustomerNo@1002 : Code[20]);
+    VAR
+      CRMConnectionSetup@1001 : Record 5330;
+      DtldCustLedgEntry@1004 : Record 379;
+      CurrCLENo@1000 : Integer;
+    BEGIN
+      CRMConnectionSetup.GET;
+      DtldCustLedgEntry.SETCURRENTKEY("Cust. Ledger Entry No.","Posting Date");
+      DtldCustLedgEntry.SETFILTER("Entry No.",'>%1',CRMConnectionSetup."Last Update Invoice Entry No.");
+      IF CustomerNo <> '' THEN
+        DtldCustLedgEntry.SETRANGE("Customer No.",CustomerNo);
+      IF DtldCustLedgEntry.FINDSET THEN BEGIN
+        CurrCLENo := DtldCustLedgEntry."Cust. Ledger Entry No.";
+        REPEAT
+          IF CurrCLENo <> DtldCustLedgEntry."Cust. Ledger Entry No." THEN BEGIN
+            UpdateInvoice(CurrCLENo);
+            CurrCLENo := DtldCustLedgEntry."Cust. Ledger Entry No.";
+          END;
+        UNTIL DtldCustLedgEntry.NEXT = 0;
+        UpdateInvoice(CurrCLENo);
+        IF CustomerNo = '' THEN
+          CRMConnectionSetup.UpdateLastUpdateInvoiceEntryNo;
+      END;
+    END;
+
+    LOCAL PROCEDURE UpdateInvoice@7(CustLedgEntryNo@1000 : Integer);
+    VAR
+      CRMIntegrationRecord@1005 : Record 5331;
+      CRMInvoice@1002 : Record 5355;
+      CustLedgerEntry@1001 : Record 21;
+      SalesInvHeader@1003 : Record 112;
+      CRMSynchHelper@1004 : Codeunit 5342;
+      CRMId@1006 : GUID;
+    BEGIN
+      IF CustLedgerEntry.GET(CustLedgEntryNo) THEN
+        IF CustLedgerEntry."Document Type" = CustLedgerEntry."Document Type"::Invoice THEN
+          IF SalesInvHeader.GET(CustLedgerEntry."Document No.") THEN
+            IF CRMIntegrationRecord.FindIDFromRecordID(SalesInvHeader.RECORDID,CRMId) THEN
+              IF CRMInvoice.GET(CRMId) THEN
+                CRMSynchHelper.UpdateCRMInvoiceStatusFromEntry(CRMInvoice,CustLedgerEntry);
     END;
 
     BEGIN

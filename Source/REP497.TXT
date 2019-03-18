@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=28.01.17;
+    Date=30.03.17;
     Time=12:00:00;
-    Version List=NAVW110.00.00.15140;
+    Version List=NAVW110.00.00.16177;
   }
   PROPERTIES
   {
@@ -97,8 +97,11 @@
                               }
 
       { 3   ;2   ;Field     ;
+                  Name=ReplaceDocumentDate;
                   CaptionML=[DEU=Belegdatum ersetzen;
                              ENU=Replace Document Date];
+                  ToolTipML=[DEU=Gibt an, ob das neue Belegdatum angewendet wird.;
+                             ENU=Specifies if the new document date will be applied.];
                   SourceExpr=ReplaceDocumentDate }
 
       { 5   ;2   ;Field     ;

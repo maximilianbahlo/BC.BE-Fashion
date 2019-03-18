@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=30.03.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW110.00.00.16177;
   }
   PROPERTIES
   {
@@ -51,7 +51,8 @@
                              ENU=Options] }
 
       { 1   ;2   ;Field     ;
-                  SourceExpr="Action Type" }
+                  SourceExpr="Action Type";
+                  Editable=FALSE }
 
       { 5   ;2   ;Field     ;
                   SourceExpr="Qty. to Handle";
@@ -62,7 +63,8 @@
                              ENU=From] }
 
       { 3   ;3   ;Field     ;
-                  SourceExpr="Unit of Measure Code" }
+                  SourceExpr="Unit of Measure Code";
+                  Editable=FALSE }
 
       { 8   ;2   ;Group     ;
                   CaptionML=[DEU=Bis;

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=24.08.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW110.00.00.18197;
   }
   PROPERTIES
   {
@@ -20,6 +20,12 @@
                        IncludedEnabled := NOT "Primary Key";
                        ValidateEnabled := NOT "Primary Key";
                      END;
+
+    OnAfterGetCurrRecord=VAR
+                           ConfigPackageManagement@1000 : Codeunit 8611;
+                         BEGIN
+                           ChangeTableRelationEnabled := ConfigPackageManagement.IsFieldMultiRelation("Table ID","Field ID");
+                         END;
 
     ActionList=ACTIONS
     {
@@ -117,6 +123,33 @@
                                  IF ConfigPackageField.FINDFIRST THEN BEGIN
                                    ExchangeLines(Rec,ConfigPackageField);
                                    CurrPage.UPDATE(FALSE);
+                                 END;
+                               END;
+                                }
+      { 23      ;2   ;Action    ;
+                      CaptionML=[DEU=Zugehörige Tabelle ändern;
+                                 ENU=Change Related Table];
+                      ToolTipML=[DEU=Ändern einer zugehörigen Tabelle für das Feld "Paket konfigurieren", falls das zugehörige Feld 2 oder mehr zugehörige Tabellen hat.;
+                                 ENU=Change a related table of Config. Package Field if the related field has 2 or more related tables.];
+                      ApplicationArea=#Basic,#Suite;
+                      Promoted=Yes;
+                      Enabled=ChangeTableRelationEnabled;
+                      Image=Splitlines;
+                      PromotedCategory=Process;
+                      OnAction=VAR
+                                 AllObjWithCaption@1000 : Record 2000000058;
+                                 Objects@1001 : Page 358;
+                               BEGIN
+                                 CLEAR(Objects);
+                                 AllObjWithCaption.FILTERGROUP(2);
+                                 AllObjWithCaption.SETRANGE("Object Type",AllObjWithCaption."Object Type"::Table);
+                                 AllObjWithCaption.SETFILTER("Object ID",GetRelationTablesID);
+                                 AllObjWithCaption.FILTERGROUP(0);
+                                 Objects.SETTABLEVIEW(AllObjWithCaption);
+                                 Objects.LOOKUPMODE := TRUE;
+                                 IF Objects.RUNMODAL = ACTION::LookupOK THEN BEGIN
+                                   Objects.GETRECORD(AllObjWithCaption);
+                                   VALIDATE("Relation Table ID",AllObjWithCaption."Object ID");
                                  END;
                                END;
                                 }
@@ -251,6 +284,7 @@
     VAR
       IncludedEnabled@1001 : Boolean;
       ValidateEnabled@1002 : Boolean;
+      ChangeTableRelationEnabled@1000 : Boolean;
 
     LOCAL PROCEDURE FormCaption@1() : Text[1024];
     VAR

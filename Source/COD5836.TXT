@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=04.08.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW110.00.00.17972;
   }
   PROPERTIES
   {
@@ -445,12 +445,9 @@
     BEGIN
       WITH ProdBOMComponent DO BEGIN
         IF AdjdForRtngScrap AND FindRountingLine(RtngLine,ProdBOMComponent,CalculationDate,RtngNo) THEN
-          MfgItemQtyBase :=
-            CalcQtyAdjdForRoutingScrap(
-              MfgItemQtyBase,RtngLine."Scrap Factor % (Accumulated)",RtngLine."Fixed Scrap Qty. (Accum.)");
-
+          MfgItemQtyBase := MfgItemQtyBase * (1 + RtngLine."Scrap Factor % (Accumulated)");
         EXIT(
-          CalcQtyAdjdForBOMScrap(MfgItemQtyBase * Quantity * GetQtyPerUnitOfMeasure,"Scrap %"));
+          CalcQtyAdjdForBOMScrap(MfgItemQtyBase * Quantity * GetQtyPerUnitOfMeasure,"Scrap %") + RtngLine."Fixed Scrap Qty. (Accum.)");
       END;
     END;
 

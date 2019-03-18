@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=04.08.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW110.00.00.17972;
   }
   PROPERTIES
   {
@@ -422,7 +422,7 @@
 
     LOCAL PROCEDURE AttachmentReload@4();
     BEGIN
-      LoadAttachment;
+      LoadAttachment(TRUE);
       HTMLAttachment := IsHTMLAttachment;
       IF HTMLAttachment THEN
         HTMLContentBodyText := LoadContentBodyTextFromCustomLayoutAttachment;
