@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.11.16;
+    Date=24.08.17;
     Time=12:00:00;
-    Version List=NAVW110.00.00.14199;
+    Version List=NAVW110.00.00.18197;
   }
   PROPERTIES
   {
@@ -163,10 +163,12 @@
                                                                 TESTFIELD("Quantity Shipped",0);
                                                                 TESTFIELD("Shipment No.",'');
                                                                 CheckItemAvailable(FIELDNO("No."));
-                                                                UpdateReservation(FIELDNO("No."));
                                                                 TestStatusOpen;
 
                                                                 Clearfields;
+
+                                                                UpdateReservation(FIELDNO("No."));
+
                                                                 IF "No." = '' THEN
                                                                   EXIT;
 
@@ -888,7 +890,8 @@
                                                    AccessByPermission=TableData 27=R;
                                                    CaptionML=[DEU=Ausgleich mit Artikelposten;
                                                               ENU=Appl.-to Item Entry] }
-    { 40  ;   ;Shortcut Dimension 1 Code;Code20   ;TableRelation="Dimension Value".Code WHERE (Global Dimension No.=CONST(1));
+    { 40  ;   ;Shortcut Dimension 1 Code;Code20   ;TableRelation="Dimension Value".Code WHERE (Global Dimension No.=CONST(1),
+                                                                                               Blocked=CONST(No));
                                                    OnValidate=BEGIN
                                                                 ValidateShortcutDimCode(1,"Shortcut Dimension 1 Code");
                                                               END;
@@ -896,7 +899,8 @@
                                                    CaptionML=[DEU=Shortcutdimensionscode 1;
                                                               ENU=Shortcut Dimension 1 Code];
                                                    CaptionClass='1,2,1' }
-    { 41  ;   ;Shortcut Dimension 2 Code;Code20   ;TableRelation="Dimension Value".Code WHERE (Global Dimension No.=CONST(2));
+    { 41  ;   ;Shortcut Dimension 2 Code;Code20   ;TableRelation="Dimension Value".Code WHERE (Global Dimension No.=CONST(2),
+                                                                                               Blocked=CONST(No));
                                                    OnValidate=BEGIN
                                                                 ValidateShortcutDimCode(2,"Shortcut Dimension 2 Code");
                                                               END;
@@ -1281,6 +1285,10 @@
                                                               ENU=VAT Identifier];
                                                    Editable=No }
     { 480 ;   ;Dimension Set ID    ;Integer       ;TableRelation="Dimension Set Entry";
+                                                   OnValidate=BEGIN
+                                                                DimMgt.UpdateGlobalDimFromDimSetID("Dimension Set ID","Shortcut Dimension 1 Code","Shortcut Dimension 2 Code");
+                                                              END;
+
                                                    OnLookup=BEGIN
                                                               ShowDimensions;
                                                             END;
@@ -1657,6 +1665,7 @@
                                                               ENU=Nonstock];
                                                    Editable=No }
     { 5712;   ;Product Group Code  ;Code10        ;TableRelation="Product Group".Code WHERE (Item Category Code=FIELD(Item Category Code));
+                                                   ValidateTableRelation=No;
                                                    CaptionML=[DEU=Produktgruppencode;
                                                               ENU=Product Group Code] }
     { 5750;   ;Whse. Outstanding Qty. (Base);Decimal;
@@ -2843,21 +2852,37 @@
     END;
 
     PROCEDURE ShowNonstock@32();
+    VAR
+      ConfigTemplateHeader@1001 : Record 8618;
     BEGIN
       TESTFIELD(Type,Type::Item);
       TESTFIELD("No.",'');
       IF PAGE.RUNMODAL(PAGE::"Nonstock Item List",NonstockItem) = ACTION::LookupOK THEN BEGIN
         NonstockItem.TESTFIELD("Item Template Code");
-        ItemTemplate.GET(NonstockItem."Item Template Code");
+        ConfigTemplateHeader.SETRANGE("Table ID",DATABASE::Item);
+        ConfigTemplateHeader.SETRANGE(Code,NonstockItem."Item Template Code");
+        ConfigTemplateHeader.SETRANGE(Enabled,TRUE);
+        ConfigTemplateHeader.FINDFIRST;
 
-        ItemTemplate.TESTFIELD("Gen. Prod. Posting Group");
-        ItemTemplate.TESTFIELD("Inventory Posting Group");
+        TestConfigTemplateLineField(NonstockItem."Item Template Code",ItemTemplate.FIELDNO("Gen. Prod. Posting Group"));
+        TestConfigTemplateLineField(NonstockItem."Item Template Code",ItemTemplate.FIELDNO("Inventory Posting Group"));
 
         "No." := NonstockItem."Entry No.";
         NonstockItemMgt.NonStockFSM(Rec);
         VALIDATE("No.","No.");
         VALIDATE("Unit Price",NonstockItem."Unit Price");
       END;
+    END;
+
+    LOCAL PROCEDURE TestConfigTemplateLineField@93(ItemTemplateCode@1001 : Code[10];FieldNo@1002 : Integer);
+    VAR
+      ConfigTemplateLine@1000 : Record 8619;
+    BEGIN
+      ConfigTemplateLine.SETRANGE("Data Template Code",ItemTemplateCode);
+      ConfigTemplateLine.SETRANGE("Table ID",DATABASE::Item);
+      ConfigTemplateLine.SETRANGE("Field ID",FieldNo);
+      ConfigTemplateLine.FINDFIRST;
+      ConfigTemplateLine.TESTFIELD("Default Value");
     END;
 
     LOCAL PROCEDURE CalcBaseQty@11(Qty@1000 : Decimal) : Decimal;

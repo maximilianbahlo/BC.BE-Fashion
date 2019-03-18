@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=04.08.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW110.00.00.17972;
   }
   PROPERTIES
   {
@@ -39,7 +39,7 @@
                    COPYFILTER("Budget Name",GLBudgetName.Name);
                    GLBudgetName.FINDFIRST;
                  END;
-                 CurrPage.EDITABLE := NOT GLBudgetName.Blocked;
+                 CurrPage.EDITABLE := NOT GLBudgetName.Blocked AND IsEditable;
                  GLSetup.GET;
                  GlobalDimension1CodeEnable := GLSetup."Global Dimension 1 Code" <> '';
                  GlobalDimension2CodeEnable := GLSetup."Global Dimension 2 Code" <> '';
@@ -109,7 +109,7 @@
     OnDeleteRecord=BEGIN
                      IF "Entry No." < LowestModifiedEntryNo THEN
                        LowestModifiedEntryNo := "Entry No.";
-                     EXIT(TRUE);
+                     EXIT(IsEditable);
                    END;
 
     ActionList=ACTIONS
@@ -268,6 +268,7 @@
       BudgetDimension2CodeEnable@19071456 : Boolean INDATASET;
       BudgetDimension3CodeEnable@19074873 : Boolean INDATASET;
       BudgetDimension4CodeEnable@19060014 : Boolean INDATASET;
+      IsEditable@1002 : Boolean;
 
     LOCAL PROCEDURE GetFirstGLAcc@3(GLAccFilter@1000 : Text[250]) : Code[20];
     VAR
@@ -325,6 +326,11 @@
 
         EXIT('');
       END;
+    END;
+
+    PROCEDURE SetEditable@6(NewIsEditable@1000 : Boolean);
+    BEGIN
+      IsEditable := NewIsEditable;
     END;
 
     BEGIN

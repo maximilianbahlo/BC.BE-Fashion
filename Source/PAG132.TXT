@@ -2,16 +2,15 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.02.17;
+    Date=24.08.17;
     Time=12:00:00;
-    Version List=NAVW110.00.00.15052,FN9.02,EDI,EMail;
+    Version List=NAVW110.00.00.18197;
   }
   PROPERTIES
   {
     CaptionML=[DEU=Geb. Verkaufsrechnung;
                ENU=Posted Sales Invoice];
     InsertAllowed=No;
-    DeleteAllowed=No;
     ModifyAllowed=No;
     SourceTable=Table112;
     PageType=Document;
@@ -60,6 +59,8 @@
                       ShortCutKey=F7;
                       CaptionML=[DEU=Statistik;
                                  ENU=Statistics];
+                      ToolTipML=[DEU=Zeigt statistische Informationen für den Datensatz an, wie etwa den Wert der gebuchten Posten.;
+                                 ENU=View statistical information, such as the value of posted entries, for the record.];
                       RunObject=Page 397;
                       RunPageLink=No.=FIELD(No.);
                       Promoted=Yes;
@@ -69,6 +70,8 @@
       { 57      ;2   ;Action    ;
                       CaptionML=[DEU=Be&merkungen;
                                  ENU=Co&mments];
+                      ToolTipML=[DEU=Dient zum Anzeigen oder Hinzufügen von Notizen zur gebuchten Verkaufsrechnung.;
+                                 ENU=View or add notes about the posted sales invoice.];
                       RunObject=Page 67;
                       RunPageLink=Document Type=CONST(Posted Invoice),
                                   No.=FIELD(No.),
@@ -170,33 +173,6 @@
                                 }
       { 1900000004;0 ;ActionContainer;
                       ActionContainerType=ActionItems }
-      { 5079201 ;1   ;ActionGroup;
-                      CaptionML=[DEU=EDI;
-                                 ENU=EDI];
-                      Description=FN EDI }
-      { 5079202 ;2   ;Action    ;
-                      CaptionML=[DEU=Errichte OUT INVOIC;
-                                 ENU=Create OUT INVOIC];
-                      Description=FN EDI;
-                      Promoted=Yes;
-                      PromotedIsBig=Yes;
-                      Image=CreateDocument;
-                      PromotedCategory=Process;
-                      OnAction=VAR
-                                 Text001_L@5079201 : TextConst 'DEU=Soll %1 %2 sofort als Datei exportiert werden?;ENU=Should %1 %2 be exported to file immediately?';
-                                 Text002_L@5079200 : TextConst 'DEU=Soll %1 %2 als %3 errichtet werden?;ENU=Should %1 %2 be created as %3?';
-                                 EDIExportHandler_LT@5079203 : Record 5407710;
-                                 EDIExportMgt_LC@5079202 : Codeunit 5407707;
-                               BEGIN
-                                 // Fashion...
-                                 // BEDAV BL 17.05.2016 ...
-                                 EDIExportMgt_LC.CreateEdiExportHandlerEntry(DATABASE::"Sales Invoice Header",0,"No.",
-                                                 EDIExportHandler_LT."EDI Document Type"::"OUT INVOIC",EDIExportHandler_LT,EDIExportHandler_LT.Status::Create,TRUE,0);
-
-                                 // ... BEDAV BL 17.05.2016
-                                 // ...Fashion
-                               END;
-                                }
       { 5       ;1   ;Action    ;
                       Name=SendCustom;
                       Ellipsis=Yes;
@@ -275,18 +251,6 @@
                                  ShowActivityLog;
                                END;
                                 }
-      { 5079209 ;1   ;Action    ;
-                      CaptionML=[DEU=Erstelle E-Mail Batch FN;
-                                 ENU=Create E-Mail Batch FN];
-                      Image=MailAttachment;
-                      OnAction=VAR
-                                 EMailDocumentMgt_LC@5079200 : Codeunit 5079207;
-                               BEGIN
-                                 //BEDAV SF 23.03.16
-                                 CLEAR(EMailDocumentMgt_LC);
-                                 EMailDocumentMgt_LC.CreateAndSendEMailDocumentEntryFromDocument(DATABASE::"Sales Invoice Header",0,"No.");
-                               END;
-                                }
       { 23      ;1   ;ActionGroup;
                       Name=IncomingDocument;
                       CaptionML=[DEU=Eingehender Beleg;
@@ -297,7 +261,8 @@
                       Name=IncomingDocCard;
                       CaptionML=[DEU=Eingehenden Beleg anzeigen;
                                  ENU=View Incoming Document];
-                      ToolTipML=;
+                      ToolTipML=[DEU=Zeigt eingehende Belegdatensätze und Dateianhänge an, die für den Posten oder Beleg vorhanden sind.;
+                                 ENU=View any incoming document records and file attachments that exist for the entry or document.];
                       Enabled=HasIncomingDocument;
                       Image=ViewOrder;
                       OnAction=VAR
@@ -311,7 +276,8 @@
                       AccessByPermission=TableData 130=R;
                       CaptionML=[DEU=Eingehenden Beleg auswählen;
                                  ENU=Select Incoming Document];
-                      ToolTipML=;
+                      ToolTipML=[DEU=Dient zum Auswählen eines eingehenden Belegdatensatzes und eines Dateianhangs, die mit dem Posten oder Beleg verknüpft werden sollen.;
+                                 ENU=Select an incoming document record and file attachment that you want to link to the entry or document.];
                       Enabled=NOT HasIncomingDocument;
                       Image=SelectLineToApply;
                       OnAction=VAR
@@ -325,7 +291,8 @@
                       Ellipsis=Yes;
                       CaptionML=[DEU=Eingehenden Beleg aus Datei erstellen;
                                  ENU=Create Incoming Document from File];
-                      ToolTipML=;
+                      ToolTipML=[DEU=Erstellt einen eingehenden Belegdatensatz durch Auswahl einer anzuhängenden Datei und verknüpft den eingehenden Belegdatensatz anschließend mit dem Posten oder Beleg.;
+                                 ENU=Create an incoming document record by selecting a file to attach, and then link the incoming document record to the entry or document.];
                       Enabled=NOT HasIncomingDocument;
                       Image=Attach;
                       OnAction=VAR
@@ -425,53 +392,6 @@
                                  ShowCanceledOrCorrCrMemo;
                                END;
                                 }
-      { 5079206 ;2   ;Action    ;
-                      CaptionML=[DEU=Aufträge;
-                                 ENU=Sales &Orders];
-                      Description=FN;
-                      Promoted=Yes;
-                      PromotedCategory=Process;
-                      OnAction=VAR
-                                 AvailabilityCalcMgt_LC@1117300000 : Codeunit 5079201;
-                               BEGIN
-                                 AvailabilityCalcMgt_LC.ShowSalesOrdersFromInvoice("No.");  // Fashion
-                               END;
-                                }
-      { 5079207 ;2   ;Action    ;
-                      CaptionML=[DEU=A&rchivierte Aufträge;
-                                 ENU=A&rchived Sales Orders];
-                      Description=FN;
-                      Promoted=Yes;
-                      PromotedCategory=Process;
-                      OnAction=VAR
-                                 AvailabilityCalcMgt_LC@5079200 : Codeunit 5079201;
-                               BEGIN
-                                 AvailabilityCalcMgt_LC.ShowArchSalesOrdersFromInvoice("No.");  // Fashion
-                               END;
-                                }
-      { 5079210 ;2   ;Action    ;
-                      CaptionML=[DEU=E-Mail Posten;
-                                 ENU=E-Mail Entries];
-                      RunObject=Page 5232566;
-                      RunPageLink=Source Type=CONST(112),
-                                  Source No.=FIELD(No.);
-                      Image=Entries }
-      { 5079204 ;1   ;ActionGroup;
-                      CaptionML=[DEU=EDI;
-                                 ENU=EDI];
-                      Description=FN EDI }
-      { 5079205 ;2   ;Action    ;
-                      CaptionML=[DEU=OUT INVOIC;
-                                 ENU=OUT INVOIC];
-                      Description=FN EDI;
-                      RunObject=Page 5407768;
-                      RunPageView=SORTING(Entry No.);
-                      RunPageLink=Source Type=CONST(112),
-                                  Source No.=FIELD(No.),
-                                  Source Subtype=CONST(0);
-                      Promoted=Yes;
-                      Image=List;
-                      PromotedCategory=Process }
     }
   }
   CONTROLS
@@ -601,8 +521,10 @@
                 Importance=Additional;
                 Editable=FALSE;
                 StyleExpr=DocExchStatusStyle;
-                OnDrillDown=BEGIN
-                              DocExchStatusDrillDown;
+                OnDrillDown=VAR
+                              DocExchServDocStatus@1000 : Codeunit 1420;
+                            BEGIN
+                              DocExchServDocStatus.DocExchStatusDrillDown(Rec);
                             END;
                              }
 
@@ -705,9 +627,6 @@
                 MultiLine=Yes;
                 ShowCaption=No }
 
-    { 5079203;2;Field     ;
-                SourceExpr="Payment Method Description" }
-
     { 54  ;1   ;Part      ;
                 Name=SalesInvLines;
                 ApplicationArea=#Basic,#Suite;
@@ -760,9 +679,6 @@
                 SourceExpr="Payment Method Code";
                 Importance=Additional;
                 Editable=FALSE }
-
-    { 5079200;2;Field     ;
-                SourceExpr="Payment Terms Description" }
 
     { 15  ;2   ;Group     ;
                 Visible=PaymentServiceVisible;
@@ -824,9 +740,6 @@
                 SourceExpr="Location Code";
                 Importance=Additional;
                 Editable=FALSE }
-
-    { 5079208;2;Field     ;
-                SourceExpr="Shipment Method Description" }
 
     { 53  ;1   ;Group     ;
                 CaptionML=[DEU=Lieferung und Abrechnung;
@@ -1086,13 +999,6 @@
     END;
 
     BEGIN
-    {
-      Fashion EDI,EMail
-
-      BEDAV USC 22.09.15 - PageProperty "DeleteAllowed" auf "No" gesetzt (Sharepoint FehlerID 530)
-      BEDAV SF 23.03.16 E-Mail --> Manuellen Posten erzeugen
-      BEDAV BL 17.05.2016 - OUT INVOIC Aktionen beabeitet
-    }
     END.
   }
 }

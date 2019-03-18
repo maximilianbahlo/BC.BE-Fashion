@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.02.17;
+    Date=24.08.17;
     Time=12:00:00;
-    Version List=NAVW110.00.00.15052,FN10.00;
+    Version List=NAVW110.00.00.18197;
   }
   PROPERTIES
   {
@@ -120,6 +120,8 @@
                       ShortCutKey=F7;
                       CaptionML=[DEU=Statistik;
                                  ENU=Statistics];
+                      ToolTipML=[DEU=Zeigt statistische Informationen für den Datensatz an, wie etwa den Wert der gebuchten Posten.;
+                                 ENU=View statistical information, such as the value of posted entries, for the record.];
                       Promoted=Yes;
                       Image=Statistics;
                       PromotedCategory=Process;
@@ -132,6 +134,8 @@
       { 1102601031;2 ;Action    ;
                       CaptionML=[DEU=Be&merkungen;
                                  ENU=Co&mments];
+                      ToolTipML=[DEU=Dient zum Anzeigen oder Hinzufügen von Notizen zum Verkaufsangebot.;
+                                 ENU=View or add notes about the sales quote.];
                       RunObject=Page 67;
                       RunPageLink=Document Type=FIELD(Document Type),
                                   No.=FIELD(No.),
@@ -244,6 +248,8 @@
       { 1102601021;2 ;Action    ;
                       CaptionML=[DEU=Stat&us zurücksetzen;
                                  ENU=Re&open];
+                      ToolTipML=[DEU=Öffnet den Beleg erneut, um ihn nach der Genehmigung zu ändern. Genehmigte Belege haben den Status "Freigegeben" und müssen geöffnet werden, bevor sie geändert werden können.;
+                                 ENU=Reopen the document to change it after it has been approved. Approved documents have the Released status and must be opened before they can be changed.];
                       Image=ReOpen;
                       OnAction=VAR
                                  ReleaseSalesDoc@1001 : Codeunit 414;
@@ -307,9 +313,6 @@
                            ENU=Specifies the number of the sales document. The field can be filled automatically or manually and can be set up to be invisible.];
                 ApplicationArea=#All;
                 SourceExpr="No." }
-
-    { 5079200;2;Field     ;
-                SourceExpr="Prices Including VAT" }
 
     { 4   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Nummer des Debitors an, der die Produkte erhält und standardmäßig fakturiert wird. Wenn Sie dieses Feld ausfüllen, werden die meisten anderen Felder auf dem Beleg aus der Debitorenkarte ausgefüllt.;
@@ -424,6 +427,12 @@
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr="Requested Delivery Date" }
 
+    { 12  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Summe der Beträge im Feld "Zeilenbetrag" in den Auftragszeilen an. Diese wird zum Berechnen des Rechnungsrabatts für den Auftrag verwendet.;
+                           ENU=Specifies the sum of amounts in the Line Amount field on the sales order lines. It is used to calculate the invoice discount of the sales order.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr=Amount }
+
     { 121 ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Dimensionswertcode an, der mit dem Verkaufskopf verknüpft ist.;
                            ENU=Specifies the dimension value code associated with the sales header.];
@@ -493,27 +502,6 @@
                 SourceExpr="Opportunity No.";
                 Visible=FALSE }
 
-    { 5079206;2;Field     ;
-                SourceExpr="Order Quantity" }
-
-    { 12  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt die Summe der Beträge im Feld "Zeilenbetrag" in den Auftragszeilen an. Diese wird zum Berechnen des Rechnungsrabatts für den Auftrag verwendet.;
-                           ENU=Specifies the sum of amounts in the Line Amount field on the sales order lines. It is used to calculate the invoice discount of the sales order.];
-                ApplicationArea=#Basic,#Suite;
-                BlankZero=Yes;
-                SourceExpr=Amount }
-
-    { 5079204;2;Field     ;
-                BlankZero=Yes;
-                SourceExpr="Amount Including VAT" }
-
-    { 5079203;2;Field     ;
-                SourceExpr="Outstanding Order Quantity" }
-
-    { 5079202;2;Field     ;
-                BlankZero=Yes;
-                SourceExpr="Net Outstanding Order Amount" }
-
     { 1102601007;2;Field  ;
                 ToolTipML=[DEU=Gibt an, ob der Beleg offen ist, noch genehmigt werden muss, für die Vorauszahlung fakturiert oder zur Weiterbearbeitung freigegeben wurde.;
                            ENU=Specifies whether the document is open, waiting to be approved, has been invoiced for prepayment, or has been released to the next stage of processing.];
@@ -581,10 +569,6 @@
     END;
 
     BEGIN
-    {
-      Fashion
-      BEDAV SF 23.04.15 Felder ein/aus
-    }
     END.
   }
 }

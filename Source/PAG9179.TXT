@@ -2,23 +2,22 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=28.04.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW110.00.00.16585;
   }
   PROPERTIES
   {
+    Editable=No;
     CaptionML=[DEU=Anwendungsbereich;
                ENU=Application Area];
     InsertAllowed=No;
     DeleteAllowed=No;
+    ModifyAllowed=No;
     SourceTable=Table9179;
     PageType=List;
     SourceTableTemporary=Yes;
-    OnOpenPage=VAR
-                 PermissionManager@1000 : Codeunit 9002;
-               BEGIN
-                 CurrPage.EDITABLE := NOT PermissionManager.SoftwareAsAService;
+    OnOpenPage=BEGIN
                  ApplicationAreaSetup.GetApplicationAreaBuffer(Rec);
                END;
 

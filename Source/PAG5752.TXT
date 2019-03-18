@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=30.10.16;
+    Date=25.10.16;
     Time=12:00:00;
-    Version List=NAVW110.00,FN7.00;
+    Version List=NAVW110.00;
   }
   PROPERTIES
   {
@@ -94,16 +94,10 @@
                            ENU=Specifies the code of the location that you are transferring items from.];
                 SourceExpr="Transfer-from Code" }
 
-    { 5079200;2;Field     ;
-                SourceExpr="Transfer-from Name" }
-
     { 6   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Code des Lagerorts an, an den Sie Artikel umlagern.;
                            ENU=Specifies the code of the location that you are transferring items to.];
                 SourceExpr="Transfer-to Code" }
-
-    { 5079202;2;Field     ;
-                SourceExpr="Transfer-to Name" }
 
     { 8   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt das Buchungsdatum für diesen Beleg an.;

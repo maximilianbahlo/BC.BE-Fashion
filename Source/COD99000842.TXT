@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=30.06.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW110.00.00.17501;
   }
   PROPERTIES
   {
@@ -167,12 +167,6 @@
       NewServiceLine.CALCFIELDS("Reserved Qty. (Base)");
       ShowError := NewServiceLine."Reserved Qty. (Base)" <> 0;
 
-      IF (NewServiceLine."Needed by Date" = 0D) AND (OldServiceLine."Needed by Date" <> 0D) THEN
-        IF ShowError THEN
-          NewServiceLine.FIELDERROR("Needed by Date",Text002)
-        ELSE
-          HasError := TRUE;
-
       IF NewServiceLine.Type <> OldServiceLine.Type THEN
         IF ShowError THEN
           NewServiceLine.FIELDERROR(Type,Text003)
@@ -182,6 +176,12 @@
       IF NewServiceLine."No." <> OldServiceLine."No." THEN
         IF ShowError THEN
           NewServiceLine.FIELDERROR("No.",Text003)
+        ELSE
+          HasError := TRUE;
+
+      IF (NewServiceLine."Needed by Date" = 0D) AND (OldServiceLine."Needed by Date" <> 0D) THEN
+        IF ShowError THEN
+          NewServiceLine.FIELDERROR("Needed by Date",Text002)
         ELSE
           HasError := TRUE;
 

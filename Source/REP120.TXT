@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=23.02.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW110.00.00.15601;
   }
   PROPERTIES
   {
@@ -761,13 +761,15 @@
       OriginalAmtCptnLbl@4991 : TextConst 'DEU=Währungscode;ENU=Currency Code';
       TotalLCYCptnLbl@4055 : TextConst 'DEU=Gesamt (MW);ENU=Total (LCY)';
       CurrSpecificationCptnLbl@3382 : TextConst 'DEU=Währungsspezifikation;ENU=Currency Specification';
+      EnterDateFormulaErr@1026 : TextConst 'DEU=Geben Sie im Feld ''Periodenlänge'' eine Datumsformel ein.;ENU=Enter a date formula in the Period Length field.';
 
     LOCAL PROCEDURE CalcDates@5();
     VAR
       i@1000 : Integer;
       PeriodLength2@1001 : DateFormula;
     BEGIN
-      EVALUATE(PeriodLength2,STRSUBSTNO(Text032,PeriodLength));
+      IF NOT EVALUATE(PeriodLength2,STRSUBSTNO(Text032,PeriodLength)) THEN
+        ERROR(EnterDateFormulaErr);
       IF AgingBy = AgingBy::"Due Date" THEN BEGIN
         PeriodEndDate[1] := DMY2DATE(31,12,9999);
         PeriodStartDate[1] := EndingDate + 1;

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=17.02.17;
-    Time=15:59:12;
-    Version List=NAVW110.00,FN10.00,EDI,IC,PROV;
+    Date=04.08.17;
+    Time=12:00:00;
+    Version List=NAVW110.00.00.17972;
   }
   PROPERTIES
   {
@@ -27,9 +27,8 @@
       Text002@1005 : TextConst 'DEU=Dieses Dokument kann nur freigegeben werden, wenn der Genehmigungsprozess abgeschlossen ist.;ENU=This document can only be released when the approval process is complete.';
       Text003@1003 : TextConst 'DEU=Zum erneuten Öffnen dieses Dokuments muss der Genehmigungsprozess abgebrochen oder abgeschlossen werden.;ENU=The approval process must be cancelled or completed to reopen this document.';
       Text005@1006 : TextConst 'DEU=Für den Beleg vom Typ ''%1'' mit der Nummer %2 sind unbezahlte Vorauszahlungsrechnungen vorhanden.;ENU=There are unpaid prepayment invoices that are related to the document of type %1 with the number %2.';
+      UnpostedPrepaymentAmountsErr@1007 : TextConst '@@@="%1 - Document Type; %2 - Document No.";DEU=Für den Beleg vom Typ ''%1'' mit der Nummer %2 sind ungebuchte Vorauszahlungsbeträge vorhanden.;ENU=There are unposted prepayment amounts on the document of type %1 with the number %2.';
       PreviewMode@1009 : Boolean;
-      IsManualRelease_G@5079203 : Boolean;
-      IsCalledByICUpdate_G@5079200 : Boolean;
 
     LOCAL PROCEDURE Code@10() LinesWereModified : Boolean;
     VAR
@@ -40,15 +39,6 @@
       NotOnlyDropShipment@1002 : Boolean;
       PostingDate@1001 : Date;
       PrintPostedDocuments@1000 : Boolean;
-      SalesLine_LT@5079203 : Record 37;
-      ICSetup_LT@5079210 : Record 5232605;
-      ICPartner_LT@5079201 : Record 413;
-      ICPostingMgt_LC@5079200 : Codeunit 5232605;
-      DocCommissionLine_LT@5079206 : Record 5079336;
-      CommissionMgt_LC@5079204 : Codeunit 5079326;
-      DocAmt_L@5079207 : Decimal;
-      DocAmtinclVAT_L@5079202 : Decimal;
-      IsPrepayment_L@5079205 : Boolean;
     BEGIN
       WITH SalesHeader DO BEGIN
         IF Status = Status::Released THEN
@@ -66,62 +56,20 @@
 
         TESTFIELD("Sell-to Customer No.");
 
-        // Fashion...
-        // IC...
-        IF NOT IsCalledByICUpdate_G THEN
-          CheckICDoc_FN(SalesHeader);
-        // ...IC
-
-        CheckPriceExists_FN(SalesHeader);
-
-        CheckExistsNotExplodeCombiItems_FN(SalesHeader);  // Fashion BEDAV USC 27.07.15
-
-        IF ("Document Type" = "Document Type"::Order) THEN
-          TESTFIELD("Order Type (variable)");
-        SalesLine.SETCURRENTKEY("Document No.","Line No.","Document Type");
-
-        CheckReturnReason_FN(SalesHeader);
-        // ...Fashion
-
         SalesLine.SETRANGE("Document Type","Document Type");
         SalesLine.SETRANGE("Document No.","No.");
         SalesLine.SETFILTER(Type,'>0');
         SalesLine.SETFILTER(Quantity,'<>0');
-        // Fashion...
-        // statt:
-        // IF NOT SalesLine.FIND('-') THEN
-          // ERROR(Text001,"Document Type","No.");
-        IF SalesLine.ISEMPTY THEN BEGIN
-          Status := Status::Released;
-          MODIFY(TRUE);
-
-          // Fashion IC...
-          IF IsManualRelease_G AND ICSetup_LT.GET THEN
-            ICPostingMgt_LC.SendICSalesOrder(SalesHeader,FALSE);
-          // ...Fashion IC
-
-          EXIT;
-        END;
-        // ...Fashion
+        IF NOT SalesLine.FIND('-') THEN
+          ERROR(Text001,"Document Type","No.");
         InvtSetup.GET;
-        InvtSetup.TESTFIELD("Location Mandatory",TRUE);  // Fashion
         IF InvtSetup."Location Mandatory" THEN BEGIN
           SalesLine.SETRANGE(Type,SalesLine.Type::Item);
-          // Fashion...
-          // statt:
-          // IF SalesLine.FINDSET THEN
-            // REPEAT
-              // IF NOT SalesLine.IsServiceItem THEN
-                // SalesLine.TESTFIELD("Location Code");
-            // UNTIL SalesLine.NEXT = 0;
-          SalesLine.SETRANGE("Location Code",'');
-            IF SalesLine.FINDSET THEN
-              REPEAT
-                IF NOT SalesLine.IsServiceItem THEN
-                  SalesLine.TESTFIELD("Location Code");
-              UNTIL SalesLine.NEXT = 0;
-          SalesLine.SETRANGE("Location Code");
-          // ...Fashion
+          IF SalesLine.FINDSET THEN
+            REPEAT
+              IF NOT SalesLine.IsServiceItem THEN
+                SalesLine.TESTFIELD("Location Code");
+            UNTIL SalesLine.NEXT = 0;
           SalesLine.SETFILTER(Type,'>0');
         END;
         SalesLine.SETRANGE("Drop Shipment",FALSE);
@@ -143,13 +91,9 @@
         IF PrepaymentMgt.TestSalesPrepayment(SalesHeader) AND ("Document Type" = "Document Type"::Order) THEN BEGIN
           Status := Status::"Pending Prepayment";
           MODIFY(TRUE);
-          // Fashion BEDAV SF 16.03.16 bei Vorauszahlung Whs.Request erstellen u. Fashion-Erweiterungen ausführen...
-          // EXIT;
-          IsPrepayment_L := TRUE;
-          // ...Fashion BEDAV SF 16.03.16
+          EXIT;
         END;
-        IF NOT IsPrepayment_L THEN  // Fashion BEDAV SF 16.03.16 Bedingung
-          Status := Status::Released;
+        Status := Status::Released;
 
         SalesLine.SetSalesHeader(SalesHeader);
         SalesLine.CalcVATAmountLines(0,SalesHeader,SalesLine,TempVATAmountLine0);
@@ -161,96 +105,31 @@
         ReleaseATOs(SalesHeader);
         OnAfterReleaseATOs(SalesHeader,SalesLine);
 
-        // Fashion IC...
-        IF ("Document Type" IN ["Document Type"::Invoice,"Document Type"::"Credit Memo"]) AND
-           ("Sell-to IC Partner Code" <> '') THEN BEGIN
-          ICPostingMgt_LC.GetICPartner("Sell-to IC Partner Code",ICPartner_LT);
-          "IC Source Company" := ICPartner_LT."Inbox Details";
-          IsCalledByICUpdate_G := TRUE;
-        END;
-
-        SetIsCalledByICUpdate_FN(IsCalledByICUpdate_G);
-        // ...Fashion IC
         MODIFY(TRUE);
 
         IF NotOnlyDropShipment THEN
           IF "Document Type" IN ["Document Type"::Order,"Document Type"::"Return Order"] THEN
             WhseSalesRelease.Release(SalesHeader);
 
-        // Fashion...
-        SalesLine_LT.RESET;
-        SalesLine_LT.SETCURRENTKEY("Document No.","Line No.","Document Type");
-        SalesLine_LT.SETRANGE("Document Type","Document Type");
-        SalesLine_LT.SETRANGE("Document No.","No.");
-        SalesLine_LT.MODIFYALL(Status,Status);
-        LinesWereModified := TRUE;            // Fashion BEDAV DAN 18.10.16
-
-        // Fashion PROV ...
-        CLEAR(CommissionMgt_LC);
-        CommissionMgt_LC.CalculateSalesCommissionLines(SalesHeader);
-        // ... Fashion PROV
-
-        IF "Document Type" = "Document Type"::Order THEN
-          UpdateWhseShipment_FN(SalesHeader);
-
-        SendEdiOUTDocuments_FN(SalesHeader);  // BEDAV BL 18.03.2016
-
-        // Fashion IC...
-        IF IsManualRelease_G AND ICSetup_LT.GET THEN
-          ICPostingMgt_LC.SendICSalesOrder(SalesHeader,FALSE);
-        CheckItemChargeForIC(SalesHeader,TRUE); // BEDAV THK 17.02.17
-        // ...Fashion IC
-        // ...Fashion
         OnAfterReleaseSalesDoc(SalesHeader,PreviewMode);
       END;
     END;
 
     PROCEDURE Reopen@1(VAR SalesHeader@1000 : Record 36);
-    VAR
-      SalesLine_LT@5079202 : Record 37;
-      ICPostingMgt_LC@5079200 : Codeunit 5232605;
-      CommissionMgt_LC@5079203 : Codeunit 5079326;
     BEGIN
       OnBeforeReopenSalesDoc(SalesHeader);
 
       WITH SalesHeader DO BEGIN
         IF Status = Status::Open THEN
           EXIT;
-
-        // Fashion IC...
-        IF NOT IsCalledByICUpdate_G THEN
-          ICPostingMgt_LC.CheckBeforeSalesHeaderReopen(SalesHeader);
-        // ...Fashion IC
-
         Status := Status::Open;
 
         IF "Document Type" <> "Document Type"::Order THEN
           ReopenATOs(SalesHeader);
 
-        // Fashion IC...
-        IF ("Document Type" IN ["Document Type"::Invoice,"Document Type"::"Credit Memo"]) AND
-           ("Sell-to IC Partner Code" <> '') THEN
-          "IC Source Company" := '';
-
-        SetIsCalledByICUpdate_FN(IsCalledByICUpdate_G);
-        // ...Fashion IC
-
         MODIFY(TRUE);
         IF "Document Type" IN ["Document Type"::Order,"Document Type"::"Return Order"] THEN
           WhseSalesRelease.Reopen(SalesHeader);
-
-        // Fashion...
-        SalesLine_LT.RESET;
-        SalesLine_LT.SETCURRENTKEY("Document No.","Line No.","Document Type");
-        SalesLine_LT.SETRANGE("Document Type","Document Type");
-        SalesLine_LT.SETRANGE("Document No.","No.");
-        SalesLine_LT.MODIFYALL(Status,Status);
-
-        // PROV...
-        CLEAR(CommissionMgt_LC);
-        CommissionMgt_LC.ResetSalesCommissionLines(SalesHeader);
-        // ...PROV
-        // ...Fashion
       END;
 
       OnAfterReopenSalesDoc(SalesHeader);
@@ -259,8 +138,17 @@
     PROCEDURE PerformManualRelease@2(VAR SalesHeader@1002 : Record 36);
     VAR
       PrepaymentMgt@1001 : Codeunit 441;
+    BEGIN
+      IF PrepaymentMgt.TestSalesPrepayment(SalesHeader) THEN
+        ERROR(UnpostedPrepaymentAmountsErr,SalesHeader."Document Type",SalesHeader."No.");
+
+      PerformManualCheckAndRelease(SalesHeader);
+    END;
+
+    PROCEDURE PerformManualCheckAndRelease@13(VAR SalesHeader@1002 : Record 36);
+    VAR
+      PrepaymentMgt@1001 : Codeunit 441;
       ApprovalsMgmt@1000 : Codeunit 1535;
-      ReleaseSalesDocument_LC@5079200 : Codeunit 414;
     BEGIN
       WITH SalesHeader DO
         IF ("Document Type" = "Document Type"::Order) AND PrepaymentMgt.TestSalesPayment(SalesHeader) THEN BEGIN
@@ -274,11 +162,8 @@
 
       IF ApprovalsMgmt.IsSalesApprovalsWorkflowEnabled(SalesHeader) AND (SalesHeader.Status = SalesHeader.Status::Open) THEN
         ERROR(Text002);
-      // Fashion IC...
-      // statt: CODEUNIT.RUN(CODEUNIT::"Release Sales Document",SalesHeader);
-      ReleaseSalesDocument_LC.SetIsManualRelease_FN(TRUE);
-      ReleaseSalesDocument_LC.RUN(SalesHeader);
-      // ...Fashion IC
+
+      CODEUNIT.RUN(CODEUNIT::"Release Sales Document",SalesHeader);
     END;
 
     PROCEDURE PerformManualReopen@3(VAR SalesHeader@1002 : Record 36);
@@ -346,251 +231,12 @@
     BEGIN
     END;
 
-    PROCEDURE "###Fashion###"@5079201();
-    BEGIN
-    END;
-
-    PROCEDURE UpdateWhseShipment_FN@5079206(SalesHeader_PT@5079202 : Record 36);
-    VAR
-      SalesLine_LT@5079201 : Record 37;
-      WhseShpmtLine_LT@5079200 : Record 7321;
-    BEGIN
-      // Fashion...
-      WhseShpmtLine_LT.RESET;
-      WhseShpmtLine_LT.SETCURRENTKEY("Source No.","Source Line No.","Source Subtype","Source Type");
-      WhseShpmtLine_LT.SETRANGE("Source Type",DATABASE::"Sales Line");
-      WhseShpmtLine_LT.SETRANGE("Source Subtype",SalesHeader_PT."Document Type");
-      WhseShpmtLine_LT.SETRANGE("Source No.",SalesHeader_PT."No.");
-      IF WhseShpmtLine_LT.FINDSET(TRUE,FALSE) THEN BEGIN
-        REPEAT
-          SalesLine_LT.GET(WhseShpmtLine_LT."Source Subtype",WhseShpmtLine_LT."Source No.",WhseShpmtLine_LT."Source Line No.");
-          WhseShpmtLine_LT.FillWhseShpmtLineFields_FN(WhseShpmtLine_LT,SalesLine_LT);
-          WhseShpmtLine_LT.MODIFY;
-        UNTIL WhseShpmtLine_LT.NEXT = 0;
-      END;
-      // ...Fashion
-    END;
-
-    PROCEDURE CheckPriceExists_FN@5079205(SalesHeader_PT@5079200 : Record 36);
-    VAR
-      SalesLine_LT@5079201 : Record 37;
-      Text001_L@5079202 : TextConst 'DEU=Kein VK Preis für Belegnr. %1 Zeilennr. %2!;ENU=No sales price for document %1 line %2.';
-    BEGIN
-      // Fashion...
-      IF SalesHeader_PT."Created from Commission" THEN
-        EXIT;
-
-      SalesLine_LT.RESET;
-      SalesLine_LT.SETCURRENTKEY("Document No.","Line No.","Document Type");
-      SalesLine_LT.SETRANGE("Document Type",SalesHeader_PT."Document Type");
-      SalesLine_LT.SETRANGE("Document No.",SalesHeader_PT."No.");
-      SalesLine_LT.SETFILTER(Type,'<>%1',SalesLine_LT.Type::" ");
-      SalesLine_LT.SETFILTER("No.",'<>%1','');
-      SalesLine_LT.SETFILTER(Quantity,'<>%1',0);
-      SalesLine_LT.SETFILTER("Unit Price",'=%1',0);
-      IF NOT SalesLine_LT.ISEMPTY THEN BEGIN
-        SalesLine_LT.FINDFIRST;
-        ERROR(Text001_L,SalesLine_LT."Document No.",SalesLine_LT."Line No.");
-      END;
-      // ...Fashion
-    END;
-
-    PROCEDURE CheckReturnReason_FN@5079200(SalesHeader_PT@5079201 : Record 36);
-    VAR
-      SalesLine_LT@5079202 : Record 37;
-      Text001_L@5079203 : TextConst 'DEU=Es existieren noch Artikelzeilen ohne Reklamationsgrund.;ENU=Lines are existing without return reason code.';
-    BEGIN
-      // Fashion..
-      IF NOT (SalesHeader_PT."Document Type" IN [SalesHeader_PT."Document Type"::"Return Order",
-                                                 SalesHeader_PT."Document Type"::"Credit Memo"])
-      THEN
-        EXIT;
-
-      SalesLine_LT.RESET;
-      SalesLine_LT.SETCURRENTKEY("Document Type","Document No.",Type,"No.");
-      SalesLine_LT.SETRANGE("Document Type",SalesHeader_PT."Document Type");
-      SalesLine_LT.SETRANGE("Document No.",SalesHeader_PT."No.");
-      SalesLine_LT.SETRANGE(Type,SalesLine_LT.Type::Item);
-      SalesLine_LT.SETFILTER("No.",'<>%1','');
-      SalesLine_LT.SETFILTER("Return Reason Code",'=%1','');
-      IF NOT SalesLine_LT.ISEMPTY THEN
-        ERROR(Text001_L);
-      // .. Fashion
-    END;
-
-    PROCEDURE SetIsCalledByICUpdate_FN@5079204(IsCalledByICUpdate_P@5079200 : Boolean);
-    BEGIN
-      // Fashion IC
-      IsCalledByICUpdate_G := IsCalledByICUpdate_P;
-    END;
-
-    PROCEDURE CheckICDoc_FN@5079203(SalesHeader_PT@5079201 : Record 36);
-    VAR
-      SalesLine_LT@5079205 : Record 37;
-      SalesHeaderInvoice_LT@5079204 : Record 36;
-      SalesHeaderCrMemo_LT@5079203 : Record 36;
-      SalesHeaderOrder_LT@5079202 : Record 36;
-      ICSetup_LT@5079200 : Record 5232605;
-      Text001_L@5079207 : TextConst 'DEU=Es können nur gelieferte Artikel und nicht gelieferte Sachkonten Intercompany fakturiert werden.;ENU=Only shipped Items and not shipped G/L Accounts can be invoiced intercompany.';
-      Text002_L@5079206 : TextConst 'DEU=Es können nur die Belegarten %1, %2 oder %3 Intercompany übertragen werden.;ENU=Only Document Types %1, %2 or %3 can be transfered intercompany.';
-    BEGIN
-      // Fashion IC...
-      IF SalesHeader_PT."Sell-to IC Partner Code" = '' THEN
-        EXIT;
-
-      IF NOT (SalesHeader_PT."Document Type" IN [SalesHeader_PT."Document Type"::Invoice,
-         SalesHeader_PT."Document Type"::"Credit Memo",SalesHeader_PT."Document Type"::Order]) THEN BEGIN
-        SalesHeaderInvoice_LT."Document Type" := SalesHeaderInvoice_LT."Document Type"::Invoice;
-        SalesHeaderCrMemo_LT."Document Type" := SalesHeaderCrMemo_LT."Document Type"::"Credit Memo";
-        SalesHeaderOrder_LT."Document Type" := SalesHeaderOrder_LT."Document Type"::Order;
-        ERROR(Text002_L,SalesHeaderInvoice_LT."Document Type",SalesHeaderCrMemo_LT."Document Type",SalesHeaderOrder_LT."Document Type");
-      END;
-
-      SalesLine_LT.RESET;
-      SalesLine_LT.SETCURRENTKEY("Document No.","Line No.","Document Type");
-      SalesLine_LT.SETRANGE("Document Type",SalesHeader_PT."Document Type");
-      SalesLine_LT.SETRANGE("Document No.",SalesHeader_PT."No.");
-      // BEDAV THK 17.02.17...
-      SalesLine_LT.SETFILTER(Type,'%1|%2',SalesLine_LT.Type::Resource,SalesLine_LT.Type::"Fixed Asset");
-      //statt:
-      //SalesLine_LT.SETFILTER(Type,'%1|%2|%3',SalesLine_LT.Type::Resource,SalesLine_LT.Type::"Fixed Asset",
-      //  SalesLine_LT.Type::"Charge (Item)");
-      // ...BEDAV THK 17.02.17
-      IF NOT SalesLine_LT.ISEMPTY THEN
-        ERROR(Text001_L);
-
-      CASE SalesHeader_PT."Document Type" OF
-        SalesHeader_PT."Document Type"::Invoice : BEGIN
-
-          ICSetup_LT.GET;
-          IF NOT ICSetup_LT."Allow SalesInv no prev. Shipm." THEN BEGIN
-            SalesLine_LT.SETRANGE(Type,SalesLine_LT.Type::Item);
-            SalesLine_LT.SETRANGE("Shipment No.",'');
-            IF NOT SalesLine_LT.ISEMPTY THEN
-              ERROR(Text001_L);
-          END;
-
-          SalesLine_LT.SETRANGE(Type,SalesLine_LT.Type::"G/L Account");
-          SalesLine_LT.SETFILTER("Shipment No.",'<>%1','');
-          IF NOT SalesLine_LT.ISEMPTY THEN
-            ERROR(Text001_L);
-        END;
-        SalesHeader_PT."Document Type"::"Credit Memo" : BEGIN
-
-          ICSetup_LT.GET;
-          IF NOT ICSetup_LT."Allow SalesCM no prev. RetRec" THEN BEGIN
-            SalesLine_LT.SETRANGE(Type,SalesLine_LT.Type::Item);
-            SalesLine_LT.SETRANGE("Return Receipt No.",'');
-            IF NOT SalesLine_LT.ISEMPTY THEN
-              ERROR(Text001_L);
-          END;
-
-          SalesLine_LT.SETRANGE(Type,SalesLine_LT.Type::"G/L Account");
-          SalesLine_LT.SETFILTER("Return Receipt No.",'<>%1','');
-          IF NOT SalesLine_LT.ISEMPTY THEN
-            ERROR(Text001_L);
-        END;
-      END;
-      // ...Fashion IC
-    END;
-
-    PROCEDURE SetIsManualRelease_FN@5079202(IsManualRelease_P@5079200 : Boolean);
-    BEGIN
-      // Fashion IC
-      IsManualRelease_G := IsManualRelease_P;
-    END;
-
-    PROCEDURE CheckExistsNotExplodeCombiItems_FN@5079207(VAR SalesHeader_PT@5079200 : Record 36);
-    VAR
-      SalesLine_LT@5079201 : Record 37;
-      BOMComponent_LT@5079202 : Record 90;
-      Text001_L@5079203 : TextConst 'DEU=Es existieren noch nicht aufgelöste Kombi Artikel (%1) in Auftragszeile (%2).;ENU=There are not explode combination Items %1 in  Sales Order Line (%2).';
-      SalesExplodeBOM_LC@5079204 : Codeunit 63;
-    BEGIN
-      // Fashion BEDAV USC 27.07.15...
-      SalesLine_LT.RESET;
-      SalesLine_LT.SETRANGE("Document Type",SalesHeader_PT."Document Type");
-      SalesLine_LT.SETRANGE("Document No.",SalesHeader_PT."No.");
-      SalesLine_LT.SETRANGE(Type,SalesLine_LT.Type :: Item);
-      IF SalesLine_LT.FINDSET THEN BEGIN
-        REPEAT
-          BOMComponent_LT.RESET;
-          BOMComponent_LT.SETRANGE("Parent Item No.",SalesLine_LT."No.");
-          BOMComponent_LT.SETRANGE("Parent Variant Code",SalesLine_LT."Variant Code");
-          IF NOT BOMComponent_LT.ISEMPTY THEN BEGIN
-            ERROR(Text001_L,SalesLine_LT."No.",SalesLine_LT."Line No.");
-          END;
-        UNTIL SalesLine_LT.NEXT = 0;
-      END;
-
-      SalesHeader_PT.GET(SalesHeader_PT."Document Type",SalesHeader_PT."No.");
-      // ...Fashion BEDAV USC 27.07.15
-    END;
-
-    LOCAL PROCEDURE SendEdiOUTDocuments_FN@5079208(SalesHeader_LT@5079202 : Record 36);
-    VAR
-      EDIExportHandler_LT@5079201 : Record 5407710;
-      EDIExportMgt_LC@5079200 : Codeunit 5407707;
-    BEGIN
-      // Fashion...
-      // BEDAV BL 18.03.2016
-      // OUT PRICAT
-      EDIExportMgt_LC.CreateEdiExportHandlerEntry(DATABASE::"Sales Header",
-                                                  SalesHeader_LT."Document Type",
-                                                  SalesHeader_LT."No.",
-                                                  EDIExportHandler_LT."EDI Document Type"::"OUT PRICAT",
-                                                  EDIExportHandler_LT,
-                                                  EDIExportHandler_LT.Status::Create,
-                                                  FALSE,
-                                                  0);
-
-      // OUT ORDRSP
-      EDIExportMgt_LC.CreateEdiExportHandlerEntry(DATABASE::"Sales Header",
-                                                  SalesHeader_LT."Document Type",
-                                                  SalesHeader_LT."No.",
-                                                  EDIExportHandler_LT."EDI Document Type"::"OUT ORDRSP",
-                                                  EDIExportHandler_LT,
-                                                  EDIExportHandler_LT.Status::Create,
-                                                  FALSE,
-                                                  1);
-      // ...Fashion
-    END;
-
     [Integration]
     LOCAL PROCEDURE OnAfterReleaseATOs@12(VAR SalesHeader@1000 : Record 36;VAR SalesLine@1001 : Record 37);
     BEGIN
     END;
 
-    PROCEDURE CheckItemChargeForIC@5079214(SalesHeader_PT@5079200 : Record 36;Release_P@5079202 : Boolean);
-    VAR
-      ICInboxOutboxMgt_LC@5079201 : Codeunit 427;
     BEGIN
-      // BEDAV THK 17.02.17
-      IF NOT (SalesHeader_PT."Document Type" IN [SalesHeader_PT."Document Type"::Invoice,SalesHeader_PT."Document Type"::"Credit Memo"]) THEN
-        EXIT;
-
-      IF SalesHeader_PT."Sell-to IC Partner Code" = '' THEN
-        EXIT;
-
-      CLEAR(ICInboxOutboxMgt_LC);
-      IF Release_P THEN
-        ICInboxOutboxMgt_LC.CreateICInboxOutboxItemChargeAss(1,SalesHeader_PT."Document Type",SalesHeader_PT."No.",0)
-      ELSE
-        ICInboxOutboxMgt_LC.DeleteICItemChargeAssignment(1,SalesHeader_PT."Document Type",SalesHeader_PT."No.",0);
-    END;
-
-    BEGIN
-    {
-      Fashion EDI,IC, PROV
-
-      BEDAV LT 30.04.15 TestPrepayment Key
-      BEDAV USC 27.07.15 neue Funktion CheckExistsNotExplodeCombiItems_FN (aus BrandsFashion ⁿbernommen=
-      BEDAV SF 15.03.16 Vorauszahlung
-      BEDAV SF 16.03.16 Exit auskommentiert bei Vorauszahlung ausstehende (Whse. Request, Provision, IC Belege fehlen ansonsten)
-      BEDAV BL 18.03.2016 SendEdiOOUTPRICAT_FN eingefügt
-      BEDAV DAN 18.10.16 Rückgabewert LinesWereModified in Funktion Code füllen
-      BEDAV THK 17.02.17 #866: Zu-/Abschläge via IC
-    }
     END.
   }
 }

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=04.08.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW110.00.00.17972;
   }
   PROPERTIES
   {
@@ -529,23 +529,23 @@
 
               IF NOT ShowInAddCurr THEN
                 Line2 :=
-                  FORMAT(CalculatePeriodStart(NORMALDATE("Posting Date"),-1)) + Tab +
-                  FORMAT(CalculatePeriodStart(NORMALDATE("Posting Date"),0)) + Tab +
-                  FORMAT(CalculatePeriodStart(NORMALDATE("Posting Date"),1)) + Tab +
-                  FORMAT(CalculatePeriodStart(NORMALDATE("Posting Date"),2)) + Tab +
-                  FORMAT(CalculatePeriodStart(NORMALDATE("Posting Date"),3)) + Tab +
-                  FORMAT(CalculatePeriodStart(NORMALDATE("Posting Date"),4)) + Tab +
+                  FORMAT(CalculatePeriodStart(NORMALDATE("Posting Date"),-1),0,9) + Tab +
+                  FORMAT(CalculatePeriodStart(NORMALDATE("Posting Date"),0),0,9) + Tab +
+                  FORMAT(CalculatePeriodStart(NORMALDATE("Posting Date"),1),0,9) + Tab +
+                  FORMAT(CalculatePeriodStart(NORMALDATE("Posting Date"),2),0,9) + Tab +
+                  FORMAT(CalculatePeriodStart(NORMALDATE("Posting Date"),3),0,9) + Tab +
+                  FORMAT(CalculatePeriodStart(NORMALDATE("Posting Date"),4),0,9) + Tab +
                   FORMAT(Amount * SignValue,0,'<Standard Format,1>') + Tab +
                   FORMAT("Debit Amount" * SignValue,0,'<Standard Format,1>') + Tab +
                   FORMAT("Credit Amount" * SignValue,0,'<Standard Format,1>')
               ELSE
                 Line2 :=
-                  FORMAT(CalculatePeriodStart(NORMALDATE("Posting Date"),-1)) + Tab +
-                  FORMAT(CalculatePeriodStart(NORMALDATE("Posting Date"),0)) + Tab +
-                  FORMAT(CalculatePeriodStart(NORMALDATE("Posting Date"),1)) + Tab +
-                  FORMAT(CalculatePeriodStart(NORMALDATE("Posting Date"),2)) + Tab +
-                  FORMAT(CalculatePeriodStart(NORMALDATE("Posting Date"),3)) + Tab +
-                  FORMAT(CalculatePeriodStart(NORMALDATE("Posting Date"),4)) + Tab +
+                  FORMAT(CalculatePeriodStart(NORMALDATE("Posting Date"),-1),0,9) + Tab +
+                  FORMAT(CalculatePeriodStart(NORMALDATE("Posting Date"),0),0,9) + Tab +
+                  FORMAT(CalculatePeriodStart(NORMALDATE("Posting Date"),1),0,9) + Tab +
+                  FORMAT(CalculatePeriodStart(NORMALDATE("Posting Date"),2),0,9) + Tab +
+                  FORMAT(CalculatePeriodStart(NORMALDATE("Posting Date"),3),0,9) + Tab +
+                  FORMAT(CalculatePeriodStart(NORMALDATE("Posting Date"),4),0,9) + Tab +
                   FORMAT("Add.-Curr. Amount" * SignValue,0,'<Standard Format,1>') + Tab +
                   FORMAT("Add.-Curr. Debit Amount" * SignValue,0,'<Standard Format,1>') + Tab +
                   FORMAT("Add.-Curr. Credit Amount" * SignValue,0,'<Standard Format,1>');
@@ -600,12 +600,12 @@
 
               IF NOT ShowInAddCurr THEN BEGIN
                 Line2 :=
-                  FORMAT(CalculatePeriodStart(NORMALDATE("Posting Date"),-1)) + Tab +
-                  FORMAT(CalculatePeriodStart(NORMALDATE("Posting Date"),0)) + Tab +
-                  FORMAT(CalculatePeriodStart(NORMALDATE("Posting Date"),1)) + Tab +
-                  FORMAT(CalculatePeriodStart(NORMALDATE("Posting Date"),2)) + Tab +
-                  FORMAT(CalculatePeriodStart(NORMALDATE("Posting Date"),3)) + Tab +
-                  FORMAT(CalculatePeriodStart(NORMALDATE("Posting Date"),4)) + Tab +
+                  FORMAT(CalculatePeriodStart(NORMALDATE("Posting Date"),-1),0,9) + Tab +
+                  FORMAT(CalculatePeriodStart(NORMALDATE("Posting Date"),0),0,9) + Tab +
+                  FORMAT(CalculatePeriodStart(NORMALDATE("Posting Date"),1),0,9) + Tab +
+                  FORMAT(CalculatePeriodStart(NORMALDATE("Posting Date"),2),0,9) + Tab +
+                  FORMAT(CalculatePeriodStart(NORMALDATE("Posting Date"),3),0,9) + Tab +
+                  FORMAT(CalculatePeriodStart(NORMALDATE("Posting Date"),4),0,9) + Tab +
                   Tab + Tab + Tab + FORMAT(Amount * SignValue);
               END ELSE BEGIN
                 IF AnalysisViewBudgetEntry.GETFILTER("Posting Date") = '' THEN
@@ -630,12 +630,12 @@
                           CurrExchDate,GLSetup."Additional Reporting Currency")) * SignValue,
                       GLSetup."Amount Rounding Precision");
                 Line2 :=
-                  FORMAT(CalculatePeriodStart(NORMALDATE("Posting Date"),-1)) + Tab +
-                  FORMAT(CalculatePeriodStart(NORMALDATE("Posting Date"),0)) + Tab +
-                  FORMAT(CalculatePeriodStart(NORMALDATE("Posting Date"),1)) + Tab +
-                  FORMAT(CalculatePeriodStart(NORMALDATE("Posting Date"),2)) + Tab +
-                  FORMAT(CalculatePeriodStart(NORMALDATE("Posting Date"),3)) + Tab +
-                  FORMAT(CalculatePeriodStart(NORMALDATE("Posting Date"),4)) + Tab +
+                  FORMAT(CalculatePeriodStart(NORMALDATE("Posting Date"),-1),0,9) + Tab +
+                  FORMAT(CalculatePeriodStart(NORMALDATE("Posting Date"),0),0,9) + Tab +
+                  FORMAT(CalculatePeriodStart(NORMALDATE("Posting Date"),1),0,9) + Tab +
+                  FORMAT(CalculatePeriodStart(NORMALDATE("Posting Date"),2),0,9) + Tab +
+                  FORMAT(CalculatePeriodStart(NORMALDATE("Posting Date"),3),0,9) + Tab +
+                  FORMAT(CalculatePeriodStart(NORMALDATE("Posting Date"),4),0,9) + Tab +
                   Tab + Tab + Tab + FORMAT(AddRepCurrAmount);
               END;
               TextFileStreamWriter.WriteLine(Line[1] + Line[2] + Line[3] + Line[4] + Line[5] + Line2);
@@ -697,9 +697,9 @@
       WHILE StartDate <= EndDate DO BEGIN
         NoOfRows := NoOfRows + 1;
         TextFileStreamWriter.WriteLine(
-          Line2 + Tab + FORMAT(StartDate) + Tab + FORMAT(CalculatePeriodStart(StartDate,1)) + Tab +
-          FORMAT(CalculatePeriodStart(StartDate,2)) + Tab + FORMAT(CalculatePeriodStart(StartDate,3)) + Tab +
-          FORMAT(CalculatePeriodStart(StartDate,4)));
+          Line2 + Tab + FORMAT(StartDate,0,9) + Tab + FORMAT(CalculatePeriodStart(StartDate,1),0,9) + Tab +
+          FORMAT(CalculatePeriodStart(StartDate,2),0,9) + Tab + FORMAT(CalculatePeriodStart(StartDate,3),0,9) + Tab +
+          FORMAT(CalculatePeriodStart(StartDate,4),0,9));
         StartDate := CALCDATE('<1W>',StartDate);
       END;
 
@@ -879,7 +879,7 @@
       EXIT(Line)
     END;
 
-    LOCAL PROCEDURE FillOutBusUnit@11(BusUnitCode@1001 : Code[10];ShowName@1005 : Boolean) Line@1009 : Text[1024];
+    LOCAL PROCEDURE FillOutBusUnit@11(BusUnitCode@1001 : Code[20];ShowName@1005 : Boolean) Line@1009 : Text[1024];
     BEGIN
       IF BusUnitCode <> '' THEN BEGIN
         BusUnit.GET(BusUnitCode);

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=23.01.17;
+    Date=30.03.17;
     Time=12:00:00;
-    Version List=NAVW110.00.00.15052;
+    Version List=NAVW110.00.00.16177;
   }
   PROPERTIES
   {
@@ -162,8 +162,10 @@
                 ApplicationArea=#Suite;
                 SourceExpr=SalesInfoPaneMgt.CalcNoOfSubstitutions(Rec);
                 OnDrillDown=BEGIN
+                              CurrPage.SAVERECORD;
                               ShowItemSub;
-                              CurrPage.UPDATE;
+                              CurrPage.UPDATE(TRUE);
+                              AutoReserve;
                             END;
                              }
 

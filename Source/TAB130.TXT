@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=28.01.17;
+    Date=30.06.17;
     Time=12:00:00;
-    Version List=NAVW110.00.00.15140;
+    Version List=NAVW110.00.00.17501;
   }
   PROPERTIES
   {
@@ -183,6 +183,8 @@
                                                    OptionCaptionML=[DEU=" ,Fehler,Warnung";
                                                                     ENU=" ,Error,Warning"];
                                                    OptionString=[ ,Error,Warning] }
+    { 42  ;   ;Vendor Id           ;GUID          ;CaptionML=[DEU=Kreditoren-ID;
+                                                              ENU=Vendor Id] }
     { 50  ;   ;Currency Code       ;Code10        ;OnValidate=VAR
                                                                 GeneralLedgerSetup@1000 : Record 98;
                                                                 Currency@1001 : Record 4;

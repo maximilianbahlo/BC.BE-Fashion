@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=23.01.17;
+    Date=04.08.17;
     Time=12:00:00;
-    Version List=NAVW110.00.00.15052;
+    Version List=NAVW110.00.00.17972;
   }
   PROPERTIES
   {
@@ -15,8 +15,7 @@
     OnAfterGetRecord=BEGIN
                        ApprovalCommentLine.SETRANGE("Table ID","Table ID");
                        ApprovalCommentLine.SETRANGE("Record ID to Approve","Record ID to Approve");
-                       ApprovalCommentLine.SETRANGE("Workflow Step Instance ID","Workflow Step Instance ID");
-                       IF ApprovalCommentLine.FINDFIRST THEN;
+                       IF ApprovalCommentLine.FINDLAST THEN;
                      END;
 
   }
@@ -45,8 +44,12 @@
                            ENU=Specifies a comment that applies to the approval entry.];
                 ApplicationArea=#Suite;
                 SourceExpr=ApprovalCommentLine.Comment;
-                OnDrillDown=BEGIN
-                              PAGE.RUNMODAL(PAGE::"Approval Comments",ApprovalCommentLine);
+                OnDrillDown=VAR
+                              ApprovalComments@1000 : Page 660;
+                            BEGIN
+                              ApprovalComments.SETTABLEVIEW(ApprovalCommentLine);
+                              ApprovalComments.SetWorkflowStepInstanceID(ApprovalCommentLine."Workflow Step Instance ID");
+                              ApprovalComments.RUNMODAL;
                               CurrPage.UPDATE;
                             END;
                              }

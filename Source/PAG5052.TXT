@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=30.10.16;
+    Date=30.03.17;
     Time=12:00:00;
-    Version List=NAVW110.00,FN7.02;
+    Version List=NAVW110.00.00.16177;
   }
   PROPERTIES
   {
@@ -598,17 +598,19 @@
       { 1900000005;0 ;ActionContainer;
                       ActionContainerType=NewDocumentItems }
       { 1900900305;1 ;Action    ;
+                      Name=NewSalesQuote;
                       CaptionML=[DEU=Neues Verkaufsangebot;
                                  ENU=New Sales Quote];
                       ToolTipML=[DEU=Erstellen Sie ein neues Verkaufsangebot.;
                                  ENU=Create a new sales quote.];
                       ApplicationArea=#Basic,#Suite;
-                      RunObject=Page 41;
-                      RunPageLink=Sell-to Contact No.=FIELD(No.);
                       Promoted=Yes;
                       Image=NewSalesQuote;
                       PromotedCategory=New;
-                      RunPageMode=Create }
+                      OnAction=BEGIN
+                                 CreateSalesQuoteFromContact;
+                               END;
+                                }
       { 1900000006;0 ;ActionContainer;
                       ActionContainerType=Reports }
       { 1904205506;1 ;Action    ;
@@ -672,10 +674,8 @@
                 ToolTipML=[DEU=Gibt die PLZ für den Kontakt an.;
                            ENU=Specifies the post code for the contact.];
                 ApplicationArea=#Basic,#Suite;
-                SourceExpr="Post Code" }
-
-    { 5079200;2;Field     ;
-                SourceExpr=City }
+                SourceExpr="Post Code";
+                Visible=FALSE }
 
     { 8   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Länder-/Regionscode für den Kontakt an.;

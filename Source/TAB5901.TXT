@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.02.17;
+    Date=24.08.17;
     Time=12:00:00;
-    Version List=NAVW110.00.00.14199,FN6.02;
+    Version List=NAVW110.00.00.18197;
   }
   PROPERTIES
   {
@@ -986,13 +986,8 @@
     { 29  ;   ;Vendor No.          ;Code20        ;TableRelation=Vendor;
                                                    CaptionML=[DEU=Kreditorennr.;
                                                               ENU=Vendor No.] }
-    { 30  ;   ;Vendor Item No.     ;Text35        ;OnValidate=BEGIN
-                                                                "Vendor Item No." := UPPERCASE("Vendor Item No.");   // Fashion
-                                                              END;
-
-                                                   CaptionML=[DEU=Kred.-Artikelnr.;
-                                                              ENU=Vendor Item No.];
-                                                   Description=FN Text20 -> Text35 }
+    { 30  ;   ;Vendor Item No.     ;Text20        ;CaptionML=[DEU=Kred.-Artikelnr.;
+                                                              ENU=Vendor Item No.] }
     { 31  ;   ;Fault Reason Code   ;Code10        ;TableRelation="Fault Reason Code";
                                                    OnValidate=VAR
                                                                 FaultReasonCode@1000 : Record 5917;
@@ -1268,7 +1263,8 @@
                                                    TableRelation="Resource Group";
                                                    CaptionML=[DEU=Ressourcengruppenfilter;
                                                               ENU=Resource Group Filter] }
-    { 100 ;   ;Shortcut Dimension 1 Code;Code20   ;TableRelation="Dimension Value".Code WHERE (Global Dimension No.=CONST(1));
+    { 100 ;   ;Shortcut Dimension 1 Code;Code20   ;TableRelation="Dimension Value".Code WHERE (Global Dimension No.=CONST(1),
+                                                                                               Blocked=CONST(No));
                                                    OnValidate=BEGIN
                                                                 ValidateShortcutDimCode(1,"Shortcut Dimension 1 Code");
                                                               END;
@@ -1276,7 +1272,8 @@
                                                    CaptionML=[DEU=Shortcutdimensionscode 1;
                                                               ENU=Shortcut Dimension 1 Code];
                                                    CaptionClass='1,2,1' }
-    { 101 ;   ;Shortcut Dimension 2 Code;Code20   ;TableRelation="Dimension Value".Code WHERE (Global Dimension No.=CONST(2));
+    { 101 ;   ;Shortcut Dimension 2 Code;Code20   ;TableRelation="Dimension Value".Code WHERE (Global Dimension No.=CONST(2),
+                                                                                               Blocked=CONST(No));
                                                    OnValidate=BEGIN
                                                                 ValidateShortcutDimCode(2,"Shortcut Dimension 2 Code");
                                                               END;
@@ -1290,6 +1287,10 @@
                                                                     ENU=Open,Released to Ship];
                                                    OptionString=Open,Released to Ship }
     { 480 ;   ;Dimension Set ID    ;Integer       ;TableRelation="Dimension Set Entry";
+                                                   OnValidate=BEGIN
+                                                                DimMgt.UpdateGlobalDimFromDimSetID("Dimension Set ID","Shortcut Dimension 1 Code","Shortcut Dimension 2 Code");
+                                                              END;
+
                                                    OnLookup=BEGIN
                                                               ShowDimensions;
                                                             END;

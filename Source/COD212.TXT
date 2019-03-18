@@ -118,15 +118,6 @@
         ResLedgEntry."Source Type" := "Source Type";
         ResLedgEntry."Source No." := "Source No.";
         ResLedgEntry."Qty. per Unit of Measure" := "Qty. per Unit of Measure";
-
-        // Fashion...
-        ResLedgEntry."Location Code" := "Location Code";
-        ResLedgEntry."Total Price Gross" := "Total Price Gross";
-        ResLedgEntry."Salespers./Purch. Code" := "Salespers./Purch. Code";
-        ResLedgEntry."Sale Time" := "Sale Time";
-        ResLedgEntry."Cash Register No." := "Cash Register No.";
-        // ...Fashion
-
         GetGLSetup;
 
         WITH ResLedgEntry DO BEGIN
@@ -136,7 +127,6 @@
             Quantity := -Quantity;
             "Total Cost" := -"Total Cost";
             "Total Price" := -"Total Price";
-            "Total Price Gross" := -"Total Price Gross";  // Fashion USC 03.02.14
           END;
           "Direct Unit Cost" := ROUND("Direct Unit Cost",GLSetup."Unit-Amount Rounding Precision");
           "User ID" := USERID;

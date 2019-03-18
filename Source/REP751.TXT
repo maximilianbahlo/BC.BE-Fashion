@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=23.02.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW110.00.00.15601;
   }
   PROPERTIES
   {
@@ -146,7 +146,7 @@
         StdItemJnl.INSERT(TRUE);
 
       NextLineNo := 10000;
-      IF ItemJnlLine.FIND('-') THEN
+      IF ItemJnlLine.FINDSET THEN
         REPEAT
           StdItemJnlLine."Line No." := NextLineNo;
           NextLineNo := NextLineNo + 10000;
@@ -160,10 +160,8 @@
             StdItemJnlLine."Unit Cost" := 0;
             StdItemJnlLine."Indirect Cost %" := 0;
           END;
-          IF NOT SaveQuantity THEN BEGIN
-            StdItemJnlLine.Quantity := 0;
-            StdItemJnlLine.Amount := 0;
-          END;
+          IF NOT SaveQuantity THEN
+            StdItemJnlLine.VALIDATE(Quantity,0);
           StdItemJnlLine.INSERT(TRUE);
         UNTIL ItemJnlLine.NEXT = 0;
 

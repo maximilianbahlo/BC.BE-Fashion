@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=30.06.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW110.00.00.17501;
   }
   PROPERTIES
   {
@@ -139,6 +139,9 @@
     END;
 
     PROCEDURE SalesHeaderShowWarning@3(SalesHeader@1000 : Record 36) : Boolean;
+    VAR
+      OldSalesHeader@1001 : Record 36;
+      AssignDeltaAmount@1002 : Boolean;
     BEGIN
       // Used when additional lines are inserted
       SalesSetup.GET;
@@ -161,7 +164,16 @@
                SalesHeader."Document Type"::"Return Order"])
       THEN
         NewOrderAmountLCY := NewOrderAmountLCY + SalesLineAmount(SalesHeader."Document Type",SalesHeader."No.");
-      DeltaAmount := NewOrderAmountLCY;
+      OldSalesHeader := SalesHeader;
+      IF OldSalesHeader.FIND THEN
+        // If "Bill-To Customer" is the same and Sales Header exists then do not consider amount in credit limit calculation since it's already included in "Outstanding Amount"
+        // If "Bill-To Customer" was changed the consider amount in credit limit calculation since changes was not yet commited and not included in "Outstanding Amount"
+        AssignDeltaAmount := OldSalesHeader."Bill-to Customer No." <> SalesHeader."Bill-to Customer No."
+      ELSE
+        // If Sales Header is not inserted yet then consider the amount in credit limit calculation
+        AssignDeltaAmount := TRUE;
+      IF AssignDeltaAmount THEN
+        DeltaAmount := NewOrderAmountLCY;
       EXIT(ShowWarning(SalesHeader."Bill-to Customer No.",NewOrderAmountLCY,0,TRUE));
     END;
 
@@ -193,6 +205,8 @@
     PROCEDURE ServiceHeaderShowWarning@8(ServHeader@1000 : Record 5900) : Boolean;
     VAR
       ServSetup@1002 : Record 5911;
+      OldServHeader@1001 : Record 5900;
+      AssignDeltaAmount@1003 : Boolean;
     BEGIN
       ServSetup.GET;
       SalesSetup.GET;
@@ -219,7 +233,13 @@
 
       IF ServHeader."Document Type" <> ServHeader."Document Type"::Order THEN
         NewOrderAmountLCY := NewOrderAmountLCY + ServLineAmount(ServHeader."Document Type",ServHeader."No.",ServLine);
-      DeltaAmount := NewOrderAmountLCY;
+      OldServHeader := ServHeader;
+      IF OldServHeader.FIND THEN
+        AssignDeltaAmount := OldServHeader."Bill-to Customer No." <> ServHeader."Bill-to Customer No."
+      ELSE
+        AssignDeltaAmount := TRUE;
+      IF AssignDeltaAmount THEN
+        DeltaAmount := NewOrderAmountLCY;
       EXIT(ShowWarning(ServHeader."Bill-to Customer No.",NewOrderAmountLCY,0,TRUE));
     END;
 

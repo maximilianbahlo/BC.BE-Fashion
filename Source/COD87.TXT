@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=23.01.17;
+    Date=24.08.17;
     Time=12:00:00;
-    Version List=NAVW110.00.00.15052;
+    Version List=NAVW110.00.00.18197;
   }
   PROPERTIES
   {
@@ -32,39 +32,11 @@
 
             CheckAvailability(Rec);
 
-            SalesOrderHeader := Rec;
-            SalesOrderHeader."Document Type" := SalesOrderHeader."Document Type"::Order;
-            IF NOT HideValidationDialog THEN
-              CreditLimitExceeded := CustCheckCreditLimit.SalesHeaderCheck(SalesOrderHeader);
-
-            SalesOrderHeader."No. Printed" := 0;
-            SalesOrderHeader.Status := SalesOrderHeader.Status::Open;
-            SalesOrderHeader."No." := '';
-
-            SalesOrderLine.LOCKTABLE;
-            SalesOrderHeader.INSERT(TRUE);
-
-            IF "Order Date" = 0D THEN
-              SalesOrderHeader."Order Date" := WORKDATE
-            ELSE
-              SalesOrderHeader."Order Date" := "Order Date";
-            IF "Posting Date" <> 0D THEN
-              SalesOrderHeader."Posting Date" := "Posting Date";
-
-            SalesOrderHeader.InitFromSalesHeader(Rec);
-            SalesOrderHeader."Outbound Whse. Handling Time" := "Outbound Whse. Handling Time";
-            SalesOrderHeader.Reserve := Reserve;
-
-            SalesOrderHeader."Prepayment %" := Cust."Prepayment %";
-            IF SalesOrderHeader."Posting Date" = 0D THEN
-              SalesOrderHeader."Posting Date" := WORKDATE;
-
-            SalesOrderHeader.MODIFY;
+            CreditLimitExceeded := CreateSalesHeader(Rec,Cust."Prepayment %");
 
             BlanketOrderSalesLine.RESET;
             BlanketOrderSalesLine.SETRANGE("Document Type","Document Type");
             BlanketOrderSalesLine.SETRANGE("Document No.","No.");
-
             IF BlanketOrderSalesLine.FINDSET THEN BEGIN
               TempSalesLine.DELETEALL;
               REPEAT
@@ -200,6 +172,41 @@
       QuantityOnOrders@1015 : Decimal;
       Text002@1002 : TextConst 'DEU=Es gibt nichts zu erstellen.;ENU=There is nothing to create.';
       Text003@1017 : TextConst 'DEU=Eine automatische Reservierung war nicht möglich.\Artikel manuell reservieren?;ENU=Full automatic reservation was not possible.\Reserve items manually?';
+
+    LOCAL PROCEDURE CreateSalesHeader@6(SalesHeader@1000 : Record 36;PrepmtPercent@1001 : Decimal) CreditLimitExceeded : Boolean;
+    BEGIN
+      WITH SalesHeader DO BEGIN
+        SalesOrderHeader := SalesHeader;
+        SalesOrderHeader."Document Type" := SalesOrderHeader."Document Type"::Order;
+        IF NOT HideValidationDialog THEN
+          CreditLimitExceeded := CustCheckCreditLimit.SalesHeaderCheck(SalesOrderHeader);
+
+        SalesOrderHeader."No. Printed" := 0;
+        SalesOrderHeader.Status := SalesOrderHeader.Status::Open;
+        SalesOrderHeader."No." := '';
+
+        SalesOrderLine.LOCKTABLE;
+        SalesOrderHeader.INSERT(TRUE);
+
+        IF "Order Date" = 0D THEN
+          SalesOrderHeader."Order Date" := WORKDATE
+        ELSE
+          SalesOrderHeader."Order Date" := "Order Date";
+        IF "Posting Date" <> 0D THEN
+          SalesOrderHeader."Posting Date" := "Posting Date";
+        IF SalesOrderHeader."Posting Date" = 0D THEN
+          SalesOrderHeader."Posting Date" := WORKDATE;
+
+        SalesOrderHeader.InitFromSalesHeader(SalesHeader);
+        SalesOrderHeader.VALIDATE("Posting Date");
+        SalesOrderHeader."Outbound Whse. Handling Time" := "Outbound Whse. Handling Time";
+        SalesOrderHeader.Reserve := Reserve;
+
+        SalesOrderHeader."Prepayment %" := PrepmtPercent;
+
+        SalesOrderHeader.MODIFY;
+      END;
+    END;
 
     LOCAL PROCEDURE ResetQuantityFields@1(VAR TempSalesLine@1000 : Record 37);
     BEGIN

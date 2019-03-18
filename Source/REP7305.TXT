@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.11.16;
+    Date=28.04.17;
     Time=12:00:00;
-    Version List=NAVW110.00.00.14199;
+    Version List=NAVW110.00.00.16585;
   }
   PROPERTIES
   {
@@ -773,6 +773,8 @@
           ItemTrackingMgt.SplitPostedWhseRcptLine(PostedWhseRcptLine,TempPostedWhseRcptLine);
       END;
       RemQtyToHandleBase := PostedWhseRcptLine."Qty. (Base)";
+
+      TempPostedWhseRcptLine.RESET;
       IF TempPostedWhseRcptLine.FIND('-') THEN
         REPEAT
           TempPostedWhseRcptLine2 := TempPostedWhseRcptLine;

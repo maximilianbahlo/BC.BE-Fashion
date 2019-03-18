@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.11.16;
+    Date=24.08.17;
     Time=12:00:00;
-    Version List=NAVW110.00,OPP10.00;
+    Version List=NAVW110.00.00.18197;
   }
   PROPERTIES
   {
@@ -13,12 +13,6 @@
     SourceTable=Table325;
     DataCaptionFields=VAT Bus. Posting Group,VAT Prod. Posting Group;
     PageType=Card;
-    OnOpenPage=BEGIN
-                 // gbedv TAX ------------------------------------------------- BEGIN
-                 SetupOPplus;
-                 // gbedv TAX ------------------------------------------------- END
-               END;
-
     ActionList=ACTIONS
     {
       { 1900000004;0 ;ActionContainer;
@@ -26,7 +20,7 @@
       { 6       ;1   ;Action    ;
                       Name=Copy;
                       Ellipsis=Yes;
-                      CaptionML=[DEU=&Kopie;
+                      CaptionML=[DEU=&Kopieren;
                                  ENU=&Copy];
                       ToolTipML=[DEU=Kopieren Sie einen Datensatz mit ausgewählten oder allen Feldern aus der "MwSt.-Buchungsmatrix Einr." in einen neuen Datensatz. Zuvor müssen Sie jedoch den neuen Datensatz erstellen.;
                                  ENU=Copy a record with selected fields or all fields from the Tax posting setup to a new record. Before you start to copy you have to create the new record.];
@@ -163,18 +157,6 @@
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr="Reverse Chrg. VAT Unreal. Acc." }
 
-    { 5157803;1;Group     ;
-                CaptionML=[DEU=OPplus;
-                           ENU=OPplus] }
-
-    { 5157802;2;Field     ;
-                ToolTipML=[DEU=Gibt die Nummer des Sachkontos an, auf das für diese Kombination aus Geschäfts- und Produktbuchungsgruppe beim Buchen der Erwerbssteuer gebucht werden soll.;
-                           ENU=Specifies the general ledger account number to which to post purchase VAT for the particular combination of business group and product group.];
-                ApplicationArea=#Basic,#Suite;
-                SourceExpr="Income Date VAT Post. Grp.";
-                Visible=OPplusTAXEnabled;
-                Enabled=OPplusTAXEnabled }
-
     { 1900000007;0;Container;
                 ContainerType=FactBoxArea }
 
@@ -193,33 +175,8 @@
   {
     VAR
       CopyVATPostingSetup@1000 : Report 85;
-      "+++OPplus+++"@1000000001 : Integer;
-      OPplusTAXEnabled@1000000000 : Boolean INDATASET;
-
-    PROCEDURE "++++OPplus++++"@5157802();
-    BEGIN
-    END;
-
-    PROCEDURE SetupOPplus@5157803();
-    VAR
-      OPPLicenseInfo@5157803 : Codeunit 5158000;
-    BEGIN
-      // gbedv TAX ------------------------------------------------- BEGIN
-      OPplusTAXEnabled := OPPLicenseInfo.IsAnalysis;
-      // gbedv TAX ------------------------------------------------- END
-    END;
 
     BEGIN
-    {
-      -----------------------------------------------------
-      (c) gbedv, OPplus, All rights reserved
-
-      No.  Date       changed
-      -----------------------------------------------------
-      TAX  01.11.08   Balance and Taxes
-                      - New Field added
-      -----------------------------------------------------
-    }
     END.
   }
 }

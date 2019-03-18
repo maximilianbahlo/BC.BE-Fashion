@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=30.10.16;
+    Date=24.08.17;
     Time=12:00:00;
-    Version List=NAVW110.00,FN9.02;
+    Version List=NAVW110.00.00.18197;
   }
   PROPERTIES
   {
@@ -56,42 +56,9 @@
       WhseRqst.FILTERGROUP(2);
       WhseRqst.SETRANGE(Type,WhseRqst.Type::Inbound);
       WhseRqst.SETRANGE("Location Code",WhseReceiptHeader."Location Code");
-      // Fashion : WhseRqst.FILTERGROUP(0);
+      WhseRqst.FILTERGROUP(0);
       WhseRqst.SETRANGE("Document Status",WhseRqst."Document Status"::Released);
       WhseRqst.SETRANGE("Completely Handled",FALSE);
-
-      // Fashion...
-      // BEDAV FD 15.03.16...
-      CASE WhseReceiptHeader."Destination Type" OF
-        WhseReceiptHeader."Destination Type"::Vendor:  // WE aus Bestellungen/Avisen
-          BEGIN
-            WhseReceiptHeader.TESTFIELD("Destination No.");
-            WhseRqst.SETRANGE("Destination Type",WhseRqst."Destination Type"::Vendor);
-            WhseRqst.SETRANGE("Destination No.",WhseReceiptHeader."Destination No.");
-          END;
-        WhseReceiptHeader."Destination Type"::Customer:  // WE aus VK-Reklamationen
-          BEGIN
-            WhseReceiptHeader.TESTFIELD("Destination No.");
-            WhseRqst.SETRANGE("Destination Type",WhseRqst."Destination Type"::Customer);
-            WhseRqst.SETRANGE("Destination No.",WhseReceiptHeader."Destination No.");
-          END;
-        WhseReceiptHeader."Destination Type"::Location:  // WE aus Umlagerungen
-          BEGIN
-            WhseReceiptHeader.TESTFIELD("Destination No.");
-            WhseRqst.SETRANGE("Destination Type",WhseRqst."Destination Type"::Location);
-            WhseRqst.SETRANGE("Destination No.",WhseReceiptHeader."Destination No.");
-          END;
-      END;
-      // ...BEDAV FD 15.03.16
-
-      IF WhseReceiptHeader."Currency Code" <> '' THEN BEGIN
-        WhseRqst.SETRANGE("Currency Code",WhseReceiptHeader."Currency Code");
-      END ELSE BEGIN
-        WhseRqst.SETFILTER("Currency Code",'=%1','');
-      END;
-
-      WhseRqst.FILTERGROUP(0);
-      // ...Fashion
 
       SourceDocSelection.LOOKUPMODE(TRUE);
       SourceDocSelection.SETTABLEVIEW(WhseRqst);
@@ -180,8 +147,11 @@
           IF Location.RequireReceive(WhseRqst."Location Code") THEN
             LocationCode += WhseRqst."Location Code" + '|';
         UNTIL WhseRqst.NEXT = 0;
-        IF LocationCode <> '' THEN
+        IF LocationCode <> '' THEN BEGIN
           LocationCode := COPYSTR(LocationCode,1,STRLEN(LocationCode) - 1);
+          IF LocationCode[1] = '|' THEN
+            LocationCode := '''''' + LocationCode;
+        END;
         WhseRqst.SETFILTER("Location Code",LocationCode);
       END;
     END;
@@ -240,42 +210,7 @@
         OpenWarehouseReceiptPage;
     END;
 
-    PROCEDURE "---FN---"@5079200();
     BEGIN
-    END;
-
-    PROCEDURE CreateFromAdvice@5079202(AdviceHeader_PT@1000 : Record 5079418);
-    BEGIN
-      ShowDialog(CreateFromAdviceHideDialog(AdviceHeader_PT));
-    END;
-
-    PROCEDURE CreateFromAdviceHideDialog@5079201(AdviceHeader_PT@1000 : Record 5079418) : Boolean;
-    VAR
-      WhseRqst_LT@1001 : Record 5765;
-    BEGIN
-      FindWarehouseRequestForAdvice(WhseRqst_LT,AdviceHeader_PT);
-      EXIT(CreateWhseReceiptHeaderFromWhseRequest(WhseRqst_LT));
-    END;
-
-    LOCAL PROCEDURE FindWarehouseRequestForAdvice@5079203(VAR WhseRqst_PT@1000 : Record 5765;AdviceHeader_PT@1001 : Record 5079418);
-    BEGIN
-      WITH AdviceHeader_PT DO BEGIN
-        TESTFIELD(Status,Status::Created);
-        WhseRqst_PT.SETRANGE(Type,WhseRqst_PT.Type::Inbound);
-        WhseRqst_PT.SETRANGE("Source Type",DATABASE::"Advice Line");
-        WhseRqst_PT.SETRANGE("Source Subtype",0);
-        WhseRqst_PT.SETRANGE("Source No.","No.");
-        WhseRqst_PT.SETRANGE("Document Status",WhseRqst_PT."Document Status"::Released);
-        GetRequireReceiveRqst(WhseRqst_PT);
-      END;
-    END;
-
-    BEGIN
-    {
-      Fashion
-      BEDAV FD 17.12.15 Errichtung Wareneingang aus Avis
-      BEDAV FD 15.03.16 Herkunftsbelege anhand "Destination Type" und "Destination No." holen
-    }
     END.
   }
 }

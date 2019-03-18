@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=24.08.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW110.00.00.18197;
   }
   PROPERTIES
   {
@@ -61,6 +61,7 @@
       Text013@1028 : TextConst 'DEU=Sie können %1 %2 nicht löschen, da vorausbezahlte Vertragsposten in den %3 vorhanden sind.;ENU=You cannot delete %1 %2 because prepaid contract entries exist in %3.';
       Text014@1029 : TextConst 'DEU=Sie können %1 %2 nicht löschen, da offene vorausbezahlte Vertragsposten in den %3 vorhanden sind.;ENU=You cannot delete %1 %2, because open prepaid contract entries exist in %3.';
       Text015@1030 : TextConst 'DEU=Sie können %1 %2 nicht löschen, da noch Einkaufsreklamationszeilen vorhanden sind.;ENU=You cannot delete %1 %2 because there are outstanding purchase return order lines.';
+      TimeSheetLinesErr@1033 : TextConst '@@@=You cannot delete job JOB001 because it has open or submitted time sheet lines.;DEU=Projekt %1 kann nicht gelöscht werden, da es offene oder übermittelte Arbeitszeitnachweiszeilen aufweist.;ENU=You cannot delete job %1 because it has open or submitted time sheet lines.';
 
     PROCEDURE MoveGLEntries@1(GLAcc@1000 : Record 15);
     VAR
@@ -421,6 +422,8 @@
     END;
 
     PROCEDURE MoveJobEntries@7(Job@1000 : Record 167);
+    VAR
+      TimeSheetLine@1001 : Record 951;
     BEGIN
       JobLedgEntry.SETCURRENTKEY("Job No.");
       JobLedgEntry.SETRANGE("Job No.",Job."No.");
@@ -429,6 +432,12 @@
         ERROR(
           Text006,
           Job.TABLECAPTION,Job."No.");
+
+      TimeSheetLine.SETRANGE(Type,TimeSheetLine.Type::Job);
+      TimeSheetLine.SETRANGE("Job No.",Job."No.");
+      TimeSheetLine.SETFILTER(Status,'%1|%2',TimeSheetLine.Status::Open,TimeSheetLine.Status::Submitted);
+      IF NOT TimeSheetLine.ISEMPTY THEN
+        ERROR(TimeSheetLinesErr,Job."No.");
 
       PurchOrderLine.SETCURRENTKEY("Document Type");
       PurchOrderLine.SETFILTER(

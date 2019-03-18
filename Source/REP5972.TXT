@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=24.08.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW110.00.00.18197;
   }
   PROPERTIES
   {
@@ -808,10 +808,11 @@
                               <Source>Database</Source>
                               <Value>=Fields!CompanyInfo2Picture.Value</Value>
                               <MIMEType>image/bmp</MIMEType>
-                              <Top>0.63492cm</Top>
-                              <Left>11.56783cm</Left>
-                              <Height>3.96cm</Height>
-                              <Width>6.16cm</Width>
+                              <Sizing>FitProportional</Sizing>
+                              <Top>1cm</Top>
+                              <Left>12cm</Left>
+                              <Height>14mm</Height>
+                              <Width>60mm</Width>
                               <ZIndex>1</ZIndex>
                               <Visibility>
                                 <Hidden>=iif(Code.IsEmpty(Fields!CompanyInfo2Picture.Value), true, false)</Hidden>
@@ -872,10 +873,11 @@
                               <Source>Database</Source>
                               <Value>=Fields!CompanyInfo1Picture.Value</Value>
                               <MIMEType>image/bmp</MIMEType>
-                              <Top>0.63492cm</Top>
-                              <Left>5.68783cm</Left>
-                              <Height>3.96cm</Height>
-                              <Width>6.16cm</Width>
+                              <Sizing>FitProportional</Sizing>
+                              <Top>1cm</Top>
+                              <Left>6cm</Left>
+                              <Height>14mm</Height>
+                              <Width>60mm</Width>
                               <ZIndex>4</ZIndex>
                               <Visibility>
                                 <Hidden>=iif(Code.IsEmpty(Fields!CompanyInfo1Picture.Value), true, false)</Hidden>
@@ -935,10 +937,10 @@
                               <Source>Database</Source>
                               <Value>=Fields!CompanyInfo3Picture.Value</Value>
                               <MIMEType>image/bmp</MIMEType>
-                              <Top>0.63492cm</Top>
-                              <Left>0.22783cm</Left>
-                              <Height>3.96cm</Height>
-                              <Width>6.16cm</Width>
+                              <Sizing>FitProportional</Sizing>
+                              <Top>1cm</Top>
+                              <Height>14mm</Height>
+                              <Width>60mm</Width>
                               <ZIndex>7</ZIndex>
                               <Visibility>
                                 <Hidden>=iif(Code.IsEmpty(Fields!CompanyInfo3Picture.Value), true, false)</Hidden>

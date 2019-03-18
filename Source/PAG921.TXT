@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=30.10.16;
+    Date=25.10.16;
     Time=12:00:00;
-    Version List=NAVW110.00,FN7.05;
+    Version List=NAVW110.00;
   }
   PROPERTIES
   {
@@ -81,9 +81,6 @@
                            ENU=Specifies the number of the item or resource represented by the posted assembly order line.];
                 SourceExpr="No." }
 
-    { 5079206;2;Field     ;
-                SourceExpr="Item No. 2" }
-
     { 6   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Beschreibung der Montagekomponente in der gebuchten Montagezeile an.;
                            ENU=Specifies the description of the assembly component on the posted assembly line.];
@@ -94,21 +91,6 @@
                            ENU=Specifies the second description of the assembly component on the posted assembly line.];
                 SourceExpr="Description 2";
                 Visible=FALSE }
-
-    { 5079200;2;Field     ;
-                SourceExpr=Colour }
-
-    { 5079201;2;Field     ;
-                SourceExpr="Colour Description" }
-
-    { 5079202;2;Field     ;
-                SourceExpr="Size Run" }
-
-    { 5079203;2;Field     ;
-                SourceExpr=Size }
-
-    { 5079204;2;Field     ;
-                SourceExpr="EAN-Code" }
 
     { 8   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Code der Artikelvariante der Komponente in der gebuchten Montageauftragszeile an.;
@@ -184,10 +166,6 @@
   {
 
     BEGIN
-    {
-      Fashion
-      BEDAV SF 20.03.15 Fashion Felder rein
-    }
     END.
   }
 }

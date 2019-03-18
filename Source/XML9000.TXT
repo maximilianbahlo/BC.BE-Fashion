@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=15.09.15;
+    Date=23.02.17;
     Time=12:00:00;
-    Version List=NAVW19.00;
+    Version List=NAVW110.00.00.15601;
   }
   PROPERTIES
   {
@@ -50,6 +50,7 @@
                                                                   ORDER(Ascending);
                                                   LinkFields=Field1=FIELD(Field1);
                                                   LinkTable=User Group;
+                                                  MinOccurs=Zero;
                                                   Import::OnBeforeInsertRecord=VAR
                                                                                  UserGroupPermissionSet@1000 : Record 9003;
                                                                                  PermissionSet@1001 : Record 2000000004;

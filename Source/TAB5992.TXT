@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.11.16;
+    Date=23.02.17;
     Time=12:00:00;
-    Version List=NAVW110.00,OPP10.00;
+    Version List=NAVW110.00.00.15601;
   }
   PROPERTIES
   {
@@ -499,30 +499,6 @@
                                                               ENU=Expected Finishing Date] }
     { 7001;   ;Allow Line Disc.    ;Boolean       ;CaptionML=[DEU=Zeilenrabatt zulassen;
                                                               ENU=Allow Line Disc.] }
-    { 5157894;;Payment Bank Code   ;Code10        ;TableRelation="Customer Bank Account".Code WHERE (Customer No.=FIELD(Bill-to Customer No.),
-                                                                                                     Inserted by Bank Import=CONST(No));
-                                                   OnValidate=BEGIN
-                                                                // gbedv OPP -------------------------------------------------- BEGIN
-                                                                "Mandate ID" := '';
-                                                                // gbedv OPP -------------------------------------------------- END
-                                                              END;
-
-                                                   CaptionML=[DEU=Bankkonto Zahlung;
-                                                              ENU=Payment Bank Code];
-                                                   Description=PMT }
-    { 5157895;;Mandate ID          ;Code35        ;TableRelation="Bank Account Mandate"."Mandate ID" WHERE (Account Type=CONST(Customer),
-                                                                                                            Account No.=FIELD(Bill-to Customer No.));
-                                                   OnValidate=VAR
-                                                                PmtTools@5157802 : Codeunit 5157892;
-                                                              BEGIN
-                                                                // gbedv OPP -------------------------------------------------- BEGIN
-                                                                PmtTools.ValidateMandate("Mandate ID","Posting Date",0,"Payment Bank Code");
-                                                                // gbedv OPP -------------------------------------------------- END
-                                                              END;
-
-                                                   CaptionML=[DEU=Mandatsreferenz;
-                                                              ENU=Mandate ID];
-                                                   Description=PMT }
   }
   KEYS
   {
@@ -545,7 +521,6 @@
       ServInvLine@1005 : Record 5993;
       DimMgt@1006 : Codeunit 408;
       UserSetupMgt@1000 : Codeunit 5700;
-      CheckLatestQst@1007 : TextConst '@@@=%1 is Document Exchange Status;DEU=Möchten Sie den neuesten Status des elektronischen Belegs prüfen?;ENU=Do you want to check the latest status of the electronic document?';
       DocTxt@1002 : TextConst 'DEU=Servicerechnung;ENU=Service Invoice';
 
     PROCEDURE Navigate@1();
@@ -559,9 +534,11 @@
     PROCEDURE SendRecords@6();
     VAR
       DocumentSendingProfile@1001 : Record 60;
+      DummyReportSelections@1000 : Record 77;
     BEGIN
-      IF DocumentSendingProfile.LookupProfile("Bill-to Customer No.",IsSingleCustomerSelected) THEN
-        SendProfile(DocumentSendingProfile);
+      DocumentSendingProfile.SendCustomerRecords(
+        DummyReportSelections.Usage::"SM.Invoice",Rec,DocTxt,"Bill-to Customer No.","No.",
+        FIELDNO("Bill-to Customer No."),FIELDNO("No."));
     END;
 
     PROCEDURE SendProfile@9(VAR DocumentSendingProfile@1001 : Record 60);
@@ -607,28 +584,6 @@
       END;
     END;
 
-    PROCEDURE DocExchStatusDrillDown@8();
-    VAR
-      DocExchLinks@1001 : Codeunit 1411;
-      DocExchServiceMgt@1000 : Codeunit 1410;
-    BEGIN
-      CASE "Document Exchange Status" OF
-        "Document Exchange Status"::"Not Sent":
-          EXIT;
-        "Document Exchange Status"::"Sent to Document Exchange Service",
-        "Document Exchange Status"::"Pending Connection to Recipient":
-          IF CONFIRM(CheckLatestQst,TRUE) THEN
-            DocExchLinks.CheckAndUpdateDocExchServiceInvoiceStatus(Rec);
-        "Document Exchange Status"::"Delivered to Recipient":
-          BEGIN
-            HYPERLINK(DocExchServiceMgt.GetExternalDocURL("Document Exchange Identifier"));
-            EXIT;
-          END;
-      END;
-
-      ShowActivityLog;
-    END;
-
     PROCEDURE ShowActivityLog@116();
     VAR
       ActivityLog@1000 : Record 710;
@@ -650,39 +605,7 @@
       END;
     END;
 
-    LOCAL PROCEDURE IsSingleCustomerSelected@7() : Boolean;
-    VAR
-      SelectedCount@1001 : Integer;
-      CustomerCount@1000 : Integer;
-      BillToCustomerNoFilter@1002 : Text;
     BEGIN
-      SelectedCount := COUNT;
-
-      IF SelectedCount < 1 THEN
-        EXIT(FALSE);
-
-      IF SelectedCount = 1 THEN
-        EXIT(TRUE);
-
-      BillToCustomerNoFilter := GETFILTER("Bill-to Customer No.");
-      SETRANGE("Bill-to Customer No.","Bill-to Customer No.");
-      CustomerCount := COUNT;
-      SETFILTER("Bill-to Customer No.",BillToCustomerNoFilter);
-
-      EXIT(SelectedCount = CustomerCount);
-    END;
-
-    BEGIN
-    {
-      -----------------------------------------------------
-      (c) gbedv, OPplus, All rights reserved
-
-      No.  Date       changed
-      -----------------------------------------------------
-      OPP  01.05.13   OPplus Modules
-                      - New Fields added
-      -----------------------------------------------------
-    }
     END.
   }
 }

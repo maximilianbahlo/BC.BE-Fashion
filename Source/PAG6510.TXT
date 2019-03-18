@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=30.06.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW110.00.00.17501;
   }
   PROPERTIES
   {
@@ -801,7 +801,6 @@
       ForBinCode@1043 : Code[20];
       Text019@1013 : TextConst 'DEU=Für mindestens eine Zeile liegen Verfügbarkeitswarnungen vor.\Möchten Sie das Formular trotzdem schließen?;ENU=There are availability warnings on one or more lines.\Close the form anyway?';
       Text020@1002 : TextConst 'DEU=Platzhalter;ENU=Placeholder';
-      IsPick@1042 : Boolean;
       ApplFromItemEntryVisible@19038403 : Boolean INDATASET;
       ApplToItemEntryVisible@1050 : Boolean INDATASET;
       ItemNoEditable@19055681 : Boolean INDATASET;
@@ -1044,7 +1043,9 @@
             AddTracking := TRUE;
             IF SecondSourceID = DATABASE::"Warehouse Shipment Line" THEN
               IF FromReservEntry.GET(ReservEntry."Entry No.",NOT ReservEntry.Positive) THEN
-                AddTracking := (FromReservEntry."Source Type" = DATABASE::"Assembly Header") = IsAssembleToOrder;
+                AddTracking := (FromReservEntry."Source Type" = DATABASE::"Assembly Header") = IsAssembleToOrder
+              ELSE
+                AddTracking := NOT IsAssembleToOrder;
 
             IF AddTracking THEN BEGIN
               TempTrackingSpecification.TRANSFERFIELDS(ReservEntry);
@@ -1473,7 +1474,6 @@
       IdenticalArray@1010 : ARRAY [2] OF Boolean;
     BEGIN
       OK := FALSE;
-      ReservEngineMgt.SetPick(IsPick);
 
       IF ((CurrentSignFactor * NewTrackingSpecification."Qty. to Handle") < 0) AND
          (FormRunMode <> FormRunMode::"Drop Shipment")
@@ -2262,11 +2262,6 @@
     BEGIN
       InboundIsSet := TRUE;
       Inbound := NewInbound;
-    END;
-
-    PROCEDURE SetPick@34(IsPick2@1000 : Boolean);
-    BEGIN
-      IsPick := IsPick2;
     END;
 
     LOCAL PROCEDURE SerialNoOnAfterValidate@19074494();

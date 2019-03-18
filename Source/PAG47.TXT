@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.02.17;
+    Date=30.06.17;
     Time=12:00:00;
-    Version List=NAVW110.00.00.15140,FN10.00,PROV;
+    Version List=NAVW110.00.00.17501;
   }
   PROPERTIES
   {
@@ -216,18 +216,7 @@
                                  OpenItemTrackingLines;
                                END;
                                 }
-      { 5079201 ;3   ;Action    ;
-                      Name=DocCommissionLines;
-                      CaptionML=[DEU=Provisionszeilen;
-                                 ENU=Commission Lines];
-                      Description=FN;
-                      RunObject=Page 5232630;
-                      RunPageLink=Type=CONST(Sale),
-                                  Document Type=FIELD(Document Type),
-                                  Document No.=FIELD(Document No.),
-                                  Document Line No.=FIELD(Line No.);
-                      RunPageMode=View }
-      { 17      ;2   ;Action    ;
+      { 17      ;3   ;Action    ;
                       Name=DeferralSchedule;
                       CaptionML=[DEU=Rechnungsabgrenzungsplan;
                                  ENU=Deferral Schedule];
@@ -276,9 +265,6 @@
                                RedistributeTotalsOnAfterValidate;
                            END;
                             }
-
-    { 5079301;2;Field     ;
-                SourceExpr="No. 2" }
 
     { 58  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die verbundene Artikelnummer an. Wenn Sie einen Querverweis zwischen Ihrer Artikelnummer und der Ihres Kreditors oder Debitors angeben, ersetzt diese Nummer die Standardartikelnummer, wenn Sie die Nummer des Querverweises auf einem Verkaufs- oder Einkaufsbeleg angeben.;
@@ -361,21 +347,6 @@
                            ENU=Specifies a code that explains why the item is returned.];
                 SourceExpr="Return Reason Code";
                 Visible=FALSE }
-
-    { 5079302;2;Field     ;
-                SourceExpr="EAN-Code" }
-
-    { 5079303;2;Field     ;
-                SourceExpr=Colour }
-
-    { 5079304;2;Field     ;
-                SourceExpr="Colour Description" }
-
-    { 5079305;2;Field     ;
-                SourceExpr="Size Run" }
-
-    { 5079306;2;Field     ;
-                SourceExpr=Size }
 
     { 32  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Position innerhalb des Lagers an, von der die verkauften Artikel entnommen sollen und wo die Bestandsminderung erfasst werden soll.;
@@ -550,7 +521,7 @@
                 ApplicationArea=#Jobs;
                 SourceExpr="Job No.";
                 Visible=FALSE;
-                Editable=JobRowEditable;
+                Editable=FALSE;
                 OnValidate=BEGIN
                              ShowShortcutDimCode(ShortcutDimCode);
                            END;
@@ -562,7 +533,7 @@
                 ApplicationArea=#Jobs;
                 SourceExpr="Job Task No.";
                 Visible=FALSE;
-                Editable=JobRowEditable }
+                Editable=FALSE }
 
     { 60  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Postennummer der Projektplanungszeile an, mit der die Verkaufszeile verknüpft ist.;
@@ -570,7 +541,7 @@
                 ApplicationArea=#Jobs;
                 SourceExpr="Job Contract Entry No.";
                 Visible=FALSE;
-                Editable=JobRowEditable }
+                Editable=FALSE }
 
     { 19  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die MwSt.-Kategorie in Verbindung mit dem Senden von elektronischen Belegen an. Wenn Sie beispielsweise Verkaufsbelege durch den PEPPOL-Service senden, wird der Wert in diesem Feld verwendet, um mehrere Felder auszufüllen, wie das Element "ClassifiedTaxCategory" in der Gruppe "Item". Außerdem wird er zum Ausfüllen des Elements "TaxCategory" in der Gruppe "TaxSubtotal" und der Gruppe "AllowanceCharge" verwendet. Die Nummer basiert auf dem UNCL5305-Standard.;
@@ -877,7 +848,6 @@
       ShortcutDimCode@1004 : ARRAY [8] OF Code[20];
       UpdateAllowedVar@1002 : Boolean;
       Text000@1006 : TextConst 'DEU=Diese Funktion kann im Ansichtsmodus nicht ausgeführt werden.;ENU=Unable to run this function while in View mode.';
-      JobRowEditable@1021 : Boolean;
       LocationCodeVisible@1007 : Boolean;
       InvDiscAmountEditable@1012 : Boolean;
       RowIsText@1000 : Boolean;
@@ -957,20 +927,10 @@
     END;
 
     LOCAL PROCEDURE NoOnAfterValidate@19066594();
-    VAR
-      CommissionMgt_LC@5079200 : Codeunit 5079326;
     BEGIN
       IF ApplicationAreaSetup.IsFoundationEnabled THEN
         TESTFIELD(Type,Type::Item);
       InsertExtendedText(FALSE);
-
-      // Fashion PROV ...
-      IF "Agent No." <> '' THEN BEGIN
-        CurrPage.SAVERECORD;
-        CLEAR(CommissionMgt_LC);
-        CommissionMgt_LC.CreateSalesCommissionLines(Rec);
-      END;
-      // ... Fashion PROV
 
       IF (Type = Type::"Charge (Item)") AND ("No." <> xRec."No.") AND (xRec."No." <> '') THEN
         CurrPage.SAVERECORD;
@@ -980,7 +940,6 @@
     VAR
       SalesLine@1000 : Record 37;
     BEGIN
-      JobRowEditable := "Job No." = '';
       RowIsText := ("No." = '') AND (Description <> '');
       IF NOT RowIsText THEN
         UnitofMeasureCodeIsChangeable := CanEditUnitOfMeasureCode
@@ -1009,8 +968,10 @@
       IF NOT TotalSalesHeader.GET("Document Type","Document No.") THEN
         CLEAR(TotalSalesHeader);
       IF Currency.Code <> TotalSalesHeader."Currency Code" THEN
-        IF NOT Currency.GET(TotalSalesHeader."Currency Code") THEN
+        IF NOT Currency.GET(TotalSalesHeader."Currency Code") THEN BEGIN
+          CLEAR(Currency);
           Currency.InitRoundingPrecision;
+        END;
     END;
 
     LOCAL PROCEDURE CalculateTotals@6();
@@ -1044,23 +1005,7 @@
       CurrPage.SAVERECORD;
     END;
 
-    PROCEDURE "###Fashion###"@5079250();
     BEGIN
-    END;
-
-    PROCEDURE FindLastRecord_FN@5079251();
-    BEGIN
-      // Fashion...
-      CurrPage.SAVERECORD;
-      IF FINDLAST THEN;
-      CurrPage.UPDATE(FALSE);
-      // ...Fashion
-    END;
-
-    BEGIN
-    {
-      Fashion PROV
-    }
     END.
   }
 }

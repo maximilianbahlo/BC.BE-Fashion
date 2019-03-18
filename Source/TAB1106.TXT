@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=07.09.12;
+    Date=30.03.17;
     Time=12:00:00;
-    Version List=NAVW17.00;
+    Version List=NAVW110.00.00.16177;
   }
   PROPERTIES
   {
@@ -89,8 +89,10 @@
     { 61  ;   ;User ID             ;Code50        ;TableRelation=User."User Name";
                                                    OnLookup=VAR
                                                               UserMgt@1000 : Codeunit 418;
+                                                              TempUserID@1001 : Code[50];
                                                             BEGIN
-                                                              UserMgt.LookupUserID("User ID");
+                                                              TempUserID := "User ID";
+                                                              UserMgt.LookupUserID(TempUserID);
                                                             END;
 
                                                    TestTableRelation=No;

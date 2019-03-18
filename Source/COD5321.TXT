@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=30.06.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW110.00.00.17501;
   }
   PROPERTIES
   {
@@ -21,12 +21,12 @@
       ExpiredTokenErr@1003 : TextConst 'DEU=Fehler beim Wiederherstellen der Verbindung. Schließen Sie das Add-In und öffnen Sie es wieder.;ENU=Trying to reconnect. Please close and reopen the add-in.';
       TestMessageIdTxt@1005 : TextConst '@@@={Locked};DEU=1234;ENU=1234';
 
-    PROCEDURE Initialize@3(AutodiscoveryEmail@1000 : Text[250];ServiceUri@1003 : Text;Credentials@1004 : DotNet "'Microsoft.Exchange.WebServices, Version=15.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Exchange.WebServices.Data.ExchangeCredentials";Rediscover@1001 : Boolean) Result : Boolean;
+    LOCAL PROCEDURE InitializeForVersion@26(AutodiscoveryEmail@1000 : Text[250];ServiceUri@1003 : Text;Credentials@1004 : DotNet "'Microsoft.Exchange.WebServices, Version=15.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Exchange.WebServices.Data.ExchangeCredentials";Rediscover@1001 : Boolean;ExchangeVersion@1005 : DotNet "'Microsoft.Exchange.WebServices, Version=15.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Exchange.WebServices.Data.ExchangeVersion") Result : Boolean;
     VAR
       ServiceFactory@1002 : DotNet "'Microsoft.Dynamics.Nav.EwsWrapper, Version=10.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.Exchange.ServiceWrapperFactory";
     BEGIN
       IF ISNULL(Service) THEN
-        Service := ServiceFactory.CreateServiceWrapper2013;
+        Service := ServiceFactory.CreateServiceWrapperForVersion(ExchangeVersion);
 
       IF (ServiceUri = '') AND NOT Rediscover THEN
         ServiceUri := GetEndpoint;
@@ -39,6 +39,20 @@
         Result := Service.AutodiscoverServiceUrl(AutodiscoveryEmail)
       ELSE
         Result := TRUE;
+    END;
+
+    PROCEDURE Initialize@3(AutodiscoveryEmail@1000 : Text[250];ServiceUri@1003 : Text;Credentials@1004 : DotNet "'Microsoft.Exchange.WebServices, Version=15.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Exchange.WebServices.Data.ExchangeCredentials";Rediscover@1001 : Boolean) Result : Boolean;
+    VAR
+      ExchangeVersion@1005 : DotNet "'Microsoft.Exchange.WebServices, Version=15.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Exchange.WebServices.Data.ExchangeVersion";
+    BEGIN
+      Result := InitializeForVersion(AutodiscoveryEmail,ServiceUri,Credentials,Rediscover,ExchangeVersion.Exchange2013);
+    END;
+
+    PROCEDURE Initialize2010@23(AutodiscoveryEmail@1000 : Text[250];ServiceUri@1003 : Text;Credentials@1004 : DotNet "'Microsoft.Exchange.WebServices, Version=15.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Exchange.WebServices.Data.ExchangeCredentials";Rediscover@1001 : Boolean) Result : Boolean;
+    VAR
+      ExchangeVersion@1005 : DotNet "'Microsoft.Exchange.WebServices, Version=15.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Exchange.WebServices.Data.ExchangeVersion";
+    BEGIN
+      Result := InitializeForVersion(AutodiscoveryEmail,ServiceUri,Credentials,Rediscover,ExchangeVersion.Exchange2010);
     END;
 
     PROCEDURE InitializeWithCertificate@6(ApplicationID@1000 : GUID;Thumbprint@1001 : Text[40];AuthenticationEndpoint@1002 : Text[250];ExchangeEndpoint@1003 : Text[250];ResourceUri@1005 : Text[250]);

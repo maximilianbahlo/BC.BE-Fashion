@@ -2,13 +2,12 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=30.10.16;
+    Date=25.10.16;
     Time=12:00:00;
-    Version List=NAVW110.00,FN9.02,WHS;
+    Version List=NAVW110.00;
   }
   PROPERTIES
   {
-    Editable=No;
     CaptionML=[DEU=Lagerplatzinhalt;
                ENU=Bin Content];
     SourceTable=Table7302;
@@ -45,17 +44,11 @@
                 SourceExpr="Zone Code";
                 Visible=FALSE }
 
-    { 5232659;2;Field     ;
-                SourceExpr="Zone Description" }
-
     { 6   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Lagerplatzcode an.;
                            ENU=Specifies the bin code.];
                 SourceExpr="Bin Code";
                 Editable=FALSE }
-
-    { 5232660;2;Field     ;
-                SourceExpr="Bin Description" }
 
     { 12  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Code der Lagerplatzart, die für diesen Lagerplatz ausgewählt wurde.;
@@ -78,8 +71,7 @@
     { 25  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt an, dass der Artikel (der Lagerplatzinhalt) mit diesem Lagerplatz verknüpft wurde und dass der Lagerplatz normalerweise diesen Artikel enthalten sollte.;
                            ENU=Specifies that the item (bin content) has been associated with this bin, and that the bin should normally contain the item.];
-                SourceExpr=Fixed;
-                Editable=false }
+                SourceExpr=Fixed }
 
     { 31  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt an, ob der Lagerplatz der Standardlagerplatz für den zugeordneten Artikel ist.;
@@ -102,29 +94,11 @@
                            ENU=Specifies the number of the item that will be stored in the bin.];
                 SourceExpr="Item No." }
 
-    { 5232650;2;Field     ;
-                SourceExpr="Item No. 2" }
-
     { 10  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Variantencode für den Artikel im Lagerplatz an.;
                            ENU=Specifies the variant code for the item in the bin.];
                 SourceExpr="Variant Code";
                 Visible=FALSE }
-
-    { 5232651;2;Field     ;
-                SourceExpr="Size Run" }
-
-    { 5232652;2;Field     ;
-                SourceExpr=Size }
-
-    { 5232653;2;Field     ;
-                SourceExpr=Colour }
-
-    { 5232654;2;Field     ;
-                SourceExpr="Colour Description" }
-
-    { 5232661;2;Field     ;
-                SourceExpr="Item Category Code" }
 
     { 37  ;2   ;Field     ;
                 CaptionML=[DEU=Menge;
@@ -154,18 +128,6 @@
                            ENU=Specifies the number of base units of measure that are in the unit of measure specified for the item in the bin.];
                 SourceExpr="Qty. per Unit of Measure";
                 Visible=FALSE }
-
-    { 5232655;2;Field     ;
-                SourceExpr="Last Phys. Inv. Date" }
-
-    { 5232656;2;Field     ;
-                SourceExpr="Last Phys. Inv. User" }
-
-    { 5232657;2;Field     ;
-                SourceExpr="Last Phys. Inv. Time" }
-
-    { 5232658;2;Field     ;
-                SourceExpr="Registering Date" }
 
     { 34  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Einheitencode des Artikels am Lagerplatz an.;
@@ -199,10 +161,6 @@
   {
 
     BEGIN
-    {
-      Fashion WHS - Felder eingeblendet
-      BEDAV LT 02.03.16 nicht editierbar
-    }
     END.
   }
 }

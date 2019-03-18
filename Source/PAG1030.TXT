@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=30.03.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW110.00.00.16177;
   }
   PROPERTIES
   {
@@ -202,13 +202,13 @@
                 Name=BillablePriceLCY;
                 CaptionML=[DEU=Ressource;
                            ENU=Resource];
-                ToolTipML=[DEU=Gibt die Verbrauchskosten (Total) der diesem Projekt zugeordneten Ressourcen an.;
-                           ENU=Specifies the total usage cost of resources associated with this job.];
+                ToolTipML=[DEU=Gibt den fakturierbaren Verkaufsbetrag der diesem Projekt zugeordneten Ressourcen an.;
+                           ENU=Specifies the total billable price of resources associated with this job.];
                 ApplicationArea=#Jobs;
                 SourceExpr=PL[9];
                 Editable=FALSE;
                 OnDrillDown=BEGIN
-                              JobCalcStatistics.ShowLedgEntry(1,1,TRUE);
+                              JobCalcStatistics.ShowPlanningLine(1,1,FALSE);
                             END;
                              }
 
@@ -216,13 +216,13 @@
                 Name=BillablePriceLCYItem;
                 CaptionML=[DEU=Artikel;
                            ENU=Item];
-                ToolTipML=[DEU=Gibt die Verbrauchskosten (Total) der diesem Projekt zugeordneten Artikel an.;
-                           ENU=Specifies the total usage cost of items associated with this job.];
+                ToolTipML=[DEU=Gibt den fakturierbaren Verkaufsbetrag der diesem Projekt zugeordneten Artikel an.;
+                           ENU=Specifies the total billable price of items associated with this job.];
                 ApplicationArea=#Jobs;
                 SourceExpr=PL[10];
                 Editable=FALSE;
                 OnDrillDown=BEGIN
-                              JobCalcStatistics.ShowLedgEntry(1,2,TRUE);
+                              JobCalcStatistics.ShowPlanningLine(1,2,FALSE);
                             END;
                              }
 
@@ -230,13 +230,13 @@
                 Name=BillablePriceLCYGLAcc;
                 CaptionML=[DEU=Sachkonto;
                            ENU=G/L Account];
-                ToolTipML=[DEU=Gibt die Verbrauchskosten (Total) der diesem Projekt zugeordneten Fibu Buch.-Blätter an.;
-                           ENU=Specifies the total usage cost of general journal entries associated with this job.];
+                ToolTipML=[DEU=Gibt den fakturierbaren Verkaufsbetrag für Projektplanungszeilen des Typs "Sachkonto" an.;
+                           ENU=Specifies the total billable price for job planning lines of type G/L account.];
                 ApplicationArea=#Jobs;
                 SourceExpr=PL[11];
                 Editable=FALSE;
                 OnDrillDown=BEGIN
-                              JobCalcStatistics.ShowLedgEntry(1,3,TRUE);
+                              JobCalcStatistics.ShowPlanningLine(1,3,FALSE);
                             END;
                              }
 
@@ -244,15 +244,15 @@
                 Name=BillablePriceLCYTotal;
                 CaptionML=[DEU=Summe;
                            ENU=Total];
-                ToolTipML=[DEU=Gibt den für ein Projekt verwendeten Einstandsbetrag an.;
-                           ENU=Specifies the total costs used for a job.];
+                ToolTipML=[DEU=Gibt den fakturierbaren Verkaufsbetrag für ein Projekt an.;
+                           ENU=Specifies the total billable price used for a job.];
                 ApplicationArea=#Jobs;
                 SourceExpr=PL[12];
                 Editable=FALSE;
                 Style=Strong;
                 StyleExpr=TRUE;
                 OnDrillDown=BEGIN
-                              JobCalcStatistics.ShowLedgEntry(1,0,TRUE);
+                              JobCalcStatistics.ShowPlanningLine(1,0,FALSE);
                             END;
                              }
 
@@ -274,13 +274,13 @@
                 Name=InvoicedPriceLCY;
                 CaptionML=[DEU=Ressource;
                            ENU=Resource];
-                ToolTipML=[DEU=Gibt die Verbrauchskosten (Total) der diesem Projekt zugeordneten Ressourcen an.;
-                           ENU=Specifies the total usage cost of resources associated with this job.];
+                ToolTipML=[DEU=Gibt den fakturierten Verkaufsbetrag der diesem Projekt zugeordneten Ressourcen an.;
+                           ENU=Specifies the total invoiced price of resources associated with this job.];
                 ApplicationArea=#Jobs;
                 SourceExpr=PL[13];
                 Editable=FALSE;
                 OnDrillDown=BEGIN
-                              JobCalcStatistics.ShowLedgEntry(1,1,TRUE);
+                              JobCalcStatistics.ShowLedgEntry(1,1,FALSE);
                             END;
                              }
 
@@ -288,13 +288,13 @@
                 Name=InvoicedPriceLCYItem;
                 CaptionML=[DEU=Artikel;
                            ENU=Item];
-                ToolTipML=[DEU=Gibt die Verbrauchskosten (Total) der diesem Projekt zugeordneten Artikel an.;
-                           ENU=Specifies the total usage cost of items associated with this job.];
+                ToolTipML=[DEU=Gibt den fakturierten Verkaufsbetrag der diesem Projekt zugeordneten Artikel an.;
+                           ENU=Specifies the total invoiced price of items associated with this job.];
                 ApplicationArea=#Jobs;
                 SourceExpr=PL[14];
                 Editable=FALSE;
                 OnDrillDown=BEGIN
-                              JobCalcStatistics.ShowLedgEntry(1,2,TRUE);
+                              JobCalcStatistics.ShowLedgEntry(1,2,FALSE);
                             END;
                              }
 
@@ -302,13 +302,13 @@
                 Name=InvoicedPriceLCYGLAcc;
                 CaptionML=[DEU=Sachkonto;
                            ENU=G/L Account];
-                ToolTipML=[DEU=Gibt die Verbrauchskosten (Total) der diesem Projekt zugeordneten Fibu Buch.-Blätter an.;
-                           ENU=Specifies the total usage cost of general journal entries associated with this job.];
+                ToolTipML=[DEU=Gibt den fakturierten Verkaufsbetrag der diesem Projekt zugeordneten Fibu Buch.-Blätter an.;
+                           ENU=Specifies the total invoiced price of general journal entries associated with this job.];
                 ApplicationArea=#Jobs;
                 SourceExpr=PL[15];
                 Editable=FALSE;
                 OnDrillDown=BEGIN
-                              JobCalcStatistics.ShowLedgEntry(1,3,TRUE);
+                              JobCalcStatistics.ShowLedgEntry(1,3,FALSE);
                             END;
                              }
 
@@ -316,15 +316,15 @@
                 Name=InvoicedPriceLCYTotal;
                 CaptionML=[DEU=Summe;
                            ENU=Total];
-                ToolTipML=[DEU=Gibt den für ein Projekt verwendeten Einstandsbetrag an.;
-                           ENU=Specifies the total costs used for a job.];
+                ToolTipML=[DEU=Gibt den fakturierten Verkaufsbetrag für ein Projekt an.;
+                           ENU=Specifies the total invoiced price of a job.];
                 ApplicationArea=#Jobs;
                 SourceExpr=PL[16];
                 Editable=FALSE;
                 Style=Strong;
                 StyleExpr=TRUE;
                 OnDrillDown=BEGIN
-                              JobCalcStatistics.ShowLedgEntry(1,0,TRUE);
+                              JobCalcStatistics.ShowLedgEntry(1,0,FALSE);
                             END;
                              }
 

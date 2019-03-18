@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.11.16;
+    Date=28.05.17;
     Time=12:00:00;
-    Version List=NAVW110.00.00.14199;
+    Version List=NAVW110.00.00.16996;
   }
   PROPERTIES
   {
@@ -358,7 +358,7 @@
         GetDiscInfo(PmtDiscDueDate,PmtDiscToleranceDate,RemPmtDiscPossible);
         EXIT(RemPmtDiscPossible + GetAcceptedPmtTolerance);
       END;
-      EXIT(0);
+      EXIT(GetAcceptedPmtTolerance);
     END;
 
     PROCEDURE GetDiscInfo@40(VAR PmtDiscDueDate@1000 : Date;VAR PmtDiscToleranceDate@1002 : Date;VAR RemPmtDiscPossible@1001 : Decimal);
@@ -512,6 +512,34 @@
       IF NOT OldAppliedPmtEntry.FIND THEN
         EXIT(0);
       EXIT(OldAppliedPmtEntry."Applied Amount" - OldAppliedPmtEntry."Applied Pmt. Discount");
+    END;
+
+    LOCAL PROCEDURE IsAcceptedPmtDiscTolerance@49() : Boolean;
+    BEGIN
+      IF ("Account No." = '') OR ("Applies-to Entry No." = 0) THEN
+        EXIT(FALSE);
+      CASE "Account Type" OF
+        "Account Type"::Customer:
+          EXIT(IsCustLedgEntryPmtDiscTol);
+        "Account Type"::Vendor:
+          EXIT(IsVendLedgEntryPmtDiscTol);
+      END;
+    END;
+
+    LOCAL PROCEDURE IsCustLedgEntryPmtDiscTol@50() : Boolean;
+    VAR
+      CustLedgEntry@1000 : Record 21;
+    BEGIN
+      CustLedgEntry.GET("Applies-to Entry No.");
+      EXIT(CustLedgEntry."Accepted Pmt. Disc. Tolerance");
+    END;
+
+    LOCAL PROCEDURE IsVendLedgEntryPmtDiscTol@51() : Boolean;
+    VAR
+      VendLedgEntry@1000 : Record 25;
+    BEGIN
+      VendLedgEntry.GET("Applies-to Entry No.");
+      EXIT(VendLedgEntry."Accepted Pmt. Disc. Tolerance");
     END;
 
     LOCAL PROCEDURE AbsMin@15(Amt1@1000 : Decimal;Amt2@1001 : Decimal) : Decimal;
@@ -713,9 +741,9 @@
         BankAccReconLine."Account No." := "Account No.";
       END;
       UsePmtDisc := (BankAccReconLine."Transaction Date" <= PmtDiscDueDate) AND (RemPmtDiscPossible <> 0);
-      IF (NOT UsePmtDisc) AND (BankAccReconLine."Transaction Date" <= PmtDiscToleranceDate) AND UseAppliedAmt THEN
-        UsePmtDisc := PaymentToleranceManagement.PmtTolPmtReconJnl(BankAccReconLine);
-      IF NOT UsePmtDisc THEN
+      IF UseAppliedAmt THEN
+        PaymentToleranceManagement.PmtTolPmtReconJnl(BankAccReconLine);
+      IF (NOT UsePmtDisc) AND (NOT IsAcceptedPmtDiscTolerance) THEN
         EXIT(FALSE);
 
       IF UseAppliedAmt THEN

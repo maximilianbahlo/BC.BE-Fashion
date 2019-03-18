@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=30.06.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW110.00.00.17501;
   }
   PROPERTIES
   {
@@ -208,6 +208,7 @@
       FromPurchInvLine@1002 : Record 123;
       FromPurchCrMemoLine@1003 : Record 125;
       FromReturnShptLine@1004 : Record 6651;
+      PurchDocType@1000 : 'Quote,Blanket Order,Order,Invoice,Return Order,Credit Memo,Posted Receipt,Posted Invoice,Posted Return Shipment,Posted Credit Memo';
     BEGIN
       ToPurchHeader.TESTFIELD(Status,ToPurchHeader.Status::Open);
       LinesNotCopied := 0;
@@ -216,29 +217,33 @@
           BEGIN
             CurrPage.PostedRcpts.PAGE.GetSelectedLine(FromPurchRcptLine);
             CopyDocMgt.SetProperties(FALSE,FALSE,FALSE,FALSE,TRUE,TRUE,OriginalQuantity);
-            CopyDocMgt.CopyPurchRcptLinesToDoc(
-              ToPurchHeader,FromPurchRcptLine,LinesNotCopied,MissingExCostRevLink);
+            CopyDocMgt.CopyPurchaseLinesToDoc(
+              PurchDocType::"Posted Receipt",ToPurchHeader,
+              FromPurchRcptLine,FromPurchInvLine,FromReturnShptLine,FromPurchCrMemoLine,LinesNotCopied,MissingExCostRevLink);
           END;
         1:
           BEGIN
             CurrPage.PostedInvoices.PAGE.GetSelectedLine(FromPurchInvLine);
             CopyDocMgt.SetProperties(FALSE,FALSE,FALSE,FALSE,TRUE,TRUE,OriginalQuantity);
-            CopyDocMgt.CopyPurchInvLinesToDoc(
-              ToPurchHeader,FromPurchInvLine,LinesNotCopied,MissingExCostRevLink);
+            CopyDocMgt.CopyPurchaseLinesToDoc(
+              PurchDocType::"Posted Invoice",ToPurchHeader,
+              FromPurchRcptLine,FromPurchInvLine,FromReturnShptLine,FromPurchCrMemoLine,LinesNotCopied,MissingExCostRevLink);
           END;
         2:
           BEGIN
             CurrPage.PostedReturnShpts.PAGE.GetSelectedLine(FromReturnShptLine);
             CopyDocMgt.SetProperties(FALSE,TRUE,FALSE,FALSE,TRUE,TRUE,OriginalQuantity);
-            CopyDocMgt.CopyPurchReturnShptLinesToDoc(
-              ToPurchHeader,FromReturnShptLine,LinesNotCopied,MissingExCostRevLink);
+            CopyDocMgt.CopyPurchaseLinesToDoc(
+              PurchDocType::"Posted Return Shipment",ToPurchHeader,
+              FromPurchRcptLine,FromPurchInvLine,FromReturnShptLine,FromPurchCrMemoLine,LinesNotCopied,MissingExCostRevLink);
           END;
         3:
           BEGIN
             CurrPage.PostedCrMemos.PAGE.GetSelectedLine(FromPurchCrMemoLine);
             CopyDocMgt.SetProperties(FALSE,FALSE,FALSE,FALSE,TRUE,TRUE,OriginalQuantity);
-            CopyDocMgt.CopyPurchCrMemoLinesToDoc(
-              ToPurchHeader,FromPurchCrMemoLine,LinesNotCopied,MissingExCostRevLink);
+            CopyDocMgt.CopyPurchaseLinesToDoc(
+              PurchDocType::"Posted Credit Memo",ToPurchHeader,
+              FromPurchRcptLine,FromPurchInvLine,FromReturnShptLine,FromPurchCrMemoLine,LinesNotCopied,MissingExCostRevLink);
           END;
       END;
       CopyDocMgt.ShowMessageReapply(OriginalQuantity);

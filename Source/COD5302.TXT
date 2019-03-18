@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=24.08.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW110.00.00.18197;
   }
   PROPERTIES
   {
@@ -832,6 +832,43 @@
       OptionFieldRef := OptionRecordRef.FIELD(FieldId);
       OptionCaption := OptionFieldRef.OPTIONCAPTION;
       OptionRecordRef.CLOSE;
+    END;
+
+    PROCEDURE RunningUTC@29() : Boolean;
+    VAR
+      DateTimeNow@1000 : DateTime;
+      EvalUTCTime@1001 : Time;
+      EvalTime@1002 : Time;
+      EvalDateTime@1004 : DateTime;
+      UTCHour@1003 : Text;
+      calculatedHour@1005 : Text;
+      UTCText@1006 : Text;
+      hourNumber@1007 : Integer;
+      UTChourNumber@1008 : Integer;
+    BEGIN
+      DateTimeNow := CURRENTDATETIME;
+
+      // Documented format 9 is: 2003-04-05T03:35:55.553Z
+      // We only want the Time, so we need to get rid of Date and the ending Z
+      UTCText := FORMAT(DateTimeNow,0,9);
+      UTCText := COPYSTR(UTCText,STRPOS(UTCText,'T') + 1);
+      UTCText := DELCHR(UTCText,'=','Z');
+
+      // Get only the current hour
+      EVALUATE(EvalUTCTime,UTCText);
+      UTCHour := FORMAT(EvalUTCTime);
+      UTCHour := COPYSTR(UTCHour,1,STRPOS(UTCHour,':') - 1);
+      EVALUATE(UTChourNumber,UTCHour);
+
+      // Documented format 0 is: 05-04-03 4.35 (But this changes with settings)
+      // Get the Time only
+      EVALUATE(EvalDateTime,FORMAT(DateTimeNow,0,0));
+      EvalTime := DT2TIME(EvalDateTime);
+      calculatedHour := FORMAT(EvalTime);
+      calculatedHour := COPYSTR(calculatedHour,1,STRPOS(calculatedHour,':') - 1);
+      EVALUATE(hourNumber,calculatedHour);
+
+      EXIT(hourNumber = UTChourNumber);
     END;
 
     BEGIN

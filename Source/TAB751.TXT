@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=04.08.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW110.00.00.17972;
   }
   PROPERTIES
   {
@@ -498,7 +498,7 @@
 
                                                    CaptionML=[DEU=Zlg.-Bedingungscode;
                                                               ENU=Payment Terms Code] }
-    { 50  ;   ;Business Unit Code  ;Code10        ;TableRelation="Business Unit";
+    { 50  ;   ;Business Unit Code  ;Code20        ;TableRelation="Business Unit";
                                                    CaptionML=[DEU=Konzernmandantencode;
                                                               ENU=Business Unit Code] }
     { 51  ;   ;Standard Journal Code;Code10       ;TableRelation="Standard General Journal".Code;
@@ -1047,6 +1047,10 @@
                                                    CaptionML=[DEU=Verk. an/Eink. von Nr.;
                                                               ENU=Sell-to/Buy-from No.] }
     { 480 ;   ;Dimension Set ID    ;Integer       ;TableRelation="Dimension Set Entry";
+                                                   OnValidate=BEGIN
+                                                                DimMgt.UpdateGlobalDimFromDimSetID("Dimension Set ID","Shortcut Dimension 1 Code","Shortcut Dimension 2 Code");
+                                                              END;
+
                                                    OnLookup=BEGIN
                                                               ShowDimensions;
                                                             END;

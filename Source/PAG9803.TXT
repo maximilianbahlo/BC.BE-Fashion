@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=28.01.17;
+    Date=04.08.17;
     Time=12:00:00;
-    Version List=NAVW110.00.00.15140;
+    Version List=NAVW110.00.00.17972;
   }
   PROPERTIES
   {
@@ -573,10 +573,13 @@
                             }
 
     { 9   ;2   ;Field     ;
+                Name=ObjectName;
+                CaptionML=[DEU=Objektname;
+                           ENU=Object Name];
                 ToolTipML=[DEU=Gibt den Namen des Objekts an, für das die Berechtigungen gelten.;
                            ENU=Specifies the name of the object to which the permissions apply.];
                 ApplicationArea=#Basic,#Suite;
-                SourceExpr="Object Name";
+                SourceExpr=ObjectName;
                 Editable=FALSE;
                 Style=Strong;
                 StyleExpr=ZeroObjStyleExpr }
@@ -666,6 +669,7 @@
       AllObjTxt@1009 : TextConst '@@@="%1= type name, e.g. Table Data or Report or Page";DEU=Alle Objekte vom Typ %1;ENU=All objects of type %1';
       ZeroObjStyleExpr@1011 : Boolean;
       PermissionLoggingRunning@1003 : Boolean;
+      ObjectName@1005 : Text;
 
     LOCAL PROCEDURE FillTempPermissions@1003();
     VAR
@@ -890,9 +894,11 @@
 
     LOCAL PROCEDURE SetObjectZeroName@9(VAR Permission@1000 : Record 2000000005);
     BEGIN
-      IF Permission."Object ID" <> 0 THEN
-        EXIT;
-      Permission."Object Name" := COPYSTR(STRSUBSTNO(AllObjTxt,Permission."Object Type"),1,MAXSTRLEN(Permission."Object Name"));
+      IF Permission."Object ID" <> 0 THEN BEGIN
+        Permission.CALCFIELDS("Object Name");
+        ObjectName := Permission."Object Name";
+      END ELSE
+        ObjectName := COPYSTR(STRSUBSTNO(AllObjTxt,Permission."Object Type"),1,MAXSTRLEN(Permission."Object Name"));
     END;
 
     BEGIN

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=30.03.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW110.00.00.16177;
   }
   PROPERTIES
   {
@@ -20,6 +20,8 @@
   {
     VAR
       DocExchLinks@1000 : Codeunit 1411;
+      UnSupportedTableTypeErr@1002 : TextConst '@@@=%1 is the table.;DEU=Die Tabelle %1 wird nicht unterstützt.;ENU=The %1 table is not supported.';
+      CheckLatestQst@1001 : TextConst '@@@=%1 is Document Exchange Status;DEU=Möchten Sie den neuesten Status des elektronischen Belegs prüfen?;ENU=Do you want to check the latest status of the electronic document?';
 
     LOCAL PROCEDURE CheckPostedInvoices@1();
     VAR
@@ -83,6 +85,100 @@
             COMMIT;
           UNTIL NEXT = 0;
       END;
+    END;
+
+    LOCAL PROCEDURE CheckAndUpdateDocExchStatus@57(DocRecRef@1002 : RecordRef);
+    VAR
+      SalesInvoiceHeader@1006 : Record 112;
+      SalesCrMemoHeader@1005 : Record 114;
+      ServiceInvoiceHeader@1004 : Record 5992;
+      ServiceCrMemoHeader@1001 : Record 5994;
+      DocExchLinks@1000 : Codeunit 1411;
+    BEGIN
+      CASE DocRecRef.NUMBER OF
+        DATABASE::"Sales Invoice Header":
+          BEGIN
+            DocRecRef.SETTABLE(SalesInvoiceHeader);
+            DocExchLinks.CheckAndUpdateDocExchInvoiceStatus(SalesInvoiceHeader);
+          END;
+        DATABASE::"Sales Cr.Memo Header":
+          BEGIN
+            DocRecRef.SETTABLE(SalesCrMemoHeader);
+            DocExchLinks.CheckAndUpdateDocExchCrMemoStatus(SalesCrMemoHeader);
+          END;
+        DATABASE::"Service Invoice Header":
+          BEGIN
+            DocRecRef.SETTABLE(ServiceInvoiceHeader);
+            DocExchLinks.CheckAndUpdateDocExchServiceInvoiceStatus(ServiceInvoiceHeader);
+          END;
+        DATABASE::"Service Cr.Memo Header":
+          BEGIN
+            DocRecRef.SETTABLE(ServiceCrMemoHeader);
+            DocExchLinks.CheckAndUpdateDocExchServiceCrMemoStatus(ServiceCrMemoHeader);
+          END;
+        ELSE
+          ERROR(UnSupportedTableTypeErr,DocRecRef.NUMBER);
+      END;
+    END;
+
+    PROCEDURE DocExchStatusDrillDown@58(DocRecVariant@1000 : Variant);
+    VAR
+      DataTypeManagement@1002 : Codeunit 701;
+      DocRecRef@1001 : RecordRef;
+      Handled@1014 : Boolean;
+    BEGIN
+      IF NOT DataTypeManagement.GetRecordRef(DocRecVariant,DocRecRef) THEN
+        EXIT;
+      OnDocExchStatusDrillDown(DocRecRef,Handled);
+      IF NOT Handled THEN
+        DefaultDocExchStatusDrillDown(DocRecRef);
+    END;
+
+    LOCAL PROCEDURE DefaultDocExchStatusDrillDown@76(VAR DocRecRef@1002 : RecordRef);
+    VAR
+      SalesInvoiceHeader@1005 : Record 112;
+      ActivityLog@1000 : Record 710;
+      DataTypeManagement@1007 : Codeunit 701;
+      TypeHelper@1009 : Codeunit 10;
+      DocExchServiceMgt@1001 : Codeunit 1410;
+      StatusFieldRef@1006 : FieldRef;
+      IdentifierFieldRef@1008 : FieldRef;
+      Options@1010 : Text;
+      DocExchIdentifier@1013 : Text;
+      DocExchStatus@1012 : Integer;
+    BEGIN
+      IF NOT IsSupportedByDefaultDocExchStatusDrillDown(DocRecRef) THEN
+        EXIT;
+      DataTypeManagement.FindFieldByName(DocRecRef,StatusFieldRef,'Document Exchange Status');
+      Options := StatusFieldRef.OPTIONSTRING;
+      DocExchStatus := StatusFieldRef.VALUE;
+      CASE DocExchStatus OF
+        TypeHelper.GetOptionNo(FORMAT(SalesInvoiceHeader."Document Exchange Status"::"Not Sent"),Options):
+          EXIT;
+        TypeHelper.GetOptionNo(FORMAT(SalesInvoiceHeader."Document Exchange Status"::"Sent to Document Exchange Service"),Options),
+        TypeHelper.GetOptionNo(FORMAT(SalesInvoiceHeader."Document Exchange Status"::"Pending Connection to Recipient"),Options):
+          IF CONFIRM(CheckLatestQst,TRUE) THEN
+            CheckAndUpdateDocExchStatus(DocRecRef);
+        TypeHelper.GetOptionNo(FORMAT(SalesInvoiceHeader."Document Exchange Status"::"Delivered to Recipient"),Options):
+          BEGIN
+            DataTypeManagement.FindFieldByName(DocRecRef,IdentifierFieldRef,'Document Exchange Identifier');
+            DocExchIdentifier := IdentifierFieldRef.VALUE;
+            HYPERLINK(DocExchServiceMgt.GetExternalDocURL(DocExchIdentifier));
+            EXIT;
+          END;
+      END;
+      ActivityLog.ShowEntries(DocRecRef.RECORDID);
+    END;
+
+    LOCAL PROCEDURE IsSupportedByDefaultDocExchStatusDrillDown@52(DocRecRef@1000 : RecordRef) : Boolean;
+    BEGIN
+      EXIT(DocRecRef.NUMBER IN [DATABASE::"Sales Invoice Header",DATABASE::"Sales Cr.Memo Header",
+                                DATABASE::"Service Invoice Header",DATABASE::"Service Cr.Memo Header"]);
+    END;
+
+    [Business]
+    PROCEDURE OnDocExchStatusDrillDown@55(VAR DocRecRef@1000 : RecordRef;VAR Handled@1001 : Boolean);
+    BEGIN
     END;
 
     BEGIN

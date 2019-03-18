@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=04.08.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW110.00.00.17972;
   }
   PROPERTIES
   {
@@ -345,6 +345,7 @@
                 CaptionClass=ItemAnalysisMgt.GetCaptionClass(1,ItemAnalysisView);
                 Enabled=Dim1FilterEnable;
                 OnValidate=BEGIN
+                             ItemStatisticsBuffer.SETFILTER("Dimension 1 Filter",Dim1Filter);
                              MATRIX_GenerateColumnCaptions(MATRIX_SetWanted::Initial);
                              Dim1FilterOnAfterValidate;
                            END;
@@ -364,6 +365,7 @@
                 CaptionClass=ItemAnalysisMgt.GetCaptionClass(2,ItemAnalysisView);
                 Enabled=Dim2FilterEnable;
                 OnValidate=BEGIN
+                             ItemStatisticsBuffer.SETFILTER("Dimension 2 Filter",Dim2Filter);
                              MATRIX_GenerateColumnCaptions(MATRIX_SetWanted::Initial);
                              Dim2FilterOnAfterValidate;
                            END;
@@ -383,6 +385,7 @@
                 CaptionClass=ItemAnalysisMgt.GetCaptionClass(3,ItemAnalysisView);
                 Enabled=Dim3FilterEnable;
                 OnValidate=BEGIN
+                             ItemStatisticsBuffer.SETFILTER("Dimension 3 Filter",Dim3Filter);
                              MATRIX_GenerateColumnCaptions(MATRIX_SetWanted::Initial);
                              Dim3FilterOnAfterValidate;
                            END;
@@ -593,6 +596,7 @@
       Item.SETFILTER("No.",ItemFilter);
       RecRef.GETTABLE(Item);
       RecRef.SETTABLE(Item);
+
       IF ShowColumnName THEN
         CaptionFieldNo := Item.FIELDNO(Description)
       ELSE
@@ -600,10 +604,8 @@
 
       MatrixMgt.GenerateMatrixData(RecRef,SetWanted,NoOfColumns,CaptionFieldNo,MATRIX_PKFirstRecInCurrSet,MatrixColumnCaptions,
         MATRIX_CaptionRange,MATRIX_CurrSetLength);
-
-      IF ShowColumnName THEN
-        MATRIX_CodeRange :=
-          MatrixMgt.GetPKRange(RecRef,Item.FIELDNO("No."),MATRIX_PKFirstRecInCurrSet,MATRIX_CurrSetLength);
+      MATRIX_CodeRange :=
+        MatrixMgt.GetPKRange(RecRef,Item.FIELDNO("No."),MATRIX_PKFirstRecInCurrSet,MATRIX_CurrSetLength);
     END;
 
     LOCAL PROCEDURE SetPointsLocation@6(SetWanted@1001 : 'Initial,Previous,Same,Next');
@@ -616,6 +618,7 @@
       Location.SETFILTER(Code,LocationFilter);
       RecRef.GETTABLE(Location);
       RecRef.SETTABLE(Location);
+
       IF ShowColumnName THEN
         CaptionFieldNo := Location.FIELDNO(Name)
       ELSE
@@ -623,10 +626,8 @@
 
       MatrixMgt.GenerateMatrixData(RecRef,SetWanted,NoOfColumns,CaptionFieldNo,MATRIX_PKFirstRecInCurrSet,MatrixColumnCaptions,
         MATRIX_CaptionRange,MATRIX_CurrSetLength);
-
-      IF ShowColumnName THEN
-        MATRIX_CodeRange :=
-          MatrixMgt.GetPKRange(RecRef,Location.FIELDNO(Code),MATRIX_PKFirstRecInCurrSet,MATRIX_CurrSetLength);
+      MATRIX_CodeRange :=
+        MatrixMgt.GetPKRange(RecRef,Location.FIELDNO(Code),MATRIX_PKFirstRecInCurrSet,MATRIX_CurrSetLength)
     END;
 
     LOCAL PROCEDURE SetPointsDim@17(DimensionCode@1003 : Code[20];DimFilter@1002 : Code[250];SetWanted@1004 : 'Initial,Previous,Same,Next,PreviousColumn,NextColumn');
@@ -648,15 +649,11 @@
       ELSE
         CaptionFieldNo := DimVal.FIELDNO(Code);
 
-      IF ShowColumnName THEN BEGIN
-        MatrixMgt.GenerateMatrixData(RecRef,SetWanted,NoOfColumns,DimVal.FIELDNO(Code),MATRIX_PKFirstRecInCurrSet,MatrixColumnCaptions,
-          MATRIX_CaptionRange,MATRIX_CurrSetLength);
-        MATRIX_CodeRange :=
-          MatrixMgt.GetPKRange(RecRef,DimVal.FIELDNO(Code),MATRIX_PKFirstRecInCurrSet,MATRIX_CurrSetLength);
-      END;
-
       MatrixMgt.GenerateMatrixData(RecRef,SetWanted,NoOfColumns,CaptionFieldNo,MATRIX_PKFirstRecInCurrSet,MatrixColumnCaptions,
         MATRIX_CaptionRange,MATRIX_CurrSetLength);
+      IF DimensionCode <> '' THEN
+        MATRIX_CodeRange :=
+          MatrixMgt.GetPKRange(RecRef,DimVal.FIELDNO(Code),MATRIX_PKFirstRecInCurrSet,MATRIX_CurrSetLength);
     END;
 
     LOCAL PROCEDURE ShowMatrix@10();
@@ -667,20 +664,7 @@
       CurDim2Filter@1003 : Text[250];
       CurDim3Filter@1004 : Text[250];
     BEGIN
-      CASE ColumnDimOption OF
-        ColumnDimOption::Item:
-          CurItemFilter := MATRIX_CodeRange;
-        ColumnDimOption::Location:
-          CurLocationFilter := MATRIX_CodeRange;
-        ColumnDimOption::"Dimension 1":
-          CurDim1Filter := MATRIX_CodeRange;
-        ColumnDimOption::"Dimension 2":
-          CurDim2Filter := MATRIX_CodeRange;
-        ColumnDimOption::"Dimension 3":
-          CurDim3Filter := MATRIX_CodeRange;
-        ColumnDimOption::Period:
-          PeriodInitialized := TRUE;
-      END;
+      PeriodInitialized := ColumnDimOption = ColumnDimOption::Period;
       IF CurItemFilter = '' THEN
         CurItemFilter := ItemFilter;
       IF CurLocationFilter = '' THEN
@@ -699,6 +683,7 @@
         ShowOppositeSign,PeriodInitialized,ShowColumnName,MATRIX_CurrSetLength);
       SalesAnalysisByDimMatrix.LoadFilters(CurItemFilter,CurLocationFilter,CurDim1Filter,CurDim2Filter,CurDim3Filter,
         DateFilter,BudgetFilter,InternalDateFilter);
+      SalesAnalysisByDimMatrix.LoadCodeRange(MATRIX_CodeRange);
 
       SalesAnalysisByDimMatrix.RUNMODAL;
     END;

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=30.10.16;
+    Date=25.10.16;
     Time=12:00:00;
-    Version List=NAVW110.00,NAVDACH10.00,FN9.02;
+    Version List=NAVW110.00,NAVDACH10.00;
   }
   PROPERTIES
   {
@@ -105,36 +105,8 @@
                                  CertificateOfSupply.Print;
                                END;
                                 }
-      { 5079202 ;2   ;Action    ;
-                      CaptionML=[DEU=OUT DESADV;
-                                 ENU=OUT DESADV];
-                      Description=FN;
-                      RunObject=Page 5407768;
-                      RunPageLink=Source Type=CONST(6650),
-                                  Source No.=FIELD(No.);
-                      Promoted=Yes;
-                      Image=View;
-                      PromotedCategory=Process }
       { 1900000004;0 ;ActionContainer;
                       ActionContainerType=ActionItems }
-      { 5079201 ;1   ;Action    ;
-                      CaptionML=[DEU=Errichte OUT DESADV;
-                                 ENU=Create OUT DESADV];
-                      Description=FN;
-                      Promoted=Yes;
-                      PromotedIsBig=Yes;
-                      Image=CreateDocument;
-                      PromotedCategory=Process;
-                      OnAction=VAR
-                                 EDIExportHandler_LT@5079203 : Record 5407710;
-                                 EDIExportMgt_LC@5079200 : Codeunit 5407707;
-                                 Text001_L@5079202 : TextConst 'DEU=Soll %1 %2 sofort als Datei exportiert werden?;ENU=Should %1 %2 be exported to file immediately?';
-                                 Text002_L@5079201 : TextConst 'DEU=Soll %1 %2 als %3 errichtet werden?;ENU=Should %1 %2 be created as %3?';
-                               BEGIN
-                                 // BEDAV CZ 14.04.16
-                                 EDIExportMgt_LC.CreateEdiExportHandlerEntry(DATABASE::"Return Shipment Header",0,"No.",EDIExportHandler_LT."EDI Document Type"::"OUT DESADV",EDIExportHandler_LT,EDIExportHandler_LT.Status::Create,TRUE,0);
-                               END;
-                                }
       { 48      ;1   ;Action    ;
                       Ellipsis=Yes;
                       CaptionML=[DEU=D&rucken;
@@ -373,9 +345,6 @@
       ChangeExchangeRate@1001 : Page 511;
 
     BEGIN
-    {
-      Fashion
-    }
     END.
   }
 }

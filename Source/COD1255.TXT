@@ -2,13 +2,15 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.11.16;
+    Date=28.04.17;
     Time=12:00:00;
-    Version List=NAVW110.00.00.14199;
+    Version List=NAVW110.00.00.16585;
   }
   PROPERTIES
   {
     TableNo=274;
+    Permissions=TableData 21=rm,
+                TableData 25=rm;
     OnRun=VAR
             BankAccReconciliationLine@1001 : Record 274;
           BEGIN
@@ -191,6 +193,7 @@
           LineSplitMsg := STRSUBSTNO(LineSplitTxt,Difference);
           TransactionDate := BankAccReconciliationLine."Transaction Date";
           TransactionID := BankAccReconciliationLine."Transaction ID";
+          RevertAcceptedPmtToleranceFromAppliedEntries(BankAccReconciliationLine,ABS(Difference));
           BankAccReconciliationLine."Statement Amount" := BankAccReconciliationLine."Applied Amount";
           BankAccReconciliationLine.Difference := 0;
           BankAccReconciliationLine.MODIFY;
@@ -520,6 +523,8 @@
     END;
 
     LOCAL PROCEDURE CreateAppliedEntries@28(BankAccReconciliation@1000 : Record 273);
+    VAR
+      BankAccReconciliationLine@1001 : Record 274;
     BEGIN
       TempBankStatementMatchingBuffer.RESET;
       TempBankStatementMatchingBuffer.SETCURRENTKEY(Quality,"No. of Entries");
@@ -529,24 +534,22 @@
 
       IF TempBankStatementMatchingBuffer.FINDSET THEN
         REPEAT
-          PrepareLedgerEntryForApplication(BankAccReconciliation);
-          ApplyRecords(BankAccReconciliation,TempBankStatementMatchingBuffer);
+          BankAccReconciliationLine.GET(
+            BankAccReconciliation."Statement Type",BankAccReconciliation."Bank Account No.",BankAccReconciliation."Statement No.",
+            TempBankStatementMatchingBuffer."Line No.");
+
+          IF NOT StatementLineAlreadyApplied(TempBankStatementMatchingBuffer,BankAccReconciliationLine) THEN BEGIN
+            PrepareLedgerEntryForApplication(BankAccReconciliationLine);
+            ApplyRecords(BankAccReconciliationLine,TempBankStatementMatchingBuffer);
+          END;
         UNTIL TempBankStatementMatchingBuffer.NEXT = 0;
     END;
 
-    LOCAL PROCEDURE ApplyRecords@30(BankAccReconciliation@1000 : Record 273;TempBankStatementMatchingBuffer@1002 : TEMPORARY Record 1250) : Boolean;
+    LOCAL PROCEDURE ApplyRecords@30(BankAccReconciliationLine@1000 : Record 274;TempBankStatementMatchingBuffer@1002 : TEMPORARY Record 1250) : Boolean;
     VAR
-      BankAccReconciliationLine@1001 : Record 274;
       AppliedPaymentEntry@1003 : Record 1294;
     BEGIN
-      BankAccReconciliationLine.GET(
-        BankAccReconciliation."Statement Type",BankAccReconciliation."Bank Account No.",BankAccReconciliation."Statement No.",
-        TempBankStatementMatchingBuffer."Line No.");
-
       IF TempBankStatementMatchingBuffer.Quality = 0 THEN
-        EXIT(FALSE);
-
-      IF StatementLineAlreadyApplied(TempBankStatementMatchingBuffer,BankAccReconciliationLine) THEN
         EXIT(FALSE);
 
       IF TempBankStatementMatchingBuffer."One to Many Match" THEN
@@ -1280,19 +1283,14 @@
       END;
     END;
 
-    LOCAL PROCEDURE PrepareLedgerEntryForApplication@56(BankAccReconciliation@1000 : Record 273);
-    VAR
-      BankAccReconciliationLine@1001 : Record 274;
+    LOCAL PROCEDURE PrepareLedgerEntryForApplication@56(BankAccReconciliationLine@1000 : Record 274);
     BEGIN
       IF TempBankStatementMatchingBuffer."Entry No." <= 0 THEN // text mapping has "Entry No." = -10000
         EXIT;
 
-      BankAccReconciliationLine.GET(
-        BankAccReconciliation."Statement Type",BankAccReconciliation."Bank Account No.",BankAccReconciliation."Statement No.",
-        TempBankStatementMatchingBuffer."Line No.");
       SetApplicationDataInCVLedgEntry(
         TempBankStatementMatchingBuffer."Account Type",TempBankStatementMatchingBuffer."Entry No.",
-        BankAccReconciliationLine."Statement No.");
+        BankAccReconciliationLine.GetAppliesToID);
     END;
 
     PROCEDURE SetApplicationDataInCVLedgEntry@58(AccountType@1000 : Option;EntryNo@1001 : Integer;AppliesToID@1004 : Code[50]);
@@ -1330,6 +1328,53 @@
       VendLedgEntry."Applies-to ID" := AppliesToID;
       VendLedgEntry."Amount to Apply" := VendLedgEntry."Remaining Amount";
       CODEUNIT.RUN(CODEUNIT::"Vend. Entry-Edit",VendLedgEntry);
+    END;
+
+    LOCAL PROCEDURE RevertAcceptedPmtToleranceFromAppliedEntries@64(BankAccReconciliationLine@1002 : Record 274;Difference@1003 : Decimal);
+    VAR
+      AppliedPmtEntry@1001 : Record 1294;
+      CustLedgerEntry@1004 : Record 21;
+      VendorLedgerEntry@1005 : Record 25;
+    BEGIN
+      IF Difference = 0 THEN
+        EXIT;
+
+      AppliedPmtEntry.FilterAppliedPmtEntry(BankAccReconciliationLine);
+      IF NOT AppliedPmtEntry.FINDSET THEN
+        EXIT;
+
+      REPEAT
+        CASE AppliedPmtEntry."Account Type" OF
+          AppliedPmtEntry."Account Type"::Customer:
+            BEGIN
+              CustLedgerEntry.GET(AppliedPmtEntry."Applies-to Entry No.");
+              IF CustLedgerEntry."Accepted Payment Tolerance" <> 0 THEN BEGIN
+                IF -CustLedgerEntry."Accepted Payment Tolerance" > Difference THEN BEGIN
+                  CustLedgerEntry."Accepted Payment Tolerance" += Difference;
+                  Difference := 0;
+                END ELSE BEGIN
+                  Difference += CustLedgerEntry."Accepted Payment Tolerance";
+                  CustLedgerEntry."Accepted Payment Tolerance" := 0;
+                END;
+                CustLedgerEntry.MODIFY;
+              END;
+            END;
+          AppliedPmtEntry."Account Type"::Vendor:
+            BEGIN
+              VendorLedgerEntry.GET(AppliedPmtEntry."Applies-to Entry No.");
+              IF VendorLedgerEntry."Accepted Payment Tolerance" <> 0 THEN BEGIN
+                IF VendorLedgerEntry."Accepted Payment Tolerance" > Difference THEN BEGIN
+                  VendorLedgerEntry."Accepted Payment Tolerance" -= Difference;
+                  Difference := 0;
+                END ELSE BEGIN
+                  Difference -= VendorLedgerEntry."Accepted Payment Tolerance";
+                  VendorLedgerEntry."Accepted Payment Tolerance" := 0;
+                END;
+                VendorLedgerEntry.MODIFY;
+              END;
+            END;
+        END;
+      UNTIL (AppliedPmtEntry.NEXT = 0) OR (Difference = 0);
     END;
 
     BEGIN

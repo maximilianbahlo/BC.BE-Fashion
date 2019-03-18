@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=24.08.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW110.00.00.18197;
   }
   PROPERTIES
   {
@@ -278,22 +278,6 @@
       ELSE
         IF ItemAttributeManagement.SearchCategoryItemsForAttribute(ItemCategoryCode,"Attribute ID") THEN
           MESSAGE(STRSUBSTNO(ChangingDefaultValueMsg,ItemCategoryCode));
-    END;
-
-    LOCAL PROCEDURE GetAttributeValueID@8(VAR TempItemAttributeValueToInsert@1000 : TEMPORARY Record 7501) : Integer;
-    VAR
-      ItemAttributeValue@1001 : Record 7501;
-    BEGIN
-      ItemAttributeValue.SETRANGE("Attribute ID","Attribute ID");
-      ItemAttributeValue.SETRANGE(Value,Value);
-      IF NOT ItemAttributeValue.FINDFIRST THEN BEGIN
-        ItemAttributeValue."Attribute ID" := "Attribute ID";
-        ItemAttributeValue.Value := Value;
-        ItemAttributeValue.INSERT;
-      END;
-      TempItemAttributeValueToInsert.TRANSFERFIELDS(ItemAttributeValue);
-      TempItemAttributeValueToInsert.INSERT;
-      EXIT(ItemAttributeValue.ID);
     END;
 
     LOCAL PROCEDURE InsertRecentlyAddedCategoryAttribute@24(ItemAttributeValueMapping@1000 : Record 7505);

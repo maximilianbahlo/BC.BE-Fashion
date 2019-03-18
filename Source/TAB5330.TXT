@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.11.16;
+    Date=28.05.17;
     Time=12:00:00;
-    Version List=NAVW110.00.00.14199;
+    Version List=NAVW110.00.00.16996;
   }
   PROPERTIES
   {
@@ -18,18 +18,32 @@
                                                               ENU=Primary Key] }
     { 2   ;   ;Server Address      ;Text250       ;OnValidate=BEGIN
                                                                 CRMIntegrationManagement.CheckModifyCRMConnectionURL("Server Address");
+
+                                                                IF STRPOS("Server Address",'.dynamics.com') > 0 THEN
+                                                                  "Authentication Type" := "Authentication Type"::Office365
+                                                                ELSE
+                                                                  "Authentication Type" := "Authentication Type"::AD;
+                                                                IF "User Name" <> '' THEN
+                                                                  UpdateConnectionString;
                                                               END;
 
                                                    CaptionML=[DEU=Dynamics CRM-URL;
                                                               ENU=Dynamics CRM URL] }
     { 3   ;   ;User Name           ;Text250       ;OnValidate=BEGIN
                                                                 "User Name" := DELCHR("User Name",'<>');
+                                                                CheckUserName;
+                                                                UpdateDomainName;
+                                                                UpdateConnectionString;
                                                               END;
 
                                                    CaptionML=[DEU=Benutzername;
                                                               ENU=User Name] }
     { 4   ;   ;User Password Key   ;GUID          ;CaptionML=[DEU=Benutzerkennwortschlüssel;
                                                               ENU=User Password Key] }
+    { 5   ;   ;Last Update Invoice Entry No.;Integer;
+                                                   CaptionML=[DEU=Letzte Aktualisierung Rechnungspostennummer;
+                                                              ENU=Last Update Invoice Entry No.];
+                                                   Editable=No }
     { 60  ;   ;Is Enabled          ;Boolean       ;OnValidate=BEGIN
                                                                 EnableCRMConnection;
                                                                 UpdateIsEnabledState;
@@ -41,7 +55,6 @@
     { 61  ;   ;Is User Mapping Required;Boolean   ;OnValidate=BEGIN
                                                                 UpdateAllConnectionRegistrations;
                                                                 UpdateIsEnabledState;
-                                                                "Is User Mapped To CRM User" := IsCurrentUserMappedToCrmSystemUser;
                                                               END;
 
                                                    CaptionML=[DEU=Dynamics NAV-Benutzer müssen zu Dynamics CRM-Benutzern zugeordnet werden;
@@ -51,6 +64,22 @@
     { 63  ;   ;CRM Version         ;Text30        ;CaptionML=[DEU=CRM-Version;
                                                               ENU=CRM Version] }
     { 66  ;   ;Is S.Order Integration Enabled;Boolean;
+                                                   OnValidate=BEGIN
+                                                                IF "Is S.Order Integration Enabled" THEN
+                                                                  IF CONFIRM(STRSUBSTNO(SetCRMSOPEnableQst,PRODUCTNAME.SHORT)) THEN
+                                                                    SetCRMSOPEnabled
+                                                                  ELSE
+                                                                    ERROR('')
+                                                                ELSE
+                                                                  SetCRMSOPDisabled;
+                                                                RefreshDataFromCRM;
+
+                                                                IF "Is S.Order Integration Enabled" THEN
+                                                                  MESSAGE(SetCRMSOPEnableConfirmMsg)
+                                                                ELSE
+                                                                  MESSAGE(SetCRMSOPDisableConfirmMsg);
+                                                              END;
+
                                                    CaptionML=[DEU=Ist Verkaufsauftragsintegration aktiviert;
                                                               ENU=Is S.Order Integration Enabled] }
     { 67  ;   ;Is CRM Solution Installed;Boolean  ;CaptionML=[DEU=Ist CRM-Lösung installiert;
@@ -96,6 +125,33 @@
                                                               ENU=Dynamics NAV OData Accesskey] }
     { 75  ;   ;Default CRM Price List ID;GUID     ;CaptionML=[DEU=Standard-CRM-Preislisten-ID;
                                                               ENU=Default CRM Price List ID] }
+    { 135 ;   ;Authentication Type ;Option        ;OnValidate=BEGIN
+                                                                IF xRec."Authentication Type" <> "Authentication Type" THEN
+                                                                  VALIDATE("Is User Mapping Required",FALSE);
+                                                                CASE "Authentication Type" OF
+                                                                  "Authentication Type"::Office365:
+                                                                    Domain := '';
+                                                                  "Authentication Type"::AD:
+                                                                    UpdateDomainName;
+                                                                END;
+                                                                UpdateConnectionString;
+                                                              END;
+
+                                                   CaptionML=[DEU=Authentifizierungstyp;
+                                                              ENU=Authentication Type];
+                                                   OptionCaptionML=[DEU=Office365,AD,IFD,OAuth;
+                                                                    ENU=Office365,AD,IFD,OAuth];
+                                                   OptionString=Office365,AD,IFD,OAuth }
+    { 136 ;   ;Connection String   ;Text250       ;OnValidate=BEGIN
+                                                                IF STRPOS("Connection String",MissingPasswordTok) = 0 THEN
+                                                                  ERROR(ConnectionStringPwdPlaceHolderMissingErr);
+                                                              END;
+
+                                                   CaptionML=[DEU=Verbindungszeichenfolge;
+                                                              ENU=Connection String] }
+    { 137 ;   ;Domain              ;Text250       ;CaptionML=[DEU=Domäne;
+                                                              ENU=Domain];
+                                                   Editable=No }
   }
   KEYS
   {
@@ -111,17 +167,23 @@
       AllowNewUncoupledItemsToBeSynchronizedQst@1012 : TextConst '@@@="%1 = Page 5338 Caption";DEU=Vollständige Synchronisierung abgeschlossen.\Details finden Sie im Fenster %1.\\Möchten Sie allen geplanten Synchronisierungsaufträgen das Erstellen neuer Datensätze erlauben?;ENU=Full Synchronization completed.\See the %1 window for details.\\Do you want to allow all scheduled synchronization jobs to create new records?';
       CantRegisterDisabledConnectionErr@1001 : TextConst 'DEU=Eine deaktivierte Verbindung kann nicht registriert werden.;ENU=A disabled connection cannot be registered.';
       ConnectionErr@1009 : TextConst '@@@=%1 Error message from the provider (.NET exception message);DEU=Die Verbindungseinrichtung kann nicht überprüft werden. Überprüfen Sie die Einstellungen, und versuchen Sie es noch einmal.\Detaillierte Fehlerbeschreibung: %1.;ENU=The connection setup cannot be validated. Verify the settings and try again.\Detailed error description: %1.';
-      ConnectionStringFormatTok@1000 : TextConst '@@@={Locked};DEU="Url=%1; UserName=%2; Password=%3; authtype=Office365";ENU="Url=%1; UserName=%2; Password=%3; authtype=Office365"';
+      ConnectionStringFormatTok@1000 : TextConst '@@@={Locked};DEU="Url=%1; UserName=%2; Password=%3; %4";ENU="Url=%1; UserName=%2; Password=%3; %4"';
       ConnectionSuccessMsg@1008 : TextConst 'DEU=Der Verbindungstest war erfolgreich. Die Einstellungen sind gültig.;ENU=The connection test was successful. The settings are valid.';
       ConnectionSuccessNotEnabledForCurrentUserMsg@1007 : TextConst '@@@="%1 = Current User ID, %2 - product name";DEU=Der Verbindungstest war erfolgreich. Die Einstellungen sind gültig.\\Da jetzt jedoch das Feld "%2-Benutzer müssen zu Dynamics CRM-Benutzern zugeordnet werden" aktiviert ist, ist die Dynamics CRM-Integration nicht für %1 aktiviert.;ENU=The connection test was successful. The settings are valid.\\However, because the %2 Users Must Map to Dynamics CRM Users field is set, Dynamics CRM integration is not enabled for %1.';
-      ConnectionWithCallerIdStringFormatTok@1002 : TextConst '@@@={Locked};DEU="Url=%1; UserName=%2; Password=%3; CallerID=%4";ENU="Url=%1; UserName=%2; Password=%3; CallerID=%4"';
       CannotResolveUserFromConnectionSetupErr@1013 : TextConst 'DEU=Der in der CRM-Verbindungseinrichtung angegebene Dynamics CRM-Benutzer existiert nicht.;ENU=The Dynamics CRM user that is specified in the CRM connection setup does not exist.';
       DetailsMissingErr@1006 : TextConst 'DEU=Eine Dynamics CRM-URL, ein Benutzername und Kennwort sind für eine Verbindung erforderlich.;ENU=A Dynamics CRM URL, user name and password are required to enable a connection.';
       UnableToRetrieveCrmVersionErr@1004 : TextConst 'DEU=Die Dynamics CRM-Version kann nicht abgerufen werden.;ENU=Unable to retrieve the Dynamics CRM version.';
       MissingUsernameTok@1003 : TextConst '@@@={Locked};DEU={USER};ENU={USER}';
       MissingPasswordTok@1005 : TextConst '@@@={Locked};DEU={PASSWORD};ENU={PASSWORD}';
       ProcessDialogMapTitleMsg@1011 : TextConst '@@@=@1 Progress dialog map no.;DEU=Synchronisieren von @1;ENU=Synchronizing @1';
-      ThereIsNoCRMUserErr@1010 : TextConst '@@@="%1 = User Email address";DEU=Kann keinen Dynamics CRM-Benutzer mit der E-Mail-Adresse %1 finden. Daher ist die Zuordnung der Benutzerkonten deaktiviert. Geben Sie die E-Mail-Adresse eines Dynamics CRM-Benutzers im Feld "Authentifizierungs-E-Mail" an, und aktivieren Sie die Zuordnung wieder.;ENU=Cannot find a Dynamics CRM user with the email address %1, so the mapping of the user accounts is disabled. Specify the email address of a Dynamics CRM user in the Authentication Email field, and then enable the mapping again.';
+      CannotConnectCRMErr@1014 : TextConst '@@@=%1 - email of the user;DEU=Das System kann keine Verbindung mit Microsoft Dynamics CRM herstellen. Überprüfen Sie die Anmeldeinformationen der Verbindung für den Benutzernamen %1.;ENU=The system is unable to connect to Microsoft Dynamics CRM. Verify credentials of the connection for the user name %1.';
+      UserNameMustIncludeDomainErr@1020 : TextConst 'DEU=Der Benutzername muss die Domäne enthalten, wenn der Authentifizierungstyp auf "Active Directory" gesetzt ist.;ENU=The user name must include the domain when the authentication type is set to Active Directory.';
+      UserNameMustBeEmailErr@1021 : TextConst 'DEU=Der Benutzername muss eine gültige E-Mail-Adresse sein, wenn der Authentifizierungstyp auf "Office 365" gesetzt ist.;ENU=The user name must be a valid email address when the authentication type is set to Office 365.';
+      ConnectionStringPwdPlaceHolderMissingErr@1028 : TextConst 'DEU=Die Verbindungszeichenfolge muss den Kennwortplatzhalter {KENNWORT} enthalten.;ENU=The connection string must include the password placeholder {PASSWORD}.';
+      CannotDisableSalesOrderIntErr@1010 : TextConst 'DEU=Sie können die CRM-Auftragsintegration nicht deaktivieren, wenn ein CRM-Auftrag den Status "Übermittelt" hat.;ENU=You cannot disable CRM sales order integration when a CRM sales order has the Submitted status.';
+      SetCRMSOPEnableQst@1018 : TextConst '@@@=%1 - product name;DEU=Durch Aktivieren der Verkaufsauftragsintegration können Sie %1-Verkaufsaufträge in Dynamics CRM erstellen.\\Zum Aktivieren dieser Einstellung müssen Sie Dynamics CRM-Administratoranmeldeinformationen angeben (Benutzername und Kennwort).\\Möchten Sie fortfahren?;ENU=Enabling Sales Order Integration will allow you to create %1 Sales Orders from Dynamics CRM.\\To enable this setting, you must provide Dynamics CRM administrator credentials (user name and password).\\Do you want to continue?';
+      SetCRMSOPEnableConfirmMsg@1017 : TextConst 'DEU=Die Dynamics CRM-Verkaufsauftragsintegration ist aktiviert.;ENU=Dynamics CRM Sales Order Integration is enabled.';
+      SetCRMSOPDisableConfirmMsg@1015 : TextConst 'DEU=Die Dynamics CRM-Verkaufsauftragsintegration ist deaktiviert.;ENU=Dynamics CRM Sales Order Integration is disabled.';
 
     PROCEDURE CountCRMJobQueueEntries@30(VAR ActiveJobs@1000 : Integer;VAR TotalJobs@1001 : Integer);
     VAR
@@ -191,13 +253,14 @@
 
     PROCEDURE RegisterConnection@17();
     BEGIN
-      RegisterConnectionWithName("Primary Key");
+      IF NOT HASTABLECONNECTION(TABLECONNECTIONTYPE::CRM,"Primary Key") THEN
+        RegisterConnectionWithName("Primary Key");
     END;
 
     PROCEDURE RegisterConnectionWithName@12(ConnectionName@1000 : Text);
     BEGIN
-      REGISTERTABLECONNECTION(TABLECONNECTIONTYPE::CRM,ConnectionName,ConstructConnectionString);
-      SETDEFAULTTABLECONNECTION(TABLECONNECTIONTYPE::CRM,ConnectionName);
+      REGISTERTABLECONNECTION(TABLECONNECTIONTYPE::CRM,ConnectionName,GetConnectionStringWithPassword);
+      SETDEFAULTTABLECONNECTION(TABLECONNECTIONTYPE::CRM,GetDefaultCRMConnection(ConnectionName));
     END;
 
     PROCEDURE UnregisterConnection@5() : Boolean;
@@ -212,59 +275,87 @@
     END;
 
     PROCEDURE ConstructConnectionString@3() : Text;
+    VAR
+      Password@1000 : Text;
     BEGIN
       IF "User Name" = '' THEN
-        EXIT(STRSUBSTNO(ConnectionStringFormatTok,"Server Address",MissingUsernameTok,MissingPasswordTok));
-
-      EXIT(STRSUBSTNO(ConnectionStringFormatTok,"Server Address","User Name",GetPassword));
+        Password := MissingPasswordTok
+      ELSE
+        Password := GetPassword;
+      EXIT(STRSUBSTNO(ConnectionStringFormatTok,"Server Address",GetUserName,Password,CrmAuthenticationType));
     END;
 
     LOCAL PROCEDURE ConstructConnectionStringWithCalledID@16(CallerID@1000 : Text) : Text;
     BEGIN
-      EXIT(STRSUBSTNO(ConnectionWithCallerIdStringFormatTok,"Server Address","User Name",GetPassword,CallerID));
+      EXIT(GetConnectionStringWithPassword + 'CallerID=' + CallerID);
     END;
 
-    PROCEDURE RegisterUserConnection@6();
+    LOCAL PROCEDURE GetConnectionStringWithPassword@53() ConnectionString : Text;
     VAR
-      User@1002 : Record 2000000120;
+      PasswordPlaceHolderPos@1000 : Integer;
+    BEGIN
+      IF "Connection String" = '' THEN
+        UpdateConnectionString;
+      IF "User Name" = '' THEN
+        EXIT("Connection String");
+      PasswordPlaceHolderPos := STRPOS("Connection String",MissingPasswordTok);
+      ConnectionString :=
+        COPYSTR("Connection String",1,PasswordPlaceHolderPos - 1) + GetPassword +
+        COPYSTR("Connection String",PasswordPlaceHolderPos + STRLEN(MissingPasswordTok));
+    END;
+
+    PROCEDURE RegisterUserConnection@6() ConnectionName : Text;
+    VAR
+      SyncUser@1000 : Record 2000000120;
       CallerID@1001 : GUID;
     BEGIN
       RegisterConnection;
-
-      IF NOT User.GET(DATABASE.USERSECURITYID) THEN
-        EXIT;
-
-      IF User."Authentication Email" <> '' THEN
-        IF NOT TryGetSystemUserIdFromEmail(User."Authentication Email",CallerID) THEN
-          IF "Is User Mapping Required" THEN
-            ERROR(ThereIsNoCRMUserErr,User."Authentication Email");
-
-      IF NOT ISNULLGUID(CallerID) THEN BEGIN
+      SyncUser."User Name" := COPYSTR("User Name",1,MAXSTRLEN(SyncUser."User Name"));
+      SyncUser."Authentication Email" := "User Name";
+      IF NOT TryGetSystemUserId(SyncUser,CallerID) THEN BEGIN
         UnregisterConnection;
-        RegisterConnectionWithCallerID(CallerID);
-      END ELSE
-        IF "Is User Mapping Required" THEN
-          UnregisterConnection;
+        ERROR(CannotConnectCRMErr,"User Name");
+      END;
+      ConnectionName := RegisterAuthUserConnection;
     END;
 
-    LOCAL PROCEDURE RegisterConnectionWithCallerID@11(CallerID@1000 : Text);
+    LOCAL PROCEDURE RegisterAuthUserConnection@42() ConnectionName : Text;
+    VAR
+      User@1001 : Record 2000000120;
+      CallerID@1000 : GUID;
     BEGIN
-      IF NOT "Is Enabled" THEN
-        ERROR(CantRegisterDisabledConnectionErr);
+      IF GetUser(User) THEN BEGIN
+        IF NOT TryGetSystemUserId(User,CallerID) THEN BEGIN
+          UnregisterConnection;
+          ERROR(CannotConnectCRMErr,User."Authentication Email");
+        END;
+        IF NOT ISNULLGUID(CallerID) THEN BEGIN
+          UnregisterConnection;
+          ConnectionName := RegisterConnectionWithCallerID(CallerID);
+        END;
+      END;
+    END;
 
-      REGISTERTABLECONNECTION(TABLECONNECTIONTYPE::CRM,"Primary Key",ConstructConnectionStringWithCalledID(CallerID));
-      IF "Primary Key" = '' THEN
-        SETDEFAULTTABLECONNECTION(TABLECONNECTIONTYPE::CRM,"Primary Key");
+    LOCAL PROCEDURE RegisterConnectionWithCallerID@11(CallerID@1000 : Text) ConnectionName : Text;
+    BEGIN
+      IF "Is Enabled" THEN BEGIN
+        REGISTERTABLECONNECTION(TABLECONNECTIONTYPE::CRM,"Primary Key",ConstructConnectionStringWithCalledID(CallerID));
+        ConnectionName := "Primary Key";
+        IF "Primary Key" = '' THEN BEGIN
+          ConnectionName := GetDefaultCRMConnection("Primary Key");
+          SETDEFAULTTABLECONNECTION(TABLECONNECTIONTYPE::CRM,ConnectionName);
+        END;
+      END ELSE
+        ERROR(CantRegisterDisabledConnectionErr);
     END;
 
     PROCEDURE GetIntegrationUserID@7() IntegrationUserID : GUID;
     VAR
-      CRMConnectionSetup@1000 : Record 5330;
       CRMSystemuser@1001 : Record 5340;
     BEGIN
-      CRMConnectionSetup.SETRANGE("Is Enabled",TRUE);
-      CRMConnectionSetup.FINDFIRST;
-      CRMSystemuser.SETRANGE(InternalEMailAddress,CRMConnectionSetup."User Name");
+      GET;
+      TESTFIELD("Is Enabled");
+      FilterCRMSystemUser(CRMSystemuser);
       IF CRMSystemuser.FINDFIRST THEN
         IntegrationUserID := CRMSystemuser.SystemUserId;
       IF ISNULLGUID(IntegrationUserID) THEN
@@ -278,6 +369,23 @@
       IF NOT ISNULLGUID("User Password Key") THEN
         IF ServicePassword.GET("User Password Key") THEN
           EXIT(ServicePassword.GetPassword);
+    END;
+
+    LOCAL PROCEDURE GetUser@51(VAR User@1000 : Record 2000000120) : Boolean;
+    BEGIN
+      IF User.GET(DATABASE.USERSECURITYID) THEN
+        EXIT(TRUE);
+      User.RESET;
+      User.SETRANGE("Windows Security ID",SID);
+      EXIT(User.FINDFIRST);
+    END;
+
+    LOCAL PROCEDURE GetUserName@60() UserName : Text;
+    BEGIN
+      IF "User Name" = '' THEN
+        UserName := MissingUsernameTok
+      ELSE
+        UserName := COPYSTR("User Name",STRPOS("User Name",'\') + 1);
     END;
 
     PROCEDURE PerformTestConnection@19();
@@ -310,28 +418,22 @@
     VAR
       TestConnectionName@1000 : Text;
     BEGIN
-      IF IsTestConnection THEN
-        EXIT(TRUE);
-
       TestConnectionName := FORMAT(CREATEGUID);
       UnregisterConnectionWithName(TestConnectionName);
       RegisterConnectionWithName(TestConnectionName);
-      SETDEFAULTTABLECONNECTION(TABLECONNECTIONTYPE::CRM,TestConnectionName,TRUE);
+      SETDEFAULTTABLECONNECTION(
+        TABLECONNECTIONTYPE::CRM,GetDefaultCRMConnection(TestConnectionName),TRUE);
       Success := TryReadSystemUsers;
 
       UnregisterConnectionWithName(TestConnectionName);
     END;
 
-    PROCEDURE IsTestConnection@22() : Boolean;
-    BEGIN
-      EXIT(STRPOS("Server Address",'@@') = 1);
-    END;
-
-    LOCAL PROCEDURE TryReadSystemUsers@14() : Boolean;
+    [TryFunction]
+    LOCAL PROCEDURE TryReadSystemUsers@14();
     VAR
       CRMSystemuser@1000 : Record 5340;
     BEGIN
-      EXIT(CRMSystemuser.FINDFIRST);
+      CRMSystemuser.FINDFIRST;
     END;
 
     LOCAL PROCEDURE CreateOrganizationService@10(VAR service@1000 : DotNet "'Microsoft.Xrm.Sdk, Version=8.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Xrm.Sdk.IOrganizationService");
@@ -353,14 +455,15 @@
     END;
 
     [TryFunction]
-    PROCEDURE GetCrmVersion@15(VAR Version@1003 : Text);
+    LOCAL PROCEDURE GetCrmVersion@15(VAR Version@1003 : Text);
     VAR
       service@1000 : DotNet "'Microsoft.Xrm.Sdk, Version=8.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Xrm.Sdk.IOrganizationService";
       request@1001 : DotNet "'Microsoft.Xrm.Sdk, Version=8.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Xrm.Sdk.OrganizationRequest";
       response@1002 : DotNet "'Microsoft.Xrm.Sdk, Version=8.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Xrm.Sdk.OrganizationResponse";
     BEGIN
-      IF IsTestConnection THEN
+      IF NOT DoReadCRMData THEN
         EXIT;
+
       Version := '';
       CreateOrganizationService(service);
       request := request.OrganizationRequest;
@@ -385,43 +488,45 @@
       User@1000 : Record 2000000120;
       CRMSystemUserId@1002 : GUID;
     BEGIN
-      IF NOT User.GET(DATABASE.USERSECURITYID) THEN
-        EXIT(FALSE);
-
-      IF User."Authentication Email" = '' THEN
-        EXIT(FALSE);
-
-      EXIT(TryGetSystemUserIdFromEmail(User."Authentication Email",CRMSystemUserId));
+      IF GetUser(User) THEN
+        IF TryGetSystemUserId(User,CRMSystemUserId) THEN
+          EXIT(NOT ISNULLGUID(CRMSystemUserId));
     END;
 
-    LOCAL PROCEDURE TryGetSystemUserIdFromEmail@18(EmailAddress@1000 : Text;VAR SystemUserId@1001 : GUID) : Boolean;
+    [TryFunction]
+    LOCAL PROCEDURE TryGetSystemUserId@18(User@1003 : Record 2000000120;VAR SystemUserId@1001 : GUID);
     VAR
       CRMSystemuser@1002 : Record 5340;
     BEGIN
-      IF (NOT "Is Enabled") OR (NOT "Is User Mapping Required") THEN
-        EXIT(FALSE);
-      CRMSystemuser.SETRANGE(InternalEMailAddress,EmailAddress);
-      IF CRMSystemuser.FINDFIRST THEN BEGIN
-        SystemUserId := CRMSystemuser.SystemUserId;
-        EXIT(TRUE);
-      END;
-      EXIT(FALSE);
+      // Returns FALSE if CRMSystemuser.FINDFIRST throws an exception, e.g. due to wrong credentials;
+      // Returns TRUE regardless of CRMSystemuser.FINDFIRST result,
+      // further check of ISNULLGUID(SystemUserId) is required to identify if the user exists
+      CLEAR(SystemUserId);
+      IF "Is Enabled" THEN
+        IF "Is User Mapping Required" THEN BEGIN
+          CRMSystemuser.SETRANGE(IsDisabled,FALSE);
+          CASE "Authentication Type" OF
+            "Authentication Type"::AD,"Authentication Type"::IFD:
+              CRMSystemuser.SETRANGE(DomainName,User."User Name");
+            "Authentication Type"::Office365,"Authentication Type"::OAuth:
+              CRMSystemuser.SETRANGE(InternalEMailAddress,User."Authentication Email");
+          END;
+          IF CRMSystemuser.FINDFIRST THEN
+            SystemUserId := CRMSystemuser.SystemUserId;
+        END;
     END;
 
     PROCEDURE UpdateFromWizard@23(VAR SourceCRMConnectionSetup@1001 : Record 5330;PasswordText@1002 : Text);
-    VAR
-      CRMConnectionSetup@1000 : Record 5330;
     BEGIN
-      WITH CRMConnectionSetup DO BEGIN
-        IF NOT GET THEN BEGIN
-          INIT;
-          INSERT;
-        END;
-        VALIDATE("Server Address",SourceCRMConnectionSetup."Server Address");
-        VALIDATE("User Name",SourceCRMConnectionSetup."User Name");
-        SetPassword(PasswordText);
-        MODIFY(TRUE);
+      IF NOT GET THEN BEGIN
+        INIT;
+        INSERT;
       END;
+      VALIDATE("Server Address",SourceCRMConnectionSetup."Server Address");
+      VALIDATE("Authentication Type","Authentication Type"::Office365);
+      VALIDATE("User Name",SourceCRMConnectionSetup."User Name");
+      SetPassword(PasswordText);
+      MODIFY(TRUE);
     END;
 
     LOCAL PROCEDURE EnableCRMConnection@24();
@@ -450,24 +555,26 @@
       IntegrationManagement@1001 : Codeunit 5150;
       CRMSetupDefaults@1000 : Codeunit 5334;
     BEGIN
-      IF IntegrationTableMapping.ISEMPTY THEN
-        CRMSetupDefaults.ResetConfiguration(Rec);
       IF IntegrationRecord.ISEMPTY THEN
         IntegrationManagement.SetupIntegrationTables;
       IntegrationManagement.SetConnectorIsEnabledForSession(TRUE);
+      IF IntegrationTableMapping.ISEMPTY THEN BEGIN
+        MODIFY; // Job Queue to read "Is Enabled"
+        COMMIT;
+        CRMSetupDefaults.ResetConfiguration(Rec);
+      END;
     END;
 
     PROCEDURE EnableCRMConnectionFromWizard@25();
     VAR
-      CRMConnectionSetup@1000 : Record 5330;
       CRMSystemuser@1001 : Record 5340;
     BEGIN
-      CRMConnectionSetup.GET;
-      CRMConnectionSetup.VALIDATE("Is Enabled",TRUE);
-      CRMConnectionSetup.VALIDATE("Is User Mapping Required",FALSE);
-      CRMConnectionSetup.MODIFY(TRUE);
+      GET;
+      "Is User Mapping Required" := FALSE;
+      VALIDATE("Is Enabled",TRUE);
+      MODIFY(TRUE);
 
-      CRMSystemuser.SETRANGE(InternalEMailAddress,CRMConnectionSetup."User Name");
+      FilterCRMSystemUser(CRMSystemuser);
       CRMSystemuser.FINDFIRST;
       IF (CRMSystemuser.InviteStatusCode <> CRMSystemuser.InviteStatusCode::InvitationAccepted) OR
          (NOT CRMSystemuser.IsIntegrationUser)
@@ -479,19 +586,42 @@
     END;
 
     PROCEDURE SetCRMSOPEnabled@37();
+    BEGIN
+      TESTFIELD("Is CRM Solution Installed",TRUE);
+      SetCRMSOPEnabledWithCredentials('',CREATEGUID,TRUE);
+    END;
+
+    PROCEDURE SetCRMSOPDisabled@52();
+    VAR
+      CRMSalesorder@1000 : Record 5353;
+    BEGIN
+      CRMSalesorder.SETRANGE(StateCode,CRMSalesorder.StateCode::Submitted);
+      IF NOT CRMSalesorder.ISEMPTY THEN
+        ERROR(CannotDisableSalesOrderIntErr);
+      SetCRMSOPEnabledWithCredentials('',CREATEGUID,FALSE);
+    END;
+
+    PROCEDURE SetCRMSOPEnabledWithCredentials@36(AdminEmail@1003 : Text[250];AdminPassKey@1004 : GUID;SOPIntegrationEnable@1006 : Boolean);
     VAR
       CRMOrganization@1000 : Record 5363;
       TempCRMConnectionSetup@1001 : TEMPORARY Record 5330;
+      ServicePassword@1005 : Record 1261;
       ConnectionName@1002 : Text;
     BEGIN
       CreateTempAdminConnection(TempCRMConnectionSetup);
+      IF (AdminEmail <> '') AND (NOT ISNULLGUID(AdminPassKey)) THEN BEGIN
+        ServicePassword.GET(AdminPassKey);
+        TempCRMConnectionSetup.SetPassword(ServicePassword.GetPassword);
+        TempCRMConnectionSetup.VALIDATE("User Name",AdminEmail);
+      END;
       ConnectionName := FORMAT(CREATEGUID);
       TempCRMConnectionSetup.RegisterConnectionWithName(ConnectionName);
-      SETDEFAULTTABLECONNECTION(TABLECONNECTIONTYPE::CRM,ConnectionName,TRUE);
+      SETDEFAULTTABLECONNECTION(
+        TABLECONNECTIONTYPE::CRM,GetDefaultCRMConnection(ConnectionName),TRUE);
 
       CRMOrganization.FINDFIRST;
-      IF NOT CRMOrganization.IsSOPIntegrationEnabled THEN BEGIN
-        CRMOrganization.IsSOPIntegrationEnabled := TRUE;
+      IF CRMOrganization.IsSOPIntegrationEnabled <> SOPIntegrationEnable THEN BEGIN
+        CRMOrganization.IsSOPIntegrationEnabled := SOPIntegrationEnable;
         CRMOrganization.MODIFY(TRUE);
       END;
 
@@ -507,9 +637,9 @@
       CreateTempAdminConnection(TempCRMConnectionSetup);
       ConnectionName := FORMAT(CREATEGUID);
       TempCRMConnectionSetup.RegisterConnectionWithName(ConnectionName);
-      SETDEFAULTTABLECONNECTION(TABLECONNECTIONTYPE::CRM,ConnectionName,TRUE);
-
-      CRMSystemuser.SETRANGE(InternalEMailAddress,"User Name");
+      SETDEFAULTTABLECONNECTION(
+        TABLECONNECTIONTYPE::CRM,GetDefaultCRMConnection(ConnectionName),TRUE);
+      FilterCRMSystemUser(CRMSystemuser);
       CRMSystemuser.FINDFIRST;
 
       IF (CRMSystemuser.InviteStatusCode <> CRMSystemuser.InviteStatusCode::InvitationAccepted) OR
@@ -526,8 +656,8 @@
     LOCAL PROCEDURE CreateTempAdminConnection@40(VAR CRMConnectionSetup@1000 : Record 5330);
     BEGIN
       CreateTempNoDelegateConnection(CRMConnectionSetup);
-      CRMConnectionSetup."User Name" := '';
       CLEAR(CRMConnectionSetup."User Password Key");
+      CRMConnectionSetup.VALIDATE("User Name",'');
     END;
 
     LOCAL PROCEDURE CreateTempNoDelegateConnection@41(VAR CRMConnectionSetup@1000 : Record 5330);
@@ -549,7 +679,8 @@
           CreateTempNoDelegateConnection(TempCRMConnectionSetup);
           ConnectionName := FORMAT(CREATEGUID);
           TempCRMConnectionSetup.RegisterConnectionWithName(ConnectionName);
-          SETDEFAULTTABLECONNECTION(TABLECONNECTIONTYPE::CRM,ConnectionName,TRUE);
+          SETDEFAULTTABLECONNECTION(
+            TABLECONNECTIONTYPE::CRM,GetDefaultCRMConnection(ConnectionName),TRUE);
 
           "Is User Mapped To CRM User" := IsCurrentUserMappedToCrmSystemUser;
         END;
@@ -599,7 +730,8 @@
       CreateTempNoDelegateConnection(TempCRMConnectionSetup);
       ConnectionName := FORMAT(CREATEGUID);
       TempCRMConnectionSetup.RegisterConnectionWithName(ConnectionName);
-      SETDEFAULTTABLECONNECTION(TABLECONNECTIONTYPE::CRM,ConnectionName,TRUE);
+      SETDEFAULTTABLECONNECTION(
+        TABLECONNECTIONTYPE::CRM,GetDefaultCRMConnection(ConnectionName),TRUE);
 
       CRMSetupDefaults.ResetCRMNAVConnectionData;
 
@@ -672,6 +804,101 @@
           IntegrationTableMapping.SynchronizeNow(DoFullSynch);
       UNTIL TempNameValueBuffer.NEXT = 0;
       ProgressWindow.CLOSE;
+    END;
+
+    PROCEDURE DoReadCRMData@45() : Boolean;
+    VAR
+      SkipReading@1000 : Boolean;
+    BEGIN
+      OnReadingCRMData(SkipReading);
+      EXIT(NOT SkipReading);
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnReadingCRMData@22(VAR SkipReading@1000 : Boolean);
+    BEGIN
+    END;
+
+    LOCAL PROCEDURE GetDefaultCRMConnection@46(ConnectionName@1000 : Text) : Text;
+    BEGIN
+      OnGetDefaultCRMConnection(ConnectionName);
+      EXIT(ConnectionName);
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnGetDefaultCRMConnection@48(VAR ConnectionName@1000 : Text);
+    BEGIN
+    END;
+
+    LOCAL PROCEDURE CrmAuthenticationType@49() : Text;
+    BEGIN
+      CASE "Authentication Type" OF
+        "Authentication Type"::Office365:
+          EXIT('AuthType=Office365;');
+        "Authentication Type"::AD:
+          EXIT('AuthType=AD;' + GetDomain);
+        "Authentication Type"::IFD:
+          EXIT('AuthType=IFD;' + GetDomain + 'HomeRealmUri= ;');
+        "Authentication Type"::OAuth:
+          EXIT('AuthType=OAuth;' + 'AppId= ;' + 'RedirectUri= ;' + 'TokenCacheStorePath= ;' + 'LoginPrompt=Auto;');
+      END;
+    END;
+
+    PROCEDURE UpdateConnectionString@50();
+    BEGIN
+      VALIDATE(
+        "Connection String",
+        STRSUBSTNO(
+          ConnectionStringFormatTok,"Server Address",GetUserName,MissingPasswordTok,CrmAuthenticationType));
+    END;
+
+    LOCAL PROCEDURE UpdateDomainName@54();
+    BEGIN
+      IF "User Name" <> '' THEN
+        IF STRPOS("User Name",'\') > 0 THEN
+          VALIDATE(Domain,COPYSTR("User Name",1,STRPOS("User Name",'\') - 1))
+        ELSE
+          Domain := '';
+    END;
+
+    LOCAL PROCEDURE CheckUserName@47();
+    BEGIN
+      IF "User Name" <> '' THEN
+        CASE "Authentication Type" OF
+          "Authentication Type"::AD:
+            IF STRPOS("User Name",'\') = 0 THEN
+              ERROR(UserNameMustIncludeDomainErr);
+          "Authentication Type"::Office365:
+            IF STRPOS("User Name",'@') = 0 THEN
+              ERROR(UserNameMustBeEmailErr);
+        END;
+    END;
+
+    LOCAL PROCEDURE GetDomain@68() : Text;
+    BEGIN
+      IF Domain <> '' THEN
+        EXIT(STRSUBSTNO('Domain=%1;',Domain));
+    END;
+
+    LOCAL PROCEDURE FilterCRMSystemUser@57(VAR CRMSystemuser@1000 : Record 5340);
+    BEGIN
+      CASE "Authentication Type" OF
+        "Authentication Type"::Office365,"Authentication Type"::OAuth:
+          CRMSystemuser.SETRANGE(InternalEMailAddress,"User Name");
+        "Authentication Type"::AD,"Authentication Type"::IFD:
+          CRMSystemuser.SETRANGE(DomainName,"User Name");
+      END;
+    END;
+
+    PROCEDURE UpdateLastUpdateInvoiceEntryNo@35();
+    VAR
+      DtldCustLedgEntry@1000 : Record 379;
+    BEGIN
+      DtldCustLedgEntry.RESET;
+      DtldCustLedgEntry.FINDLAST;
+      GET;
+      "Last Update Invoice Entry No." := DtldCustLedgEntry."Entry No.";
+      MODIFY;
     END;
 
     BEGIN

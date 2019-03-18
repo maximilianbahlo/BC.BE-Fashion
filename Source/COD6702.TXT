@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=23.01.17;
+    Date=04.08.17;
     Time=12:00:00;
-    Version List=NAVW110.00.00.15052;
+    Version List=NAVW110.00.00.17972;
   }
   PROPERTIES
   {
@@ -392,100 +392,180 @@
       ExchangeContact.VALIDATE(Street,COPYSTR(LocalStreet,1,104));
     END;
 
-    [TryFunction]
-    LOCAL PROCEDURE ValidateFirstName@36(ExchangeContact@1000 : Record 5050;VAR NavContact@1002 : Record 5050);
+    LOCAL PROCEDURE ValidateFirstName@36(ExchangeContact@1000 : Record 5050;VAR NavContact@1002 : Record 5050) : Boolean;
+    VAR
+      RecRef@1001 : RecordRef;
     BEGIN
-      NavContact.VALIDATE("First Name",ExchangeContact."First Name");
+      NavContact.GET(NavContact."No.");
+      RecRef.GETTABLE(NavContact);
+      IF TryValidateField(RecRef,NavContact.FIELDNO("First Name"),ExchangeContact."First Name") THEN
+        EXIT(RecRef.MODIFY);
+      EXIT(FALSE);
     END;
 
-    [TryFunction]
-    LOCAL PROCEDURE ValidateMiddleName@47(ExchangeContact@1000 : Record 5050;VAR NavContact@1002 : Record 5050);
+    LOCAL PROCEDURE ValidateMiddleName@47(ExchangeContact@1000 : Record 5050;VAR NavContact@1002 : Record 5050) : Boolean;
+    VAR
+      RecRef@1003 : RecordRef;
     BEGIN
-      NavContact.VALIDATE("Middle Name",ExchangeContact."Middle Name");
+      NavContact.GET(NavContact."No.");
+      RecRef.GETTABLE(NavContact);
+      IF TryValidateField(RecRef,NavContact.FIELDNO("Middle Name"),ExchangeContact."Middle Name") THEN
+        EXIT(RecRef.MODIFY);
+      EXIT(FALSE);
     END;
 
-    [TryFunction]
-    LOCAL PROCEDURE ValidateSurname@49(ExchangeContact@1000 : Record 5050;VAR NavContact@1002 : Record 5050);
+    LOCAL PROCEDURE ValidateSurname@49(ExchangeContact@1000 : Record 5050;VAR NavContact@1002 : Record 5050) : Boolean;
+    VAR
+      RecRef@1003 : RecordRef;
     BEGIN
-      NavContact.VALIDATE(Surname,ExchangeContact.Surname);
+      NavContact.GET(NavContact."No.");
+      RecRef.GETTABLE(NavContact);
+      IF TryValidateField(RecRef,NavContact.FIELDNO(Surname),ExchangeContact.Surname) THEN
+        EXIT(RecRef.MODIFY);
+      EXIT(FALSE);
     END;
 
-    [TryFunction]
-    LOCAL PROCEDURE ValidateInitials@53(ExchangeContact@1000 : Record 5050;VAR NavContact@1002 : Record 5050);
+    LOCAL PROCEDURE ValidateInitials@53(ExchangeContact@1000 : Record 5050;VAR NavContact@1002 : Record 5050) : Boolean;
+    VAR
+      RecRef@1003 : RecordRef;
     BEGIN
-      NavContact.VALIDATE(Initials,ExchangeContact.Initials);
+      NavContact.GET(NavContact."No.");
+      RecRef.GETTABLE(NavContact);
+      IF TryValidateField(RecRef,NavContact.FIELDNO(Initials),ExchangeContact.Initials) THEN
+        EXIT(RecRef.MODIFY);
+      EXIT(FALSE);
     END;
 
-    [TryFunction]
-    LOCAL PROCEDURE ValidateEmail@54(ExchangeContact@1000 : Record 5050;VAR NavContact@1002 : Record 5050);
+    LOCAL PROCEDURE ValidateEmail@54(ExchangeContact@1000 : Record 5050;VAR NavContact@1002 : Record 5050) : Boolean;
+    VAR
+      RecRef@1003 : RecordRef;
     BEGIN
-      NavContact.VALIDATE("E-Mail",ExchangeContact."E-Mail");
+      NavContact.GET(NavContact."No.");
+      RecRef.GETTABLE(NavContact);
+      IF TryValidateField(RecRef,NavContact.FIELDNO("E-Mail"),ExchangeContact."E-Mail") THEN
+        EXIT(RecRef.MODIFY);
+      EXIT(FALSE);
     END;
 
-    [TryFunction]
-    LOCAL PROCEDURE ValidateEmail2@60(ExchangeContact@1000 : Record 5050;VAR NavContact@1002 : Record 5050);
+    LOCAL PROCEDURE ValidateEmail2@60(ExchangeContact@1000 : Record 5050;VAR NavContact@1002 : Record 5050) : Boolean;
+    VAR
+      RecRef@1003 : RecordRef;
     BEGIN
-      NavContact.VALIDATE("E-Mail 2",ExchangeContact."E-Mail 2");
+      NavContact.GET(NavContact."No.");
+      RecRef.GETTABLE(NavContact);
+      IF TryValidateField(RecRef,NavContact.FIELDNO("E-Mail 2"),ExchangeContact."E-Mail 2") THEN
+        EXIT(RecRef.MODIFY);
+      EXIT(FALSE);
     END;
 
-    [TryFunction]
-    LOCAL PROCEDURE ValidateHomePage@61(ExchangeContact@1000 : Record 5050;VAR NavContact@1002 : Record 5050);
+    LOCAL PROCEDURE ValidateHomePage@61(ExchangeContact@1000 : Record 5050;VAR NavContact@1002 : Record 5050) : Boolean;
+    VAR
+      RecRef@1003 : RecordRef;
     BEGIN
-      NavContact.VALIDATE("Home Page",ExchangeContact."Home Page");
+      NavContact.GET(NavContact."No.");
+      RecRef.GETTABLE(NavContact);
+      IF TryValidateField(RecRef,NavContact.FIELDNO("Home Page"),ExchangeContact."Home Page") THEN
+        EXIT(RecRef.MODIFY);
+      EXIT(FALSE);
     END;
 
-    [TryFunction]
-    LOCAL PROCEDURE ValidatePhoneNo@64(ExchangeContact@1000 : Record 5050;VAR NavContact@1002 : Record 5050);
+    LOCAL PROCEDURE ValidatePhoneNo@64(ExchangeContact@1000 : Record 5050;VAR NavContact@1002 : Record 5050) : Boolean;
+    VAR
+      RecRef@1003 : RecordRef;
     BEGIN
-      NavContact.VALIDATE("Phone No.",ExchangeContact."Phone No.");
+      NavContact.GET(NavContact."No.");
+      RecRef.GETTABLE(NavContact);
+      IF TryValidateField(RecRef,NavContact.FIELDNO("Phone No."),ExchangeContact."Phone No.") THEN
+        EXIT(RecRef.MODIFY);
+      EXIT(FALSE);
     END;
 
-    [TryFunction]
-    LOCAL PROCEDURE ValidateMobilePhoneNo@65(ExchangeContact@1000 : Record 5050;VAR NavContact@1002 : Record 5050);
+    LOCAL PROCEDURE ValidateMobilePhoneNo@65(ExchangeContact@1000 : Record 5050;VAR NavContact@1002 : Record 5050) : Boolean;
+    VAR
+      RecRef@1003 : RecordRef;
     BEGIN
-      NavContact.VALIDATE("Mobile Phone No.",ExchangeContact."Mobile Phone No.");
+      NavContact.GET(NavContact."No.");
+      RecRef.GETTABLE(NavContact);
+      IF TryValidateField(RecRef,NavContact.FIELDNO("Mobile Phone No."),ExchangeContact."Mobile Phone No.") THEN
+        EXIT(RecRef.MODIFY);
+      EXIT(FALSE);
     END;
 
-    [TryFunction]
-    LOCAL PROCEDURE ValidateFaxNo@68(ExchangeContact@1000 : Record 5050;VAR NavContact@1002 : Record 5050);
+    LOCAL PROCEDURE ValidateFaxNo@68(ExchangeContact@1000 : Record 5050;VAR NavContact@1002 : Record 5050) : Boolean;
+    VAR
+      RecRef@1003 : RecordRef;
     BEGIN
-      NavContact.VALIDATE("Fax No.",ExchangeContact."Fax No.");
+      NavContact.GET(NavContact."No.");
+      RecRef.GETTABLE(NavContact);
+      IF TryValidateField(RecRef,NavContact.FIELDNO("Fax No."),ExchangeContact."Fax No.") THEN
+        EXIT(RecRef.MODIFY);
+      EXIT(FALSE);
     END;
 
-    [TryFunction]
-    LOCAL PROCEDURE ValidateAddress@69(ExchangeContact@1000 : Record 5050;VAR NavContact@1002 : Record 5050);
+    LOCAL PROCEDURE ValidateAddress@69(ExchangeContact@1000 : Record 5050;VAR NavContact@1002 : Record 5050) : Boolean;
+    VAR
+      RecRef@1003 : RecordRef;
     BEGIN
-      NavContact.VALIDATE(Address,ExchangeContact.Address);
+      NavContact.GET(NavContact."No.");
+      RecRef.GETTABLE(NavContact);
+      IF TryValidateField(RecRef,NavContact.FIELDNO(Address),ExchangeContact.Address) THEN
+        EXIT(RecRef.MODIFY);
+      EXIT(FALSE);
     END;
 
-    [TryFunction]
-    LOCAL PROCEDURE ValidateAddress2@72(ExchangeContact@1000 : Record 5050;VAR NavContact@1002 : Record 5050);
+    LOCAL PROCEDURE ValidateAddress2@72(ExchangeContact@1000 : Record 5050;VAR NavContact@1002 : Record 5050) : Boolean;
+    VAR
+      RecRef@1003 : RecordRef;
     BEGIN
-      NavContact.VALIDATE("Address 2",ExchangeContact."Address 2");
+      NavContact.GET(NavContact."No.");
+      RecRef.GETTABLE(NavContact);
+      IF TryValidateField(RecRef,NavContact.FIELDNO("Address 2"),ExchangeContact."Address 2") THEN
+        EXIT(RecRef.MODIFY);
+      EXIT(FALSE);
     END;
 
-    [TryFunction]
-    LOCAL PROCEDURE ValidateCity@73(ExchangeContact@1000 : Record 5050;VAR NavContact@1002 : Record 5050);
+    LOCAL PROCEDURE ValidateCity@73(ExchangeContact@1000 : Record 5050;VAR NavContact@1002 : Record 5050) : Boolean;
+    VAR
+      RecRef@1003 : RecordRef;
     BEGIN
-      NavContact.VALIDATE(City,ExchangeContact.City);
+      NavContact.GET(NavContact."No.");
+      RecRef.GETTABLE(NavContact);
+      IF TryValidateField(RecRef,NavContact.FIELDNO(City),ExchangeContact.City) THEN
+        EXIT(RecRef.MODIFY);
+      EXIT(FALSE);
     END;
 
-    [TryFunction]
-    LOCAL PROCEDURE ValidatePostCode@77(ExchangeContact@1000 : Record 5050;VAR NavContact@1002 : Record 5050);
+    LOCAL PROCEDURE ValidatePostCode@77(ExchangeContact@1000 : Record 5050;VAR NavContact@1002 : Record 5050) : Boolean;
+    VAR
+      RecRef@1003 : RecordRef;
     BEGIN
-      NavContact.VALIDATE("Post Code",ExchangeContact."Post Code");
+      NavContact.GET(NavContact."No.");
+      RecRef.GETTABLE(NavContact);
+      IF TryValidateField(RecRef,NavContact.FIELDNO("Post Code"),ExchangeContact."Post Code") THEN
+        EXIT(RecRef.MODIFY);
+      EXIT(FALSE);
     END;
 
-    [TryFunction]
-    LOCAL PROCEDURE ValidateCounty@78(ExchangeContact@1000 : Record 5050;VAR NavContact@1002 : Record 5050);
+    LOCAL PROCEDURE ValidateCounty@78(ExchangeContact@1000 : Record 5050;VAR NavContact@1002 : Record 5050) : Boolean;
+    VAR
+      RecRef@1003 : RecordRef;
     BEGIN
-      NavContact.VALIDATE(County,ExchangeContact.County);
+      NavContact.GET(NavContact."No.");
+      RecRef.GETTABLE(NavContact);
+      IF TryValidateField(RecRef,NavContact.FIELDNO(County),ExchangeContact.County) THEN
+        EXIT(RecRef.MODIFY);
+      EXIT(FALSE);
     END;
 
-    [TryFunction]
-    LOCAL PROCEDURE ValidateJobTitle@81(ExchangeContact@1000 : Record 5050;VAR NavContact@1002 : Record 5050);
+    LOCAL PROCEDURE ValidateJobTitle@81(ExchangeContact@1000 : Record 5050;VAR NavContact@1002 : Record 5050) : Boolean;
+    VAR
+      RecRef@1003 : RecordRef;
     BEGIN
-      NavContact.VALIDATE("Job Title",ExchangeContact."Job Title");
+      NavContact.GET(NavContact."No.");
+      RecRef.GETTABLE(NavContact);
+      IF TryValidateField(RecRef,NavContact.FIELDNO("Job Title"),ExchangeContact."Job Title") THEN
+        EXIT(RecRef.MODIFY);
+      EXIT(FALSE);
     END;
 
     LOCAL PROCEDURE TransferContactNameInfo@11(VAR ExchangeContact@1002 : Record 5050;VAR NavContact@1001 : Record 5050;ExchangeSync@1000 : Record 6700);
@@ -554,6 +634,17 @@
     BEGIN
       Message := STRSUBSTNO(CreateNavContactTxt,FieldCaption);
       O365SyncManagement.LogActivityFailed(ExchangeSync.RECORDID,ExchangeSync."User ID",Message,Identifier);
+    END;
+
+    LOCAL PROCEDURE TryValidateField@4(VAR RecRef@1000 : RecordRef;FieldNo@1002 : Integer;Value@1003 : Variant) : Boolean;
+    VAR
+      ConfigTryValidate@1004 : Codeunit 8613;
+      FieldRef@1001 : FieldRef;
+    BEGIN
+      FieldRef := RecRef.FIELD(FieldNo);
+      ConfigTryValidate.SetValidateParameters(FieldRef,Value);
+      COMMIT;
+      EXIT(ConfigTryValidate.RUN);
     END;
 
     BEGIN

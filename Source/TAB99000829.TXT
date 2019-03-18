@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=04.08.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW110.00.00.17972;
   }
   PROPERTIES
   {
@@ -443,6 +443,10 @@
                                                    CaptionML=[DEU=Fällkeitsdatum/-zeit;
                                                               ENU=Due Date-Time] }
     { 480 ;   ;Dimension Set ID    ;Integer       ;TableRelation="Dimension Set Entry";
+                                                   OnValidate=BEGIN
+                                                                DimMgt.UpdateGlobalDimFromDimSetID("Dimension Set ID","Shortcut Dimension 1 Code","Shortcut Dimension 2 Code");
+                                                              END;
+
                                                    OnLookup=BEGIN
                                                               ShowDimensions;
                                                             END;
@@ -723,7 +727,7 @@
 
       "Bin Code" := '';
       IF ("Location Code" <> '') AND ("Item No." <> '') THEN
-        VALIDATE("Bin Code",GetDefaultConsumptionBin);
+        VALIDATE("Bin Code",GetToBin);
     END;
 
     LOCAL PROCEDURE FilterLinesWithItemToPlan@70(VAR Item@1000 : Record 27);
@@ -770,32 +774,66 @@
           "Shortcut Dimension 1 Code","Shortcut Dimension 2 Code");
     END;
 
-    LOCAL PROCEDURE GetDefaultConsumptionBin@15() BinCode : Code[20];
+    LOCAL PROCEDURE GetToBin@15() BinCode : Code[20];
+    BEGIN
+      GetLocation("Location Code");
+      GetReqLine;
+      BinCode := GetRefOrderTypeBin;
+      IF BinCode <> '' THEN
+        EXIT;
+      EXIT(GetWMSDefaultBin);
+    END;
+
+    LOCAL PROCEDURE GetRefOrderTypeBin@28() BinCode : Code[20];
+    BEGIN
+      CASE ReqLine."Ref. Order Type" OF
+        ReqLine."Ref. Order Type"::"Prod. Order":
+          BEGIN
+            IF "Location Code" = ReqLine."Location Code" THEN
+              BinCode := GetLastOperationFromBin;
+            IF BinCode <> '' THEN
+              EXIT(BinCode);
+            BinCode := GetFlushingMethodBin;
+          END;
+        ReqLine."Ref. Order Type"::Assembly:
+          BinCode := Location."To-Assembly Bin Code";
+      END;
+    END;
+
+    LOCAL PROCEDURE GetLastOperationFromBin@13() : Code[20];
     VAR
-      RequisitionLine@1001 : Record 246;
       WMSManagement@1002 : Codeunit 7302;
     BEGIN
-      RequisitionLine.GET("Worksheet Template Name","Worksheet Batch Name","Worksheet Line No.");
-      IF "Location Code" = RequisitionLine."Location Code" THEN
-        BinCode :=
-          WMSManagement.GetLastOperationFromBinCode(
-            RequisitionLine."Routing No.",
-            RequisitionLine."Routing Version Code",
-            "Location Code",
-            TRUE,
-            "Flushing Method");
+      EXIT(
+        WMSManagement.GetLastOperationFromBinCode(
+          ReqLine."Routing No.",
+          ReqLine."Routing Version Code",
+          "Location Code",
+          TRUE,
+          "Flushing Method"));
+    END;
 
-      IF BinCode <> '' THEN
-        EXIT;
+    LOCAL PROCEDURE GetFlushingMethodBin@23() : Code[20];
+    BEGIN
+      CASE "Flushing Method" OF
+        "Flushing Method"::Manual,
+        "Flushing Method"::"Pick + Forward",
+        "Flushing Method"::"Pick + Backward":
+          EXIT(Location."To-Production Bin Code");
+        "Flushing Method"::Forward,
+        "Flushing Method"::Backward:
+          EXIT(Location."Open Shop Floor Bin Code");
+      END;
+    END;
 
-      GetLocation("Location Code");
-      BinCode := Location.GetBinCode(TRUE,"Flushing Method");
-
-      IF BinCode <> '' THEN
-        EXIT;
-
+    LOCAL PROCEDURE GetWMSDefaultBin@25() : Code[20];
+    VAR
+      WMSManagement@1002 : Codeunit 7302;
+      BinCode@1000 : Code[20];
+    BEGIN
       IF Location."Bin Mandatory" AND NOT Location."Directed Put-away and Pick" THEN
         WMSManagement.GetDefaultBin("Item No.","Variant Code","Location Code",BinCode);
+      EXIT(BinCode);
     END;
 
     BEGIN

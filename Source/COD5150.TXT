@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=28.05.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW110.00.00.16996;
   }
   PROPERTIES
   {
@@ -22,6 +22,7 @@
       PageServiceNameTok@1004 : TextConst 'DEU=Integration %1;ENU=Integration %1';
       IntegrationServicesEnabledMsg@1006 : TextConst '@@@=%1 - product name;DEU=Integrationsdienste wurden aktiviert.\Der %1-Dienst muss neu gestartet werden.;ENU=Integration services have been enabled.\The %1 service should be restarted.';
       IntegrationServicesDisabledMsg@1005 : TextConst '@@@=%1 - product name;DEU=Integrationsdienste wurden deaktiviert.\Der %1-Dienst muss neu gestartet werden.;ENU=Integration services have been disabled.\The %1 service should be restarted.';
+      HideMessages@1000 : Boolean;
 
     PROCEDURE GetDatabaseTableTriggerSetup@1(TableID@1000 : Integer;VAR Insert@1001 : Boolean;VAR Modify@1002 : Boolean;VAR Delete@1003 : Boolean;VAR Rename@1004 : Boolean);
     BEGIN
@@ -126,6 +127,8 @@
       CurrencyExchangeRate@1011 : Record 330;
       SalesPrice@1004 : Record 7002;
       CustomerPriceGroup@1005 : Record 6;
+      Vendor@1018 : Record 23;
+      VendorBankAccount@1017 : Record 288;
       ParentRecRef@1006 : RecordRef;
     BEGIN
       // Handle cases where entities change should update the parent record
@@ -174,6 +177,14 @@
               InsertUpdateIntegrationRecord(ParentRecRef,TimeStamp);
             END;
           END;
+        DATABASE::"Vendor Bank Account":
+          BEGIN
+            RecRef.SETTABLE(VendorBankAccount);
+            IF Vendor.GET(VendorBankAccount."Vendor No.") THEN BEGIN
+              ParentRecRef.GETTABLE(Vendor);
+              InsertUpdateIntegrationRecord(ParentRecRef,TimeStamp);
+            END;
+          END;
       END;
     END;
 
@@ -205,6 +216,7 @@
         AddToIntegrationPageList(PAGE::Currencies,DATABASE::Currency,TempNameValueBuffer,NextId);
         AddToIntegrationPageList(PAGE::"Salespersons/Purchasers",DATABASE::"Salesperson/Purchaser",TempNameValueBuffer,NextId);
         AddToIntegrationPageList(PAGE::"Customer Card",DATABASE::Customer,TempNameValueBuffer,NextId);
+        AddToIntegrationPageList(PAGE::"Vendor Card",DATABASE::Vendor,TempNameValueBuffer,NextId);
         AddToIntegrationPageList(PAGE::"Item Card",DATABASE::Item,TempNameValueBuffer,NextId);
         AddToIntegrationPageList(PAGE::"Sales Order",DATABASE::"Sales Header",TempNameValueBuffer,NextId);
         AddToIntegrationPageList(PAGE::"Sales Invoice",DATABASE::"Sales Header",TempNameValueBuffer,NextId);
@@ -235,8 +247,8 @@
 
       SetupIntegrationService;
       SetupIntegrationServices;
-
-      MESSAGE(IntegrationServicesEnabledMsg,PRODUCTNAME.FULL);
+      IF NOT HideMessages THEN
+        MESSAGE(IntegrationServicesEnabledMsg,PRODUCTNAME.FULL);
     END;
 
     PROCEDURE DisableIntegrationServices@26();
@@ -265,6 +277,7 @@
          DATABASE::Currency,
          DATABASE::"Salesperson/Purchaser",
          DATABASE::Customer,
+         DATABASE::Vendor,
          DATABASE::Item,
          DATABASE::"Sales Header",
          DATABASE::"Sales Invoice Header",
@@ -272,7 +285,8 @@
          DATABASE::"Ship-to Address",
          DATABASE::Contact,
          DATABASE::"Country/Region",
-         DATABASE::"Customer Price Group"]);
+         DATABASE::"Customer Price Group",
+         DATABASE::"Sales Price"]);
     END;
 
     PROCEDURE IsIntegrationRecordChild@18(TableID@1000 : Integer) : Boolean;
@@ -281,19 +295,30 @@
         [DATABASE::"Sales Line",
          DATABASE::"Currency Exchange Rate",
          DATABASE::"Sales Invoice Line",
-         DATABASE::"Sales Price"]);
+         DATABASE::"Vendor Bank Account"]);
     END;
 
     LOCAL PROCEDURE GetIntegrationActivated@20() : Boolean;
     VAR
       CRMConnectionSetup@1001 : Record 5330;
+      IsSyncEnabled@1002 : Boolean;
     BEGIN
       IF NOT IntegrationIsActivated THEN BEGIN
-        CRMConnectionSetup.SETRANGE("Is Enabled",TRUE);
-        IntegrationIsActivated := CRMConnectionSetup.COUNT > 0;
+        OnGetIntegrationActivated(IsSyncEnabled);
+        IF IsSyncEnabled THEN
+          IntegrationIsActivated := TRUE
+        ELSE BEGIN
+          CRMConnectionSetup.SETRANGE("Is Enabled",TRUE);
+          IntegrationIsActivated := CRMConnectionSetup.COUNT > 0;
+        END;
       END;
 
       EXIT(IntegrationIsActivated);
+    END;
+
+    [Integration]
+    PROCEDURE OnGetIntegrationActivated@11(VAR IsSyncEnabled@1000 : Boolean);
+    BEGIN
     END;
 
     LOCAL PROCEDURE SetupIntegrationService@12();
@@ -301,7 +326,8 @@
       WebService@1000 : Record 2000000076;
       WebServiceManagement@1001 : Codeunit 9750;
     BEGIN
-      WebServiceManagement.CreateWebService(WebService."Object Type"::Codeunit,5151,'Integration Service',TRUE);
+      WebServiceManagement.CreateWebService(
+        WebService."Object Type"::Codeunit,CODEUNIT::"Integration Service",'Integration Service',TRUE);
     END;
 
     LOCAL PROCEDURE DeleteIntegrationService@14();
@@ -373,10 +399,11 @@
       END;
     END;
 
-    LOCAL PROCEDURE InsertUpdateIntegrationRecord@16(RecRef@1000 : RecordRef;IntegrationLastModified@1001 : DateTime);
+    PROCEDURE InsertUpdateIntegrationRecord@16(RecRef@1000 : RecordRef;IntegrationLastModified@1001 : DateTime) IntegrationID : GUID;
     VAR
       IntegrationRecord@1002 : Record 5151;
       Contact@1003 : Record 5050;
+      Handled@1004 : Boolean;
     BEGIN
       IF IsIntegrationRecord(RecRef.NUMBER) THEN
         WITH IntegrationRecord DO BEGIN
@@ -401,12 +428,17 @@
             END;
             RESET;
             INIT;
-            "Integration ID" := CREATEGUID;
+            OnGetPredefinedIdValue("Integration ID",RecRef,Handled);
+            IF NOT Handled THEN
+              "Integration ID" := CREATEGUID;
             "Record ID" := RecRef.RECORDID;
             "Table ID" := RecRef.NUMBER;
             "Modified On" := IntegrationLastModified;
             INSERT;
+            IF NOT Handled THEN
+              OnUpdateReferencedIdField(RecRef,"Integration ID",Handled);
           END;
+          IntegrationID := "Integration ID";
         END;
     END;
 
@@ -420,6 +452,26 @@
         Value := FORMAT(TableId);
         INSERT;
       END;
+    END;
+
+    PROCEDURE SetHideMessages@10(HideMessagesNew@1000 : Boolean);
+    BEGIN
+      HideMessages := HideMessagesNew;
+    END;
+
+    PROCEDURE GetIdWithoutBrackets@31(Id@1000 : GUID) : Text;
+    BEGIN
+      EXIT(COPYSTR(FORMAT(Id),2,STRLEN(FORMAT(Id)) - 2));
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnUpdateReferencedIdField@13(VAR RecRef@1000 : RecordRef;NewId@1001 : GUID;VAR Handled@1002 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnGetPredefinedIdValue@19(VAR Id@1000 : GUID;VAR RecRef@1002 : RecordRef;VAR Handled@1001 : Boolean);
+    BEGIN
     END;
 
     BEGIN

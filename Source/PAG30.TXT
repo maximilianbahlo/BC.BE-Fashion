@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=28.01.17;
+    Date=24.08.17;
     Time=12:00:00;
-    Version List=NAVW110.00.00.15140,NAVDACH10.00.00.15140;
+    Version List=NAVW110.00.00.18197,NAVDACH10.00.00.18197;
   }
   PROPERTIES
   {
@@ -1128,16 +1128,41 @@
                 SourceExpr=GTIN;
                 Importance=Additional }
 
+    { 170 ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Kategorie an, zu der der Artikel gehört.;
+                           ENU=Specifies the category that the item belongs to.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Item Category Code";
+                OnValidate=BEGIN
+                             CurrPage.ItemAttributesFactbox.PAGE.LoadItemAttributesData("No.");
+                             EnableCostingControls;
+                           END;
+                            }
+
+    { 168 ;2   ;Field     ;
+                ToolTipML=[DEU=Enthält einen Produktgruppencode, der der Artikelkategorie zugeordnet ist.;
+                           ENU=Contains a product group code associated with the item category.];
+                SourceExpr="Product Group Code";
+                Visible=FALSE }
+
+    { 180 ;2   ;Field     ;
+                ToolTipML=[DEU=Enthält den Code der Serviceartikelgruppe, zu der der Artikel gehört.;
+                           ENU=Contains the code of the service item group that the item belongs to.];
+                SourceExpr="Service Item Group";
+                Importance=Additional }
+
+    { 97  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt an, dass ein Textbaustein, den Sie eingerichtet haben, automatisch in Einkaufs- und Verkaufsbelegen für diesen Artikel hinzugefügt wird.;
+                           ENU=Specifies that an extended text that you have set up will be added automatically on sales or purchase documents for this item.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Automatic Ext. Texts";
+                Importance=Additional }
+
     { 171 ;1   ;Group     ;
                 Name=InventoryGrp;
                 CaptionML=[DEU=Lagerbestand;
                            ENU=Inventory];
                 GroupType=Group }
-
-    { 8   ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt an, ob der Artikel eine Montagestückliste ist.;
-                           ENU=Indicates if the item is an assembly BOM.];
-                SourceExpr="Assembly BOM" }
 
     { 10  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt an, wo der Artikel im Lager zu finden ist.;
@@ -1149,26 +1174,6 @@
                            ENU=Specifies that the item was created from a nonstock item.];
                 SourceExpr="Created From Nonstock Item";
                 Importance=Additional }
-
-    { 170 ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt die Kategorie an, zu der der Artikel gehört.;
-                           ENU=Specifies the category that the item belongs to.];
-                ApplicationArea=#Basic,#Suite;
-                SourceExpr="Item Category Code";
-                OnValidate=VAR
-                             ItemAttributeManagement@1000 : Codeunit 7500;
-                           BEGIN
-                             ItemAttributeManagement.InheritAttributesFromItemCategory(Rec,"Item Category Code",xRec."Item Category Code");
-                             CurrPage.ItemAttributesFactbox.PAGE.LoadItemAttributesData("No.");
-                             EnableCostingControls;
-                           END;
-                            }
-
-    { 168 ;2   ;Field     ;
-                ToolTipML=[DEU=Enthält einen Produktgruppencode, der der Artikelkategorie zugeordnet ist.;
-                           ENU=Contains a product group code associated with the item category.];
-                SourceExpr="Product Group Code";
-                Visible=FALSE }
 
     { 12  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt einen Suchbegriff an.;
@@ -1183,6 +1188,7 @@
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr=Inventory;
                 Importance=Promoted;
+                Visible=IsFoundationEnabled;
                 Enabled=InventoryItemEditable;
                 OnAssistEdit=BEGIN
                                MODIFY(TRUE);
@@ -1192,6 +1198,20 @@
                                CurrPage.UPDATE
                              END;
                               }
+
+    { 205 ;2   ;Field     ;
+                Name=InventoryNonFoundation;
+                DrillDown=No;
+                AssistEdit=No;
+                CaptionML=[DEU=Lagerbestand;
+                           ENU=Inventory];
+                ToolTipML=[DEU=Gibt an, wie viele Einheiten (z. B. Stück, Schachteln oder Dosen) eines Artikels im Lager vorhanden sind.;
+                           ENU=Specifies how many units, such as pieces, boxes, or cans, of the item are in inventory.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr=Inventory;
+                Importance=Promoted;
+                Visible=NOT IsFoundationEnabled;
+                Enabled=InventoryItemEditable }
 
     { 16  ;2   ;Field     ;
                 ToolTipML=[DEU=Zeigt an, wie viele Einheiten des Artikels in Bestellungen eingegangen sind, d. h. in ausstehenden Bestellzeilen aufgelistet sind.;
@@ -1217,12 +1237,6 @@
                 ToolTipML=[DEU=Zeigt an, wie viele Einheiten des Artikels Serviceaufträgen zugeordnet sind, d. h. in ausstehenden Serviceauftragszeilen aufgelistet sind.;
                            ENU=Shows how many units of the item are allocated to service orders, meaning listed on outstanding service order lines.];
                 SourceExpr="Qty. on Service Order";
-                Importance=Additional }
-
-    { 180 ;2   ;Field     ;
-                ToolTipML=[DEU=Enthält den Code der Serviceartikelgruppe, zu der der Artikel gehört.;
-                           ENU=Contains the code of the service item group that the item belongs to.];
-                SourceExpr="Service Item Group";
                 Importance=Additional }
 
     { 7   ;2   ;Field     ;
@@ -1298,13 +1312,6 @@
                 ToolTipML=[DEU=Gibt das Bruttogewicht des Artikels an.;
                            ENU=Specifies the gross weight of the item.];
                 SourceExpr="Gross Weight";
-                Importance=Additional }
-
-    { 97  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt an, dass ein Textbaustein, den Sie eingerichtet haben, automatisch in Einkaufs- und Verkaufsbelegen für diesen Artikel hinzugefügt wird.;
-                           ENU=Specifies that an extended text that you have set up will be added automatically on sales or purchase documents for this item.];
-                ApplicationArea=#Basic,#Suite;
-                SourceExpr="Automatic Ext. Texts";
                 Importance=Additional }
 
     { 169 ;1   ;Group     ;
@@ -1525,6 +1532,7 @@
     { 26  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt an, dass alle Lagerkosten für diesen Artikel in die Finanzbuchhaltung gebucht wurden.;
                            ENU=Specifies that all the inventory costs for this item have been posted to the general ledger.];
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr="Cost is Posted to G/L" }
 
     { 28  ;2   ;Field     ;
@@ -1548,8 +1556,9 @@
                 SourceExpr="Default Deferral Template Code" }
 
     { 42  ;2   ;Field     ;
-                ToolTipML=[DEU=Zeigt an, wie viele Einheiten des Artikels im Lagerbestand fakturiert wurden.;
-                           ENU=Shows how many units of the item in inventory have been invoiced.];
+                ToolTipML=[DEU=Gibt an, wie viele Einheiten des Artikels im Lagerbestand fakturiert wurden.;
+                           ENU=Specifies that how many units of the item in inventory have been invoiced.];
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr="Net Invoiced Qty." }
 
     { 73  ;2   ;Field     ;
@@ -1647,6 +1656,11 @@
                 ToolTipML=[DEU=Gibt an, welcher Standardbestellfluss verwendet wird, um diesen Montageartikel zu liefern.;
                            ENU=Specifies which default order flow is used to supply this assembly item.];
                 SourceExpr="Assembly Policy" }
+
+    { 8   ;3   ;Field     ;
+                ToolTipML=[DEU=Gibt an, ob der Artikel eine Montagestückliste ist.;
+                           ENU=Indicates if the item is an assembly BOM.];
+                SourceExpr="Assembly BOM" }
 
     { 1901343701;1;Group  ;
                 CaptionML=[DEU=Planung;

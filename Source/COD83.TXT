@@ -2,15 +2,17 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=13.11.16;
+    Date=28.04.17;
     Time=12:00:00;
-    Version List=NAVW110.00,FN10.01;
+    Version List=NAVW110.00.00.16585;
   }
   PROPERTIES
   {
     TableNo=36;
     OnRun=VAR
             OfficeMgt@1000 : Codeunit 1630;
+            SalesOrder@1002 : Page 42;
+            OpenPage@1001 : Boolean;
           BEGIN
             TESTFIELD("Document Type","Document Type"::Quote);
             IF GUIALLOWED THEN
@@ -28,12 +30,16 @@
 
             IF GUIALLOWED THEN
               IF OfficeMgt.AttachAvailable THEN
-                // Fashion: PAGE.RUN(PAGE::"Sales Order",SalesHeader2)
-                PAGE.RUN(PAGE::"Fashion Sales Order",SalesHeader2)  // Fashion
+                OpenPage := TRUE
               ELSE
-                IF CONFIRM(STRSUBSTNO(OpenNewInvoiceQst,SalesHeader2."No."),TRUE) THEN
-                  // Fashion: PAGE.RUN(PAGE::"Sales Order",SalesHeader2);
-                  PAGE.RUN(PAGE::"Fashion Sales Order",SalesHeader2);  // Fashion
+                OpenPage := CONFIRM(STRSUBSTNO(OpenNewInvoiceQst,SalesHeader2."No."),TRUE);
+            IF OpenPage THEN BEGIN
+              CLEAR(SalesOrder);
+              SalesOrder.CheckNotificationsOnce;
+              SalesHeader2.SETRECFILTER;
+              SalesOrder.SETTABLEVIEW(SalesHeader2);
+              SalesOrder.RUN;
+            END;
           END;
 
   }
@@ -46,9 +52,6 @@
       SalesQuoteToOrder@1003 : Codeunit 86;
 
     BEGIN
-    {
-      Fashion
-    }
     END.
   }
 }

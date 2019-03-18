@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=23.02.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW110.00.00.15601;
   }
   PROPERTIES
   {
@@ -42,7 +42,6 @@
       LostReservationQty@1019 : Decimal;
       Text008@1020 : TextConst 'DEU="%1 oder %2 kann nicht für eine Nachfrage angegeben werden, wenn eine Verknüpfung mit einem Angebot von %3 = %4 besteht.";ENU="You cannot state %1 or %2 on a demand when it is linked to a supply by %3 = %4."';
       ReservationsModified@1021 : Boolean;
-      IsPick@1022 : Boolean;
 
     PROCEDURE CancelReservation@9(ReservEntry@1002 : Record 337);
     VAR
@@ -571,8 +570,6 @@
     END;
 
     LOCAL PROCEDURE ModifyItemTrkgByReservStatus@32(VAR TempReservEntry@1000 : TEMPORARY Record 337;VAR TrackingSpecification@1006 : Record 336;ReservStatus@1007 : 'Reservation,Tracking,Surplus,Prospect';VAR QtyToAdd@1005 : Decimal;VAR QtyToAddAsBlank@1004 : Decimal;SNSpecific@1003 : Boolean;LotSpecific@1002 : Boolean);
-    VAR
-      ReservEntry2@1001 : Record 337;
     BEGIN
       IF QtyToAdd = 0 THEN
         EXIT;
@@ -580,20 +577,10 @@
       TempReservEntry.SETRANGE("Reservation Status",ReservStatus);
       IF TempReservEntry.FINDSET THEN
         REPEAT
-          IF IsPick THEN BEGIN
-            // pick must be tracked against Item ledger entry only
-            IF NOT ReservEntry2.GET(TempReservEntry."Entry No.",NOT TempReservEntry.Positive) THEN
-              ReservEntry2."Source Type" := DATABASE::"Item Ledger Entry";
-            IF ReservEntry2."Source Type" = DATABASE::"Item Ledger Entry" THEN
-              QtyToAdd :=
-                ModifyItemTrackingOnTempRec(
-                  TempReservEntry,TrackingSpecification,QtyToAdd,
-                  QtyToAddAsBlank,0,SNSpecific,LotSpecific,FALSE,FALSE);
-          END ELSE
-            QtyToAdd :=
-              ModifyItemTrackingOnTempRec(
-                TempReservEntry,TrackingSpecification,QtyToAdd,
-                QtyToAddAsBlank,0,SNSpecific,LotSpecific,FALSE,FALSE);
+          QtyToAdd :=
+            ModifyItemTrackingOnTempRec(
+              TempReservEntry,TrackingSpecification,QtyToAdd,
+              QtyToAddAsBlank,0,SNSpecific,LotSpecific,FALSE,FALSE);
         UNTIL (TempReservEntry.NEXT = 0) OR (QtyToAdd = 0);
     END;
 
@@ -847,7 +834,7 @@
         TempReservEntry.DELETE;
         IF SurplusEntry."Entry No." <> 0 THEN BEGIN
           IF ReservEntry."Quantity (Base)" = 0 THEN
-            ReservEntry.DELETE
+            ReservEntry.DELETE(TRUE)
           ELSE BEGIN
             ReservEntry.VALIDATE("Quantity (Base)");
             ReservEntry.MODIFY;
@@ -1283,11 +1270,6 @@
       ReservEntry.SETFILTER("Expected Receipt Date",'<>%1',0D);
 
       EXIT(NOT ReservEntry.ISEMPTY);
-    END;
-
-    PROCEDURE SetPick@31(IsPick2@1000 : Boolean);
-    BEGIN
-      IsPick := IsPick2;
     END;
 
     LOCAL PROCEDURE TransferLineWithItemTracking@5(ReservEntry@1000 : Record 337) : Boolean;

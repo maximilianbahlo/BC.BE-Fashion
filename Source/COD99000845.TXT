@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=23.01.17;
+    Date=30.06.17;
     Time=12:00:00;
-    Version List=NAVW110.00.00.15052;
+    Version List=NAVW110.00.00.17501;
   }
   PROPERTIES
   {
@@ -3692,7 +3692,7 @@
     LOCAL PROCEDURE CalcReservedQtyOnPick@63(VAR AvailQty@1004 : Decimal;VAR AllocQty@1001 : Decimal);
     VAR
       WhseActivLine@1003 : Record 5767;
-      WhseActivLine2@1000 : Record 5767;
+      TempWhseActivLine2@1000 : TEMPORARY Record 5767;
       WhseAvailMgt@1009 : Codeunit 7314;
       PickQty@1007 : Decimal;
       QtyOnOutboundBins@1002 : Decimal;
@@ -3737,7 +3737,7 @@
 
           QtyReservedOnPickShip :=
             WhseAvailMgt.CalcReservQtyOnPicksShips(
-              "Location Code","Item No.","Variant Code",WhseActivLine2);
+              "Location Code","Item No.","Variant Code",TempWhseActivLine2);
 
           QtyOnInvtMovement := CalcQtyOnInvtMovement(WhseActivLine);
 

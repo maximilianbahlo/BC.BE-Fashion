@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=28.01.17;
+    Date=28.05.17;
     Time=12:00:00;
-    Version List=NAVW110.00.00.15140;
+    Version List=NAVW110.00.00.16996;
   }
   PROPERTIES
   {
@@ -187,7 +187,7 @@
       ItemTrackingSummaryForm.SETTABLEVIEW(TempGlobalEntrySummary);
       TempGlobalEntrySummary.SETFILTER("Table ID",'<>%1',0); // Filter out summations
       ItemTrackingSummaryForm.SetSources(TempGlobalReservEntry,TempGlobalEntrySummary);
-      ItemTrackingSummaryForm.SetSelectionMode(TRUE);
+      ItemTrackingSummaryForm.SetSelectionMode(MaxQuantity <> 0);
       ItemTrackingSummaryForm.LOOKUPMODE(TRUE);
       ItemTrackingSummaryForm.SetMaxQuantity(MaxQuantity);
       ItemTrackingSummaryForm.SetCurrentBinAndItemTrkgCode(CurrBinCode,CurrItemTrackingCode);
@@ -878,7 +878,7 @@
     BEGIN
       WITH ItemLedgEntry DO BEGIN
         RESET;
-        SETCURRENTKEY("Item No.",Open,"Variant Code",Positive,"Expiration Date","Lot No.","Serial No.");
+        SETCURRENTKEY("Item No.",Open,"Variant Code",Positive,"Lot No.","Serial No.");
         SETRANGE("Item No.",ItemNo);
         SETRANGE(Open,TRUE);
         SETRANGE("Variant Code",VariantCode);
@@ -1237,7 +1237,7 @@
       EXIT('');
     END;
 
-    PROCEDURE FindLotNoBySN@11(TrackingSpecification@1000 : Record 336) : Code[20];
+    PROCEDURE FindLotNoBySN@11(TrackingSpecification@1000 : Record 336;CheckGlobalEntrySummary@1001 : Boolean) : Code[20];
     BEGIN
       IF NOT (PartialGlobalDataSetExists OR FullGlobalDataSetExists) THEN
         RetrieveLookupData(TrackingSpecification,TRUE);
@@ -1245,9 +1245,16 @@
       TempGlobalEntrySummary.RESET;
       TempGlobalEntrySummary.SETCURRENTKEY("Lot No.","Serial No.");
       TempGlobalEntrySummary.SETRANGE("Serial No.",TrackingSpecification."Serial No.");
-      TempGlobalEntrySummary.FINDFIRST;
 
-      EXIT(TempGlobalEntrySummary."Lot No.");
+      IF CheckGlobalEntrySummary THEN BEGIN
+        TempGlobalEntrySummary.FINDFIRST;
+        EXIT(TempGlobalEntrySummary."Lot No.");
+      END;
+
+      IF TempGlobalEntrySummary.FINDFIRST THEN
+        EXIT(TempGlobalEntrySummary."Lot No.");
+
+      EXIT(TrackingSpecification."Lot No.");
     END;
 
     PROCEDURE SetSkipLot@14(SkipLot2@1000 : Boolean);

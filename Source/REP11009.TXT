@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.11.16;
+    Date=30.03.17;
     Time=12:00:00;
-    Version List=NAVDACH10.00.00.14199;
+    Version List=NAVDACH10.00.00.16177;
   }
   PROPERTIES
   {
@@ -228,8 +228,8 @@
                                END ELSE BEGIN
                                  Number := 2;
                                  VATEntry.SETCURRENTKEY(
-                                   Type,Closed,"VAT Bus. Posting Group","VAT Prod. Posting Group",
-                                   "Tax Jurisdiction Code","Use Tax","Posting Date");
+                                   "Posting Date",Type,Closed,"VAT Bus. Posting Group","VAT Prod. Posting Group",
+                                   Reversed,"G/L Account No.");
                                  VATEntry.SETRANGE(Type,"VAT Statement Line"."Gen. Posting Type");
                                  CASE Selection OF
                                    Selection::Open:

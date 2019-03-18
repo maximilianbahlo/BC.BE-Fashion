@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=30.10.16;
+    Date=30.06.17;
     Time=12:00:00;
-    Version List=NAVW110.00,FN7.00;
+    Version List=NAVW110.00.00.17501;
   }
   PROPERTIES
   {
@@ -656,24 +656,38 @@
         FilterString += '|' + MyNo;
     END;
 
-    PROCEDURE "###Fashion###"@5079200();
-    BEGIN
-    END;
-
-    PROCEDURE CreateDateFilter_FN@5079203(VAR DateFilterText_P@1140000 : Text[250]);
-    VAR
-      Item_LT@1140001 : Record 27;
-    BEGIN
-      // Fashion...
-      MakeDateFilter(DateFilterText_P);
-      Item_LT.SETFILTER("Date Filter",DateFilterText_P);
-      DateFilterText_P := Item_LT.GETFILTER("Date Filter");
-      // ...Fashion
-    END;
-
     PROCEDURE RemoveMessageTrailingDots@24(Message@1000 : Text) : Text;
     BEGIN
       EXIT(DELCHR(Message,'>','.'));
+    END;
+
+    PROCEDURE ReplaceInvalidCharacters@26(InputText@1001 : Text;ReplaceChar@1002 : Char) : Text;
+    VAR
+      Result@1000 : Text;
+      Index@1003 : Integer;
+      Count@1004 : Integer;
+    BEGIN
+      IF InputText = '' THEN
+        EXIT('');
+
+      Result := InputText;
+      Count := STRLEN(InputText);
+      FOR Index := 1 TO Count DO BEGIN
+        IF NOT IsValidCharacter(InputText[Index]) THEN
+          Result[Index] := ReplaceChar;
+      END;
+
+      EXIT(Result);
+    END;
+
+    LOCAL PROCEDURE IsValidCharacter@25(InputChar@1001 : Char) : Boolean;
+    BEGIN
+      EXIT(IsLetterOrDigit(InputChar) OR (InputChar = ' ') OR (InputChar = '_'))
+    END;
+
+    LOCAL PROCEDURE IsLetterOrDigit@28(InputChar@1000 : Char) : Boolean;
+    BEGIN
+      EXIT(InputChar IN ['0'..'9','A'..'Z','a'..'z'])
     END;
 
     BEGIN

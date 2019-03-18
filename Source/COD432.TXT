@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=30.03.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW110.00.00.16177;
   }
   PROPERTIES
   {
@@ -987,6 +987,10 @@
             TempDimSetEntry2.INSERT;
           UNTIL TempDimBufOut.NEXT = 0;
           GenJnlLine."Dimension Set ID" := DimMgt.GetDimensionSetID(TempDimSetEntry2);
+        END ELSE BEGIN
+          GenJnlLine."Shortcut Dimension 1 Code" := '';
+          GenJnlLine."Shortcut Dimension 2 Code" := '';
+          GenJnlLine."Dimension Set ID" := 0;
         END;
         GenJnlPostLineTmp(GenJnlLine);
         ExchRateAdjAmount := ExchRateAdjAmount + GenJnlLine.Amount;
@@ -1199,8 +1203,8 @@
       TempGenJnlLine.Amount := ROUND(TempGenJnlLine.Amount);
       TempGenJnlLine."Line No." := NextLineNo;
       TempGenJnlLine."System-Created Entry" := TRUE;
-      DimMgt.UpdateGlobalDimFromDimSetID(GenJnlLine."Dimension Set ID",
-        GenJnlLine."Shortcut Dimension 1 Code",GenJnlLine."Shortcut Dimension 2 Code");
+      DimMgt.UpdateGlobalDimFromDimSetID(TempGenJnlLine."Dimension Set ID",
+        TempGenJnlLine."Shortcut Dimension 1 Code",TempGenJnlLine."Shortcut Dimension 2 Code");
       TempGenJnlLine.INSERT;
     END;
 

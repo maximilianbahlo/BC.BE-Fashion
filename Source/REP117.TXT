@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=24.08.17;
     Time=12:00:00;
-    Version List=NAVW110.00,NAVDACH10.00;
+    Version List=NAVW110.00.00.18197,NAVDACH10.00.00.18197;
   }
   PROPERTIES
   {
@@ -6145,7 +6145,7 @@ Cstr(Fields!PageCaption.Value)
         <Height>14.86609cm</Height>
         <Style />
       </Body>
-      <Width>17.25449cm</Width>
+      <Width>18cm</Width>
       <Page>
         <PageHeader>
           <Height>8.90765cm</Height>
@@ -7493,8 +7493,8 @@ Cstr(Fields!PageCaption.Value)
               <Value>=Convert.ToBase64String(Fields!CompanyInfo3Picture.Value)</Value>
               <MIMEType>image/bmp</MIMEType>
               <Sizing>FitProportional</Sizing>
-              <Height>40pt</Height>
-              <Width>2.45833in</Width>
+              <Height>14mm</Height>
+              <Width>60mm</Width>
               <ZIndex>48</ZIndex>
               <Visibility>
                 <Hidden>=iif(ISNOTHING(Fields!CompanyInfo3Picture.Value) = TRUE,true,false)</Hidden>
@@ -7510,9 +7510,9 @@ Cstr(Fields!PageCaption.Value)
               <Value>=Convert.ToBase64String(Fields!CompanyInfo1Picture.Value)</Value>
               <MIMEType>image/bmp</MIMEType>
               <Sizing>FitProportional</Sizing>
-              <Left>2.25347in</Left>
-              <Height>40pt</Height>
-              <Width>2.40609in</Width>
+              <Left>6cm</Left>
+              <Height>14mm</Height>
+              <Width>60mm</Width>
               <ZIndex>49</ZIndex>
               <Visibility>
                 <Hidden>=iif(ISNOTHING(Fields!CompanyInfo1Picture.Value) = TRUE,true,false)</Hidden>
@@ -7528,9 +7528,9 @@ Cstr(Fields!PageCaption.Value)
               <Value>=Convert.ToBase64String(Fields!CompanyInfo2Picture.Value)</Value>
               <MIMEType>image/bmp</MIMEType>
               <Sizing>FitProportional</Sizing>
-              <Left>4.40224in</Left>
-              <Height>40pt</Height>
-              <Width>2.38064in</Width>
+              <Left>12cm</Left>
+              <Height>14mm</Height>
+              <Width>60mm</Width>
               <ZIndex>50</ZIndex>
               <Visibility>
                 <Hidden>=iif(ISNOTHING(Fields!CompanyInfo2Picture.Value)= TRUE,true,false)</Hidden>

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=23.02.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW110.00.00.15601;
   }
   PROPERTIES
   {
@@ -915,6 +915,13 @@
                 SourceExpr="Correspondence Type";
                 Importance=Additional }
 
+    { 33  ;3   ;Field     ;
+                ToolTipML=[DEU=Gibt den Sprachcode für den Kontakt an.;
+                           ENU=Specifies the language code for the contact.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Language Code";
+                Importance=Promoted }
+
     { 1907468901;1;Group  ;
                 CaptionML=[DEU=Außenhandel;
                            ENU=Foreign Trade] }
@@ -947,13 +954,6 @@
                               VATRegistrationLogMgt.AssistEditContactVATReg(Rec);
                             END;
                              }
-
-    { 33  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt den Sprachcode für den Kontakt an.;
-                           ENU=Specifies the language code for the contact.];
-                ApplicationArea=#Basic,#Suite;
-                SourceExpr="Language Code";
-                Importance=Promoted }
 
     { 72  ;1   ;Part      ;
                 CaptionML=[DEU=Profilbefragung;

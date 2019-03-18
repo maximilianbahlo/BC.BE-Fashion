@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.11.16;
+    Date=30.03.17;
     Time=12:00:00;
-    Version List=NAVW110.00.00.14199;
+    Version List=NAVW110.00.00.16177;
   }
   PROPERTIES
   {
@@ -51,6 +51,7 @@
                                  TESTFIELD("Job No.");
                                  JobPlanningLine.FILTERGROUP(2);
                                  JobPlanningLine.SETRANGE("Job No.","Job No.");
+                                 JobPlanningLine.SETRANGE("Job Task No.","Job Task No.");
                                  JobPlanningLine.FILTERGROUP(0);
                                  JobPlanningLines.SETTABLEVIEW(JobPlanningLine);
                                  JobPlanningLines.SetJobNo("Job No.");

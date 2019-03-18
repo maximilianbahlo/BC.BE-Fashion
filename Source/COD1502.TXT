@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=30.03.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW110.00.00.16177;
   }
   PROPERTIES
   {
@@ -114,6 +114,7 @@
       SalesDocCategoryDescTxt@1079 : TextConst 'DEU=Verkaufsbelege;ENU=Sales Documents';
       AdminCategoryDescTxt@1078 : TextConst 'DEU=Verwaltung;ENU=Administration';
       FinCategoryDescTxt@1088 : TextConst 'DEU=Finanzen;ENU=Finance';
+      CustomTemplateToken@1008 : Code[3];
 
     PROCEDURE InitWorkflow@23();
     VAR
@@ -172,6 +173,8 @@
 
       InsertGeneralJournalBatchApprovalWorkflowTemplate;
       InsertGeneralJournalLineApprovalWorkflowTemplate;
+
+      OnInsertWorkflowTemplates;
     END;
 
     PROCEDURE InsertWorkflowCategories@126();
@@ -185,6 +188,11 @@
       InsertWorkflowCategory(FinCategoryTxt,FinCategoryDescTxt);
 
       OnAddWorkflowCategoriesToLibrary;
+    END;
+
+    [Integration(TRUE)]
+    LOCAL PROCEDURE OnInsertWorkflowTemplates@62();
+    BEGIN
     END;
 
     [Integration]
@@ -1956,11 +1964,14 @@
 
     PROCEDURE GetWorkflowTemplateCode@84(WorkflowCode@1000 : Code[17]) : Code[20];
     BEGIN
-      EXIT(MsTemplateTok + WorkflowCode);
+      EXIT(GetWorkflowTemplateToken + WorkflowCode);
     END;
 
     PROCEDURE GetWorkflowTemplateToken@89() : Code[3];
     BEGIN
+      IF CustomTemplateToken <> '' THEN
+        EXIT(CustomTemplateToken);
+
       EXIT(MsTemplateTok);
     END;
 
@@ -1986,6 +1997,11 @@
           IF NOT WorkflowStepArgument.GET(WorkflowStep.Argument) THEN
             InsertNotificationArgument(WorkflowStep.ID,'',0,'');
         UNTIL WorkflowStep.NEXT = 0;
+    END;
+
+    PROCEDURE SetCustomTemplateToken@36(NewCustomTemplateToken@1000 : Code[3]);
+    BEGIN
+      CustomTemplateToken := NewCustomTemplateToken;
     END;
 
     LOCAL PROCEDURE PopulateWorkflowStepArgument@5(VAR WorkflowStepArgument@1005 : Record 1523;ApproverType@1004 : Option;ApproverLimitType@1003 : Option;ApprovalEntriesPage@1002 : Integer;WorkflowUserGroupCode@1001 : Code[20];DueDateFormula@1000 : DateFormula;ShowConfirmationMessage@1006 : Boolean);

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=23.02.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW110.00.00.15601;
   }
   PROPERTIES
   {
@@ -38,6 +38,7 @@
             ERROR(STRSUBSTNO(NotSupportedDocumentTypeErr,"Document Type"));
         END;
 
+      TempDocumentSendingProfile.CheckElectronicSendingEnabled;
       ValidateElectronicFormats(TempDocumentSendingProfile);
 
       IF SalesHeader."Document Type" = SalesHeader."Document Type"::Order THEN BEGIN
@@ -79,7 +80,6 @@
     LOCAL PROCEDURE ValidateElectronicFormats@3(DocumentSendingProfile@1000 : Record 60);
     VAR
       ElectronicDocumentFormat@1001 : Record 61;
-      DocExchServiceMgt@1002 : Codeunit 1410;
     BEGIN
       IF (DocumentSendingProfile."E-Mail" <> DocumentSendingProfile."E-Mail"::No) AND
          (DocumentSendingProfile."E-Mail Attachment" <> DocumentSendingProfile."E-Mail Attachment"::PDF)
@@ -96,7 +96,6 @@
       END;
 
       IF DocumentSendingProfile."Electronic Document" <> DocumentSendingProfile."Electronic Document"::No THEN BEGIN
-        DocExchServiceMgt.CheckServiceEnabled;
         ElectronicDocumentFormat.ValidateElectronicFormat(DocumentSendingProfile."Electronic Format");
         ElectronicDocumentFormat.ValidateElectronicSalesDocument(SalesHeader,DocumentSendingProfile."Electronic Format");
       END;

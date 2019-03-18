@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=23.01.17;
+    Date=24.08.17;
     Time=12:00:00;
-    Version List=NAVW110.00.00.15052;
+    Version List=NAVW110.00.00.18197;
   }
   PROPERTIES
   {
@@ -43,6 +43,8 @@
                       ShortCutKey=F7;
                       CaptionML=[DEU=Statistik;
                                  ENU=Statistics];
+                      ToolTipML=[DEU=Zeigt statistische Informationen für den Datensatz an, wie etwa den Wert der gebuchten Posten.;
+                                 ENU=View statistical information, such as the value of posted entries, for the record.];
                       Promoted=Yes;
                       Image=Statistics;
                       PromotedCategory=Process;
@@ -55,6 +57,8 @@
       { 1102601022;2 ;Action    ;
                       CaptionML=[DEU=Be&merkungen;
                                  ENU=Co&mments];
+                      ToolTipML=[DEU=Dient zum Anzeigen oder Hinzufügen von Notizen zur Einkaufsanfrage.;
+                                 ENU=View or add notes about the purchase quote.];
                       RunObject=Page 66;
                       RunPageLink=Document Type=FIELD(Document Type),
                                   No.=FIELD(No.),
@@ -93,6 +97,8 @@
                       Name=MakeOrder;
                       CaptionML=[DEU=Auftrag &erst.;
                                  ENU=Make &Order];
+                      ToolTipML=[DEU=Wandelt Einkaufsanfragen in Einkaufsbestellungen um.;
+                                 ENU=Convert the purchase quote to a purchase order.];
                       Promoted=Yes;
                       Image=MakeOrder;
                       PromotedCategory=Process;
@@ -136,6 +142,8 @@
                       Name=Reopen;
                       CaptionML=[DEU=Stat&us zurücksetzen;
                                  ENU=Re&open];
+                      ToolTipML=[DEU=Öffnen Sie den Beleg erneut, um ihn nach der Genehmigung zu ändern. Genehmigte Belege haben den Status "Freigegeben" und müssen geöffnet werden, bevor sie geändert werden können.;
+                                 ENU=Reopen the document to change it after it has been approved. Approved documents have the Released status and must be opened before they can be changed];
                       Image=ReOpen;
                       OnAction=VAR
                                  ReleasePurchDoc@1001 : Codeunit 415;

@@ -2,25 +2,16 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=02.12.16;
+    Date=15.09.15;
     Time=12:00:00;
-    Version List=NAVW19.00,OPP7.02.03,FN9.02;
+    Version List=NAVW19.00;
   }
   PROPERTIES
   {
     DataCaptionFields=Code,Description;
     OnDelete=VAR
                PaymentTermsTranslation@1000 : Record 462;
-               FashionCheckMgt_LC@5079201 : Codeunit 5079310;
-               RecRefToCheck_LTR@5079200 : RecordRef;
              BEGIN
-               // Fashion...
-               // BEDAV THK 10.02.16...
-               RecRefToCheck_LTR.GETTABLE(Rec);
-               FashionCheckMgt_LC.CheckDelete(RecRefToCheck_LTR);
-               // ...BEDAV THK 10.02.16
-               // ...Fashion
-
                WITH PaymentTermsTranslation DO BEGIN
                  SETRANGE("Payment Term",Code);
                  DELETEALL
@@ -51,10 +42,6 @@
     { 6   ;   ;Calc. Pmt. Disc. on Cr. Memos;Boolean;
                                                    CaptionML=[DEU=Skonto auf Gutschrift berech.;
                                                               ENU=Calc. Pmt. Disc. on Cr. Memos] }
-    { 5157802;;Immediate Annuity Credit Disc.;Boolean;
-                                                   CaptionML=[DEU=Gutschrift/Erstattung auch bei Skonto sofort fällig;
-                                                              ENU=Immediate Annuity Credit Disc./Refund];
-                                                   Description=EA }
   }
   KEYS
   {
@@ -77,18 +64,6 @@
     END;
 
     BEGIN
-    {
-      -----------------------------------------------------
-      (c) gbedv, OPplus, All rights reserved
-
-      No.  Date       changed
-      -----------------------------------------------------
-      OPP  01.05.12   - New Field added
-      -----------------------------------------------------
-
-      Fashion
-      BEDAV THK 10.02.16 - Verwendung prüfen vor dem Löschen
-    }
     END.
   }
 }

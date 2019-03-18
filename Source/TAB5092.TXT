@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=30.03.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW110.00.00.16177;
   }
   PROPERTIES
   {
@@ -642,6 +642,8 @@
       Cont@1001 : Record 5050;
       ContactBusinessRelation@1002 : Record 5054;
       SalesHeader@1000 : Record 36;
+      CustTemplate@1004 : Record 5105;
+      CustTemplateCode@1003 : Code[10];
     BEGIN
       Cont.GET("Contact No.");
 
@@ -655,8 +657,12 @@
 
       ContactBusinessRelation.SETRANGE("Contact No.",Cont."No.");
       ContactBusinessRelation.SETRANGE("Link to Table",ContactBusinessRelation."Link to Table"::Customer);
-      IF ContactBusinessRelation.ISEMPTY THEN
-        Cont.CreateCustomer(Cont.ChooseCustomerTemplate);
+      IF ContactBusinessRelation.ISEMPTY THEN BEGIN
+        IF (Cont.Type = Cont.Type::Company) AND (PAGE.RUNMODAL(0,CustTemplate) = ACTION::LookupOK) THEN
+          CustTemplateCode := CustTemplate.Code
+        ELSE
+          Cont.CreateCustomer(Cont.ChooseCustomerTemplate);
+      END;
 
       TESTFIELD(Status,Status::"In Progress");
 
@@ -670,6 +676,7 @@
         SalesHeader."Opportunity No." := "No.";
         SalesHeader."Order Date" := GetEstimatedClosingDate;
         SalesHeader."Shipment Date" := SalesHeader."Order Date";
+        SalesHeader.VALIDATE("Sell-to Customer Template Code",CustTemplateCode);
         SalesHeader.MODIFY;
         "Sales Document Type" := "Sales Document Type"::Quote;
         "Sales Document No." := SalesHeader."No.";

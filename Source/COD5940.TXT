@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=24.08.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW110.00.00.18197;
   }
   PROPERTIES
   {
@@ -384,6 +384,8 @@
       ServHeader2."Country/Region Code" := Cust."Country/Region Code";
       ServHeader2."Contact Name" := ServContract2."Contact Name";
       ServHeader2."Contact No." := ServContract2."Contact No.";
+      ServHeader2."Bill-to Contact No." := ServContract2."Bill-to Contact No.";
+      ServHeader2."Bill-to Contact" := ServContract2."Bill-to Contact";
 
       IF NOT ContractExists THEN
         IF ServHeader2."Customer No." = ServContract2."Customer No." THEN
@@ -508,6 +510,7 @@
       ServLine.SETRANGE("Document No.",ServHeader."No.");
       IF ServLine.FINDLAST THEN BEGIN
         ServLineNo := ServLine."Line No.";
+        NewContract := ServLine."Contract No." <> ServContractHeader."Contract No.";
         ServLine.INIT;
       END ELSE BEGIN
         FirstLine := TRUE;
@@ -672,6 +675,8 @@
       ServHeader2."Country/Region Code" := Cust."Country/Region Code";
       ServHeader2."Contact Name" := ServContract."Contact Name";
       ServHeader2."Contact No." := ServContract."Contact No.";
+      ServHeader2."Bill-to Contact No." := ServContract."Bill-to Contact No.";
+      ServHeader2."Bill-to Contact" := ServContract."Bill-to Contact";
       ServHeader2."Gen. Bus. Posting Group" := Cust."Gen. Bus. Posting Group";
       IF GLSetup."Bill-to/Sell-to VAT Calc." = GLSetup."Bill-to/Sell-to VAT Calc."::"Sell-to/Buy-from No." THEN
         ServHeader2."VAT Bus. Posting Group" := Cust."VAT Bus. Posting Group";
@@ -1697,7 +1702,7 @@
 
         TotalServLine."Unit Price" += "Unit Price";
         TotalServLine."Line Amount" += -ServiceLedgerEntry."Amount (LCY)";
-        IF ServiceLedgerEntry."Amount (LCY)" <> 0 THEN
+        IF (ServiceLedgerEntry."Amount (LCY)" <> 0) OR (ServiceLedgerEntry."Discount %" > 0) THEN
           IF ServHeader."Currency Code" <> '' THEN BEGIN
             VALIDATE("Unit Price",
               AmountToFCY(TotalServLine."Unit Price",ServHeader) - TotalServLineLCY."Unit Price");

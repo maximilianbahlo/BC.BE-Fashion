@@ -2,16 +2,15 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.02.17;
+    Date=23.01.17;
     Time=12:00:00;
-    Version List=NAVW110.00.00.15052,FN7.04;
+    Version List=NAVW110.00.00.15052;
   }
   PROPERTIES
   {
     CaptionML=[DEU=Geb. Einkaufsrechnung;
                ENU=Posted Purchase Invoice];
     InsertAllowed=No;
-    DeleteAllowed=No;
     ModifyAllowed=No;
     SourceTable=Table122;
     PageType=Document;
@@ -84,39 +83,6 @@
                                  ApprovalsMgmt@1000 : Codeunit 1535;
                                BEGIN
                                  ApprovalsMgmt.ShowPostedApprovalEntries(RECORDID);
-                               END;
-                                }
-      { 5079200 ;2   ;Separator  }
-      { 5079201 ;2   ;Action    ;
-                      CaptionML=[DEU=&Kommissionsrechnungsposten;
-                                 ENU=&Consignment Invoice Entries];
-                      Description=FN;
-                      RunObject=Page 5079390;
-                      RunPageView=SORTING(Document Type,Document No.,Document Line No.,Line No.);
-                      RunPageLink=Document Type=CONST(Invoice),
-                                  Document No.=FIELD(Pre-Assigned No.) }
-      { 5079202 ;2   ;Action    ;
-                      CaptionML=[DEU=Bestellungen;
-                                 ENU=Purchase Orders];
-                      Description=FN;
-                      Promoted=Yes;
-                      PromotedCategory=Process;
-                      OnAction=VAR
-                                 AvailabilityCalcMgt_LC@5079200 : Codeunit 5079201;
-                               BEGIN
-                                 AvailabilityCalcMgt_LC.ShowPurchOrdersFromInvoice("No.");   // Fashion
-                               END;
-                                }
-      { 5079203 ;2   ;Action    ;
-                      CaptionML=[DEU=Archivierte Bestellungen;
-                                 ENU=A&rchived Purchase Orders];
-                      Description=FN;
-                      Promoted=Yes;
-                      PromotedCategory=Process;
-                      OnAction=VAR
-                                 AvailabilityCalcMgt_LC@5079200 : Codeunit 5079201;
-                               BEGIN
-                                 AvailabilityCalcMgt_LC.ShowArchPurchOrdersFromInvoice("No.");   // Fashion
                                END;
                                 }
       { 1900000004;0 ;ActionContainer;
@@ -569,9 +535,6 @@
                 Importance=Promoted;
                 Editable=FALSE }
 
-    { 5079204;2;Field     ;
-                SourceExpr="Payment Terms Description" }
-
     { 84  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Zahlungsmodalität für Kreditoren an. Der Code wird aus dem Feld "Zahlungsformcode" des Einkaufskopfs übernommen.;
                            ENU=Specifies the method of payment to vendors. The program has copied the code from the Payment Method Code field on the purchase header.];
@@ -579,9 +542,6 @@
                 SourceExpr="Payment Method Code";
                 Importance=Additional;
                 Editable=FALSE }
-
-    { 5079205;2;Field     ;
-                SourceExpr="Payment Method Description" }
 
     { 72  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Code für den Dimensionswert an, der mit der Rechnung verknüpft ist.;
@@ -621,9 +581,6 @@
                 SourceExpr="Shipment Method Code";
                 Importance=Additional;
                 Editable=FALSE }
-
-    { 5079206;2;Field     ;
-                SourceExpr="Shipment Method Description" }
 
     { 3   ;2   ;Field     ;
                 ToolTipML=[DEU=Identifiziert die Zahlung der Einkaufsrechnung.;

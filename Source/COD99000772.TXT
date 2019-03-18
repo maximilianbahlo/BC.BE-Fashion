@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=23.01.17;
+    Date=24.08.17;
     Time=12:00:00;
-    Version List=NAVW110.00.00.15052;
+    Version List=NAVW110.00.00.18197;
   }
   PROPERTIES
   {
@@ -487,7 +487,8 @@
           SetRoutingFilter(
             ProdOrderRtngLine2,ProdOrderRtngLine.Status,ProdOrderRtngLine."Prod. Order No.",
             ProdOrderRtngLine."Routing No.",ProdOrderRtngLine."Routing Reference No.");
-          ProdOrderRtngLine2.SETFILTER("Routing Status",'<>%1',ProdOrderRtngLine2."Routing Status"::Finished);
+          IF ExcludeFinishedLines THEN
+            ProdOrderRtngLine2.SETFILTER("Routing Status",'<>%1',ProdOrderRtngLine2."Routing Status"::Finished);
           ProdOrderRtngLine2.SETFILTER("Operation No.",ProdOrderRtngLine."Previous Operation No.");
           IF ProdOrderRtngLine2.ISEMPTY THEN
             ERROR(
@@ -505,7 +506,8 @@
           SetRoutingFilter(
             ProdOrderRtngLine2,ProdOrderRtngLine.Status,ProdOrderRtngLine."Prod. Order No.",
             ProdOrderRtngLine."Routing No.",ProdOrderRtngLine."Routing Reference No.");
-          ProdOrderRtngLine2.SETFILTER("Routing Status",'<>%1',ProdOrderRtngLine2."Routing Status"::Finished);
+          IF ExcludeFinishedLines THEN
+            ProdOrderRtngLine2.SETFILTER("Routing Status",'<>%1',ProdOrderRtngLine2."Routing Status"::Finished);
           ProdOrderRtngLine2.SETFILTER("Operation No.",ProdOrderRtngLine."Next Operation No.");
           IF ProdOrderRtngLine2.ISEMPTY THEN
             ERROR(Text008,ProdOrderRtngLine."Routing No.");

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=28.05.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW110.00.00.16996;
   }
   PROPERTIES
   {
@@ -410,9 +410,15 @@
       BuyFromAddress@1008 : Text;
       BuyFromPhoneNo@1013 : Text;
       VatRegNo@1007 : Text;
+      VendorId@1014 : Text;
       VendorNo@1010 : Code[20];
     BEGIN
       WITH IntermediateDataImport DO BEGIN
+        VendorId := GetEntryValue(EntryNo,DATABASE::Vendor,Vendor.FIELDNO(Id),0,RecordNo);
+        VendorNo := FindVendorById(EntryNo,RecordNo,PurchaseHeader.FIELDNO("Buy-from Vendor No."),VendorId);
+        IF VendorNo <> '' THEN
+          EXIT(VendorNo);
+
         BuyFromPhoneNo := GetEntryValue(EntryNo,DATABASE::Vendor,Vendor.FIELDNO("Phone No."),0,RecordNo);
 
         IF FindEntry(EntryNo,DATABASE::"Purchase Header",PurchaseHeader.FIELDNO("Buy-from Vendor Name"),0,RecordNo) THEN
@@ -663,6 +669,26 @@
 
         EXIT('');
       END;
+    END;
+
+    LOCAL PROCEDURE FindVendorById@44(EntryNo@1006 : Integer;RecordNo@1007 : Integer;FieldID@1009 : Integer;VendorIdText@1001 : Text) : Code[20];
+    VAR
+      IntermediateDataImport@1000 : Record 1214;
+      Vendor@1002 : Record 23;
+      VendorId@1003 : GUID;
+    BEGIN
+      IF VendorIdText = '' THEN
+        EXIT('');
+
+      IF NOT EVALUATE(VendorId,VendorIdText,9) THEN
+        EXIT('');
+
+      Vendor.SETRANGE(Id,VendorId);
+      IF NOT Vendor.FINDFIRST THEN
+        EXIT('');
+
+      IntermediateDataImport.InsertOrUpdateEntry(EntryNo,DATABASE::"Purchase Header",FieldID,0,RecordNo,Vendor."No.");
+      EXIT(Vendor."No.");
     END;
 
     LOCAL PROCEDURE FindInvoiceToApplyTo@21(EntryNo@1006 : Integer;RecordNo@1007 : Integer);

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=30.06.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW110.00.00.17501;
   }
   PROPERTIES
   {
@@ -661,10 +661,10 @@
                   <Width>2.40604cm</Width>
                 </TablixColumn>
                 <TablixColumn>
-                  <Width>2.40604cm</Width>
+                  <Width>2.1347cm</Width>
                 </TablixColumn>
                 <TablixColumn>
-                  <Width>2.43586cm</Width>
+                  <Width>1.98607cm</Width>
                 </TablixColumn>
                 <TablixColumn>
                   <Width>1.59964cm</Width>
@@ -4729,7 +4729,7 @@
                   </TablixCells>
                 </TablixRow>
                 <TablixRow>
-                  <Height>0.13889in</Height>
+                  <Height>0.35278cm</Height>
                   <TablixCells>
                     <TablixCell>
                       <CellContents>
@@ -5997,8 +5997,8 @@
             </TablixRowHierarchy>
             <DataSetName>DataSet_Result</DataSetName>
             <Top>20pt</Top>
-            <Height>6.07659cm</Height>
-            <Width>18.62422cm</Width>
+            <Height>6.0766cm</Height>
+            <Width>17.9031cm</Width>
             <Style />
           </Tablix>
           <Textbox Name="CustTABLECAPTIONFilter">
@@ -6021,7 +6021,7 @@
             </Paragraphs>
             <Top>10pt</Top>
             <Height>11pt</Height>
-            <Width>18.28234cm</Width>
+            <Width>17.9031cm</Width>
             <ZIndex>1</ZIndex>
             <Visibility>
               <Hidden>=IIF(Fields!CustFilter.Value="",TRUE,FALSE)</Hidden>
@@ -6048,7 +6048,7 @@
               </Paragraph>
             </Paragraphs>
             <Height>11pt</Height>
-            <Width>18.28234cm</Width>
+            <Width>17.9031cm</Width>
             <ZIndex>2</ZIndex>
             <Visibility>
               <Hidden>=IIF(Fields!ExcludeBalanceOnly.Value=TRUE,TRUE,FALSE)</Hidden>
@@ -6062,7 +6062,7 @@
         <Height>2.67014in</Height>
         <Style />
       </Body>
-      <Width>7.33237in</Width>
+      <Width>7.04846in</Width>
       <Page>
         <PageHeader>
           <Height>0.97222in</Height>
@@ -6087,7 +6087,7 @@
               </Paragraphs>
               <Top>40pt</Top>
               <Height>11pt</Height>
-              <Width>18.28234cm</Width>
+              <Width>17.9031cm</Width>
               <Visibility>
                 <Hidden>=IIF(Fields!PrintAmountsInLCY.Value=FALSE,TRUE,FALSE)</Hidden>
               </Visibility>
@@ -6118,7 +6118,7 @@
               <Top>10pt</Top>
               <Left>12.97687cm</Left>
               <Height>11pt</Height>
-              <Width>5.36494cm</Width>
+              <Width>4.92623cm</Width>
               <ZIndex>1</ZIndex>
               <Style>
                 <VerticalAlign>Middle</VerticalAlign>
@@ -6166,7 +6166,7 @@
               </Paragraphs>
               <Top>30pt</Top>
               <Height>11pt</Height>
-              <Width>18.34181cm</Width>
+              <Width>17.9031cm</Width>
               <ZIndex>3</ZIndex>
               <Style>
                 <VerticalAlign>Middle</VerticalAlign>
@@ -6217,7 +6217,7 @@
               </Paragraphs>
               <Left>12.97687cm</Left>
               <Height>11pt</Height>
-              <Width>5.37602cm</Width>
+              <Width>4.92623cm</Width>
               <ZIndex>5</ZIndex>
               <Style>
                 <VerticalAlign>Middle</VerticalAlign>
@@ -6245,7 +6245,7 @@
               <Top>20pt</Top>
               <Left>12.97687cm</Left>
               <Height>11pt</Height>
-              <Width>5.37602cm</Width>
+              <Width>4.92623cm</Width>
               <ZIndex>6</ZIndex>
               <Style>
                 <VerticalAlign>Middle</VerticalAlign>

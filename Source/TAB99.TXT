@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.15;
+    Date=30.03.17;
     Time=12:00:00;
-    Version List=NAVW19.00,FN6.02;
+    Version List=NAVW110.00.00.16177;
   }
   PROPERTIES
   {
@@ -44,15 +44,14 @@
                                                    CaptionML=[DEU=Kreditorennr.;
                                                               ENU=Vendor No.];
                                                    NotBlank=Yes }
-    { 6   ;   ;Lead Time Calculation;DateFormula  ;CaptionML=[DEU=Beschaffungszeit;
-                                                              ENU=Lead Time Calculation] }
-    { 7   ;   ;Vendor Item No.     ;Text35        ;OnValidate=BEGIN
-                                                                "Vendor Item No." := UPPERCASE("Vendor Item No.");   // Fashion
+    { 6   ;   ;Lead Time Calculation;DateFormula  ;OnValidate=BEGIN
+                                                                LeadTimeMgt.CheckLeadTimeIsNotNegative("Lead Time Calculation");
                                                               END;
 
-                                                   CaptionML=[DEU=Kred.-Artikelnr.;
-                                                              ENU=Vendor Item No.];
-                                                   Description=FN Text20 -> Text35 }
+                                                   CaptionML=[DEU=Beschaffungszeit;
+                                                              ENU=Lead Time Calculation] }
+    { 7   ;   ;Vendor Item No.     ;Text20        ;CaptionML=[DEU=Kred.-Artikelnr.;
+                                                              ENU=Vendor Item No.] }
     { 5700;   ;Variant Code        ;Code10        ;TableRelation="Item Variant".Code WHERE (Item No.=FIELD(Item No.));
                                                    CaptionML=[DEU=Variantencode;
                                                               ENU=Variant Code] }
@@ -72,6 +71,7 @@
       Vend@1000 : Record 23;
       ItemCrossReference@1002 : Record 5717;
       DistIntegration@1001 : Codeunit 5702;
+      LeadTimeMgt@1003 : Codeunit 5404;
 
     LOCAL PROCEDURE DeleteItemCrossReference@2();
     BEGIN

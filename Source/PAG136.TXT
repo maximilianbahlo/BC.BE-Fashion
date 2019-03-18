@@ -2,16 +2,15 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.02.17;
+    Date=23.01.17;
     Time=12:00:00;
-    Version List=NAVW110.00.00.15052,FN9.02;
+    Version List=NAVW110.00.00.15052;
   }
   PROPERTIES
   {
     CaptionML=[DEU=Geb. Einkaufslieferung;
                ENU=Posted Purchase Receipt];
     InsertAllowed=No;
-    DeleteAllowed=No;
     ModifyAllowed=No;
     SourceTable=Table120;
     PageType=Document;
@@ -148,18 +147,18 @@
                 SourceExpr="Buy-from Address 2";
                 Editable=FALSE }
 
-    { 6   ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt die PLZ des Kreditors an, der die Artikel geliefert hat.;
-                           ENU=Specifies the post code of the vendor who delivered the items.];
-                ApplicationArea=#Suite;
-                SourceExpr="Buy-from Post Code";
-                Editable=FALSE }
-
     { 56  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Ort des Kreditors an, der die Artikel geliefert hat.;
                            ENU=Specifies the city of the vendor who delivered the items.];
                 ApplicationArea=#Suite;
                 SourceExpr="Buy-from City";
+                Editable=FALSE }
+
+    { 6   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die PLZ des Kreditors an, der die Artikel geliefert hat.;
+                           ENU=Specifies the post code of the vendor who delivered the items.];
+                ApplicationArea=#Suite;
+                SourceExpr="Buy-from Post Code";
                 Editable=FALSE }
 
     { 58  ;2   ;Field     ;
@@ -304,12 +303,6 @@
                 SourceExpr="Shortcut Dimension 2 Code";
                 Editable=FALSE }
 
-    { 5079202;2;Field     ;
-                SourceExpr="Amount (LCY)" }
-
-    { 5079201;2;Field     ;
-                SourceExpr=Amount }
-
     { 1906801201;1;Group  ;
                 CaptionML=[DEU=Lieferung;
                            ENU=Shipping] }
@@ -371,9 +364,6 @@
                 SourceExpr="Shipment Method Code";
                 Editable=FALSE }
 
-    { 5079200;2;Field     ;
-                SourceExpr="Shipment Method Description" }
-
     { 90  ;2   ;Field     ;
                 SourceExpr="Lead Time Calculation" }
 
@@ -405,9 +395,6 @@
       PurchRcptHeader@1000 : Record 120;
 
     BEGIN
-    {
-      Fashion
-    }
     END.
   }
 }

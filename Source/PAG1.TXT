@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=30.10.16;
+    Date=28.04.17;
     Time=12:00:00;
-    Version List=NAVW110.00,NAVDACH10.00,FN7.04;
+    Version List=NAVW110.00.00.16585,NAVDACH10.00.00.16585;
   }
   PROPERTIES
   {
@@ -18,6 +18,7 @@
                                 ENU=New,Process,Report,Application Settings,System Settings,Currencies,Codes,Regional Settings];
     OnInit=BEGIN
              SetShowMandatoryConditions;
+             IsSaaS := PermissionManager.SoftwareAsAService;
            END;
 
     OnOpenPage=BEGIN
@@ -336,9 +337,6 @@
                            ENU=Specifies the company registration number for submitting VAT-VIES tax reports electronically.];
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr="Participant No." }
-
-    { 5079200;2;Field     ;
-                SourceExpr="Start Sign No Series Doc. No." }
 
     { 33  ;2   ;Field     ;
                 ToolTipML=[DEU=Legt das Bild fest, das für den Mandanten eingerichtet wurde (z. B. ein Unternehmenslogo).;
@@ -741,7 +739,7 @@
     { 31  ;1   ;Group     ;
                 CaptionML=[DEU=Benutzererfahrung;
                            ENU=User Experience];
-                Visible=Experience = Experience::Custom;
+                Visible=(Experience = Experience::Custom) AND IsSaaS;
                 GroupType=Group }
 
     { 32  ;2   ;Field     ;
@@ -767,7 +765,7 @@
     { 38  ;1   ;Group     ;
                 CaptionML=[DEU=Benutzererfahrung;
                            ENU=User Experience];
-                Visible=Experience <> Experience::Custom;
+                Visible=(Experience <> Experience::Custom) AND IsSaaS;
                 GroupType=Group }
 
     { 36  ;2   ;Field     ;
@@ -811,11 +809,13 @@
       CustomizedCalendar@1005 : Record 7602;
       CalendarMgmt@1004 : Codeunit 7600;
       CompanyInformationMgt@1003 : Codeunit 1306;
+      PermissionManager@1011 : Codeunit 9002;
       Experience@1008 : ',,,,,Basic,,,,,,,,,,Suite,,,,,Custom';
       SystemIndicatorText@1006 : Text[250];
       SystemIndicatorTextEditable@19043996 : Boolean INDATASET;
       IBANMissing@1000 : Boolean;
       BankBranchNoOrAccountNoMissing@1001 : Boolean;
+      IsSaaS@1010 : Boolean;
       BankAcctPostingGroup@1002 : Code[10];
       ReSignInMsg@1009 : TextConst '@@@="""sign out"" and ""sign in"" are the same terms as shown in the Dynamics NAV client.";DEU=Melden Sie sich ab und anschließend wieder an, um die Änderungen zu übernehmen.;ENU=You must sign out and then sign in again to have the changes take effect.';
 
@@ -844,9 +844,6 @@
     END;
 
     BEGIN
-    {
-      Fashion
-    }
     END.
   }
 }

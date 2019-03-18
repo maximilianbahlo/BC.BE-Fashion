@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=28.04.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW110.00.00.16585;
   }
   PROPERTIES
   {
@@ -250,51 +250,51 @@
             <TablixBody>
               <TablixColumns>
                 <TablixColumn>
-                  <Width>0.82677in</Width>
+                  <Width>2.1cm</Width>
                 </TablixColumn>
                 <TablixColumn>
-                  <Width>0.8563in</Width>
+                  <Width>2.175cm</Width>
                 </TablixColumn>
                 <TablixColumn>
-                  <Width>0.76772in</Width>
+                  <Width>1.95001cm</Width>
                 </TablixColumn>
                 <TablixColumn>
-                  <Width>0.76772in</Width>
+                  <Width>1.95001cm</Width>
                 </TablixColumn>
                 <TablixColumn>
-                  <Width>0.41339in</Width>
+                  <Width>1.05001cm</Width>
                 </TablixColumn>
                 <TablixColumn>
-                  <Width>0.5315in</Width>
+                  <Width>1.35001cm</Width>
                 </TablixColumn>
                 <TablixColumn>
-                  <Width>0.76772in</Width>
+                  <Width>1.95001cm</Width>
                 </TablixColumn>
                 <TablixColumn>
-                  <Width>0.76772in</Width>
+                  <Width>1.95001cm</Width>
                 </TablixColumn>
                 <TablixColumn>
-                  <Width>0.79724in</Width>
+                  <Width>2.02499cm</Width>
                 </TablixColumn>
                 <TablixColumn>
-                  <Width>0.1204in</Width>
+                  <Width>0.30582cm</Width>
                 </TablixColumn>
                 <TablixColumn>
-                  <Width>0.07874in</Width>
+                  <Width>0.2cm</Width>
                 </TablixColumn>
                 <TablixColumn>
-                  <Width>0.07874in</Width>
+                  <Width>0.2cm</Width>
                 </TablixColumn>
                 <TablixColumn>
-                  <Width>0.07874in</Width>
+                  <Width>0.2cm</Width>
                 </TablixColumn>
                 <TablixColumn>
-                  <Width>0.08915in</Width>
+                  <Width>0.22644cm</Width>
                 </TablixColumn>
               </TablixColumns>
               <TablixRows>
                 <TablixRow>
-                  <Height>0.49994in</Height>
+                  <Height>1.26985cm</Height>
                   <TablixCells>
                     <TablixCell>
                       <CellContents>
@@ -616,7 +616,7 @@
                   </TablixCells>
                 </TablixRow>
                 <TablixRow>
-                  <Height>0.16654in</Height>
+                  <Height>0.42301cm</Height>
                   <TablixCells>
                     <TablixCell>
                       <CellContents>
@@ -1048,7 +1048,7 @@
                   </TablixCells>
                 </TablixRow>
                 <TablixRow>
-                  <Height>0.16654in</Height>
+                  <Height>0.42301cm</Height>
                   <TablixCells>
                     <TablixCell>
                       <CellContents>
@@ -1458,7 +1458,7 @@
                   </TablixCells>
                 </TablixRow>
                 <TablixRow>
-                  <Height>0.16654in</Height>
+                  <Height>0.42301cm</Height>
                   <TablixCells>
                     <TablixCell>
                       <CellContents>
@@ -1889,7 +1889,7 @@
         <Height>3.80788cm</Height>
         <Style />
       </Body>
-      <Width>20.1323cm</Width>
+      <Width>18.15cm</Width>
       <Page>
         <PageHeader>
           <Height>2.538cm</Height>

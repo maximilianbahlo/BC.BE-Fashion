@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=30.03.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW110.00.00.16177;
   }
   PROPERTIES
   {
@@ -60,6 +60,7 @@
                               }
 
       { 7   ;2   ;Field     ;
+                  Name=PostingDate;
                   CaptionML=[DEU=Buchungsdatum;
                              ENU=Posting Date];
                   ToolTipML=[DEU=Gibt das Buchungsdatum für den Beleg an.;
@@ -111,6 +112,7 @@
                             }
 
       { 3   ;2   ;Field     ;
+                  Name=InvoicePostingDate;
                   CaptionML=[DEU=Rechnungsbuchungsdatum;
                              ENU=Invoice Posting Date];
                   ToolTipML=[DEU=Legt das Buchungsdatum der Rechnung fest, wenn Sie das Feld "An Verkaufsrechnungsnr. anfügen" ausgefüllt haben.;

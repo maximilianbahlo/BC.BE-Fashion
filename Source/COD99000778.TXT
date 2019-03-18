@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.11.16;
+    Date=30.03.17;
     Time=12:00:00;
-    Version List=NAVW110.00.00.14199;
+    Version List=NAVW110.00.00.16177;
   }
   PROPERTIES
   {
@@ -867,7 +867,8 @@
           EVALUATE(FilterPlanningComponent."Line No.",FromReservEntry.GETFILTER("Source Ref. No."));
           EVALUATE(FilterPlanningComponent."Worksheet Line No.",FromReservEntry.GETFILTER("Source Prod. Order Line"));
 
-          IF NOT FilterPlanningComponent.GET(FromReservEntry.GETFILTER("Source ID"),FromReservEntry.GETFILTER("Source Batch Name"),
+          IF NOT FilterPlanningComponent.GET(
+               FromReservEntry.GETRANGEMIN("Source ID"),FromReservEntry.GETRANGEMIN("Source Batch Name"),
                FilterPlanningComponent."Worksheet Line No.",FilterPlanningComponent."Line No.")
           THEN
             EXIT(FALSE);
@@ -891,8 +892,8 @@
           SETRANGE("Source Type",DATABASE::"Requisition Line");
           IF FromReservEntry.GETFILTER("Source Type") = GETFILTER("Source Type") THEN BEGIN
             EVALUATE(FilterReqLine."Line No.",FromReservEntry.GETFILTER("Source Ref. No."));
-            IF NOT FilterReqLine.GET(FromReservEntry.GETFILTER("Source ID"),
-                 FromReservEntry.GETFILTER("Source Batch Name"),FilterReqLine."Line No.")
+            IF NOT FilterReqLine.GET(FromReservEntry.GETRANGEMIN("Source ID"),
+                 FromReservEntry.GETRANGEMIN("Source Batch Name"),FilterReqLine."Line No.")
             THEN
               EXIT(FALSE);
             IF FilterReqLine."Action Message" > FilterReqLine."Action Message"::New THEN BEGIN

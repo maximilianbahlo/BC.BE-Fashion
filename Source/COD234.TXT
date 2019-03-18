@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=08.11.15;
+    Date=21.05.03;
     Time=12:00:00;
-    Version List=NAVW13.70,FN8.02;
+    Version List=NAVW13.70;
   }
   PROPERTIES
   {
@@ -53,7 +53,6 @@
           IF GenJnlPostBatch.RUN(GenJnlLine) THEN BEGIN
             MARK(FALSE);
             IF GLReg.GET(GenJnlLine."Line No.") THEN BEGIN
-              COMMIT;  // Fashion BEDAV TK 16.10.2016 Ticket 559
               IF GenJnlTemplate."Cust. Receipt Report ID" <> 0 THEN BEGIN
                 CustLedgEntry.SETRANGE("Entry No.",GLReg."From Entry No.",GLReg."To Entry No.");
                 REPORT.RUN(GenJnlTemplate."Cust. Receipt Report ID",FALSE,FALSE,CustLedgEntry);
@@ -88,10 +87,6 @@
     END;
 
     BEGIN
-    {
-      Fashion
-      BEDAV TK 16.10.2016 Ticket 559 - COMMIT auskommentiert
-    }
     END.
   }
 }

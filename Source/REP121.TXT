@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=30.06.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW110.00.00.17501;
   }
   PROPERTIES
   {
@@ -91,29 +91,29 @@
     { 5082;1   ;DataItem;CustLedgEntry3      ;
                DataItemTable=Table21;
                DataItemTableView=SORTING(Entry No.);
-               OnPreDataItem=BEGIN
+               OnPreDataItem=VAR
+                               TempCustLedgerEntry@1000 : TEMPORARY Record 21;
+                               ClosedEntryIncluded@1001 : Boolean;
+                             BEGIN
                                RESET;
-                               FilterDetailedCustLedgEntry(DtldCustLedgEntry,STRSUBSTNO('%1..%2',CALCDATE('<-1D>',MaxDate),31129999D));
-                               IF DtldCustLedgEntry.FIND('-') THEN
-                                 REPEAT
-                                   "Entry No." := DtldCustLedgEntry."Cust. Ledger Entry No.";
-                                   MARK(TRUE);
-                                 UNTIL DtldCustLedgEntry.NEXT = 0;
-
                                FilterCustLedgerEntry(CustLedgEntry3);
-                               IF FIND('-') THEN
+                               IF FINDSET THEN
                                  REPEAT
-                                   MARK(TRUE);
+                                   IF NOT Open THEN
+                                     ClosedEntryIncluded := CheckCustEntryIncluded("Entry No.");
+                                   IF Open OR ClosedEntryIncluded THEN BEGIN
+                                     MARK(TRUE);
+                                     TempCustLedgerEntry := CustLedgEntry3;
+                                     TempCustLedgerEntry.INSERT;
+                                   END;
                                  UNTIL NEXT = 0;
 
                                SETCURRENTKEY("Entry No.");
-                               SETRANGE(Open);
                                MARKEDONLY(TRUE);
-                               SETRANGE("Date Filter",0D,MaxDate);
 
                                AddCustomerDimensionFilter(CustLedgEntry3);
 
-                               CalcCustomerTotalAmount;
+                               CalcCustomerTotalAmount(TempCustLedgerEntry);
                              END;
 
                OnAfterGetRecord=BEGIN
@@ -336,7 +336,6 @@
       Text000@1000 : TextConst 'DEU=Saldo am %1;ENU=Balance on %1';
       CurrencyTotalBuffer@1001 : TEMPORARY Record 332;
       CurrencyTotalBuffer2@1002 : TEMPORARY Record 332;
-      DtldCustLedgEntry@1016 : Record 379;
       PrintAmountInLCY@1005 : Boolean;
       PrintOnePrPage@1006 : Boolean;
       CustFilter@1007 : Text;
@@ -365,24 +364,11 @@
       MaxDate := NewEndingDate;
     END;
 
-    LOCAL PROCEDURE FilterDetailedCustLedgEntry@2(VAR DetailedCustLedgEntry@1000 : Record 379;DateFilter@1001 : Text);
-    BEGIN
-      WITH DetailedCustLedgEntry DO BEGIN
-        SETCURRENTKEY("Customer No.","Posting Date","Entry Type");
-        SETRANGE("Customer No.",Customer."No.");
-        SETFILTER("Posting Date",DateFilter);
-        SETRANGE("Entry Type",DtldCustLedgEntry."Entry Type"::Application);
-        IF NOT PrintUnappliedEntries THEN
-          SETRANGE(Unapplied,FALSE);
-      END;
-    END;
-
     LOCAL PROCEDURE FilterCustLedgerEntry@5(VAR CustLedgerEntry@1000 : Record 21);
     BEGIN
       WITH CustLedgerEntry DO BEGIN
-        SETCURRENTKEY("Customer No.",Open);
+        SETCURRENTKEY("Customer No.","Posting Date");
         SETRANGE("Customer No.",Customer."No.");
-        SETRANGE(Open,TRUE);
         SETRANGE("Posting Date",0D,MaxDate);
       END;
     END;
@@ -399,32 +385,9 @@
       END;
     END;
 
-    LOCAL PROCEDURE CalcCustomerTotalAmount@8();
-    VAR
-      CustLedgerEntry@1000 : Record 21;
-      TempCustLedgerEntry@1001 : TEMPORARY Record 21;
-      DetailedCustLedgEntry@1002 : Record 379;
+    LOCAL PROCEDURE CalcCustomerTotalAmount@8(VAR TempCustLedgerEntry@1000 : TEMPORARY Record 21);
     BEGIN
       WITH TempCustLedgerEntry DO BEGIN
-        FilterDetailedCustLedgEntry(DetailedCustLedgEntry,'');
-        IF DetailedCustLedgEntry.FINDSET THEN
-          REPEAT
-            CustLedgerEntry.GET(DetailedCustLedgEntry."Cust. Ledger Entry No.");
-            IF NOT GET(CustLedgerEntry."Entry No.") THEN BEGIN
-              TempCustLedgerEntry := CustLedgerEntry;
-              INSERT;
-            END;
-          UNTIL DetailedCustLedgEntry.NEXT = 0;
-
-        FilterCustLedgerEntry(CustLedgerEntry);
-        IF CustLedgerEntry.FINDSET THEN
-          REPEAT
-            IF NOT GET(CustLedgerEntry."Entry No.") THEN BEGIN
-              TempCustLedgerEntry := CustLedgerEntry;
-              INSERT;
-            END;
-          UNTIL CustLedgerEntry.NEXT = 0;
-
         SETCURRENTKEY("Entry No.");
         SETRANGE("Date Filter",0D,MaxDate);
         AddCustomerDimensionFilter(TempCustLedgerEntry);
@@ -446,6 +409,35 @@
                 0,
                 Counter1);
           UNTIL NEXT = 0;
+      END;
+    END;
+
+    LOCAL PROCEDURE CheckCustEntryIncluded@6(EntryNo@1000 : Integer) : Boolean;
+    VAR
+      CustLedgerEntry@1001 : Record 21;
+    BEGIN
+      IF CustLedgerEntry.GET(EntryNo) AND (CustLedgerEntry."Posting Date" <= MaxDate) THEN BEGIN
+        CustLedgerEntry.SETRANGE("Date Filter",0D,MaxDate);
+        CustLedgerEntry.CALCFIELDS("Remaining Amount");
+        IF CustLedgerEntry."Remaining Amount" <> 0 THEN
+          EXIT(TRUE);
+        IF PrintUnappliedEntries THEN
+          EXIT(CheckUnappliedEntryExists(EntryNo));
+      END;
+      EXIT(FALSE);
+    END;
+
+    LOCAL PROCEDURE CheckUnappliedEntryExists@7(EntryNo@1001 : Integer) : Boolean;
+    VAR
+      DetailedCustLedgEntry@1000 : Record 379;
+    BEGIN
+      WITH DetailedCustLedgEntry DO BEGIN
+        SETCURRENTKEY("Cust. Ledger Entry No.","Entry Type","Posting Date");
+        SETRANGE("Cust. Ledger Entry No.",EntryNo);
+        SETRANGE("Entry Type","Entry Type"::Application);
+        SETFILTER("Posting Date",'>%1',MaxDate);
+        SETRANGE(Unapplied,TRUE);
+        EXIT(NOT ISEMPTY);
       END;
     END;
 

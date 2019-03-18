@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=28.01.17;
+    Date=04.08.17;
     Time=12:00:00;
-    Version List=NAVW110.00.00.15140;
+    Version List=NAVW110.00.00.17972;
   }
   PROPERTIES
   {
@@ -364,7 +364,7 @@
                   ELSE
                     ConfigValidateMgt.EvaluateTextToFieldRef(
                       ConfigPackageData.Value,FieldRef,
-                      ConfigPackageField."Validate Field" AND (ApplyMode = ApplyMode::NonKeyFields));
+                      ConfigPackageField."Validate Field" AND ((ApplyMode = ApplyMode::NonKeyFields) OR DelayedInsert));
                 END;
               END;
             END;
@@ -394,8 +394,25 @@
       ConfigTemplateHeader@1003 : Record 8618;
       ConfigTemplateMgt@1001 : Codeunit 8612;
     BEGIN
-      IF ConfigTemplateHeader.GET(ConfigPackageTable."Data Template") THEN
+      IF ConfigTemplateHeader.GET(ConfigPackageTable."Data Template") THEN BEGIN
         ConfigTemplateMgt.UpdateRecord(ConfigTemplateHeader,RecRef);
+        InsertDimensionsFromTemplates(ConfigPackageTable."Table ID",ConfigTemplateHeader,RecRef);
+      END;
+    END;
+
+    LOCAL PROCEDURE InsertDimensionsFromTemplates@69(TableID@1005 : Integer;ConfigTemplateHeader@1001 : Record 8618;VAR RecRef@1000 : RecordRef);
+    VAR
+      DimensionsTemplate@1004 : Record 1302;
+      KeyRef@1003 : KeyRef;
+      FieldRef@1002 : FieldRef;
+    BEGIN
+      KeyRef := RecRef.KEYINDEX(1);
+      IF KeyRef.FIELDCOUNT = 1 THEN BEGIN
+        FieldRef := KeyRef.FIELDINDEX(1);
+        IF FORMAT(FieldRef.VALUE) <> '' THEN
+          DimensionsTemplate.InsertDimensionsFromTemplates(
+            ConfigTemplateHeader,FORMAT(FieldRef.VALUE),TableID);
+      END;
     END;
 
     LOCAL PROCEDURE IsTemplateField@88(TemplateCode@1005 : Code[20];FieldNo@1003 : Integer) : Boolean;
@@ -1995,6 +2012,15 @@
               EXIT(NOT ConfigPackageError.ISEMPTY);
           UNTIL ConfigPackageError.NEXT = 0;
       END
+    END;
+
+    PROCEDURE IsFieldMultiRelation@87(TableID@1000 : Integer;FieldID@1001 : Integer) : Boolean;
+    VAR
+      TableRelationsMetadata@1002 : Record 2000000141;
+    BEGIN
+      TableRelationsMetadata.SETRANGE("Table ID",TableID);
+      TableRelationsMetadata.SETRANGE("Field No.",FieldID);
+      EXIT(TableRelationsMetadata.COUNT > 1);
     END;
 
     BEGIN

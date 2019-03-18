@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=28.01.17;
+    Date=28.04.17;
     Time=12:00:00;
-    Version List=NAVW110.00.00.15140;
+    Version List=NAVW110.00.00.16585;
   }
   PROPERTIES
   {
@@ -383,6 +383,40 @@
           i := i - 1;
         UNTIL (i = 0) OR (StartPos <> 0) AND NOT IsDigit;
       END;
+    END;
+
+    PROCEDURE GetNoSeriesWithCheck@24(NewNoSeriesCode@1000 : Code[10];SelectNoSeriesAllowed@1001 : Boolean;CurrentNoSeriesCode@1002 : Code[10]) : Code[10];
+    VAR
+      CurrNoSeries@1003 : Record 308;
+    BEGIN
+      IF NOT SelectNoSeriesAllowed THEN
+        EXIT(NewNoSeriesCode);
+
+      CurrNoSeries.GET(NewNoSeriesCode);
+      IF CurrNoSeries."Default Nos." THEN
+        EXIT(NewNoSeriesCode);
+
+      IF SeriesHasRelations(NewNoSeriesCode) THEN BEGIN
+        IF SelectSeries(NewNoSeriesCode,'',CurrentNoSeriesCode) THEN
+          EXIT(CurrentNoSeriesCode);
+        CLEAR(NoSeries);
+      END;
+
+      EXIT(NewNoSeriesCode);
+    END;
+
+    PROCEDURE SeriesHasRelations@23(DefaultNoSeriesCode@1000 : Code[10]) : Boolean;
+    VAR
+      NoSeriesRelationship@1001 : Record 310;
+    BEGIN
+      NoSeriesRelationship.RESET;
+      NoSeriesRelationship.SETRANGE(Code,DefaultNoSeriesCode);
+      EXIT(NOT NoSeriesRelationship.ISEMPTY);
+    END;
+
+    PROCEDURE IsSeriesSelected@25() : Boolean;
+    BEGIN
+      EXIT(NoSeries.Code <> '');
     END;
 
     BEGIN

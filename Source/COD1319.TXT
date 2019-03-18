@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=30.03.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW110.00.00.16177;
   }
   PROPERTIES
   {
@@ -59,7 +59,7 @@
       IF MeasureValueString <> '' THEN
         Cust.SETRANGE("Customer Posting Group",MeasureValueString);
       Cust.SETRANGE("Date Filter",FromDate,ToDate);
-      PAGE.RUNMODAL(PAGE::"Customer List",Cust);
+      PAGE.RUN(PAGE::"Customer List",Cust);
     END;
 
     LOCAL PROCEDURE CalcCustSales@1(VAR BusChartBuf@1006 : Record 485;NoOfPeriods@1002 : Decimal);

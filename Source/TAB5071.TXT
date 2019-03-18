@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=30.10.16;
+    Date=25.10.16;
     Time=12:00:00;
-    Version List=NAVW110.00,FN6.02;
+    Version List=NAVW110.00;
   }
   PROPERTIES
   {
@@ -53,13 +53,6 @@
                SalesLineDisc.SETRANGE("Sales Type",SalesLineDisc."Sales Type"::Campaign);
                SalesLineDisc.SETRANGE("Sales Code","No.");
                SalesLineDisc.DELETEALL;
-               // Fashion...
-               RetailAction_GT.RESET;
-               RetailAction_GT.SETCURRENTKEY(Action);
-               RetailAction_GT.SETRANGE(Action,"No.");
-               IF NOT RetailAction_GT.ISEMPTY THEN
-                 RetailAction_GT.DELETEALL;
-               // ...Fashion
              END;
 
     OnRename=BEGIN
@@ -304,39 +297,6 @@
                                                    CaptionML=[DEU=Aktiviert;
                                                               ENU=Activated];
                                                    Editable=No }
-    { 5079200;;Items included      ;Integer       ;FieldClass=FlowField;
-                                                   CalcFormula=Count("Retail Action Assigned" WHERE (Action=FIELD(No.)));
-                                                   CaptionML=[DEU=Enthaltene Artikel;
-                                                              ENU=Items included];
-                                                   Description=FN;
-                                                   Editable=No }
-    { 5079201;;Editorial Date      ;Date          ;CaptionML=[DEU=Ausgabedatum;
-                                                              ENU=Editorial Date];
-                                                   Description=FN }
-    { 5079202;;Circulation         ;Integer       ;CaptionML=[DEU=Auflagenhöhe;
-                                                              ENU=Circulation];
-                                                   Description=FN }
-    { 5079203;;Marketing Costs     ;Decimal       ;CaptionML=[DEU=Werbekosten;
-                                                              ENU=Marketing Costs];
-                                                   Description=FN }
-    { 5079204;;Action Type         ;Option        ;CaptionML=[DEU=Aktionsart;
-                                                              ENU=Action Type];
-                                                   OptionCaptionML=[DEU=Thema des Monats,Werbung,Promotion;
-                                                                    ENU=Theme of the month,Advertising,Promotion];
-                                                   OptionString=Theme of the month,Advertising,Promotion;
-                                                   Description=FN }
-    { 5079205;;Price relevant      ;Boolean       ;CaptionML=[DEU=Preisrelevant;
-                                                              ENU=Price relevant];
-                                                   Description=FN }
-    { 5079206;;Matchcode           ;Code20        ;CaptionML=[DEU=Suchbegriff;
-                                                              ENU=Matchcode];
-                                                   Description=FN }
-    { 5079207;;Advertising medium  ;Option        ;CaptionML=[DEU=Werbemittelart;
-                                                              ENU=Advertising Material];
-                                                   OptionCaptionML=[DEU=" ,Prospekt,Direktmailing,Großfläche,Promotion,Anzeige,Radiospot";
-                                                                    ENU=" ,Flyer,Direct mailing,Poster,Promotion,Advertisment,Radio spot"];
-                                                   OptionString=[ ,Flyer,Direct mailing,Poster,Promotion,Advertisment,Radio spot];
-                                                   Description=FN }
   }
   KEYS
   {
@@ -359,7 +319,6 @@
       NoSeriesMgt@1006 : Codeunit 396;
       DimMgt@1007 : Codeunit 408;
       CampaignMgmt@1008 : Codeunit 7030;
-      RetailAction_GT@5079200 : Record 5079257;
 
     PROCEDURE AssistEdit@2(OldCampaign@1000 : Record 5071) : Boolean;
     BEGIN

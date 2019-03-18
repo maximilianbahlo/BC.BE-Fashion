@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=30.06.17;
     Time=12:00:00;
-    Version List=NAVW110.00,NAVDACH10.00;
+    Version List=NAVW110.00.00.17501,NAVDACH10.00.00.17501;
   }
   PROPERTIES
   {
@@ -837,6 +837,7 @@
                 SourceExpr=TotalPurchaseLine."Inv. Discount Amount";
                 AutoFormatType=1;
                 AutoFormatExpr=TotalPurchaseHeader."Currency Code";
+                CaptionClass=DocumentTotals.GetInvoiceDiscAmountWithVATAndCurrencyCaption(FIELDCAPTION("Inv. Discount Amount"),TotalPurchaseHeader."Currency Code");
                 Editable=InvDiscAmountEditable;
                 Style=Subordinate;
                 StyleExpr=RefreshMessageEnabled;
@@ -844,6 +845,10 @@
                              PurchaseHeader@1000 : Record 38;
                            BEGIN
                              PurchaseHeader.GET("Document Type","Document No.");
+                             IF PurchaseHeader.InvoicedLineExists THEN
+                               IF NOT CONFIRM(UpdateInvDiscountQst,FALSE) THEN
+                                 EXIT;
+
                              PurchCalcDiscByType.ApplyInvDiscBasedOnAmt(TotalPurchaseLine."Inv. Discount Amount",PurchaseHeader);
                              CurrPage.UPDATE(FALSE);
                            END;
@@ -943,6 +948,7 @@
       RefreshMessageText@1013 : Text;
       TypeChosen@1019 : Boolean;
       UnitofMeasureCodeIsChangeable@1011 : Boolean;
+      UpdateInvDiscountQst@1020 : TextConst 'DEU=Mindestens eine Zeile wurde fakturiert. Der auf fakturierte Zeilen verteilte Rabatt wird nicht berücksichtigt.\\Möchten Sie den Rechnungsrabatt aktualisieren?;ENU=One or more lines have been invoiced. The discount distributed to invoiced lines will not be taken into account.\\Do you want to update the invoice discount?';
 
     PROCEDURE ApproveCalcInvDisc@7();
     BEGIN

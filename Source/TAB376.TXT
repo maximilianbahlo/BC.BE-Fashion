@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=04.08.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW110.00.00.17972;
   }
   PROPERTIES
   {
@@ -189,7 +189,7 @@
     { 41  ;   ;Consol. Credit Acc. ;Code20        ;AccessByPermission=TableData 220=R;
                                                    CaptionML=[DEU=Konsol. Habenkonto;
                                                               ENU=Consol. Credit Acc.] }
-    { 42  ;   ;Business Unit Filter;Code10        ;FieldClass=FlowFilter;
+    { 42  ;   ;Business Unit Filter;Code20        ;FieldClass=FlowFilter;
                                                    TableRelation="Business Unit";
                                                    CaptionML=[DEU=Konzernmandantenfilter;
                                                               ENU=Business Unit Filter] }

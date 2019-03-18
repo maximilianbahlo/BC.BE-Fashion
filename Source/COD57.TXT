@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=30.06.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW110.00.00.17501;
   }
   PROPERTIES
   {
@@ -31,8 +31,9 @@
     BEGIN
       TotalSalesLine.SETRANGE("Document Type",SalesLine."Document Type");
       TotalSalesLine.SETRANGE("Document No.",SalesLine."Document No.");
-      TotalSalesLine.CALCSUMS("Line Amount",Amount,"Amount Including VAT","Inv. Discount Amount");
-      VATAmount := TotalSalesLine."Amount Including VAT" - TotalSalesLine.Amount;
+      TotalSalesLine.CALCSUMS("Line Amount",Amount,"Amount Including VAT","Inv. Discount Amount","VAT Difference");
+      VATAmount := TotalSalesLine."Amount Including VAT" - TotalSalesLine.Amount + TotalSalesLine."VAT Difference";
+      TotalSalesLine."Amount Including VAT" += TotalSalesLine."VAT Difference";
     END;
 
     PROCEDURE CalculatePostedSalesInvoiceTotals@1(VAR SalesInvoiceHeader@1000 : Record 112;VAR VATAmount@1001 : Decimal;SalesInvoiceLine@1002 : Record 113);

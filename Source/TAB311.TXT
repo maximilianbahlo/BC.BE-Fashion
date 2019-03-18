@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=30.10.16;
+    Date=30.06.17;
     Time=12:00:00;
-    Version List=NAVW110.00,NAVDACH10.00,FN7.05;
+    Version List=NAVW110.00.00.17501,NAVDACH10.00.00.17501;
   }
   PROPERTIES
   {
@@ -206,6 +206,10 @@
                                                    CaptionML=[DEU=Verkäufer-Dimensionscode;
                                                               ENU=Salesperson Dimension Code] }
     { 7103;   ;Freight G/L Acc. No.;Code20        ;TableRelation="G/L Account";
+                                                   OnValidate=BEGIN
+                                                                CheckGLAccPostingTypeBlockedAndGenProdPostingType("Freight G/L Acc. No.");
+                                                              END;
+
                                                    CaptionML=[DEU=Sachkontonummer Fracht;
                                                               ENU=Freight G/L Acc. No.] }
     { 11500;  ;Block ship. when neg. invent.;Boolean;
@@ -213,8 +217,7 @@
                                                               ENU=Block ship. when neg. invent.] }
     { 5005130;;Arch. Orders and Ret. Orders;Boolean;
                                                    CaptionML=[DEU=Arch. Aufträge und Reklamationen;
-                                                              ENU=Arch. Orders and Ret. Orders];
-                                                   Description=FN BEDAV USC Caption Orders = Aufträge }
+                                                              ENU=Arch. Orders and Ret. Orders] }
     { 5005132;;Archiving Sales Quote;Option       ;CaptionML=[DEU=Angebot archivieren;
                                                               ENU=Archiving Sales Quote];
                                                    OptionCaptionML=[DEU=Niemals,Auf Nachfrage,Immer;
@@ -249,6 +252,17 @@
     BEGIN
       GET;
       EXIT("Post with Job Queue" OR "Post & Print with Job Queue");
+    END;
+
+    LOCAL PROCEDURE CheckGLAccPostingTypeBlockedAndGenProdPostingType@2(AccNo@1000 : Code[20]);
+    VAR
+      GLAcc@1002 : Record 15;
+    BEGIN
+      IF AccNo <> '' THEN BEGIN
+        GLAcc.GET(AccNo);
+        GLAcc.CheckGLAcc;
+        GLAcc.TESTFIELD("Gen. Prod. Posting Group");
+      END;
     END;
 
     BEGIN

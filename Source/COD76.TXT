@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.11.16;
+    Date=30.03.17;
     Time=12:00:00;
-    Version List=NAVW110.00.00.14199;
+    Version List=NAVW110.00.00.16177;
   }
   PROPERTIES
   {
@@ -147,20 +147,17 @@
 
     LOCAL PROCEDURE GetDescriptionFromItemCrossReference@7(VAR PurchaseLine@1001 : Record 39;SalesLine@1000 : Record 37;Item@1004 : Record 27) : Boolean;
     VAR
-      ItemVend@1003 : Record 99;
       ItemCrossRef@1002 : Record 5717;
     BEGIN
       IF PurchHeader."Buy-from Vendor No." <> '' THEN
-        IF ItemVend.GET(PurchHeader."Buy-from Vendor No.",Item."No.",SalesLine."Variant Code") THEN
-          IF ItemCrossRef.GET(
-               Item."No.",SalesLine."Variant Code",SalesLine."Unit of Measure Code",
-               ItemCrossRef."Cross-Reference Type"::Vendor,
-               PurchHeader."Buy-from Vendor No.",ItemVend."Vendor Item No.")
-          THEN BEGIN
-            PurchaseLine.Description := ItemCrossRef.Description;
-            PurchaseLine."Description 2" := '';
-            EXIT(TRUE);
-          END;
+        IF ItemCrossRef.GetItemDescription(
+             PurchaseLine.Description,Item."No.",SalesLine."Variant Code",SalesLine."Unit of Measure Code",
+             ItemCrossRef."Cross-Reference Type"::Vendor,PurchHeader."Buy-from Vendor No.")
+        THEN BEGIN
+          PurchaseLine."Description 2" := '';
+          EXIT(TRUE);
+        END;
+
       EXIT(FALSE)
     END;
 

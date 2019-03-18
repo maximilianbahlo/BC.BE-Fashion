@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=04.08.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW110.00.00.17972;
   }
   PROPERTIES
   {
@@ -20,6 +20,10 @@
     OnAfterGetRecord=BEGIN
                        NoOfErrorsStyleTxt := SetFieldStyle(FIELDNO("No. of Package Errors"));
                      END;
+
+    OnInsertRecord=BEGIN
+                     CheckFieldsMultiRelations;
+                   END;
 
     ActionList=ACTIONS
     {
@@ -392,6 +396,7 @@
       Show@1000 : 'Records,Errors,All';
       NoOfErrorsStyleTxt@1001 : Text INDATASET;
       SingleTableSelectedQst@1002 : TextConst '@@@="%1 = Table name";DEU=Eine Tabelle wurde ausgewählt. Möchten Sie fortfahren?;ENU=One table has been selected. Do you want to continue?';
+      MultiRelationQst@1004 : TextConst 'DEU=Einige Felder haben 2 oder mehr zugehörige Tabellen.\Möchten Sie diese prüfen?;ENU=Some fields have 2 or more related tables.\Do you want check them?';
 
     LOCAL PROCEDURE SelectionConfirmMessage@1() : Text;
     BEGIN
@@ -399,6 +404,26 @@
         EXIT(STRSUBSTNO(MultipleTablesSelectedQst,ConfigPackageTable.COUNT));
 
       EXIT(SingleTableSelectedQst);
+    END;
+
+    LOCAL PROCEDURE CheckFieldsMultiRelations@5();
+    VAR
+      Field@1004 : Record 2000000041;
+      ConfigPackageManagement@1002 : Codeunit 8611;
+      FieldsWithMultiRelations@1001 : Boolean;
+      FilterMultiRelationFields@1000 : Text;
+    BEGIN
+      ConfigPackageManagement.SetFieldFilter(Field,"Table ID",0);
+      IF Field.FINDSET THEN
+        REPEAT
+          IF ConfigPackageManagement.IsFieldMultiRelation("Table ID",Field."No.") THEN BEGIN
+            FieldsWithMultiRelations := TRUE;
+            FilterMultiRelationFields += FORMAT(Field."No.") + '|';
+          END;
+        UNTIL Field.NEXT = 0;
+      IF FieldsWithMultiRelations THEN
+        IF CONFIRM(MultiRelationQst) THEN
+          ShowFilteredPackageFields(DELCHR(FilterMultiRelationFields,'>','|'));
     END;
 
     BEGIN

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=24.08.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW110.00.00.18197;
   }
   PROPERTIES
   {
@@ -56,10 +56,6 @@
                                NoOfLoops := ABS(NoOfCopies) + Cust."Invoice Copies" + 1;
                                IF NoOfLoops <= 0 THEN
                                  NoOfLoops := 1;
-                               // gbedv EDOC ------------------------------------------------- BEGIN
-                               IF OnlyOneCopy THEN
-                                 NoOfLoops := 1;
-                               // gbedv EDOC ------------------------------------------------- END
                                CopyText := '';
                                SETRANGE(Number,1,NoOfLoops);
                                OutputNo := 1;
@@ -71,10 +67,6 @@
                                     OutputNo += 1;
                                   END;
                                   CurrReport.PAGENO := 1;
-                                  // gbedv EDOC ------------------------------------------------- BEGIN
-                                  IF PrintCopyText THEN
-                                    CopyText := Text003;
-                                  // gbedv EDOC ------------------------------------------------- END
                                 END;
 
                OnPostDataItem=BEGIN
@@ -734,7 +726,6 @@
   CODE
   {
     VAR
-      Text003@1003 : TextConst 'DEU=KOPIE;ENU=COPY';
       Text004@1004 : TextConst 'DEU=Service - Rechnung %1;ENU=Service - Invoice %1';
       Text005@1005 : TextConst 'DEU=Seite %1;ENU=Page %1';
       GLSetup@1007 : Record 98;
@@ -816,9 +807,6 @@
       ShiptoAddressCaptionLbl@8743 : TextConst 'DEU=Lief. an Adresse;ENU=Ship-to Address';
       InvDiscountAmountCaptionLbl@9792 : TextConst 'DEU=Rechnungsrab.-Betrag;ENU=Invoice Discount Amount';
       DisplayAdditionalFeeNote@1052 : Boolean;
-      "+++ OPplus +++"@5157804 : Integer;
-      OnlyOneCopy@5157803 : Boolean;
-      PrintCopyText@5157802 : Boolean;
 
     PROCEDURE FindPostedShipmentDate@6() : Date;
     VAR
@@ -1036,24 +1024,6 @@
       END;
     END;
 
-    PROCEDURE "++++ OPplus ++++"@5157804();
-    BEGIN
-    END;
-
-    PROCEDURE SetOnlyOneCopy@5157803();
-    BEGIN
-      // gbedv EDOC ------------------------------------------------- BEGIN
-      OnlyOneCopy := TRUE;
-      // gbedv EDOC ------------------------------------------------- END
-    END;
-
-    PROCEDURE SetPrintCopyText@5157802();
-    BEGIN
-      // gbedv EDOC ------------------------------------------------- BEGIN
-      PrintCopyText := TRUE;
-      // gbedv EDOC ------------------------------------------------- END
-    END;
-
     LOCAL PROCEDURE FormatAddressFields@1(VAR ServiceInvoiceHeader@1000 : Record 5992);
     BEGIN
       FormatAddr.GetCompanyAddr(ServiceInvoiceHeader."Responsibility Center",RespCenter,CompanyInfo,CompanyAddr);
@@ -1075,15 +1045,6 @@
     END;
 
     BEGIN
-    {
-      -----------------------------------------------------
-      (c) gbedv, OPplus, All rights reserved with ACP
-
-      No.  Date       changed
-      -----------------------------------------------------
-      EDOC 01.06.14   OPplus EDOC
-      -----------------------------------------------------
-    }
     END.
   }
   RDLDATA
@@ -10040,7 +10001,7 @@ Cstr(Fields!PageCaption.Value)
         <Height>21.81735cm</Height>
         <Style />
       </Body>
-      <Width>17.90125cm</Width>
+      <Width>18cm</Width>
       <Page>
         <PageHeader>
           <Height>9.81365cm</Height>
@@ -10051,10 +10012,11 @@ Cstr(Fields!PageCaption.Value)
               <Source>Database</Source>
               <Value>=Convert.ToBase64String(Fields!CompanyInfo2Picture.Value)</Value>
               <MIMEType>image/bmp</MIMEType>
-              <Top>0.80131cm</Top>
-              <Left>11.75814cm</Left>
-              <Height>3.01803cm</Height>
-              <Width>6.033cm</Width>
+              <Sizing>FitProportional</Sizing>
+              <Top>1cm</Top>
+              <Left>12cm</Left>
+              <Height>14mm</Height>
+              <Width>60mm</Width>
               <Visibility>
                 <Hidden>=iif(IsNothing(Fields!CompanyInfo2Picture.Value) = True,true,false)</Hidden>
               </Visibility>
@@ -10091,10 +10053,11 @@ Cstr(Fields!PageCaption.Value)
               <Source>Database</Source>
               <Value>=Convert.ToBase64String(Fields!CompanyInfo1Picture.Value)</Value>
               <MIMEType>image/bmp</MIMEType>
-              <Top>0.83659cm</Top>
-              <Left>6.5411cm</Left>
-              <Height>3.01803cm</Height>
-              <Width>5.74048cm</Width>
+              <Sizing>FitProportional</Sizing>
+              <Top>1cm</Top>
+              <Left>6cm</Left>
+              <Height>14mm</Height>
+              <Width>60mm</Width>
               <ZIndex>2</ZIndex>
               <Visibility>
                 <Hidden>=iif(IsNothing(Fields!CompanyInfo1Picture.Value) = True,true,false)</Hidden>
@@ -10132,10 +10095,10 @@ Cstr(Fields!PageCaption.Value)
               <Source>Database</Source>
               <Value>=Convert.ToBase64String(Fields!CompanyInfoPicture.Value)</Value>
               <MIMEType>image/bmp</MIMEType>
-              <Top>0.88601cm</Top>
-              <Left>0.26458cm</Left>
-              <Height>3.21522cm</Height>
-              <Width>6.1354cm</Width>
+              <Sizing>FitProportional</Sizing>
+              <Top>1cm</Top>
+              <Height>14mm</Height>
+              <Width>60mm</Width>
               <ZIndex>4</ZIndex>
               <Visibility>
                 <Hidden>=iif(IsNothing(Fields!CompanyInfoPicture.Value) = True,true,false)</Hidden>

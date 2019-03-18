@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.11.16;
+    Date=04.08.17;
     Time=12:00:00;
-    Version List=NAVW110.00.00.14199;
+    Version List=NAVW110.00.00.17972;
   }
   PROPERTIES
   {
@@ -290,6 +290,7 @@
       CalcProdOrder@1005 : Codeunit 99000773;
       CreateProdOrderLines@1006 : Codeunit 99000787;
       ReservMgt@1007 : Codeunit 99000845;
+      UOMMgt@1004 : Codeunit 5402;
       Window@1010 : Dialog;
       Direction@1011 : 'Forward,Backward';
       CalcMethod@1012 : 'No Levels,One level,All levels';
@@ -332,6 +333,7 @@
       ExtReservedQtyBase@1000 : Decimal;
     BEGIN
       WITH ProdOrderLine DO BEGIN
+        SetCalledFromComponent(TRUE);
         LOCKTABLE;
         SETRANGE(Status,ProdOrder.Status);
         SETRANGE("Prod. Order No.",ProdOrder."No.");
@@ -343,8 +345,8 @@
                 DELETE(TRUE)
               ELSE BEGIN
                 ExtReservedQtyBase := CalcQtyReservedFromExternalDemand(ProdOrderLine,DATABASE::"Prod. Order Component");
-                VALIDATE("Quantity (Base)",ExtReservedQtyBase);
-                IF "Quantity (Base)" > 0 THEN
+                VALIDATE(Quantity,UOMMgt.CalcQtyFromBase(ExtReservedQtyBase,"Qty. per Unit of Measure"));
+                IF Quantity > 0 THEN
                   MODIFY(TRUE)
                 ELSE
                   DELETE(TRUE);

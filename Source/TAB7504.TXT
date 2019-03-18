@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=24.08.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW110.00.00.18197;
   }
   PROPERTIES
   {
@@ -40,21 +40,25 @@
                                                                 DecimalValue@1002 : Decimal;
                                                                 IntegerValue@1005 : Integer;
                                                               BEGIN
+                                                                IF Value = '' THEN
+                                                                  EXIT;
+
                                                                 ItemAttribute.GET("Attribute ID");
-                                                                ItemAttributeValue.SETRANGE("Attribute ID","Attribute ID");
-                                                                ItemAttributeValue.SETRANGE(Value,Value);
-                                                                IF Value <> '' THEN
-                                                                  CASE "Attribute Type" OF
-                                                                    "Attribute Type"::Option:
-                                                                      IF (Value <> '') AND NOT ItemAttributeValue.FINDFIRST THEN
+                                                                CASE "Attribute Type" OF
+                                                                  "Attribute Type"::Option:
+                                                                    BEGIN
+                                                                      ItemAttributeValue.SETRANGE("Attribute ID","Attribute ID");
+                                                                      ItemAttributeValue.SETRANGE(Value,Value);
+                                                                      IF NOT ItemAttributeValue.FINDFIRST THEN
                                                                         ERROR(AttributeValueDoesntExistErr,Value);
-                                                                    "Attribute Type"::Decimal:
-                                                                      ValidateType(DecimalValue,Value,ItemAttribute);
-                                                                    "Attribute Type"::Integer:
-                                                                      ValidateType(IntegerValue,Value,ItemAttribute);
-                                                                  END;
-                                                                IF ItemAttributeValue.Blocked THEN
-                                                                  ERROR(AttributeValueBlockedErr,ItemAttributeValue.Value);
+                                                                      IF ItemAttributeValue.Blocked THEN
+                                                                        ERROR(AttributeValueBlockedErr,ItemAttributeValue.Value);
+                                                                    END;
+                                                                  "Attribute Type"::Decimal:
+                                                                    ValidateType(DecimalValue,Value,ItemAttribute);
+                                                                  "Attribute Type"::Integer:
+                                                                    ValidateType(IntegerValue,Value,ItemAttribute);
+                                                                END;
                                                               END;
 
                                                    CaptionML=[DEU=Wert;
@@ -127,12 +131,15 @@
                 ItemAttributeValue.SETRANGE(Value,Value);
               END;
             "Attribute Type"::Decimal:
-              BEGIN
-                IF Value <> '' THEN BEGIN
-                  EVALUATE(ValDecimal,Value);
-                  TempNewItemAttributeValue.Value := FORMAT(ValDecimal,0,9);
+              IF Value <> '' THEN BEGIN
+                EVALUATE(ValDecimal,Value);
+                ItemAttributeValue.SETRANGE(Value,FORMAT(ValDecimal,0,9));
+                IF ItemAttributeValue.ISEMPTY THEN BEGIN
+                  ItemAttributeValue.SETRANGE(Value,FORMAT(ValDecimal));
+                  IF ItemAttributeValue.ISEMPTY THEN
+                    ItemAttributeValue.SETRANGE(Value,Value);
                 END;
-                ItemAttributeValue.SETRANGE(Value,TempNewItemAttributeValue.Value);
+                TempNewItemAttributeValue.Value := FORMAT(ValDecimal);
               END;
           END;
           IF NOT ItemAttributeValue.FINDFIRST THEN
@@ -158,7 +165,7 @@
         TempItemAttributeValueSelection."Attribute Type"::Decimal:
           IF TempItemAttributeValueSelection.Value <> '' THEN BEGIN
             EVALUATE(ValDecimal,TempItemAttributeValueSelection.Value);
-            ItemAttributeValue.VALIDATE(Value,FORMAT(ValDecimal,0,9));
+            ItemAttributeValue.VALIDATE(Value,FORMAT(ValDecimal));
           END;
       END;
       ItemAttributeValue.INSERT;
@@ -173,20 +180,13 @@
       ItemAttribute.GET(TempItemAttributeValue."Attribute ID");
       "Attribute Name" := ItemAttribute.Name;
       "Attribute Type" := ItemAttribute.Type;
-      CASE "Attribute Type" OF
-        "Attribute Type"::Option,
-        "Attribute Type"::Text,
-        "Attribute Type"::Integer:
-          Value := FORMAT(TempItemAttributeValue.Value);
-        "Attribute Type"::Decimal:
-          BEGIN
-            IF TempItemAttributeValue.Value <> '' THEN BEGIN
-              EVALUATE(ValueDecimal,TempItemAttributeValue.Value,9);
-              Value := FORMAT(ValueDecimal);
-            END ELSE
-              Value := TempItemAttributeValue.Value;
-          END;
-      END;
+      IF IsNotBlankDecimal(TempItemAttributeValue.Value) THEN BEGIN
+        IF NOT EVALUATE(ValueDecimal,TempItemAttributeValue.Value,9) THEN
+          EVALUATE(ValueDecimal,TempItemAttributeValue.Value);
+        Value := FORMAT(ValueDecimal);
+      END ELSE
+        Value := FORMAT(TempItemAttributeValue.Value);
+
       Blocked := TempItemAttributeValue.Blocked;
       "Unit of Measure" := ItemAttribute."Unit of Measure";
       "Inherited-From Table ID" := DefinedOnTableID;
@@ -201,6 +201,52 @@
     BEGIN
       IF (ValueToValidate <> '') AND NOT TypeHelper.Evaluate(Variant,ValueToValidate,'',CultureInfo.CurrentCulture.Name) THEN
         ERROR(AttributeValueTypeMismatchErr,ValueToValidate,ItemAttribute.Type);
+    END;
+
+    PROCEDURE FindAttributeValue@3(VAR ItemAttributeValue@1000 : Record 7501) : Boolean;
+    VAR
+      ValDecimal@1001 : Decimal;
+    BEGIN
+      ItemAttributeValue.RESET;
+      ItemAttributeValue.SETRANGE("Attribute ID","Attribute ID");
+      IF IsNotBlankDecimal(Value) THEN BEGIN
+        EVALUATE(ValDecimal,Value);
+        ItemAttributeValue.SETRANGE(Value,FORMAT(ValDecimal,0,9));
+        IF ItemAttributeValue.ISEMPTY THEN BEGIN
+          ItemAttributeValue.SETRANGE(Value,FORMAT(ValDecimal));
+          IF ItemAttributeValue.ISEMPTY THEN
+            ItemAttributeValue.SETRANGE(Value,Value);
+        END;
+      END ELSE
+        ItemAttributeValue.SETRANGE(Value,Value);
+      EXIT(ItemAttributeValue.FINDFIRST);
+    END;
+
+    PROCEDURE GetAttributeValueID@8(VAR TempItemAttributeValueToInsert@1000 : TEMPORARY Record 7501) : Integer;
+    VAR
+      ItemAttributeValue@1001 : Record 7501;
+      ValDecimal@1003 : Decimal;
+    BEGIN
+      IF NOT FindAttributeValue(ItemAttributeValue) THEN BEGIN
+        ItemAttributeValue."Attribute ID" := "Attribute ID";
+        IF IsNotBlankDecimal(Value) THEN BEGIN
+          EVALUATE(ValDecimal,Value);
+          ItemAttributeValue.VALIDATE(Value,FORMAT(ValDecimal));
+        END ELSE
+          ItemAttributeValue.Value := Value;
+        ItemAttributeValue.INSERT;
+      END;
+      TempItemAttributeValueToInsert.TRANSFERFIELDS(ItemAttributeValue);
+      TempItemAttributeValueToInsert.INSERT;
+      EXIT(ItemAttributeValue.ID);
+    END;
+
+    PROCEDURE IsNotBlankDecimal@14(TextValue@1001 : Text[250]) : Boolean;
+    VAR
+      ItemAttribute@1000 : Record 7500;
+    BEGIN
+      ItemAttribute.GET("Attribute ID");
+      EXIT((TextValue <> '') AND (ItemAttribute.Type = ItemAttribute.Type::Decimal));
     END;
 
     BEGIN

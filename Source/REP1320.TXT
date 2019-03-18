@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=30.06.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW110.00.00.17501;
   }
   PROPERTIES
   {
@@ -204,8 +204,6 @@
       Vendor@1005 : Record 23;
       Item@1002 : Record 27;
       IncomingDocument@1006 : Record 130;
-      SalesHeader@1007 : Record 36;
-      PurchaseHeader@1008 : Record 38;
       GenJournalLine@1012 : Record 81;
       GenJournalBatch@1013 : Record 232;
       ApprovalEntry@1003 : Record 454;
@@ -253,41 +251,11 @@
         DATABASE::"Sales Header",
         DATABASE::"Sales Invoice Header",
         DATABASE::"Sales Cr.Memo Header":
-          BEGIN
-            RecRef.SETTABLE(SalesHeader);
-            Field1Label := SalesHeader.FIELDCAPTION(Amount);
-            IF SalesHeader."Currency Code" <> '' THEN
-              Field1Value := SalesHeader."Currency Code" + ' ';
-            IF HasApprovalEntryAmount THEN
-              Field1Value += FORMAT(ApprovalEntry.Amount,0,'<Precision,2><Standard Format,0>')
-            ELSE BEGIN
-              SalesHeader.CALCFIELDS(Amount);
-              Field1Value += FORMAT(SalesHeader.Amount,0,'<Precision,2><Standard Format,0>')
-            END;
-            Field2Label := Customer.TABLECAPTION;
-            FieldRef := RecRef.FIELD(SalesHeader.FIELDNO("Sell-to Customer No."));
-            IF Customer.GET(FieldRef.VALUE) THEN
-              Field2Value := Customer.Name + ' (#' + FORMAT(FieldRef.VALUE) + ')';
-          END;
+          GetSalesDocValues(Field1Label,Field1Value,Field2Label,Field2Value,RecRef,SourceRecRef);
         DATABASE::"Purchase Header",
         DATABASE::"Purch. Inv. Header",
         DATABASE::"Purch. Cr. Memo Hdr.":
-          BEGIN
-            RecRef.SETTABLE(PurchaseHeader);
-            Field1Label := PurchaseHeader.FIELDCAPTION(Amount);
-            IF PurchaseHeader."Currency Code" <> '' THEN
-              Field1Value := PurchaseHeader."Currency Code" + ' ';
-            IF HasApprovalEntryAmount THEN
-              Field1Value += FORMAT(ApprovalEntry.Amount,0,'<Precision,2><Standard Format,0>')
-            ELSE BEGIN
-              PurchaseHeader.CALCFIELDS(Amount);
-              Field1Value += FORMAT(PurchaseHeader.Amount,0,'<Precision,2><Standard Format,0>')
-            END;
-            Field2Label := Vendor.TABLECAPTION;
-            FieldRef := RecRef.FIELD(PurchaseHeader.FIELDNO("Buy-from Vendor No."));
-            IF Vendor.GET(FieldRef.VALUE) THEN
-              Field2Value := Vendor.Name + ' (#' + FORMAT(FieldRef.VALUE) + ')';
-          END;
+          GetPurchaseDocValues(Field1Label,Field1Value,Field2Label,Field2Value,RecRef,SourceRecRef);
         DATABASE::"Gen. Journal Line":
           BEGIN
             RecRef.SETTABLE(GenJournalLine);
@@ -297,9 +265,9 @@
             IF GenJournalLine."Currency Code" <> '' THEN
               Field2Value := GenJournalLine."Currency Code" + ' ';
             IF HasApprovalEntryAmount THEN
-              Field2Value += FORMAT(ApprovalEntry.Amount,0,'<Precision,2><Standard Format,0>')
+              Field2Value += FormatAmount(ApprovalEntry.Amount)
             ELSE
-              Field2Value += FORMAT(GenJournalLine.Amount,0,'<Precision,2><Standard Format,0>')
+              Field2Value += FormatAmount(GenJournalLine.Amount)
           END;
         DATABASE::"Gen. Journal Batch":
           BEGIN
@@ -388,6 +356,112 @@
             TargetRecRefOut.GET(OverdueApprovalEntry."Record ID to Approve");
           END;
       END;
+    END;
+
+    LOCAL PROCEDURE GetSalesDocValues@6(VAR Field1Label@1001 : Text;VAR Field1Value@1003 : Text;VAR Field2Label@1005 : Text;VAR Field2Value@1006 : Text;RecRef@1008 : RecordRef;SourceRecRef@1012 : RecordRef);
+    VAR
+      SalesHeader@1009 : Record 36;
+      SalesInvoiceHeader@1010 : Record 112;
+      SalesCrMemoHeader@1011 : Record 114;
+      Customer@1004 : Record 18;
+      AmountFieldRef@1002 : FieldRef;
+      CurrencyCode@1000 : Code[10];
+      CustomerNo@1007 : Code[20];
+    BEGIN
+      CASE RecRef.NUMBER OF
+        DATABASE::"Sales Header":
+          BEGIN
+            RecRef.SETTABLE(SalesHeader);
+            AmountFieldRef := RecRef.FIELD(SalesHeader.FIELDNO(Amount));
+            CurrencyCode := SalesHeader."Currency Code";
+            CustomerNo := SalesHeader."Sell-to Customer No.";
+          END;
+        DATABASE::"Sales Invoice Header":
+          BEGIN
+            RecRef.SETTABLE(SalesInvoiceHeader);
+            AmountFieldRef := RecRef.FIELD(SalesInvoiceHeader.FIELDNO(Amount));
+            CurrencyCode := SalesInvoiceHeader."Currency Code";
+            CustomerNo := SalesInvoiceHeader."Sell-to Customer No.";
+          END;
+        DATABASE::"Sales Cr.Memo Header":
+          BEGIN
+            RecRef.SETTABLE(SalesCrMemoHeader);
+            AmountFieldRef := RecRef.FIELD(SalesCrMemoHeader.FIELDNO(Amount));
+            CurrencyCode := SalesCrMemoHeader."Currency Code";
+            CustomerNo := SalesCrMemoHeader."Sell-to Customer No.";
+          END;
+      END;
+
+      GetSalesPurchDocAmountValue(Field1Label,Field1Value,SourceRecRef,AmountFieldRef,CurrencyCode);
+
+      Field2Label := Customer.TABLECAPTION;
+      IF Customer.GET(CustomerNo) THEN
+        Field2Value := Customer.Name + ' (#' + FORMAT(Customer."No.") + ')';
+    END;
+
+    LOCAL PROCEDURE GetPurchaseDocValues@12(VAR Field1Label@1001 : Text;VAR Field1Value@1003 : Text;VAR Field2Label@1005 : Text;VAR Field2Value@1006 : Text;RecRef@1011 : RecordRef;SourceRecRef@1012 : RecordRef);
+    VAR
+      PurchaseHeader@1008 : Record 38;
+      PurchInvHeader@1009 : Record 122;
+      PurchCrMemoHdr@1010 : Record 124;
+      Vendor@1004 : Record 23;
+      AmountFieldRef@1007 : FieldRef;
+      CurrencyCode@1002 : Code[10];
+      VendorNo@1000 : Code[20];
+    BEGIN
+      CASE RecRef.NUMBER OF
+        DATABASE::"Purchase Header":
+          BEGIN
+            RecRef.SETTABLE(PurchaseHeader);
+            AmountFieldRef := RecRef.FIELD(PurchaseHeader.FIELDNO(Amount));
+            CurrencyCode := PurchaseHeader."Currency Code";
+            VendorNo := PurchaseHeader."Buy-from Vendor No.";
+          END;
+        DATABASE::"Purch. Inv. Header":
+          BEGIN
+            RecRef.SETTABLE(PurchInvHeader);
+            AmountFieldRef := RecRef.FIELD(PurchInvHeader.FIELDNO(Amount));
+            CurrencyCode := PurchInvHeader."Currency Code";
+            VendorNo := PurchInvHeader."Buy-from Vendor No.";
+          END;
+        DATABASE::"Purch. Cr. Memo Hdr.":
+          BEGIN
+            RecRef.SETTABLE(PurchCrMemoHdr);
+            AmountFieldRef := RecRef.FIELD(PurchCrMemoHdr.FIELDNO(Amount));
+            CurrencyCode := PurchCrMemoHdr."Currency Code";
+            VendorNo := PurchCrMemoHdr."Buy-from Vendor No.";
+          END;
+      END;
+
+      GetSalesPurchDocAmountValue(Field1Label,Field1Value,SourceRecRef,AmountFieldRef,CurrencyCode);
+
+      Field2Label := Vendor.TABLECAPTION;
+      IF Vendor.GET(VendorNo) THEN
+        Field2Value := Vendor.Name + ' (#' + FORMAT(Vendor."No.") + ')';
+    END;
+
+    LOCAL PROCEDURE GetSalesPurchDocAmountValue@15(VAR Field1Label@1001 : Text;VAR Field1Value@1003 : Text;SourceRecRef@1005 : RecordRef;AmountFieldRef@1000 : FieldRef;CurrencyCode@1002 : Code[10]);
+    VAR
+      ApprovalEntry@1006 : Record 454;
+      Amount@1004 : Decimal;
+    BEGIN
+      Field1Label := AmountFieldRef.CAPTION;
+      IF CurrencyCode <> '' THEN
+        Field1Value := CurrencyCode + ' ';
+
+      IF SourceRecRef.NUMBER = DATABASE::"Approval Entry" THEN BEGIN
+        SourceRecRef.SETTABLE(ApprovalEntry);
+        Field1Value += FormatAmount(ApprovalEntry.Amount);
+      END ELSE BEGIN
+        AmountFieldRef.CALCFIELD;
+        Amount := AmountFieldRef.VALUE;
+        Field1Value += FormatAmount(Amount);
+      END;
+    END;
+
+    LOCAL PROCEDURE FormatAmount@8(Amount@1000 : Decimal) : Text;
+    BEGIN
+      EXIT(FORMAT(Amount,0,'<Precision,2><Standard Format,0>'));
     END;
 
     BEGIN

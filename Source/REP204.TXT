@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=30.10.16;
+    Date=24.08.17;
     Time=12:00:00;
-    Version List=NAVW110.00,NAVDACH10.00,FN7.00;
+    Version List=NAVW110.00.00.18197,NAVDACH10.00.00.18197;
   }
   PROPERTIES
   {
@@ -61,7 +61,7 @@
                                     IF CurrReport.USEREQUESTPAGE AND ArchiveDocument OR
                                        NOT CurrReport.USEREQUESTPAGE AND (SalesSetup."Archiving Sales Quote" = SalesSetup."Archiving Sales Quote"::Always)
                                     THEN
-                                      ArchiveManagement.StoreSalesDocument("Sales Header",LogInteraction,FALSE);  // Fashion: last FALSE added
+                                      ArchiveManagement.StoreSalesDocument("Sales Header",LogInteraction);
 
                                     IF LogInteraction THEN BEGIN
                                       CALCFIELDS("No. of Archived Versions");
@@ -1850,7 +1850,7 @@
             <TablixBody>
               <TablixColumns>
                 <TablixColumn>
-                  <Width>6.99913in</Width>
+                  <Width>18cm</Width>
                 </TablixColumn>
               </TablixColumns>
               <TablixRows>
@@ -8466,7 +8466,6 @@
                   <Value>=Convert.FromBase64String(Code.GetPicture(1))</Value>
                   <MIMEType>image/bmp</MIMEType>
                   <Sizing>FitProportional</Sizing>
-                  <Left>0cm</Left>
                   <Height>14mm</Height>
                   <Width>60mm</Width>
                   <Visibility>
@@ -8476,9 +8475,8 @@
                 </Image>
               </ReportItems>
               <KeepTogether>true</KeepTogether>
-              <Top>0.04639cm</Top>
-              <Height>1.42121cm</Height>
-              <Width>6cm</Width>
+              <Height>14mm</Height>
+              <Width>60mm</Width>
               <ZIndex>52</ZIndex>
             </Rectangle>
             <Rectangle Name="Rectangle2">
@@ -8488,9 +8486,8 @@
                   <Value>=Convert.FromBase64String(Code.GetPicture(2))</Value>
                   <MIMEType>image/bmp</MIMEType>
                   <Sizing>FitProportional</Sizing>
-                  <Left>0.03528cm</Left>
-                  <Height>40pt</Height>
-                  <Width>6cm</Width>
+                  <Height>14mm</Height>
+                  <Width>60mm</Width>
                   <Visibility>
                     <Hidden>=iif(Code.GetPicture(2) = "",true,false)</Hidden>
                   </Visibility>
@@ -8499,8 +8496,8 @@
               </ReportItems>
               <KeepTogether>true</KeepTogether>
               <Left>6cm</Left>
-              <Height>1.51694cm</Height>
-              <Width>6.07056cm</Width>
+              <Height>14mm</Height>
+              <Width>60mm</Width>
               <ZIndex>53</ZIndex>
             </Rectangle>
             <Rectangle Name="Rectangle3">
@@ -8510,10 +8507,8 @@
                   <Value>=Convert.FromBase64String(Code.GetPicture(3))</Value>
                   <MIMEType>image/bmp</MIMEType>
                   <Sizing>FitProportional</Sizing>
-                  <Top>0.03528cm</Top>
-                  <Left>0.07056cm</Left>
-                  <Height>40pt</Height>
-                  <Width>6cm</Width>
+                  <Height>14mm</Height>
+                  <Width>60mm</Width>
                   <Visibility>
                     <Hidden>=iif(Code.GetPicture(3) = "",true,false)</Hidden>
                   </Visibility>
@@ -8522,8 +8517,8 @@
               </ReportItems>
               <KeepTogether>true</KeepTogether>
               <Left>12cm</Left>
-              <Height>1.4676cm</Height>
-              <Width>6.07175cm</Width>
+              <Height>14mm</Height>
+              <Width>60mm</Width>
               <ZIndex>54</ZIndex>
             </Rectangle>
             <Textbox Name="SalesHeaderPricesIncludingVATCaption1">

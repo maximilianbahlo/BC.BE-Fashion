@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=30.10.16;
+    Date=30.06.17;
     Time=12:00:00;
-    Version List=NAVW110.00,FN7.03,WHS;
+    Version List=NAVW110.00.00.17501;
   }
   PROPERTIES
   {
@@ -32,8 +32,7 @@
                END;
 
     OnNewRecord=BEGIN
-                  IF "Journal Batch Name" <> '' THEN
-                    SetUpNewLine(xRec);
+                  SetUpNewLine(xRec);
                 END;
 
     OnAfterGetCurrRecord=BEGIN
@@ -178,9 +177,6 @@
     { 1   ;1   ;Group     ;
                 GroupType=Repeater }
 
-    { 5232655;2;Field     ;
-                SourceExpr="Entry Type" }
-
     { 27  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt das Datum an, an dem die Zeile registriert wurde.;
                            ENU=Specifies the date the line is registered.];
@@ -202,31 +198,16 @@
                            END;
                             }
 
-    { 5232650;2;Field     ;
-                SourceExpr="Item No. 2" }
-
     { 63  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Code der Artikelvariante an.;
                            ENU=Specifies the code of the item variant.];
                 SourceExpr="Variant Code";
                 Visible=FALSE }
 
-    { 5232651;2;Field     ;
-                SourceExpr=Colour }
-
-    { 5232652;2;Field     ;
-                SourceExpr="Size Run" }
-
-    { 5232653;2;Field     ;
-                SourceExpr=Size }
-
     { 10  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Beschreibung des Artikels an.;
                            ENU=Specifies the description of the item.];
                 SourceExpr=Description }
-
-    { 5232654;2;Field     ;
-                SourceExpr="Location Code" }
 
     { 6   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Code der Zone an, aus der der Artikel in der Buch.-Blattzeile entnommen wird.;
@@ -311,9 +292,6 @@
     END;
 
     BEGIN
-    {
-      Fashion WHS - Felder eingeblendet
-    }
     END.
   }
 }

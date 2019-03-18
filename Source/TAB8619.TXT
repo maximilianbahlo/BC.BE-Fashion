@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=30.03.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW110.00.00.16177;
   }
   PROPERTIES
   {
@@ -99,7 +99,8 @@
                                                    CalcFormula=Lookup(AllObjWithCaption."Object Name" WHERE (Object Type=FILTER(Table),
                                                                                                              Object ID=FIELD(Table ID)));
                                                    CaptionML=[DEU=Tabellenname;
-                                                              ENU=Table Name] }
+                                                              ENU=Table Name];
+                                                   Editable=No }
     { 8   ;   ;Template Code       ;Code10        ;TableRelation="Config. Template Header";
                                                    OnValidate=VAR
                                                                 ConfigTemplateHeader@1000 : Record 8618;
@@ -145,7 +146,7 @@
                                                                 ConfigTemplateList.GETRECORD(ConfigTemplateHeader);
                                                                 IF ConfigTemplateHeader.Code = "Data Template Code" THEN
                                                                   ERROR(Text000);
-                                                                "Template Description" := ConfigTemplateHeader.Description;
+                                                                CALCFIELDS("Template Description");
                                                                 VALIDATE("Template Code",ConfigTemplateHeader.Code);
                                                               END;
                                                             END;
@@ -181,7 +182,7 @@
 
                                                                   IF NOT "Skip Relation Check" THEN BEGIN
                                                                     ConfigPackageManagement.GetFieldsOrder(RecRef,'',TempConfigPackageField);
-                                                                    ConfigValidateMgt.TransferRecordDefaultValues("Data Template Code",RecRef);
+                                                                    ConfigValidateMgt.TransferRecordDefaultValues("Data Template Code",RecRef,"Field ID","Default Value");
                                                                     ValidationError := ConfigValidateMgt.ValidateFieldRefRelationAgainstCompanyData(FieldRef,TempConfigPackageField);
 
                                                                     IF ValidationError <> '' THEN
@@ -199,7 +200,8 @@
                                                    CalcFormula=Lookup(AllObjWithCaption."Object Caption" WHERE (Object Type=FILTER(Table),
                                                                                                                 Object ID=FIELD(Table ID)));
                                                    CaptionML=[DEU=Tabellencaption;
-                                                              ENU=Table Caption] }
+                                                              ENU=Table Caption];
+                                                   Editable=No }
     { 14  ;   ;Field Caption       ;Text250       ;FieldClass=FlowField;
                                                    CalcFormula=Lookup(Field."Field Caption" WHERE (TableNo=FIELD(Table ID),
                                                                                                    No.=FIELD(Field ID)));

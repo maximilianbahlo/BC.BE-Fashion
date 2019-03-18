@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.11.16;
+    Date=30.06.17;
     Time=12:00:00;
-    Version List=NAVW110.00,OPP10.00;
+    Version List=NAVW110.00.00.17501;
   }
   PROPERTIES
   {
@@ -120,8 +120,10 @@
                 SourceExpr=Amount }
 
     { 12  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt die Mahnstufe an.;
-                           ENU=Specifies the reminder's level.];
+                CaptionML=[DEU=Mahnstufe;
+                           ENU=Reminder Level];
+                ToolTipML=[DEU=Gibt eine Nummer an, die die Mahnstufe anzeigt.;
+                           ENU=Specifies a number that indicates the reminder level.];
                 BlankZero=Yes;
                 SourceExpr="No. of Reminders";
                 Visible=FALSE }
@@ -139,18 +141,6 @@
     { 34  ;2   ;Field     ;
                 SourceExpr="Applies-to Document No.";
                 Visible=FALSE }
-
-    { 5157804;2;Field     ;
-                SourceExpr="Entry Type" }
-
-    { 5157802;2;Field     ;
-                SourceExpr="Account No." }
-
-    { 5157803;2;Field     ;
-                SourceExpr="Our Account No." }
-
-    { 5157862;2;Field     ;
-                SourceExpr="Entry Comment" }
 
   }
   CODE
@@ -187,18 +177,6 @@
     END;
 
     BEGIN
-    {
-      -----------------------------------------------------
-      (c) gbedv, OPplus, All rights reserved
-
-      No.  Date       changed
-      -----------------------------------------------------
-      EXT  28.05.15   Extended Application (Extension)
-                      - New Fields added
-      VAL  04.07.16   Views and Lists
-                      - New Field added
-      -----------------------------------------------------
-    }
     END.
   }
 }

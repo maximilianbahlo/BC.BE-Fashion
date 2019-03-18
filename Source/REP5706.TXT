@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=28.04.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW110.00.00.16585;
   }
   PROPERTIES
   {
@@ -201,8 +201,8 @@
           StockkeepingUnit."Last Date Modified" := WORKDATE;
           StockkeepingUnit."Special Equipment Code" := Item2."Special Equipment Code";
           StockkeepingUnit."Put-away Template Code" := Item2."Put-away Template Code";
-          StockkeepingUnit."Phys Invt Counting Period Code" :=
-            Item2."Phys Invt Counting Period Code";
+          StockkeepingUnit.SetHideValidationDialog(TRUE);
+          StockkeepingUnit.VALIDATE("Phys Invt Counting Period Code",Item2."Phys Invt Counting Period Code");
           StockkeepingUnit."Put-away Unit of Measure Code" :=
             Item2."Put-away Unit of Measure Code";
           StockkeepingUnit."Use Cross-Docking" := Item2."Use Cross-Docking";

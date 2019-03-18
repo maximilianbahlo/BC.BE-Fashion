@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=30.06.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW110.00.00.17501;
   }
   PROPERTIES
   {
@@ -74,11 +74,6 @@
       IF NOT HideDialog THEN
         CLEARALL;
       CheckServContractQuote(FromServContractHeader);
-
-      ServContractMgt.CopyCheckSCDimToTempSCDim(FromServContractHeader);
-      IF NOT HideDialog THEN
-        IF NOT CONFIRM(Text011,TRUE) THEN
-          EXIT;
 
       IF NOT HideDialog THEN BEGIN
         FromServContractLine.RESET;

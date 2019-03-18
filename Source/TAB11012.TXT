@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=04.08.17;
     Time=12:00:00;
-    Version List=NAVDACH10.00;
+    Version List=NAVDACH10.00.00.17972;
   }
   PROPERTIES
   {
@@ -55,6 +55,11 @@
       XMLDOMManagement.LoadXMLDocumentFromInStream(XMLInStream,XMLSubDoc);
       SalesVATAdvNotif.GET("Sales VAT Adv. Notif. No.");
       SalesVATAdvNotif.ShowXMLDocument(XMLSubDoc);
+    END;
+
+    PROCEDURE SetReturnText@1140000(ReturnText@1140000 : Text);
+    BEGIN
+      "Return Text" := COPYSTR(ReturnText,1,MAXSTRLEN("Return Text"));
     END;
 
     BEGIN

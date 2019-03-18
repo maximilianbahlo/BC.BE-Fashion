@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=28.05.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW110.00.00.16996;
   }
   PROPERTIES
   {
@@ -232,6 +232,7 @@
       CheckServiceContractAccGr(GLAccNo);
       CheckICPartner(GLAccNo);
       CheckPaymentMethod(GLAccNo);
+      CheckSalesReceivablesSetup(GLAccNo);
     END;
 
     LOCAL PROCEDURE CheckCurrency@6(GLAccNo@1000 : Code[20]);
@@ -638,6 +639,20 @@
               InsertGroup(GLAccNo,"Bal. Account No.",FIELDCAPTION("Bal. Account No."),Key);
             END
           UNTIL NEXT = 0;
+      END;
+    END;
+
+    LOCAL PROCEDURE CheckSalesReceivablesSetup@17(GLAccNo@1000 : Code[20]);
+    VAR
+      SalesReceivablesSetup@1001 : Record 311;
+    BEGIN
+      CLEAR(Key);
+      GLAccWhereUsed."Table ID" := DATABASE::"Sales & Receivables Setup";
+      GLAccWhereUsed."Table Name" := SalesReceivablesSetup.TABLECAPTION;
+      WITH SalesReceivablesSetup DO BEGIN
+        Key[1] := FIELDCAPTION("Primary Key");
+        GET;
+        InsertGroup(GLAccNo,"Freight G/L Acc. No.",FIELDCAPTION("Freight G/L Acc. No."),Key);
       END;
     END;
 

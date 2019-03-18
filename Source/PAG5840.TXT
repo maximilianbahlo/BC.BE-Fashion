@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=28.05.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW110.00.00.16996;
   }
   PROPERTIES
   {
@@ -26,6 +26,7 @@
       { 1900000004;0 ;ActionContainer;
                       ActionContainerType=ActionItems }
       { 9       ;1   ;Action    ;
+                      Name=EditWorksheet;
                       ShortCutKey=Return;
                       CaptionML=[DEU=Vorschlag bearbeiten;
                                  ENU=Edit Worksheet];

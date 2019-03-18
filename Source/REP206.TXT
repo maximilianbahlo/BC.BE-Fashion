@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.11.16;
+    Date=24.08.17;
     Time=12:00:00;
-    Version List=NAVW110.00.00.14199,NAVDACH10.00.00.14199;
+    Version List=NAVW110.00.00.18197,NAVDACH10.00.00.18197;
   }
   PROPERTIES
   {
@@ -360,11 +360,11 @@
                                SalesShipmentBuffer.DELETEALL;
                                FirstValueEntryNo := 0;
                                MoreLines := FIND('+');
-                               LineNoWithTotal := "Line No.";
                                WHILE MoreLines AND (Description = '') AND ("No." = '') AND (Quantity = 0) AND (Amount = 0) DO
                                  MoreLines := NEXT(-1) <> 0;
                                IF NOT MoreLines THEN
                                  CurrReport.BREAK;
+                               LineNoWithTotal := "Line No.";
                                SETRANGE("Line No.",0,"Line No.");
                                CurrReport.CREATETOTALS("Line Amount",Amount,"Amount Including VAT","Inv. Discount Amount");
                              END;
@@ -8819,83 +8819,79 @@ Cstr(Fields!ShipmentMethodCaption.Value)
                                 <TablixMembers>
                                   <TablixMember>
                                     <Visibility>
-                                      <Hidden>=IIF(SUM(Fields!InvDiscountAmount.Value)=0,TRUE,FALSE)</Hidden>
+                                      <Hidden>=IIF(Last(Fields!TotalInvoiceDiscountAmt.Value)=0,TRUE,FALSE)</Hidden>
                                     </Visibility>
                                   </TablixMember>
                                   <TablixMember>
                                     <Visibility>
-                                      <Hidden>=IIF(SUM(Fields!InvDiscountAmount.Value)=0,TRUE,FALSE)</Hidden>
+                                      <Hidden>=IIF(Last(Fields!TotalInvoiceDiscountAmt.Value)=0,TRUE,FALSE)</Hidden>
                                     </Visibility>
                                   </TablixMember>
                                   <TablixMember>
                                     <Visibility>
-                                      <Hidden>=Sum(Fields!AmtInclVAT_SalesInvLine.Value) &lt;&gt; Sum(Fields!Amount_SalesInvoiceLine.Value)</Hidden>
+                                      <Hidden>=Fields!TotalAmountInclVAT.Value &lt;&gt; Fields!TotalAmount.Value</Hidden>
                                     </Visibility>
                                   </TablixMember>
                                   <TablixMember>
                                     <Visibility>
-                                      <Hidden>=Sum(Fields!AmtInclVAT_SalesInvLine.Value) &lt;&gt; Sum(Fields!Amount_SalesInvoiceLine.Value)</Hidden>
+                                      <Hidden>=Fields!TotalAmountInclVAT.Value &lt;&gt; Fields!TotalAmount.Value</Hidden>
                                     </Visibility>
                                   </TablixMember>
                                   <TablixMember>
                                     <Visibility>
-                                      <Hidden>=Not(Fields!PricesInclVAT_SalesInvHdr.Value = false and 
-(Sum(Fields!AmtInclVAT_SalesInvLine.Value) &lt;&gt; Sum(Fields!Amount_SalesInvoiceLine.Value)))</Hidden>
+                                      <Hidden>=Fields!PricesInclVAT_SalesInvHdr.Value OR (Fields!TotalAmountInclVAT.Value = Fields!TotalAmount.Value)</Hidden>
                                     </Visibility>
                                   </TablixMember>
                                   <TablixMember>
                                     <Visibility>
-                                      <Hidden>=Not(Fields!PricesInclVAT_SalesInvHdr.Value = false and 
-(Sum(Fields!AmtInclVAT_SalesInvLine.Value) &lt;&gt; Sum(Fields!Amount_SalesInvoiceLine.Value)))</Hidden>
+                                      <Hidden>=Fields!PricesInclVAT_SalesInvHdr.Value OR (Fields!TotalAmountInclVAT.Value = Fields!TotalAmount.Value)</Hidden>
                                     </Visibility>
                                   </TablixMember>
                                   <TablixMember>
                                     <Visibility>
-                                      <Hidden>=Not(Fields!PricesInclVAT_SalesInvHdr.Value = false and 
-(Sum(Fields!AmtInclVAT_SalesInvLine.Value) &lt;&gt; Sum(Fields!Amount_SalesInvoiceLine.Value)))</Hidden>
+                                      <Hidden>=Fields!PricesInclVAT_SalesInvHdr.Value OR (Fields!TotalAmountInclVAT.Value = Fields!TotalAmount.Value)</Hidden>
                                     </Visibility>
                                   </TablixMember>
                                   <TablixMember>
                                     <Visibility>
-                                      <Hidden>=Not(Fields!PricesInclVAT_SalesInvHdr.Value = false and 
-(Sum(Fields!AmtInclVAT_SalesInvLine.Value) &lt;&gt; Sum(Fields!Amount_SalesInvoiceLine.Value)))</Hidden>
+                                      <Hidden>=Fields!PricesInclVAT_SalesInvHdr.Value OR (Fields!TotalAmountInclVAT.Value = Fields!TotalAmount.Value)</Hidden>
                                     </Visibility>
                                   </TablixMember>
                                   <TablixMember>
                                     <Visibility>
-                                      <Hidden>=Not(Fields!PricesInclVAT_SalesInvHdr.Value = false and 
-(Sum(Fields!AmtInclVAT_SalesInvLine.Value) &lt;&gt; Sum(Fields!Amount_SalesInvoiceLine.Value)))</Hidden>
+                                      <Hidden>=Not((Fields!PricesInclVAT_SalesInvHdr.Value = false) and 
+(Fields!TotalAmountInclVAT.Value &lt;&gt; Fields!TotalAmount.Value))</Hidden>
                                     </Visibility>
                                   </TablixMember>
                                   <TablixMember>
                                     <Visibility>
                                       <Hidden>=not((Fields!PricesInclVAT_SalesInvHdr.Value = true) and 
-(Sum(Fields!AmtInclVAT_SalesInvLine.Value) &lt;&gt; Sum(Fields!Amount_SalesInvoiceLine.Value)) and
+(Fields!TotalAmountInclVAT.Value &lt;&gt; Fields!TotalAmount.Value) and
 (Fields!VATBaseDisc_SalesInvHdr.Value &lt;&gt; 0))</Hidden>
                                     </Visibility>
                                   </TablixMember>
                                   <TablixMember>
                                     <Visibility>
-                                      <Hidden>=Not(Fields!PricesInclVAT_SalesInvHdr.Value = true and 
-(Sum(Fields!AmtInclVAT_SalesInvLine.Value) &lt;&gt; Sum(Fields!Amount_SalesInvoiceLine.Value)))</Hidden>
+                                      <Hidden>=Not((Fields!PricesInclVAT_SalesInvHdr.Value = true) and 
+(Fields!TotalAmountInclVAT.Value &lt;&gt; Fields!TotalAmount.Value))</Hidden>
                                     </Visibility>
                                   </TablixMember>
                                   <TablixMember>
                                     <Visibility>
-                                      <Hidden>=Not(Fields!PricesInclVAT_SalesInvHdr.Value = true and 
-(Sum(Fields!AmtInclVAT_SalesInvLine.Value) &lt;&gt; Sum(Fields!Amount_SalesInvoiceLine.Value)))</Hidden>
+                                      <Hidden>=Not((Fields!PricesInclVAT_SalesInvHdr.Value = true) and 
+(Fields!TotalAmountInclVAT.Value &lt;&gt; Fields!TotalAmount.Value))</Hidden>
                                     </Visibility>
                                   </TablixMember>
                                   <TablixMember>
                                     <Visibility>
-                                      <Hidden>=Not(Fields!PricesInclVAT_SalesInvHdr.Value = true and 
-(Sum(Fields!AmtInclVAT_SalesInvLine.Value) &lt;&gt; Sum(Fields!Amount_SalesInvoiceLine.Value)))</Hidden>
+                                      <Hidden>=Not((Fields!PricesInclVAT_SalesInvHdr.Value = true) and 
+(Fields!TotalAmountInclVAT.Value &lt;&gt; Fields!TotalAmount.Value))</Hidden>
                                     </Visibility>
                                   </TablixMember>
                                   <TablixMember>
                                     <Visibility>
-                                      <Hidden>=Not(Fields!PricesInclVAT_SalesInvHdr.Value = true and 
-(Sum(Fields!AmtInclVAT_SalesInvLine.Value) &lt;&gt; Sum(Fields!Amount_SalesInvoiceLine.Value)))</Hidden>
+                                      <Hidden>=Not((Fields!PricesInclVAT_SalesInvHdr.Value = true) and 
+(Fields!TotalAmountInclVAT.Value &lt;&gt; Fields!TotalAmount.Value))</Hidden>
                                     </Visibility>
                                   </TablixMember>
                                 </TablixMembers>
@@ -10367,9 +10363,8 @@ Cstr(Fields!ShipmentMethodCaption.Value)
                 </Image>
               </ReportItems>
               <KeepTogether>true</KeepTogether>
-              <Top>0.04639cm</Top>
-              <Height>1.42121cm</Height>
-              <Width>6cm</Width>
+              <Height>14mm</Height>
+              <Width>60mm</Width>
               <ZIndex>48</ZIndex>
               <Style />
             </Rectangle>
@@ -10380,9 +10375,8 @@ Cstr(Fields!ShipmentMethodCaption.Value)
                   <Value>=Convert.ToBase64String(Fields!CompanyInfo1Picture.Value)</Value>
                   <MIMEType>image/bmp</MIMEType>
                   <Sizing>FitProportional</Sizing>
-                  <Left>0.03528cm</Left>
-                  <Height>40pt</Height>
-                  <Width>6cm</Width>
+                  <Height>14mm</Height>
+                  <Width>60mm</Width>
                   <Visibility>
                     <Hidden>=iif(IsNothing(Fields!CompanyInfo1Picture.Value)= TRUE,TRUE,FALSE)</Hidden>
                   </Visibility>
@@ -10392,8 +10386,8 @@ Cstr(Fields!ShipmentMethodCaption.Value)
               </ReportItems>
               <KeepTogether>true</KeepTogether>
               <Left>6cm</Left>
-              <Height>1.51694cm</Height>
-              <Width>6.07056cm</Width>
+              <Height>14mm</Height>
+              <Width>60mm</Width>
               <ZIndex>49</ZIndex>
               <Style />
             </Rectangle>
@@ -10431,10 +10425,8 @@ Cstr(Fields!ShipmentMethodCaption.Value)
                   <Value>=Convert.ToBase64String(Fields!CompanyInfo2Picture.Value)</Value>
                   <MIMEType>image/bmp</MIMEType>
                   <Sizing>FitProportional</Sizing>
-                  <Top>0.03528cm</Top>
-                  <Left>0.07056cm</Left>
-                  <Height>40pt</Height>
-                  <Width>6cm</Width>
+                  <Height>14mm</Height>
+                  <Width>60mm</Width>
                   <Visibility>
                     <Hidden>=iif(IsNothing(Fields!CompanyInfo2Picture.Value) = TRUE,TRUE,FALSE)</Hidden>
                   </Visibility>
@@ -10444,8 +10436,8 @@ Cstr(Fields!ShipmentMethodCaption.Value)
               </ReportItems>
               <KeepTogether>true</KeepTogether>
               <Left>12cm</Left>
-              <Height>1.4676cm</Height>
-              <Width>6.07175cm</Width>
+              <Height>14mm</Height>
+              <Width>60mm</Width>
               <ZIndex>51</ZIndex>
               <Style />
             </Rectangle>

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=23.02.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW110.00.00.15601;
   }
   PROPERTIES
   {
@@ -273,8 +273,10 @@
                 Visible=DocExchStatusVisible;
                 Editable=FALSE;
                 StyleExpr=DocExchStatusStyle;
-                OnDrillDown=BEGIN
-                              DocExchStatusDrillDown;
+                OnDrillDown=VAR
+                              DocExchServDocStatus@1000 : Codeunit 1420;
+                            BEGIN
+                              DocExchServDocStatus.DocExchStatusDrillDown(Rec);
                             END;
                              }
 

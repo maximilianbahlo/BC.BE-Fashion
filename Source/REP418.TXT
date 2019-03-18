@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=24.08.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW110.00.00.18197;
   }
   PROPERTIES
   {
@@ -10950,10 +10950,11 @@ Fields!CustAddr_7_.Value + Chr(177)+ Fields!CustAddr_8_.Value + Chr(177), 1)</Hi
               <Source>Database</Source>
               <Value>=Convert.FromBase64String(Code.GetPicture(3))</Value>
               <MIMEType>image/bmp</MIMEType>
-              <Top>0.63492cm</Top>
-              <Left>12.06349cm</Left>
-              <Height>3.96cm</Height>
-              <Width>6.16cm</Width>
+              <Sizing>FitProportional</Sizing>
+              <Top>1cm</Top>
+              <Left>12cm</Left>
+              <Height>14mm</Height>
+              <Width>60mm</Width>
               <Visibility>
                 <Hidden>=iif(Code.GetPicture(3) = "",true,false)</Hidden>
               </Visibility>
@@ -10964,10 +10965,11 @@ Fields!CustAddr_7_.Value + Chr(177)+ Fields!CustAddr_8_.Value + Chr(177), 1)</Hi
               <Source>Database</Source>
               <Value>=Convert.FromBase64String(Code.GetPicture(2))</Value>
               <MIMEType>image/bmp</MIMEType>
-              <Top>0.63492cm</Top>
-              <Left>6.03175cm</Left>
-              <Height>3.96cm</Height>
-              <Width>6.16cm</Width>
+              <Sizing>FitProportional</Sizing>
+              <Top>1cm</Top>
+              <Left>6cm</Left>
+              <Height>14mm</Height>
+              <Width>60mm</Width>
               <ZIndex>1</ZIndex>
               <Visibility>
                 <Hidden>=iif(Code.GetPicture(2) = "",true,false)</Hidden>
@@ -10979,9 +10981,10 @@ Fields!CustAddr_7_.Value + Chr(177)+ Fields!CustAddr_8_.Value + Chr(177), 1)</Hi
               <Source>Database</Source>
               <Value>=Convert.FromBase64String(Code.GetPicture(1))</Value>
               <MIMEType>image/bmp</MIMEType>
-              <Top>0.63492cm</Top>
-              <Height>3.96cm</Height>
-              <Width>6.16cm</Width>
+              <Sizing>FitProportional</Sizing>
+              <Top>1cm</Top>
+              <Height>14mm</Height>
+              <Width>60mm</Width>
               <ZIndex>2</ZIndex>
               <Visibility>
                 <Hidden>=iif(Code.GetPicture(1) = "",true,false)</Hidden>

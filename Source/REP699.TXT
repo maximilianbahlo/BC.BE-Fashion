@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=30.03.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW110.00.00.16177;
   }
   PROPERTIES
   {
@@ -165,8 +165,11 @@
                   SourceExpr=ExcludeForecastBefore }
 
       { 4   ;2   ;Field     ;
+                  Name=RespectPlanningParm;
                   CaptionML=[DEU=Planungsparameter für durch Sicherheitsbestand bedingten Bedarf berücksichtigen;
                              ENU=Respect Planning Parameters for Supply Triggered by Safety Stock];
+                  ToolTipML=[DEU=Legt fest, dass die durch den Sicherheitsbestand ausgelösten Planungszeilen die folgenden Planungsparameter berücksichtigen: Minimalbestand, Bestellmenge und Maximalbestand sowie alle Auftragsmodifikatoren. Wenn Sie dieses Kontrollkästchen nicht aktivieren, decken durch den Sicherheitsbestand ausgelöste Planungspositionen nur die genaue Bedarfsmenge ab.;
+                             ENU=Specifies that planning lines triggered by safety stock will respect the following planning parameters: Reorder Point, Reorder Quantity, Reorder Point, and Maximum Inventory in addition to all order modifiers. If you do not select this check box, planning lines triggered by safety stock will only cover the exact demand quantity.];
                   SourceExpr=RespectPlanningParm }
 
     }

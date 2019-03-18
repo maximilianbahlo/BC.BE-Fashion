@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=30.10.16;
+    Date=25.10.16;
     Time=12:00:00;
-    Version List=NAVW110.00,FN7.02;
+    Version List=NAVW110.00;
   }
   PROPERTIES
   {
@@ -17,13 +17,6 @@
     OnOpenPage=BEGIN
                  CopySellToCustomerFilter;
                END;
-
-    OnAfterGetRecord=BEGIN
-                       // Fashion...
-                       NoStyle_G := SetNoStyle_FN;
-                       ShipDateStyle_G := SetShipDateStyle_FN;
-                       // ...Fashion
-                     END;
 
     OnAfterGetCurrRecord=BEGIN
                            CurrPage.IncomingDocAttachFactBox.PAGE.LoadDataFromRecord(Rec);
@@ -78,14 +71,7 @@
                 ToolTipML=[DEU=Gibt die Nummer des Verkaufsbelegs an.;
                            ENU=Specifies the number of the sales document.];
                 ApplicationArea=#Basic,#Suite;
-                SourceExpr="No.";
-                StyleExpr=NoStyle_G }
-
-    { 5079208;2;Field     ;
-                SourceExpr="Block Order" }
-
-    { 5079207;2;Field     ;
-                SourceExpr="Attached to Block Order No." }
+                SourceExpr="No." }
 
     { 4   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Nummer des Debitors an, der die Produkte erhält und standardmäßig fakturiert wird.;
@@ -98,16 +84,6 @@
                            ENU=Specifies the name of the customer who will receive the products and be billed by default.];
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr="Sell-to Customer Name" }
-
-    { 5079205;2;Field     ;
-                SourceExpr="Order Season" }
-
-    { 5079206;2;Field     ;
-                SourceExpr="Order Type (variable)" }
-
-    { 5079204;2;Field     ;
-                SourceExpr="Shipment Date";
-                StyleExpr=ShipDateStyle_G }
 
     { 17  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Nummer an, die der Debitor im eigenen System verwendet, um auf diesen Verkaufsbeleg zu verweisen.;
@@ -246,15 +222,6 @@
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr=Status }
 
-    { 5079200;2;Field     ;
-                DecimalPlaces=0:2;
-                SourceExpr="Outstanding Order Quantity" }
-
-    { 5079202;2;Field     ;
-                DecimalPlaces=0:2;
-                BlankZero=Yes;
-                SourceExpr="Net Outstanding Order Amount" }
-
     { 1900000007;0;Container;
                 ContainerType=FactBoxArea }
 
@@ -278,9 +245,6 @@
   }
   CODE
   {
-    VAR
-      NoStyle_G@5079200 : Text INDATASET;
-      ShipDateStyle_G@5079201 : Text INDATASET;
 
     BEGIN
     END.

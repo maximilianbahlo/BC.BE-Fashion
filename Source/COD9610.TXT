@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=04.08.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW110.00.00.17972;
   }
   PROPERTIES
   {
@@ -283,10 +283,18 @@
     LOCAL PROCEDURE ParseChildXMLNodes@68(CurrentXMLNode@1000 : DotNet "'System.Xml, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Xml.XmlNode";SchemaPrefix@1003 : Text;VAR ParentXMLSchemaElement@1004 : Record 9610;XMLSchema@1006 : Record 9600;NamespaceMgr@1007 : DotNet "'System.Xml, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Xml.XmlNamespaceManager";NestingLevel@1008 : Integer;VAR CurrentID@1009 : Integer);
     VAR
       XMLNode@1001 : DotNet "'System.Xml, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Xml.XmlNode";
+      ListOfElements@1002 : DotNet "'mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Collections.Generic.List`1";
     BEGIN
-      IF CurrentXMLNode.HasChildNodes THEN
+      IF CurrentXMLNode.HasChildNodes THEN BEGIN
+        ListOfElements := ListOfElements.List;
         FOREACH XMLNode IN CurrentXMLNode.ChildNodes DO
+          IF XMLNode.Name = STRSUBSTNO('%1:attribute',SchemaPrefix) THEN
+            ParseXMLNode(XMLNode,SchemaPrefix,ParentXMLSchemaElement,XMLSchema,NamespaceMgr,NestingLevel,CurrentID)
+          ELSE
+            ListOfElements.Add(XMLNode);
+        FOREACH XMLNode IN ListOfElements DO
           ParseXMLNode(XMLNode,SchemaPrefix,ParentXMLSchemaElement,XMLSchema,NamespaceMgr,NestingLevel,CurrentID);
+      END;
     END;
 
     LOCAL PROCEDURE ParseXMLNode@39(CurrentXMLNode@1000 : DotNet "'System.Xml, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Xml.XmlNode";SchemaPrefix@1003 : Text;VAR ParentXMLSchemaElement@1004 : Record 9610;XMLSchema@1006 : Record 9600;NamespaceMgr@1007 : DotNet "'System.Xml, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Xml.XmlNamespaceManager";NestingLevel@1008 : Integer;VAR CurrentID@1009 : Integer);
@@ -932,6 +940,7 @@
       XMLSchema@1012 : Record 9600;
       xXMLSchemaElement@1013 : Record 9610;
       TempBlob@1011 : Record 99008535;
+      TempXMLSchemaElement@1015 : TEMPORARY Record 9610;
       FileManagement@1006 : Codeunit 419;
       File@1003 : File;
       FileName@1005 : Text;
@@ -989,8 +998,18 @@
             NodeNameText := "Node Name"
           ELSE
             NodeNameText := PADSTR("Node Name",20);
-          File.WRITE(STRSUBSTNO('    { [%1];%2;%3;%4;Text     }',CREATEGUID,IndentationText,NodeNameText,ElementTypeText));
+          TempXMLSchemaElement.RESET;
+          TempXMLSchemaElement.SETRANGE("Node Name","Node Name");
+          IF TempXMLSchemaElement.COUNT = 0 THEN
+            File.WRITE(STRSUBSTNO('    { [%1];%2;%3;%4;Text     }',CREATEGUID,IndentationText,NodeNameText,ElementTypeText))
+          ELSE BEGIN
+            File.WRITE(STRSUBSTNO('    { [%1];%2;%3;%4;Text    ;',CREATEGUID,IndentationText,NodeNameText,ElementTypeText));
+            File.WRITE(STRSUBSTNO('                                                  VariableName=<%1%2> }',
+                "Node Name",TempXMLSchemaElement.COUNT));
+          END;
           File.WRITE('');
+          TempXMLSchemaElement := XMLSchemaElement;
+          TempXMLSchemaElement.INSERT;
         UNTIL NEXT = 0;
       File.WRITE('  }');
       File.WRITE('  EVENTS');

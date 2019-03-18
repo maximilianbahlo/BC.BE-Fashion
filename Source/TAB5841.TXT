@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=23.02.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW110.00.00.15601;
   }
   PROPERTIES
   {
@@ -282,7 +282,7 @@
       Ratio@1000 : Decimal;
       RoundingResidual@1001 : Decimal;
     BEGIN
-      IF xRec."Standard Cost" <> 0 THEN
+      IF xRec."New Standard Cost" <> 0 THEN
         Ratio := "New Standard Cost" / xRec."New Standard Cost";
 
       "New Single-Lvl Material Cost" := RoundAmt("New Single-Lvl Material Cost",Ratio);

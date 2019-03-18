@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=07.09.12;
+    Date=04.08.17;
     Time=12:00:00;
-    Version List=NAVW17.00;
+    Version List=NAVW110.00.00.17972;
   }
   PROPERTIES
   {
@@ -187,6 +187,7 @@
     {    ;Active,Parent Service Item No.,From Line No. }
     {    ;Type,No.,Active                          }
     {    ;Active,Parent Service Item No.,Type,No.  }
+    {    ;Parent Service Item No.,Line No.         }
   }
   FIELDGROUPS
   {
@@ -219,6 +220,31 @@
       ItemLedgEntry.SETFILTER("Serial No.",'<>%1','');
       IF PAGE.RUNMODAL(0,ItemLedgEntry) = ACTION::LookupOK THEN
         "Serial No." := ItemLedgEntry."Serial No.";
+    END;
+
+    PROCEDURE SplitLineNo@2(xServiceItemComponent@1000 : Record 5941;BelowxRec@1002 : Boolean) ResultLineNo : Integer;
+    VAR
+      ServiceItemComponent@1001 : Record 5941;
+    BEGIN
+      IF "Line No." <> 0 THEN
+        ResultLineNo := "Line No."
+      ELSE BEGIN
+        ServiceItemComponent.SETCURRENTKEY("Parent Service Item No.","Line No.");
+        TESTFIELD("Parent Service Item No.");
+        ServiceItemComponent.SETRANGE("Parent Service Item No.","Parent Service Item No.");
+        IF BelowxRec THEN BEGIN
+          IF ServiceItemComponent.FINDLAST THEN;
+          ResultLineNo := ServiceItemComponent."Line No." + 10000;
+        END ELSE
+          IF "Parent Service Item No." = xServiceItemComponent."Parent Service Item No." THEN BEGIN
+            ServiceItemComponent.SETFILTER("Line No.",'<%1',xServiceItemComponent."Line No.");
+            IF ServiceItemComponent.FINDLAST THEN;
+            ResultLineNo := ROUND((xServiceItemComponent."Line No." + ServiceItemComponent."Line No.") / 2,1);
+          END ELSE BEGIN
+            IF ServiceItemComponent.FINDLAST THEN;
+            ResultLineNo := ServiceItemComponent."Line No." + 10000;
+          END;
+      END;
     END;
 
     BEGIN

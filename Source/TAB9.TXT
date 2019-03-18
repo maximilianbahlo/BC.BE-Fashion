@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=02.12.16;
+    Date=15.09.15;
     Time=12:00:00;
-    Version List=NAVW19.00,OPP9.00,FN6.02;
+    Version List=NAVW19.00;
   }
   PROPERTIES
   {
@@ -44,33 +44,6 @@
                                                    OptionString=First,After Company Name,Last }
     { 10  ;   ;VAT Scheme          ;Code10        ;CaptionML=[DEU=MwSt.-Schema;
                                                               ENU=VAT Scheme] }
-    { 5079200;;ISO Code            ;Code3         ;OnValidate=VAR
-                                                                Text001_L@1117300000 : TextConst 'DEU=%1 %2 wird bereits für %3 %4 verwendet.;ENU=%1 %2 is already in use for %3 %4.';
-                                                                Country_LT@1117300001 : Record 9;
-                                                              BEGIN
-                                                                // Fashion ...
-                                                                IF "ISO Code" <> '' THEN BEGIN
-                                                                  Country_LT.RESET;
-                                                                  Country_LT.SETFILTER(Code,'<>%1',Code);
-                                                                  Country_LT.SETRANGE("ISO Code","ISO Code");
-                                                                  IF Country_LT.FINDFIRST THEN
-                                                                    ERROR(Text001_L,FIELDCAPTION("ISO Code"),"ISO Code",TABLECAPTION,Country_LT.Code);
-                                                                END;
-                                                                // ... Fashion
-                                                              END;
-
-                                                   CaptionML=[DEU=ISO Code;
-                                                              ENU=ISO Code];
-                                                   Description=FN }
-    { 5157892;;Default Length Branch Code;Integer ;CaptionML=[DEU=Vorgabe Länge Bankleitzahl;
-                                                              ENU=Default Length Branch Code];
-                                                   Description=PMT }
-    { 5157893;;Default Length Account No.;Integer ;CaptionML=[DEU=Vorgabe Länge Kontonummer;
-                                                              ENU=Default Length Account No.];
-                                                   Description=PMT }
-    { 5157894;;ISO Bank Code       ;Code3         ;CaptionML=[DEU=ISO Bank Code;
-                                                              ENU=ISO Bank Code];
-                                                   Description=PMT }
   }
   KEYS
   {
@@ -87,16 +60,6 @@
   {
 
     BEGIN
-    {
-      -----------------------------------------------------
-      (c) gbedv, OPplus, All rights reserved
-
-      No.  Date       changed
-      -----------------------------------------------------
-      OPP  01.02.13   OPplus Granule
-                      - New Fields added
-      -----------------------------------------------------
-    }
     END.
   }
 }

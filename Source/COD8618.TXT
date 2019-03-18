@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=30.06.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW110.00.00.17501;
   }
   PROPERTIES
   {
@@ -236,6 +236,7 @@
       SheetHeaderRead@1013 : Boolean;
       CurrentRowIndex@1007 : Integer;
       RowChanged@1011 : Boolean;
+      FirstDataRow@1015 : Integer;
     BEGIN
       TempBlob.Blob.CREATEINSTREAM(InStream);
       WrkbkReader := WrkbkReader.Open(InStream);
@@ -265,6 +266,7 @@
             ColumnCount := 0;
             TotalColumnCount := 0;
             CurrentRowIndex := 1;
+            FirstDataRow := 4;
             WHILE Enumerator.MoveNext DO BEGIN
               CellData := Enumerator.Current;
               CellValueText := CellData.Value;
@@ -292,13 +294,14 @@
                   SheetHeaderRead := TRUE;
                 END;
               END ELSE BEGIN // Read data rows
-                IF (RowIn = 1) AND (CellData.RowNumber = 4) AND (CellData.ColumnNumber = 1) THEN BEGIN
+                IF (RowIn = 1) AND (CellData.RowNumber >= FirstDataRow) AND (CellData.ColumnNumber = 1) THEN BEGIN
                   TotalColumnCount := ColumnCount;
                   ColumnCount := 0;
                   RowIn += 1;
+                  FirstDataRow := CellData.RowNumber;
                 END;
 
-                IF RowChanged AND (CellData.RowNumber > 4) AND (RowIn <> 1) THEN BEGIN
+                IF RowChanged AND (CellData.RowNumber > FirstDataRow) AND (RowIn <> 1) THEN BEGIN
                   DataTable.Rows.Add(DataRow2);
                   DataTable.EndLoadData;
                   DataRow2 := DataTable.NewRow;

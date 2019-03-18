@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=30.10.16;
+    Date=25.10.16;
     Time=12:00:00;
-    Version List=NAVW110.00,FN7.02;
+    Version List=NAVW110.00;
   }
   PROPERTIES
   {
@@ -157,15 +157,9 @@
           IF Selection = 1 THEN BEGIN
             REPEAT
               IF NOT ItemChargeAssgntSales2.SalesLineInvoiced THEN BEGIN
-                // Fashion...
-                ItemChargeAssgntSales2.VALIDATE("Qty. to Assign",0);
-                ItemChargeAssgntSales2.MODIFY;
-                IF CheckAssignQty_FN(ItemChargeAssgntSales2) <> 0 THEN BEGIN
-                // ...Fashion
-                  TempItemChargeAssgntSales.INIT;
-                  TempItemChargeAssgntSales := ItemChargeAssgntSales2;
-                  TempItemChargeAssgntSales.INSERT;
-                END;  // Fashion
+                TempItemChargeAssgntSales.INIT;
+                TempItemChargeAssgntSales := ItemChargeAssgntSales2;
+                TempItemChargeAssgntSales.INSERT;
               END;
             UNTIL ItemChargeAssgntSales2.NEXT = 0;
 
@@ -193,58 +187,51 @@
               IF NOT ItemChargeAssgntSales2.SalesLineInvoiced THEN BEGIN
                 TempItemChargeAssgntSales.INIT;
                 TempItemChargeAssgntSales := ItemChargeAssgntSales2;
-
-                // Fashion...
-                TempItemChargeAssgntSales."Applies-to Doc. Line Amount" := 0;
-                IF CheckAssignQty_FN(ItemChargeAssgntSales2) <> 0 THEN BEGIN
-                // ...Fashion
-
-                  CASE ItemChargeAssgntSales2."Applies-to Doc. Type" OF
-                    ItemChargeAssgntSales2."Applies-to Doc. Type"::Quote,
-                    ItemChargeAssgntSales2."Applies-to Doc. Type"::Order,
-                    ItemChargeAssgntSales2."Applies-to Doc. Type"::Invoice,
-                    ItemChargeAssgntSales2."Applies-to Doc. Type"::"Return Order",
-                    ItemChargeAssgntSales2."Applies-to Doc. Type"::"Credit Memo":
-                      BEGIN
-                        SalesLine.GET(
-                          ItemChargeAssgntSales2."Applies-to Doc. Type",
-                          ItemChargeAssgntSales2."Applies-to Doc. No.",
-                          ItemChargeAssgntSales2."Applies-to Doc. Line No.");
+                CASE ItemChargeAssgntSales2."Applies-to Doc. Type" OF
+                  ItemChargeAssgntSales2."Applies-to Doc. Type"::Quote,
+                  ItemChargeAssgntSales2."Applies-to Doc. Type"::Order,
+                  ItemChargeAssgntSales2."Applies-to Doc. Type"::Invoice,
+                  ItemChargeAssgntSales2."Applies-to Doc. Type"::"Return Order",
+                  ItemChargeAssgntSales2."Applies-to Doc. Type"::"Credit Memo":
+                    BEGIN
+                      SalesLine.GET(
+                        ItemChargeAssgntSales2."Applies-to Doc. Type",
+                        ItemChargeAssgntSales2."Applies-to Doc. No.",
+                        ItemChargeAssgntSales2."Applies-to Doc. Line No.");
+                      TempItemChargeAssgntSales."Applies-to Doc. Line Amount" :=
+                        ABS(SalesLine."Line Amount");
+                    END;
+                  ItemChargeAssgntSales2."Applies-to Doc. Type"::"Return Receipt":
+                    BEGIN
+                      ReturnRcptLine.GET(
+                        ItemChargeAssgntSales2."Applies-to Doc. No.",
+                        ItemChargeAssgntSales2."Applies-to Doc. Line No.");
+                      CurrencyCode := ReturnRcptLine.GetCurrencyCode;
+                      IF CurrencyCode = SalesHeader."Currency Code" THEN
                         TempItemChargeAssgntSales."Applies-to Doc. Line Amount" :=
-                          ABS(SalesLine."Line Amount");
-                      END;
-                    ItemChargeAssgntSales2."Applies-to Doc. Type"::"Return Receipt":
-                      BEGIN
-                        ReturnRcptLine.GET(
-                          ItemChargeAssgntSales2."Applies-to Doc. No.",
-                          ItemChargeAssgntSales2."Applies-to Doc. Line No.");
-                        CurrencyCode := ReturnRcptLine.GetCurrencyCode;
-                        IF CurrencyCode = SalesHeader."Currency Code" THEN
-                          TempItemChargeAssgntSales."Applies-to Doc. Line Amount" :=
-                            ABS(ReturnRcptLine."Item Charge Base Amount")
-                        ELSE
-                          TempItemChargeAssgntSales."Applies-to Doc. Line Amount" :=
-                            CurrExchRate.ExchangeAmtFCYToFCY(
-                              SalesHeader."Posting Date",CurrencyCode,SalesHeader."Currency Code",
-                              ABS(ReturnRcptLine."Item Charge Base Amount"));
-                      END;
-                    ItemChargeAssgntSales2."Applies-to Doc. Type"::Shipment:
-                      BEGIN
-                        SalesShptLine.GET(
-                          ItemChargeAssgntSales2."Applies-to Doc. No.",
-                          ItemChargeAssgntSales2."Applies-to Doc. Line No.");
-                        CurrencyCode := SalesShptLine.GetCurrencyCode;
-                        IF CurrencyCode = SalesHeader."Currency Code" THEN
-                          TempItemChargeAssgntSales."Applies-to Doc. Line Amount" :=
-                            ABS(SalesShptLine."Item Charge Base Amount")
-                        ELSE
-                          TempItemChargeAssgntSales."Applies-to Doc. Line Amount" :=
-                            CurrExchRate.ExchangeAmtFCYToFCY(
-                              SalesHeader."Posting Date",CurrencyCode,SalesHeader."Currency Code",
-                              ABS(SalesShptLine."Item Charge Base Amount"));
-                      END;
-                  END;
-                END;        // BEDAV MTH 24.04.13
+                          ABS(ReturnRcptLine."Item Charge Base Amount")
+                      ELSE
+                        TempItemChargeAssgntSales."Applies-to Doc. Line Amount" :=
+                          CurrExchRate.ExchangeAmtFCYToFCY(
+                            SalesHeader."Posting Date",CurrencyCode,SalesHeader."Currency Code",
+                            ABS(ReturnRcptLine."Item Charge Base Amount"));
+                    END;
+                  ItemChargeAssgntSales2."Applies-to Doc. Type"::Shipment:
+                    BEGIN
+                      SalesShptLine.GET(
+                        ItemChargeAssgntSales2."Applies-to Doc. No.",
+                        ItemChargeAssgntSales2."Applies-to Doc. Line No.");
+                      CurrencyCode := SalesShptLine.GetCurrencyCode;
+                      IF CurrencyCode = SalesHeader."Currency Code" THEN
+                        TempItemChargeAssgntSales."Applies-to Doc. Line Amount" :=
+                          ABS(SalesShptLine."Item Charge Base Amount")
+                      ELSE
+                        TempItemChargeAssgntSales."Applies-to Doc. Line Amount" :=
+                          CurrExchRate.ExchangeAmtFCYToFCY(
+                            SalesHeader."Posting Date",CurrencyCode,SalesHeader."Currency Code",
+                            ABS(SalesShptLine."Item Charge Base Amount"));
+                    END;
+                END;
                 IF TempItemChargeAssgntSales."Applies-to Doc. Line Amount" <> 0 THEN
                   TempItemChargeAssgntSales.INSERT
                 ELSE BEGIN
@@ -280,45 +267,6 @@
               UNTIL TempItemChargeAssgntSales.NEXT = 0;
           END;
           TempItemChargeAssgntSales.DELETEALL;
-        END;
-      END;
-    END;
-
-    PROCEDURE "###Fashion#####"@5079202();
-    BEGIN
-    END;
-
-    PROCEDURE CheckAssignQty_FN@5079200(ItemChargeAssignSales_PT@5079200 : Record 5809) : Decimal;
-    VAR
-      SalesLine@5079203 : Record 37;
-      ReturnRcptLine@5079202 : Record 6661;
-      SalesShptLine@5079201 : Record 111;
-    BEGIN
-      // Fashion
-      WITH ItemChargeAssignSales_PT DO BEGIN
-        CASE "Applies-to Doc. Type" OF
-          "Applies-to Doc. Type"::Order,"Applies-to Doc. Type"::Invoice:
-            BEGIN
-              SalesLine.GET("Applies-to Doc. Type","Applies-to Doc. No.","Applies-to Doc. Line No.");
-              EXIT(SalesLine."Qty. to Ship (Base)");
-            END;
-          "Applies-to Doc. Type"::"Return Order","Applies-to Doc. Type"::"Credit Memo":
-            BEGIN
-              SalesLine.GET("Applies-to Doc. Type","Applies-to Doc. No.","Applies-to Doc. Line No.");
-              EXIT(SalesLine."Return Qty. to Receive (Base)");
-            END;
-          "Applies-to Doc. Type"::"Return Receipt":
-            BEGIN
-              ReturnRcptLine.GET("Applies-to Doc. No.","Applies-to Doc. Line No.");
-              EXIT(ReturnRcptLine."Quantity (Base)");
-            END;
-          "Applies-to Doc. Type"::Shipment:
-            BEGIN
-              SalesShptLine.GET("Applies-to Doc. No.","Applies-to Doc. Line No.");
-              EXIT(SalesShptLine."Quantity (Base)");
-            END;
-          ELSE
-            EXIT(0);
         END;
       END;
     END;
@@ -436,9 +384,6 @@
     END;
 
     BEGIN
-    {
-      Fashion: Verteilung nur auf Zeilen mit Liefermenge
-    }
     END.
   }
 }

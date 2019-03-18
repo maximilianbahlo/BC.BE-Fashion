@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=30.06.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW110.00.00.17501;
   }
   PROPERTIES
   {
@@ -94,6 +94,25 @@
                                  OCRServiceMgt.UpdateOcrDocumentTemplates;
                                END;
                                 }
+      { 31      ;1   ;Action    ;
+                      Name=ResyncMasterData;
+                      CaptionML=[DEU=Masterdaten neu sync.;
+                                 ENU=Resync Master Data];
+                      ToolTipML=[DEU=Masterdaten für Kreditoren- und Kreditorenbankkonten mit dem OCR-Dienst synchronisieren.;
+                                 ENU=Synchronize master data for vendors and vendor bank accounts with the OCR service.];
+                      ApplicationArea=#Basic,#Suite;
+                      Promoted=Yes;
+                      Enabled=EditableBySyncEnabled;
+                      Image=CopyFromChartOfAccounts;
+                      PromotedCategory=Process;
+                      OnAction=VAR
+                                 ReadSoftOCRMasterDataSync@1000 : Codeunit 884;
+                               BEGIN
+                                 CLEAR("Master Data Last Sync");
+                                 MODIFY;
+                                 ReadSoftOCRMasterDataSync.SyncMasterData(FALSE,FALSE);
+                               END;
+                                }
       { 13      ;1   ;Action    ;
                       Name=JobQueueEntry;
                       CaptionML=[DEU=Aufgabenwarteschlangenposten;
@@ -161,6 +180,10 @@
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr="User Name";
                 Editable=EditableByNotEnabled;
+                OnValidate=BEGIN
+                             CurrPage.SAVERECORD;
+                           END;
+
                 ShowMandatory=TRUE }
 
     { 9   ;3   ;Field     ;
@@ -211,6 +234,20 @@
 
     { 25  ;2   ;Group     ;
                 GroupType=Group }
+
+    { 32  ;3   ;Field     ;
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Master Data Sync Enabled";
+                Editable=EditableByNotEnabled;
+                OnValidate=BEGIN
+                             UpdateBasedOnSyncEnable;
+                           END;
+                            }
+
+    { 28  ;3   ;Field     ;
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Master Data Last Sync";
+                Editable=False }
 
     { 22  ;3   ;Field     ;
                 ToolTipML=[DEU=Gibt an, ob der Dienst aktiviert ist.;
@@ -303,14 +340,27 @@
       DisableEnableQst@1004 : TextConst 'DEU=Möchten Sie den OCR-Dienst deaktivieren?;ENU=Do you want to disable the OCR service?';
       EnableServiceQst@1006 : TextConst '@@@="%1 = pagecaption (OCR Service Setup)";DEU=%1 ist nicht aktiviert. Möchten Sie den Vorgang wirklich beenden?;ENU=The %1 is not enabled. Are you sure you want to exit?';
       EncryptionIsNotActivatedQst@1007 : TextConst 'DEU=Die Datenverschlüsselung ist nicht aktiviert. Das Verschlüsseln der Daten wird empfohlen. \Möchten Sie das Fenster "Datenverschlüsselungsverwaltung" öffnen?;ENU=Data encryption is not activated. It is recommended that you encrypt data. \Do you want to open the Data Encryption Management window?';
+      EditableBySyncEnabled@1009 : Boolean;
       CheckedEncryption@1008 : Boolean;
 
     LOCAL PROCEDURE UpdateBasedOnEnable@2();
     BEGIN
-      EditableByNotEnabled := NOT Enabled;
+      EditableByNotEnabled := (NOT Enabled) AND CurrPage.EDITABLE;
       ShowEnableWarning := '';
       IF CurrPage.EDITABLE AND Enabled THEN
         ShowEnableWarning := EnabledWarningTok;
+      UpdateBasedOnSyncEnable;
+    END;
+
+    LOCAL PROCEDURE UpdateBasedOnSyncEnable@8();
+    BEGIN
+      EditableBySyncEnabled := "Master Data Sync Enabled" AND Enabled;
+      IF EditableBySyncEnabled THEN
+        EXIT;
+      IF "Master Data Last Sync" = 0DT THEN
+        EXIT;
+      CLEAR("Master Data Last Sync");
+      MODIFY;
     END;
 
     LOCAL PROCEDURE DrilldownCode@1();

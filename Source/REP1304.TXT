@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=24.08.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW110.00.00.18197,NAVDACH10.00.00.18197;
   }
   PROPERTIES
   {
@@ -42,6 +42,7 @@
                                   CurrencyExchangeRate@1000 : Record 330;
                                   ArchiveManagement@1001 : Codeunit 5063;
                                   SalesPost@1002 : Codeunit 80;
+                                  CancelArchiving@1003 : Boolean;
                                 BEGIN
                                   FirstLineHasBeenOutput := FALSE;
                                   CLEAR(Line);
@@ -76,11 +77,19 @@
 
                                   FormatDocumentFields(Header);
 
-                                  IF NOT CurrReport.PREVIEW AND
+                                  OnBeforeArchiving(CancelArchiving);
+                                  LogInteraction := LogInteraction AND NOT CancelArchiving;
+
+                                  IF NOT CurrReport.PREVIEW AND NOT CancelArchiving AND
                                      (CurrReport.USEREQUESTPAGE AND ArchiveDocument OR
-                                      NOT CurrReport.USEREQUESTPAGE AND SalesSetup."Archive Quotes and Orders")
+                                      NOT CurrReport.USEREQUESTPAGE AND (SalesSetup."Archiving Sales Quote" <> SalesSetup."Archiving Sales Quote"::Never))
                                   THEN
-                                    ArchiveManagement.StoreSalesDocument(Header,LogInteraction,FALSE);  // Fashion BEDAV USC 29.04.15 letzter Parameter
+                                    CASE SalesSetup."Archiving Sales Quote" OF
+                                      SalesSetup."Archiving Sales Quote"::Always:
+                                        ArchiveManagement.ArchSalesDocumentNoConfirm(Header);
+                                      SalesSetup."Archiving Sales Quote"::Question:
+                                        ArchiveManagement.ArchiveSalesDocument(Header);
+                                    END;
 
                                   IF LogInteraction AND NOT CurrReport.PREVIEW THEN BEGIN
                                     CALCFIELDS("No. of Archived Versions");
@@ -830,8 +839,8 @@
                   Name=ArchiveDocument;
                   CaptionML=[DEU=Beleg archivieren;
                              ENU=Archive Document];
-                  ToolTipML=[DEU=Gibt an, ob der Beleg nach dem Anzeigen der Vorschau oder nach dem Drucken archiviert wird.;
-                             ENU=Specifies if the document is archived after you preview or print it.];
+                  ToolTipML=[DEU=Gibt an, ob der Beleg nach dem Drucken archiviert wird.;
+                             ENU=Specifies if the document is archived after you print it.];
                   ApplicationArea=#Basic,#Suite;
                   SourceExpr=ArchiveDocument;
                   OnValidate=BEGIN
@@ -976,11 +985,12 @@
         ReportTotalsLine.Add(VATAmountLine.VATAmountText,TotalAmountVAT,FALSE,TRUE,FALSE);
     END;
 
+    [Integration]
+    PROCEDURE OnBeforeArchiving@3(VAR CancelArchiving@1000 : Boolean);
     BEGIN
-    {
-      Fashion
-      BEDAV USC 29.04.15
-    }
+    END;
+
+    BEGIN
     END.
   }
   RDLDATA
@@ -7778,8 +7788,8 @@
                   <Value>=System.Convert.ToBase64String(Fields!CompanyPicture.Value)</Value>
                   <MIMEType>image/bmp</MIMEType>
                   <Sizing>FitProportional</Sizing>
-                  <Height>3cm</Height>
-                  <Width>6cm</Width>
+                  <Height>14mm</Height>
+                  <Width>60mm</Width>
                   <Visibility>
                     <Hidden>=iif(First(Fields!CompanyLogoPosition.Value, "DataSet_Result")=1,false,true)</Hidden>
                   </Visibility>
@@ -7819,9 +7829,8 @@
                   <Value>=System.Convert.ToBase64String(Fields!CompanyPicture.Value)</Value>
                   <MIMEType>image/bmp</MIMEType>
                   <Sizing>FitProportional</Sizing>
-                  <Left>0.4cm</Left>
-                  <Height>3cm</Height>
-                  <Width>6cm</Width>
+                  <Height>14mm</Height>
+                  <Width>60mm</Width>
                   <Visibility>
                     <Hidden>=iif(First(Fields!CompanyLogoPosition.Value, "DataSet_Result")=3,false,true)</Hidden>
                   </Visibility>
@@ -7863,8 +7872,8 @@
                   <Value>=System.Convert.ToBase64String(Fields!CompanyPicture.Value)</Value>
                   <MIMEType>image/bmp</MIMEType>
                   <Sizing>FitProportional</Sizing>
-                  <Height>3cm</Height>
-                  <Width>6cm</Width>
+                  <Height>14mm</Height>
+                  <Width>60mm</Width>
                   <Visibility>
                     <Hidden>=iif(First(Fields!CompanyLogoPosition.Value, "DataSet_Result")=2,false,true)</Hidden>
                   </Visibility>

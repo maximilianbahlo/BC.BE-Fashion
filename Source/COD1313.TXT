@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=28.04.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW110.00.00.16585;
   }
   PROPERTIES
   {
@@ -122,6 +122,7 @@
       CLEAR(PurchaseHeader);
       PurchaseHeader."Document Type" := DocumentType;
       PurchaseHeader."No." := '';
+      PurchaseHeader.SetAllowSelectNoSeries;
       PurchaseHeader.INSERT(TRUE);
 
       CASE DocumentType OF

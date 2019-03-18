@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=23.02.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW110.00.00.15601;
   }
   PROPERTIES
   {
@@ -21,12 +21,14 @@
                                                    CalcFormula=Lookup(Field.FieldName WHERE (TableNo=FIELD(Table ID),
                                                                                              No.=FIELD(Field ID)));
                                                    CaptionML=[DEU=Feldname;
-                                                              ENU=Field Name] }
+                                                              ENU=Field Name];
+                                                   Editable=No }
     { 4   ;   ;Field Caption       ;Text250       ;FieldClass=FlowField;
                                                    CalcFormula=Lookup(Field."Field Caption" WHERE (TableNo=FIELD(Table ID),
                                                                                                    No.=FIELD(Field ID)));
                                                    CaptionML=[DEU=Feldbezeichnung;
-                                                              ENU=Field Caption] }
+                                                              ENU=Field Caption];
+                                                   Editable=No }
     { 8   ;   ;Relation Table ID   ;Integer       ;TableRelation=AllObjWithCaption."Object ID" WHERE (Object Type=CONST(Table));
                                                    CaptionML=[DEU=Relationstabellenkennung;
                                                               ENU=Relation Table ID];

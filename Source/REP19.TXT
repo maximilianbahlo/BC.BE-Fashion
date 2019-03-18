@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=04.08.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW110.00.00.17972;
   }
   PROPERTIES
   {
@@ -73,6 +73,9 @@
                                        (Bill_to_Pay_to_No <> '') AND (EU_Country_Region_Code <> '')
                                     THEN
                                       CountryBlank := FALSE;
+
+                                    IF Country_Region_Code = CompanyInfo."Country/Region Code" THEN
+                                      CurrReport.SKIP;
 
                                     ShowError := FALSE;
                                     ErrorText := '';

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.11.16;
+    Date=30.03.17;
     Time=12:00:00;
-    Version List=NAVW110.00.00.14199;
+    Version List=NAVW110.00.00.16177;
   }
   PROPERTIES
   {
@@ -304,10 +304,9 @@
       IF ConfigPackageTable.FINDSET THEN
         REPEAT
           ConfigPackageField.RESET;
-          ConfigPackageTable.CALCFIELDS("Table Name");
 
           // Check if Excel file contains data sheets with the supported master tables (Customer, Vendor, Item)
-          IF IsTableInExcel(TempExcelBuffer,FileName,ConfigPackageTable."Table Name") THEN BEGIN
+          IF IsTableInExcel(TempExcelBuffer,FileName,ConfigPackageTable) THEN BEGIN
             TempExcelBuffer.ReadSheet;
             // Jump to the Columns' header row
             TempExcelBuffer.SETFILTER("Row No.",'%1..',ColumnHeaderRow);
@@ -367,9 +366,18 @@
     END;
 
     [TryFunction]
-    LOCAL PROCEDURE IsTableInExcel@40(VAR TempExcelBuffer@1004 : TEMPORARY Record 370;FileName@1003 : Text;TableName@1000 : Text[250]);
+    LOCAL PROCEDURE IsTableInExcel@40(VAR TempExcelBuffer@1004 : TEMPORARY Record 370;FileName@1003 : Text;ConfigPackageTable@1001 : Record 8613);
     BEGIN
-      TempExcelBuffer.OpenBook(FileName,TableName);
+      ConfigPackageTable.CALCFIELDS("Table Name","Table Caption");
+
+      IF NOT TryOpenExcel(TempExcelBuffer,FileName,ConfigPackageTable."Table Name") THEN
+        TryOpenExcel(TempExcelBuffer,FileName,ConfigPackageTable."Table Caption");
+    END;
+
+    [TryFunction]
+    LOCAL PROCEDURE TryOpenExcel@34(VAR TempExcelBuffer@1004 : TEMPORARY Record 370;FileName@1003 : Text;SheetName@1000 : Text[250]);
+    BEGIN
+      TempExcelBuffer.OpenBook(FileName,SheetName);
     END;
 
     LOCAL PROCEDURE InsertFieldData@69(TableNo@1000 : Integer;RecordNo@1001 : Integer;FieldNo@1002 : Integer;Value@1003 : Text[250]);

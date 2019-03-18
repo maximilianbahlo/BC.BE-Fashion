@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=30.06.17;
     Time=12:00:00;
-    Version List=NAVW110.00,NAVDACH10.00;
+    Version List=NAVW110.00.00.17501,NAVDACH10.00.00.17501;
   }
   PROPERTIES
   {
@@ -206,64 +206,64 @@
                            ENU=G/L Integration] }
 
     { 17  ;3   ;Field     ;
-                CaptionML=[DEU=Anschaffungskosten;
-                           ENU=Acquisition Cost];
+                CaptionML=[DEU=Fibu-Integr. - Anschaffung;
+                           ENU=G/L Integration - Acq. Cost];
                 ToolTipML=[DEU=Legt fest, ob auf dieses Abschreibungsbuch gebuchte Anschaffungsposten sowohl als Sachposten als auch als Anlagenposten gebucht werden sollen.;
                            ENU=Specifies whether acquisition cost entries posted to this depreciation book are posted both to the general ledger and the FA ledger.];
                 ApplicationArea=#FixedAssets;
                 SourceExpr="G/L Integration - Acq. Cost" }
 
     { 29  ;3   ;Field     ;
-                CaptionML=[DEU=Normal-AfA;
-                           ENU=Depreciation];
+                CaptionML=[DEU=Fibu-Integration - Normal-AfA;
+                           ENU=G/L Integration - Depreciation];
                 ToolTipML=[DEU=Legt fest, ob auf dieses Abschreibungsbuch gebuchte Abschreibungsposten sowohl als Sachposten als auch als Anlagenposten gebucht werden sollen.;
                            ENU=Specifies whether depreciation entries posted to this depreciation book are posted both to the general ledger and the FA ledger.];
                 ApplicationArea=#FixedAssets;
                 SourceExpr="G/L Integration - Depreciation" }
 
     { 27  ;3   ;Field     ;
-                CaptionML=[DEU=Erhöhte AfA;
-                           ENU=Write-Down];
+                CaptionML=[DEU=Fibu-Integration - Erhöhte AfA;
+                           ENU=G/L Integration - Write-Down];
                 ToolTipML=[DEU=Legt fest, ob auf dieses Abschreibungsbuch gebuchte AfA-Posten als Sachposten und als Anlagenposten gebucht werden sollen.;
                            ENU=Specifies whether write-down entries posted to this depreciation book should be posted to the general ledger and the FA ledger.];
                 ApplicationArea=#FixedAssets;
                 SourceExpr="G/L Integration - Write-Down" }
 
     { 30  ;3   ;Field     ;
-                CaptionML=[DEU=Zuschreibung;
-                           ENU=Appreciation];
+                CaptionML=[DEU=Fibu-Integr. - Zuschreibung;
+                           ENU=G/L Integration - Appreciation];
                 ToolTipML=[DEU=Legt fest, ob auf dieses Abschreibungsbuch gebuchte Zuschreibungsposten als Sachposten und als Anlagenposten gebucht werden sollen.;
                            ENU=Specifies whether appreciation entries posted to this depreciation book are posted to the general ledger and the FA ledger.];
                 ApplicationArea=#FixedAssets;
                 SourceExpr="G/L Integration - Appreciation" }
 
     { 32  ;3   ;Field     ;
-                CaptionML=[DEU=Sonder-AfA;
-                           ENU=Custom 1];
+                CaptionML=[DEU=Fibu-Integration - Sonder-AfA;
+                           ENU=G/L Integration - Custom 1];
                 ToolTipML=[DEU=Legt fest, ob auf dieses Abschreibungsbuch gebuchte Sonder-AfA-Posten als Sachposten und als Anlagenposten gebucht werden sollen.;
                            ENU=Specifies whether custom 1 entries posted to this depreciation book are posted to the general ledger and the FA ledger.];
                 ApplicationArea=#FixedAssets;
                 SourceExpr="G/L Integration - Custom 1" }
 
     { 34  ;3   ;Field     ;
-                CaptionML=[DEU=Benutzerdef. AfA;
-                           ENU=Custom 2];
+                CaptionML=[DEU=Fibu-Integration - Ben.def.AfA;
+                           ENU=G/L Integration - Custom 2];
                 ToolTipML=[DEU=Legt fest, ob auf dieses Abschreibungsbuch gebuchte benutzerdefinierte AfA-Posten als Sachposten und als Anlagenposten gebucht werden sollen.;
                            ENU=Specifies whether custom 2 entries posted to this depreciation book are posted to the general ledger and the FA ledger.];
                 ApplicationArea=#FixedAssets;
                 SourceExpr="G/L Integration - Custom 2" }
 
     { 36  ;3   ;Field     ;
-                CaptionML=[DEU=Verkauf;
-                           ENU=Disposal];
+                CaptionML=[DEU=Fibu-Integr. - Verkauf;
+                           ENU=G/L Integration - Disposal];
                 ToolTipML=[DEU=Legt fest, ob auf dieses Abschreibungsbuch gebuchte Verkaufsposten als Sachposten und als Anlagenposten gebucht werden sollen.;
                            ENU=Specifies whether disposal entries posted to this depreciation book are posted to the general ledger and the FA ledger.];
                 ApplicationArea=#FixedAssets;
                 SourceExpr="G/L Integration - Disposal" }
 
     { 38  ;3   ;Field     ;
-                CaptionML=[DEU=Wartung;
-                           ENU=Maintenance];
+                CaptionML=[DEU=Fibu-Integr. - Wartung;
+                           ENU=G/L Integration - Maintenance];
                 ToolTipML=[DEU=Legt fest, ob auf dieses Abschreibungsbuch gebuchte Wartungsposten sowohl als Sachposten als auch als Anlagenposten gebucht werden sollen.;
                            ENU=Specifies whether maintenance entries that are posted to this depreciation book are posted both to the general ledger and the FA ledger.];
                 ApplicationArea=#FixedAssets;
@@ -300,10 +300,10 @@
                            ENU=Use Add.-Curr Exch. Rate] }
 
     { 12  ;3   ;Field     ;
-                CaptionML=[DEU=Anschaffungskosten;
-                           ENU=Acquisition Cost];
-                ToolTipML=[DEU=Legt fest, ob auf dieses Abschreibungsbuch gebuchte Anschaffungsposten sowohl als Sachposten als auch als Anlagenposten gebucht werden sollen.;
-                           ENU=Specifies whether acquisition cost entries posted to this depreciation book are posted both to the general ledger and the FA ledger.];
+                CaptionML=[DEU=Wechselkurs (BW) - Anschaffung;
+                           ENU=Add-Curr Exch Rate - Acq. Cost];
+                ToolTipML=[DEU=Legt fest, dass die Anschaffungstransaktionen im Sachposten in Mandantenwährung sowie in jeder zusätzlichen Berichtswährung angegeben werden können.;
+                           ENU=Specifies that acquisition transactions in the general ledger can be in both LCY and any additional reporting currency.];
                 ApplicationArea=#Suite;
                 SourceExpr="Add-Curr Exch Rate - Acq. Cost" }
 
@@ -324,8 +324,8 @@
                 SourceExpr="Add-Curr Exch Rate -Write-Down" }
 
     { 33  ;3   ;Field     ;
-                CaptionML=[DEU=Zuschreibung;
-                           ENU=Appreciation];
+                CaptionML=[DEU=Wechselkurs (BW) - Zuschreib.;
+                           ENU=Add-Curr. Exch. Rate - Apprec.];
                 ToolTipML=[DEU=Erfasst die Transaktionen der Zuschreibung im Sachposten in Mandantenwährung sowie in jeder zusätzlichen Berichtswährung.;
                            ENU=Records appreciation transactions in the general ledger in both LCY and any additional reporting currency.];
                 ApplicationArea=#Suite;
@@ -334,8 +334,8 @@
     { 47  ;3   ;Field     ;
                 CaptionML=[DEU=Sonder-AfA;
                            ENU=Custom 1];
-                ToolTipML=[DEU=Legt fest, ob auf dieses Abschreibungsbuch gebuchte Sonder-AfA-Posten als Sachposten und als Anlagenposten gebucht werden sollen.;
-                           ENU=Specifies whether custom 1 entries posted to this depreciation book are posted to the general ledger and the FA ledger.];
+                ToolTipML=[DEU=Legt fest, dass die Sonderabschreibungstransaktionen im Sachposten in Mandantenwährung sowie in jeder zusätzlichen Berichtswährung angegeben werden können.;
+                           ENU=Specifies that custom 1 transactions in the general ledger can be in both LCY and any additional reporting currency.];
                 ApplicationArea=#Suite;
                 SourceExpr="Add-Curr. Exch Rate - Custom 1" }
 

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=30.10.16;
+    Date=25.10.16;
     Time=12:00:00;
-    Version List=NAVW110.00,FN9.02;
+    Version List=NAVW110.00;
   }
   PROPERTIES
   {
@@ -16,7 +16,6 @@
     DataCaptionFields=Journal Batch Name;
     PageType=Worksheet;
     AutoSplitKey=Yes;
-    RefreshOnActivate=Yes;
     OnOpenPage=VAR
                  JnlSelected@1000 : Boolean;
                BEGIN
@@ -29,22 +28,6 @@
                  IF NOT JnlSelected THEN
                    ERROR('');
                  ItemJnlMgt.OpenJnl(CurrentJnlBatchName,Rec);
-
-                 // Fashion...
-                 CLEAR(LocationCode_G);
-                 CLEAR(PostingDate_G);
-                 CLEAR(DocumentNo_G);
-                 CLEAR(EntryType_G);
-                 CLEAR(LastScanItemNo_G);
-                 CLEAR(LastScanItemDescription_G);
-                 CLEAR(LastScanSize_G);
-                 CLEAR(LastScanColour_G);
-                 CLEAR(LastScanColourText_G);
-                 CLEAR(LastEAN_G);
-                 CLEAR(QtyScannedLastSKU_G);
-                 CLEAR(QtyTotalScanned_G);
-                 CLEAR(Barcode_G);
-                 // ...Fashion
                END;
 
     OnAfterGetRecord=BEGIN
@@ -452,27 +435,8 @@
     { 63  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt einen Variantencode für den Artikel an.;
                            ENU=Specifies a variant code for the item.];
-                SourceExpr="Variant Code" }
-
-    { 5079208;2;Field     ;
-                SourceExpr="EAN-Code";
+                SourceExpr="Variant Code";
                 Visible=FALSE }
-
-    { 5079203;2;Field     ;
-                SourceExpr=Colour }
-
-    { 5079204;2;Field     ;
-                SourceExpr="Statistic Colour Code" }
-
-    { 5079205;2;Field     ;
-                SourceExpr="Colour Description";
-                Visible=false }
-
-    { 5079206;2;Field     ;
-                SourceExpr="Size Run" }
-
-    { 5079207;2;Field     ;
-                SourceExpr=Size }
 
     { 10  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt eine Beschreibung des Artikels in der Buch.-Blattzeile an.;
@@ -581,7 +545,8 @@
     { 65  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt einen Lagerplatzcode für den Artikel an.;
                            ENU=Specifies a bin code for the item.];
-                SourceExpr="Bin Code" }
+                SourceExpr="Bin Code";
+                Visible=FALSE }
 
     { 47  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Code für den Einkäufer oder Verkäufer an, der mit dem Verkauf oder Einkauf in der Buch.-Blattzeile verknüpft ist.;
@@ -681,16 +646,6 @@
                 SourceExpr="Reason Code";
                 Visible=FALSE }
 
-    { 5079200;2;Field     ;
-                SourceExpr="Gross Sales Price (LCY)" }
-
-    { 5079201;2;Field     ;
-                SourceExpr="Realized Gross Sales Price (L." }
-
-    { 5079202;2;Field     ;
-                SourceExpr="Valuation Price";
-                Visible=false }
-
     { 22  ;1   ;Group      }
 
     { 1900669001;2;Group  ;
@@ -705,161 +660,6 @@
                 SourceExpr=ItemDescription;
                 Editable=FALSE;
                 ShowCaption=No }
-
-    { 5079225;1;Group     ;
-                CaptionML=[DEU=Artikel Scan;
-                           ENU=Item];
-                GroupType=Group }
-
-    { 5079224;2;Field     ;
-                CaptionML=DEU=Buchungsdatum;
-                SourceExpr=PostingDate_G }
-
-    { 5079223;2;Field     ;
-                CaptionML=DEU=Belegnr.;
-                SourceExpr=DocumentNo_G }
-
-    { 5079222;2;Field     ;
-                CaptionML=DEU=Postenart;
-                OptionCaptionML=[DEU=Einkauf,Verkauf,Zugang,Abgang,Umlagerung,Verbrauch,Istmeldung, ,Verbrauch für Montage,Montage-Istmeldung;
-                                 ENU=Purchase,Sale,Positive Adjmt.,Negative Adjmt.,Transfer,Consumption,Output, ,Assembly Consumption,Assembly Output];
-                SourceExpr=EntryType_G }
-
-    { 5079221;2;Field     ;
-                CaptionML=DEU=Lagerort;
-                SourceExpr=LocationCode_G;
-                TableRelation=Location }
-
-    { 5079220;2;Field     ;
-                Name=ScanField;
-                CaptionML=DEU=Scannen;
-                SourceExpr=Barcode_G;
-                OnValidate=VAR
-                             BarcodeScanMgt_LC@5079202 : Codeunit 5079472;
-                             EAN_LT@66000 : Record 5079220;
-                             ColoursAssigned_LT@66001 : Record 5079216;
-                             ItemJournalLine_LT@66002 : Record 83;
-                           BEGIN
-                             // Fashion...
-                             CLEAR(LastScanItemNo_G);
-                             CLEAR(LastScanItemDescription_G);
-                             CLEAR(LastScanSize_G);
-                             CLEAR(LastScanColour_G);
-                             CLEAR(LastScanColourText_G);
-                             CLEAR(LastEAN_G);
-
-                             IF Barcode_G = '' THEN
-                               EXIT;
-
-                             IF LocationCode_G = '' THEN
-                               EXIT;
-
-                             IF PostingDate_G = 0D THEN
-                               EXIT;
-
-                             IF DocumentNo_G = '' THEN
-                               EXIT;
-
-                             CLEAR(ItemJournalLine_LT);
-
-                             EAN_LT.GET(Barcode_G);
-
-                             BarcodeScanMgt_LC.InsertEANFromBarcodeToItemJournalLine(Barcode_G,Cancel_G,LocationCode_G,PostingDate_G,DocumentNo_G,EntryType_G,Rec);
-
-                             LastScanItemNo_G := EAN_LT."Item No.";
-                             LastScanItemDescription_G := EAN_LT.Description;
-                             LastScanSize_G := EAN_LT.Size;
-                             LastScanColour_G := EAN_LT."Colour Code";  // BEDAV USC 04.11.15
-                             LastEAN_G := EAN_LT.Code;
-                             ColoursAssigned_LT.GET(EAN_LT."Item No.",EAN_LT."Colour Code");  // BEDAV USC 04.11.15
-                             LastScanColourText_G := ColoursAssigned_LT."Colour Description";
-
-                             ItemJournalLine_LT.RESET;
-                             ItemJournalLine_LT.SETRANGE("Journal Template Name","Journal Template Name");
-                             ItemJournalLine_LT.SETRANGE("Journal Batch Name","Journal Batch Name");
-                             ItemJournalLine_LT.SETRANGE("Document No.",DocumentNo_G);
-                             ItemJournalLine_LT.SETRANGE("Location Code",LocationCode_G);
-                             ItemJournalLine_LT.SETRANGE("Posting Date",PostingDate_G);
-
-                             ItemJournalLine_LT.SETRANGE("EAN-Code",EAN_LT.Code);
-                             ItemJournalLine_LT.CALCSUMS(Quantity);
-                             QtyScannedLastSKU_G := ItemJournalLine_LT.Quantity;
-
-                             ItemJournalLine_LT.SETRANGE("EAN-Code");
-                             ItemJournalLine_LT.CALCSUMS(Quantity);
-                             QtyTotalScanned_G := ItemJournalLine_LT.Quantity;
-
-                             CLEAR(Barcode_G);
-                             Cancel_G := FALSE;
-
-                             CurrPage.UPDATE;
-                             CurrPage.PingPong.Ping(0);
-                             // ...Fashion
-                           END;
-                            }
-
-    { 5079219;2;Field     ;
-                CaptionML=[DEU=Storno;
-                           ENU=Cancel];
-                SourceExpr=Cancel_G }
-
-    { 5079218;2;Field     ;
-                Name=FocusHandler2;
-                ControlAddIn=[BEDAV.BeConstruction.NavAddins.FocusHandler;PublicKeyToken=f0efb8837083a750] }
-
-    { 5079217;2;Field     ;
-                Name=PingPong;
-                ControlAddIn=[Microsoft.Dynamics.Nav.Client.PingPong;PublicKeyToken=31bf3856ad364e35] }
-
-    { 5079216;2;Group     ;
-                CaptionML=[DEU=Information;
-                           ENU=Information];
-                GroupType=Group }
-
-    { 5079215;3;Field     ;
-                CaptionML=[DEU=Artikelnr.;
-                           ENU=Itemno.];
-                SourceExpr=LastScanItemNo_G;
-                Editable=false }
-
-    { 5079214;3;Field     ;
-                CaptionML=[DEU=Artikelbeschreibung;
-                           ENU=Itemdescription];
-                SourceExpr=LastScanItemDescription_G;
-                Editable=false }
-
-    { 5079213;3;Field     ;
-                CaptionML=[DEU=Farbe;
-                           ENU=Colour];
-                SourceExpr=LastScanColour_G + '  ' + LastScanColourText_G;
-                Editable=false }
-
-    { 5079212;3;Field     ;
-                CaptionML=[DEU=Größe;
-                           ENU=Size];
-                SourceExpr=LastScanSize_G;
-                Editable=false }
-
-    { 5079211;3;Field     ;
-                CaptionML=DEU=EAN;
-                SourceExpr=LastEAN_G;
-                Editable=false }
-
-    { 5079210;3;Field     ;
-                CaptionML=[DEU=SKU Menge gescannt;
-                           ENU=Qty. last SKU scanned from User];
-                DecimalPlaces=0:2;
-                BlankZero=Yes;
-                SourceExpr=QtyScannedLastSKU_G;
-                Editable=false }
-
-    { 5079209;3;Field     ;
-                CaptionML=[DEU=Gesamtmenge gescannt;
-                           ENU=Total Qty. scanned];
-                DecimalPlaces=0:2;
-                BlankZero=Yes;
-                SourceExpr=QtyTotalScanned_G;
-                Editable=false }
 
     { 1900000007;0;Container;
                 ContainerType=FactBoxArea }
@@ -894,20 +694,6 @@
       ShortcutDimCode@1005 : ARRAY [8] OF Code[20];
       Text001@1007 : TextConst 'DEU=Artikel Buchzeilen wurden erfolgreich aus Standard-Artikelbuch ''%1'' importiert.;ENU=Item Journal lines have been successfully inserted from Standard Item Journal %1.';
       Text002@1008 : TextConst 'DEU=Das Standard-Artikel Buch ''%1'' wurde erfolgreich erstellt.;ENU=Standard Item Journal %1 has been successfully created.';
-      Barcode_G@5079209 : Code[20];
-      Cancel_G@5079208 : Boolean;
-      LastScanItemNo_G@5079207 : Code[20];
-      LastScanItemDescription_G@5079206 : Text[50];
-      LastScanSize_G@5079205 : Code[10];
-      LastScanColour_G@5079204 : Code[35];
-      LastScanColourText_G@5079203 : Text[50];
-      LastEAN_G@5079202 : Code[20];
-      QtyScannedLastSKU_G@5079201 : Decimal;
-      QtyTotalScanned_G@5079200 : Decimal;
-      LocationCode_G@5079210 : Code[10];
-      PostingDate_G@5079211 : Date;
-      DocumentNo_G@5079212 : Code[20];
-      EntryType_G@5079213 : Option;
 
     LOCAL PROCEDURE CurrentJnlBatchNameOnAfterVali@19002411();
     BEGIN
@@ -916,20 +702,7 @@
       CurrPage.UPDATE(FALSE);
     END;
 
-    EVENT PingPong@-50793318::AddInReady@2();
     BEGIN
-    END;
-
-    EVENT FocusHandler2@-5079218::AddinReady@2();
-    BEGIN
-    END;
-
-    BEGIN
-    {
-      Fashion
-      BEDAV USC 16.10.15 Anpassungen an neues Farbdatenmodell (LastScanColour_G Code10 => Code35)
-      BEDAV CLI 05.01.16 Initialisierung Control-Add-in für Page
-    }
     END.
   }
 }

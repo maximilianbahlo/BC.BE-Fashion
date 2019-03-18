@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.02.17;
+    Date=25.10.16;
     Time=12:00:00;
-    Version List=NAVW110.00,FN10.03,DISTR,NOS,WHS;
+    Version List=NAVW110.00;
   }
   PROPERTIES
   {
@@ -92,42 +92,6 @@
                                  DisplayMap;
                                END;
                                 }
-      { 5079204 ;2   ;Action    ;
-                      CaptionML=[DEU=Verkaufsflächen;
-                                 ENU=Sales Areas];
-                      Description=FN;
-                      RunObject=Page 5079389;
-                      RunPageView=SORTING(Location Code,Area Code,Start Date,Type,Code);
-                      RunPageLink=Location Code=FIELD(Code);
-                      Promoted=Yes;
-                      Image=Zones;
-                      PromotedCategory=Process }
-      { 5079203 ;2   ;Action    ;
-                      CaptionML=[DEU=&Öffnungszeiten;
-                                 ENU=&Opening Times];
-                      Description=FN;
-                      RunObject=Page 5079265;
-                      RunPageView=SORTING(Location Code,Start Date,Weekday);
-                      RunPageLink=Location Code=FIELD(Code);
-                      Image=Timeline }
-      { 5079201 ;2   ;Action    ;
-                      CaptionML=[DEU=Nachsortierung;
-                                 ENU=Replenishment];
-                      Description=FN NOS;
-                      RunObject=Page 5232643;
-                      RunPageLink=Location Code=FIELD(Code);
-                      Promoted=Yes;
-                      Image=Timeline;
-                      PromotedCategory=Process }
-      { 5407620 ;2   ;Action    ;
-                      CaptionML=[DEU=Filialklassen;
-                                 ENU=Shop Classes];
-                      RunObject=Page 5079317;
-                      RunPageLink=Location Code=FIELD(Code);
-                      Promoted=Yes;
-                      Enabled=Shop;
-                      Image=BOMLevel;
-                      PromotedCategory=Process }
     }
   }
   CONTROLS
@@ -144,9 +108,6 @@
                            ENU=Specifies a location code for the warehouse or distribution center where your items are handled and stored before being sold.];
                 SourceExpr=Code;
                 Importance=Promoted }
-
-    { 5079209;2;Field     ;
-                SourceExpr=Description }
 
     { 4   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Namen oder die Adresse des Lagerorts an.;
@@ -183,12 +144,6 @@
                            ENU=Specifies the name of the contact person to whom items for the location will be shipped.];
                 SourceExpr=Contact }
 
-    { 5079231;2;Field     ;
-                SourceExpr="Shipping Agent Code" }
-
-    { 5079232;2;Field     ;
-                SourceExpr="Shipping Agent Service Code" }
-
     { 24  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt an, dass es sich bei diesem Lagerort um einen Transitlagerort handelt.;
                            ENU=Specifies this location is an in-transit location.];
@@ -198,21 +153,6 @@
                              UpdateEnabled;
                            END;
                             }
-
-    { 5079226;2;Field     ;
-                SourceExpr="Attached to Company" }
-
-    { 5079240;2;Field     ;
-                ToolTipML=[DEU=Kennzeichen nur in Ausnahmesituationen setzen, wenn es notwendig ist, Zugangsbuchungen OHNE Einstandspreis zu buchen.;
-                           ENU=Field only to use if it is necessary to post Pos. Adjustmen without Unit Cost.];
-                SourceExpr="No Check Unit Cost necessary";
-                Style=Strong;
-                StyleExpr=TRUE }
-
-    { 5079241;2;Field     ;
-                SourceExpr="Posting not allowed";
-                Style=Strong;
-                StyleExpr=TRUE }
 
     { 1902768601;1;Group  ;
                 CaptionML=[DEU=Kommunikation;
@@ -522,169 +462,6 @@
                 Importance=Promoted;
                 Enabled=PickAccordingToFEFOEnable }
 
-    { 5079210;1;Group     ;
-                CaptionML=[DEU=Fashion;
-                           ENU=Fashion] }
-
-    { 5079218;2;Field     ;
-                SourceExpr=Type }
-
-    { 5079214;2;Field     ;
-                SourceExpr=Sequence }
-
-    { 5079211;2;Field     ;
-                SourceExpr=Active;
-                Importance=Promoted }
-
-    { 5079216;2;Field     ;
-                SourceExpr="Main Warehouse";
-                Importance=Promoted }
-
-    { 5079215;2;Field     ;
-                SourceExpr=Shop;
-                Importance=Promoted }
-
-    { 5079212;2;Field     ;
-                SourceExpr="Direct Shipment" }
-
-    { 5079208;2;Field     ;
-                SourceExpr="Location Price Group" }
-
-    { 5079213;2;Field     ;
-                SourceExpr="Deliver with In-Transit" }
-
-    { 5079217;2;Field     ;
-                SourceExpr="Replenishment from Location" }
-
-    { 5079219;2;Field     ;
-                SourceExpr="Sequence for distribution" }
-
-    { 5079220;2;Field     ;
-                SourceExpr="Ranking Base" }
-
-    { 5079221;2;Field     ;
-                SourceExpr=Ranking }
-
-    { 5079222;2;Field     ;
-                SourceExpr="Check Printjob Exists Whs.Rec." }
-
-    { 5079223;2;Field     ;
-                SourceExpr="Check Printjob Exists Whs.Shp." }
-
-    { 5079224;2;Field     ;
-                SourceExpr="Advice Default Target Location" }
-
-    { 5079225;2;Field     ;
-                SourceExpr="Advice Location QM" }
-
-    { 5079200;2;Field     ;
-                SourceExpr="Advice Location" }
-
-    { 5079207;2;Field     ;
-                SourceExpr="Global Dimension 1 Code" }
-
-    { 5079206;2;Field     ;
-                SourceExpr="Global Dimension 2 Code" }
-
-    { 5079228;2;Field     ;
-                SourceExpr="Allow Sales Inv. with ItemShip" }
-
-    { 5079227;2;Field     ;
-                SourceExpr="Allow Sales CrM. with ItemShip" }
-
-    { 5079230;2;Field     ;
-                SourceExpr="Allow Purch Inv. with ItemShip" }
-
-    { 5079229;2;Field     ;
-                SourceExpr="Allow Purch CrM. with ItemShip" }
-
-    { 5079205;1;Group     ;
-                CaptionML=[DEU=EDI;
-                           ENU=EDI];
-                GroupType=Group }
-
-    { 5079202;2;Field     ;
-                SourceExpr="No. of GLN" }
-
-    { 5232650;1;Group     ;
-                CaptionML=DEU=BE.Logistik;
-                GroupType=Group }
-
-    { 5232651;2;Field     ;
-                SourceExpr="Purchase Return Bin Code" }
-
-    { 5232652;2;Field     ;
-                SourceExpr="Sales Return Bin Code" }
-
-    { 5232653;2;Field     ;
-                SourceExpr="Avail. Loc. Group Purchase" }
-
-    { 5232654;2;Field     ;
-                SourceExpr="Avail. Loc. Group Sales" }
-
-    { 5232655;2;Field     ;
-                SourceExpr="Avail. Loc. Group Inventory" }
-
-    { 5232656;2;Field     ;
-                SourceExpr="Avail. Inventory Zone Group" }
-
-    { 5079242;2;Field     ;
-                SourceExpr="Avail. Loc. Group Ass. Model" }
-
-    { 5079243;2;Field     ;
-                SourceExpr="Avail. Loc. Group Ass. Ingred." }
-
-    { 5079244;2;Field     ;
-                SourceExpr="Avail. Loc. Group Prod.Model" }
-
-    { 5079245;2;Field     ;
-                SourceExpr="Avail. Loc. Group Prod.Ingred." }
-
-    { 5232657;2;Field     ;
-                SourceExpr="Allocation Zone Group" }
-
-    { 5079233;2;Group     ;
-                Name=2 Step Picking;
-                CaptionML=[DEU=2 Stufige Kommissionierung;
-                           ENU=2 Step Picking];
-                GroupType=Group }
-
-    { 5079234;3;Field     ;
-                SourceExpr="2 Step Multip. allowed" }
-
-    { 5079235;3;Field     ;
-                SourceExpr="2 St. Multip. S. O. max. Lines";
-                Editable="2 Step Multip. allowed" }
-
-    { 5079236;3;Field     ;
-                SourceExpr="2 St. Multip. S. O. max. Qty";
-                Editable="2 Step Multip. allowed" }
-
-    { 5079237;3;Field     ;
-                SourceExpr="2 St. Multip. S. O. max. SKU Q";
-                Editable="2 Step Multip. allowed" }
-
-    { 5079238;3;Field     ;
-                SourceExpr="2 St. Multip. max. No. of S. O";
-                Editable="2 Step Multip. allowed" }
-
-    { 5079239;3;Field     ;
-                SourceExpr="2 St. Multip. Pick from Zone" }
-
-    { 5079247;1;Group     ;
-                CaptionML=[DEU=Innercompany;
-                           ENU=Innercompany];
-                GroupType=Group }
-
-    { 5079246;2;Field     ;
-                SourceExpr="Transfer with Invoice/Cr. Memo" }
-
-    { 5079248;2;Field     ;
-                SourceExpr="Buy-from Vendor No." }
-
-    { 5079249;2;Field     ;
-                SourceExpr="Sell-to Customer No." }
-
     { 1900000007;0;Container;
                 ContainerType=FactBoxArea }
 
@@ -784,24 +561,9 @@
     BEGIN
       TransferHeader.SETFILTER("In-Transit Code",Code);
       EditInTransit := TransferHeader.ISEMPTY;
-
-      // Fashion WHS...
-      EditInTransit := TRUE;
-      // ...Fashion WHS
     END;
 
     BEGIN
-    {
-      Fashion DISTR
-      Fashion NOS (NOS Felder; Page Action: Nachsortierung)
-      Fashion WHS - Felder eingeblendet
-
-      BEDAV THK 27.03.14 - Global Dimension Codes eingeblendet
-      BEDAV FL 26.09.14 - Feld 5079351 Lagerortpreisgruppe für Preisfindung "Brutto VK-Preis"
-      BEDAV LT 04.05.15 Feld Beschreibung
-      BEDAV FN BSF 09.07.2015 - neues Feld "Attached to Company"
-      BEDAV FL 23.02.16 Felder 5138635ff --> Erlaube EK/VK RG/GS ohne Lieferung/Retoure
-    }
     END.
   }
 }

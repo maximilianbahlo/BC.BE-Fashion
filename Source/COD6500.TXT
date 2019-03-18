@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.11.16;
+    Date=04.08.17;
     Time=12:00:00;
-    Version List=NAVW110.00.00.14199;
+    Version List=NAVW110.00.00.17972;
   }
   PROPERTIES
   {
@@ -224,8 +224,8 @@
 
       IF SourceSpecification."Qty. to Invoice (Base)" <> 0 THEN BEGIN
         IF TempInvoicingSpecification.FINDFIRST THEN BEGIN
-          IF (TotalQtyToInvoiceBase <>
-              SourceSpecification."Qty. to Invoice (Base)" - SourceSpecification."Qty. to Handle (Base)") AND
+          IF (ABS(TotalQtyToInvoiceBase) <
+              ABS(SourceSpecification."Qty. to Invoice (Base)") - ABS(SourceSpecification."Qty. to Handle (Base)")) AND
              (TotalQtyToInvoiceBase <> 0) AND
              NOT IsConsume
           THEN
@@ -633,9 +633,21 @@
         ItemEntryRelation,ToSalesInvLine."Document Type",ToSalesInvLine."Document No.",ToSalesInvLine."Line No.");
     END;
 
-    PROCEDURE CopyHandledItemTrkgToInvLine2@43(FromPurchLine@1000 : Record 39;ToPurchInvLine@1001 : Record 39);
+    PROCEDURE CopyHandledItemTrkgToInvLine2@43(FromPurchLine@1000 : Record 39;ToPurchLine@1001 : Record 39);
+    BEGIN
+      CopyHandledItemTrkgToPurchLine(FromPurchLine,ToPurchLine,FALSE);
+    END;
+
+    PROCEDURE CopyHandledItemTrkgToPurchLineWithLineQty@7(FromPurchLine@1000 : Record 39;ToPurchLine@1002 : Record 39);
+    BEGIN
+      CopyHandledItemTrkgToPurchLine(FromPurchLine,ToPurchLine,TRUE);
+    END;
+
+    LOCAL PROCEDURE CopyHandledItemTrkgToPurchLine@16(FromPurchLine@1000 : Record 39;ToPurchLine@1001 : Record 39;CheckLineQty@1004 : Boolean);
     VAR
       ItemEntryRelation@1003 : Record 6507;
+      TrackingSpecification@1002 : Record 336;
+      QtyBase@1005 : Decimal;
     BEGIN
       // Used for combined receipts/returns:
       IF FromPurchLine.Type <> FromPurchLine.Type::Item THEN
@@ -646,25 +658,34 @@
       ItemEntryRelation.SETRANGE("Source Batch Name",'');
       ItemEntryRelation.SETRANGE("Source Prod. Order Line",0);
 
-      CASE ToPurchInvLine."Document Type" OF
-        ToPurchInvLine."Document Type"::Invoice:
+      CASE ToPurchLine."Document Type" OF
+        ToPurchLine."Document Type"::Invoice:
           BEGIN
             ItemEntryRelation.SETRANGE("Source Type",DATABASE::"Purch. Rcpt. Line");
-            ItemEntryRelation.SETRANGE("Source ID",ToPurchInvLine."Receipt No.");
-            ItemEntryRelation.SETRANGE("Source Ref. No.",ToPurchInvLine."Receipt Line No.");
+            ItemEntryRelation.SETRANGE("Source ID",ToPurchLine."Receipt No.");
+            ItemEntryRelation.SETRANGE("Source Ref. No.",ToPurchLine."Receipt Line No.");
           END;
-        ToPurchInvLine."Document Type"::"Credit Memo":
+        ToPurchLine."Document Type"::"Credit Memo":
           BEGIN
             ItemEntryRelation.SETRANGE("Source Type",DATABASE::"Return Shipment Line");
-            ItemEntryRelation.SETRANGE("Source ID",ToPurchInvLine."Return Shipment No.");
-            ItemEntryRelation.SETRANGE("Source Ref. No.",ToPurchInvLine."Return Shipment Line No.");
+            ItemEntryRelation.SETRANGE("Source ID",ToPurchLine."Return Shipment No.");
+            ItemEntryRelation.SETRANGE("Source Ref. No.",ToPurchLine."Return Shipment Line No.");
           END;
         ELSE
-          ToPurchInvLine.FIELDERROR("Document Type",FORMAT(ToPurchInvLine."Document Type"));
+          ToPurchLine.FIELDERROR("Document Type",FORMAT(ToPurchLine."Document Type"));
       END;
 
-      InsertProspectReservEntryFromItemEntryRelationAndSourceData(
-        ItemEntryRelation,ToPurchInvLine."Document Type",ToPurchInvLine."Document No.",ToPurchInvLine."Line No.");
+      IF NOT ItemEntryRelation.FINDSET THEN
+        EXIT;
+
+      REPEAT
+        TrackingSpecification.GET(ItemEntryRelation."Item Entry No.");
+        QtyBase := TrackingSpecification."Quantity (Base)" - TrackingSpecification."Quantity Invoiced (Base)";
+        IF CheckLineQty AND (QtyBase > ToPurchLine.Quantity) THEN
+          QtyBase := ToPurchLine.Quantity;
+        InsertReservEntryFromTrackingSpec(
+          TrackingSpecification,ToPurchLine."Document Type",ToPurchLine."Document No.",ToPurchLine."Line No.",QtyBase);
+      UNTIL ItemEntryRelation.NEXT = 0;
     END;
 
     PROCEDURE CopyHandledItemTrkgToServLine@93(FromServLine@1000 : Record 5902;ToServLine@1001 : Record 5902);
@@ -1108,11 +1129,8 @@
       SourceType := WhseManagement.GetSourceType(WhseWkshLine);
       WITH WhseWkshLine DO BEGIN
         IF "Whse. Document Type" = "Whse. Document Type"::Receipt THEN BEGIN
-          PostedWhseReceiptLine.SETRANGE("No.","Whse. Document No.");
-          IF PostedWhseReceiptLine.FINDSET THEN
-            REPEAT
-              InsertWhseItemTrkgLines(PostedWhseReceiptLine,SourceType);
-            UNTIL PostedWhseReceiptLine.NEXT = 0;
+          IF PostedWhseReceiptLine.GET("Whse. Document No.","Whse. Document Line No.") THEN
+            InsertWhseItemTrkgLines(PostedWhseReceiptLine,SourceType);
         END;
 
         WhseItemTrkgLine.SETCURRENTKEY(
@@ -1299,10 +1317,15 @@
       WhseItemTrackingLine."Warranty Date" := SourceItemTrackingLine."Warranty Date";
       WhseItemTrackingLine."Expiration Date" := SourceItemTrackingLine."Expiration Date";
       WhseItemTrackingLine."Quantity (Base)" := -SourceItemTrackingLine."Quantity (Base)";
-      IF WhseWkshLine."Qty. (Base)" = WhseWkshLine."Qty. to Handle (Base)" THEN BEGIN
-        WhseItemTrackingLine."Qty. to Handle (Base)" := WhseItemTrackingLine."Quantity (Base)";
-        WhseItemTrackingLine."Qty. to Handle" := -SourceItemTrackingLine.Quantity;
-      END;
+
+      IF WhseWkshLine."Qty. Handled (Base)" <> 0 THEN BEGIN
+        WhseItemTrackingLine."Quantity Handled (Base)" := WhseWkshLine."Qty. Handled (Base)";
+        WhseItemTrackingLine."Qty. Registered (Base)" := WhseWkshLine."Qty. Handled (Base)";
+      END ELSE
+        IF WhseWkshLine."Qty. (Base)" = WhseWkshLine."Qty. to Handle (Base)" THEN BEGIN
+          WhseItemTrackingLine."Qty. to Handle (Base)" := WhseItemTrackingLine."Quantity (Base)";
+          WhseItemTrackingLine."Qty. to Handle" := -SourceItemTrackingLine.Quantity;
+        END;
       WhseItemTrackingLine.INSERT;
     END;
 
@@ -1355,6 +1378,8 @@
     END;
 
     PROCEDURE InitWhseWkshLine@99(VAR WhseWkshLine@1009 : Record 7326;WhseDocType@1007 : Option;WhseDocNo@1006 : Code[20];WhseDocLineNo@1005 : Integer;SourceType@1004 : Integer;SourceSubtype@1003 : '0,1,2,3,4,5,6,7,8,9,10';SourceNo@1002 : Code[20];SourceLineNo@1001 : Integer;SourceSublineNo@1000 : Integer);
+    VAR
+      ProdOrderComponent@1011 : Record 5407;
     BEGIN
       WhseWkshLine.INIT;
       WhseWkshLine."Whse. Document Type" := WhseDocType;
@@ -1365,6 +1390,11 @@
       WhseWkshLine."Source No." := SourceNo;
       WhseWkshLine."Source Line No." := SourceLineNo;
       WhseWkshLine."Source Subline No." := SourceSublineNo;
+
+      IF WhseDocType = WhseWkshLine."Whse. Document Type"::Production THEN BEGIN
+        ProdOrderComponent.GET(SourceSubtype,SourceNo,SourceLineNo,SourceSublineNo);
+        WhseWkshLine."Qty. Handled (Base)" := ProdOrderComponent."Qty. Picked (Base)";
+      END;
     END;
 
     PROCEDURE UpdateWhseItemTrkgLines@38(VAR TempWhseItemTrkgLine@1000 : TEMPORARY Record 6550);
@@ -1397,6 +1427,7 @@
       ItemLedgEntry@1005 : Record 32;
       EntryNo@1004 : Integer;
       QtyHandledBase@1007 : Decimal;
+      RemQtyHandledBase@1006 : Decimal;
     BEGIN
       IF WhseItemTrkgLine.FINDLAST THEN
         EntryNo := WhseItemTrkgLine."Entry No." + 1
@@ -1423,7 +1454,15 @@
             WhseItemTrkgLine.SETRANGE("Serial No.",WhseItemEntryRelation."Serial No.");
             WhseItemTrkgLine.SETRANGE("Lot No.",WhseItemEntryRelation."Lot No.");
             ItemLedgEntry.GET(WhseItemEntryRelation."Item Entry No.");
-            QtyHandledBase := RegisteredPutAwayQtyBase(PostedWhseReceiptLine,WhseItemEntryRelation);
+            IF (WhseItemEntryRelation."Lot No." <> WhseItemTrkgLine."Lot No.") OR
+               (WhseItemEntryRelation."Serial No." <> WhseItemTrkgLine."Serial No.")
+            THEN
+              RemQtyHandledBase := RegisteredPutAwayQtyBase(PostedWhseReceiptLine,WhseItemEntryRelation)
+            ELSE
+              RemQtyHandledBase -= QtyHandledBase;
+            QtyHandledBase := RemQtyHandledBase;
+            IF QtyHandledBase > ItemLedgEntry.Quantity THEN
+              QtyHandledBase := ItemLedgEntry.Quantity;
 
             IF NOT WhseItemTrkgLine.FINDFIRST THEN BEGIN
               WhseItemTrkgLine.INIT;
@@ -1449,9 +1488,9 @@
               WhseItemTrkgLine.VALIDATE("Quantity (Base)",ItemLedgEntry.Quantity);
               WhseItemTrkgLine.INSERT;
             END ELSE BEGIN
-              WhseItemTrkgLine.VALIDATE("Quantity (Base)",WhseItemTrkgLine."Quantity (Base)" + ItemLedgEntry.Quantity);
               WhseItemTrkgLine."Quantity Handled (Base)" += QtyHandledBase;
               WhseItemTrkgLine."Qty. Registered (Base)" += QtyHandledBase;
+              WhseItemTrkgLine.VALIDATE("Quantity (Base)",WhseItemTrkgLine."Quantity (Base)" + ItemLedgEntry.Quantity);
               WhseItemTrkgLine.MODIFY;
             END;
           UNTIL WhseItemEntryRelation.NEXT = 0;
@@ -1657,9 +1696,7 @@
         CopyItemTracking3(FromReservEntry,ToRowID,SignFactor1 <> SignFactor2,FALSE);
 
         // Copy to inbound part of transfer.
-        IF (FromReservEntry."Source Type" = DATABASE::"Transfer Line") AND
-           (FromReservEntry."Source Subtype" = 0)
-        THEN BEGIN
+        IF IsReservedFromTransferShipment(FromReservEntry) THEN BEGIN
           SecondSourceRowID :=
             ItemTrackingMgt.ComposeRowID(FromReservEntry."Source Type",
               1,FromReservEntry."Source ID",
@@ -1669,9 +1706,7 @@
             CopyItemTracking(ToRowID,SecondSourceRowID,TRUE);
         END;
       END ELSE BEGIN
-        IF (FromReservEntry."Source Type" = DATABASE::"Transfer Line") AND
-           (FromReservEntry."Source Subtype" = 0)
-        THEN
+        IF IsReservedFromTransferShipment(FromReservEntry) THEN
           SynchronizeItemTrkgTransfer(ReservEntry2);    // synchronize transfer
 
         IF SumUpItemTracking(ReservEntry2,TempTrkgSpec2,FALSE,TRUE) THEN
@@ -1844,6 +1879,9 @@
                   END ELSE
                     Qty := 0;
                   ReservEntry.MODIFY;
+
+                  IF IsReservedFromTransferShipment(ReservEntry) THEN
+                    UpdateItemTrackingInTransferReceipt(ReservEntry);
                 UNTIL (ReservEntry.NEXT = 0) OR (Qty = 0);
             END;
             TempTrackingSpecification.DELETE;
@@ -1864,7 +1902,6 @@
             ABS(ItemTrkgQtyPostedOnSource(SourceSpec));
           CLEAR(ItemTrackingLines);
           ItemTrackingLines.SetCalledFromSynchWhseItemTrkg(TRUE);
-          ItemTrackingLines.SetPick(IsPick);
           ItemTrackingLines.RegisterItemTrackingLines(SourceSpec,SourceSpec."Creation Date",TempTrackingSpecification);
           TempTrackingSpecification.SETRANGE("Source ID");
           TempTrackingSpecification.SETRANGE("Source Type");
@@ -2058,8 +2095,8 @@
           ItemLedgEntry.SETRANGE("Serial No.",SerialNo);
       ItemLedgEntry.SETRANGE(Positive,TRUE);
 
-      IF NOT ItemLedgEntry.ISEMPTY THEN
-        EXIT(ItemLedgEntry.FINDLAST);
+      IF ItemLedgEntry.FINDLAST THEN
+        EXIT(TRUE);
 
       ItemLedgEntry.SETRANGE(Open);
       EXIT(ItemLedgEntry.FINDLAST);
@@ -2596,6 +2633,9 @@
             END;
 
             ReservEntry.MODIFY;
+
+            IF IsReservedFromTransferShipment(ReservEntry) THEN
+              UpdateItemTrackingInTransferReceipt(ReservEntry);
           END ELSE BEGIN
             IF IsTransferReceipt THEN BEGIN
               ReservEntry.VALIDATE("Qty. to Handle (Base)",0);
@@ -2685,6 +2725,20 @@
           Qty -= TransferLine."Qty. Shipped (Base)";
         END;
       END;
+    END;
+
+    LOCAL PROCEDURE UpdateItemTrackingInTransferReceipt@25(FromReservEntry@1001 : Record 337);
+    VAR
+      ToReservEntry@1000 : Record 337;
+      ReservMgt@1004 : Codeunit 99000845;
+      ToRowID@1002 : Text[250];
+    BEGIN
+      ToRowID := ComposeRowID(
+          DATABASE::"Transfer Line",1,FromReservEntry."Source ID",
+          FromReservEntry."Source Batch Name",FromReservEntry."Source Prod. Order Line",FromReservEntry."Source Ref. No.");
+      ToReservEntry.SetPointer(ToRowID);
+      ReservMgt.SetPointerFilter(ToReservEntry);
+      SynchronizeItemTrkgTransfer(ToReservEntry);
     END;
 
     LOCAL PROCEDURE SynchronizeItemTrkgTransfer@88(VAR ToReservEntry@1000 : Record 337);
@@ -2887,7 +2941,6 @@
     LOCAL PROCEDURE InsertProspectReservEntryFromItemEntryRelationAndSourceData@10(VAR ItemEntryRelation@1001 : Record 6507;SourceSubtype@1002 : Option;SourceID@1003 : Code[20];SourceRefNo@1004 : Integer);
     VAR
       TrackingSpecification@1000 : Record 336;
-      ReservEntry@1006 : Record 337;
       QtyBase@1005 : Decimal;
     BEGIN
       IF NOT ItemEntryRelation.FINDSET THEN
@@ -2896,21 +2949,8 @@
       REPEAT
         TrackingSpecification.GET(ItemEntryRelation."Item Entry No.");
         QtyBase := TrackingSpecification."Quantity (Base)" - TrackingSpecification."Quantity Invoiced (Base)";
-        IF QtyBase <> 0 THEN
-          WITH ReservEntry DO BEGIN
-            INIT;
-            TRANSFERFIELDS(TrackingSpecification);
-            "Source Subtype" := SourceSubtype;
-            "Source ID" := SourceID;
-            "Source Ref. No." := SourceRefNo;
-            "Reservation Status" := "Reservation Status"::Prospect;
-            "Quantity Invoiced (Base)" := 0;
-            VALIDATE("Quantity (Base)",QtyBase);
-            Positive := ("Quantity (Base)" > 0);
-            "Entry No." := 0;
-            "Item Tracking" := ItemTrackingOption("Lot No.","Serial No.");
-            INSERT;
-          END;
+        InsertReservEntryFromTrackingSpec(
+          TrackingSpecification,SourceSubtype,SourceID,SourceRefNo,QtyBase);
       UNTIL ItemEntryRelation.NEXT = 0;
     END;
 
@@ -3014,6 +3054,29 @@
       END;
     END;
 
+    LOCAL PROCEDURE InsertReservEntryFromTrackingSpec@18(TrackingSpecification@1000 : Record 336;SourceSubtype@1005 : Option;SourceID@1004 : Code[20];SourceRefNo@1003 : Integer;QtyBase@1001 : Decimal);
+    VAR
+      ReservEntry@1002 : Record 337;
+    BEGIN
+      IF QtyBase = 0 THEN
+        EXIT;
+
+      WITH ReservEntry DO BEGIN
+        INIT;
+        TRANSFERFIELDS(TrackingSpecification);
+        "Source Subtype" := SourceSubtype;
+        "Source ID" := SourceID;
+        "Source Ref. No." := SourceRefNo;
+        "Reservation Status" := "Reservation Status"::Prospect;
+        "Quantity Invoiced (Base)" := 0;
+        VALIDATE("Quantity (Base)",QtyBase);
+        Positive := ("Quantity (Base)" > 0);
+        "Entry No." := 0;
+        "Item Tracking" := ItemTrackingOption("Lot No.","Serial No.");
+        INSERT;
+      END;
+    END;
+
     PROCEDURE DeleteInvoiceSpecFromHeader@17(SourceType@1001 : Integer;SourceSubtype@1002 : Option;SourceID@1003 : Code[20]);
     VAR
       TrackingSpecification@1000 : Record 336;
@@ -3037,6 +3100,11 @@
       TrackingSpecification.SETRANGE("Source Prod. Order Line",0);
       TrackingSpecification.SETRANGE("Source Ref. No.",SourceRefNo);
       TrackingSpecification.DELETEALL;
+    END;
+
+    LOCAL PROCEDURE IsReservedFromTransferShipment@39(ReservEntry@1000 : Record 337) : Boolean;
+    BEGIN
+      EXIT((ReservEntry."Source Type" = DATABASE::"Transfer Line") AND (ReservEntry."Source Subtype" = 0));
     END;
 
     BEGIN

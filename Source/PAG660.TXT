@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=23.01.17;
+    Date=04.08.17;
     Time=12:00:00;
-    Version List=NAVW110.00.00.15052;
+    Version List=NAVW110.00.00.17972;
   }
   PROPERTIES
   {
@@ -17,6 +17,10 @@
     DelayedInsert=Yes;
     DataCaptionFields=Record ID to Approve;
     PageType=List;
+    OnInsertRecord=BEGIN
+                     "Workflow Step Instance ID" := WorkflowStepInstanceID;
+                   END;
+
   }
   CONTROLS
   {
@@ -53,6 +57,13 @@
   }
   CODE
   {
+    VAR
+      WorkflowStepInstanceID@1000 : GUID;
+
+    PROCEDURE SetWorkflowStepInstanceID@1(NewWorkflowStepInstanceID@1000 : GUID);
+    BEGIN
+      WorkflowStepInstanceID := NewWorkflowStepInstanceID;
+    END;
 
     BEGIN
     END.

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=23.10.15;
+    Date=30.06.17;
     Time=12:00:00;
-    Version List=NAVW17.00,OPP9.00;
+    Version List=NAVW110.00.00.17501;
   }
   PROPERTIES
   {
@@ -19,9 +19,12 @@
       CustEntryApplID@1000 : Code[50];
 
     PROCEDURE SetApplId@1(VAR CustLedgEntry@1000 : Record 21;ApplyingCustLedgEntry@1003 : Record 21;AppliesToID@1001 : Code[50]);
+    VAR
+      TempCustLedgEntry@1002 : TEMPORARY Record 21;
+      CustLedgEntryToUpdate@1004 : Record 21;
     BEGIN
       CustLedgEntry.LOCKTABLE;
-      IF CustLedgEntry.FIND('-') THEN BEGIN
+      IF CustLedgEntry.FINDSET THEN BEGIN
         // Make Applies-to ID
         IF CustLedgEntry."Applies-to ID" <> '' THEN
           CustEntryApplID := ''
@@ -33,75 +36,38 @@
               CustEntryApplID := '***';
           END;
         END;
-
-        // Set Applies-to ID
         REPEAT
-          CustLedgEntry.TESTFIELD(Open,TRUE);
-          CustLedgEntry."Applies-to ID" := CustEntryApplID;
-          IF CustLedgEntry."Applies-to ID" = '' THEN BEGIN
-            CustLedgEntry."Accepted Pmt. Disc. Tolerance" := FALSE;
-            CustLedgEntry."Accepted Payment Tolerance" := 0;
+          TempCustLedgEntry := CustLedgEntry;
+          TempCustLedgEntry.INSERT;
+        UNTIL CustLedgEntry.NEXT = 0;
+      END;
+
+      IF TempCustLedgEntry.FINDSET THEN
+        REPEAT
+          CustLedgEntryToUpdate.COPY(TempCustLedgEntry);
+          CustLedgEntryToUpdate.TESTFIELD(Open,TRUE);
+          CustLedgEntryToUpdate."Applies-to ID" := CustEntryApplID;
+          IF CustLedgEntryToUpdate."Applies-to ID" = '' THEN BEGIN
+            CustLedgEntryToUpdate."Accepted Pmt. Disc. Tolerance" := FALSE;
+            CustLedgEntryToUpdate."Accepted Payment Tolerance" := 0;
           END;
-          // Set Amount to Apply
-          IF ((CustLedgEntry."Amount to Apply" <> 0) AND (CustEntryApplID = '')) OR
+          IF ((CustLedgEntryToUpdate."Amount to Apply" <> 0) AND (CustEntryApplID = '')) OR
              (CustEntryApplID = '')
           THEN
-            CustLedgEntry."Amount to Apply" := 0
+            CustLedgEntryToUpdate."Amount to Apply" := 0
           ELSE
-            IF CustLedgEntry."Amount to Apply" = 0 THEN BEGIN
-              CustLedgEntry.CALCFIELDS("Remaining Amount");
-              CustLedgEntry."Amount to Apply" := CustLedgEntry."Remaining Amount"
+            IF CustLedgEntryToUpdate."Amount to Apply" = 0 THEN BEGIN
+              CustLedgEntryToUpdate.CALCFIELDS("Remaining Amount");
+              CustLedgEntryToUpdate."Amount to Apply" := CustLedgEntryToUpdate."Remaining Amount"
             END;
 
-          IF CustLedgEntry."Entry No." = ApplyingCustLedgEntry."Entry No." THEN
-            CustLedgEntry."Applying Entry" := ApplyingCustLedgEntry."Applying Entry";
-          CustLedgEntry.MODIFY;
-        UNTIL CustLedgEntry.NEXT = 0;
-      END;
-    END;
-
-    PROCEDURE "++++OPplus++++"@5157803();
-    BEGIN
-    END;
-
-    PROCEDURE SetReopenID@5157802(VAR CustLedgEntry@1000 : Record 21;AppliesToID@1001 : Code[50]);
-    BEGIN
-      // gbedv EA -------------------------------------------------- BEGIN
-      CustLedgEntry.LOCKTABLE;
-      IF CustLedgEntry.FINDSET(TRUE) THEN BEGIN
-        // Make Reopen-to ID
-        IF CustLedgEntry."Reopen-to ID" <> '' THEN
-          CustEntryApplID := ''
-        ELSE BEGIN
-          CustEntryApplID := AppliesToID;
-          IF CustEntryApplID = '' THEN BEGIN
-            CustEntryApplID := USERID;
-            IF CustEntryApplID = '' THEN
-              CustEntryApplID := '***';
-          END;
-        END;
-
-        // Set Reopen-to ID
-        REPEAT
-          CustLedgEntry.TESTFIELD(Open,FALSE);
-          CustLedgEntry."Reopen-to ID" := CustEntryApplID;
-          CustLedgEntry.MODIFY;
-        UNTIL CustLedgEntry.NEXT = 0;
-      END;
-      // gbedv EA -------------------------------------------------- END
+          IF CustLedgEntryToUpdate."Entry No." = ApplyingCustLedgEntry."Entry No." THEN
+            CustLedgEntryToUpdate."Applying Entry" := ApplyingCustLedgEntry."Applying Entry";
+          CustLedgEntryToUpdate.MODIFY;
+        UNTIL TempCustLedgEntry.NEXT = 0;
     END;
 
     BEGIN
-    {
-      -----------------------------------------------------
-      (c) gbedv, OPplus, All rights reserved
-
-      No.  Date       changed
-      -----------------------------------------------------
-      EA   29.04.10   Extended Application
-                      - New Function
-      -----------------------------------------------------
-    }
     END.
   }
 }

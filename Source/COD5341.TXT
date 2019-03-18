@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=28.04.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW110.00.00.16585;
   }
   PROPERTIES
   {
@@ -43,8 +43,6 @@
     PROCEDURE OnBeforeTransferRecordFields@54(SourceRecordRef@1001 : RecordRef;VAR DestinationRecordRef@1002 : RecordRef);
     BEGIN
       CASE GetSourceDestCode(SourceRecordRef,DestinationRecordRef) OF
-        'Sales Price-CRM Productpricelevel':
-          UpdateCRMProductPricelevelBeforeTransferRecordFields(SourceRecordRef,DestinationRecordRef);
         'Sales Invoice Header-CRM Invoice':
           CheckItemOrResourceIsNotBlocked(SourceRecordRef);
       END;
@@ -60,13 +58,11 @@
         NewValue := OptionValue;
         IsValueFound := TRUE;
         NeedsConversion := TRUE;
-        EXIT;
-      END;
-
-      IF AreFieldsRelatedToMappedTables(SourceFieldRef,DestinationFieldRef,IntegrationTableMapping) THEN BEGIN
-        IsValueFound := FindNewValueForCoupledRecordPK(IntegrationTableMapping,SourceFieldRef,DestinationFieldRef,NewValue);
-        NeedsConversion := FALSE;
-      END;
+      END ELSE
+        IF AreFieldsRelatedToMappedTables(SourceFieldRef,DestinationFieldRef,IntegrationTableMapping) THEN BEGIN
+          IsValueFound := FindNewValueForCoupledRecordPK(IntegrationTableMapping,SourceFieldRef,DestinationFieldRef,NewValue);
+          NeedsConversion := FALSE;
+        END;
     END;
 
     [EventSubscriber(Codeunit,5345,OnAfterTransferRecordFields)]
@@ -83,6 +79,9 @@
         'Customer-CRM Account':
           AdditionalFieldsWereModified :=
             UpdateCRMAccountOwnerID(SourceRecordRef,DestinationRecordRef);
+        'Sales Price-CRM Productpricelevel':
+          AdditionalFieldsWereModified :=
+            UpdateCRMProductPricelevelAfterTransferRecordFields(SourceRecordRef,DestinationRecordRef);
         'Contact-CRM Contact':
           AdditionalFieldsWereModified :=
             UpdateCRMContactOwnerID(SourceRecordRef,DestinationRecordRef);
@@ -137,7 +136,7 @@
     BEGIN
       CASE GetSourceDestCode(SourceRecordRef,DestinationRecordRef) OF
         'Customer Price Group-CRM Pricelevel':
-          ResetCRMProductpricelevelFromCRMPricelevel(SourceRecordRef,DestinationRecordRef);
+          ResetCRMProductpricelevelFromCRMPricelevel(SourceRecordRef);
         'Item-CRM Product',
         'Resource-CRM Product':
           UpdateCRMProductAfterInsertRecord(DestinationRecordRef);
@@ -162,11 +161,20 @@
     BEGIN
       CASE GetSourceDestCode(SourceRecordRef,DestinationRecordRef) OF
         'Customer Price Group-CRM Pricelevel':
-          ResetCRMProductpricelevelFromCRMPricelevel(SourceRecordRef,DestinationRecordRef);
+          ResetCRMProductpricelevelFromCRMPricelevel(SourceRecordRef);
       END;
 
       IF DestinationRecordRef.NUMBER = DATABASE::Customer THEN
         CRMSynchHelper.UpdateContactOnModifyCustomer(DestinationRecordRef);
+    END;
+
+    [EventSubscriber(Codeunit,5345,OnAfterUnchangedRecordHandled)]
+    PROCEDURE OnAfterUnchangedRecordHandled@62(IntegrationTableMapping@1000 : Record 5335;SourceRecordRef@1001 : RecordRef;DestinationRecordRef@1002 : RecordRef);
+    BEGIN
+      CASE GetSourceDestCode(SourceRecordRef,DestinationRecordRef) OF
+        'Customer Price Group-CRM Pricelevel':
+          ResetCRMProductpricelevelFromCRMPricelevel(SourceRecordRef);
+      END;
     END;
 
     [EventSubscriber(Codeunit,5340,OnQueryPostFilterIgnoreRecord)]
@@ -189,6 +197,9 @@
         'Currency-CRM Transactioncurrency':
           DestinationFound := CRMTransactionCurrencyFindUncoupledDestinationRecord(SourceRecordRef,DestinationRecordRef);
       END;
+
+      IF SourceRecordRef.NUMBER = DATABASE::"Sales Price" THEN
+        DestinationFound := CRMPriceListLineFindUncoupledDestinationRecord(SourceRecordRef,DestinationRecordRef);
     END;
 
     LOCAL PROCEDURE GetSourceDestCode@38(SourceRecordRef@1001 : RecordRef;DestinationRecordRef@1000 : RecordRef) : Text;
@@ -463,20 +474,14 @@
       CRMPricelevel.TESTFIELD(TransactionCurrencyId,CRMTransactioncurrency.TransactionCurrencyId);
     END;
 
-    LOCAL PROCEDURE ResetCRMProductpricelevelFromCRMPricelevel@39(SourceRecordRef@1002 : RecordRef;VAR DestinationRecordRef@1003 : RecordRef);
+    LOCAL PROCEDURE ResetCRMProductpricelevelFromCRMPricelevel@39(SourceRecordRef@1002 : RecordRef);
     VAR
-      CRMPricelevel@1013 : Record 5346;
-      CRMProductpricelevel@1007 : Record 5347;
       CustomerPriceGroup@1005 : Record 6;
       SalesPrice@1016 : Record 7002;
       CRMIntegrationTableSynch@1017 : Codeunit 5340;
       SalesPriceRecordRef@1006 : RecordRef;
     BEGIN
       SourceRecordRef.SETTABLE(CustomerPriceGroup);
-      DestinationRecordRef.SETTABLE(CRMPricelevel);
-
-      CRMProductpricelevel.SETRANGE(PriceLevelId,CRMPricelevel.PriceLevelId);
-      CRMProductpricelevel.DELETEALL;
 
       SalesPrice.SETRANGE("Sales Type",SalesPrice."Sales Type"::"Customer Price Group");
       SalesPrice.SETRANGE("Sales Code",CustomerPriceGroup.Code);
@@ -486,26 +491,23 @@
       END;
     END;
 
-    LOCAL PROCEDURE UpdateCRMProductPricelevelBeforeTransferRecordFields@23(SourceRecordRef@1002 : RecordRef;VAR DestinationRecordRef@1003 : RecordRef);
+    LOCAL PROCEDURE UpdateCRMProductPricelevelAfterTransferRecordFields@23(SourceRecordRef@1002 : RecordRef;VAR DestinationRecordRef@1003 : RecordRef) UoMHasBeenChanged : Boolean;
     VAR
       CRMProductpricelevel@1000 : Record 5347;
-      CustomerPriceGroup@1005 : Record 6;
       SalesPrice@1006 : Record 7002;
-      CRMIntegrationRecord@1007 : Record 5331;
-      CRMPriceLevelId@1004 : GUID;
+      CRMUom@1001 : Record 5361;
     BEGIN
-      SourceRecordRef.SETTABLE(SalesPrice);
       DestinationRecordRef.SETTABLE(CRMProductpricelevel);
-
-      // Get the NAV Customer Price Group and CRM Pricelevel
-      CustomerPriceGroup.GET(SalesPrice."Sales Code");
-      IF NOT CRMIntegrationRecord.FindIDFromRecordID(CustomerPriceGroup.RECORDID,CRMPriceLevelId) THEN
+      IF ISNULLGUID(CRMProductpricelevel.PriceLevelId) THEN
         ERROR(NoCoupledPricelevelErr);
 
-      // Initialize the CRM Product Pricelevels
-      InitializeCRMProductPricelevelFromCRMPricelevel(CRMProductpricelevel,CRMPriceLevelId);
-      InitializeCRMProductPricelevelFromSalesPrice(CRMProductpricelevel,SalesPrice);
-
+      SourceRecordRef.SETTABLE(SalesPrice);
+      FindCRMUoMIdForSalesPrice(SalesPrice,CRMUom);
+      IF CRMProductpricelevel.UoMId <> CRMUom.UoMId THEN BEGIN
+        CRMProductpricelevel.UoMId := CRMUom.UoMId;
+        CRMProductpricelevel.UoMScheduleId := CRMUom.UoMScheduleId;
+        UoMHasBeenChanged := TRUE;
+      END;
       DestinationRecordRef.GETTABLE(CRMProductpricelevel);
     END;
 
@@ -676,6 +678,30 @@
       // A match between the selected NAV currency and a CRM currency was found
       IF CRMTransactioncurrency.FINDFIRST THEN
         DestinationFound := DestinationRecordRef.GET(CRMTransactioncurrency.RECORDID);
+    END;
+
+    LOCAL PROCEDURE CRMPriceListLineFindUncoupledDestinationRecord@41(SourceRecordRef@1001 : RecordRef;VAR DestinationRecordRef@1000 : RecordRef) DestinationFound : Boolean;
+    VAR
+      CRMIntegrationRecord@1006 : Record 5331;
+      CRMProductpricelevel@1002 : Record 5347;
+      CRMUom@1007 : Record 5361;
+      CustomerPriceGroup@1004 : Record 6;
+      Item@1009 : Record 27;
+      SalesPrice@1003 : Record 7002;
+    BEGIN
+      // Look for a line with the same combination of ProductId,UoMId
+      SourceRecordRef.SETTABLE(SalesPrice);
+      CustomerPriceGroup.GET(SalesPrice."Sales Code");
+      IF CRMIntegrationRecord.FindByRecordID(CustomerPriceGroup.RECORDID) THEN BEGIN
+        CRMProductpricelevel.SETRANGE(PriceLevelId,CRMIntegrationRecord."CRM ID");
+        FindCRMUoMIdForSalesPrice(SalesPrice,CRMUom);
+        CRMProductpricelevel.SETRANGE(UoMId,CRMUom.UoMId);
+        Item.GET(SalesPrice."Item No.");
+        CRMIntegrationRecord.FindByRecordID(Item.RECORDID);
+        CRMProductpricelevel.SETRANGE(ProductId,CRMIntegrationRecord."CRM ID");
+        DestinationFound := CRMProductpricelevel.FINDFIRST;
+        DestinationRecordRef.GETTABLE(CRMProductpricelevel);
+      END;
     END;
 
     LOCAL PROCEDURE UpdateCRMUoMScheduleAfterTransferRecordFields@3(SourceRecordRef@1003 : RecordRef;VAR DestinationRecordRef@1002 : RecordRef) AdditionalFieldsWereModified : Boolean;
@@ -850,27 +876,6 @@
         CRMInvoicedetail.ProductId := CRMProduct.ProductId;
         CRMInvoicedetail.UoMId := CRMProduct.DefaultUoMId;
       END;
-    END;
-
-    LOCAL PROCEDURE InitializeCRMProductPricelevelFromCRMPricelevel@41(VAR CRMProductpricelevel@1001 : Record 5347;CRMPricelevelId@1000 : GUID);
-    VAR
-      CRMPricelevel@1002 : Record 5346;
-    BEGIN
-      CRMPricelevel.GET(CRMPricelevelId);
-      CRMProductpricelevel.PriceLevelId := CRMPricelevel.PriceLevelId;
-      CRMProductpricelevel.TransactionCurrencyId := CRMPricelevel.TransactionCurrencyId;
-    END;
-
-    LOCAL PROCEDURE InitializeCRMProductPricelevelFromSalesPrice@40(VAR CRMProductpricelevel@1001 : Record 5347;SalesPrice@1000 : Record 7002);
-    VAR
-      CRMUom@1002 : Record 5361;
-    BEGIN
-      CRMProductpricelevel.ProductId := FindCRMProductIdForItem(SalesPrice."Item No.");
-      CRMProductpricelevel.ProductNumber := SalesPrice."Item No.";
-      CRMProductpricelevel.PricingMethodCode := CRMProductpricelevel.PricingMethodCode::CurrencyAmount;
-
-      FindCRMUoMIdForSalesPrice(SalesPrice,CRMUom);
-      CRMProductpricelevel.UoMId := CRMUom.UoMId;
     END;
 
     LOCAL PROCEDURE AreFieldsRelatedToMappedTables@37(SourceFieldRef@1001 : FieldRef;DestinationFieldRef@1000 : FieldRef;VAR IntegrationTableMapping@1007 : Record 5335) : Boolean;

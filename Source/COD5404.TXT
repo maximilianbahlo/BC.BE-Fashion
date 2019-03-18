@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=30.03.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW110.00.00.16177;
   }
   PROPERTIES
   {
@@ -20,6 +20,7 @@
       Item@1003 : Record 27;
       SKU@1004 : TEMPORARY Record 5700;
       CalChange@1000 : Record 7602;
+      LeadTimeCalcNegativeErr@1007 : TextConst 'DEU=Die Zeitspanne für die Beschaffung des Artikels darf nicht negativ sein.;ENU=The amount of time to replenish the item must not be negative.';
       GetPlanningParameters@1005 : Codeunit 99000855;
       CalendarMgmt@1006 : Codeunit 7600;
 
@@ -265,6 +266,12 @@
 
       EVALUATE(DateFormula,DateFormulaText);
       EXIT(CALCDATE(DateFormula,WORKDATE) = WORKDATE);
+    END;
+
+    PROCEDURE CheckLeadTimeIsNotNegative@8(LeadTimeDateFormula@1000 : DateFormula);
+    BEGIN
+      IF CALCDATE(LeadTimeDateFormula,WORKDATE) < WORKDATE THEN
+        ERROR(LeadTimeCalcNegativeErr);
     END;
 
     BEGIN

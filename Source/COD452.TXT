@@ -2,12 +2,13 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=04.08.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW110.00.00.17972;
   }
   PROPERTIES
   {
+    EventSubscriberInstance=Manual;
     OnRun=BEGIN
           END;
 
@@ -20,6 +21,7 @@
     PROCEDURE VANDocumentReport@5(HeaderDoc@1000 : Variant;TempDocumentSendingProfile@1002 : TEMPORARY Record 60);
     VAR
       ElectronicDocumentFormat@1003 : Record 61;
+      RecordExportBuffer@1008 : Record 62;
       DocExchServiceMgt@1005 : Codeunit 1410;
       RecordRef@1006 : RecordRef;
       SpecificRecordRef@1007 : RecordRef;
@@ -33,7 +35,14 @@
           SpecificRecordRef.SETRECFILTER;
           ElectronicDocumentFormat.SendElectronically(
             XMLPath,ClientFileName,SpecificRecordRef,TempDocumentSendingProfile."Electronic Format");
-          DocExchServiceMgt.SendDocument(SpecificRecordRef,XMLPath);
+          IF ElectronicDocumentFormat."Delivery Codeunit ID" = 0 THEN
+            DocExchServiceMgt.SendDocument(SpecificRecordRef,XMLPath)
+          ELSE BEGIN
+            RecordExportBuffer.RecordID := SpecificRecordRef.RECORDID;
+            RecordExportBuffer.ClientFileName := ClientFileName;
+            RecordExportBuffer.ServerFilePath := XMLPath;
+            CODEUNIT.RUN(ElectronicDocumentFormat."Delivery Codeunit ID",RecordExportBuffer);
+          END;
         UNTIL RecordRef.NEXT = 0;
     END;
 
@@ -255,6 +264,12 @@
         FileManagement.AddFileToZipArchive(ServerFilePath,ClientFileName);
         ClientZipFileName := COPYSTR(FileManagement.GetFileNameWithoutExtension(ClientFileName) + '.zip',1,250);
       END;
+    END;
+
+    [EventSubscriber(Report,1304,OnBeforeArchiving)]
+    LOCAL PROCEDURE SetCancelOnBeforeArchiving@8(VAR CancelArchiving@1000 : Boolean);
+    BEGIN
+      CancelArchiving := TRUE;
     END;
 
     BEGIN

@@ -2,12 +2,13 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=28.04.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW110.00.00.16585;
   }
   PROPERTIES
   {
+    Permissions=TableData 1261=rimd;
     CaptionML=[DEU=Dynamics CRM-Verbindungseinrichtung;
                ENU=Dynamics CRM Connection Setup];
     SourceTable=Table5330;
@@ -374,6 +375,7 @@
       NextActionEnabled := TRUE;
 
       CredentialsStepVisible := TRUE;
+      "Authentication Type" := "Authentication Type"::Office365;
     END;
 
     LOCAL PROCEDURE ShowFinishStep@54();
@@ -396,15 +398,16 @@
 
     LOCAL PROCEDURE FinalizeSetup@1();
     VAR
+      CRMConnectionSetup@1002 : Record 5330;
       CRMIntegrationManagement@1000 : Codeunit 5330;
     BEGIN
       IF PublishItemAvailabilityService THEN
         CRMIntegrationManagement.SetupItemAvailabilityService;
       IF ImportSolution THEN
         CRMIntegrationManagement.ImportCRMSolution("Server Address","User Name",AdminEmail,AdminPassword);
-      UpdateFromWizard(Rec,Password);
+      CRMConnectionSetup.UpdateFromWizard(Rec,Password);
       IF EnableCRMConnection THEN
-        EnableCRMConnectionFromWizard;
+        CRMConnectionSetup.EnableCRMConnectionFromWizard;
     END;
 
     LOCAL PROCEDURE OnImportSolutionChange@3();

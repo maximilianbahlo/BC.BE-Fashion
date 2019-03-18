@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.02.17;
+    Date=28.05.17;
     Time=12:00:00;
-    Version List=NAVW110.00,FN10.03;
+    Version List=NAVW110.00.00.16996;
   }
   PROPERTIES
   {
@@ -17,8 +17,28 @@
     OnOpenPage=BEGIN
                  GetRecFilters;
                  SetRecFilters;
+                 IsLookupMode := CurrPage.LOOKUPMODE;
                END;
 
+    ActionList=ACTIONS
+    {
+      { 3       ;    ;ActionContainer;
+                      ActionContainerType=ActionItems }
+      { 5       ;1   ;Action    ;
+                      Name=CopyPrices;
+                      CaptionML=[DEU=Preise kopieren;
+                                 ENU=Copy Prices];
+                      ToolTipML=[DEU=Wählen Sie Preise aus, und klicken Sie auf "OK", um diese zur Kreditorennr. zu kopieren.;
+                                 ENU=Select prices and press OK to copy them to Vendor No.];
+                      ApplicationArea=#Basic,#Suite;
+                      Visible=NOT IsLookupMode;
+                      Image=Copy;
+                      OnAction=BEGIN
+                                 CopyPrices;
+                                 CurrPage.UPDATE;
+                               END;
+                                }
+    }
   }
   CONTROLS
   {
@@ -118,7 +138,8 @@
     { 6   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Währungscode des Einkaufspreises an.;
                            ENU=Specifies the currency code of the purchase price.];
-                SourceExpr="Currency Code" }
+                SourceExpr="Currency Code";
+                Visible=FALSE }
 
     { 16  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Einheitencode an, für den der Einkaufspreis gilt.;
@@ -150,18 +171,6 @@
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr="Ending Date" }
 
-    { 5079200;2;Field     ;
-                SourceExpr="Colour Code" }
-
-    { 5079204;2;Field     ;
-                SourceExpr="Colour Desription" }
-
-    { 5079202;2;Field     ;
-                SourceExpr="Size Run" }
-
-    { 5079203;2;Field     ;
-                SourceExpr=Size }
-
     { 1900000007;0;Container;
                 ContainerType=FactBoxArea }
 
@@ -184,6 +193,8 @@
       ItemNoFilter@1001 : Text;
       StartingDateFilter@1002 : Text[30];
       NoDataWithinFilterErr@1004 : TextConst '@@@=%1: Field(Code), %2: GetFilter(Code);DEU=Kein %1 in Filter %2.;ENU=There is no %1 within the filter %2.';
+      IsLookupMode@1005 : Boolean;
+      MultipleVendorsSelectedErr@1006 : TextConst 'DEU=Diese Einkaufspreise werden von mehreren Kreditoren verwendet. Um die Preise kopieren zu können, darf das Feld "Kreditorennr. Filter" nur einen Kreditor enthalten.;ENU=More than one vendor uses these purchase prices. To copy prices, the Vendor No. Filter field must contain one vendor only.';
 
     LOCAL PROCEDURE GetRecFilters@2();
     BEGIN
@@ -273,14 +284,34 @@
         ERROR(NoDataWithinFilterErr,FilterRecordRef.CAPTION,FilterTxt);
     END;
 
+    LOCAL PROCEDURE CopyPrices@6();
+    VAR
+      Vendor@1001 : Record 23;
+      PurchasePrice@1004 : Record 7012;
+      SelectedPurchasePrice@1005 : Record 7012;
+      PurchasePrices@1002 : Page 7012;
+      CopyToVendorNo@1003 : Code[20];
     BEGIN
-    {
-      Fashion
+      Vendor.SETFILTER("No.",VendNoFilter);
+      IF Vendor.COUNT <> 1 THEN
+        ERROR(MultipleVendorsSelectedErr);
+      CopyToVendorNo := COPYSTR(VendNoFilter,1,MAXSTRLEN(CopyToVendorNo));
 
-      BEDAV USC 01.06.16 - ItemVariant_GT ausgebaut
-                         - Feld "Colour Description" eingebaut
-      BEDAV USC 28.12.16 - "Currency Code" Visibile auf <TRUE> geändert
-    }
+      PurchasePrice.SETFILTER("Vendor No.",'<>%1',VendNoFilter);
+      PurchasePrices.LOOKUPMODE(TRUE);
+      PurchasePrices.SETTABLEVIEW(PurchasePrice);
+      IF PurchasePrices.RUNMODAL = ACTION::LookupOK THEN BEGIN
+        PurchasePrices.GetSelectionFilter(SelectedPurchasePrice);
+        CopyPurchPriceToVendorsPurchPrice(SelectedPurchasePrice,CopyToVendorNo);
+      END;
+    END;
+
+    PROCEDURE GetSelectionFilter@5(VAR PurchasePrice@1001 : Record 7012);
+    BEGIN
+      CurrPage.SETSELECTIONFILTER(PurchasePrice);
+    END;
+
+    BEGIN
     END.
   }
 }

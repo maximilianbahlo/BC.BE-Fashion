@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=30.06.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW110.00.00.17501;
   }
   PROPERTIES
   {
@@ -97,6 +97,7 @@
                                                                 CompanyInformation@1001 : Record 79;
                                                                 PermissionManager@1000 : Codeunit 9002;
                                                                 OCRServiceMgt@1002 : Codeunit 1294;
+                                                                OCRMasterDataMgt@1003 : Codeunit 883;
                                                               BEGIN
                                                                 IF Enabled THEN BEGIN
                                                                   OCRServiceMgt.SetupConnection(Rec);
@@ -111,6 +112,8 @@
                                                                   MODIFY;
                                                                   TESTFIELD("Default OCR Doc. Template");
                                                                   IF NOT PermissionManager.SoftwareAsAService THEN BEGIN
+                                                                    IF "Master Data Sync Enabled" THEN
+                                                                      OCRMasterDataMgt.UpdateIntegrationRecords(TRUE);
                                                                     ScheduleJobQueueEntries;
                                                                     IF CONFIRM(JobQEntriesCreatedQst) THEN
                                                                       ShowJobQueueEntry;
@@ -121,6 +124,22 @@
 
                                                    CaptionML=[DEU=Aktiviert;
                                                               ENU=Enabled] }
+    { 14  ;   ;Master Data Sync Enabled;Boolean   ;OnValidate=VAR
+                                                                PermissionManager@1000 : Codeunit 9002;
+                                                                OCRMasterDataMgt@1001 : Codeunit 883;
+                                                              BEGIN
+                                                                IF "Master Data Sync Enabled" AND Enabled AND (NOT PermissionManager.SoftwareAsAService) THEN BEGIN
+                                                                  MODIFY;
+                                                                  OCRMasterDataMgt.UpdateIntegrationRecords(TRUE);
+                                                                  ScheduleJobQueueSync;
+                                                                END ELSE
+                                                                  CancelJobQueueSync;
+                                                              END;
+
+                                                   CaptionML=[DEU=Sync. der Masterdaten aktiviert;
+                                                              ENU=Master Data Sync Enabled] }
+    { 15  ;   ;Master Data Last Sync;DateTime     ;CaptionML=[DEU=Letzte Sync. der Masterdaten;
+                                                              ENU=Master Data Last Sync] }
   }
   KEYS
   {
@@ -193,6 +212,7 @@
     BEGIN
       ScheduleJobQueueReceive;
       ScheduleJobQueueSend;
+      ScheduleJobQueueSync;
     END;
 
     PROCEDURE ScheduleJobQueueSend@13();
@@ -215,10 +235,18 @@
         CODEUNIT::"OCR - Receive from Service",DummyRecId);
     END;
 
+    PROCEDURE ScheduleJobQueueSync@6();
+    VAR
+      OCRSyncMasterData@1001 : Codeunit 882;
+    BEGIN
+      OCRSyncMasterData.ScheduleJob;
+    END;
+
     LOCAL PROCEDURE CancelJobQueueEntries@11();
     BEGIN
       CancelJobQueueReceive;
       CancelJobQueueSend;
+      CancelJobQueueSync;
     END;
 
     LOCAL PROCEDURE CancelJobQueueEntry@16(ObjType@1001 : Option;ObjID@1002 : Integer);
@@ -245,14 +273,22 @@
         CODEUNIT::"OCR - Receive from Service");
     END;
 
+    PROCEDURE CancelJobQueueSync@15();
+    VAR
+      OCRSyncMasterData@1000 : Codeunit 882;
+    BEGIN
+      OCRSyncMasterData.CancelJob;
+    END;
+
     PROCEDURE ShowJobQueueEntry@8();
     VAR
       JobQueueEntry@1000 : Record 472;
     BEGIN
       JobQueueEntry.SETRANGE("Object Type to Run",JobQueueEntry."Object Type to Run"::Codeunit);
-      JobQueueEntry.SETFILTER("Object ID to Run",'%1|%2',
+      JobQueueEntry.SETFILTER("Object ID to Run",'%1|%2|%3',
         CODEUNIT::"OCR - Send to Service",
-        CODEUNIT::"OCR - Receive from Service");
+        CODEUNIT::"OCR - Receive from Service",
+        CODEUNIT::"OCR - Sync Master Data");
       IF JobQueueEntry.FINDFIRST THEN
         PAGE.RUN(PAGE::"Job Queue Entries",JobQueueEntry);
     END;

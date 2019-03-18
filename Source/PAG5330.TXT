@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=28.05.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW110.00.00.16996;
   }
   PROPERTIES
   {
@@ -17,11 +17,14 @@
     PromotedActionCategoriesML=[DEU=Neu,Verbindung,Zuordnung,Synchronisierung,Verschlüsselung;
                                 ENU=New,Connection,Mapping,Synchronization,Encryption];
     ShowFilter=No;
-    OnInit=BEGIN
+    OnInit=VAR
+             PermissionManager@1000 : Codeunit 9002;
+           BEGIN
              CODEUNIT.RUN(CODEUNIT::"Check App. Area Only Basic");
              AssistedSetupAvailable :=
                AssistedSetup.GET(PAGE::"CRM Connection Setup Wizard") AND
                AssistedSetup.Visible;
+             SoftwareAsAService := PermissionManager.SoftwareAsAService;
            END;
 
     OnOpenPage=BEGIN
@@ -252,7 +255,7 @@
                 OnValidate=BEGIN
                              IF (CRMPassword <> '') AND (NOT ENCRYPTIONENABLED) THEN
                                IF CONFIRM(EncryptionIsNotActivatedQst) THEN
-                                 PAGE.RUN(PAGE::"Data Encryption Management");
+                                 PAGE.RUNMODAL(PAGE::"Data Encryption Management");
                              SetPassword(CRMPassword);
                            END;
                             }
@@ -395,27 +398,12 @@
                              }
 
     { 21  ;2   ;Field     ;
-                DrillDown=Yes;
                 CaptionML=[DEU=Verkaufsauftragsintegration aktiviert;
                            ENU=Sales Order Integration Enabled];
                 ToolTipML=[DEU=Gibt an, dass Dynamics CRM-Benutzer Aufträge senden können, die dann in Dynamics NAV angezeigt und importiert werden können.;
                            ENU=Specifies that it is possible for Dynamics CRM users to submit sales orders that can then be viewed and imported in Dynamics NAV.];
                 ApplicationArea=#Suite;
-                SourceExpr="Is S.Order Integration Enabled";
-                Editable=FALSE;
-                StyleExpr=SalesOrderIntegrationStyleExpr;
-                OnDrillDown=BEGIN
-                              IF NOT "Is S.Order Integration Enabled" THEN
-                                IF CONFIRM(STRSUBSTNO(SetCRMSOPEnableQst,PRODUCTNAME.SHORT)) THEN
-                                  SetCRMSOPEnabled;
-
-                              RefreshDataFromCRM;
-                              SalesOrderIntegrationStyleExpr := GetStyleExpr("Is S.Order Integration Enabled");
-
-                              IF "Is S.Order Integration Enabled" THEN
-                                MESSAGE(SetCRMSOPEnableConfirmMsg);
-                            END;
-                             }
+                SourceExpr="Is S.Order Integration Enabled" }
 
     { 26  ;1   ;Group     ;
                 Name=AdvancedSettings;
@@ -455,6 +443,39 @@
     { 30  ;2   ;Field     ;
                 ApplicationArea=#Suite }
 
+    { 36  ;1   ;Group     ;
+                Name=AuthTypeDetails;
+                CaptionML=[DEU=Authentifizierungstypdetails;
+                           ENU=Authentication Type Details];
+                GroupType=Group }
+
+    { 37  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Authentifizierungstyp an, der für die Authentifizierung mit Dynamics CRM verwendet wird.;
+                           ENU=Specifies the authentication type that will be used to authenticate with Dynamics CRM];
+                ApplicationArea=#Suite;
+                SourceExpr="Authentication Type";
+                Visible=NOT SoftwareAsAService;
+                Editable=NOT "Is Enabled";
+                OnValidate=BEGIN
+                             SetIsConnectionStringEditable
+                           END;
+                            }
+
+    { 39  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Domänennamen der Dynamics CRM-Bereitstellung an.;
+                           ENU=Specifies the domain name of your Dynamics CRM deployment.];
+                ApplicationArea=#Suite;
+                SourceExpr=Domain;
+                Visible=NOT SoftwareAsAService }
+
+    { 38  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Verbindungszeichenfolge an, die für die Verbindung mit Dynamics CRM verwendet wird.;
+                           ENU=Specifies the connection string that will be used to connect to Dynamics CRM];
+                ApplicationArea=#Suite;
+                SourceExpr="Connection String";
+                Visible=NOT SoftwareAsAService;
+                Editable=IsConnectionStringEditable }
+
   }
   CODE
   {
@@ -467,8 +488,6 @@
       EncryptionIsNotActivatedQst@1016 : TextConst 'DEU=Die Datenverschlüsselung ist derzeit nicht aktiviert. Das Verschlüsseln der Daten wird empfohlen. \Möchten Sie das Fenster "Datenverschlüsselungsverwaltung" öffnen?;ENU=Data encryption is currently not enabled. We recommend that you encrypt data. \Do you want to open the Data Encryption Management window?';
       WebClientUrlResetMsg@1014 : TextConst '@@@=%1 - product name;DEU=Die URL des %1-Webclients wurde auf den Standardwert zurückgesetzt.;ENU=The %1 Web Client URL has been reset to the default value.';
       SyncNowSuccessMsg@1018 : TextConst '@@@="%1 = Page 5338 Caption";DEU=Das Synchronisieren der bearbeiteten Datensätze ist abgeschlossen.\Details finden Sie im Fenster %1.;ENU=Synchronize Modified Records completed.\See the %1 window for details.';
-      SetCRMSOPEnableQst@1020 : TextConst '@@@=%1 - product name;DEU=Durch Aktivieren der Verkaufsauftragsintegration können Sie %1-Verkaufsaufträge in Dynamics CRM erstellen.\\Zum Aktivieren dieser Einstellung müssen Sie Dynamics CRM-Administratoranmeldeinformationen angeben (Benutzername und Kennwort).\\Möchten Sie fortfahren?;ENU=Enabling Sales Order Integration will allow you to create %1 Sales Orders from Dynamics CRM.\\To enable this setting, you must provide Dynamics CRM administrator credentials (user name and password).\\Do you want to continue?';
-      SetCRMSOPEnableConfirmMsg@1021 : TextConst 'DEU=Die Dynamics CRM-Verkaufsauftragsintegration ist aktiviert.;ENU=Dynamics CRM Sales Order Integration is enabled.';
       StartInitialSynchQst@1024 : TextConst '@@@=%1 - product name;DEU=Dadurch werden Datensätze in allen Integrationstabellenzuordnungen einschließlich nicht gekoppelter Datensätze synchronisiert.\\Vor der Ausführung der vollständigen Synchronisierung müssen alle %1-Verkäufer mit Dynamics CRM-Benutzern gekoppelt werden.\\Zum Verhindern der Datenduplizierung wird ebenso empfohlen, andere vorhandene Datensätze im Voraus zu koppeln und zu synchronisieren.\\Möchten Sie fortfahren?;ENU=This will synchronize records in all Integration Table Mappings including uncoupled records.\\Before running full synchronization, you should couple all %1 Salespeople to Dynamics CRM Users.\\To prevent data duplication, it is also recommended to couple and synchronize other existing records in advance.\\Do you want to continue?';
       UnfavorableCRMVersionMsg@1033 : TextConst '@@@=%1 - product name;DEU=Diese Version von Dynamics CRM funktioniert möglicherweise nicht ordnungsgemäß mit %1. Wir empfehlen ein Upgrade auf eine unterstützte Version.;ENU=This version of Dynamics CRM might not work correctly with %1. We recommend you upgrade to a supported version.';
       FavorableCRMVersionMsg@1034 : TextConst 'DEU=Die Version von Dynamics CRM ist gültig.;ENU=The version of Dynamics CRM is valid.';
@@ -487,17 +506,19 @@
       ScheduledSynchJobsRunningStyleExpr@1011 : Text;
       CRMSolutionInstalledStyleExpr@1012 : Text;
       CRMVersionStyleExpr@1013 : Text;
-      SalesOrderIntegrationStyleExpr@1017 : Text;
       UserMappedToCRMUserStyleExpr@1019 : Text;
       ActiveJobs@1007 : Integer;
       TotalJobs@1004 : Integer;
       IsEditable@1008 : Boolean;
       IsWebCliResetEnabled@1009 : Boolean;
       AssistedSetupAvailable@1058 : Boolean;
+      SoftwareAsAService@1015 : Boolean;
+      IsConnectionStringEditable@1022 : Boolean;
 
     LOCAL PROCEDURE RefreshData@19();
     BEGIN
       UpdateIsEnabledState;
+      SetIsConnectionStringEditable;
       RefreshDataFromCRM;
       RefreshSynchJobsData;
       UpdateEnableFlags;
@@ -515,8 +536,14 @@
     BEGIN
       CRMSolutionInstalledStyleExpr := GetStyleExpr("Is CRM Solution Installed");
       CRMVersionStyleExpr := GetStyleExpr(IsVersionValid);
-      SalesOrderIntegrationStyleExpr := GetStyleExpr("Is S.Order Integration Enabled");
       UserMappedToCRMUserStyleExpr := GetStyleExpr("Is User Mapped To CRM User");
+    END;
+
+    LOCAL PROCEDURE SetIsConnectionStringEditable@4();
+    BEGIN
+      IsConnectionStringEditable :=
+        NOT "Is Enabled" AND
+        ("Authentication Type" IN ["Authentication Type"::IFD,"Authentication Type"::OAuth]);
     END;
 
     LOCAL PROCEDURE GetRunningJobsStyleExpr@1() StyleExpr : Text;

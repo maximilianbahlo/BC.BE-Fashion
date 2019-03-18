@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=24.08.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW110.00.00.18197;
   }
   PROPERTIES
   {
@@ -35,17 +35,11 @@
                    END;
 
                    LogInteractionEnable := TRUE;
-                   OutputGenerated := FALSE;
                  END;
 
     OnPreReport=BEGIN
                   InitRequestPageDataInternal;
                 END;
-
-    OnPostReport=BEGIN
-                   IF NOT OutputGenerated THEN
-                     ERROR(NoOutputErr);
-                 END;
 
     DefaultLayout=Word;
   }
@@ -99,9 +93,6 @@
                                   END;
                                   IF NOT PrintLine THEN
                                     CurrReport.SKIP;
-
-                                  // If we have any line that's flagged for printing, set output flag
-                                  OutputGenerated := TRUE;
 
                                   FormatAddr.Customer(CustAddr,Customer);
                                   CurrReport.PAGENO := 1;
@@ -636,6 +627,9 @@
                                 BEGIN
                                   IF ("Posting Date" > EndDate) AND ("Due Date" >= EndDate) THEN
                                     CurrReport.SKIP;
+                                  IF DateChoice = DateChoice::"Due Date" THEN
+                                    IF "Due Date" >= EndDate THEN
+                                      CurrReport.SKIP;
                                   CustLedgEntry := AgingCustLedgEntry;
                                   CustLedgEntry.SETRANGE("Date Filter",0D,EndDate);
                                   CustLedgEntry.CALCFIELDS("Remaining Amount");
@@ -643,10 +637,8 @@
                                   IF CustLedgEntry."Remaining Amount" = 0 THEN
                                     CurrReport.SKIP;
 
-                                  IF IncludeAgingBand AND ("Posting Date" <= EndDate) THEN
+                                  IF "Posting Date" <= EndDate THEN
                                     UpdateBuffer("Currency Code",GetDate("Posting Date","Due Date"),"Remaining Amount");
-                                  IF "Due Date" >= EndDate THEN
-                                    CurrReport.SKIP;
                                 END;
 
                DataItemLinkReference=Customer;
@@ -1052,11 +1044,9 @@
       PrintRemaining@1065 : Boolean;
       ShowPrintRemaining@1067 : Boolean INDATASET;
       CustBalance2@1066 : Decimal;
-      OutputGenerated@1068 : Boolean;
       GreetingLbl@1074 : TextConst 'DEU=Hallo;ENU=Hello';
       ClosingLbl@1073 : TextConst 'DEU=Mit freundlichen Grüßen;ENU=Sincerely';
       BodyLbl@1064 : TextConst 'DEU=Vielen Dank für Ihre Anfrage. Ihr Auszug ist an diese Nachricht angehängt.;ENU=Thank you for your business. Your statement is attached to this message.';
-      NoOutputErr@1072 : TextConst 'DEU=Für den Bericht wurden mit den angegebenen Datenfiltern keine Daten zurückgegeben.;ENU=No data was returned for the report using the specified data filters.';
 
     LOCAL PROCEDURE GetDate@3(PostingDate@1000 : Date;DueDate@1001 : Date) : Date;
     BEGIN
@@ -5408,7 +5398,7 @@ Cstr(Fields!CustBalanceCaption.Value)
         <Height>2.30732in</Height>
         <Style />
       </Body>
-      <Width>7.06245in</Width>
+      <Width>18cm</Width>
       <Page>
         <PageHeader>
           <Height>4.18764in</Height>
@@ -6477,10 +6467,9 @@ Cstr(Fields!CustBalanceCaption.Value)
               <Source>Database</Source>
               <Value>=Convert.ToBase64String(Fields!CompanyInfo1Picture.Value)</Value>
               <MIMEType>image/bmp</MIMEType>
-              <Sizing>Fit</Sizing>
-              <Left>0.00281in</Left>
-              <Height>40pt</Height>
-              <Width>5.72209cm</Width>
+              <Sizing>FitProportional</Sizing>
+              <Height>14mm</Height>
+              <Width>60mm</Width>
               <ZIndex>40</ZIndex>
               <Visibility>
                 <Hidden>=IIF(IsNothing(Fields!CompanyInfo1Picture.Value)=TRUE,TRUE,FALSE)</Hidden>
@@ -6495,10 +6484,10 @@ Cstr(Fields!CustBalanceCaption.Value)
               <Source>Database</Source>
               <Value>=Convert.ToBase64String(Fields!CompanyInfo2Picture.Value)</Value>
               <MIMEType>image/bmp</MIMEType>
-              <Sizing>Fit</Sizing>
-              <Left>2.29727in</Left>
-              <Height>40pt</Height>
-              <Width>5.73466cm</Width>
+              <Sizing>FitProportional</Sizing>
+              <Left>6cm</Left>
+              <Height>14mm</Height>
+              <Width>60mm</Width>
               <ZIndex>41</ZIndex>
               <Visibility>
                 <Hidden>=IIF(ISNOTHING(Fields!CompanyInfo2Picture.Value) =  TRUE, TRUE, FALSE)</Hidden>
@@ -6513,10 +6502,10 @@ Cstr(Fields!CustBalanceCaption.Value)
               <Source>Database</Source>
               <Value>=Convert.ToBase64String(Fields!CompanyInfo3Picture.Value)</Value>
               <MIMEType>image/bmp</MIMEType>
-              <Sizing>Fit</Sizing>
-              <Left>4.62445in</Left>
-              <Height>40pt</Height>
-              <Width>6.18537cm</Width>
+              <Sizing>FitProportional</Sizing>
+              <Left>12cm</Left>
+              <Height>14mm</Height>
+              <Width>60mm</Width>
               <ZIndex>42</ZIndex>
               <Visibility>
                 <Hidden>=IIF(ISNOTHING(Fields!CompanyInfo3Picture.Value) =  TRUE, TRUE, FALSE)</Hidden>

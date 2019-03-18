@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=08.11.15;
+    Date=07.09.12;
     Time=12:00:00;
-    Version List=NAVW17.00,FN8.02;
+    Version List=NAVW17.00;
   }
   PROPERTIES
   {
@@ -48,13 +48,11 @@
         ItemJnlPostBatch.RUN(ItemJnlLine);
 
         IF ItemReg.GET(ItemJnlPostBatch.GetItemRegNo) THEN BEGIN
-          COMMIT; //BEDAV TK 16.10.2016 Ticket 559
           ItemReg.SETRECFILTER;
           REPORT.RUN(ItemJnlTemplate."Posting Report ID",FALSE,FALSE,ItemReg);
         END;
 
         IF WhseReg.GET(ItemJnlPostBatch.GetWhseRegNo) THEN BEGIN
-          COMMIT; //BEDAV TK 16.10.2016 Ticket 559
           WhseReg.SETRECFILTER;
           REPORT.RUN(ItemJnlTemplate."Whse. Register Report ID",FALSE,FALSE,WhseReg);
         END;
@@ -84,9 +82,6 @@
     END;
 
     BEGIN
-    {
-      BEDAV TK 16.10.2016 Ticket 559
-    }
     END.
   }
 }

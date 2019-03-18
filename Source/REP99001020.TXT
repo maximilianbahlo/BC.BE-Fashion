@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=24.08.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW110.00.00.18197;
   }
   PROPERTIES
   {
@@ -418,11 +418,11 @@
       TransWkshName := NewTransWkshName;
     END;
 
-    PROCEDURE SetReqLineFilters@5();
+    LOCAL PROCEDURE SetReqLineFilters@5();
     BEGIN
       WITH "Requisition Line" DO BEGIN
         IF ReqLineFilters.GETFILTERS <> '' THEN
-          COPY(ReqLineFilters);
+          COPYFILTERS(ReqLineFilters);
         SETRANGE("Worksheet Template Name",CurrReqWkshTemp);
         SETRANGE("Journal Batch Name",CurrReqWkshName);
         SETRANGE(Type,Type::Item);

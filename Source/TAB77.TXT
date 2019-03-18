@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=23.01.17;
+    Date=04.08.17;
     Time=12:00:00;
-    Version List=NAVW110.00.00.15052;
+    Version List=NAVW110.00.00.17972;
   }
   PROPERTIES
   {
@@ -412,12 +412,15 @@
     VAR
       TempAttachReportSelections@1008 : TEMPORARY Record 77;
       CustomReportSelection@1014 : Record 9657;
+      ReportDistributionManagement@1002 : Codeunit 452;
       FoundBody@1005 : Boolean;
       FoundAttachment@1011 : Boolean;
       ServerEmailBodyFilePath@1009 : Text[250];
       EmailAddress@1012 : Text[250];
     BEGIN
+      BINDSUBSCRIPTION(ReportDistributionManagement);
       FoundBody := GetEmailBody(ServerEmailBodyFilePath,ReportUsage,RecordVariant,CustNo,EmailAddress);
+      UNBINDSUBSCRIPTION(ReportDistributionManagement);
       FoundAttachment := FindEmailAttachmentUsage(ReportUsage,CustNo,TempAttachReportSelections);
 
       CustomReportSelection.SETRANGE("Source Type",DATABASE::Customer);

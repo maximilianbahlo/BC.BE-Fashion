@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=28.05.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW110.00.00.16996;
   }
   PROPERTIES
   {
@@ -404,6 +404,7 @@
       GenJnlLine3.Description := STRSUBSTNO(Text001,CheckLedgEntry."Check No.");
       GenJnlLine3."Shortcut Dimension 1 Code" := OrigPaymentVendLedgEntry."Global Dimension 1 Code";
       GenJnlLine3."Shortcut Dimension 2 Code" := OrigPaymentVendLedgEntry."Global Dimension 2 Code";
+      GenJnlLine3."Dimension Set ID" := OrigPaymentVendLedgEntry."Dimension Set ID";
       GenJnlLine3."Posting Group" := OrigPaymentVendLedgEntry."Vendor Posting Group";
       GenJnlLine3."Source Type" := GenJnlLine3."Source Type"::Vendor;
       GenJnlLine3."Source No." := OrigPaymentVendLedgEntry."Vendor No.";
@@ -467,6 +468,7 @@
       GenJnlLine3.Description := STRSUBSTNO(Text001,CheckLedgEntry."Check No.");
       GenJnlLine3."Shortcut Dimension 1 Code" := OrigPaymentCustLedgEntry."Global Dimension 1 Code";
       GenJnlLine3."Shortcut Dimension 2 Code" := OrigPaymentCustLedgEntry."Global Dimension 2 Code";
+      GenJnlLine3."Dimension Set ID" := OrigPaymentCustLedgEntry."Dimension Set ID";
       GenJnlLine3."Posting Group" := OrigPaymentCustLedgEntry."Customer Posting Group";
       GenJnlLine3."Source Type" := GenJnlLine3."Source Type"::Customer;
       GenJnlLine3."Source No." := OrigPaymentCustLedgEntry."Customer No.";

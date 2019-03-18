@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=24.08.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW110.00.00.18197;
   }
   PROPERTIES
   {
@@ -30,7 +30,7 @@
       ConnectionName@1003 : Text;
       EnqueueJobQueEntries@1005 : Boolean;
     BEGIN
-      EnqueueJobQueEntries := NOT CRMConnectionSetup.IsTestConnection;
+      EnqueueJobQueEntries := CRMConnectionSetup.DoReadCRMData;
       ConnectionName := RegisterTempConnectionIfNeeded(CRMConnectionSetup,TempCRMConnectionSetup);
       IF ConnectionName <> '' THEN
         SETDEFAULTTABLECONNECTION(TABLECONNECTIONTYPE::CRM,ConnectionName,TRUE);
@@ -43,10 +43,9 @@
       ResetItemProductMapping('ITEM-PRODUCT',EnqueueJobQueEntries);
       ResetResourceProductMapping('RESOURCE-PRODUCT',EnqueueJobQueEntries);
       ResetCustomerPriceGroupPricelevelMapping('CUSTPRCGRP-PRICE',EnqueueJobQueEntries);
-      ResetSalesPriceProductPricelevelMapping('SALESPRC-PRODPRICE');
+      ResetSalesPriceProductPricelevelMapping('SALESPRC-PRODPRICE',EnqueueJobQueEntries);
       ResetSalesInvoiceHeaderInvoiceMapping('POSTEDSALESINV-INV',EnqueueJobQueEntries);
       ResetSalesInvoiceLineInvoiceMapping('POSTEDSALESLINE-INV');
-
       ResetShippingAgentMapping('SHIPPING AGENT');
       ResetShipmentMethodMapping('SHIPMENT METHOD');
       ResetPaymentTermsMapping('PAYMENT TERMS');
@@ -181,6 +180,14 @@
         IntegrationTableMappingName,
         Customer.FIELDNO("Country/Region Code"),
         CRMAccount.FIELDNO(Address1_Country),
+        IntegrationFieldMapping.Direction::ToIntegrationTable,
+        '',TRUE,FALSE);
+
+      // County > Address1_StateOrProvince
+      InsertIntegrationFieldMapping(
+        IntegrationTableMappingName,
+        Customer.FIELDNO(County),
+        CRMAccount.FIELDNO(Address1_StateOrProvince),
         IntegrationFieldMapping.Direction::Bidirectional,
         '',TRUE,FALSE);
 
@@ -325,6 +332,14 @@
         IntegrationFieldMapping.Direction::Bidirectional,
         '',TRUE,FALSE);
 
+      // County > Address1_StateOrProvince
+      InsertIntegrationFieldMapping(
+        IntegrationTableMappingName,
+        Contact.FIELDNO(County),
+        CRMContact.FIELDNO(Address1_StateOrProvince),
+        IntegrationFieldMapping.Direction::Bidirectional,
+        '',TRUE,FALSE);
+
       // Email > EmailAddress1
       InsertIntegrationFieldMapping(
         IntegrationTableMappingName,
@@ -403,13 +418,6 @@
         Contact.FIELDNO(Type),0,
         IntegrationFieldMapping.Direction::FromIntegrationTable,
         FORMAT(Contact.Type::Person),TRUE,FALSE);
-
-      // Contact."No." is to be blank to enable auto numbering.
-      InsertIntegrationFieldMapping(
-        IntegrationTableMappingName,
-        Contact.FIELDNO("No."),0,
-        IntegrationFieldMapping.Direction::FromIntegrationTable,
-        '',FALSE,FALSE);
 
       // CRMContact.ParentCustomerIdType::account
       InsertIntegrationFieldMapping(
@@ -557,6 +565,13 @@
         Item.FIELDNO(Inventory),
         CRMProduct.FIELDNO(QuantityOnHand),
         IntegrationFieldMapping.Direction::ToIntegrationTable,
+        '',TRUE,FALSE);
+
+      InsertIntegrationFieldMapping(
+        IntegrationTableMappingName,
+        Item.FIELDNO("Base Unit of Measure"),
+        CRMProduct.FIELDNO(DefaultUoMIdName),
+        IntegrationFieldMapping.Direction::Bidirectional,
         '',TRUE,FALSE);
 
       RecreateJobQueueEntry(IntegrationTableMapping,30,EnqueueJobQueEntry);
@@ -922,7 +937,7 @@
       RecreateJobQueueEntry(IntegrationTableMapping,30,EnqueueJobQueEntry);
     END;
 
-    LOCAL PROCEDURE ResetSalesPriceProductPricelevelMapping@27(IntegrationTableMappingName@1001 : Code[20]);
+    LOCAL PROCEDURE ResetSalesPriceProductPricelevelMapping@27(IntegrationTableMappingName@1001 : Code[20];EnqueueJobQueEntry@1005 : Boolean);
     VAR
       IntegrationTableMapping@1002 : Record 5335;
       IntegrationFieldMapping@1000 : Record 5336;
@@ -943,13 +958,54 @@
 
       IntegrationTableMapping.MODIFY;
 
-      // "Unit Price" > PricePerUnit
+      // "Sales Code" > PriceLevelId
+      InsertIntegrationFieldMapping(
+        IntegrationTableMappingName,
+        SalesPrice.FIELDNO("Sales Code"),
+        CRMProductpricelevel.FIELDNO(PriceLevelId),
+        IntegrationFieldMapping.Direction::ToIntegrationTable,
+        '',TRUE,FALSE);
+
+      // "Item No." > ProductId
+      InsertIntegrationFieldMapping(
+        IntegrationTableMappingName,
+        SalesPrice.FIELDNO("Item No."),
+        CRMProductpricelevel.FIELDNO(ProductId),
+        IntegrationFieldMapping.Direction::ToIntegrationTable,
+        '',TRUE,FALSE);
+
+      // "Item No." > ProductNumber
+      InsertIntegrationFieldMapping(
+        IntegrationTableMappingName,
+        SalesPrice.FIELDNO("Item No."),
+        CRMProductpricelevel.FIELDNO(ProductNumber),
+        IntegrationFieldMapping.Direction::ToIntegrationTable,
+        '',TRUE,FALSE);
+
+      // "Currency Code" > TransactionCurrencyId
+      InsertIntegrationFieldMapping(
+        IntegrationTableMappingName,
+        SalesPrice.FIELDNO("Currency Code"),
+        CRMProductpricelevel.FIELDNO(TransactionCurrencyId),
+        IntegrationFieldMapping.Direction::ToIntegrationTable,
+        '',TRUE,FALSE);
+
+      // >> PricingMethodCode = CurrencyAmount
+      InsertIntegrationFieldMapping(
+        IntegrationTableMappingName,
+        0,CRMProductpricelevel.FIELDNO(PricingMethodCode),
+        IntegrationFieldMapping.Direction::ToIntegrationTable,
+        FORMAT(CRMProductpricelevel.PricingMethodCode::CurrencyAmount),FALSE,FALSE);
+
+      // "Unit Price" > Amount
       InsertIntegrationFieldMapping(
         IntegrationTableMappingName,
         SalesPrice.FIELDNO("Unit Price"),
         CRMProductpricelevel.FIELDNO(Amount),
         IntegrationFieldMapping.Direction::ToIntegrationTable,
         '',TRUE,FALSE);
+
+      RecreateJobQueueEntry(IntegrationTableMapping,30,EnqueueJobQueEntry);
     END;
 
     LOCAL PROCEDURE ResetUnitOfMeasureUoMScheduleMapping@11(IntegrationTableMappingName@1002 : Code[20];EnqueueJobQueEntry@1001 : Boolean);
@@ -1179,7 +1235,10 @@
 
     PROCEDURE GetAllowNonSecureConnections@20() : Boolean;
     BEGIN
-      EXIT(FALSE);
+      // Most OnPrem solutions uses http if running in a private domain. CRM Server only demands https if the system has been
+      // configured with internet connectivity, which is not the default. NAV Should not contrain the connection to CRM if the system
+      // admin has configured the CRM service to be on a private domain only.
+      EXIT(TRUE);
     END;
 
     PROCEDURE GetCRMTableNo@32(NAVTableID@1000 : Integer) : Integer;

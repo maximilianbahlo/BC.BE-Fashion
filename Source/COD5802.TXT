@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=24.08.17;
     Time=12:00:00;
-    Version List=NAVW110.00,NAVDE10.00;
+    Version List=NAVW110.00.00.18197,NAVDE10.00.00.18197;
   }
   PROPERTIES
   {
@@ -42,7 +42,6 @@
       TempGLItemLedgRelation@1026 : TEMPORARY Record 5823;
       GenJnlPostLine@1002 : Codeunit 12;
       GenJnlCheckLine@1004 : Codeunit 11;
-      DimBufMgt@1001 : Codeunit 411;
       DimMgt@1019 : Codeunit 408;
       COGSAmt@1048 : Decimal;
       InvtAdjmtAmt@1047 : Decimal;
@@ -819,11 +818,17 @@
     END;
 
     LOCAL PROCEDURE GetNextLineNo@26() : Integer;
+    VAR
+      InvtPostToGLTestBuffer@1000 : Record 5822;
+      LastLineNo@1001 : Integer;
     BEGIN
+      InvtPostToGLTestBuffer := TempInvtPostToGLTestBuf;
       IF TempInvtPostToGLTestBuf.FINDLAST THEN
-        EXIT(TempInvtPostToGLTestBuf."Line No." + 10000);
-
-      EXIT(10000);
+        LastLineNo := TempInvtPostToGLTestBuf."Line No." + 10000
+      ELSE
+        LastLineNo := 10000;
+      TempInvtPostToGLTestBuf := InvtPostToGLTestBuffer;
+      EXIT(LastLineNo);
     END;
 
     PROCEDURE PostInvtPostBufPerEntry@20(VAR ValueEntry@1001 : Record 5802);
@@ -939,6 +944,7 @@
     LOCAL PROCEDURE InsertTempInvtPostToGLTestBuf@25(GenJnlLine@1000 : Record 81;ValueEntryNo@1001 : Integer);
     BEGIN
       WITH GenJnlLine DO BEGIN
+        TempInvtPostToGLTestBuf.INIT;
         TempInvtPostToGLTestBuf."Line No." := GetNextLineNo;
         TempInvtPostToGLTestBuf."Posting Date" := "Posting Date";
         TempInvtPostToGLTestBuf."Document No." := "Document No.";
@@ -1065,12 +1071,6 @@
           InvtPostBuf := GlobalInvtPostBuf;
           InvtPostBuf.INSERT;
         UNTIL GlobalInvtPostBuf.NEXT = 0;
-    END;
-
-    PROCEDURE GetDimBuf@12(DimEntryNo@1001 : Integer;VAR TempDimBuf@1000 : Record 360);
-    BEGIN
-      TempDimBuf.DELETEALL;
-      DimBufMgt.GetDimensions(DimEntryNo,TempDimBuf);
     END;
 
     BEGIN

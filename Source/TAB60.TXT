@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=28.04.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW110.00.00.16585;
   }
   PROPERTIES
   {
@@ -134,6 +134,9 @@
       ReceiptsTxt@1012 : TextConst 'DEU=Wareneingänge;ENU=Receipts';
       JobQuotesTxt@1013 : TextConst 'DEU=Projektangebote;ENU=Job Quotes';
       PurchaseOrdersTxt@1014 : TextConst 'DEU=Bestellungen;ENU=Purchase Orders';
+      ProfileSelectionQst@1015 : TextConst '@@@=Translation should contain comma separators between variants as ENU value does. No other commas should be there.;DEU=Überprüfen des ersten Profils und Verwenden für alle ausgewählten Belege.,Überprüfen des Profils für jeden Beleg.,Verwenden des Standardprofils für alle ausgewählten Belege ohne Bestätigung.;ENU=Confirm the first profile and use it for all selected documents.,Confirm the profile for each document.,Use the default profile for all selected documents without confimation.';
+      CustomerProfileSelectionInstrTxt@1016 : TextConst 'DEU="Debitoren auf den ausgewählten Belegen verwenden verschiedene Belegsendeprofile. Wählen Sie eine der folgenden Optionen: ";ENU="Customers on the selected documents use different document sending profiles. Choose one of the following options: "';
+      VendorProfileSelectionInstrTxt@1017 : TextConst 'DEU="Kreditoren auf den ausgewählten Belegen verwenden verschiedene Belegsendeprofile. Wählen Sie eine der folgenden Optionen: ";ENU="Vendors on the selected documents use different document sending profiles. Choose one of the following options: "';
 
     PROCEDURE GetDefaultForCustomer@4(CustomerNo@1000 : Code[20];VAR DocumentSendingProfile@1002 : Record 60);
     VAR
@@ -228,10 +231,9 @@
         ERROR(CannotSendMultipleSalesDocsErr);
     END;
 
-    PROCEDURE LookupProfile@7(CustNo@1000 : Code[20];Multiselection@1002 : Boolean) : Boolean;
+    PROCEDURE LookupProfile@7(CustNo@1000 : Code[20];Multiselection@1002 : Boolean;ShowDialog@1005 : Boolean) : Boolean;
     VAR
       DocumentSendingProfile@1001 : Record 60;
-      TempDocumentSendingProfile@1003 : TEMPORARY Record 60;
       OfficeMgt@1004 : Codeunit 1630;
     BEGIN
       IF OfficeMgt.IsAvailable THEN BEGIN
@@ -239,27 +241,17 @@
         EXIT(TRUE);
       END;
 
-      DocumentSendingProfile.GetDefaultForCustomer(CustNo,DocumentSendingProfile);
-      COMMIT;
+      GetDefaultForCustomer(CustNo,DocumentSendingProfile);
+      IF ShowDialog THEN
+        EXIT(RunSelectSendingOptionsPage(DocumentSendingProfile.Code,Multiselection));
 
-      WITH TempDocumentSendingProfile DO BEGIN
-        INIT;
-        Code := DocumentSendingProfile.Code;
-        VALIDATE("One Related Party Selected",Multiselection);
-        // SetDocumentUsage(Rec);
-        INSERT;
-
-        IF PAGE.RUNMODAL(PAGE::"Select Sending Options",TempDocumentSendingProfile) = ACTION::LookupOK THEN BEGIN
-          Rec := TempDocumentSendingProfile;
-          EXIT(TRUE);
-        END;
-      END;
+      Rec := DocumentSendingProfile;
+      EXIT(TRUE);
     END;
 
-    PROCEDURE LookUpProfileVendor@18(VendorNo@1001 : Code[20];Multiselection@1000 : Boolean) : Boolean;
+    PROCEDURE LookUpProfileVendor@18(VendorNo@1001 : Code[20];Multiselection@1000 : Boolean;ShowDialog@1005 : Boolean) : Boolean;
     VAR
       DocumentSendingProfile@1004 : Record 60;
-      TempDocumentSendingProfile@1003 : TEMPORARY Record 60;
       OfficeMgt@1002 : Codeunit 1630;
     BEGIN
       IF OfficeMgt.IsAvailable THEN BEGIN
@@ -268,20 +260,94 @@
       END;
 
       DocumentSendingProfile.GetDefaultForVendor(VendorNo,DocumentSendingProfile);
+      IF ShowDialog THEN
+        EXIT(RunSelectSendingOptionsPage(DocumentSendingProfile.Code,Multiselection));
+
+      Rec := DocumentSendingProfile;
+      EXIT(TRUE);
+    END;
+
+    LOCAL PROCEDURE RunSelectSendingOptionsPage@32(DocumentSendingProfileCode@1002 : Code[20];OneRelatedPartySelected@1001 : Boolean) : Boolean;
+    VAR
+      TempDocumentSendingProfile@1000 : TEMPORARY Record 60;
+    BEGIN
+      TempDocumentSendingProfile.INIT;
+      TempDocumentSendingProfile.Code := DocumentSendingProfileCode;
+      TempDocumentSendingProfile.VALIDATE("One Related Party Selected",OneRelatedPartySelected);
+      TempDocumentSendingProfile.INSERT;
+
       COMMIT;
+      IF PAGE.RUNMODAL(PAGE::"Select Sending Options",TempDocumentSendingProfile) = ACTION::LookupOK THEN BEGIN
+        Rec := TempDocumentSendingProfile;
+        EXIT(TRUE);
+      END;
 
-      WITH TempDocumentSendingProfile DO BEGIN
-        INIT;
-        Code := DocumentSendingProfile.Code;
-        Description := 'Vendor';
-        VALIDATE("One Related Party Selected",Multiselection);
-        // SetDocumentUsage(Rec);
-        INSERT;
+      EXIT(FALSE);
+    END;
 
-        IF PAGE.RUNMODAL(PAGE::"Select Sending Options",TempDocumentSendingProfile) = ACTION::LookupOK THEN BEGIN
-          Rec := TempDocumentSendingProfile;
-          EXIT(TRUE);
-        END;
+    PROCEDURE SendCustomerRecords@33(ReportUsage@1012 : Integer;RecordVariant@1011 : Variant;DocName@1008 : Text[150];CustomerNo@1013 : Code[20];DocumentNo@1014 : Code[20];CustomerFieldNo@1007 : Integer;DocumentFieldNo@1006 : Integer);
+    VAR
+      DocumentSendingProfile@1001 : Record 60;
+      RecRefSource@1000 : RecordRef;
+      RecRefToSend@1009 : RecordRef;
+      ProfileSelectionMethod@1002 : 'ConfirmDefault,ConfirmPerEach,UseDefault';
+      SingleCustomerSelected@1005 : Boolean;
+      ShowDialog@1010 : Boolean;
+    BEGIN
+      SingleCustomerSelected := IsSingleRecordSelected(RecordVariant,CustomerNo,CustomerFieldNo);
+
+      IF NOT SingleCustomerSelected THEN
+        IF NOT DocumentSendingProfile.ProfileSelectionMethodDialog(ProfileSelectionMethod,TRUE) THEN
+          EXIT;
+
+      IF SingleCustomerSelected OR (ProfileSelectionMethod = ProfileSelectionMethod::ConfirmDefault) THEN BEGIN
+        IF DocumentSendingProfile.LookupProfile(CustomerNo,TRUE,TRUE) THEN
+          DocumentSendingProfile.Send(ReportUsage,RecordVariant,DocumentNo,CustomerNo,DocName,CustomerFieldNo,DocumentFieldNo);
+      END ELSE BEGIN
+        ShowDialog := ProfileSelectionMethod = ProfileSelectionMethod::ConfirmPerEach;
+        RecRefSource.GETTABLE(RecordVariant);
+        IF RecRefSource.FINDSET THEN
+          REPEAT
+            RecRefToSend := RecRefSource.DUPLICATE;
+            RecRefToSend.SETRECFILTER;
+            CustomerNo := RecRefToSend.FIELD(CustomerFieldNo).VALUE;
+            DocumentNo := RecRefToSend.FIELD(DocumentFieldNo).VALUE;
+            IF DocumentSendingProfile.LookupProfile(CustomerNo,TRUE,ShowDialog) THEN
+              DocumentSendingProfile.Send(ReportUsage,RecRefToSend,DocumentNo,CustomerNo,DocName,CustomerFieldNo,DocumentFieldNo);
+          UNTIL RecRefSource.NEXT = 0;
+      END;
+    END;
+
+    PROCEDURE SendVendorRecords@35(ReportUsage@1012 : Integer;RecordVariant@1011 : Variant;DocName@1008 : Text[150];VendorNo@1013 : Code[20];DocumentNo@1014 : Code[20];VendorFieldNo@1007 : Integer;DocumentFieldNo@1006 : Integer);
+    VAR
+      DocumentSendingProfile@1001 : Record 60;
+      RecRef@1000 : RecordRef;
+      RecRef2@1009 : RecordRef;
+      ProfileSelectionMethod@1002 : 'ConfirmDefault,ConfirmPerEach,UseDefault';
+      SingleVendorSelected@1005 : Boolean;
+      ShowDialog@1010 : Boolean;
+    BEGIN
+      SingleVendorSelected := IsSingleRecordSelected(RecordVariant,VendorNo,VendorFieldNo);
+
+      IF NOT SingleVendorSelected THEN
+        IF NOT DocumentSendingProfile.ProfileSelectionMethodDialog(ProfileSelectionMethod,FALSE) THEN
+          EXIT;
+
+      IF SingleVendorSelected OR (ProfileSelectionMethod = ProfileSelectionMethod::ConfirmDefault) THEN BEGIN
+        IF DocumentSendingProfile.LookUpProfileVendor(VendorNo,TRUE,TRUE) THEN
+          DocumentSendingProfile.SendVendor(ReportUsage,RecordVariant,DocumentNo,VendorNo,DocName,VendorFieldNo,DocumentFieldNo);
+      END ELSE BEGIN
+        ShowDialog := ProfileSelectionMethod = ProfileSelectionMethod::ConfirmPerEach;
+        RecRef.GETTABLE(RecordVariant);
+        IF RecRef.FINDSET THEN
+          REPEAT
+            RecRef2 := RecRef.DUPLICATE;
+            RecRef2.SETRECFILTER;
+            VendorNo := RecRef2.FIELD(VendorFieldNo).VALUE;
+            DocumentNo := RecRef2.FIELD(DocumentFieldNo).VALUE;
+            IF DocumentSendingProfile.LookUpProfileVendor(VendorNo,TRUE,ShowDialog) THEN
+              DocumentSendingProfile.SendVendor(ReportUsage,RecRef2,DocumentNo,VendorNo,DocName,VendorFieldNo,DocumentFieldNo);
+          UNTIL RecRef.NEXT = 0;
       END;
     END;
 
@@ -542,7 +608,7 @@
             ReportSelections.SendToZip(ReportUsage,RecordVariant,DocNo,ToCust,FileManagement);
             FileManagement.CloseZipArchive;
 
-            ReportDistributionManagement.SaveFileOnClient(ServerFilePath,ClientFilePath);
+            ReportDistributionManagement.SaveFileOnClient(ZipPath,ClientZipFileName);
           END;
       END;
     END;
@@ -576,7 +642,7 @@
             ReportSelections.SendToZipVendor(ReportUsage,RecordVariant,DocNo,ToVendor,FileManagement);
             FileManagement.CloseZipArchive;
 
-            ReportDistributionManagement.SaveFileOnClient(ServerFilePath,ClientFilePath);
+            ReportDistributionManagement.SaveFileOnClient(ZipPath,ClientZipFileName);
           END;
       END;
     END;
@@ -660,6 +726,53 @@
             TempVendor.INSERT;
           END;
         UNTIL RecRef.NEXT = 0;
+    END;
+
+    PROCEDURE ProfileSelectionMethodDialog@31(VAR ProfileSelectionMethod@1000 : 'ConfirmDefault,ConfirmPerEach,UseDefault';IsCustomer@1002 : Boolean) : Boolean;
+    VAR
+      ProfileSelectionInstruction@1001 : Text;
+    BEGIN
+      IF IsCustomer THEN
+        ProfileSelectionInstruction := CustomerProfileSelectionInstrTxt
+      ELSE
+        ProfileSelectionInstruction := VendorProfileSelectionInstrTxt;
+
+      CASE STRMENU(ProfileSelectionQst,3,ProfileSelectionInstruction) OF
+        0:
+          EXIT(FALSE);
+        1:
+          ProfileSelectionMethod := ProfileSelectionMethod::ConfirmDefault;
+        2:
+          ProfileSelectionMethod := ProfileSelectionMethod::ConfirmPerEach;
+        3:
+          ProfileSelectionMethod := ProfileSelectionMethod::UseDefault;
+      END;
+      EXIT(TRUE);
+    END;
+
+    LOCAL PROCEDURE IsSingleRecordSelected@91(RecordVariant@1003 : Variant;CVNo@1007 : Code[20];CVFieldNo@1005 : Integer) : Boolean;
+    VAR
+      RecRef@1004 : RecordRef;
+      FieldRef@1006 : FieldRef;
+    BEGIN
+      RecRef.GETTABLE(RecordVariant);
+      IF NOT RecRef.FINDSET THEN
+        EXIT(FALSE);
+
+      IF RecRef.NEXT = 0 THEN
+        EXIT(TRUE);
+
+      FieldRef := RecRef.FIELD(CVFieldNo);
+      FieldRef.SETFILTER('<>%1',CVNo);
+      EXIT(RecRef.ISEMPTY);
+    END;
+
+    PROCEDURE CheckElectronicSendingEnabled@34();
+    VAR
+      DocExchServiceMgt@1002 : Codeunit 1410;
+    BEGIN
+      IF "Electronic Document" <> "Electronic Document"::No THEN
+        DocExchServiceMgt.CheckServiceEnabled;
     END;
 
     BEGIN

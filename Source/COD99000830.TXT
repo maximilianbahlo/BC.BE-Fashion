@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.11.16;
+    Date=30.06.17;
     Time=12:00:00;
-    Version List=NAVW110.00.00.14199,NAVDACH10.00.00.14199;
+    Version List=NAVW110.00.00.17501,NAVDACH10.00.00.17501;
   }
   PROPERTIES
   {
@@ -561,7 +561,9 @@
         TempTrkgSpec1.INIT;
         TempTrkgSpec1.TRANSFERFIELDS(ReservEntry);
         TempTrkgSpec1.VALIDATE("Quantity (Base)",NonReleasedQty);
-        IF TempTrkgSpec1."Source Type" <> DATABASE::"Item Ledger Entry" THEN BEGIN
+        IF (TempTrkgSpec1."Source Type" <> DATABASE::"Item Ledger Entry") AND
+           (ReservEntry."Reservation Status" <> ReservEntry."Reservation Status"::Reservation)
+        THEN BEGIN
           TempTrkgSpec1."Serial No." := '';
           TempTrkgSpec1."Lot No." := '';
         END;
@@ -581,7 +583,9 @@
         TempTrkgSpec2.INIT;
         TempTrkgSpec2.TRANSFERFIELDS(ReservEntry2);
         TempTrkgSpec2.VALIDATE("Quantity (Base)",NonReleasedQty);
-        IF TempTrkgSpec2."Source Type" <> DATABASE::"Item Ledger Entry" THEN BEGIN
+        IF (TempTrkgSpec2."Source Type" <> DATABASE::"Item Ledger Entry") AND
+           (ReservEntry2."Reservation Status" <> ReservEntry2."Reservation Status"::Reservation)
+        THEN BEGIN
           TempTrkgSpec2."Serial No." := '';
           TempTrkgSpec2."Lot No." := '';
         END;

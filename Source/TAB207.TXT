@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=30.10.16;
+    Date=04.08.17;
     Time=12:00:00;
-    Version List=NAVW110.00,FN6.02;
+    Version List=NAVW110.00.00.17972;
   }
   PROPERTIES
   {
@@ -264,6 +264,10 @@
                                                               ENU=Order Line No.];
                                                    Editable=No }
     { 480 ;   ;Dimension Set ID    ;Integer       ;TableRelation="Dimension Set Entry";
+                                                   OnValidate=BEGIN
+                                                                DimMgt.UpdateGlobalDimFromDimSetID("Dimension Set ID","Shortcut Dimension 1 Code","Shortcut Dimension 2 Code");
+                                                              END;
+
                                                    OnLookup=BEGIN
                                                               ShowDimensions;
                                                             END;
@@ -284,68 +288,6 @@
     { 959 ;   ;System-Created Entry;Boolean       ;CaptionML=[DEU=Systembuchung;
                                                               ENU=System-Created Entry];
                                                    Editable=No }
-    { 5079200;;Location Code       ;Code10        ;TableRelation=Location;
-                                                   CaptionML=[DEU=Lagerortcode;
-                                                              ENU=Location Code];
-                                                   Description=FN }
-    { 5079201;;Total Price Gross   ;Decimal       ;OnValidate=VAR
-                                                                VATPostingSetup_LT@1117300000 : Record 325;
-                                                              BEGIN
-                                                                // Fashion...
-                                                                TESTFIELD(Quantity);
-                                                                GetGLSetup;
-                                                                "Unit Price Gross" := ROUND("Total Price Gross" / Quantity,GLSetup."Unit-Amount Rounding Precision");
-
-                                                                Res.GET("Resource No.");
-                                                                VATPostingSetup_LT.GET(Res."VAT Bus. Posting Gr. (Price)",Res."VAT Prod. Posting Group");
-                                                                "Unit Price" := ROUND("Unit Price Gross" / (1 + VATPostingSetup_LT."VAT %" / 100),GLSetup."Unit-Amount Rounding Precision");
-                                                                "Total Price" := ROUND("Total Price Gross" / (1 + VATPostingSetup_LT."VAT %" / 100),GLSetup."Unit-Amount Rounding Precision");
-                                                                // ...Fashion
-                                                              END;
-
-                                                   CaptionML=[DEU=Verkaufsbetrag Brutto;
-                                                              ENU=Total Price Gross];
-                                                   Description=FN }
-    { 5079202;;VAT Bus. Posting Gr. (Price);Code10;TableRelation="VAT Business Posting Group";
-                                                   CaptionML=[DEU=MwSt.-Geschäftsbuch.-G.(Preis);
-                                                              ENU=VAT Bus. Posting Gr. (Price)];
-                                                   Description=FN }
-    { 5079203;;Salespers./Purch. Code;Code10      ;TableRelation=Salesperson/Purchaser;
-                                                   OnValidate=BEGIN
-                                                                // Fashion...
-                                                                CreateDim(
-                                                                  DATABASE::"Salesperson/Purchaser","Salespers./Purch. Code",
-                                                                  DATABASE::Resource,"Resource No.",
-                                                                  DATABASE::"Resource Group","Resource Group No.");
-                                                                // ...Fashion
-                                                              END;
-
-                                                   CaptionML=[DEU=Verk.-/Einkäufercode;
-                                                              ENU=Salespers./Purch. Code];
-                                                   Description=FN }
-    { 5079335;;Sale Time           ;Time          ;CaptionML=[DEU=Verkaufszeit;
-                                                              ENU=Sale Time];
-                                                   Description=FN }
-    { 5079336;;Cash Register No.   ;Code10        ;CaptionML=[DEU=Kassennr.;
-                                                              ENU=Cash Register No.];
-                                                   Description=FN }
-    { 5079371;;Mistake Code        ;Code10        ;CaptionML=[DEU=Fehlercode;
-                                                              ENU=Error Code];
-                                                   Description=FN }
-    { 5079372;;Unit Price Gross    ;Decimal       ;OnValidate=VAR
-                                                                VATPostingSetup_LT@1117300000 : Record 325;
-                                                              BEGIN
-                                                                // Fashion...
-                                                                Res.GET("Resource No.");
-                                                                VATPostingSetup_LT.GET(Res."VAT Bus. Posting Gr. (Price)",Res."VAT Prod. Posting Group");
-                                                                "Unit Price" := ROUND("Unit Price Gross" / (1 + VATPostingSetup_LT."VAT %" / 100),GLSetup."Unit-Amount Rounding Precision");
-                                                                VALIDATE("Unit Price");
-                                                                // ...Fashion
-                                                              END;
-
-                                                   CaptionML=[DEU=VK-Preis Brutto;
-                                                              ENU=Unit Price Gross];
-                                                   Description=FN }
   }
   KEYS
   {
@@ -481,7 +423,7 @@
       Quantity := -SalesLine."Qty. to Invoice";
       "Unit Cost" := SalesLine."Unit Cost (LCY)";
       "Total Cost" := SalesLine."Unit Cost (LCY)" * Quantity;
-      "Unit Price" := -SalesLine.Amount / SalesLine.Quantity;
+      "Unit Price" := SalesLine."Unit Price";
       "Total Price" := -SalesLine.Amount;
     END;
 
@@ -517,7 +459,6 @@
 
     PROCEDURE CopyFromServShptHeader@10(ServShptHeader@1000 : Record 5990);
     BEGIN
-      "Posting Date" := ServShptHeader."Posting Date";
       "Document Date" := ServShptHeader."Document Date";
       "Reason Code" := ServShptHeader."Reason Code";
       "Source Type" := "Source Type"::Customer;
@@ -526,6 +467,7 @@
 
     PROCEDURE CopyFromServShptLine@9(ServShptLine@1000 : Record 5991);
     BEGIN
+      "Posting Date" := ServShptLine."Posting Date";
       "Resource No." := ServShptLine."No.";
       Description := ServShptLine.Description;
       "Work Type Code" := ServShptLine."Work Type Code";

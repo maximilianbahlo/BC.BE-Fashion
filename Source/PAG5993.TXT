@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=30.03.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW110.00.00.16177;
   }
   PROPERTIES
   {
@@ -24,10 +24,15 @@
                  NoVisible := GETFILTER("No.") = '';
 
                  IF (GETFILTER(Type) <> '') AND (GETFILTER("No.") <> '') THEN BEGIN
-                   xRec.VALIDATE(Type,GETRANGEMIN(Type));
-                   xRec.VALIDATE("No.",GETRANGEMIN("No."));
+                   RecType := GETRANGEMIN(Type);
+                   No := GETRANGEMIN("No.");
                  END;
                END;
+
+    OnNewRecord=BEGIN
+                  VALIDATE(Type,RecType);
+                  VALIDATE("No.",No);
+                END;
 
     ActionList=ACTIONS
     {
@@ -107,6 +112,8 @@
       Tblshtg@1001 : Page 5990;
       TypeVisible@19063733 : Boolean INDATASET;
       NoVisible@19001701 : Boolean INDATASET;
+      RecType@1003 : Option;
+      No@1002 : Code[20];
 
     BEGIN
     END.

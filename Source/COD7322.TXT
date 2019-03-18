@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.11.16;
+    Date=30.06.17;
     Time=12:00:00;
-    Version List=NAVW110.00.00.14199;
+    Version List=NAVW110.00.00.17501;
   }
   PROPERTIES
   {
@@ -839,7 +839,7 @@
     LOCAL PROCEDURE CalcInvtAvailability@28(WhseActivLine@1000 : Record 5767;LotNo@1010 : Code[20];SerialNo@1009 : Code[20]) : Decimal;
     VAR
       Item2@1002 : Record 27;
-      WhseActivLine2@1004 : Record 5767;
+      TempWhseActivLine2@1004 : TEMPORARY Record 5767;
       WhseAvailMgt@1006 : Codeunit 7314;
       QtyAssgndtoPick@1003 : Decimal;
       LineReservedQty@1001 : Decimal;
@@ -856,7 +856,9 @@
           Item2.SETRANGE("Serial No. Filter",SerialNo);
         IF LotNo <> '' THEN
           Item2.SETRANGE("Lot No. Filter",LotNo);
-        Item2.CALCFIELDS(Inventory,"Reserved Qty. on Inventory");
+        Item2.CALCFIELDS(Inventory);
+        IF NOT IsBlankInvtMovement THEN
+          Item2.CALCFIELDS("Reserved Qty. on Inventory");
 
         QtyAssgndtoPick := WhseAvailMgt.CalcQtyAssgndtoPick(Location,"Item No.","Variant Code",'');
         QtyOnDedicatedBins := WhseAvailMgt.CalcQtyOnDedicatedBins("Location Code","Item No.","Variant Code",LotNo,SerialNo);
@@ -864,9 +866,9 @@
           WhseAvailMgt.CalcQtyOnBlockedITOrOnBlockedOutbndBins("Location Code","Item No.","Variant Code",LotNo,SerialNo,FALSE,FALSE);
         LineReservedQty :=
           WhseAvailMgt.CalcLineReservedQtyOnInvt(
-            "Source Type","Source Subtype","Source No.","Source Line No.","Source Subline No.",TRUE,LotNo,SerialNo,WhseActivLine2);
+            "Source Type","Source Subtype","Source No.","Source Line No.","Source Subline No.",TRUE,LotNo,SerialNo,TempWhseActivLine2);
         QtyReservedOnPickShip :=
-          WhseAvailMgt.CalcReservQtyOnPicksShips("Location Code","Item No.","Variant Code",WhseActivLine2);
+          WhseAvailMgt.CalcReservQtyOnPicksShips("Location Code","Item No.","Variant Code",TempWhseActivLine2);
       END;
       EXIT(
         Item2.Inventory - ABS(Item2."Reserved Qty. on Inventory") - QtyAssgndtoPick - QtyOnDedicatedBins - QtyBlocked +

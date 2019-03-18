@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=24.08.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW110.00.00.18197;
   }
   PROPERTIES
   {
@@ -268,7 +268,7 @@
           SetStatusToPendingApprovalCode:
             SetStatusToPendingApproval(Variant);
           GetApprovalCommentCode:
-            GetApprovalComment(Variant);
+            GetApprovalComment(Variant,ResponseWorkflowStepInstance.ID);
           CreateApprovalRequestsCode:
             CreateApprovalRequests(Variant,ResponseWorkflowStepInstance);
           SendApprovalRequestForApprovalCode:
@@ -536,9 +536,9 @@
             ReleaseDocument(Variant);
           END;
         DATABASE::"Purchase Header":
-          ReleasePurchaseDocument.PerformManualRelease(Variant);
+          ReleasePurchaseDocument.PerformManualCheckAndRelease(Variant);
         DATABASE::"Sales Header":
-          ReleaseSalesDocument.PerformManualRelease(Variant);
+          ReleaseSalesDocument.PerformManualCheckAndRelease(Variant);
         DATABASE::"Incoming Document":
           ReleaseIncomingDocument.PerformManualRelease(Variant);
         ELSE
@@ -583,11 +583,11 @@
       ApprovalsMgmt.SetStatusToPendingApproval(Variant);
     END;
 
-    LOCAL PROCEDURE GetApprovalComment@8(Variant@1000 : Variant);
+    LOCAL PROCEDURE GetApprovalComment@8(Variant@1000 : Variant;WorkflowStepInstanceID@1002 : GUID);
     VAR
       ApprovalsMgmt@1001 : Codeunit 1535;
     BEGIN
-      ApprovalsMgmt.GetApprovalComment(Variant);
+      ApprovalsMgmt.GetApprovalCommentForWorkflowStepInstanceID(Variant,WorkflowStepInstanceID);
     END;
 
     LOCAL PROCEDURE CreateApprovalRequests@29(Variant@1000 : Variant;WorkflowStepInstance@1001 : Record 1504);
@@ -818,12 +818,9 @@
     VAR
       Workflow@1004 : Record 1501;
       RecordRestrictionMgt@1002 : Codeunit 1550;
-      RecRef@1001 : RecordRef;
     BEGIN
-      RecRef.GETTABLE(Variant);
-
       Workflow.GET(WorkflowStepInstance."Workflow Code");
-      RecordRestrictionMgt.RestrictRecordUsage(RecRef.RECORDID,STRSUBSTNO(RestrictUsageDetailsTxt,Workflow.Code,Workflow.Description));
+      RecordRestrictionMgt.RestrictRecordUsage(Variant,STRSUBSTNO(RestrictUsageDetailsTxt,Workflow.Code,Workflow.Description));
     END;
 
     LOCAL PROCEDURE AllowRecordUsage@57(Variant@1000 : Variant);
@@ -838,7 +835,7 @@
       CASE RecRef.NUMBER OF
         DATABASE::"Approval Entry":
           BEGIN
-            RecordRestrictionMgt.AllowRecordUsage(RecRef.RECORDID);
+            RecordRestrictionMgt.AllowRecordUsage(Variant);
             RecRef.SETTABLE(ApprovalEntry);
             RecRef.GET(ApprovalEntry."Record ID to Approve");
             AllowRecordUsage(RecRef);
@@ -849,7 +846,7 @@
             RecordRestrictionMgt.AllowGenJournalBatchUsage(GenJournalBatch);
           END
         ELSE
-          RecordRestrictionMgt.AllowRecordUsage(RecRef.RECORDID);
+          RecordRestrictionMgt.AllowRecordUsage(Variant);
       END;
     END;
 

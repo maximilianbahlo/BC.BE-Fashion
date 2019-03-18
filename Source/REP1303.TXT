@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=30.10.16;
+    Date=24.08.17;
     Time=12:00:00;
-    Version List=NAVW110.00,FN10.00;
+    Version List=NAVW110.00.00.18197;
   }
   PROPERTIES
   {
@@ -79,9 +79,7 @@
                                   FormatDocumentFields(Header);
 
                                   IF NOT CurrReport.PREVIEW AND ArchiveDocument THEN
-                                    ArchiveManagement.StoreSalesDocument(Header,FALSE
-                                      ,FALSE  // Fashion
-                                      );
+                                    ArchiveManagement.StoreSalesDocument(Header,FALSE);
 
                                   TotalSubTotal := 0;
                                   TotalInvDiscAmount := 0;
@@ -798,8 +796,8 @@
                   Name=ArchiveDocument;
                   CaptionML=[DEU=Beleg archivieren;
                              ENU=Archive Document];
-                  ToolTipML=[DEU=Gibt an, ob der Beleg nach dem Anzeigen der Vorschau oder nach dem Drucken archiviert wird.;
-                             ENU=Specifies if the document is archived after you preview or print it.];
+                  ToolTipML=[DEU=Gibt an, ob der Beleg nach dem Drucken archiviert wird.;
+                             ENU=Specifies if the document is archived after you print it.];
                   ApplicationArea=#Basic,#Suite;
                   SourceExpr=ArchiveDocument }
 

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.11.16;
+    Date=23.02.17;
     Time=12:00:00;
-    Version List=NAVW110.00.00.14199;
+    Version List=NAVW110.00.00.15601;
   }
   PROPERTIES
   {
@@ -328,13 +328,12 @@
       BankAccReconciliationLine@1003 : Record 274;
       MatchBankPayments@1004 : Codeunit 1255;
     BEGIN
-      MatchBankPayments.SetApplicationDataInCVLedgEntry(
-        "Account Type","Applies-to Entry No.","Statement No.");
       AppliedPaymentEntry.TRANSFERFIELDS(Rec);
-
       BankAccReconciliationLine.GET(
         AppliedPaymentEntry."Statement Type",AppliedPaymentEntry."Bank Account No.",
         AppliedPaymentEntry."Statement No.",AppliedPaymentEntry."Statement Line No.");
+      MatchBankPayments.SetApplicationDataInCVLedgEntry(
+        "Account Type","Applies-to Entry No.",BankAccReconciliationLine.GetAppliesToID);
 
       IF AmtToApply = 0 THEN
         ERROR(StmtAmtIsFullyAppliedErr);

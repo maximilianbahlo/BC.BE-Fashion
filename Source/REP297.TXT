@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.02.17;
+    Date=30.03.17;
     Time=12:00:00;
-    Version List=NAVW110.00.00.15140,FN7.00;
+    Version List=NAVW110.00.00.16177;
   }
   PROPERTIES
   {
@@ -21,10 +21,6 @@
                ReqFilterHeadingML=[DEU=Verkaufsrechnung;
                                    ENU=Sales Invoice];
                OnPreDataItem=BEGIN
-                               // Fashion...
-                               IF AllocDocNo_G <> '' THEN
-                                 "Sales Header".SETRANGE("Sales Header"."Allocation Document No.",AllocDocNo_G);
-                               // ...Fashion
                                IF ReplacePostingDate AND (PostingDateReq = 0D) THEN
                                  ERROR(Text000);
 
@@ -103,8 +99,11 @@
                               }
 
       { 3   ;2   ;Field     ;
+                  Name=ReplaceDocumentDate;
                   CaptionML=[DEU=Belegdatum ersetzen;
                              ENU=Replace Document Date];
+                  ToolTipML=[DEU=Gibt an, ob das neue Belegdatum angewendet wird.;
+                             ENU=Specifies if the new document date will be applied.];
                   SourceExpr=ReplaceDocumentDate }
 
       { 5   ;2   ;Field     ;
@@ -141,7 +140,6 @@
       ReplacePostingDate@1014 : Boolean;
       ReplaceDocumentDate@1015 : Boolean;
       CalcInvDisc@1016 : Boolean;
-      AllocDocNo_G@5079200 : Code[20];
       BatchConfirm@1017 : ' ,Skip,Update';
 
     LOCAL PROCEDURE CalculateInvoiceDiscount@1();
@@ -154,11 +152,6 @@
           "Sales Header".GET("Sales Header"."Document Type","Sales Header"."No.");
           COMMIT;
         END;
-    END;
-
-    PROCEDURE OnlyOneAllocDoc_FN@5079200(AllocationHeader_PT@5079200 : Record 5079231);
-    BEGIN
-      AllocDocNo_G := AllocationHeader_PT."Company Name";   // Fashion
     END;
 
     BEGIN

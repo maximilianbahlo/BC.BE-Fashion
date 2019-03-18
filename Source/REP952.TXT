@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=04.08.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW110.00.00.17972;
   }
   PROPERTIES
   {
@@ -195,8 +195,13 @@
     BEGIN
       IF ResourceNoFilter <> '' THEN
         TimeSheetHeader.SETFILTER("Resource No.",ResourceNoFilter);
-      IF DateFilter <> '' THEN
+      IF DateFilter <> '' THEN BEGIN
         TimeSheetHeader.SETFILTER("Starting Date",DateFilter);
+        TimeSheetHeader.SETFILTER("Starting Date",'..%1',TimeSheetHeader.GETRANGEMAX("Starting Date"));
+        TimeSheetHeader.SETFILTER("Ending Date",DateFilter);
+        TimeSheetHeader.SETFILTER("Ending Date",'%1..',TimeSheetHeader.GETRANGEMIN("Ending Date"));
+      END;
+
       IF TimeSheetHeader.FINDSET THEN
         REPEAT
           TimeSheetLine.SETRANGE("Time Sheet No.",TimeSheetHeader."No.");

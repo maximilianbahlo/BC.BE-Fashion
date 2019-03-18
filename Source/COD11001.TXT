@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=04.08.17;
     Time=12:00:00;
-    Version List=NAVDACH10.00;
+    Version List=NAVDACH10.00.00.17972;
   }
   PROPERTIES
   {
@@ -186,16 +186,16 @@
       IF VATTransLogEntry."Return Code" <> '0' THEN BEGIN
         IF VATTransLogEntry."Return Code" = '' THEN BEGIN
           VATTransLogEntry."Return Code" := '-1';
-          VATTransLogEntry."Return Text" := UnknownErrorTxt;
+          VATTransLogEntry.SetReturnText(UnknownErrorTxt);
         END ELSE
-          VATTransLogEntry."Return Text" := XMLDOMMgt.FindNodeTextNs(XMLNodeCurr,
-              '//elster:TransferHeader/elster:RC/elster:Rueckgabe/elster:Text',NsMgr);
+          VATTransLogEntry.SetReturnText(
+            XMLDOMMgt.FindNodeTextNs(XMLNodeCurr,'//elster:TransferHeader/elster:RC/elster:Rueckgabe/elster:Text',NsMgr));
       END ELSE BEGIN
         VATTransLogEntry."Return Code" := XMLDOMMgt.FindNodeTextNs(XMLNodeCurr,
             '//elster:NutzdatenHeader/elster:RC/elster:Rueckgabe/elster:Code',NsMgr);
         IF VATTransLogEntry."Return Code" <> '0' THEN
-          VATTransLogEntry."Return Text" := XMLDOMMgt.FindNodeTextNs(XMLNodeCurr,
-              '//elster:NutzdatenHeader/elster:RC/elster:Rueckgabe/elster:Text',NsMgr);
+          VATTransLogEntry.SetReturnText(
+            XMLDOMMgt.FindNodeTextNs(XMLNodeCurr,'//elster:NutzdatenHeader/elster:RC/elster:Rueckgabe/elster:Text',NsMgr));
       END;
       IF VATTransLogEntry."Return Code" = '0' THEN
         VATTransLogEntry."Return Code" := '';

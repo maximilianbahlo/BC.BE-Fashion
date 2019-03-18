@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=28.05.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW110.00.00.16996;
   }
   PROPERTIES
   {
@@ -85,8 +85,11 @@
       PostedWhseShptLine@1005 : Record 7323;
       SalesLine@1006 : Record 37;
       ServItem@1003 : Record 5940;
+      ServLedgEntriesPost@1007 : Codeunit 5912;
       Window@1001 : Dialog;
       ItemShptEntryNo@1002 : Integer;
+      ServLedgEntryNo@1008 : Integer;
+      WarrantyLedgEntryNo@1009 : Integer;
       DeleteServItems@1000 : Boolean;
       PostedWhseShptLineFound@1004 : Boolean;
     BEGIN
@@ -111,6 +114,7 @@
           ELSE
             DeleteServItems := TRUE;
 
+        ServLedgEntriesPost.InitServiceRegister(ServLedgEntryNo,WarrantyLedgEntryNo);
         FIND('-');
         REPEAT
           TempGlobalItemLedgEntry.RESET;
@@ -144,9 +148,10 @@
           InsertNewShipmentLine(ServShptLine,ItemShptEntryNo);
           IF PostedWhseShptLineFound THEN
             WhseUndoQty.UndoPostedWhseShptLine(PostedWhseShptLine);
-          InsertNewServiceEntry(ServShptLine);
+
+          ServLedgEntriesPost.ReverseServLedgEntry(ServShptLine);
           IF Type IN [Type::Item,Type::Resource] THEN
-            InsertNewWarrantyEntry(ServShptLine);
+            ServLedgEntriesPost.ReverseWarrantyEntry(ServShptLine);
 
           UpdateOrderLine(ServShptLine);
           IF PostedWhseShptLineFound THEN
@@ -163,6 +168,7 @@
           MODIFY;
 
         UNTIL NEXT = 0;
+        ServLedgEntriesPost.FinishServiceRegister(ServLedgEntryNo,WarrantyLedgEntryNo);
 
         InvtSetup.GET;
         IF InvtSetup."Automatic Cost Adjustment" <>
@@ -192,46 +198,6 @@
           ERROR(Text002);
       END ELSE
         LineSpacing := 10000;
-    END;
-
-    LOCAL PROCEDURE InsertNewServiceEntry@9(VAR ServShptLine@1000 : Record 5991);
-    VAR
-      ServLedgEntry@1007 : Record 5907;
-      NewServLedgEntry@1008 : Record 5907;
-      ServLedgEntriesPost@1002 : Codeunit 5912;
-      ServLedgEntryNo@1003 : Integer;
-      WarrantyLedgEntryNo@1004 : Integer;
-    BEGIN
-      ServLedgEntry.LOCKTABLE;
-      IF ServLedgEntry.GET(ServShptLine."Appl.-to Service Entry") THEN BEGIN
-        ServLedgEntriesPost.InitServiceRegister(ServLedgEntryNo,WarrantyLedgEntryNo);
-        NewServLedgEntry := ServLedgEntry;
-        NewServLedgEntry."Entry No." := ServLedgEntryNo;
-        InvertServLedgEntry(NewServLedgEntry);
-        NewServLedgEntry.INSERT;
-        ServLedgEntriesPost.FinishServiceRegister(ServLedgEntryNo,WarrantyLedgEntryNo);
-      END;
-    END;
-
-    LOCAL PROCEDURE InsertNewWarrantyEntry@10(VAR ServShptLine@1000 : Record 5991);
-    VAR
-      WarrantyLedgEntry@1007 : Record 5908;
-      NewWarrantyLedgEntry@1008 : Record 5908;
-      ServLedgEntriesPost@1002 : Codeunit 5912;
-      ServLedgEntryNo@1003 : Integer;
-      WarrantyLedgEntryNo@1004 : Integer;
-    BEGIN
-      WarrantyLedgEntry.LOCKTABLE;
-      IF WarrantyLedgEntry.GET(ServShptLine."Appl.-to Warranty Entry") THEN BEGIN
-        ServLedgEntriesPost.InitServiceRegister(ServLedgEntryNo,WarrantyLedgEntryNo);
-        WarrantyLedgEntry.Open := FALSE;
-        WarrantyLedgEntry.MODIFY;
-        NewWarrantyLedgEntry := WarrantyLedgEntry;
-        NewWarrantyLedgEntry."Entry No." := WarrantyLedgEntryNo;
-        InvertWarrantyLedgEntry(NewWarrantyLedgEntry);
-        NewWarrantyLedgEntry.INSERT;
-        ServLedgEntriesPost.FinishServiceRegister(ServLedgEntryNo,WarrantyLedgEntryNo);
-      END;
     END;
 
     LOCAL PROCEDURE CheckServShptLine@3(VAR ServShptLine@1001 : Record 5991);
@@ -267,7 +233,7 @@
         ItemJnlLine."Document No." := ServShptHeader."No.";
         ItemJnlLine."Document Line No." := "Line No." + GetCorrectiveShptLineNoStep("Document No.","Line No.");
         ItemJnlLine."Item No." := "No.";
-        ItemJnlLine."Posting Date" := ServShptHeader."Posting Date";
+        ItemJnlLine."Posting Date" := "Posting Date";
         ItemJnlLine."Document No." := "Document No.";
         ItemJnlLine."Gen. Bus. Posting Group" := "Gen. Bus. Posting Group";
         ItemJnlLine."Gen. Prod. Posting Group" := "Gen. Prod. Posting Group";
@@ -356,27 +322,6 @@
         UNTIL TempItemEntryRelation.NEXT = 0;
     END;
 
-    LOCAL PROCEDURE InvertServLedgEntry@28(VAR ServLedgEntry@1000 : Record 5907);
-    BEGIN
-      WITH ServLedgEntry DO BEGIN
-        Amount := -Amount;
-        "Amount (LCY)" := -"Amount (LCY)";
-        "Cost Amount" := -"Cost Amount";
-        "Contract Disc. Amount" := -"Contract Disc. Amount";
-        "Discount Amount" := -"Discount Amount";
-        "Charged Qty." := -"Charged Qty.";
-        Quantity := -Quantity;
-      END;
-    END;
-
-    LOCAL PROCEDURE InvertWarrantyLedgEntry@14(VAR WarrantyLedgEntry@1000 : Record 5908);
-    BEGIN
-      WITH WarrantyLedgEntry DO BEGIN
-        Amount := -Amount;
-        Quantity := -Quantity;
-      END;
-    END;
-
     LOCAL PROCEDURE PostResJnlLine@11(VAR ServiceShptLine@1000 : Record 5991);
     VAR
       ResJnlLine@1002 : Record 207;
@@ -391,7 +336,7 @@
         ServiceShptHeader.GET(ServiceShptLine."Document No.");
         "Entry Type" := "Entry Type"::Usage;
         "Document No." := ServiceShptLine."Document No.";
-        "Posting Date" := ServiceShptHeader."Posting Date";
+        "Posting Date" := ServiceShptLine."Posting Date";
         "Document Date" := ServiceShptHeader."Document Date";
         "Resource No." := ServiceShptLine."No.";
         Description := ServiceShptLine.Description;

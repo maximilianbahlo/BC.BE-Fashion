@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=04.08.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW110.00.00.17972;
   }
   PROPERTIES
   {
@@ -357,6 +357,31 @@
       Totals := GetTotalSales(CustNo);
       FiscalYearTotals := FALSE;
       EXIT(Totals);
+    END;
+
+    PROCEDURE CalculateShipToBillToOptions@13(VAR ShipToOptions@1002 : 'Default (Sell-to Address),Alternate Shipping Address,Custom Address';VAR BillToOptions@1001 : 'Default (Customer),Another Customer';SalesHeader@1000 : Record 36);
+    VAR
+      ShipToNameEqualsSellToName@1003 : Boolean;
+    BEGIN
+      WITH SalesHeader DO BEGIN
+        ShipToNameEqualsSellToName :=
+          ("Ship-to Name" = "Sell-to Customer Name") AND ("Ship-to Name 2" = "Sell-to Customer Name 2");
+
+        CASE TRUE OF
+          ("Ship-to Code" = '') AND ShipToNameEqualsSellToName AND ShipToAddressEqualsSellToAddress:
+            ShipToOptions := ShipToOptions::"Default (Sell-to Address)";
+          ("Ship-to Code" = '') AND
+          (NOT ShipToNameEqualsSellToName OR NOT ShipToAddressEqualsSellToAddress):
+            ShipToOptions := ShipToOptions::"Custom Address";
+          "Ship-to Code" <> '':
+            ShipToOptions := ShipToOptions::"Alternate Shipping Address";
+        END;
+
+        IF "Bill-to Customer No." = "Sell-to Customer No." THEN
+          BillToOptions := BillToOptions::"Default (Customer)"
+        ELSE
+          BillToOptions := BillToOptions::"Another Customer";
+      END;
     END;
 
     BEGIN

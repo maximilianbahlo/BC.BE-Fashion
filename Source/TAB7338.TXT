@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=30.10.16;
+    Date=24.08.17;
     Time=12:00:00;
-    Version List=NAVW110.00,FN9.02;
+    Version List=NAVW110.00.00.18197;
   }
   PROPERTIES
   {
@@ -258,7 +258,6 @@
       WMSMgt@1005 : Codeunit 7302;
       Text004@1003 : TextConst 'DEU=STANDARD;ENU=DEFAULT';
       Text005@1006 : TextConst 'DEU=Das Gesamtvolumen %1 von %2 in den Lagerplatzinhalten überschreitet das eingegebene %3 %4.\Möchten Sie wirklich dieses %3 eingeben?;ENU=The Total Cubage %1 of the %2 in the bin contents exceeds the entered %3 %4.\Do you still want to enter this %3?';
-      Text006@1007 : TextConst 'DEU=Sie müssen erst einen Lagermitarbeiter für den Benutzer %1 einrichten.;ENU=You must first set up a warehouse employee for user %1.';
       Text007@1008 : TextConst 'DEU=Der %2 %3 der %1 stimmt nicht mit dem %5 der %4 überein.;ENU=The %1 %2 %3 does not match the %4 %5.';
       Text008@1018 : TextConst 'DEU=Der Lagerort %1 des Lagerplatz Erst.-Vorschlag Buch.-Blattnamens %2 ist nicht für den Benutzer %3 aktiviert.;ENU=The location %1 of bin creation  Wksh. batch %2 is not enabled for user %3.';
       Text009@1013 : TextConst 'DEU=Die %1 von %2 darf nicht weniger als die %3 von %4 sein.;ENU=The %1 %2 must not be less than the %3 %4.';
@@ -336,7 +335,7 @@
 
     PROCEDURE OpenWksh@17(VAR CurrentWkshName@1000 : Code[10];VAR CurrentLocationCode@1002 : Code[10];VAR BinCreateWkshLine@1001 : Record 7338);
     BEGIN
-      CheckWhseEmployee;
+      WMSMgt.CheckUserIsWhseEmployee;
       CheckTemplateName(
         BinCreateWkshLine.GETRANGEMAX("Worksheet Template Name"),
         CurrentLocationCode,CurrentWkshName);
@@ -374,62 +373,39 @@
     LOCAL PROCEDURE CheckTemplateName@16(CurrentWkshTemplateName@1000 : Code[10];VAR CurrentLocationCode@1003 : Code[10];VAR CurrentWkshName@1001 : Code[10]);
     VAR
       BinCreateWkshName@1002 : Record 7337;
-      WhseEmployee@1005 : Record 7301;
-      WmsMgt@1004 : Codeunit 7302;
     BEGIN
+      WMSMgt.GetWMSLocation(CurrentLocationCode);
+
       BinCreateWkshName.SETRANGE("Worksheet Template Name",CurrentWkshTemplateName);
-      IF NOT BinCreateWkshName.GET(CurrentWkshTemplateName,CurrentLocationCode,CurrentWkshName) OR
-         NOT WhseEmployee.GET(USERID,CurrentLocationCode)
-      THEN BEGIN
-        IF USERID <> '' THEN BEGIN
-          IF WmsMgt.CheckWhseEmployee_FN THEN BEGIN  // Fashion BEDAV CLI 07.04.16
-            CurrentLocationCode := WmsMgt.GetDefaultLocation;
-            BinCreateWkshName.SETRANGE("Location Code",CurrentLocationCode);
-          END;  // Fashion BEDAV CLI 07.04.16
-        END;
-        IF NOT BinCreateWkshName.FINDFIRST THEN BEGIN
-          BinCreateWkshName.INIT;
-          BinCreateWkshName."Worksheet Template Name" := CurrentWkshTemplateName;
-          BinCreateWkshName.SetupNewName;
-          BinCreateWkshName.Name := Text004;
-          BinCreateWkshName.Description := Text002;
-          BinCreateWkshName.INSERT(TRUE);
-          CurrentLocationCode := BinCreateWkshName."Location Code";
-          COMMIT;
-        END;
-        CurrentWkshName := BinCreateWkshName.Name;
-        CurrentLocationCode := BinCreateWkshName."Location Code";
+      BinCreateWkshName.SETRANGE("Location Code",CurrentLocationCode);
+      BinCreateWkshName.SETRANGE(Name,CurrentWkshName);
+      IF NOT BinCreateWkshName.ISEMPTY THEN
+        EXIT;
+
+      BinCreateWkshName.SETRANGE(Name);
+      IF NOT BinCreateWkshName.FINDFIRST THEN BEGIN
+        BinCreateWkshName.INIT;
+        BinCreateWkshName."Worksheet Template Name" := CurrentWkshTemplateName;
+        BinCreateWkshName.SetupNewName;
+        BinCreateWkshName."Location Code" := CurrentLocationCode;
+        BinCreateWkshName.Name := Text004;
+        BinCreateWkshName.Description := Text002;
+        BinCreateWkshName.INSERT(TRUE);
+        COMMIT;
       END;
+      CurrentWkshName := BinCreateWkshName.Name;
     END;
 
     PROCEDURE CheckName@14(CurrentWkshName@1000 : Code[10];CurrentLocationCode@1003 : Code[10];VAR BinCreateWkshLine@1001 : Record 7338);
     VAR
       BinCreateWkshName@1002 : Record 7337;
       WhseEmployee@1004 : Record 7301;
-      WMSManagement_LC@5079200 : Codeunit 7302;
     BEGIN
       BinCreateWkshName.GET(
         BinCreateWkshLine.GETRANGEMAX(
           "Worksheet Template Name"),CurrentWkshName,CurrentLocationCode);
-
-      IF WMSManagement_LC.CheckWhseEmployee_FN THEN BEGIN  // Fashion BEDAV CLI 07.04.16
-        IF (USERID <> '') AND NOT WhseEmployee.GET(USERID,CurrentLocationCode) THEN
-          ERROR(Text008,CurrentLocationCode,CurrentWkshName,USERID);
-      END;  // Fashion BEDAV CLI 07.04.16
-    END;
-
-    LOCAL PROCEDURE CheckWhseEmployee@15();
-    VAR
-      WhseEmployee@1000 : Record 7301;
-      WMSManagement_LC@5079200 : Codeunit 7302;
-    BEGIN
-      IF WMSManagement_LC.CheckWhseEmployee_FN THEN BEGIN  // Fashion BEDAV CLI 07.04.16
-        IF USERID <> '' THEN BEGIN
-          WhseEmployee.SETRANGE("User ID",USERID);
-          IF WhseEmployee.ISEMPTY THEN
-            ERROR(Text006,USERID);
-        END;
-      END;  // Fashion BEDAV CLI 07.04.16
+      IF (USERID <> '') AND NOT WhseEmployee.GET(USERID,CurrentLocationCode) THEN
+        ERROR(Text008,CurrentLocationCode,CurrentWkshName,USERID);
     END;
 
     PROCEDURE SetName@13(CurrentWkshName@1000 : Code[10];CurrentLocationCode@1002 : Code[10];VAR BinCreateWkshLine@1001 : Record 7338);
@@ -576,11 +552,6 @@
     END;
 
     BEGIN
-    {
-      Fashion
-
-      BEDAV CLI 07.04.16 Prüfung Lagermitarbeiter
-    }
     END.
   }
 }

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=30.10.16;
+    Date=25.10.16;
     Time=12:00:00;
-    Version List=NAVW110.00,FN10.00,MDE;
+    Version List=NAVW110.00;
   }
   PROPERTIES
   {
@@ -118,33 +118,17 @@
                            ENU=Specifies the number series code used if a number was assigned to the registered warehouse activity header.];
                 SourceExpr="No. Series" }
 
-    { 1102601004;2;Field  ;
-                ToolTipML=[DEU=Gibt das Datum an, an dem die Aktivität dem Benutzer zugewiesen wurde.;
-                           ENU=Specifies the date the user was assigned the activity.];
-                SourceExpr="Assignment Date";
-                Visible=FALSE }
-
-    { 5079200;2;Field     ;
-                SourceExpr="Transport Medium" }
-
-    { 5079201;2;Field     ;
-                SourceExpr="Transport Medium Description" }
-
-    { 5079202;2;Field     ;
-                SourceExpr="Whse. Status";
-                Editable=false }
-
-    { 5079209;2;Field     ;
-                SourceExpr="Registering by User" }
-
     { 1102601001;2;Field  ;
                 ToolTipML=[DEU=Dieses Objekt unterstützt die Anwendungsinfrastruktur und ist zur internen Verwendung bestimmt.;
                            ENU=This object supports the program infrastructure and is intended for internal use.];
                 SourceExpr="Registering Date";
                 Visible=FALSE }
 
-    { 5079204;2;Field     ;
-                SourceExpr="No. of Whse. Activity Requests" }
+    { 1102601004;2;Field  ;
+                ToolTipML=[DEU=Gibt das Datum an, an dem die Aktivität dem Benutzer zugewiesen wurde.;
+                           ENU=Specifies the date the user was assigned the activity.];
+                SourceExpr="Assignment Date";
+                Visible=FALSE }
 
     { 1900000007;0;Container;
                 ContainerType=FactBoxArea }
@@ -167,9 +151,6 @@
       WMSManagement@1000 : Codeunit 7302;
 
     BEGIN
-    {
-      Fashion MDE Felder 5232654f
-    }
     END.
   }
 }

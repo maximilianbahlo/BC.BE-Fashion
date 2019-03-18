@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=23.02.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW110.00.00.15601;
   }
   PROPERTIES
   {
@@ -62,10 +62,13 @@
 
     PROCEDURE NewRecord@11(NotificationEntry@1000 : Record 1511;NotificationContent@1001 : Text;NotificationMethod@1005 : Option);
     VAR
+      SentNotificationEntry@1002 : Record 1514;
       OutStream@1004 : OutStream;
     BEGIN
       CLEAR(Rec);
+      IF SentNotificationEntry.FINDLAST THEN;
       TRANSFERFIELDS(NotificationEntry);
+      ID := SentNotificationEntry.ID + 1;
       "Notification Content".CREATEOUTSTREAM(OutStream);
       OutStream.WRITETEXT(NotificationContent);
       "Notification Method" := NotificationMethod;

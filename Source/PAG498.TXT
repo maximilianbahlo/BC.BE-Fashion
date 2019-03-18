@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.11.16;
+    Date=24.08.17;
     Time=12:00:00;
-    Version List=NAVW110.00.00.14199;
+    Version List=NAVW110.00.00.18197;
   }
   PROPERTIES
   {
@@ -391,7 +391,7 @@
       ItemTrackingQtyToReserve@1023 : Decimal;
       ItemTrackingQtyToReserveBase@1022 : Decimal;
       NonSpecificQty@1057 : Decimal;
-      CaptionText@1044 : Text[80];
+      CaptionText@1044 : Text;
       FullAutoReservation@1045 : Boolean;
       FormIsOpen@1047 : Boolean;
       HandleItemTracking@1048 : Boolean;
@@ -1948,8 +1948,8 @@
       PlanningComponent.CALCFIELDS("Reserved Quantity","Reserved Qty. (Base)");
       QtyReserved := PlanningComponent."Reserved Quantity";
       QtyReservedBase := PlanningComponent."Reserved Qty. (Base)";
-      QtyToReserve := PlanningComponent.Quantity;
-      QtyToReserveBase := PlanningComponent."Quantity (Base)";
+      QtyToReserve := PlanningComponent."Expected Quantity";
+      QtyToReserveBase := PlanningComponent."Expected Quantity (Base)";
       EXIT(PlanningComponent."Qty. per Unit of Measure");
     END;
 
@@ -1984,13 +1984,9 @@
     END;
 
     LOCAL PROCEDURE GetQtyPerUomFromJobPlanningLine@36() : Decimal;
-    VAR
-      Planned@1000 : Boolean;
     BEGIN
       JobPlanningLine.FIND;
-      Planned := JobPlanningLine.Planned;
-      JobPlanningLine.UpdatePlanned;
-      IF Planned <> JobPlanningLine.Planned THEN BEGIN
+      IF JobPlanningLine.UpdatePlanned THEN BEGIN
         JobPlanningLine.MODIFY(TRUE);
         COMMIT;
       END;

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=28.04.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW110.00.00.16585;
   }
   PROPERTIES
   {
@@ -327,15 +327,26 @@
       END;
     END;
 
-    PROCEDURE ConfirmPostLumpPayment@10(VAR PaymentRegistrationBuffer@1000 : Record 981);
+    PROCEDURE ConfirmPostLumpPayment@10(VAR SourcePaymentRegistrationBuffer@1000 : Record 981);
     VAR
-      PaymentRegistrationBuffer2@1001 : Record 981;
+      CopyPaymentRegistrationBuffer@1001 : Record 981;
+      TempPaymentRegistrationBuffer@1002 : TEMPORARY Record 981;
       Confirmed@1003 : Boolean;
     BEGIN
-      PaymentRegistrationBuffer2.COPY(PaymentRegistrationBuffer);
-      WITH PaymentRegistrationBuffer DO BEGIN
-        CheckPaymentsToPost(PaymentRegistrationBuffer);
-        CreateLumpPayment(PaymentRegistrationBuffer);
+      CopyPaymentRegistrationBuffer.COPY(SourcePaymentRegistrationBuffer);
+
+      WITH SourcePaymentRegistrationBuffer DO BEGIN
+        RESET;
+        IF FINDSET THEN
+          REPEAT
+            TempPaymentRegistrationBuffer := SourcePaymentRegistrationBuffer;
+            TempPaymentRegistrationBuffer.INSERT;
+          UNTIL NEXT = 0;
+      END;
+
+      WITH TempPaymentRegistrationBuffer DO BEGIN
+        CheckPaymentsToPost(TempPaymentRegistrationBuffer);
+        CreateLumpPayment(TempPaymentRegistrationBuffer);
         IF NOT PreviewMode THEN
           Confirmed := CONFIRM(
               STRSUBSTNO(
@@ -347,11 +358,12 @@
           // IF NOT PreviewMode THEN
           MODIFY;
           SETRANGE("Amount Received","Amount Received");
-          Post(PaymentRegistrationBuffer,TRUE);
-          PopulateTable;
+          Post(TempPaymentRegistrationBuffer,TRUE);
+          SourcePaymentRegistrationBuffer.PopulateTable;
         END;
-        COPY(PaymentRegistrationBuffer2);
-      END
+      END;
+
+      SourcePaymentRegistrationBuffer.COPY(CopyPaymentRegistrationBuffer);
     END;
 
     LOCAL PROCEDURE UpdatePmtDiscountDateOnCustLedgerEntry@5(TempPaymentRegistrationBuffer@1001 : TEMPORARY Record 981);

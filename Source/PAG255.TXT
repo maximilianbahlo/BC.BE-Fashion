@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=30.03.17;
     Time=12:00:00;
-    Version List=NAVW110.00,NAVDACH10.00;
+    Version List=NAVW110.00.00.16177,NAVDACH10.00.00.16177;
   }
   PROPERTIES
   {
@@ -37,7 +37,6 @@
 
     OnAfterGetRecord=BEGIN
                        ShowShortcutDimCode(ShortcutDimCode);
-                       SetControlAppearance;
                      END;
 
     OnNewRecord=BEGIN
@@ -54,6 +53,7 @@
     OnAfterGetCurrRecord=VAR
                            GenJournalBatch@1000 : Record 232;
                          BEGIN
+                           SetControlAppearance;
                            GenJnlManagement.GetAccounts(Rec,AccName,BalAccName);
                            UpdateBalance;
 
