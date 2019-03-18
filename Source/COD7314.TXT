@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=23.01.17;
+    Date=26.09.17;
     Time=12:00:00;
-    Version List=NAVW110.00.00.15052;
+    Version List=NAVW110.00.00.18609;
   }
   PROPERTIES
   {
@@ -59,7 +59,7 @@
         ReservQtyonInvt -=
           CalcLineReservQtyOnPicksShips(ReservEntry."Source Type",ReservEntry."Source Subtype",
             ReservEntry."Source ID",ReservEntry."Source Ref. No.",ReservEntry."Source Prod. Order Line",
-            ReservEntry."Quantity (Base)",WarehouseActivityLine);
+            -ReservQtyonInvt,WarehouseActivityLine);
 
       EXIT(ReservQtyonInvt);
     END;

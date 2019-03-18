@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=26.09.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW110.00.00.18609;
   }
   PROPERTIES
   {
@@ -12,7 +12,7 @@
                ENU=Control Add-ins];
     SourceTable=Table2000000069;
     PageType=List;
-    PromotedActionCategoriesML=[DEU=Neu,Verarbeiten,Melden,Steuerelement-Add-In-Ressource;
+    PromotedActionCategoriesML=[DEU=Neu,Verarbeiten,Bericht,Steuerelement-Add-In-Ressource;
                                 ENU=New,Process,Report,Control Add-in Resource];
     ActionList=ACTIONS
     {

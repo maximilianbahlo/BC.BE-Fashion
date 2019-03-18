@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.08.17;
+    Date=27.10.17;
     Time=12:00:00;
-    Version List=NAVW110.00.00.18197,NAVDACH10.00.00.18197,FN7.00;
+    Version List=NAVW110.00.00.18976,NAVDACH10.00.00.18976;
   }
   PROPERTIES
   {
@@ -60,7 +60,7 @@
                                     IF CurrReport.USEREQUESTPAGE AND ArchiveDocument OR
                                        NOT CurrReport.USEREQUESTPAGE AND SalesSetup."Arch. Orders and Ret. Orders"
                                     THEN
-                                      ArchiveManagement.StoreSalesDocument("Sales Header",LogInteraction,FALSE);  // Fashion: last FALSE added
+                                      ArchiveManagement.StoreSalesDocument("Sales Header",LogInteraction);
 
                                     IF LogInteraction THEN BEGIN
                                       CALCFIELDS("No. of Archived Versions");
@@ -9261,7 +9261,7 @@
                                   </FilterValues>
                                 </Filter>
                               </Filters>
-                              <Top>11.638cm</Top>
+                              <Top>11.66428cm</Top>
                               <Left>0.31746cm</Left>
                               <Height>3.05292cm</Height>
                               <Width>16.92062cm</Width>

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.08.17;
+    Date=27.10.17;
     Time=12:00:00;
-    Version List=NAVW110.00.00.18197,NAVDACH10.00.00.18197;
+    Version List=NAVW110.00.00.18976,NAVDACH10.00.00.18976;
   }
   PROPERTIES
   {
@@ -14,7 +14,7 @@
     SourceTableView=WHERE(Document Type=FILTER(Blanket Order));
     PageType=Document;
     RefreshOnActivate=Yes;
-    PromotedActionCategoriesML=[DEU=Neu,Verarbeiten,Melden,Genehmigen,Genehmigung anfordern;
+    PromotedActionCategoriesML=[DEU=Neu,Verarbeiten,Bericht,Genehmigen,Genehmigung anfordern;
                                 ENU=New,Process,Report,Approve,Request Approval];
     OnOpenPage=BEGIN
                  IF UserMgt.GetSalesFilter <> '' THEN BEGIN
@@ -89,8 +89,8 @@
                       ShortCutKey=Shift+F7;
                       CaptionML=[DEU=Karte;
                                  ENU=Card];
-                      ToolTipML=[DEU=Zeigt die Standardverkaufszeilen an, die durch den Code in der wiederkehrenden Verkaufszeile dargestellt werden, oder erstellt sie.;
-                                 ENU=View or create the standard sales lines that are represented by the code on the recurring sales line.];
+                      ToolTipML=[DEU=Detaillierte Informationen über den Debitor im Verkaufsbeleg anzeigen oder bearbeiten.;
+                                 ENU=View or edit detailed information about the customer on the sales document.];
                       RunObject=Page 21;
                       RunPageLink=No.=FIELD(Sell-to Customer No.);
                       Image=EditLines }

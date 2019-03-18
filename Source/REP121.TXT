@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=30.06.17;
+    Date=23.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00.00.17501;
+    Version List=NAVW110.00.00.19421;
   }
   PROPERTIES
   {
@@ -165,6 +165,7 @@
                                  WHERE(Entry Type=FILTER(<>Initial Entry));
                OnPreDataItem=BEGIN
                                DtldCustLedgEntryNum := 0;
+                               CustLedgEntry3.COPYFILTER("Posting Date","Posting Date");
                              END;
 
                OnAfterGetRecord=BEGIN

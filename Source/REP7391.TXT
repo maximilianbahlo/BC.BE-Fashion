@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=23.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW110.00.00.19421;
   }
   PROPERTIES
   {
@@ -243,6 +243,7 @@
     PROCEDURE InsertItemJournalLine@4();
     VAR
       ItemJournalTempl@1000 : Record 82;
+      ItemJournalBatch@1001 : Record 233;
     BEGIN
       WITH ItemJournalLine DO BEGIN
         INIT;
@@ -260,7 +261,9 @@
         VALIDATE("Unit of Measure Code","Bin Content"."Unit of Measure Code");
         VALIDATE(Quantity,CalcQtyUOM(QtyToEmptyBase,"Qty. per Unit of Measure"));
         ItemJournalTempl.GET("Journal Template Name");
+        ItemJournalBatch.GET("Journal Template Name","Journal Batch Name");
         "Source Code" := ItemJournalTempl."Source Code";
+        "Posting No. Series" := ItemJournalBatch."Posting No. Series";
         INSERT;
       END;
     END;
@@ -307,6 +310,8 @@
       Direction@1008 : 'Outbound,Inbound';
       SNRequired@1004 : Boolean;
       LNRequired@1003 : Boolean;
+      TrackedQtyToEmptyBase@1007 : Decimal;
+      TotalTrackedQtyBase@1009 : Decimal;
     BEGIN
       CLEAR(ItemTrackingMgt);
       ItemTrackingMgt.CheckWhseItemTrkgSetup("Bin Content"."Item No.",SNRequired,LNRequired,FALSE);
@@ -330,24 +335,25 @@
               IF "Serial No." <> '' THEN
                 SETRANGE("Serial No.","Serial No.");
 
-              QtyToEmptyBase := GetQtyToEmptyBase("Lot No.","Serial No.");
+              TrackedQtyToEmptyBase := GetQtyToEmptyBase("Lot No.","Serial No.");
+              TotalTrackedQtyBase += TrackedQtyToEmptyBase;
 
-              IF QtyToEmptyBase > 0 THEN BEGIN
+              IF TrackedQtyToEmptyBase > 0 THEN BEGIN
                 GetLocation("Location Code",Location);
                 ItemTrackingMgt.GetWhseExpirationDate("Item No.","Variant Code",Location,"Lot No.","Serial No.","Expiration Date");
 
                 CASE DestinationType2 OF
                   DestinationType2::MovementWorksheet:
-                    WWLine.SetItemTrackingLines("Serial No.","Lot No.","Expiration Date",QtyToEmptyBase);
+                    WWLine.SetItemTrackingLines("Serial No.","Lot No.","Expiration Date",TrackedQtyToEmptyBase);
                   DestinationType2::WhseInternalPutawayHeader:
-                    WIPLine.SetItemTrackingLines("Serial No.","Lot No.","Expiration Date",QtyToEmptyBase);
+                    WIPLine.SetItemTrackingLines("Serial No.","Lot No.","Expiration Date",TrackedQtyToEmptyBase);
                   DestinationType2::ItemJournalLine:
                     TempTrackingSpecification.InitFromItemJnlLine(ItemJournalLine);
                   DestinationType2::TransferHeader:
                     TempTrackingSpecification.InitFromTransLine(
                       TransferLine,TransferLine."Shipment Date",Direction::Outbound);
                   DestinationType2::InternalMovementHeader:
-                    InternalMovementLine.SetItemTrackingLines("Serial No.","Lot No.","Expiration Date",QtyToEmptyBase);
+                    InternalMovementLine.SetItemTrackingLines("Serial No.","Lot No.","Expiration Date",TrackedQtyToEmptyBase);
                 END;
               END;
               FIND('+');
@@ -355,8 +361,10 @@
               SETRANGE("Serial No.");
             END;
             IF DestinationType2 IN [DestinationType2::ItemJournalLine,DestinationType2::TransferHeader] THEN
-              InsertTempTrackingSpec(WarehouseEntry,QtyToEmptyBase,TempTrackingSpecification);
+              InsertTempTrackingSpec(WarehouseEntry,TrackedQtyToEmptyBase,TempTrackingSpecification);
           UNTIL NEXT = 0;
+        IF TotalTrackedQtyBase > QtyToEmptyBase THEN
+          EXIT;
         CASE DestinationType2 OF
           DestinationType2::ItemJournalLine:
             ReserveItemJnlLine.RegisterBinContentItemTracking(ItemJournalLine,TempTrackingSpecification);

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=26.09.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW110.00.00.18609;
   }
   PROPERTIES
   {
@@ -16,7 +16,7 @@
     LinksAllowed=No;
     SourceTable=Table2000000120;
     PageType=Worksheet;
-    PromotedActionCategoriesML=[DEU=Neu,Verarbeiten,Melden,Suchen;
+    PromotedActionCategoriesML=[DEU=Neu,Verarbeiten,Bericht,Suchen;
                                 ENU=New,Process,Report,Browse];
     OnOpenPage=VAR
                  UserGroup@1000 : Record 9000;

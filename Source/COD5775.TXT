@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.15;
+    Date=15.09.15;
     Time=12:00:00;
-    Version List=NAVW19.00,FN7.00;
+    Version List=NAVW19.00;
   }
   PROPERTIES
   {
@@ -74,12 +74,6 @@
           END;
         DATABASE::"Job Journal Line":
           EXIT(SourceDocument::"Job Jnl.");
-
-        // Fashion...
-        DATABASE::"Advice Line":
-          EXIT(SourceDocument::"Outb. Transfer");
-        // ...Fashion
-
       END;
       ERROR(Text000);
     END;

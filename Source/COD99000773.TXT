@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.08.17;
+    Date=27.10.17;
     Time=12:00:00;
-    Version List=NAVW110.00.00.18197,FN6.02;
+    Version List=NAVW110.00.00.18976;
   }
   PROPERTIES
   {
@@ -236,13 +236,6 @@
       END ELSE
         BOMHeader.TESTFIELD(Status,BOMHeader.Status::Certified);
 
-      // Fashion...
-      BomComponent[Level].SETRANGE("Model No.",ProdOrderLine."Item No.");
-      BomComponent[Level].SETRANGE("Model Variant",ProdOrderLine."Variant Code");
-      BomComponent[Level].SETRANGE("Model Size Run",ProdOrderLine."Size Run");
-      BomComponent[Level].SETRANGE("Model Size",ProdOrderLine.Size);
-      BomComponent[Level].SETRANGE("Model Colour",ProdOrderLine.Colour);
-      // ...Fashion
       BomComponent[Level].SETRANGE("Production BOM No.",ProdBOMNo);
       BomComponent[Level].SETRANGE("Version Code",VersionCode);
       BomComponent[Level].SETFILTER("Starting Date",'%1|..%2',0D,ProdOrderLine."Starting Date");
@@ -304,8 +297,7 @@
                     ProdOrderComp."Prod. Order Line No." := ProdOrderLine."Line No.";
                     ProdOrderComp."Line No." := NextProdOrderCompLineNo;
                     ProdOrderComp.VALIDATE("Item No.",BomComponent[Level]."No.");
-                    // Fashion: ProdOrderComp."Variant Code" := BomComponent[Level]."Variant Code";
-                    ProdOrderComp.VALIDATE("Variant Code",BomComponent[Level]."Variant Code");  // Fashion
+                    ProdOrderComp."Variant Code" := BomComponent[Level]."Variant Code";
                     ProdOrderComp."Location Code" := SKU."Components at Location";
                     ProdOrderComp."Bin Code" := GetDefaultBin;
                     ProdOrderComp.Description := BomComponent[Level].Description;
@@ -323,12 +315,6 @@
                     ProdOrderComp.VALIDATE("Routing Link Code",BomComponent[Level]."Routing Link Code");
                     ProdOrderComp.VALIDATE("Scrap %",BomComponent[Level]."Scrap %");
                     ProdOrderComp.VALIDATE("Calculation Formula",BomComponent[Level]."Calculation Formula");
-                    // Fashion...
-                    ProdOrderComp."Variant Code" := BomComponent[Level]."Variant Code";
-                    ProdOrderComp."Size Run" := BomComponent[Level]."Ingredient Size Run";
-                    ProdOrderComp.Size := BomComponent[Level]."Ingredient Size";
-                    ProdOrderComp.Colour := BomComponent[Level]."Ingredient Colour";
-                    // ...Fashion
 
                     GetPlanningParameters.AtSKU(
                       ComponentSKU,ProdOrderComp."Item No.",
@@ -794,6 +780,9 @@
     VAR
       PlanningLinesBinCode@1005 : Code[20];
     BEGIN
+      IF ProdOrderLine."Planning Level Code" > 0 THEN
+        EXIT;
+
       PlanningLinesBinCode :=
         WMSManagement.GetPlanningRtngLastOperationFromBinCode(
           ReqLine."Worksheet Template Name",

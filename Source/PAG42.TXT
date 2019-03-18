@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.08.17;
+    Date=27.10.17;
     Time=12:00:00;
-    Version List=NAVW110.00.00.18197,OPP10.00;
+    Version List=NAVW110.00.00.18976;
   }
   PROPERTIES
   {
@@ -14,7 +14,7 @@
     SourceTableView=WHERE(Document Type=FILTER(Order));
     PageType=Document;
     RefreshOnActivate=Yes;
-    PromotedActionCategoriesML=[DEU=Neu,Verarbeiten,Melden,Genehmigen,Freigeben,Buchen,Vorbereiten,In Rechnung stellen,Genehmigung anfordern;
+    PromotedActionCategoriesML=[DEU=Neu,Verarbeiten,Bericht,Genehmigen,Freigeben,Buchen,Vorbereiten,In Rechnung stellen,Genehmigung anfordern;
                                 ENU=New,Process,Report,Approve,Release,Posting,Prepare,Invoice,Request Approval];
     OnInit=VAR
              SalesReceivablesSetup@1000 : Record 311;
@@ -107,25 +107,6 @@
                       CaptionML=[DEU=Auf&trag;
                                  ENU=O&rder];
                       Image=Order }
-      { 5157803 ;2   ;Action    ;
-                      Name=OPplus;
-                      ShortCutKey=Ctrl+S;
-                      CaptionML=[DEU=OPplu&s;
-                                 ENU=OPplu&s];
-                      Promoted=Yes;
-                      PromotedIsBig=Yes;
-                      Image=ExtendedDataEntry;
-                      PromotedCategory=Process;
-                      OnAction=VAR
-                                 OPPTriggerMgt@5157804 : Codeunit 5158001;
-                                 RecRef@5157805 : RecordRef;
-                               BEGIN
-                                 // gbedv OPP ------------------------------------------------- BEGIN
-                                 RecRef.GETTABLE(Rec);
-                                 OPPTriggerMgt.OnOpenOPplusPage(RecRef);
-                                 // gbedv OPP ------------------------------------------------- END
-                               END;
-                                }
       { 61      ;2   ;Action    ;
                       Name=Statistics;
                       ShortCutKey=F7;
@@ -152,8 +133,8 @@
                       ShortCutKey=Shift+F7;
                       CaptionML=[DEU=Karte;
                                  ENU=Card];
-                      ToolTipML=[DEU=Zeigen Sie die Standardverkaufszeilen an, die durch den Code in der wiederkehrenden Verkaufszeile dargestellt werden, oder erstellen Sie sie.;
-                                 ENU=View or create the standard sales lines that are represented by the code on the recurring sales line.];
+                      ToolTipML=[DEU=Detaillierte Informationen über den Debitor im Verkaufsbeleg anzeigen oder bearbeiten.;
+                                 ENU=View or edit detailed information about the customer on the sales document.];
                       ApplicationArea=#Basic,#Suite;
                       RunObject=Page 21;
                       RunPageLink=No.=FIELD(Sell-to Customer No.);
@@ -1166,7 +1147,7 @@
                 SourceExpr="Currency Code";
                 Importance=Promoted;
                 OnValidate=BEGIN
-                             CurrPage.UPDATE;
+                             CurrPage.SAVERECORD;
                              SalesCalcDiscountByType.ApplyDefaultInvoiceDiscount(0,Rec);
                            END;
 
@@ -1935,16 +1916,6 @@
     END;
 
     BEGIN
-    {
-      -----------------------------------------------------
-      (c) gbedv, OPplus, All rights reserved
-
-      No.  Date       changed
-      -----------------------------------------------------
-      OPP  01.11.16   OPplus Modules
-                      - New Action added
-      -----------------------------------------------------
-    }
     END.
   }
 }

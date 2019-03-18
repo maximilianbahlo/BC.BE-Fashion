@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=28.04.17;
+    Date=27.10.17;
     Time=12:00:00;
-    Version List=NAVW110.00.00.16585;
+    Version List=NAVW110.00.00.18976;
   }
   PROPERTIES
   {
@@ -790,6 +790,19 @@
     PROCEDURE SetCrossDockValues@20(NewCrossDock@1000 : Boolean);
     BEGIN
       CrossDock := NewCrossDock;
+    END;
+
+    PROCEDURE DeleteBlankBinContent@27(WarehouseActivityHeader@1000 : Record 5766);
+    VAR
+      WarehouseActivityLine@1001 : Record 5767;
+    BEGIN
+      WarehouseActivityLine.SETRANGE("Activity Type",WarehouseActivityHeader.Type);
+      WarehouseActivityLine.SETRANGE("No.",WarehouseActivityHeader."No.");
+      WarehouseActivityLine.SETRANGE("Action Type",WarehouseActivityLine."Action Type"::Place);
+      IF WarehouseActivityLine.FINDSET THEN
+        REPEAT
+          WarehouseActivityLine.DeleteBinContent(WarehouseActivityLine."Action Type"::Place);
+        UNTIL WarehouseActivityLine.NEXT = 0;
     END;
 
     LOCAL PROCEDURE IsFloatingBin@23() : Boolean;

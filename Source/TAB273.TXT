@@ -2,13 +2,14 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=04.08.17;
+    Date=27.10.17;
     Time=12:00:00;
-    Version List=NAVW110.00.00.17972;
+    Version List=NAVW110.00.00.18976;
   }
   PROPERTIES
   {
-    Permissions=TableData 1220=rimd;
+    Permissions=TableData 270=rm,
+                TableData 1220=rimd;
     DataCaptionFields=Bank Account No.,Statement No.;
     OnInsert=BEGIN
                TESTFIELD("Statement No.");

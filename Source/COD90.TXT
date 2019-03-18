@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.09.17;
+    Date=27.10.17;
     Time=12:00:00;
-    Version List=NAVW110.00.00.17972,NAVDACH10.00.00.17972,OPP10.00,INS,FA,FN10.05,EDI,IC,KONSI,PROV,WHS;
+    Version List=NAVW110.00.00.18976,NAVDACH10.00.00.18976;
   }
   PROPERTIES
   {
@@ -44,20 +44,7 @@
             BiggestLineNo@1021 : Integer;
             ICGenJnlLineNo@1004 : Integer;
             LineCount@1027 : Integer;
-            FashionSetup_LT@5079207 : Record 5079200;
-            TempPurchaseLine_LT@5079206 : TEMPORARY Record 39;
           BEGIN
-            // Fashion..
-            // IC...
-            IF ("Buy-from IC Partner Code" <> '') AND ("Document Type" = "Document Type"::Order) THEN BEGIN
-              IF TempWhseRcptHeader.ISEMPTY THEN
-                TESTFIELD("Buy-from IC Partner Code",'')
-              ELSE
-                WhseRcptHeader.TESTFIELD("Created from IC Inbox Trans.");
-            END;
-            // ...IC
-            // ...Fashion
-
             OnBeforePostPurchaseDoc(Rec);
 
             ValidatePostingAndDocumentDate(Rec);
@@ -67,11 +54,6 @@
               PreviewMode := TRUE;
             END ELSE
               CLEARALL;
-
-            // WHS PSB...
-            WhseJournalLine_GTT.DELETEALL;
-            PurchaseHeader_GT := Rec;
-            // ...WHS PSB
 
             GetGLSetup;
             GetCurrency("Currency Code");
@@ -93,18 +75,6 @@
             PurchLine.RESET;
             PurchLine.SETRANGE("Document Type",PurchHeader."Document Type");
             PurchLine.SETRANGE("Document No.",PurchHeader."No.");
-
-            //TODO DAN: Macht die Abfrage tatsächlich Sinn oder lässt sich das an anderer Stelle besser lösen?
-            //          Sobald eine Textzeile da ist, wird der Filter ohnehin nicht beachtet
-            // Fashion...
-            FashionSetup_LT.GET;
-            IF (PurchHeader."Document Type" = PurchHeader."Document Type"::Order)
-              AND Receive AND (NOT Ship) AND (NOT Invoice)
-              AND FashionSetup_LT."Filter empty lines (Purchase)"
-              AND (NOT TextLinesExisting_FN(PurchHeader))
-            THEN
-              PurchLine.SETFILTER("Qty. to Receive",'<>%1',0);
-            // ...Fashion
 
             LineCount := 0;
             RoundingLineInserted := FALSE;
@@ -157,29 +127,13 @@
             UpdateLastPostingNos(PurchHeader);
             FinalizePosting(PurchHeader,TempDropShptPostBuffer,EverythingInvoiced);
 
-            // gbedv FA -------------------------------------------------- BEGIN
-            OPPTriggerMgt.PostFADuplicateFromPurchHeader(PurchHeader);
-            // gbedv FA -------------------------------------------------- END
             Rec := PurchHeader;
 
-            // Fashion...
-            ModifyPurchRcptHeaders_FN(PurchRcptHeaderTemp_GTT);
-            // ...Fashion
-
             IF NOT InvtPickPutaway THEN BEGIN
-              // Fashion : COMMIT;
+              COMMIT;
               UpdateAnalysisView.UpdateAll(0,TRUE);
               UpdateItemAnalysisView.UpdateAll(0,TRUE);
             END;
-
-            // Fashion...
-            IF NOT TempPurchaseLine_GTT.ISEMPTY THEN
-              CreateAndPostCrMemo_FN(TempPurchaseLine_GTT,Rec);
-
-            // WHS PSB...
-            FashionWhsePosting_FN(WhseJournalLine_GTT,PurchaseHeader_GT,TRUE);
-            // ...WHS PSB
-            // ...Fashion
 
             OnAfterPostPurchaseDoc(
               Rec,GenJnlPostLine,PurchRcptHeader."No.",ReturnShptHeader."No.",PurchInvHeader."No.",PurchCrMemoHeader."No.");
@@ -335,20 +289,8 @@
       PreviewMode@1036 : Boolean;
       NoDeferralScheduleErr@1068 : TextConst '@@@="%1=The item number of the sales transaction line, %2=The Deferral Template Code";DEU=Sie müssen einen Rechnungsabgrenzungsplan erstellen, da Sie den Abgrenzungscode %2 in Zeile %1 angegeben haben.;ENU=You must create a deferral schedule because you have specified the deferral code %2 in line %1.';
       ZeroDeferralAmtErr@1067 : TextConst '@@@="%1=The item number of the sales transaction line, %2=The Deferral Template Code";DEU=Abgrenzungsbeträge dürfen nicht 0 sein. Zeile: %1, Abgrenzungsvorlage: %2.;ENU=Deferral amounts cannot be 0. Line: %1, Deferral Template: %2.';
-      PurchaseHeader_GT@5232651 : Record 38;
-      PurchaseLine_GTT@5079203 : TEMPORARY Record 39;
-      TempPurchaseLine_GTT@5079200 : TEMPORARY Record 39;
-      WhseJournalLine_GTT@5079204 : TEMPORARY Record 7311;
-      DontCheckBinMandatory_G@5079202 : Boolean;
-      EverythingInvoiced_G@5079201 : Boolean;
-      PurchRcptHeaderTemp_GTT@5079205 : TEMPORARY Record 120;
       MixedDerpFAUntilPostingDateErr@1268 : TextConst '@@@=%1 - Fixed Asset No.;DEU=Der Wert im Feld "AfA bis Anlagedatum" muss in Zeilen für dieselbe Anlage %1 gleich sein.;ENU=The value in the Depr. Until FA Posting Date field must be the same on lines for the same fixed asset %1.';
       CannotPostSameMultipleFAWhenDeprBookValueZeroErr@1274 : TextConst '@@@=%1 - Fixed Asset No.;DEU=Sie können das Kontrollkästchen "AfA bis Anlagedatum" nicht aktivieren, weil kein vorheriger Anschaffungsposten für die Anlage %1 vorhanden ist.\\Falls Sie neue Anschaffungen abschreiben möchten, können Sie stattdessen das Kontrollkästchen "Rückw. AfA-Korr. b. Anschaff." aktivieren.;ENU=You cannot select the Depr. Until FA Posting Date check box because there is no previous acquisition entry for fixed asset %1.\\If you want to depreciate new acquisitions, you can select the Depr. Acquisition Cost check box instead.';
-      "+++OPplus+++"@5157807 : Integer;
-      OPPLicenseInfo@5157808 : Codeunit 5158000;
-      OPPTriggerMgt@5157810 : Codeunit 5158001;
-      AllInvoiced@5157802 : Boolean;
-      GlobalPurchLine@5157803 : Record 39;
 
     LOCAL PROCEDURE CopyToTempLines@174(PurchHeader@1001 : Record 38);
     VAR
@@ -442,8 +384,8 @@
         Invoice := TempInvoice;
         Receive := TempRcpt;
         Ship := TempReturn;
-        IF NOT PreviewMode THEN;
-          // Fashion : COMMIT;
+        IF NOT PreviewMode THEN
+          COMMIT;
       END;
     END;
 
@@ -473,13 +415,8 @@
 
         CheckICDocumentDuplicatePosting(PurchHeader);
 
-        IF Invoice THEN BEGIN
-          // Fashion...
-          IF PurchHeader."Document Type" = PurchHeader."Document Type"::Order THEN
-            PurchHeader.TESTFIELD("Purchase Type",PurchHeader."Purchase Type"::Default);
-          // ...Fashion
+        IF Invoice THEN
           Invoice := CalcInvoice(PurchHeader);
-        END;  // Fashion
 
         IF Invoice THEN
           CopyAndCheckItemCharge(PurchHeader);
@@ -516,7 +453,7 @@
         OnBeforePostCommitPurchaseDoc(PurchHeader,GenJnlPostLine,PreviewMode,ModifyHeader);
         IF NOT PreviewMode AND ModifyHeader THEN BEGIN
           MODIFY;
-          // Fashion : COMMIT;
+          COMMIT;
         END;
 
         CalcInvDiscount(PurchHeader);
@@ -526,8 +463,8 @@
           ArchiveUnpostedOrder(PurchHeader);
 
         CheckICPartnerBlocked(PurchHeader);
-        // Fashion: SendICDocument(PurchHeader,ModifyHeader);
-        // Fashion: UpdateHandledICInboxTransaction(PurchHeader);
+        SendICDocument(PurchHeader,ModifyHeader);
+        UpdateHandledICInboxTransaction(PurchHeader);
 
         LockTables;
 
@@ -555,9 +492,6 @@
       PurchRcptLine@1140000 : Record 121;
       InvoicePostBuffer@1007 : Record 49;
       CostBaseAmount@1002 : Decimal;
-      EDIExportEntry_LT@5079200 : Record 5407709;
-      ConsignmentMgt_LC@5079201 : Codeunit 5407705;
-      CommissionMgt_LC@5079202 : Codeunit 5079326;
     BEGIN
       WITH PurchLine DO BEGIN
         IF Type = Type::Item THEN
@@ -569,16 +503,12 @@
 
         IF "Qty. to Invoice" + "Quantity Invoiced" <> Quantity THEN
           EverythingInvoiced := FALSE;
-        // gbedv OPP -------------------------------------------------- BEGIN
-        AllInvoiced := EverythingInvoiced;
-        // gbedv OPP -------------------------------------------------- END
 
         IF Quantity <> 0 THEN BEGIN
           TESTFIELD("No.");
           TESTFIELD(Type);
           TESTFIELD("Gen. Bus. Posting Group");
           TESTFIELD("Gen. Prod. Posting Group");
-          PurchaseLine_GTT := PurchLine;  // Fashion BEDAV SF 22.02.16 Amount merken
           DivideAmount(PurchHeader,PurchLine,1,"Qty. to Invoice",TempVATAmountLine,TempVATAmountLineRemainder);
         END ELSE
           TESTFIELD(Amount,0);
@@ -635,44 +565,13 @@
             IF "Document Type" = "Document Type"::Order THEN BEGIN
               PurchInvLine."Order No." := "Document No.";
               PurchInvLine."Order Line No." := "Line No.";
-
-              // Fashion...
-              PurchInvLine."Receipt No. (FN)" := PurchRcptLine."Document No.";
-              PurchInvLine."Receipt Line No. (FN)" := PurchRcptLine."Line No.";
-              // ...Fashion
-
             END ELSE BEGIN
               IF PurchRcptLine.GET(PurchLine."Receipt No.",PurchLine."Receipt Line No.") THEN BEGIN
                 PurchInvLine."Order No." := PurchRcptLine."Order No.";
                 PurchInvLine."Order Line No." := PurchRcptLine."Order Line No.";
-
-                // Fashion...
-                PurchInvLine."Receipt No. (FN)" := PurchRcptLine."Document No.";
-                PurchInvLine."Receipt Line No. (FN)" := PurchRcptLine."Line No.";
-                // ...Fashion
               END;
             END;
-
-            //TODO DAN: Auslagern in Insert von T123?
-            // Fashion BEDAV CZ 11.03.16 ...
-            IF PurchInvLine."Source Type" = DATABASE::"EDI Export Entry" THEN BEGIN
-              IF EDIExportEntry_LT.GET(PurchInvLine."Source Entry No.") THEN BEGIN
-                EDIExportEntry_LT.Invoiced := TRUE;
-                EDIExportEntry_LT."Cost Amount (Actual)" := EDIExportEntry_LT.Quantity * PurchInvLine."Line Amount";
-                ConsignmentMgt_LC.UpdateCostAmountActual(EDIExportEntry_LT);
-                EDIExportEntry_LT.MODIFY;
-              END;
-            END;
-            // ... Fashion BEDAV CZ 11.03.16
-
             PurchInvLine.INSERT(TRUE);
-
-            //TODO DAN: Auslagern in Insert von T123?
-            // Fashion PROV ...
-            CLEAR(CommissionMgt_LC);
-            CommissionMgt_LC.CreateCommissionEntryPurchaseInv(PurchLine,PurchInvLine);
-            // ... Fashion PROV
-
             CreatePostedDeferralScheduleFromPurchDoc(xPurchLine,PurchInvLine.GetDocumentType,
               PurchInvHeader."No.",PurchInvLine."Line No.",PurchInvHeader."Posting Date");
           END ELSE BEGIN // Credit Memo
@@ -682,39 +581,7 @@
               PurchCrMemoLine."Order No." := "Document No.";
               PurchCrMemoLine."Order Line No." := "Line No.";
             END;
-
-            // Fashion...
-            IF "Document Type" = "Document Type"::"Return Order" THEN BEGIN
-              PurchCrMemoLine."Return Shipment No. (FN)" := ReturnShptLine."Document No.";
-              PurchCrMemoLine."Return Shipment Line No. (FN)" := ReturnShptLine."Line No.";
-            END ELSE BEGIN
-              IF ReturnShptLine.GET(PurchLine."Return Shipment No.",PurchLine."Return Shipment Line No.") THEN BEGIN
-                PurchCrMemoLine."Return Shipment No. (FN)" := ReturnShptLine."Document No.";
-                PurchCrMemoLine."Return Shipment Line No. (FN)" := ReturnShptLine."Line No.";
-              END;
-            END;
-
-            //TODO DAN: Auslagern in Insert von T125?
-            // BEDAV CZ 11.03.16 ...
-            IF PurchCrMemoLine."Source Type" = DATABASE::"EDI Export Entry" THEN BEGIN
-              IF EDIExportEntry_LT.GET(PurchCrMemoLine."Source Entry No.") THEN BEGIN
-                EDIExportEntry_LT.Invoiced := TRUE;
-                EDIExportEntry_LT."Cost Amount (Actual)" := EDIExportEntry_LT.Quantity * PurchCrMemoLine."Line Amount";
-                ConsignmentMgt_LC.UpdateCostAmountActual(EDIExportEntry_LT);
-                EDIExportEntry_LT.MODIFY;
-              END;
-            END;
-            // ... BEDAV CZ 11.03.16
-            // ...Fashion
-
             PurchCrMemoLine.INSERT(TRUE);
-
-            //TODO DAN: Auslagern in Insert von T125?
-            // Fashion PROV ...
-            CLEAR(CommissionMgt_LC);
-            CommissionMgt_LC.CreateCommissionEntryPurchaseCrMemo(PurchLine,PurchCrMemoLine);
-            // ... Fashion PROV
-
             CreatePostedDeferralScheduleFromPurchDoc(xPurchLine,PurchCrMemoLine.GetDocumentType,
               PurchCrMemoHeader."No.",PurchCrMemoLine."Line No.",PurchCrMemoHeader."Posting Date");
           END;
@@ -722,8 +589,6 @@
     END;
 
     LOCAL PROCEDURE PostGLAndVendor@157(VAR PurchHeader@1000 : Record 38;VAR TempInvoicePostBuffer@1001 : TEMPORARY Record 49);
-    VAR
-      INSTools@5157802 : Codeunit 5483207;
     BEGIN
       WITH PurchHeader DO BEGIN
         // Post purchase and VAT to G/L entries from buffer
@@ -748,10 +613,6 @@
           PostBalancingEntry(
             PurchHeader,TotalPurchLine,TotalPurchLineLCY,GenJnlLineDocType,GenJnlLineDocNo,GenJnlLineExtDocNo,SrcCode);
         END;
-        // gbedv INS -------------------------------------------------- BEGIN
-        IF OPPLicenseInfo.IsINS THEN
-          INSTools.PostPurchPaymentPlan(PurchHeader,TotalPurchLine,GenJnlLineDocNo,GenJnlLineExtDocNo,SrcCode,GenJnlPostLine);
-        // gbedv INS -------------------------------------------------- END
       END;
     END;
 
@@ -768,15 +629,6 @@
         END;
         IF (PurchLine."IC Partner Code" <> '') AND PurchHeader.Invoice THEN
           InsertICGenJnlLine(PurchHeader,xPurchLine,ICGenJnlLineNo);
-
-        // Fashion...
-        IF GLAcc."Create Cr. Memo" AND (PurchLine."Document Type" = PurchLine."Document Type"::Invoice) THEN BEGIN
-          TempPurchaseLine_GTT.INIT;
-          TempPurchaseLine_GTT.TRANSFERFIELDS(PurchLine);
-          TempPurchaseLine_GTT.INSERT;
-        END;
-        // ...Fashion
-
       END;
     END;
 
@@ -878,17 +730,9 @@
       IF PurchHeader.Invoice THEN
         IF PurchLine."Qty. to Invoice" = 0 THEN
           TrackingSpecificationExists := FALSE
-
-        //TODO DAN: Was macht diese Funktion? - Auswirkungen auf Buchung mit Seriennummer???
-        // Fashion...
-        ELSE BEGIN
-          IF (NOT PurchHeader.Receive) AND (PurchLine."Document Type" = PurchLine."Document Type"::Order) THEN
-            TrackingSpecificationExists := RetrieveInvoiceSpecif_FN(PurchLine,TempTrackingSpecification)
-          // ...Fashion
-          ELSE
-            TrackingSpecificationExists :=
-              ReservePurchLine.RetrieveInvoiceSpecification(PurchLine,TempTrackingSpecification);
-        END;  // Fashion
+        ELSE
+          TrackingSpecificationExists :=
+            ReservePurchLine.RetrieveInvoiceSpecification(PurchLine,TempTrackingSpecification);
 
       PostItemTracking(PurchHeader,PurchLine,TempTrackingSpecification,TrackingSpecificationExists);
 
@@ -909,7 +753,6 @@
       PostWhseJnlLine@1013 : Boolean;
       CheckApplToItemEntry@1015 : Boolean;
       PostJobConsumptionBeforePurch@1018 : Boolean;
-      BEWarehouseSetup_LT@5232651 : Record 5232650;
     BEGIN
       IF NOT ItemJnlRollRndg THEN BEGIN
         RemAmt := 0;
@@ -1005,28 +848,7 @@
 
         CheckApplToItemEntry := SetCheckApplToItemEntry(PurchLine);
 
-        // Fashion WHS PSB...
-        BEWarehouseSetup_LT.GET;
-        IF BEWarehouseSetup_LT."Fashion Whse. Entry Posting" THEN BEGIN
-          ItemJnlLine."Whse. Source Type" := DATABASE::"Purchase Line";
-          ItemJnlLine."Whse. Source Subtype" := PurchLine."Document Type";
-          ItemJnlLine."Whse. Source No." := PurchLine."Document No.";
-          ItemJnlLine."Whse. Source Line No." := PurchLine."Line No.";
-          ItemJnlLine."Whse. Source Subline No." := 0;
-          CASE PurchLine."Document Type" OF
-            PurchLine."Document Type"::Order :
-              ItemJnlLine."Whse. Source Document" := ItemJnlLine."Whse. Source Document"::"P. Order";
-            PurchLine."Document Type"::Invoice :
-              ItemJnlLine."Whse. Source Document" := ItemJnlLine."Whse. Source Document"::"P. Invoice";
-            PurchLine."Document Type"::"Credit Memo" :
-              ItemJnlLine."Whse. Source Document" := ItemJnlLine."Whse. Source Document"::"P. Credit Memo";
-            PurchLine."Document Type"::"Return Order" :
-              ItemJnlLine."Whse. Source Document" := ItemJnlLine."Whse. Source Document"::"P. Return Order";
-          END;
-          ItemJnlLine."Whse. Source Code" := PurchLine."Buy-from Vendor No.";
-        END ELSE
-        // ...Fashion WHS PSB
-          PostWhseJnlLine := ShouldPostWhseJnlLine(PurchLine,ItemJnlLine,TempWhseJnlLine);
+        PostWhseJnlLine := ShouldPostWhseJnlLine(PurchLine,ItemJnlLine,TempWhseJnlLine);
 
         IF QtyToBeReceivedBase <> 0 THEN BEGIN
           IF PurchLine.IsCreditDocType THEN
@@ -1050,9 +872,7 @@
               PurchHeader,PurchLine,OriginalItemJnlLine,TempReservationEntry,QtyToBeInvoiced,QtyToBeReceived);
         END;
 
-        ItemJnlPostLine.DontPostFashWhsePostingInC22_FN(TRUE);  // Fashion WHS PSB
         ItemJnlPostLine.RunWithCheck(ItemJnlLine);
-        FashionWhsePosting_FN(WhseJournalLine_GTT,PurchaseHeader_GT,FALSE);  // Fashion WHS PSB
 
         IF NOT Subcontracting THEN
           PostItemJnlLineTracking(
@@ -1062,12 +882,9 @@
           IF NOT PostJobConsumptionBeforePurch THEN
             PostItemJnlLineJobConsumption(
               PurchHeader,PurchLine,OriginalItemJnlLine,TempReservationEntry,QtyToBeInvoiced,QtyToBeReceived);
-        // Fashion WHS PSB...
-        BEWarehouseSetup_LT.GET;
-        IF NOT BEWarehouseSetup_LT."Fashion Whse. Entry Posting" THEN
-        // ...Fashion WHS PSB
-          IF PostWhseJnlLine THEN
-            PostItemJnlLineWhseLine(TempWhseJnlLine,TempWhseTrackingSpecification,PurchLine,PostJobConsumptionBeforePurch);
+
+        IF PostWhseJnlLine THEN
+          PostItemJnlLineWhseLine(TempWhseJnlLine,TempWhseTrackingSpecification,PurchLine,PostJobConsumptionBeforePurch);
 
         IF (PurchLine.Type = PurchLine.Type::Item) AND PurchHeader.Invoice THEN
           PostItemJnlLineItemCharges(
@@ -1267,11 +1084,9 @@
         SETRANGE("Source Type",DATABASE::"Purchase Line");
         SETRANGE("Source ID",TempItemChargeAssgntPurch."Applies-to Doc. No.");
         SETRANGE("Source Ref. No.",TempItemChargeAssgntPurch."Applies-to Doc. Line No.");
-        IF ISEMPTY THEN BEGIN
-          ItemJnlPostLine.DontPostFashWhsePostingInC22_FN(TRUE);  // Fashion WHS PSB
-          ItemJnlPostLine.RunWithCheck(ItemJnlLine2);
-          FashionWhsePosting_FN(WhseJournalLine_GTT,PurchaseHeader_GT,FALSE);  // Fashion WHS PSB
-        END ELSE BEGIN
+        IF ISEMPTY THEN
+          ItemJnlPostLine.RunWithCheck(ItemJnlLine2)
+        ELSE BEGIN
           FINDSET;
           NonDistrItemJnlLine := ItemJnlLine2;
           OriginalAmt := NonDistrItemJnlLine.Amount;
@@ -1303,9 +1118,7 @@
               ItemJnlLine2."Applies-to Entry" := "Item Ledger Entry No.";
               ItemJnlLine2."Lot No." := "Lot No.";
               ItemJnlLine2."Serial No." := "Serial No.";
-              ItemJnlPostLine.DontPostFashWhsePostingInC22_FN(TRUE);  // Fashion WHS PSB
               ItemJnlPostLine.RunWithCheck(ItemJnlLine2);
-              FashionWhsePosting_FN(WhseJournalLine_GTT,PurchaseHeader_GT,FALSE);  // Fashion WHS PSB
               ItemJnlLine2."Location Code" := NonDistrItemJnlLine."Location Code";
               NonDistrItemJnlLine."Quantity (Base)" -= "Quantity (Base)";
               NonDistrItemJnlLine.Amount -= (ItemJnlLine2.Amount * SignFactor);
@@ -1324,9 +1137,7 @@
               NonDistrItemJnlLine."Applies-to Entry" := "Item Ledger Entry No.";
               NonDistrItemJnlLine."Lot No." := "Lot No.";
               NonDistrItemJnlLine."Serial No." := "Serial No.";
-              ItemJnlPostLine.DontPostFashWhsePostingInC22_FN(TRUE);  // Fashion WHS PSB...
               ItemJnlPostLine.RunWithCheck(NonDistrItemJnlLine);
-              FashionWhsePosting_FN(WhseJournalLine_GTT,PurchaseHeader_GT,FALSE);  // Fashion WHS PSB...
               NonDistrItemJnlLine."Location Code" := ItemJnlLine2."Location Code";
             END;
           UNTIL NEXT = 0;
@@ -1632,7 +1443,6 @@
       CurrExchRate@1002 : Record 330;
       SalesOrderHeader@1008 : Record 36;
       SalesOrderLine@1007 : Record 37;
-      Item_LT@5079200 : Record 27;
     BEGIN
       SalesOrderHeader.GET(
         SalesOrderHeader."Document Type"::Order,PurchLine."Sales Order No.");
@@ -1675,30 +1485,6 @@
           Amount := ROUND(Amount);
           "Discount Amount" := SalesOrderLine."Line Discount Amount";
         END;
-        // Fashion...
-        "Product Group Code" := SalesOrderLine."Product Group Code";
-        Item_LT.GET(SalesOrderLine."No.");
-        "Salespers./Purch. Code" := SalesOrderHeader."Salesperson Code";
-        "Item No. 2" := SalesOrderLine."No. 2";  // WHS PSB
-
-        // BEDAV USC 03.02.14: Direktlieferung Umlagerungsauftrag...
-        IF SalesOrderHeader."Transfer Customer" THEN BEGIN
-          SalesOrderHeader.TESTFIELD("Transfer Cust. Location Code");
-          "Order Type" := ItemJnlLine."Order Type"::Transfer;
-          "Order No." := SalesOrderHeader."No.";
-          "Entry Type" := ItemJnlLine."Entry Type"::Transfer;
-          "New Location Code" := SalesOrderHeader."Transfer Cust. Location Code";
-          "Invoiced Quantity" := ItemJnlLine.Quantity;
-          "Invoiced Qty. (Base)" := ItemJnlLine."Quantity (Base)";
-          "Unit Cost" := 0;
-          "Unit Amount" := 0;
-          Amount := 0;
-          "Discount Amount" := 0;
-          "New Shortcut Dimension 1 Code" := ItemJnlLine."Shortcut Dimension 1 Code";
-          "New Shortcut Dimension 2 Code" := ItemJnlLine."Shortcut Dimension 2 Code";
-          "New Dimension Set ID" := ItemJnlLine."Dimension Set ID";
-        END;
-        // ...Fashion
       END;
 
       IF SalesOrderLine."Job Contract Entry No." = 0 THEN BEGIN
@@ -1758,7 +1544,7 @@
           "Posting No." := '***';
         IF NOT PreviewMode THEN BEGIN
           MODIFY;
-          // Fashion: COMMIT;
+          COMMIT;
         END;
         Status := Status::Released;
       END;
@@ -1851,14 +1637,6 @@
               TempDropShptPostBuffer."Order No.",TempDropShptPostBuffer."Order Line No.");
             SalesOrderLine."Quantity Shipped" := SalesOrderLine."Quantity Shipped" + TempDropShptPostBuffer.Quantity;
             SalesOrderLine."Qty. Shipped (Base)" := SalesOrderLine."Qty. Shipped (Base)" + TempDropShptPostBuffer."Quantity (Base)";
-
-            // Fashion Direktlieferung Umlagerungsauftrag..
-            IF SalesOrderHeader."Transfer Customer" THEN BEGIN
-              SalesOrderLine."Quantity Invoiced" := SalesOrderLine."Quantity Invoiced" + TempDropShptPostBuffer.Quantity;
-              SalesOrderLine."Qty. Invoiced (Base)" := SalesOrderLine."Qty. Invoiced (Base)" + TempDropShptPostBuffer."Quantity (Base)";
-            END;
-            // ..Fashion
-
             SalesOrderLine.InitOutstanding;
             IF SalesSetup."Default Quantity to Ship" <> SalesSetup."Default Quantity to Ship"::Blank THEN
               SalesOrderLine.InitQtyToShip
@@ -2058,32 +1836,8 @@
       PurchLine@1004 : Record 39;
       TempPurchLine@1003 : TEMPORARY Record 39;
       WarehouseRequest@1002 : Record 5765;
-      ArchiveManagement_LC@5079200 : Codeunit 5063;
-      ININVOICHeader_LT@5079201 : Record 5079475;
-      SalesOrderLine_LT@5079202 : Record 37;
-      DocumentCommissionLine_LT@5079203 : Record 5079336;
     BEGIN
       WITH PurchHeader DO BEGIN
-        //TODO DAN: Auslagerung in DeleteEvent von T38 denkbar, allerdings schwierige Abgrenzung, ob man grad aus der Buchung kommt
-        // Fashion...
-        IF PurchSetup."Arch. Orders and Ret. Orders" AND
-          ("Document Type" IN ["Document Type"::Order,"Document Type"::"Return Order"])  // BEDAV THK 26.03.14
-        THEN
-           ArchiveManagement_LC.StorePurchDocument(PurchHeader,FALSE,TRUE);
-
-        IF ("Document Type" IN ["Document Type"::Invoice,"Document Type"::"Credit Memo"]) AND
-          ("Source Type" IN [DATABASE::"IN INVOIC Header"]) AND
-          ("Source No." <> '')
-        THEN BEGIN
-          IF ININVOICHeader_LT.GET("Source No.") THEN BEGIN
-            ININVOICHeader_LT."Posted Document No." := "Last Posting No.";
-            ININVOICHeader_LT.MODIFY;
-
-            ININVOICHeader_LT.DELETE(TRUE);   // BEDAV CZ 09.03.16
-          END;
-        END;
-        // ...Fashion
-
         IF HASLINKS THEN
           DELETELINKS;
         DELETE;
@@ -2103,33 +1857,6 @@
                 TRUE);
             IF TempPurchLine.HASLINKS THEN
               TempPurchLine.DELETELINKS;
-
-            //TODO DAN: Auslagerung in DeleteEvent von T38 denkbar
-            // Fashion ...
-            IF TempPurchLine."Document Type" = TempPurchLine."Document Type"::Order THEN BEGIN
-              IF TempPurchLine."Sales Order Line No." <> 0 THEN BEGIN // Drop Shipment
-                SalesOrderLine_LT.LOCKTABLE;
-                SalesOrderLine_LT.GET(SalesOrderLine_LT."Document Type"::Order,
-                                   TempPurchLine."Sales Order No.",
-                                   TempPurchLine."Sales Order Line No.");
-                SalesOrderLine_LT."Purchase Order No." := '';
-                SalesOrderLine_LT."Purch. Order Line No." := 0;
-                SalesOrderLine_LT."Drop Shipment" := FALSE;
-                SalesOrderLine_LT.MODIFY;
-              END ELSE BEGIN
-                IF TempPurchLine."Special Order Sales Line No." <> 0 THEN BEGIN
-                  SalesOrderLine_LT.LOCKTABLE;
-                SalesOrderLine_LT.GET(SalesOrderLine_LT."Document Type"::Order,
-                                   TempPurchLine."Special Order Sales No.",
-                                   TempPurchLine."Special Order Sales Line No.");
-                SalesOrderLine_LT."Special Order Purchase No." := '';
-                SalesOrderLine_LT."Special Order Purch. Line No." := 0;
-                SalesOrderLine_LT."Special Order" := FALSE;
-                SalesOrderLine_LT.MODIFY;
-              END;
-            END;
-          END;
-          // ...Fashion
           UNTIL TempPurchLine.NEXT = 0;
 
         PurchLine.SETRANGE("Document Type","Document Type");
@@ -2137,17 +1864,6 @@
         PurchLine.DELETEALL;
 
         DeleteItemChargeAssgnt(PurchHeader);
-
-        //TODO DAN: Auslagerung in DeleteEvent von T38 denkbar, wenn nicht bleibt die Frage ob Auslagerung von Teilen der PROV sinnvoll?
-        // Fashion PROV...
-        DocumentCommissionLine_LT.RESET;
-        DocumentCommissionLine_LT.SETRANGE(Type,DocumentCommissionLine_LT.Type::Purchase);  // BEDAV USC 20.06.14
-        DocumentCommissionLine_LT.SETRANGE("Document Type","Document Type");
-        DocumentCommissionLine_LT.SETRANGE("Document No.","No.");
-        IF NOT DocumentCommissionLine_LT.ISEMPTY THEN
-          DocumentCommissionLine_LT.DELETEALL;
-        // ...Fashion PROV
-
         PurchCommentLine.SETRANGE("Document Type","Document Type");
         PurchCommentLine.SETRANGE("No.","No.");
         IF NOT PurchCommentLine.ISEMPTY THEN
@@ -2164,7 +1880,6 @@
     LOCAL PROCEDURE FinalizePosting@155(VAR PurchHeader@1000 : Record 38;VAR TempDropShptPostBuffer@1003 : TEMPORARY Record 223;EverythingInvoiced@1001 : Boolean);
     VAR
       TempPurchLine@1002 : TEMPORARY Record 39;
-      ICPostingMgt_LC@5079200 : Codeunit 5232605;
       GenJnlPostPreview@1004 : Codeunit 19;
       ArchiveManagement@1005 : Codeunit 5063;
     BEGIN
@@ -2218,17 +1933,10 @@
         GenJnlPostPreview.ThrowError;
       END;
       IF NOT InvtPickPutaway THEN
-        // Fashion : COMMIT;
+        COMMIT;
       ClearPostBuffers;
       IF GUIALLOWED THEN
         Window.CLOSE;
-
-      // Fashion IC...
-      IF (PurchHeader."Document Type" = PurchHeader."Document Type"::"Return Order") THEN BEGIN
-        IF PurchHeader.Ship THEN
-          ICPostingMgt_LC.CreateReturnShpmtTrans(ReturnShptHeader);
-        END;
-      // ...Fashion IC
     END;
 
     LOCAL PROCEDURE FillInvoicePostBuffer@5804(PurchHeader@1012 : Record 38;PurchLine@1000 : Record 39;PurchLineACY@1001 : Record 39;VAR TempInvoicePostBuffer@1014 : TEMPORARY Record 49;VAR InvoicePostBuffer@1013 : Record 49);
@@ -2249,9 +1957,6 @@
       InvoicePostBuffer.PreparePurchase(PurchLine);
       InitAmounts(PurchLine,TotalVAT,TotalVATACY,TotalAmount,TotalAmountACY,AmtToDefer,AmtToDeferACY,DeferralAccount);
 
-      // gbedv OPP -------------------------------------------------- BEGIN
-      GlobalPurchLine := PurchLine;
-      // gbedv OPP -------------------------------------------------- END
       IF PurchSetup."Discount Posting" IN
          [PurchSetup."Discount Posting"::"Invoice Discounts",PurchSetup."Discount Posting"::"All Discounts"]
       THEN BEGIN
@@ -2371,11 +2076,6 @@
         InvoicePostBuffer."Fixed Asset Line No." := FALineNo;
       END;
 
-      // gbedv EA --------------------------------------------------- BEGIN
-      IF OPPLicenseInfo.GetDocLineSettingPurch() THEN
-        IF InvoicePostBuffer.Type IN [InvoicePostBuffer.Type::"Fixed Asset",InvoicePostBuffer.Type::"G/L Account"] THEN
-          InvoicePostBuffer."Fixed Asset Line No." := GlobalPurchLine."Line No.";
-      // gbedv EA --------------------------------------------------- END
       TempInvoicePostBuffer.Update(InvoicePostBuffer,InvDefLineNo,DeferralLineNo);
     END;
 
@@ -2973,10 +2673,6 @@
         "Amount (LCY)" := -TotalPurchLineLCY2."Amount Including VAT";
         "Sales/Purch. (LCY)" := -TotalPurchLineLCY2.Amount;
         "Inv. Discount (LCY)" := -TotalPurchLineLCY2."Inv. Discount Amount";
-        // gbedv OPP -------------------------------------------------- BEGIN
-        OPPTriggerMgt.UpdVendGenJnlLineFromPurchHead(GenJnlLine,PurchHeader,AllInvoiced,
-          PurchHeader."Document Type" IN [PurchHeader."Document Type"::Invoice,PurchHeader."Document Type"::"Credit Memo"],FALSE);
-        // gbedv OPP -------------------------------------------------- END
 
         GenJnlPostLine.RunWithCheck(GenJnlLine);
       END;
@@ -3018,11 +2714,6 @@
             TotalPurchLineLCY2."Amount Including VAT" +
             ROUND(VendLedgEntry."Remaining Pmt. Disc. Possible" / VendLedgEntry."Adjusted Currency Factor");
         "Allow Zero-Amount Posting" := TRUE;
-        // gbedv OPP -------------------------------------------------- BEGIN
-        OPPTriggerMgt.UpdVendGenJnlLineFromPurchHead(
-          GenJnlLine,PurchHeader,AllInvoiced,
-          PurchHeader."Document Type" IN [PurchHeader."Document Type"::Invoice,PurchHeader."Document Type"::"Credit Memo"],TRUE);
-        // gbedv OPP -------------------------------------------------- END
 
         GenJnlPostLine.RunWithCheck(GenJnlLine);
       END;
@@ -3197,10 +2888,6 @@
         NumberArr[2] := "Job No.";
         TableIDArr[3] := DATABASE::"Work Center";
         NumberArr[3] := "Work Center No.";
-        // Fashion DIM Lagerort...
-        TableIDArr[5] := DATABASE::Location;
-        NumberArr[5] := PurchLine."Location Code";
-        // ...Fashion DIM Lagerort
         IF NOT DimMgt.CheckDimValuePosting(TableIDArr,NumberArr,"Dimension Set ID") THEN
           ERROR(LineInvalidDimensionsErr,"Document Type","Document No.","Line No.",DimMgt.GetDimValuePostingErr);
       END;
@@ -4131,14 +3818,6 @@
         NextLineNo := "Line No." + 10000;
         SETFILTER(Quantity,'>0');
         SETFILTER("Qty. to Invoice",'>0');
-
-        // Fashion...
-        SETFILTER("Prepmt Amt to Deduct",'<>%1',0);
-        IF ISEMPTY THEN
-          EXIT;
-        SETRANGE("Prepmt Amt to Deduct");
-        // ...Fashion
-
         IF FINDSET THEN BEGIN
           IF CompleteFunctionality AND ("Document Type" = "Document Type"::Invoice) THEN
             TestGetRcptPPmtAmtToDeduct;
@@ -4836,16 +4515,17 @@
           END;
           ItemJournalLine."Source Type" := ItemJournalLine."Source Type"::Customer;
           ItemJournalLine."Discount Amount" := 0;
-          IF "Quantity Received" <> 0 THEN
-            GetNextItemLedgEntryNo(ItemJournalLine);
+          IF "Quantity Received" > 0 THEN
+            GetAppliedOutboundItemLedgEntryNo(ItemJournalLine)
+          ELSE
+            IF "Quantity Received" < 0 THEN
+              GetAppliedInboundItemLedgEntryNo(ItemJournalLine);
 
           IF QtyToBeReceived <> 0 THEN
             CopyJobConsumptionReservation(
               TempReservationEntry,TempPurchReservEntry,ItemJournalLine."Entry Type",ItemJournalLine."Line No.");
 
-          ItemJnlPostLine.DontPostFashWhsePostingInC22_FN(TRUE);  // Fashion WHS PSB
           ItemJnlPostLine.RunPostWithReservation(ItemJournalLine,TempReservationEntry);
-          FashionWhsePosting_FN(WhseJournalLine_GTT,PurchaseHeader_GT,FALSE);  // Fashion WHS PSB
 
           IF QtyToBeInvoiced <> 0 THEN BEGIN
             "Qty. to Invoice" := QtyToBeInvoiced;
@@ -4882,7 +4562,7 @@
         UNTIL TempReservEntryPurchase.NEXT = 0;
     END;
 
-    LOCAL PROCEDURE GetNextItemLedgEntryNo@80(VAR ItemJnlLine@1000 : Record 83);
+    LOCAL PROCEDURE GetAppliedOutboundItemLedgEntryNo@80(VAR ItemJnlLine@1000 : Record 83);
     VAR
       ItemApplicationEntry@1001 : Record 339;
     BEGIN
@@ -4890,6 +4570,17 @@
         SETRANGE("Inbound Item Entry No.",ItemJnlLine."Item Shpt. Entry No.");
         IF FINDLAST THEN
           ItemJnlLine."Item Shpt. Entry No." := "Outbound Item Entry No.";
+      END
+    END;
+
+    LOCAL PROCEDURE GetAppliedInboundItemLedgEntryNo@160(VAR ItemJnlLine@1000 : Record 83);
+    VAR
+      ItemApplicationEntry@1001 : Record 339;
+    BEGIN
+      WITH ItemApplicationEntry DO BEGIN
+        SETRANGE("Outbound Item Entry No.",ItemJnlLine."Item Shpt. Entry No.");
+        IF FINDLAST THEN
+          ItemJnlLine."Item Shpt. Entry No." := "Inbound Item Entry No.";
       END
     END;
 
@@ -5271,12 +4962,6 @@
         PurchRcptHeader."No. Printed" := 0;
         PurchRcptHeader."Source Code" := SrcCode;
         PurchRcptHeader."User ID" := USERID;
-
-        // Fashion...
-        PurchRcptHeader."Vendor Invoice No." := "Vendor Invoice No.";
-        PurchRcptHeader."Received Not Invoiced" := TRUE;
-        // ...Fashion
-
         PurchRcptHeader.INSERT;
 
         ApprovalsMgmt.PostApprovalEntries(RECORDID,PurchRcptHeader.RECORDID,PurchRcptHeader."No.");
@@ -5303,7 +4988,6 @@
       PurchRcptLine@1003 : Record 121;
       WhseRcptLine@1004 : Record 7317;
       WhseShptLine@1005 : Record 7321;
-      EDIExportEntry_LT@5079200 : Record 5407709;
     BEGIN
       PurchRcptLine.InitFromPurchLine(PurchRcptHeader,xPurchLine);
       PurchRcptLine."Quantity Invoiced" := ABS(RemQtyToBeInvoiced);
@@ -5316,12 +5000,6 @@
             WhseRcptLine,WhseRcptHeader."No.",DATABASE::"Purchase Line",
             PurchLine."Document Type",PurchLine."Document No.",PurchLine."Line No.");
           WhseRcptLine.TESTFIELD("Qty. to Receive",PurchRcptLine.Quantity);
-
-          // Fashion IC...
-          PurchRcptLine."Shipment No." := WhseRcptLine."Shipment No.";
-          PurchRcptLine."Shipment Line No." := WhseRcptLine."Shipment Line No.";
-          // ...Fashion IC
-
           SaveTempWhseSplitSpec(PurchLine);
           WhsePostRcpt.CreatePostedRcptLine(
             WhseRcptLine,PostedWhseRcptHeader,PostedWhseRcptLine,TempWhseSplitSpecification);
@@ -5338,55 +5016,7 @@
         PurchRcptLine."Item Rcpt. Entry No." := InsertRcptEntryRelation(PurchRcptLine);
         PurchRcptLine."Item Charge Base Amount" := ROUND(CostBaseAmount / PurchLine.Quantity * PurchRcptLine.Quantity);
       END;
-
-      // Fashion...
-      PurchRcptLine."Whse. Receipt No." := TempWhseRcptHeader."No.";
-      PurchRcptLine."Currency Code Normal" := PurchRcptHeader."Currency Code";
-      PurchRcptLine."Qty. overshipped" := PurchLine."Qty. to overship";
-      PurchRcptLine."Qty. to overship" := 0;
-      PurchRcptLine."Vendor Shipment No." := PurchRcptHeader."Vendor Shipment No.";
-
-      // BEDAV LT 09.07.15 bei WE mit mehreren Bestellung ab 2.Bestellung auf der geb. Lieferung die geb. WE Nr. leer...
-      {
-      PurchRcptLine."Posted Whs. Receipt No." := TempWhseRcptHeader."Receiving No.";
-      PurchRcptLine."Posted Whs. Receipt Line No." := WhseRcptLine."Line No.";
-      }
-      PurchRcptLine."Posted Whs. Receipt No." := PostedWhseRcptLine."No.";
-      PurchRcptLine."Posted Whs. Receipt Line No." := PostedWhseRcptLine."Line No.";
-      // ...BEDAV LT 09.07.15
-
-      // BEDAV SF 22.02.16...
-      PurchRcptLine."Amount (LCY)" := CalcAmountLCYPurchReceiptLine_FN(PurchLine,PurchRcptLine);
-      PurchRcptLine.Amount := CalcAmountPurchReceiptLine_FN(PurchaseLine_GTT,PurchRcptLine);
-      // ...BEDAV SF 22.02.16
-
-      //TODO DAN: Auslagerung in INSERT-Event von T121?
-      // KONSI BEDAV CZ 14.03.16...
-      IF (PurchRcptLine."Source Type" = DATABASE::"EDI Export Entry") THEN BEGIN
-        IF EDIExportEntry_LT.GET(PurchRcptLine."Source Entry No.") THEN BEGIN
-          IF EDIExportEntry_LT."Create Purch. Diff. Order" THEN BEGIN
-            EDIExportEntry_LT."Create Purch. Diff. Order" := FALSE;
-            EDIExportEntry_LT."Purch. Diff. Order Created" := TRUE;
-            EDIExportEntry_LT.MODIFY;
-          END;
-        END;
-      END;
-      // ... KONSI BEDAV CZ 14.03.16
-      // ...Fashion
-
       PurchRcptLine.INSERT;
-
-      //TODO DAN: Auch hier wäre es prinzipiell möglich unterwegs die Inserts zu tracken um nach der Buchung die
-      //          Kennzeichen komplett fakturiert auf der Lieferung zu schreiben
-      // Fashion...
-      IF PurchLine."Document Type" IN [PurchLine."Document Type"::Order,PurchLine."Document Type"::Invoice] THEN BEGIN
-        IF NOT PurchRcptHeaderTemp_GTT.GET(PurchRcptLine."Document No.") THEN BEGIN
-          PurchRcptHeaderTemp_GTT.INIT;
-          PurchRcptHeaderTemp_GTT."No." := PurchRcptLine."Document No.";
-          PurchRcptHeaderTemp_GTT.INSERT;
-        END;
-      END;
-      // ...Fashion
     END;
 
     LOCAL PROCEDURE InsertReturnShipmentHeader@73(VAR PurchHeader@1000 : Record 38;VAR ReturnShptHeader@1001 : Record 6650);
@@ -5461,11 +5091,6 @@
         ReturnShptLine."Item Shpt. Entry No." := InsertReturnEntryRelation(ReturnShptLine);
         ReturnShptLine."Item Charge Base Amount" := ROUND(CostBaseAmount / PurchLine.Quantity * ReturnShptLine.Quantity);
       END;
-
-      // Fashion...
-      ReturnShptLine."Currency Code Normal" := ReturnShptHeader."Currency Code";
-      // ...Fashion
-
       ReturnShptLine.INSERT;
 
       CheckCertificateOfSupplyStatus(ReturnShptHeader,ReturnShptLine);
@@ -5756,8 +5381,8 @@
       SalesOrderHeader@1006 : Record 36;
       SalesOrderLine@1005 : Record 37;
       RecordLinkManagement@1003 : Codeunit 447;
-      SalesPost_LC@5079200 : Codeunit 80;
     BEGIN
+      ArchiveSalesOrders(TempDropShptPostBuffer);
       WITH PurchHeader DO
         IF TempDropShptPostBuffer.FINDSET THEN BEGIN
           SalesSetup.GET;
@@ -5765,7 +5390,6 @@
             SalesOrderHeader.GET(
               SalesOrderHeader."Document Type"::Order,
               TempDropShptPostBuffer."Order No.");
-            SalesPost.ArchiveUnpostedOrder(SalesOrderHeader);
             SalesShptHeader.INIT;
             SalesShptHeader.TRANSFERFIELDS(SalesOrderHeader);
             SalesShptHeader."No." := SalesOrderHeader."Shipping No.";
@@ -5773,11 +5397,6 @@
             SalesShptHeader."Posting Date" := "Posting Date";
             SalesShptHeader."Document Date" := "Document Date";
             SalesShptHeader."No. Printed" := 0;
-            // Fashion... beterna DAN 10.08.17
-            SalesShptHeader."Invoice Discount Calculation" := SalesOrderHeader."Invoice Discount Calculation";
-            SalesShptHeader."Invoice Discount Value" := SalesOrderHeader."Invoice Discount Value";
-            SalesShptHeader."Shipped Not Invoiced" := TRUE;
-            // ...Fashion
             SalesShptHeader.INSERT(TRUE);
 
             ApprovalsMgmt.PostApprovalEntries(RECORDID,SalesShptHeader.RECORDID,SalesShptHeader."No.");
@@ -5807,20 +5426,8 @@
                 SalesShptLine.Quantity - SalesShptLine."Quantity Invoiced";
               IF SalesShptLine.Quantity <> 0 THEN BEGIN
                 SalesShptLine."Item Shpt. Entry No." := TempDropShptPostBuffer."Item Shpt. Entry No.";
-
-                // Fashion...
-                SalesShptLine."Item Charge Base Amount" :=
-                  ROUND(SalesOrderLine."Line Amount" / SalesOrderLine.Quantity * SalesShptLine.Quantity);
-                // statt: SalesShptLine."Item Charge Base Amount" := SalesOrderLine."Line Amount";
-                // ...Fashion
+                SalesShptLine."Item Charge Base Amount" := SalesOrderLine."Line Amount";
               END;
-
-              // Fashion...
-              SalesShptLine."Currency Code Normal" := SalesShptHeader."Currency Code";
-              CLEAR(SalesPost_LC);
-              SalesShptLine."Amount (LCY)" := SalesPost_LC.CalcAmountLCYSalesShptLine_FN(SalesOrderLine,SalesShptLine);
-              // ...Fashion
-
               SalesShptLine.INSERT;
               CheckSalesCertificateOfSupplyStatus(SalesShptHeader,SalesShptLine);
 
@@ -5873,9 +5480,6 @@
             "FA Posting Type" := "FA Posting Type"::Maintenance;
           CopyFromInvoicePostBufferFA(InvoicePostBuffer);
         END;
-        // gbedv OPP -------------------------------------------------- BEGIN
-        OPPTriggerMgt.UpdGenJnlLineFromPurchLine(GenJnlLine,InvoicePostBuffer,PurchHeader);
-        // gbedv OPP -------------------------------------------------- END
 
         EXIT(RunGenJnlPostLine(GenJnlLine));
       END;
@@ -6356,18 +5960,6 @@
                 RemQtyToBeInvoiced := RemQtyToBeInvoiced - QtyToBeInvoiced;
                 RemQtyToBeInvoicedBase := RemQtyToBeInvoicedBase - QtyToBeInvoicedBase;
                 UpdateInvoicedQtyOnPurchRcptLine(PurchRcptLine,QtyToBeInvoiced,QtyToBeInvoicedBase);
-
-                //TODO DAN: Analog zur anderen Stelle zum Füllen der temp. Lieferköpfe müsste auch der Part über Event gelöst werden
-                // Fashion...
-                IF ("Document Type" = "Document Type"::Invoice) OR ("Document Type" = "Document Type"::Order) THEN BEGIN
-                  IF NOT PurchRcptHeaderTemp_GTT.GET(PurchRcptLine."Document No.") THEN BEGIN
-                    PurchRcptHeaderTemp_GTT.INIT;
-                    PurchRcptHeaderTemp_GTT."No." := PurchRcptLine."Document No.";
-                    PurchRcptHeaderTemp_GTT.INSERT;
-                  END;
-                END;
-                // ...Fashion
-
                 IF PurchLine.Type = PurchLine.Type::Item THEN
                   PostItemJnlLine(
                     PurchHeader,PurchLine,
@@ -6405,11 +5997,6 @@
             IF PurchHeader.Receive THEN BEGIN
               "Quantity Received" += "Qty. to Receive";
               "Qty. Received (Base)" += "Qty. to Receive (Base)";
-
-              // Fashion...
-              "Qty. overshipped" += "Qty. to overship";
-              "Qty. to overship" := 0;
-              // ...Fashion
             END;
             IF PurchHeader.Ship THEN BEGIN
               "Return Qty. Shipped" += "Return Qty. to Ship";
@@ -6731,259 +6318,32 @@
       END;
     END;
 
-    PROCEDURE "###Fashion###"@5079206();
-    BEGIN
-    END;
-
-    PROCEDURE RetrieveInvoiceSpecif_FN@5079205(PurchLine_PT@5079201 : Record 39;VAR TempInvoicingSpecification_PT@5079200 : TEMPORARY Record 336) OK@1003 : Boolean;
+    LOCAL PROCEDURE ArchiveSalesOrders@180(VAR TempDropShptPostBuffer@1000 : TEMPORARY Record 223);
     VAR
-      TrackingSpecification_LT@5079204 : Record 336;
-      TotalQtyToInvoiceBase_L@5079203 : Decimal;
-      RestQty_L@5079202 : Decimal;
-      Text001_L@5079205 : TextConst 'DEU=Rechnungsmenge passt nicht.;ENU=Invoice Quantity does not fit.';
+      SalesOrderHeader@1002 : Record 36;
+      SalesOrderLine@1001 : Record 37;
     BEGIN
-      //TODO DAN: Notwendigkeit der Funktion zu Prüfen mit deren Aufruf -> Auswirkungen auf Buchung mit Seriennummern?
-      // Fashion...
-      OK := FALSE;
-      TempInvoicingSpecification_PT.RESET;
-      TempInvoicingSpecification_PT.DELETEALL;
-
-      // TrackingSpecification contains information about lines that should be invoiced:
-      TrackingSpecification_LT.SETCURRENTKEY(
-        "Source ID","Source Type","Source Subtype",
-        "Source Batch Name","Source Prod. Order Line","Source Ref. No.");
-
-      TrackingSpecification_LT.SETRANGE("Source Type",DATABASE::"Purchase Line");
-      TrackingSpecification_LT.SETRANGE("Source Subtype",PurchLine_PT."Document Type");
-      TrackingSpecification_LT.SETRANGE("Source ID",PurchLine_PT."Document No.");
-      TrackingSpecification_LT.SETRANGE("Source Batch Name",'');
-      TrackingSpecification_LT.SETRANGE("Source Prod. Order Line",0);
-      TrackingSpecification_LT.SETRANGE("Source Ref. No.",PurchLine_PT."Line No.");
-      IF TrackingSpecification_LT.FIND('-') THEN BEGIN
+      IF TempDropShptPostBuffer.FINDSET THEN BEGIN
         REPEAT
-          TrackingSpecification_LT.TESTFIELD("Qty. to Handle (Base)",0);
-          TrackingSpecification_LT.TESTFIELD("Qty. to Handle",0);
-          IF NOT TrackingSpecification_LT.Correction THEN BEGIN
-            TempInvoicingSpecification_PT := TrackingSpecification_LT;
-            TempInvoicingSpecification_PT."Qty. to Invoice" :=
-              ROUND(TempInvoicingSpecification_PT."Qty. to Invoice (Base)" /
-                PurchLine_PT."Qty. per Unit of Measure",0.00001);
-            TotalQtyToInvoiceBase_L += TempInvoicingSpecification_PT."Qty. to Invoice (Base)";
-            TempInvoicingSpecification_PT.INSERT;
-          END;
-        UNTIL TrackingSpecification_LT.NEXT = 0;
-        RestQty_L := PurchLine_PT."Qty. to Invoice (Base)";
+          SalesOrderHeader.GET(
+            SalesOrderHeader."Document Type"::Order,
+            TempDropShptPostBuffer."Order No.");
+          TempDropShptPostBuffer.SETRANGE("Order No.",TempDropShptPostBuffer."Order No.");
+          REPEAT
+            SalesOrderLine.GET(
+              SalesOrderLine."Document Type"::Order,
+              TempDropShptPostBuffer."Order No.",TempDropShptPostBuffer."Order Line No.");
+            SalesOrderLine."Qty. to Ship" := TempDropShptPostBuffer.Quantity;
+            SalesOrderLine."Qty. to Ship (Base)" := TempDropShptPostBuffer."Quantity (Base)";
+            SalesOrderLine.MODIFY;
+          UNTIL TempDropShptPostBuffer.NEXT = 0;
+          SalesPost.ArchiveUnpostedOrder(SalesOrderHeader);
+          TempDropShptPostBuffer.SETRANGE("Order No.");
+        UNTIL TempDropShptPostBuffer.NEXT = 0;
       END;
-
-      IF TempInvoicingSpecification_PT.FIND('-') THEN
-        REPEAT
-          IF RestQty_L = 0 THEN
-            TempInvoicingSpecification_PT.DELETE
-          ELSE BEGIN
-            IF RestQty_L <= TempInvoicingSpecification_PT."Qty. to Invoice (Base)" THEN BEGIN
-              TempInvoicingSpecification_PT."Qty. to Invoice (Base)" := RestQty_L;
-              TempInvoicingSpecification_PT."Qty. to Invoice" := RestQty_L;
-              TempInvoicingSpecification_PT.MODIFY;
-              RestQty_L := 0;
-            END ELSE BEGIN
-              RestQty_L := RestQty_L - TempInvoicingSpecification_PT."Qty. to Invoice (Base)";
-            END;
-          END;
-        UNTIL TempInvoicingSpecification_PT.NEXT = 0;
-      IF RestQty_L > 0 THEN
-        ERROR(Text001_L);
-
-      IF TempInvoicingSpecification_PT.FINDFIRST THEN
-        OK := TRUE;
-
-      TempInvoicingSpecification_PT.SETFILTER("Qty. to Invoice (Base)",'<>0');
-      IF NOT TempInvoicingSpecification_PT.FIND('-') THEN
-        TempInvoicingSpecification_PT.INIT;
-      // ...Fashion
-    END;
-
-    PROCEDURE CreateAndPostCrMemo_FN@5079203(VAR PurchaseLine_PT@5079201 : Record 39;PurchaseHeader_PT@5079200 : Record 38);
-    VAR
-      PurchaseHeader_LT@5079204 : Record 38;
-      PurchaseLine_LT@5079203 : Record 39;
-      PurchPostPrint_LC@5079202 : Codeunit 92;
-    BEGIN
-      // Fashion...
-      PurchaseLine_PT.FIND('-');
-
-      PurchaseHeader_LT.INIT;
-      PurchaseHeader_LT."Document Type" := PurchaseHeader_LT."Document Type"::"Credit Memo";
-      PurchaseHeader_LT."No." := '';
-      PurchaseHeader_LT.INSERT(TRUE);
-
-      PurchaseHeader_LT.VALIDATE("Buy-from Vendor No.",PurchaseLine_PT."Buy-from Vendor No.");
-      PurchaseHeader_LT."Vendor Cr. Memo No." := 'K-' + PurchaseHeader_PT."Vendor Invoice No.";
-      PurchaseHeader_LT.MODIFY;
-
-      REPEAT
-        PurchaseLine_LT.INIT;
-        PurchaseLine_LT."Document Type" := PurchaseHeader_LT."Document Type";
-        PurchaseLine_LT."Document No." := PurchaseHeader_LT."No.";
-        PurchaseLine_LT."Line No." := PurchaseLine_PT."Line No.";
-        PurchaseLine_LT.INSERT(TRUE);
-
-        PurchaseLine_LT.VALIDATE(Type,PurchaseLine_PT.Type);
-        PurchaseLine_LT.VALIDATE("No.",PurchaseLine_PT."No.");
-        PurchaseLine_LT.VALIDATE(Quantity,PurchaseLine_PT.Quantity);
-        PurchaseLine_LT.VALIDATE("Direct Unit Cost",PurchaseLine_PT."Direct Unit Cost");
-        PurchaseLine_LT.MODIFY;
-      UNTIL PurchaseLine_PT.NEXT = 0;
-
-      PurchPostPrint_LC.RUN(PurchaseHeader_LT);
-      // ...Fashion
-    END;
-
-    PROCEDURE TextLinesExisting_FN@5079202(PurchaseHeader_PT@5079200 : Record 38) : Boolean;
-    VAR
-      PurchaseLine_LT@5079201 : Record 39;
-    BEGIN
-      // Fashion...
-      PurchaseLine_LT.RESET;
-      PurchaseLine_LT.SETRANGE("Document Type",PurchaseHeader_PT."Document Type");
-      PurchaseLine_LT.SETRANGE("Document No.",PurchaseHeader_PT."No.");
-      PurchaseLine_LT.SETRANGE(Type,PurchaseLine_LT.Type::" ");
-      EXIT(NOT PurchaseLine_LT.ISEMPTY);
-      // ...Fashion
-    END;
-
-    PROCEDURE ModifyPurchRcptHeaders_FN@5079201(VAR PurchRcptHeader_PT@5079200 : Record 120);
-    VAR
-      PurchRcptLine_LT@5079202 : Record 121;
-      PurchRcptHeader_LT@5079201 : Record 120;
-    BEGIN
-      //TODO DAN:  Prüfung ob Auslagerung sinnvoll?
-      // Fashion...
-      PurchRcptHeader_PT.RESET;
-      IF PurchRcptHeader_PT.FIND('-') THEN BEGIN
-        REPEAT
-          PurchRcptLine_LT.RESET;
-          PurchRcptLine_LT.SETCURRENTKEY("Document No.");
-          PurchRcptLine_LT.SETRANGE("Document No.",PurchRcptHeader_PT."No.");
-          PurchRcptLine_LT.SETFILTER("Qty. Rcd. Not Invoiced",'<>%1',0);
-
-          IF PurchRcptLine_LT.ISEMPTY THEN BEGIN
-            PurchRcptHeader_LT.GET(PurchRcptHeader_PT."No.");
-            IF PurchRcptHeader_LT."Received Not Invoiced" THEN BEGIN
-              PurchRcptHeader_LT."Received Not Invoiced" := FALSE;
-              PurchRcptHeader_LT.MODIFY;
-            END;
-          END;
-        UNTIL PurchRcptHeader_PT.NEXT = 0;
-      END;
-      // ...Fashion
-    END;
-
-    PROCEDURE FashionWhsePosting_FN@5232651(VAR WhseJournalLine_PT@5079202 : Record 7311;PurchaseHeader_PT@5079201 : Record 38;PostBatch_P@5079200 : Boolean);
-    VAR
-      BEWarehouseSetup_LT@5232650 : Record 5232650;
-      WhseJournalLine_LTT@5079205 : TEMPORARY Record 7311;
-      WhseJnlRegLine_LC@5079204 : Codeunit 7301;
-      NextCounter_L@5079203 : Integer;
-    BEGIN
-      // Fashion WHS PSB...
-      BEWarehouseSetup_LT.GET;
-      IF BEWarehouseSetup_LT."Fashion Whse. Entry Posting" THEN BEGIN
-        IF PostBatch_P THEN BEGIN
-          IF NOT PurchaseHeader_PT.DontPostFashWhsePostingInC80 THEN BEGIN
-            IF WhseJournalLine_PT.FIND('-') THEN
-              REPEAT
-                CLEAR(WhseJnlRegLine_LC);
-                WhseJnlRegLine_LC.RUN(WhseJournalLine_PT);
-              UNTIL WhseJournalLine_PT.NEXT = 0;
-            WhseJournalLine_PT.DELETEALL;
-          END;
-        END ELSE BEGIN
-          ItemJnlPostLine.FashionGetWhseJnlLine_FN(WhseJournalLine_LTT);
-          IF WhseJournalLine_GTT.FINDLAST THEN
-            NextCounter_L := WhseJournalLine_GTT."Line No." + 10000
-          ELSE
-            NextCounter_L := 10000;
-          IF WhseJournalLine_LTT.FIND('-') THEN
-            REPEAT
-              WhseJournalLine_GTT := WhseJournalLine_LTT;
-              WhseJournalLine_GTT."Line No." := NextCounter_L;
-              NextCounter_L += 1;
-              WhseJournalLine_GTT.INSERT;
-            UNTIL WhseJournalLine_LTT.NEXT = 0;
-        END;
-      END;
-      // ...Fashion WHS PSB
-    END;
-
-    PROCEDURE FashionGetWhseJnlLine_FN@5232652(VAR WhseJournalLine_PT@5079200 : Record 7311);
-    BEGIN
-      // Fashion WHS PSB...
-      IF WhseJournalLine_GTT.FIND('-') THEN
-        REPEAT
-          WhseJournalLine_PT := WhseJournalLine_GTT;
-          WhseJournalLine_PT.INSERT;
-        UNTIL WhseJournalLine_GTT.NEXT = 0;
-      // ...Fashion WHS PSB
-    END;
-
-    PROCEDURE SetDontCheckBinMandatory_FN@5232650(DontCheckBinMandatory_P@5232650 : Boolean);
-    BEGIN
-      // Fashion WHS PSB...
-      DontCheckBinMandatory_G := DontCheckBinMandatory_P
-      // ...Fashion WHS PSB
-    END;
-
-    PROCEDURE CalcAmountLCYPurchReceiptLine_FN@63001(PurchaseLine_PT@5079201 : Record 39;PurchRcptLine_PT@5079200 : Record 121) : Decimal;
-    VAR
-      UnitPriceLCY_L@5079202 : Decimal;
-    BEGIN
-      // Fashion BEDAV SF 22.02.16...
-      UnitPriceLCY_L := 0;
-      IF PurchaseLine_PT.Quantity <> 0 THEN
-        UnitPriceLCY_L := PurchaseLine_PT."Amount (LCY)" / PurchaseLine_PT.Quantity;
-
-      EXIT(ROUND(UnitPriceLCY_L * PurchRcptLine_PT.Quantity));
-      // ...Fashion
-    END;
-
-    PROCEDURE CalcAmountPurchReceiptLine_FN@5079207(PurchaseLine_PT@5079201 : Record 39;PurchRcptLine_PT@5079200 : Record 121) : Decimal;
-    VAR
-      UnitPriceLCY_L@5079202 : Decimal;
-    BEGIN
-      // Fashion BEDAV SF 22.02.16...
-      UnitPriceLCY_L := 0;
-      IF PurchaseLine_PT.Quantity <> 0 THEN
-        UnitPriceLCY_L := PurchaseLine_PT.Amount / PurchaseLine_PT.Quantity;
-
-      EXIT(ROUND(UnitPriceLCY_L * PurchRcptLine_PT.Quantity));
-      // ... Fashion
     END;
 
     BEGIN
-    {
-      -----------------------------------------------------
-      (c) gbedv, OPplus, All rights reserved
-
-      No.  Date       changed
-      -----------------------------------------------------
-      OPP  01.09.14   OPplus Modules
-      INS  24.11.16       OPplus Installments
-      FA   01.01.17   Fixed Asset
-      -----------------------------------------------------
-      Fashion EDI,IC,KONSI,PROV
-      Fashion WHS PSB - Warehouse Entries im Stapel buchen
-
-      BEDAV SF 26.03.15 EK Lieferung geb. WE-Nr, geb. WE-Zeilenr. füllen
-      BEDAV LT 09.07.15 EK Lieferung geb. WE-Nr, geb. WE-Zeilenr. füllen
-      BEDAV USC 16.10.15 Anpassungen an neues Farbdatenmodell
-      BEDAV CZ 12.02.16 Konsignation
-      BEDAV SF 22.02.16 new fkt. CalcAmountPurchReceiptLine_FN,CalcAmountLCYPurchReceiptLine_FN
-      BEDAV FL 23.02.16 Fkt. CheckpurchaseInvoiceOrCRMemoItemWithoutShipment --> Prüfung ob es RG / CR Zeilen ohne zugehörige geb. Lieferung / reb. Rücklieferung gibt
-      BEDAV CZ 09.03.16 Archivieren der IN INVOIC
-      BEDAV CZ 11.03.16 Konsignation Retail
-      BEDAV CZ 14.03.16 Konsignation POS Kundenrückgaben
-      beterna DAN 10.08.17 setzen FN-Felder bei Drop Shipment
-    }
     END.
   }
 }

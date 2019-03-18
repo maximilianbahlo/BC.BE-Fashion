@@ -4,7 +4,7 @@
   {
     Date=30.06.17;
     Time=12:00:00;
-    Version List=NAVW110.00.00.17501,FN7.04;
+    Version List=NAVW110.00.00.17501;
   }
   PROPERTIES
   {
@@ -67,26 +67,15 @@
     { 5805;   ;Outbound Entry is Updated;Boolean  ;InitValue=No;
                                                    CaptionML=[DEU=Ausgehender Posten ist aktualisiert;
                                                               ENU=Outbound Entry is Updated] }
-    { 5079200;;FN Old Entry No.    ;Integer       ;TableRelation="Item Ledger Entry";
-                                                   CaptionML=[DEU=Ausgleich mit Lfd. Nr.;
-                                                              ENU=Old Entry No.];
-                                                   Description=FN BEDAV USC 09.10.14 }
   }
   KEYS
   {
-    {    ;Entry No.                               ;MaintainSIFTIndex=No }
-    {    ;Inbound Item Entry No.,Item Ledger Entry No.,Outbound Item Entry No.,Cost Application;
-                                                   MaintainSIFTIndex=No }
-    {    ;Outbound Item Entry No.,Item Ledger Entry No.,Cost Application,Transferred-from Entry No.;
-                                                   MaintainSIFTIndex=No }
-    {    ;Transferred-from Entry No.,Cost Application;
-                                                   MaintainSIFTIndex=No;
-                                                   Clustered=Yes }
-    {    ;Inbound Item Entry No.,Outbound Item Entry No.,Cost Application;
-                                                   MaintainSIFTIndex=No }
-    {    ;Item Ledger Entry No.,Output Completely Invd. Date;
-                                                   MaintainSIFTIndex=No }
-    {    ;FN Old Entry No.,Cost Application        }
+    {    ;Entry No.                               ;Clustered=Yes }
+    {    ;Inbound Item Entry No.,Item Ledger Entry No.,Outbound Item Entry No.,Cost Application }
+    {    ;Outbound Item Entry No.,Item Ledger Entry No.,Cost Application,Transferred-from Entry No. }
+    {    ;Transferred-from Entry No.,Cost Application }
+    {    ;Inbound Item Entry No.,Outbound Item Entry No.,Cost Application }
+    {    ;Item Ledger Entry No.,Output Completely Invd. Date }
   }
   FIELDGROUPS
   {
@@ -533,7 +522,6 @@
     VAR
       ItemLedgEntry@1001 : Record 32;
     BEGIN
-      ItemLedgEntry.SETCURRENTKEY("Item No.","Entry Type");  // Fashion
       ItemLedgEntry.SETRANGE("Item No.",ItemNo);
       ItemLedgEntry.SETRANGE("Entry Type",ItemLedgEntry."Entry Type"::Output);
       EXIT(NOT ItemLedgEntry.ISEMPTY);
@@ -548,7 +536,7 @@
 
       IF ItemLedgEntry.Quantity < 0 THEN
         EXIT;
-      ItemApplnEntry.SETCURRENTKEY("Inbound Item Entry No.");  // Fashion
+
       ItemApplnEntry.SETRANGE("Inbound Item Entry No.",ItemLedgEntry."Entry No.");
       ItemApplnEntry.MODIFYALL("Outbound Entry is Updated",FALSE);
     END;
@@ -557,15 +545,10 @@
     VAR
       ItemApplnEntry@1001 : Record 339;
     BEGIN
-      ItemApplnEntry.SETCURRENTKEY("Outbound Item Entry No.");   // Fashion
       ItemApplnEntry.SETRANGE("Outbound Item Entry No.",ItemLedgEntry."Entry No.");
       IF ItemLedgEntry."Completely Invoiced" THEN
-        // Fashion ...
-        // statt:
-        // IF ItemApplnEntry.COUNT = 1 THEN BEGIN
-        //  ItemApplnEntry.FINDFIRST;
-        IF ItemApplnEntry.FIND('-') AND (ItemApplnEntry.NEXT = 0) THEN BEGIN
-        // ... Fashion
+        IF ItemApplnEntry.COUNT = 1 THEN BEGIN
+          ItemApplnEntry.FINDFIRST;
           ItemApplnEntry."Outbound Entry is Updated" := TRUE;
           ItemApplnEntry.MODIFY;
         END;
@@ -596,10 +579,6 @@
     END;
 
     BEGIN
-    {
-      Fashion BEDAV USC 09.10.14 - neues Feld 5079200, für Ausgleichspostennr. bei Umlagerung eines Artikels mit Durchschnittspreisbewertung
-                                 - Key FN Old Entry No.,Cost Application
-    }
     END.
   }
 }

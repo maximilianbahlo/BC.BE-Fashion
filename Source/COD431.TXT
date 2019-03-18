@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=30.10.16;
+    Date=25.10.16;
     Time=12:00:00;
-    Version List=NAVW110.00,FN7.02,IC;
+    Version List=NAVW110.00;
   }
   PROPERTIES
   {
@@ -195,16 +195,7 @@
         UNTIL ICOutboxTransaction.NEXT = 0
     END;
 
-    PROCEDURE CallSendToInternalPartner_FN@5079200(VAR ICOutboxTransaction_PT@5079200 : Record 414);
     BEGIN
-      // Fashion IC
-      SendToInternalPartner(ICOutboxTransaction_PT);
-    END;
-
-    BEGIN
-    {
-      Fashion IC
-    }
     END.
   }
 }

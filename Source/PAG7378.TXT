@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=27.10.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW110.00.00.18976;
   }
   PROPERTIES
   {
@@ -33,6 +33,7 @@
                                  ENU=F&unctions];
                       Image=Action }
       { 1900206104;2 ;Action    ;
+                      Name=SplitWhseActivityLine;
                       ShortCutKey=Ctrl+F11;
                       CaptionML=[DEU=&Zeile aufteilen;
                                  ENU=&Split Line];
@@ -360,6 +361,7 @@
     BEGIN
       WhseActivLine.COPY(Rec);
       SplitLine(WhseActivLine);
+      COPY(WhseActivLine);
       CurrPage.UPDATE(FALSE);
     END;
 

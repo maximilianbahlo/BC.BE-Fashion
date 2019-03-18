@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.11.16;
+    Date=26.09.17;
     Time=12:00:00;
-    Version List=NAVW110.00.00.14199;
+    Version List=NAVW110.00.00.18609;
   }
   PROPERTIES
   {
@@ -16,10 +16,6 @@
     SourceTableView=SORTING(G/L Account No.,Posting Date)
                     ORDER(Descending);
     PageType=List;
-    OnOpenPage=BEGIN
-                 IF FINDFIRST THEN;
-               END;
-
     OnAfterGetCurrRecord=VAR
                            IncomingDocument@1000 : Record 130;
                          BEGIN

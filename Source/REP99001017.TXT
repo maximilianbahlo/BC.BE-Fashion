@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=23.09.13;
+    Date=27.10.17;
     Time=12:00:00;
-    Version List=NAVW17.10;
+    Version List=NAVW110.00.00.18976;
   }
   PROPERTIES
   {
@@ -55,6 +55,7 @@
                                     CalcItemPlan.RUN(Item);
                                     CounterOK := CounterOK + 1;
                                   END ELSE BEGIN
+                                    CalcItemPlan.ClearInvtProfileOffsetting;
                                     CalcItemPlan.SetResiliencyOn;
                                     IF CalcItemPlan.RUN(Item) THEN
                                       CounterOK := CounterOK + 1

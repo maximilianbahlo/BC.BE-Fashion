@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.11.16;
+    Date=23.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00.00.14199;
+    Version List=NAVW110.00.00.19421;
   }
   PROPERTIES
   {
@@ -41,6 +41,8 @@
     { 7   ;   ;Description         ;Text50        ;CaptionML=[DEU=Beschreibung;
                                                               ENU=Description] }
     { 8   ;   ;Qty. to Assign      ;Decimal       ;OnValidate=BEGIN
+                                                                SalesLine.GET("Document Type","Document No.","Document Line No.");
+                                                                SalesLine.TESTFIELD("Qty. to Invoice");
                                                                 TESTFIELD("Applies-to Doc. Line No.");
                                                                 IF ("Qty. to Assign" <> 0) AND ("Applies-to Doc. Type" = "Document Type") THEN
                                                                   IF SalesLineInvoiced THEN

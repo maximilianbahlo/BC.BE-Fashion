@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=27.10.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW110.00.00.18976;
   }
   PROPERTIES
   {
@@ -20,6 +20,9 @@
     VAR
       MyCustomer@1002 : Record 9150;
     BEGIN
+      IF Rec.ISTEMPORARY THEN
+        EXIT;
+
       MyCustomer.SETRANGE("Customer No.",Rec."No.");
 
       // xRec will be = Rec if called from code
@@ -36,6 +39,9 @@
     VAR
       MyVendor@1002 : Record 9151;
     BEGIN
+      IF Rec.ISTEMPORARY THEN
+        EXIT;
+
       MyVendor.SETRANGE("Vendor No.",Rec."No.");
 
       MyVendor.SETFILTER(Name,'<>%1',Rec.Name);
@@ -51,6 +57,9 @@
     VAR
       MyItem@1002 : Record 9152;
     BEGIN
+      IF Rec.ISTEMPORARY THEN
+        EXIT;
+
       MyItem.SETRANGE("Item No.",Rec."No.");
 
       MyItem.SETFILTER(Description,'<>%1',Rec.Description);
@@ -66,6 +75,9 @@
     VAR
       MyAccount@1002 : Record 9153;
     BEGIN
+      IF Rec.ISTEMPORARY THEN
+        EXIT;
+
       MyAccount.SETRANGE("Account No.",Rec."No.");
 
       MyAccount.SETFILTER(Name,'<>%1',Rec.Name);

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=27.10.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW110.00.00.18976;
   }
   PROPERTIES
   {
@@ -56,7 +56,6 @@
                OnAfterGetRecord=BEGIN
                                   IF "Starting Date" = 0D THEN
                                     CurrReport.SKIP;
-                                  AccumulatedAmount := 0;
                                   InvoiceSum := 0;
                                   CALCFIELDS(Name);
                                   BuildInvoicePlan("Service Contract Header");
@@ -236,7 +235,6 @@
       InvoiceTo@1010 : Date;
       EntryNo@1103 : Integer;
       DateSep@1106 : Text[10];
-      AccumulatedAmount@1107 : Decimal;
       InvoiceSum@1108 : Decimal;
       ContractInvoicingTestCaptionLbl@4304 : TextConst 'DEU=Vertragsfakt. - Test;ENU=Contract Invoicing - Test';
       PageNoCaptionLbl@2773 : TextConst 'DEU=Seite;ENU=Page';
@@ -269,15 +267,7 @@
       InvoicePeriod := ServContractMgt.GetInvoicePeriodText(ServContrHeader."Invoice Period");
       EVALUATE(DateFormula,InvoicePeriod);
       EntryNo := 0;
-      IF DATE2DMY(ServContrHeader."Starting Date",1) > 1 THEN BEGIN
-        IF ServContrHeader."Expiration Date" <> 0D THEN
-          InvoiceTo := FirstDate(CALCDATE('<CM>',ServContrHeader."Starting Date"),ServContrHeader."Expiration Date")
-        ELSE
-          InvoiceTo := CALCDATE('<CM>',ServContrHeader."Starting Date");
-        InsertServLedgEntry(ServContrHeader."Starting Date",InvoiceTo);
-        InvoiceFrom := CALCDATE('<1D>',InvoiceTo);
-      END ELSE
-        InvoiceFrom := ServContrHeader."Starting Date";
+      InvoiceFrom := ServContrHeader."Next Invoice Date";
       InvoiceTo := CALCDATE(DateFormula,InvoiceFrom);
       InvoiceTo := CALCDATE('<-CM-1D>',InvoiceTo);
       IF ServContrHeader."Expiration Date" <> 0D THEN
@@ -312,16 +302,7 @@
       ServLedgEntryTEMP."Entry No." := EntryNo;
       ServLedgEntryTEMP."Posting Date" := DateFrom;
       ServLedgEntryTEMP."Contract Invoice Period" := FORMAT(DateFrom) + DateSep + FORMAT(DateTo);
-      IF DateTo = "Service Contract Header"."Expiration Date" THEN BEGIN
-        IF ServContractMgt.YearContract("Service Contract Header"."Contract Type","Service Contract Header"."Contract No.")
-        THEN
-          ServLedgEntryTEMP.Amount := "Service Contract Header"."Annual Amount" - AccumulatedAmount
-        ELSE
-          ServLedgEntryTEMP.Amount := CalcContrAmt("Service Contract Header",DateFrom,DateTo);
-      END ELSE BEGIN
-        ServLedgEntryTEMP.Amount := CalcContrAmt("Service Contract Header",DateFrom,DateTo);
-        AccumulatedAmount := AccumulatedAmount + ServLedgEntryTEMP.Amount;
-      END;
+      ServLedgEntryTEMP.Amount := CalcContrAmt("Service Contract Header",DateFrom,DateTo);
       IF DateFrom >= "Service Contract Header"."Next Invoice Date" THEN
         InvoiceSum := InvoiceSum + ServLedgEntryTEMP.Amount;
       ServLedgEntryTEMP.INSERT;

@@ -4,7 +4,7 @@
   {
     Date=30.06.17;
     Time=12:00:00;
-    Version List=NAVW110.00.00.17501,NAVDACH10.00.00.17501,FN10.00;
+    Version List=NAVW110.00.00.17501,NAVDACH10.00.00.17501;
   }
   PROPERTIES
   {
@@ -853,74 +853,6 @@
           "Tax Office City","Tax Office Post Code","Tax Office County","Tax Office Country/Region Code");
     END;
 
-    PROCEDURE "####Fashion####"@5079200();
-    BEGIN
-    END;
-
-    PROCEDURE WhsShipmentAddr_FN@5079201(VAR AddrArray_P@5079200 : ARRAY [8] OF Text[50];WhsShipHeader_PT@5079201 : Record 7320;VAR CustAddrArray_P@1117300000 : ARRAY [8] OF Text[50]);
-    VAR
-      WhsShipLine_LT@5079202 : Record 7321;
-      SalesHeader_LT@5079203 : Record 36;
-      TransferHeader_LT@5079204 : Record 5740;
-    BEGIN
-      // Fashion...
-      CLEAR(AddrArray_P);
-      CLEAR(CustAddrArray_P);  //BEDAV CLI 29.08.16
-      WhsShipLine_LT.RESET;
-      WhsShipLine_LT.SETRANGE("No.",WhsShipHeader_PT."No.");
-      WhsShipLine_LT.SETFILTER("Source No.",'<>%1','');
-      IF WhsShipLine_LT.FINDFIRST THEN BEGIN
-        CASE WhsShipLine_LT."Source Document" OF
-          WhsShipLine_LT."Source Document"::"Sales Order" : BEGIN
-            SalesHeader_LT.GET(SalesHeader_LT."Document Type"::Order,WhsShipLine_LT."Source No.");
-
-            //BEDAV CLI 29.08.16 ...
-            //statt:
-            //SalesHeaderShipTo(AddrArray_P,SalesHeader_LT);
-            SalesHeaderShipTo(AddrArray_P,CustAddrArray_P,SalesHeader_LT);
-            //... BEDAV CLI 29.08.16
-
-          END;
-
-        //BEDAV SF 10.09.15...
-          WhsShipLine_LT."Source Document"::"Outbound Transfer" : BEGIN
-            TransferHeader_LT.GET(WhsShipLine_LT."Source No.");
-            TransferHeaderTransferTo(AddrArray_P,TransferHeader_LT);
-          END;
-        //...BEDAV SF 10.09.15
-        END;
-      END;
-      // ...Fashion
-    END;
-
-    PROCEDURE PackageShipToAddr_FN@5079202(VAR AddrArray@5079201 : ARRAY [8] OF Text[50];VAR PackageHeader_PT@5079200 : Record 5079415);
-    BEGIN
-      // Fashion...
-      WITH PackageHeader_PT DO
-        FormatAddr(
-          AddrArray,"Ship-to Name","Ship-to Name 2","Ship-to Contact","Ship-to Address","Ship-to Address 2",
-          "Ship-to City","Ship-to Post Code","Ship-to County","Ship-to Country/Region Code");
-      // ...Fashion
-    END;
-
-    PROCEDURE PostedWhseShipmentAddr_FN@5079203(VAR AddrArray@5079201 : ARRAY [8] OF Text[50];VAR PostedWhseShipmentHeader_PT@5079200 : Record 7322);
-    BEGIN
-      // Fashion ...
-      WITH PostedWhseShipmentHeader_PT DO
-        FormatAddr(
-          AddrArray,"Ship-to Name","Ship-to Name 2","Ship-to Contact","Ship-to Address","Ship-to Address 2",
-          "Ship-to City","Ship-to Post Code","Ship-to County","Ship-to Country/Region Code");
-      // ... Fashion
-    END;
-
-    PROCEDURE Location_FN@5079221(VAR AddrArray@5079200 : ARRAY [8] OF Text[50];VAR Location@5079201 : Record 14);
-    BEGIN
-      // Fashion BEDAV SF 25.05.16..
-      WITH Location DO
-        FormatAddr(AddrArray,Name,"Name 2",Contact,Address,"Address 2",City,"Post Code",County,"Country/Region Code");
-      // ...Fashion
-    END;
-
     LOCAL PROCEDURE SetCountyTextForDACH@1140001(VAR CountyText@1140000 : Text[50];County@1140001 : Text[50];CountryCode@1140002 : Code[10]);
     BEGIN
       CountyText := County;
@@ -957,13 +889,6 @@
     END;
 
     BEGIN
-    {
-      BEDAV SF 11.09.15 WhsShipmentAddr_FN --> Erw. um Transfers
-      BEDAV SF 25.05.16 Location_FN
-      BEDAV CLI 29.08.16 Fkt. WhsShipmentAddr_FN
-                         - Neue Variabale CustAddrArray_P
-                         - Funktionsaufruf SalesHeaderShipTo um Parameter CustAddrArray_P erweitert
-    }
     END.
   }
 }

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.11.16;
+    Date=25.10.16;
     Time=12:00:00;
-    Version List=NAVW110.00,OPP10.00;
+    Version List=NAVW110.00;
   }
   PROPERTIES
   {
@@ -104,10 +104,6 @@
                                                               ENU=Tax Jurisdiction Code] }
     { 19  ;   ;Use Tax             ;Boolean       ;CaptionML=[DEU=Verbrauchssteuer;
                                                               ENU=Use Tax] }
-    { 5157882;;From Company        ;Text30        ;TableRelation=Company;
-                                                   CaptionML=[DEU=Aus Mandant;
-                                                              ENU=From Company];
-                                                   Description=TAX }
   }
   KEYS
   {
@@ -125,16 +121,6 @@
       TempType@1002 : Integer;
 
     BEGIN
-    {
-      -----------------------------------------------------
-      (c) gbedv, OPplus, All rights reserved
-
-      No.  Date       changed
-      -----------------------------------------------------
-      TAX  01.11.08   Balance and Taxes
-                      - New Field added
-      -----------------------------------------------------
-    }
     END.
   }
 }

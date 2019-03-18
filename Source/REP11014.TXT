@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=26.09.17;
     Time=12:00:00;
-    Version List=NAVDACH10.00;
+    Version List=NAVDACH10.00.00.18609;
   }
   PROPERTIES
   {
@@ -141,6 +141,7 @@
                                   IntrastatJnlLine6."Transaction Type" := "Transaction Type";
                                   IntrastatJnlLine6."Transport Method" := "Transport Method";
                                   IntrastatJnlLine6.Amount := IntrastatJnlLine6.Amount + Amount;
+                                  IntrastatJnlLine6."Supplementary Units" := "Supplementary Units";
                                   IntrastatJnlLine6.Quantity := IntrastatJnlLine6.Quantity + Quantity;
                                   IntrastatJnlLine6."Statistical Value" := IntrastatJnlLine6."Statistical Value" + "Statistical Value";
                                   IntrastatJnlLine6."Total Weight" := IntrastatJnlLine6."Total Weight" + "Total Weight";
@@ -149,7 +150,9 @@
                                   IntrastatJnlLine6."Transaction Specification" := "Transaction Specification";
                                 END;
 
-               OnPostDataItem=BEGIN
+               OnPostDataItem=VAR
+                                SilentDownload@1140000 : Boolean;
+                              BEGIN
                                 IF IntrastatJnlLine6."Internal Ref. No." <> '' THEN
                                   WriteReceiptFile;
 
@@ -162,7 +165,12 @@
                                 IntraFile.SEEK(IntraFile.LEN - 2);
                                 IntraFile.TRUNC;
                                 IntraFile.CLOSE;
-                                DOWNLOAD(FilenameForReceipts,'',Path,'',ToFile);
+
+                                OnBeforeDownloadReceipt(SilentDownload);
+                                IF SilentDownload THEN
+                                  FileMgt.DownloadToFile(FilenameForReceipts,ToFile)
+                                ELSE
+                                  DOWNLOAD(FilenameForReceipts,'',Path,'',ToFile);
                               END;
 
                DataItemLink=Journal Template Name=FIELD(Journal Template Name),
@@ -206,6 +214,7 @@
                                   IntrastatJnlLine6."Transaction Type" := "Transaction Type";
                                   IntrastatJnlLine6."Transport Method" := "Transport Method";
                                   IntrastatJnlLine6.Amount := IntrastatJnlLine6.Amount + Amount;
+                                  IntrastatJnlLine6."Supplementary Units" := "Supplementary Units";
                                   IntrastatJnlLine6.Quantity := IntrastatJnlLine6.Quantity + Quantity;
                                   IntrastatJnlLine6."Statistical Value" := IntrastatJnlLine6."Statistical Value" + "Statistical Value";
                                   IntrastatJnlLine6."Total Weight" := IntrastatJnlLine6."Total Weight" + "Total Weight";
@@ -214,7 +223,9 @@
                                   IntrastatJnlLine6."Transaction Specification" := "Transaction Specification";
                                 END;
 
-               OnPostDataItem=BEGIN
+               OnPostDataItem=VAR
+                                SilentDownload@1140000 : Boolean;
+                              BEGIN
                                 IF IntrastatJnlLine6."Internal Ref. No." <> '' THEN
                                   WriteShipmentFile;
 
@@ -225,7 +236,12 @@
                                 IntraFile.SEEK(IntraFile.LEN - 2);
                                 IntraFile.TRUNC;
                                 IntraFile.CLOSE;
-                                DOWNLOAD(FilenameForShipments,'',Path,'',ToFile);
+
+                                OnBeforeDownloadShipment(SilentDownload);
+                                IF SilentDownload THEN
+                                  FileMgt.DownloadToFile(FilenameForShipments,ToFile)
+                                ELSE
+                                  DOWNLOAD(FilenameForShipments,'',Path,'',ToFile);
 
                                 "Intrastat Jnl. Batch".Reported := TRUE;
                                 "Intrastat Jnl. Batch".MODIFY;
@@ -285,13 +301,13 @@
       CompoundField@1011 : Text[70];
       TempCompoundField@1012 : Text[70];
       Path@1140012 : Text[250];
-      FilenameForShipments@1140019 : Text[1024];
-      FilenameForReceipts@1140020 : Text[1024];
+      FilenameForShipments@1140019 : Text;
+      FilenameForReceipts@1140020 : Text;
       TempType@1013 : Integer;
       VATIDNo@1140007 : Code[11];
       EndOfFile@1140009 : Char;
       QuantityText@1140011 : Text[30];
-      ToFile@1140023 : Text[1024];
+      ToFile@1140023 : Text;
 
     LOCAL PROCEDURE DecimalNumeralZeroFormat@1(DecimalNumeral@1000 : Decimal;Length@1001 : Integer) : Text[250];
     BEGIN
@@ -323,7 +339,7 @@
       OriginCountry.GET(IntrastatJnlLine6."Country/Region of Origin Code");
       OriginCountry.TESTFIELD("Intrastat Code");
 
-      IF IntrastatJnlLine6.Quantity <> 0 THEN
+      IF IntrastatJnlLine6."Supplementary Units" AND (IntrastatJnlLine6.Quantity <> 0) THEN
         QuantityText := FORMAT(IntrastatJnlLine6.Quantity,11,2)
       ELSE
         QuantityText := '';
@@ -349,7 +365,7 @@
     BEGIN
       Country.GET(IntrastatJnlLine6."Country/Region Code");
       Country.TESTFIELD("Intrastat Code");
-      IF IntrastatJnlLine6.Quantity <> 0 THEN
+      IF IntrastatJnlLine6."Supplementary Units" AND (IntrastatJnlLine6.Quantity <> 0) THEN
         QuantityText := FORMAT(IntrastatJnlLine6.Quantity,11,2)
       ELSE
         QuantityText := '';
@@ -370,6 +386,16 @@
           FORMAT(IntrastatJnlLine6."Statistical Value",11,2) + '  ' + DecimalNumeralZeroFormat(DATE2DMY(IntrastatJnlLine6.Date,2),2) +
           COPYSTR(FORMAT(DATE2DMY(IntrastatJnlLine6.Date,3),4),3,2) +
           FORMAT("Intrastat Jnl. Batch"."Currency Identifier",1),128));
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeDownloadReceipt@1140005(VAR SilentDownload@1140000 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeDownloadShipment@1140006(VAR SilentDownload@1140000 : Boolean);
+    BEGIN
     END;
 
     BEGIN

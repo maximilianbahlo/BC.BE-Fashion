@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=27.10.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW110.00.00.18976;
   }
   PROPERTIES
   {
@@ -85,8 +85,8 @@
                                                               ENU=Positive];
                                                    Editable=No }
     { 33  ;   ;Source No.          ;Code20        ;TableRelation=IF (Source Type=CONST(Liquid Funds)) "G/L Account"
-                                                                 ELSE IF (Source Type=CONST(Receivables)) Customer
-                                                                 ELSE IF (Source Type=CONST(Payables)) Vendor
+                                                                 ELSE IF (Source Type=CONST(Receivables)) "Cust. Ledger Entry"."Document No."
+                                                                 ELSE IF (Source Type=CONST(Payables)) "Vendor Ledger Entry"."Document No."
                                                                  ELSE IF (Source Type=CONST(Fixed Assets Budget)) "Fixed Asset"
                                                                  ELSE IF (Source Type=CONST(Fixed Assets Disposal)) "Fixed Asset"
                                                                  ELSE IF (Source Type=CONST(Sales Order)) "Sales Header".No. WHERE (Document Type=CONST(Order))

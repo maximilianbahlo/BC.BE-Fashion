@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=30.03.17;
+    Date=26.09.17;
     Time=12:00:00;
-    Version List=NAVW110.00.00.16177;
+    Version List=NAVW110.00.00.18609;
   }
   PROPERTIES
   {
@@ -576,15 +576,6 @@
       CalcMoveAndWaitBack;
 
       REPEAT
-        IF ProdEndingDate > ProdStartingDate THEN BEGIN
-          ProdEndingDate := ProdStartingDate;
-          ProdEndingTime := ProdStartingTime;
-        END ELSE
-          IF (ProdEndingDate = ProdStartingDate) AND
-             (ProdEndingTime > ProdStartingTime)
-          THEN
-            ProdEndingTime := ProdStartingTime;
-
         LotSize := SendAheadLotSize;
         RemainNeedQty :=
           LotSize *
@@ -830,15 +821,6 @@
 
       FirstInBatch := TRUE;
       REPEAT
-        IF ProdStartingDate < ProdEndingDate THEN BEGIN
-          ProdStartingDate := ProdEndingDate;
-          ProdStartingTime := ProdEndingTime;
-        END ELSE
-          IF (ProdStartingDate = ProdEndingDate) AND
-             (ProdStartingTime < ProdEndingTime)
-          THEN
-            ProdStartingTime := ProdEndingTime;
-
         IF (InputQtyDiffTime > 0) AND (TotalLotSize = MaxLotSize) THEN BEGIN
           IF ProdStartingDate < PlanningRoutingLine2."Ending Date" THEN BEGIN
             ProdStartingDate := PlanningRoutingLine2."Ending Date";
@@ -1339,16 +1321,6 @@
           TmpProdOrderCapNeed := ProdOrderCapNeed2;
           IF TmpPlanRtngLine."Operation No." = TmpProdOrderCapNeed."Operation No." THEN
             TmpProdOrderCapNeed.INSERT;
-
-          IF ProdStartingDate < ProdEndingDate THEN BEGIN
-            ProdStartingDate := ProdEndingDate;
-            ProdStartingTime := ProdEndingTime;
-          END ELSE
-            IF (ProdStartingDate = ProdEndingDate) AND
-               (ProdStartingTime < ProdEndingTime)
-            THEN
-              ProdStartingTime := ProdEndingTime;
-
         UNTIL TmpPlanRtngLine.NEXT = 0;
       END ELSE
         Result := GetSendAheadEndingTime(TmpPlanRtngLine,FALSE,SendAheadLotSize);
@@ -1387,16 +1359,6 @@
           TmpProdOrderCapNeed := ProdOrderCapNeed2;
           IF TmpPlanRtngLine."Operation No." = TmpProdOrderCapNeed."Operation No." THEN
             TmpProdOrderCapNeed.INSERT;
-
-          IF ProdEndingDate > ProdStartingDate THEN BEGIN
-            ProdEndingDate := ProdStartingDate;
-            ProdEndingTime := ProdStartingTime;
-          END ELSE
-            IF (ProdEndingDate = ProdStartingDate) AND
-               (ProdEndingTime > ProdStartingTime)
-            THEN
-              ProdEndingTime := ProdStartingTime;
-
         UNTIL TmpPlanRtngLine.NEXT = 0;
       END ELSE
         Result := GetSendAheadStartingTime(TmpPlanRtngLine,FALSE,SendAheadLotSize);

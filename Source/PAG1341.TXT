@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=23.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW110.00.00.19421;
   }
   PROPERTIES
   {
@@ -40,6 +40,7 @@
     OnAfterGetCurrRecord=BEGIN
                            SetDimensionsEnabled;
                            SetTemplateEnabled;
+                           SetNoSeries;
                          END;
 
     ActionList=ACTIONS
@@ -100,6 +101,23 @@
                            BEGIN
                              IF ConfigTemplateHeader.GET(Code) THEN
                                ConfigTemplateHeader.SetTemplateEnabled(TemplateEnabled);
+                           END;
+                            }
+
+    { 37  ;2   ;Field     ;
+                Name=NoSeries;
+                CaptionML=[DEU=No. Series;
+                           ENU=No. Series];
+                ToolTipML=[DEU=Specifies the code for the number series that will be used to assign numbers to customers.;
+                           ENU=Specifies the code for the number series that will be used to assign numbers to customers.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr=NoSeries;
+                TableRelation="No. Series";
+                OnValidate=VAR
+                             ConfigTemplateHeader@1000 : Record 8618;
+                           BEGIN
+                             IF ConfigTemplateHeader.GET(Code) THEN
+                               ConfigTemplateHeader.SetNoSeries(NoSeries);
                            END;
                             }
 
@@ -282,6 +300,7 @@
   {
     VAR
       Customer@1002 : Record 18;
+      NoSeries@1004 : Code[10];
       DimensionsEnabled@1000 : Boolean INDATASET;
       ProvideTemplateNameErr@1001 : TextConst '@@@=%1 Template Name;DEU=Geben Sie %1 ein.;ENU=You must enter a %1.';
       TemplateEnabled@1003 : Boolean;
@@ -307,6 +326,15 @@
     PROCEDURE CreateFromCust@1(FromCustomer@1000 : Record 18);
     BEGIN
       Customer := FromCustomer;
+    END;
+
+    LOCAL PROCEDURE SetNoSeries@7();
+    VAR
+      ConfigTemplateHeader@1000 : Record 8618;
+    BEGIN
+      NoSeries := '';
+      IF ConfigTemplateHeader.GET(Code) THEN
+        NoSeries := ConfigTemplateHeader."Instance No. Series";
     END;
 
     BEGIN

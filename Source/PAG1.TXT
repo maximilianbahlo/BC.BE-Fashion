@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=31.05.17;
+    Date=27.10.17;
     Time=12:00:00;
-    Version List=NAVW110.00.00.16585,NAVDACH10.00.00.16585,FN7.04;
+    Version List=NAVW110.00.00.18976,NAVDACH10.00.00.18976,NAVDE10.00.00.18976;
   }
   PROPERTIES
   {
@@ -338,9 +338,6 @@
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr="Participant No." }
 
-    { 5079200;2;Field     ;
-                SourceExpr="Start Sign No Series Doc. No." }
-
     { 33  ;2   ;Field     ;
                 ToolTipML=[DEU=Legt das Bild fest, das für den Mandanten eingerichtet wurde (z. B. ein Unternehmenslogo).;
                            ENU=Specifies the picture that has been set up for the company, such as a company logo.];
@@ -578,18 +575,6 @@
                            ENU=Specifies the area in which your company has to pay sales tax.];
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr=Area }
-
-    { 1140002;2;Field     ;
-                ToolTipML=[DEU=Gibt einen Code für den Standort der Absender von Waren und Diensten an. Diese Informationen werden für Intrastat-Berichte verwendet. Verteiler in anderen Regionen oder Orten werden nicht angezeigt.;
-                           ENU=Specifies a code for the location of senders of goods and services. This information is used for Intrastat reporting. Dispatchers located in other areas or cities are not indicated.];
-                ApplicationArea=#Basic,#Suite;
-                SourceExpr="Place of Dispatcher" }
-
-    { 1140004;2;Field     ;
-                ToolTipML=[DEU=Gibt einen Code für den Standort der Empfänger von Waren und Diensten an. Diese Informationen werden für Intrastat-Berichte verwendet. Empfänger in anderen Regionen oder Orten werden nicht angezeigt.;
-                           ENU=Specifies a code for the location of receivers of goods and services. This information is used for Intrastat reporting. Receivers located in other areas or cities are not indicated.];
-                ApplicationArea=#Basic,#Suite;
-                SourceExpr="Place of Receiver" }
 
     { 1140006;2;Field     ;
                 ToolTipML=[DEU=Vergibt für die Abgabe des Warenkatalogs an das Statistische Bundesamt eine Intrastat Firmennummer.;
@@ -847,9 +832,6 @@
     END;
 
     BEGIN
-    {
-      Fashion
-    }
     END.
   }
 }

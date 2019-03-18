@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=04.08.17;
+    Date=27.10.17;
     Time=12:00:00;
-    Version List=NAVW110.00.00.17972;
+    Version List=NAVW110.00.00.18976;
   }
   PROPERTIES
   {
@@ -29,8 +29,6 @@
       UpdatingDimSetsMsg@1006 : TextConst 'DEU=Dimensionssätze werden aktualisiert...;ENU=Updating dimension sets';
       TempConfigRecordForProcessing@1015 : TEMPORARY Record 8632;
       TempAppliedConfigPackageRecord@1016 : TEMPORARY Record 8614;
-      InventorySetup@1021 : Record 313;
-      GeneralLedgerSetup@1022 : Record 98;
       ConfigProgressBar@1005 : Codeunit 8615;
       ConfigValidateMgt@1014 : Codeunit 8617;
       ConfigMgt@1007 : Codeunit 8616;
@@ -806,16 +804,7 @@
       DimSetEntry@1006 : Record 480;
       TableCount@1001 : Integer;
       DimSetIDUsed@1007 : Boolean;
-      ResetPostingSetup@1002 : Boolean;
     BEGIN
-      InventorySetup.RESET;
-      InventorySetup.FINDFIRST;
-      ResetPostingSetup := FALSE;
-      IF InventorySetup."Automatic Cost Posting" THEN BEGIN
-        InventorySetup."Automatic Cost Posting" := FALSE;
-        InventorySetup.MODIFY;
-        ResetPostingSetup := TRUE;
-      END;
       ConfigPackage.CALCFIELDS("No. of Records","No. of Errors");
       TableCount := ConfigPackageTable.COUNT;
       IF (ConfigPackage.Code <> MSGPPackageCodeTxt) AND (ConfigPackage.Code <> QBPackageCodeTxt) THEN
@@ -873,20 +862,6 @@
 
       IF NOT HideDialog THEN
         MESSAGE(NoTablesAndErrorsMsg,TableCount,ErrorCount,RecordsInsertedCount,RecordsModifiedCount);
-
-      IF ResetPostingSetup THEN BEGIN
-        GeneralLedgerSetup.RESET;
-        GeneralLedgerSetup.FINDFIRST;
-        IF NOT GeneralLedgerSetup."Use Legacy G/L Entry Locking" THEN BEGIN
-          GeneralLedgerSetup."Use Legacy G/L Entry Locking" := TRUE;
-          GeneralLedgerSetup.MODIFY;
-        END;
-        InventorySetup.RESET;
-        InventorySetup.FINDFIRST;
-        InventorySetup."Automatic Cost Posting" := TRUE;
-        InventorySetup.MODIFY;
-        ResetPostingSetup := FALSE;
-      END;
     END;
 
     LOCAL PROCEDURE ApplyPackageTables@24(ConfigPackage@1002 : Record 8623;VAR ConfigPackageTable@1000 : Record 8613;ApplyMode@1003 : ',PrimaryKey,NonKeyFields');
@@ -1036,7 +1011,9 @@
     LOCAL PROCEDURE ProcessAppliedPackageRecords@76(VAR TempConfigRecordForProcessing@1000 : TEMPORARY Record 8632;VAR TempConfigPackageRecord@1003 : TEMPORARY Record 8614);
     VAR
       ConfigTableProcessingRule@1001 : Record 8631;
+      Subscriber@1002 : Variant;
     BEGIN
+      OnPreProcessPackage(TempConfigRecordForProcessing,Subscriber);
       IF TempConfigRecordForProcessing.FINDSET THEN
         REPEAT
           IF NOT ConfigTableProcessingRule.Process(TempConfigRecordForProcessing) THEN BEGIN
@@ -1047,6 +1024,7 @@
           END;
         UNTIL TempConfigRecordForProcessing.NEXT = 0;
       TempConfigRecordForProcessing.DELETEALL;
+      OnPostProcessPackage;
     END;
 
     PROCEDURE SetApplyMode@41(NewApplyMode@1000 : ',PrimaryKey,NonKeyFields');
@@ -1767,6 +1745,7 @@
     VAR
       ConfigFieldMapping@1001 : Record 8628;
       RecRef@1006 : RecordRef;
+      KeyRef@1009 : KeyRef;
       FieldRef@1007 : FieldRef;
       NewValue@1004 : Text[250];
     BEGIN
@@ -1788,7 +1767,8 @@
 
       IF ConfigPackageField."Create Missing Codes" THEN BEGIN
         RecRef.OPEN(ConfigPackageField."Relation Table ID");
-        FieldRef := RecRef.FIELD(1);
+        KeyRef := RecRef.KEYINDEX(1);
+        FieldRef := KeyRef.FIELDINDEX(1);
         FieldRef.VALUE(ConfigPackageData.Value);
         // even "Create Missing Codes" is marked we should not create for blank account numbers and blank/zero account categories should not be created
         IF ConfigPackageData."Table ID" <> 15 THEN BEGIN
@@ -2021,6 +2001,16 @@
       TableRelationsMetadata.SETRANGE("Table ID",TableID);
       TableRelationsMetadata.SETRANGE("Field No.",FieldID);
       EXIT(TableRelationsMetadata.COUNT > 1);
+    END;
+
+    [Integration]
+    PROCEDURE OnPreProcessPackage@89(VAR ConfigRecordForProcessing@1000 : Record 8632;VAR Subscriber@1001 : Variant);
+    BEGIN
+    END;
+
+    [Integration]
+    PROCEDURE OnPostProcessPackage@90();
+    BEGIN
     END;
 
     BEGIN

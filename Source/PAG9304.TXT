@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.08.17;
+    Date=26.09.17;
     Time=12:00:00;
-    Version List=NAVW110.00.00.18197,FN10.04;
+    Version List=NAVW110.00.00.18609;
   }
   PROPERTIES
   {
@@ -17,7 +17,7 @@
     PageType=List;
     CardPageID=Sales Return Order;
     RefreshOnActivate=Yes;
-    PromotedActionCategoriesML=[DEU=Neu,Verarbeiten,Melden,Genehmigung anfordern;
+    PromotedActionCategoriesML=[DEU=Neu,Verarbeiten,Bericht,Genehmigung anfordern;
                                 ENU=New,Process,Report,Request Approval];
     OnOpenPage=VAR
                  SalesSetup@1000 : Record 311;
@@ -207,23 +207,6 @@
                                    ICInboxOutboxMgt.SendSalesDoc(Rec,FALSE);
                                END;
                                 }
-      { 5079203 ;1   ;ActionGroup;
-                      CaptionML=[DEU=Drucken;
-                                 ENU=Print];
-                      ActionContainerType=NewDocumentItems }
-      { 5079201 ;2   ;Action    ;
-                      CaptionML=[DEU=Versandlabel erstellen;
-                                 ENU=Create Shipping Label];
-                      Promoted=Yes;
-                      PromotedIsBig=Yes;
-                      Image=BarCode;
-                      PromotedCategory=Process;
-                      OnAction=VAR
-                                 SalMgt_LC@63000 : Codeunit 5232715;
-                               BEGIN
-                                 SalMgt_LC.CreateShipment_SalesHeader(Rec,TRUE); // ... BEDAV BSF 31.03.16 ...
-                               END;
-                                }
       { 16      ;1   ;ActionGroup;
                       CaptionML=[DEU=Genehmigungsanforderung;
                                  ENU=Request Approval] }
@@ -390,9 +373,6 @@
                            ENU=Specifies the number of the sales document. The field can be filled automatically or manually and can be set up to be invisible.];
                 SourceExpr="No." }
 
-    { 5079210;2;Field     ;
-                SourceExpr=Status }
-
     { 4   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Debitorennummer an, die mit der Reklamation verknüpft ist.;
                            ENU=Specifies the customer number associated with the return order.];
@@ -556,56 +536,6 @@
                 SourceExpr="Job Queue Status";
                 Visible=JobQueueActive }
 
-    { 5079213;2;Field     ;
-                SourceExpr="Prices Including VAT" }
-
-    { 5079209;2;Field     ;
-                SourceExpr="Order Quantity" }
-
-    { 5079208;2;Field     ;
-                BlankZero=Yes;
-                SourceExpr=Amount }
-
-    { 5079207;2;Field     ;
-                BlankZero=Yes;
-                SourceExpr="Amount Including VAT" }
-
-    { 5079206;2;Field     ;
-                SourceExpr="Outstanding Order Quantity" }
-
-    { 5079205;2;Field     ;
-                BlankZero=Yes;
-                SourceExpr="Net Outstanding Order Amount" }
-
-    { 5079202;2;Field     ;
-                SourceExpr="Payment Discount %";
-                Visible=FALSE }
-
-    { 5079200;2;Field     ;
-                SourceExpr="Shipping Agent Code" }
-
-    { 5079218;2;Field     ;
-                SourceExpr="Shipment Method Code" }
-
-    { 5079215;2;Field     ;
-                SourceExpr="Shipment Method Description" }
-
-    { 5079216;2;Field     ;
-                SourceExpr="Payment Method Code" }
-
-    { 5079212;2;Field     ;
-                SourceExpr="Payment Method Description" }
-
-    { 5079214;2;Field     ;
-                SourceExpr="Payment Terms Code" }
-
-    { 5079211;2;Field     ;
-                SourceExpr="Payment Terms Description" }
-
-    { 5079204;2;Field     ;
-                SourceExpr="Last Tracking ID";
-                Editable=false }
-
     { 1900000007;0;Container;
                 ContainerType=FactBoxArea }
 
@@ -640,7 +570,6 @@
       JobQueueActive@1000 : Boolean INDATASET;
       OpenApprovalEntriesExist@1004 : Boolean;
       CanCancelApprovalForRecord@1001 : Boolean;
-      SalesHeaderExtended_GT@5079200 : Record 5232540;
 
     LOCAL PROCEDURE SetControlAppearance@5();
     VAR
@@ -652,12 +581,6 @@
     END;
 
     BEGIN
-    {
-      Fashion
-
-      BEDAV SF 20.04.15 Felder ein/ausgeblendet
-      beterna USC 05.05.2017 SalesHeaderExtended_GT ergänzt für die Anzeige von ausgelagerten Feldern (#901)
-    }
     END.
   }
 }

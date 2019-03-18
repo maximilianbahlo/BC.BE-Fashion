@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=30.06.17;
+    Date=26.09.17;
     Time=12:00:00;
-    Version List=NAVW110.00.00.17501,NAVDACH10.00.00.17501,MPS;
+    Version List=NAVW110.00.00.18609,NAVDACH10.00.00.18609;
   }
   PROPERTIES
   {
@@ -303,7 +303,7 @@
                                  RollUpAsmCost;
                                END;
                                 }
-      { 1905483604;4 ;Action    ;
+      { 1905483604;3 ;Action    ;
                       Name=DocumentLineTracking;
                       CaptionML=[DEU=&Belegzeilenverfolgung;
                                  ENU=Document &Line Tracking];

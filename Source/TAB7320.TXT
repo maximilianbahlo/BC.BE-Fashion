@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.02.17;
+    Date=25.10.16;
     Time=12:00:00;
-    Version List=NAVW110.00,FN10.03,FK,MDE,SAL,WHS;
+    Version List=NAVW110.00;
   }
   PROPERTIES
   {
@@ -22,30 +22,12 @@
                VALIDATE("Bin Code",Location."Shipment Bin Code");
                "Posting Date" := WORKDATE;
                "Shipment Date" := WORKDATE;
-
-               // Fashion WHS 14.03.16...
-               GetPickingZone_FN(Rec);
-               // ...Fashion WHS 14.03.16
              END;
 
-    OnDelete=VAR
-               PrepaymentFNMgt_LC@5079200 : Codeunit 5407527;
-               Text001_L@5079201 : TextConst 'DEU=Warenausgang %1 kann aufgrund von Vorauszahlungen nicht gelöscht werden.;ENU=Whse. Shipment %1 cannot be deleted, because there are exists Prepayments.';
-             BEGIN
+    OnDelete=BEGIN
                TESTFIELD(Status,Status::Open);
                DeleteWarehouseShipmentLines;
                DeleteRelatedLines;
-
-               // Fashion...
-               DeletePackages_FN(Rec);
-               DeleteWhseShipFreightCost_FN(Rec);  // BEDAV SF 26.02.16
-
-               // BEDAV SF 15.03.16...
-               CLEAR(PrepaymentFNMgt_LC);
-               IF NOT PrepaymentFNMgt_LC.CheckAllowDeleteWhseShipment(Rec) THEN
-                 ERROR(Text001_L,"No.");
-               // ...BEDAV SF 15.03.16
-               // ...Fashion
              END;
 
     OnRename=BEGIN
@@ -96,10 +78,6 @@
                                                                   SETRANGE("Location Code","Location Code");
                                                                   FILTERGROUP := 0;
                                                                 END;
-
-                                                                // Fashion WHS 14.03.16...
-                                                                GetPickingZone_FN(Rec);
-                                                                // ...Fashion WHS 14.03.16
                                                               END;
 
                                                    CaptionML=[DEU=Lagerortcode;
@@ -113,10 +91,6 @@
                                                                   "Assignment Date" := 0D;
                                                                   "Assignment Time" := 0T;
                                                                 END;
-
-                                                                // Fashion WHS...
-                                                                UpdateWhsShptLines_FN(Rec,FIELDNO("Assigned User ID"));
-                                                                // ...Fashion WHS
                                                               END;
 
                                                    CaptionML=[DEU=Zugewiesene Benutzer-ID;
@@ -162,17 +136,10 @@
                                                                       FIELDCAPTION("Bin Code"),
                                                                       "Location Code",
                                                                       "Bin Code",0);
-
-                                                                    // Fashion WHS...
-                                                                    // IF Location."Directed Put-away and Pick" THEN BEGIN
-                                                                    // ...Fashion WHS
-
-                                                                    Bin.GET("Location Code","Bin Code");
-                                                                    "Zone Code" := Bin."Zone Code";
-
-                                                                    // Fashion WHS...
-                                                                    // END;
-                                                                    // ...Fashion WHS
+                                                                    IF Location."Directed Put-away and Pick" THEN BEGIN
+                                                                      Bin.GET("Location Code","Bin Code");
+                                                                      "Zone Code" := Bin."Zone Code";
+                                                                    END;
                                                                   END;
                                                                   MessageIfShptLinesExist(FIELDCAPTION("Bin Code"));
                                                                 END;
@@ -186,10 +153,7 @@
                                                                   TESTFIELD(Status,Status::Open);
                                                                   IF "Zone Code" <> '' THEN BEGIN
                                                                     GetLocation("Location Code");
-
-                                                                    // Fashion WHS...
-                                                                    // Location.TESTFIELD("Directed Put-away and Pick");
-                                                                    // ...Fashion WHS
+                                                                    Location.TESTFIELD("Directed Put-away and Pick");
                                                                   END;
                                                                   "Bin Code" := '';
                                                                   MessageIfShptLinesExist(FIELDCAPTION("Zone Code"));
@@ -219,32 +183,17 @@
     { 39  ;   ;Posting Date        ;Date          ;CaptionML=[DEU=Buchungsdatum;
                                                               ENU=Posting Date] }
     { 41  ;   ;Shipping Agent Code ;Code10        ;TableRelation="Shipping Agent";
-                                                   OnValidate=VAR
-                                                                PackageHeader_LT@5079200 : Record 5079415;
-                                                              BEGIN
+                                                   OnValidate=BEGIN
                                                                 IF xRec."Shipping Agent Code" = "Shipping Agent Code" THEN
                                                                   EXIT;
 
                                                                 "Shipping Agent Service Code" := '';
-
-                                                                // FASHION BEDAV FL 26.04.16...
-                                                                PackageHeader_LT.UpdatePackageFieldsFromWhseShipment(Rec,FIELDNO("Shipping Agent Code"));
-                                                                PackageHeader_LT.UpdatePackageFieldsFromWhseShipment(Rec,FIELDNO("Shipping Agent Service Code"));
-                                                                // ... FASHION BEDAV FL 26.04.16
                                                               END;
 
                                                    AccessByPermission=TableData 5790=R;
                                                    CaptionML=[DEU=Zustellercode;
                                                               ENU=Shipping Agent Code] }
     { 42  ;   ;Shipping Agent Service Code;Code10 ;TableRelation="Shipping Agent Services".Code WHERE (Shipping Agent Code=FIELD(Shipping Agent Code));
-                                                   OnValidate=VAR
-                                                                PackageHeader_LT@5079200 : Record 5079415;
-                                                              BEGIN
-                                                                // FASHION BEDAV FL 26.04.16...
-                                                                PackageHeader_LT.UpdatePackageFieldsFromWhseShipment(Rec,FIELDNO("Shipping Agent Service Code"));
-                                                                // ... FASHION BEDAV FL 26.04.16
-                                                              END;
-
                                                    CaptionML=[DEU=Zustellertransportartencode;
                                                               ENU=Shipping Agent Service Code] }
     { 43  ;   ;Shipment Method Code;Code10        ;TableRelation="Shipment Method";
@@ -309,365 +258,11 @@
 
                                                    CaptionML=[DEU=Lieferungsnr.-Serie;
                                                               ENU=Shipping No. Series] }
-    { 5079200;;Allocation Document No.;Code20     ;CaptionML=[DEU=Zuteilungsbelegnr.;
-                                                              ENU=Allocation Document No.];
-                                                   Description=FN;
-                                                   Editable=No }
-    { 5079201;;Charge forward      ;Boolean       ;CaptionML=[DEU=Nachnahme;
-                                                              ENU=Charge forward];
-                                                   Description=FN WHS }
-    { 5079211;;Source Type         ;Integer       ;CaptionML=[DEU=Herkunftsart;
-                                                              ENU=Source Type];
-                                                   Description=FN;
-                                                   Editable=No }
-    { 5079212;;Source Subtype      ;Option        ;CaptionML=[DEU=Herkunftsunterart;
-                                                              ENU=Source Subtype];
-                                                   OptionCaptionML=[DEU=0,1,2,3,4,5,6,7,8,9,10;
-                                                                    ENU=0,1,2,3,4,5,6,7,8,9,10];
-                                                   OptionString=0,1,2,3,4,5,6,7,8,9,10;
-                                                   Description=FN;
-                                                   Editable=No }
-    { 5079213;;Source No.          ;Code20        ;CaptionML=[DEU=Herkunftsnr.;
-                                                              ENU=Source No.];
-                                                   Description=FN;
-                                                   Editable=No }
-    { 5079215;;Source Document     ;Option        ;CaptionML=[DEU=Herkunftsbeleg;
-                                                              ENU=Source Document];
-                                                   OptionCaptionML=[DEU=,Auftrag,,,Verkaufsreklamation,Bestellung,,,Einkaufsreklamation,,Ausgeh. Umlagerung;
-                                                                    ENU=,Sales Order,,,Sales Return Order,Purchase Order,,,Purchase Return Order,,Outbound Transfer];
-                                                   OptionString=,Sales Order,,,Sales Return Order,Purchase Order,,,Purchase Return Order,,Outbound Transfer;
-                                                   Description=FN;
-                                                   Editable=No }
-    { 5079216;;Destination Type    ;Option        ;CaptionML=[DEU=Für Art;
-                                                              ENU=Destination Type];
-                                                   OptionCaptionML=[DEU=" ,Debitor,Kreditor,Lagerort";
-                                                                    ENU=" ,Customer,Vendor,Location"];
-                                                   OptionString=[ ,Customer,Vendor,Location];
-                                                   Description=FN;
-                                                   Editable=No }
-    { 5079217;;Destination No.     ;Code20        ;TableRelation=IF (Destination Type=CONST(Customer)) Customer.No.
-                                                                 ELSE IF (Destination Type=CONST(Vendor)) Vendor.No.
-                                                                 ELSE IF (Destination Type=CONST(Location)) Location.Code;
-                                                   CaptionML=[DEU=Für Nr.;
-                                                              ENU=Destination No.];
-                                                   Description=FN;
-                                                   Editable=No }
-    { 5079218;;Customer Name       ;Text50        ;FieldClass=FlowField;
-                                                   CalcFormula=Lookup(Customer.Name WHERE (No.=FIELD(Destination No.)));
-                                                   CaptionML=[DEU=Debitor Name;
-                                                              ENU=Customer Name];
-                                                   Description=FN;
-                                                   Editable=No }
-    { 5079219;;Total Quantity Outstanding;Decimal ;FieldClass=FlowField;
-                                                   CalcFormula=Sum("Warehouse Shipment Line"."Qty. Outstanding" WHERE (No.=FIELD(No.)));
-                                                   CaptionML=[DEU=Gesamtmenge Rest;
-                                                              ENU=Total Quantity Outstanding];
-                                                   DecimalPlaces=0:5;
-                                                   Description=FN;
-                                                   Editable=No }
-    { 5079222;;Total Quantity      ;Decimal       ;FieldClass=FlowField;
-                                                   CalcFormula=Sum("Warehouse Shipment Line".Quantity WHERE (No.=FIELD(No.)));
-                                                   CaptionML=[DEU=Gesamtmenge;
-                                                              ENU=Total Quantity];
-                                                   DecimalPlaces=0:5;
-                                                   BlankZero=Yes;
-                                                   Description=FN;
-                                                   Editable=No }
-    { 5079223;;Total Qty. To Ship  ;Decimal       ;FieldClass=FlowField;
-                                                   CalcFormula=Sum("Warehouse Shipment Line"."Qty. to Ship" WHERE (No.=FIELD(No.)));
-                                                   CaptionML=[DEU=Gesamtmenge zu liefern;
-                                                              ENU=Total Qty. To Ship];
-                                                   DecimalPlaces=0:5;
-                                                   BlankZero=Yes;
-                                                   Description=FN;
-                                                   Editable=No }
-    { 5079224;;Total Qty. Shipped  ;Decimal       ;FieldClass=FlowField;
-                                                   CalcFormula=Sum("Warehouse Shipment Line"."Qty. Shipped" WHERE (No.=FIELD(No.)));
-                                                   CaptionML=[DEU=Gesamtmenge geliefert;
-                                                              ENU=Total Qty. Shipped];
-                                                   DecimalPlaces=0:5;
-                                                   BlankZero=Yes;
-                                                   Description=FN;
-                                                   Editable=No }
-    { 5079225;;Payment Terms Code  ;Code10        ;TableRelation="Payment Terms";
-                                                   CaptionML=[DEU=Zlg.-Bedingungscode;
-                                                              ENU=Payment Terms Code];
-                                                   Description=FN }
-    { 5079226;;Payment Method Code ;Code10        ;TableRelation="Payment Method";
-                                                   CaptionML=[DEU=Zahlungsformcode;
-                                                              ENU=Payment Method Code];
-                                                   Description=FN }
-    { 5079227;;Currency Code       ;Code10        ;TableRelation=Currency;
-                                                   CaptionML=[DEU=Währungscode;
-                                                              ENU=Currency Code];
-                                                   Description=FN }
-    { 5079228;;Total Amount        ;Decimal       ;FieldClass=FlowField;
-                                                   CalcFormula=Sum("Warehouse Shipment Line".Amount WHERE (No.=FIELD(No.)));
-                                                   CaptionML=[DEU=Gesamtbetrag;
-                                                              ENU=Total Amount];
-                                                   Description=FN;
-                                                   Editable=No }
-    { 5079229;;Total Amount (LCY)  ;Decimal       ;FieldClass=FlowField;
-                                                   CalcFormula=Sum("Warehouse Shipment Line"."Amount (LCY)" WHERE (No.=FIELD(No.)));
-                                                   CaptionML=[DEU=Gesamtbetrag (MW);
-                                                              ENU=Total Amount (LCY)];
-                                                   Description=FN;
-                                                   Editable=No }
-    { 5079230;;Total Amount Qty. To Ship;Decimal  ;FieldClass=FlowField;
-                                                   CalcFormula=Sum("Warehouse Shipment Line"."Amount Qty. to Ship" WHERE (No.=FIELD(No.)));
-                                                   CaptionML=[DEU=Gesamtbetrag Menge zu liefern;
-                                                              ENU=Total Amount Qty. To Ship];
-                                                   Description=FN;
-                                                   Editable=No }
-    { 5079231;;Total Amount (LCY) Qty.To Ship;Decimal;
-                                                   FieldClass=FlowField;
-                                                   CalcFormula=Sum("Warehouse Shipment Line"."Amount (LCY) Qty. to Ship" WHERE (No.=FIELD(No.)));
-                                                   CaptionML=[DEU=Gesamtbetrag (MW) Menge zu liefern;
-                                                              ENU=Total Amount (LCY) Qty.To Ship];
-                                                   Description=FN;
-                                                   Editable=No }
-    { 5079232;;Pickinglist Printed ;Boolean       ;CaptionML=[DEU=Kommissionierschein gedruckt;
-                                                              ENU=Pickinglist Printed];
-                                                   Description=FN }
-    { 5079233;;First Printdate Pickinglist;Date   ;CaptionML=[DEU=Erste Druckdatum Kommissionierschein;
-                                                              ENU=First Printdate Pickinglist];
-                                                   Description=FN }
-    { 5079234;;No. Printed         ;Integer       ;CaptionML=[DEU=Anzahl gedruckt;
-                                                              ENU=No. Printed];
-                                                   Description=FN }
-    { 5079235;;Comment Customer    ;Boolean       ;FieldClass=FlowField;
-                                                   CalcFormula=Exist("Comment Line" WHERE (Table Name=CONST(Customer),
-                                                                                           No.=FIELD(Destination No.)));
-                                                   CaptionML=[DEU=Bemerkung Debitor;
-                                                              ENU=Comment Customer];
-                                                   Description=FN;
-                                                   Editable=No }
-    { 5079236;;Ship-to Code        ;Code10        ;TableRelation="Ship-to Address".Code WHERE (Customer No.=FIELD(Destination No.));
-                                                   CaptionML=[DEU=Lief. an Code;
-                                                              ENU=Ship-to Code];
-                                                   Description=FN }
-    { 5079237;;Credit Limit Exceeding %;Decimal   ;CaptionML=[DEU=Kreditlimitüberschreitung %;
-                                                              ENU=Credit Limit Exceeding %];
-                                                   BlankZero=Yes;
-                                                   Description=FN;
-                                                   Editable=No }
-    { 5079238;;Due Balance         ;Boolean       ;CaptionML=[DEU=Fälliger Saldo;
-                                                              ENU=Due Balance];
-                                                   Description=FN;
-                                                   Editable=No }
-    { 5079239;;Blocked             ;Boolean       ;CaptionML=[DEU=Gesperrt;
-                                                              ENU=Blocked];
-                                                   Description=FN;
-                                                   Editable=No }
-    { 5079300;;Prepayment Necessary;Boolean       ;CaptionML=[DEU=Vorauszahlung notwendig;
-                                                              ENU=Prepayment Necessary];
-                                                   Description=FN BEDAV SF 15.03.16 }
-    { 5079301;;Prepayment Invoice Posted;Boolean  ;CaptionML=[DEU=Vorauszahlung Rechnung Gebucht;
-                                                              ENU=Prepayment Invoice Posted];
-                                                   Description=FN BEDAV SF 15.03.16 }
-    { 5079302;;Prepayment Cr. Memo Posted;Boolean ;CaptionML=[DEU=Vorauszahlung Gutschrift Gebucht;
-                                                              ENU=Prepayment Cr. Memo Posted];
-                                                   Description=FN BEDAV SF 15.03.16 }
-    { 5079303;;Prepayment Invoice No.;Code20      ;FieldClass=FlowField;
-                                                   CalcFormula=Lookup("Sales Invoice Header".No. WHERE (Prepayment for Whse.Shipm.=FIELD(No.)));
-                                                   CaptionML=[DEU=Vorauszahlung Geb. Rechnung Nr.;
-                                                              ENU=Prepayment Posted Invoice No.];
-                                                   Description=FN BEDAV SF 15.03.16;
-                                                   Editable=No }
-    { 5079304;;Prepayment Cr. Memo No.;Code20     ;FieldClass=FlowField;
-                                                   CalcFormula=Lookup("Sales Cr.Memo Header".No. WHERE (Prepayment for Whse.Shipm.=FIELD(No.)));
-                                                   CaptionML=[DEU=Vorauszahlung Geb. Gutschrift Nr.;
-                                                              ENU=Prepayment Posted Cr. Memo No.];
-                                                   Description=FN BEDAV SF 15.03.16;
-                                                   Editable=No }
-    { 5079305;;Advance Prepayments ;Boolean       ;OnValidate=VAR
-                                                                PrepaymentFNMgt_LC@5079200 : Codeunit 5407527;
-                                                                Text002_L@5079202 : TextConst 'DEU=Für den Warenausgang %1 sind unbezahlte Vorauszahlungsrechnungen vorhanden.\Trotzdem Fortfahren?;ENU=There are unpaid prepayment invoices that are related to the Whse. Shipment %1.\Still Continue?';
-                                                                Text003_L@5079201 : TextConst 'DEU=Abbruch durch Benutzer.;ENU=Canceled by User.';
-                                                              BEGIN
-                                                                TESTFIELD(Status,Status::Open);
-                                                                TESTFIELD("Prepayment Invoice Posted",TRUE);
-                                                                IF "Advance Prepayments" THEN BEGIN
-                                                                  "Advance Prepayments from" := USERID;
-                                                                  "Advance Prepayments at" := CURRENTDATETIME;
-                                                                END ELSE BEGIN
-                                                                  "Advance Prepayments from" := '';
-                                                                  "Advance Prepayments at" := 0DT;
-                                                                END;
-
-                                                                IF "Advance Prepayments" THEN BEGIN
-                                                                  IF NOT PrepaymentFNMgt_LC.CheckSETAdvancePrepayments(Rec) THEN BEGIN
-                                                                    IF NOT CONFIRM(Text002_L,TRUE,"No.") THEN BEGIN
-                                                                      ERROR(Text003_L)
-                                                                    END;
-                                                                  END;
-                                                                  PrepaymentFNMgt_LC.ReleaseWhseShipment(Rec);
-                                                                END;
-                                                              END;
-
-                                                   CaptionML=[DEU=Vorauszahlung geleistet;
-                                                              ENU=Advance Prepayments];
-                                                   Description=FN BEDAV SF 15.03.16 }
-    { 5079306;;Advance Prepayments from;Text50    ;CaptionML=[DEU=Vorauszahlung geleistet von;
-                                                              ENU=Advance Prepayments from];
-                                                   Description=FN BEDAV SF 15.03.16 }
-    { 5079307;;Advance Prepayments at;DateTime    ;CaptionML=[DEU=Vorauszahlung geleistet am;
-                                                              ENU=Advance Prepayments at];
-                                                   Description=FN BEDAV SF 15.03.16 }
-    { 5079389;;Collective Delivery ;Boolean       ;CaptionML=[DEU=Sammellieferung;
-                                                              ENU=Collective Delivery];
-                                                   Description=FN WHS }
-    { 5079390;;Ship. Consolidation No.;Code10     ;CaptionML=[DEU=Versand Konsolidierungsnr.;
-                                                              ENU=Ship. Consolidation No.];
-                                                   Description=FN WHS }
-    { 5232650;;Zone for Picking    ;Code10        ;TableRelation=Zone.Code WHERE (Location Code=FIELD(Location Code),
-                                                                                  Picking Zone=CONST(Yes));
-                                                   OnValidate=BEGIN
-                                                                // Fashion WHS...
-                                                                UpdateWhsShptLines_FN(Rec,FIELDNO("Zone for Picking"));
-                                                                // ...Fashion WHS
-                                                              END;
-
-                                                   CaptionML=[DEU=Zone für Kommissionierung;
-                                                              ENU=Zone for Picking];
-                                                   Description=FN WHS }
-    { 5232720;;Last Tracking ID    ;Code20        ;CaptionML=[DEU=Letzte Tracking ID;
-                                                              ENU=Last Tracking ID];
-                                                   Description=FN SAL }
-    { 5407507;;Quantity in Package ;Decimal       ;FieldClass=FlowField;
-                                                   CalcFormula=Sum("Package Line".Quantity WHERE (Shipment No.=FIELD(No.)));
-                                                   CaptionML=[DEU=Menge gepackt;
-                                                              ENU=Quantity in Package];
-                                                   Description=FN;
-                                                   Editable=No }
-    { 5407508;;Ship-to Name        ;Text50        ;CaptionML=[DEU=Lief. an Name;
-                                                              ENU=Ship-to Name];
-                                                   Description=FN }
-    { 5407509;;Ship-to Name 2      ;Text50        ;CaptionML=[DEU=Lief. an Name 2;
-                                                              ENU=Ship-to Name 2];
-                                                   Description=FN }
-    { 5407510;;Ship-to Address     ;Text50        ;CaptionML=[DEU=Lief. an Adresse;
-                                                              ENU=Ship-to Address];
-                                                   Description=FN }
-    { 5407511;;Ship-to Address 2   ;Text50        ;CaptionML=[DEU=Lief. an Adresse 2;
-                                                              ENU=Ship-to Address 2];
-                                                   Description=FN }
-    { 5407512;;Ship-to City        ;Text30        ;CaptionML=[DEU=Lief. an Ort;
-                                                              ENU=Ship-to City];
-                                                   Description=FN }
-    { 5407513;;Ship-to Contact     ;Text50        ;CaptionML=[DEU=Lief. an Kontakt;
-                                                              ENU=Ship-to Contact];
-                                                   Description=FN }
-    { 5407514;;Ship-to Post Code   ;Code20        ;TableRelation="Post Code";
-                                                   ValidateTableRelation=No;
-                                                   TestTableRelation=No;
-                                                   CaptionML=[DEU=Lief. an PLZ-Code;
-                                                              ENU=Ship-to Post Code];
-                                                   Description=FN }
-    { 5407515;;Ship-to County      ;Text30        ;CaptionML=[DEU=Lief. an Bundesregion;
-                                                              ENU=Ship-to County];
-                                                   Description=FN }
-    { 5407516;;Ship-to Country/Region Code;Code10 ;TableRelation=Country/Region;
-                                                   CaptionML=[DEU=Lief. an Länder-/Regionscode;
-                                                              ENU=Ship-to Country/Region Code];
-                                                   Description=FN }
-    { 5407517;;Per Order one Whs.Shipment;Boolean ;CaptionML=[DEU=Pro Auftrag ein Warenausgang;
-                                                              ENU=Per Order one Whs.Shipment];
-                                                   Description=FN BEDAV LT 27.04.15 }
-    { 5407518;;MDE Sorting Sequence;Integer       ;CaptionML=[DEU=MDE Sortierung;
-                                                              ENU=MDE Sorting Sequence];
-                                                   BlankZero=Yes;
-                                                   Description=FN MDE BEDAV FL 09.03.16 --> nur in Temp. Fkt. verwenden!!! }
-    { 5407519;;Shipping Agent Name ;Text50        ;FieldClass=FlowField;
-                                                   CalcFormula=Lookup("Shipping Agent".Name WHERE (Code=FIELD(Shipping Agent Code)));
-                                                   CaptionML=[DEU=Zusteller Name;
-                                                              ENU=Shipping Agent Name];
-                                                   Description=FN MDE BEDAV FL 10.03.16;
-                                                   Editable=No }
-    { 5407520;;Shipment Method Description;Text30 ;FieldClass=FlowField;
-                                                   CalcFormula=Lookup("Shipment Method".Description WHERE (Code=FIELD(Shipment Method Code)));
-                                                   CaptionML=[DEU=Lieferbedingung Beschreibung;
-                                                              ENU=Shipment Method Description];
-                                                   Description=FN MDE BEDAV FL 10.03.16;
-                                                   Editable=No }
-    { 5407521;;Scan Complete       ;Boolean       ;OnValidate=VAR
-                                                                PackageHeader_LT@1119402000 : Record 5079415;
-                                                                PackageLine_LT@1119402001 : Record 5079416;
-                                                              BEGIN
-                                                                // Fashion MDE BEDAV FL 11.03.16...
-                                                                IF "Scan Complete" THEN BEGIN
-                                                                  PackageHeader_LT.RESET;
-                                                                  PackageHeader_LT.SETCURRENTKEY("Shipment No.");
-                                                                  PackageHeader_LT.SETRANGE("Shipment No.","No.");
-                                                                  IF PackageHeader_LT.FIND('-') THEN BEGIN
-                                                                    REPEAT
-                                                                      PackageLine_LT.RESET;
-                                                                      PackageLine_LT.SETRANGE("Document No.",PackageHeader_LT."No.");
-                                                                      IF PackageLine_LT.ISEMPTY THEN
-                                                                        PackageHeader_LT.DELETE(TRUE);
-                                                                    UNTIL PackageHeader_LT.NEXT = 0;
-                                                                  END;
-                                                                END;
-                                                                // ...Fashion MDE BEDAV FL 11.03.16
-                                                              END;
-
-                                                   CaptionML=[DEU=Scannen beendet;
-                                                              ENU=Scan Complete];
-                                                   Description=FN MDE BEDAV FL 11.03.16 }
-    { 5407522;;Scan Started        ;Boolean       ;FieldClass=FlowField;
-                                                   CalcFormula=Exist("Package Line" WHERE (Shipment No.=FIELD(No.)));
-                                                   CaptionML=[DEU=Scannen begonnen;
-                                                              ENU=Scan Started];
-                                                   Description=FN MDE BEDAV FL 11.03.16;
-                                                   Editable=No }
-    { 5407523;;2 Step Multip. Whse. Act. Doc.;Code20;
-                                                   TableRelation="Warehouse Activity Header".No. WHERE (Type=CONST(Movement));
-                                                   CaptionML=[DEU=2 Stufiges Multipicking - zugeordnete Belegnr.;
-                                                              ENU=2 Step Multip. Whse. Act. Doc.];
-                                                   Description=FN MDE Multipicking 2 Stufig }
-    { 5407524;;2 Step Multip. P. W. Act. Doc.;Integer;
-                                                   FieldClass=FlowField;
-                                                   CalcFormula=Count("Registered Whse. Activity Hdr." WHERE (Whse. Activity No.=FIELD(2 Step Multip. Whse. Act. Doc.)));
-                                                   CaptionML=[DEU=2 Stufiges Multipicking - Anzahl zugeordnete geb. Belegnr.;
-                                                              ENU=2 Step Multip. - No. of posted Whse. Act. Doc.];
-                                                   BlankZero=Yes;
-                                                   Description=FN MDE Multipicking 2 Stufig;
-                                                   Editable=No }
-    { 5407525;;No. of Lines        ;Integer       ;FieldClass=FlowField;
-                                                   CalcFormula=Count("Warehouse Shipment Line" WHERE (No.=FIELD(No.)));
-                                                   CaptionML=[DEU=Anzahl Zeilen;
-                                                              ENU=No. of Lines];
-                                                   BlankZero=Yes;
-                                                   Description=FN MDE Multipicking 2 Stufig;
-                                                   Editable=No }
-    { 5407526;;2 Step Multip. Pick From Bin;Code20;TableRelation=Bin.Code WHERE (Location Code=FIELD(Location Code));
-                                                   CaptionML=[DEU=2 Stufiges Multipicking - Kommissionierung von Stellplatz;
-                                                              ENU=2 Step Multip. Pick From Bin];
-                                                   Description=FN MDE Multipicking 2 Stufig }
-    { 5407527;;1 Step Multip. Doc. No.;Code20     ;CaptionML=[DEU=1 Stufiges Mulitpicking - Belegnr.;
-                                                              ENU=1 Step Multip. Doc. No.];
-                                                   Description=FN MDE Multipicking 1 Stufig }
-    { 5407528;;Customer Block Reason Code;Code10  ;TableRelation="Customer Block Reason";
-                                                   CaptionML=[DEU=Debitorensperrgrund Code;
-                                                              ENU=Customer Block Reason Code];
-                                                   Description=FN BEDAV FD 26.01.17 }
-    { 5407529;;Customer Block Reason Descript;Text50;
-                                                   FieldClass=FlowField;
-                                                   CalcFormula=Lookup("Customer Block Reason".Description WHERE (Code=FIELD(Customer Block Reason Code)));
-                                                   CaptionML=[DEU=Debitorensperrgrund;
-                                                              ENU=Customer Block Reason Description];
-                                                   Description=FN BEDAV FD 26.01.17;
-                                                   Editable=No }
   }
   KEYS
   {
     {    ;No.                                     ;Clustered=Yes }
     {    ;Location Code                            }
-    {    ;Destination Type,Destination No.        ;MaintainSIFTIndex=No }
-    {    ;Allocation Document No.                 ;MaintainSIFTIndex=No }
-    {    ;Shipping Agent Code                     ;MaintainSIFTIndex=No }
-    {    ;Source Type,Source Subtype,Source No.   ;MaintainSIFTIndex=No }
-    {    ;MDE Sorting Sequence                     }
   }
   FIELDGROUPS
   {
@@ -932,240 +527,15 @@
     PROCEDURE ErrorIfUserIsNotWhseEmployee@13();
     VAR
       WhseEmployee@1000 : Record 7301;
-      WMSManagement_LC@5079200 : Codeunit 7302;
     BEGIN
-      IF WMSManagement_LC.CheckWhseEmployee_FN THEN BEGIN  // Fashion BEDAV CLI 06.04.16
-        IF USERID <> '' THEN BEGIN
-          WhseEmployee.SETRANGE("User ID",USERID);
-          IF WhseEmployee.ISEMPTY THEN
-            ERROR(Text002,USERID);
-        END;
-      END;  // Fashion BEDAV CLI 06.04.16
-    END;
-
-    PROCEDURE "###Fashion###"@5079204();
-    BEGIN
-    END;
-
-    PROCEDURE FillWhseShpmtHeaderFields_FN@5079203(VAR WhseShpmtHeader_PT@5079201 : Record 7320;SalesLine_PT@5079200 : Record 37);
-    VAR
-      SalesHeader_LT@5079202 : Record 36;
-      PaymentMethod_LT@5079203 : Record 289;
-    BEGIN
-      // Fashion...
-      SalesHeader_LT.GET(SalesLine_PT."Document Type",SalesLine_PT."Document No.");
-
-      WhseShpmtHeader_PT."Payment Terms Code" := SalesHeader_LT."Payment Terms Code";
-      WhseShpmtHeader_PT."Payment Method Code" := SalesHeader_LT."Payment Method Code";
-      WhseShpmtHeader_PT."Currency Code" := SalesHeader_LT."Currency Code";
-      WhseShpmtHeader_PT."Ship-to Code" := SalesHeader_LT."Ship-to Code";
-
-      WhseShpmtHeader_PT."Shipping Agent Code" := SalesHeader_LT."Shipping Agent Code";  //BEDAV LT 18.07.14 SalesHeader_LT statt SalesLine_PT
-      WhseShpmtHeader_PT."Shipping Agent Service Code" := SalesHeader_LT."Shipping Agent Service Code";  //BEDAV LT 18.07.14 SalesHeader_LT statt SalesLine_PT
-      WhseShpmtHeader_PT."Shipment Date" := SalesLine_PT."Shipment Date";
-      WhseShpmtHeader_PT."Shipment Method Code" := SalesHeader_LT."Shipment Method Code";
-
-      WhseShpmtHeader_PT."Source Type" := DATABASE::"Sales Line";
-      WhseShpmtHeader_PT."Source Subtype" := SalesLine_PT."Document Type";
-      WhseShpmtHeader_PT."Source Document" := WhseShpmtHeader_PT."Source Document"::"Sales Order";
-      WhseShpmtHeader_PT."Source No." := SalesLine_PT."Document No.";
-
-      WhseShpmtHeader_PT."Ship-to Code" := SalesHeader_LT."Ship-to Code";
-      WhseShpmtHeader_PT."Ship-to Name" := SalesHeader_LT."Ship-to Name";
-      WhseShpmtHeader_PT."Ship-to Name 2" := SalesHeader_LT."Ship-to Name 2";
-      WhseShpmtHeader_PT."Ship-to Address" := SalesHeader_LT."Ship-to Address";
-      WhseShpmtHeader_PT."Ship-to Address 2" := SalesHeader_LT."Ship-to Address 2";
-      WhseShpmtHeader_PT."Ship-to City" := SalesHeader_LT."Ship-to City";
-      WhseShpmtHeader_PT."Ship-to Contact" := SalesHeader_LT."Ship-to Contact";
-      WhseShpmtHeader_PT."Ship-to Post Code" := SalesHeader_LT."Ship-to Post Code";
-      WhseShpmtHeader_PT."Ship-to County" := SalesHeader_LT."Ship-to County";
-      WhseShpmtHeader_PT."Ship-to Country/Region Code" := SalesHeader_LT."Ship-to Country/Region Code";
-
-      WhseShpmtHeader_PT."Per Order one Whs.Shipment" := SalesHeader_LT."Per Order one Whs.Shipment";  // BEDAV LT 27.04.15
-      WhseShpmtHeader_PT."Prepayment Necessary" := SalesHeader_LT."Prepayment %" >0;  // BEDAV SF 15.03.16
-
-
-      // BEDAV FL 24.03.16...
-      IF SalesHeader_LT."Payment Method Code" <> '' THEN BEGIN
-        PaymentMethod_LT.RESET;
-        PaymentMethod_LT.GET(SalesHeader_LT."Payment Method Code");
-        WhseShpmtHeader_PT."Charge forward" := PaymentMethod_LT."Is COD";
+      IF USERID <> '' THEN BEGIN
+        WhseEmployee.SETRANGE("User ID",USERID);
+        IF WhseEmployee.ISEMPTY THEN
+          ERROR(Text002,USERID);
       END;
-      // ...BEDAV FL 24.03.16
-      // ...Fashion
-    END;
-
-    PROCEDURE DeletePackages_FN@5079202(WhseShpmtHeader_PT@5079200 : Record 7320);
-    VAR
-      PackageHeader_LT@5079201 : Record 5079415;
-    BEGIN
-      // Fashion...
-      PackageHeader_LT.RESET;
-      PackageHeader_LT.SETCURRENTKEY("Shipment No.");
-      PackageHeader_LT.SETRANGE("Shipment No.",WhseShpmtHeader_PT."No.");
-      IF NOT PackageHeader_LT.ISEMPTY THEN
-        PackageHeader_LT.DELETEALL(TRUE);
-      // ...Fashion
-    END;
-
-    PROCEDURE CalcDeliveryStatus_FN@5079201(WhseShipmentHeader_PT@5079204 : Record 7320;VAR TotalOrderAmtLCY_P@5079203 : Decimal;VAR TotalOrderAmtWorkdateLCY_P@5079202 : Decimal;VAR OtherAllocatedAmtLCY_P@5079201 : Decimal;VAR NotAllocOrdersDueLCY_P@5079200 : Decimal) DeliveryStatus_R : Decimal;
-    VAR
-      SalesLine_LT@5079207 : Record 37;
-      WhseShipmentLine_LT@5079206 : Record 7321;
-      DeliveryAmountLCY_L@5079205 : Decimal;
-    BEGIN
-      // Fashion...
-      DeliveryStatus_R := 0;
-
-      // Total Outstanding Order Amount
-      TotalOrderAmtLCY_P := 0;
-      SalesLine_LT.RESET;
-      SalesLine_LT.SETCURRENTKEY("Sell-to Customer No.",Type,"Shipment Date","Order Date","Document Type");
-      SalesLine_LT.SETRANGE("Document Type",SalesLine_LT."Document Type"::Order);
-      SalesLine_LT.SETRANGE("Sell-to Customer No.",WhseShipmentHeader_PT."Destination No.");
-      SalesLine_LT.SETRANGE(Type,SalesLine_LT.Type::Item);
-      IF NOT SalesLine_LT.ISEMPTY THEN BEGIN
-        SalesLine_LT.CALCSUMS("Net Outstanding Amount (LCY)");
-        TotalOrderAmtLCY_P := SalesLine_LT."Net Outstanding Amount (LCY)";
-      END;
-
-      // Total Outstanding Order Amount upto workdate
-      TotalOrderAmtWorkdateLCY_P := 0;
-      SalesLine_LT.SETRANGE("Shipment Date",0D,WORKDATE);
-      IF NOT SalesLine_LT.ISEMPTY THEN BEGIN
-        SalesLine_LT.CALCSUMS("Net Outstanding Amount (LCY)");
-        TotalOrderAmtWorkdateLCY_P := SalesLine_LT."Net Outstanding Amount (LCY)";
-      END;
-
-      // This shipment
-      DeliveryAmountLCY_L := 0;
-      WhseShipmentHeader_PT.CALCFIELDS("Total Amount (LCY)");
-      DeliveryAmountLCY_L := WhseShipmentHeader_PT."Total Amount (LCY)";
-
-      // All Shipments include this
-      OtherAllocatedAmtLCY_P := 0;
-      WhseShipmentLine_LT.RESET;
-      WhseShipmentLine_LT.SETCURRENTKEY("Destination No.","Destination Type","Source Type","Source Subtype");
-      WhseShipmentLine_LT.SETRANGE("Source Type",WhseShipmentHeader_PT."Source Type");
-      WhseShipmentLine_LT.SETRANGE("Source Subtype",WhseShipmentHeader_PT."Source Subtype");
-      WhseShipmentLine_LT.SETRANGE("Destination Type",WhseShipmentHeader_PT."Destination Type");
-      WhseShipmentLine_LT.SETRANGE("Destination No.",WhseShipmentHeader_PT."Destination No.");
-      IF NOT WhseShipmentLine_LT.ISEMPTY THEN BEGIN
-        WhseShipmentLine_LT.CALCSUMS("Amount (LCY)");
-        OtherAllocatedAmtLCY_P := WhseShipmentLine_LT."Amount (LCY)" - DeliveryAmountLCY_L;
-      END;
-
-      // Not allocated shipments
-      NotAllocOrdersDueLCY_P  := TotalOrderAmtWorkdateLCY_P - OtherAllocatedAmtLCY_P;
-      IF NotAllocOrdersDueLCY_P <> 0 THEN BEGIN
-        DeliveryStatus_R := DeliveryAmountLCY_L / NotAllocOrdersDueLCY_P;
-      END ELSE
-        IF DeliveryAmountLCY_L > 0 THEN
-          DeliveryStatus_R := 1;
-      // ...Fashion
-    END;
-
-    PROCEDURE FillWhseShpmtHeaderFieldsTrans_FN@5079200(VAR WhseShpmtHeader_PT@5079201 : Record 7320;TransferLine_PT@5079200 : Record 5741);
-    VAR
-      TransferHeader_LT@5079202 : Record 5740;
-    BEGIN
-      // Fashion...
-      TransferHeader_LT.GET(TransferLine_PT."Document No.");
-
-      WhseShpmtHeader_PT."Shipping Agent Code" := TransferLine_PT."Shipping Agent Code";
-      WhseShpmtHeader_PT."Shipping Agent Service Code" := TransferLine_PT."Shipping Agent Service Code";
-      WhseShpmtHeader_PT."Shipment Date" := TransferLine_PT."Shipment Date";
-      WhseShpmtHeader_PT."Shipment Method Code" := TransferHeader_LT."Shipment Method Code";
-
-      WhseShpmtHeader_PT."Source Type" := DATABASE::"Transfer Line";
-      WhseShpmtHeader_PT."Source Subtype" := 0;
-      WhseShpmtHeader_PT."Source Document" := WhseShpmtHeader_PT."Source Document"::"Outbound Transfer";
-      // statt: WhseShpmtHeader_PT."No." := TransferLine_PT."Document No.";
-      WhseShpmtHeader_PT."Source No." := TransferLine_PT."Document No.";
-
-      WhseShpmtHeader_PT."Ship-to Code" := '';
-      WhseShpmtHeader_PT."Ship-to Name" := TransferHeader_LT."Transfer-to Name";
-      WhseShpmtHeader_PT."Ship-to Name 2" := TransferHeader_LT."Transfer-to Name 2";
-      WhseShpmtHeader_PT."Ship-to Address" := TransferHeader_LT."Transfer-to Address";
-      WhseShpmtHeader_PT."Ship-to Address 2" := TransferHeader_LT."Transfer-to Address 2";
-      WhseShpmtHeader_PT."Ship-to City" := TransferHeader_LT."Transfer-to City";
-      WhseShpmtHeader_PT."Ship-to Contact" := TransferHeader_LT."Transfer-to Contact";
-      WhseShpmtHeader_PT."Ship-to Post Code" := TransferHeader_LT."Transfer-to Post Code";
-      WhseShpmtHeader_PT."Ship-to County" := TransferHeader_LT."Transfer-to County";
-      WhseShpmtHeader_PT."Ship-to Country/Region Code" := TransferHeader_LT."Trsf.-to Country/Region Code";
-      // ...Fashion
-    END;
-
-    PROCEDURE UpdateWhsShptLines_FN@5232651(WarehouseShipmentHeader_PT@5232650 : Record 7320;FieldNo_P@5232651 : Integer);
-    VAR
-      WarehouseShipmentLine_LT@5232652 : Record 7321;
-    BEGIN
-      // Fashion WHS...
-      WarehouseShipmentLine_LT.RESET;
-      WarehouseShipmentLine_LT.SETRANGE("No.",WarehouseShipmentHeader_PT."No.");
-      IF WarehouseShipmentLine_LT.FINDSET(TRUE,FALSE) THEN
-        REPEAT
-          CASE FieldNo_P OF
-            WarehouseShipmentHeader_PT.FIELDNO("Zone for Picking"): WarehouseShipmentLine_LT.VALIDATE("Zone for Picking",WarehouseShipmentHeader_PT."Zone for Picking");
-            WarehouseShipmentHeader_PT.FIELDNO("Assigned User ID"): WarehouseShipmentLine_LT.VALIDATE("Assigned User ID",WarehouseShipmentHeader_PT."Assigned User ID");
-          END;
-          WarehouseShipmentLine_LT.MODIFY;
-        UNTIL WarehouseShipmentLine_LT.NEXT = 0;
-      // ...Fashion WHs
-    END;
-
-    LOCAL PROCEDURE DeleteWhseShipFreightCost_FN@5079205(WarehouseShipmentHeader_PT@5079200 : Record 7320);
-    VAR
-      WhseShipFreightCost_LT@5079201 : Record 5079269;
-    BEGIN
-      // Fashion...
-      // BEDAV SF 26.02.16
-      WhseShipFreightCost_LT.RESET;
-      WhseShipFreightCost_LT.SETRANGE("Warehouse Shipment No.",WarehouseShipmentHeader_PT."No.");
-      IF NOT WhseShipFreightCost_LT.ISEMPTY THEN BEGIN
-        WhseShipFreightCost_LT.DELETEALL(TRUE);
-      END;
-      // ...Fashion
-    END;
-
-    LOCAL PROCEDURE GetPickingZone_FN@5079208(VAR WarehouseShipmentHeader_PT@5079200 : Record 7320);
-    VAR
-      Zone_LT@5079201 : Record 7300;
-    BEGIN
-      // Fashion WHS 14.03.16...
-      Zone_LT.RESET;
-      Zone_LT.SETRANGE("Location Code",WarehouseShipmentHeader_PT."Location Code");
-      Zone_LT.SETRANGE("Picking Zone",TRUE);
-      IF Zone_LT.FINDFIRST THEN
-        WarehouseShipmentHeader_PT."Zone for Picking" := Zone_LT.Code
-      ELSE
-        WarehouseShipmentHeader_PT."Zone for Picking" := '';
-      // ...Fashion WHS 14.03.16
     END;
 
     BEGIN
-    {
-      Fashion FK,MDE,SAL,WHS
-
-      BEDAV LT 18.07.14 FillWhseShpmtHeaderFields_FN: Zusteller/-transport von Auftragskopf, da bei Zuteilung Suche nach WA Kopf mit diesen Feldern
-      BEDAV USC 15.10.14 Fehler in Fkt. FillWhseShpmtHeaderFieldsTrans_FN korrigiert
-      BEDAV USC 17.10.14 Performanceoptimierung in Fkt. CalcDeliveryStatus_FN vorgenommen
-      BEDAV LT 27.04.15 Field 5407517; FillWhseShpmtHeaderFields_FN
-      BEDAV SF 26.02.16 DeleteWhseShipFreightCost_FN  + Aufruf Delete Trigger
-      BEDAV MDE FL 09.03.16 Feld  5407518 "MDE Sorting Sequence" --> FN BEDAV MDE FL 09.03.16 --> nur in Temp. Fkt. verwenden!!!
-                                  Key "MDE Sorting Sequence"
-      Fashion WHS 14.03.16 Fkt. GetPickingZone(rec);
-      BEDAV SF 15.03.16 new fields 5079300..5079307, Vorauszahlung
-      BEDAV FL 24.06.15 Feld 5079201, inkl. Zuweisung
-      BEDAV FL 29.03.16 Fkt. GetAddInfoCommentsForWeightPage
-      BEDAV CLI 06.04.16 Prüfung Lagermitarbeiter
-      FN WHS Multipicking 2 Step FL 08.04.16 Felder 5407523f
-      BEDAV FL 26.04.16 Felder vom WA auf das Paket vererben
-      BEDAV DAN 17.11.16 Feld 5407519 Shipping Agent Name Feldlänge 30 -> 50
-      BEDAV FD 26.01.17 Field 5407528 Customer Block Reason Code
-                        Field 5407529 Customer Block Reason Descript
-      BEDAV FD 30.01.17 Kommentierung bei Feld 5407529 korrigiert
-    }
     END.
   }
 }

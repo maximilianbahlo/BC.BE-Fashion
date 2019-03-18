@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=30.03.17;
+    Date=26.09.17;
     Time=12:00:00;
-    Version List=NAVW110.00.00.16177;
+    Version List=NAVW110.00.00.18609;
   }
   PROPERTIES
   {
@@ -73,7 +73,7 @@
                 ToolTipML=[DEU=Gibt an, wie viele Einheiten des Artikels in der Verkaufszeile vor dem Warenausgangsdatum verfügbar, im Lager oder eingehend sind.;
                            ENU=Specifies how may units of the item on the sales line are available, in inventory or incoming before the shipment date.];
                 ApplicationArea=#Basic,#Suite;
-                DecimalPlaces=2:0;
+                DecimalPlaces=0:5;
                 SourceExpr=SalesInfoPaneMgt.CalcAvailability(Rec);
                 OnDrillDown=BEGIN
                               ItemAvailFormsMgt.ShowItemAvailFromSalesLine(Rec,ItemAvailFormsMgt.ByEvent);

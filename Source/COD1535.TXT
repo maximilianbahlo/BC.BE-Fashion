@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.08.17;
+    Date=23.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00.00.18197;
+    Version List=NAVW110.00.00.19421;
   }
   PROPERTIES
   {
@@ -682,7 +682,11 @@
       FindUserSetupBySalesPurchCode(UserSetup,ApprovalEntryArgument);
 
       SequenceNo += 1;
-      IF WorkflowStepArgument."Approver Limit Type" <> WorkflowStepArgument."Approver Limit Type"::"First Qualified Approver" THEN
+
+      IF WorkflowStepArgument."Approver Limit Type" = WorkflowStepArgument."Approver Limit Type"::"First Qualified Approver" THEN BEGIN
+        IF IsSufficientApprover(UserSetup,ApprovalEntryArgument) THEN
+          MakeApprovalEntry(ApprovalEntryArgument,SequenceNo,UserSetup."User ID",WorkflowStepArgument);
+      END ELSE
         MakeApprovalEntry(ApprovalEntryArgument,SequenceNo,UserSetup."User ID",WorkflowStepArgument);
     END;
 
@@ -878,7 +882,8 @@
         WorkflowStepArgument.VALIDATE("Notification User ID",ApprovalEntry."Approver ID");
 
       ApprovalEntry.RESET;
-      NotificationEntry.CreateNew(NotificationEntry.Type::Approval,WorkflowStepArgument."Notification User ID",
+      NotificationEntry.CreateNew(
+        NotificationEntry.Type::Approval,WorkflowStepArgument."Notification User ID",
         ApprovalEntry,WorkflowStepArgument."Link Target Page",WorkflowStepArgument."Custom Link");
     END;
 
@@ -1068,25 +1073,31 @@
 
     PROCEDURE CheckCustomerApprovalsWorkflowEnabled@11(VAR Customer@1002 : Record 18) : Boolean;
     BEGIN
-      IF NOT WorkflowManagement.CanExecuteWorkflow(Customer,WorkflowEventHandling.RunWorkflowOnSendCustomerForApprovalCode) THEN
+      IF NOT WorkflowManagement.CanExecuteWorkflow(Customer,WorkflowEventHandling.RunWorkflowOnSendCustomerForApprovalCode) THEN BEGIN
+        IF WorkflowManagement.EnabledWorkflowExist(DATABASE::Customer,WorkflowEventHandling.RunWorkflowOnCustomerChangedCode) THEN
+          EXIT(FALSE);
         ERROR(NoWorkflowEnabledErr);
-
+      END;
       EXIT(TRUE);
     END;
 
     PROCEDURE CheckVendorApprovalsWorkflowEnabled@83(VAR Vendor@1002 : Record 23) : Boolean;
     BEGIN
-      IF NOT WorkflowManagement.CanExecuteWorkflow(Vendor,WorkflowEventHandling.RunWorkflowOnSendVendorForApprovalCode) THEN
+      IF NOT WorkflowManagement.CanExecuteWorkflow(Vendor,WorkflowEventHandling.RunWorkflowOnSendVendorForApprovalCode) THEN BEGIN
+        IF WorkflowManagement.EnabledWorkflowExist(DATABASE::Vendor,WorkflowEventHandling.RunWorkflowOnVendorChangedCode) THEN
+          EXIT(FALSE);
         ERROR(NoWorkflowEnabledErr);
-
+      END;
       EXIT(TRUE);
     END;
 
     PROCEDURE CheckItemApprovalsWorkflowEnabled@84(VAR Item@1002 : Record 27) : Boolean;
     BEGIN
-      IF NOT WorkflowManagement.CanExecuteWorkflow(Item,WorkflowEventHandling.RunWorkflowOnSendItemForApprovalCode) THEN
+      IF NOT WorkflowManagement.CanExecuteWorkflow(Item,WorkflowEventHandling.RunWorkflowOnSendItemForApprovalCode) THEN BEGIN
+        IF WorkflowManagement.EnabledWorkflowExist(DATABASE::Item,WorkflowEventHandling.RunWorkflowOnItemChangedCode) THEN
+          EXIT(FALSE);
         ERROR(NoWorkflowEnabledErr);
-
+      END;
       EXIT(TRUE);
     END;
 

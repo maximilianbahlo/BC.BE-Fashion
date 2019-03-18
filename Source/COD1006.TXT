@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=23.01.17;
+    Date=26.09.17;
     Time=12:00:00;
-    Version List=NAVW110.00.00.15052;
+    Version List=NAVW110.00.00.18609;
   }
   PROPERTIES
   {
@@ -147,6 +147,8 @@
             "Posted Line Amount (LCY)" := 0;
             "Qty. to Transfer to Invoice" := 0;
             "Qty. to Invoice" := 0;
+            "Ledger Entry No." := 0;
+            "Ledger Entry Type" := "Ledger Entry Type"::" ";
             INSERT(TRUE);
             IF Type <> Type::Text THEN BEGIN
               ExchangeJobPlanningLineAmounts(TargetJobPlanningLine,SourceJob."Currency Code");

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=04.08.17;
+    Date=26.09.17;
     Time=12:00:00;
-    Version List=NAVW110.00.00.17972,OPP10.00;
+    Version List=NAVW110.00.00.18609;
   }
   PROPERTIES
   {
@@ -42,9 +42,6 @@
                  AccSchedManagement.OpenSchedule(CurrentSchedName,Rec);
                  AccSchedManagement.OpenColumns(CurrentColumnName,TempColumnLayout);
                  AccSchedManagement.CheckAnalysisView(CurrentSchedName,CurrentColumnName,TRUE);
-                 // gbedv TAX -------------------------------------------------- BEGIN
-                 IF NOT OPPLicenseInfo.IsAnalysis THEN
-                 // gbedv TAX -------------------------------------------------- END
                  UpdateColumnCaptions;
                  IF AccSchedName.GET(CurrentSchedName) THEN
                    IF AccSchedName."Analysis View Name" <> '' THEN
@@ -68,10 +65,6 @@
                  SETRANGE("G/L Budget Filter");
                  UpdateDimFilterControls;
                  DateFilter := GETFILTER("Date Filter");
-                 // gbedv TAX -------------------------------------------------- BEGIN
-                 IF OPPLicenseInfo.IsAnalysis THEN
-                   UpdateColumnCaptions;
-                 // gbedv TAX -------------------------------------------------- END
                END;
 
     OnAfterGetRecord=VAR
@@ -121,28 +114,7 @@
                                  GLBudgetFilter2@1003 : Text;
                                  BusUnitFilter@1004 : Text;
                                  CostBudgetFilter2@1005 : Text;
-                                 "+++OPplus+++"@5157803 : Integer;
-                                 ExtAccSched@5157802 : Report 5157888;
-                                 CostCenterFilter2@5157804 : Text[250];
-                                 CostObjectFilter2@5157805 : Text[250];
-                                 CashFlowFilter2@5157806 : Text[250];
                                BEGIN
-                                 // gbedv TAX -------------------------------------------------- BEGIN
-                                 IF OPPLicenseInfo.IsAnalysis THEN BEGIN
-                                   ExtAccSched.SetAccSchedName(CurrentSchedName);
-                                   ExtAccSched.SetColumnLayoutName(CurrentColumnName);
-                                   DateFilter2 := GETFILTER("Date Filter");
-                                   GLBudgetFilter2 := GETFILTER("G/L Budget Filter");
-                                   CostBudgetFilter2 := GETFILTER("Cost Budget Filter");
-                                   BusUnitFilter := GETFILTER("Business Unit Filter");
-                                   CostCenterFilter2 := GETFILTER("Cost Center Filter");
-                                   CostObjectFilter2 := GETFILTER("Cost Object Filter");
-                                   CashFlowFilter2 := GETFILTER("Cash Flow Forecast Filter");
-                                   ExtAccSched.SetFilters(DateFilter2,GLBudgetFilter2,CostBudgetFilter2,BusUnitFilter,Dim1Filter,Dim2Filter,Dim3Filter,Dim4Filter,
-                                                          CostCenterFilter2,CostObjectFilter2,CashFlowFilter2);
-                                   ExtAccSched.RUN;
-                                 END ELSE BEGIN
-                                 // gbedv TAX -------------------------------------------------- END
                                  AccSched.SetAccSchedName(CurrentSchedName);
                                  AccSched.SetColumnLayoutName(CurrentColumnName);
                                  DateFilter2 := GETFILTER("Date Filter");
@@ -151,9 +123,6 @@
                                  BusUnitFilter := GETFILTER("Business Unit Filter");
                                  AccSched.SetFilters(DateFilter2,GLBudgetFilter2,CostBudgetFilter2,BusUnitFilter,Dim1Filter,Dim2Filter,Dim3Filter,Dim4Filter);
                                  AccSched.RUN;
-                                 // gbedv TAX -------------------------------------------------- BEGIN
-                                 END;
-                                 // gbedv TAX -------------------------------------------------- END
                                END;
                                 }
       { 2       ;1   ;Action    ;
@@ -184,10 +153,6 @@
                       OnAction=BEGIN
                                  AccSchedManagement.FindPeriod(Rec,'>=',PeriodType);
                                  DateFilter := GETFILTER("Date Filter");
-                                 // gbedv TAX -------------------------------------------------- BEGIN
-                                 IF OPPLicenseInfo.IsAnalysis THEN
-                                   UpdateColumnCaptions;
-                                 // gbedv TAX -------------------------------------------------- END
                                END;
                                 }
       { 26      ;1   ;Action    ;
@@ -203,10 +168,6 @@
                       OnAction=BEGIN
                                  AccSchedManagement.FindPeriod(Rec,'<=',PeriodType);
                                  DateFilter := GETFILTER("Date Filter");
-                                 // gbedv TAX -------------------------------------------------- BEGIN
-                                 IF OPPLicenseInfo.IsAnalysis THEN
-                                   UpdateColumnCaptions;
-                                 // gbedv TAX -------------------------------------------------- END
                                END;
                                 }
       { 1       ;1   ;Action    ;
@@ -369,10 +330,6 @@
                              IF ApplicationManagement.MakeDateFilter(DateFilter) = 0 THEN;
                              SETFILTER("Date Filter",DateFilter);
                              DateFilter := GETFILTER("Date Filter");
-                             // gbedv TAX -------------------------------------------------- BEGIN
-                             IF OPPLicenseInfo.IsAnalysis THEN
-                               UpdateColumnCaptions;
-                             // gbedv TAX -------------------------------------------------- END
                              CurrPage.UPDATE;
                            END;
                             }
@@ -792,51 +749,6 @@
                             END;
                              }
 
-    { 5157804;2;Field     ;
-                Name=ColumnValues13;
-                ApplicationArea=#Basic,#Suite;
-                BlankZero=Yes;
-                SourceExpr=ColumnValues[13];
-                AutoFormatType=10;
-                AutoFormatExpr=FormatStr(13);
-                CaptionClass='3,' + ColumnCaptions[13];
-                Visible=NoOfColumns >= 13;
-                StyleExpr=ColumnStyle13;
-                OnDrillDown=BEGIN
-                              DrillDown(13);
-                            END;
-                             }
-
-    { 5157803;2;Field     ;
-                Name=ColumnValues14;
-                ApplicationArea=#Basic,#Suite;
-                BlankZero=Yes;
-                SourceExpr=ColumnValues[14];
-                AutoFormatType=10;
-                AutoFormatExpr=FormatStr(14);
-                CaptionClass='3,' + ColumnCaptions[14];
-                Visible=NoOfColumns >= 14;
-                StyleExpr=ColumnStyle14;
-                OnDrillDown=BEGIN
-                              DrillDown(14);
-                            END;
-                             }
-
-    { 5157802;2;Field     ;
-                Name=ColumnValues15;
-                ApplicationArea=#Basic,#Suite;
-                BlankZero=Yes;
-                SourceExpr=ColumnValues[15];
-                AutoFormatType=10;
-                AutoFormatExpr=FormatStr(15);
-                CaptionClass='3,' + ColumnCaptions[15];
-                Visible=NoOfColumns >= 15;
-                StyleExpr=ColumnStyle15;
-                OnDrillDown=BEGIN
-                              DrillDown(15);
-                            END;
-                             }
-
   }
   CODE
   {
@@ -844,18 +756,19 @@
       Text000@1000 : TextConst 'DEU=STANDARD;ENU=DEFAULT';
       Text005@1021 : TextConst 'DEU=1,6,,Dimensionsfilter %1;ENU=1,6,,Dimension %1 Filter';
       TempColumnLayout@1004 : TEMPORARY Record 334;
-      ColumnLayoutArr@1018 : ARRAY [15] OF Record 334;
+      ColumnLayoutArr@1018 : ARRAY [12] OF Record 334;
       AccSchedName@1005 : Record 84;
       AnalysisView@1020 : Record 363;
       GLSetup@1016 : Record 98;
       AccSchedManagement@1006 : Codeunit 8;
       MatrixMgt@1029 : Codeunit 9200;
+      DimensionManagement@1044 : Codeunit 408;
       CurrentSchedName@1007 : Code[10];
       CurrentColumnName@1008 : Code[10];
       NewCurrentSchedName@1009 : Code[10];
       NewCurrentColumnName@1010 : Code[10];
-      ColumnValues@1012 : ARRAY [15] OF Decimal;
-      ColumnCaptions@1017 : ARRAY [15] OF Text[80];
+      ColumnValues@1012 : ARRAY [12] OF Decimal;
+      ColumnCaptions@1017 : ARRAY [12] OF Text[80];
       PeriodType@1013 : 'Day,Week,Month,Quarter,Year,Accounting Period';
       UseAmtsInAddCurrVisible@1032 : Boolean;
       UseAmtsInAddCurr@1014 : Boolean;
@@ -889,14 +802,6 @@
       ColumnStyle10@1035 : Text INDATASET;
       ColumnStyle11@1034 : Text INDATASET;
       ColumnStyle12@1033 : Text INDATASET;
-      "+++OPplus+++"@5157808 : Integer;
-      OPplusAnalysisSetup@5157804 : Record 5157882;
-      StartDate@5157805 : Date;
-      EndDate@5157806 : Date;
-      OPPLicenseInfo@5157807 : Codeunit 5158000;
-      ColumnStyle13@5157809 : Text INDATASET;
-      ColumnStyle14@5157803 : Text INDATASET;
-      ColumnStyle15@5157802 : Text INDATASET;
 
     PROCEDURE SetAccSchedName@6(NewAccSchedName@1000 : Code[10]);
     VAR
@@ -921,45 +826,32 @@
           IF DimValueFilter = '' THEN
             SETRANGE("Dimension 1 Filter")
           ELSE BEGIN
-            GetDimValueTotaling(DimValueFilter,AnalysisView."Dimension 1 Code");
+            DimensionManagement.ResolveDimValueFilter(DimValueFilter,AnalysisView."Dimension 1 Code");
             SETFILTER("Dimension 1 Filter",DimValueFilter);
           END;
         2:
           IF DimValueFilter = '' THEN
             SETRANGE("Dimension 2 Filter")
           ELSE BEGIN
-            GetDimValueTotaling(DimValueFilter,AnalysisView."Dimension 2 Code");
+            DimensionManagement.ResolveDimValueFilter(DimValueFilter,AnalysisView."Dimension 2 Code");
             SETFILTER("Dimension 2 Filter",DimValueFilter);
           END;
         3:
           IF DimValueFilter = '' THEN
             SETRANGE("Dimension 3 Filter")
           ELSE BEGIN
-            GetDimValueTotaling(DimValueFilter,AnalysisView."Dimension 3 Code");
+            DimensionManagement.ResolveDimValueFilter(DimValueFilter,AnalysisView."Dimension 3 Code");
             SETFILTER("Dimension 3 Filter",DimValueFilter);
           END;
         4:
           IF DimValueFilter = '' THEN
             SETRANGE("Dimension 4 Filter")
           ELSE BEGIN
-            GetDimValueTotaling(DimValueFilter,AnalysisView."Dimension 4 Code");
+            DimensionManagement.ResolveDimValueFilter(DimValueFilter,AnalysisView."Dimension 4 Code");
             SETFILTER("Dimension 4 Filter",DimValueFilter);
           END;
       END;
       CurrPage.UPDATE;
-    END;
-
-    LOCAL PROCEDURE GetDimValueTotaling@3(VAR DimValueFilter@1002 : Text;DimensionCode@1000 : Code[20]);
-    VAR
-      DimensionValue@1001 : Record 349;
-    BEGIN
-      IF DimensionCode <> '' THEN BEGIN
-        DimensionValue.SETRANGE("Dimension Code",DimensionCode);
-        DimensionValue.SETFILTER(Code,DimValueFilter);
-        IF DimensionValue.FINDFIRST THEN
-          IF DimensionValue.Totaling <> '' THEN
-            DimValueFilter := DimensionValue.Totaling;
-      END;
     END;
 
     LOCAL PROCEDURE FormGetCaptionClass@12(DimNo@1000 : Integer) : Text[250];
@@ -1016,11 +908,6 @@
         REPEAT
           ColumnNo := ColumnNo + 1;
           IF (ColumnNo > ColumnOffset) AND (ColumnNo - ColumnOffset <= ARRAYLEN(ColumnCaptions)) THEN
-            // gbedv TAX -------------------------------------------------- BEGIN
-            IF OPPLicenseInfo.IsAnalysis THEN
-              ColumnCaptions[ColumnNo - ColumnOffset] := OPplusAnalysisSetup.CalcHeadline(Rec,TempColumnLayout,TempColumnLayout."Column Header")
-            ELSE
-            // gbedv TAX -------------------------------------------------- END
             ColumnCaptions[ColumnNo - ColumnOffset] := TempColumnLayout."Column Header";
         UNTIL (ColumnNo - ColumnOffset = ARRAYLEN(ColumnCaptions)) OR (TempColumnLayout.NEXT = 0);
       // Set unused columns to blank to prevent RTC to display control ID as caption
@@ -1163,25 +1050,10 @@
           ColumnStyle11 := ColumnStyle;
         12:
           ColumnStyle12 := ColumnStyle;
-        13:
-          ColumnStyle13 := ColumnStyle;
-        14:
-          ColumnStyle14 := ColumnStyle;
-        15:
-          ColumnStyle15 := ColumnStyle;
       END;
     END;
 
     BEGIN
-    {
-      -----------------------------------------------------
-      (c) gbedv, OPplus, All rights reserved
-
-      No.  Date       changed
-      -----------------------------------------------------
-      TAX  01.11.08   Balance Module
-      -----------------------------------------------------
-    }
     END.
   }
 }

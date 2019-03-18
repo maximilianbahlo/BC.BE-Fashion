@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=23.02.17;
+    Date=23.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00.00.15601;
+    Version List=NAVW110.00.00.19421;
   }
   PROPERTIES
   {
@@ -44,6 +44,9 @@
                                 END;
 
                ReqFilterFields=No. }
+
+    { 3   ;1   ;Column  ;TodayFormatted      ;
+               SourceExpr=TypeHelper.GetFormattedCurrentDateTimeInUserTimeZone('f') }
 
     { 4   ;1   ;Column  ;CompanyName         ;
                SourceExpr=COMPANYNAME }
@@ -628,6 +631,7 @@
       TempCurrency2@1030 : TEMPORARY Record 4;
       TempCurrencyAmount@1029 : TEMPORARY Record 264;
       DetailedVendorLedgerEntry@1102601000 : Record 380;
+      TypeHelper@1035 : Codeunit 10;
       GrandTotalVLERemaingAmtLCY@1018 : ARRAY [5] OF Decimal;
       GrandTotalVLEAmtLCY@1034 : Decimal;
       VendorFilter@1000 : Text;
@@ -828,6 +832,9 @@
         <CommandText />
       </Query>
       <Fields>
+        <Field Name="TodayFormatted">
+          <DataField>TodayFormatted</DataField>
+        </Field>
         <Field Name="CompanyName">
           <DataField>CompanyName</DataField>
         </Field>
@@ -10510,7 +10517,7 @@ and(not Fields!VendorNo.Value=""),False,True)</Hidden>
                 <Paragraph>
                   <TextRuns>
                     <TextRun>
-                      <Value>=Globals!ExecutionTime</Value>
+                      <Value>=First(Fields!TodayFormatted.Value,"DataSet_Result")</Value>
                       <Style>
                         <FontSize>7pt</FontSize>
                         <Format>D</Format>

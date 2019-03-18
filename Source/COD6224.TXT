@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.08.17;
+    Date=26.09.17;
     Time=12:00:00;
-    Version List=NAVW110.00.00.18197;
+    Version List=NAVW110.00.00.18609;
   }
   PROPERTIES
   {
@@ -284,6 +284,46 @@
           XmlNamespaceManager.AddNamespace(DELSTR(XmlAttribute.Name,1,6),XmlAttribute.Value);
     END;
 
+    PROCEDURE IsValidXMLNameStartCharacter@38(InputChar@1000 : Char) : Boolean;
+    VAR
+      CharCode@1001 : Integer;
+    BEGIN
+      IF IsXMLRestrictedCharacter(InputChar) THEN
+        EXIT(FALSE);
+
+      // NameStartChar ::= ":" | [A-Z] | "_" | [a-z] | [#xC0-#xD6] | [#xD8-#xF6] | [#xF8-#x2FF] | [#x370-#x37D] | [#x37F-#x1FFF] | [#x200C-#x200D] | [#x2070-#x218F] | [#x2C00-#x2FEF] | [#x3001-#xD7FF] | [#xF900-#xFDCF] | [#xFDF0-#xFFFD] | [#x10000-#xEFFF
+      IF InputChar IN [':','_','A'..'Z','a'..'z'] THEN
+        EXIT(TRUE);
+
+      CharCode := InputChar;
+      EXIT(CharCode IN [192..214,216..246,248..767,880..893,895..8191,8204..8205,
+                        8304..8591,11264..12271,12289..55259,63744..64975,65008..65533,65536..983039]);
+    END;
+
+    PROCEDURE IsValidXMLNameCharacter@39(InputChar@1000 : Char) : Boolean;
+    VAR
+      CharCode@1001 : Integer;
+    BEGIN
+      // NameChar ::= NameStartChar | "-" | "." | [0-9] | #xB7 | [#x0300-#x036F] | [#x203F-#x2040]
+      IF IsValidXMLNameStartCharacter(InputChar) THEN
+        EXIT(TRUE);
+
+      IF InputChar IN ['-','.','0'..'9'] THEN
+        EXIT(TRUE);
+
+      CharCode := InputChar;
+      EXIT(CharCode IN [183,768..879,8255..8256]);
+    END;
+
+    PROCEDURE IsXMLRestrictedCharacter@41(InputChar@1000 : Char) : Boolean;
+    VAR
+      CharCode@1001 : Integer;
+    BEGIN
+      // RestrictedChar ::= [#x1-#x8] | [#xB-#xC] | [#xE-#x1F] | [#x7F-#x84] | [#x86-#x9F]
+      CharCode := InputChar;
+      EXIT(CharCode IN [1..8,11..12,14..31,127..132,134..159]);
+    END;
+
     PROCEDURE XMLEscape@93(Text@1001 : Text) : Text;
     VAR
       XMLDocument@1002 : DotNet "'System.Xml, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Xml.XmlDocument";
@@ -456,6 +496,27 @@
 
       // Cut off leading separator
       result := COPYSTR(result,2);
+    END;
+
+    PROCEDURE ReplaceXMLInvalidCharacters@43(InputText@1001 : Text;ReplaceChar@1002 : Char) : Text;
+    VAR
+      Result@1000 : Text;
+      Index@1003 : Integer;
+      Count@1004 : Integer;
+    BEGIN
+      IF InputText = '' THEN
+        EXIT('');
+
+      Result := InputText;
+      Count := STRLEN(InputText);
+
+      IF NOT IsValidXMLNameStartCharacter(InputText[1]) THEN
+        Result[1] := ReplaceChar;
+      FOR Index := 2 TO Count DO
+        IF NOT IsValidXMLNameCharacter(InputText[Index]) THEN
+          Result[Index] := ReplaceChar;
+
+      EXIT(Result);
     END;
 
     BEGIN

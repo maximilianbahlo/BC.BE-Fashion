@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=31.05.17;
+    Date=26.09.17;
     Time=12:00:00;
-    Version List=NAVW110.00.00.16177,OPP10.00,FN7.00;
+    Version List=NAVW110.00.00.18609;
   }
   PROPERTIES
   {
@@ -13,7 +13,7 @@
     SourceTable=Table15;
     PageType=Card;
     RefreshOnActivate=Yes;
-    PromotedActionCategoriesML=[DEU=Neu,Verarbeiten,Melden,Konto,Saldo;
+    PromotedActionCategoriesML=[DEU=Neu,Verarbeiten,Bericht,Konto,Saldo;
                                 ENU=New,Process,Report,Account,Balance];
     OnAfterGetRecord=BEGIN
                        CALCFIELDS("Account Subcategory Descript.");
@@ -32,25 +32,6 @@
                       CaptionML=[DEU=&Konto;
                                  ENU=A&ccount];
                       Image=ChartOfAccounts }
-      { 5157802 ;2   ;Action    ;
-                      Name=OPplus;
-                      ShortCutKey=Ctrl+S;
-                      CaptionML=[DEU=OPplu&s;
-                                 ENU=OPplu&s];
-                      Promoted=Yes;
-                      PromotedIsBig=Yes;
-                      Image=ExtendedDataEntry;
-                      PromotedCategory=Process;
-                      OnAction=VAR
-                                 OPPTriggerMgt@5157804 : Codeunit 5158001;
-                                 RecRef@5157805 : RecordRef;
-                               BEGIN
-                                 // gbedv OPP ------------------------------------------------- BEGIN
-                                 RecRef.GETTABLE(Rec);
-                                 OPPTriggerMgt.OnOpenOPplusPage(RecRef);
-                                 // gbedv OPP ------------------------------------------------- END
-                               END;
-                                }
       { 41      ;2   ;Action    ;
                       ShortCutKey=Ctrl+F7;
                       CaptionML=[DEU=&Posten;
@@ -543,14 +524,6 @@
                 SourceExpr="Cost Type No.";
                 Importance=Promoted }
 
-    { 5079200;1;Group     ;
-                CaptionML=[DEU=Fashion;
-                           ENU=Fashion];
-                Description=FN }
-
-    { 5079201;2;Field     ;
-                SourceExpr="Create Cr. Memo" }
-
     { 1900000007;0;Container;
                 ContainerType=FactBoxArea }
 
@@ -578,16 +551,6 @@
       SubCategoryDescription@1000 : Text[80];
 
     BEGIN
-    {
-      -----------------------------------------------------
-      (c) gbedv, OPplus, All rights reserved
-
-      No.  Date       changed
-      -----------------------------------------------------
-      OPP  01.11.16   OPplus Modules
-                      - New Action added
-      -----------------------------------------------------
-    }
     END.
   }
 }

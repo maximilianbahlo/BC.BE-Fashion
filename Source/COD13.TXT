@@ -2,17 +2,19 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.08.17;
+    Date=23.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00.00.18197,NAVDACH10.00.00.18197,OPP10.00,FA,FN9.01;
+    Version List=NAVW110.00.00.19421,NAVDACH10.00.00.19421;
   }
   PROPERTIES
   {
     TableNo=81;
     Permissions=TableData 232=imd;
-    OnRun=BEGIN
+    OnRun=VAR
+            GenJnlLine@1000 : Record 81;
+          BEGIN
             GenJnlLine.COPY(Rec);
-            Code;
+            Code(GenJnlLine);
             Rec := GenJnlLine;
           END;
 
@@ -28,7 +30,7 @@
       PostingLinesMsg@1006 : TextConst 'DEU=Zeilen buchen;ENU=Posting lines';
       PostingReversLinesMsg@1007 : TextConst 'DEU=Umgek. Zeilen buchen;ENU=Posting revers. lines';
       UpdatingLinesMsg@1036 : TextConst 'DEU=Zeilen aktualisieren;ENU=Updating lines';
-      Text008@1008 : TextConst 'DEU=muss auf allen Zeilen desselben Belegs gesetzt sein.;ENU=must be the same on all lines for the same document.';
+      Text008@1008 : TextConst 'DEU=muss in allen Positionen eines Belegs identisch sein;ENU=must be the same on all lines for the same document';
       Text009@1009 : TextConst 'DEU="%1 %2 gebucht am %3 enthält mehr als einen Debitoren oder Kreditoren. ";ENU="%1 %2 posted on %3 includes more than one customer or vendor. "';
       Text010@1010 : TextConst 'DEU=Damit das Programm die MwSt. ermitteln kann, müssen die Buchungen durch eine andere Belegnummer oder eine Leerzeile getrennt werden.;ENU=In order for the program to calculate VAT, the entries must be separated by another document number or by an empty line.';
       Text012@1012 : TextConst 'DEU="%5 %2 Saldo stimmt nicht um %1. ";ENU="%5 %2 is out of balance by %1. "';
@@ -50,7 +52,6 @@
       Text028@1028 : TextConst 'DEU=Die Wiederholungsart Ausgleich und umgekehrter Ausgleich kann nur für Verteilungen verwendet werden.;ENU=The Balance and Reversing Balance recurring methods can be used only with Allocations.';
       GenJnlTemplate@1029 : Record 80;
       GenJnlBatch@1030 : Record 232;
-      GenJnlLine@1031 : Record 81;
       GenJnlLine2@1032 : Record 81;
       GenJnlLine3@1033 : Record 81;
       TempGenJnlLine4@1034 : TEMPORARY Record 81;
@@ -95,7 +96,7 @@
       LastFAAddCurrExchRate@1074 : Decimal;
       LastCurrencyCode@1075 : Code[10];
       CurrencyBalance@1076 : Decimal;
-      Text029@1041 : TextConst 'DEU="%1 %2, gebucht am %3, enthält mehrere Debitoren, Kreditoren oder IC-Partner. ";ENU="%1 %2 posted on %3 includes more than one customer, vendor or IC Partner. "';
+      Text029@1041 : TextConst '@@@="%1 = Document Type;%2 = Document No.;%3=Posting Date";DEU=%1 %2, gebucht am %3, enthält mehrere Debitoren, Kreditoren oder IC-Partner.;ENU=%1 %2 posted on %3 includes more than one customer, vendor or IC Partner.';
       Text030@1011 : TextConst 'DEU=Sie können nicht sowohl in %1 als auch in %2 ein Sach- bzw. Bankkonto eingeben.;ENU=You cannot enter G/L Account or Bank Account in both %1 and %2.';
       Text031@1040 : TextConst 'DEU=Zeile Nr. %1 enthält kein Sach- oder Bankkonto. Wenn Feld %2 eine Kontonummer enthält, muss entweder Feld %3 oder Feld %4 ein Sach- bzw. Bankkonto enthalten.;ENU=Line No. %1 does not contain a G/L Account or Bank Account. When the %2 field contains an account number, either the %3 field or the %4 field must contain a G/L Account or Bank Account.';
       RefPostingState@1002 : 'Checking lines,Checking balance,Updating bal. lines,Posting Lines,Posting revers. lines,Updating lines';
@@ -103,29 +104,10 @@
       PmtApplnErr@1140000 : TextConst '@@@=%1 - Template name, %2 - Batch Name, %3 - Line no.;DEU=Die Fibu Buch.-Blattzeile %1, %2, %3 kann nicht gebucht und der Ausgleich kann nicht vorgenommen werden, da das entsprechende Ausgleichskonto MwSt. enthält.;ENU=You cannot post and apply general journal line %1, %2, %3 because the corresponding balance contains VAT.';
       SkippedLineMsg@1092 : TextConst 'DEU=Mindestens eine Zeile wurde nicht gebucht, weil der Betrag null ist.;ENU=One or more lines has not been posted because the amount is zero.';
       ConfirmPostingOutsidePeriodQst@1079 : TextConst 'DEU=Das Buchungsdatum von mindestens einer Buch.-Blattzeile liegt außerhalb des aktuellen Geschäftsjahres. Möchten Sie fortfahren?;ENU=The posting date of one or more journal lines is outside the current fiscal year. Do you want to continue?';
-      "+++OPplus+++"@5157803 : Integer;
-      OPPLicInfo@5157802 : Codeunit 5158000;
-      OPplusTriggerMgt@5483221 : Codeunit 5158001;
 
-    LOCAL PROCEDURE Code@7();
+    LOCAL PROCEDURE Code@7(VAR GenJnlLine@1000 : Record 81);
     VAR
-      TempGenJnlLine@1010 : TEMPORARY Record 81;
-      GenJnlLineVATInfoSource@1008 : Record 81;
-      ICHandledInboxTransaction@1007 : Record 420;
-      VATPostingSetup@1006 : Record 325;
-      BalVatPostingSetup@1005 : Record 325;
-      UpdateAnalysisView@1003 : Codeunit 410;
-      ICLastDate@1014 : Date;
-      LastLineNo@1002 : Integer;
-      ICTransactionNo@1004 : Integer;
-      ICLastDocType@1013 : Integer;
-      CurrentICPartner@1009 : Code[20];
-      ICLastDocNo@1012 : Code[20];
-      VATInfoSourceLineIsInserted@1015 : Boolean;
-      PaymentApplication@1140000 : Boolean;
-      PaymentBalanceVAT@1140001 : Boolean;
-      SkippedLine@1020 : Boolean;
-      PostingOutsideFiscalYearConfirmed@1000 : Boolean;
+      TempMarkedGenJnlLine@1001 : TEMPORARY Record 81;
     BEGIN
       WITH GenJnlLine DO BEGIN
         SETRANGE("Journal Template Name","Journal Template Name");
@@ -142,10 +124,35 @@
             STRSUBSTNO(Text000,MAXSTRLEN(GenJnlBatch.Name)));
 
         IF GenJnlTemplate.Recurring THEN BEGIN
-          CheckGenJnlLineDates(GenJnlLine);
+          TempMarkedGenJnlLine.COPY(GenJnlLine);
+          CheckGenJnlLineDates(TempMarkedGenJnlLine,GenJnlLine);
+          TempMarkedGenJnlLine.SETRANGE("Posting Date",0D,WORKDATE);
           GLSetup.GET;
         END;
 
+        IF GenJnlTemplate.Recurring THEN
+          ProcessLines(TempMarkedGenJnlLine)
+        ELSE
+          ProcessLines(GenJnlLine);
+      END;
+    END;
+
+    LOCAL PROCEDURE ProcessLines@43(VAR GenJnlLine@1000 : Record 81);
+    VAR
+      TempGenJnlLine@1015 : TEMPORARY Record 81;
+      GenJnlLineVATInfoSource@1014 : Record 81;
+      UpdateAnalysisView@1010 : Codeunit 410;
+      ICLastDocNo@1009 : Code[20];
+      CurrentICPartner@1005 : Code[20];
+      LastLineNo@1008 : Integer;
+      ICTransactionNo@1007 : Integer;
+      ICLastDocType@1004 : Integer;
+      ICLastDate@1006 : Date;
+      VATInfoSourceLineIsInserted@1003 : Boolean;
+      SkippedLine@1002 : Boolean;
+      PostingOutsideFiscalYearConfirmed@1001 : Boolean;
+    BEGIN
+      WITH GenJnlLine DO BEGIN
         IF NOT FIND('=><') THEN BEGIN
           "Line No." := 0;
           IF PreviewMode THEN
@@ -174,7 +181,75 @@
         IF GenJnlTemplate.Type = GenJnlTemplate.Type::Intercompany THEN
           CheckICDocument(TempGenJnlLine);
 
-        // Check balance
+        ProcessBalanceOfLines(GenJnlLine,GenJnlLineVATInfoSource,VATInfoSourceLineIsInserted,LastLineNo,CurrentICPartner);
+
+        // Find next register no.
+        GLEntry.LOCKTABLE;
+        IF GLEntry.FINDLAST THEN;
+        FindNextGLRegisterNo;
+
+        // Post lines
+        LineCount := 0;
+        LastDocNo := '';
+        LastPostedDocNo := '';
+        TempGenJnlLine4.DELETEALL;
+        NoOfReversingRecords := 0;
+        FINDSET(TRUE,FALSE);
+        REPEAT
+          ProcessICLines(CurrentICPartner,ICTransactionNo,ICLastDocNo,ICLastDate,ICLastDocType,GenJnlLine,TempGenJnlLine);
+          GenJnlLine3 := GenJnlLine;
+          IF NOT PostGenJournalLine(GenJnlLine3,CurrentICPartner,ICTransactionNo) THEN
+            SkippedLine := TRUE;
+        UNTIL NEXT = 0;
+
+        // Post reversing lines
+        PostReversingLines(TempGenJnlLine4);
+
+        IF PreviewMode THEN
+          GenJnlPostPreview.ThrowError;
+
+        // Copy register no. and current journal batch name to general journal
+        IF NOT GLReg.FINDLAST OR (GLReg."No." <> GLRegNo) THEN
+          GLRegNo := 0;
+
+        INIT;
+        "Line No." := GLRegNo;
+
+        // Update/delete lines
+        IF GLRegNo <> 0 THEN
+          UpdateAndDeleteLines(GenJnlLine);
+
+        IF GenJnlBatch."No. Series" <> '' THEN
+          NoSeriesMgt.SaveNoSeries;
+        IF NoSeries.FINDSET THEN
+          REPEAT
+            EVALUATE(PostingNoSeriesNo,NoSeries.Description);
+            NoSeriesMgt2[PostingNoSeriesNo].SaveNoSeries;
+          UNTIL NoSeries.NEXT = 0;
+
+        COMMIT;
+        CLEAR(GenJnlCheckLine);
+        CLEAR(GenJnlPostLine);
+        CLEARMARKS;
+      END;
+      UpdateAnalysisView.UpdateAll(0,TRUE);
+      GenJnlBatch.OnMoveGenJournalBatch(GLReg.RECORDID);
+      COMMIT;
+
+      IF SkippedLine AND GUIALLOWED THEN
+        MESSAGE(SkippedLineMsg);
+    END;
+
+    LOCAL PROCEDURE ProcessBalanceOfLines@42(VAR GenJnlLine@1000 : Record 81;VAR GenJnlLineVATInfoSource@1003 : Record 81;VAR VATInfoSourceLineIsInserted@1002 : Boolean;VAR LastLineNo@1004 : Integer;CurrentICPartner@1001 : Code[20]);
+    VAR
+      VATPostingSetup@1006 : Record 325;
+      BalVatPostingSetup@1005 : Record 325;
+      TempLastGenJournalLine@1140002 : TEMPORARY Record 81;
+      PaymentApplication@1140000 : Boolean;
+      PaymentBalanceVAT@1140001 : Boolean;
+      ErrorMessage@1007 : Text;
+    BEGIN
+      WITH GenJnlLine DO BEGIN
         IF (GenJnlBatch."No. Series" = '') AND (GenJnlBatch."Posting No. Series" = '') AND GenJnlTemplate."Force Doc. Balance" THEN
           SETCURRENTKEY("Document No.");
         LineCount := 0;
@@ -189,10 +264,6 @@
         CurrentBalanceReverse := 0;
         CurrencyBalance := 0;
 
-        // gbedv EA -------------------------------------------------- BEGIN
-        IF GenJnlBatch."Do not force Doc. Balance" THEN
-          GenJnlTemplate."Force Doc. Balance" := FALSE;
-        // gbedv EA -------------------------------------------------- END
         FINDSET(TRUE,FALSE);
         LastCurrencyCode := "Currency Code";
 
@@ -209,6 +280,7 @@
                ("Document Type" <> LastDocType) OR ("Document No." <> LastDocNo) OR
                (CurrentBalance = 0)
             THEN BEGIN
+              CheckPmtApplnAllowed(PaymentApplication,PaymentBalanceVAT,TempLastGenJournalLine);
               PaymentApplication := FALSE;
               PaymentBalanceVAT := FALSE;
               IF Correction THEN
@@ -222,8 +294,8 @@
              GenJnlTemplate."Force Doc. Balance" AND
              (("Document Type" <> LastDocType) OR ("Document No." <> LastDocNo))
           THEN BEGIN
-            CheckBalance;
-            CheckPmtApplnAllowed(PaymentApplication,PaymentBalanceVAT);
+            CheckBalance(GenJnlLine);
+            CheckPmtApplnAllowed(PaymentApplication,PaymentBalanceVAT,GenJnlLine);
             CurrencyBalance := 0;
             LastCurrencyCode := "Currency Code";
             GenJnlLineTemp.RESET;
@@ -231,12 +303,9 @@
           END;
           GetGenJnlLineParameters(PaymentApplication,PaymentBalanceVAT,GenJnlLine);
 
-          // gbedv EA -------------------------------------------------- BEGIN
-          // IF Amount <> 0 THEN BEGIN
-          IF (Amount <> 0) OR ("Amount (LCY)" <> 0) THEN BEGIN
-          // gbedv EA -------------------------------------------------- END
+          IF Amount <> 0 THEN BEGIN
             IF LastFAAddCurrExchRate <> "FA Add.-Currency Factor" THEN
-              CheckAddExchRateBalance;
+              CheckAddExchRateBalance(GenJnlLine);
             IF (CurrentBalance = 0) AND (CurrentICPartner = '') THEN BEGIN
               GenJnlLineTemp.RESET;
               GenJnlLineTemp.DELETEALL;
@@ -253,17 +322,7 @@
             IF "Recurring Method" >= "Recurring Method"::"RF Reversing Fixed" THEN
               CurrentBalanceReverse := CurrentBalanceReverse + "Balance (LCY)";
 
-            IF "Recurring Method" <> "Recurring Method"::" " THEN
-              CALCFIELDS("Allocated Amt. (LCY)");
-            IF ("Recurring Method" = "Recurring Method"::" ") OR ("Amount (LCY)" <> -"Allocated Amt. (LCY)") THEN
-              IF "Currency Code" <> LastCurrencyCode THEN
-                LastCurrencyCode := ''
-              ELSE
-                IF ("Currency Code" <> '') AND (("Account No." = '') XOR ("Bal. Account No." = '')) THEN
-                  IF "Account No." <> '' THEN
-                    CurrencyBalance := CurrencyBalance + Amount
-                  ELSE
-                    CurrencyBalance := CurrencyBalance - Amount;
+            UpdateCurrencyBalanceForRecurringLine(GenJnlLine);
           END;
 
           LastDate := "Posting Date";
@@ -288,11 +347,10 @@
               GenJnlLineVATInfoSource := GenJnlLine;
               VATInfoSourceLineIsInserted := TRUE;
             END;
-            IF (GenJnlLineTemp.COUNT > 1) AND VATEntryCreated THEN
-              ERROR(
-                Text009 +
-                Text010,
-                "Document Type","Document No.","Posting Date");
+            IF (GenJnlLineTemp.COUNT > 1) AND VATEntryCreated THEN BEGIN
+              ErrorMessage := Text009 + Text010;
+              ERROR(ErrorMessage,"Document Type","Document No.","Posting Date");
+            END;
             IF (GenJnlLineTemp.COUNT > 1) AND (CurrentICPartner <> '') AND
                (GenJnlTemplate.Type = GenJnlTemplate.Type::Intercompany)
             THEN
@@ -301,104 +359,53 @@
                 "Document Type","Document No.","Posting Date");
             LastLineNo := "Line No.";
           END;
+          TempLastGenJournalLine := GenJnlLine;
         UNTIL NEXT = 0;
-        CheckBalance;
-        CheckPmtApplnAllowed(PaymentApplication,PaymentBalanceVAT);
-        CopyFields;
+        CheckBalance(GenJnlLine);
+        CheckPmtApplnAllowed(PaymentApplication,PaymentBalanceVAT,GenJnlLine);
+        CopyFields(GenJnlLine);
         IF VATEntryCreated AND VATInfoSourceLineIsInserted THEN
           UpdateGenJnlLineWithVATInfo(GenJnlLine,GenJnlLineVATInfoSource,StartLineNo,LastLineNo);
-
-        // Find next register no.
-        GLEntry.LOCKTABLE;
-        IF GLEntry.FINDLAST THEN;
-        FindNextGLRegisterNo;
-
-        // Post lines
-        LineCount := 0;
-        LastDocNo := '';
-        LastPostedDocNo := '';
-        TempGenJnlLine4.DELETEALL;
-        NoOfReversingRecords := 0;
-        FINDSET(TRUE,FALSE);
-        REPEAT
-          IF (GenJnlTemplate.Type = GenJnlTemplate.Type::Intercompany) AND NOT EmptyLine AND
-             (("Posting Date" <> ICLastDate) OR ("Document Type" <> ICLastDocType) OR ("Document No." <> ICLastDocNo))
-          THEN BEGIN
-            CurrentICPartner := '';
-            ICLastDate := "Posting Date";
-            ICLastDocType := "Document Type";
-            ICLastDocNo := "Document No.";
-            TempGenJnlLine.RESET;
-            TempGenJnlLine.SETCURRENTKEY("Journal Template Name","Journal Batch Name","Posting Date","Document No.");
-            TempGenJnlLine.SETRANGE("Journal Template Name","Journal Template Name");
-            TempGenJnlLine.SETRANGE("Journal Batch Name","Journal Batch Name");
-            TempGenJnlLine.SETRANGE("Posting Date","Posting Date");
-            TempGenJnlLine.SETRANGE("Document No.","Document No.");
-            TempGenJnlLine.SETFILTER("IC Partner Code",'<>%1','');
-            IF TempGenJnlLine.FINDFIRST AND (TempGenJnlLine."IC Partner Code" <> '') THEN BEGIN
-              CurrentICPartner := TempGenJnlLine."IC Partner Code";
-              IF TempGenJnlLine."IC Direction" = TempGenJnlLine."IC Direction"::Outgoing THEN BEGIN
-                ICTransactionNo := ICOutboxMgt.CreateOutboxJnlTransaction(TempGenJnlLine,FALSE);
-              END ELSE BEGIN
-                IF ICHandledInboxTransaction.GET(
-                     TempGenJnlLine."IC Partner Transaction No.",TempGenJnlLine."IC Partner Code",
-                     ICHandledInboxTransaction."Transaction Source"::"Created by Partner",TempGenJnlLine."Document Type")
-                THEN BEGIN
-                  ICHandledInboxTransaction.LOCKTABLE;
-                  ICHandledInboxTransaction.Status := ICHandledInboxTransaction.Status::Posted;
-                  ICHandledInboxTransaction.MODIFY;
-                END
-              END;
-            END
-          END;
-          GenJnlLine3 := GenJnlLine;
-          IF NOT PostGenJournalLine(GenJnlLine3,CurrentICPartner,ICTransactionNo) THEN
-            SkippedLine := TRUE;
-        UNTIL NEXT = 0;
-
-        // Post reversing lines
-        PostReversingLines(TempGenJnlLine4);
-
-        // gbedv FA -------------------------------------------------- BEGIN
-        OPplusTriggerMgt.PostFADuplicateFromRegister(GLRegNo,TRUE);
-        // gbedv FA -------------------------------------------------- END
-
-        IF PreviewMode THEN
-          GenJnlPostPreview.ThrowError;
-
-        // Copy register no. and current journal batch name to general journal
-        IF NOT GLReg.FINDLAST OR (GLReg."No." <> GLRegNo) THEN
-          GLRegNo := 0;
-
-        INIT;
-        "Line No." := GLRegNo;
-
-        // Update/delete lines
-        IF GLRegNo <> 0 THEN
-          UpdateAndDeleteLines;
-
-        IF GenJnlBatch."No. Series" <> '' THEN
-          NoSeriesMgt.SaveNoSeries;
-        IF NoSeries.FINDSET THEN
-          REPEAT
-            EVALUATE(PostingNoSeriesNo,NoSeries.Description);
-            NoSeriesMgt2[PostingNoSeriesNo].SaveNoSeries;
-          UNTIL NoSeries.NEXT = 0;
-
-        COMMIT;
-        CLEAR(GenJnlCheckLine);
-        CLEAR(GenJnlPostLine);
-        CLEARMARKS;
       END;
-      UpdateAnalysisView.UpdateAll(0,TRUE);
-      GenJnlBatch.OnMoveGenJournalBatch(GLReg.RECORDID);
-      COMMIT;
-
-      IF SkippedLine AND GUIALLOWED THEN
-        MESSAGE(SkippedLineMsg);
     END;
 
-    LOCAL PROCEDURE CheckBalance@8();
+    LOCAL PROCEDURE ProcessICLines@49(VAR CurrentICPartner@1001 : Code[20];VAR ICTransactionNo@1002 : Integer;VAR ICLastDocNo@1006 : Code[20];VAR ICLastDate@1005 : Date;VAR ICLastDocType@1003 : Integer;VAR GenJnlLine@1000 : Record 81;VAR TempGenJnlLine@1004 : TEMPORARY Record 81);
+    VAR
+      HandledICInboxTrans@1007 : Record 420;
+    BEGIN
+      WITH GenJnlLine DO
+        IF (GenJnlTemplate.Type = GenJnlTemplate.Type::Intercompany) AND NOT EmptyLine AND
+           (("Posting Date" <> ICLastDate) OR ("Document Type" <> ICLastDocType) OR ("Document No." <> ICLastDocNo))
+        THEN BEGIN
+          CurrentICPartner := '';
+          ICLastDate := "Posting Date";
+          ICLastDocType := "Document Type";
+          ICLastDocNo := "Document No.";
+          TempGenJnlLine.RESET;
+          TempGenJnlLine.SETCURRENTKEY("Journal Template Name","Journal Batch Name","Posting Date","Document No.");
+          TempGenJnlLine.SETRANGE("Journal Template Name","Journal Template Name");
+          TempGenJnlLine.SETRANGE("Journal Batch Name","Journal Batch Name");
+          TempGenJnlLine.SETRANGE("Posting Date","Posting Date");
+          TempGenJnlLine.SETRANGE("Document No.","Document No.");
+          TempGenJnlLine.SETFILTER("IC Partner Code",'<>%1','');
+          IF TempGenJnlLine.FINDFIRST AND (TempGenJnlLine."IC Partner Code" <> '') THEN BEGIN
+            CurrentICPartner := TempGenJnlLine."IC Partner Code";
+            IF TempGenJnlLine."IC Direction" = TempGenJnlLine."IC Direction"::Outgoing THEN
+              ICTransactionNo := ICOutboxMgt.CreateOutboxJnlTransaction(TempGenJnlLine,FALSE)
+            ELSE
+              IF HandledICInboxTrans.GET(
+                   TempGenJnlLine."IC Partner Transaction No.",TempGenJnlLine."IC Partner Code",
+                   HandledICInboxTrans."Transaction Source"::"Created by Partner",TempGenJnlLine."Document Type")
+              THEN BEGIN
+                HandledICInboxTrans.LOCKTABLE;
+                HandledICInboxTrans.Status := HandledICInboxTrans.Status::Posted;
+                HandledICInboxTrans.MODIFY;
+              END
+          END
+        END;
+    END;
+
+    LOCAL PROCEDURE CheckBalance@8(VAR GenJnlLine@1000 : Record 81);
     BEGIN
       WITH GenJnlLine DO BEGIN
         IF CurrentBalance <> 0 THEN BEGIN
@@ -443,7 +450,7 @@
       END;
     END;
 
-    LOCAL PROCEDURE CheckAddExchRateBalance@9();
+    LOCAL PROCEDURE CheckAddExchRateBalance@9(GenJnlLine@1000 : Record 81);
     BEGIN
       WITH GenJnlLine DO
         IF CurrentBalance <> 0 THEN
@@ -579,7 +586,6 @@
             GenJnlLine2."Posting Date" := "Posting Date";
             GenJnlLine2."Document Type" := "Document Type";
             GenJnlLine2."Document No." := "Document No.";
-            GenJnlLine2."External Document No." := "External Document No.";  // Fashion
             GenJnlLine2.Description := Description;
             GenJnlLine2."Source Code" := "Source Code";
             GenJnlLine2."Journal Batch Name" := "Journal Batch Name";
@@ -587,10 +593,6 @@
             GenJnlLine2."Reason Code" := "Reason Code";
             GenJnlLine2.Correction := Correction;
             GenJnlLine2."Recurring Method" := "Recurring Method";
-            // gbedv TAX ------------------------------------------------- BEGIN
-            IF OPPLicInfo.GetVATCorrectionEnabled THEN
-              GenJnlLine2."Invoice Entrance Date" := "Invoice Entrance Date";
-            // gbedv TAX ------------------------------------------------- END
             IF "Account Type" IN ["Account Type"::Customer,"Account Type"::Vendor] THEN BEGIN
               GenJnlLine2."Bill-to/Pay-to No." := "Bill-to/Pay-to No.";
               GenJnlLine2."Ship-to/Order Address Code" := "Ship-to/Order Address Code";
@@ -664,9 +666,6 @@
     END;
 
     LOCAL PROCEDURE CheckDocumentNo@11(VAR GenJnlLine2@1000 : Record 81);
-    VAR
-      "+++OPplus+++"@5157803 : Integer;
-      PmtTools@5157802 : Codeunit 5157892;
     BEGIN
       WITH GenJnlLine2 DO BEGIN
         IF "Posting No. Series" = '' THEN
@@ -691,10 +690,6 @@
               "Document No." :=
                 NoSeriesMgt2[PostingNoSeriesNo].GetNextNo("Posting No. Series","Posting Date",TRUE);
               LastPostedDocNo := "Document No.";
-              // gbedv PMT ------------------------------------------------- BEGIN
-              IF OPPLicInfo.IsPmt THEN
-                PmtTools.MoveSinglePmtBankAccount(GenJnlLine,GenJnlLine3);
-              // gbedv PMT ------------------------------------------------- END
             END;
       END;
     END;
@@ -718,7 +713,7 @@
       END;
     END;
 
-    LOCAL PROCEDURE CopyFields@12();
+    LOCAL PROCEDURE CopyFields@12(VAR GenJnlLine@1004 : Record 81);
     VAR
       GenJnlLine4@1000 : Record 81;
       GenJnlLine6@1001 : Record 81;
@@ -963,6 +958,23 @@
       Window.UPDATE(3,STRSUBSTNO('%1 (%2)',GetPostingStateMsg(PostingState),LineNo));
     END;
 
+    LOCAL PROCEDURE UpdateCurrencyBalanceForRecurringLine@44(VAR GenJnlLine@1000 : Record 81);
+    BEGIN
+      WITH GenJnlLine DO BEGIN
+        IF "Recurring Method" <> "Recurring Method"::" " THEN
+          CALCFIELDS("Allocated Amt. (LCY)");
+        IF ("Recurring Method" = "Recurring Method"::" ") OR ("Amount (LCY)" <> -"Allocated Amt. (LCY)") THEN
+          IF "Currency Code" <> LastCurrencyCode THEN
+            LastCurrencyCode := ''
+          ELSE
+            IF ("Currency Code" <> '') AND (("Account No." = '') XOR ("Bal. Account No." = '')) THEN
+              IF "Account No." <> '' THEN
+                CurrencyBalance := CurrencyBalance + Amount
+              ELSE
+                CurrencyBalance := CurrencyBalance - Amount;
+      END;
+    END;
+
     LOCAL PROCEDURE GetPostingStateMsg@29(PostingState@1000 : Integer) : Text;
     BEGIN
       CASE PostingState OF
@@ -1013,7 +1025,7 @@
         GLRegNo := 1;
     END;
 
-    LOCAL PROCEDURE CheckGenJnlLineDates@36(VAR GenJournalLine@1000 : Record 81);
+    LOCAL PROCEDURE CheckGenJnlLineDates@36(VAR MarkedGenJnlLine@1001 : Record 81;VAR GenJournalLine@1000 : Record 81);
     BEGIN
       WITH GenJournalLine DO BEGIN
         IF NOT FIND THEN
@@ -1022,13 +1034,15 @@
         IF FINDSET THEN BEGIN
           StartLineNo := "Line No.";
           REPEAT
-            IF IsNotExpired(GenJournalLine) AND IsPostingDateAllowed(GenJournalLine) THEN
-              MARK(TRUE);
+            IF IsNotExpired(GenJournalLine) AND IsPostingDateAllowed(GenJournalLine) THEN BEGIN
+              MarkedGenJnlLine := GenJournalLine;
+              MarkedGenJnlLine.INSERT;
+            END;
             IF NEXT = 0 THEN
               FINDFIRST;
-          UNTIL "Line No." = StartLineNo
+          UNTIL "Line No." = StartLineNo;
         END;
-        MARKEDONLY(TRUE);
+        MarkedGenJnlLine := GenJournalLine;
       END;
     END;
 
@@ -1070,7 +1084,7 @@
         UNTIL TempGenJnlLine.NEXT = 0;
     END;
 
-    LOCAL PROCEDURE UpdateAndDeleteLines@31();
+    LOCAL PROCEDURE UpdateAndDeleteLines@31(VAR GenJnlLine@1003 : Record 81);
     VAR
       TempGenJnlLine2@1002 : TEMPORARY Record 81;
       OldVATAmount@1000 : Decimal;
@@ -1118,9 +1132,6 @@
             GenJnlBatch.DELETE;
             IF GenJnlTemplate.Type = GenJnlTemplate.Type::Assets THEN
               FAJnlSetup.IncGenJnlBatchName(GenJnlBatch);
-            // gbedv EA -------------------------------------------------- BEGIN
-            IF NOT GenJnlTemplate."No Batch Incrementing" THEN
-            // gbedv EA -------------------------------------------------- END
             GenJnlBatch.Name := INCSTR(GenJnlLine."Journal Batch Name");
             IF GenJnlBatch.INSERT THEN;
             GenJnlLine."Journal Batch Name" := GenJnlBatch.Name;
@@ -1142,10 +1153,12 @@
     END;
 
     PROCEDURE Preview@32(VAR GenJournalLine@1000 : Record 81);
+    VAR
+      GenJnlLine@1001 : Record 81;
     BEGIN
       PreviewMode := TRUE;
       GenJnlLine.COPY(GenJournalLine);
-      Code;
+      Code(GenJnlLine);
     END;
 
     LOCAL PROCEDURE CheckRestrictions@35(VAR GenJournalLine@1000 : Record 81);
@@ -1160,9 +1173,9 @@
       PaymentBalanceVAT := PaymentBalanceVAT OR IsPaymentBalanceVAT(GenJnlLine);
     END;
 
-    LOCAL PROCEDURE CheckPmtApplnAllowed@1140001(VAR PaymentApplication@1140000 : Boolean;VAR PaymentBalanceVAT@1140001 : Boolean);
+    LOCAL PROCEDURE CheckPmtApplnAllowed@1140001(VAR PaymentApplication@1140001 : Boolean;VAR PaymentBalanceVAT@1140000 : Boolean;GenJournalLine@1140002 : Record 81);
     BEGIN
-      WITH GenJnlLine DO
+      WITH GenJournalLine DO
         IF PaymentApplication AND PaymentBalanceVAT THEN BEGIN
           PaymentApplication := FALSE;
           PaymentBalanceVAT := FALSE;
@@ -1255,17 +1268,6 @@
     END;
 
     BEGIN
-    {
-      -----------------------------------------------------
-      (c) gbedv, OPplus, All rights reserved
-
-      No.  Date       changed
-      -----------------------------------------------------
-      EA   16.07.10   Extended Application
-      PMT  01.11.08   OPplus Payment
-      FA   01.01.17   Fixed Asset
-      -----------------------------------------------------
-    }
     END.
   }
 }

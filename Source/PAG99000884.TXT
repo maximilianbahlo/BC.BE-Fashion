@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.06.13;
+    Date=05.11.08;
     Time=12:00:00;
-    Version List=NAVW16.00,FN6.02;
+    Version List=NAVW16.00;
   }
   PROPERTIES
   {
@@ -21,7 +21,6 @@
                          ENU=Do you want to create production orders for this sales order?];
     OnInit=BEGIN
              Status := Status::"Firm Planned";
-             OrderType := OrderType::ItemGroup;  // Fashion
            END;
 
   }
@@ -40,8 +39,8 @@
     { 6   ;1   ;Field     ;
                 CaptionML=[DEU=Auftragsart;
                            ENU=Order Type];
-                OptionCaptionML=[DEU=Artikelauftrag (FA pro Variante),Projektauftrag (Ein FA für alle Artikel),Artikelauftrag (FA pro Artikel);
-                                 ENU=One Order per Variant,One Order for all Items,One Order per Item];
+                OptionCaptionML=[DEU=Artikelauftrag,Projektauftrag;
+                                 ENU=Item Order,Project Order];
                 SourceExpr=OrderType }
 
   }
@@ -49,7 +48,7 @@
   {
     VAR
       Status@1000 : 'Simulated,Planned,Firm Planned,Released';
-      OrderType@1001 : 'ItemOrder,ProjectOrder,ItemGroup';
+      OrderType@1001 : 'ItemOrder,ProjectOrder';
 
     PROCEDURE ReturnPostingInfo@4(VAR NewStatus@1000 : 'Simulated,Planned,Firm Planned,Released';VAR NewOrderType@1001 : 'ItemOrder,ProjectOrder');
     BEGIN
@@ -58,9 +57,6 @@
     END;
 
     BEGIN
-    {
-      Fashion: Additional Ordertype "OrderType::ItemGroup"
-    }
     END.
   }
 }

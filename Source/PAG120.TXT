@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=04.08.17;
+    Date=27.10.17;
     Time=12:00:00;
-    Version List=NAVW110.00.00.17972;
+    Version List=NAVW110.00.00.18976;
   }
   PROPERTIES
   {
@@ -315,7 +315,7 @@
       END;
     END;
 
-    LOCAL PROCEDURE GetFirstBusUnit@5(BusUnitFilter@1000 : Text[250]) : Code[10];
+    LOCAL PROCEDURE GetFirstBusUnit@5(BusUnitFilter@1000 : Text[250]) : Code[20];
     VAR
       BusUnit@1001 : Record 220;
     BEGIN

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.08.17;
+    Date=26.09.17;
     Time=12:00:00;
-    Version List=NAVW110.00.00.18197;
+    Version List=NAVW110.00.00.18609;
   }
   PROPERTIES
   {
@@ -297,14 +297,15 @@
       ItemAttributeValueMapping@1001 : Record 7505;
     BEGIN
       TempRecentlyItemAttributeValueMapping.SETRANGE("Item Attribute ID",TempItemAttributeValueToInsert."Attribute ID");
-      IF TempRecentlyItemAttributeValueMapping.FINDFIRST THEN BEGIN
-        ItemAttributeValueMapping.SETRANGE("Table ID",TempRecentlyItemAttributeValueMapping."Table ID");
-        ItemAttributeValueMapping.SETRANGE("No.",TempRecentlyItemAttributeValueMapping."No.");
-        ItemAttributeValueMapping.SETRANGE("Item Attribute ID",TempRecentlyItemAttributeValueMapping."Item Attribute ID");
-        ItemAttributeValueMapping.FINDFIRST;
-        ItemAttributeValueMapping.VALIDATE("Item Attribute Value ID",TempItemAttributeValueToInsert.ID);
-        ItemAttributeValueMapping.MODIFY;
-      END;
+      IF TempRecentlyItemAttributeValueMapping.FINDSET THEN
+        REPEAT
+          ItemAttributeValueMapping.SETRANGE("Table ID",TempRecentlyItemAttributeValueMapping."Table ID");
+          ItemAttributeValueMapping.SETRANGE("No.",TempRecentlyItemAttributeValueMapping."No.");
+          ItemAttributeValueMapping.SETRANGE("Item Attribute ID",TempRecentlyItemAttributeValueMapping."Item Attribute ID");
+          ItemAttributeValueMapping.FINDFIRST;
+          ItemAttributeValueMapping.VALIDATE("Item Attribute Value ID",TempItemAttributeValueToInsert.ID);
+          ItemAttributeValueMapping.MODIFY;
+        UNTIL TempRecentlyItemAttributeValueMapping.NEXT = 0;
     END;
 
     LOCAL PROCEDURE DeleteRecentlyItemAttributeValueMapping@12(AttributeID@1000 : Integer);

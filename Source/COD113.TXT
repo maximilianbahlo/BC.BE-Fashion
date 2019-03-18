@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.11.16;
+    Date=09.09.14;
     Time=12:00:00;
-    Version List=NAVW18.00,OPP10.00,INS;
+    Version List=NAVW18.00;
   }
   PROPERTIES
   {
@@ -16,26 +16,8 @@
             VendLedgEntry.LOCKTABLE;
             VendLedgEntry.FIND;
             VendLedgEntry."On Hold" := "On Hold";
-            // gbedv VAL ------------------------------------------------- BEGIN
-            VendLedgEntry.Description := Description;
-            // gbedv VAL ------------------------------------------------- END
-            // gbedv INS ------------------------------------------------- BEGIN
-            VendLedgEntry."Installment Show Control" := "Installment Show Control";
-            // gbedv INS ------------------------------------------------- END
             IF VendLedgEntry.Open THEN BEGIN
               VendLedgEntry."Due Date" := "Due Date";
-              // gbedv VAL ------------------------------------------------- BEGIN
-              IF OPPLicenseInfo.IsVaL THEN BEGIN
-                VALSetup.GET;
-                IF VALSetup."Vend. Ext. Doc. No. Changeable" THEN
-                  VendLedgEntry."External Document No." := "External Document No.";
-              END;
-              // gbedv VAL ------------------------------------------------- END
-              // gbedv PMT ------------------------------------------------- BEGIN
-              VendLedgEntry."Payment Method Code" := "Payment Method Code";
-              VendLedgEntry."Recipient Bank Account" := "Recipient Bank Account";
-              VendLedgEntry."Mandate ID" := "Mandate ID";
-              // gbedv PMT ------------------------------------------------- END
               DtldVendLedgEntry.SETCURRENTKEY("Vendor Ledger Entry No.");
               DtldVendLedgEntry.SETRANGE("Vendor Ledger Entry No.",VendLedgEntry."Entry No.");
               DtldVendLedgEntry.MODIFYALL("Initial Entry Due Date","Due Date");
@@ -55,9 +37,6 @@
             VendLedgEntry.VALIDATE("Exported to Payment File","Exported to Payment File");
             VendLedgEntry.VALIDATE("Creditor No.","Creditor No.");
             VendLedgEntry.VALIDATE("Payment Reference","Payment Reference");
-            // gbedv PMT ------------------------------------------------- BEGIN
-            VendLedgEntry."Customer Reference No." := "Customer Reference No.";
-            // gbedv PMT ------------------------------------------------- END
             VendLedgEntry.MODIFY;
             Rec := VendLedgEntry;
           END;
@@ -68,22 +47,8 @@
     VAR
       VendLedgEntry@1000 : Record 25;
       DtldVendLedgEntry@1001 : Record 380;
-      "+++OPplus+++"@5157803 : Integer;
-      VALSetup@5157802 : Record 5157863;
-      OPPLicenseInfo@5157804 : Codeunit 5158000;
 
     BEGIN
-    {
-      -----------------------------------------------------
-      (c) gbedv, OPplus, All rights reserved
-
-      No.  Date       changed
-      -----------------------------------------------------
-      VAL  01.11.08   Views and Lists
-      PMT  01.11.08   OPplus Payment
-      INS  24.11.16   OPplus Installments
-      -----------------------------------------------------
-    }
     END.
   }
 }

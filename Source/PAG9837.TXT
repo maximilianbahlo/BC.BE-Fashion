@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=27.10.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW110.00.00.18976;
   }
   PROPERTIES
   {
@@ -16,7 +16,7 @@
     LinksAllowed=No;
     SourceTable=Table2000000167;
     PageType=Worksheet;
-    PromotedActionCategoriesML=[DEU=Neu,Verarbeiten,Melden,Suchen;
+    PromotedActionCategoriesML=[DEU=Neu,Verarbeiten,Bericht,Suchen;
                                 ENU=New,Process,Report,Browse];
     OnOpenPage=VAR
                  UserGroup@1000 : Record 9000;
@@ -362,6 +362,7 @@
     BEGIN
       UserGroupPermissionSet.SETRANGE("User Group Code",UserGroup.Code);
       UserGroupPermissionSet.SETRANGE("Role ID",AggregatePermissionSet."Role ID");
+      UserGroupPermissionSet.SETRANGE("App ID",AggregatePermissionSet."App ID");
       EXIT(NOT UserGroupPermissionSet.ISEMPTY);
     END;
 

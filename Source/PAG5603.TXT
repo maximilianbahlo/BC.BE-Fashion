@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=27.10.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW110.00.00.18976;
   }
   PROPERTIES
   {
@@ -85,11 +85,6 @@
                 ApplicationArea=#FixedAssets;
                 SourceExpr=NoOfComponents }
 
-    { 39  ;2   ;Field     ;
-                ApplicationArea=#FixedAssets;
-                SourceExpr=Text000;
-                Visible=FALSE }
-
     { 26  ;2   ;Field     ;
                 CaptionML=[DEU=Anz. verkaufter Unteranlagen;
                            ENU=No. of Sold Components];
@@ -97,11 +92,6 @@
                            ENU=Specifies the number of components from the main asset that the company has sold.];
                 ApplicationArea=#FixedAssets;
                 SourceExpr=NoOfSoldComponents }
-
-    { 40  ;2   ;Field     ;
-                ApplicationArea=#FixedAssets;
-                SourceExpr=Text000;
-                Visible=FALSE }
 
     { 27  ;2   ;Field     ;
                 CaptionML=[DEU=Total Unteranlagen;
@@ -111,11 +101,6 @@
                 ApplicationArea=#FixedAssets;
                 SourceExpr=NoOfComponents + NoOfSoldComponents }
 
-    { 41  ;2   ;Field     ;
-                ApplicationArea=#FixedAssets;
-                SourceExpr=Text000;
-                Visible=FALSE }
-
     { 54  ;2   ;Field     ;
                 CaptionML=[DEU=Anschaffungsdatum;
                            ENU=Acquisition Date];
@@ -124,11 +109,6 @@
                 ApplicationArea=#FixedAssets;
                 SourceExpr=FAAcqDate }
 
-    { 43  ;2   ;Field     ;
-                ApplicationArea=#FixedAssets;
-                SourceExpr=Text000;
-                Visible=FALSE }
-
     { 55  ;2   ;Field     ;
                 CaptionML=[DEU=Fibu-Anschaffungsdatum;
                            ENU=G/L Acquisition Date];
@@ -136,11 +116,6 @@
                            ENU=Specifies G/L posting date of the first posted acquisition cost.];
                 ApplicationArea=#FixedAssets;
                 SourceExpr=GLAcqDate }
-
-    { 48  ;2   ;Field     ;
-                ApplicationArea=#FixedAssets;
-                SourceExpr=Text000;
-                Visible=FALSE }
 
     { 56  ;2   ;Field     ;
                 Name=DispDate;
@@ -151,11 +126,6 @@
                 ApplicationArea=#All;
                 SourceExpr=DisposalDate;
                 Visible=DispDateVisible }
-
-    { 49  ;2   ;Field     ;
-                ApplicationArea=#FixedAssets;
-                SourceExpr=Text000;
-                Visible=FALSE }
 
     { 52  ;2   ;Field     ;
                 Name=DispPrice;
@@ -168,11 +138,6 @@
                 AutoFormatType=1;
                 Visible=DispPriceVisible }
 
-    { 46  ;2   ;Field     ;
-                ApplicationArea=#FixedAssets;
-                SourceExpr=Text000;
-                Visible=FALSE }
-
     { 53  ;2   ;Field     ;
                 Name=GLPrice;
                 CaptionML=[DEU=Gewinn/Verlust;
@@ -183,11 +148,6 @@
                 SourceExpr=GainLoss;
                 AutoFormatType=1;
                 Visible=GLPriceVisible }
-
-    { 47  ;2   ;Field     ;
-                ApplicationArea=#FixedAssets;
-                SourceExpr=Text000;
-                Visible=FALSE }
 
     { 1903895301;2;Group  ;
                 GroupType=FixedLayout }
@@ -236,15 +196,6 @@
                 ApplicationArea=#FixedAssets;
                 SourceExpr=LastCustom1 }
 
-    { 33  ;4   ;Field     ;
-                CaptionML=[DEU=Buchwert;
-                           ENU=Book Value];
-                ToolTipML=[DEU=Legt die Summe fest, die für Buchwerte gilt.;
-                           ENU=Specifies the sum that applies to book values.];
-                ApplicationArea=#FixedAssets;
-                SourceExpr=Text000;
-                Visible=FALSE }
-
     { 42  ;4   ;Field     ;
                 CaptionML=[DEU=Restwert;
                            ENU=Salvage Value];
@@ -253,15 +204,6 @@
                 ApplicationArea=#FixedAssets;
                 SourceExpr=LastSalvageValue }
 
-    { 35  ;4   ;Field     ;
-                CaptionML=[DEU=AfA-Grundlage;
-                           ENU=Depreciation Basis];
-                ToolTipML=[DEU=Gibt den Betrag der AfA-Grundlage der Anlage an.;
-                           ENU=Specifies the depreciation basis amount for the fixed asset.];
-                ApplicationArea=#FixedAssets;
-                SourceExpr=Text000;
-                Visible=FALSE }
-
     { 20  ;4   ;Field     ;
                 CaptionML=[DEU=Benutzerdef. AfA;
                            ENU=Custom 2];
@@ -269,15 +211,6 @@
                            ENU=Specifies the total LCY amount for custom 2 entries for the fixed asset.];
                 ApplicationArea=#FixedAssets;
                 SourceExpr=LastCustom2 }
-
-    { 37  ;4   ;Field     ;
-                CaptionML=[DEU=Wartung;
-                           ENU=Maintenance];
-                ToolTipML=[DEU=Gibt die gesamten Wartungskosten der Anlage an. Diese werden aus den Wartungsposten berechnet.;
-                           ENU=Specifies the total maintenance cost for the fixed asset. This is calculated from the maintenance ledger entries.];
-                ApplicationArea=#FixedAssets;
-                SourceExpr=Text000;
-                Visible=FALSE }
 
     { 1901742301;3;Group  ;
                 CaptionML=[DEU=Betrag;
@@ -403,7 +336,6 @@
       DisposalDate@1023 : Date;
       NoOfComponents@1025 : Integer;
       NoOfSoldComponents@1024 : Integer;
-      Text000@1026 : TextConst 'DEU=Platzhalter;ENU=Placeholder';
       DispPriceVisible@19000797 : Boolean INDATASET;
       GLPriceVisible@19022477 : Boolean INDATASET;
       DispDateVisible@19048061 : Boolean INDATASET;

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=30.06.17;
+    Date=27.10.17;
     Time=12:00:00;
-    Version List=NAVW110.00.00.17501;
+    Version List=NAVW110.00.00.18976;
   }
   PROPERTIES
   {
@@ -210,6 +210,7 @@
     VAR
       ItemAttributeValue@1000 : Record 7501;
       ItemAttributeValueMapping@1001 : Record 7505;
+      ItemAttrValueTranslation@1002 : Record 7503;
     BEGIN
       ItemAttributeValueMapping.SETRANGE("Item Attribute ID",ID);
       ItemAttributeValueMapping.DELETEALL;
@@ -219,6 +220,9 @@
 
       ItemAttributeTranslation.SETRANGE("Attribute ID",ID);
       ItemAttributeTranslation.DELETEALL;
+
+      ItemAttrValueTranslation.SETRANGE("Attribute ID",ID);
+      ItemAttrValueTranslation.DELETEALL;
     END;
 
     BEGIN

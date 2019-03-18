@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=30.06.17;
+    Date=27.10.17;
     Time=12:00:00;
-    Version List=NAVW110.00.00.17501,FN9.02;
+    Version List=NAVW110.00.00.18976;
   }
   PROPERTIES
   {
@@ -174,6 +174,7 @@
                                                    Editable=No }
     { 21  ;   ;Qty. to Handle      ;Decimal       ;OnValidate=VAR
                                                                 WhseWkshTemplate@1002 : Record 7328;
+                                                                TempWhseActivLine@1003 : TEMPORARY Record 5767;
                                                                 Confirmed@1000 : Boolean;
                                                                 AvailableQty@1001 : Decimal;
                                                               BEGIN
@@ -219,6 +220,12 @@
                                                                       END
                                                                     END ELSE BEGIN
                                                                       AvailableQty := CheckAvailableQtyBase;
+                                                                      AvailableQty +=
+                                                                        WhseAvailMgt.CalcLineReservedQtyOnInvt(
+                                                                          "Source Type","Source Subtype",
+                                                                          "Source No.","Source Line No.",
+                                                                          "Source Subline No.",
+                                                                          TRUE,'','',TempWhseActivLine);
                                                                       IF "Qty. to Handle (Base)" > AvailableQty THEN BEGIN
                                                                         IF ("Shipping Advice" = "Shipping Advice"::Complete) OR
                                                                            (AvailableQty < 0)
@@ -598,7 +605,7 @@
     PROCEDURE CalcReservedNotFromILEQty@41(QtyBaseAvailToPick@1002 : Decimal;VAR QtyToPick@1001 : Decimal;VAR QtyToPickBase@1000 : Decimal);
     BEGIN
       CreatePick.CheckReservation(
-        QtyBaseAvailToPick,"Location Code","Source Type","Source Subtype","Source No.","Source Line No.","Source Subline No.",
+        QtyBaseAvailToPick,"Source Type","Source Subtype","Source No.","Source Line No.","Source Subline No.",FALSE,
         "Qty. per Unit of Measure",QtyToPick,QtyToPickBase);
     END;
 
@@ -982,10 +989,8 @@
          ((USERID <> '') AND NOT WhseEmployee.GET(USERID,CurrentLocationCode))
       THEN BEGIN
         IF USERID <> '' THEN BEGIN
-          IF WmsMgt.CheckWhseEmployee_FN THEN BEGIN  // Fashion BEDAV CLI 07.04.16
-            CurrentLocationCode := WmsMgt.GetDefaultLocation;
-            WhseWkshName.SETRANGE("Location Code",CurrentLocationCode);
-          END;  // Fashion  BEDAV CLI 07.04.16
+          CurrentLocationCode := WmsMgt.GetDefaultLocation;
+          WhseWkshName.SETRANGE("Location Code",CurrentLocationCode);
         END;
         IF NOT WhseWkshName.FINDFIRST THEN BEGIN
           IF USERID <> '' THEN BEGIN
@@ -1019,29 +1024,22 @@
     VAR
       WhseWkshName@1002 : Record 7327;
       WhseEmployee@1004 : Record 7301;
-      WMSManagement_LC@5079200 : Codeunit 7302;
     BEGIN
       WhseWkshName.GET(
         WhseWkshLine.GETRANGEMAX("Worksheet Template Name"),CurrentWkshName,CurrentLocationCode);
-
-      IF WMSManagement_LC.CheckWhseEmployee_FN THEN BEGIN  // Fashion BEDAV CLI 07.04.16
-        IF (USERID <> '') AND NOT WhseEmployee.GET(USERID,CurrentLocationCode) THEN
-          ERROR(Text009,CurrentLocationCode,WhseWkshName.TABLECAPTION,CurrentWkshName,USERID);
-      END;  // Fashion BEDAV CLI 07.04.16
+      IF (USERID <> '') AND NOT WhseEmployee.GET(USERID,CurrentLocationCode) THEN
+        ERROR(Text009,CurrentLocationCode,WhseWkshName.TABLECAPTION,CurrentWkshName,USERID);
     END;
 
     LOCAL PROCEDURE CheckWhseEmployee@15();
     VAR
       WhseEmployee@1000 : Record 7301;
-      WMSManagement_LC@5079200 : Codeunit 7302;
     BEGIN
-      IF WMSManagement_LC.CheckWhseEmployee_FN THEN BEGIN  // Fashion BEDAV CLI 07.04.16
-        IF USERID <> '' THEN BEGIN
-          WhseEmployee.SETRANGE("User ID",USERID);
-          IF WhseEmployee.ISEMPTY THEN
-            ERROR(Text007,USERID);
-        END;
-      END;  // Fashion BEDAV CLI 07.04.16
+      IF USERID <> '' THEN BEGIN
+        WhseEmployee.SETRANGE("User ID",USERID);
+        IF WhseEmployee.ISEMPTY THEN
+          ERROR(Text007,USERID);
+      END;
     END;
 
     PROCEDURE SetWhseWkshName@7(CurrentWkshName@1000 : Code[10];CurrentLocationCode@1002 : Code[10];VAR WhseWkshLine@1001 : Record 7326);
@@ -1357,10 +1355,6 @@
     END;
 
     BEGIN
-    {
-      Fashion
-      BEDAV CLI 07.04.16 Prüfung Lagermitarbeiter
-    }
     END.
   }
 }

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=30.10.16;
+    Date=25.10.16;
     Time=12:00:00;
-    Version List=NAVW110.00,FN8.02;
+    Version List=NAVW110.00;
   }
   PROPERTIES
   {
@@ -207,48 +207,6 @@
                                                    DecimalPlaces=0:5 }
     { 105 ;   ;Shipment Date       ;Date          ;CaptionML=[DEU=Warenausg.-Datum;
                                                               ENU=Shipment Date] }
-    { 5079205;;Size Run            ;Code10        ;FieldClass=FlowField;
-                                                   CalcFormula=Lookup("Item Variant"."Size Run" WHERE (Item No.=FIELD(No.),
-                                                                                                       Code=FIELD(Variant Code)));
-                                                   CaptionML=[DEU=Größengangcode;
-                                                              ENU=Size Run Code];
-                                                   Description=FN;
-                                                   Editable=No }
-    { 5079207;;Size                ;Code10        ;FieldClass=FlowField;
-                                                   CalcFormula=Lookup("Item Variant".Size WHERE (Item No.=FIELD(No.),
-                                                                                                 Code=FIELD(Variant Code)));
-                                                   CaptionML=[DEU=Größe;
-                                                              ENU=Size];
-                                                   Description=FN;
-                                                   Editable=No }
-    { 5079215;;Colour              ;Code35        ;FieldClass=FlowField;
-                                                   CalcFormula=Lookup("Item Variant".Colour WHERE (Item No.=FIELD(No.),
-                                                                                                   Code=FIELD(Variant Code)));
-                                                   CaptionML=[DEU=Farbcode;
-                                                              ENU=Colour Code];
-                                                   Description=FN BEDAV USC 15.10.15 Code10 => Code35;
-                                                   Editable=No }
-    { 5079216;;Subst. Size Run     ;Code10        ;FieldClass=FlowField;
-                                                   CalcFormula=Lookup("Item Variant"."Size Run" WHERE (Item No.=FIELD(Substitute No.),
-                                                                                                       Code=FIELD(Substitute Variant Code)));
-                                                   CaptionML=[DEU=Ersatzgrößengang Code;
-                                                              ENU=Size Run Code];
-                                                   Description=FN;
-                                                   Editable=No }
-    { 5079217;;Subst. Size         ;Code10        ;FieldClass=FlowField;
-                                                   CalcFormula=Lookup("Item Variant".Size WHERE (Item No.=FIELD(Substitute No.),
-                                                                                                 Code=FIELD(Substitute Variant Code)));
-                                                   CaptionML=[DEU=Ersatzgröße;
-                                                              ENU=Size];
-                                                   Description=FN;
-                                                   Editable=No }
-    { 5079218;;Subst. Colour       ;Code35        ;FieldClass=FlowField;
-                                                   CalcFormula=Lookup("Item Variant".Colour WHERE (Item No.=FIELD(Substitute No.),
-                                                                                                   Code=FIELD(Substitute Variant Code)));
-                                                   CaptionML=[DEU=Ersatzfarbcode;
-                                                              ENU=Colour Code];
-                                                   Description=FN BEDAV USC 15.10.15 Code10 => Code35;
-                                                   Editable=No }
   }
   KEYS
   {
@@ -394,11 +352,6 @@
     END;
 
     BEGIN
-    {
-      Fashion
-
-      BEDAV USC 15.10.15 Anpassungen an neues Farbdatenmodell
-    }
     END.
   }
 }

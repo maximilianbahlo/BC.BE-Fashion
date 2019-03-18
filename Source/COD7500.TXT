@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.08.17;
+    Date=27.10.17;
     Time=12:00:00;
-    Version List=NAVW110.00.00.18197;
+    Version List=NAVW110.00.00.18976;
   }
   PROPERTIES
   {
@@ -134,9 +134,14 @@
         IF ItemAttributeValueMapping.ISEMPTY THEN
           TempFilteredItem.DELETE;
       UNTIL TempFilteredItem.NEXT = 0;
+      ItemAttributeValueMapping.SETRANGE("No.");
     END;
 
     PROCEDURE GetItemNoFilterText@12(VAR TempFilteredItem@1000 : TEMPORARY Record 27;VAR ParameterCount@1004 : Integer) FilterText : Text;
+    VAR
+      NextItem@1002 : Record 27;
+      PreviousNo@1001 : Code[20];
+      FilterRangeStarted@1003 : Boolean;
     BEGIN
       IF NOT TempFilteredItem.FINDSET THEN BEGIN
         FilterText := '<>*';
@@ -144,11 +149,35 @@
       END;
 
       REPEAT
-        FilterText += STRSUBSTNO('%1|',TempFilteredItem."No.");
-        ParameterCount += 1;
+        IF FilterText = '' THEN BEGIN
+          FilterText := TempFilteredItem."No.";
+          NextItem."No." := TempFilteredItem."No.";
+          ParameterCount += 1;
+        END ELSE BEGIN
+          IF NextItem.NEXT = 0 THEN
+            NextItem."No." := '';
+          IF TempFilteredItem."No." = NextItem."No." THEN BEGIN
+            IF NOT FilterRangeStarted THEN
+              FilterText += '..';
+            FilterRangeStarted := TRUE;
+          END ELSE
+            IF NOT FilterRangeStarted THEN BEGIN
+              FilterText += STRSUBSTNO('|%1',TempFilteredItem."No.");
+              ParameterCount += 1;
+            END ELSE BEGIN
+              FilterText += STRSUBSTNO('%1|%2',PreviousNo,TempFilteredItem."No.");
+              FilterRangeStarted := FALSE;
+              ParameterCount += 2;
+            END;
+        END;
+        PreviousNo := TempFilteredItem."No.";
       UNTIL TempFilteredItem.NEXT = 0;
 
-      FilterText := COPYSTR(FilterText,1,STRLEN(FilterText) - 1);
+      // close range if needed
+      IF FilterRangeStarted THEN BEGIN
+        FilterText += STRSUBSTNO('%1',PreviousNo);
+        ParameterCount += 1;
+      END;
     END;
 
     PROCEDURE InheritAttributesFromItemCategory@13(Item@1007 : Record 27;NewItemCategoryCode@1002 : Code[20];OldItemCategoryCode@1003 : Code[20]);
@@ -226,15 +255,15 @@
 
     LOCAL PROCEDURE InsertItemAttributeValueMapping@43(Item@1002 : Record 27;VAR TempItemAttributeValueToInsert@1000 : TEMPORARY Record 7501);
     VAR
-      DummyItemAttributeValueMapping@1001 : Record 7505;
+      ItemAttributeValueMapping@1001 : Record 7505;
     BEGIN
       IF TempItemAttributeValueToInsert.FINDFIRST THEN
         REPEAT
-          DummyItemAttributeValueMapping."Table ID" := DATABASE::Item;
-          DummyItemAttributeValueMapping."No." := Item."No.";
-          DummyItemAttributeValueMapping."Item Attribute ID" := TempItemAttributeValueToInsert."Attribute ID";
-          DummyItemAttributeValueMapping."Item Attribute Value ID" := TempItemAttributeValueToInsert.ID;
-          IF DummyItemAttributeValueMapping.INSERT(TRUE) THEN;
+          ItemAttributeValueMapping."Table ID" := DATABASE::Item;
+          ItemAttributeValueMapping."No." := Item."No.";
+          ItemAttributeValueMapping."Item Attribute ID" := TempItemAttributeValueToInsert."Attribute ID";
+          ItemAttributeValueMapping."Item Attribute Value ID" := TempItemAttributeValueToInsert.ID;
+          IF ItemAttributeValueMapping.INSERT(TRUE) THEN;
         UNTIL TempItemAttributeValueToInsert.NEXT = 0;
     END;
 
@@ -314,16 +343,16 @@
 
     LOCAL PROCEDURE InsertBufferedItemAttributeValueMapping@11(Item@1002 : Record 27;VAR TempItemAttributeValueToInsert@1000 : TEMPORARY Record 7501;VAR TempInsertedItemAttributeValueMapping@1003 : TEMPORARY Record 7505);
     VAR
-      DummyItemAttributeValueMapping@1001 : Record 7505;
+      ItemAttributeValueMapping@1001 : Record 7505;
     BEGIN
       IF TempItemAttributeValueToInsert.FINDFIRST THEN
         REPEAT
-          DummyItemAttributeValueMapping."Table ID" := DATABASE::Item;
-          DummyItemAttributeValueMapping."No." := Item."No.";
-          DummyItemAttributeValueMapping."Item Attribute ID" := TempItemAttributeValueToInsert."Attribute ID";
-          DummyItemAttributeValueMapping."Item Attribute Value ID" := TempItemAttributeValueToInsert.ID;
-          IF DummyItemAttributeValueMapping.INSERT(TRUE) THEN BEGIN
-            TempInsertedItemAttributeValueMapping.TRANSFERFIELDS(DummyItemAttributeValueMapping);
+          ItemAttributeValueMapping."Table ID" := DATABASE::Item;
+          ItemAttributeValueMapping."No." := Item."No.";
+          ItemAttributeValueMapping."Item Attribute ID" := TempItemAttributeValueToInsert."Attribute ID";
+          ItemAttributeValueMapping."Item Attribute Value ID" := TempItemAttributeValueToInsert.ID;
+          IF ItemAttributeValueMapping.INSERT(TRUE) THEN BEGIN
+            TempInsertedItemAttributeValueMapping.TRANSFERFIELDS(ItemAttributeValueMapping);
             TempInsertedItemAttributeValueMapping.INSERT;
           END;
         UNTIL TempItemAttributeValueToInsert.NEXT = 0;
@@ -348,7 +377,8 @@
       ItemCategory.SETRANGE("Parent Category",CategoryCode);
       IF ItemCategory.FINDSET THEN
         REPEAT
-          SearchCategoryItemsForAttribute(ItemCategory.Code,AttributeID);
+          IF SearchCategoryItemsForAttribute(ItemCategory.Code,AttributeID) THEN
+            EXIT(TRUE);
         UNTIL ItemCategory.NEXT = 0;
     END;
 

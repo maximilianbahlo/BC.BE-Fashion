@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=04.08.17;
+    Date=23.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00.00.17972,OPP9.00;
+    Version List=NAVW110.00.00.19421;
   }
   PROPERTIES
   {
@@ -52,6 +52,7 @@
       UpdateAnalysisView@1020 : Codeunit 410;
       NextDtldCustLedgEntryEntryNo@1014 : Integer;
       NextDtldVendLedgEntryEntryNo@1013 : Integer;
+      TransactionKey@1001 : Integer;
     BEGIN
       SourceCodeSetup.GET;
       IF ReversalEntry2."Reversal Type" = ReversalEntry2."Reversal Type"::Register THEN
@@ -67,6 +68,9 @@
             IF TempRevertTransactionNo.INSERT THEN;
           UNTIL ReversalEntry2.NEXT = 0;
       END;
+
+      TransactionKey := GetTransactionKey;
+      SaveReversalEntries(ReversalEntry2,TransactionKey);
 
       GenJnlLine.INIT;
       GenJnlLine."Source Code" := SourceCodeSetup.Reversal;
@@ -118,6 +122,8 @@
           GLReg2.Reversed := TRUE;
           GLReg2.MODIFY;
         END;
+
+      DeleteReversalEntries(TransactionKey);
 
       UpdateAnalysisView.UpdateAll(0,TRUE);
     END;
@@ -547,50 +553,81 @@
 
     LOCAL PROCEDURE SetReversalDescription@2(RecVar@1000 : Variant;VAR Description@1002 : Text[50]);
     VAR
-      RecRef@1001 : RecordRef;
-      FieldRef@1004 : FieldRef;
-      DescriptionFieldNo@1003 : Integer;
+      ReversalEntry@1005 : Record 179;
     BEGIN
-      RecRef.GETTABLE(RecVar);
-      DescriptionFieldNo := GetDescriptionFieldNo(RecRef);
-      IF DescriptionFieldNo = 0 THEN
-        EXIT;
-
-      FieldRef := RecRef.FIELD(DescriptionFieldNo);
-      Description := COPYSTR(FORMAT(FieldRef.VALUE),1,MAXSTRLEN(Description));
+      FilterReversalEntry(ReversalEntry,RecVar);
+      IF ReversalEntry.FINDFIRST THEN
+        Description := ReversalEntry.Description;
     END;
 
-    LOCAL PROCEDURE GetDescriptionFieldNo@5(RecRef@1001 : RecordRef) : Integer;
+    LOCAL PROCEDURE GetTransactionKey@11() : Integer;
+    VAR
+      ReversalEntry@1000 : Record 179;
+    BEGIN
+      ReversalEntry.SETCURRENTKEY("Transaction No.");
+      ReversalEntry.SETFILTER("Transaction No.",'<%1',0);
+      IF ReversalEntry.FINDFIRST THEN;
+      EXIT(ReversalEntry."Transaction No." - 1);
+    END;
+
+    LOCAL PROCEDURE FilterReversalEntry@5(VAR ReversalEntry@1000 : Record 179;RecVar@1001 : Variant);
     VAR
       GLEntry@1002 : Record 17;
       CustLedgerEntry@1003 : Record 21;
       VendorLedgerEntry@1004 : Record 25;
       BankAccountLedgerEntry@1005 : Record 271;
+      RecRef@1008 : RecordRef;
     BEGIN
+      RecRef.GETTABLE(RecVar);
       CASE RecRef.NUMBER OF
         DATABASE::"G/L Entry":
-          EXIT(GLEntry.FIELDNO(Description));
+          BEGIN
+            ReversalEntry.SETRANGE("Entry Type",ReversalEntry."Entry Type"::"G/L Account");
+            GLEntry := RecVar;
+            ReversalEntry.SETRANGE("Entry No.",GLEntry."Entry No.");
+          END;
         DATABASE::"Cust. Ledger Entry":
-          EXIT(CustLedgerEntry.FIELDNO(Description));
+          BEGIN
+            ReversalEntry.SETRANGE("Entry Type",ReversalEntry."Entry Type"::Customer);
+            CustLedgerEntry := RecVar;
+            ReversalEntry.SETRANGE("Entry No.",CustLedgerEntry."Entry No.");
+          END;
         DATABASE::"Vendor Ledger Entry":
-          EXIT(VendorLedgerEntry.FIELDNO(Description));
+          BEGIN
+            ReversalEntry.SETRANGE("Entry Type",ReversalEntry."Entry Type"::Vendor);
+            VendorLedgerEntry := RecVar;
+            ReversalEntry.SETRANGE("Entry No.",VendorLedgerEntry."Entry No.");
+          END;
         DATABASE::"Bank Account Ledger Entry":
-          EXIT(BankAccountLedgerEntry.FIELDNO(Description));
+          BEGIN
+            ReversalEntry.SETRANGE("Entry Type",ReversalEntry."Entry Type"::"Bank Account");
+            BankAccountLedgerEntry := RecVar;
+            ReversalEntry.SETRANGE("Entry No.",BankAccountLedgerEntry."Entry No.");
+          END;
       END;
+    END;
 
-      EXIT(0);
+    LOCAL PROCEDURE SaveReversalEntries@22(VAR TempReversalEntry@1000 : TEMPORARY Record 179;TransactionKey@1002 : Integer);
+    VAR
+      ReversalEntry@1001 : Record 179;
+    BEGIN
+      IF TempReversalEntry.FINDSET THEN
+        REPEAT
+          ReversalEntry := TempReversalEntry;
+          ReversalEntry."Transaction No." := TransactionKey;
+          ReversalEntry.INSERT;
+        UNTIL TempReversalEntry.NEXT = 0;
+    END;
+
+    LOCAL PROCEDURE DeleteReversalEntries@23(TransactionKey@1001 : Integer);
+    VAR
+      ReversalEntry@1000 : Record 179;
+    BEGIN
+      ReversalEntry.SETRANGE("Transaction No.",TransactionKey);
+      ReversalEntry.DELETEALL;
     END;
 
     BEGIN
-    {
-      -----------------------------------------------------
-      (c) gbedv, OPplus, All rights reserved
-
-      No.  Date       changed
-      -----------------------------------------------------
-      EA   01.11.08   Function Extended Application
-      -----------------------------------------------------
-    }
     END.
   }
 }

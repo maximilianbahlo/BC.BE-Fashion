@@ -4,7 +4,7 @@
   {
     Date=04.08.17;
     Time=12:00:00;
-    Version List=NAVW110.00.00.17972,FN8.02;
+    Version List=NAVW110.00.00.17972;
   }
   PROPERTIES
   {
@@ -84,10 +84,7 @@
     { 3   ;   ;Line No.            ;Integer       ;CaptionML=[DEU=Zeilennr.;
                                                               ENU=Line No.] }
     { 11  ;   ;Item No.            ;Code20        ;TableRelation=Item WHERE (Type=CONST(Inventory));
-                                                   OnValidate=VAR
-                                                                SizeRunAssi_LT@5079201 : Record 5079206;
-                                                                ColourAssi_LT@5079200 : Record 5079216;
-                                                              BEGIN
+                                                   OnValidate=BEGIN
                                                                 ReserveProdOrderLine.VerifyChange(Rec,xRec);
                                                                 TESTFIELD("Finished Quantity",0);
                                                                 CALCFIELDS("Reserved Quantity");
@@ -136,17 +133,6 @@
                                                                       "Routing Reference No." := -10000
                                                                     ELSE
                                                                       "Routing Reference No." := "Line No.";
-                                                                    // Fashion...
-                                                                    VALIDATE("Ident Numbers Type",Item."Ident Numbers Type");
-                                                                    SizeRunAssi_LT.RESET;
-                                                                    SizeRunAssi_LT.SETRANGE("Item No.","Item No.");
-                                                                    IF SizeRunAssi_LT.FIND('-') AND (SizeRunAssi_LT.NEXT = 0) THEN
-                                                                      VALIDATE("Size Run",SizeRunAssi_LT."Size Run");
-                                                                    ColourAssi_LT.RESET;
-                                                                    ColourAssi_LT.SETRANGE("Item No.","Item No.");
-                                                                    IF ColourAssi_LT.FIND('-') AND (ColourAssi_LT.NEXT = 0) THEN
-                                                                      VALIDATE(Colour,ColourAssi_LT."Colour Code");
-                                                                    // ...Fashion
                                                                 END;
                                                                 IF "Item No." <> xRec."Item No." THEN
                                                                   VALIDATE(Quantity);
@@ -172,16 +158,10 @@
                                                                   EXIT;
                                                                 END;
                                                                 ItemVariant.GET("Item No.","Variant Code");
-                                                                IF ItemVariant.Description <> '' THEN   // Fashion
-                                                                  Description := ItemVariant.Description;
+                                                                Description := ItemVariant.Description;
                                                                 "Description 2" := ItemVariant."Description 2";
                                                                 GetUpdateFromSKU;
                                                                 GetDefaultBin;
-                                                                // Fashion..
-                                                                VALIDATE(Colour,ItemVariant.Colour);
-                                                                VALIDATE("Size Run",ItemVariant."Size Run");
-                                                                VALIDATE(Size,ItemVariant.Size);
-                                                                // ..Fashion
                                                               END;
 
                                                    CaptionML=[DEU=Variantencode;
@@ -266,7 +246,6 @@
                                                                 IF CurrFieldNo <> 0 THEN
                                                                   VALIDATE("Ending Time");
                                                                 "Cost Amount" := ROUND(Quantity * "Unit Cost");
-                                                                VALIDATE("Quantity to Produce", Quantity);  // Fashion
                                                               END;
 
                                                    CaptionML=[DEU=Menge;
@@ -583,129 +562,6 @@
                                                    Editable=No;
                                                    AutoFormatType=1;
                                                    AutoFormatExpr=GetCurrencyCode }
-    { 5079204;;Ident Numbers Type  ;Option        ;OnValidate=BEGIN
-                                                                // Fashion..
-                                                                IF ("Item No."<>'') THEN BEGIN
-                                                                  GetItem();
-                                                                  TESTFIELD("Ident Numbers Type",Item."Ident Numbers Type");
-                                                                END;
-                                                                // ..Fashion
-                                                              END;
-
-                                                   CaptionML=[DEU=Identnummerntyp;
-                                                              ENU=Ident Numbers Type];
-                                                   OptionCaptionML=[DEU=Standard,Einzelident,Gruppenident,EAN;
-                                                                    ENU=Default,Single Ident,Group Ident,EAN];
-                                                   OptionString=Default,Single Ident,Group Ident,EAN;
-                                                   Description=FN;
-                                                   Editable=No }
-    { 5079205;;Size Run            ;Code10        ;TableRelation="Size Runs Assigned"."Size Run" WHERE (Item No.=FIELD(Item No.));
-                                                   OnValidate=VAR
-                                                                SizesAssi_LT@5079200 : Record 5079208;
-                                                              BEGIN
-                                                                // Fashion..
-                                                                IF "Size Run" <> '' THEN BEGIN
-                                                                  SizesAssi_LT.RESET;
-                                                                  SizesAssi_LT.SETRANGE("Size Run","Size Run");
-                                                                  IF SizesAssi_LT.FIND('-') AND (SizesAssi_LT.NEXT = 0) THEN
-                                                                    VALIDATE(Size,SizesAssi_LT.Size);
-                                                                END;
-                                                                GetVariant_FN(Rec);
-                                                                CheckChangeOK_FN();
-                                                                // ..Fashion
-                                                              END;
-
-                                                   CaptionML=[DEU=Größengangcode;
-                                                              ENU=Size Run];
-                                                   Description=FN;
-                                                   Editable=No }
-    { 5079207;;Size                ;Code10        ;TableRelation="Sizes Assigned".Size WHERE (Size Run=FIELD(Size Run));
-                                                   OnValidate=BEGIN
-                                                                // Fashion...
-                                                                GetVariant_FN(Rec);
-                                                                CheckChangeOK_FN();
-                                                                // ..Fashion
-                                                              END;
-
-                                                   CaptionML=[DEU=Größe;
-                                                              ENU=Size];
-                                                   Description=FN;
-                                                   Editable=No }
-    { 5079215;;Colour              ;Code35        ;TableRelation="Colours Assigned"."Colour Code" WHERE (Item No.=FIELD(Item No.));
-                                                   OnValidate=BEGIN
-                                                                // Fashion...
-                                                                GetVariant_FN(Rec);
-                                                                CheckChangeOK_FN();
-                                                                // ..Fashion
-                                                              END;
-
-                                                   CaptionML=[DEU=Farbcode;
-                                                              ENU=Colour];
-                                                   Description=FN BEDAV USC 15.10.15 Code10 => Code35;
-                                                   Editable=No }
-    { 5079220;;EAN-Code            ;Code20        ;TableRelation=EAN.Code WHERE (Item No.=FIELD(Item No.));
-                                                   OnValidate=BEGIN
-                                                                // Fashion...
-                                                                IF "EAN-Code" <> '' THEN
-                                                                  GetEANValues_FN("EAN-Code",Rec);
-                                                                // ...Fashion
-                                                              END;
-
-                                                   ValidateTableRelation=No;
-                                                   CaptionML=[DEU=EAN-Code;
-                                                              ENU=EAN Code];
-                                                   Description=FN }
-    { 5138661;;Source Type         ;Option        ;CaptionML=[DEU=Herkunftsart;
-                                                              ENU=Source Type];
-                                                   OptionCaptionML=[DEU=Artikel,Fertigungsfamilie,Verkaufsauftrag,Artikelgruppe;
-                                                                    ENU=Item,Family,Sales Header,Item Group];
-                                                   OptionString=Item,Family,Sales Header,Artikelgruppe;
-                                                   Description=FN PDM;
-                                                   Editable=No }
-    { 5138662;;Source No.          ;Code20        ;TableRelation=IF (Source Type=CONST(Item)) Item
-                                                                 ELSE IF (Source Type=CONST(Family)) Family
-                                                                 ELSE IF (Status=CONST(Simulated),
-                                                                          Source Type=CONST(Sales Header)) "Sales Header".No. WHERE (Document Type=CONST(Quote))
-                                                                          ELSE IF (Status=FILTER(Planned..),
-                                                                                   Source Type=CONST(Sales Header)) "Sales Header".No. WHERE (Document Type=CONST(Order));
-                                                   CaptionML=[DEU=Herkunftsnr.;
-                                                              ENU=Source No.];
-                                                   Description=FN PDM;
-                                                   Editable=No }
-    { 5138663;;Source Ref. No.     ;Integer       ;CaptionML=[DEU=Herkunfts-Ref.-Nr.;
-                                                              ENU=Source Ref. No.];
-                                                   Description=FN PDM;
-                                                   Editable=No }
-    { 5138664;;Colour Description  ;Text50        ;FieldClass=FlowField;
-                                                   CalcFormula=Lookup("Colours Assigned"."Colour Description" WHERE (Item No.=FIELD(Item No.),
-                                                                                                                     Colour Code=FIELD(Colour)));
-                                                   CaptionML=[DEU=Farbbeschreibung;
-                                                              ENU=Colour Description];
-                                                   Description=FN PDM;
-                                                   Editable=No }
-    { 5138665;;Colour Description 2;Text50        ;FieldClass=FlowField;
-                                                   CalcFormula=Lookup("Colours Assigned"."Colour Description" WHERE (Item No.=FIELD(Item No.),
-                                                                                                                     Colour Code=FIELD(Colour)));
-                                                   CaptionML=[DEU=Farbbeschreibung 2;
-                                                              ENU=Colour Description 2];
-                                                   Description=FN PDM;
-                                                   Editable=No }
-    { 5138666;;Quantity to Produce ;Decimal       ;OnValidate=VAR
-                                                                Text01_L@5079200 : TextConst 'DEU=Sie können nicht mehr als die %1 %2 produzieren.;ENU=You can not produce more than %1 %2.';
-                                                                Text02_L@5079201 : TextConst 'DEU=Sie können nicht weniger als die bereits fertig gemeldeten %1 %2 produzieren.;ENU=You cannot produce less than %1 %2, which is already finished.';
-                                                              BEGIN
-                                                                // Fashion..
-                                                                IF "Quantity to Produce" > Quantity THEN
-                                                                  ERROR(Text01_L, Quantity, "Unit of Measure Code");
-                                                                IF "Quantity to Produce" < "Finished Quantity" THEN
-                                                                  ERROR(Text02_L,"Finished Quantity", "Unit of Measure Code");
-                                                                // ..Fashion
-                                                              END;
-
-                                                   CaptionML=[DEU=Menge zu produzieren;
-                                                              ENU=Quantity to Produce];
-                                                   DecimalPlaces=0:5;
-                                                   Description=FN PDM }
     { 99000750;;Production BOM Version Code;Code20;TableRelation="Production BOM Version"."Version Code" WHERE (Production BOM No.=FIELD(Production BOM No.));
                                                    OnValidate=BEGIN
                                                                 IF "Production BOM Version Code" = '' THEN
@@ -1232,78 +1088,7 @@
       SETRANGE("Prod. Order No.",OrderNo);
     END;
 
-    PROCEDURE "####Fashion#######"@5079203();
     BEGIN
-    END;
-
-    PROCEDURE GetVariant_FN@5079200(VAR ProdLine_PT@5079200 : Record 5406);
-    VAR
-      ItemVariant_LT@5079201 : Record 5401;
-    BEGIN
-      // Fashion..
-      IF (ProdLine_PT."Ident Numbers Type" <> ProdLine_PT."Ident Numbers Type"::Default) THEN BEGIN
-        IF ProdLine_PT."Item No." <> '' THEN
-          IF (ProdLine_PT.Colour = '') OR (ProdLine_PT."Size Run" = '') OR (ProdLine_PT.Size = '') THEN BEGIN
-            IF ProdLine_PT."Variant Code" <> '' THEN
-              ProdLine_PT."Variant Code" := '';
-          END ELSE BEGIN
-            IF ProdLine_PT."Variant Code" <> '' THEN BEGIN
-              ItemVariant_LT.GET("Item No.",ProdLine_PT."Variant Code");
-              ProdLine_PT.TESTFIELD(Colour,ItemVariant_LT.Colour);
-              ProdLine_PT.TESTFIELD("Size Run",ItemVariant_LT."Size Run");
-              ProdLine_PT.TESTFIELD(Size,ItemVariant_LT.Size);
-            END ELSE BEGIN
-              ItemVariant_LT.SETRANGE("Item No.",ProdLine_PT."Item No.");
-              ItemVariant_LT.SETRANGE(Colour,ProdLine_PT.Colour);
-              ItemVariant_LT.SETRANGE("Size Run",ProdLine_PT."Size Run");
-              ItemVariant_LT.SETRANGE(Size,ProdLine_PT.Size);
-              ItemVariant_LT.FINDFIRST;
-              ProdLine_PT."Variant Code" := ItemVariant_LT.Code
-            END;
-          END;
-      END;
-      // ..Fashion
-    END;
-
-    PROCEDURE CheckChangeOK_FN@5079201();
-    VAR
-      Text01_L@5079200 : TextConst 'DEU=Änderung der Attribute nicht mehr erlaubt.;ENU=Changing Attributes not allowed.';
-    BEGIN
-      // Fashion..
-      IF ("Finished Quantity"<>0) THEN BEGIN
-        IF (Colour <> xRec.Colour) OR ("Size Run" <> xRec."Size Run") OR (Size <> xRec.Size) THEN
-          ERROR(Text01_L);
-      END;
-      // .. Fashion
-    END;
-
-    PROCEDURE GetEANValues_FN@5079202(EANNoCode_P@5079201 : Code[20];VAR ProdLine_PT@5079200 : Record 5406);
-    VAR
-      EAN_LT@5079202 : Record 5079220;
-    BEGIN
-      // Fashion..
-      IF EAN_LT.GET(EANNoCode_P) THEN BEGIN
-        WITH ProdLine_PT DO BEGIN
-          "Item No." := EAN_LT."Item No.";
-          VALIDATE("Item No.");
-          "EAN-Code" := EANNoCode_P;
-          Colour := EAN_LT."Colour Code";  // BEDAV USC 15.10.15
-          "Size Run" := EAN_LT."Size Run";
-          Size := EAN_LT.Size     ;
-          "Unit Cost" := EAN_LT."Unit Cost (LCY)";
-          "Ident Numbers Type" := "Ident Numbers Type"::EAN;
-        END;
-        VALIDATE(Size);
-      END;
-      // .. Fashion
-    END;
-
-    BEGIN
-    {
-      Fashion
-
-      BEDAV USC 15.10.15 Anpassungen an neues Farbdatenmodell
-    }
     END.
   }
 }

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=15.09.15;
+    Date=26.09.17;
     Time=12:00:00;
-    Version List=NAVW19.00;
+    Version List=NAVW110.00.00.18609;
   }
   PROPERTIES
   {
@@ -82,7 +82,7 @@
                                                    DecimalPlaces=0:5;
                                                    MinValue=0;
                                                    MaxValue=24 }
-    { 10  ;   ;Total per Week      ;Decimal       ;CaptionML=[DEU=Stunden pro Woche;
+    { 10  ;   ;Total per Week      ;Decimal       ;CaptionML=[DEU=Gesamt pro Woche;
                                                               ENU=Total per Week];
                                                    DecimalPlaces=0:5;
                                                    Editable=No }

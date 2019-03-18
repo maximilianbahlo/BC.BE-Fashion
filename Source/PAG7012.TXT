@@ -4,7 +4,7 @@
   {
     Date=28.05.17;
     Time=12:00:00;
-    Version List=NAVW110.00.00.16996,FN10.03;
+    Version List=NAVW110.00.00.16996;
   }
   PROPERTIES
   {
@@ -138,7 +138,8 @@
     { 6   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Währungscode des Einkaufspreises an.;
                            ENU=Specifies the currency code of the purchase price.];
-                SourceExpr="Currency Code" }
+                SourceExpr="Currency Code";
+                Visible=FALSE }
 
     { 16  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Einheitencode an, für den der Einkaufspreis gilt.;
@@ -169,18 +170,6 @@
                            ENU=Specifies the date to which the purchase price is valid.];
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr="Ending Date" }
-
-    { 5079200;2;Field     ;
-                SourceExpr="Colour Code" }
-
-    { 5079204;2;Field     ;
-                SourceExpr="Colour Desription" }
-
-    { 5079202;2;Field     ;
-                SourceExpr="Size Run" }
-
-    { 5079203;2;Field     ;
-                SourceExpr=Size }
 
     { 1900000007;0;Container;
                 ContainerType=FactBoxArea }
@@ -323,13 +312,6 @@
     END;
 
     BEGIN
-    {
-      Fashion
-
-      BEDAV USC 01.06.16 - ItemVariant_GT ausgebaut
-                         - Feld "Colour Description" eingebaut
-      BEDAV USC 28.12.16 - "Currency Code" Visibile auf <TRUE> geändert
-    }
     END.
   }
 }

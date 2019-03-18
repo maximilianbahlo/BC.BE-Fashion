@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=26.09.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW110.00.00.18609;
   }
   PROPERTIES
   {
@@ -13,7 +13,7 @@
     SourceTable=Table27;
     PageType=Card;
     RefreshOnActivate=Yes;
-    PromotedActionCategoriesML=[DEU=Neu,Verarbeiten,Melden,Artikel,Historie,Sonderpreise und -rabatte,Genehmigen,Genehmigung anfordern,Details;
+    PromotedActionCategoriesML=[DEU=Neu,Verarbeiten,Bericht,Artikel,Historie,Sonderpreise und -rabatte,Genehmigen,Genehmigung anfordern,Details;
                                 ENU=New,Process,Report,Item,History,Special Prices & Discounts,Approve,Request Approval,Details];
     OnInit=BEGIN
              InitControls

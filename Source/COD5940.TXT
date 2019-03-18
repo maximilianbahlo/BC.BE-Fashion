@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.08.17;
+    Date=23.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00.00.18197;
+    Version List=NAVW110.00.00.19421;
   }
   PROPERTIES
   {
@@ -31,6 +31,7 @@
       ServMgtSetup@1022 : Record 5911;
       ServLedgEntry@1029 : Record 5907;
       ServLedgEntry2@1030 : Record 5907;
+      TempServLedgEntry@1017 : TEMPORARY Record 5907;
       ServLine@1031 : Record 5902;
       ServHeader@1032 : Record 5900;
       ServiceRegister@1060 : Record 5934;
@@ -60,6 +61,7 @@
       BlankTxt@1012 : TextConst 'DEU=<leer>;ENU=<blank>';
       ErrorSplitErr@1013 : TextConst 'DEU=%1\\%2.;ENU=%1\\%2.';
       AmountType@1014 : ',Amount,DiscAmount,UnitPrice,UnitCost';
+      TempServLedgEntriesIsSet@1023 : Boolean;
 
     PROCEDURE CreateInvoice@3(ServContractToInvoice@1001 : Record 5965) InvNo@1000 : Code[20];
     VAR
@@ -817,6 +819,7 @@
           GlAcc.TESTFIELD("Direct Posting");
         END;
 
+        FillTempServiceLedgerEntries(ServContractHeader);
         Currency.InitRoundingPrecision;
 
         IF "Line Amount" > 0 THEN BEGIN
@@ -945,7 +948,6 @@
             AccountNo := ServContractAccGr."Non-Prepaid Contract Acc.";
           ApplyServiceLedgerEntryAmounts :=
             LookUpAmountToCredit(
-              ServContract,
               ServItemNo,
               ItemNo,
               WDate,
@@ -1613,29 +1615,51 @@
       EXIT(ServContrHeader."Expiration Date" = CALCDATE('<1Y-1D>',ServContrHeader."Starting Date"));
     END;
 
-    LOCAL PROCEDURE LookUpAmountToCredit@22(ServiceContractHeader@1000 : Record 5965;ServItemNo@1001 : Code[20];ItemNo@1009 : Code[20];PostingDate@1002 : Date;VAR LineAmount@1003 : Decimal;VAR CostAmount@1004 : Decimal;VAR UnitPrice@1005 : Decimal;VAR DiscountAmt@1007 : Decimal;VAR ServLedgEntryNo@1008 : Integer) : Boolean;
+    LOCAL PROCEDURE FillTempServiceLedgerEntries@58(ServiceContractHeader@1001 : Record 5965);
     VAR
-      ServiceLedgerEntry@1006 : Record 5907;
+      ServiceLedgerEntry@1000 : Record 5907;
+    BEGIN
+      IF TempServLedgEntriesIsSet THEN
+        EXIT;
+      TempServLedgEntry.DELETEALL;
+      WITH ServiceLedgerEntry DO BEGIN
+        SETRANGE("Service Contract No.",ServiceContractHeader."Contract No.");
+        SETRANGE("Entry Type","Entry Type"::Sale);
+        IF NOT FINDSET THEN
+          EXIT;
+        REPEAT
+          TempServLedgEntry := ServiceLedgerEntry;
+          TempServLedgEntry.INSERT;
+        UNTIL NEXT = 0;
+        TempServLedgEntriesIsSet := TRUE;
+      END;
+    END;
+
+    LOCAL PROCEDURE LookUpAmountToCredit@22(ServItemNo@1001 : Code[20];ItemNo@1009 : Code[20];PostingDate@1002 : Date;VAR LineAmount@1003 : Decimal;VAR CostAmount@1004 : Decimal;VAR UnitPrice@1005 : Decimal;VAR DiscountAmt@1007 : Decimal;VAR ServLedgEntryNo@1008 : Integer) : Boolean;
     BEGIN
       LineAmount := 0;
       CostAmount := 0;
       UnitPrice := 0;
       DiscountAmt := 0;
       ServLedgEntryNo := 0;
-      ServiceLedgerEntry.SETCURRENTKEY("Service Contract No.");
-      ServiceLedgerEntry.SETRANGE("Service Contract No.",ServiceContractHeader."Contract No.");
+
+      TempServLedgEntry.RESET;
       IF ServItemNo <> '' THEN
-        ServiceLedgerEntry.SETRANGE("Service Item No. (Serviced)",ServItemNo);
+        TempServLedgEntry.SETRANGE("Service Item No. (Serviced)",ServItemNo);
       IF ItemNo <> '' THEN
-        ServiceLedgerEntry.SETRANGE("Item No. (Serviced)",ItemNo);
-      ServiceLedgerEntry.SETRANGE("Posting Date",PostingDate);
-      IF NOT ServiceLedgerEntry.FINDFIRST THEN
+        TempServLedgEntry.SETRANGE("Item No. (Serviced)",ItemNo);
+      TempServLedgEntry.SETRANGE("Posting Date",PostingDate);
+
+      IF NOT TempServLedgEntry.FINDFIRST THEN
         EXIT(FALSE);
-      LineAmount := -ServiceLedgerEntry."Amount (LCY)";
-      CostAmount := ServiceLedgerEntry."Cost Amount";
-      UnitPrice := -ServiceLedgerEntry."Unit Price";
-      DiscountAmt := ServiceLedgerEntry."Discount Amount";
-      ServLedgEntryNo := ServiceLedgerEntry."Entry No.";
+
+      LineAmount := -TempServLedgEntry."Amount (LCY)";
+      CostAmount := TempServLedgEntry."Cost Amount";
+      UnitPrice := -TempServLedgEntry."Unit Price";
+      DiscountAmt := TempServLedgEntry."Discount Amount";
+      ServLedgEntryNo := TempServLedgEntry."Entry No.";
+      TempServLedgEntry.DELETE;
+
       EXIT(TRUE);
     END;
 

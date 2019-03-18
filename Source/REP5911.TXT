@@ -56,10 +56,6 @@
                                NoOfLoops := ABS(NoOfCopies) + Cust."Invoice Copies" + 1;
                                IF NoOfLoops <= 0 THEN
                                  NoOfLoops := 1;
-                               // gbedv EDOC ------------------------------------------------- BEGIN
-                               IF OnlyOneCopy THEN
-                                 NoOfLoops := 1;
-                               // gbedv EDOC ------------------------------------------------- END
                                CopyText := '';
                                SETRANGE(Number,1,NoOfLoops);
                                OutputNo := 1;
@@ -71,10 +67,6 @@
                                     OutputNo += 1;
                                   END;
                                   CurrReport.PAGENO := 1;
-                                  // gbedv EDOC ------------------------------------------------- BEGIN
-                                  IF PrintCopyText THEN
-                                    CopyText := Text003;
-                                  // gbedv EDOC ------------------------------------------------- END
                                 END;
 
                OnPostDataItem=BEGIN
@@ -734,7 +726,6 @@
   CODE
   {
     VAR
-      Text003@1003 : TextConst 'DEU=KOPIE;ENU=COPY';
       Text004@1004 : TextConst 'DEU=Service - Rechnung %1;ENU=Service - Invoice %1';
       Text005@1005 : TextConst 'DEU=Seite %1;ENU=Page %1';
       GLSetup@1007 : Record 98;
@@ -816,9 +807,6 @@
       ShiptoAddressCaptionLbl@8743 : TextConst 'DEU=Lief. an Adresse;ENU=Ship-to Address';
       InvDiscountAmountCaptionLbl@9792 : TextConst 'DEU=Rechnungsrab.-Betrag;ENU=Invoice Discount Amount';
       DisplayAdditionalFeeNote@1052 : Boolean;
-      "+++ OPplus +++"@5157804 : Integer;
-      OnlyOneCopy@5157803 : Boolean;
-      PrintCopyText@5157802 : Boolean;
 
     PROCEDURE FindPostedShipmentDate@6() : Date;
     VAR
@@ -1036,24 +1024,6 @@
       END;
     END;
 
-    PROCEDURE "++++ OPplus ++++"@5157804();
-    BEGIN
-    END;
-
-    PROCEDURE SetOnlyOneCopy@5157803();
-    BEGIN
-      // gbedv EDOC ------------------------------------------------- BEGIN
-      OnlyOneCopy := TRUE;
-      // gbedv EDOC ------------------------------------------------- END
-    END;
-
-    PROCEDURE SetPrintCopyText@5157802();
-    BEGIN
-      // gbedv EDOC ------------------------------------------------- BEGIN
-      PrintCopyText := TRUE;
-      // gbedv EDOC ------------------------------------------------- END
-    END;
-
     LOCAL PROCEDURE FormatAddressFields@1(VAR ServiceInvoiceHeader@1000 : Record 5992);
     BEGIN
       FormatAddr.GetCompanyAddr(ServiceInvoiceHeader."Responsibility Center",RespCenter,CompanyInfo,CompanyAddr);
@@ -1075,15 +1045,6 @@
     END;
 
     BEGIN
-    {
-      -----------------------------------------------------
-      (c) gbedv, OPplus, All rights reserved with ACP
-
-      No.  Date       changed
-      -----------------------------------------------------
-      EDOC 01.06.14   OPplus EDOC
-      -----------------------------------------------------
-    }
     END.
   }
   RDLDATA

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.11.16;
+    Date=09.09.14;
     Time=12:00:00;
-    Version List=NAVW18.00,OPP10.00,FA;
+    Version List=NAVW18.00;
   }
   PROPERTIES
   {
@@ -262,8 +262,6 @@
     LOCAL PROCEDURE CheckFAIntegration@5();
     VAR
       GLIntegration@1000 : Boolean;
-      "+++OPP+++"@5483220 : Integer;
-      FATools@5483221 : Codeunit 5483220;
     BEGIN
       IF GenJnlPosting AND FA."Budgeted Asset" THEN
         GenJnlLine.FIELDERROR("Account No.",STRSUBSTNO(Text006,FA.FIELDCAPTION("Budgeted Asset")));
@@ -321,15 +319,6 @@
               "Depr. Acquisition Cost",STRSUBSTNO(Text009,
                 DeprBook.FIELDCAPTION("G/L Integration - Depreciation"),TRUE,DeprBook.TABLECAPTION));
         END;
-      // gbedv FA ------------------------------------------------- BEGIN
-      IF (FAPostingType IN [FAPostingType::"Acquisition Cost",FAPostingType::Disposal]) THEN
-        IF GenJnlPosting THEN
-          FATools.CheckQtyAndAmt(FA,GenJnlLine.Scrapping,GenJnlLine."Depreciation Book Code",
-                           GenJnlLine.Quantity,GenJnlLine.Amount,GenJnlLine."FA Posting Type"-1)
-        ELSE
-          FATools.CheckQtyAndAmt(FA,FAJnlLine.Scrapping,FAJnlLine."Depreciation Book Code",
-                           FAJnlLine.Quantity,FAJnlLine.Amount,FAJnlLine."FA Posting Type");
-       // gbedv FA ------------------------------------------------- END
     END;
 
     LOCAL PROCEDURE CheckErrorNo@8();
@@ -388,9 +377,6 @@
     BEGIN
       IF GenJnlPosting THEN
         WITH GenJnlLine DO BEGIN
-          // gbedv FA ------------------------------------------------- BEGIN
-          IF NOT FA."With Quantity" THEN
-          // gbedv FA ------------------------------------------------- END
           IF "Journal Template Name" = '' THEN
             Quantity := 0;
           FieldErrorText :=
@@ -407,9 +393,6 @@
               "Insurance No." <> '':
                 FIELDERROR("Insurance No.",FieldErrorText);
               Quantity <> 0:
-                // gbedv FA ------------------------------------------------- BEGIN
-                IF NOT FA."With Quantity" THEN
-                // gbedv FA ------------------------------------------------- END
                 IF "FA Posting Type" <> "FA Posting Type"::Maintenance THEN
                   FIELDERROR(Quantity,FieldErrorText);
             END;
@@ -467,9 +450,6 @@
               "Salvage Value" <> 0:
                 FIELDERROR("Salvage Value",FieldErrorText);
               Quantity <> 0:
-                // gbedv FA ------------------------------------------------- BEGIN
-                IF NOT (FA."With Quantity" AND ("FA Posting Type" = "FA Posting Type"::Disposal)) THEN
-                // gbedv FA ------------------------------------------------- END
                 IF "FA Posting Type" <> "FA Posting Type"::Maintenance THEN
                   FIELDERROR(Quantity,FieldErrorText);
               "Insurance No." <> '':
@@ -572,15 +552,6 @@
     END;
 
     BEGIN
-    {
-      -----------------------------------------------------
-      (c) gbedv, OPplus, All rights reserved
-
-      No.  Date       changed
-      -----------------------------------------------------
-      FA   01.01.17   Fixed Asset
-      -----------------------------------------------------
-    }
     END.
   }
 }

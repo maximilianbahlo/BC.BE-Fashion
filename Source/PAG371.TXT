@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.11.16;
+    Date=26.09.17;
     Time=12:00:00;
-    Version List=NAVW110.00,OPP10.00;
+    Version List=NAVW110.00.00.18609;
   }
   PROPERTIES
   {
@@ -14,7 +14,7 @@
     SourceTable=Table270;
     PageType=List;
     CardPageID=Bank Account Card;
-    PromotedActionCategoriesML=[DEU=Neu,Verarbeiten,Melden,Bankauszugsservice;
+    PromotedActionCategoriesML=[DEU=Neu,Verarbeiten,Bericht,Bankauszugsservice;
                                 ENU=New,Process,Report,Bank Statement Service];
     OnOpenPage=BEGIN
                  ShowBankLinkingActions := StatementProvidersExist;
@@ -402,9 +402,6 @@
                 SourceExpr=IBAN;
                 Visible=FALSE }
 
-    { 5157892;2;Field     ;
-                SourceExpr="Supplemental Branch Code" }
-
     { 95  ;2   ;Field     ;
                 ToolTipML=[DEU=Legt einen Code fest, um den Mitarbeiter anzugeben, der gewöhnlich das Bankkonto betreut.;
                            ENU=Specifies a code to specify the employee who is responsible for this bank account.];
@@ -476,16 +473,6 @@
     END;
 
     BEGIN
-    {
-      -----------------------------------------------------
-      (c) gbedv, OPplus, All rights reserved
-
-      No.  Date       changed
-      -----------------------------------------------------
-      PMT  01.07.15   OPplus Payment
-                      - New field added
-      -----------------------------------------------------
-    }
     END.
   }
 }

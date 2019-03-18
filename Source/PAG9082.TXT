@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=30.03.17;
+    Date=23.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00.00.16177;
+    Version List=NAVW110.00.00.19421;
   }
   PROPERTIES
   {
@@ -136,6 +136,8 @@
 
     { 12  ;1   ;Field     ;
                 Name=Balance Due (LCY);
+                CaptionML=[DEU=Fälliger Saldo (MW);
+                           ENU=Balance Due (LCY)];
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr=CalcOverdueBalance;
                 CaptionClass=FORMAT(STRSUBSTNO(Text000,FORMAT(WORKDATE)));

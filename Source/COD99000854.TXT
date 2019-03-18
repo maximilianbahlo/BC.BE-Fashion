@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=30.06.17;
+    Date=23.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00.00.17501;
+    Version List=NAVW110.00.00.19421;
   }
   PROPERTIES
   {
@@ -254,11 +254,9 @@
       IF ProdOrderComp.FindLinesWithItemToPlan(Item,TRUE) THEN
         REPEAT
           IF ProdOrderComp."Due Date" <> 0D THEN BEGIN
-            ReqLine.SETCURRENTKEY("Ref. Order Type","Ref. Order Status","Ref. Order No.","Ref. Line No.");
-            ReqLine.SETRANGE("Ref. Order Type",ReqLine."Ref. Order Type"::"Prod. Order");
-            ReqLine.SETRANGE("Ref. Order Status",ProdOrderComp.Status);
-            ReqLine.SETRANGE("Ref. Order No.",ProdOrderComp."Prod. Order No.");
-            ReqLine.SETRANGE("Ref. Line No.",ProdOrderComp."Prod. Order Line No.");
+            ReqLine.SetRefFilter(
+              ReqLine."Ref. Order Type"::"Prod. Order",ProdOrderComp.Status,
+              ProdOrderComp."Prod. Order No.",ProdOrderComp."Prod. Order Line No.");
             ReqLine.SETRANGE("Operation No.",'');
             IF NOT ReqLine.FINDFIRST THEN BEGIN
               InventoryProfile.INIT;
@@ -305,11 +303,8 @@
       IF AsmLine.FindLinesWithItemToPlan(Item,AsmLine."Document Type"::Order) THEN
         REPEAT
           IF AsmLine."Due Date" <> 0D THEN BEGIN
-            ReqLine.SETCURRENTKEY("Ref. Order Type","Ref. Order Status","Ref. Order No.","Ref. Line No.");
-            ReqLine.SETRANGE("Ref. Order Type",ReqLine."Ref. Order Type"::Assembly);
-            ReqLine.SETRANGE("Ref. Order Status",AsmLine."Document Type");
-            ReqLine.SETRANGE("Ref. Order No.",AsmLine."Document No.");
-            ReqLine.SETRANGE("Ref. Line No.",0);
+            ReqLine.SetRefFilter(
+              ReqLine."Ref. Order Type"::Assembly,AsmLine."Document Type",AsmLine."Document No.",0);
             ReqLine.SETRANGE("Operation No.",'');
             IF NOT ReqLine.FINDFIRST THEN BEGIN
               InventoryProfile.INIT;
@@ -325,11 +320,7 @@
       IF AsmLine.FindLinesWithItemToPlan(Item,AsmLine."Document Type"::"Blanket Order") THEN
         REPEAT
           IF AsmLine."Due Date" <> 0D THEN BEGIN
-            ReqLine.SETCURRENTKEY("Ref. Order Type","Ref. Order Status","Ref. Order No.","Ref. Line No.");
-            ReqLine.SETRANGE("Ref. Order Type",ReqLine."Ref. Order Type"::Assembly);
-            ReqLine.SETRANGE("Ref. Order Status",AsmLine."Document Type");
-            ReqLine.SETRANGE("Ref. Order No.",AsmLine."Document No.");
-            ReqLine.SETRANGE("Ref. Line No.",0);
+            ReqLine.SetRefFilter(ReqLine."Ref. Order Type"::Assembly,AsmLine."Document Type",AsmLine."Document No.",0);
             ReqLine.SETRANGE("Operation No.",'');
             IF NOT ReqLine.FINDFIRST THEN BEGIN
               InventoryProfile.INIT;
@@ -835,6 +826,8 @@
       SKU@1008 : Record 5700;
       Location@1003 : Record 14;
       PlanningGetParameters@1010 : Codeunit 99000855;
+      WMSManagement@1009 : Codeunit 7302;
+      VersionManagement@1011 : Codeunit 99000756;
       State@1007 : 'DemandExist,SupplyExist,BothExist';
       DemandBool@1004 : Boolean;
       SupplyBool@1005 : Boolean;
@@ -867,7 +860,10 @@
         UNTIL SKU.NEXT = 0;
       END ELSE
         IF (NOT InvtSetup."Location Mandatory") AND (ManufacturingSetup."Components at Location" = '') THEN
-          CreateTempSKUForLocation(Item."No.",'');
+          CreateTempSKUForLocation(
+            Item."No.",
+            WMSManagement.GetLastOperationLocationCode(
+              Item."Routing No.",VersionManagement.GetRtngVersion(Item."Routing No.",Supply."Due Date",TRUE)));
 
       CLEAR(Demand);
       CLEAR(Supply);
@@ -1000,13 +996,7 @@
           REPEAT
             Item.GET("Item No.");
             IF NOT IsTrkgForSpecialOrderOrDropShpt(ReservEntry) THEN BEGIN
-              IF (("Reservation Status" <> "Reservation Status"::Reservation) AND
-                  ("Expected Receipt Date" <= ToDate) AND
-                  ("Shipment Date" <= ToDate)) OR
-                 ((Binding = Binding::"Order-to-Order") AND ("Shipment Date" <= ToDate) AND
-                  (Item."Manufacturing Policy" = Item."Manufacturing Policy"::"Make-to-Stock") AND
-                  (NOT ReservedForProdComponent(ReservEntry)))
-              THEN BEGIN
+              IF ShouldDeleteReservEntry(ReservEntry,ToDate) THEN BEGIN
                 ResEntryWasDeleted := TRUE;
                 IF ("Source Type" = DATABASE::"Item Ledger Entry") AND
                    ("Reservation Status" = "Reservation Status"::Tracking)
@@ -1024,6 +1014,47 @@
             END;
           UNTIL NEXT = 0;
       END;
+    END;
+
+    LOCAL PROCEDURE ShouldDeleteReservEntry@135(ReservEntry@1000 : Record 337;ToDate@1001 : Date) : Boolean;
+    VAR
+      Item@1002 : Record 27;
+      IsReservedForProdComponent@1003 : Boolean;
+    BEGIN
+      IsReservedForProdComponent := ReservedForProdComponent(ReservEntry);
+      IF IsReservedForProdComponent AND IsProdOrderPlanned(ReservEntry) AND
+         (ReservEntry."Reservation Status" > ReservEntry."Reservation Status"::Tracking)
+      THEN
+        EXIT(FALSE);
+
+      Item.GET(ReservEntry."Item No.");
+      WITH ReservEntry DO
+        EXIT(
+          (("Reservation Status" <> "Reservation Status"::Reservation) AND
+           ("Expected Receipt Date" <= ToDate) AND
+           ("Shipment Date" <= ToDate)) OR
+          ((Binding = Binding::"Order-to-Order") AND ("Shipment Date" <= ToDate) AND
+           (Item."Manufacturing Policy" = Item."Manufacturing Policy"::"Make-to-Stock") AND
+           (NOT IsReservedForProdComponent)));
+    END;
+
+    LOCAL PROCEDURE IsProdOrderPlanned@133(ReservationEntry@1000 : Record 337) : Boolean;
+    VAR
+      ProdOrderComp@1001 : Record 5407;
+      RequisitionLine@1002 : Record 246;
+    BEGIN
+      IF NOT ProdOrderComp.GET(
+           ReservationEntry."Source Subtype",ReservationEntry."Source ID",
+           ReservationEntry."Source Prod. Order Line",ReservationEntry."Source Ref. No.")
+      THEN
+        EXIT;
+
+      RequisitionLine.SetRefFilter(
+        RequisitionLine."Ref. Order Type"::"Prod. Order",ProdOrderComp.Status,
+        ProdOrderComp."Prod. Order No.",ProdOrderComp."Prod. Order Line No.");
+      RequisitionLine.SETRANGE("Operation No.",'');
+
+      EXIT(NOT RequisitionLine.ISEMPTY);
     END;
 
     LOCAL PROCEDURE RemoveOrdinaryInventory@46(VAR Supply@1000 : Record 99000853);
@@ -2221,6 +2252,7 @@
             "No." := Supply."Item No.";
             "Variant Code" := Supply."Variant Code";
             "Location Code" := Supply."Location Code";
+            "Bin Code" := Supply."Bin Code";
             "Planning Line Origin" := "Planning Line Origin"::Planning;
             IF Supply."Action Message" = Supply."Action Message"::New
             THEN BEGIN
@@ -3354,6 +3386,7 @@
           ToInvProfile.Binding := ToInvProfile.Binding::"Order-to-Order";
           ToInvProfile."Planning Level Code" := FromInvProfile."Planning Level Code";
           ToInvProfile."Due Time" := FromInvProfile."Due Time";
+          ToInvProfile."Bin Code" := FromInvProfile."Bin Code";
         END;
 
       IF FromInvProfile.Binding = FromInvProfile.Binding::"Order-to-Order" THEN BEGIN

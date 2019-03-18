@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=30.03.17;
+    Date=26.09.17;
     Time=12:00:00;
-    Version List=NAVW110.00.00.16177;
+    Version List=NAVW110.00.00.18609;
   }
   PROPERTIES
   {
@@ -285,7 +285,7 @@
                 ToolTipML=[DEU=Gibt die Art des Verkaufsbelegs an (Angebot, Auftrag, gebuchte Rechnung). Die Kombination aus Verkaufsbelegnr. und Verkaufsbelegart gibt an, welcher Verkaufsbeleg der Verkaufschance zugewiesen ist.;
                            ENU=Specifies the type of the sales document (Quote, Order, Posted Invoice). The combination of Sales Document No. and Sales Document Type specifies which sales document is assigned to the opportunity.];
                 SourceExpr="Sales Document Type";
-                ValuesAllowed=[" ";Quote];
+                ValuesAllowed=[" ";Quote;Order];
                 Importance=Additional;
                 Editable=SalesDocumentTypeEditable }
 

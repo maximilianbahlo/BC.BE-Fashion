@@ -1,0 +1,89 @@
+﻿OBJECT Page 1561 Pick Report
+{
+  OBJECT-PROPERTIES
+  {
+    Date=27.10.17;
+    Time=12:00:00;
+    Version List=NAVW110.00.00.18976;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Bericht auswählen;
+               ENU=Pick Report];
+    PageType=StandardDialog;
+    OnOpenPage=BEGIN
+                 ObjectOptions."Object Type" := ObjectOptions."Object Type"::Report;
+                 ObjectOptions."Company Name" := COMPANYNAME;
+                 ObjectOptions."User Name" := USERID;
+                 ObjectOptions."Created By" := USERID;
+               END;
+
+  }
+  CONTROLS
+  {
+    { 1   ;    ;Container ;
+                Name=ReportSettings;
+                ContainerType=ContentArea }
+
+    { 7   ;1   ;Group     ;
+                Name=Settings;
+                CaptionML=[DEU=Einstellungen;
+                           ENU=Settings];
+                GroupType=Group }
+
+    { 4   ;2   ;Field     ;
+                Name=Name;
+                CaptionML=[DEU=Name;
+                           ENU=Name];
+                ToolTipML=[DEU=Gibt den Namen des neuen Berichtseinstellungseintrags an.;
+                           ENU=Specifies the name of the new report settings entry.];
+                ApplicationArea=#Basic,#Suite;
+                NotBlank=Yes;
+                SourceExpr=ObjectOptions."Parameter Name" }
+
+    { 3   ;2   ;Field     ;
+                Name=Report ID;
+                CaptionML=[DEU=Berichts-ID;
+                           ENU=Report ID];
+                ToolTipML=[DEU=Gibt die ID des Berichts an, der die Einstellungen verwendet.;
+                           ENU=Specifies the ID of the report that uses the settings.];
+                ApplicationArea=#Basic,#Suite;
+                NotBlank=Yes;
+                SourceExpr=ObjectOptions."Object ID";
+                TableRelation="Report Metadata".ID }
+
+    { 5   ;2   ;Field     ;
+                Name=Company Name;
+                CaptionML=[DEU=Unternehmensname;
+                           ENU=Company Name];
+                ToolTipML=[DEU=Gibt das Unternehmen an, zu dem die Berichtseinstellungen gehören.;
+                           ENU=Specifies the company to which the report settings belong.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr=ObjectOptions."Company Name";
+                TableRelation=Company.Name }
+
+    { 6   ;2   ;Field     ;
+                Name=Shared with All Users;
+                CaptionML=[DEU=Für 'Alle Benutzer' freigegeben;
+                           ENU=Shared with All Users];
+                ToolTipML=[DEU=Gibt an, ob die Berichtseinstellungen für alle Benutzer verfügbar sind oder nur für den Benutzer, der den Einstellungen zugewiesen ist.;
+                           ENU=Specifies whether the report settings are available to all users or only the user assigned to the settings.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr=ObjectOptions."Public Visible" }
+
+  }
+  CODE
+  {
+    VAR
+      ObjectOptions@1000 : Record 2000000196;
+
+    PROCEDURE GetObjectOptions@11(VAR ObjectOptionsToReturn@1000 : Record 2000000196);
+    BEGIN
+      ObjectOptionsToReturn := ObjectOptions;
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

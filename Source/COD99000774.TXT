@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=30.06.17;
+    Date=26.09.17;
     Time=12:00:00;
-    Version List=NAVW110.00.00.17501;
+    Version List=NAVW110.00.00.18609;
   }
   PROPERTIES
   {
@@ -422,12 +422,11 @@
       LoadCapBack(ProdOrderRoutingLine.Type,ProdOrderRoutingLine."No.",2,FALSE);
     END;
 
-    LOCAL PROCEDURE GetSendAheadStartingTime@5(ProdOrderRoutingLine2@1000 : Record 5409;FirstLine@1001 : Boolean;VAR SendAheadLotSize@1002 : Decimal;VAR DeltaTotal@1006 : BigInteger) : Boolean;
+    LOCAL PROCEDURE GetSendAheadStartingTime@5(ProdOrderRoutingLine2@1000 : Record 5409;FirstLine@1001 : Boolean;VAR SendAheadLotSize@1002 : Decimal) : Boolean;
     VAR
       ProdOrderCapNeed3@1005 : Record 5410;
       ExpectedTime@1003 : Decimal;
       ResidualLotSize@1004 : Decimal;
-      PrevEndingDateTime@1007 : DateTime;
     BEGIN
       ProdStartingDate := ProdOrderRoutingLine2."Starting Date";
       ProdStartingTime := ProdOrderRoutingLine2."Starting Time";
@@ -478,9 +477,6 @@
             EXIT(FALSE);
           END;
         END;
-
-        PrevEndingDateTime := CREATEDATETIME(ProdOrderCapNeed2.Date,ProdOrderCapNeed2."Ending Time");
-
         REPEAT
           IF ExpectedTime <= ProdOrderCapNeed2."Needed Time" THEN BEGIN
             ProdOrderCapNeed2."Ending Time" :=
@@ -504,7 +500,6 @@
                 ProdStartingDate := ProdOrderCapNeed3.Date;
               END;
             END;
-            DeltaTotal += PrevEndingDateTime - CREATEDATETIME(ProdStartingDate,ProdStartingTime);
             EXIT(FALSE);
           END ELSE
             ExpectedTime := ExpectedTime - ProdOrderCapNeed2."Needed Time";
@@ -524,9 +519,6 @@
       SendAheadLotSize@1005 : Decimal;
       ParentIsConstrained@1006 : Boolean;
       ResourceIsConstrained@1007 : Boolean;
-      DeltaTotal@1010 : BigInteger;
-      DeltaLoadedBack@1011 : BigInteger;
-      PrevEndingDateTime@1012 : DateTime;
     BEGIN
       CalendarEntry.SETRANGE(Date,0D,ProdOrderRoutingLine."Ending Date");
 
@@ -551,7 +543,7 @@
         IF ProdOrderRoutingLine2.FIND('-') THEN
           REPEAT
             TotalLotSize := 0;
-            GetSendAheadStartingTime(ProdOrderRoutingLine2,TRUE,SendAheadLotSize,DeltaTotal);
+            GetSendAheadStartingTime(ProdOrderRoutingLine2,TRUE,SendAheadLotSize);
 
             TmpProdOrderRtngLine.COPY(ProdOrderRoutingLine2);
             TmpProdOrderRtngLine.INSERT;
@@ -610,22 +602,7 @@
       IF ProdOrderRoutingLine."Schedule Manually" THEN // Move and wait time has been calculated
         EXIT;
 
-      CLEAR(DeltaTotal);
-      CLEAR(DeltaLoadedBack);
-      PrevEndingDateTime := CREATEDATETIME(ProdEndingDate,ProdEndingTime);
-
       REPEAT
-        SetMinDateTime(ProdEndingDate,ProdEndingTime,ProdStartingDate,ProdStartingTime);
-        DeltaLoadedBack := PrevEndingDateTime - CREATEDATETIME(ProdEndingDate,ProdEndingTime);
-
-        IF DeltaTotal > DeltaLoadedBack THEN BEGIN
-          PrevEndingDateTime :=
-            CREATEDATETIME(ProdEndingDate,ProdEndingTime) - (DeltaTotal - DeltaLoadedBack);
-          ProdEndingDate := DT2DATE(PrevEndingDateTime);
-          ProdEndingTime := DT2TIME(PrevEndingDateTime);
-        END;
-        PrevEndingDateTime := CREATEDATETIME(ProdEndingDate,ProdEndingTime);
-
         LotSize := SendAheadLotSize;
         RemainNeedQty :=
           LotSize *
@@ -650,7 +627,7 @@
 
         ProdEndingDate := ProdOrderRoutingLine."Starting Date";
         ProdEndingTime := ProdOrderRoutingLine."Starting Time";
-      UNTIL FindSendAheadStartingTime(TmpProdOrderRtngLine,TmpProdOrderCapNeed,SendAheadLotSize,DeltaTotal);
+      UNTIL FindSendAheadStartingTime(TmpProdOrderRtngLine,TmpProdOrderCapNeed,SendAheadLotSize);
 
       ProdEndingDate := ProdOrderRoutingLine."Starting Date";
       ProdEndingTime := ProdOrderRoutingLine."Starting Time";
@@ -906,8 +883,6 @@
 
       FirstInBatch := TRUE;
       REPEAT
-        SetMaxDateTime(ProdStartingDate,ProdStartingTime,ProdEndingDate,ProdEndingTime);
-
         IF (InputQtyDiffTime > 0) AND (TotalLotSize = MaxLotSize) THEN
           SetMaxDateTime(
             ProdStartingDate,ProdStartingTime,ProdOrderRoutingLine2."Ending Date",ProdOrderRoutingLine2."Ending Time");
@@ -1509,8 +1484,6 @@
           TmpProdOrderCapNeed := ProdOrderCapNeed2;
           IF TmpProdOrderRtngLine."Operation No." = TmpProdOrderCapNeed."Operation No." THEN
             TmpProdOrderCapNeed.INSERT;
-
-          SetMaxDateTime(ProdStartingDate,ProdStartingTime,ProdEndingDate,ProdEndingTime);
         UNTIL TmpProdOrderRtngLine.NEXT = 0;
       END ELSE
         Result := GetSendAheadEndingTime(TmpProdOrderRtngLine,FALSE,SendAheadLotSize);
@@ -1518,14 +1491,13 @@
       EXIT(Result);
     END;
 
-    LOCAL PROCEDURE FindSendAheadStartingTime@25(VAR TmpProdOrderRtngLine@1000 : Record 5409;VAR TmpProdOrderCapNeed@1001 : Record 5410;VAR SendAheadLotSize@1002 : Decimal;VAR DeltaTotal@1007 : BigInteger) : Boolean;
+    LOCAL PROCEDURE FindSendAheadStartingTime@25(VAR TmpProdOrderRtngLine@1000 : Record 5409;VAR TmpProdOrderCapNeed@1001 : Record 5410;VAR SendAheadLotSize@1002 : Decimal) : Boolean;
     VAR
       Result@1003 : Boolean;
       xTotalLotSize@1004 : Decimal;
       xSendAheadLotSize@1005 : Decimal;
       FirstLine@1006 : Boolean;
     BEGIN
-      CLEAR(DeltaTotal);
       xTotalLotSize := TotalLotSize;
       xSendAheadLotSize := SendAheadLotSize;
       IF TmpProdOrderRtngLine.FINDSET THEN BEGIN
@@ -1547,15 +1519,13 @@
             FirstLine := FALSE;
           END;
 
-          Result := Result OR GetSendAheadStartingTime(TmpProdOrderRtngLine,FirstLine,SendAheadLotSize,DeltaTotal);
+          Result := Result OR GetSendAheadStartingTime(TmpProdOrderRtngLine,FirstLine,SendAheadLotSize);
           TmpProdOrderCapNeed := ProdOrderCapNeed2;
           IF TmpProdOrderRtngLine."Operation No." = TmpProdOrderCapNeed."Operation No." THEN
             TmpProdOrderCapNeed.INSERT;
-
-          SetMinDateTime(ProdEndingDate,ProdEndingTime,ProdStartingDate,ProdStartingTime);
         UNTIL TmpProdOrderRtngLine.NEXT = 0;
       END ELSE
-        Result := GetSendAheadStartingTime(TmpProdOrderRtngLine,FALSE,SendAheadLotSize,DeltaTotal);
+        Result := GetSendAheadStartingTime(TmpProdOrderRtngLine,FALSE,SendAheadLotSize);
 
       EXIT(Result);
     END;

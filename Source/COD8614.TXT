@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=30.06.17;
+    Date=26.09.17;
     Time=12:00:00;
-    Version List=NAVW110.00.00.17501;
+    Version List=NAVW110.00.00.18609;
   }
   PROPERTIES
   {
@@ -588,7 +588,10 @@
             COPYSTR(
               GetNodeValue(TableNode,GetElementName(ConfigPackageTable.FIELDNAME("Data Template"))),1,
               MAXSTRLEN(ConfigPackageTable."Data Template"));
-          ConfigPackageTable.Comments := GetNodeValue(TableNode,GetElementName(ConfigPackageTable.FIELDNAME(Comments)));
+          ConfigPackageTable.Comments :=
+            COPYSTR(
+              GetNodeValue(TableNode,GetElementName(ConfigPackageTable.FIELDNAME(Comments))),
+              1,MAXSTRLEN(ConfigPackageTable.Comments));
           ConfigPackageTable."Imported Date and Time" := CREATEDATETIME(TODAY,TIME);
           ConfigPackageTable."Imported by User ID" := USERID;
           ConfigPackageTable.INSERT(TRUE);
@@ -814,12 +817,14 @@
 
     PROCEDURE GetElementName@22(NameIn@1000 : Text[250]) : Text[250];
     VAR
-      TextManagement@1001 : Codeunit 41;
+      XMLDOMManagement@1001 : Codeunit 6224;
     BEGIN
-      NameIn := COPYSTR(TextManagement.ReplaceInvalidCharacters(NameIn,' '),1,MAXSTRLEN(NameIn));
-      NameIn := DELCHR(NameIn,'=',' ');
-      IF NameIn[1] IN ['0','1','2','3','4','5','6','7','8','9'] THEN
+      IF NOT XMLDOMManagement.IsValidXMLNameStartCharacter(NameIn[1]) THEN
         NameIn := '_' + NameIn;
+      NameIn := COPYSTR(XMLDOMManagement.ReplaceXMLInvalidCharacters(NameIn,' '),1,MAXSTRLEN(NameIn));
+      NameIn := DELCHR(NameIn,'=','?''`');
+      NameIn := DELCHR(CONVERTSTR(NameIn,'<>,./\+-&()%:','             '),'=',' ');
+      NameIn := DELCHR(NameIn,'=',' ');
       EXIT(NameIn);
     END;
 
@@ -839,16 +844,7 @@
       EXIT(GetElementName(NameIn));
     END;
 
-    LOCAL PROCEDURE GetNodeValue@26(VAR RecordNode@1100 : DotNet "'System.Xml, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Xml.XmlNode";FieldNodeName@1001 : Text[250]) : Text[250];
-    VAR
-      FieldNode@1101 : DotNet "'System.Xml, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Xml.XmlNode";
-    BEGIN
-      FieldNode := RecordNode.SelectSingleNode(FieldNodeName);
-      IF NOT ISNULL(FieldNode) THEN
-        EXIT(FieldNode.InnerText);
-    END;
-
-    LOCAL PROCEDURE GetNodeBase64StringValue@24(VAR RecordNode@1100 : DotNet "'System.Xml, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Xml.XmlNode";FieldNodeName@1001 : Text[250]) : Text;
+    LOCAL PROCEDURE GetNodeValue@26(VAR RecordNode@1100 : DotNet "'System.Xml, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Xml.XmlNode";FieldNodeName@1001 : Text[250]) : Text;
     VAR
       FieldNode@1101 : DotNet "'System.Xml, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Xml.XmlNode";
     BEGIN
@@ -1071,10 +1067,10 @@
       TempBlob@1003 : Record 99008535;
     BEGIN
       IF ConfigPackageMgt.IsBLOBField(ConfigPackageData."Table ID",ConfigPackageData."Field ID") AND NOT ExcelMode THEN BEGIN
-        TempBlob.FromBase64String(GetNodeBase64StringValue(RecordNode,FieldNodeName));
+        TempBlob.FromBase64String(GetNodeValue(RecordNode,FieldNodeName));
         ConfigPackageData."BLOB Value" := TempBlob.Blob;
       END ELSE
-        ConfigPackageData.Value := GetNodeValue(RecordNode,FieldNodeName);
+        ConfigPackageData.Value := COPYSTR(GetNodeValue(RecordNode,FieldNodeName),1,MAXSTRLEN(ConfigPackageData.Value));
     END;
 
     LOCAL PROCEDURE UpdateConfigPackageMediaSet@40(ConfigPackage@1001 : Record 8623);

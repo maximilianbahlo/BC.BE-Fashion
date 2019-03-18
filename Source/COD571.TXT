@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=27.10.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW110.00.00.18976;
   }
   PROPERTIES
   {
@@ -111,6 +111,7 @@
       AccScheduleLine@1003 : Record 85;
       GLAccountCategory@1002 : Record 570;
       GLAccountCategoryMgt@1001 : Codeunit 570;
+      PartStartRowNo@1010 : Integer;
       RowNo@1000 : Integer;
       OperatingActRowNo@1005 : Code[10];
       InvestingActRowNo@1006 : Code[10];
@@ -131,11 +132,14 @@
       AddAccShedLine(
         AccScheduleLine,RowNo,AccScheduleLine."Totaling Type"::"Posting Accounts",
         NetIncomeTxt,GetIncomeStmtAccFilter,FALSE,FALSE,TRUE,0);
+      PartStartRowNo := RowNo;
       AddAccShedLine(
         AccScheduleLine,RowNo,AccScheduleLine."Totaling Type"::"Posting Accounts",
         AdjustmentsTxt,'',FALSE,FALSE,FALSE,0);
 
       CreateCashFlowActivityPart(AccScheduleLine,RowNo,GLAccountCategory."Additional Report Definition"::"Operating Activities",FALSE);
+      AccScheduleLine.Totaling := STRSUBSTNO('%1+%2',FormatRowNo(PartStartRowNo,FALSE),AccScheduleLine.Totaling);
+      AccScheduleLine.MODIFY;
       OperatingActRowNo := AccScheduleLine."Row No.";
 
       AddBlankLine(AccScheduleLine,RowNo);
@@ -154,7 +158,7 @@
         AccScheduleLine,RowNo,AccScheduleLine."Totaling Type"::Formula,
         NetCashIncreaseTxt,
         STRSUBSTNO('%1+%2+%3',OperatingActRowNo,InvestingActRowNo,FinancingActRowNo),
-        FALSE,FALSE,FALSE,0);
+        FALSE,FALSE,TRUE,0);
       NetCashIncreaseRowNo := AccScheduleLine."Row No.";
 
       AddAccShedLine(
@@ -169,7 +173,7 @@
       AddAccShedLine(
         AccScheduleLine,RowNo,AccScheduleLine."Totaling Type"::Formula,
         CashAtPeriodEndTxt,
-        STRSUBSTNO('%1+%2',NetCashIncreaseRowNo,CashBeginningRowNo),
+        STRSUBSTNO('-%1+%2',NetCashIncreaseRowNo,CashBeginningRowNo),
         TRUE,TRUE,FALSE,0);
     END;
 

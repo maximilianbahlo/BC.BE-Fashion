@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.15;
+    Date=15.09.15;
     Time=12:00:00;
-    Version List=NAVW19.00,NAVDACH9.00,FN7.04;
+    Version List=NAVW19.00,NAVDACH9.00;
   }
   PROPERTIES
   {
@@ -175,12 +175,6 @@
     { 5005352;;Posted Phys. Inv. Order Nos.;Code10;TableRelation="No. Series";
                                                    CaptionML=[DEU=Geb. Inventurauftrag Nummern;
                                                               ENU=Posted Phys. Inv. Order Nos.] }
-    { 5079200;;Logo Position on Documents;Option  ;CaptionML=[DEU=Logoposition auf Belegen;
-                                                              ENU=Logo Position on Documents];
-                                                   OptionCaptionML=[DEU=Kein Logo,Links,Mitte,Rechts;
-                                                                    ENU=No Logo,Left,Center,Right];
-                                                   OptionString=No Logo,Left,Center,Right;
-                                                   Description=FN }
   }
   KEYS
   {

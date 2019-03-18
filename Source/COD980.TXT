@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=28.04.17;
+    Date=23.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00.00.16585;
+    Version List=NAVW110.00.00.19421;
   }
   PROPERTIES
   {
@@ -355,12 +355,12 @@
                 FORMAT("Amount Received",0,'<Precision,2><Standard Format,0>')),TRUE);
 
         IF PreviewMode OR Confirmed THEN BEGIN
-          // IF NOT PreviewMode THEN
           MODIFY;
           SETRANGE("Amount Received","Amount Received");
           Post(TempPaymentRegistrationBuffer,TRUE);
           SourcePaymentRegistrationBuffer.PopulateTable;
-        END;
+        END ELSE
+          ClearApplicationFieldsOnCustLedgerEntry(TempPaymentRegistrationBuffer);
       END;
 
       SourcePaymentRegistrationBuffer.COPY(CopyPaymentRegistrationBuffer);
@@ -464,6 +464,19 @@
         NoSeriesMgt.GetNextNo(GenJnlBatch."No. Series",TempPaymentRegistrationBuffer."Date Received",FALSE);
       CustLedgerEntry."Amount to Apply" := TempPaymentRegistrationBuffer."Amount Received";
       CODEUNIT.RUN(CODEUNIT::"Cust. Entry-Edit",CustLedgerEntry);
+    END;
+
+    LOCAL PROCEDURE ClearApplicationFieldsOnCustLedgerEntry@29(VAR TempPaymentRegistrationBuffer@1000 : TEMPORARY Record 981);
+    VAR
+      CustLedgerEntry@1001 : Record 21;
+    BEGIN
+      IF TempPaymentRegistrationBuffer.FINDSET THEN
+        REPEAT
+          CustLedgerEntry.GET(TempPaymentRegistrationBuffer."Ledger Entry No.");
+          CustLedgerEntry."Applies-to ID" := '';
+          CustLedgerEntry."Amount to Apply" := 0;
+          CODEUNIT.RUN(CODEUNIT::"Cust. Entry-Edit",CustLedgerEntry);
+        UNTIL TempPaymentRegistrationBuffer.NEXT = 0;
     END;
 
     LOCAL PROCEDURE CreateLumpPayment@6(VAR PaymentRegistrationBuffer@1000 : Record 981);

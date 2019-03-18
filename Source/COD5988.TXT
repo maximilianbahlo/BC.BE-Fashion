@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=30.06.17;
+    Date=23.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00.00.17501;
+    Version List=NAVW110.00.00.19421;
   }
   PROPERTIES
   {
@@ -128,7 +128,6 @@
       TotalServiceLine@1008 : Record 5902;
       TotalServiceLineLCY@1009 : Record 5902;
       ServLineOld@1022 : Record 5902;
-      ServLedgEntry@1002 : Record 5907;
       TempServLine@1011 : TEMPORARY Record 5902;
       TempVATAmountLine@1006 : TEMPORARY Record 290;
       TempVATAmountLineForSLE@1018 : TEMPORARY Record 290;
@@ -326,24 +325,24 @@
                   TempServLine := ServLine;
                   ServPostingJnlsMgt.CalcSLEDivideAmount("Qty. to Ship",ServHeader,TempServLine,TempVATAmountLineForSLE);
 
-                  IF Ship AND ("Document Type" = "Document Type"::Order) THEN BEGIN
+                  IF Ship AND ("Document Type" = "Document Type"::Order) THEN
                     WarrantyNo := ServPostingJnlsMgt.InsertWarrantyLedgerEntry(NextWarrantyLedgerEntryNo,
                         ServHeader,TempServLine,ServItemLine,"Qty. to Ship",ServHeader."Shipping No.");
-                    IF (NOT Consume) AND ("Qty. to Ship" <> 0) THEN
-                      ServPostingJnlsMgt.PostResJnlLineShip(TempServLine,ServShptHeader."No.",'');
-                  END;
+
+                  IF "Document Type" = "Document Type"::"Credit Memo" THEN
+                    ServPostingJnlsMgt.PostResJnlLineUndoUsage(ServLine,GenJnlLineDocNo,GenJnlLineExtDocNo)
+                  ELSE
+                    PostResourceUsage(TempServLine);
+
                   IF "Qty. to Invoice" <> 0 THEN
                     ServPostingJnlsMgt.PostResJnlLineSale(ServLine,GenJnlLineDocNo,GenJnlLineExtDocNo);
                 END;
             END; // Case Type
 
             IF Consume AND ("Document Type" = "Document Type"::Order) THEN BEGIN
-              IF ServPostingJnlsMgt.PostJobJnlLine(ServHeader,ServLine,RemQtyToBeConsumed) THEN BEGIN
-                ServLedgEntry.RESET;
-                ServLedgEntry.GET(NextServLedgerEntryNo - 1);
-                ServLedgEntry."Job Posted" := TRUE;
-                ServLedgEntry.MODIFY;
-              END ELSE
+              IF ServPostingJnlsMgt.PostJobJnlLine(ServHeader,ServLine,RemQtyToBeConsumed) THEN
+                UpdateServiceLedgerEntry(NextServLedgerEntryNo - 1)
+              ELSE
                 IF (Type = Type::Resource) AND (RemQtyToBeConsumed <> 0) THEN
                   ServPostingJnlsMgt.PostResJnlLineConsume(ServLine,ServShptHeader);
             END;
@@ -1329,6 +1328,7 @@
       ServiceItemLineTemp.SETCURRENTKEY("Document Type","Document No.","Line No.");
       ServiceItemLineTemp.SETRANGE("Document Type",ServItemLine."Document Type");
       ServiceItemLineTemp.SETRANGE("Document No.",ServItemLine."Document No.");
+      ServiceItemLineTemp.SETFILTER("Service Item No.",'<>%1','');
       IF ServiceItemLineTemp.FINDSET THEN
         REPEAT
           ServiceLineTemp.SETCURRENTKEY("Document Type","Document No.","Service Item No.");
@@ -1878,6 +1878,15 @@
         ServLine.SETCURRENTKEY("Document Type","Document No.","Line No.");
     END;
 
+    LOCAL PROCEDURE UpdateServiceLedgerEntry@58(ServLedgEntryNo@1000 : Integer);
+    VAR
+      ServiceLedgerEntry@1001 : Record 5907;
+    BEGIN
+      ServiceLedgerEntry.GET(ServLedgEntryNo);
+      ServiceLedgerEntry."Job Posted" := TRUE;
+      ServiceLedgerEntry.MODIFY;
+    END;
+
     LOCAL PROCEDURE UpdWarrantyLedgEntriesFromTemp@62();
     VAR
       WarrantyLedgerEntryLocal@1000 : Record 5908;
@@ -1906,6 +1915,37 @@
           CertificateOfSupply.InitFromService(ServShptHeader);
           CertificateOfSupply.SetRequired(ServShptHeader."No.");
         END
+    END;
+
+    PROCEDURE CollectTrackingSpecification@55(VAR TempTargetTrackingSpecification@1001 : TEMPORARY Record 336);
+    BEGIN
+      TempTrackingSpecification.RESET;
+      TempTargetTrackingSpecification.RESET;
+      TempTargetTrackingSpecification.DELETEALL;
+
+      IF TempTrackingSpecification.FINDSET THEN
+        REPEAT
+          TempTargetTrackingSpecification := TempTrackingSpecification;
+          TempTargetTrackingSpecification.INSERT;
+        UNTIL TempTrackingSpecification.NEXT = 0;
+    END;
+
+    LOCAL PROCEDURE PostResourceUsage@61(TempServLine@1000 : TEMPORARY Record 5902);
+    VAR
+      DocNo@1001 : Code[20];
+    BEGIN
+      IF Consume OR NOT Ship OR (ServLine."Qty. to Ship" = 0) OR
+         NOT (ServLine."Document Type" = ServLine."Document Type"::Invoice) AND
+         NOT (ServLine."Document Type" = ServLine."Document Type"::Order)
+      THEN
+        EXIT;
+
+      IF (ServLine."Document Type" = ServLine."Document Type"::Invoice) AND (ServShptHeader."No." = '') THEN
+        DocNo := GenJnlLineDocNo
+      ELSE
+        DocNo := ServShptHeader."No.";
+
+      ServPostingJnlsMgt.PostResJnlLineShip(TempServLine,DocNo,'');
     END;
 
     BEGIN

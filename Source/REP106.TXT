@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=23.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW110.00.00.19421;
   }
   PROPERTIES
   {
@@ -471,19 +471,19 @@
                   <Width>3.50144cm</Width>
                 </TablixColumn>
                 <TablixColumn>
-                  <Width>2.23112cm</Width>
+                  <Width>2.03465cm</Width>
                 </TablixColumn>
                 <TablixColumn>
-                  <Width>1.79941cm</Width>
+                  <Width>1.40647cm</Width>
                 </TablixColumn>
                 <TablixColumn>
-                  <Width>1.63822cm</Width>
+                  <Width>1.52034cm</Width>
                 </TablixColumn>
                 <TablixColumn>
-                  <Width>2.08913cm</Width>
+                  <Width>2.59996cm</Width>
                 </TablixColumn>
                 <TablixColumn>
-                  <Width>2.46834cm</Width>
+                  <Width>2.66481cm</Width>
                 </TablixColumn>
               </TablixColumns>
               <TablixRows>
@@ -2720,16 +2720,16 @@
             <TablixBody>
               <TablixColumns>
                 <TablixColumn>
-                  <Width>12.58931cm</Width>
+                  <Width>11.99989cm</Width>
                 </TablixColumn>
                 <TablixColumn>
-                  <Width>1.63822cm</Width>
+                  <Width>1.54653cm</Width>
                 </TablixColumn>
                 <TablixColumn>
-                  <Width>2.08913cm</Width>
+                  <Width>2.57376cm</Width>
                 </TablixColumn>
                 <TablixColumn>
-                  <Width>2.46834cm</Width>
+                  <Width>2.66481cm</Width>
                 </TablixColumn>
               </TablixColumns>
               <TablixRows>
@@ -3273,6 +3273,7 @@
               </Style>
             </Textbox>
             <Textbox Name="Customer_Detailed_AgingCaption1">
+              <CanGrow>true</CanGrow>
               <KeepTogether>true</KeepTogether>
               <Paragraphs>
                 <Paragraph>

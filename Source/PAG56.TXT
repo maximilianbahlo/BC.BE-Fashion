@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=30.10.16;
+    Date=25.10.16;
     Time=12:00:00;
-    Version List=NAVW110.00,FN7.03,WHS;
+    Version List=NAVW110.00;
   }
   PROPERTIES
   {
@@ -28,8 +28,7 @@
                       CaptionML=[DEU=Beleg anzeigen;
                                  ENU=Show Document];
                       ApplicationArea=#Suite;
-                      Description=FN;
-                      RunObject=Page 5079403;
+                      RunObject=Page 50;
                       RunPageLink=Document Type=FIELD(Document Type),
                                   No.=FIELD(Document No.);
                       Image=View }
@@ -63,33 +62,11 @@
                 ApplicationArea=#Suite;
                 SourceExpr="No." }
 
-    { 5232657;2;Field     ;
-                SourceExpr="No. 2" }
-
     { 25  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt eine Beschreibung des Postens je nach der Auswahl im Feld "Art" an.;
                            ENU=Specifies a description of the entry, depending on what you chose in the Type field.];
                 ApplicationArea=#Suite;
                 SourceExpr=Description }
-
-    { 5232655;2;Field     ;
-                SourceExpr="Variant Code";
-                Visible=false }
-
-    { 5232653;2;Field     ;
-                SourceExpr=Colour }
-
-    { 5232654;2;Field     ;
-                SourceExpr="Colour Description" }
-
-    { 5232652;2;Field     ;
-                SourceExpr="Size Run" }
-
-    { 5232651;2;Field     ;
-                SourceExpr=Size }
-
-    { 5232650;2;Field     ;
-                SourceExpr="Location Code" }
 
     { 2   ;2   ;Field     ;
                 ToolTipML=[DEU="Enthält das Datum, an dem die Artikel in Ihrem Lager voraussichtlich verfügbar sind. Wenn Sie das Feld leer lassen, wird es folgendermaßen berechnet: Geplantes Wareneingangsdatum + Sicherh.-Zuschl. Beschaff.-Zt. + Eingeh. Lagerdurchlaufzeit = Erwartetes Wareneingangsdatum.";
@@ -164,9 +141,6 @@
   {
 
     BEGIN
-    {
-      Fashion WHS - Felder eingeblendet
-    }
     END.
   }
 }

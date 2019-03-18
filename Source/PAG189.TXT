@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=26.09.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW110.00.00.18609;
   }
   PROPERTIES
   {
@@ -12,7 +12,7 @@
                ENU=Incoming Document];
     SourceTable=Table130;
     PageType=Document;
-    PromotedActionCategoriesML=[DEU=Neu,Verarbeiten,Melden,Freigeben,Status,Eingehender Beleg,OCR,Genehmigen,Genehmigung anfordern;
+    PromotedActionCategoriesML=[DEU=Neu,Verarbeiten,Bericht,Freigeben,Status,Eingehender Beleg,OCR,Genehmigen,Genehmigung anfordern;
                                 ENU=New,Process,Report,Release,Status,Incoming Document,OCR,Approve,Request Approval];
     OnInit=BEGIN
              IsDataExchTypeEditable := TRUE;

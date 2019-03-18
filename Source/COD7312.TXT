@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.09.17;
+    Date=26.09.17;
     Time=12:00:00;
-    Version List=NAVW110.00.00.18197,FN10.05;
+    Version List=NAVW110.00.00.18609;
   }
   PROPERTIES
   {
@@ -93,22 +93,20 @@
       TotalQtyPickedBase := 0;
       GetLocation(LocationCode);
 
-      IF NOT Location."Always Create Pick Line" THEN BEGIN
-        IF Location."Directed Put-away and Pick" THEN
-          QtyBaseMaxAvailToPick := // Total qty (excl. Receive bin content) that are not assigned to any activity/ order
-            CalcTotalQtyOnBinType('',LocationCode,ItemNo,VariantCode) -
-            CalcTotalQtyAssgndOnWhse(LocationCode,ItemNo,VariantCode) +
-            CalcTotalQtyAssgndOnWhseAct(TempWhseActivLine."Activity Type"::"Put-away",LocationCode,ItemNo,VariantCode) -
-            CalcTotalQtyOnBinType(GetBinTypeFilter(0),LocationCode,ItemNo,VariantCode) // Receive area
-        ELSE
-          QtyBaseMaxAvailToPick :=
-            CalcAvailableQty(ItemNo,VariantCode) -
-            CalcPickQtyAssigned(LocationCode,ItemNo,VariantCode,UnitofMeasureCode,FromBinCode,TempWhseItemTrackingLine);
+      IF Location."Directed Put-away and Pick" THEN
+        QtyBaseMaxAvailToPick := // Total qty (excl. Receive bin content) that are not assigned to any activity/ order
+          CalcTotalQtyOnBinType('',LocationCode,ItemNo,VariantCode) -
+          CalcTotalQtyAssgndOnWhse(LocationCode,ItemNo,VariantCode) +
+          CalcTotalQtyAssgndOnWhseAct(TempWhseActivLine."Activity Type"::"Put-away",LocationCode,ItemNo,VariantCode) -
+          CalcTotalQtyOnBinType(GetBinTypeFilter(0),LocationCode,ItemNo,VariantCode) // Receive area
+      ELSE
+        QtyBaseMaxAvailToPick :=
+          CalcAvailableQty(ItemNo,VariantCode) -
+          CalcPickQtyAssigned(LocationCode,ItemNo,VariantCode,UnitofMeasureCode,FromBinCode,TempWhseItemTrackingLine);
 
-        CheckReservation(
-          QtyBaseMaxAvailToPick,LocationCode,SourceType,SourceSubType,SourceNo,SourceLineNo,SourceSubLineNo,
-          QtyPerUnitofMeasure,TotalQtytoPick,TotalQtytoPickBase);
-      END;
+      CheckReservation(
+        QtyBaseMaxAvailToPick,SourceType,SourceSubType,SourceNo,SourceLineNo,SourceSubLineNo,Location."Always Create Pick Line",
+        QtyPerUnitofMeasure,TotalQtytoPick,TotalQtytoPickBase);
 
       RemQtyToPick := TotalQtytoPick;
       RemQtyToPickBase := TotalQtytoPickBase;
@@ -1923,7 +1921,7 @@
       SourceSubLineNo := SourceSubLineNo2;
     END;
 
-    PROCEDURE CheckReservation@45(QtyBaseAvailToPick@1000 : Decimal;LocationCode@1007 : Code[10];SourceType@1005 : Integer;SourceSubType@1004 : Option;SourceNo@1003 : Code[20];SourceLineNo@1002 : Integer;SourceSubLineNo@1001 : Integer;QtyPerUnitOfMeasure@1013 : Decimal;VAR Quantity@1006 : Decimal;VAR QuantityBase@1008 : Decimal);
+    PROCEDURE CheckReservation@45(QtyBaseAvailToPick@1000 : Decimal;SourceType@1005 : Integer;SourceSubType@1004 : Option;SourceNo@1003 : Code[20];SourceLineNo@1002 : Integer;SourceSubLineNo@1001 : Integer;AlwaysCreatePickLine@1011 : Boolean;QtyPerUnitOfMeasure@1013 : Decimal;VAR Quantity@1006 : Decimal;VAR QuantityBase@1008 : Decimal);
     VAR
       ReservEntry@1010 : Record 337;
       WhseManagement@1014 : Codeunit 5775;
@@ -1959,19 +1957,16 @@
         END;
 
         IF QuantityBase <= SrcDocQtyBaseToBeFilledByInvt THEN
-          IF QuantityBase > QtyBaseAvailToPick THEN BEGIN
+          IF (QuantityBase > QtyBaseAvailToPick) AND (QtyBaseAvailToPick >= 0) THEN BEGIN
             QuantityBase := QtyBaseAvailToPick;
             Quantity := ROUND(QtyBaseAvailToPick / QtyPerUnitOfMeasure,0.00001);
           END;
 
-        IF QuantityBase = 0 THEN BEGIN
-          GetLocation(LocationCode);
-          IF Location."Always Create Pick Line" THEN BEGIN
-            Quantity := Quantity2;
-            QuantityBase := QuantityBase2;
-          END;
-        END ELSE
-          ReservedForItemLedgEntry := TRUE;
+        ReservedForItemLedgEntry := QuantityBase <> 0;
+        IF AlwaysCreatePickLine THEN BEGIN
+          Quantity := Quantity2;
+          QuantityBase := QuantityBase2;
+        END;
       END ELSE
         ReservationExists := FALSE;
     END;
@@ -2477,8 +2472,6 @@
           WhseSource::"Movement Worksheet":
             TransferFromMovWkshLine(WhseWkshLine);
         END;
-
-        OnCreateTempActivityLine_FN(TempWhseActivLine);  // beterna USC 07.09.2017 (#978)
 
         IF (WhseSource = WhseSource::Shipment) AND WhseShptLine."Assemble to Order" THEN
           WhseSource2 := WhseSource::Assembly
@@ -3130,33 +3123,6 @@
         EXIT(STRSUBSTNO(BinIsForReceiveOrShipTxt,BinCode));
     END;
 
-    LOCAL PROCEDURE "###Fashion###"@5079200();
-    BEGIN
-    END;
-
-    LOCAL PROCEDURE OnCreateTempActivityLine_FN@5079201(WarehouseActivityLine_PT@5079200 : Record 5767);
-    VAR
-      Zone_LT@5079201 : Record 7300;
-      Bin_LT@5079202 : Record 7354;
-    BEGIN
-      // beterna USC 07.09.2017 (#978)
-      IF WarehouseActivityLine_PT."Item No." <> '' THEN BEGIN
-        WarehouseActivityLine_PT.VALIDATE("Item No.");
-        IF WarehouseActivityLine_PT."Variant Code" <> '' THEN
-          WarehouseActivityLine_PT.VALIDATE("Variant Code");
-      END;
-
-      IF WarehouseActivityLine_PT."Bin Code" <> '' THEN
-        WarehouseActivityLine_PT.VALIDATE("Bin Code");
-
-      IF Bin_LT.GET(WarehouseActivityLine_PT."Location Code",WarehouseActivityLine_PT."Bin Code") THEN BEGIN
-        IF Zone_LT.GET(WarehouseActivityLine_PT."Location Code",Bin_LT."Zone Code") THEN BEGIN
-          WarehouseActivityLine_PT."Zone Code" := Zone_LT.Code;
-          WarehouseActivityLine_PT."Bin Type Code" := Zone_LT."Bin Type Code";
-        END;
-      END;
-    END;
-
     PROCEDURE FilterWhsePickLinesWithUndefinedBin@42(VAR WarehouseActivityLine@1000 : Record 5767;ItemNo@1001 : Code[20];LocationCode@1002 : Code[10];VariantCode@1003 : Code[10];IsLNRequired@1004 : Boolean;LotNo@1006 : Code[20];IsSNRequired@1008 : Boolean;SerialNo@1009 : Code[20]);
     VAR
       LotNoFilter@1007 : Text;
@@ -3190,10 +3156,6 @@
     END;
 
     BEGIN
-    {
-      BE.Fashion
-      beterna USC 07.09.2017 (#978) Zone und FN-Attribute in Lageraktivität ergänzt
-    }
     END.
   }
 }

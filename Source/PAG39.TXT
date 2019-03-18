@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.11.16;
+    Date=23.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00,NAVDACH10.00,OPP10.00,MP;
+    Version List=NAVW110.00.00.19421,NAVDACH10.00.00.19421;
   }
   PROPERTIES
   {
@@ -16,7 +16,7 @@
     DelayedInsert=Yes;
     PageType=Worksheet;
     AutoSplitKey=Yes;
-    PromotedActionCategoriesML=[DEU=Neu,Verarbeiten,Melden,Bank,Ausgleich,Lohn,Genehmigen;
+    PromotedActionCategoriesML=[DEU=Neu,Verarbeiten,Bericht,Bank,Ausgleich,Lohn,Genehmigen;
                                 ENU=New,Process,Report,Bank,Application,Payroll,Approve];
     OnInit=BEGIN
              TotalBalanceVisible := TRUE;
@@ -88,29 +88,6 @@
                       OnAction=BEGIN
                                  ShowDimensions;
                                  CurrPage.SAVERECORD;
-                               END;
-                                }
-      { 5157803 ;2   ;Action    ;
-                      CaptionML=[DEU=Einzelzahlung Bankverbindung;
-                                 ENU=Single Pmt. Bank Account];
-                      Image=BankAccount;
-                      OnAction=VAR
-                                 PmtTools@5157893 : Codeunit 5157892;
-                               BEGIN
-                                 PmtTools.GetSinglePmtFromJnlLine(Rec);
-                               END;
-                                }
-      { 5157807 ;2   ;Action    ;
-                      Name=MPDiscEntry;
-                      CaptionML=[DEU=Mehrstufiges Skonto;
-                                 ENU=Multiple Pmt. Discount];
-                      Image=Discount;
-                      OnAction=VAR
-                                 MPDiscTools@5157802 : Codeunit 5483209;
-                               BEGIN
-                                 // gbedv MP -------------------------------------------------- BEGIN
-                                 MPDiscTools.GetMPDiscEntryFromJnlLine(Rec);
-                                 // gbedv MP -------------------------------------------------- END
                                END;
                                 }
       { 43      ;1   ;ActionGroup;
@@ -776,13 +753,9 @@
                              GenJnlManagement.GetAccounts(Rec,AccName,BalAccName);
                              ShowShortcutDimCode(ShortcutDimCode);
                              SetUserInteractions;
-                             CurrPage.UPDATE;
+                             CurrPage.SAVERECORD;
                            END;
                             }
-
-    { 5157804;2;Field     ;
-                SourceExpr="Invoice Entrance Date";
-                Visible=FALSE }
 
     { 12  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt eine Beschreibung des Postens an. Das Feld wird automatisch ausgefüllt, wenn das Feld "Kontonr." ausgefüllt wird.;
@@ -1091,17 +1064,6 @@
                 SourceExpr="Payment Terms Code";
                 Visible=FALSE }
 
-    { 5157801;2;Field     ;
-                SourceExpr="Payment Method Code" }
-
-    { 5157802;2;Field     ;
-                SourceExpr="Recipient Bank Account";
-                Visible=FALSE }
-
-    { 5157805;2;Field     ;
-                SourceExpr="Mandate ID";
-                Visible=FALSE }
-
     { 36  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt an, dass die Fibu Buch.-Blattzeile automatisch mit einer entsprechenden Zahlung mithilfe der Funktion "Automatisch ausgleichen" ausgeglichen wurde.;
                            ENU=Specifies that the general journal line has been automatically applied with a matching payment using the Apply Automatically function.];
@@ -1378,17 +1340,6 @@
     END;
 
     BEGIN
-    {
-      -----------------------------------------------------
-      (c) gbedv, OPplus, All rights reserved
-
-      No.  Date       changed
-      -----------------------------------------------------
-      PMT  01.11.08   OPplus Payment
-                      - New Fields added
-                      - New MenuItem on Button Line (Single Payment)
-      -----------------------------------------------------
-    }
     END.
   }
 }

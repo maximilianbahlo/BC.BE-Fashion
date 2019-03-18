@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=26.09.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW110.00.00.18609;
   }
   PROPERTIES
   {
@@ -85,7 +85,7 @@
 
     { 7771;2   ;DataItem;                    ;
                DataItemTable=Table5407;
-               DataItemTableView=SORTING(Status,Prod. Order No.,Prod. Order Line No.,Line No.);
+               DataItemTableView=SORTING(Status,Item No.,Variant Code,Location Code,Due Date);
                OnPreDataItem=BEGIN
                                SETFILTER("Due Date","Production Order".GETFILTER("Date Filter"));
                                SETFILTER("Remaining Qty. (Base)",'>0');
@@ -95,6 +95,14 @@
                                   TempProdOrderLine@1000 : TEMPORARY Record 5406;
                                   TempProdOrderComp@1001 : TEMPORARY Record 5407;
                                 BEGIN
+                                  SETRANGE("Item No.","Item No.");
+                                  SETRANGE("Variant Code","Variant Code");
+                                  SETRANGE("Location Code","Location Code");
+                                  FINDLAST;
+                                  SETRANGE("Item No.");
+                                  SETRANGE("Variant Code");
+                                  SETRANGE("Location Code");
+
                                   CompItem.GET("Item No.");
                                   CompItem.SETRANGE("Variant Filter","Variant Code");
                                   CompItem.SETRANGE("Location Filter","Location Code");
@@ -134,7 +142,7 @@
                                   TempProdOrderLine.SETRANGE("Item No.","Item No.");
                                   TempProdOrderLine.SETRANGE("Variant Code","Variant Code");
                                   TempProdOrderLine.SETRANGE("Location Code","Location Code");
-                                  TempProdOrderLine.SETRANGE("Due Date","Due Date");
+                                  TempProdOrderLine.SETFILTER("Due Date",'..%1',"Due Date");
                                   CalcProdOrderLineFields(TempProdOrderLine);
                                   CompItem."Scheduled Receipt (Qty.)" :=
                                     CompItem."Scheduled Receipt (Qty.)" +
@@ -156,7 +164,7 @@
                                   TempProdOrderComp.SETRANGE("Item No.","Item No.");
                                   TempProdOrderComp.SETRANGE("Variant Code","Variant Code");
                                   TempProdOrderComp.SETRANGE("Location Code","Location Code");
-                                  TempProdOrderComp.SETRANGE("Due Date","Due Date");
+                                  TempProdOrderComp.SETFILTER("Due Date",'..%1',"Due Date");
                                   CalcProdOrderCompFields(TempProdOrderComp);
                                   CompItem."Scheduled Need (Qty.)" :=
                                     CompItem."Scheduled Need (Qty.)" +
@@ -180,7 +188,9 @@
                                     TempProdOrderComp."Reserved Qty. (Base)";
 
                                   TempProdOrderComp.SETRANGE("Prod. Order Line No.","Prod. Order Line No.");
-                                  TempProdOrderComp.SETRANGE("Line No.","Line No.");
+                                  TempProdOrderComp.SETRANGE("Item No.","Item No.");
+                                  TempProdOrderComp.SETRANGE("Variant Code","Variant Code");
+                                  TempProdOrderComp.SETRANGE("Location Code","Location Code");
                                   CalcProdOrderCompFields(TempProdOrderComp);
                                   CompItem."Scheduled Need (Qty.)" :=
                                     CompItem."Scheduled Need (Qty.)" +

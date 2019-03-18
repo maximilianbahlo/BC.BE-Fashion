@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.11.16;
+    Date=23.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00.00.14199;
+    Version List=NAVW110.00.00.19421;
   }
   PROPERTIES
   {
@@ -71,9 +71,9 @@
                                                    Editable=No }
     { 16  ;   ;To Source Document  ;Option        ;CaptionML=[DEU=In Herkunftsbeleg;
                                                               ENU=To Source Document];
-                                                   OptionCaptionML=[DEU=,Auftrag,,,,,,,Einkaufsreklamation,,Ausgeh. Umlagerung,FA-Komponente,,,,,,,,,Verbrauch für Montage,Montageauftrag;
-                                                                    ENU=,Sales Order,,,,,,,Purchase Return Order,,Outbound Transfer,Prod. Order Comp.,,,,,,,,,Assembly Consumption,Assembly Order];
-                                                   OptionString=,Sales Order,,,,,,,Purchase Return Order,,Outbound Transfer,Prod. Order Comp.,,,,,,,,,Assembly Consumption,Assembly Order;
+                                                   OptionCaptionML=[DEU=,Auftrag,,,,,,,Einkaufsreklamation,,Ausgeh. Umlagerung,FA-Komponente,,,,,,,Serviceauftrag,,Verbrauch für Montage,Montageauftrag;
+                                                                    ENU=,Sales Order,,,,,,,Purchase Return Order,,Outbound Transfer,Prod. Order Comp.,,,,,,,Service Order,,Assembly Consumption,Assembly Order];
+                                                   OptionString=,Sales Order,,,,,,,Purchase Return Order,,Outbound Transfer,Prod. Order Comp.,,,,,,,Service Order,,Assembly Consumption,Assembly Order;
                                                    BlankZero=Yes }
     { 17  ;   ;Item No.            ;Code20        ;TableRelation=Item;
                                                    CaptionML=[DEU=Artikelnr.;

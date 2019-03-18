@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=23.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW110.00.00.19421;
   }
   PROPERTIES
   {
@@ -40,6 +40,7 @@
                            SetInventoryPostingGroupEditable;
                            SetDimensionsEnabled;
                            SetTemplateEnabled;
+                           SetNoSeries;
                          END;
 
     ActionList=ACTIONS
@@ -101,6 +102,23 @@
                            BEGIN
                              IF ConfigTemplateHeader.GET(Code) THEN
                                ConfigTemplateHeader.SetTemplateEnabled(TemplateEnabled);
+                           END;
+                            }
+
+    { 30  ;2   ;Field     ;
+                Name=NoSeries;
+                CaptionML=[DEU=No. Series;
+                           ENU=No. Series];
+                ToolTipML=[DEU=Specifies the code for the number series that will be used to assign numbers to items.;
+                           ENU=Specifies the code for the number series that will be used to assign numbers to items.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr=NoSeries;
+                TableRelation="No. Series";
+                OnValidate=VAR
+                             ConfigTemplateHeader@1000 : Record 8618;
+                           BEGIN
+                             IF ConfigTemplateHeader.GET(Code) THEN
+                               ConfigTemplateHeader.SetNoSeries(NoSeries);
                            END;
                             }
 
@@ -240,6 +258,7 @@
   {
     VAR
       Item@1003 : Record 27;
+      NoSeries@1005 : Code[10];
       InventoryPostingGroupEditable@1000 : Boolean INDATASET;
       DimensionsEnabled@1001 : Boolean INDATASET;
       ProvideTemplateNameErr@1002 : TextConst '@@@=%1 Template Name;DEU=Geben Sie %1 ein.;ENU=You must enter a %1.';
@@ -271,6 +290,15 @@
     PROCEDURE CreateFromItem@3(FromItem@1000 : Record 27);
     BEGIN
       Item := FromItem;
+    END;
+
+    LOCAL PROCEDURE SetNoSeries@7();
+    VAR
+      ConfigTemplateHeader@1000 : Record 8618;
+    BEGIN
+      NoSeries := '';
+      IF ConfigTemplateHeader.GET(Code) THEN
+        NoSeries := ConfigTemplateHeader."Instance No. Series";
     END;
 
     BEGIN

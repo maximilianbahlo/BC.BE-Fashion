@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.08.17;
+    Date=23.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00.00.18197;
+    Version List=NAVW110.00.00.19421;
   }
   PROPERTIES
   {
@@ -837,7 +837,7 @@
             "Payment Reference" := TempPaymentBuffer."Payment Reference";
             "Exported to Payment File" := TempPaymentBuffer."Exported to Payment File";
             "Applies-to Ext. Doc. No." := TempPaymentBuffer."Applies-to Ext. Doc. No.";
-
+            OnBeforeUpdateGnlJnlLineDimensionsFromTempBuffer(GenJnlLine,TempPaymentBuffer);
             UpdateDimensions(GenJnlLine);
             INSERT;
             GenJnlLineInserted := TRUE;
@@ -1001,9 +1001,16 @@
     END;
 
     LOCAL PROCEDURE GetMessageToRecipient@18(SummarizePerVend@1000 : Boolean) : Text[140];
+    VAR
+      VendorLedgerEntry@1001 : Record 25;
     BEGIN
       IF SummarizePerVend THEN
         EXIT(CompanyInformation.Name);
+
+      VendorLedgerEntry.GET(TempPaymentBuffer."Vendor Ledg. Entry No.");
+      IF VendorLedgerEntry."Message to Recipient" <> '' THEN
+        EXIT(VendorLedgerEntry."Message to Recipient");
+
       EXIT(
         STRSUBSTNO(
           MessageToRecipientMsg,
@@ -1089,6 +1096,11 @@
         TempPaymentBuffer."Global Dimension 2 Code" := '';
         TempPaymentBuffer."Dimension Set ID" := 0;
       END;
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeUpdateGnlJnlLineDimensionsFromTempBuffer@1090(VAR GenJournalLine@1091 : Record 81;TempPaymentBuffer@1092 : TEMPORARY Record 372);
+    BEGIN
     END;
 
     LOCAL PROCEDURE IsEntryAlreadyApplied@19(GenJnlLine3@1000 : Record 81;VendLedgEntry2@1001 : Record 25) : Boolean;

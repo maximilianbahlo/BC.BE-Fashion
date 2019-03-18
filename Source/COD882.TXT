@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=28.05.17;
+    Date=26.09.17;
     Time=12:00:00;
-    Version List=NAVW110.00.00.16996;
+    Version List=NAVW110.00.00.18609;
   }
   PROPERTIES
   {
@@ -24,6 +24,13 @@
       ReadSoftOCRMasterDataSync@1000 : Codeunit 884;
     BEGIN
       ReadSoftOCRMasterDataSync.SyncMasterData(FALSE,TRUE);
+    END;
+
+    LOCAL PROCEDURE ResetLastSyncTime@1();
+    VAR
+      ReadSoftOCRMasterDataSync@1000 : Codeunit 884;
+    BEGIN
+      ReadSoftOCRMasterDataSync.ResetLastSyncTime;
     END;
 
     PROCEDURE ScheduleJob@7();
@@ -81,8 +88,10 @@
     [EventSubscriber(Table,23,OnAfterDeleteEvent)]
     LOCAL PROCEDURE OnAfterDeleteVendor@2(VAR Rec@1000 : Record 23;RunTrigger@1001 : Boolean);
     BEGIN
-      IF NOT Rec.ISTEMPORARY THEN
+      IF NOT Rec.ISTEMPORARY THEN BEGIN
+        ResetLastSyncTime;
         ScheduleJob;
+      END;
     END;
 
     [EventSubscriber(Table,23,OnAfterInsertEvent)]
@@ -102,8 +111,10 @@
     [EventSubscriber(Table,23,OnAfterRenameEvent)]
     LOCAL PROCEDURE OnAfterRenameVendor@8(VAR Rec@1000 : Record 23;VAR xRec@1001 : Record 23;RunTrigger@1002 : Boolean);
     BEGIN
-      IF NOT Rec.ISTEMPORARY THEN
+      IF NOT Rec.ISTEMPORARY THEN BEGIN
+        ResetLastSyncTime;
         ScheduleJob;
+      END;
     END;
 
     [EventSubscriber(Table,288,OnAfterDeleteEvent)]

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=30.10.16;
+    Date=27.10.17;
     Time=12:00:00;
-    Version List=NAVW110.00,FN7.04,NOT;
+    Version List=NAVW110.00.00.18976;
   }
   PROPERTIES
   {
@@ -60,20 +60,6 @@
                                                    TestTableRelation=No;
                                                    CaptionML=[DEU=Aufgabenwarteschlange - Kategoriencode;
                                                               ENU=Job Queue Category Code] }
-    { 5079300;;Error Notification  ;Code10        ;TableRelation="Notification Use Setup".Code WHERE (Type of Use=CONST(Job Queue));
-                                                   CaptionML=[DEU=Fehlerbenachrichtigung;
-                                                              ENU=Error Notification];
-                                                   Description=FN NOT }
-    { 5079301;;Success Notification;Code10        ;TableRelation="Notification Use Setup".Code WHERE (Type of Use=CONST(Job Queue));
-                                                   CaptionML=[DEU=Erfolgsmeldung;
-                                                              ENU=Success Notification];
-                                                   Description=FN NOT }
-    { 5079302;;Error Notification sent;Boolean    ;CaptionML=[DEU=Fehlermeldung gesendet;
-                                                              ENU=Error Notification sent];
-                                                   Description=FN NOT }
-    { 5079303;;Success Notification sent;Boolean  ;CaptionML=[DEU=Erfolgsmeldung gesendet;
-                                                              ENU=Success Notification sent];
-                                                   Description=FN NOT }
   }
   KEYS
   {
@@ -93,22 +79,17 @@
       Text004@1003 : TextConst 'DEU=Nur Posten mit dem Status ''In Bearbeitung'' können als Fehler gekennzeichnet werden.;ENU=Only entries with status In Progress can be marked as Error.';
 
     PROCEDURE GetErrorMessage@1() : Text;
+    VAR
+      TextMgt@1000 : Codeunit 41;
     BEGIN
-      EXIT("Error Message" + "Error Message 2" + "Error Message 3" + "Error Message 4");
+      EXIT(TextMgt.GetRecordErrorMessage("Error Message","Error Message 2","Error Message 3","Error Message 4"));
     END;
 
     PROCEDURE SetErrorMessage@2(ErrorText@1000 : Text);
+    VAR
+      TextMgt@1001 : Codeunit 41;
     BEGIN
-      "Error Message 2" := '';
-      "Error Message 3" := '';
-      "Error Message 4" := '';
-      "Error Message" := COPYSTR(ErrorText,1,250);
-      IF STRLEN(ErrorText) > 250 THEN
-        "Error Message 2" := COPYSTR(ErrorText,251,250);
-      IF STRLEN(ErrorText) > 500 THEN
-        "Error Message 3" := COPYSTR(ErrorText,501,250);
-      IF STRLEN(ErrorText) > 750 THEN
-        "Error Message 4" := COPYSTR(ErrorText,751,250);
+      TextMgt.SetRecordErrorMessage("Error Message","Error Message 2","Error Message 3","Error Message 4",ErrorText);
     END;
 
     PROCEDURE DeleteEntries@3(DaysOld@1000 : Integer);
@@ -158,9 +139,6 @@
     END;
 
     BEGIN
-    {
-      Fashion NOT (Benachrichtigung)
-    }
     END.
   }
 }

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=30.06.17;
+    Date=27.10.17;
     Time=12:00:00;
-    Version List=NAVW110.00.00.17501,FN7.00;
+    Version List=NAVW110.00.00.18976;
   }
   PROPERTIES
   {
@@ -656,53 +656,28 @@
         FilterString += '|' + MyNo;
     END;
 
-    PROCEDURE "###Fashion###"@5079200();
-    BEGIN
-    END;
-
-    PROCEDURE CreateDateFilter_FN@5079203(VAR DateFilterText_P@1140000 : Text[250]);
-    VAR
-      Item_LT@1140001 : Record 27;
-    BEGIN
-      // Fashion...
-      MakeDateFilter(DateFilterText_P);
-      Item_LT.SETFILTER("Date Filter",DateFilterText_P);
-      DateFilterText_P := Item_LT.GETFILTER("Date Filter");
-      // ...Fashion
-    END;
-
     PROCEDURE RemoveMessageTrailingDots@24(Message@1000 : Text) : Text;
     BEGIN
       EXIT(DELCHR(Message,'>','.'));
     END;
 
-    PROCEDURE ReplaceInvalidCharacters@26(InputText@1001 : Text;ReplaceChar@1002 : Char) : Text;
-    VAR
-      Result@1000 : Text;
-      Index@1003 : Integer;
-      Count@1004 : Integer;
+    PROCEDURE GetRecordErrorMessage@28(ErrorMessageField1@1000 : Text[250];ErrorMessageField2@1001 : Text[250];ErrorMessageField3@1002 : Text[250];ErrorMessageField4@1003 : Text[250]) : Text;
     BEGIN
-      IF InputText = '' THEN
-        EXIT('');
-
-      Result := InputText;
-      Count := STRLEN(InputText);
-      FOR Index := 1 TO Count DO BEGIN
-        IF NOT IsValidCharacter(InputText[Index]) THEN
-          Result[Index] := ReplaceChar;
-      END;
-
-      EXIT(Result);
+      EXIT(ErrorMessageField1 + ErrorMessageField2 + ErrorMessageField3 + ErrorMessageField4);
     END;
 
-    LOCAL PROCEDURE IsValidCharacter@25(InputChar@1001 : Char) : Boolean;
+    PROCEDURE SetRecordErrorMessage@26(VAR ErrorMessageField1@1004 : Text[250];VAR ErrorMessageField2@1003 : Text[250];VAR ErrorMessageField3@1002 : Text[250];VAR ErrorMessageField4@1001 : Text[250];ErrorText@1000 : Text);
     BEGIN
-      EXIT(IsLetterOrDigit(InputChar) OR (InputChar = ' ') OR (InputChar = '_'))
-    END;
-
-    LOCAL PROCEDURE IsLetterOrDigit@28(InputChar@1000 : Char) : Boolean;
-    BEGIN
-      EXIT(InputChar IN ['0'..'9','A'..'Z','a'..'z'])
+      ErrorMessageField2 := '';
+      ErrorMessageField3 := '';
+      ErrorMessageField4 := '';
+      ErrorMessageField1 := COPYSTR(ErrorText,1,250);
+      IF STRLEN(ErrorText) > 250 THEN
+        ErrorMessageField2 := COPYSTR(ErrorText,251,250);
+      IF STRLEN(ErrorText) > 500 THEN
+        ErrorMessageField3 := COPYSTR(ErrorText,501,250);
+      IF STRLEN(ErrorText) > 750 THEN
+        ErrorMessageField4 := COPYSTR(ErrorText,751,250);
     END;
 
     BEGIN

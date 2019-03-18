@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=23.01.17;
+    Date=23.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00.00.15052;
+    Version List=NAVW110.00.00.19421;
   }
   PROPERTIES
   {
@@ -43,7 +43,6 @@
       GLSetupRead@1023 : Boolean;
       NextEntryNo@1020 : Integer;
       GLEntryNo@1034 : Integer;
-      Text000@1000 : TextConst 'DEU="Das Feld für die Projektplanungszeilennummer muss einen Wert enthalten, wenn Reservierungsposten vorhanden sind. Buch.-Blattvorlagenname=%1, Projekt Buch.-Blattname=%2, Zeilennr.=%3. Der Wert darf nicht null oder leer sein.";ENU="The Job Planning Line No. field must have a value when reservation entries exist. Journal Template Name=%1, Job Journal Batch Name=%2, Line No.=%3. It cannot be zero or empty."';
 
     PROCEDURE RunWithCheck@4(VAR JobJnlLine2@1000 : Record 210) : Integer;
     VAR
@@ -173,9 +172,7 @@
                   ELSE
                     IF JobPlanningReservationExists(JobJnlLine2."No.",JobJnlLine2."Job No.") THEN
                       IF ApplyToMatchingJobPlanningLine(JobJnlLine2,JobPlanningLine) THEN
-                        ApplyToJobContractEntryNo := TRUE
-                      ELSE
-                        ERROR(Text000,"Journal Template Name","Journal Batch Name","Line No.");
+                        ApplyToJobContractEntryNo := TRUE;
 
                   IF ApplyToJobContractEntryNo THEN
                     ItemJnlLine."Job Contract Entry No." := JobPlanningLine."Job Contract Entry No.";
@@ -253,6 +250,7 @@
       Job@1004 : Record 167;
       JobTransferLine@1005 : Codeunit 1004;
       JobLinkUsage@1001 : Codeunit 1026;
+      JobLedgEntryNo@1006 : Integer;
     BEGIN
       SetCurrency(JobJnlLine2);
 
@@ -342,6 +340,7 @@
       JobReg."To Entry No." := NextEntryNo;
       JobReg.MODIFY;
 
+      JobLedgEntryNo := JobLedgEntry."Entry No.";
       IF JobLedgEntry."Entry Type" = JobLedgEntry."Entry Type"::Usage THEN BEGIN
         // Usage Link should be applied if it is enabled for the job,
         // if a Job Planning Line number is defined or if it is enabled for a Job Planning Line.
@@ -349,15 +348,16 @@
         IF Job."Apply Usage Link" OR
            (JobJnlLine2."Job Planning Line No." <> 0) OR
            JobLinkUsage.FindMatchingJobPlanningLine(JobPlanningLine,JobLedgEntry)
-        THEN
-          JobLinkUsage.ApplyUsage(JobLedgEntry,JobJnlLine2)
-        ELSE
+        THEN BEGIN
+          JobLinkUsage.ApplyUsage(JobLedgEntry,JobJnlLine2);
+          CLEAR(JobLedgEntry);
+        END ELSE
           JobPostLine.InsertPlLineFromLedgEntry(JobLedgEntry)
       END;
 
       NextEntryNo := NextEntryNo + 1;
 
-      EXIT(JobLedgEntry."Entry No.");
+      EXIT(JobLedgEntryNo);
     END;
 
     LOCAL PROCEDURE SetCurrency@23(JobJnlLine@1000 : Record 210);

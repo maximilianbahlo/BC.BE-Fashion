@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=31.05.17;
+    Date=26.09.17;
     Time=12:00:00;
-    Version List=NAVW110.00.00.16585,FN10.00,WHS;
+    Version List=NAVW110.00.00.18609;
   }
   PROPERTIES
   {
@@ -68,8 +68,6 @@
       PostingNoSeriesNo@1040 : Integer;
       WhseTransaction@1047 : Boolean;
       PhysInvtCount@1052 : Boolean;
-      "---FN WHS---"@5232650 : Integer;
-      WhseJournalLine_GTT@5232651 : TEMPORARY Record 7311;
 
     LOCAL PROCEDURE Code@3();
     VAR
@@ -77,18 +75,8 @@
       UpdateItemAnalysisView@1006 : Codeunit 7150;
       PhysInvtCountMgt@1007 : Codeunit 7380;
       OldEntryType@1008 : 'Purchase,Sale,Positive Adjmt.,Negative Adjmt.,Transfer,Consumption,Output, ,Assembly Consumption,Assembly Output';
-      Location_LT@5079202 : Record 14;
-      Location2_LT@5079201 : Record 14;
-      BEWarehouseSetup_LT@5079203 : Record 5232650;
-      WHSGoodDataMgt_LC@5079200 : Codeunit 5232650;
     BEGIN
       WITH ItemJnlLine DO BEGIN
-
-        // Fashion WHS PSB...
-        BEWarehouseSetup_LT.GET;
-        WhseJournalLine_GTT.DELETEALL;
-        // ...Fashion WHS PSB
-
         LOCKTABLE;
         SETRANGE("Journal Template Name","Journal Template Name");
         SETRANGE("Journal Batch Name","Journal Batch Name");
@@ -129,29 +117,15 @@
 
         Window.UPDATE(1,"Journal Batch Name");
 
-        // Fashion WHS PSB...
-        CLEAR(WHSGoodDataMgt_LC);
-        WHSGoodDataMgt_LC.CheckBinForItemJnlLine(ItemJnlLine,TRUE);
-        // ...Fashion WHS PSB
-
         CheckLines(ItemJnlLine);
 
         // Find next register no.
         ItemLedgEntry.LOCKTABLE;
         IF ItemLedgEntry.FINDLAST THEN;
-
-        // Fashion WHS PSB...
-        IF NOT BEWarehouseSetup_LT."Fashion Whse. Entry Posting" THEN BEGIN
-        // ...Fashion WHS PSB
-
-          IF WhseTransaction THEN BEGIN
-            WhseEntry.LOCKTABLE;
-            IF WhseEntry.FINDLAST THEN;
-          END;
-
-        // Fashion WHS PSB...
+        IF WhseTransaction THEN BEGIN
+          WhseEntry.LOCKTABLE;
+          IF WhseEntry.FINDLAST THEN;
         END;
-        // ...Fashion WHS PSB
 
         ItemReg.LOCKTABLE;
         IF ItemReg.FINDLAST THEN
@@ -159,19 +133,11 @@
         ELSE
           ItemRegNo := 1;
 
-        // Fashion WHS PSB...
-        IF NOT BEWarehouseSetup_LT."Fashion Whse. Entry Posting" THEN BEGIN
-        // ...Fashion WHS PSB
-
         WhseReg.LOCKTABLE;
         IF WhseReg.FINDLAST THEN
           WhseRegNo := WhseReg."No." + 1
         ELSE
           WhseRegNo := 1;
-
-        // Fashion WHS PSB...
-        END;
-        // ...Fashion WHS PSB
 
         GLSetup.GET;
         PhysInvtCount := FALSE;
@@ -276,6 +242,7 @@
       LastDocNo2 := '';
       LastPostedDocNo := '';
       WITH ItemJnlLine DO BEGIN
+        SETCURRENTKEY("Journal Template Name","Journal Batch Name","Line No.");
         FINDSET;
         REPEAT
           IF NOT EmptyLine AND
@@ -299,17 +266,8 @@
               Window.UPDATE(4,ROUND(LineCount / NoOfRecords * 10000,1));
               OriginalQuantity := Quantity;
               OriginalQuantityBase := "Quantity (Base)";
-
-              // Fashion WHS PSB...
-              ItemJnlPostLine.DontPostFashWhsePostingInC22_FN(TRUE);
-              // ...Fashion WHS PSB
-
               IF NOT ItemJnlPostLine.RunWithCheck(ItemJnlLine) THEN
-                ItemJnlPostLine.CheckItemTracking
-              // Fashion WHS PSB...
-              ELSE
-                FashionWhsePosting_FN(WhseJournalLine_GTT,FALSE);
-              // ...Fashion WHS PSB
+                ItemJnlPostLine.CheckItemTracking;
               IF "Value Entry Type" <> "Value Entry Type"::Revaluation THEN BEGIN
                 ItemJnlPostLine.CollectTrackingSpecification(TempTrackingSpecification);
                 PostWhseJnlLine(ItemJnlLine,OriginalQuantity,OriginalQuantityBase,TempTrackingSpecification);
@@ -325,10 +283,6 @@
           END;
         UNTIL NEXT = 0;
       END;
-
-      // Fashion WHS PSB...
-      FashionWhsePosting_FN(WhseJournalLine_GTT,TRUE);
-      // ...Fashion WHS PSB
     END;
 
     LOCAL PROCEDURE HandleRecurringLine@15(VAR ItemJnlLine@1000 : Record 83);
@@ -647,16 +601,7 @@
       WhseJnlLine@1002 : Record 7311;
       TempWhseJnlLine2@1005 : TEMPORARY Record 7311;
       ItemTrackingMgt@1004 : Codeunit 6500;
-      "---WHS---"@5079200 : Integer;
-      BEWarehouseSetup_LT@5079202 : Record 5232650;
-      "----WHS----"@5079201 : Integer;
     BEGIN
-      // Fashion WHS...
-      BEWarehouseSetup_LT.GET;
-      IF BEWarehouseSetup_LT."Fashion Whse. Entry Posting" THEN
-        EXIT;
-      // ...Fashion WHS
-
       WITH ItemJnlLine DO BEGIN
         Quantity := OriginalQuantity;
         "Quantity (Base)" := OriginalQuantityBase;
@@ -836,55 +781,7 @@
       END;
     END;
 
-    PROCEDURE "###Fashion###"@5079202();
     BEGIN
-    END;
-
-    PROCEDURE FashionWhsePosting_FN@5079203(VAR WhseJournalLine_PT@5079203 : Record 7311;PostBatch_P@5079202 : Boolean);
-    VAR
-      BEWarehouseSetup_LT@5079206 : Record 5232650;
-      WhseJournalLine_LTT@5079205 : TEMPORARY Record 7311;
-      WarehouseRegister_LT@5079204 : Record 7313;
-      WhseJnlRegLine_LC@5079201 : Codeunit 7301;
-      NextCounter_L@5079200 : Integer;
-    BEGIN
-      // Fashion WHS PSB...
-      BEWarehouseSetup_LT.GET;
-      IF NOT BEWarehouseSetup_LT."Fashion Whse. Entry Posting" THEN
-        EXIT;
-
-      IF PostBatch_P THEN BEGIN
-        IF WhseJournalLine_PT.FIND('-') THEN BEGIN
-          REPEAT
-            CLEAR(WhseJnlRegLine_LC);
-            WhseJnlRegLine_LC.RUN(WhseJournalLine_PT);
-          UNTIL WhseJournalLine_PT.NEXT = 0;
-          WhseJournalLine_PT.DELETEALL;
-
-          IF WarehouseRegister_LT.FINDLAST THEN
-            WhseRegNo := WarehouseRegister_LT."No."
-        END;
-      END ELSE BEGIN
-        ItemJnlPostLine.FashionGetWhseJnlLine_FN(WhseJournalLine_LTT);
-        IF WhseJournalLine_GTT.FINDLAST THEN
-          NextCounter_L := WhseJournalLine_GTT."Line No." + 1
-        ELSE
-          NextCounter_L := 1;
-        IF WhseJournalLine_LTT.FIND('-') THEN
-          REPEAT
-            WhseJournalLine_GTT := WhseJournalLine_LTT;
-            WhseJournalLine_GTT."Line No." := NextCounter_L;
-            NextCounter_L += 1;
-            WhseJournalLine_GTT.INSERT;
-          UNTIL WhseJournalLine_LTT.NEXT = 0;
-      END;
-      // ...Fashion WHS PSB
-    END;
-
-    BEGIN
-    {
-      Fashion WHS PSB - Warehouse Entries im Stapel buchen
-    }
     END.
   }
 }

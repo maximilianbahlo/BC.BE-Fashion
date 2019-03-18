@@ -4,7 +4,7 @@
   {
     Date=28.05.17;
     Time=12:00:00;
-    Version List=NAVW110.00.00.16996,FN8.02,EKM;
+    Version List=NAVW110.00.00.16996;
   }
   PROPERTIES
   {
@@ -63,7 +63,6 @@
                                                                         "VAT Bus. Posting Gr. (Price)" := CustPriceGr."VAT Bus. Posting Gr. (Price)";
                                                                         "Allow Line Disc." := CustPriceGr."Allow Line Disc.";
                                                                         "Allow Invoice Disc." := CustPriceGr."Allow Invoice Disc.";
-                                                                        VALIDATE("Currency Code",CustPriceGr."Currency Code");  // Fashion
                                                                       END;
                                                                     "Sales Type"::Customer:
                                                                       BEGIN
@@ -85,16 +84,6 @@
                                                    CaptionML=[DEU=Verkaufscode;
                                                               ENU=Sales Code] }
     { 3   ;   ;Currency Code       ;Code10        ;TableRelation=Currency;
-                                                   OnValidate=VAR
-                                                                CustomerPriceGroup_LT@5079200 : Record 6;
-                                                              BEGIN
-                                                                // Fashion...
-                                                                IF "Sales Type" = "Sales Type"::"Customer Price Group" THEN
-                                                                  IF CustomerPriceGroup_LT.GET("Sales Code") THEN
-                                                                    TESTFIELD("Currency Code",CustomerPriceGroup_LT."Currency Code");
-                                                                // ...Fashion
-                                                              END;
-
                                                    CaptionML=[DEU=Währungscode;
                                                               ENU=Currency Code] }
     { 4   ;   ;Starting Date       ;Date          ;OnValidate=BEGIN
@@ -162,52 +151,12 @@
     { 7001;   ;Allow Line Disc.    ;Boolean       ;InitValue=Yes;
                                                    CaptionML=[DEU=Zeilenrabatt zulassen;
                                                               ENU=Allow Line Disc.] }
-    { 5079350;;Origin Price incl. VAT;Decimal     ;CaptionML=[DEU=Ursprungspreis inkl. MwSt.;
-                                                              ENU=Origin Price incl. VAT];
-                                                   Description=FN;
-                                                   Editable=No }
-    { 5079351;;Price List Code     ;Code10        ;TableRelation="Price List Whole Sale";
-                                                   CaptionML=[DEU=Preislistencode;
-                                                              ENU=Price List Code];
-                                                   Description=FN Whole Sale Price List Code }
-    { 5079352;;Suggested Retail Price;Decimal     ;CaptionML=[DEU=Empfohlener VK Preis;
-                                                              ENU=Suggested Retail Price];
-                                                   Description=FN }
-    { 5079355;;Colour Code         ;Code35        ;FieldClass=FlowField;
-                                                   CalcFormula=Lookup("Item Variant".Colour WHERE (Item No.=FIELD(Item No.),
-                                                                                                   Code=FIELD(Variant Code)));
-                                                   CaptionML=[DEU=Farbcode;
-                                                              ENU=Colour Code];
-                                                   Description=FN BEDAV USC 15.10.15 Code10 => Code35;
-                                                   Editable=No }
-    { 5079356;;Colour Desription   ;Text50        ;FieldClass=FlowField;
-                                                   CalcFormula=Lookup("Colours Assigned"."Colour Description" WHERE (Item No.=FIELD(Item No.),
-                                                                                                                     Colour Code=FIELD(Colour Code)));
-                                                   CaptionML=[DEU=Farbbeschreibung;
-                                                              ENU=Colour Description];
-                                                   Description=FN BEDAV USC 15.10.15 Text30 => Text50;
-                                                   Editable=No }
-    { 5079357;;Size Run            ;Code10        ;FieldClass=FlowField;
-                                                   CalcFormula=Lookup("Item Variant"."Size Run" WHERE (Item No.=FIELD(Item No.),
-                                                                                                       Code=FIELD(Variant Code)));
-                                                   CaptionML=[DEU=Größengang;
-                                                              ENU=Size Run];
-                                                   Description=FN;
-                                                   Editable=No }
-    { 5079358;;Size                ;Code10        ;FieldClass=FlowField;
-                                                   CalcFormula=Lookup("Item Variant".Size WHERE (Item No.=FIELD(Item No.),
-                                                                                                 Code=FIELD(Variant Code)));
-                                                   CaptionML=[DEU=Größe;
-                                                              ENU=Size];
-                                                   Description=FN;
-                                                   Editable=No }
   }
   KEYS
   {
     {    ;Item No.,Sales Type,Sales Code,Starting Date,Currency Code,Variant Code,Unit of Measure Code,Minimum Quantity;
                                                    Clustered=Yes }
     {    ;Sales Type,Sales Code,Item No.,Starting Date,Currency Code,Variant Code,Unit of Measure Code,Minimum Quantity }
-    {    ;Price List Code                          }
   }
   FIELDGROUPS
   {
@@ -249,17 +198,6 @@
     END;
 
     BEGIN
-    {
-      Fashion Keys:  Price List Code
-
-      Fashion EKM
-
-      BEDAV USC 19.09.14 - Felder 5079355..5079358 FlowFields angelegt
-      BEDAV FL 26.09.14 - Währung von der Debitorpreisgruppe, wenn Debitorpreisgruppe gefüllt, dann kann die Währung nicht geändert werden
-      BEDAV SF 26.03.15 - Feld "Sales Code" --> TestTableRelation --> Default auf YES umgestellt (Von NO)
-      BEDAV LT 08.05.15 - SalesCode ValidateTableRelation auf <Yes>
-      BEDAV USC 15.10.15 - Anpassungen an neues Farbdatenmodell
-    }
     END.
   }
 }

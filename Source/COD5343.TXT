@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=23.02.17;
+    Date=26.09.17;
     Time=12:00:00;
-    Version List=NAVW110.00.00.15601;
+    Version List=NAVW110.00.00.18609;
   }
   PROPERTIES
   {
@@ -374,6 +374,7 @@
     BEGIN
       IF CRMSalesorder.LastBackofficeSubmit <> NewDate THEN BEGIN
         CRMSalesorder.StateCode := CRMSalesorder.StateCode::Active;
+        CRMSalesorder.MODIFY(TRUE);
         CRMSalesorder.LastBackofficeSubmit := NewDate;
         CRMSalesorder.MODIFY(TRUE);
         CRMSalesorder.StateCode := CRMSalesorder.StateCode::Submitted;

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.06.13;
+    Date=07.09.12;
     Time=12:00:00;
-    Version List=NAVW17.00,FN6.02;
+    Version List=NAVW17.00;
   }
   PROPERTIES
   {
@@ -54,23 +54,6 @@
       PurchCommentLine.SETRANGE(Date,WORKDATE);
       IF NOT PurchCommentLine.FINDFIRST THEN
         Date := WORKDATE;
-    END;
-
-    PROCEDURE "###Fashion###"@5079200();
-    BEGIN
-    END;
-
-    PROCEDURE ShowPurchComment_FN@5079201(DocType_P@5079200 : Integer;No_P@5079201 : Code[20];LineNo_P@5079202 : Integer);
-    VAR
-      PurchCommentLine_LT@5079205 : Record 43;
-    BEGIN
-      // Fashion..
-      PurchCommentLine_LT.RESET;
-      PurchCommentLine_LT.SETRANGE("Document Type",DocType_P);
-      PurchCommentLine_LT.SETRANGE("No.",No_P);
-      PurchCommentLine_LT.SETRANGE("Document Line No.",LineNo_P);
-      PAGE.RUN(PAGE::"Purch. Comment Sheet",PurchCommentLine_LT);
-      // ..Fashion
     END;
 
     BEGIN

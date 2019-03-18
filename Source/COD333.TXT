@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=31.05.17;
+    Date=26.09.17;
     Time=12:00:00;
-    Version List=NAVW110.00.00.16996,FN6.02;
+    Version List=NAVW110.00.00.18609;
   }
   PROPERTIES
   {
@@ -70,6 +70,7 @@
       Text010@1049 : TextConst 'DEU=muss mit dem %1 aus Zeile %3 des Verkaufsauftrags %2 übereinstimmen;ENU=must match %1 on Sales Order %2, Line %3';
       PrevChangedDocOrderType@1013 : Option;
       PrevChangedDocOrderNo@1014 : Code[20];
+      PrevLocationCode@1021 : Code[10];
       NameAddressDetails@1024 : Text;
 
     PROCEDURE CarryOutBatchAction@18(VAR ReqLine2@1000 : Record 246);
@@ -374,6 +375,7 @@
           NextLineNo,
           PrevPurchCode,
           PrevShipToCode,
+          PrevLocationCode,
           OrderCounter,
           OrderLineCounter,
           TempFailedReqLine);
@@ -384,6 +386,7 @@
             NextLineNo,
             PrevPurchCode,
             PrevShipToCode,
+            PrevLocationCode,
             OrderCounter,
             OrderLineCounter);
 
@@ -412,6 +415,7 @@
           NextLineNo := 0;
           PrevPurchCode := "Purchasing Code";
           PrevShipToCode := "Ship-to Code";
+          PrevLocationCode := "Location Code";
         END;
 
         LineCount := LineCount + 1;
@@ -429,12 +433,7 @@
         PurchOrderLine."Line No." := NextLineNo;
         PurchOrderLine.VALIDATE(Type,Type);
         PurchOrderLine.VALIDATE("No.","No.");
-
-        // Fashion...
-        // statt: PurchOrderLine."Variant Code" := "Variant Code";
-        PurchOrderLine.VALIDATE("Variant Code","Variant Code");
-        // ...Fashion
-
+        PurchOrderLine."Variant Code" := "Variant Code";
         PurchOrderLine.VALIDATE("Location Code","Location Code");
         PurchOrderLine.VALIDATE("Unit of Measure Code","Unit of Measure Code");
         PurchOrderLine."Qty. per Unit of Measure" := "Qty. per Unit of Measure";
@@ -649,7 +648,7 @@
         ReqLine2.SETRANGE("Ship-to Code",PurchOrderHeader."Ship-to Code");
         ReqLine2.SETRANGE("Order Address Code",PurchOrderHeader."Order Address Code");
         ReqLine2.SETRANGE("Currency Code",PurchOrderHeader."Currency Code");
-        ReqLine2.SETRANGE("Location Code",PurchOrderHeader."Location Code");
+        ReqLine2.SETRANGE("Location Code",PrevLocationCode);
         ReqLine2.SETRANGE("Purchasing Code",PrevPurchCode);
         IF ReqLine2.FIND('-') THEN BEGIN
           ReqLine2.BlockDynamicTracking(TRUE);
@@ -784,7 +783,7 @@
       PurchLine.MODIFY;
     END;
 
-    PROCEDURE SetTryParam@11(TryReqTemplate@1006 : Record 244;TryLineCount@1005 : Integer;TryNextLineNo@1004 : Integer;TryPrevPurchCode@1003 : Code[10];TryPrevShipToCode@1000 : Code[10];TryOrderCounter@1007 : Integer;TryOrderLineCounter@1008 : Integer;VAR TryFailedReqLine@1001 : Record 246);
+    PROCEDURE SetTryParam@11(TryReqTemplate@1006 : Record 244;TryLineCount@1005 : Integer;TryNextLineNo@1004 : Integer;TryPrevPurchCode@1003 : Code[10];TryPrevShipToCode@1000 : Code[10];TryPrevLocationCode@1009 : Code[10];TryOrderCounter@1007 : Integer;TryOrderLineCounter@1008 : Integer;VAR TryFailedReqLine@1001 : Record 246);
     BEGIN
       SetPlanningResiliency;
       ReqTemplate := TryReqTemplate;
@@ -792,6 +791,7 @@
       NextLineNo := TryNextLineNo;
       PrevPurchCode := TryPrevPurchCode;
       PrevShipToCode := TryPrevShipToCode;
+      PrevLocationCode := TryPrevLocationCode;
       OrderCounter := TryOrderCounter;
       OrderLineCounter := TryOrderLineCounter;
       IF TryFailedReqLine.FIND('-') THEN
@@ -801,13 +801,14 @@
         UNTIL TryFailedReqLine.NEXT = 0;
     END;
 
-    PROCEDURE GetTryParam@9(VAR TryPurchOrderHeader@1001 : Record 38;VAR TryLineCount@1005 : Integer;VAR TryNextLineNo@1004 : Integer;VAR TryPrevPurchCode@1003 : Code[10];VAR TryPrevShipToCode@1000 : Code[10];VAR TryOrderCounter@1007 : Integer;VAR TryOrderLineCounter@1008 : Integer);
+    PROCEDURE GetTryParam@9(VAR TryPurchOrderHeader@1001 : Record 38;VAR TryLineCount@1005 : Integer;VAR TryNextLineNo@1004 : Integer;VAR TryPrevPurchCode@1003 : Code[10];VAR TryPrevShipToCode@1000 : Code[10];VAR TryPrevLocationCode@1002 : Code[10];VAR TryOrderCounter@1007 : Integer;VAR TryOrderLineCounter@1008 : Integer);
     BEGIN
       TryPurchOrderHeader.COPY(PurchOrderHeader);
       TryLineCount := LineCount;
       TryNextLineNo := NextLineNo;
       TryPrevPurchCode := PrevPurchCode;
       TryPrevShipToCode := PrevShipToCode;
+      TryPrevLocationCode := PrevLocationCode;
       TryOrderCounter := OrderCounter;
       TryOrderLineCounter := OrderLineCounter;
     END;
@@ -915,7 +916,7 @@
           (PurchOrderHeader."Order Address Code" <> "Order Address Code") OR
           (PurchOrderHeader."Currency Code" <> "Currency Code") OR
           (PrevPurchCode <> "Purchasing Code") OR
-          (PurchOrderHeader."Location Code" <> "Location Code") OR
+          (PrevLocationCode <> "Location Code") OR
           CheckAddressDetails("Sales Order No.","Sales Order Line No.");
     END;
 
@@ -964,6 +965,7 @@
     BEGIN
       PrevShipToCode := '';
       PrevPurchCode := '';
+      PrevLocationCode := '';
       NameAddressDetails := '';
     END;
 

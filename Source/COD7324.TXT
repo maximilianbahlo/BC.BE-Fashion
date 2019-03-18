@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.02.17;
+    Date=27.10.17;
     Time=12:00:00;
-    Version List=NAVW110.00.00.15052,FN8.01,WHS;
+    Version List=NAVW110.00.00.18976;
   }
   PROPERTIES
   {
@@ -509,9 +509,6 @@
     LOCAL PROCEDURE CreateWhseJnlLine@22(VAR WhseJnlLine@1001 : Record 7311;WhseActivLine@1000 : Record 5767);
     VAR
       WMSMgt@1003 : Codeunit 7302;
-      "---WHS---"@5079201 : Integer;
-      Item_LT@5079200 : Record 27;
-      "---WHS----"@5079202 : Integer;
     BEGIN
       WITH WhseActivLine DO BEGIN
         WhseJnlLine.INIT;
@@ -591,19 +588,6 @@
         WhseJnlLine."Lot No." := "Lot No.";
         WhseJnlLine."Warranty Date" := "Warranty Date";
         WhseJnlLine."Expiration Date" := "Expiration Date";
-
-        // Fashion WHS...
-        WhseJnlLine."Item No. 2" := "Item No. 2";
-        WhseJnlLine.Description := Description;
-        WhseJnlLine."Size Run" := "Size Run";
-        WhseJnlLine.Size := Size;
-        WhseJnlLine.Colour := Colour;
-        IF Item_LT.GET(WhseJnlLine."Item No.") THEN BEGIN
-          WhseJnlLine."Item Category Code" := Item_LT."Item Category Code";
-          WhseJnlLine."Vendor Item No." := Item_LT."Vendor Item No.";
-        END;
-        // ...Fashion WHS
-
       END;
     END;
 
@@ -802,7 +786,7 @@
         ProdOrderRtngLine.SETRANGE("Routing Reference No.","Routing Reference No.");
         ProdOrderRtngLine.SETRANGE("Routing No.","Routing No.");
         IF NOT ProdOrderRtngLine.ISEMPTY THEN BEGIN
-          ProdOrderRouteManagement.Check(ProdOrderLine,FALSE);
+          ProdOrderRouteManagement.Check(ProdOrderLine);
           ProdOrderRtngLine.SETRANGE("Next Operation No.",'');
           ProdOrderRtngLine.FINDLAST;
           EXIT(ProdOrderRtngLine."Operation No.");
@@ -859,9 +843,6 @@
     END;
 
     BEGIN
-    {
-      Fashion WHS
-    }
     END.
   }
 }

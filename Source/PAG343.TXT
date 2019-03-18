@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=30.06.17;
+    Date=26.09.17;
     Time=12:00:00;
-    Version List=NAVW110.00.00.17501;
+    Version List=NAVW110.00.00.18609;
   }
   PROPERTIES
   {
@@ -20,7 +20,7 @@
     PageType=ConfirmationDialog;
     InstructionalTextML=[DEU=Für die Prüfung des Kreditlimits wird eine Aktion angefordert.;
                          ENU=An action is requested regarding the Credit Limit check.];
-    PromotedActionCategoriesML=[DEU=Neu,Verarbeiten,Melden,Verwalten,Erstellen;
+    PromotedActionCategoriesML=[DEU=Neu,Verarbeiten,Bericht,Verwalten,Erstellen;
                                 ENU=New,Process,Report,Manage,Create];
     OnOpenPage=BEGIN
                  COPY(Cust2);

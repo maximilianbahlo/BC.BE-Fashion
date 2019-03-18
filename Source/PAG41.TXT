@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.09.17;
+    Date=23.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00.00.18197,OPP10.00,FN10.05,EDI;
+    Version List=NAVW110.00.00.19421;
   }
   PROPERTIES
   {
@@ -14,7 +14,7 @@
     SourceTableView=WHERE(Document Type=FILTER(Quote));
     PageType=Document;
     RefreshOnActivate=Yes;
-    PromotedActionCategoriesML=[DEU=Neu,Verarbeiten,Melden,Angebot,Anzeigen,Genehmigen,Genehmigung anfordern;
+    PromotedActionCategoriesML=[DEU=Neu,Verarbeiten,Bericht,Angebot,Anzeigen,Genehmigen,Genehmigung anfordern;
                                 ENU=New,Process,Report,Quote,View,Approve,Request Approval];
     OnInit=BEGIN
              EnableBillToCustomerNo := TRUE;
@@ -132,8 +132,8 @@
                       ShortCutKey=Shift+F7;
                       CaptionML=[DEU=Debitor;
                                  ENU=Customer];
-                      ToolTipML=[DEU=Zeigen Sie Details für den ausgewählten Debitor an.;
-                                 ENU=View details on the selected customer.];
+                      ToolTipML=[DEU=Detaillierte Informationen über den Debitor im Verkaufsbeleg anzeigen oder bearbeiten.;
+                                 ENU=View or edit detailed information about the customer on the sales document.];
                       ApplicationArea=#Basic,#Suite;
                       RunObject=Page 21;
                       RunPageLink=No.=FIELD(Sell-to Customer No.);
@@ -162,25 +162,6 @@
                       CaptionML=[DEU=A&ngebot;
                                  ENU=&Quote];
                       Image=Quote }
-      { 5157803 ;2   ;Action    ;
-                      Name=OPplus;
-                      ShortCutKey=Ctrl+S;
-                      CaptionML=[DEU=OPplu&s;
-                                 ENU=OPplu&s];
-                      Promoted=Yes;
-                      PromotedIsBig=Yes;
-                      Image=ExtendedDataEntry;
-                      PromotedCategory=Process;
-                      OnAction=VAR
-                                 OPPTriggerMgt@5157804 : Codeunit 5158001;
-                                 RecRef@5157805 : RecordRef;
-                               BEGIN
-                                 // gbedv OPP ------------------------------------------------- BEGIN
-                                 RecRef.GETTABLE(Rec);
-                                 OPPTriggerMgt.OnOpenOPplusPage(RecRef);
-                                 // gbedv OPP ------------------------------------------------- END
-                               END;
-                                }
       { 61      ;2   ;Action    ;
                       Name=Statistics;
                       ShortCutKey=F7;
@@ -282,20 +263,6 @@
                                  IF GET("Document Type","No.") THEN;
                                END;
                                 }
-      { 5079301 ;1   ;ActionGroup;
-                      CaptionML=[DEU=EDI;
-                                 ENU=EDI];
-                      Description=FN }
-      { 5079302 ;2   ;Action    ;
-                      CaptionML=[DEU=OUT PRICAT;
-                                 ENU=OUT PRICAT];
-                      Description=FN EDI BEDAV BL 14.03.2016 PageLink angepasst;
-                      RunObject=Page 5407768;
-                      RunPageView=SORTING(Entry No.);
-                      RunPageLink=Source Type=CONST(36),
-                                  Source No.=FIELD(No.),
-                                  Source Subtype=FIELD(Document Type);
-                      Image=New }
       { 21      ;1   ;ActionGroup;
                       CaptionML=[DEU=Genehmigung;
                                  ENU=Approval] }
@@ -598,57 +565,6 @@
                                  MODIFY(TRUE);
                                END;
                                 }
-      { 5079305 ;1   ;ActionGroup;
-                      CaptionML=[DEU=EDI;
-                                 ENU=EDI];
-                      Description=FN }
-      { 5079306 ;2   ;Action    ;
-                      CaptionML=[DEU=Errichte PRICAT Katalog;
-                                 ENU=Create PRICAT Catalog];
-                      Description=FN;
-                      Image=CreateDocument;
-                      OnAction=VAR
-                                 CreateQuoteAsPRICATCatalog_LR@5079201 : Report 5079467;
-                                 Customer_LT@5079200 : Record 18;
-                               BEGIN
-                                 // Fashion...
-                                 CreateQuoteAsPRICATCatalog_LR.SetSalesHeader(Rec);
-                                 Customer_LT.SETRANGE("No.","Sell-to Customer No.");
-                                 CreateQuoteAsPRICATCatalog_LR.SETTABLEVIEW(Customer_LT);
-                                 CreateQuoteAsPRICATCatalog_LR.RUN;
-                                 // ...Fashion
-                               END;
-                                }
-      { 5079307 ;2   ;Action    ;
-                      CaptionML=[DEU=Errichte OUT PRICAT;
-                                 ENU=Create OUT PRICAT];
-                      Description=FN;
-                      Image=NewDocument;
-                      OnAction=VAR
-                                 EDIExportHandler_LT@5079201 : Record 5407710;
-                                 EDIExportMgt_LC@5079200 : Codeunit 5407707;
-                               BEGIN
-                                 // Fashion...
-                                 // BEDAV BL 10.03.2016
-                                 EDIExportMgt_LC.CreateEdiExportHandlerEntry(DATABASE::"Sales Header","Document Type","No.",
-                                                 EDIExportHandler_LT."EDI Document Type"::"OUT PRICAT",EDIExportHandler_LT,EDIExportHandler_LT.Status::Create,TRUE,0); //BEDAV BL 12.04.2016 Parameter CalledBy = 0 ergänzt
-                                 // ...Fashion
-                               END;
-                                }
-      { 5079308 ;2   ;Action    ;
-                      CaptionML=[DEU=Vorschlag Artikel für PRICAT;
-                                 ENU=Item Proposal for PRICAT];
-                      Description=FN;
-                      Image=CreateForm;
-                      OnAction=VAR
-                                 ItemProporsalPRICAT_LR@5079200 : Report 5079468;
-                               BEGIN
-                                 // Fashion...
-                                 ItemProporsalPRICAT_LR.SetOfferForItemProposalPRICAT(Rec);
-                                 ItemProporsalPRICAT_LR.RUNMODAL;
-                                 // ...Fashion
-                               END;
-                                }
     }
   }
   CONTROLS
@@ -673,9 +589,6 @@
                              END;
                               }
 
-    { 5079207;2;Field     ;
-                SourceExpr="Order Type (variable)" }
-
     { 6   ;2   ;Field     ;
                 CaptionML=[DEU=Debitor;
                            ENU=Customer];
@@ -697,17 +610,6 @@
                              IF ApplicationAreaSetup.IsFoundationEnabled THEN
                                SalesCalcDiscByType.ApplyDefaultInvoiceDiscount(0,Rec);
                            END;
-
-                OnAssistEdit=VAR
-                               CustomerSearch_LP@5079200 : Page 5407526;
-                             BEGIN
-                               // Fashion...
-                               CustomerSearch_LP.LOOKUPMODE(TRUE);
-                               IF CustomerSearch_LP.RUNMODAL = ACTION::LookupOK THEN
-                                 VALIDATE("Sell-to Customer No.",CustomerSearch_LP.GetSelectedCustomerNo);
-                               CurrPage.UPDATE(TRUE);
-                               // ...Fashion
-                             END;
 
                 ShowMandatory=TRUE }
 
@@ -804,12 +706,6 @@
                             END;
                              }
 
-    { 5079208;2;Field     ;
-                SourceExpr="Location Code" }
-
-    { 5079209;2;Field     ;
-                SourceExpr="Order Season" }
-
     { 12  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt das Datum an, an dem der Wechselkurs für die Preise gelten soll, die in einer Fremdwährung auf dem Verkaufsauftrag aufgeführt sind.;
                            ENU=Specifies the date on which the exchange rate applies to prices listed in a foreign currency on the sales order.];
@@ -831,9 +727,6 @@
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr="Due Date";
                 Importance=Promoted }
-
-    { 5079211;2;Field     ;
-                SourceExpr="Shipment Date" }
 
     { 118 ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt das Datum an, an dem der Debitor die Lieferung des Auftrags wünscht.;
@@ -904,42 +797,6 @@
 
                 ShowCaption=No }
 
-    { 5079206;2;Group     ;
-                CaptionML=[DEU=Schnellerfassung;
-                           ENU=Fast Entry];
-                GroupType=Group }
-
-    { 5079205;3;Field     ;
-                Name=FastEntry;
-                CaptionML=[DEU=Artikelnr.(Alt.Nr.2) Schnelleingabe;
-                           ENU=Item No.  (alt. Nr.2)  Fast entry];
-                SourceExpr=ItemNo2_G;
-                OnValidate=BEGIN
-                             FastEntry_FN;  // Fashion
-                           END;
-
-                OnLookup=VAR
-                           Item_LT@5079200 : Record 27;
-                         BEGIN
-                           // Fashion...
-                           IF PAGE.RUNMODAL(0,Item_LT) = ACTION::LookupOK THEN BEGIN
-                             ItemNo2_G := Item_LT."No. 2";
-                           END;
-                           FastEntry_FN;
-                           // ...Fashion
-                         END;
-                          }
-
-    { 5079204;3;Field     ;
-                Name=FocusHandler2;
-                CaptionML=DEU=FocusHandler;
-                ControlAddIn=[Beterna.NavAddins.FocusHandler;PublicKeyToken=b43dcd1e9b11a8fc] }
-
-    { 5079203;3;Field     ;
-                Name=PingPong2;
-                CaptionML=DEU=PingPong;
-                ControlAddIn=[Microsoft.Dynamics.Nav.Client.PingPong;PublicKeyToken=31bf3856ad364e35] }
-
     { 58  ;1   ;Part      ;
                 Name=SalesLines;
                 ApplicationArea=#Basic,#Suite;
@@ -961,7 +818,7 @@
                 SourceExpr="Currency Code";
                 Importance=Promoted;
                 OnValidate=BEGIN
-                             CurrPage.UPDATE;
+                             CurrPage.SAVERECORD;
                              SalesCalcDiscByType.ApplyDefaultInvoiceDiscount(0,Rec);
                            END;
 
@@ -975,6 +832,13 @@
                                CLEAR(ChangeExchangeRate);
                              END;
                               }
+
+    { 50  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt das Datum an, an dem Artikel auf dem Verkaufsbeleg voraussichtlich geliefert werden.;
+                           ENU=Specifies the date you expect to ship items on the sales document.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Shipment Date";
+                Importance=Promoted }
 
     { 113 ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt an, ob der VK-Preis in der Zeile mit oder ohne MwSt. angezeigt werden soll.;
@@ -1006,18 +870,12 @@
                 SourceExpr="Payment Terms Code";
                 Importance=Promoted }
 
-    { 5079200;2;Field     ;
-                SourceExpr="Payment Terms Description" }
-
     { 90  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt an, wie der Debitor für Produkte auf dem Verkaufsbeleg bezahlen muss.;
                            ENU=Specifies how the customer must pay for products on the sales document.];
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr="Payment Method Code";
                 Importance=Additional }
-
-    { 5079202;2;Field     ;
-                SourceExpr="Payment Method Description" }
 
     { 47  ;2   ;Group     ;
                 Visible=PaymentServiceVisible;
@@ -1078,10 +936,15 @@
                 SourceExpr="Pmt. Discount Date";
                 Importance=Additional }
 
+    { 86  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Lagerort an, von dem Lagerartikel an den Debitor im Verkaufsbeleg standardmäßig geliefert werden sollen.;
+                           ENU=Specifies the location from where inventory items to the customer on the sales document are to be shipped by default.];
+                SourceExpr="Location Code";
+                Importance=Additional }
+
     { 67  ;1   ;Group     ;
                 CaptionML=[DEU=Lieferung und Abrechnung;
                            ENU=Shipping and Billing];
-                Enabled="Sell-to Customer No." <> '';
                 GroupType=Group }
 
     { 60  ;2   ;Group     ;
@@ -1250,6 +1113,7 @@
                 Importance=Additional }
 
     { 49  ;2   ;Group     ;
+                Enabled=NOT EnableSellToCustomerTemplateCode;
                 GroupType=Group }
 
     { 48  ;3   ;Field     ;
@@ -1267,9 +1131,6 @@
                                VALIDATE("Bill-to Customer No.","Sell-to Customer No.");
                            END;
                             }
-
-    { 5079201;3;Field     ;
-                SourceExpr="Shipment Method Description" }
 
     { 41  ;3   ;Group     ;
                 Visible=BillToOptions = BillToOptions::"Another Customer";
@@ -1380,21 +1241,8 @@
                            ENU=Specifies the area of the customer's address, for the purpose of reporting to INTRASTAT.];
                 SourceExpr=Area }
 
-    { 5079212;1;Group     ;
-                CaptionML=[DEU=EDI;
-                           ENU=EDI] }
-
-    { 5079210;2;Field     ;
-                SourceExpr="PRICAT Catalog" }
-
     { 1900000007;0;Container;
                 ContainerType=FactBoxArea }
-
-    { 5079320;1;Part      ;
-                SubPageLink=No.=FIELD(No.);
-                PagePartID=Page5232583;
-                ProviderID=58;
-                PartType=Page }
 
     { 24  ;1   ;Part      ;
                 Name=IncomingDocAttachFactBox;
@@ -1499,7 +1347,6 @@
       EnableSellToCustomerTemplateCode@1021 : Boolean;
       HasIncomingDocument@1010 : Boolean;
       DocNoVisible@1001 : Boolean;
-      ItemNo2_G@5079200 : Code[20];
       OpenApprovalEntriesExistForCurrUser@1014 : Boolean;
       OpenApprovalEntriesExist@1013 : Boolean;
       ShowWorkflowStatus@1009 : Boolean;
@@ -1512,7 +1359,6 @@
       ShipToOptions@1019 : 'Default (Sell-to Address),Alternate Shipping Address,Custom Address';
       BillToOptions@1018 : 'Default (Customer),Another Customer';
       EmptyShipToCodeErr@1020 : TextConst 'DEU=Das Feld "Code" darf nur leer sein, wenn Sie im Feld "Lief. an" die Option "Benutzerdefinierte Adresse" auswählen.;ENU=The Code field can only be empty if you select Custom Address in the Ship-to field.';
-      SalesHeaderExtended_GT@5079201 : Record 5232540;
 
     LOCAL PROCEDURE ActivateFields@2();
     BEGIN
@@ -1572,21 +1418,6 @@
       PaymentServiceEnabled := PaymentServiceSetup.CanChangePaymentService(Rec);
     END;
 
-    LOCAL PROCEDURE "###FASHION###"@5079200();
-    BEGIN
-    END;
-
-    PROCEDURE FastEntry_FN@5079214();
-    BEGIN
-      // Fashion BEDAV SF 17.04.15...
-      MODIFY(TRUE);
-      InsertSalesLineFromItemNo2_FN(ItemNo2_G,Rec,TRUE);
-      CLEAR(ItemNo2_G);
-      CurrPage.PingPong2.Ping(0);
-      CurrPage.UPDATE(FALSE);
-      // ... Fashion BEDAV SF 17.04.15
-    END;
-
     LOCAL PROCEDURE UpdateShipToBillToGroupVisibility@9();
     BEGIN
       CustomerMgt.CalculateShipToBillToOptions(ShipToOptions,BillToOptions,Rec);
@@ -1597,39 +1428,7 @@
     BEGIN
     END;
 
-    EVENT PingPong2@-5079203::AddInReady@2();
     BEGIN
-      CurrPage.FocusHandler2.SelectControl(PAGE::"Sales Quote",5079205);  // beterna USC 03.07.17 Page korrigiert #948
-    END;
-
-    EVENT PingPong2@-5079203::Pong@3();
-    BEGIN
-    END;
-
-    EVENT FocusHandler2@-5079204::AddinReady@2(sender@5079201 : Variant;e@5079200 : DotNet "'mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.EventArgs");
-    BEGIN
-    END;
-
-    BEGIN
-    {
-      -----------------------------------------------------
-      (c) gbedv, OPplus, All rights reserved
-
-      No.  Date       changed
-      -----------------------------------------------------
-      OPP  01.11.16   OPplus Modules
-                      - New Action added
-      -----------------------------------------------------
-
-
-      Fashion EDI
-      BEDAV SF 23.04.15 Felder ein/aus
-      BEDAV BL 10.03.2016 Aktion "Create OUT PRICAT" bearbeitet
-      BEDAV BL 12.04.2016 Parameter ergänzt in Funktionsaufruf CreateEDIExportHandlerEntry
-      beterna USC 04.05.2017 SalesHeaderExtended_GT ergänzt für die Anzeige von ausgelagerten Feldern (#901)
-      beterna USC 30.06.2017 Aktualisierung Controlladdin FocusHandler (#950)
-      beterna USC 03.07.17 Page in Fkt. PingPong2::AddInReady korrigiert #948
-    }
     END.
   }
 }

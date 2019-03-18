@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=27.10.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW110.00.00.18976;
   }
   PROPERTIES
   {
@@ -29,6 +29,7 @@
       FileTypeHtmlTxt@1010 : TextConst '@@@={Locked};DEU=html;ENU=html';
       LayoutCodeTemplateTxt@1012 : TextConst '@@@=Template for generating ''code'' ids for layouts in extensions. %1 - Extension name, %2 - layout number;DEU=%1-%2;ENU=%1-%2';
       AutoLayoutCodeTxt@1013 : TextConst '@@@={Locked};DEU=MS-EXT;ENU=MS-EXT';
+      NoOutputErr@1014 : TextConst 'DEU=Es sind keine Daten für den angegebenen Berichtsfilter vorhanden.;ENU=No data exists for the specified report filters.';
 
     PROCEDURE MergeWordLayout@5(ReportID@1000 : Integer;ReportAction@1007 : 'SaveAsPdf,SaveAsWord,SaveAsExcel,Preview,Print,SaveAsHtml';InStrXmlData@1002 : InStream;FileName@1001 : Text);
     VAR
@@ -41,6 +42,7 @@
       NAVWordXMLMerger@1004 : DotNet "'Microsoft.Dynamics.Nav.DocumentReport, Version=10.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.DocumentReport.WordReportManager";
       CustomLayoutCode@1012 : Code[20];
       CurrentFileType@1013 : Text;
+      VerifyXmlHasData@1014 : Boolean;
     BEGIN
       // FileName contains printername for ReportAction::Print.
       // Temporarily selected layout for Design-time report execution?
@@ -65,6 +67,12 @@
         ValidateWordLayoutCheckOnly(ReportID,InStrWordDoc);
       END;
       TempBlob.Blob.CREATEOUTSTREAM(OutStrWordDoc);
+
+      // By default - throw an error in case of empty dataset
+      VerifyXmlHasData := TRUE;
+      OnBeforeMergeWordDocument(VerifyXmlHasData);
+      IF VerifyXmlHasData THEN
+        VerifyXmlContainsDataset(InStrXmlData);
 
       OutStrWordDoc := NAVWordXMLMerger.MergeWordDocument(InStrWordDoc,InStrXmlData,OutStrWordDoc) ;
       COMMIT;
@@ -416,6 +424,23 @@
       CustomReportLayout.CALCFIELDS("Report Name");
       CustomReportLayout."Built-In" := TRUE;
       CustomReportLayout.INSERT;
+    END;
+
+    LOCAL PROCEDURE VerifyXmlContainsDataset@24(XmlData@1000 : InStream);
+    VAR
+      XMLDOMManagement@1008 : Codeunit 6224;
+      XmlNode@1007 : DotNet "'System.Xml, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Xml.XmlNode";
+    BEGIN
+      IF XMLDOMManagement.LoadXMLNodeFromInStream(XmlData,XmlNode) AND
+         XMLDOMManagement.FindNode(XmlNode,'DataItems',XmlNode)
+      THEN
+        IF XmlNode.ChildNodes.Count = 0 THEN
+          ERROR(NoOutputErr);
+    END;
+
+    [Integration]
+    PROCEDURE OnBeforeMergeWordDocument@25(VAR VerifyXmlHasData@1000 : Boolean);
+    BEGIN
     END;
 
     BEGIN

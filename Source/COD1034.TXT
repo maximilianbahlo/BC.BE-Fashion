@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=27.10.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW110.00.00.18976;
   }
   PROPERTIES
   {
@@ -108,7 +108,7 @@
       FilePath@1002 : Text;
     BEGIN
       ICS := GenerateICS(Cancel);
-      TempBlob.Blob.CREATEOUTSTREAM(Stream);
+      TempBlob.Blob.CREATEOUTSTREAM(Stream,TEXTENCODING::UTF8);
       Stream.WRITE(ICS);
 
       FilePath := FileMgt.ServerTempFileName('.ics');

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=30.06.17;
+    Date=23.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00.00.17501;
+    Version List=NAVW110.00.00.19421;
   }
   PROPERTIES
   {
@@ -652,13 +652,13 @@
                   <Width>1.95456cm</Width>
                 </TablixColumn>
                 <TablixColumn>
-                  <Width>1.81686cm</Width>
+                  <Width>2.21373cm</Width>
                 </TablixColumn>
                 <TablixColumn>
                   <Width>1.06261cm</Width>
                 </TablixColumn>
                 <TablixColumn>
-                  <Width>2.40604cm</Width>
+                  <Width>2.00916cm</Width>
                 </TablixColumn>
                 <TablixColumn>
                   <Width>2.1347cm</Width>

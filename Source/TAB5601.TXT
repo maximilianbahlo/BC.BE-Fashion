@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.11.16;
+    Date=25.10.16;
     Time=12:00:00;
-    Version List=NAVW110.00,OPP10.00,FA;
+    Version List=NAVW110.00;
   }
   PROPERTIES
   {
@@ -81,8 +81,7 @@
                                                               ENU=No. of Depreciation Days] }
     { 23  ;   ;Quantity            ;Decimal       ;CaptionML=[DEU=Menge;
                                                               ENU=Quantity];
-                                                   DecimalPlaces=0:0;
-                                                   Description=FA }
+                                                   DecimalPlaces=0:5 }
     { 24  ;   ;FA No./Budgeted FA No.;Code20      ;TableRelation="Fixed Asset";
                                                    CaptionML=[DEU=Anlagennr./ Plananlagennr.;
                                                               ENU=FA No./Budgeted FA No.] }
@@ -254,39 +253,20 @@
                                                    CaptionML=[DEU=Dimensionssatz-ID;
                                                               ENU=Dimension Set ID];
                                                    Editable=No }
-    { 5483220;;Scrapped            ;Boolean       ;CaptionML=[DEU=Verschrottet;
-                                                              ENU=Scrapped];
-                                                   Description=FA }
-    { 5483221;;Payment Disc. Possible Gross;Decimal;
-                                                   CaptionML=[DEU=Skonto möglich Bruttobetrag;
-                                                              ENU=Payment Discount Possible Gross Amount];
-                                                   Description=FA }
-    { 5483222;;Payment Discount Possible %;Decimal;CaptionML=[DEU=Skonto möglich %;
-                                                              ENU=Payment Discount Possible %];
-                                                   Description=FA }
-    { 5483223;;Payment Disc. Possible Net;Decimal ;CaptionML=[DEU=Skonto möglich Nettobetrag;
-                                                              ENU=Payment Discount Possible Net Amount];
-                                                   Description=FA }
-    { 5483224;;Payment Disc. Realized Net;Decimal ;CaptionML=[DEU=Skonto gewährt Nettobetrag;
-                                                              ENU=Payment Discount Realized Net Amount];
-                                                   Description=FA }
-    { 5483225;;Orig FA Entry No.   ;Integer       ;CaptionML=[DEU=Ursprungs Anlageposten Lfd. Nr.;
-                                                              ENU=Orig FA Entry No.];
-                                                   Description=FA }
   }
   KEYS
   {
     {    ;Entry No.                               ;Clustered=Yes }
     {    ;FA No.,Depreciation Book Code,FA Posting Date;
-                                                   SumIndexFields=Amount,Quantity }
+                                                   SumIndexFields=Amount }
     {    ;FA No.,Depreciation Book Code,FA Posting Category,FA Posting Type,FA Posting Date,Part of Book Value,Reclassification Entry;
-                                                   SumIndexFields=Amount,Quantity }
+                                                   SumIndexFields=Amount }
     {    ;FA No.,Depreciation Book Code,Part of Book Value,FA Posting Date;
-                                                   SumIndexFields=Amount,Quantity }
+                                                   SumIndexFields=Amount }
     {    ;FA No.,Depreciation Book Code,Part of Depreciable Basis,FA Posting Date;
-                                                   SumIndexFields=Amount,Quantity }
+                                                   SumIndexFields=Amount }
     {    ;FA No.,Depreciation Book Code,FA Posting Category,FA Posting Type,Posting Date;
-                                                   SumIndexFields=Amount,Quantity }
+                                                   SumIndexFields=Amount }
     {    ;Canceled from FA No.,Depreciation Book Code,FA Posting Date }
     {    ;Document No.,Posting Date                }
     {    ;G/L Entry No.                            }
@@ -304,8 +284,6 @@
       FAJnlSetup@1000 : Record 5605;
       DimMgt@1001 : Codeunit 408;
       NextLineNo@1002 : Integer;
-      "+++OPP+++"@5483220 : Integer;
-      OPplusTriggerManagement@5483221 : Codeunit 5158001;
 
     PROCEDURE MoveToGenJnl@3(VAR GenJnlLine@1000 : Record 81);
     BEGIN
@@ -333,9 +311,6 @@
       GenJnlLine."Index Entry" := "Index Entry";
       GenJnlLine."Line No." := NextLineNo;
       GenJnlLine."Dimension Set ID" := "Dimension Set ID";
-      // gbedv FA ------------------------------------------------- BEGIN
-      OPplusTriggerManagement.SetScrappingGJLineFromReverse(GenJnlLine,Rec);
-      // gbedv FA ------------------------------------------------- END
     END;
 
     PROCEDURE MoveToFAJnl@2(VAR FAJnlLine@1000 : Record 5621);
@@ -363,9 +338,6 @@
       FAJnlLine."Index Entry" := "Index Entry";
       FAJnlLine."Line No." := NextLineNo;
       FAJnlLine."Dimension Set ID" := "Dimension Set ID";
-      // gbedv FA ------------------------------------------------- BEGIN
-      OPplusTriggerManagement.SetScrappingFAJLineFromReverse(FAJnlLine,Rec);
-      // gbedv FA ------------------------------------------------- END
     END;
 
     PROCEDURE ConvertPostingType@1() : Option;
@@ -399,18 +371,6 @@
     END;
 
     BEGIN
-    {
-      -----------------------------------------------------
-      (c) gbedv, OPplus, All rights reserved
-
-      No.  Date       changed
-      -----------------------------------------------------
-      FA   01.01.17   Fixed Asset
-                      - New Fields added
-                      - Field "Quantity" changed
-                      - Field "Quantity" added as SumIndexField to all Keys
-      -----------------------------------------------------
-    }
     END.
   }
 }

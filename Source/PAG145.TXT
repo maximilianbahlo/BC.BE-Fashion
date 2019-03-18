@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=28.05.17;
+    Date=26.09.17;
     Time=12:00:00;
-    Version List=NAVW110.00,FN10.04;
+    Version List=NAVW110.00.00.18609;
   }
   PROPERTIES
   {
@@ -20,7 +20,6 @@
                  OfficeMgt@1000 : Codeunit 1630;
                BEGIN
                  SetSecurityFilterOnRespCenter;
-                 IF FINDFIRST THEN;
                  IsOfficeAddin := OfficeMgt.IsAvailable;
                END;
 
@@ -125,12 +124,14 @@
     { 25  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Postleitzahl der Adresse an.;
                            ENU=Specifies the postal code of the address.];
-                SourceExpr="Buy-from Post Code" }
+                SourceExpr="Buy-from Post Code";
+                Visible=FALSE }
 
     { 21  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Länder-/Regionscode der Adresse an.;
                            ENU=Specifies the country/region code of the address.];
-                SourceExpr="Buy-from Country/Region Code" }
+                SourceExpr="Buy-from Country/Region Code";
+                Visible=FALSE }
 
     { 33  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Namen der Kontaktperson beim Kreditor an, der die Artikel geliefert hat.;
@@ -247,37 +248,8 @@
     { 1102601003;2;Field  ;
                 ToolTipML=[DEU=Gibt den Lieferbedingungscode für diesen Wareneingang an.;
                            ENU=Specifies the code used to find the shipment method for this receipt.];
-                SourceExpr="Shipment Method Code" }
-
-    { 5079205;2;Field     ;
-                SourceExpr="Payment Terms Code" }
-
-    { 5079204;2;Field     ;
-                SourceExpr="Payment Terms Description" }
-
-    { 5079201;2;Field     ;
-                SourceExpr="Payment Method Code" }
-
-    { 5079203;2;Field     ;
-                SourceExpr="Payment Method Description" }
-
-    { 5079202;2;Field     ;
-                SourceExpr="Payment Discount %" }
-
-    { 5079200;2;Field     ;
-                SourceExpr="Received Not Invoiced" }
-
-    { 5079206;2;Field     ;
-                SourceExpr="Currency Code" }
-
-    { 5079207;2;Field     ;
-                SourceExpr="Currency Factor" }
-
-    { 5079208;2;Field     ;
-                SourceExpr="Amount (LCY)" }
-
-    { 5079209;2;Field     ;
-                SourceExpr=Amount }
+                SourceExpr="Shipment Method Code";
+                Visible=FALSE }
 
     { 1900000007;0;Container;
                 ContainerType=FactBoxArea }
@@ -297,15 +269,8 @@
   {
     VAR
       IsOfficeAddin@1000 : Boolean;
-      PurchRcptHeaderExtended_GT@5079200 : Record 5232546;
 
     BEGIN
-    {
-      Fashion
-
-      BEDAV SF 20.04.15 Felder ein/ausgeblendet
-      beterna USC 05.05.2017 PurchRcptHeaderExtended_GT ergänzt für die Anzeige von ausgelagerten Feldern (#901)
-    }
     END.
   }
 }

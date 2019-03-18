@@ -4,7 +4,7 @@
   {
     Date=28.04.17;
     Time=12:00:00;
-    Version List=NAVW110.00.00.16585,OPP10.00,FA;
+    Version List=NAVW110.00.00.16585;
   }
   PROPERTIES
   {
@@ -208,40 +208,6 @@
                                BEGIN
                                  CopyFA.SetFANo("No.");
                                  CopyFA.RUNMODAL;
-                               END;
-                                }
-      { 5483223 ;1   ;Action    ;
-                      Name=FAPartialRetirement;
-                      Ellipsis=Yes;
-                      CaptionML=[DEU=Anlage Teilabgang buchen;
-                                 ENU=FA Partial Retirement];
-                      Promoted=Yes;
-                      Image=Post;
-                      PromotedCategory=Process }
-      { 5483222 ;1   ;Action    ;
-                      Name=CreateFAfromTemplate;
-                      Ellipsis=Yes;
-                      CaptionML=[DEU=Anlage aus Vorlage anlegen;
-                                 ENU=Create FA from Template];
-                      Promoted=Yes;
-                      Image=FixedAssets;
-                      PromotedCategory=Process;
-                      OnAction=VAR
-                                 OPplusLicInfo@5483223 : Codeunit 5158000;
-                                 CreateFAfromTemplate@5483222 : Page 5483224;
-                                 AccountTypeErr@5483220 : TextConst 'DEU=%1 oder %2 muss Anlage sein.;ENU=%1 or %2 must be Fixed Asset.';
-                               BEGIN
-                                 // gbedv FA -------------------------------- BEGIN
-                                 IF OPplusLicInfo.IsFA THEN BEGIN
-                                   CreateFAfromTemplate.RUNMODAL;
-                                   IF "No." = '' THEN
-                                     CurrPage.CLOSE
-                                   ELSE BEGIN
-                                     IF GET(CreateFAfromTemplate.GetNewFANo) THEN;
-                                     CurrPage.UPDATE(FALSE);
-                                   END;
-                                 END;
-                                 // gbedv FA -------------------------------- END
                                END;
                                 }
       { 1900000006;0 ;ActionContainer;
@@ -583,12 +549,6 @@
                 SourceExpr=FADepreciationBook."Book Value";
                 Editable=FALSE }
 
-    { 5157802;2;Field     ;
-                Name=Quantity;
-                CaptionML=[DEU=Menge;
-                           ENU=Quantity];
-                SourceExpr=FADepreciationBook.Quantity }
-
     { 38  ;2   ;Group     ;
                 Visible=ShowAddMoreDeprBooksLbl;
                 GroupType=Group }
@@ -659,17 +619,6 @@
                            ENU=Specifies that the fixed asset is linked to an insurance policy.];
                 ApplicationArea=#FixedAssets;
                 SourceExpr=Insured }
-
-    { 5483220;1;Group     ;
-                CaptionML=[DEU=OPplus;
-                           ENU=OPplus];
-                GroupType=Group }
-
-    { 5483221;2;Field     ;
-                SourceExpr="With Quantity" }
-
-    { 5483225;2;Field     ;
-                SourceExpr="Inserted by FAT" }
 
     { 1900000007;0;Container;
                 ContainerType=FactBoxArea }
@@ -778,9 +727,6 @@
       IF FADepreciationBookOld.COUNT <= 1 THEN BEGIN
         IF FADepreciationBookOld.FINDFIRST THEN BEGIN
           FADepreciationBookOld.CALCFIELDS("Book Value");
-          // gbedv FA -------------------------------------------------- BEGIN
-          FADepreciationBookOld.CALCFIELDS(Quantity);
-          // gbedv FA -------------------------------------------------- END
           ShowAddMoreDeprBooksLbl := TRUE
         END;
         Simple := TRUE;
@@ -789,15 +735,6 @@
     END;
 
     BEGIN
-    {
-      -----------------------------------------------------
-      (c) gbedv, OPplus, All rights reserved
-
-      No.  Date       changed
-      -----------------------------------------------------
-      FA   01.01.17   Fixed Asset
-      -----------------------------------------------------
-    }
     END.
   }
 }

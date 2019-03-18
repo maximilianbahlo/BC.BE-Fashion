@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=27.10.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW110.00.00.18976;
   }
   PROPERTIES
   {
@@ -478,6 +478,11 @@
                 ToolTipML=[DEU=Gibt die E-Mail-Adresse des Debitors an, an den dieser Service ausgeliefert wird.;
                            ENU=Specifies the email address of the customer to whom the service will be shipped.];
                 SourceExpr="Ship-to E-Mail" }
+
+    { 3   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Standort des Serviceartikels an, z. B. ein Lager oder Verteilungszentrum.;
+                           ENU=Specifies the location of the service item, such as a warehouse or distribution center.];
+                SourceExpr="Location Code" }
 
     { 1901902601;1;Group  ;
                 CaptionML=[DEU=Details;

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.08.17;
+    Date=27.10.17;
     Time=12:00:00;
-    Version List=NAVW110.00.00.18197,OPP10.00;
+    Version List=NAVW110.00.00.18976;
   }
   PROPERTIES
   {
@@ -14,7 +14,7 @@
     SourceTableView=WHERE(Document Type=FILTER(Invoice));
     PageType=Document;
     RefreshOnActivate=Yes;
-    PromotedActionCategoriesML=[DEU=Neu,Verarbeiten,Melden,Genehmigen,Rechnung,Buchen,Anzeigen,Genehmigung anfordern,Eingehender Beleg;
+    PromotedActionCategoriesML=[DEU=Neu,Verarbeiten,Bericht,Genehmigen,Rechnung,Buchen,Anzeigen,Genehmigung anfordern,Eingehender Beleg;
                                 ENU=New,Process,Report,Approve,Invoice,Posting,View,Request Approval,Incoming Document];
     OnInit=VAR
              PurchasesPayablesSetup@1001 : Record 312;
@@ -72,25 +72,6 @@
                       CaptionML=[DEU=R&echnung;
                                  ENU=&Invoice];
                       Image=Invoice }
-      { 5157803 ;2   ;Action    ;
-                      Name=OPplus;
-                      ShortCutKey=Ctrl+S;
-                      CaptionML=[DEU=OPplu&s;
-                                 ENU=OPplu&s];
-                      Promoted=Yes;
-                      PromotedIsBig=Yes;
-                      Image=ExtendedDataEntry;
-                      PromotedCategory=Process;
-                      OnAction=VAR
-                                 OPPTriggerMgt@5157804 : Codeunit 5158001;
-                                 RecRef@5157805 : RecordRef;
-                               BEGIN
-                                 // gbedv OPP ------------------------------------------------- BEGIN
-                                 RecRef.GETTABLE(Rec);
-                                 OPPTriggerMgt.OnOpenOPplusPage(RecRef);
-                                 // gbedv OPP ------------------------------------------------- END
-                               END;
-                                }
       { 57      ;2   ;Action    ;
                       Name=Statistics;
                       ShortCutKey=F7;
@@ -788,7 +769,7 @@
                 SourceExpr="Currency Code";
                 Importance=Promoted;
                 OnValidate=BEGIN
-                             CurrPage.UPDATE;
+                             CurrPage.SAVERECORD;
                              PurchCalcDiscByType.ApplyDefaultInvoiceDiscount(0,Rec);
                            END;
 
@@ -831,7 +812,7 @@
                 OnValidate=VAR
                              ApplicationAreaSetup@1000 : Record 9178;
                            BEGIN
-                             CurrPage.UPDATE;
+                             CurrPage.SAVERECORD;
 
                              IF ApplicationAreaSetup.IsFoundationEnabled THEN
                                PurchCalcDiscByType.ApplyDefaultInvoiceDiscount(0,Rec);
@@ -1311,16 +1292,6 @@
     END;
 
     BEGIN
-    {
-      -----------------------------------------------------
-      (c) gbedv, OPplus, All rights reserved
-
-      No.  Date       changed
-      -----------------------------------------------------
-      OPP  01.11.16   OPplus Modules
-                      - New Action added
-      -----------------------------------------------------
-    }
     END.
   }
 }

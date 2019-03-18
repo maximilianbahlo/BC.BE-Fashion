@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.11.16;
+    Date=25.10.16;
     Time=12:00:00;
-    Version List=NAVW110.00,OPP10.00;
+    Version List=NAVW110.00;
   }
   PROPERTIES
   {
@@ -372,9 +372,6 @@
                                           TestFixedAsset("Gen. Journal Line");
                                       END;
 
-                                    // gbedv OPP ------------------------------------------------- BEGIN
-                                    OPPTriggerMgt.ErrorCheckGenJnlLine("Gen. Journal Line",ErrorCounter,ErrorText);
-                                    // gbedv OPP ------------------------------------------------- END
                                     IF ("Account No." <> '') AND
                                        NOT "System-Created Entry" AND
                                        (Amount = 0) AND
@@ -460,9 +457,6 @@
                                     IF ("Account Type" = "Account Type"::"G/L Account") AND
                                        ("Bal. Account Type" = "Bal. Account Type"::"G/L Account")
                                     THEN
-                                      // gbedv GLOE -------------------------------------------------- BEGIN
-                                      IF "Applied Account No." = '' THEN
-                                      // gbedv GLOE -------------------------------------------------- END
                                       IF "Applies-to Doc. No." <> '' THEN
                                         AddError(STRSUBSTNO(Text009,FIELDCAPTION("Applies-to Doc. No.")));
 
@@ -490,9 +484,6 @@
                                         ("Bal. Account Type" = "Bal. Account Type"::"G/L Account")) OR
                                        ("Applies-to Doc. No." <> '')
                                     THEN
-                                      // gbedv GLOE -------------------------------------------------- BEGIN
-                                      IF "Applied Account No." = '' THEN
-                                      // gbedv GLOE -------------------------------------------------- END
                                       IF "Applies-to ID" <> '' THEN
                                         AddError(STRSUBSTNO(Text009,FIELDCAPTION("Applies-to ID")));
 
@@ -991,8 +982,6 @@
       NetChangeinJnlCap@9374 : TextConst 'DEU=Bewegung im Buch.-Blatt;ENU=Net Change in Jnl.';
       BalafterPostingCap@5926 : TextConst 'DEU=Saldo nach Buchung;ENU=Balance after Posting';
       DimensionAllocationsCap@4488 : TextConst 'DEU=Zuordnung von Dimensionen;ENU=Allocation Dimensions';
-      "+++OPplus+++"@5157808 : Integer;
-      OPPTriggerMgt@5157802 : Codeunit 5158001;
 
     LOCAL PROCEDURE CheckRecurringLine@5(GenJnlLine2@1000 : Record 81);
     BEGIN
@@ -1106,10 +1095,6 @@
       NextGenJnlLine := "Gen. Journal Line";
       IF NextGenJnlLine.NEXT = 0 THEN;
       MakeRecurringTexts(NextGenJnlLine);
-      // gbedv EA -------------------------------------------------- BEGIN
-      IF "Gen. Journal Batch"."Do not force Doc. Balance" THEN
-        GenJnlTemplate."Force Doc. Balance" := FALSE;
-      // gbedv EA -------------------------------------------------- END
       WITH GenJnlLine DO
         IF NOT EmptyLine THEN BEGIN
           DocBalance := DocBalance + "Balance (LCY)";
@@ -1305,9 +1290,6 @@
 
           IF GLAcc."Reconciliation Account" THEN
             ReconcileGLAccNo("Account No.",ROUND("Amount (LCY)" / (1 + "VAT %" / 100)));
-          // gbedv OPP ------------------------------------------------- BEGIN
-          OPPTriggerMgt.ErrorCheckGLAcc("Gen. Journal Line",GLAcc,ErrorCounter,ErrorText);
-          // gbedv OPP ------------------------------------------------- END
         END;
     END;
 
@@ -1846,13 +1828,6 @@
 
     LOCAL PROCEDURE WarningIfNegativeAmt@3(GenJnlLine@1000 : Record 81);
     BEGIN
-      // gbedv EA -------------------------------------------------- BEGIN
-      IF (GenJnlTemplate."Application Method" = GenJnlTemplate."Application Method"::Extended) OR
-         (GenJnlLine."ID Applied-Entry" <> 0)
-      THEN
-        IF GenJnlLine."Document Type" = GenJnlLine."Document Type"::Payment THEN
-          EXIT;
-      // gbedv EA -------------------------------------------------- END
       IF (GenJnlLine.Amount < 0) AND NOT AmountError THEN BEGIN
         AmountError := TRUE;
         AddError(STRSUBSTNO(Text007,GenJnlLine.FIELDCAPTION(Amount)));
@@ -1861,13 +1836,6 @@
 
     LOCAL PROCEDURE WarningIfPositiveAmt@16(GenJnlLine@1000 : Record 81);
     BEGIN
-      // gbedv EA -------------------------------------------------- BEGIN
-      IF (GenJnlTemplate."Application Method" = GenJnlTemplate."Application Method"::Extended) OR
-         (GenJnlLine."ID Applied-Entry" <> 0)
-      THEN
-        IF GenJnlLine."Document Type" = GenJnlLine."Document Type"::Payment THEN
-          EXIT;
-      // gbedv EA -------------------------------------------------- END
       IF (GenJnlLine.Amount > 0) AND NOT AmountError THEN BEGIN
         AmountError := TRUE;
         AddError(STRSUBSTNO(Text006,GenJnlLine.FIELDCAPTION(Amount)));
@@ -2115,17 +2083,6 @@
     END;
 
     BEGIN
-    {
-      -----------------------------------------------------
-      (c) gbedv, OPplus, All rights reserved
-
-      No.  Date       changed
-      -----------------------------------------------------
-      EA   01.11.08   Extended Application
-      GLOE 01.11.08   Gen.Ledger Open Entries
-      TAX  01.11.08   Tax and Balance
-      -----------------------------------------------------
-    }
     END.
   }
   RDLDATA

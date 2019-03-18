@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=04.08.17;
+    Date=23.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00.00.17972;
+    Version List=NAVW110.00.00.19421;
   }
   PROPERTIES
   {
@@ -1015,6 +1015,22 @@
       CustLedgerEntry@1001 : Record 21;
     BEGIN
       EXIT(COPYSTR(FORMAT("Statement No.") + '-' + FORMAT("Statement Line No."),1,MAXSTRLEN(CustLedgerEntry."Applies-to ID")));
+    END;
+
+    PROCEDURE GetDescription@53() : Text[50];
+    VAR
+      AppliedPaymentEntry@1000 : Record 1294;
+    BEGIN
+      IF Description <> '' THEN
+        EXIT(Description);
+
+      AppliedPaymentEntry.FilterAppliedPmtEntry(Rec);
+      AppliedPaymentEntry.SETFILTER("Applies-to Entry No.",'<>%1',0);
+      IF AppliedPaymentEntry.FINDSET THEN
+        IF AppliedPaymentEntry.NEXT = 0 THEN
+          EXIT(AppliedPaymentEntry.Description);
+
+      EXIT('');
     END;
 
     BEGIN

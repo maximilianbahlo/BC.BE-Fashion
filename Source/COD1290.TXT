@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=23.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW110.00.00.19421;
   }
   PROPERTIES
   {
@@ -75,6 +75,8 @@
         GlobalTimeout := 600000;
       HttpWebRequest.Timeout := GlobalTimeout;
       HttpWebRequest.AutomaticDecompression := DecompressionMethods.GZip;
+
+      OnAfterCreateWebRequest(HttpWebRequest);
     END;
 
     LOCAL PROCEDURE CreateSoapRequest@2(RequestOutStream@1000 : OutStream;BodyContentInStream@1004 : InStream;Username@1003 : Text;Password@1005 : Text);
@@ -261,6 +263,11 @@
     PROCEDURE DisableProgressDialog@18();
     BEGIN
       GlobalProgressDialogEnabled := FALSE;
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterCreateWebRequest@16(VAR HttpWebRequest@1000 : DotNet "'System, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Net.HttpWebRequest");
+    BEGIN
     END;
 
     BEGIN

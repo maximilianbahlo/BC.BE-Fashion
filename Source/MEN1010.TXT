@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.08.17;
+    Date=27.10.17;
     Time=12:00:00;
-    Version List=NAVW110.00.00.18197;
+    Version List=NAVW110.00.00.18976;
   }
   PROPERTIES
   {
@@ -17561,7 +17561,7 @@
                                                                 NextNodeID=[{57D6CB56-FD09-47FD-B2F5-1AA58508050B}];
                                                                 FirstChild=[{6D97570C-2B91-441D-96A7-5C2D7B5D161F}] }
     { MenuItem       ;[{6D97570C-2B91-441D-96A7-5C2D7B5D161F}] ;Name=Sales Deferral Summary;
-                                                                CaptionML=[DEU=Verkaufsverzögerung - Zusammenfassung;
+                                                                CaptionML=[DEU=Verkaufsabgrenzung - Zusammenfassung;
                                                                            ENU=Sales Deferral Summary];
                                                                 ApplicationArea=#Suite;
                                                                 MemberOfMenu=[{2DC8C4FE-7346-4124-8C20-383346384C03}];
@@ -17583,7 +17583,7 @@
                                                                 NextNodeID=[{B75099DB-5AA2-495A-B91A-EBF833978C3C}];
                                                                 DepartmentCategory=Lists }
     { MenuItem       ;[{3F16024D-349E-4758-AF29-3A22D8D6EE96}] ;Name=Purchasing Deferral Summary;
-                                                                CaptionML=[DEU=Einkaufsverzögerung - Zusammenfassung;
+                                                                CaptionML=[DEU=Einkaufsabgrenzung - Zusammenfassung;
                                                                            ENU=Purchasing Deferral Summary];
                                                                 ApplicationArea=#Suite;
                                                                 MemberOfMenu=[{03134937-C76A-4D80-A8B2-FF6458E180EB}];

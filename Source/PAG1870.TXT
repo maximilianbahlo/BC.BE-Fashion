@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=26.09.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW110.00.00.18609;
   }
   PROPERTIES
   {
@@ -17,7 +17,7 @@
     LinksAllowed=No;
     SourceTable=Table18;
     DelayedInsert=No;
-    PromotedActionCategoriesML=[DEU=Neu,Verarbeiten,Melden,Verwalten,Erstellen;
+    PromotedActionCategoriesML=[DEU=Neu,Verarbeiten,Bericht,Verwalten,Erstellen;
                                 ENU=New,Process,Report,Manage,Create];
     ActionList=ACTIONS
     {
